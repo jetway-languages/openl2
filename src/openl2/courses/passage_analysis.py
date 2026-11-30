@@ -114,15 +114,71 @@ class _GraphMatcherAdapter:
         return name
 
 
+_APOSTROPHES = ("'", "\u2019")
+
+
+def _normalize_apostrophes(text: str) -> str:
+    return text.replace("\u2019", "'")
+
+
+def _adjacent_apostrophe_spans(analysis: LinguisticAnalysis) -> list[tuple[tuple, str]]:
+    """Return candidate adjacent token spans joined by an apostrophe without mutating UD token indices.
+
+    Handles Stanza splits like ``aujourd`` + ``'hui``, ``quelqu'`` + ``un``,
+    ``d'`` + ``accord``, and chained ``d'`` + ``aujourd`` + ``'hui`` while leaving
+    elided definite articles (``l'`` + ``NOUN|ADJ|PROPN``) for standard single-token
+    matching. Candidates are emitted in left-to-right order without greedily skipping
+    overlapping pairs so callers can match the valid lexical span first.
+    """
+    tokens = analysis.tokens
+    n = len(tokens)
+    spans: list[tuple[tuple, str]] = []
+    for i in range(n - 1):
+        t0 = tokens[i]
+        t1 = tokens[i + 1]
+        cand_tokens: tuple | None = None
+        if (
+            i + 2 < n
+            and t0.end == t1.start
+            and t1.end == tokens[i + 2].start
+            and t1.text in _APOSTROPHES
+            and any(c.isalpha() for c in t0.text)
+            and any(c.isalpha() for c in tokens[i + 2].text)
+        ):
+            cand_tokens = (t0, t1, tokens[i + 2])
+        elif (
+            t0.end == t1.start
+            and any(c.isalpha() for c in t0.text)
+            and any(c.isalpha() for c in t1.text)
+        ):
+            raw_pair = analysis.text[t0.start : t1.end]
+            if any(ch in raw_pair for ch in _APOSTROPHES) and not any(c.isspace() for c in raw_pair):
+                cand_tokens = (t0, t1)
+
+        if cand_tokens is not None:
+            first, last = cand_tokens[0], cand_tokens[-1]
+            # Skip elided definite article + noun/adj/propn (e.g., l'eau, l'ancien, l'Europe, or 3-token l + ' + eau).
+            if (
+                first.pos == "DET"
+                and _normalize_apostrophes(first.text).rstrip("'").casefold() == "l"
+                and last.pos in {"NOUN", "ADJ", "PROPN"}
+            ):
+                continue
+            raw_joined = analysis.text[first.start : last.end]
+            norm_joined = _normalize_apostrophes(raw_joined).casefold()
+            spans.append((cand_tokens, norm_joined))
+    return spans
+
+
 def _lexical_keys(concept, language: str) -> set[str]:
     keys = set()
     raw = concept.text.strip()
     if not raw or "<" in raw:
         return keys
-    keys.add(raw.casefold())
+    keys.add(_normalize_apostrophes(raw).casefold())
     head = lexical_citation_head(raw, language, getattr(concept, "pos", None))
     if head:
-        keys.add(head[1].strip().casefold())
+        keys.add(_normalize_apostrophes(head[1].strip()).casefold())
     return keys
 
 
@@ -297,7 +353,7 @@ def analyze_passage(
         elif concept.kind == "skill" and "<" not in concept.text:
             raw_word = concept.text.strip()
             if raw_word and " " not in raw_word and "/" not in raw_word and any(c.isalpha() for c in raw_word):
-                lexical_index.setdefault(raw_word.casefold(), []).append((ref, concept))
+                lexical_index.setdefault(_normalize_apostrophes(raw_word).casefold(), []).append((ref, concept))
             elif (
                 not legacy_coverage and not getattr(concept, "pattern", None)
                 and ref in graph.definition_levels
@@ -341,14 +397,73 @@ def analyze_passage(
     lexical_by_level: Counter[str] = Counter()
     polysemous_tokens: list[PolysemousToken] = []
 
+    # 2a. Match adjacent apostrophe-joined spans before single-token fallback.
+    for span_tokens, norm_joined in _adjacent_apostrophe_spans(analysis):
+        span_content = [
+            tok for tok in span_tokens
+            if not (tok.pos in {"PUNCT", "SYM"} and not any(c.isalnum() for c in tok.text))
+        ]
+        if not span_content:
+            continue
+        if any(
+            tok.start in matched_token_starts
+            or any(start <= tok.start and tok.end <= end for start, end in fixed_spans)
+            for tok in span_content
+        ):
+            continue
+        entries = lexical_index.get(norm_joined, ())
+        if not entries:
+            continue
+        candidates = []
+        seen_refs: set[str] = set()
+        for ref, concept in entries:
+            if ref not in seen_refs and any(
+                _pos_compatible(getattr(concept, "pos", None), tok.pos, inventory.language)
+                for tok in span_content
+            ):
+                seen_refs.add(ref)
+                candidates.append(ref)
+        if not candidates:
+            for ref, _concept in entries:
+                if ref not in seen_refs:
+                    seen_refs.add(ref)
+                    candidates.append(ref)
+        if candidates:
+            span_start, span_end = span_tokens[0].start, span_tokens[-1].end
+            for tok in span_content:
+                matched_token_starts.add(tok.start)
+            for ref in candidates:
+                occurrences.add((span_start, span_end, ref))
+                for tok in span_content:
+                    occurrences.add((tok.start, tok.end, ref))
+                matched_lexical_refs.add(ref)
+            if len(candidates) == 1:
+                lvl = graph.definition_levels.get(candidates[0]) or "unassigned"
+                lexical_by_level[lvl] += len(span_content)
+            else:
+                polysemous_tokens.append(
+                    PolysemousToken(
+                        text=analysis.text[span_start:span_end],
+                        lemma=norm_joined,
+                        start=span_start,
+                        end=span_end,
+                        candidate_refs=tuple(sorted(candidates)),
+                    )
+                )
+                levels = {graph.definition_levels.get(ref) or "unassigned" for ref in candidates}
+                lexical_by_level[next(iter(levels)) if len(levels) == 1 else "ambiguous"] += len(span_content)
+
+    # 2b. Single-token lexical fallback.
     for tok in content_tokens:
+        if tok.start in matched_token_starts:
+            continue
         if any(start <= tok.start and tok.end <= end for start, end in fixed_spans):
             matched_token_starts.add(tok.start)
             continue
         candidates = []
         seen_refs: set[str] = set()
-        surface_key = tok.text.casefold()
-        lemma_key = (tok.lemma or "").casefold()
+        surface_key = _normalize_apostrophes(tok.text).casefold()
+        lemma_key = _normalize_apostrophes(tok.lemma or "").casefold()
         probes = [surface_key] if surface_key else []
         if lemma_key and lemma_key != surface_key:
             probes.append(lemma_key)

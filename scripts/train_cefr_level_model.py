@@ -519,7 +519,6 @@ def train_models(
             print(f"  {lang.upper()} (N={len(recs):3d}, {n_cls} classes): Exact={exact * 100:5.1f}% | ±1 band={adj * 100:5.1f}%")
 
     bundle: dict[str, Any] = {
-        "scale_version": 2,
         "features_core": FEATURES_CORE,
         "features_zipf": FEATURES_ZIPF,
         "bands": BANDS,

@@ -29,7 +29,12 @@ from .construction_providers import ProviderGraph
 from .context import LevelContext, resolve_course_contexts
 from .inventory_models import TargetCourseInventory
 from .linguistic_analysis import LinguisticAnalysis, stanza_analyses
-from .passage_analysis import _deduplicate_skills_by_level, analyze_passage
+from .passage_analysis import (
+    _adjacent_apostrophe_spans,
+    _deduplicate_skills_by_level,
+    _normalize_apostrophes,
+    analyze_passage,
+)
 from .proficiency_scale import (
     DEFAULT_SCALES,
     ProficiencyScale,
@@ -40,8 +45,7 @@ from .task_files import load_level_tasks
 
 _WEIGHTS_PATH = Path(__file__).resolve().parent / "data" / "level_weights.json"
 
-_LEGACY_CEFR_MIDPOINTS: tuple[float, ...] = (10.0, 30.0, 50.0, 70.0)
-_LEGACY_CEFR_SCALE_FACTOR: float = 20.0
+_DEFAULT_CEFR_MIDPOINTS: tuple[float, ...] = (10.0, 30.0, 50.0, 70.0)
 
 _SPOKEN_FILLERS: dict[str, frozenset[str]] = {
     "de": frozenset({
@@ -677,12 +681,54 @@ def _extract_sentence_stats(
             elif mid < 60.0:
                 sk_40_60 += count
 
+        # Precompute Zipf overrides for adjacent apostrophe-joined spans (e.g. aujourd + 'hui -> aujourd'hui)
+        # without mutating Stanza's UD token indices.
+        joined_zipf_by_start: dict[int, float] = {}
+        joined_zipf_content_leader: dict[int, float] = {}
+        if zipf_fn is not None:
+            for span_tokens, norm_joined in _adjacent_apostrophe_spans(analysis):
+                span_content = [
+                    t for t in span_tokens
+                    if not (t.pos in {"PUNCT", "SYM"} and not any(c.isalnum() for c in t.text))
+                ]
+                if not span_content or any(t.start in joined_zipf_by_start for t in span_content):
+                    continue
+                z_joined = zipf_fn(norm_joined, base_lang)
+                if z_joined <= 0.0:
+                    continue
+                indiv_zipfs = [
+                    max(
+                        zipf_fn(_normalize_apostrophes(t.lemma or t.text).casefold(), base_lang),
+                        zipf_fn(_normalize_apostrophes(t.text).casefold(), base_lang),
+                    )
+                    for t in span_content
+                ]
+                if z_joined > min(indiv_zipfs):
+                    for t in span_content:
+                        joined_zipf_by_start[t.start] = z_joined
+                    if any(
+                        t.pos in {"NOUN", "VERB", "ADJ", "ADV"} and any(c.isalpha() for c in t.text)
+                        for t in span_content
+                    ):
+                        leader = next(
+                            (
+                                t for t in span_content
+                                if t.pos != "PROPN"
+                                and t.pos != "INTJ"
+                                and t.dependency not in {"discourse", "reparandum"}
+                                and _normalize_apostrophes(t.text).casefold() not in fillers
+                            ),
+                            None,
+                        )
+                        if leader is not None:
+                            joined_zipf_content_leader[leader.start] = z_joined
+
         unm_starts = {u.start for u in rep.unmatched_tokens}
         for tok in analysis.tokens:
             if tok.pos in {"PUNCT", "SYM"} and not any(c.isalnum() for c in tok.text):
                 continue
             char_len += len(tok.text)
-            low_txt = tok.text.casefold()
+            low_txt = _normalize_apostrophes(tok.text).casefold()
             is_filler = (
                 tok.pos == "INTJ"
                 or tok.dependency in {"discourse", "reparandum"}
@@ -692,10 +738,15 @@ def _extract_sentence_stats(
                 non_propn_tok += 1
                 z: float | None = None
                 if zipf_fn is not None:
-                    probe = (tok.lemma or tok.text).casefold()
-                    z = max(zipf_fn(probe, base_lang), zipf_fn(low_txt, base_lang))
-                    if tok.pos in {"NOUN", "VERB", "ADJ", "ADV"} and any(c.isalpha() for c in tok.text):
-                        content_zipfs.append(z)
+                    if tok.start in joined_zipf_by_start:
+                        z = joined_zipf_by_start[tok.start]
+                        if tok.start in joined_zipf_content_leader:
+                            content_zipfs.append(joined_zipf_content_leader[tok.start])
+                    else:
+                        probe = _normalize_apostrophes(tok.lemma or tok.text).casefold()
+                        z = max(zipf_fn(probe, base_lang), zipf_fn(low_txt, base_lang))
+                        if tok.pos in {"NOUN", "VERB", "ADJ", "ADV"} and any(c.isalpha() for c in tok.text):
+                            content_zipfs.append(z)
                 if tok.start in unm_starts:
                     non_propn_unm += 1
                     if z is not None:
@@ -778,34 +829,6 @@ def _aggregate_window_features(win_stats: Sequence[dict]) -> dict[str, float]:
     }
 
 
-def _legacy_feature_view(features: dict[str, float]) -> dict[str, float]:
-    """Project 0–100 features onto legacy v1 CEFR model feature names and 0–3 axis."""
-    inv = 1.0 / _LEGACY_CEFR_SCALE_FACTOR
-    return {
-        **features,
-        "a1_lex_pct": features.get("lex_0_20_pct", 0.0),
-        "a2_lex_pct": features.get("lex_20_40_pct", 0.0),
-        "b1_lex_pct": features.get("lex_40_60_pct", 0.0),
-        "a1_sk_s": features.get("sk_0_20_s", 0.0),
-        "a2_sk_s": features.get("sk_20_40_s", 0.0),
-        "b1_sk_s": features.get("sk_40_60_s", 0.0),
-        "a2_sk_100": features.get("sk_20_40_100", 0.0),
-        "b1_sk_100": features.get("sk_40_60_100", 0.0),
-        "low_a1_sk_100": features.get("sk_0_10_100", 0.0),
-        "high_a1_sk_100": features.get("sk_10_20_100", 0.0),
-        "low_a2_sk_100": features.get("sk_20_30_100", 0.0),
-        "high_a2_sk_100": features.get("sk_30_40_100", 0.0),
-        "skill_pos_mean": features.get("skill_pos_mean", 0.0) * inv,
-        "skill_pos_p75": features.get("skill_pos_p75", 0.0) * inv,
-        "skill_pos_p90": features.get("skill_pos_p90", 0.0) * inv,
-        "skill_pos_p95": features.get("skill_pos_p95", 0.0) * inv,
-        "skill_pos_max": features.get("skill_pos_max", 0.0) * inv,
-        "lex_pos_mean": features.get("lex_pos_mean", 0.0) * inv,
-        "lex_pos_p75": features.get("lex_pos_p75", 0.0) * inv,
-        "lex_pos_p90": features.get("lex_pos_p90", 0.0) * inv,
-    }
-
-
 def _score_features(
     base_lang: str,
     features: dict[str, float],
@@ -825,15 +848,12 @@ def _score_features(
     )
     model = lang_entry[variant]
 
-    scale_version = int(lang_entry.get("scale_version", weights_bundle.get("scale_version", 1)))
-    feat_view = _legacy_feature_view(features) if scale_version == 1 else features
-
     means: list[float] = model["mean"]
     stds: list[float] = model["std"]
     W: list[list[float]] = model["W"]
     b: list[float] = model["b"]
 
-    z = [(feat_view.get(fname, 0.0) - means[i]) / stds[i] for i, fname in enumerate(fnames)]
+    z = [(features.get(fname, 0.0) - means[i]) / stds[i] for i, fname in enumerate(fnames)]
     logits = [
         b[c] + sum(z[i] * W[i][c] for i in range(len(fnames)))
         for c in range(n_classes)
@@ -843,12 +863,17 @@ def _score_features(
     denom = sum(exps) or 1.0
     probs = [v / denom for v in exps]
 
-    midpoints = lang_entry.get("class_midpoints")
-    if midpoints is None:
-        midpoints = list(_LEGACY_CEFR_MIDPOINTS[:n_classes])
+    midpoints = lang_entry.get("class_midpoints") or weights_bundle.get("class_midpoints")
+    if not midpoints or len(midpoints) < n_classes:
+        midpoints = list(_DEFAULT_CEFR_MIDPOINTS[:n_classes])
     score = round(sum(probs[c] * float(midpoints[c]) for c in range(n_classes)), 1)
     level_scale = get_framework_scale(scale.framework_id) or scale
     level = level_scale.score_to_level(score)
+    if bands and bands[-1].endswith("+"):
+        top_band = bands[-1]
+        top_range = level_scale.level_range(top_band) or level_scale.level_range(top_band.rstrip("+"))
+        if top_range is not None and score >= top_range[0]:
+            level = top_band
     prob_map = {bands[c]: round(probs[c], 4) for c in range(n_classes)}
     return score, level, prob_map, bands
 

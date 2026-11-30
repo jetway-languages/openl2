@@ -7,13 +7,16 @@ from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.level_predictor import (
     TranscriptCue,
+    _extract_sentence_stats,
+    _score_features,
     compute_listening_difficulty,
     load_level_weights,
     profile_analyses_difficulty,
     reassemble_transcript_cues,
 )
 from openl2.courses.linguistic_analysis import AnalysisToken, AnalyzerIdentity, LinguisticAnalysis
-from openl2.courses.proficiency_scale import get_framework_scale
+from openl2.courses.passage_analysis import analyze_passage
+from openl2.courses.proficiency_scale import DEFAULT_SCALES, get_framework_scale, scale_for_course
 
 
 def _ud_sentence(text: str, specs: list[tuple[str, str, str, dict[str, str], str, int]]) -> LinguisticAnalysis:
@@ -274,7 +277,7 @@ def test_profile_analyses_difficulty_sliding_windows_and_separate_listening():
     assert prof_core.status == "scored"
     assert prof_core.model_variant == "core"
     assert prof_core.overall_score is not None and 0.0 <= prof_core.overall_score <= 100.0
-    assert prof_core.overall_level in {"A1", "A2", "B1", "B2", "C1", "C2"}
+    assert prof_core.overall_level in {"A1", "A2", "B1", "B2", "B2+", "C1", "C2"}
     assert len(prof_core.windows) == 3
     # Peak window should be the final hard window (@ 20.0s) and higher than baseline
     assert prof_core.windows[-1].score > prof_core.windows[0].score
@@ -322,13 +325,9 @@ def test_profile_analyses_difficulty_sliding_windows_and_separate_listening():
 
 
 def test_score_features_uses_full_framework_scale_beyond_course_top_level():
-    from openl2.courses.level_predictor import _score_features
-    from openl2.courses.proficiency_scale import scale_for_course
-
     # Course only defines A1–B1 (0–60), but the trained CEFR model can score B2+ (>60).
     truncated_cefr = scale_for_course("cefr", [("a1", None), ("a2", None), ("b1", None)])
     weights = {
-        "scale_version": 2,
         "bands": ["A1", "A2", "B1", "B2+"],
         "features_zipf": ["x"],
         "per_lang": {
@@ -346,8 +345,145 @@ def test_score_features_uses_full_framework_scale_beyond_course_top_level():
     score, level, _probs, _bands = _score_features(
         "fr", {"x": 2.0}, variant="zipf", weights_bundle=weights, scale=truncated_cefr
     )
-    assert score > 60.0
-    assert level == "B2"
+    assert score >= 60.0
+    assert level == "B2+"
+
+    # Closed 6-band CEFR model still emits plain "B2" in [60, 80), and DEFAULT_SCALES keeps all 6 bands.
+    assert [b.level for b in DEFAULT_SCALES["cefr"].bands] == ["A1", "A2", "B1", "B2", "C1", "C2"]
+    closed_weights = {
+        "bands": ["A1", "A2", "B1", "B2", "C1", "C2"],
+        "features_zipf": ["x"],
+        "per_lang": {
+            "fr": {
+                "n_classes": 6,
+                "class_midpoints": [10.0, 30.0, 50.0, 70.0, 86.0, 96.0],
+                "zipf": {
+                    "mean": [0.0],
+                    "std": [1.0],
+                    "W": [[-2.0, -1.0, 0.0, 5.0, -1.0, -2.0]],
+                    "b": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+                },
+            }
+        },
+    }
+    closed_score, closed_level, _p, _b = _score_features(
+        "fr", {"x": 2.0}, variant="zipf", weights_bundle=closed_weights, scale=truncated_cefr
+    )
+    assert 60.0 <= closed_score < 80.0
+    assert closed_level == "B2"
+
+
+def test_joined_apostrophe_matching_and_zipf_scoring():
+    inv = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "cefr",
+            "language": "fr",
+            "concept_sets": [
+                {
+                    "name": "A1 Basics",
+                    "kind": "lexical",
+                    "level": "a1",
+                    "concepts": [
+                        {"id": "aujourd-hui", "text": "aujourd'hui", "pos": "adverb", "sense": "today"},
+                        {"id": "d-accord", "text": "d'accord", "pos": "adverb", "sense": "agreed"},
+                        {"id": "eau", "text": "l'eau", "pos": "noun", "sense": "water"},
+                        {"id": "le", "text": "le", "pos": "determiner", "sense": "the"},
+                    ],
+                },
+                {
+                    "name": "A2 Pronouns",
+                    "kind": "lexical",
+                    "level": "a2",
+                    "concepts": [
+                        {"id": "quelqu-un", "text": "quelqu'un", "pos": "pronoun", "sense": "someone"},
+                    ],
+                },
+            ],
+        }
+    ).compile()
+    graph = ProviderGraph(inv, "b1")
+
+    # Simulate Stanza splitting aujourd'hui -> aujourd + 'hui, quelqu'un -> quelqu' + un, d'accord -> d' + accord.
+    text = "Aujourd'hui quelqu'un d'accord l'eau"
+    analysis = _ud_sentence(
+        text,
+        [
+            ("Aujourd", "aujourd", "ADV", {}, "advmod", 0),
+            ("'hui", "'hui", "ADV", {}, "fixed", 0),
+            ("quelqu'", "quelqu'", "DET", {}, "det", 3),
+            ("un", "un", "PRON", {}, "root", 3),
+            ("d'", "de", "ADP", {}, "case", 5),
+            ("accord", "accord", "NOUN", {}, "nmod", 3),
+            ("l'", "le", "DET", {}, "det", 7),
+            ("eau", "eau", "NOUN", {}, "nmod", 3),
+        ],
+    )
+
+    rep = analyze_passage(inv, analysis, level="b1", graph=graph)
+    assert rep.unmatched_tokens == []
+    assert {graph.concepts[ref].text for ref in rep.matched_lexical_refs} == {
+        "aujourd'hui",
+        "quelqu'un",
+        "d'accord",
+        "l'eau",
+        "le",
+    }
+    # Stanza UD token indices remain untouched.
+    assert [(t.start, t.end) for t in analysis.tokens] == [
+        (0, 7), (7, 11), (12, 19), (19, 21), (22, 24), (24, 30), (31, 33), (33, 36)
+    ]
+
+    fake_zipf = {
+        "aujourd'hui": 5.62,
+        "aujourd": 3.54,
+        "'hui": 3.67,
+        "quelqu'un": 5.45,
+        "quelqu'": 3.27,
+        "un": 7.11,
+        "d'accord": 5.40,
+        "de": 7.14,
+        "d'": 7.14,
+        "accord": 5.41,
+        "le": 7.26,
+        "l'": 7.26,
+        "eau": 5.46,
+    }
+    stats = _extract_sentence_stats(
+        [analysis],
+        inventory=inv,
+        graph=graph,
+        position_map={
+            "concept:aujourd-hui": 10.0,
+            "concept:quelqu-un": 30.0,
+            "concept:d-accord": 10.0,
+            "concept:eau": 10.0,
+            "concept:le": 10.0,
+        },
+        base_lang="fr",
+        zipf_fn=lambda w, _l: fake_zipf.get(w, 0.0),
+        scale=DEFAULT_SCALES["cefr"],
+        top_level="b1",
+    )
+    # aujourd'hui is scored once as 5.62 (not 3.54 + 3.67); no rare <4.0 Zipf scores leaked.
+    assert stats[0]["non_propn_unm"] == 0
+    assert stats[0]["oov_low"] == 0
+    assert 5.62 in stats[0]["content_zipfs"]
+    assert all(z >= 5.0 for z in stats[0]["content_zipfs"])
+
+    # Chained apostrophe d'aujourd'hui (d' + aujourd + 'hui) and 3-token l + ' + eau still match cleanly.
+    chained = _ud_sentence(
+        "d'aujourd'hui l'eau",
+        [
+            ("d'", "de", "ADP", {}, "case", 1),
+            ("aujourd", "aujourd", "ADV", {}, "root", 1),
+            ("'hui", "'hui", "ADV", {}, "fixed", 1),
+            ("l", "le", "DET", {}, "det", 5),
+            ("'", "'", "PUNCT", {}, "punct", 5),
+            ("eau", "eau", "NOUN", {}, "nmod", 1),
+        ],
+    )
+    chained_rep = analyze_passage(inv, chained, level="b1", graph=graph)
+    assert {graph.concepts[ref].text for ref in chained_rep.matched_lexical_refs} >= {"aujourd'hui", "l'eau", "le"}
 
 
 def test_casual_french_low_syllable_ratio_stays_on_syllable_bands():
