@@ -1,10 +1,12 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+const siteUrl = (process.env.SITE_URL || 'https://jetway-languages.github.io').replace(/\/+$/, '');
 const siteBase = (process.env.SITE_BASE ?? '/openl2').replace(/\/+$/, '');
+const ogImageUrl = `${siteUrl}${siteBase}/og-image.png`;
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://jetway-languages.github.io',
+  site: siteUrl,
   base: siteBase || '/',
   integrations: [
     starlight({
@@ -15,7 +17,43 @@ export default defineConfig({
         replacesTitle: true,
       },
       favicon: '/favicon.svg',
-      description: 'Open CEFR & HSK language curricula, typed language libraries, and a compiler for second-language learning.',
+      description: 'An open model for language knowledge and curricula — typed language libraries, forkable curricula, and a compiler for second-language learning.',
+      head: [
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image', content: ogImageUrl },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:type', content: 'image/png' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:width', content: '1200' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:height', content: '630' },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:alt',
+            content: 'OpenL2 — An open model for language knowledge and curricula',
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:image', content: ogImageUrl },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'twitter:image:alt',
+            content: 'OpenL2 — An open model for language knowledge and curricula',
+          },
+        },
+      ],
       customCss: ['./src/styles/custom.css'],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/jetway-languages/openl2' },
