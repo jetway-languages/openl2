@@ -98,7 +98,7 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
     "de": {"stanza_lang": "de", "n_classes": 4, "max_sents": 25, "files": ["elg-cefr-de.json"]},
     "fr": {"stanza_lang": "fr", "n_classes": 4, "max_sents": 25, "files": ["kwiziq-fr.json"]},
     "nl": {"stanza_lang": "nl-nl", "n_classes": 4, "max_sents": 25, "files": ["elg-cefr-nl.json"]},
-    "it": {"stanza_lang": "it", "n_classes": 3, "max_sents": 25, "files": ["merlin-it.json"]},
+    "it": {"stanza_lang": "it", "n_classes": 4, "max_sents": 25, "files": ["merlin-it.json"]},
     "es": {"stanza_lang": "es", "n_classes": 4, "max_sents": None,
            "files": ["kwiziq-es.json", "hablacultura.json"], "track": "es-mx"},
 }
@@ -224,16 +224,25 @@ def _sample_passages(lang: str, data_dir: Path, *, seed: int = 42) -> list[tuple
         sample.extend(("B2+", i, r) for i, r in rng.sample(by_kw["C1"], min(40, len(by_kw["C1"]))))
 
     elif lang == "it":
-        rows = json.loads((data_dir / "merlin-it.json").read_text(encoding="utf-8"))
-        by = {}
-        for i, row in enumerate(rows):
-            lvl = row.get("cefr_level")
-            cleaned_text = re.sub(r"-unreadable-\S*", "", row.get("text") or "").strip()
-            if lvl in ("A1", "A2", "B1") and _is_clean_passage(cleaned_text):
-                by.setdefault(lvl, []).append((str(i), {**row, "text": cleaned_text}))
-        sample.extend(("A1", i, r) for i, r in by["A1"])
-        sample.extend(("A2", i, r) for i, r in rng.sample(by["A2"], min(90, len(by["A2"]))))
-        sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(90, len(by["B1"]))))
+        custom_path = data_dir / "openl2-cefr-it.json"
+        if custom_path.exists():
+            rows = json.loads(custom_path.read_text(encoding="utf-8"))
+            for i, row in enumerate(rows):
+                lvl = (row.get("cefr_level") or "").upper().strip()
+                band = "B2+" if lvl in ("B2", "C1", "C2") else lvl
+                if band in ("A1", "A2", "B1", "B2+") and _is_clean_passage(row.get("text") or ""):
+                    sample.append((band, f"it_{i}", row))
+        else:
+            rows = json.loads((data_dir / "merlin-it.json").read_text(encoding="utf-8"))
+            by = {}
+            for i, row in enumerate(rows):
+                lvl = row.get("cefr_level")
+                cleaned_text = re.sub(r"-unreadable-\S*", "", row.get("text") or "").strip()
+                if lvl in ("A1", "A2", "B1") and _is_clean_passage(cleaned_text):
+                    by.setdefault(lvl, []).append((str(i), {**row, "text": cleaned_text}))
+            sample.extend(("A1", i, r) for i, r in by["A1"])
+            sample.extend(("A2", i, r) for i, r in rng.sample(by["A2"], min(90, len(by["A2"]))))
+            sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(90, len(by["B1"]))))
 
     elif lang == "es":
         return _spanish_reference_passages(data_dir)
