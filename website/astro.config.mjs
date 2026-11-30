@@ -57,6 +57,7 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/jetway-languages/openl2' },
+        { icon: 'discord', label: 'Discord', href: 'https://discord.gg/34jKdMJzcC' },
       ],
       sidebar: [
         {
@@ -65,6 +66,7 @@ export default defineConfig({
             { label: 'Getting Started', slug: 'guides/getting-started' },
             { label: 'Key Concepts', link: '/guides/key-concepts/' },
             { label: 'Design Goals', slug: 'guides/design-goals' },
+            { label: 'About & Community', slug: 'about' },
           ],
         },
         {

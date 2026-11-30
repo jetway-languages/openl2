@@ -10,7 +10,7 @@
 
 Typed language libraries, forkable curricula, and a compiler for second-language learning.
 
-**[Website & Docs](https://jetway-languages.github.io/openl2/)** · **[Browse Curricula](https://jetway-languages.github.io/openl2/courses/)** · **[Language Libraries](https://jetway-languages.github.io/openl2/libraries/)** · **[Specification](https://jetway-languages.github.io/openl2/spec/overview/)**
+**[Website & Docs](https://jetway-languages.github.io/openl2/)** · **[Browse Curricula](https://jetway-languages.github.io/openl2/courses/)** · **[Language Libraries](https://jetway-languages.github.io/openl2/libraries/)** · **[Specification](https://jetway-languages.github.io/openl2/spec/overview/)** · **[Discord (`#openl2`)](https://discord.gg/34jKdMJzcC)**
 
 ---
 
@@ -72,7 +72,9 @@ Full documentation, interactive reference sites, and format specifications are p
 - **[Language Libraries](https://jetway-languages.github.io/openl2/libraries/)** — Shared grammar skills, UD patterns, expressions, and lexicons across 9 languages (`libraries/`).
 - **[Format Specification](https://jetway-languages.github.io/openl2/spec/overview/)** — Schemas for Concepts, Skills, Libraries, Courses, Tasks, and Study Interchange (`docs/` & `spec/`).
 
-## Contributing
+## Community & Contributing
+
+OpenL2 grew out of [Jetway](https://jetway.ai) (by Dan Diephouse / [Jetway Languages](https://jetway.ai/about)). Join the **`#openl2`** channel on the **[Jetway Languages Discord](https://discord.gg/34jKdMJzcC)** to discuss the specification, language libraries, or curricula.
 
 Contributions are welcome across three areas:
 
