@@ -6,7 +6,13 @@
   </picture>
 </p>
 
-**A typed model, compiler, and quality system for second-language learning.**
+**An open model for language knowledge and curricula.**
+
+Typed language libraries, forkable curricula, and a compiler for second-language learning.
+
+**[Website & Docs](https://jetway-languages.github.io/openl2/)** · **[Browse Curricula](https://jetway-languages.github.io/openl2/courses/)** · **[Language Libraries](https://jetway-languages.github.io/openl2/libraries/)** · **[Specification](https://jetway-languages.github.io/openl2/spec/overview/)**
+
+---
 
 OpenL2 represents language knowledge and curricula—Concepts, Skills, Level Outcomes, Tasks, Lessons, and Exercises—as machine-readable, Git-friendly YAML. Courses can be authored by humans and AI agents, checked for prerequisite and pedagogical quality, adapted for specific learners, and compiled for any learning application.
 
@@ -57,48 +63,36 @@ openl2 validate courses/calling-in-sick
 openl2 site course courses/calling-in-sick --out dist/calling-in-sick
 ```
 
-## Documentation
+## Explore on the website
 
-### Start here
-- [Getting started](docs/getting-started.md) — Install OpenL2, validate a course or library, publish a reference site, and connect an AI agent (MCP).
-- [Build your first course](docs/first-course.md) — Complete, minimal 1-task course walkthrough from scratch.
-- [Why this model?](docs/why-this-model.md) — Core pedagogical and architectural principles.
+Full documentation, interactive reference sites, and format specifications are published at **[jetway-languages.github.io/openl2](https://jetway-languages.github.io/openl2/)**:
 
-### For course authors
-- [Authoring a course](docs/authoring-a-course.md) — Create a focused course, personalize an existing progression, and collaborate with an AI agent.
-- [Quality and review](docs/quality-and-review.md) — CLI validation, MCP semantic audits, reviewed annotation matches, and passage analysis.
+- **[Getting Started & Guides](https://jetway-languages.github.io/openl2/guides/getting-started/)** — Install, connect an AI agent (MCP), adapt a course, analyze text difficulty, and integrate in Python.
+- **[Open Curricula](https://jetway-languages.github.io/openl2/courses/)** — Browse CEFR (6 languages), HSK, JLPT, Lingua Latina, and focused courses (`courses/`).
+- **[Language Libraries](https://jetway-languages.github.io/openl2/libraries/)** — Shared grammar skills, UD patterns, expressions, and lexicons across 9 languages (`libraries/`).
+- **[Format Specification](https://jetway-languages.github.io/openl2/spec/overview/)** — Schemas for Concepts, Skills, Libraries, Courses, Tasks, and Study Interchange (`docs/` & `spec/`).
 
-### For app & tool builders
-- [Integrating OpenL2](docs/integrating.md) — Compile courses in Python (`CompiledLevel`, `CompiledTask`, `CompiledConcept`), build learner models, export to Anki or Jetway, and register plugins.
+## Contributing
 
-### Format specification
-- [Specification overview](spec/overview.md) — How Concepts, Libraries, Courses, Tasks, and Study Interchange fit together.
-- [Concepts, Skills, and annotations](spec/concepts-and-skills.md) — Concept kinds, IDs, `support_only`, `decomposition`, Skill types, and annotation syntax.
-- [Language library format](spec/library-format.md) — `library.yaml`, shard layout (`skills/`, `lexicon/`, `expressions.yaml`), UD `pattern`/`roles`, and `_providers.yaml`.
-- [Course format](spec/course-format.md) — `Course → Track → Level`, `course.yaml`, `level.yaml`, and `local_concepts.yaml`.
-- [Tasks, Lessons, and Exercises](spec/tasks-and-lessons.md) — Task slugs, Lesson arcs, YAML examples for every lesson/exercise type, and target dose bounds.
-- [Study interchange format](spec/study-interchange-format.md) — Draft JSON format for exchanging spaced-repetition state (FSRS, SM-2) and optional review history keyed to OpenL2 Concepts.
+Contributions are welcome across three areas:
 
-## Open courses & language libraries
+- **Language Libraries (`libraries/`):** Add or refine grammar skills, UD dependency patterns, expressions, and lexicon entries.
+- **Open Curricula (`courses/`):** Improve existing progressions, fix annotations, or author new focused courses.
+- **Compiler, CLI & Plugins (`src/openl2/`):** Improve validation, analysis, exporters, or MCP authoring tools.
 
-Courses under `courses/` and shared language concept libraries under `libraries/` (`de`, `en`, `es-mx`, `fr`, `it`, `la`, `nl-nl`, `zh-cn`) are developed in the open under **CC BY-SA 4.0**:
+To run checks locally:
 
-| Course | Framework / Focus | Levels | Path |
-| --- | --- | --- | --- |
-| English | CEFR | A1–B1 | [courses/cefr/en](courses/cefr/en) |
-| German | CEFR | A1–B1 | [courses/cefr/de](courses/cefr/de) |
-| French | CEFR | A1–B1 | [courses/cefr/fr](courses/cefr/fr) |
-| Italian | CEFR | A1–B1 | [courses/cefr/it](courses/cefr/it) |
-| Dutch | CEFR | A1–B1 | [courses/cefr/nl](courses/cefr/nl) |
-| Mandarin Chinese | HSK | Levels 1–6 | [courses/hsk](courses/hsk) |
-| Latin | Custom | Levels 1–6 | [courses/latin](courses/latin) |
-| Focused courses | Calling in Sick, French Subjunctive, Vineyard Spanish, German Everyday Confidence, and more | Single / Multi | [courses/](courses/) |
+```bash
+python -m pip install -e ".[dev]"
+openl2 validate courses/calling-in-sick
+pytest -q -n auto --dist loadfile
+```
 
-## Licensing
+By contributing, you agree that code/specification/documentation changes are licensed under **Apache-2.0** and curriculum/library content under `courses/` and `libraries/` is licensed under **CC BY-SA 4.0**.
+
+## Licensing & Status
 
 - **Code, specification, and documentation:** [Apache License 2.0](LICENSE)
-- **Course content (`courses/`):** [CC BY-SA 4.0](courses/LICENSE)
-
-## Status
+- **Course & library content (`courses/`, `libraries/`):** [CC BY-SA 4.0](courses/LICENSE)
 
 OpenL2 is under active pre-1.0 development; schema and CLI changes are expected.
