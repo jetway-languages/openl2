@@ -96,7 +96,7 @@ UNIVERSAL_CEFR_SOURCES: dict[str, tuple[str, str]] = {
 LANG_CONFIG: dict[str, dict[str, Any]] = {
     "en": {"stanza_lang": "en", "n_classes": 4, "max_sents": None, "files": ["elg-cefr-en.json"]},
     "de": {"stanza_lang": "de", "n_classes": 4, "max_sents": 25, "files": ["elg-cefr-de.json"]},
-    "fr": {"stanza_lang": "fr", "n_classes": 4, "max_sents": 25, "files": ["kwiziq-fr.json", "readme_fr.json"]},
+    "fr": {"stanza_lang": "fr", "n_classes": 4, "max_sents": 25, "files": ["kwiziq-fr.json"]},
     "nl": {"stanza_lang": "nl-nl", "n_classes": 4, "max_sents": 25, "files": ["elg-cefr-nl.json"]},
     "it": {"stanza_lang": "it", "n_classes": 3, "max_sents": 25, "files": ["merlin-it.json"]},
     "es": {"stanza_lang": "es", "n_classes": 4, "max_sents": None,
@@ -158,8 +158,26 @@ def _spanish_reference_passages(data_dir: Path) -> list[tuple[str, str, dict[str
             if len({(band, row["source_name"]) for band, _, row in matches}) == 1]
 
 
+def _is_clean_passage(
+    text: str,
+    *,
+    min_sents: int = 3,
+    min_words: int = 30,
+    max_words_per_sent: float = 35.0,
+) -> bool:
+    """Return True if a passage is multi-sentence and free of unpunctuated run-on artifacts."""
+    cleaned = text.strip()
+    if not cleaned:
+        return False
+    sents = _split_sentences(cleaned) or [cleaned]
+    words = cleaned.split()
+    if len(sents) < min_sents or len(words) < min_words:
+        return False
+    return (len(words) / len(sents)) <= max_words_per_sent
+
+
 def _sample_passages(lang: str, data_dir: Path, *, seed: int = 42) -> list[tuple[str, str, dict[str, Any]]]:
-    """Build a deterministic, band-balanced sample of passages for a language."""
+    """Build a deterministic, structurally clean, band-balanced sample of passages for a language."""
     rng = random.Random(seed)
     sample: list[tuple[str, str, dict[str, Any]]] = []
 
@@ -168,61 +186,54 @@ def _sample_passages(lang: str, data_dir: Path, *, seed: int = 42) -> list[tuple
         by: dict[str, list[tuple[str, dict[str, Any]]]] = {}
         for i, row in enumerate(rows):
             lvl = row.get("cefr_level")
-            if lvl in ("A1", "A2", "B1", "B2", "C1", "C2"):
+            if lvl in ("A1", "A2", "B1", "B2", "C1", "C2") and _is_clean_passage(row.get("text") or ""):
                 by.setdefault(lvl, []).append((str(i), row))
         sample.extend(("A1", i, r) for i, r in by["A1"])
-        sample.extend(("A2", i, r) for i, r in rng.sample(by["A2"], min(60, len(by["A2"]))))
-        sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(60, len(by["B1"]))))
+        sample.extend(("A2", i, r) for i, r in rng.sample(by["A2"], min(110, len(by["A2"]))))
+        sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(120, len(by["B1"]))))
         for sub in ("B2", "C1", "C2"):
-            sample.extend(("B2+", i, r) for i, r in rng.sample(by[sub], min(20, len(by[sub]))))
+            sample.extend(("B2+", i, r) for i, r in rng.sample(by[sub], min(40, len(by[sub]))))
 
     elif lang in ("de", "nl"):
         fname = "elg-cefr-de.json" if lang == "de" else "elg-cefr-nl.json"
+        cap = 90 if lang == "de" else 120
+        sub_cap = 33 if lang == "de" else 40
         rows = json.loads((data_dir / fname).read_text(encoding="utf-8"))
         by = {}
         for i, row in enumerate(rows):
             lvl = row.get("cefr_level")
-            if lvl in ("A1", "A2", "B1", "B2", "C1", "C2"):
+            if lvl in ("A1", "A2", "B1", "B2", "C1", "C2") and _is_clean_passage(row.get("text") or ""):
                 by.setdefault(lvl, []).append((str(i), row))
         sample.extend(("A1", i, r) for i, r in by["A1"])
-        sample.extend(("A2", i, r) for i, r in rng.sample(by["A2"], min(50, len(by["A2"]))))
-        sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(50, len(by["B1"]))))
+        sample.extend(("A2", i, r) for i, r in rng.sample(by["A2"], min(cap, len(by["A2"]))))
+        sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(cap, len(by["B1"]))))
         for sub in ("B2", "C1", "C2"):
-            sample.extend(("B2+", i, r) for i, r in rng.sample(by[sub], min(17, len(by[sub]))))
+            sample.extend(("B2+", i, r) for i, r in rng.sample(by[sub], min(sub_cap, len(by[sub]))))
 
     elif lang == "fr":
         kw = json.loads((data_dir / "kwiziq-fr.json").read_text(encoding="utf-8"))
-        rm = json.loads((data_dir / "readme_fr.json").read_text(encoding="utf-8"))
         by_kw: dict[str, list[tuple[str, dict[str, Any]]]] = {}
         for i, row in enumerate(kw):
-            by_kw.setdefault(row.get("cefr_level") or "", []).append((f"kw_{i}", row))
-        # Combine all Kwiziq A1/A2 with the longest ReadMe-FR A1/A2 passages
+            if _is_clean_passage(row.get("text") or ""):
+                by_kw.setdefault(row.get("cefr_level") or "", []).append((f"kw_{i}", row))
+        # Use clean multi-sentence Kwiziq passages only (ReadMe-FR is single-sentence snippets)
         sample.extend(("A1", i, r) for i, r in by_kw.get("A1", []))
         sample.extend(("A2", i, r) for i, r in by_kw.get("A2", []))
-        rm_a1 = sorted(
-            [(f"rm_{i}", r) for i, r in enumerate(rm) if r.get("cefr_level") == "A1"],
-            key=lambda x: -len(x[1].get("text") or ""),
-        )
-        rm_a2 = sorted(
-            [(f"rm_{i}", r) for i, r in enumerate(rm) if r.get("cefr_level") == "A2"],
-            key=lambda x: -len(x[1].get("text") or ""),
-        )
-        sample.extend(("A1", i, r) for i, r in rm_a1[:25])
-        sample.extend(("A2", i, r) for i, r in rm_a2[:26])
-        sample.extend(("B1", i, r) for i, r in rng.sample(by_kw["B1"], min(50, len(by_kw["B1"]))))
-        sample.extend(("B2+", i, r) for i, r in rng.sample(by_kw["B2"], min(30, len(by_kw["B2"]))))
-        sample.extend(("B2+", i, r) for i, r in rng.sample(by_kw["C1"], min(20, len(by_kw["C1"]))))
+        sample.extend(("B1", i, r) for i, r in rng.sample(by_kw["B1"], min(90, len(by_kw["B1"]))))
+        sample.extend(("B2+", i, r) for i, r in rng.sample(by_kw["B2"], min(50, len(by_kw["B2"]))))
+        sample.extend(("B2+", i, r) for i, r in rng.sample(by_kw["C1"], min(40, len(by_kw["C1"]))))
 
     elif lang == "it":
         rows = json.loads((data_dir / "merlin-it.json").read_text(encoding="utf-8"))
         by = {}
         for i, row in enumerate(rows):
             lvl = row.get("cefr_level")
-            if lvl in ("A1", "A2", "B1"):
-                by.setdefault(lvl, []).append((str(i), row))
+            cleaned_text = re.sub(r"-unreadable-\S*", "", row.get("text") or "").strip()
+            if lvl in ("A1", "A2", "B1") and _is_clean_passage(cleaned_text):
+                by.setdefault(lvl, []).append((str(i), {**row, "text": cleaned_text}))
         sample.extend(("A1", i, r) for i, r in by["A1"])
-        sample.extend(("A2", i, r) for i, r in rng.sample(by["A2"], min(50, len(by["A2"]))))
-        sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(50, len(by["B1"]))))
+        sample.extend(("A2", i, r) for i, r in rng.sample(by["A2"], min(90, len(by["A2"]))))
+        sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(90, len(by["B1"]))))
 
     elif lang == "es":
         return _spanish_reference_passages(data_dir)
@@ -306,10 +317,7 @@ def extract_features(
         for offset in range(0, len(flat_sents), batch_size):
             batch = flat_sents[offset : offset + batch_size]
             invalid: set[int] = set()
-            if lang == "es":
-                analyses = stanza_analyses(batch, language="es", on_invalid_bulk_spans=invalid.add)
-            else:
-                analyses = stanza_analyses(batch, language=cfg["stanza_lang"])
+            analyses = stanza_analyses(batch, language=cfg["stanza_lang"], on_invalid_bulk_spans=invalid.add)
             valid_stats = iter(_extract_sentence_stats(
                 analyses, inventory=inv, graph=graph, position_map=pos_map, base_lang=lang,
                 zipf_fn=zipf_frequency, scale=course_scale, top_level=top_ctx.level,
@@ -521,6 +529,13 @@ def train_models(
             adj = float((np.abs(oof - y) <= 1).mean())
             print(f"  {lang.upper()} (N={len(recs):3d}, {n_cls} classes): Exact={exact * 100:5.1f}% | ±1 band={adj * 100:5.1f}%")
 
+    existing_bundle: dict[str, Any] = {}
+    if output_path.exists():
+        try:
+            existing_bundle = json.loads(output_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_bundle = {}
+
     bundle: dict[str, Any] = {
         "features_core": FEATURES_CORE,
         "features_zipf": FEATURES_ZIPF,
@@ -528,6 +543,14 @@ def train_models(
         "class_midpoints": CLASS_MIDPOINTS,
         "per_lang": {},
     }
+    for old_lang, old_entry in existing_bundle.get("per_lang", {}).items():
+        if old_lang not in languages:
+            preserved = dict(old_entry)
+            if "features_core" not in preserved and "features_core" in existing_bundle:
+                preserved["features_core"] = existing_bundle["features_core"]
+            if "features_zipf" not in preserved and "features_zipf" in existing_bundle:
+                preserved["features_zipf"] = existing_bundle["features_zipf"]
+            bundle["per_lang"][old_lang] = preserved
     for lang in languages:
         recs = datasets[lang]
         if lang == "es":
