@@ -1,0 +1,340 @@
+concept_sets:
+- name: Dar motivos y contrastes entre oraciones
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Dar motivos y contrastes entre oraciones
+    description: Unir hechos dando un motivo, una consecuencia o una salvedad.
+  concepts:
+  - id: porque-causa
+    text: porque <oración>
+    sense: Introduce una causa o justificación
+    pattern: principal -[advcl]-> causa; causa -[mark]-> enlace; enlace << causa
+    principal: <VERB|ADJ|NOUN>
+    causa: <VERB|AUX|ADJ|NOUN|ADV>
+    enlace: porque
+  - id: aunque-obstaculo
+    text: aunque <oración en indicativo>
+    sense: Reconoce un hecho desfavorable que no impide lo dicho en la oración principal
+    pattern:
+      any_of:
+      - principal -[advcl]-> obstaculo; obstaculo -[mark]-> enlace; enlace << obstaculo
+      - principal -[advcl]-> predicado; predicado -[cop|aux]-> obstaculo; predicado -[mark]-> enlace;
+        enlace << obstaculo
+    principal: <VERB|ADJ|NOUN>
+    obstaculo: <VERB|AUX, Mood=Ind, VerbForm=Fin>
+    enlace: aunque
+    predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+  - id: por-eso-resultado
+    text: por eso
+    sense: Presenta un resultado de la situación mencionada antes
+    pattern: pron -[case]-> prep; prep < pron
+    prep: por
+    pron: eso
+  - id: asi-que-resultado
+    text: así que
+    sense: Introduce una consecuencia de lo anterior
+    pattern:
+      any_of:
+      - first -[fixed]-> second; first < second
+      - clause -[mark]-> first; first -[fixed]-> second; first < second
+    first: así
+    second: que
+    clause: <VERB|ADJ|NOUN>
+  - id: sin-embargo-contraste
+    text: sin embargo
+    sense: Introduce una objeción, salvedad o contraste con lo expresado antes
+    pattern:
+      any_of:
+      - noun -[case]-> prep; prep < noun
+      - prep -[fixed]-> noun; prep < noun
+    prep: sin
+    noun: embargo
+- name: Enmarcar un hecho con cuando
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Enmarcar un hecho con cuando
+    description: Introducir el momento o la situación en que ocurre la acción principal.
+  concepts:
+  - id: cuando-marco
+    text: cuando <oración>
+    sense: Sitúa un hecho en el momento de otro hecho
+    pattern: principal -[advcl]-> tiempo; tiempo -[mark|advmod]-> enlace
+    principal: <VERB|ADJ>
+    tiempo: <VERB|ADJ>
+    enlace: cuando
+- name: Introducir condiciones abiertas con si
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Introducir condiciones abiertas con si
+    description: Plantear condiciones posibles y decir qué sucede o qué hará alguien si se cumplen.
+  concepts:
+  - id: si-condicion-abierta
+    text: si <oración en indicativo>
+    sense: Plantea una condición posible o abierta
+    pattern:
+      any_of:
+      - resultado -[advcl]-> condicion; condicion -[mark]-> enlace; enlace << condicion
+      - resultado -[advcl]-> predicado; predicado -[cop|aux]-> condicion; predicado -[mark]-> enlace;
+        enlace << condicion
+    resultado: <VERB|ADJ|NOUN>
+    condicion: <VERB|AUX, Mood=Ind, VerbForm=Fin>
+    enlace: si
+    predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+- name: Citar indirectamente un enunciado o pregunta
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Citar indirectamente un enunciado o pregunta
+    description: Transmitir el contenido de un enunciado o pregunta sin citar sus palabras exactas.
+  concepts:
+  - id: decir-que-reporte
+    text: decir que <oración>
+    sense: Refiere lo que alguien dijo, explicó o señaló
+    pattern: verbo -[ccomp]-> dicho; dicho -[mark]-> enlace; enlace << dicho
+    verbo: <VERB, lemma=decir|explicar|comentar|contar|avisar>
+    dicho: <VERB|AUX|ADJ|NOUN>
+    enlace: que
+  - id: preguntar-si-reporte
+    text: preguntar si <oración>
+    sense: Refiere una pregunta que podía contestarse afirmando o negando
+    pattern: verbo -[ccomp]-> pregunta; pregunta -[mark]-> enlace; enlace << pregunta
+    verbo: <VERB, lemma=preguntar|saber|averiguar>
+    pregunta: <VERB|AUX|ADJ|NOUN>
+    enlace: si
+  - id: pregunta-indirecta-interrogativo
+    text: <verbo> interrogativo <oración>
+    sense: Integra una pregunta con interrogativo en lo que se pregunta, sabe, recuerda o intenta averiguar
+    pattern:
+      any_of:
+      - introductor -[ccomp]-> pregunta; pregunta -[advmod|nsubj|obj|obl|obl:arg|mark]-> interrogativo;
+        interrogativo << pregunta
+      - introductor -[ccomp]-> pregunta; pregunta -[nsubj|obj|obl]-> referente; referente -[det]-> interrogativo;
+        interrogativo << pregunta
+    introductor: <VERB, lemma=preguntar|saber|averiguar|recordar|entender|explicar|contar|decir>
+    pregunta: <VERB|AUX|ADJ|NOUN|PROPN|ADV>
+    referente: <NOUN|PRON>
+    interrogativo: qué/quién/quiénes/cuál/cuáles/cómo/cuándo/dónde/cuánto/cuánta/cuántos/cuántas
+- name: Expresar una petición o deseo con una segunda persona gramatical
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Expresar una petición o deseo con una segunda persona gramatical
+    description: Ligar una petición, deseo o recomendación a la acción de otro agente con que y subjuntivo.
+  concepts:
+  - id: deseo-que-subjuntivo
+    text: querer que Subjuntivo
+    sense: Expresa el deseo de que otra persona haga algo o que algo ocurra
+    pattern:
+      any_of:
+      - voluntad -[ccomp]-> accion; accion -[mark]-> que; que << accion
+      - voluntad -[ccomp]-> predicado; predicado -[cop|aux]-> accion; predicado -[mark]-> que; que <<
+        accion
+    voluntad: <VERB, lemma=querer|desear|esperar>
+    accion: <VERB|AUX, Mood=Sub, VerbForm=Fin>
+    que: que
+    predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+  - id: peticion-que-subjuntivo
+    text: pedir que Subjuntivo
+    sense: Reporta o formula una petición, instrucción o recomendación dirigida a otra persona
+    pattern:
+      any_of:
+      - peticion -[ccomp]-> accion; accion -[mark]-> que; que << accion
+      - peticion -[ccomp]-> predicado; predicado -[cop|aux]-> accion; predicado -[mark]-> que; que <<
+        accion
+    peticion: <VERB, lemma=pedir|recomendar|sugerir|exigir>
+    accion: <VERB|AUX, Mood=Sub, VerbForm=Fin>
+    que: que
+    predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+- name: Relacionar una cosa o persona con una descripción relativa
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relacionar una cosa o persona con una descripción relativa
+    description: Precisar qué referente se quiere identificar mediante una oración relativa.
+  concepts:
+  - id: relativa-que
+    text: Antecedente que <oración>
+    sense: Identifica o describe un referente mediante una oración relativa introducida por que
+    pattern:
+      any_of:
+      - nombre -[acl:relcl|acl]-> descripcion; descripcion -[nsubj|obj|iobj|obl|obl:arg]-> que; ! que
+        -[case]-> _
+      - nombre -[acl:relcl]-> primera; primera -[conj]-> descripcion; descripcion -[nsubj|obj|iobj|obl|obl:arg]->
+        que; ! que -[case]-> _
+      - nombre -[acl:relcl]-> descripcion; descripcion -[mark]-> relativo
+      - nombre -[acl:relcl]-> primera; primera -[conj]-> descripcion; descripcion -[mark]-> relativo
+    coverage_anchors:
+    - que
+    - relativo
+    nombre: <NOUN|PROPN|PRON, surface!=lo>
+    descripcion: <VERB|AUX|ADJ|NOUN>
+    que: <PRON, lemma=que>
+    primera: <VERB|AUX|ADJ|NOUN>
+    relativo: <PRON, lemma=que, PronType=Rel>
+  - id: relativa-donde
+    text: <lugar> donde <oración>
+    sense: Vincula una acción o estado con el lugar al que se refiere el antecedente
+    pattern:
+      any_of:
+      - lugar -[acl:relcl|acl]-> descripcion; descripcion -[advmod|obl|mark]-> donde
+      - lugar -[acl:relcl]-> primera; primera -[conj]-> descripcion; descripcion -[advmod|obl|mark]->
+        donde
+    lugar: <NOUN|PROPN>
+    descripcion: <VERB|AUX|ADJ|NOUN>
+    donde: donde
+    primera: <VERB|AUX|ADJ|NOUN>
+  - id: relativa-lo-que
+    text: lo que <oración>
+    sense: Presenta un hecho, idea o cosa sin mencionar antes un sustantivo que le sirva de antecedente
+    pattern:
+      any_of:
+      - descripcion -[nsubj|obj|iobj|obl|obl:arg|mark]-> que; descripcion -[det|nsubj|obj]-> lo; lo <
+        que; que << descripcion
+      - descripcion -[nsubj|obj|iobj|obl|obl:arg]-> que; que -[det]-> lo; lo < que; que << descripcion
+      - lo -[acl:relcl]-> descripcion; descripcion -[nsubj|obj|iobj|obl|obl:arg]-> que; lo < que; que
+        << descripcion
+    coverage_anchors:
+    - que
+    descripcion: <VERB|AUX|ADJ|NOUN>
+    lo: lo
+    que: <PRON, lemma=que>
+  - id: relativa-con-preposicion
+    text: Antecedente Preposición artículo que / Preposición quien <oración>
+    sense: Identifica un referente mediante una relativa en la que una preposición expresa la relación
+      con ese referente
+    pattern:
+      any_of:
+      - nombre -[acl:relcl|acl]-> descripcion; descripcion -[obj|iobj|obl|obl:arg]-> relativo; relativo
+        -[case]-> preposicion; relativo -[det]-> articulo; preposicion << articulo; articulo < relativo
+      - nombre -[acl:relcl|acl]-> descripcion; descripcion -[obj|iobj|obl|obl:arg]-> relativo; relativo
+        -[case]-> contraccion; contraccion < relativo
+      - nombre -[acl:relcl|acl]-> descripcion; descripcion -[obj|iobj|obl|obl:arg]-> quien; quien -[case]->
+        preposicion; preposicion < quien
+      - nombre -[acl:relcl]-> primera; primera -[conj]-> descripcion; descripcion -[obj|iobj|obl|obl:arg]->
+        relativo; relativo -[case]-> preposicion; relativo -[det]-> articulo; preposicion << articulo;
+        articulo < relativo
+      - nombre -[acl:relcl]-> primera; primera -[conj]-> descripcion; descripcion -[obj|iobj|obl|obl:arg]->
+        relativo; relativo -[case]-> contraccion; contraccion < relativo
+      - nombre -[acl:relcl]-> primera; primera -[conj]-> descripcion; descripcion -[obj|iobj|obl|obl:arg]->
+        quien; quien -[case]-> preposicion; preposicion < quien
+    coverage_anchors:
+    - articulo
+    - relativo
+    - quien
+    nombre: <NOUN|PROPN>
+    descripcion: <VERB|AUX|ADJ|NOUN>
+    relativo: <PRON, lemma=que>
+    articulo: <DET, lemma=el>
+    preposicion: <ADP>
+    contraccion: al/del
+    quien: <PRON, lemma=quien>
+    primera: <VERB|AUX|ADJ|NOUN>
+- name: Informar de una petición anterior con subjuntivo
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Informar de una petición anterior con subjuntivo
+    description: Al analizar un relato, reconocer la petición ya hecha y la acción pedida, expresada en
+      imperfecto de subjuntivo.
+  concepts:
+  - id: peticion-pasada-que-subjuntivo
+    text: pedir en pasado que Subjuntivo imperfecto
+    sense: Transmite una petición o sugerencia anterior mediante una subordinada en imperfecto de subjuntivo
+    pattern:
+      any_of:
+      - peticion -[ccomp]-> accion; accion -[mark]-> que; que << accion
+      - peticion -[ccomp]-> predicado; predicado -[cop|aux]-> accion; predicado -[mark]-> que; que <<
+        accion
+    peticion: <VERB, lemma=pedir|recomendar|sugerir|exigir, Tense=Past|Imp>
+    accion: <VERB|AUX, Mood=Sub, Tense=Imp, VerbForm=Fin>
+    que: que
+    predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+- name: Plantear un obstáculo posible con aunque
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Plantear un obstáculo posible con aunque
+    description: Interpretar una situación introducida por aunque como posible, irrelevante para el resultado
+      o no afirmada por sí misma.
+  concepts:
+  - id: aunque-obstaculo-posible
+    text: aunque <oración en subjuntivo>
+    sense: Introduce con aunque una posibilidad o un obstáculo que no se afirma como hecho en este contexto
+    pattern:
+      any_of:
+      - principal -[advcl]-> obstaculo; obstaculo -[mark]-> enlace; enlace << obstaculo
+      - principal -[advcl]-> predicado; predicado -[cop|aux]-> obstaculo; predicado -[mark]-> enlace;
+        enlace << obstaculo
+    principal: <VERB|ADJ|NOUN>
+    obstaculo: <VERB|AUX, Mood=Sub, VerbForm=Fin>
+    enlace: aunque
+    predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+- name: Vincular un hecho con una actividad de fondo
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Vincular un hecho con una actividad de fondo
+    description: Introducir con mientras una actividad que ya estaba en curso cuando ocurrió otro hecho,
+      con el imperfecto para la actividad de fondo.
+  concepts:
+  - id: mientras-fondo-imperfecto
+    text: mientras <oración> en imperfecto
+    sense: Enmarca un hecho con una actividad o situación simultánea que ya estaba ocurriendo
+    pattern:
+      any_of:
+      - hecho -[advcl]-> fondo; fondo -[mark]-> mientras; mientras << fondo
+      - hecho -[advcl]-> predicado; predicado -[cop|aux]-> fondo; predicado -[mark]-> mientras; mientras
+        << fondo
+    hecho: <VERB, Mood=Ind, VerbForm=Fin>
+    fondo: <VERB|AUX, Mood=Ind, Tense=Imp, VerbForm=Fin>
+    mientras: mientras
+    predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+- name: Dar el día de un evento
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Dar el día de un evento
+    description: Situar un evento en un día de la semana con ser.
+  concepts:
+  - id: evento-es-dia
+    text: Evento ser Día de la semana
+    sense: Dice en qué día de la semana se celebra, ocurre o se programa un evento ya nombrado
+    pattern: dia -[nsubj]-> evento; dia -[cop]-> copula; dia -[det]-> articulo; evento << copula; copula
+      << dia
+    evento: <NOUN, lemma=fiesta|cita|reunión|clase|evento|concierto|función|paseo|visita>
+    dia: <NOUN|PROPN, lemma=lunes|martes|miércoles|jueves|viernes|sábado|domingo>
+    copula: <VERB|AUX, lemma=ser, VerbForm=Fin>
+    articulo: el
+- name: Introducir el contenido de un verbo con que
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Introducir el contenido de un verbo con que
+  concepts:
+  - id: que-complemento-de-verbo
+    text: <verbo> que <oración>
+    sense: Introduce el contenido de lo que se dice, piensa, percibe o pide
+    pattern: principal -[ccomp]-> subordinada; subordinada -[mark]-> que; que << subordinada
+    coverage_anchors:
+    - que
+    principal: <VERB>
+    subordinada: <VERB|ADJ|NOUN|ADV>
+    que: <SCONJ, lemma=que>
+- name: Vincular el grado de una cualidad con su consecuencia
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Vincular el grado de una cualidad con su consecuencia
+  concepts:
+  - id: tan-que-consecuencia
+    text: tan Cualidad que <oración>
+    sense: Presenta una consecuencia de la intensidad de una cualidad
+    pattern: cualidad -[advmod]-> tan; cualidad -[advcl|csubj|ccomp|acl:relcl]-> resultado; resultado
+      -[mark]-> que; tan << cualidad; que << resultado
+    cualidad: <ADJ|ADV>
+    tan: tan
+    que: <SCONJ|PRON, lemma=que>
+    resultado: <VERB|AUX|ADJ|NOUN|PROPN|ADV>

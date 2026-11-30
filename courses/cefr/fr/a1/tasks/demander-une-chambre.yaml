@@ -1,0 +1,136 @@
+task: cefr.a1.fr.demander-une-chambre
+outcome: demander une chambre pour une nuit et vérifier disponibilité et prix
+level_outcome_refs:
+- handle-basic-service-transaction
+- state-immediate-need
+lessons:
+- type: core
+  title: Une chambre pour une nuit.
+  concepts:
+  - une chambre
+  - une nuit
+  - pour <durée>
+  - ce soir
+  - libre
+  - c'est possible
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - une chambre
+    - une nuit
+    - pour <durée>
+    id: FR33-EX001
+    explanation: '`Une chambre` is a room for sleeping. `Pour une nuit` says how long you want it: for one night. The same duration pattern can take a number, as in `pour deux nuits`.'
+    text: Une chambre pour une nuit.
+    annotated_text: '[Une chambre](concept:une chambre) [pour [une nuit](concept:une nuit)](concept:pour <durée>).'
+  - type: presentation
+    presentation_concepts:
+    - ce soir
+    id: FR33-EX002
+    explanation: '`Ce soir` means this evening or tonight. It refers to the day you are speaking.'
+    text: Je voudrais une chambre ce soir.
+    annotated_text: '[Je voudrais [une chambre](concept:une chambre)](concept:fr-demande-objet) [ce soir](concept:ce soir).'
+  - type: presentation
+    presentation_concepts:
+    - libre
+    id: FR33-EX003
+    explanation: '`Libre` means available here: the room can be used. This adjective has the same written form with masculine and feminine singular nouns.'
+    text: La chambre est libre.
+    annotated_text: '[[La](concept:fr-article-la) chambre](concept:une chambre) [[est](concept:fr-etre-copule)](concept:migrated-être-au-présent-957f8d9cf8-est-3ba9bbb841) [libre](concept:libre).'
+  - type: presentation
+    presentation_concepts:
+    - c'est possible
+    id: FR33-EX004
+    explanation: '`C’est possible ?` checks whether the request you just made can be met.'
+    text: C'est possible ?
+    annotated_text: '[C''est possible](concept:c''est possible) ?'
+  - type: utterance
+    id: FR33-EX005
+    text: Je voudrais une chambre pour deux nuits.
+    annotated_text: '[Je voudrais [une chambre](concept:une chambre)](concept:fr-demande-objet) [pour [deux](concept:deux) [nuits](concept:une nuit)](concept:pour <durée>).'
+- type: listening
+  name: une-chambre
+  title: Une chambre
+  introduction: Listen before opening the transcript. Replay if needed. Answer with a few words; a full sentence is not necessary.
+  speakers:
+  - id: partenaire
+    name: Partenaire
+    voice_gender: female
+  - id: client
+    name: Client
+    voice_gender: male
+  cues:
+  - id: une-chambre-0
+    speaker: client
+    text: Je voudrais une chambre ce soir.
+    annotated_text: '[Je voudrais [une chambre](concept:une chambre)](concept:fr-demande-objet) [ce soir](concept:ce soir).'
+  - id: une-chambre-substance-2
+    speaker: partenaire
+    text: La chambre n’est pas libre ce soir. Elle est libre demain.
+    annotated_text: '[[La](concept:fr-article-la) chambre](concept:une chambre) [n’[[est](concept:fr-etre-copule)](concept:migrated-être-au-présent-957f8d9cf8-est-3ba9bbb841) pas](concept:migrated-négation-avec-ne-pas-6d214e3e07-ne-pas-302b8e9114) [libre](concept:libre) [ce soir](concept:ce soir). [Elle [est](concept:fr-etre-copule)](concept:fr-etre-troisieme) [libre](concept:libre) [demain](concept:demain).'
+  - id: une-chambre-substance-3
+    speaker: client
+    text: Demain, pour deux nuits, c’est possible ?
+    annotated_text: '[Demain](concept:demain), [pour [deux](concept:deux) [nuits](concept:une nuit)](concept:pour <durée>), [c’est possible](concept:c''est possible) ?'
+  - id: une-chambre-substance-4
+    speaker: partenaire
+    text: Oui, une chambre pour deux nuits.
+    annotated_text: '[Oui](concept:oui), [une chambre](concept:une chambre) [pour [deux](concept:deux) [nuits](concept:une nuit)](concept:pour <durée>).'
+  - id: une-chambre-substance-5
+    speaker: client
+    text: Ça fait combien ?
+    annotated_text: '[Ça fait [combien](concept:combien)](concept:fr-ca-fait-montant) ?'
+  - id: une-chambre-substance-6
+    speaker: partenaire
+    text: Ça fait quarante euros.
+    annotated_text: '[Ça fait [quarante](concept:quarante) [[euros](concept:migrated-un-euro-7b75746f27)](concept:fr-nom-pluriel-s)](concept:fr-ca-fait-montant).'
+  - id: une-chambre-substance-7
+    speaker: client
+    text: D’accord. Merci.
+    annotated_text: '[D’accord](concept:d''accord). [Merci](concept:merci).'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Why does the guest change the arrival day?
+    reference_answer: The room is unavailable tonight.
+  - question_language: instruction
+    response_language: instruction
+    question: How many nights does the guest arrange?
+    reference_answer: Two.
+  - question_language: instruction
+    response_language: instruction
+    question: What is the total price quoted?
+    reference_answer: Forty euros.
+- type: perform
+  introduction: Use the short supported responses to practise the exchange.
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Une chambre pour une nuit.
+    setting: At a simple guesthouse, ask for a room tonight for one night and check the total price.
+    turns:
+    - role: partenaire
+      text: Bonjour.
+      annotated_text: '[Bonjour](concept:bonjour).'
+    - role: learner
+      expect: Je voudrais une chambre ce soir.
+      expect_annotated_text: '[Je voudrais [une chambre](concept:une chambre)](concept:fr-demande-objet) [ce soir](concept:ce soir).'
+    - role: partenaire
+      text: Pour deux nuits ?
+      annotated_text: '[Pour [deux](concept:deux) [nuits](concept:une nuit)](concept:pour <durée>) ?'
+    - role: learner
+      expect: Non, pour une nuit.
+      expect_annotated_text: '[Non](concept:non), [pour [une nuit](concept:une nuit)](concept:pour <durée>).'
+    - role: partenaire
+      text: Oui, la chambre est libre.
+      annotated_text: '[Oui](concept:oui), [[la](concept:fr-article-la) chambre](concept:une chambre) [[est](concept:fr-etre-copule)](concept:migrated-être-au-présent-957f8d9cf8-est-3ba9bbb841) [libre](concept:libre).'
+    - role: learner
+      expect: Ça fait combien ?
+      expect_annotated_text: '[Ça fait [combien](concept:combien)](concept:fr-ca-fait-montant) ?'
+    - role: partenaire
+      text: Trente euros.
+      annotated_text: '[Trente](concept:trente) [euros](concept:migrated-un-euro-7b75746f27).'
+    - role: learner
+      expect: D'accord, merci.
+      expect_annotated_text: '[D''accord](concept:d''accord), [merci](concept:merci).'

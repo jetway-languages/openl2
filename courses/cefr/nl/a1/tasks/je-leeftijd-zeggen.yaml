@@ -1,0 +1,164 @@
+task: cefr.a1.nl.je-leeftijd-zeggen
+outcome: ask and give an ordinary age, and exchange the age of a named person
+level_outcome_refs:
+- exchange-basic-personal-information
+register: informal
+lessons:
+- type: core
+  title: Ik ben drieëntwintig jaar.
+  concepts:
+  - hoe oud ben je
+  - age-years
+  - year-unit
+  - Hoe oud is <persoon>?
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - hoe oud ben je
+    id: ask-age
+    explanation: '`Hoe oud ben je?` asks “How old are you?” It is suitable when age is relevant and the other person is comfortable sharing it; it need not be part of every first meeting.'
+    text: Hoe oud ben je?
+    annotated_text: '[Hoe oud ben je](concept:hoe oud ben je)?'
+  - type: presentation
+    presentation_concepts:
+    - age-years
+    - year-unit
+    id: age-twenty-three
+    explanation: '`Het jaar` means “year”, a unit of twelve months. To give an age in whole years, combine the prepared ik ben, the number and singular jaar: `Ik ben drieëntwintig jaar`. Keep jaar singular after the age number. Drieëntwintig is 23, with the unit before the tens; the age phrase is separate from the person form.'
+    text: Ik ben drieëntwintig jaar.
+    annotated_text: Ik [ben](concept:zijn-copula) [[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>) [jaar](concept:year-unit).
+    concept_occurrences:
+    - concept_ref: zijn-ik
+      segments:
+      - start: 0
+        end: 6
+        text: Ik ben
+    - concept_ref: age-years
+      segments:
+      - start: 3
+        end: 25
+        text: ben drieëntwintig jaar
+  - type: utterance
+    id: age-thirty-four
+    text: Ik ben vierendertig jaar.
+    annotated_text: Ik [ben](concept:zijn-copula) [[vier](concept:vier)en[dertig](concept:dertig)](concept:<eenheid>en<tiental>) [jaar](concept:year-unit).
+    concept_occurrences:
+    - concept_ref: zijn-ik
+      segments:
+      - start: 0
+        end: 6
+        text: Ik ben
+    - concept_ref: age-years
+      segments:
+      - start: 3
+        end: 24
+        text: ben vierendertig jaar
+  - type: utterance
+    id: age-seventeen
+    text: Ik ben zeventien jaar.
+    annotated_text: Ik [ben](concept:zijn-copula) [zeventien](concept:zeventien) [jaar](concept:year-unit).
+    concept_occurrences:
+    - concept_ref: zijn-ik
+      segments:
+      - start: 0
+        end: 6
+        text: Ik ben
+    - concept_ref: age-years
+      segments:
+      - start: 3
+        end: 21
+        text: ben zeventien jaar
+  - type: presentation
+    presentation_concepts:
+    - Hoe oud is <persoon>?
+    id: ask-someones-age
+    explanation: Use `Hoe oud is ...?` with a name to ask another person's age. Keep `is` before the name.
+    text: Hoe oud is Anna?
+    annotated_text: '[Hoe oud is [Anna](concept:name-anna)?](concept:Hoe oud is <persoon>?)'
+  - type: presentation
+    presentation_concepts:
+    - age-years
+    id: give-someones-age
+    explanation: 'For the named person Anna, use is: `Anna is vijfendertig jaar`. Reuse the same age construction and singular jaar after the number. The age does not require a different statement pattern merely because you describe someone else.'
+    text: Anna is vijfendertig jaar.
+    annotated_text: '[Anna](concept:name-anna) [is](concept:zijn-copula) [[vijf](concept:vijf)en[dertig](concept:dertig)](concept:<eenheid>en<tiental>) [jaar](concept:year-unit).'
+    concept_occurrences:
+    - concept_ref: age-years
+      segments:
+      - start: 5
+        end: 25
+        text: is vijfendertig jaar
+  - type: utterance
+    id: another-persons-age
+    text: Thomas is vierentwintig jaar.
+    annotated_text: '[Thomas](concept:name-thomas) [is](concept:zijn-copula) [[vier](concept:vier)en[twintig](concept:twintig)](concept:<eenheid>en<tiental>) [jaar](concept:year-unit).'
+    concept_occurrences:
+    - concept_ref: age-years
+      segments:
+      - start: 7
+        end: 28
+        text: is vierentwintig jaar
+  - type: presentation
+    presentation_concepts:
+    - age-years
+    id: age-pronoun-transfer
+    explanation: 'You are still talking about Anna, who is 35. Refer back to her with singular zij and reuse the prepared form zij is: `Zij is vijfendertig jaar`. The pronoun form and the age construction remain separate.'
+    text: Zij is vijfendertig jaar.
+    annotated_text: '[Zij](concept:zij) [is](concept:zijn-copula) [[vijf](concept:vijf)en[dertig](concept:dertig)](concept:<eenheid>en<tiental>) [jaar](concept:year-unit).'
+    concept_occurrences:
+    - concept_ref: zijn-third
+      segments:
+      - start: 0
+        end: 6
+        text: Zij is
+    - concept_ref: age-years
+      segments:
+      - start: 4
+        end: 24
+        text: is vijfendertig jaar
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Leeftijden voor een clubactiviteit
+    setting: An organiser asks your age to select a suitable adult activity group. For this practice you are 34; Anna is 35.
+    turns:
+    - role: organiser
+      text: Hoe oud ben je?
+      annotated_text: '[Hoe oud ben je](concept:hoe oud ben je)?'
+    - role: learner
+      expect: Ik ben vierendertig jaar.
+      expect_annotated_text: Ik [ben](concept:zijn-copula) [[vier](concept:vier)en[dertig](concept:dertig)](concept:<eenheid>en<tiental>) [jaar](concept:year-unit).
+      concept_occurrences:
+      - concept_ref: zijn-ik
+        segments:
+        - start: 0
+          end: 6
+          text: Ik ben
+      - concept_ref: age-years
+        segments:
+        - start: 3
+          end: 24
+          text: ben vierendertig jaar
+    - role: organiser
+      text: vierentwintig?
+      annotated_text: '[[vier](concept:vier)en[twintig](concept:twintig)](concept:<eenheid>en<tiental>)?'
+    - role: learner
+      expect: Dat klopt niet. vierendertig.
+      expect_annotated_text: '[Dat klopt niet.](concept:Dat klopt niet.) [[vier](concept:vier)en[dertig](concept:dertig)](concept:<eenheid>en<tiental>).'
+    - role: organiser
+      text: Hoe oud is Anna?
+      annotated_text: '[Hoe oud is [Anna](concept:name-anna)?](concept:Hoe oud is <persoon>?)'
+    - role: learner
+      expect: Anna is vijfendertig jaar.
+      expect_annotated_text: '[Anna](concept:name-anna) [is](concept:zijn-copula) [[vijf](concept:vijf)en[dertig](concept:dertig)](concept:<eenheid>en<tiental>) [jaar](concept:year-unit).'
+      concept_occurrences:
+      - concept_ref: age-years
+        segments:
+        - start: 5
+          end: 25
+          text: is vijfendertig jaar
+    - role: organiser
+      text: Dank je.
+      annotated_text: '[Dank je](concept:dank je).'

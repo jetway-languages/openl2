@@ -1,0 +1,221 @@
+concept_sets:
+- name: Fahrkarten kaufen
+  kind: communicative_expression
+  concepts:
+  - id: einfach-oder-hin-und-zurück
+    text: einfach oder hin und zurück
+    sense: Frage, ob eine Fahrkarte auch für die Rückfahrt gelten soll
+  - id: einfach-bitte
+    text: einfach, bitte
+    sense: kurze Bestellung einer Fahrkarte ohne Rückfahrt
+  - id: hin-und-zurück-bitte
+    text: hin und zurück, bitte
+    sense: kurze Bestellung einer Fahrkarte mit Rückfahrt
+- name: Einen einfachen Termin vereinbaren
+  kind: communicative_expression
+  concepts:
+  - id: passt-es-um-uhr
+    text: passt es um <Zahl> Uhr
+    sense: Frage, ob eine vorgeschlagene Uhrzeit geeignet ist
+    pattern: verb -[nsubj|expl]-> es; verb -[obl]-> uhr; uhr -[case]-> um; uhr -[nummod]->
+      num; verb << es; es << um; um << num; num << uhr
+    verb: passt
+    es: es
+    um: um
+    num: <NUM>
+    uhr: Uhr
+  - id: ja-das-passt
+    text: ja, das passt
+    sense: Zustimmung zu einem vorgeschlagenen Termin
+- name: Eine Zahlungsart wählen
+  kind: communicative_expression
+  concepts:
+  - id: bar-bitte
+    text: bar, bitte
+    sense: höfliche Wahl der Barzahlung
+- name: Im Notfall um Hilfe bitten
+  kind: communicative_expression
+  concepts:
+  - id: hilfe
+    text: Hilfe!
+    sense: dringender Ruf nach Unterstützung in einer Gefahrensituation
+- name: Nach der Uhrzeit fragen
+  kind: communicative_expression
+  concepts:
+  - id: wie-spät-ist-es
+    text: wie spät ist es
+    sense: konventionelle Frage nach der aktuellen Uhrzeit
+- name: Jemanden begrüßen
+  kind: communicative_expression
+  concepts:
+  - id: guten-tag
+    text: guten Tag
+    sense: höfliche Grußformel bei einer Begegnung tagsüber
+  - id: hallo
+    text: hallo
+    sense: ungezwungene Formel zur Begrüßung einer Person
+- name: Nach dem Befinden fragen und antworten
+  kind: communicative_expression
+  concepts:
+  - id: wie-geht-es-ihnen
+    text: wie geht es Ihnen
+    sense: höfliche Frage nach dem Befinden einer Person
+    decomposition: wie geht es [Ihnen](concept:ihnen-personalpronomen-im-dativ-formell)
+  - id: migrated-gut-danke-1afeb73cde
+    text: gut, danke
+    sense: positive Antwort mit Dank auf eine Frage nach dem Befinden
+    decomposition: gut, [danke](concept:danke)
+  - id: und-ihnen
+    text: und Ihnen
+    sense: höfliche Gegenfrage nach dem Befinden der anderen Person
+    decomposition: und [Ihnen](concept:ihnen-personalpronomen-im-dativ-formell)
+- name: Um Wiederholung und langsameres Sprechen bitten
+  kind: communicative_expression
+  concepts:
+  - id: bitte-noch-einmal
+    text: bitte noch einmal
+    sense: kurze höfliche Bitte um Wiederholung
+- name: Sich bedanken
+  kind: communicative_expression
+  concepts:
+  - id: danke
+    text: danke
+    sense: kurze Formel, mit der man Dank ausdrückt
+- name: Freude über das Kennenlernen ausdrücken
+  kind: communicative_expression
+  concepts:
+  - id: freut-mich
+    text: freut mich
+    sense: höfliche Reaktion auf das erste Kennenlernen einer Person
+- name: Höflich Aufmerksamkeit erbitten
+  kind: communicative_expression
+  concepts:
+  - id: entschuldigung-aufmerksamkeit
+    text: Entschuldigung
+    sense: höfliche Formel, mit der man vor einer Frage Aufmerksamkeit erbitten kann
+- name: Eine Frage zurückgeben
+  kind: communicative_expression
+  concepts:
+  - id: migrated-und-sie-cff0bd0196
+    text: und Sie
+    sense: höfliche Rückfrage nach derselben Information über die angesprochene Person
+    decomposition: und [Sie](concept:sie-personalpronomen-3)
+  - id: und-du
+    text: und du
+    sense: vertraute Rückfrage nach derselben Information über die angesprochene Person
+    decomposition: und [du](concept:du)
+- name: Sich verabschieden
+  kind: communicative_expression
+  concepts:
+  - id: tschüss
+    text: tschüss
+    sense: ungezwungene Formel zum Abschied
+- name: Eine Einladung annehmen
+  kind: communicative_expression
+  concepts:
+  - id: ja-gern
+    text: ja, gern
+    sense: freundliche Annahme einer Einladung oder eines Angebots
+- name: Angaben klären und korrigieren
+  kind: communicative_expression
+  concepts:
+  - id: bitte-weiter
+    text: bitte weiter
+    sense: höfliche Bitte, mit einer unterbrochenen Angabe fortzufahren
+  - id: das-stimmt
+    text: das stimmt
+    sense: Bestätigung, dass eine Angabe richtig ist
+- name: Nach dem Weg zu einem Ziel fragen
+  kind: communicative_expression
+  description: Wie komme ich zu fragt nach dem Weg zu einem erreichbaren Ziel. Kommen
+    zu bedeutet in dieser festen Ich-Frage das Ziel erreichen, nicht aus einem Ort
+    stammen. Zu verlangt Dativ; zu dem und zu der können als zum und zur erscheinen.
+    Das Ziel muss zu als Richtungspräposition zulassen, zunächst Bahnhof oder Wohnung;
+    artikellose Länder- und Städtenamen sind keine beliebigen Ersatzfüller. Die feste
+    Frage führt keine vollständige Konjugation oder allgemeine Bewegungsregel ein.
+  concepts:
+  - id: wie-komme-ich-zu-ziel-dativ
+    text: wie komme ich zum/zur <DestinationNoun, article=absent, case=Dat>
+    sense: jemanden nach dem Weg zu einem mit zu bezeichneten Ziel fragen, das man
+      erreichen möchte
+    pattern: verb -[advmod]-> wie; verb -[nsubj]-> ich; verb -[obl]-> dest; dest -[case]->
+      prep; wie << verb; verb << ich; ich << prep; prep << dest
+    wie: wie
+    verb: komme
+    ich: ich
+    prep: zum/zur
+    dest: <NOUN|PROPN>
+- name: Eine Terminmöglichkeit ablehnen
+  kind: communicative_expression
+  concepts:
+  - id: de2-geht-leider-nicht
+    text: Das geht leider nicht.
+    sense: höfliche Zurückweisung eines vorgeschlagenen Zeitpunkts oder einer nicht
+      möglichen gemeinsamen Handlung
+- name: Für eine Hilfe danken
+  kind: communicative_expression
+  concepts:
+  - id: de2-vielen-dank
+    text: Vielen Dank.
+    sense: ausdrücklicher Dank für eine erhaltene oder zugesagte Hilfe
+- name: Alltagsausdrücke
+  kind: communicative_expression
+  concepts:
+  - kind: communicative_expression
+    id: bitte-schoen-uebergabe
+    text: bitte schön
+    sense: freundliche Formel beim Überreichen einer gewünschten Sache
+  - kind: communicative_expression
+    id: de2-einverstanden
+    text: Einverstanden.
+    sense: einem vorgeschlagenen gemeinsamen Vorhaben ausdrücklich zustimmen
+  - kind: communicative_expression
+    id: erzaehl-mal
+    text: Erzähl mal.
+    sense: Jemanden freundlich einladen, mehr über etwas zu erzählen
+  - kind: communicative_expression
+    id: nicht-mein-ding
+    text: Das ist nicht so mein Ding.
+    sense: Eine persönliche Abneigung locker und etwas abgeschwächt ausdrücken
+  - kind: communicative_expression
+    id: de2-bescheid
+    text: Ich gebe Bescheid.
+    sense: zusagen, eine andere Person über die besprochene Sache zu informieren
+  - kind: communicative_expression
+    id: de2-kein-problem
+    text: Kein Problem.
+    sense: versichern, dass eine Bitte oder Einschränkung keine Schwierigkeit bereitet
+  - kind: communicative_expression
+    id: kein-stress
+    text: Kein Stress.
+    sense: In einer informellen Situation Druck oder Sorge nehmen
+  - kind: communicative_expression
+    id: de2-moment
+    text: Einen Moment, bitte.
+    sense: höflich um eine kurze Wartezeit bitten
+  - kind: communicative_expression
+    id: und-sonst
+    text: Und sonst so?
+    sense: In einem lockeren Gespräch nach weiteren Neuigkeiten fragen
+  - kind: communicative_expression
+    id: de2-was-haeltst
+    text: Was hältst du davon?
+    sense: einen vertrauten Gesprächspartner nach seiner Meinung zu einem gerade genannten
+      Vorschlag fragen
+  - kind: communicative_expression
+    id: wie-kommts
+    text: Wie kommt's?
+    sense: Nach dem Grund für eine gerade genannte Situation fragen
+  - kind: communicative_expression
+    id: de2-wie-meinen
+    text: Wie meinen Sie das?
+    sense: höflich um Klärung einer unklaren Aussage bitten
+  - kind: communicative_expression
+    id: wie-siehts
+    text: Wie sieht's bei dir aus?
+    sense: Nach der Situation oder Verfügbarkeit des Gegenübers im aktuellen Zusammenhang
+      fragen
+  - kind: communicative_expression
+    id: wie-waers
+    text: Wie wär's?
+    sense: Nach der Zustimmung zu einem gerade vorgeschlagenen Plan fragen

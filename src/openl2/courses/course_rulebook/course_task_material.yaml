@@ -1,0 +1,268 @@
+object: task_material
+rules:
+- id: course.task_material.annotation_fidelity
+  scope: task_material
+  lesson_types: [perform, listening, reading, writing]
+  applies_when: The material contains scripted Perform turns, Listening cues, Reading text, or Writing support.
+  requirement: >-
+    Annotations accurately identify the intended sense, construction, and realized span of every selected
+    Concept. Inspect annotation_reviews (including unchecked facts and validation issues). Do not conceal
+    gaps behind an arbitrary encompassing Concept, unsupported exclusion, or support-only tag for required
+    learner language.
+  finding:
+    error_when: >-
+      An annotation selects the wrong sense, construction, or span, relies on an implausible unchecked fact,
+      or conceals required language via an umbrella Concept, unsupported exclusion, or support-only tag.
+- id: course.task_material.role_play_fit
+  scope: task_material
+  lesson_types: [role_play]
+  applies_when: The task contains a Role Play lesson.
+  requirement: >-
+    Role Play requires genuine interaction where the learner responds and adapts to a single conversation
+    partner across connected moves (simple information exchanges are valid). Partner instructions specify
+    the character's facts, intentions, choices, and reveal timing in agreement with the opening and goals,
+    without administering a standalone exercise, selecting input channels, or demanding specific grammar
+    wording when another natural response achieves the goal. When example_scenario is present, it must
+    model a natural, coherent spoken conversation (typically 1-2 short sentences per turn, never 3+
+    stitched drill sentences), keep partner and learner roles consistent, and genuinely achieve every
+    goal on the learner turn marked in achieved_goals.
+  finding:
+    warn_when: >-
+      An example_scenario turn crowds 3+ sentences into one spoken turn or feels slightly stilted while
+      still achieving the goals.
+    error_when: >-
+      The partner administers a reading, comprehension, or standalone drill rather than participating in a
+      genuine interaction, instructions contradict the opening or goals, or example_scenario fails to
+      genuinely achieve a marked goal, swaps partner/learner roles, or stitches unrelated drill sentences.
+- id: course.task_material.perform_cue_context
+  scope: task_material
+  lesson_types: [perform]
+  applies_when: The task material contains a Perform learner turn.
+  requirement: >-
+    Because the UI translates each learner turn's expected L2 response as a "Try to say" cue, the
+    immediately preceding dialogue must make that response's referent and conversational purpose clear
+    without an extra instruction.
+  finding:
+    warn_when: >-
+      The translated expected response requires context absent from the immediately preceding dialogue.
+    error_when: >-
+      The expected response contradicts the dialogue, has no recoverable referent, or cannot work as the
+      next conversational move.
+- id: course.task_material.naturalness
+  scope: task_material
+  lesson_types: [perform, role_play]
+  applies_when: Evaluate Perform or Role Play material only.
+  requirement: >-
+    Authored language is grammatical, idiomatic, and plausible for its context.
+  finding:
+    warn_when: >-
+      Grammar, valency, collocation, inflection, classifier use, or phrasing is materially unnatural.
+    error_when: >-
+      The target language is incorrect or unusable.
+- id: course.task_material.pragmatic_sense
+  scope: task_material
+  lesson_types: [perform, role_play]
+  applies_when: Evaluate Perform or Role Play material only.
+  requirement: >-
+    Each utterance makes sense as an action for that speaker at that moment in the supplied situation.
+  finding:
+    warn_when: >-
+      The move is socially, logically, or situationally implausible even if grammatical.
+    error_when: >-
+      The interaction cannot work as authored.
+- id: course.task_material.dialogue_coherence
+  scope: task_material
+  lesson_types: [perform, role_play]
+  applies_when: Evaluate Perform or Role Play material only.
+  requirement: >-
+    Turns form a connected, internally consistent exchange where each move responds to and advances the
+    conversation.
+  finding:
+    warn_when: >-
+      Referents, facts, intentions, or adjacent turns connect weakly enough to impair the exchange.
+    error_when: >-
+      The exchange contradicts itself or adjacent turns do not form a workable conversation.
+- id: course.task_material.echo_purpose
+  scope: task_material
+  lesson_types: [perform, role_play, listening]
+  applies_when: The material contains scripted dialogue, including Perform turns, Role Play examples, or Listening cues.
+  requirement: >-
+    Do not make either speaker merely repeat an order, price, direction, or other information just given.
+    An echo is acceptable only when confirmation or clarification is explicitly being taught or deliberately
+    practiced, its language is prepared, and the situation supplies a concrete reason to check that detail.
+    Informative answers, corrections, self-repairs, and brief idiomatic social acknowledgments that naturally
+    reuse a word are not mechanical echoes.
+  finding:
+    warn_when: >-
+      A brief confirmation feels slightly repetitive but remains idiomatic and plausible.
+    error_when: >-
+      A speaker mechanically repeats an order, price, direction, or other information without an explicitly
+      taught, prepared, and contextually motivated confirmation or clarification purpose, or routine echoes
+      pad the dialogue.
+- id: course.task_material.outcome_fidelity
+  scope: task_material
+  requirement: >-
+    Task material teaches and assesses the task's declared learner outcome rather than drifting to side
+    content. Declare the capability actually practiced: a spoken exchange does not establish written form
+    completion, and a Listening lesson establishes receptive understanding rather than speaking.
+  finding:
+    warn_when: >-
+      Material omits the load-bearing behavior or primarily teaches or assesses something else.
+    error_when: >-
+      The task material cannot establish the declared outcome.
+- id: course.task_material.modality_fidelity
+  scope: task_material
+  lesson_types: [perform, role_play]
+  applies_when: The task contains a Perform or Role Play lesson.
+  requirement: >-
+    Declared modalities fit the practice purpose and level. Supported rehearsal (including brief A1 typing
+    or translation cues) is valid, but claims of independent comprehension or writing require tasks that
+    do not supply answer-revealing parallel channels or text to copy.
+  finding:
+    warn_when: >-
+      A modality contradicts the practice purpose or imposes unsupported demands, or the outcome claims
+      independent comprehension or writing not established by the activity.
+- id: course.task_material.register
+  scope: task_material
+  lesson_types: [perform, role_play]
+  applies_when: Evaluate Perform or Role Play material only.
+  requirement: >-
+    Wording, address, politeness, and social relationship match the task's declared register.
+  finding:
+    warn_when: >-
+      Material shifts register without a pedagogical or situational reason.
+    error_when: >-
+      The mismatch teaches socially inappropriate language.
+- id: course.task_material.setting
+  scope: task_material
+  lesson_types: [perform, role_play]
+  applies_when: Evaluate Perform or Role Play material only.
+  requirement: >-
+    Task material supplies the context needed for a believable interaction without scripting the answer
+    or adding noise; an explicit setting is unnecessary when the exchange is self-explanatory.
+  finding:
+    warn_when: >-
+      Essential context is missing, framing contradicts the material, or it distracts or reveals the answer.
+- id: course.task_material.learner_agency
+  scope: task_material
+  lesson_types: [perform, role_play]
+  applies_when: Evaluate Perform or Role Play material only.
+  requirement: >-
+    Learner turns change what the partner knows or does—making a choice, request, correction, refusal,
+    or supplying needed information—rather than leaving the learner passive while the partner drives
+    both problem and solution.
+  finding:
+    warn_when: >-
+      The learner is passive or has no meaningful communicative effect on the interaction.
+- id: course.task_material.listening_format_fit
+  scope: task_material
+  lesson_types: [listening]
+  applies_when: The task contains a Listening lesson.
+  requirement: >-
+    Use a monologue for announcements, instructions, voicemails, or narratives, and a dialogue when
+    understanding depends on connected exchanges between distinguishable voices. Listening is receptive
+    practice and does not establish speaking ability.
+  finding:
+    warn_when: >-
+      The format adds no useful listening demand or does not fit the intended situation.
+    error_when: >-
+      The recording cannot support the declared listening outcome.
+- id: course.task_material.listening_coherence
+  scope: task_material
+  lesson_types: [listening]
+  applies_when: The task contains a Listening lesson.
+  requirement: >-
+    Speech is grammatical, idiomatic, and plausible for the setting, with clear speakers, referents,
+    register, and level-appropriate density. Framing and speaker labels must not reveal comprehension
+    answers.
+  finding:
+    warn_when: >-
+      Unnatural turns, weak continuity, or unnecessary difficulty impair comprehension practice.
+    error_when: >-
+      Speaker identities or facts contradict each other, or framing reveals scored answers.
+- id: course.task_material.video_fit
+  scope: task_material
+  lesson_types: [video]
+  applies_when: The task contains a Video lesson.
+  requirement: >-
+    A Video lesson provides relevant receptive practice for the task without claiming that watching alone
+    demonstrates comprehension or speaking ability. Judge source suitability only from verified source
+    evidence, never a URL or title alone.
+  finding:
+    warn_when: >-
+      Supplied source evidence shows a material mismatch to the task or learner preparation.
+    error_when: >-
+      The material claims assessed comprehension or production from watching alone.
+- id: course.task_material.comprehension_questions
+  scope: task_material
+  lesson_types: [listening, video, reading]
+  applies_when: The Listening, Video, or Reading lesson has authored comprehension questions.
+  requirement: >-
+    Each item asks exactly one independently answerable, level-appropriate question (split bundled
+    requests) in its declared question_language (using accessible L2 when learners can read questions
+    fluently, or instruction language at early levels / non-Latin scripts where L2 question decoding would
+    obscure comprehension), with a minimal reference answer in response_language grounded strictly in
+    verified source content. Mix gist and detail checks; accept clear paraphrases without requiring exact
+    wording. Multiple-choice items have distinct, plausible options with one unambiguous correct answer and
+    represent recognition rather than production.
+  finding:
+    warn_when: >-
+      Question wording is needlessly difficult, repetitive, adds unrequested facts to the reference answer,
+      or lacks sufficient verified source evidence.
+    error_when: >-
+      Text contradicts its declared language, an item bundles independently answerable requests, or the
+      required answer exceeds the question or contradicts the source.
+- id: course.task_material.capability_integration
+  scope: task_material
+  lesson_types: [perform, role_play]
+  applies_when: The task contains Core instruction and a Perform or Role Play lesson.
+  requirement: >-
+    The integrated activity elicits the task's load-bearing communicative capabilities and claimed Level
+    Outcomes through meaningful moves rather than isolated recitation or padded turns. Representative
+    expressions and forms suffice—do not force every synonym, person, or vocabulary item into one dialogue,
+    though meaning-changing contrasts still need purposeful use. Judge Perform sufficiency from actual
+    moves rather than a fixed turn count; Role Play must accept any natural way to accomplish the goal.
+  finding:
+    error_when: >-
+      A load-bearing communicative capability is practiced only in isolated exercises, or the integrated
+      activity substitutes recitation or padded turns for accomplishing the claimed outcome.
+- id: course.task_material.writing_fit
+  scope: task_material
+  lesson_types: [writing]
+  applies_when: The task contains a Writing lesson.
+  requirement: >-
+    The instruction-language assignment specifies a clear audience, purpose, required facts, and
+    level-appropriate response scope using previously taught language. Supplied models or scaffolds
+    support rehearsal rather than independent composition; do not invent a fictional chat to administer
+    writing.
+  finding:
+    warn_when: >-
+      Audience, purpose, facts, or scope are unclear or impose an inappropriate writing burden.
+    error_when: >-
+      The assignment cannot establish its outcome, requires unprepared language, or claims independent
+      writing while only requiring copying a supplied answer.
+- id: course.task_material.writing_support
+  scope: task_material
+  lesson_types: [writing]
+  applies_when: The task contains a Writing lesson.
+  requirement: >-
+    Keep directions in the instruction language and place all target-language models or scaffolds in
+    annotated support_blocks using prepared language. Prompt and support must agree in facts and purpose.
+  finding:
+    error_when: >-
+      Target-language content bypasses support_blocks, required language is unprepared, or support
+      contradicts the assignment.
+- id: course.task_material.reading_fit
+  scope: task_material
+  lesson_types: [reading]
+  applies_when: The task contains a Reading lesson.
+  requirement: >-
+    Reading provides an authentic, coherent passage with natural paragraphs and a clear comprehension
+    purpose using prepared language. Instructions and titles must not disclose answers, and supplied
+    support or revealed answers are rehearsal rather than independent reading evidence.
+  finding:
+    warn_when: >-
+      Reading purpose is unclear, passage flow is artificial, or comprehension checks are repetitive.
+    error_when: >-
+      The passage requires unprepared language, instructions reveal answers, or the lesson claims
+      independent understanding from supplied answers.

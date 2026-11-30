@@ -1,0 +1,157 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Code } from '@astrojs/starlight/components';
+import { frameworkCourses, focusedCourses } from '../../data/siteData';
+
+const totalTasks = [...frameworkCourses, ...focusedCourses].reduce((sum, c) => sum + c.total_tasks, 0);
+const cefrCourses = frameworkCourses.filter((c) => c.framework_id === 'cefr');
+const otherFrameworkCourses = frameworkCourses.filter((c) => c.framework_id !== 'cefr');
+const cefrTotalTasks = cefrCourses.reduce((sum, c) => sum + c.total_tasks, 0);
+const headings = [
+  { depth: 2, slug: 'proficiency-frameworks', text: 'Proficiency Frameworks' },
+  { depth: 2, slug: 'focused-courses', text: 'Focused Courses' },
+  { depth: 2, slug: 'publish-your-own', text: 'Publish a Course Reference' },
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Open Curricula',
+    description: 'Browse open CC BY-SA 4.0 CEFR, HSK, JLPT, Latin, and focused language curricula built with OpenL2.',
+  }}
+  headings={headings}
+>
+  <p>
+    OpenL2 curricula authored in YAML under <strong>CC BY-SA 4.0</strong> and published with
+    <code>openl2 site course</code> ({frameworkCourses.length + focusedCourses.length} courses · {totalTasks} authored tasks).
+  </p>
+
+  <h2 id="proficiency-frameworks">Proficiency Frameworks</h2>
+
+  {cefrCourses.length > 0 && (
+    <section id="cefr" style="margin-bottom: 1.75rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin-bottom: 0.35rem;">
+        <h3 style="margin: 0;">CEFR</h3>
+        <span class="openl2-card-meta">{cefrCourses.length} languages · {cefrTotalTasks} tasks</span>
+      </div>
+      <p style="margin: 0 0 0.75rem;">
+        Independent single-language progressions across CEFR levels A1–B2.
+      </p>
+      <div class="not-content openl2-card-grid" style="margin: 0;">
+        {cefrCourses.map((course) => {
+          const tr = course.tracks[0];
+          return (
+            <div class="openl2-card">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;">
+                <h3><a href={course.url}>{tr ? tr.language_name : course.name}</a></h3>
+                <span class="openl2-card-meta">{course.total_tasks} tasks</span>
+              </div>
+              {tr && tr.instruction_language !== 'en' && (
+                <div class="openl2-card-meta">Explanations in {tr.instruction_language_name}</div>
+              )}
+              {tr && (
+                <div class="openl2-pill-row" style="margin: 0.35rem 0 0;">
+                  {tr.levels.map((lv) => (
+                    <a
+                      href={lv.url}
+                      class={`openl2-pill ${lv.status === 'planned' ? 'planned' : ''}`}
+                      style="padding: 0.18rem 0.55rem; font-size: 0.78rem;"
+                    >
+                      {lv.label}
+                      {lv.tasks > 0 ? ` (${lv.tasks})` : ' (planned)'}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  {otherFrameworkCourses.map((course) => (
+    <section style="margin-bottom: 1.75rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin-bottom: 0.35rem;">
+        <h3 style="margin: 0;"><a href={course.url} style="text-decoration: none;">{course.name}</a></h3>
+        <span class="openl2-card-meta">
+          {course.total_tasks} tasks
+          {course.tracks[0] && ` · ${course.tracks[0].language_name}`}
+        </span>
+      </div>
+      {course.description && <p style="margin: 0 0 0.6rem;">{course.description}</p>}
+
+      {course.track_axis === 'explicit' ? (
+        <div class="not-content openl2-card-grid" style="margin: 0;">
+          {course.tracks.map((track) => (
+            <div class="openl2-card">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;">
+                <h3><a href={track.url}>{track.language_name}</a></h3>
+                <span class="openl2-card-meta">{track.total_tasks} tasks</span>
+              </div>
+              <div class="openl2-pill-row" style="margin: 0.35rem 0 0;">
+                {track.levels.map((lv) => (
+                  <a
+                    href={lv.url}
+                    class={`openl2-pill ${lv.status === 'planned' ? 'planned' : ''}`}
+                    style="padding: 0.18rem 0.55rem; font-size: 0.78rem;"
+                  >
+                    {lv.label}
+                    {lv.tasks > 0 ? ` (${lv.tasks})` : ' (planned)'}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="not-content openl2-pill-row" style="margin: 0.35rem 0 0;">
+          {course.tracks[0]?.levels.map((lv) => (
+            <a
+              href={lv.url}
+              class={`openl2-pill ${lv.status === 'planned' ? 'planned' : ''}`}
+            >
+              {lv.label}
+              {lv.tasks > 0 ? ` (${lv.tasks})` : ' (planned)'}
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+  ))}
+
+  <h2 id="focused-courses">Focused Courses</h2>
+  <p>Compact, goal-specific courses built on the same language libraries.</p>
+  <div class="not-content openl2-card-grid">
+    {focusedCourses.map((course) => {
+      const track = course.tracks[0];
+      return (
+        <div class="openl2-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;">
+            <h3><a href={course.url}>{course.name}</a></h3>
+            <span class="openl2-card-meta">{course.total_tasks} tasks</span>
+          </div>
+          <div class="openl2-card-meta">
+            <span>{track?.language_name}</span>
+            {track?.library_code && (
+              <>
+                <span>·</span>
+                <a href={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/sites/libraries/${track.library_code}/`}>library: {track.library_code}</a>
+              </>
+            )}
+          </div>
+          {course.description && <p style="margin: 0.25rem 0 0; font-size: 0.88rem;">{course.description}</p>}
+        </div>
+      );
+    })}
+  </div>
+
+  <h2 id="publish-your-own">Publish a Course Reference</h2>
+  <p>
+    Generate a static reference site for any OpenL2 course with one CLI command:
+  </p>
+  <Code
+    code={`openl2 site course courses/cefr --out dist/\n\n# Or analyze raw text and output an interactive HTML breakdown:\nopenl2 analyze-text courses/cefr/de/a1 "Ich möchte einen Kaffee, bitte." --html report.html`}
+    lang="bash"
+  />
+</StarlightPage>

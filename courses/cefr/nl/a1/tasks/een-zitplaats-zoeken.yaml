@@ -1,0 +1,124 @@
+task: cefr.a1.nl.een-zitplaats-zoeken
+outcome: ask for help finding a seat and check whether an indicated chair is available
+level_outcome_refs:
+- state-immediate-need
+- exchange-concrete-information
+lessons:
+- type: core
+  title: Ik zoek een zitplaats.
+  introduction: Ask a staff member for help finding a seat and check whether the chair is available. Reuse the earlier first-person stem, existence question and property patterns.
+  concepts:
+  - kunt u mij helpen
+  - seat-search
+  - seat-place
+  - seat-chair
+  - seat-available
+  - seat-reserved
+  - geen probleem
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - kunt u mij helpen
+    id: seat-help-request
+    explanation: '`Kunt u mij helpen?` is a conventional polite request for help from the person you are addressing. U suits an unfamiliar staff member; mij is the person who needs help. It requests assistance, rather than testing the other person’s ability.'
+    text: Kunt u mij helpen?
+    annotated_text: '[Kunt u mij helpen](concept:kunt u mij helpen)?'
+  - type: presentation
+    presentation_concepts:
+    - seat-search
+    - seat-place
+    id: seat-looking
+    explanation: '`Zoeken` means try to find something or someone. Its prepared first-person stem is zoek: reuse `ik` plus the stem, without t. `De zitplaats` is a place to sit; use een when you need any available seat: `Ik zoek een zitplaats`. Change the thing you seek independently, as in `Ik zoek de sleutel`.'
+    text: Ik zoek een zitplaats.
+    annotated_text: '[Ik [zoek](concept:seat-search)](concept:ik <werkwoordstam>) [een [zitplaats](concept:seat-place)](concept:een <zelfstandig naamwoord>).'
+  - type: utterance
+    id: search-key-transfer
+    text: Ik zoek de sleutel.
+    annotated_text: '[Ik [zoek](concept:seat-search)](concept:ik <werkwoordstam>) [de sleutel](concept:object-key).'
+  - type: presentation
+    presentation_concepts:
+    - seat-chair
+    - seat-available
+    id: seat-free
+    explanation: '`De stoel` is a chair. `Vrij` here means available for use, not a statement about personal freedom. Reuse the earlier property pattern with singular is: `De stoel is vrij`. The adjective follows the verb without an added ending.'
+    text: De stoel is vrij.
+    annotated_text: '[De stoel](concept:seat-chair) [[is](concept:zijn-copula) [vrij](concept:seat-available)](concept:zijn-property).'
+  - type: presentation
+    presentation_concepts:
+    - seat-reserved
+    id: seat-reserved
+    explanation: '`Gereserveerd` means reserved in advance for someone. It describes the chair’s state here, so reuse the property pattern: `De stoel is gereserveerd`. A chair can be empty but reserved; vrij means you can use it.'
+    text: De stoel is gereserveerd.
+    annotated_text: '[De stoel](concept:seat-chair) [[is](concept:zijn-copula) [gereserveerd](concept:seat-reserved)](concept:zijn-property).'
+  - type: utterance
+    id: seat-exists
+    text: Er is een stoel.
+    annotated_text: '[Er is [een [stoel](concept:seat-chair)](concept:een <zelfstandig naamwoord>)](concept:existential-singular).'
+  - type: utterance
+    id: seat-availability-question
+    text: Is de stoel vrij?
+    annotated_text: '[Is](concept:zijn-copula) [de stoel](concept:seat-chair) [vrij](concept:seat-available)?'
+    concept_occurrences:
+    - concept_ref: <persoonsvorm> <onderwerp>
+      segments:
+      - start: 0
+        end: 11
+        text: Is de stoel
+    - concept_ref: zijn-property
+      segments:
+      - start: 0
+        end: 2
+        text: Is
+      - start: 12
+        end: 16
+        text: vrij
+  - type: presentation
+    presentation_concepts:
+    - geen probleem
+    id: seat-reassurance
+    explanation: '`Geen probleem` means no problem. Use this friendly reassurance when a refusal or inconvenience is acceptable to you, rather than treating it as permission to ignore the refusal.'
+    text: Geen probleem.
+    annotated_text: '[Geen probleem](concept:geen probleem).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Een zitplaats in de stationshal
+    setting: In a station lounge, ask a staff member for help finding a seat. The staff member points to a chair; check whether you may use it.
+    turns:
+    - role: learner
+      expect: Kunt u mij helpen?
+      expect_annotated_text: '[Kunt u mij helpen](concept:kunt u mij helpen)?'
+    - role: worker
+      text: Ja.
+      annotated_text: '[Ja](concept:ja).'
+    - role: learner
+      expect: Ik zoek een zitplaats.
+      expect_annotated_text: '[Ik [zoek](concept:seat-search)](concept:ik <werkwoordstam>) [een [zitplaats](concept:seat-place)](concept:een <zelfstandig naamwoord>).'
+    - role: worker
+      text: Er is een stoel.
+      annotated_text: '[Er is [een [stoel](concept:seat-chair)](concept:een <zelfstandig naamwoord>)](concept:existential-singular).'
+    - role: learner
+      expect: Is de stoel vrij?
+      expect_annotated_text: '[Is](concept:zijn-copula) [de stoel](concept:seat-chair) [vrij](concept:seat-available)?'
+      concept_occurrences:
+      - concept_ref: <persoonsvorm> <onderwerp>
+        segments:
+        - start: 0
+          end: 11
+          text: Is de stoel
+      - concept_ref: zijn-property
+        segments:
+        - start: 0
+          end: 2
+          text: Is
+        - start: 12
+          end: 16
+          text: vrij
+    - role: worker
+      text: Nee. De stoel is gereserveerd.
+      annotated_text: '[Nee](concept:nee). [De stoel](concept:seat-chair) [[is](concept:zijn-copula) [gereserveerd](concept:seat-reserved)](concept:zijn-property).'
+    - role: learner
+      expect: Geen probleem.
+      expect_annotated_text: '[Geen probleem](concept:geen probleem).'

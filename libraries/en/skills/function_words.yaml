@@ -1,0 +1,1655 @@
+concept_sets:
+- name: Adverbs of frequency
+  kind: skill
+  skill:
+    type: function_words
+    name: Adverbs of frequency
+  concepts:
+  - id: always
+    text: always
+  - id: usually
+    text: usually
+  - id: often-2
+    text: often
+  - id: sometimes
+    text: sometimes
+  - id: never
+    text: never
+- name: Articles a, an, the
+  kind: skill
+  skill:
+    type: function_words
+    name: Articles a, an, the
+    description: Choose a or an before a singular count noun phrase according to its first sound, including
+      any adjective; choose the when the intended referent is identifiable.
+  concepts:
+  - id: articles-a-an-the-3f75fe0793-a-noun-phrase-beginning-with-a-consonant-sound-4c6e07ee7d
+    text: a <article complement>
+    pattern: noun -[det]-> article; article << noun
+    article: a
+    noun: <NOUN|PROPN, Number=Sing, initial_sound=consonant>
+  - id: articles-a-an-the-3f75fe0793-an-noun-phrase-beginning-with-a-vowel-sound-18608d09d1
+    text: an <article complement>
+    pattern: noun -[det]-> article; article << noun
+    article: an
+    noun: <NOUN|PROPN, Number=Sing, initial_sound=vowel>
+  - id: articles-a-an-the-3f75fe0793-the-noun-e3fb023055
+    text: the Nominal
+    pattern: noun -[det]-> article; article << noun
+    article: the
+    noun: <NOUN|PROPN|ADJ|NUM>
+- name: Basic connectors
+  kind: skill
+  skill:
+    type: function_words
+    name: Basic connectors
+    description: Choose and to add, or to offer alternatives, and but to contrast coordinated words, phrases,
+      or clauses.
+  concepts:
+  - id: basic-connectors-c0c058b2eb-but-16af5d2958
+    text: but
+    sense: introduces a contrasting coordinated item or statement
+    pattern:
+      any_of:
+      - first -[conj]-> second; second -[cc]-> connector; first << connector; connector << second
+      - head -[cc]-> connector; connector << head
+    connector: but
+    first: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
+    second: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
+    head: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
+  - id: and
+    text: and
+    sense: adds another coordinated item or statement
+    pattern:
+      any_of:
+      - first -[conj]-> second; second -[cc]-> connector; first << connector; connector << second
+      - head -[cc]-> connector; connector << head
+    connector: and
+    first: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
+    second: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
+    head: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
+- name: Can for ability
+  kind: skill
+  skill:
+    type: function_words
+    name: Can for ability
+    description: Use can with a base verb to say what someone is able to do. This includes learned skills
+      and actions made possible by the situation.
+  concepts:
+  - id: can-for-ability-86ed06c30e-can-verb-832b59b67b
+    text: can <verb phrase>
+    pattern: action -[nsubj]-> subject; action -[aux]-> modal; subject << modal; modal << action; ! action
+      -[advmod]-> not/n't
+    modal: can
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
+  - id: can-for-ability-86ed06c30e-cannot-verb-e064059bb8
+    text: cannot <verb phrase>
+    pattern: action -[nsubj]-> subject; action -[aux]-> modal; action -[advmod]-> negation; subject <<
+      modal; modal << negation; negation << action
+    modal: can
+    negation: not
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
+  - id: can-for-ability-86ed06c30e-can-t-verb-bc51dacb98
+    text: can't <verb phrase>
+    pattern: action -[nsubj]-> subject; action -[aux]-> modal; action -[advmod]-> negation; subject <<
+      modal; modal << negation; negation << action
+    modal: ca/can
+    negation: n't
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
+- name: Demonstratives
+  kind: skill
+  skill:
+    type: function_words
+    name: Demonstratives
+  concepts:
+  - id: demonstratives-23c12db940-this-410dea4469
+    text: this
+    sense: identifies one nearby person or thing, before a noun or standing alone
+  - id: demonstratives-23c12db940-that-a51b6e8757
+    text: that
+    sense: identifies one more distant person or thing, before a noun or standing alone
+  - id: demonstratives-23c12db940-these-99cbc6aaee
+    text: these
+    sense: identifies nearby people or things, before a plural noun or standing alone
+  - id: demonstratives-23c12db940-those-f06312ba70
+    text: those
+    sense: identifies more distant people or things, before a plural noun or standing alone
+- name: Forming questions with question words
+  kind: skill
+  skill:
+    type: function_words
+    name: Forming questions with question words
+  concepts:
+  - id: forming-questions-with-question-words-485e3f3ce7-what-46ad822da0
+    text: what
+    pattern:
+      any_of:
+      - verb -[obj|obl]-> noun; noun -[det]-> wh; wh << noun; noun << verb
+      - noun -[det]-> wh; wh << noun
+      - verb -[obj|nsubj|obl]-> wh; wh << verb
+      - wh -[cop]-> copula; wh << copula
+    wh: what
+    noun: <NOUN|PROPN>
+    verb: <VERB|ADJ|NOUN|PRON>
+    copula: <AUX>
+  - id: how
+    text: how
+    pattern:
+      any_of:
+      - head -[advmod]-> wh; wh << head
+      - wh -[cop]-> copula; wh << copula
+    wh: how
+    head: <VERB|ADJ|ADV|NOUN|PRON|NUM>
+    copula: <AUX>
+  - id: where
+    text: where
+    pattern:
+      any_of:
+      - head -[advmod]-> wh; wh << head
+      - wh -[cop]-> copula; wh << copula
+    wh: where
+    head: <VERB|ADJ|ADV|NOUN|PRON|NUM>
+    copula: <AUX>
+  - id: when
+    text: when
+    pattern:
+      any_of:
+      - head -[advmod]-> wh; wh << head
+      - wh -[cop]-> copula; wh << copula
+    wh: when
+    head: <VERB|ADJ|ADV|NOUN|PRON|NUM>
+    copula: <AUX>
+  - id: why
+    text: why
+- name: How questions
+  kind: skill
+  skill:
+    type: function_words
+    name: How questions
+  concepts:
+  - id: how-questions-5db0359361-how-many-2a362f6f83
+    text: how many
+    decomposition: '[how](concept:how) many'
+    pattern:
+      any_of:
+      - verb -[obj]-> noun; noun -[amod|det]-> many; many -[advmod]-> how; how < many; many << noun; noun
+        << verb
+      - noun -[amod|det]-> many; many -[advmod]-> how; how < many; many << noun
+      - many -[advmod]-> how; how < many
+    how: how
+    many: many
+    noun: <NOUN|PROPN>
+    verb: <VERB>
+  - id: how-old-how-questions
+    text: how old
+    decomposition: '[how](concept:how) old'
+    pattern: adj -[advmod]-> how; how < adj
+    how: how
+    adj: old
+  - id: how-much
+    text: how much
+    decomposition: '[how](concept:how) much'
+    pattern:
+      any_of:
+      - verb -[obj]-> noun; noun -[amod|det]-> much; much -[advmod]-> how; how < much; much << noun; noun
+        << verb
+      - verb -[obj]-> much; much -[advmod]-> how; how < much; much << verb
+      - noun -[amod|det]-> much; much -[advmod]-> how; how < much; much << noun
+      - much -[advmod]-> how; how < much
+    how: how
+    much: much
+    noun: <NOUN|PROPN>
+    verb: <VERB>
+  - id: how-often
+    text: how often
+    decomposition: '[how](concept:how) often'
+    pattern: adv -[advmod]-> how; how < adv
+    how: how
+    adv: often
+  - id: how-long
+    text: how long
+    decomposition: '[how](concept:how) long'
+    pattern: adv -[advmod]-> how; how < adv
+    how: how
+    adv: long
+- name: Intensifiers
+  kind: skill
+  skill:
+    type: function_words
+    name: Intensifiers
+    description: Modify a gradable adjective or adverb to express degree; select strength and register.
+      Too expressing unwanted excess is modeled separately.
+  concepts:
+  - id: very
+    text: very
+    sense: to a high degree, before a gradable adjective or adverb
+    pos: adverb
+    pattern: head -[advmod]-> intensifier; intensifier << head
+    intensifier: very
+    head: <ADJ|ADV|VERB>
+  - id: really
+    text: really
+    sense: to a high degree, emphasizing an adjective or adverb
+    pos: adverb
+    pattern: head -[advmod]-> intensifier; intensifier << head
+    intensifier: really
+    head: <ADJ|ADV|VERB>
+- name: Object pronouns
+  kind: skill
+  skill:
+    type: function_words
+    name: Object pronouns
+  prerequisites:
+  - concept:subject-pronouns-d308578c66-i-ad71141f2f
+  - concept:you-subject-pronouns
+  concepts:
+  - id: object-pronouns-af74193380-me-4bdb347a57
+    text: me
+  - id: you-object-pronouns
+    text: you
+    sense: second-person object pronoun
+  - id: object-pronouns-af74193380-him-703f7a4e19
+    text: him
+  - id: object-pronouns-af74193380-us-c4c981648f
+    text: us
+  - id: object-pronouns-af74193380-them-8ef6d64f22
+    text: them
+  - id: her-object-pronoun
+    text: her
+  - id: it-object-pronoun
+    text: it
+    sense: third-person singular nonhuman object pronoun
+- name: Possessive determiners
+  kind: skill
+  skill:
+    type: function_words
+    name: Possessive determiners
+  prerequisites:
+  - concept:subject-pronouns-d308578c66-i-ad71141f2f
+  - concept:you-subject-pronouns
+  concepts:
+  - id: possessive-determiners-56e9ce2838-my-noun-c6208b5b66
+    text: my Nominal
+    pattern: noun -[nmod:poss]-> possessor; possessor << noun
+    noun: <NOUN|PROPN>
+    possessor: my
+  - id: possessive-determiners-56e9ce2838-your-noun-b429d24edc
+    text: your Nominal
+    pattern: noun -[nmod:poss]-> possessor; possessor << noun
+    noun: <NOUN|PROPN>
+    possessor: your
+  - id: possessive-determiners-56e9ce2838-his-noun-e9515044fd
+    text: his Nominal
+    pattern: noun -[nmod:poss]-> possessor; possessor << noun
+    noun: <NOUN|PROPN>
+    possessor: his
+  - id: possessive-determiners-56e9ce2838-her-noun-deeb192879
+    text: her Nominal
+    pattern: noun -[nmod:poss]-> possessor; possessor << noun
+    noun: <NOUN|PROPN>
+    possessor: her
+  - id: possessive-determiners-56e9ce2838-our-noun-511281e8ae
+    text: our Nominal
+    pattern: noun -[nmod:poss]-> possessor; possessor << noun
+    noun: <NOUN|PROPN>
+    possessor: our
+  - id: possessive-determiners-56e9ce2838-their-noun-b4444ba917
+    text: their Nominal
+    pattern: noun -[nmod:poss]-> possessor; possessor << noun
+    noun: <NOUN|PROPN>
+    possessor: their
+- name: Prepositions of movement
+  kind: skill
+  skill:
+    type: function_words
+    name: Prepositions of movement
+  concepts:
+  - id: to-place-prepositions-of-movement
+    text: to Location
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: to
+    object: <NOUN|PROPN>
+  - id: prepositions-of-movement-36280888af-from-place-8f86645746
+    text: from Location
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: from
+    object: <NOUN|PROPN>
+  - id: across-prepositions-of-movement
+    text: across place
+    sense: introduces an area crossed from one side to the other
+    pattern: landmark -[case]-> path; path << landmark
+    path: across
+    landmark: <NOUN|PROPN|PRON>
+  - id: along-prepositions-of-movement
+    text: along place
+    sense: introduces the line or route followed during movement
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> landmark; landmark -[case]-> path; path << landmark
+      - landmark -[case]-> path; path << landmark
+    governor: <VERB|NOUN|PROPN|ADJ>
+    path: along
+    landmark: <NOUN|PROPN|PRON>
+  - id: past-thing
+    text: past thing
+    sense: introduces a landmark that movement passes beyond
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> landmark; landmark -[case]-> path; path << landmark
+      - landmark -[case]-> path; path << landmark
+    governor: <VERB|NOUN|PROPN|ADJ>
+    path: past
+    landmark: <NOUN|PROPN|PRON>
+- name: Prepositions of place
+  kind: skill
+  skill:
+    type: function_words
+    name: Prepositions of place
+  concepts:
+  - id: prepositions-of-place-5f477ff7ae-in-thing-203bced88b
+    text: in <noun phrase>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: in
+    object: <NOUN>
+  - id: prepositions-of-place-5f477ff7ae-under-thing-ae49996daf
+    text: under <noun phrase>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: under
+    object: <NOUN|PROPN>
+  - id: prepositions-of-place-5f477ff7ae-next-to-thing-72048aca45
+    text: next to <noun phrase>
+    pattern:
+      any_of:
+      - governor -[advmod]-> position; position -[obl]-> object; object -[case]-> preposition; position
+        << preposition; preposition << object
+      - governor -[obl|nmod]-> object; governor -[advmod]-> position; object -[case]-> preposition; position
+        << preposition; preposition << object
+      - position -[obl]-> object; object -[case]-> preposition; position << preposition; preposition <<
+        object
+      - governor -[obl|nmod]-> object; object -[case]-> position; position -[fixed]-> preposition; position
+        << preposition; preposition << object
+      - object -[case]-> position; position -[fixed]-> preposition; position << preposition; preposition
+        << object
+    position: next
+    preposition: to
+    object: <NOUN|PROPN|PRON>
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|PRON>
+  - id: prepositions-of-place-5f477ff7ae-at-place-76a30544e8
+    text: at Place or gathering
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    preposition: at
+    object: <NOUN|PROPN>
+  - id: in-spatial-location
+    text: in Location
+    sense: Locate a person, object, substance or event within a geographical area, enclosed space or physical
+      container; after put, the resulting contained location. Excludes membership in a social group and
+      organisation into groups
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    preposition: in
+    object: <NOUN|PROPN>
+  - id: prepositions-of-place-5f477ff7ae-near-thing-76f3386165
+    text: near <noun phrase>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: near
+    object: <NOUN|PROPN>
+  - id: behind-landmark
+    text: behind <object phrase>
+    pattern: landmark -[case]-> position; position << landmark
+    position: behind
+    landmark: <NOUN|PROPN|PRON>
+- name: Prepositions of time
+  kind: skill
+  skill:
+    type: function_words
+    name: Prepositions of time
+  concepts:
+  - id: prepositions-of-time-bb81ac13fe-at-time-18fc4963ec
+    text: at <time expression>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    preposition: at
+    object: <NOUN|PROPN|NUM>
+  - id: prepositions-of-time-bb81ac13fe-on-day-6dd23620db
+    text: on <day>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    preposition: 'on'
+    object: <NOUN|PROPN|NUM>
+  - id: prepositions-of-time-bb81ac13fe-in-time-period-437f441f0f
+    text: in <time period>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    preposition: in
+    object: <NOUN|PROPN|NUM>
+  - id: prepositions-of-time-bb81ac13fe-before-time-or-event-721c15b48d
+    text: before <time or event>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: before
+    object: <NOUN|PROPN|NUM>
+  - id: prepositions-of-time-bb81ac13fe-after-time-or-event-6b55561839
+    text: after <time or event>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: after
+    object: <NOUN|PROPN|NUM>
+  - id: prepositions-of-time-bb81ac13fe-from-time-to-time-2778a1fbbc
+    text: from <time expression> to <time expression>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> start; start -[case]-> preposition; start -[obl|nmod]-> end; end -[case]->
+        to; preposition << start; start << to; to << end
+      - governor -[obl|nmod]-> start; start -[case]-> preposition; governor -[obl|nmod]-> end; end -[case]->
+        to; preposition << start; start << to; to << end
+      - end -[case]-> preposition; end -[advmod|case]-> start; end -[advmod|case]-> to; preposition <<
+        start; start << to; to << end
+      - start -[case]-> preposition; start -[obl|nmod]-> end; end -[case]-> to; preposition << start;
+        start << to; to << end
+      - start -[case]-> preposition; preposition -[obl|nmod]-> end; end -[case]-> to; preposition << start;
+        start << to; to << end
+    governor: <VERB|NOUN|PROPN|ADJ|ADV>
+    preposition: from
+    start: <NUM|NOUN|PROPN>
+    to: to
+    end: <NUM|NOUN|PROPN>
+  - id: prepositions-of-time-bb81ac13fe-until-time-or-event-131c94ebf6
+    text: until <time or event>
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ|ADV>
+    preposition: until
+    object: <NOUN|PROPN|NUM>
+  - id: during-event
+    text: during time or event
+    sense: locates an action within the period occupied by a named event or period; takes a noun phrase,
+      not a finite clause
+    pattern: period -[case]-> marker; marker << period
+    marker: during
+    period: <NOUN|PROPN|NUM>
+  - id: before
+    text: before
+    sense: earlier than the event named by the following noun phrase
+    pos: preposition
+  - id: after
+    text: after
+    sense: later than the event named by the following noun phrase
+    pos: preposition
+- name: Subject pronouns
+  kind: skill
+  skill:
+    type: function_words
+    name: Subject pronouns
+  concepts:
+  - id: subject-pronouns-d308578c66-i-ad71141f2f
+    text: I
+  - id: subject-pronouns-d308578c66-he-ce0d7edb77
+    text: he
+  - id: subject-pronouns-d308578c66-she-0babd0ac2a
+    text: she
+  - id: subject-pronouns-d308578c66-it-240971a7aa
+    text: it
+    sense: third-person singular subject referring to a thing, animal, or situation, or serving as an
+      impersonal subject
+  - id: subject-pronouns-d308578c66-we-4f61fc59fe
+    text: we
+  - id: subject-pronouns-d308578c66-they-bd49dbaee6
+    text: they
+    sense: third-person subject referring to multiple people or things, or to one person whose gender
+      is unknown or not specified
+  - id: you-subject-pronouns
+    text: you
+    sense: second-person subject pronoun
+- name: Modal can
+  kind: skill
+  skill:
+    type: function_words
+    name: Modal can
+    description: Use can as a modal before a base verb. Its context selects ability, possibility, or permission;
+      conventional requests are modeled separately.
+  concepts:
+  - id: can
+    text: can
+    sense: marks ability, possibility, or permission before a base verb
+    pos: auxiliary
+- name: Frequency with every
+  kind: skill
+  skill:
+    type: function_words
+    name: Frequency with every
+    description: Use every before a singular time-period noun to say that an event recurs each period.
+  concepts:
+  - id: frequency-with-every-5393b32609-every-time-period-ae27274056
+    text: every <time period>
+    pattern:
+      any_of:
+      - head -[obl:unmarked|obl:tmod|obl|nmod:unmarked]-> period; period -[det]-> determiner; determiner
+        << period
+      - period -[det]-> determiner; determiner << period
+    period: <NOUN|PROPN|PRON>
+    determiner: every
+    head: <VERB|ADJ|NOUN|PROPN>
+- name: Accompaniment with with
+  kind: skill
+  skill:
+    type: function_words
+    name: Accompaniment with with
+  concepts:
+  - id: accompaniment-with-with-ba8c455426-with-person-or-thing-00fa118b31
+    text: with <person or thing>
+    sense: introduces a person or thing accompanying someone or something
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: with
+    object: <NOUN|PROPN|PRON>
+- name: Asking ownership with whose
+  kind: skill
+  skill:
+    type: function_words
+    name: Asking ownership with whose
+  concepts:
+  - id: asking-ownership-with-whose-1d48f1d66c-whose-noun-9c45769e35
+    text: whose Nominal
+    sense: asks which person possesses the following noun
+    pattern: noun -[nmod:poss|det]-> determiner; determiner << noun
+    noun: <NOUN|PROPN>
+    determiner: whose
+- name: Travel by a mode of transport
+  kind: skill
+  skill:
+    type: function_words
+    name: Travel by a mode of transport
+  concepts:
+  - id: travel-by-a-mode-of-transport-9d54786154-by-transport-a6c4ac2549
+    text: by <Modes of transport>
+    sense: introduces the means of transport used for a journey
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: by
+    object: <NOUN>
+- name: Payment method
+  kind: skill
+  skill:
+    type: function_words
+    name: Payment method
+  concepts:
+  - id: payment-method-3bcab0c5dc-in-payment-form-5beb7c2ae1
+    text: in <payment form>
+    sense: introduces the form in which payment is made
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: in
+    object: <NOUN|PROPN|PRON>
+- name: Time ranges
+  kind: skill
+  skill:
+    type: function_words
+    name: Time ranges
+  concepts:
+  - id: date-ranges-674a060aed-first-day-to-last-day-57ac1d3923
+    text: <time point> to <time point>
+    sense: identifies the beginning and end of a time interval, using prepared days or clock times
+    pattern: start -[obl|nmod]-> end; end -[case]-> link; start << link; link << end
+    start: <NOUN|PROPN|NUM>
+    link: to
+    end: <NOUN|PROPN|NUM>
+- name: Can for permission
+  kind: skill
+  skill:
+    type: function_words
+    name: Can for permission
+    description: Use can to grant permission and its negative to state a prohibition.
+  concepts:
+  - id: can-permission-statement
+    text: can <verb phrase>
+    sense: states that the following action is permitted
+    pattern: action -[nsubj]-> subject; action -[aux]-> modal; subject << modal; modal << action
+    modal: can
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
+  - id: negative-can-permission
+    text: can't <verb phrase>
+    sense: states that the action is prohibited
+    pattern: action -[nsubj]-> subject; action -[aux]-> modal; action -[advmod]-> negative; subject <<
+      modal; modal << negative; negative << action
+    modal: ca/can
+    negative: n't
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
+- name: Group membership
+  kind: skill
+  skill:
+    type: function_words
+    name: Group membership
+    description: Use in with a named social group to identify membership or a comparison domain, separately
+      from physical location or organisation into groups.
+  concepts:
+  - id: in-group-membership
+    text: in <group noun>
+    sense: Identify membership in a named group such as a class or family, including the group that supplies
+      a comparison domain; not physical containment or working in pairs
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: in
+    object: <NOUN|PROPN>
+- name: Geographic origin
+  kind: skill
+  skill:
+    type: function_words
+    name: Geographic origin
+    description: Use from with a geographic place to identify where a person or thing originates; select
+      the subject and verb form separately.
+  concepts:
+  - id: from-geographic-origin
+    text: from <geographic place>
+    sense: introduces a geographic place of origin, including a country, region, city or town; not the
+      current location, a departure point in a journey, a time boundary or the giver of an item
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> place; place -[case]-> preposition; preposition << place
+      - place -[case]-> preposition; preposition << place
+    governor: <VERB|NOUN|PROPN>
+    preposition: from
+    place: <PROPN|NOUN>
+- name: Introduce a comparison standard with than
+  kind: skill
+  skill:
+    type: function_words
+    name: Introduce a comparison standard with than
+    description: Select than followed by a noun phrase to name the standard after an unequal comparison.
+      Comparative formation is separate.
+  concepts:
+  - id: than-comparison-standard
+    text: than <noun phrase>
+    sense: Introduces the noun-phrase standard after a comparative expression. Not temporal then, an equal
+      comparison with as, or a finite comparative clause
+    pattern:
+      any_of:
+      - comparative -[obl]-> standard; standard -[case]-> preposition; comparative << preposition; preposition
+        << standard
+      - standard -[case]-> preposition; preposition << standard
+    preposition: than
+    standard: <NOUN|PROPN|PRON>
+    comparative: <ADJ|ADV|VERB>
+- name: Using for with a noun phrase
+  kind: skill
+  skill:
+    type: function_words
+    name: Using for with a noun phrase
+    description: Use for before a noun phrase to identify a recipient, intended use, scheduled occasion,
+      or what a price covers.
+  concepts:
+  - id: for-recipient
+    text: for Recipient
+    sense: identifies who is intended to receive or benefit from something
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: for
+    object: <NOUN|PROPN|PRON>
+  - id: for-price-basis
+    text: for <purchased item>
+    sense: identifies what a stated price or payment covers
+    pattern:
+      any_of:
+      - payment -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    preposition: for
+    object: <NOUN|PROPN|PRON|NUM>
+    payment: <NOUN|PROPN|NUM|VERB>
+  - id: for-intended-use
+    text: for <intended use>
+    sense: identifies the purpose for which something is needed or suitable
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: for
+    object: <NOUN|PROPN|PRON>
+  - id: for-occasion
+    text: for Occasion
+    sense: identifies the occasion for which something is arranged
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+    governor: <VERB|NOUN|PROPN|ADJ>
+    preposition: for
+    object: <NOUN|PROPN|PRON>
+- name: Sequencing events
+  kind: skill
+  skill:
+    type: function_words
+    name: Sequencing events
+    description: Select a linking adverbial to place an event after another event or at the end of a sequence.
+  concepts:
+  - id: then
+    text: then
+    sense: after the event just mentioned
+    pos: adverb
+  - id: finally
+    text: finally
+    sense: as the last event in a sequence
+    pos: adverb
+  - id: next
+    text: next
+    sense: immediately after the current event in a sequence
+    pos: adverb
+  - id: after-that
+    text: after that
+    sense: after the event just mentioned
+    pos: adverb
+    pattern: pron -[case]-> prep; prep < pron
+    prep: after
+    pron: that
+- name: Indefinite quantifiers
+  kind: skill
+  skill:
+    type: function_words
+    name: Indefinite quantifiers
+    description: 'Choose an indefinite quantity expression: many with plural count nouns, much with mass
+      nouns, and some/any/a lot of with either. An understood noun may be omitted.'
+  concepts:
+  - id: much
+    text: much
+    sense: a large amount, with a mass noun or an understood mass quantity
+    pos: determiner
+    pattern:
+      any_of:
+      - noun -[det|amod]-> quantifier; quantifier << noun
+      - head -[advmod]-> quantifier
+    quantifier: much
+    noun: <NOUN|PROPN>
+    head: <VERB|ADJ|ADV|NOUN|PRON>
+  - id: some
+    text: some
+    sense: an unspecified quantity or number, with mass or plural count nouns
+    pos: determiner
+    pattern:
+      any_of:
+      - noun -[det]-> quantifier; quantifier << noun
+      - verb -[obj|nsubj|obl]-> quantifier
+    quantifier: some
+    noun: <NOUN|PROPN>
+    verb: <VERB|ADJ|NOUN>
+  - id: any
+    text: any
+    sense: an unspecified quantity or number, usually in questions or negatives
+    pos: determiner
+  - id: many
+    text: many
+    sense: a large number, with a plural count noun or an understood countable group
+    pos: determiner
+  - id: a-lot-of
+    text: a lot of
+    sense: a large quantity or number before a mass or plural count noun
+    pos: determiner
+    pattern: amount -[det]-> article; amount -[obl|nmod]-> noun; noun -[case]-> of; article << amount;
+      amount << of; of << noun
+    article: a
+    amount: lot
+    of: of
+    noun: <NOUN|PROPN>
+- name: Time expressions
+  kind: skill
+  skill:
+    type: function_words
+    name: Time expressions
+    description: Use in the with morning, afternoon, or evening and at with night to locate an event within
+      a day.
+  concepts:
+  - id: in-the-morning
+    text: in the morning
+    pattern: period -[case]-> prep; period -[det]-> det; prep < det; det < period
+    prep: in
+    det: the
+    period: morning
+  - id: in-the-afternoon
+    text: in the afternoon
+    pattern: period -[case]-> prep; period -[det]-> det; prep < det; det < period
+    prep: in
+    det: the
+    period: afternoon
+  - id: in-the-evening
+    text: in the evening
+    decomposition: in the [evening](concept:evening)
+    pattern: period -[case]-> prep; period -[det]-> det; prep < det; det < period
+    prep: in
+    det: the
+    period: evening
+  - id: at-night
+    text: at night
+    pattern: period -[case]-> marker; marker << period
+    marker: at
+    period: night
+- name: Whole and partial groups
+  kind: skill
+  skill:
+    type: function_words
+    name: Whole and partial groups
+    description: Select all for an entire group, both for a group of two, and each for separate members;
+      distinguish a whole group from a subset introduced with of.
+  concepts:
+  - id: more
+    text: more
+    sense: an additional amount or number beyond what is already present
+  - id: all-group
+    text: all plural noun
+    pattern:
+      any_of:
+      - head -[obl:unmarked|obl:tmod|nmod:unmarked]-> noun; noun -[det:predet|det]-> quantifier; quantifier
+        << noun
+      - noun -[det:predet|det]-> quantifier; quantifier << noun
+    quantifier: all
+    noun: <NOUN>
+    head: <VERB|ADJ|NOUN|PROPN>
+  - id: both-group
+    text: both plural noun
+    pattern:
+      any_of:
+      - noun -[det]-> quantifier; quantifier << noun
+      - noun -[det:predet|det]-> quantifier; quantifier << noun
+    quantifier: both
+    noun: <NOUN, Number=Plur>
+  - id: each-member
+    text: each singular noun
+    pattern:
+      any_of:
+      - noun -[det]-> quantifier; quantifier << noun
+      - noun -[det:predet|det]-> quantifier; quantifier << noun
+    quantifier: each
+    noun: <NOUN, Number=Sing>
+  - id: some-of-group
+    text: some of defined group
+    decomposition: '[some](concept:some) of defined group'
+    pattern: quantifier -[obl|nmod]-> group; group -[case]-> of; quantifier << of; of << group
+    quantifier: some
+    of: of
+    group: <NOUN|PROPN|PRON>
+  - id: all-of-group
+    text: all of defined group
+    pattern: quantifier -[obl|nmod]-> group; group -[case]-> of; quantifier << of; of << group
+    quantifier: all
+    of: of
+    group: <NOUN|PROPN|PRON>
+  - id: both-of-group
+    text: both of defined group
+    pattern: quantifier -[obl|nmod]-> group; group -[case]-> of; quantifier << of; of << group
+    quantifier: both
+    of: of
+    group: <NOUN|PROPN|PRON>
+- name: Have to and don't have to
+  kind: skill
+  skill:
+    type: function_words
+    name: Have to and don't have to
+  concepts:
+  - id: have-to-verb-bfebcfd70e
+    text: have to <verb phrase>
+    pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action
+    obligation: have
+    to: to
+    action: <VERB, VerbForm=Inf>
+  - id: don-t-have-to-verb-d580c9cded
+    text: don't have to <verb phrase>
+    pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
+      -[aux]-> auxiliary; auxiliary << obligation; obligation -[advmod]-> negative; auxiliary << negative;
+      negative << obligation
+    obligation: have
+    to: to
+    action: <VERB, VerbForm=Inf>
+    auxiliary: do
+    negative: n't
+  - id: do-have-to-question
+    text: do non-third-person-singular subject have to verb
+    pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
+      -[nsubj]-> subject; subject << obligation; obligation -[aux]-> auxiliary; auxiliary << obligation;
+      auxiliary << subject
+    obligation: have
+    to: to
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: do
+  - id: no-obligation-third-person
+    text: <subject> doesn't Required action
+    pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; action -[advmod]-> negative; subject
+      << auxiliary; auxiliary << negative; negative << action
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    auxiliary: does
+    negative: n't
+  - id: personal-has-to
+    text: <subject> has to <verb phrase>
+    pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
+      -[nsubj]-> subject; subject << obligation
+    obligation: has
+    to: to
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+  - id: does-have-to-question
+    text: does third-person singular subject have to verb
+    pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
+      -[nsubj]-> subject; subject << obligation; obligation -[aux]-> auxiliary; auxiliary << obligation;
+      auxiliary << subject
+    obligation: have
+    to: to
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    auxiliary: does
+- name: Indefinite pronouns with any-, no-, every-
+  kind: skill
+  skill:
+    type: function_words
+    name: Indefinite pronouns with any-, no-, every-
+  concepts:
+  - id: anything
+    text: anything
+  - id: anyone
+    text: anyone
+  - id: nothing
+    text: nothing
+  - id: everyone
+    text: everyone
+- name: Indefinite pronouns with some-
+  kind: skill
+  skill:
+    type: function_words
+    name: Indefinite pronouns with some-
+  concepts:
+  - id: something
+    text: something
+  - id: someone
+    text: someone
+- name: Independent possessive pronouns
+  kind: skill
+  skill:
+    type: function_words
+    name: Independent possessive pronouns
+  prerequisites:
+  - concept:possessive-determiners-56e9ce2838-my-noun-c6208b5b66
+  - concept:possessive-determiners-56e9ce2838-your-noun-b429d24edc
+  concepts:
+  - id: mine
+    text: mine
+  - id: yours
+    text: yours
+- name: May, might, could for possibility
+  kind: skill
+  skill:
+    type: function_words
+    name: May, might, could for possibility
+  concepts:
+  - id: might-verb
+    text: might verb
+    pattern:
+      any_of:
+      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
+        << action; ! action -[advmod]-> not/n't
+      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: might
+    action: <VERB, VerbForm=Inf>
+  - id: may-verb
+    text: may verb
+    pattern:
+      any_of:
+      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
+        << action; ! action -[advmod]-> not/n't
+      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: may
+    action: <VERB, VerbForm=Inf>
+- name: More quantifiers
+  kind: skill
+  skill:
+    type: function_words
+    name: More quantifiers
+    description: 'Choose and place a noun quantity expression: a few/several/too many for countable plurals,
+      a little/too much for mass quantities, and enough/plenty of for either. Enough precedes a noun;
+      adjective-degree enough is a separate Concept.'
+  concepts:
+  - id: a-few
+    text: a few
+    sense: a small number, with plural count nouns or an understood countable group
+    pos: determiner
+    pattern: noun -[det]-> art; noun -[amod]-> quant; art < quant; quant << noun
+    art: a
+    quant: few
+    noun: <NOUN|PROPN>
+  - id: a-little-more-quantifiers
+    text: a little
+    sense: a small amount, with mass nouns or an understood mass quantity
+    pos: determiner
+    pattern: noun -[det]-> art; noun -[amod]-> quant; art < quant; quant << noun
+    art: a
+    quant: little
+    noun: <NOUN|PROPN>
+  - id: enough-more-quantifiers
+    text: enough
+    sense: as much or as many as needed, before a noun or with its noun understood
+    pos: determiner
+  - id: too-many
+    text: too many
+    sense: more than is wanted or suitable, with plural count nouns
+    pos: determiner
+    decomposition: too [many](concept:many)
+    pattern:
+      any_of:
+      - noun -[amod|det]-> quant; quant -[advmod]-> deg; deg < quant; quant << noun
+      - quant -[advmod]-> deg; deg < quant
+    deg: too
+    quant: many
+    noun: <NOUN|PROPN>
+  - id: too-much
+    text: too much
+    sense: more than is wanted or suitable, with mass nouns
+    pos: determiner
+    decomposition: too [much](concept:much)
+    pattern:
+      any_of:
+      - noun -[amod|det]-> quant; quant -[advmod]-> deg; deg < quant; quant << noun
+      - quant -[advmod]-> deg; deg < quant
+    deg: too
+    quant: much
+    noun: <NOUN|PROPN>
+- name: Must and mustn't
+  kind: skill
+  skill:
+    type: function_words
+    name: Must and mustn't
+  concepts:
+  - id: must-verb
+    text: must verb
+    pattern:
+      any_of:
+      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
+        << action; ! action -[advmod]-> not/n't
+      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: must
+    action: <VERB, VerbForm=Inf>
+  - id: mustn-t-verb
+    text: mustn't verb
+    pattern:
+      any_of:
+      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; action -[advmod]-> negative;
+        subject << auxiliary; auxiliary << negative; negative << action
+      - action -[aux]-> auxiliary; auxiliary << action; action -[advmod]-> negative; auxiliary << negative;
+        negative << action
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: must
+    action: <VERB, VerbForm=Inf>
+    negative: n't
+- name: Reflexive pronouns
+  kind: skill
+  skill:
+    type: function_words
+    name: Reflexive pronouns
+    description: Choose the reflexive or emphatic form matching its antecedent; the separate reflexive-object
+      Skill controls when an object must refer back to the subject.
+  concepts:
+  - id: myself
+    text: myself
+    sense: first-person singular reflexive or emphatic reference to the speaker
+    pattern:
+      any_of:
+      - action -[nsubj]-> actor; action -[obj|obl:unmarked]-> self; actor << self; action << self
+      - self -[cop|aux|aux:pass]-> action; self -[nsubj|nsubj:pass]-> actor; actor << self; action <<
+        self
+    actor: <PRON>
+    action: <VERB>
+    self: myself
+  - id: yourself
+    text: yourself
+    sense: second-person singular reflexive or emphatic reference to the listener
+    pattern:
+      any_of:
+      - action -[nsubj]-> actor; action -[obj|obl:unmarked]-> self; actor << self; action << self
+      - self -[cop|aux|aux:pass]-> action; self -[nsubj|nsubj:pass]-> actor; actor << self; action <<
+        self
+    actor: <PRON>
+    action: <VERB>
+    self: yourself
+- name: Should and shouldn't
+  kind: skill
+  skill:
+    type: function_words
+    name: Should and shouldn't
+  concepts:
+  - id: should-verb
+    text: should verb
+    pattern:
+      any_of:
+      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
+        << action; ! action -[advmod]-> not/n't
+      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: should
+    action: <VERB, VerbForm=Inf>
+  - id: shouldn-t-verb
+    text: shouldn't verb
+    pattern:
+      any_of:
+      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; action -[advmod]-> negative;
+        subject << auxiliary; auxiliary << negative; negative << action
+      - action -[aux]-> auxiliary; auxiliary << action; action -[advmod]-> negative; auxiliary << negative;
+        negative << action
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: should
+    action: <VERB, VerbForm=Inf>
+    negative: n't
+  - id: should-subject-verb
+    text: should subject verb
+    pattern: action -[aux]-> modal; action -[nsubj]-> subject; modal << subject; subject << action
+    modal: should
+    subject: <NOUN|PROPN|PRON|NUM>
+    action: <VERB, VerbForm=Inf>
+- name: Frequency expressions
+  kind: skill
+  skill:
+    type: function_words
+    name: Frequency expressions
+  concepts:
+  - id: once-a-time-period
+    text: once a time period
+    pattern:
+      any_of:
+      - rate << article; article << period; period -[det]-> article; period -[det:predet|det]-> rate
+      - rate << article; article << period; period -[det]-> article; period -[advmod]-> rate
+      - rate << article; article << period; period -[det]-> article; rate -[obl:unmarked|obl:tmod|nmod:unmarked]->
+        period
+      - rate << article; article << period; period -[det]-> article; action -[advmod]-> rate; action -[obl:unmarked|obl:tmod|nmod:unmarked]->
+        period
+    rate: once
+    article: a
+    period: <NOUN|PROPN|NUM>
+    action: <VERB>
+  - id: twice-a-time-period
+    text: twice a time period
+    pattern:
+      any_of:
+      - rate << article; article << period; period -[det]-> article; period -[det:predet|det]-> rate
+      - rate << article; article << period; period -[det]-> article; period -[advmod]-> rate
+      - rate << article; article << period; period -[det]-> article; rate -[obl:unmarked|obl:tmod|nmod:unmarked]->
+        period
+      - rate << article; article << period; period -[det]-> article; action -[advmod]-> rate; action -[obl:unmarked|obl:tmod|nmod:unmarked]->
+        period
+    rate: twice
+    article: a
+    period: <NOUN|PROPN|NUM>
+    action: <VERB>
+- name: Noun substitution
+  kind: skill
+  skill:
+    type: function_words
+    name: Noun substitution
+  concepts:
+  - id: one-substitution
+    text: one
+  - id: ones-substitution
+    text: ones
+- name: Food preferences and substitutions
+  kind: skill
+  skill:
+    type: function_words
+    name: Food preferences and substitutions
+  concepts:
+  - id: without-noun-f7ee43a50f
+    text: without <ingredient>
+    pattern: ingredient -[case]-> marker; marker << ingredient
+    marker: without
+    ingredient: <NOUN|PROPN|PRON>
+  - id: instead-of-noun-5246f1f444
+    text: instead of Substituted item or time
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> alternative; alternative -[case]-> instead; instead -[fixed]-> of; instead
+        < of; of << alternative
+      - alternative -[case]-> instead; instead -[fixed]-> of; instead < of; of << alternative
+      - instead -[obl|nmod]-> alternative; alternative -[case]-> of; instead << of; of << alternative
+      - of -[advmod]-> instead; alternative -[case]-> of; instead << of; of << alternative
+    governor: <VERB|NOUN|PROPN|ADJ>
+    instead: instead
+    of: of
+    alternative: <NOUN|PROPN|PRON|NUM>
+- name: Past ability
+  kind: skill
+  skill:
+    type: function_words
+    name: Past ability
+  concepts:
+  - id: could-past-ability
+    text: could verb
+    pattern:
+      any_of:
+      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
+        << action; ! action -[advmod]-> not/n't
+      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
+    auxiliary: could
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
+  - id: could-not-past-ability
+    text: couldn't verb
+    pattern:
+      any_of:
+      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; action -[advmod]-> negative;
+        subject << auxiliary; auxiliary << negative; negative << action
+      - action -[aux]-> auxiliary; action -[advmod]-> negative; auxiliary << negative; negative << action
+    auxiliary: could
+    action: <VERB, VerbForm=Inf>
+    negative: n't
+    subject: <NOUN|PROPN|PRON>
+- name: Locating a past event with ago
+  kind: skill
+  skill:
+    type: function_words
+    name: Locating a past event with ago
+    description: Place ago after an elapsed duration to locate an event before now, rather than state
+      how long the event lasted.
+  concepts:
+  - id: duration-ago
+    text: duration ago
+    decomposition: duration [ago](concept:ago)
+    pattern:
+      any_of:
+      - verb -[advmod]-> ago; ago -[obl:unmarked|obl:tmod|nmod:unmarked]-> time; time << ago
+      - ago -[obl:unmarked|obl:tmod|nmod:unmarked]-> time; time << ago
+    time: <NOUN|PROPN|NUM>
+    ago: ago
+    verb: <VERB|ADJ>
+- name: Duration and starting points
+  kind: skill
+  skill:
+    type: function_words
+    name: Duration and starting points
+    description: Distinguish a length of time with for from the starting point of a continuing period
+      with since.
+  concepts:
+  - id: for-duration
+    text: for duration
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> period; period -[case]-> marker; marker << period
+      - period -[case]-> marker; marker << period
+    marker: for
+    period: <NOUN|PROPN>
+    governor: <VERB|ADJ|NOUN|PROPN>
+  - id: since-starting-point
+    text: since starting point
+    pattern: period -[case]-> marker; marker << period
+    marker: since
+    period: <NOUN|PROPN|NUM>
+- name: Degree with adjectives
+  kind: skill
+  skill:
+    type: function_words
+    name: Degree with adjectives
+  concepts:
+  - id: too-adjective
+    text: too adjective
+    pattern: quality -[advmod]-> degree; degree << quality
+    quality: <ADJ>
+    degree: too
+  - id: adjective-enough
+    text: adjective enough
+    pattern: quality -[advmod]-> degree; quality << degree
+    quality: <ADJ>
+    degree: enough
+- name: Completion status adverbs
+  kind: skill
+  skill:
+    type: function_words
+    name: Completion status adverbs
+    description: Distinguish a completed event from one expected by now; position already and yet in the
+      clause.
+  concepts:
+  - id: already
+    text: already
+    sense: before now or earlier than expected
+    pos: adverb
+  - id: yet
+    text: yet
+    sense: by now, in questions or negative statements about an expected event
+    pos: adverb
+- name: Indefinite past time with ever
+  kind: skill
+  skill:
+    type: function_words
+    name: Indefinite past time with ever
+    description: Interpret ever as at any time before now in questions about experience.
+  concepts:
+  - id: ever-past-experience
+    text: ever
+    sense: at any time before now, especially in experience questions
+    pos: adverb
+    pattern: head -[advmod]-> experience; head -[aux]-> auxiliary; head -[nsubj|nsubj:pass]-> subject;
+      auxiliary << subject; subject << experience
+    experience: ever
+    head: <VERB|NOUN|PROPN|ADJ|ADV>
+    subject: <NOUN|PROPN|PRON|NUM>
+    auxiliary: <AUX>
+- name: Relating a part or attribute to a whole
+  kind: skill
+  skill:
+    type: function_words
+    name: Relating a part or attribute to a whole
+  concepts:
+  - id: of-whole
+    text: of whole
+    sense: introduces the whole to which a part or attribute belongs
+    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    marker: of
+    object: <NOUN|PROPN|PRON>
+    head: <NOUN|PROPN|PRON|NUM>
+- name: Quantity containers with of
+  kind: skill
+  skill:
+    type: function_words
+    name: Quantity containers with of
+  concepts:
+  - id: container-of-contents
+    text: container of contents
+    sense: states the contents of a container used as a quantity
+    pattern: container -[obl|nmod]-> contents; contents -[case]-> of
+    container: <NOUN>
+    of: of
+    contents: <NOUN|PROPN>
+- name: Distance from a reference point
+  kind: skill
+  skill:
+    type: function_words
+    name: Distance from a reference point
+  concepts:
+  - id: from-reference-point
+    text: from reference point
+    sense: introduces the point from which distance is measured
+    pattern:
+      any_of:
+      - distance -[obl|nmod|advmod]-> reference; reference -[case]-> marker; distance << marker; marker
+        << reference
+      - distance -[advcl|xcomp|obl]-> reference; reference -[mark|case]-> marker; distance << marker;
+        marker << reference
+      - reference -[case]-> marker; marker << reference
+    distance: <ADV|ADJ|NOUN|VERB>
+    marker: from
+    reference: <NOUN|PROPN|PRON|ADV>
+- name: Introducing a topic with about
+  kind: skill
+  skill:
+    type: function_words
+    name: Introducing a topic with about
+  concepts:
+  - id: about-topic
+    text: about topic
+    sense: introduces the subject of communication or thought
+    pattern: head -[obl|nmod]-> topic; topic -[case]-> about; head << about; about << topic
+    about: about
+    topic: <NOUN|PROPN|PRON>
+    head: <VERB|NOUN|PROPN|PRON|DET|ADJ>
+- name: Source with from
+  kind: skill
+  skill:
+    type: function_words
+    name: Source with from
+  concepts:
+  - id: from-source
+    text: from source
+    sense: introduces the person or thing from which something is received
+    pattern: source -[case]-> marker; marker << source
+    marker: from
+    source: <NOUN|PROPN|PRON>
+- name: Perception from a viewpoint
+  kind: skill
+  skill:
+    type: function_words
+    name: Perception from a viewpoint
+  concepts:
+  - id: from-viewpoint
+    text: from viewpoint
+    sense: introduces the place from which something is viewed
+    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    marker: from
+    object: <NOUN|PROPN|PRON|ADV>
+    head: <VERB|NOUN|ADJ>
+- name: Telephone contact at a number
+  kind: skill
+  skill:
+    type: function_words
+    name: Telephone contact at a number
+  concepts:
+  - id: at-telephone-number
+    text: at telephone number
+    sense: introduces the number used to reach someone by telephone
+    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    marker: at
+    object: <NOUN|PROPN|NUM>
+    head: <VERB|NOUN|ADJ>
+- name: Material indicated with of
+  kind: skill
+  skill:
+    type: function_words
+    name: Material indicated with of
+  concepts:
+  - id: of-material
+    text: of material
+    sense: introduces the substance from which something is made
+    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    marker: of
+    object: <NOUN|PROPN>
+    head: <VERB|NOUN|ADJ>
+- name: Object of a view
+  kind: skill
+  skill:
+    type: function_words
+    name: Object of a view
+  concepts:
+  - id: of-visible-place
+    text: of visible place
+    sense: introduces what can be seen in a view
+    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    marker: of
+    object: <NOUN|PROPN>
+    head: <NOUN|VERB>
+- name: Agent of a passive action
+  kind: skill
+  skill:
+    type: function_words
+    name: Agent of a passive action
+  concepts:
+  - id: passive-agent-by
+    text: by person
+    sense: identifies the person or group performing the action in a passive clause
+    pattern: action -[obl:agent|obl]-> agent; agent -[case]-> by; action << by; by << agent
+    action: <VERB, VerbForm=Part, Tense=Past>
+    by: by
+    agent: <NOUN|PROPN|PRON>
+- name: Paying by card
+  kind: skill
+  skill:
+    type: function_words
+    name: Paying by card
+  concepts:
+  - id: by-payment-card
+    text: by Payment cards
+    sense: identifies a card as the means of payment
+    pattern: instrument -[case]-> method; method << instrument
+    method: by
+    instrument: <NOUN|PROPN>
+- name: Locating an image or reflection
+  kind: skill
+  skill:
+    type: function_words
+    name: Locating an image or reflection
+  concepts:
+  - id: in-photo-or-reflection
+    text: in Image or reflecting surface
+    sense: indicates the picture or reflecting surface where someone or something can be seen
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> medium; medium -[case]-> preposition; preposition << medium
+      - medium -[case]-> preposition; preposition << medium
+    preposition: in
+    medium: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ>
+- name: Naming an additional item
+  kind: skill
+  skill:
+    type: function_words
+    name: Naming an additional item
+  concepts:
+  - id: another-singular-item
+    text: another <article complement>
+    sense: one additional item of the same kind
+    decomposition: '[another](concept:another) <article complement>'
+    pattern: item -[det]-> determiner; determiner << item
+    item: <NOUN|PROPN, effective_number=Sing>
+    determiner: another
+- name: Being on a break
+  kind: skill
+  skill:
+    type: function_words
+    name: Being on a break
+  concepts:
+  - id: on-work-break
+    text: on <break>
+    sense: temporarily away from work or activity during a break
+    pattern: break -[case]-> on; on << break
+    'on': 'on'
+    break: break/holiday/vacation/lunch
+- name: Prohibiting items in a place
+  kind: skill
+  skill:
+    type: function_words
+    name: Prohibiting items in a place
+  concepts:
+  - id: no-prohibited-item
+    text: no Items covered by a rule
+    sense: state a rule excluding the named items
+    pattern: item -[det]-> exclusion; exclusion << item
+    item: <NOUN|PROPN>
+    exclusion: 'no'
+- name: Identifying a recipient with to
+  kind: skill
+  skill:
+    type: function_words
+    name: Identifying a recipient with to
+  concepts:
+  - id: to-transfer-recipient
+    text: to Recipient
+    sense: identify who receives an item or hears spoken words
+    pattern:
+      any_of:
+      - action -[iobj]-> marker; recipient -[case]-> marker; marker << recipient
+      - action -[obl|nmod]-> recipient; recipient -[case]-> marker; marker << recipient
+    action: <VERB>
+    marker: to
+    recipient: <NOUN|PROPN|PRON>
+- name: Referring to an identifiable place
+  kind: skill
+  skill:
+    type: function_words
+    name: Referring to an identifiable place
+  concepts:
+  - id: the-place
+    text: the <PlaceNoun>
+    pattern: noun -[det]-> article; article << noun
+    article: the
+    noun: <PlaceNoun>
+- name: Locating someone with at
+  kind: skill
+  skill:
+    type: function_words
+    name: Locating someone with at
+  concepts:
+  - id: at-place
+    text: at <Place>
+    pattern:
+      any_of:
+      - governor -[obl]-> place; place -[case]-> preposition; preposition << place
+      - governor -[prep]-> preposition; preposition -[pobj]-> place
+      - place -[case]-> preposition; preposition << place
+    governor: am/is
+    preposition: at
+    place: <Place>
+  - id: at-place-2
+    pattern:
+      any_of:
+      - governor -[obl]-> place; place -[case]-> preposition; preposition << place
+      - place -[case]-> preposition; preposition << place
+    governor: <VERB>
+    preposition: at
+    place: <PlaceNoun>
+    text: <verb> at <place>
+- name: Identifying a person
+  kind: skill
+  skill:
+    type: function_words
+    name: Identifying a person
+  concepts:
+  - id: the-person
+    pattern: nominal -[det]-> article; article << nominal
+    nominal: <PersonNoun>
+    article: the
+    text: the <person>

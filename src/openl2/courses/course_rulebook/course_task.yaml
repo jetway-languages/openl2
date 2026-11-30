@@ -1,0 +1,43 @@
+object: task
+rules:
+- id: course.task.outcome
+  requirement: >-
+    A task states one observable, bounded learner behavior rather than a topic or bundle of unrelated
+    behaviors.
+  finding:
+    warn_when: >-
+      The outcome is vague, generic, topic-like, unbounded, or combines unrelated behaviors.
+    error_when: >-
+      No coherent task can be authored from the outcome.
+- id: course.task.level_fit
+  scope: level
+  requirement: >-
+    The task's demand fits its level's explicit exit criteria, conditions, and position in the course.
+    Explicit course criteria govern over generic framework assumptions.
+  finding:
+    warn_when: >-
+      The task is materially too ambitious, trivial, or inconsistent with explicit level boundaries.
+- id: course.task.level_outcome_fit
+  scope: level
+  requirement: >-
+    Each task references exactly the Level Outcomes it materially implements through observable demand,
+    not merely topical resemblance.
+  finding:
+    warn_when: >-
+      A reference overclaims what the task requires, or the task plainly implements an unreferenced Level
+      Outcome.
+- id: course.task.load
+  requirement: >-
+    The task's target Concepts are sufficient and coherent without turning the task into a disguised unit.
+    Judge load by semantic and pedagogical burden, not raw counts alone.
+  finding:
+    warn_when: >-
+      Essential content is missing, unrelated side content dominates, or excessive scope makes the task
+      incoherent.
+- id: course.task.target_fit
+  requirement: >-
+    Every Skill and Concept attached to a task is load-bearing for its outcome, and no clearly essential
+    target is absent.
+  finding:
+    warn_when: >-
+      A target is unrelated or the authored outcome plainly requires an absent ability.

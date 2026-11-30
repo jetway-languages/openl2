@@ -1,0 +1,67 @@
+task: hsk.1.zh-cn.identify-an-items-owner
+outcome: identify which familiar item belongs to you and say where it is
+level_outcome_refs:
+- item-information
+register: informal
+lessons:
+- type: core
+  title: 那个是我的。
+  concepts:
+  - 那
+  - 那个
+  - zh-concept-11
+  - 它
+  - 哪个
+  exercises:
+  - type: utterance
+    id: ex_53582814
+    annotated_text: '[那](concept:那)[是](concept:是)[[我](concept:我)的[书](concept:书)](concept:zh-concept-10)。'
+  - type: presentation
+    presentation_concepts:
+    - zh-concept-11
+    id: ex_hsk1_item_possessive
+    explanation: When the thing is already clear, the noun after `的` can be left out. `我的` then means “mine,” and `你的` means “yours.”
+    annotated_text: '[这个](concept:这个)[是](concept:是)[[我](concept:我)的](concept:zh-concept-11)。'
+  - type: presentation
+    presentation_concepts:
+    - 那
+    - 那个
+    id: ex_2fb74c0d
+    explanation: '`那` means “that.” `那个` means “that one,” referring to a more distant or previously indicated thing.'
+    annotated_text: '[那](concept:那)[是](concept:是)[[我](concept:我)的[书](concept:书)](concept:zh-concept-10)。[那个](concept:那个)[是](concept:是)[[你](concept:你)的](concept:zh-concept-11)。'
+  - type: utterance
+    id: ex_hsk1_choose_far
+    annotated_text: '[那个](concept:那个)[是](concept:是)[[我](concept:我)的](concept:zh-concept-11)。'
+  - type: presentation
+    presentation_concepts:
+    - 它
+    id: ex_27a4f73a
+    explanation: '`它` means “it,” referring back to a thing or animal already identified.'
+    annotated_text: '[这](concept:这)[是](concept:是)[[我](concept:我)的[手机](concept:手机)](concept:zh-concept-10)。[它](concept:它)[在[桌子](concept:桌子)[上](concept:上)](concept:zh-concept-7)。'
+  - type: presentation
+    presentation_concepts:
+    - 哪个
+    id: ex_8084022a
+    explanation: '`哪个` asks “which one?” Use it to select one item from the ones being considered: `哪个是你的？`'
+    annotated_text: '[哪个](concept:哪个)[是](concept:是)[[你](concept:你)的](concept:zh-concept-11)？'
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 问东西是谁的
+    setting: Your book is across the room, and your phone is on a table. Your classmate has another phone on the same table. Identify your book and phone, then ask which phone is your classmate's.
+    turns:
+    - role: classmate
+      annotated_text: '[那](concept:那)[是](concept:是)[[你](concept:你)的[书](concept:书)](concept:zh-concept-10)[吗](concept:吗)？'
+    - role: learner
+      expect_annotated_text: '[那个](concept:那个)[是](concept:是)[[我](concept:我)的](concept:zh-concept-11)。'
+    - role: classmate
+      annotated_text: '[[[你](concept:你)的[手机](concept:手机)](concept:zh-concept-10)呢](concept:zh-concept-2)？'
+    - role: learner
+      expect_annotated_text: '[它](concept:它)[在[桌子](concept:桌子)[上](concept:上)](concept:zh-concept-7)。'
+    - role: classmate
+      annotated_text: '[[我](concept:我)的[手机](concept:手机)](concept:zh-concept-10)[也](concept:也)[在[桌子](concept:桌子)[上](concept:上)](concept:zh-concept-7)。'
+    - role: learner
+      expect_annotated_text: '[哪个](concept:哪个)[是](concept:是)[[你](concept:你)的](concept:zh-concept-11)？'
+    - role: classmate
+      annotated_text: '[这个](concept:这个)[是](concept:是)[[我](concept:我)的](concept:zh-concept-11)。'

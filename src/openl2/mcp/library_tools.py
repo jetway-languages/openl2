@@ -1,0 +1,837 @@
+"""Strongly-typed, shard-aware MCP tools for shared Language Concept Libraries."""
+
+from __future__ import annotations
+
+from contextlib import contextmanager
+import fcntl
+import shutil
+import tempfile
+import threading
+import unicodedata
+from pathlib import Path
+from typing import Annotated, Any, Iterator, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from openl2.courses.course_project import EXPLICIT_AXIS, course_root_for_id, default_courses_root, load_course_metadata
+from openl2.courses.dependency_patterns import PatternAlternatives
+from openl2.courses.exports.compiler import compile_level_export
+from openl2.courses.inventory_models import ConceptKind, PartOfSpeech, SkillType
+from openl2.courses.io import load_yaml
+from openl2.courses.libraries import (
+    default_libraries_root,
+    dependent_courses,
+    library_concept_files,
+    library_revision,
+    load_library,
+    override_libraries_root,
+    resolve_library_dir,
+    validate_library as validate_library_dir,
+)
+from openl2.courses.repository import write_yaml_atomic
+from openl2.courses.targets import resolve_course
+from openl2.languages import require_canonical_study_language_code
+from openl2.mcp.payloads import WireModel
+
+
+class LibraryAnalyzerSummary(WireModel):
+    provider: str
+    model: str | None = None
+
+
+class LibraryShardSummary(WireModel):
+    shard: str
+    concept_set_count: int
+    concept_count: int
+
+
+class LibraryDependentCourse(WireModel):
+    course: str
+    track: str
+    spec: str
+    levels: list[str]
+
+
+class LibraryInspectionResponse(WireModel):
+    ok: Literal[True] = True
+    language: str
+    version: str
+    analyzer: LibraryAnalyzerSummary
+    description: str
+    revision: str
+    shard_count: int
+    concept_set_count: int
+    concept_count: int
+    skill_count: int
+    shards: list[LibraryShardSummary]
+    dependent_courses: list[LibraryDependentCourse]
+
+
+class LibraryConceptRecord(WireModel):
+    id: str
+    ref: str
+    text: str
+    kind: ConceptKind
+    sense: str | None = None
+    pos: PartOfSpeech | None = None
+    aliases: list[str] = Field(default_factory=list)
+    shard: str
+    concept_set: str
+    skill_name: str | None = None
+    skill_type: SkillType | None = None
+    decomposition: str | None = None
+    realizes_concept: str | None = None
+    idiomatic: bool | None = None
+    frequency_rank: int | None = None
+    has_pattern: bool = False
+    roles: dict[str, str] = Field(default_factory=dict)
+
+
+class LibrarySearchResponse(WireModel):
+    ok: Literal[True] = True
+    language: str
+    revision: str
+    total: int
+    offset: int
+    limit: int
+    returned: int
+    has_more: bool
+    next_offset: int | None = None
+    concepts: list[LibraryConceptRecord]
+
+
+class LibrarySkillConceptInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    text: str = Field(min_length=1)
+    sense: str | None = None
+    aliases: list[str] | None = None
+    decomposition: str | None = None
+    realizes_concept: str | None = None
+    pattern: str | PatternAlternatives | None = None
+    roles: dict[str, str] | None = None
+    coverage_anchors: tuple[str, ...] = ()
+
+
+class UpsertLibraryConceptOp(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["upsert_concept"]
+    id: str = Field(min_length=1)
+    text: str = Field(min_length=1)
+    kind: ConceptKind = "lexical"
+    sense: str | None = None
+    pos: PartOfSpeech | None = None
+    aliases: list[str] | None = None
+    decomposition: str | None = None
+    realizes_concept: str | None = None
+    idiomatic: bool | None = None
+    frequency_rank: int | None = None
+    pattern: str | PatternAlternatives | None = None
+    roles: dict[str, str] | None = None
+    coverage_anchors: tuple[str, ...] = ()
+    concept_set: str | None = None
+    shard: str | None = None
+    skill_type: SkillType | None = None
+
+
+class UpsertLibrarySkillOp(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["upsert_skill"]
+    name: str = Field(min_length=1)
+    skill_type: SkillType
+    description: str | None = None
+    prerequisites: list[str] | None = None
+    concepts: list[LibrarySkillConceptInput] = Field(default_factory=list)
+    shard: str | None = None
+
+
+class AddLibraryAliasOp(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["add_alias"]
+    id: str = Field(min_length=1)
+    aliases: list[str] = Field(min_length=1)
+
+
+LibraryOperation = Annotated[
+    UpsertLibraryConceptOp | UpsertLibrarySkillOp | AddLibraryAliasOp,
+    Field(discriminator="op"),
+]
+
+
+class LibraryValidationIssuePayload(WireModel):
+    severity: Literal["error", "warning", "info"]
+    rule: str
+    location: str
+    message: str
+
+
+class LibraryMutationResponse(WireModel):
+    ok: bool
+    language: str
+    revision: str
+    changed_shards: list[str] = Field(default_factory=list)
+    applied_count: int = 0
+    error: str | None = None
+    issues: list[LibraryValidationIssuePayload] = Field(default_factory=list)
+
+
+class DependentCourseCheck(WireModel):
+    course: str
+    track: str
+    level: str
+    ok: bool
+    error: str | None = None
+
+
+class LibraryValidationResponse(WireModel):
+    ok: bool
+    language: str
+    version: str | None = None
+    revision: str
+    error_count: int
+    warning_count: int
+    issues: list[LibraryValidationIssuePayload]
+    dependents_checked: bool = False
+    dependent_results: list[DependentCourseCheck] = Field(default_factory=list)
+
+
+_LIBRARY_LOCKS_GUARD = threading.Lock()
+_LIBRARY_LOCKS: dict[Path, threading.Lock] = {}
+
+
+@contextmanager
+def _library_lock(library_dir: Path) -> Iterator[None]:
+    """Serialize mutations to a library across both threads and processes."""
+    resolved = library_dir.resolve()
+    with _LIBRARY_LOCKS_GUARD:
+        thread_lock = _LIBRARY_LOCKS.setdefault(resolved, threading.Lock())
+    with thread_lock:
+        lock_path = resolved / ".library.lock"
+        with lock_path.open("a+") as handle:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+def _resolve_library(language: str) -> Path:
+    canonical = require_canonical_study_language_code(language)
+    libraries_root = default_libraries_root(default_courses_root())
+    library_dir, _ = resolve_library_dir(canonical, libraries_root=libraries_root)
+    return library_dir
+
+
+def _lexicon_bucket_letter(text: str, concept_id: str) -> str:
+    """Choose the alphabetical lexicon shard letter (a-z) for a lexical concept."""
+    candidate = concept_id.strip() or text.strip()
+    decomposed = unicodedata.normalize("NFKD", candidate)
+    for char in decomposed:
+        if "a" <= char.lower() <= "z":
+            return char.lower()
+    return "other"
+
+
+def _default_shard_for_concept(library_dir: Path, op: UpsertLibraryConceptOp) -> tuple[str, str]:
+    """Return ``(relative_shard_path, default_concept_set_name)``."""
+    if op.kind == "lexical":
+        if (library_dir / "lexicon.yaml").is_file() and not (library_dir / "lexicon").is_dir():
+            return "lexicon.yaml", op.concept_set or "Lexicon"
+        letter = _lexicon_bucket_letter(op.text, op.id)
+        return f"lexicon/{letter}.yaml", op.concept_set or f"Lexicon ({letter.upper()})"
+    if op.kind == "communicative_expression":
+        return "expressions.yaml", op.concept_set or "expressions"
+    if op.kind == "orthography":
+        return "lexicon/orthography.yaml", op.concept_set or "Orthography"
+    if op.kind == "skill":
+        if not op.skill_type:
+            raise ValueError(f"upsert_concept with kind='skill' for {op.id!r} requires skill_type")
+        if not op.concept_set:
+            raise ValueError(f"upsert_concept with kind='skill' for {op.id!r} requires concept_set (skill name)")
+        return f"skills/{op.skill_type}.yaml", op.concept_set
+    raise ValueError(f"Unsupported concept kind {op.kind!r}")
+
+
+def _validate_relative_shard(library_dir: Path, shard: str) -> str:
+    rel = shard.strip().replace("\\", "/")
+    parts = Path(rel).parts
+    if not rel or rel.startswith("/") or ".." in parts or not rel.endswith(".yaml"):
+        raise ValueError(f"Invalid library shard path {shard!r}")
+    if len(parts) == 1:
+        if parts[0] not in {"lexicon.yaml", "expressions.yaml"}:
+            raise ValueError(
+                f"Top-level shard {shard!r} is not discovered by the library loader; "
+                "use lexicon.yaml, expressions.yaml, or a shard directly under lexicon/, skills/, or expressions/."
+            )
+    elif len(parts) == 2:
+        if parts[0] not in {"lexicon", "skills", "expressions"} or parts[1].startswith("."):
+            raise ValueError(
+                f"Shard {shard!r} must be directly under lexicon/, skills/, or expressions/ (no nested subdirectories)."
+            )
+    else:
+        raise ValueError(
+            f"Nested shard path {shard!r} is not discovered by the library loader; "
+            "place shards directly under lexicon/, skills/, or expressions/."
+        )
+    resolved = (library_dir / rel).resolve()
+    if library_dir.resolve() not in resolved.parents:
+        raise ValueError(f"Shard path escapes library directory: {shard!r}")
+    return rel
+
+
+def _load_shard_doc(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {"concept_sets": []}
+    raw = load_yaml(path)
+    if raw is None:
+        return {"concept_sets": []}
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: expected a YAML mapping")
+    sets = raw.get("concept_sets")
+    if sets is None:
+        return {**raw, "concept_sets": []}
+    if not isinstance(sets, list):
+        raise ValueError(f"{path}: concept_sets must be a list")
+    return {**raw, "concept_sets": [dict(item) for item in sets]}
+
+
+_KNOWN_CONCEPT_KEYS = {
+    "coverage_anchors",
+    "id",
+    "text",
+    "kind",
+    "sense",
+    "pos",
+    "aliases",
+    "decomposition",
+    "realizes_concept",
+    "idiomatic",
+    "frequency_rank",
+    "pattern",
+    "prerequisites",
+    "without",
+    "support_only",
+}
+
+
+def _iter_library_records(library_dir: Path) -> list[LibraryConceptRecord]:
+    records: list[LibraryConceptRecord] = []
+    for shard_path in library_concept_files(library_dir):
+        rel = shard_path.relative_to(library_dir).as_posix()
+        doc = _load_shard_doc(shard_path)
+        for group in doc["concept_sets"]:
+            if not isinstance(group, dict):
+                continue
+            set_name = str(group.get("name") or "")
+            group_kind = group.get("kind")
+            skill = group.get("skill") if isinstance(group.get("skill"), dict) else None
+            skill_name = (skill.get("name") or set_name) if skill else None
+            skill_type = skill.get("type") if skill else None
+            for raw_concept in group.get("concepts") or []:
+                if not isinstance(raw_concept, dict):
+                    continue
+                cid = str(raw_concept.get("id") or "")
+                text = str(raw_concept.get("text") or "")
+                kind: ConceptKind = raw_concept.get("kind") or ("skill" if skill else group_kind) or "lexical"
+                roles = (
+                    {
+                        k: str(v)
+                        for k, v in raw_concept.items()
+                        if k not in _KNOWN_CONCEPT_KEYS and isinstance(v, str)
+                    }
+                    if raw_concept.get("pattern")
+                    else {}
+                )
+                records.append(
+                    LibraryConceptRecord(
+                        id=cid,
+                        ref=f"concept:{cid}" if cid else "",
+                        text=text,
+                        kind=kind,
+                        sense=raw_concept.get("sense"),
+                        pos=raw_concept.get("pos"),
+                        aliases=list(raw_concept.get("aliases") or []),
+                        shard=rel,
+                        concept_set=set_name,
+                        skill_name=skill_name,
+                        skill_type=skill_type,
+                        decomposition=raw_concept.get("decomposition"),
+                        realizes_concept=raw_concept.get("realizes_concept"),
+                        idiomatic=raw_concept.get("idiomatic"),
+                        frequency_rank=raw_concept.get("frequency_rank"),
+                        has_pattern=bool(raw_concept.get("pattern")),
+                        roles=roles,
+                    )
+                )
+    return records
+
+
+def _apply_roles(entry: dict[str, Any], roles: dict[str, str] | None) -> None:
+    if not roles:
+        return
+    for role_name, selector in roles.items():
+        if role_name in _KNOWN_CONCEPT_KEYS:
+            raise ValueError(f"Role name {role_name!r} conflicts with a reserved concept field")
+        entry[role_name] = selector
+
+
+def _enum_str(value: Any) -> str:
+    return value.value if hasattr(value, "value") else str(value)
+
+
+def _concept_dict_from_upsert(op: UpsertLibraryConceptOp, *, omit_kind: bool) -> dict[str, Any]:
+    entry: dict[str, Any] = {"id": op.id.strip(), "text": op.text.strip()}
+    if not omit_kind:
+        entry["kind"] = _enum_str(op.kind)
+    if op.sense is not None:
+        entry["sense"] = op.sense
+    if op.pos is not None:
+        entry["pos"] = _enum_str(op.pos)
+    if op.aliases:
+        entry["aliases"] = list(dict.fromkeys(op.aliases))
+    if op.decomposition is not None:
+        entry["decomposition"] = op.decomposition
+    if op.realizes_concept is not None:
+        entry["realizes_concept"] = op.realizes_concept
+    if op.idiomatic is not None:
+        entry["idiomatic"] = op.idiomatic
+    if op.frequency_rank is not None:
+        entry["frequency_rank"] = op.frequency_rank
+    if op.pattern is not None:
+        entry["pattern"] = (
+            op.pattern.model_dump(mode="json", exclude_none=True)
+            if isinstance(op.pattern, BaseModel)
+            else op.pattern
+        )
+    if op.coverage_anchors:
+        entry["coverage_anchors"] = list(op.coverage_anchors)
+    _apply_roles(entry, op.roles)
+    return entry
+
+
+def _skill_concept_dict(item: LibrarySkillConceptInput) -> dict[str, Any]:
+    entry: dict[str, Any] = {"id": item.id.strip(), "text": item.text.strip()}
+    if item.sense is not None:
+        entry["sense"] = item.sense
+    if item.aliases:
+        entry["aliases"] = list(dict.fromkeys(item.aliases))
+    if item.decomposition is not None:
+        entry["decomposition"] = item.decomposition
+    if item.realizes_concept is not None:
+        entry["realizes_concept"] = item.realizes_concept
+    if item.pattern is not None:
+        entry["pattern"] = (
+            item.pattern.model_dump(mode="json", exclude_none=True)
+            if isinstance(item.pattern, BaseModel)
+            else item.pattern
+        )
+    if item.coverage_anchors:
+        entry["coverage_anchors"] = list(item.coverage_anchors)
+    _apply_roles(entry, item.roles)
+    return entry
+
+
+def _severity_label(severity: Any) -> Literal["error", "warning", "info"]:
+    raw = (severity.value if hasattr(severity, "value") else str(severity)).strip().lower()
+    if raw in {"error", "err"}:
+        return "error"
+    if raw in {"warn", "warning"}:
+        return "warning"
+    return "info"
+
+
+def _issue_payloads(issues) -> list[LibraryValidationIssuePayload]:  # noqa: ANN001
+    return [
+        LibraryValidationIssuePayload(
+            severity=_severity_label(issue.severity),
+            rule=issue.rule,
+            location=issue.location,
+            message=issue.message,
+        )
+        for issue in issues
+    ]
+
+
+def inspect_library(language: str) -> LibraryInspectionResponse:
+    """Inspect a shared language library's manifest, shards, counts, revision, and dependent courses."""
+    library_dir = _resolve_library(language)
+    manifest, source = load_library(library_dir)
+    compiled = source.compile()
+    shards: list[LibraryShardSummary] = []
+    total_sets = 0
+    for shard_path in library_concept_files(library_dir):
+        doc = _load_shard_doc(shard_path)
+        groups = [g for g in doc["concept_sets"] if isinstance(g, dict)]
+        count = sum(len(g.get("concepts") or []) for g in groups)
+        total_sets += len(groups)
+        shards.append(
+            LibraryShardSummary(
+                shard=shard_path.relative_to(library_dir).as_posix(),
+                concept_set_count=len(groups),
+                concept_count=count,
+            )
+        )
+    dependents = [
+        LibraryDependentCourse(course=course_id, track=track, spec=spec, levels=list(levels))
+        for course_id, track, spec, levels in dependent_courses(manifest.language)
+    ]
+    return LibraryInspectionResponse(
+        language=manifest.language,
+        version=manifest.version,
+        analyzer=LibraryAnalyzerSummary(provider=manifest.analyzer.provider, model=manifest.analyzer.model),
+        description=manifest.description,
+        revision=library_revision(library_dir),
+        shard_count=len(shards),
+        concept_set_count=total_sets,
+        concept_count=len(compiled.concepts) + sum(len(skill.concepts) for skill in compiled.skills),
+        skill_count=len(compiled.skills),
+        shards=shards,
+        dependent_courses=dependents,
+    )
+
+
+def search_library_concepts(
+    language: str,
+    query: str = "",
+    kind: ConceptKind | None = None,
+    skill_type: SkillType | None = None,
+    shard: str = "",
+    concept_set: str = "",
+    offset: Annotated[int, Field(ge=0)] = 0,
+    limit: Annotated[int, Field(ge=1, le=100)] = 20,
+) -> LibrarySearchResponse:
+    """Search Concepts in a shared language library with bounded pagination."""
+    if offset < 0 or not 1 <= limit <= 100:
+        raise ValueError("Use offset >= 0 and limit between 1 and 100")
+    library_dir = _resolve_library(language)
+    canonical = require_canonical_study_language_code(language)
+    records = _iter_library_records(library_dir)
+    if kind is not None:
+        records = [item for item in records if item.kind == kind]
+    if skill_type is not None:
+        records = [item for item in records if item.skill_type == skill_type]
+    if shard.strip():
+        needle_shard = shard.strip()
+        records = [item for item in records if item.shard == needle_shard]
+    if concept_set.strip():
+        needle_set = concept_set.strip().casefold()
+        records = [item for item in records if item.concept_set.casefold() == needle_set]
+    if query.strip():
+        needle = query.strip().casefold()
+
+        def matches(item: LibraryConceptRecord) -> tuple[int, str]:
+            if item.id.casefold() == needle or item.text.casefold() == needle or needle in {a.casefold() for a in item.aliases}:
+                return (0, item.id.casefold())
+            haystack = " ".join(
+                filter(None, (item.id, item.text, item.sense, item.concept_set, item.skill_name, *item.aliases))
+            ).casefold()
+            if needle in haystack:
+                return (1, item.id.casefold())
+            return (2, item.id.casefold())
+
+        scored = [(matches(item), item) for item in records]
+        records = [item for score, item in sorted(scored, key=lambda pair: pair[0]) if score[0] < 2]
+    else:
+        records.sort(key=lambda item: (item.shard, item.concept_set.casefold(), item.id.casefold()))
+
+    page = records[offset : offset + limit]
+    next_offset = offset + len(page) if offset + len(page) < len(records) else None
+    return LibrarySearchResponse(
+        language=canonical,
+        revision=library_revision(library_dir),
+        total=len(records),
+        offset=offset,
+        limit=limit,
+        returned=len(page),
+        has_more=next_offset is not None,
+        next_offset=next_offset,
+        concepts=page,
+    )
+
+
+def apply_library_concepts(
+    language: str,
+    operations: Annotated[list[LibraryOperation], Field(min_length=1, max_length=50)],
+    expected_revision: str,
+) -> LibraryMutationResponse:
+    """Atomically upsert Concepts, Skills, or aliases in a shared language library.
+
+    Routes writes to canonical shards (lexicon/<letter>.yaml, expressions.yaml,
+    skills/<skill_type>.yaml) unless an explicit shard is given, preserves existing
+    sibling members on upsert_skill, and validates both the staged library and
+    dependent courses before committing any file.
+    """
+    library_dir = _resolve_library(language)
+    canonical = require_canonical_study_language_code(language)
+
+    with _library_lock(library_dir):
+        current_revision = library_revision(library_dir)
+        if expected_revision.strip() != current_revision:
+            return LibraryMutationResponse(
+                ok=False,
+                language=canonical,
+                revision=current_revision,
+                error="Library revision conflict; call inspect_library or search_library_concepts for the latest revision.",
+            )
+
+        docs: dict[str, dict[str, Any]] = {
+            path.relative_to(library_dir).as_posix(): _load_shard_doc(path) for path in library_concept_files(library_dir)
+        }
+        dirty_shards: set[str] = set()
+
+        def find_concept_location(concept_id: str) -> tuple[str, int, int] | None:
+            for rel, doc in docs.items():
+                for group_idx, group in enumerate(doc["concept_sets"]):
+                    if not isinstance(group, dict):
+                        continue
+                    for concept_idx, item in enumerate(group.get("concepts") or []):
+                        if isinstance(item, dict) and item.get("id") == concept_id:
+                            return rel, group_idx, concept_idx
+            return None
+
+        for op in operations:
+            if isinstance(op, UpsertLibraryConceptOp):
+                existing = find_concept_location(op.id.strip())
+                if existing is not None and op.shard is None and op.concept_set is None:
+                    rel, group_idx, concept_idx = existing
+                    group = docs[rel]["concept_sets"][group_idx]
+                    omit_kind = group.get("kind") == op.kind or bool(group.get("skill"))
+                    group["concepts"][concept_idx] = _concept_dict_from_upsert(op, omit_kind=omit_kind)
+                    dirty_shards.add(rel)
+                    continue
+
+                if existing is not None:
+                    old_rel, old_group_idx, old_concept_idx = existing
+                    docs[old_rel]["concept_sets"][old_group_idx]["concepts"].pop(old_concept_idx)
+                    dirty_shards.add(old_rel)
+
+                default_shard, default_set = _default_shard_for_concept(library_dir, op)
+                rel = _validate_relative_shard(library_dir, op.shard) if op.shard else default_shard
+                set_name = op.concept_set or default_set
+                doc = docs.setdefault(rel, {"concept_sets": []})
+                target_group = next(
+                    (
+                        group
+                        for group in doc["concept_sets"]
+                        if isinstance(group, dict) and str(group.get("name") or "").casefold() == set_name.casefold()
+                    ),
+                    None,
+                )
+                if target_group is None:
+                    if op.kind == "skill":
+                        target_group = {
+                            "name": set_name,
+                            "kind": "skill",
+                            "skill": {"type": _enum_str(op.skill_type), "name": set_name},
+                            "concepts": [],
+                        }
+                    else:
+                        target_group = {"name": set_name, "kind": _enum_str(op.kind), "concepts": []}
+                    doc["concept_sets"].append(target_group)
+                concepts = target_group.setdefault("concepts", [])
+                omit_kind = target_group.get("kind") == op.kind or bool(target_group.get("skill"))
+                new_entry = _concept_dict_from_upsert(op, omit_kind=omit_kind)
+                concepts.append(new_entry)
+                if op.kind == "lexical":
+                    concepts.sort(key=lambda item: str(item.get("id") or "").casefold() if isinstance(item, dict) else "")
+                dirty_shards.add(rel)
+
+            elif isinstance(op, UpsertLibrarySkillOp):
+                skill_type_str = _enum_str(op.skill_type)
+                rel = _validate_relative_shard(library_dir, op.shard) if op.shard else f"skills/{skill_type_str}.yaml"
+                doc = docs.setdefault(rel, {"concept_sets": []})
+                target_group = next(
+                    (
+                        group
+                        for group in doc["concept_sets"]
+                        if isinstance(group, dict) and str(group.get("name") or "").casefold() == op.name.casefold()
+                    ),
+                    None,
+                )
+                skill_block: dict[str, Any] = {"type": skill_type_str, "name": op.name.strip()}
+                if op.description is not None:
+                    skill_block["description"] = op.description
+                elif target_group and isinstance(target_group.get("skill"), dict) and target_group["skill"].get("description"):
+                    skill_block["description"] = target_group["skill"]["description"]
+
+                # Merge incoming skill concepts by stable id so omitted siblings are never silently deleted.
+                merged_concepts: list[dict[str, Any]] = [
+                    dict(item) for item in ((target_group.get("concepts") if target_group else None) or []) if isinstance(item, dict)
+                ]
+                index_by_id = {
+                    str(item.get("id")): idx for idx, item in enumerate(merged_concepts) if item.get("id")
+                }
+                for item in op.concepts:
+                    new_item = _skill_concept_dict(item)
+                    if new_item["id"] in index_by_id:
+                        merged_concepts[index_by_id[new_item["id"]]] = new_item
+                    else:
+                        index_by_id[new_item["id"]] = len(merged_concepts)
+                        merged_concepts.append(new_item)
+
+                new_group: dict[str, Any] = {
+                    "name": op.name.strip(),
+                    "kind": "skill",
+                    "skill": skill_block,
+                    "concepts": merged_concepts,
+                }
+                if op.prerequisites is not None:
+                    if op.prerequisites:
+                        new_group["prerequisites"] = list(op.prerequisites)
+                elif target_group and target_group.get("prerequisites"):
+                    new_group["prerequisites"] = list(target_group["prerequisites"])
+
+                if target_group is None:
+                    doc["concept_sets"].append(new_group)
+                else:
+                    target_group.clear()
+                    target_group.update(new_group)
+                dirty_shards.add(rel)
+
+            elif isinstance(op, AddLibraryAliasOp):
+                existing = find_concept_location(op.id.strip())
+                if existing is None:
+                    return LibraryMutationResponse(
+                        ok=False,
+                        language=canonical,
+                        revision=current_revision,
+                        error=f"Unknown library concept id {op.id!r}",
+                    )
+                rel, group_idx, concept_idx = existing
+                entry = docs[rel]["concept_sets"][group_idx]["concepts"][concept_idx]
+                merged = list(dict.fromkeys([*(entry.get("aliases") or []), *(a.strip() for a in op.aliases if a.strip())]))
+                entry["aliases"] = merged
+                dirty_shards.add(rel)
+
+        # Validate staged shards AND dependent courses in an isolated copy before touching the real library.
+        with tempfile.TemporaryDirectory(prefix="openl2-lib-stage-") as tmp:
+            staged_root = Path(tmp) / "libraries"
+            staged_dir = staged_root / library_dir.name
+            shutil.copytree(library_dir, staged_dir, ignore=shutil.ignore_patterns(".library.lock"))
+            for rel in sorted(dirty_shards):
+                target_path = staged_dir / rel
+                target_path.parent.mkdir(parents=True, exist_ok=True)
+                write_yaml_atomic(target_path, docs[rel])
+            _, staged_issues = validate_library_dir(staged_dir)
+            staged_errors = [issue for issue in staged_issues if _severity_label(issue.severity) == "error"]
+            if staged_errors:
+                return LibraryMutationResponse(
+                    ok=False,
+                    language=canonical,
+                    revision=current_revision,
+                    error="Staged library edit failed validation; no files were modified.",
+                    issues=_issue_payloads(staged_issues),
+                )
+            with override_libraries_root(staged_root):
+                dep_issues: list[LibraryValidationIssuePayload] = []
+                for course_id, track, _spec, levels in dependent_courses(canonical):
+                    meta = load_course_metadata(course_root_for_id(course_id))
+                    track_arg = track if meta.track_axis == EXPLICIT_AXIS else ""
+                    for level_name in levels:
+                        level_arg = level_name if meta.level_axis == EXPLICIT_AXIS else ""
+                        try:
+                            workspace = resolve_course(course_id, level_arg, track=track_arg)
+                            compile_level_export(workspace.focus_view.context())
+                        except Exception as exc:  # noqa: BLE001
+                            dep_issues.append(
+                                LibraryValidationIssuePayload(
+                                    severity="error",
+                                    rule="library-dependent-course-broken",
+                                    location=f"{course_id}/{track}/{level_name}",
+                                    message=str(exc),
+                                )
+                            )
+                if dep_issues:
+                    return LibraryMutationResponse(
+                        ok=False,
+                        language=canonical,
+                        revision=current_revision,
+                        error="Staged library edit broke one or more dependent courses; no files were modified.",
+                        issues=[*_issue_payloads(staged_issues), *dep_issues],
+                    )
+
+        changed_shards = sorted(dirty_shards)
+        originals: dict[str, bytes | None] = {
+            rel: ((library_dir / rel).read_bytes() if (library_dir / rel).is_file() else None)
+            for rel in changed_shards
+        }
+        written: list[str] = []
+        try:
+            for rel in changed_shards:
+                target_path = library_dir / rel
+                target_path.parent.mkdir(parents=True, exist_ok=True)
+                write_yaml_atomic(target_path, docs[rel])
+                written.append(rel)
+        except Exception:
+            for rel in reversed(written):
+                target_path = library_dir / rel
+                prev = originals[rel]
+                if prev is None:
+                    target_path.unlink(missing_ok=True)
+                else:
+                    target_path.write_bytes(prev)
+            raise
+
+        _, final_issues = validate_library_dir(library_dir)
+        return LibraryMutationResponse(
+            ok=True,
+            language=canonical,
+            revision=library_revision(library_dir),
+            changed_shards=changed_shards,
+            applied_count=len(operations),
+            issues=_issue_payloads(final_issues),
+        )
+
+
+def validate_library(language: str, check_dependents: bool = False) -> LibraryValidationResponse:
+    """Run Tier-1 library validation and optionally verify dependent courses still compile."""
+    library_dir = _resolve_library(language)
+    canonical = require_canonical_study_language_code(language)
+    manifest, issues = validate_library_dir(library_dir)
+    payload_issues = _issue_payloads(issues)
+    error_count = sum(1 for item in payload_issues if item.severity == "error")
+    warning_count = sum(1 for item in payload_issues if item.severity == "warning")
+
+    dependent_results: list[DependentCourseCheck] = []
+    if check_dependents:
+        for course_id, track, _spec, levels in dependent_courses(canonical):
+            meta = load_course_metadata(course_root_for_id(course_id))
+            track_arg = track if meta.track_axis == EXPLICIT_AXIS else ""
+            for level_name in levels:
+                level_arg = level_name if meta.level_axis == EXPLICIT_AXIS else ""
+                try:
+                    workspace = resolve_course(course_id, level_arg, track=track_arg)
+                    compile_level_export(workspace.focus_view.context())
+                except Exception as exc:  # noqa: BLE001
+                    dependent_results.append(
+                        DependentCourseCheck(course=course_id, track=track, level=level_name, ok=False, error=str(exc))
+                    )
+                else:
+                    dependent_results.append(
+                        DependentCourseCheck(course=course_id, track=track, level=level_name, ok=True)
+                    )
+
+    all_dependents_ok = all(item.ok for item in dependent_results)
+    return LibraryValidationResponse(
+        ok=(error_count == 0 and all_dependents_ok),
+        language=manifest.language if manifest else canonical,
+        version=manifest.version if manifest else None,
+        revision=library_revision(library_dir),
+        error_count=error_count,
+        warning_count=warning_count,
+        issues=payload_issues,
+        dependents_checked=check_dependents,
+        dependent_results=dependent_results,
+    )
+
+
+__all__ = [
+    "apply_library_concepts",
+    "inspect_library",
+    "search_library_concepts",
+    "validate_library",
+]

@@ -1,0 +1,46 @@
+task: tell-whose-books-are-on-the-table
+outcome: Say whether a book belongs to you, a friend, or someone else and distinguish one book from several.
+level_outcome_refs:
+- describe-familiar-people-and-places
+register: informal
+lessons:
+- type: core
+  title: Tu libro.
+  concepts:
+  - pos-tu
+  - pos-su
+  - pos-mis
+  - pos-tus
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - pos-tu
+    - pos-su
+    id: ex_85c4fbab
+    explanation: Tu identifies the person you address as tú. Su can refer to someone previously mentioned or to the person you address as usted.
+    annotated_text: '[Tu [libro](concept:libro)](concept:pos-tu). [Su [libro](concept:libro)](concept:pos-su).'
+  - type: presentation
+    presentation_concepts:
+    - pos-mis
+    - pos-tus
+    id: ex_9fbf62d0
+    explanation: Use mis for several things of yours and tus for several things belonging to the person you address as tú. Libros is plural.
+    annotated_text: '[Mis [libros](concept:libro)](concept:pos-mis). [Tus [libros](concept:libro)](concept:pos-tus).'
+  - type: utterance
+    id: ex_3300764f
+    annotated_text: '[Su [libro](concept:libro)](concept:pos-su).'
+  - type: utterance
+    id: ex_08e0c202
+    annotated_text: '[Tus [libros](concept:libro)](concept:pos-tus).'
+- type: perform
+  scenario:
+    setting: You and a friend are sorting books after class. A single book is your friend's and a stack is yours. When your friend shows you another single book, say that it belongs to Ana.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[Mi [libro](concept:libro)](concept:pos-mi)?
+    - role: learner
+      expect_annotated_text: '[Tu [libro](concept:libro)](concept:pos-tu). [Mis [libros](concept:libro)](concept:pos-mis).'
+    - role: interlocutor
+      annotated_text: ¿[Ana](concept:name-ana)?
+    - role: learner
+      expect_annotated_text: '[Su [libro](concept:libro)](concept:pos-su).'

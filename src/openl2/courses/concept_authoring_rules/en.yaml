@@ -1,0 +1,38 @@
+version: 1
+language: en
+language_name: English
+
+rules:
+  - id: noun-citation-form
+    applies_to: [lexical_concept, noun]
+    instruction: Use the plain singular citation form with no article.
+    examples:
+      correct: [table, bread, Germany, Monday]
+
+  - id: verb-citation-form
+    applies_to: [lexical_concept, verb]
+    instruction: >-
+      Use the bare infinitive with no leading "to" and no inflection. Preserve
+      a phrasal verb in its citation form.
+    examples:
+      correct: [walk, eat, get up, be late]
+      incorrect:
+        - input: to walk
+          output: walk
+          reason: Drop the infinitive marker.
+        - input: walking
+          output: walk
+          reason: Use the base form unless the entered form has an independent lexical meaning.
+
+  - id: adjective-citation-form
+    applies_to: [lexical_concept, adjective]
+    instruction: Use the base form.
+    examples:
+      correct: [big, small, happy]
+
+  - id: function-word-citation-form
+    applies_to: [skill_concept, function_word]
+    instruction: >-
+      Express the particular use as a pattern, such as on <surface>, by
+      <transport>, or at <time>, rather than returning an ambiguous isolated
+      function word.

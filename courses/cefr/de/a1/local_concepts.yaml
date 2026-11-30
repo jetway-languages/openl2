@@ -1,0 +1,340 @@
+concept_sets:
+- name: Vornamen
+  kind: lexical
+  support_only: true
+  concepts:
+  - text: Anna
+    sense: weiblicher Vorname
+    pos: proper_noun
+  - text: Lukas
+    sense: männlicher Vorname
+    pos: proper_noun
+- name: Beispielnamen und Beispieladressen
+  kind: lexical
+  support_only: true
+  concepts:
+  - text: Müller
+    sense: Familienname der Beispielperson in der Anmeldung
+    pos: proper_noun
+  - text: Schmidt
+    sense: Familienname einer Beispielperson beim Buchstabieren
+    pos: proper_noun
+  - id: migrated-die-parkstrasse-10a41b5785
+    text: die Parkstraße
+    sense: Straßenname in der fiktiven Übungsadresse
+    pos: noun
+- name: Beispielnamen für persönliche Angaben
+  kind: lexical
+  support_only: true
+  concepts:
+  - text: Anna
+    sense: weiblicher Vorname
+    pos: proper_noun
+  - text: Lukas
+    sense: männlicher Vorname
+    pos: proper_noun
+  - text: Müller
+    sense: Familienname der Beispielperson in der Anmeldung
+    pos: proper_noun
+  - text: Schmidt
+    sense: Familienname einer Beispielperson beim Buchstabieren
+    pos: proper_noun
+- name: Straßennamen für Wohnadressen
+  kind: lexical
+  support_only: true
+  concepts:
+  - id: migrated-die-parkstrasse-10a41b5785
+    text: die Parkstraße
+    sense: Straßenname in der fiktiven Übungsadresse
+    pos: noun
+- name: Den Beruf angeben
+  kind: communicative_expression
+  concepts:
+  - text: was macht <Person> beruflich
+    sense: Frage nach der beruflichen Tätigkeit einer anderen Person
+    decomposition: '[was](concept:was) macht <Person> beruflich'
+    pattern: verb -[obj]-> was; verb -[nsubj]-> person; verb -[advmod|xcomp]-> beruflich;
+      was << verb; verb << person; person << beruflich
+    was: was
+    verb: macht
+    person: <NOUN|PROPN|PRON>
+    beruflich: beruflich
+  - text: was machen Sie beruflich
+    sense: höfliche Frage nach der beruflichen Tätigkeit der angesprochenen Person
+    decomposition: '[was](concept:was) machen [Sie](concept:sie-personalpronomen-3)
+      beruflich'
+- name: Nach einem Bedarf oder Wunsch fragen
+  kind: communicative_expression
+  concepts:
+  - text: was möchten Sie
+    sense: höfliche Frage des Personals nach dem Wunsch der angesprochenen Person
+- name: Hilfe anbieten
+  kind: communicative_expression
+  concepts:
+  - text: kann ich Ihnen helfen
+    sense: höfliches Angebot, einer angesprochenen Person behilflich zu sein
+- name: Fahrkarten kaufen
+  kind: communicative_expression
+  concepts:
+  - text: wohin möchten Sie
+    sense: höfliche Frage nach dem gewünschten Reiseziel
+- name: Jemanden vorstellen
+  kind: communicative_expression
+  concepts:
+  - text: wer ist das
+    sense: Frage nach der Identität einer Person
+  - text: das ist <Name>
+    sense: Formel, mit der man eine andere Person vorstellt
+    pattern: name -[nsubj]-> das; name -[cop]-> ist; das << ist; ist << name
+    das: das
+    ist: ist
+    name: <PROPN|NOUN>
+- name: Einen einfachen Termin vereinbaren
+  kind: communicative_expression
+  concepts:
+  - text: wann können Sie
+    sense: höfliche Frage nach einem möglichen Termin
+  - text: haben Sie am <Wochentag> Zeit
+    sense: höfliche Frage nach der Verfügbarkeit an einem bestimmten Tag
+    pattern: verb -[nsubj]-> sie; verb -[obl]-> day; day -[case]-> am; verb -[obj]->
+      zeit; verb << sie; sie << am; am << day; day << zeit
+    verb: haben
+    sie: Sie
+    am: am
+    day: <NOUN|PROPN>
+    zeit: Zeit
+  - text: nein, da kann ich nicht
+    sense: Absage wegen fehlender Verfügbarkeit zum vorgeschlagenen Zeitpunkt
+- name: Ein Hotelzimmer buchen
+  kind: communicative_expression
+  concepts:
+  - text: mit oder ohne Frühstück
+    sense: Frage, ob Frühstück zur Buchung gehören soll
+  - text: haben Sie ein Zimmer frei
+    sense: höfliche Frage nach einem verfügbaren Hotelzimmer
+    decomposition: '[haben](concept:haben) Sie ein Zimmer frei'
+  - text: mit Frühstück, bitte
+    sense: höfliche Wahl einer Übernachtung einschließlich Frühstück
+  - text: für wie viele Nächte
+    sense: Frage nach der gewünschten Anzahl der Übernachtungen bei einer Zimmerbuchung
+- name: Eine Zahlungsart wählen
+  kind: communicative_expression
+  concepts:
+  - text: wie möchten Sie zahlen
+    sense: höfliche Frage nach der gewünschten Zahlungsart
+  - text: kann ich mit Karte zahlen
+    sense: Frage, ob die Bezahlung mit einer Karte möglich ist
+  - text: mit Karte, bitte
+    sense: höfliche Wahl der Kartenzahlung
+- name: Im Notfall um Hilfe bitten
+  kind: communicative_expression
+  concepts:
+  - text: was ist passiert
+    sense: Frage nach dem Ereignis, das zur aktuellen Situation geführt hat
+  - text: brauchen Sie einen Arzt oder die Polizei
+    sense: Frage, welche Art von Notfallhilfe benötigt wird
+  - text: es ist ein Notfall
+    sense: dringende Mitteilung, dass sofortige Hilfe erforderlich ist
+  - text: ich brauche einen Arzt
+    sense: dringende Bitte um ärztliche Hilfe
+    decomposition: ich [brauche](concept:brauchen) einen Arzt
+  - text: rufen Sie bitte die Polizei
+    sense: höfliche dringende Aufforderung, die Polizei zu verständigen
+- name: Das Herkunftsland angeben
+  kind: communicative_expression
+  concepts:
+  - text: woher kommen Sie
+    sense: Frage nach dem Herkunftsland einer Person
+    decomposition: '[woher](concept:woher) [kommen](concept:kommen) [Sie](concept:sie-personalpronomen-3)'
+- name: Den Wohnort angeben
+  kind: communicative_expression
+  concepts:
+  - text: wo wohnen Sie
+    sense: Frage nach dem Wohnort einer Person
+    decomposition: '[wo](concept:wo) [wohnen](concept:wohnen) [Sie](concept:sie-personalpronomen-3)'
+- name: Nach einem Preis fragen
+  kind: communicative_expression
+  concepts:
+  - text: wie viel kostet <Gegenstand>
+    sense: konventionelle Frage nach dem Preis eines Gegenstands
+    decomposition: '[wie viel](concept:wie-viel) kostet <Gegenstand>'
+    pattern:
+      any_of:
+      - verb -[advmod]-> wie; verb -[obj|advmod]-> viel; verb -[nsubj|obj]-> item;
+        wie << viel; viel << verb; verb << item
+      - verb -[obj|advmod]-> viel; viel -[advmod]-> wie; verb -[nsubj|obj]-> item;
+        wie << viel; viel << verb; verb << item
+    wie: wie
+    viel: viel
+    verb: kostet
+    item: <NOUN|PROPN|PRON>
+- name: Einen Preis mit kosten angeben
+  kind: communicative_expression
+  description: Eine feste Preisangabe für einen bereits genannten oder gezeigten Gegenstand;
+    der Betrag wird als Zahl eingesetzt.
+  concepts:
+  - id: migrated-das-kostet-zahl-euro-2237954bcc
+    text: das kostet <Zahl> Euro
+    sense: konventionelle Angabe des Preises eines bereits genannten oder gezeigten
+      Gegenstands in Euro; nur der Zahlenbetrag wird ausgetauscht
+    decomposition: das kostet <Zahl> [Euro](concept:euro-waehrung)
+    pattern: verb -[nsubj]-> das; verb -[obj|obl]-> euro; euro -[nummod]-> num; das
+      << verb; verb << num; num << euro
+    das: das
+    verb: kostet
+    num: <NUM>
+    euro: Euro
+- name: Sich vorstellen
+  kind: communicative_expression
+  concepts:
+  - text: ich heiße <Name>
+    sense: Formel, mit der man sich mit seinem Namen vorstellt
+    decomposition: '[ich](concept:ich) [heiße](concept:heißen) <Name>'
+    pattern: verb -[nsubj]-> ich; verb -[obj|xcomp|appos|obl]-> name; ich << verb;
+      verb << name
+    ich: ich
+    verb: heiße
+    name: <PROPN|NOUN>
+- name: Um Wiederholung und langsameres Sprechen bitten
+  kind: communicative_expression
+  concepts:
+  - id: migrated-können-sie-das-bitte-wiederholen-376bcdf352
+    text: können Sie das bitte wiederholen
+    sense: höfliche Bitte, das Gesagte zu wiederholen
+    decomposition: können [Sie](concept:sie-personalpronomen-3)
+      das [bitte](concept:bitte-hoeflich) wiederholen
+  - text: bitte sprechen Sie langsamer
+    sense: höfliche Bitte um ein niedrigeres Sprechtempo
+    decomposition: bitte [sprechen](concept:sprechen) [Sie](concept:sie-personalpronomen-3)
+      langsamer
+- name: Nach Öffnungszeiten fragen
+  kind: communicative_expression
+  concepts:
+  - text: wie sind die Öffnungszeiten
+    sense: höfliche Frage nach den Zeiten, zu denen ein Betrieb geöffnet ist
+- name: Nach Hoteleinrichtungen fragen
+  kind: communicative_expression
+  concepts:
+  - text: gibt es hier <Einrichtung>
+    sense: Frage nach dem Vorhandensein einer Einrichtung am aktuellen Ort
+    pattern: verb -[expl|nsubj]-> es; verb -[advmod]-> hier; verb -[obj]-> item; verb
+      << es; es << hier; hier << item
+    verb: gibt
+    es: es
+    hier: hier
+    item: <NOUN>
+- name: Nach einem unbekannten Gegenstand fragen
+  kind: communicative_expression
+  concepts:
+  - text: was ist das
+    sense: Frage nach der Bezeichnung eines unbekannten Gegenstands
+  - text: wie heißt das auf Deutsch
+    sense: Frage nach der deutschen Bezeichnung eines Gegenstands
+- name: Nach dem Namen fragen
+  kind: communicative_expression
+  concepts:
+  - text: wie heißen Sie
+    sense: höfliche Frage nach dem Namen einer Person
+    decomposition: '[wie](concept:wie) [heißen](concept:heißen) [Sie](concept:sie-personalpronomen-3)'
+  - text: wie heißt du
+    sense: vertraute Frage nach dem Namen einer Person
+    decomposition: '[wie](concept:wie) [heißt](concept:heißen)
+      [du](concept:du)'
+- name: Ein Verkehrsmittel angeben
+  kind: communicative_expression
+  concepts:
+  - text: wie fahren Sie
+    sense: höfliche Frage nach der gewählten Art der Fortbewegung
+    decomposition: '[wie](concept:wie) [fahren](concept:fahren) [Sie](concept:sie-personalpronomen-3)'
+- name: Nach einer Eigenschaft fragen
+  kind: communicative_expression
+  concepts:
+  - text: wie ist <Ort>
+    sense: Frage danach, wie ein bereits benannter Ort oder Raum beschaffen ist
+    pattern:
+      any_of:
+      - wie -[cop]-> ist; wie -[nsubj]-> place; wie << ist; ist << place
+      - ist -[advmod]-> wie; ist -[nsubj]-> place; wie << ist; ist << place
+      - place -[advmod]-> wie; place -[cop]-> ist; wie << ist; ist << place
+    wie: wie
+    ist: ist
+    place: <NOUN|PROPN>
+- name: Eine gemeinsame Aktivität vorschlagen
+  kind: communicative_expression
+  concepts:
+  - text: gehen wir <Infinitiv>
+    sense: Vorschlag, gemeinsam zu einer Aktivität wie Schwimmen zu gehen
+    pattern: verb -[nsubj]-> wir; verb -[xcomp]-> action; verb << wir; wir << action
+    verb: gehen
+    wir: wir
+    action: <VERB, VerbForm=Inf>
+- name: Persönliche Angaben bei der Anmeldung
+  kind: communicative_expression
+  concepts:
+  - text: ist das richtig
+    sense: Frage, ob eine wiedergegebene Angabe stimmt
+  - text: ja, das ist richtig
+    sense: Bestätigung, dass eine wiedergegebene Angabe stimmt
+  - text: wie alt sind Sie
+    sense: höfliche Frage nach dem Alter der angesprochenen Person
+- name: Angaben klären und korrigieren
+  kind: communicative_expression
+  concepts:
+  - text: ich verstehe nicht
+    sense: Mitteilung, dass man das Gesagte nicht versteht
+- name: Das Alter angeben
+  kind: communicative_expression
+  concepts:
+  - text: ich bin <Alter> Jahre alt
+    sense: Formel, mit der man sein Alter nennt
+    decomposition: ich bin <Alter> [Jahre](concept:das-jahr) [alt](concept:alt)
+    pattern: alt -[nsubj]-> ich; alt -[cop]-> bin; alt -[obl|nmod|advmod]-> jahre;
+      jahre -[nummod]-> age; ich << bin; bin << age; age << jahre; jahre << alt
+    ich: ich
+    bin: bin
+    age: <NUM>
+    jahre: Jahre
+    alt: alt
+- name: Um Hilfe oder einen Gegenstand bitten
+  kind: communicative_expression
+  concepts:
+  - id: hilfe-erbitten-formell
+    text: können Sie mir helfen
+    sense: höfliche Bitte an eine formell angesprochene Person, einem bei einer aktuellen
+      Schwierigkeit zu helfen
+    decomposition: können Sie mir [helfen](concept:helfen-unterstuetzen)
+  - id: gegenstand-erbitten-formell
+    text: kann ich bitte <Gegenstand> haben
+    sense: höfliche Bitte, einen bezeichneten Gegenstand ausgehändigt zu bekommen
+    pattern: haben -[aux]-> kann; haben -[nsubj]-> ich; haben -[advmod]-> bitte; haben
+      -[obj]-> item; kann << ich; ich << bitte; bitte << item; item << haben
+    kann: kann
+    ich: ich
+    bitte: bitte
+    item: <NOUN>
+    haben: haben
+- name: Alltagsausdrücke
+  kind: communicative_expression
+  concepts:
+  - kind: communicative_expression
+    text: ich möchte <Speise oder Getränk> bitte
+    sense: höfliche Bestellung einer Speise oder eines Getränks im Restaurant
+    decomposition: '[ich möchte](concept:ich-möchte) <Speise oder Getränk> [bitte](concept:bitte-hoeflich)'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> ich; verb -[obj]-> item; verb -[advmod|discourse]-> bitte;
+        ich << verb; verb << item; item << bitte
+      - verb -[nsubj]-> ich; verb -[obj]-> item; item -[appos|advmod]-> bitte; ich
+        << verb; verb << item; item << bitte
+    ich: ich
+    verb: möchte
+    item: <NOUN|PROPN>
+    bitte: bitte
+  - kind: communicative_expression
+    text: wann fährt <Verkehrsmittel>
+    sense: Frage nach der Abfahrtszeit eines Verkehrsmittels
+    pattern: verb -[advmod]-> wann; verb -[nsubj]-> transport; wann << verb; verb
+      << transport
+    wann: wann
+    verb: fährt
+    transport: <NOUN|PROPN>

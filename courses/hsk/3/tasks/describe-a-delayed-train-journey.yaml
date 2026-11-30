@@ -1,0 +1,124 @@
+task: hsk.3.zh-cn.describe-a-delayed-train-journey
+outcome: explain how long a train was delayed and when it finally arrived
+level_outcome_refs:
+- travel-and-transport
+register: informal
+lessons:
+- type: core
+  title: 我们直到九点才出发。
+  concepts:
+  - zh-concept-91
+  - 终于
+  - 晚点
+  - zh-concept-92
+  exercises:
+  - type: utterance
+    id: ex_ad9dc5af
+    text: 火车晚点了。
+    annotated_text: '[[火车](concept:火车)[晚点](concept:晚点)了](concept:zh-concept-5)。'
+  - type: presentation
+    presentation_concepts:
+    - zh-concept-92
+    id: ex_e3a55e42
+    explanation: '`直到` means “until” or “right up to”. With `才`, it shows an action does not happen before that point: here, you do not leave until nine.'
+    text: 我们直到九点才出发。
+    annotated_text: '[我们](concept:我们)[直到[[九](concept:九)点](concept:zh-concept)才[出发](concept:出发)](concept:zh-concept-92)。'
+  - type: utterance
+    id: ex_e3a55e42_focus2
+    text: 火车终于到了。
+    annotated_text: '[[火车](concept:火车)[终于](concept:终于)[到](concept:到)了](concept:zh-concept-5)。'
+  - type: presentation
+    presentation_concepts:
+    - zh-concept-91
+    id: ex_98e17c0b
+    explanation: '`直到` introduces the point where a situation ends. Here, the waiting continues until the train arrives.'
+    text: 我在车站等，直到火车到了。
+    annotated_text: '[我](concept:我)[在[车站](concept:车站)](concept:zh-concept-7)[等](concept:等)，[直到[[火车](concept:火车)[到](concept:到)了](concept:zh-concept-5)](concept:zh-concept-91)。'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: 跟朋友说火车晚点
+    setting: After a delayed journey, a friend asks what happened. Your train was scheduled to arrive at six, but arrived at nine after a three-hour delay. Explain the delay and say what you want to do now.
+    turns:
+    - role: friend
+      text: 你的火车怎么样？
+      annotated_text: '[[[你](concept:你)的[火车](concept:火车)](concept:zh-concept-10)怎么样](concept:zh-concept-24)？'
+    - role: learner
+      expect: 火车晚点了。
+      expect_annotated_text: '[[火车](concept:火车)[晚点](concept:晚点)了](concept:zh-concept-5)。'
+    - role: friend
+      text: 晚点了几个小时？
+      annotated_text: '[[晚点](concept:晚点)了](concept:zh-concept-53)[几](concept:几)[个](concept:个)[小时](concept:小时)？'
+    - role: learner
+      expect: 晚点了三个小时，火车直到九点才到。
+      expect_annotated_text: '[[晚点](concept:晚点)了](concept:zh-concept-53)[三](concept:三)[个](concept:个)[小时](concept:小时)，[火车](concept:火车)[直到[[九](concept:九)点](concept:zh-concept)才[到](concept:到)](concept:zh-concept-92)。'
+    - role: friend
+      text: 你现在想做什么？
+      annotated_text: '[你](concept:你)[现在](concept:现在)[想[做](concept:做)[什么](concept:什么)](concept:zh-concept-12)？'
+    - role: learner
+      expect: 终于到了！我想回家休息。
+      expect_annotated_text: '[[终于](concept:终于)[到](concept:到)了](concept:zh-concept-5)！[我](concept:我)[想[回](concept:回)[家](concept:家-住所)[休息](concept:休息)](concept:zh-concept-12)。'
+- type: listening
+  name: delayed-train-update
+  title: 火车晚点了
+  introduction: Listen to a short phone update about a delayed train. Note how long the delay was and when the train finally arrived.
+  speakers:
+  - id: friend
+    name: 李月
+    voice_gender: female
+  - id: traveler
+    name: 王明
+    voice_gender: male
+  cues:
+  - id: hsk3-train-listen-1
+    speaker: friend
+    text: 你到了吗？火车怎么样？
+    annotated_text: '[你](concept:你)[[到](concept:到)了](concept:zh-concept-53)[吗](concept:吗)？[[火车](concept:火车)怎么样](concept:zh-concept-24)？'
+  - id: hsk3-train-listen-2
+    speaker: traveler
+    text: 火车晚点了三个小时，我终于到了。
+    annotated_text: '[火车](concept:火车)[[晚点](concept:晚点)了](concept:zh-concept-53)[三](concept:三)[个](concept:个)[小时](concept:小时)，[我](concept:我)[终于](concept:终于)[[到](concept:到)了](concept:zh-concept-53)。'
+  - id: hsk3-train-listen-3
+    speaker: friend
+    text: 火车几点到了？
+    annotated_text: '[火车](concept:火车)[几点](concept:几点)[[到](concept:到)了](concept:zh-concept-53)？'
+  - id: hsk3-train-listen-4
+    speaker: traveler
+    text: 火车直到九点才到。
+    annotated_text: '[火车](concept:火车)[直到[[九](concept:九)点](concept:zh-concept)才[到](concept:到)](concept:zh-concept-92)。'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: How many hours was the train delayed?
+    reference_answer: Three hours.
+  - question_language: instruction
+    response_language: instruction
+    question: When did the train finally arrive?
+    reference_answer: Not until nine o’clock.
+- type: expansion
+  title: 现在开始检票。
+  name: tickets delays and connections
+  concepts:
+  - 检票
+  - 站-noun
+  - 行李
+  - 起飞
+  exercises:
+  - type: utterance
+    id: ex_hsk3_train_check_tickets
+    text: 现在开始检票。
+    annotated_text: '[现在](concept:现在)[开始](concept:开始)[检票](concept:检票)。'
+  - type: utterance
+    id: ex_ad9dc5af_part2
+    text: 谢谢，请帮我拿行李。
+    annotated_text: '[谢谢](concept:谢谢)，[请](concept:请)[帮](concept:帮)[我](concept:我)[拿](concept:拿)[行李](concept:行李)。'
+  - type: utterance
+    id: ex_ad9dc5af_part3
+    text: 这个站离机场很近。
+    annotated_text: '[这个](concept:这个)[站](concept:站-noun)[离](concept:离)[机场](concept:机场)[很[近](concept:近)](concept:zh-concept-21)。'
+  - type: utterance
+    id: ex_ad9dc5af_part4
+    text: 飞机十点起飞，我们八点去机场吧。
+    annotated_text: '[飞机](concept:飞机)[[十](concept:十)点](concept:zh-concept)[起飞](concept:起飞)，[[我们](concept:我们)[[八](concept:八)点](concept:zh-concept)[去](concept:去)[机场](concept:机场)吧](concept:zh-concept-6)。'

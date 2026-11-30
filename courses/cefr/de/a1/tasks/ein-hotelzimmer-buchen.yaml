@@ -1,0 +1,94 @@
+task: cefr.a1.de.ein-hotelzimmer-buchen
+outcome: ask whether a hotel has a room and request it for a simple number of nights
+level_outcome_refs:
+- handle-basic-service-transaction
+register: formal
+lessons:
+- type: core
+  title: Haben Sie ein Zimmer frei?
+  concepts:
+  - ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ
+  - die Nacht
+  - für <Akkusativ>
+  - haben Sie ein Zimmer frei
+  - mit Frühstück, bitte
+  - mit oder ohne Frühstück
+  - für wie viele Nächte
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - haben Sie ein Zimmer frei
+    id: ex_da4490b1
+    explanation: '`Haben Sie ein Zimmer frei?` asks whether a room is available. `haben` means have and `frei` means available here, not free of charge.'
+    text: Haben Sie ein Zimmer frei?
+    annotated_text: '[Haben Sie ein Zimmer frei](concept:haben Sie ein Zimmer frei)?'
+  - type: presentation
+    presentation_concepts:
+    - ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ
+    id: DE020-EX002
+    explanation: 'For the thing you would like, use `ein` with a neuter noun: `Ich möchte ein Zimmer`. Compare masculine `einen Kaffee`, feminine `eine Suppe` and neuter `ein Zimmer`. These are the accusative forms used for the requested object.'
+    text: Ich möchte ein Zimmer.
+    annotated_text: '[Ich möchte](concept:ich-möchte) [ein [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ).'
+  - type: presentation
+    presentation_concepts:
+    - die Nacht
+    - für <Akkusativ>
+    id: DE020-EX003
+    explanation: '`die Nacht` is a night; the plural is `Nächte`. For a hotel stay, nights count overnight stays. Reuse the known number-plus-plural pattern: `zwei Nächte`. `Für` introduces the intended duration and takes an accusative complement: `Für zwei Nächte`. It answers how long the stay is, not when it begins. For one night, reuse feminine `eine`: `Für eine Nacht`.'
+    text: Für zwei Nächte.
+    annotated_text: '[Für [[zwei](concept:zwei) [Nächte](concept:die Nacht)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82)](concept:für <Akkusativ>).'
+  - type: presentation
+    presentation_concepts:
+    - mit Frühstück, bitte
+    id: DE020-EX004
+    explanation: '`Mit Frühstück, bitte` requests breakfast with the room. `mit` means with; this answers a choice about breakfast.'
+    text: Mit Frühstück, bitte.
+    annotated_text: '[Mit Frühstück, bitte](concept:mit Frühstück, bitte).'
+  - type: presentation
+    presentation_concepts:
+    - mit oder ohne Frühstück
+    id: de-a1-breakfast-choice
+    explanation: '`Mit oder ohne Frühstück?` asks with or without breakfast. Choose `Mit Frühstück, bitte` when you want breakfast included.'
+    text: Mit oder ohne Frühstück?
+    annotated_text: '[Mit oder ohne Frühstück](concept:mit oder ohne Frühstück)?'
+  - type: presentation
+    presentation_concepts:
+    - für wie viele Nächte
+    id: de-a1-nights-question
+    explanation: '`Für wie viele Nächte?` asks how many nights you want to stay. The receptionist needs a number, not a clock time; answer with `Für zwei Nächte` or another prepared number.'
+    text: Für wie viele Nächte?
+    annotated_text: '[Für wie viele Nächte](concept:für wie viele Nächte)?'
+  - type: utterance
+    id: de-a1-duration-single-night
+    text: Für eine Nacht.
+    annotated_text: '[Für [eine [Nacht](concept:die Nacht)](concept:eine-nomen-feminin-unbestimmter-artikel-im-akkusativ)](concept:für <Akkusativ>).'
+  - type: utterance
+    id: de-a1-neuter-article-book
+    text: Ich möchte ein Buch.
+    annotated_text: '[Ich möchte](concept:ich-möchte) [ein [Buch](concept:migrated-das-buch-811e0ee92d)](concept:ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Ein Zimmer buchen
+    setting: You book a simple hotel room at reception.
+    turns:
+    - role: receptionist
+      text: Guten Tag.
+      annotated_text: '[Guten Tag](concept:guten Tag).'
+    - role: learner
+      expect: Haben Sie ein Zimmer frei?
+      expect_annotated_text: '[Haben Sie ein Zimmer frei](concept:haben Sie ein Zimmer frei)?'
+    - role: receptionist
+      text: Ja. Für wie viele Nächte?
+      annotated_text: '[Ja](concept:ja-antwort). [Für wie viele Nächte](concept:für wie viele Nächte)?'
+    - role: learner
+      expect: Für drei Nächte.
+      expect_annotated_text: '[Für [[drei](concept:drei) [Nächte](concept:die Nacht)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82)](concept:für <Akkusativ>).'
+    - role: receptionist
+      text: Mit oder ohne Frühstück?
+      annotated_text: '[Mit oder ohne Frühstück](concept:mit oder ohne Frühstück)?'
+    - role: learner
+      expect: Mit Frühstück, bitte.
+      expect_annotated_text: '[Mit Frühstück, bitte](concept:mit Frühstück, bitte).'

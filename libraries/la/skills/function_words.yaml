@@ -1,0 +1,74 @@
+concept_sets:
+- name: Praepositiones loci et motus
+  kind: skill
+  skill:
+    type: function_words
+    name: Praepositiones loci et motus
+    description: 'Select spatial relation and case: in plus ablative locates an event; in plus accusative marks entry/destination, ad an approached goal, ex an origin. A filler is a complete case-marked noun phrase, including agreeing modifiers. Movement within a place still permits in plus ablative. This frame does not generate noun endings. Transfer checks: in horto ambulat: movement occurring inside the garden; in villam intrat: entry into the house. Invalid: in hortum ambulat when the intended meaning is walking within the garden, not entering it. Level 1 forms have explicit lesson ownership, learner explanations, nested lexical/morphological annotations, and contextual production. Later-level forms remain inventory until their tasks are authored. Slot names express grammatical constraints but are not a grammar-enforcement engine.'
+  description: 'Select spatial relation and case: in plus ablative locates an event; in plus accusative marks entry/destination, ad an approached goal, ex an origin. A filler is a complete case-marked noun phrase, including agreeing modifiers. Movement within a place still permits in plus ablative. This frame does not generate noun endings. Transfer checks: in horto ambulat: movement occurring inside the garden; in villam intrat: entry into the house. Invalid: in hortum ambulat when the intended meaning is walking within the garden, not entering it. Level 1 forms have explicit lesson ownership, learner explanations, nested lexical/morphological annotations, and contextual production. Later-level forms remain inventory until their tasks are authored. Slot names express grammatical constraints but are not a grammar-enforcement engine.'
+  concepts:
+  - id: in
+    text: in <locus ablativo>
+    sense: locus ubi
+    pattern: loc -[case]-> prep; prep << loc
+    prep: in
+    loc: <NOUN|PROPN|PRON|ADJ, Case=Abl|Dat|Nom>
+  - id: in-2
+    text: in <locus accusativo>
+    sense: motus in locum
+    pattern: loc -[case]-> prep; prep << loc
+    prep: in
+    loc: <NOUN|PROPN|PRON|ADJ, Case=Acc>
+  - id: ad
+    text: ad <meta accusativo>
+    sense: motus ad metam
+    pattern: loc -[case]-> prep; prep << loc
+    prep: ad
+    loc: <NOUN|PROPN|PRON|ADJ, Case=Acc>
+  - id: ex
+    text: ex <origo ablativo>
+    sense: motus e loco
+    pattern: loc -[case]-> prep; prep << loc
+    prep: ex/e
+    loc: <NOUN|PROPN|PRON|ADJ, Case=Abl|Dat|Nom>
+- name: Societatem cum praepositione exprimere
+  kind: skill
+  skill:
+    type: function_words
+    name: Societatem cum praepositione exprimere
+    description: 'Express accompaniment with cum plus a noun phrase in the ablative; inflection and adjective agreement are independently prepared. Bound this introduction to noun-phrase companions; fused personal-pronoun forms such as mecum need their own later model. Transfer checks: cum amico ambulat: walks with a friend; cum puellis ludit: plays with the girls. Invalid: cum amicum: cum requires ablative. Level 1 forms have explicit lesson ownership, learner explanations, nested lexical/morphological annotations, and contextual production. Later-level forms remain inventory until their tasks are authored. Slot names express grammatical constraints but are not a grammar-enforcement engine.'
+  description: 'Express accompaniment with cum plus a noun phrase in the ablative; inflection and adjective agreement are independently prepared. Bound this introduction to noun-phrase companions; fused personal-pronoun forms such as mecum need their own later model. Transfer checks: cum amico ambulat: walks with a friend; cum puellis ludit: plays with the girls. Invalid: cum amicum: cum requires ablative. Level 1 forms have explicit lesson ownership, learner explanations, nested lexical/morphological annotations, and contextual production. Later-level forms remain inventory until their tasks are authored. Slot names express grammatical constraints but are not a grammar-enforcement engine.'
+  concepts:
+  - id: cum
+    text: cum <socius ablativo>
+    sense: societas
+    pattern: soc -[case]-> prep; prep << soc
+    prep: cum
+    soc: <NOUN|PROPN|PRON|ADJ, Case=Abl|Dat|Nom>
+- name: Demonstrativa
+  kind: skill
+  skill:
+    type: function_words
+    name: Demonstrativa
+    description: Point to nearer, farther, and previously mentioned referents using hic, ille, and is.
+  concepts:
+  - id: la-l3-demonstrativa-hic
+    text: hic miles est fortis
+    sense: identify a nearby or immediate referent using the demonstrative hic, haec, hoc
+    pattern:
+      any_of:
+      - noun -[det]-> dem
+      - verb -[nsubj|obj|obl|obl:arg]-> dem
+    noun: <NOUN|PROPN>
+    verb: <VERB|ADJ|NOUN>
+    dem: <DET|PRON, lemma=hic>
+  - id: la-l3-demonstrativa-ille-is
+    text: ille rex est sapiens
+    sense: point to a distant or previously mentioned referent using ille, illa, illud or is, ea, id
+    pattern:
+      any_of:
+      - noun -[det]-> dem
+      - verb -[nsubj|obj|obl|obl:arg]-> dem
+    noun: <NOUN|PROPN>
+    verb: <VERB|ADJ|NOUN>
+    dem: <DET|PRON, lemma=ille|is>

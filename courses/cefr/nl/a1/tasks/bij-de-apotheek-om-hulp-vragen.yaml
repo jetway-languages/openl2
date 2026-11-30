@@ -1,0 +1,118 @@
+task: cefr.a1.nl.bij-de-apotheek-om-hulp-vragen
+outcome: state a simple health problem and ask a pharmacist for help
+level_outcome_refs:
+- handle-basic-service-transaction
+- state-immediate-need
+register: formal
+lessons:
+- type: core
+  title: Ik heb hoofdpijn.
+  concepts:
+  - ik heb <klacht>
+  - de buikpijn
+  - Hoe vaak moet ik dit nemen?
+  - Hebt u iets tegen <klacht>?
+  - de hoofdpijn
+  - <aantal> keer per dag
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - ik heb <klacht>
+    - de hoofdpijn
+    id: ex_d426dc40
+    explanation: '`Hoofdpijn` means “headache”. Use `ik heb` followed by a symptom, without `een` for these pain words: `ik heb hoofdpijn`. Change the symptom to describe a different complaint.'
+    text: Ik heb hoofdpijn.
+    annotated_text: '[Ik heb [hoofdpijn](concept:de hoofdpijn)](concept:ik heb <klacht>).'
+  - type: presentation
+    presentation_concepts:
+    - de buikpijn
+    - ik heb <klacht>
+    id: ex_b9d85692
+    explanation: '`Ik heb buikpijn` means “I have a stomach ache.” `Buikpijn` names pain in the abdomen.'
+    text: Ik heb buikpijn.
+    annotated_text: '[Ik heb [buikpijn](concept:de buikpijn)](concept:ik heb <klacht>).'
+  - type: presentation
+    presentation_concepts:
+    - Hoe vaak moet ik dit nemen?
+    id: ex_fce324e7
+    explanation: '`Hoe vaak moet ik dit nemen?` means “How often should I take this?” `Dit` refers to the medicine being discussed. An answer such as `twee keer per dag` means “twice a day.”'
+    text: Hoe vaak moet ik dit nemen?
+    annotated_text: '[Hoe vaak moet ik dit nemen?](concept:Hoe vaak moet ik dit nemen?)'
+  - type: presentation
+    presentation_concepts:
+    - Hebt u iets tegen <klacht>?
+    - de hoofdpijn
+    id: ex_5276dd9e
+    explanation: '`Hebt u iets tegen hoofdpijn?` means “Do you have something for a headache?” Put the complaint after `tegen`, “for” in this treatment request.'
+    text: Hebt u iets tegen hoofdpijn?
+    annotated_text: '[Hebt u iets tegen [hoofdpijn](concept:de hoofdpijn)?](concept:Hebt u iets tegen <klacht>?)'
+  - type: presentation
+    presentation_concepts:
+    - <aantal> keer per dag
+    id: daily-frequency
+    explanation: '`Twee keer per dag` means “twice a day”. Put the number before `keer per dag` to give a daily frequency. Repeat it as a question to check an instruction.'
+    text: Twee keer per dag.
+    annotated_text: '[[Twee](concept:twee) keer per dag](concept:<aantal> keer per dag).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Bij de apotheek
+    setting: At a pharmacy, ask for help with a headache. After checking what is suitable, the pharmacist offers an imaginary medicine. Ask how often to take it.
+    turns:
+    - role: pharmacist
+      text: Waarmee kan ik u helpen?
+      annotated_text: '[Waarmee kan ik u helpen](concept:waarmee kan ik u helpen)?'
+    - role: learner
+      expect: Ik heb hoofdpijn.
+      expect_annotated_text: '[Ik heb [hoofdpijn](concept:de hoofdpijn)](concept:ik heb <klacht>).'
+    - role: pharmacist
+      text: Natuurlijk.
+      annotated_text: '[Natuurlijk](concept:natuurlijk).'
+    - role: learner
+      expect: Hebt u iets tegen hoofdpijn?
+      expect_annotated_text: '[Hebt u iets tegen [hoofdpijn](concept:de hoofdpijn)?](concept:Hebt u iets tegen <klacht>?)'
+    - role: pharmacist
+      text: Hier alstublieft.
+      annotated_text: '[Hier alstublieft](concept:hier alstublieft).'
+    - role: learner
+      expect: Hoe vaak moet ik dit nemen?
+      expect_annotated_text: '[Hoe vaak moet ik dit nemen?](concept:Hoe vaak moet ik dit nemen?)'
+    - role: pharmacist
+      text: Twee keer per dag.
+      annotated_text: '[[Twee](concept:twee) keer per dag](concept:<aantal> keer per dag).'
+    - role: learner
+      expect: Twee keer per dag?
+      expect_annotated_text: '[[Twee](concept:twee) keer per dag](concept:<aantal> keer per dag)?'
+    - role: pharmacist
+      text: Ja.
+      annotated_text: '[Ja](concept:ja).'
+    - role: learner
+      expect: Dank u wel.
+      expect_annotated_text: '[Dank u wel](concept:dank u wel).'
+- type: expansion
+  title: Hebt u iets tegen keelpijn?
+  name: Ask about more health complaints
+  concepts:
+  - de keelpijn
+  - de koorts
+  - de verkoudheid
+  - de hoest
+  exercises:
+  - type: utterance
+    id: ex_82cf3f76
+    text: Hebt u iets tegen keelpijn?
+    annotated_text: '[Hebt u iets tegen [keelpijn](concept:de keelpijn)?](concept:Hebt u iets tegen <klacht>?)'
+  - type: utterance
+    id: ex_f6eeefe2
+    text: Hebt u iets tegen koorts?
+    annotated_text: '[Hebt u iets tegen [koorts](concept:de koorts)?](concept:Hebt u iets tegen <klacht>?)'
+  - type: utterance
+    id: ex_a0b4de10
+    text: Hebt u iets tegen verkoudheid?
+    annotated_text: '[Hebt u iets tegen [verkoudheid](concept:de verkoudheid)?](concept:Hebt u iets tegen <klacht>?)'
+  - type: utterance
+    id: ex_d33eac79
+    text: Hebt u iets tegen hoest?
+    annotated_text: '[Hebt u iets tegen [hoest](concept:de hoest)?](concept:Hebt u iets tegen <klacht>?)'

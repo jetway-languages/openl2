@@ -1,0 +1,81 @@
+task: cefr.a1.nl.een-hotelkamer-boeken
+outcome: request a hotel room for tonight, give a surname at check-in and collect the key
+level_outcome_refs:
+- handle-basic-service-transaction
+register: formal
+lessons:
+- type: core
+  title: Ik wil graag een kamer.
+  introduction: Reuse the contact-field question and surname answer at reception. The receptionist points to the surname field in your check-in entry. The practice surname is Bos.
+  concepts:
+  - de kamer
+  - vannacht
+  - Mag ik <gevraagd voorwerp>?
+  - <gevraagd voorwerp> graag
+  - voor <nacht>
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - de kamer
+    id: NL020-EX001
+    explanation: '`De kamer` is a hotel room. Reuse `ik wil graag ...` to request one: `Ik wil graag een kamer`. The requested item can change while the request stays the same.'
+    text: Ik wil graag een kamer.
+    annotated_text: '[Ik wil graag [een [kamer](concept:de kamer)](concept:een <zelfstandig naamwoord>)](concept:ik wil graag <bestelling>).'
+  - type: presentation
+    presentation_concepts:
+    - vannacht
+    - voor <nacht>
+    id: NL020-EX002
+    explanation: '`Vannacht` means “tonight” here: the coming night. Add `voor` (“for”) to specify the night of a hotel stay: `voor vannacht`.'
+    text: Voor vannacht.
+    annotated_text: '[Voor [vannacht](concept:vannacht)](concept:voor <nacht>).'
+  - type: presentation
+    presentation_concepts:
+    - Mag ik <gevraagd voorwerp>?
+    id: NL020-EX003
+    explanation: '`Mag ik ...?` politely asks to receive an object. Put the requested noun phrase after `mag ik`: `Mag ik de sleutel?` The key is already familiar vocabulary; the same request works for a menu or receipt once those nouns are prepared.'
+    text: Mag ik de sleutel?
+    annotated_text: '[Mag ik [de sleutel](concept:object-key)?](concept:Mag ik <gevraagd voorwerp>?)'
+  - type: presentation
+    presentation_concepts:
+    - <gevraagd voorwerp> graag
+    id: NL020-EX004
+    explanation: 'A short polite request can put the requested object first and `graag` after it: `De sleutel graag`. The object can change; this use of `graag` politely marks the request.'
+    text: De sleutel graag.
+    annotated_text: '[[De sleutel](concept:object-key) graag](concept:<gevraagd voorwerp> graag).'
+  - type: utterance
+    id: formal-surname-check
+    text: Wat is de achternaam?
+    annotated_text: '[Wat is [de achternaam](concept:registration-last-name)?](concept:Wat is <registratiegegeven>?)'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Bij de hotelreceptie
+    setting: At a small hotel, ask for a room for tonight. Give the practice surname Bos for the check-in entry, then request the key.
+    turns:
+    - role: receptionist
+      text: Kan ik u helpen?
+      annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
+    - role: learner
+      expect: Ik wil graag een kamer, voor vannacht.
+      expect_annotated_text: '[Ik wil graag [een [kamer](concept:de kamer)](concept:een <zelfstandig naamwoord>)](concept:ik wil graag <bestelling>), [voor [vannacht](concept:vannacht)](concept:voor <nacht>).'
+    - role: receptionist
+      text: Wat is de achternaam?
+      annotated_text: '[Wat is [de achternaam](concept:registration-last-name)?](concept:Wat is <registratiegegeven>?)'
+    - role: learner
+      expect: Mijn achternaam is Bos.
+      expect_annotated_text: '[Mijn [achternaam](concept:registration-last-name) is [Bos](concept:Bos).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+    - role: receptionist
+      text: Ja. Dank u wel.
+      annotated_text: '[Ja](concept:ja). [Dank u wel](concept:dank u wel).'
+    - role: learner
+      expect: Mag ik de sleutel?
+      expect_annotated_text: '[Mag ik [de sleutel](concept:object-key)?](concept:Mag ik <gevraagd voorwerp>?)'
+    - role: receptionist
+      text: Natuurlijk, hier alstublieft.
+      annotated_text: '[Natuurlijk](concept:natuurlijk), [hier alstublieft](concept:hier alstublieft).'
+    - role: learner
+      expect: Dank u wel.
+      expect_annotated_text: '[Dank u wel](concept:dank u wel).'

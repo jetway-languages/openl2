@@ -1,0 +1,19 @@
+{
+  "name": "openl2-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "publish:sites": "PYTHONPATH=../src python3 scripts/publish-sites.py",
+    "sync": "node scripts/sync-content.mjs",
+    "prepare:content": "npm run publish:sites && npm run sync",
+    "dev": "npm run prepare:content && ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "npm run prepare:content && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.34.0",
+    "astro": "^5.7.0",
+    "sharp": "^0.34.0"
+  }
+}

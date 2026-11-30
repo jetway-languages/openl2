@@ -1,0 +1,303 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const uid = `cm-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class={`not-content cm-box ${compact ? 'cm-compact' : ''}`} data-concept-model>
+  <div class="cm-tabs" role="tablist" aria-label="OpenL2 Concept model steps">
+    <button
+      type="button"
+      id={`${uid}-words-tab`}
+      role="tab"
+      aria-selected="true"
+      aria-controls={`${uid}-words-panel`}
+      data-cm-tab="words"
+    >
+      1. Lexical Concepts
+    </button>
+    <button
+      type="button"
+      id={`${uid}-skills-tab`}
+      role="tab"
+      aria-selected="false"
+      aria-controls={`${uid}-skills-panel`}
+      tabindex="-1"
+      data-cm-tab="skills"
+    >
+      2. Skills
+    </button>
+    <button
+      type="button"
+      id={`${uid}-ud-tab`}
+      role="tab"
+      aria-selected="false"
+      aria-controls={`${uid}-ud-panel`}
+      tabindex="-1"
+      data-cm-tab="ud"
+    >
+      3. UD Patterns
+    </button>
+    <button
+      type="button"
+      id={`${uid}-expr-tab`}
+      role="tab"
+      aria-selected="false"
+      aria-controls={`${uid}-expr-panel`}
+      tabindex="-1"
+      data-cm-tab="expr"
+    >
+      4. Communicative Expressions
+    </button>
+    <button
+      type="button"
+      id={`${uid}-ortho-tab`}
+      role="tab"
+      aria-selected="false"
+      aria-controls={`${uid}-ortho-panel`}
+      tabindex="-1"
+      data-cm-tab="ortho"
+    >
+      5. Orthography
+    </button>
+  </div>
+
+  <!-- Step 1: Lexical Concepts -->
+  <div
+    class="cm-panel"
+    id={`${uid}-words-panel`}
+    role="tabpanel"
+    aria-labelledby={`${uid}-words-tab`}
+    data-cm-panel="words"
+  >
+    <p class="cm-lead">
+      Each token resolves to a canonical <strong>Lexical Concept</strong> by its study-language sense, keeping homographs distinct across any learner L1.
+    </p>
+    <div class="cm-surface">
+      <strong>drink</strong>
+      <span class="cm-meta">in “She usually drinks coffee.”</span>
+    </div>
+    <div class="cm-branch" aria-hidden="true"></div>
+    <div class="cm-cards">
+      <div class="cm-card cm-card-active">
+        <div class="cm-item-head">
+          <strong>drink</strong>
+          <span class="cm-meta">verb · <code>lex-drink-verb</code></span>
+        </div>
+        <p>“to take a liquid into the mouth and swallow it”</p>
+      </div>
+      <div class="cm-card cm-item-muted">
+        <div class="cm-item-head">
+          <strong>drink</strong>
+          <span class="cm-meta">noun · <code>lex-drink-noun</code></span>
+        </div>
+        <p>“a liquid prepared for drinking”</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Skills -->
+  <div
+    class="cm-panel"
+    id={`${uid}-skills-panel`}
+    role="tabpanel"
+    aria-labelledby={`${uid}-skills-tab`}
+    data-cm-panel="skills"
+    hidden
+  >
+    <p class="cm-lead">
+      <strong>Skills</strong> model reusable grammatical operations applied across Lexical Concepts. Two Skills fire in the same sentence:
+    </p>
+    <div class="cm-sentence-tokens">
+      <span class="cm-tok cm-tok-skill">She</span>
+      <span class="cm-tok cm-tok-skill cm-tok-focus">usually</span>
+      <span class="cm-tok cm-tok-skill cm-tok-focus">drinks</span>
+      <span class="cm-tok cm-tok-dim">coffee</span><span class="cm-punct">.</span>
+    </div>
+    <div class="cm-cards">
+      <div class="cm-card">
+        <div class="cm-item-head">
+          <strong>Mid-position frequency adverb</strong>
+          <span class="cm-meta">word_order</span>
+        </div>
+        <p><code>Subject &lt;Adverb&gt; MainVerb</code> — places <em>usually</em> before the verb.</p>
+      </div>
+      <div class="cm-card">
+        <div class="cm-item-head">
+          <strong>3rd-person singular -s</strong>
+          <span class="cm-meta">morphology</span>
+        </div>
+        <p><code>&lt;Verb&gt;s</code> — inflects <code>drink</code> → <em>drinks</em> (linked via <code>realizes_concept</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: UD Patterns -->
+  <div
+    class="cm-panel"
+    id={`${uid}-ud-panel`}
+    role="tabpanel"
+    aria-labelledby={`${uid}-ud-tab`}
+    data-cm-panel="ud"
+    hidden
+  >
+    <p class="cm-lead">
+      A Universal Dependencies (UD) parse turns any sentence into a grammar tree, and the Skill’s <strong>UD pattern</strong> matches it deterministically—powering course validation, text analysis, and SRS credit without hand-tagging every rule.
+    </p>
+    <div class="cm-ud-diagram">
+      <svg class="cm-ud-svg" viewBox="0 0 460 108" role="img" aria-label="Universal Dependencies tree: drinks connects to She via nsubj and to usually via advmod">
+        <defs>
+          <marker id={`${uid}-arrow`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 2 L 8 5 L 1 8 z" fill="currentColor" />
+          </marker>
+        </defs>
+        <!-- nsubj arc: drinks (265) -> She (58) -->
+        <path class="cm-arc cm-arc-muted" d="M 255 64 C 255 12, 58 12, 58 64" marker-end={`url(#${uid}-arrow)`} />
+        <text class="cm-arc-label" x="156" y="20" text-anchor="middle">nsubj</text>
+        <!-- advmod arc: drinks (265) -> usually (162) -->
+        <path class="cm-arc cm-arc-accent" d="M 262 64 C 262 32, 162 32, 162 64" marker-end={`url(#${uid}-arrow)`} />
+        <text class="cm-arc-label cm-arc-label-accent" x="212" y="38" text-anchor="middle">advmod</text>
+        <!-- obj arc: drinks (275) -> coffee (380) -->
+        <path class="cm-arc cm-arc-muted" d="M 278 64 C 278 32, 380 32, 380 64" marker-end={`url(#${uid}-arrow)`} />
+        <text class="cm-arc-label" x="329" y="38" text-anchor="middle">obj</text>
+        <!-- Tokens -->
+        <text class="cm-svg-word" x="58" y="88" text-anchor="middle">She</text>
+        <text class="cm-svg-word cm-svg-word-accent" x="162" y="88" text-anchor="middle">usually</text>
+        <text class="cm-svg-word cm-svg-word-accent" x="268" y="88" text-anchor="middle">drinks</text>
+        <text class="cm-svg-word cm-svg-word-dim" x="380" y="88" text-anchor="middle">coffee.</text>
+      </svg>
+      <div class="cm-ud-rule-line">
+        <span class="cm-meta">UD pattern:</span>
+        <code>predicate -[advmod]-&gt; adverb; subject &lt;&lt; adverb</code>
+      </div>
+    </div>
+    <ul class="cm-ud-list">
+      <li><span class="cm-ok">✓</span> <strong>She usually drinks coffee.</strong> — matches <em>Mid-position frequency adverb</em></li>
+      <li><span class="cm-ok">✓</span> <strong>He never eats fish.</strong> — different Lexical Concepts, same Skill matched</li>
+      <li><span class="cm-no">✗</span> <strong>She drinks coffee usually.</strong> — adverb isn’t before the verb</li>
+    </ul>
+  </div>
+
+  <!-- Step 4: Communicative Expressions -->
+  <div
+    class="cm-panel"
+    id={`${uid}-expr-panel`}
+    role="tabpanel"
+    aria-labelledby={`${uid}-expr-tab`}
+    data-cm-panel="expr"
+    hidden
+  >
+    <p class="cm-lead">
+      Greetings, apologies, and pragmatic frames are modeled as <strong>Communicative Expressions</strong>—taught as cohesive units with optional decomposition into underlying Concepts.
+    </p>
+    <div class="cm-cards">
+      <div class="cm-card">
+        <div class="cm-expr-phrase">“Sorry for the short notice”</div>
+        <p>“apology for informing someone too close to the time of an event”</p>
+        <div class="cm-meta" style="margin-top: 0.45rem;"><code>sorry-for-the-short-notice</code> · cohesive unit</div>
+      </div>
+      <div class="cm-card">
+        <div class="cm-decomp">
+          <div class="cm-decomp-top">“and you”</div>
+          <div class="cm-branch cm-branch-sm" aria-hidden="true"></div>
+          <div class="cm-decomp-parts">
+            <span><code>and</code></span>
+            <span><code>you-subject-pronouns</code></span>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 0.45rem;">Decomposition declared once in the library.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5: Orthography -->
+  <div
+    class="cm-panel"
+    id={`${uid}-ortho-panel`}
+    role="tabpanel"
+    aria-labelledby={`${uid}-ortho-tab`}
+    data-cm-panel="ortho"
+    hidden
+  >
+    <p class="cm-lead">
+      <strong>Orthography</strong> Concepts schedule and track character or spelling mastery separately from spoken Lexical Concepts.
+    </p>
+    <div class="cm-cards">
+      <div class="cm-card cm-card-active cm-ortho-visual">
+        <div class="cm-ortho-glyph">行</div>
+        <div>
+          <div class="cm-item-head">
+            <strong>Orthography</strong>
+            <span class="cm-meta">exact written form</span>
+          </div>
+          <p>Tracks recognizing and writing the character itself—no owning Skill, <code>sense</code>, or <code>pos</code>.</p>
+        </div>
+      </div>
+      <div class="cm-card cm-item-muted">
+        <div class="cm-item-head">
+          <strong>xíng</strong>
+          <span class="cm-meta">Lexical Concept</span>
+        </div>
+        <p>Spoken vocabulary mastery tracked independently from character writing.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cm-nav">
+    <span class="cm-step-count" data-cm-count>1 / 5</span>
+    <div class="cm-nav-btns">
+      <button type="button" class="cm-nav-btn" data-cm-prev disabled>← Back</button>
+      <button type="button" class="cm-nav-btn cm-nav-btn-primary" data-cm-next>Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-concept-model]')) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cm-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-cm-panel]'));
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-cm-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-cm-next]');
+    const countEl = root.querySelector<HTMLElement>('[data-cm-count]');
+    let currentIdx = 0;
+
+    function activate(idx: number) {
+      currentIdx = Math.max(0, Math.min(tabs.length - 1, idx));
+      const activeName = tabs[currentIdx]?.dataset.cmTab || 'words';
+      tabs.forEach((t, i) => {
+        const active = i === currentIdx;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.tabIndex = active ? 0 : -1;
+      });
+      for (const p of panels) {
+        p.hidden = p.dataset.cmPanel !== activeName;
+      }
+      if (countEl) countEl.textContent = `${currentIdx + 1} / ${tabs.length}`;
+      if (prevBtn) prevBtn.disabled = currentIdx === 0;
+      if (nextBtn) nextBtn.disabled = currentIdx === tabs.length - 1;
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(idx));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (idx + 1) % tabs.length;
+          activate(next);
+          tabs[next]?.focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (idx - 1 + tabs.length) % tabs.length;
+          activate(prev);
+          tabs[prev]?.focus();
+        }
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => activate(currentIdx - 1));
+    nextBtn?.addEventListener('click', () => activate(currentIdx + 1));
+  }
+</script>

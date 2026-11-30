@@ -1,0 +1,243 @@
+concept_sets:
+- name: Een registratiegegeven noemen en navragen
+  kind: skill
+  skill:
+    type: syntax
+    name: Een registratiegegeven noemen en navragen
+    description: Verbind één registratieveld met de bijbehorende waarde, vraag naar
+      die waarde en controleer een getoonde waarde; het veld is enkelvoudig.
+  concepts:
+  - id: wat-is
+    text: Wat is <registratiegegeven>?
+    sense: vraag naar de waarde van één enkelvoudig genoemd registratiegegeven
+    pattern:
+      any_of:
+      - wat -[cop]-> is; wat -[nsubj]-> item; wat << is; is << item
+      - is -[nsubj]-> wat; is -[obj|xcomp]-> item; wat << is; is << item
+    wat: wat
+    is: is
+    item: <NOUN|PROPN>
+  - id: mijn-is
+    text: Mijn <registratieveld> is <gegevenwaarde>.
+    sense: eigen waarde bij één enkelvoudig registratieveld; mijn vervangt het lidwoord
+    pattern:
+      any_of:
+      - val -[cop]-> is; val -[nsubj]-> veld; veld -[nmod:poss|det]-> mijn; mijn <<
+        veld; veld << is; is << val
+      - is -[nsubj]-> veld; is -[obj|xcomp|obl]-> val; veld -[nmod:poss|det]-> mijn;
+        mijn << veld; veld << is; is << val
+      - veld -[nmod:poss|det]-> mijn; veld -[cop]-> is; veld -[parataxis|obl|nmod]->
+        val; mijn << veld; veld << is
+    mijn: mijn
+    veld: <NOUN|PROPN>
+    is: is
+    val: <NOUN|PROPN|NUM|SYM|X|PRON>
+  - id: is-dit
+    text: Is dit <registratiegegeven>?
+    sense: controle of een getoonde waarde bij één enkelvoudig genoemd registratiegegeven
+      hoort
+    pattern:
+      any_of:
+      - item -[cop]-> is; item -[nsubj]-> dit; is << dit; dit << item
+      - is -[nsubj]-> dit; is -[obj|xcomp]-> item; is << dit; dit << item
+    is: is
+    dit: dit
+    item: <NOUN|PROPN>
+- name: Passief in heden, verleden en voltooide tijd
+  kind: skill
+  skill:
+    type: syntax
+    name: Passief in heden, verleden en voltooide tijd
+    description: Form passive clauses in the present, past, perfect, and with modal
+      verbs using worden and zijn.
+  concepts:
+  - id: passive-present-worden
+    text: <onderwerp> wordt/worden <voltooid deelwoord>
+    sense: describe a present or scheduled passive action using wordt or worden plus
+      past participle
+    pattern:
+      any_of:
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> wordt_aux; patient <<
+        wordt_aux; wordt_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> worden_aux; patient <<
+        worden_aux; worden_aux << action
+    patient: <NOUN|PROPN|PRON>
+    wordt_aux: wordt
+    worden_aux: worden
+    action: <VERB, VerbForm=Part>
+  - id: passive-past-werd
+    text: <onderwerp> werd/werden <voltooid deelwoord>
+    sense: describe a past passive action using werd or werden plus past participle
+    pattern:
+      any_of:
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> werd_aux; patient <<
+        werd_aux; werd_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> werden_aux; patient <<
+        werden_aux; werden_aux << action
+    patient: <NOUN|PROPN|PRON>
+    werd_aux: werd
+    werden_aux: werden
+    action: <VERB, VerbForm=Part>
+  - id: passive-perfect-zijn
+    text: <onderwerp> is/zijn <voltooid deelwoord>
+    sense: describe a completed passive action with present result using is or zijn
+      plus past participle
+    pattern:
+      any_of:
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> is_aux; patient << is_aux;
+        is_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> zijn_aux; patient <<
+        zijn_aux; zijn_aux << action
+    patient: <NOUN|PROPN|PRON>
+    is_aux: is
+    zijn_aux: zijn
+    action: <VERB, VerbForm=Part>
+  - id: passive-modal-worden
+    text: <onderwerp> moet/kan worden <voltooid deelwoord>
+    sense: express necessity or possibility in the passive voice using a modal verb
+      with worden and a past participle
+    pattern: action -[nsubj:pass]-> patient; action -[aux]-> modal; action -[aux:pass]->
+      worden_aux; patient << modal; modal << worden_aux; worden_aux << action
+    patient: <NOUN|PROPN|PRON>
+    modal: <AUX, lemma=moeten|kunnen|mogen|willen|zullen>
+    worden_aux: worden
+    action: <VERB, VerbForm=Part>
+- name: Voorwaardelijke en beleefde zinnen met zou en zouden
+  kind: skill
+  skill:
+    type: syntax
+    name: Voorwaardelijke en beleefde zinnen met zou en zouden
+    description: Express hypothetical plans, counterfactual conditions, polite requests,
+      and unrealized past actions with zou or zouden.
+  concepts:
+  - id: conditional-zou-inf
+    text: <onderwerp> zou/zouden <infinitief>
+    sense: express a hypothetical plan, wish, or conditional statement using zou or
+      zouden plus infinitive
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; subj << zou_aux; zou_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; subj << zouden_aux; zouden_aux
+        << verb
+    subj: <NOUN|PROPN|PRON>
+    zou_aux: zou
+    zouden_aux: zouden
+    verb: <VERB, VerbForm=Inf>
+  - id: hypothetical-als-zou
+    text: als <verleden tijd>, zou/zouden <onderwerp> <infinitief>
+    sense: state an imaginary or unlikely condition in the past tense followed by
+      a zou or zouden main clause
+    pattern:
+      any_of:
+      - main -[advcl]-> cond; cond -[mark]-> als_c; main -[aux]-> zou_aux; main -[nsubj]->
+        subj; als_c << cond; cond << zou_aux; zou_aux << main
+      - main -[advcl]-> cond; cond -[mark]-> als_c; main -[aux]-> zouden_aux; main
+        -[nsubj]-> subj; als_c << cond; cond << zouden_aux; zouden_aux << main
+    als_c: als
+    cond: <VERB|AUX|ADJ|NOUN, Tense=Past>
+    zou_aux: zou
+    zouden_aux: zouden
+    subj: <NOUN|PROPN|PRON>
+    main: <VERB, VerbForm=Inf>
+  - id: polite-request-zou
+    text: zou/zouden <onderwerp> kunnen <infinitief>
+    sense: make a polite request using inverted zou or zouden with kunnen and an infinitive
+    pattern:
+      any_of:
+      - verb -[aux]-> zou_aux; verb -[nsubj]-> subj; verb -[aux]-> kunnen_aux; zou_aux
+        << subj; subj << kunnen_aux; kunnen_aux << verb
+      - verb -[aux]-> zouden_aux; verb -[nsubj]-> subj; verb -[aux]-> kunnen_aux;
+        zouden_aux << subj; subj << kunnen_aux; kunnen_aux << verb
+    zou_aux: zou
+    zouden_aux: zouden
+    subj: <NOUN|PROPN|PRON>
+    kunnen_aux: kunnen
+    verb: <VERB, VerbForm=Inf>
+  - id: past-conditional-zou-hebben
+    text: <onderwerp> zou/zouden hebben/zijn <voltooid deelwoord>
+    sense: refer to an unrealized past action using zou or zouden with hebben or zijn
+      and a past participle
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; verb -[aux]-> hebben_aux; subj
+        << zou_aux; zou_aux << hebben_aux; hebben_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; verb -[aux]-> hebben_aux;
+        subj << zouden_aux; zouden_aux << hebben_aux; hebben_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; verb -[aux]-> zijn_aux; subj
+        << zou_aux; zou_aux << zijn_aux; zijn_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; verb -[aux]-> zijn_aux; subj
+        << zouden_aux; zouden_aux << zijn_aux; zijn_aux << verb
+    subj: <NOUN|PROPN|PRON>
+    zou_aux: zou
+    zouden_aux: zouden
+    hebben_aux: hebben
+    zijn_aux: zijn
+    verb: <VERB, VerbForm=Part>
+- name: Beknopte bijzinnen, voltooid verleden tijd en laten
+  kind: skill
+  skill:
+    type: syntax
+    name: Beknopte bijzinnen, voltooid verleden tijd en laten
+    description: Use zonder/door te infinitive clauses, verb + te infinitive complements,
+      plusquamperfectum with had/was, and causative laten.
+  concepts:
+  - id: infinitive-zonder-door-te
+    text: zonder/door te <infinitief>
+    sense: express absence or means of an action using zonder or door with te and
+      an infinitive
+    pattern:
+      any_of:
+      - main -[advcl]-> verb; verb -[mark]-> zonder_m; verb -[mark]-> te_m; zonder_m
+        << te_m; te_m << verb
+      - main -[advcl]-> verb; verb -[mark]-> door_m; verb -[mark]-> te_m; door_m <<
+        te_m; te_m << verb
+    main: <VERB|AUX|ADJ|NOUN>
+    zonder_m: zonder
+    door_m: door
+    te_m: te
+    verb: <VERB, VerbForm=Inf>
+  - id: infinitive-complement-te
+    text: vergeten/beginnen te <infinitief>
+    sense: complement verbs such as vergeten and beginnen with te plus an infinitive
+    pattern: main -[xcomp]-> verb; verb -[mark]-> te_m; main << te_m; te_m << verb
+    main: <VERB, lemma=vergeten|beginnen|besluiten|beloven>
+    te_m: te
+    verb: <VERB, VerbForm=Inf>
+  - id: plusquamperfectum-had-was
+    text: <onderwerp> had/was <voltooid deelwoord>
+    sense: describe an action completed before another past moment using had, hadden,
+      was, or waren with a past participle
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux]-> had_aux; subj << had_aux; had_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> hadden_aux; subj << hadden_aux; hadden_aux
+        << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> was_aux; subj << was_aux; was_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> waren_aux; subj << waren_aux; waren_aux
+        << verb
+    subj: <NOUN|PROPN|PRON>
+    had_aux: had
+    hadden_aux: hadden
+    was_aux: was
+    waren_aux: waren
+    verb: <VERB, VerbForm=Part>
+  - id: causative-laten-inf
+    text: laten <object> <infinitief>
+    sense: express having someone do something using laten plus an object and a bare
+      infinitive
+    pattern:
+      any_of:
+      - laat_v -[xcomp]-> action; action -[obj]-> target; laat_v << target; target
+        << action
+      - laten_v -[xcomp]-> action; action -[obj]-> target; laten_v << target; target
+        << action
+      - liet_v -[xcomp]-> action; action -[obj]-> target; liet_v << target; target
+        << action
+      - lieten_v -[xcomp]-> action; action -[obj]-> target; lieten_v << target; target
+        << action
+    laat_v: laat
+    laten_v: laten
+    liet_v: liet
+    lieten_v: lieten
+    target: <NOUN|PROPN|PRON>
+    action: <VERB, VerbForm=Inf>

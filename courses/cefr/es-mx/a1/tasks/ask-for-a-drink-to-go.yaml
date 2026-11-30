@@ -1,0 +1,141 @@
+task: ask-for-a-drink-to-go
+outcome: Order a simple drink and tell the cashier where you plan to drink it.
+level_outcome_refs:
+- handle-a-simple-transaction
+register: formal
+lessons:
+- type: core
+  title: Un café, por favor.
+  concepts:
+  - cafe-bebida
+  - jugo-bebida
+  - articulo-ind-un
+  - pedido-nominal-por-favor
+  - para-llevar
+  - para-aqui
+  - para-aqui-o-llevar
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - cafe-bebida
+    - jugo-bebida
+    id: ex_699aac81
+    explanation: Use café for coffee and jugo for juice. Both nouns are masculine.
+    annotated_text: '[El café](concept:cafe-bebida). [El jugo](concept:jugo-bebida).'
+  - type: presentation
+    presentation_concepts:
+    - articulo-ind-un
+    id: ex_aa68da0f
+    explanation: Use un before a masculine noun when you ask for one item. The noun stays singular.
+    annotated_text: '[Un [café](concept:cafe-bebida)](concept:articulo-ind-un). [Un [jugo](concept:jugo-bebida)](concept:articulo-ind-un).'
+  - type: presentation
+    presentation_concepts:
+    - pedido-nominal-por-favor
+    id: ex_f06e0224
+    explanation: At a counter you can name the item and add por favor. You do not need a full sentence with a verb to order politely.
+    annotated_text: '[[Un [café](concept:cafe-bebida)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+  - type: presentation
+    presentation_concepts:
+    - para-llevar
+    - para-aqui
+    - para-aqui-o-llevar
+    id: ex_20364077
+    explanation: When the cashier asks ¿Para aquí o para llevar?, answer Para llevar for takeout or Para aquí to have it there.
+    annotated_text: '[¿Para aquí o para llevar?](concept:para-aqui-o-llevar) [Para llevar.](concept:para-llevar) [Para aquí.](concept:para-aqui)'
+  - type: utterance
+    id: ex_f57f5375
+    annotated_text: '[[Un [jugo](concept:jugo-bebida)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+  - type: utterance
+    id: ex_10cb8ef5
+    annotated_text: '[Para llevar.](concept:para-llevar) [Gracias.](concept:gracias)'
+- type: listening
+  name: hear-a-drink-order
+  title: En el mostrador
+  speakers:
+  - id: luz
+    name: Luz
+    voice_gender: female
+  - id: alex
+    name: Ana
+    voice_gender: female
+  cues:
+  - id: c1
+    speaker: alex
+    annotated_text: '[[Un [jugo](concept:jugo-bebida)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+  - id: c2
+    speaker: luz
+    annotated_text: '[¿Para aquí o para llevar?](concept:para-aqui-o-llevar)'
+  - id: c3
+    speaker: alex
+    annotated_text: '[Para llevar.](concept:para-llevar) [Gracias.](concept:gracias)'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: What does the customer order?
+    reference_answer: Juice
+    choices:
+    - Juice
+    - Coffee
+    - Tea
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Will the customer take it away?
+    reference_answer: Yes, it is to go.
+    choices:
+    - Yes, it is to go.
+    - No, it is for here.
+- type: perform
+  scenario:
+    setting: At a counter, order coffee to take with you and thank the cashier.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: '[[Un [café](concept:cafe-bebida)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+    - role: interlocutor
+      annotated_text: '[¿Para aquí o para llevar?](concept:para-aqui-o-llevar)'
+    - role: learner
+      expect_annotated_text: '[Para llevar.](concept:para-llevar) [Gracias.](concept:gracias)'
+- type: expansion
+  title: Un atole, por favor.
+  name: otras-bebidas
+  concepts:
+  - chocolate-caliente
+  - limonada
+  - horchata
+  - atole
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - chocolate-caliente
+    id: ex_8d28f797
+    explanation: Chocolate caliente is hot chocolate.
+    annotated_text: '[El chocolate caliente](concept:chocolate-caliente).'
+  - type: presentation
+    presentation_concepts:
+    - limonada
+    id: ex_a9049673
+    explanation: Limonada is a lemon drink.
+    annotated_text: '[La limonada](concept:limonada).'
+  - type: presentation
+    presentation_concepts:
+    - horchata
+    id: ex_b189b2c7
+    explanation: Horchata and atole are two other drinks commonly found in Mexico.
+    annotated_text: '[La horchata](concept:horchata).'
+  - type: presentation
+    presentation_concepts:
+    - atole
+    id: ex_11b5e5f7
+    explanation: Horchata and atole are two other drinks commonly found in Mexico.
+    annotated_text: '[El atole](concept:atole).'
+  - type: utterance
+    id: ex_0af0628c
+    annotated_text: '[[Un [atole](concept:atole)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+  - type: utterance
+    id: ex_0ca48af7
+    annotated_text: ¿[La horchata](concept:horchata)?

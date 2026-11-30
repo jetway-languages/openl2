@@ -1,0 +1,126 @@
+task: cefr.a2.nl.hulp-bij-de-wifi-vragen
+outcome: ask for a network and password, report a failed connection, and follow two simple connection instructions
+level_outcome_refs:
+- manage-routine-social-and-service-exchanges
+register: formal
+lessons:
+- type: core
+  title: Ik wil het wifiwachtwoord invoeren.
+  introduction: Build on the hotel Wi-Fi questions. Distinguish the network name from its password, ask for clarification, and try the two steps the receptionist suggests.
+  concepts:
+  - wifi-network
+  - personal-phone
+  - enter-data
+  - choose-option
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - personal-phone
+    id: phone
+    explanation: '`De telefoon` is the phone itself; `het telefoonnummer` is its number. Here you use a mobile phone.'
+    text: Ik heb een telefoon.
+    annotated_text: '[Ik heb](concept:hebben-ik) [een [telefoon](concept:personal-phone)](concept:een <zelfstandig naamwoord>).'
+  - type: utterance
+    id: phone-problem
+    text: De telefoon werkt niet.
+    annotated_text: '[[De telefoon](concept:personal-phone) [werkt](concept:function-correctly) niet](concept:niet-simple-finite).'
+  - type: presentation
+    presentation_concepts:
+    - wifi-network
+    id: network
+    explanation: '`Het netwerk` is the named connection you select. At reception, this short request asks for its name; the password is a separate detail.'
+    text: Het netwerk, graag.
+    annotated_text: '[[Het netwerk](concept:wifi-network), graag](concept:<gevraagd voorwerp> graag).'
+  - type: utterance
+    id: network-point
+    text: Dit netwerk.
+    annotated_text: '[Dit [netwerk](concept:wifi-network)](concept:demonstrative-dit-noun).'
+  - type: presentation
+    presentation_concepts:
+    - choose-option
+    id: choose-network
+    explanation: '`Kiezen` means to select one option. Put the thing selected before the final infinitive after `wil`. Selecting a network and entering its password are two different steps.'
+    text: Ik wil het netwerk kiezen.
+    annotated_text: '[Ik wil](concept:willen-ik) [het netwerk](concept:wifi-network) [kiezen](concept:choose-option).'
+  - type: utterance
+    id: choose-instruction
+    text: U kunt dit netwerk kiezen.
+    annotated_text: '[U kunt](concept:kunnen-u) [dit [netwerk](concept:wifi-network)](concept:demonstrative-dit-noun) [kiezen](concept:choose-option).'
+  - type: presentation
+    presentation_concepts:
+    - enter-data
+    id: enter-password
+    explanation: 'Here `invoeren` means entering information into a device. It stays together as the final infinitive after `wil` or `kunt`: `het wifiwachtwoord invoeren`.'
+    text: Ik wil het wifiwachtwoord invoeren.
+    annotated_text: '[Ik wil](concept:willen-ik) [het wifiwachtwoord](concept:hotel-password) [invoeren](concept:enter-data).'
+  - type: utterance
+    id: retry-instruction
+    text: U kunt het wifiwachtwoord opnieuw invoeren.
+    annotated_text: '[U kunt](concept:kunnen-u) [het wifiwachtwoord](concept:hotel-password) [opnieuw](concept:try-again) [invoeren](concept:enter-data).'
+  - type: utterance
+    id: wifi-password
+    text: Wat is het wifiwachtwoord?
+    annotated_text: '[[Wat](concept:question-what-value) [is](concept:zijn-copula) [het wifiwachtwoord](concept:hotel-password)](concept:wh-question-order)?'
+  - type: utterance
+    id: repeat-password
+    text: Kunt u dat herhalen?
+    annotated_text: '[Kunt u dat herhalen](concept:kunt u dat herhalen)?'
+  - type: utterance
+    id: wifi-fails
+    text: De wifi werkt niet.
+    annotated_text: '[[De wifi](concept:hotel-wifi) [werkt](concept:function-correctly) niet](concept:niet-simple-finite).'
+  - type: utterance
+    id: wifi-help
+    text: Kunt u mij helpen?
+    annotated_text: '[Kunt u mij helpen](concept:kunt u mij helpen)?'
+  - type: utterance
+    id: wifi-success
+    text: De wifi werkt.
+    annotated_text: '[De wifi](concept:hotel-wifi) [werkt](concept:function-correctly).'
+- type: role_play
+  modalities:
+  - listening_speaking
+  - reading_writing
+  role_play:
+    title: De wifi in het hotel
+    setting: At your accommodation, the guest network and password are provided on a welcome card. Your first connection attempt fails. Ask the host for help, follow the two short instructions, and say whether the connection works.
+    character_name: Robin
+    character_role: hotel receptionist
+    partner_instructions: 'The guest network and its password are supplied on the welcome card. Refer the guest to that card when asked; do not dictate or ask them to recite its characters. After the learner reports failure, offer two simple instructions in order: choose the guest network shown on the card, then enter its supplied password again. Use U kunt + infinitive and repeat an instruction if needed. After both steps, the phone shows a successful connection, so the learner can report it. Keep the problem to network selection or password entry, without introducing other technical troubleshooting.'
+    character_gender: female
+    register: formal
+    opening_question: Hallo. Waarmee kan ik u helpen?
+    goals:
+    - Ask for the network and password.
+    - Report that the Wi-Fi does not work and ask for help.
+    - Confirm or restate the two suggested steps, requesting clarification as needed.
+    - Report that the connection now works.
+    annotated_text: '[Hallo](concept:hallo). [Waarmee kan ik u helpen](concept:waarmee kan ik u helpen)?'
+    example_scenario:
+      id: example_dialogue
+      title: De wifi in het hotel
+      turns:
+      - role: interlocutor
+        annotated_text: '[Hallo](concept:hallo). [Waarmee kan ik u helpen](concept:waarmee kan ik u helpen)?'
+      - role: learner
+        expect_annotated_text: '[Het netwerk](concept:wifi-network), [graag](concept:graag). [Wat](concept:question-what-value) [is](concept:zijn-copula) [het wifiwachtwoord](concept:hotel-password)?'
+        achieved_goals:
+        - Ask for the network and password.
+      - role: interlocutor
+        annotated_text: '[Hier](concept:place-here) [is](concept:zijn-event) [de kaart](concept:de-kaart). [U](concept:een-wederkerend-voornaamwoord-bij-het-onderwerp-kiezen-69d29dd684.reflexive-u) [hebt](concept:hebben-possession) [het netwerk](concept:wifi-network) en [het wifiwachtwoord](concept:hotel-password).'
+      - role: learner
+        expect_annotated_text: '[De wifi](concept:hotel-wifi) [werkt](concept:function-correctly) niet op mijn [telefoon](concept:personal-phone). [Kunt u mij helpen](concept:kunt-u-mij-helpen-d895b799f8)?'
+        achieved_goals:
+        - Report that the Wi-Fi does not work and ask for help.
+      - role: interlocutor
+        annotated_text: '[U](concept:persoonlijke-onderwerpen-kiezen-bfdce5cb9a.subject-u) [kunt](concept:kunnen-ability) dit [netwerk](concept:wifi-network) [kiezen](concept:choose-option). [U](concept:persoonlijke-voornaamwoorden-volgens-hun-objectrol-kiezen-5a0997fe8f.object-u) [kunt](concept:kunnen-possibility) [het wifiwachtwoord](concept:hotel-password) [opnieuw](concept:try-again) [invoeren](concept:enter-data).'
+      - role: learner
+        expect_annotated_text: '[Ik](concept:persoonlijke-onderwerpen-kiezen-bfdce5cb9a.subject-ik) [wil](concept:want-intend) [het netwerk](concept:wifi-network) [kiezen](concept:choose-option). [Ik](concept:persoonlijke-onderwerpen-kiezen-bfdce5cb9a.subject-ik) [wil](concept:want-intend) [het wifiwachtwoord](concept:hotel-password) [opnieuw](concept:try-again) [invoeren](concept:enter-data).'
+        achieved_goals:
+        - Confirm or restate the two suggested steps, requesting clarification as needed.
+      - role: interlocutor
+        annotated_text: '[Werkt](concept:function-correctly) [de wifi](concept:hotel-wifi) [nu](concept:time-now)?'
+      - role: learner
+        expect_annotated_text: '[Ja](concept:ja), [de wifi](concept:hotel-wifi) [werkt](concept:function-correctly) [nu](concept:time-now). [Dank u wel](concept:dank-u-wel).'
+        achieved_goals:
+        - Report that the connection now works.

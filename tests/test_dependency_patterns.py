@@ -1,0 +1,482 @@
+from pathlib import Path
+
+import pytest
+
+from openl2.courses.analysis_store import AnalysisStore, TextLocation
+from openl2.courses.annotation_validation import propose_annotations, validate_annotation
+from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
+from openl2.courses.inventory_models import CourseConceptSetInput, CourseInventoryAuthoringSource, SkillConceptInput
+from openl2.courses.text_context import text_context, text_context_session
+from openl2.courses.workspace import CourseWorkspace
+
+
+COURSE = Path(__file__).resolve().parents[1] / "courses/work-location"
+
+
+@pytest.fixture(scope="module")
+def session():
+    return text_context_session(CourseWorkspace.from_level(COURSE), "main")
+
+
+def material(session, task, exercise):
+    location = TextLocation(level="main", task_id=f"work-location.{task}", lesson_type="core", exercise_id=exercise)
+    return text_context(CourseWorkspace.from_level(COURSE), location, _session=session)
+
+
+@pytest.mark.parametrize(
+    ("task", "exercise", "withdraw"),
+    [
+        ("work-update", "SHE-WORKS", ["she-present"]),
+        ("work-update", "OFTEN-WORKS", ["she-present", "frequency-before"]),
+        ("work-update", "FREQUENT-PROGRESSIVE", ["progressive", "frequency-after", "she-is"]),
+        ("team-update", "TEAM-WORKS", ["and-people", "plural-present"]),
+        ("ask-location", "ASK-SHE", ["does-question", "she"]),
+        ("ask-location", "ASK-COLLEAGUE", ["does-question", "colleague", "the-person"]),
+        ("ask-location", "ASK-TEAM", ["do-plural-question", "and-people"]),
+    ],
+)
+def test_preparation_for_each_reading(session, task, exercise, withdraw):
+    item = material(session, task, exercise)
+    prepared = item.available_concept_refs | item.presentation_target_refs
+
+    def proposals(available):
+        return propose_annotations(
+            session.context.target_inventory,
+            item.text,
+            level="main",
+            analysis=item.linguistic_analysis.analysis,
+            prepared=available,
+            _matcher=session.matcher(item.linguistic_analysis),
+        )
+
+    p = proposals(prepared)
+    assert p.valid_connected_candidate_count == 1 and not p.search_truncated
+    reading = next(c for c in p.candidates if not c.issues and c.composition.state == "connected")
+    assert reading.dependency_matches
+    if exercise == "ASK-TEAM":
+        subject = next(b for m in reading.dependency_matches for b in m.bindings if b.role == "subject")
+        assert subject.text == "Anna" and subject.head_start == item.text.index("Anna")
+    if exercise == "FREQUENT-PROGRESSIVE":
+        before = session.graph.resolve_ref("frequency-before")
+        assert before not in reading.preparation_refs
+        assert proposals(prepared - {before}).valid_connected_candidate_count == 1
+    for name in withdraw:
+        ref = session.graph.resolve_ref(name)
+        assert ref in prepared
+        result = proposals(prepared - {ref})
+        assert result.valid_candidate_count == result.valid_connected_candidate_count == 0
+        assert not result.search_truncated
+        assert any(i.code == "unprepared_concept" and i.concept_refs == [ref] for c in result.candidates for i in c.issues)
+
+
+def test_reviewable_analysis_failure_and_addressed_correction(session):
+    item = material(session, "team-update", "TEAM-WORKS")
+    analysis = item.linguistic_analysis.analysis
+    assert analysis and next(t for t in analysis.tokens if t.text == "work").morphology["VerbForm"] == "Fin"
+    corrupted = analysis.model_copy(deep=True)
+    next(t for t in corrupted.tokens if t.text == "Anna").dependency = "dep"
+    p = propose_annotations(session.context.target_inventory, item.text, level="main", analysis=corrupted)
+    assert p.valid_connected_candidate_count == 0
+    assert any(i.code in {"dependency_pattern_unresolved", "unmatched_dependency"} for c in p.candidates for i in c.issues)
+
+
+def test_grammar_credit_can_cross_an_existing_template(session):
+    item = material(session, "work-update", "OFTEN-WORKS")
+    # Select the frequency construction without explicitly wrapping it in agreement.
+    text = "She [[often](concept:often) [works](concept:work)](concept:frequency-before) [at [the [cafe](concept:cafe)](concept:the-place)](concept:at-place)."
+    ref = session.graph.resolve_ref("she-present")
+    result = validate_annotation(
+        session.context.target_inventory,
+        text,
+        level="main",
+        analysis=item.linguistic_analysis.analysis,
+        prepared=(item.available_concept_refs | item.presentation_target_refs) - {ref},
+    )
+    assert any(m.concept_ref == ref for m in result.dependency_matches)
+    assert any(i.code == "unprepared_concept" and i.concept_refs == [ref] for i in result.issues)
+
+
+def test_undeclared_role_is_an_authoring_error():
+    with pytest.raises(ValueError, match="variables"):
+        SkillConceptInput.model_validate(
+            dict(kind="skill", id="agreement", subject="<People>", verb="<Activity>", pattern="verb -[nsubj]-> object")
+        )
+
+
+def test_relation_only_concept_round_trips_and_matches_without_an_extra_surface_template(session):
+    from openl2.courses.inventory_models import CourseInventoryAuthoringSource, course_inventory_authoring_payload
+    from openl2.courses.inventory_storage import load_inventory
+
+    source = load_inventory(COURSE).model_dump(mode="json")
+    source["concept_sets"].append({
+        "name": "Agreement across modifiers", "kind": "skill", "skill": {"name": "Agreement across modifiers", "type": "morphology"},
+        "concepts": [{"id": "modifier-agreement", "verb": "<VERB, VerbForm=Fin>", "subject": "she",
+                      "pattern": "verb -[nsubj]-> subject"}],
+    })
+    parsed = CourseInventoryAuthoringSource.model_validate(source)
+    authored = course_inventory_authoring_payload(parsed)
+    assert authored["concept_sets"][-1]["concepts"] == source["concept_sets"][-1]["concepts"]
+    parsed = CourseInventoryAuthoringSource.model_validate(authored)
+    inventory = parsed.compile()
+    item = material(session, "work-update", "OFTEN-WORKS")
+    proposals = propose_annotations(inventory, item.text, level="main", analysis=item.linguistic_analysis.analysis)
+    reading = next(c for c in proposals.candidates if not c.issues)
+    dependency = next(m for m in reading.dependency_matches if "modifier-agreement" in m.concept_ref)
+    assert [(b.role, b.text) for b in dependency.bindings] == [("verb", "works"), ("subject", "She")]
+    assert dependency.concept_ref in reading.preparation_refs
+    assert "modifier-agreement" not in reading.annotated_text
+
+
+def test_singular_provider_cannot_claim_first_name_of_plural_subject(session):
+    from openl2.courses.construction_providers import ProviderGraph
+
+    item = material(session, "ask-location", "ASK-TEAM")
+    inventory = session.context.target_inventory.model_copy(deep=True)
+    graph = ProviderGraph(inventory, "main")
+    ref = graph.resolve_ref("do-plural-question")
+    graph.definition(ref).roles["subject"] = "<NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>"
+    result = propose_annotations(inventory, item.text, level="main", analysis=item.linguistic_analysis.analysis)
+    assert result.valid_connected_candidate_count == 0
+    assert any(i.code in {"dependency_pattern_unresolved", "unmatched_dependency"} for c in result.candidates for i in c.issues)
+
+def surface_group(**changes):
+    return CourseConceptSetInput.model_validate({
+        "name": "BeForm", "kind": "skill", "skill": {"type": "morphology"},
+        "surface": ["subject", "be"],
+        "pattern": {"any_of": ["be -[nsubj]-> subject", "predicate -[nsubj]-> subject; predicate -[aux]-> be"]},
+        "roles": {"predicate": "<ActivityVerb>"},
+        "concepts": [
+            {"id": "she-is", "subject": "she", "be": "is"},
+            {"id": "plural-are", "roles": {"subject": "<NounPhrase, number=plural, Case=Nom>", "be": "are"}},
+        ],
+        **changes,
+    })
+
+
+def test_shared_surface_compiles_and_round_trips_as_authoring_shorthand():
+    group = surface_group()
+    written = group.model_dump(mode="json", exclude_none=True)
+    assert written["surface"] == ["subject", "be"]
+    assert all("text" not in c for c in written["concepts"])
+    assert CourseConceptSetInput.model_validate(written) == group
+    del written["surface"]
+    for concept, text in zip(written["concepts"], ["she is", "<NounPhrase, number=plural> are"], strict=True):
+        concept["text"] = text
+    explicit = CourseConceptSetInput.model_validate(written)
+    assert [c.resolve() for c in group.concepts] == [c.resolve() for c in explicit.concepts]
+    assert group.concepts[1].roles["subject"].endswith("Case=Nom>")
+    assert surface_group(surface=["be", "subject"]).concepts[0].text == "is she"
+
+
+@pytest.mark.parametrize("changes,error", [
+    ({"surface": []}, "at least 1"),
+    ({"surface": ["subject", "typo"]}, "Unknown surface role"),
+    ({"surface": ["subject", "subject"]}, "distinct role names"),
+    ({"concepts": [{"id": "she-is", "subject": "she", "be": "is", "text": "she are"}]}, "conflicts"),
+    ({"pattern": {"any_of": ["be -[nsubj]-> subject", "predicate -[aux]-> be"]}}, "Every pattern alternative"),
+])
+def test_invalid_shared_surface(changes, error):
+    with pytest.raises(ValueError, match=error):
+        surface_group(**changes)
+
+def test_typed_membership_change_rechecks_surface_before_compilation():
+    group = surface_group()
+    replacement = group.concepts[0].model_copy(update={"text": "she are"})
+    group = group.model_copy(update={"concepts": [replacement]})
+    source = CourseInventoryAuthoringSource(course="demo", language="en").model_copy(update={"concept_sets": [group]})
+    with pytest.raises(ValueError, match="conflicts with the shared surface"):
+        source.compile()
+
+
+def test_english_a1_transfer_requires_the_modeled_grammar():
+    course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a1")
+    session = text_context_session(course, "a1")
+    inventory = session.context.target_inventory
+    cases = [
+        ("say-what-job-you-do", "JOB-EX002", "identify-with-indefinite-noun"),
+        ("say-what-job-you-do", "JOB-EX002", "articles-a-an-the-3f75fe0793-a-noun-phrase-beginning-with-a-consonant-sound-4c6e07ee7d"),
+        ("say-what-job-you-do", "JOB-EX003", "articles-a-an-the-3f75fe0793-an-noun-phrase-beginning-with-a-vowel-sound-18608d09d1"),
+        ("say-what-you-are-doing", "GAP-NOW-P", "affirmative-present-progressive"),
+        ("say-what-you-are-doing", "NOW-PERSON-YOU-P", "affirmative-present-progressive"),
+        ("say-what-you-are-doing", "NOW-PERSON-WE-U", "affirmative-present-progressive"),
+        ("say-what-you-are-doing", "NOW-PERSON-WE-U", "present-progressive-question-order"),
+        ("say-what-job-you-do", "JOB-RECIPROCAL-P", "you-too-reciprocal"),
+        ("say-what-you-are-doing", "NOW-PERSON-YOU-U", "contracted-be-with-not"),
+        ("say-what-you-are-doing", "NOW-BRIDGE-2", "present-be-third-person"),
+        ("say-what-you-are-doing", "GAP-NOW-P-she", "direct-object-after-verb"),
+        ("say-what-you-are-doing", "NOW-BRIDGE-1", "direct-object-after-verb"),
+    ]
+    for task, exercise, withheld in cases:
+        address = TextLocation(level="a1", task_id=f"cefr.a1.en.{task}", lesson_type="core", exercise_id=exercise)
+        item = text_context(course, address, _session=session)
+        available = item.available_concept_refs | item.presentation_target_refs
+        ref = session.graph.resolve_ref(withheld)
+        args = dict(level="a1", analysis=item.linguistic_analysis.analysis, _matcher=session.matcher(item.linguistic_analysis))
+        if exercise in {"JOB-EX002", "JOB-EX003"}:
+            actual = propose_annotations(inventory, item.text, prepared=available, required=item.presentation_target_refs, **args)
+            assert actual.valid_connected_candidate_count >= 1 and not actual.search_truncated
+        # Test transfer and withholding independently of earlier A1 teaching gaps.
+        taught = set(session.graph.concepts)
+        valid = propose_annotations(inventory, item.text, prepared=taught, **args)
+        blocked = propose_annotations(inventory, item.text, prepared=taught - {ref}, **args)
+        assert valid.valid_connected_candidate_count >= 1 and not valid.search_truncated
+        if exercise == "JOB-EX002":
+            assert valid.state == "unique"
+            only, = valid.candidates
+            assert only.composition.state == "connected"
+            assert session.graph.resolve_ref("using-be-in-the-present-30865c5e19-i-am-6eb16226ec") in only.concept_refs
+        if exercise == "NOW-BRIDGE-1":
+            assert valid.state == "ambiguous"
+            have_senses = {
+                r for c in valid.candidates if not c.issues
+                for r in c.concept_refs
+                if session.graph.definition(r).text.casefold() == "have"
+            }
+            assert session.graph.resolve_ref("have-meal") in have_senses
+            assert len(have_senses) >= 2
+        assert blocked.valid_connected_candidate_count == 0 and not blocked.search_truncated
+        assert any(i.code == "unprepared_concept" and ref in i.concept_refs for c in blocked.candidates for i in c.issues)
+
+def test_incomplete_sentence_retains_local_direct_object_and_lexical_alternatives():
+    course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a1")
+    session = text_context_session(course, "a1")
+    text = "Having lunch takes an hour."
+    rows = [
+        ("Having", "have", "VERB", "csubj", 13),
+        ("lunch", "lunch", "NOUN", "obj", 0),
+        ("takes", "take", "VERB", "root", 13),
+        ("an", "an", "DET", "det", 22),
+        ("hour", "hour", "NOUN", "obj", 13),
+        (".", ".", "PUNCT", "punct", 13),
+    ]
+    analysis = LinguisticAnalysis(text=text, provenance="test", tokens=[
+        AnalysisToken(text=word, start=text.index(word), end=text.index(word) + len(word), lemma=lemma,
+                      pos=pos, dependency=label, head_start=head)
+        for word, lemma, pos, label, head in rows])
+    def inspect():
+        proposals = propose_annotations(session.context.target_inventory, text, level="a1", analysis=analysis)
+        assert proposals.state == "unresolved" and not proposals.valid_candidate_count and not proposals.automatic_candidate_id
+        return [m for m in proposals.partial_dependency_matches if any(b.text == "Having" for b in m.bindings)]
+
+    matches = inspect()
+    assert {m.concept_ref for m in matches} == {session.graph.resolve_ref("direct-object-after-verb")}
+    assert any([(b.role, b.text) for b in m.bindings] == [("verb", "Having"), ("object", "lunch")] for m in matches)
+    analysis.tokens[1].head_start = 13
+    assert not inspect()
+
+
+def test_price_question_needs_the_article_for_the_offered_drink():
+    course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a1")
+    session = text_context_session(course, "a1")
+    address = TextLocation(level="a1", task_id="cefr.a1.en.ask-basic-price", lesson_type="core",
+                           exercise_id="ex_5a89b0e5")
+    item = text_context(course, address, _session=session)
+    article = session.graph.resolve_ref("articles-a-an-the-3f75fe0793-the-noun-e3fb023055")
+    price = session.graph.resolve_ref("how-much-is-item-988f54ef04")
+    assert item.text == "How much is the coffee?"
+    assert item.presentation_target_refs == {article}
+    assert price in item.available_concept_refs
+    prepared = item.available_concept_refs | item.presentation_target_refs
+
+    def check(available):
+        return validate_annotation(session.context.target_inventory, item.content["annotated_text"],
+                                   level="a1", prepared=available, analysis=item.linguistic_analysis.analysis,
+                                   _matcher=session.matcher(item.linguistic_analysis))
+
+    chosen = check(prepared)
+    assert not chosen.issues
+    roles = {m.concept_ref: {b.role: b.text for b in m.bindings} for m in chosen.dependency_matches}
+    assert roles[article] == {"article": "the", "noun": "coffee"}
+    assert roles[price] == {"how": "How", "much": "much", "copula": "is", "item": "coffee"}
+    for withheld in (price, article):
+        assert any(i.code == "unprepared_concept" and withheld in i.concept_refs
+                   for i in check(prepared - {withheld}).issues)
+
+    directions_address = TextLocation(level="a1", task_id="cefr.a1.en.ask-for-simple-direction",
+                                      lesson_type="core", exercise_id="DIR-EX002")
+    directions = text_context(course, directions_address, _session=session)
+    other = validate_annotation(session.context.target_inventory, directions.content["annotated_text"],
+                                level="a1", analysis=directions.linguistic_analysis.analysis,
+                                _matcher=session.matcher(directions.linguistic_analysis))
+    assert price not in {match.concept_ref for match in other.dependency_matches}
+
+
+def test_country_name_closes_without_productive_definite_article():
+    course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a1")
+    session = text_context_session(course, "a1")
+    address = TextLocation(level="a1", task_id="cefr.a1.en.give-country-and-nationality",
+                           lesson_type="core", exercise_id="COUNTRY-EX003")
+    item = text_context(course, address, _session=session)
+    resolve = session.graph.resolve_ref
+    country = resolve("the-usa")
+    origin = resolve("from-geographic-origin")
+    article = resolve("articles-a-an-the-3f75fe0793-the-noun-e3fb023055")
+    assert item.presentation_target_refs == {country}
+    available = item.available_concept_refs | item.presentation_target_refs
+    available = available - {article}
+
+    def check(prepared):
+        return validate_annotation(session.context.target_inventory, item.content["annotated_text"],
+                                   level="a1", analysis=item.linguistic_analysis.analysis, prepared=prepared,
+                                   _matcher=session.matcher(item.linguistic_analysis))
+    chosen = check(available)
+    assert not chosen.issues
+    assert country in chosen.preparation_refs and article not in chosen.preparation_refs
+    assert any(m.concept_ref == origin and any(
+        b.role == "place" and b.text == "USA" for b in m.bindings) for m in chosen.dependency_matches)
+    for withheld in (country, origin):
+        assert any(i.code == "unprepared_concept" and withheld in i.concept_refs
+                   for i in check(available - {withheld}).issues)
+
+
+def test_english_introductions_use_the_taught_concept_and_its_attachment():
+    course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a1")
+    session = text_context_session(course, "a1")
+    inventory = session.context.target_inventory
+    name = "my-name-is-name-d33925bebd"
+    present = "present-simple-conjugation-0f74281df9-i-verb-8dd1511a2a"
+    cases = [
+        ("introduce-yourself", "INTRO-EX004", name, {"my": "My", "name": "name", "copula": "is", "person": "Anna"}, "is"),
+        ("say-you-speak-english", "SPEAK-EX002", present, {"subject": "I", "verb": "speak"}, "I"),
+        ("give-country-and-nationality", "COUNTRY-EX002", "from-geographic-origin",
+         {"preposition": "from", "place": "France"}, "from"),
+    ]
+    for task, exercise, concept, bindings, dependent in cases:
+        location = TextLocation(level="a1", task_id=f"cefr.a1.en.{task}", lesson_type="core", exercise_id=exercise)
+        item = text_context(course, location, _session=session)
+        analysis = item.linguistic_analysis.analysis
+        ref = session.graph.resolve_ref(concept)
+        prepared = item.available_concept_refs | item.presentation_target_refs
+        markup = item.content["annotated_text"]
+        def check(facts, available):
+            return validate_annotation(inventory, markup, level="a1", analysis=facts, prepared=available,
+                                       concept_occurrences=item.occurrences)
+        selected = check(analysis, prepared)
+        assert not selected.issues
+        assert any({b.role: b.text for b in m.bindings} == bindings for m in selected.dependency_matches if m.concept_ref == ref)
+        assert any(i.code == "unprepared_concept" and ref in i.concept_refs for i in check(analysis, prepared - {ref}).issues)
+        different = analysis.model_copy(deep=True)
+        next(t for t in different.tokens if t.text == dependent).dependency = "dep"
+        assert any(i.code == "unmatched_dependency" for i in check(different, prepared).issues)
+        if concept == name:
+            # The same copula and name cannot credit an unselected expression.
+            other = validate_annotation(inventory, "My name is [Anna](concept:Anna).", level="a1", analysis=analysis)
+            assert ref not in {m.concept_ref for m in other.dependency_matches}
+        if concept == present:
+            infinitive = analysis.model_copy(deep=True)
+            next(t for t in infinitive.tokens if t.text == "speak").morphology = {"VerbForm": "Inf"}
+            assert ref not in {m.concept_ref for m in check(infinitive, prepared).dependency_matches}
+
+
+def test_price_composition_proves_the_attachment_and_requires_its_taught_parts():
+    course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a1")
+    session = text_context_session(course, "a1")
+    loc = TextLocation(level="a1", task_id="cefr.a1.en.understand-a-small-purchase-total",
+                       lesson_type="core", exercise_id="TOTAL-PERSON-IS-P")
+    material = text_context(course, loc, _session=session)
+    prepared = material.available_concept_refs | material.presentation_target_refs
+
+    def check(analysis, available):
+        return validate_annotation(session.context.target_inventory, material.content["annotated_text"],
+                                   level="a1", analysis=analysis, prepared=available)
+
+    facts = material.linguistic_analysis.analysis
+    result = check(facts, prepared)
+    assert not result.issues
+    be_ref = session.graph.resolve_ref("present-be-third-person")
+    assert any(m.concept_ref == be_ref for m in result.dependency_matches)
+    quantity = session.graph.resolve_ref("counted-singular")
+    assert any(i.code == "unprepared_concept" and quantity in i.concept_refs
+               for i in check(facts, prepared - {quantity}).issues)
+    wrong = facts.model_copy(deep=True)
+    next(t for t in wrong.tokens if t.text == "is").dependency = "dep"
+    result = check(wrong, prepared)
+    assert any(i.code == "unmatched_dependency" for i in result.issues)
+
+
+def test_request_does_not_teach_the_possession_sense_of_have():
+    course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a1")
+    session = text_context_session(course, "a1")
+    loc = TextLocation(level="a1", task_id="cefr.a1.en.order-food-or-drink",
+                       lesson_type="core", exercise_id="ORDER-EX001")
+    material = text_context(course, loc, _session=session)
+    result = validate_annotation(session.context.target_inventory, material.content["annotated_text"],
+                                 analysis=material.linguistic_analysis.analysis, level="a1",
+                                 prepared=material.available_concept_refs | material.presentation_target_refs)
+    assert not result.issues
+    assert session.graph.resolve_ref("using-have-for-possession-8cee1f8217-have-noun-phrase-4312c4718d") not in result.concept_refs
+
+
+def test_repeated_markers_use_declared_order_in_a_contextual_comparison():
+    from openl2.courses.dependency_patterns import contextual_roles
+
+    text = "as <Adjective> as <NounPhrase>"
+    roles = (("standard_marker", "as"), ("adjective", "<Adjective>"),
+             ("degree", "as"), ("standard", "<NounPhrase>"), ("copula", "is"))
+    edges = "copula -[acomp]-> adjective; adjective -[advmod]-> degree; adjective -[prep]-> standard_marker"
+    assert contextual_roles(text, edges, roles) is None
+    order = "; degree < adjective; adjective < standard_marker; standard_marker < standard"
+    expected = (("degree", "adjective", "standard_marker", "standard"), "copula")
+    assert contextual_roles(text, edges + order, roles) == expected
+    assert contextual_roles(text, edges + order, tuple(reversed(roles))) == expected
+
+
+def test_large_quantity_matches_the_complement_of_of_and_agrees_with_its_noun():
+    course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a2")
+    session = text_context_session(course, "a2", include_preparation=False)
+    amount = session.graph.resolve_ref("a lot of")
+    prepared = set(session.graph.concepts)
+    for exercise, noun in [("CI-AMOUNT-P2", "rice"), ("AMOUNT-U-LOT", "apples")]:
+        location = TextLocation(level="a2", task_id="cefr.a2.en.check-excess-and-remaining-supplies",
+                                lesson_type="core", exercise_id=exercise)
+        item = text_context(course, location, _session=session, _include_preparation=False)
+        markup = item.content["annotated_text"]
+        facts = item.facts.analysis
+        check = validate_annotation(session.context.target_inventory, markup, level="a2",
+                                    analysis=facts, prepared=prepared)
+        assert not check.issues
+        proof = next(match for match in check.dependency_matches if match.concept_ref == amount)
+        assert {binding.role: binding.text for binding in proof.bindings}["noun"] == noun
+
+        wrong = facts.model_copy(deep=True)
+        next(token for token in wrong.tokens if token.text == noun).head_start = next(
+            token.start for token in wrong.tokens if token.text in {"is", "are"}
+        )
+        invalid = validate_annotation(session.context.target_inventory, markup, level="a2",
+                                      analysis=wrong, prepared=prepared)
+        assert invalid.issues
+        assert all(match.concept_ref != amount for match in invalid.dependency_matches)
+
+
+@pytest.mark.parametrize(("auxiliary", "negative", "frame"), [
+    ("do", "n't", "don't <Action>"),
+    ("does", "not", "does not <Action, form=base>"),
+])
+def test_subject_can_license_a_negative_predicate_outside_its_written_frame(auxiliary, negative, frame):
+    from types import SimpleNamespace
+    from openl2.courses.dependency_patterns import (
+        DependencyMatch, RoleBinding, agrees_with_selected_frame, supports_occurrence,
+    )
+
+    rule = SimpleNamespace(text=frame, roles={
+        "subject": "<Subject>", "auxiliary": auxiliary, "negative": negative, "verb": "<Action, form=base>",
+    }, pattern="verb -[nsubj]-> subject; verb -[aux]-> auxiliary; verb -[neg]-> negative; "
+               "subject < auxiliary; auxiliary < negative; negative < verb")
+    text = "Sam " + auxiliary + ("" if negative == "n't" else " ") + negative + " call her"
+    def bound(role, words):
+        start = text.index(words)
+        return RoleBinding(role=role, text=words, start=start, end=start + len(words), head_start=start)
+    proof = DependencyMatch(concept_ref="negative", bindings=(
+        bound("subject", "Sam"), bound("auxiliary", auxiliary), bound("negative", negative), bound("verb", "call her"),
+    ))
+    start, end = text.index(auxiliary), len(text)
+    assert supports_occurrence(rule, proof, start, end)
+    assert not supports_occurrence(rule, proof, start, text.index(" her"))
+    assert agrees_with_selected_frame(rule, proof, start, text.index(" her"))
+    assert not agrees_with_selected_frame(rule, proof, end + 1, end + 11)
+    # Missing adjacency or a provider with a different meaning cannot license the same brackets.
+    rule.pattern = rule.pattern.replace("auxiliary < negative", "auxiliary << negative")
+    assert not agrees_with_selected_frame(rule, proof, start, text.index(" her"))
+    rule.pattern = rule.pattern.replace("auxiliary << negative", "auxiliary < negative")
+    rule.roles["verb"] = "<OtherAction, form=base>"
+    assert not supports_occurrence(rule, proof, start, end)

@@ -1,0 +1,124 @@
+task: cefr.a1.nl.een-betaalwijze-kiezen
+outcome: ask whether card payment is possible, choose cash if necessary, and request a receipt
+level_outcome_refs:
+- handle-basic-service-transaction
+register: formal
+lessons:
+- type: core
+  title: Kan ik met pin betalen?
+  introduction: Ask which payment method is possible, choose card or cash and request a receipt. Reuse the prepared verb-form and question operations with payment vocabulary.
+  concepts:
+  - payment-pay
+  - payment-card
+  - payment-cash
+  - kunnen-possibility
+  - de bon
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - payment-pay
+    - payment-cash
+    id: ex_03f4e387
+    explanation: '`Betalen` means pay for a product or service. Its first-person stem is `betaal`, with aa preserving the long vowel: `Ik betaal`. `Contant` means using cash, coins or banknotes. `Ik betaal contant` announces that payment method.'
+    text: Ik betaal contant.
+    annotated_text: '[Ik](concept:subject-ik) [betaal](concept:payment-pay) [contant](concept:payment-cash).'
+    concept_occurrences:
+    - concept_ref: ik <werkwoordstam>
+      segments:
+      - start: 0
+        end: 9
+        text: Ik betaal
+  - type: presentation
+    presentation_concepts:
+    - payment-card
+    id: ex_a8d63eed
+    explanation: '`Met pin` is a common Netherlands Dutch expression for paying with a bank card. It names the payment method, not a particular card or security code. Contrast `Ik betaal contant` for cash.'
+    text: Ik betaal met pin.
+    annotated_text: '[Ik](concept:subject-ik) [betaal](concept:payment-pay) [met pin](concept:payment-card).'
+    concept_occurrences:
+    - concept_ref: ik <werkwoordstam>
+      segments:
+      - start: 0
+        end: 9
+        text: Ik betaal
+  - type: presentation
+    presentation_concepts:
+    - kunnen-possibility
+    id: ex_d00b9dc5
+    explanation: 'Here `kunnen` asks whether the circumstances allow this payment method, rather than whether you have learnt a skill. The familiar first-person form is still `kan`; it does not change when `ik` follows it in a yes/no question. Keep the activity as a full infinitive without te and put it after the method: `Kan ik met pin betalen?`. The method can change: `Kan ik contant betalen?`.'
+    text: Kan ik met pin betalen?
+    annotated_text: '[[Kan](concept:kunnen-possibility) [ik](concept:subject-ik)](concept:<persoonsvorm> <onderwerp>) [met pin](concept:payment-card) [betalen](concept:payment-pay)?'
+  - type: utterance
+    id: cash-possible
+    text: Kan ik contant betalen?
+    annotated_text: '[[Kan](concept:kunnen-possibility) [ik](concept:subject-ik)](concept:<persoonsvorm> <onderwerp>) [contant](concept:payment-cash) [betalen](concept:payment-pay)?'
+  - type: presentation
+    presentation_concepts:
+    - de bon
+    id: ex_2ad99fe7
+    explanation: '`De bon` is the receipt showing your purchase and payment. Reuse the prepared polite request for an object: `Mag ik de bon?` Ask after paying.'
+    text: Mag ik de bon?
+    annotated_text: '[Mag ik [de bon](concept:de bon)?](concept:Mag ik <gevraagd voorwerp>?)'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Betalen bij de kassa
+    setting: At a shop checkout, find out which payment method is available.
+    turns:
+    - role: cashier
+      text: Tien euro.
+      annotated_text: '[Tien](concept:tien) [euro](concept:de euro).'
+    - role: learner
+      expect: Kan ik met pin betalen?
+      expect_annotated_text: '[[Kan](concept:kunnen-possibility) [ik](concept:subject-ik)](concept:<persoonsvorm> <onderwerp>) [met pin](concept:payment-card) [betalen](concept:payment-pay)?'
+    - role: cashier
+      text: Nee.
+      annotated_text: '[Nee](concept:nee).'
+    - role: learner
+      expect: Ik betaal contant.
+      expect_annotated_text: '[Ik](concept:subject-ik) [betaal](concept:payment-pay) [contant](concept:payment-cash).'
+      concept_occurrences:
+      - concept_ref: ik <werkwoordstam>
+        segments:
+        - start: 0
+          end: 9
+          text: Ik betaal
+    - role: cashier
+      text: Dank u wel.
+      annotated_text: '[Dank u wel](concept:dank u wel).'
+    - role: learner
+      expect: Mag ik de bon?
+      expect_annotated_text: '[Mag ik [de bon](concept:de bon)?](concept:Mag ik <gevraagd voorwerp>?)'
+    - role: cashier
+      text: Hier alstublieft.
+      annotated_text: '[Hier alstublieft](concept:hier alstublieft).'
+    - role: learner
+      expect: Dank u wel.
+      expect_annotated_text: '[Dank u wel](concept:dank u wel).'
+- type: expansion
+  title: Hebt u een tas?
+  name: Pay for more shop items
+  concepts:
+  - de tas
+  - het boek
+  - de kaart
+  - de krant
+  exercises:
+  - type: utterance
+    id: ex_1fe3c8c2
+    text: Hebt u een tas?
+    annotated_text: '[Hebt u [een [tas](concept:de tas)](concept:een <zelfstandig naamwoord>)?](concept:polite-availability)'
+  - type: utterance
+    id: ex_ec47d03d
+    text: Hebt u een boek?
+    annotated_text: '[Hebt u [een [boek](concept:het boek)](concept:een <zelfstandig naamwoord>)?](concept:polite-availability)'
+  - type: utterance
+    id: ex_48f296a8
+    text: Hebt u een kaart?
+    annotated_text: '[Hebt u [een [kaart](concept:de kaart)](concept:een <zelfstandig naamwoord>)?](concept:polite-availability)'
+  - type: utterance
+    id: ex_36b95ed5
+    text: Hebt u een krant?
+    annotated_text: '[Hebt u [een [krant](concept:de krant)](concept:een <zelfstandig naamwoord>)?](concept:polite-availability)'

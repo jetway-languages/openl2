@@ -1,0 +1,254 @@
+concept_sets:
+- name: Propositiones coordinare
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones coordinare
+    description: Join complete propositions by addition, contrast, or alternative; do not confuse constituent coordination with a new sentence rule.
+  description: Join complete propositions by addition, contrast, or alternative; do not confuse constituent coordination with a new sentence rule.
+  concepts:
+  - id: et-2
+    text: <propositio> et <propositio>
+    pattern: a -[conj]-> b; b -[cc]-> c; a << c; c << b
+    a: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+    c: et
+    b: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+  - id: sed
+    text: <propositio> sed <propositio>
+    pattern: a -[conj|parataxis|advcl]-> b; b -[cc|mark|advmod]-> c; a << c; c << b
+    a: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+    c: sed
+    b: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+  - id: aut
+    text: <propositio> aut <propositio>
+    pattern: a -[conj]-> b; b -[cc]-> c; a << c; c << b
+    a: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+    c: aut
+    b: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+- name: Propositiones relativae indicativae
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones relativae indicativae
+    description: Identify and describe antecedents with factual indicative relative clauses introduced by qui, quae, quod in nominative and oblique cases.
+  concepts:
+  - id: la-l3-clausula-relativa-subiecto
+    text: miles qui urbem defendit fortis est
+    sense: introduce an indicative relative clause whose relative pronoun qui, quae, or quod serves as its nominative subject
+    pattern: head -[acl:relcl]-> relv; relv -[nsubj|nsubj:pass]-> relp
+    head: <NOUN|PROPN|PRON>
+    relv: <VERB|ADJ|NOUN>
+    relp: <PRON, PronType=Rel, Case=Nom>
+  - id: la-l3-clausula-relativa-obliquo
+    text: epistula quam rex misit nova est
+    sense: introduce an indicative relative clause whose relative pronoun stands in an oblique case such as quem, quam, cui, or in qua
+    pattern: head -[acl:relcl]-> relv; relv -[obj|obl|obl:arg|iobj]-> relp
+    head: <NOUN|PROPN|PRON>
+    relv: <VERB|ADJ|NOUN>
+    relp: <PRON, PronType=Rel, Case=Acc|Dat|Abl|Gen>
+- name: Ablativus absolutus
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Ablativus absolutus
+    description: Express background circumstances with an ablative noun and agreeing ablative participle grammatically independent of the main clause.
+  concepts:
+  - id: la4-ablativus-absolutus
+    text: <nomen ablativo> <participium ablativo>, <clausula principalis>
+    sense: frame a main clause with a grammatically independent ablative absolute
+    pattern: main -[advcl:abs|advcl]-> part; part -[nsubj|nsubj:pass]-> subj
+    main: <VERB>
+    part: <VERB, Case=Abl, VerbForm=Part>
+    subj: <NOUN|PROPN|PRON, Case=Abl>
+- name: Accusativus cum infinitivo
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Accusativus cum infinitivo
+    description: Report statements after verbs of saying, knowing, and thinking using an accusative subject and an infinitive.
+  concepts:
+  - id: la4-aci
+    text: <verbum dicendi> <subiectum accusativo> <infinitivus>
+    sense: report an indirect statement with an accusative subject and infinitive complement
+    pattern: main -[ccomp]-> inf; inf -[nsubj|nsubj:pass]-> subj
+    main: <VERB>
+    inf: <VERB, VerbForm=Inf>
+    subj: <NOUN|PROPN|PRON, Case=Acc>
+- name: Propositiones finales
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones finales
+    description: Express positive purpose with ut and negative purpose with ne followed by the subjunctive.
+  concepts:
+  - id: la5-propositio-finalis
+    text: <clausula principalis> ut / ne <coniunctivus>
+    sense: state the goal or intended prevention of an action with ut or ne and the subjunctive
+    pattern: main -[advcl|ccomp]-> sub; sub -[mark]-> conj
+    main: <VERB>
+    sub: <VERB, Mood=Sub>
+    conj: ut/ne
+- name: Propositiones consecutivae
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones consecutivae
+    description: Express consequence with a degree word such as tam, ita, or tantus followed by ut and the subjunctive.
+  concepts:
+  - id: la5-propositio-consecutiva
+    text: tam / ita / tantus ... ut <coniunctivus>
+    sense: express the consequence of a high degree using tam, ita, or tantus with ut and the subjunctive
+    pattern:
+      any_of:
+      - main -[advcl|csubj]-> sub; sub -[mark]-> ut_c; main -[advmod]-> adv; adv -[advmod:emph|advmod]-> deg
+      - tant -[advcl|csubj]-> sub; sub -[mark]-> ut_c; tant -[cop]-> cop
+    main: <VERB>
+    sub: <VERB, Mood=Sub>
+    ut_c: ut
+    adv: <ADV>
+    deg: tam/ita
+    tant: tantus/tanta/tantum
+    cop: <AUX, lemma=sum>
+- name: Interrogationes obliquae
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Interrogationes obliquae
+    description: Report questions after verbs of asking or knowing using an interrogative word and the subjunctive.
+  concepts:
+  - id: la5-interrogatio-obliqua
+    text: <verbum rogandi> quis / quid / ubi / cur <coniunctivus>
+    sense: embed an indirect question with an interrogative word and a subjunctive verb
+    pattern:
+      any_of:
+      - main -[ccomp|advcl]-> sub; sub -[mark]-> q_conj
+      - main -[ccomp|advcl]-> sub; sub -[nsubj|obj]-> q_pron
+    main: <VERB>
+    sub: <VERB, Mood=Sub>
+    q_conj: ubi/cur
+    q_pron: <PRON, PronType=Int>
+- name: Propositiones cum
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones cum
+    description: Frame circumstances, cause, or background time with cum and the imperfect or pluperfect subjunctive.
+  concepts:
+  - id: la5-propositio-cum
+    text: cum <coniunctivus>, <clausula principalis>
+    sense: introduce a circumstantial or temporal background clause with cum and the subjunctive
+    pattern: main -[advcl]-> sub; sub -[mark]-> cum_c
+    main: <VERB>
+    sub: <VERB, Mood=Sub>
+    cum_c: cum
+- name: Condiciones indicativae
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Condiciones indicativae
+    description: State open or factual conditions with si or nisi and the indicative in both clauses.
+  concepts:
+  - id: la5-condicio-indicativa
+    text: si / nisi <indicativus>, <indicativus>
+    sense: state an open conditional relationship using si or nisi with indicative verbs
+    pattern: main -[advcl]-> cond; cond -[mark]-> si_c
+    main: <VERB, Mood=Ind>
+    cond: <VERB, Mood=Ind>
+    si_c: si/nisi
+- name: Condiciones coniunctivae
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Condiciones coniunctivae
+    description: Express potential or counterfactual hypotheses with si or nisi and the subjunctive in both clauses.
+  concepts:
+  - id: la5-condicio-coniunctiva
+    text: si / nisi <coniunctivus>, <coniunctivus>
+    sense: express a hypothetical or counterfactual condition using si or nisi with subjunctive verbs
+    pattern:
+      any_of:
+      - main -[advcl]-> cond; cond -[mark]-> si_c
+      - pred -[advcl]-> cond; cond -[mark]-> si_c; pred -[aux:pass|cop]-> sub_aux
+    main: <VERB, Mood=Sub>
+    pred: <VERB|ADJ|NOUN>
+    sub_aux: <AUX, Mood=Sub>
+    cond: <VERB, Mood=Sub>
+    si_c: si/nisi
+- name: Iussa obliqua
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Iussa obliqua
+    description: Report requests, orders, and advice with rogo, impero, moneo, or hortor followed by ut or ne and the subjunctive.
+  concepts:
+  - id: la5-iussum-obliquum
+    text: rogo / impero / moneo / hortor ut / ne <coniunctivus>
+    sense: report an indirect command or request with a verb of ordering or asking plus ut or ne and the subjunctive
+    pattern: cmd -[ccomp|advcl]-> sub; sub -[mark]-> conj
+    cmd: rogo/impero/moneo/hortor
+    sub: <VERB, Mood=Sub>
+    conj: ut/ne
+- name: Propositiones timoris
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones timoris
+    description: Express fear after timeo or metuo with ne for a feared outcome and ut for a feared failure.
+  concepts:
+  - id: la6-propositio-timoris
+    text: timeo ne / ut <coniunctivus>
+    sense: introduce a fear clause with timeo plus ne or ut and the subjunctive
+    pattern: fear -[ccomp]-> sub; sub -[mark]-> conj
+    fear: timeo/metuo
+    sub: <VERB, Mood=Sub>
+    conj: ne/ut
+- name: Propositiones cum quin et quominus
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones cum quin et quominus
+    description: Use quin after negated verbs of doubting and quominus after verbs of hindering, followed by the subjunctive.
+  concepts:
+  - id: la6-quin-quominus
+    text: non dubito quin / impedit quominus <coniunctivus>
+    sense: complement a verb of negated doubt with quin or hindering with quominus and the subjunctive
+    pattern: main -[ccomp]-> sub; sub -[mark]-> conj
+    main: <VERB>
+    sub: <VERB, Mood=Sub>
+    conj: quin/quominus
+- name: Propositiones relativae coniunctivae
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones relativae coniunctivae
+    description: Use a relative clause with the subjunctive to express purpose or characteristic.
+  concepts:
+  - id: la6-relativa-coniunctiva
+    text: <antecedens> qui <coniunctivus>
+    sense: express purpose or characteristic with a relative pronoun and a subjunctive verb
+    pattern:
+      any_of:
+      - noun -[acl:relcl]-> sub; sub -[nsubj|obj]-> rel
+      - sub -[nsubj]-> rel; sub -[cop]-> cop
+    noun: <NOUN|PROPN|PRON>
+    sub: <VERB, Mood=Sub>
+    rel: <PRON, PronType=Rel>
+    cop: <AUX, lemma=sum>
+- name: Propositiones causales et concessivae
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propositiones causales et concessivae
+    description: Introduce causes with quod or quia and concessions with quamquam or quamvis.
+  concepts:
+  - id: la6-causalis-concessiva
+    text: quod / quia / quamquam / quamvis <clausula>
+    sense: connect a causal clause with quod or quia or a concessive clause with quamquam or quamvis
+    pattern:
+      any_of:
+      - main -[advcl|ccomp]-> sub; sub -[mark]-> conj
+      - main -[advcl]-> sub; sub -[advmod|mark]-> conc
+    main: <VERB>
+    sub: <VERB|ADJ>
+    conj: quod/quia
+    conc: quamquam/quamvis

@@ -1,0 +1,35 @@
+version: 1
+language: de
+language_name: German
+
+rules:
+  - id: noun-citation-form
+    applies_to: [lexical_concept, noun]
+    instruction: >-
+      Include the correct definite article followed by the singular form.
+      Preserve an inherently plural noun with its plural article.
+    examples:
+      correct: [der Hund, die Küche, das Kind, die Eltern]
+      incorrect:
+        - input: Brot
+          output: das Brot
+          reason: A common German noun needs its article for reliable study identity.
+
+  - id: verb-citation-form
+    applies_to: [lexical_concept, verb]
+    instruction: >-
+      Use the infinitive. Preserve sich in a reflexive or pronominal verb.
+    examples:
+      correct: [essen, spielen, wandern, sich krankmelden, sich verspäten]
+
+  - id: adjective-citation-form
+    applies_to: [lexical_concept, adjective]
+    instruction: Use the base or predicative form.
+    examples:
+      correct: [groß, klein, erste, zweite]
+
+  - id: function-word-citation-form
+    applies_to: [skill_concept, function_word]
+    instruction: >-
+      Express the selected use or complement as a pattern, such as am
+      <Wochentag>, in <Ort im Dativ>, or in <Ziel im Akkusativ>.

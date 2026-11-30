@@ -1,0 +1,162 @@
+task: respond-to-a-transport-delay
+outcome: Identify the effect of a delay, ask about an alternative, and relay the change to a travel companion.
+level_outcome_refs:
+- navigate-travel-and-local-services
+- relay-a-short-practical-message
+register: formal
+lessons:
+- type: core
+  title: Hay una demora.
+  concepts:
+  - hay-una-demora
+  - cambio-de-horario
+  - demora
+  - anden
+  - boleto
+  - gracias-por-avisar
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - hay-una-demora
+    - cambio-de-horario
+    id: ex_12761f79
+    explanation: Hay una demora tells you something will take longer. Cambio de horario tells you the scheduled time has changed.
+    annotated_text: '[Hay una demora.](concept:hay-una-demora) [Cambio de horario.](concept:cambio-de-horario)'
+  - type: presentation
+    presentation_concepts:
+    - demora
+    - anden
+    - boleto
+    id: ex_2b2c554a
+    explanation: Demora is extra waiting time. Andén is the platform for boarding. Boleto is the ticket you present to travel.
+    annotated_text: '[La demora](concept:demora). [El andén](concept:anden). [El boleto](concept:boleto).'
+  - type: presentation
+    presentation_concepts:
+    - gracias-por-avisar
+    id: ex_d18e69d3
+    explanation: Use Gracias por avisar when someone tells you about a change in time for you to act on it.
+    annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar)'
+  - type: utterance
+    id: ex_0ae85a22
+    annotated_text: '[Hay una demora.](concept:hay-una-demora) [¿Hay otra opción?](concept:hay-otra-opcion)'
+  - type: utterance
+    id: ex_2811edf5
+    annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar) [¿A qué hora?](concept:a-que-hora)'
+  - type: utterance
+    id: ex_e67c153b
+    annotated_text: ¿[El [andén](concept:anden)](concept:articulo-def-el) [dos](concept:numero-2)? [¿Es correcto?](concept:es-correcto)
+- type: listening
+  name: hear-a-delay-and-a-response
+  title: Un anuncio en la estación
+  speakers:
+  - id: luz
+    name: Luz
+    voice_gender: female
+  - id: alex
+    name: Ana
+    voice_gender: female
+  cues:
+  - id: c1
+    speaker: luz
+    annotated_text: '[Hay una demora.](concept:hay-una-demora) [Cambio de horario.](concept:cambio-de-horario)'
+  - id: c2
+    speaker: alex
+    annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar) [¿Hay otra opción?](concept:hay-otra-opcion)'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: What changed?
+    reference_answer: The schedule
+    choices:
+    - The schedule
+    - The fare
+    - The type of ticket
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: What does the traveler ask about?
+    reference_answer: An alternative
+    choices:
+    - An alternative
+    - A refund
+    - The terminal address
+- type: role_play
+  role_play:
+    title: Una demora en la terminal
+    setting: Your bus has been delayed, and you need to tell your travel companion what to do. Ask the employee which departure is affected and whether you can take another bus.
+    character_name: Jaime
+    character_role: bus terminal staff
+    partner_instructions: Say there is a delay. Distinguish a bus originally leaving at 4 from another leaving at 4:30. Only one boarding gate changes. Give the learner one chance to check the time, then ask what they will tell their companion.
+    register: formal
+    opening_question: Hay una demora.
+    annotated_text: '[Hay una demora.](concept:hay-una-demora)'
+    goals:
+    - Check which bus or time changed.
+    - Ask whether there is another departure or boarding place.
+    - Relay the key change to your companion.
+    example_scenario:
+      id: example_dialogue
+      title: Revisar una demora en la terminal
+      turns:
+      - role: interlocutor
+        annotated_text: '[Hay una demora.](concept:hay-una-demora)'
+      - role: learner
+        expect_annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar) [¿A qué hora?](concept:a-que-hora)'
+        achieved_goals:
+        - Check which bus or time changed.
+      - role: interlocutor
+        annotated_text: '[Cambio de horario.](concept:cambio-de-horario) A las [cuatro](concept:numero-4).'
+      - role: learner
+        expect_annotated_text: '[¿Hay otra opción?](concept:hay-otra-opcion) ¿Dónde está [el andén](concept:anden)?'
+        achieved_goals:
+        - Ask whether there is another departure or boarding place.
+      - role: interlocutor
+        annotated_text: '[Siga derecho.](concept:siga-derecho) [A la derecha.](concept:a-la-derecha)'
+      - role: learner
+        expect_annotated_text: '[Te aviso.](concept:te-aviso) [Cambio de horario.](concept:cambio-de-horario)'
+        achieved_goals:
+        - Relay the key change to your companion.
+      - role: interlocutor
+        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Que le vaya bien.](concept:que-le-vaya-bien)'
+- type: expansion
+  title: ¿El choque?
+  name: entender-una-demora
+  concepts:
+  - accidente
+  - choque
+  - llanta
+  - motor
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - accidente
+    id: ex_c84f02c4
+    explanation: Accidente is an accident, choque a collision, llanta a tire in Mexico, and motor the engine that powers a vehicle.
+    annotated_text: '[El accidente](concept:accidente).'
+  - type: presentation
+    presentation_concepts:
+    - choque
+    id: ex_b9c3cc72
+    explanation: Accidente is an accident, choque a collision, llanta a tire in Mexico, and motor the engine that powers a vehicle.
+    annotated_text: '[El choque](concept:choque).'
+  - type: presentation
+    presentation_concepts:
+    - llanta
+    id: ex_76b31c9d
+    explanation: Accidente is an accident, choque a collision, llanta a tire in Mexico, and motor the engine that powers a vehicle.
+    annotated_text: '[La llanta](concept:llanta).'
+  - type: presentation
+    presentation_concepts:
+    - motor
+    id: ex_1db2893d
+    explanation: Accidente is an accident, choque a collision, llanta a tire in Mexico, and motor the engine that powers a vehicle.
+    annotated_text: '[El motor](concept:motor).'
+  - type: utterance
+    id: ex_e2128e91
+    annotated_text: ¿[El choque](concept:choque)?
+  - type: utterance
+    id: ex_c93cef0a
+    annotated_text: ¿[El motor](concept:motor)?

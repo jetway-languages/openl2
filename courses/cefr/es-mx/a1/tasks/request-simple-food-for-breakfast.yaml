@@ -1,0 +1,69 @@
+task: request-simple-food-for-breakfast
+outcome: Ask for a familiar breakfast item and understand a choice between simple options.
+level_outcome_refs:
+- handle-a-simple-transaction
+- say-what-you-do-or-like
+register: formal
+lessons:
+- type: core
+  title: Un huevo, por favor.
+  concepts:
+  - pan
+  - leche
+  - huevo
+  - desayuno
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - pan
+    - leche
+    - huevo
+    - desayuno
+    id: ex_7a9ef61d
+    explanation: Pan is bread, leche milk, and huevo an egg for eating. Desayuno names the first meal of the day.
+    annotated_text: '[El pan](concept:pan). [La leche](concept:leche). [El huevo](concept:huevo). [El desayuno](concept:desayuno).'
+  - type: utterance
+    id: ex_583349c2
+    annotated_text: '[[Un [huevo](concept:huevo)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+- type: role_play
+  role_play:
+    title: El desayuno
+    setting: You are ordering a light breakfast. Choose one food and ask if they have milk or bread as well.
+    character_name: María
+    character_role: breakfast counter server
+    partner_instructions: Offer an egg or bread and say whether milk is available. Keep the order to two items and confirm them clearly.
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - Request a breakfast item.
+    - Check whether a second item is available.
+    example_scenario:
+      id: S-RP-REQUEST-SIMPLE-FOOD-FOR-BREAKFAST
+      setting: You are ordering a light breakfast. Choose one food and ask if they have milk or bread as well.
+      turns:
+      - role: interlocutor
+        text: Buenos días.
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect: Buenos días. Un huevo, por favor.
+        expect_annotated_text: '[Buenos días.](concept:buenos-dias) Un [huevo](concept:huevo), por favor.'
+        achieved_goals:
+        - Request a breakfast item.
+      - role: interlocutor
+        text: ¿Un pan?
+        annotated_text: ¿[Un](concept:numero-1) [pan](concept:pan)?
+      - role: learner
+        expect: ¿Hay leche?
+        expect_annotated_text: ¿Hay [leche](concept:leche)?
+        achieved_goals:
+        - Check whether a second item is available.
+      - role: interlocutor
+        text: Sí. Hay leche.
+        annotated_text: '[Sí](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.afirm-si). Hay [leche](concept:leche).'
+      - role: learner
+        expect: La leche, por favor. Muchas gracias.
+        expect_annotated_text: '[La leche](concept:leche), por favor. [Muchas gracias.](concept:muchas-gracias)'
+      - role: interlocutor
+        text: De nada. Buen día.
+        annotated_text: '[De nada.](concept:de-nada) [Buen día.](concept:buen-dia)'

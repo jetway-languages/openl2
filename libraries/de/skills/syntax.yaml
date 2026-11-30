@@ -1,0 +1,308 @@
+concept_sets:
+- name: Eine Anzahl mit einem Nomen ausdrücken
+  kind: skill
+  skill:
+    type: syntax
+    name: Eine Anzahl mit einem Nomen ausdrücken
+    description: 'Eine ganze Zahl ab zwei steht unmittelbar vor einem zählbaren Nomen
+      im Plural, ohne Artikel: zwei Geschwister, drei Zimmer. Die Nomenform muss bereits
+      bekannt sein; diese Struktur bildet keinen Plural und bestimmt keine Verbform.
+      Ein/eine und kein/keine werden gesondert gelernt.'
+  concepts:
+  - id: migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82
+    text: <Zahl> <CountNoun, article=absent, number=plural>
+    sense: Anzahl ab zwei mit einem zählbaren Nomen im Plural, ohne Artikel
+    pattern: noun -[nummod]-> num; num << noun
+    num: <NUM>
+    noun: <NOUN, Number=Plur>
+- name: Unpersönliches es beim Regen verwenden
+  skill:
+    type: syntax
+    name: Unpersönliches es beim Regen verwenden
+    description: Das Wetterverb regnen hat im vollständigen Standardsatz das nichtreferierende
+      Subjekt es. Das gebundene Anfangsmuster es regnet liefert die vorbereitete finite
+      Form regnet. Es benennt keinen zuvor genannten Gegenstand. Zeit- oder Ortsangaben
+      können folgen; eine Voranstellung verändert die Stellung, nicht den Subjektbedarf.
+      Andere Wetterverben sind nicht automatisch eingeführt.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-weather-es
+    text: es regnet
+    sense: Regen mit dem erforderlichen nichtreferierenden Wettersubjekt es ausdrücken
+    decomposition: es [regnet](concept:de2-regnen)
+    pattern: verb -[nsubj|expl]-> es; es << verb
+    es: es
+    verb: regnet
+- name: Zwei gleichartige Möglichkeiten zur Wahl stellen
+  skill:
+    type: syntax
+    name: Zwei gleichartige Möglichkeiten zur Wahl stellen
+    description: Entweder und oder verbinden zwei syntaktisch parallele vorbereitete
+      Satzglieder als Alternativen. Geübt werden zwei nominale Objekte oder zwei gleichartige
+      Zeit-/Ortsangaben, deren umgebender Satz gemeinsam bleibt. Die Alternative ersetzt
+      dieselbe Funktion, nicht beliebige ungleiche Satzteile. Keine neue Vollsatzkoordination
+      wird eingeführt.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-entweder-oder
+    text: entweder <Satzglied> oder <Satzglied>
+    sense: zwei gleichartige Satzglieder als zur Auswahl stehende Alternativen verbinden
+    pattern:
+      any_of:
+      - first -[cc|advmod]-> entw; first -[conj]-> second; second -[cc]-> oder; entw
+        << first; first << oder; oder << second
+      - verb -[cc|advmod]-> entw; first -[conj]-> second; second -[cc]-> oder; entw
+        << first; first << oder; oder << second
+    entw: entweder
+    first: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
+    oder: oder
+    second: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
+    verb: <VERB|AUX>
+- name: Konjunktiv II für Wünsche, Vorschläge und hypothetische Situationen
+  kind: skill
+  skill:
+    type: syntax
+    name: Konjunktiv II für Wünsche, Vorschläge und hypothetische Situationen
+    description: Express polite wishes, suggestions, advice, and hypothetical situations
+      using würde + Infinitiv, hätte/wäre, könnte/sollte, and hypothetical wenn-clauses.
+  concepts:
+  - id: de3-konj2-wuerde
+    text: <Subjekt> würde <Infinitiv>
+    sense: express a hypothetical action or polite wish using würde/würden + infinitive
+    pattern:
+      any_of:
+      - action -[nsubj]-> subj; action -[aux]-> wuerde_v; subj << wuerde_v; wuerde_v
+        << action
+      - action -[nsubj]-> subj; action -[aux]-> wuerdest_v; subj << wuerdest_v; wuerdest_v
+        << action
+      - action -[nsubj]-> subj; action -[aux]-> wuerden_v; subj << wuerden_v; wuerden_v
+        << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> wuerde_v; wuerde_v << subj; subj
+        << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> wuerdest_v; wuerdest_v << subj;
+        subj << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> wuerden_v; wuerden_v << subj;
+        subj << action
+    subj: <NOUN|PROPN|PRON>
+    wuerde_v: würde
+    wuerdest_v: würdest
+    wuerden_v: würden
+    action: <VERB, VerbForm=Inf>
+  - id: de3-konj2-haette-waere
+    text: <Subjekt> hätte oder wäre <Ergänzung>
+    sense: express hypothetical possession or state using the Konjunktiv II forms
+      of haben and sein
+    pattern:
+      any_of:
+      - haette_v -[nsubj]-> subj; haette_v -[obj|obl]-> comp
+      - haettest_v -[nsubj]-> subj; haettest_v -[obj|obl]-> comp
+      - haetten_v -[nsubj]-> subj; haetten_v -[obj|obl]-> comp
+      - pred -[nsubj]-> subj; pred -[cop]-> waere_v
+      - pred -[nsubj]-> subj; pred -[cop]-> waerst_v
+      - pred -[nsubj]-> subj; pred -[cop]-> waeren_v
+      - waere_v -[nsubj]-> subj; waere_v -[obl|advmod]-> comp
+      - waeren_v -[nsubj]-> subj; waeren_v -[obl|advmod]-> comp
+    subj: <NOUN|PROPN|PRON>
+    haette_v: hätte
+    haettest_v: hättest
+    haetten_v: hätten
+    waere_v: wäre
+    waerst_v: wärst
+    waeren_v: wären
+    comp: <NOUN|PROPN|PRON|ADV|ADJ>
+    pred: <ADJ|NOUN|PROPN|ADV>
+  - id: de3-konj2-koennte-sollte
+    text: <Subjekt> könnte oder sollte <Infinitiv>
+    sense: make a polite suggestion or give advice using könnte or sollte with an
+      infinitive
+    pattern:
+      any_of:
+      - action -[nsubj|iobj]-> subj; action -[aux]-> koennte_v; koennte_v << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> koenntest_v; koenntest_v << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> koennten_v; koennten_v << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> sollte_v; sollte_v << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> solltest_v; solltest_v << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> sollten_v; sollten_v << action
+    subj: <NOUN|PROPN|PRON>
+    koennte_v: könnte
+    koenntest_v: könntest
+    koennten_v: könnten
+    sollte_v: sollte
+    solltest_v: solltest
+    sollten_v: sollten
+    action: <VERB, VerbForm=Inf>
+  - id: de3-konj2-wenn-clause
+    text: wenn <Konjunktiv II>, würde oder könnte <Infinitiv>
+    sense: link an imaginary condition introduced by wenn with a hypothetical Konjunktiv
+      II main clause
+    pattern:
+      any_of:
+      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> wuerde_v
+      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> wuerden_v
+      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> koennte_v
+      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> koennten_v
+      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[cop]-> waere_v
+    wenn_c: wenn
+    cond: <VERB|AUX|ADJ|NOUN>
+    wuerde_v: würde
+    wuerden_v: würden
+    koennte_v: könnte
+    koennten_v: könnten
+    waere_v: wäre
+    main: <VERB|AUX|ADJ|NOUN>
+- name: Passiv im Präteritum, Modalpassiv und Agens mit von
+  kind: skill
+  skill:
+    type: syntax
+    name: Passiv im Präteritum, Modalpassiv und Agens mit von
+    description: Form past passive clauses with wurde/wurden, modal passive clauses
+      with muss/kann + Partizip II + werden, and name the agent with von + Dativ.
+  concepts:
+  - id: de3-passiv-praeteritum
+    text: <Subjekt> wurde oder wurden <Partizip II>
+    sense: report a past action in the passive voice using wurde or wurden plus past
+      participle
+    pattern:
+      any_of:
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> wurde_v; wurde_v << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> wurden_v; wurden_v <<
+        action
+    patient: <NOUN|PROPN|PRON>
+    wurde_v: wurde
+    wurden_v: wurden
+    action: <VERB, VerbForm=Part>
+  - id: de3-passiv-modal-muss
+    text: <Subjekt> muss oder müssen <Partizip II> werden
+    sense: express a passive obligation using muss or müssen with past participle
+      and werden
+    pattern:
+      any_of:
+      - action -[nsubj:pass]-> patient; action -[aux]-> muss_v; action -[aux:pass]->
+        werden_v; muss_v << action; action << werden_v
+      - action -[nsubj:pass]-> patient; action -[aux]-> muessen_v; action -[aux:pass]->
+        werden_v; muessen_v << action; action << werden_v
+    patient: <NOUN|PROPN|PRON>
+    muss_v: muss
+    muessen_v: müssen
+    werden_v: werden
+    action: <VERB, VerbForm=Part>
+  - id: de3-passiv-modal-kann
+    text: <Subjekt> kann oder können <Partizip II> werden
+    sense: express passive possibility or permission using kann, können, or darf with
+      past participle and werden
+    pattern:
+      any_of:
+      - action -[nsubj:pass]-> patient; action -[aux]-> kann_v; action -[aux:pass]->
+        werden_v; kann_v << action; action << werden_v
+      - action -[nsubj:pass]-> patient; action -[aux]-> koennen_v; action -[aux:pass]->
+        werden_v; koennen_v << action; action << werden_v
+      - action -[nsubj:pass]-> patient; action -[aux]-> darf_v; action -[aux:pass]->
+        werden_v; darf_v << action; action << werden_v
+    patient: <NOUN|PROPN|PRON>
+    kann_v: kann
+    koennen_v: können
+    darf_v: darf
+    werden_v: werden
+    action: <VERB, VerbForm=Part>
+  - id: de3-passiv-von-agens
+    text: <Passiv> von <Agens im Dativ>
+    sense: name the person or actor performing a passive action using von plus dative
+    pattern:
+      any_of:
+      - action -[aux:pass]-> aux_v; action -[obl:agent|obl]-> agent; agent -[case]->
+        von_p; von_p << agent
+    aux_v: <AUX, lemma=werden>
+    von_p: von
+    agent: <NOUN|PROPN|PRON>
+    action: <VERB, VerbForm=Part>
+- name: Plusquamperfekt, zweiteilige Konnektoren und Genitivpräpositionen
+  kind: skill
+  skill:
+    type: syntax
+    name: Plusquamperfekt, zweiteilige Konnektoren und Genitivpräpositionen
+    description: Express earlier past events with Plusquamperfekt, link parallel elements
+      with nicht nur...sondern auch and weder...noch / sowohl...als auch, and express
+      cause or concession with wegen and trotz plus genitive.
+  concepts:
+  - id: de3-plusquamperfekt
+    text: <Subjekt> hatte oder war <Partizip II>
+    sense: describe an event completed before another point in the past using hatte/war
+      plus past participle
+    pattern:
+      any_of:
+      - action -[nsubj]-> subj; action -[aux]-> hatte_v; hatte_v << action
+      - action -[nsubj]-> subj; action -[aux]-> hattest_v; hattest_v << action
+      - action -[nsubj]-> subj; action -[aux]-> hatten_v; hatten_v << action
+      - action -[nsubj]-> subj; action -[aux]-> war_v; war_v << action
+      - action -[nsubj]-> subj; action -[aux]-> warst_v; warst_v << action
+      - action -[nsubj]-> subj; action -[aux]-> waren_v; waren_v << action
+    subj: <NOUN|PROPN|PRON>
+    hatte_v: hatte
+    hattest_v: hattest
+    hatten_v: hatten
+    war_v: war
+    warst_v: warst
+    waren_v: waren
+    action: <VERB, VerbForm=Part>
+  - id: de3-konnektor-nicht-nur-sondern-auch
+    text: nicht nur <Teil 1>, sondern auch <Teil 2>
+    sense: add a second parallel element for emphasis using nicht nur ... sondern
+      auch
+    pattern:
+      any_of:
+      - verb -[advmod]-> nicht_p; verb -[advmod]-> nur_a; first -[conj]-> second;
+        second -[cc]-> sondern_c; second -[advmod]-> auch_a; nicht_p << nur_a; nur_a
+        << first; first << sondern_c; sondern_c << auch_a; auch_a << second
+      - first -[advmod]-> nicht_p; first -[advmod]-> nur_a; first -[conj]-> second;
+        second -[cc]-> sondern_c; second -[advmod]-> auch_a; nicht_p << nur_a; nur_a
+        << first; first << sondern_c; sondern_c << auch_a; auch_a << second
+    verb: <VERB|AUX>
+    nicht_p: nicht
+    nur_a: nur
+    first: <NOUN|PROPN|ADJ|ADV|VERB>
+    sondern_c: sondern
+    auch_a: auch
+    second: <NOUN|PROPN|ADJ|ADV|VERB>
+  - id: de3-konnektor-weder-noch-sowohl
+    text: weder ... noch oder sowohl ... als auch
+    sense: negate two parallel elements with weder ... noch or combine both with sowohl
+      ... als auch
+    pattern:
+      any_of:
+      - verb -[obl|obj|nsubj]-> first; first -[cc]-> weder_c; verb -[advmod|cc]->
+        noch_c; verb -[obj|obl|conj]-> second; weder_c << first; first << noch_c;
+        noch_c << second
+      - first -[cc]-> weder_c; first -[conj]-> second; second -[cc|advmod]-> noch_c;
+        weder_c << first; first << noch_c; noch_c << second
+      - first -[cc]-> sowohl_c; first -[conj]-> second; second -[cc]-> als_c; second
+        -[advmod]-> auch_a; sowohl_c << first; first << als_c; als_c << auch_a; auch_a
+        << second
+    verb: <VERB|AUX>
+    weder_c: weder
+    noch_c: noch
+    sowohl_c: sowohl
+    als_c: als
+    auch_a: auch
+    first: <NOUN|PROPN|ADJ|ADV|VERB>
+    second: <NOUN|PROPN|ADJ|ADV|VERB>
+  - id: de3-praep-genitiv-wegen-trotz
+    text: wegen oder trotz <Genitiv>
+    sense: express a cause with wegen or a concession with trotz followed by a genitive
+      noun phrase
+    pattern:
+      any_of:
+      - noun -[case]-> wegen_p; noun -[det]-> det_des; wegen_p << det_des; det_des
+        << noun
+      - noun -[case]-> wegen_p; noun -[det]-> det_der; wegen_p << det_der; det_der
+        << noun
+      - noun -[case]-> trotz_p; noun -[det]-> det_des; trotz_p << det_des; det_des
+        << noun
+      - noun -[case]-> trotz_p; noun -[det]-> det_der; trotz_p << det_der; det_der
+        << noun
+    wegen_p: wegen
+    trotz_p: trotz
+    det_des: des
+    det_der: der
+    noun: <NOUN, Case=Gen>

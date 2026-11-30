@@ -1,0 +1,69 @@
+task: confirm-part-of-a-city-address
+outcome: Distinguish the street, neighborhood, and building when checking an address.
+level_outcome_refs:
+- exchange-basic-personal-information
+- navigate-places-and-times
+register: formal
+lessons:
+- type: core
+  title: ¿La colonia? ¿Es correcto?
+  concepts:
+  - calle
+  - avenida
+  - colonia-barrio
+  - edificio
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - calle
+    - avenida
+    - colonia-barrio
+    - edificio
+    id: ex_0d242f34
+    explanation: Calle names a street, avenida an avenue, colonia a named urban area in common Mexican usage, and edificio the building.
+    annotated_text: '[La calle](concept:calle). [La avenida](concept:avenida). [La colonia](concept:colonia-barrio). [El edificio](concept:edificio).'
+  - type: utterance
+    id: ex_dd8f5686
+    annotated_text: ¿[La colonia](concept:colonia-barrio)? [¿Es correcto?](concept:es-correcto)
+- type: role_play
+  role_play:
+    title: Una dirección para la entrega
+    setting: You are giving a delivery address. The caller has heard the name but may have it on the wrong line. Help them check the address detail.
+    character_name: Pilar
+    character_role: delivery dispatcher
+    partner_instructions: Ask for a street or avenue and a colonia. Repeat one detail and let the learner confirm or correct it.
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - Identify the kind of address detail requested.
+    - Give or check one street or neighborhood detail.
+    example_scenario:
+      id: S-RP-CONFIRM-PART-OF-A-CITY-ADDRESS
+      setting: You are giving a delivery address. The caller has heard the name but may have it on the wrong line. Help them check the address detail.
+      turns:
+      - role: interlocutor
+        text: Buenos días.
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect: Buenos días. ¿La calle?
+        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿[La calle](concept:calle)?'
+        achieved_goals:
+        - Identify the kind of address detail requested.
+      - role: interlocutor
+        text: Sí. Su colonia, por favor.
+        annotated_text: '[Sí](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.afirm-si). Su [colonia](concept:colonia-barrio), por favor.'
+      - role: learner
+        expect: Esta avenida. Esta colonia.
+        expect_annotated_text: Esta [avenida](concept:avenida). Esta [colonia](concept:colonia-barrio).
+        achieved_goals:
+        - Give or check one street or neighborhood detail.
+      - role: interlocutor
+        text: ¿El edificio? ¿Es correcto?
+        annotated_text: ¿[El edificio](concept:edificio)? [¿Es correcto?](concept:es-correcto)
+      - role: learner
+        expect: Sí. Muchas gracias.
+        expect_annotated_text: '[Sí](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.afirm-si). [Muchas gracias.](concept:muchas-gracias)'
+      - role: interlocutor
+        text: De nada. Buen día.
+        annotated_text: '[De nada.](concept:de-nada) [Buen día.](concept:buen-dia)'

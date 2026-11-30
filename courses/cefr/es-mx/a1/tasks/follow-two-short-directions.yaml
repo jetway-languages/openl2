@@ -1,0 +1,124 @@
+task: follow-two-short-directions
+outcome: Ask which way to go, identify a straight segment and turn, and check if you missed an instruction.
+level_outcome_refs:
+- navigate-places-and-times
+- understand-basic-practical-information
+register: formal
+lessons:
+- type: core
+  title: ¿Por dónde me voy?
+  concepts:
+  - por-donde-me-voy
+  - disculpe
+  - siga-derecho
+  - hasta-la-esquina
+  - a-la-derecha
+  - a-la-izquierda
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - por-donde-me-voy
+    - disculpe
+    id: ex_bc7a2a26
+    explanation: Use Disculpe to get someone’s attention. ¿Por dónde me voy? asks which way to go when the destination is clear.
+    annotated_text: '[Disculpe.](concept:disculpe) [¿Por dónde me voy?](concept:por-donde-me-voy)'
+  - type: presentation
+    presentation_concepts:
+    - siga-derecho
+    - hasta-la-esquina
+    id: ex_7f725a0e
+    explanation: Siga derecho means go straight. Hasta la esquina tells you to continue as far as the corner.
+    annotated_text: '[Siga derecho.](concept:siga-derecho) [Hasta la esquina.](concept:hasta-la-esquina)'
+  - type: presentation
+    presentation_concepts:
+    - a-la-derecha
+    - a-la-izquierda
+    id: ex_c54b0589
+    explanation: A la derecha is to the right. A la izquierda is to the left. Listen for the contrast in the last word.
+    annotated_text: '[A la derecha.](concept:a-la-derecha) [A la izquierda.](concept:a-la-izquierda)'
+  - type: utterance
+    id: ex_f46306b0
+    annotated_text: '[Siga derecho.](concept:siga-derecho) [A la derecha.](concept:a-la-derecha)'
+- type: listening
+  name: hear-a-turn-at-the-corner
+  title: Un cruce
+  speakers:
+  - id: luz
+    name: Luz
+    voice_gender: female
+  - id: alex
+    name: Ana
+    voice_gender: female
+  cues:
+  - id: c1
+    speaker: alex
+    annotated_text: '[Disculpe.](concept:disculpe) [¿Por dónde me voy?](concept:por-donde-me-voy)'
+  - id: c2
+    speaker: luz
+    annotated_text: '[Siga derecho.](concept:siga-derecho) [Hasta la esquina.](concept:hasta-la-esquina)'
+  - id: c3
+    speaker: luz
+    annotated_text: '[A la izquierda.](concept:a-la-izquierda)'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: What should the speaker do first?
+    reference_answer: Go straight.
+    choices:
+    - Turn left.
+    - Go straight.
+    - Turn right.
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Which way at the corner?
+    reference_answer: Left
+    choices:
+    - Right
+    - Left
+    - Back the way they came
+- type: role_play
+  role_play:
+    title: Rumbo al mercado
+    setting: You are looking for the market and have reached an unfamiliar corner. Ask a passerby how to get there.
+    character_name: Miguel
+    character_role: passerby
+    partner_instructions: 'Give two short directions in sequence: go straight to the corner, then turn right. If asked, repeat the relevant part slowly. Avoid naming additional streets or landmarks unless the learner requests them.'
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - Ask which way to go.
+    - Check or restate the straight segment and turn.
+    example_scenario:
+      id: S-RP-FOLLOW-TWO-SHORT-DIRECTIONS
+      setting: You are looking for the market and have reached an unfamiliar corner. Ask a passerby how to get there.
+      turns:
+      - role: interlocutor
+        text: Buenos días.
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect: Disculpe. ¿Por dónde me voy?
+        expect_annotated_text: '[Disculpe.](concept:disculpe) [¿Por dónde me voy?](concept:por-donde-me-voy)'
+        achieved_goals:
+        - Ask which way to go.
+      - role: interlocutor
+        text: Siga derecho. Hasta la esquina.
+        annotated_text: '[Siga derecho.](concept:siga-derecho) [Hasta la esquina.](concept:hasta-la-esquina)'
+      - role: learner
+        expect: ¿Mande? Más despacio, por favor.
+        expect_annotated_text: '[¿Mande?](concept:mande-pregunta) [Más despacio, por favor.](concept:mas-despacio)'
+      - role: interlocutor
+        text: Hasta la esquina. A la derecha.
+        annotated_text: '[Hasta la esquina.](concept:hasta-la-esquina) [A la derecha.](concept:a-la-derecha)'
+      - role: learner
+        expect: Siga derecho. A la derecha.
+        expect_annotated_text: '[Siga derecho.](concept:siga-derecho) [A la derecha.](concept:a-la-derecha)'
+        achieved_goals:
+        - Check or restate the straight segment and turn.
+      - role: interlocutor
+        text: Sí. Hasta luego.
+        annotated_text: '[Sí](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.afirm-si). [Hasta luego.](concept:hasta-luego)'

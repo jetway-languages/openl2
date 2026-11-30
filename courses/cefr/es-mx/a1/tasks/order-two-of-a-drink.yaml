@@ -1,0 +1,46 @@
+task: order-two-of-a-drink
+outcome: Check whether two or more portions are available and request the number you need.
+level_outcome_refs:
+- handle-a-simple-transaction
+register: formal
+lessons:
+- type: core
+  title: Dos jugos, por favor.
+  concepts:
+  - vaso
+  - taza
+  - botella
+  - cardinal-nombre-plural
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - vaso
+    - taza
+    - botella
+    id: ex_b4bea3f5
+    explanation: Vaso is a drinking glass, taza is a cup that usually has a handle, and botella is a bottle.
+    annotated_text: '[El vaso](concept:vaso). [La taza](concept:taza). [La botella](concept:botella).'
+  - type: presentation
+    presentation_concepts:
+    - cardinal-nombre-plural
+    id: ex_93154120
+    explanation: Say the number first and make the noun plural. Dos vasos means two glasses.
+    annotated_text: '[[Dos](concept:numero-2) [vasos](concept:vaso)](concept:cardinal-nombre-plural).'
+  - type: utterance
+    id: ex_f828b73a
+    annotated_text: '[[[Dos](concept:numero-2) [jugos](concept:jugo-bebida)](concept:cardinal-nombre-plural), por favor](concept:pedido-nominal-por-favor).'
+  - type: utterance
+    id: ex_8012727b
+    annotated_text: ¿[Hay [[tres](concept:numero-3) [tazas](concept:taza)](concept:cardinal-nombre-plural)](concept:hay-referente)?
+- type: perform
+  scenario:
+    setting: You are buying drinks for yourself and a friend. Ask for two juices; if they are not available, check whether the stall has cups you can share.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: '[[[Dos](concept:numero-2) [jugos](concept:jugo-bebida)](concept:cardinal-nombre-plural), por favor](concept:pedido-nominal-por-favor).'
+    - role: interlocutor
+      annotated_text: '[¿Para aquí o para llevar?](concept:para-aqui-o-llevar)'
+    - role: learner
+      expect_annotated_text: '[Para aquí.](concept:para-aqui) [Gracias.](concept:gracias)'

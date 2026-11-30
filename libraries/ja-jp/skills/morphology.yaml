@@ -1,0 +1,158 @@
+concept_sets:
+- name: 丁寧体と普通体の基本活用
+  kind: skill
+  skill:
+    type: morphology
+    name: 丁寧体と普通体の基本活用
+    description: 名詞・形容詞・動詞の丁寧体（です・ます）および普通体（だ・辞書形・ない形・た形・い形容詞活用）の現在・過去・否定活用。
+  concepts:
+  - id: ja-copula-desu
+    text: 〜です
+    sense: 名詞やな形容詞に付いて丁寧な断定を表す助動詞
+    pattern: pred -[cop|aux]-> cop
+    pred: <NOUN|PROPN|PRON|ADJ|NUM>
+    cop: です/でし
+  - id: ja-verb-masu
+    text: 〜ます
+    sense: 動詞に付いて丁寧な現在・未来・過去・否定を表す助動詞
+    pattern: verb -[aux]-> aux
+    verb: <VERB>
+    aux: ます/まし/ませ/ましょ
+  - id: ja-copula-da
+    text: 〜だ／〜である
+    sense: 名詞やな形容詞の普通体および書面体の断定を表す助動詞
+    pattern: pred -[cop|aux]-> cop
+    pred: <NOUN|PROPN|PRON|ADJ>
+    cop: だ/だっ/で/な
+  - id: ja-neg-nai
+    text: 〜ない
+    sense: 動詞・形容詞の普通体否定を表す助動詞
+    pattern: head -[aux]-> neg
+    head: <VERB|ADJ|AUX>
+    neg: ない/なかっ/なく/なけれ/ぬ/ず/ん
+  - id: ja-past-ta
+    text: 〜た
+    sense: 動作の完了や過去を表す助動詞
+    pattern: head -[aux]-> past
+    head: <VERB|ADJ|AUX>
+    past: た/だ
+  - id: ja-i-adj-conj
+    text: 〜くない／〜かった（い形容詞活用）
+    sense: い形容詞の否定形・過去形・過去否定形の活用
+    pattern:
+      any_of:
+      - neg -[advcl]-> adj
+      - adj -[aux]-> past
+    adj: <ADJ>
+    neg: ない/なかっ
+    past: た
+- name: 動詞て形・可能形・意向形・命令形
+  kind: skill
+  skill:
+    type: morphology
+    name: 動詞て形・可能形・意向形・命令形
+    description: 動詞のて形（接続・依頼）、可能形（能力・状況可能）、意向形（意志・勧誘）、命令・禁止形の活用。
+  concepts:
+  - id: ja-verb-te-form
+    text: 〜て／〜で（て形）
+    sense: 複数の動作を順に並べたり補助動詞・依頼表現へ接続する動詞活用形
+    pattern: verb -[mark|fixed|case]-> te
+    verb: <VERB>
+    te: て/で
+  - id: ja-verb-potential
+    text: 〜られる／〜える（可能形）
+    sense: 動作を行う能力や状況的な可能性を表す動詞活用形
+  - id: ja-verb-volitional
+    text: 〜よう／〜おう（意向形）
+    sense: 話し手の意志や相手への誘いを表す意向形
+    pattern: verb -[aux]-> vol
+    verb: <VERB|AUX>
+    vol: う/よう
+  - id: ja-verb-imperative
+    text: 〜ろ／〜な（命令・禁止形）
+    sense: 相手に行動を直接命じる命令形と行動を禁じる禁止形
+- name: 態（受身・使役・使役受身）
+  kind: skill
+  skill:
+    type: morphology
+    name: 態（受身・使役・使役受身）
+    description: 動詞の受身形・使役形・使役受身形を用いて視点や強制・許可を表す。
+  concepts:
+  - id: ja-passive
+    text: 〜れる／〜られる（受身）
+    sense: 他者からの動作を受けること、または迷惑・影響を被ることを表す受身形
+    pattern: verb -[aux]-> pas
+    verb: <VERB>
+    pas: れる/れ/られる/られ
+  - id: ja-causative
+    text: 〜せる／〜させる（使役）
+    sense: 他者に動作を行わせる（強制）または許す（許可）ことを表す使役形
+    pattern: verb -[aux]-> caus
+    verb: <VERB>
+    caus: せる/せ/させる/させ
+  - id: ja-causative-passive
+    text: 〜させられる（使役受身）
+    sense: 他者によって意に反して動作を強いられることを表す使役受身形
+    pattern: verb -[aux]-> caus; verb -[aux]-> pas
+    verb: <VERB>
+    caus: せ/させ
+    pas: れる/れ/られる/られ
+- name: 条件形（ば・たら・なら・と）
+  kind: skill
+  skill:
+    type: morphology
+    name: 条件形（ば・たら・なら・と）
+    description: 仮定条件・確定条件・必然条件に応じて「ば・たら・なら・と」を使い分ける。
+  concepts:
+  - id: ja-cond-tara
+    text: 〜たら
+    sense: ある動作・状態が実現した後の帰結や仮定を表す条件形
+    pattern: pred -[aux|mark]-> tara
+    pred: <VERB|ADJ|NOUN>
+    tara: たら/だら
+  - id: ja-cond-ba
+    text: 〜ば
+    sense: 一般的な仮定条件や成立要件を表す条件形
+    pattern: pred -[mark|case]-> ba
+    pred: <VERB|ADJ>
+    ba: ば
+  - id: ja-cond-nara
+    text: 〜なら
+    sense: 相手の話題や前提を受けて助言・判断を述べる条件形
+    pattern: pred -[aux|mark|cop]-> nara
+    pred: <NOUN|VERB|ADJ>
+    nara: なら
+  - id: ja-cond-to
+    text: 〜と（条件）
+    sense: 前件が起きると必然的・習慣的に後件が生じることを表す条件表現
+    pattern: pred -[mark]-> to
+    pred: <VERB|ADJ>
+    to: と
+- name: 敬語（尊敬語・謙譲語）
+  kind: skill
+  skill:
+    type: morphology
+    name: 敬語（尊敬語・謙譲語）
+    description: 目上の人の行為を高める尊敬語と、自分側の行為をへりくだる謙譲語の活用パターン。
+  concepts:
+  - id: ja-keigo-sonkeigo
+    text: お〜になる（尊敬語）
+    sense: 目上の人の動作に敬意を示す尊敬語の基本構文
+    pattern: naru -[obl]-> stem; stem -[compound]-> pref; stem -[case]-> ni
+    naru: なり/なる/なっ
+    stem: <NOUN|VERB>
+    pref: お/ご
+    ni: に
+  - id: ja-keigo-kenjougo
+    text: お〜する／いたす（謙譲語）
+    sense: 自分の動作をへりくだって相手への敬意を示す謙譲語の基本構文
+    pattern:
+      any_of:
+      - verb -[aux]-> itasu
+      - verb -[compound]-> pref; verb -[aux]-> suru
+      - o_verb -[aux]-> suru
+    verb: <VERB|NOUN>
+    itasu: いたし/いたす/致し/致す
+    pref: お/ご
+    suru: し/する/さ
+    o_verb: お送り/お返し

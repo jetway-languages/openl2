@@ -1,0 +1,84 @@
+task: cefr.a1.nl.je-huis-beschrijven
+outcome: give a short description of your home and familiar rooms using simple size contrasts
+level_outcome_refs:
+- produce-short-personal-description
+register: informal
+lessons:
+- type: core
+  title: Het huis is klein.
+  concepts:
+  - het huis
+  - de keuken
+  - de slaapkamer
+  - klein
+  - groot
+  - zijn-property
+  - hoe is <onderwerp>
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - het huis
+    - klein
+    - zijn-property
+    id: home-small
+    explanation: '`Het huis` means the house and `klein` means small. Use `is` to connect one person or thing to a description: `Het huis is klein`. After `is`, the describing word stays unchanged; do not add `-e`.'
+    text: Het huis is klein.
+    annotated_text: '[Het huis](concept:het huis) [[is](concept:zijn-copula) [klein](concept:klein)](concept:zijn-property).'
+  - type: presentation
+    presentation_concepts:
+    - de keuken
+    - groot
+    - zijn-property
+    id: kitchen-large
+    explanation: '`De keuken` is “the kitchen”; `groot` means “big”. Reuse the same pattern with a different room and a contrasting size.'
+    text: De keuken is groot.
+    annotated_text: '[De keuken](concept:de keuken) [[is](concept:zijn-copula) [groot](concept:groot)](concept:zijn-property).'
+  - type: presentation
+    presentation_concepts:
+    - de slaapkamer
+    - zijn-property
+    id: bedroom-small
+    explanation: '`De slaapkamer` is “the bedroom”. Its article is `de`. You can describe this room with the same property pattern.'
+    text: De slaapkamer is klein.
+    annotated_text: '[De slaapkamer](concept:de slaapkamer) [[is](concept:zijn-copula) [klein](concept:klein)](concept:zijn-property).'
+  - type: presentation
+    presentation_concepts:
+    - hoe is <onderwerp>
+    id: ask-home
+    explanation: '`Hoe is het huis?` means “What is the house like?” Replace the subject after `hoe is` to ask about a particular room.'
+    text: Hoe is het huis?
+    annotated_text: '[Hoe is [het huis](concept:het huis)](concept:hoe is <onderwerp>)?'
+  - type: utterance
+    id: kitchen-small
+    text: De keuken is klein.
+    annotated_text: '[De keuken](concept:de keuken) [[is](concept:zijn-copula) [klein](concept:klein)](concept:zijn-property).'
+  - type: utterance
+    id: home-large
+    text: Het huis is groot.
+    annotated_text: '[Het huis](concept:het huis) [[is](concept:zijn-copula) [groot](concept:groot)](concept:zijn-property).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Het nieuwe huis
+    setting: You have moved to a big house with a small kitchen and small bedroom. Give a visiting friend the details of the house and both rooms.
+    turns:
+    - role: friend
+      text: Hoe is het huis?
+      annotated_text: '[Hoe is [het huis](concept:het huis)](concept:hoe is <onderwerp>)?'
+    - role: learner
+      expect: Het huis is groot.
+      expect_annotated_text: '[Het huis](concept:het huis) [[is](concept:zijn-copula) [groot](concept:groot)](concept:zijn-property).'
+    - role: friend
+      text: Hoe is de keuken?
+      annotated_text: '[Hoe is [de keuken](concept:de keuken)](concept:hoe is <onderwerp>)?'
+    - role: learner
+      expect: De keuken is klein.
+      expect_annotated_text: '[De keuken](concept:de keuken) [[is](concept:zijn-copula) [klein](concept:klein)](concept:zijn-property).'
+    - role: friend
+      text: Hoe is de slaapkamer?
+      annotated_text: '[Hoe is [de slaapkamer](concept:de slaapkamer)](concept:hoe is <onderwerp>)?'
+    - role: learner
+      expect: De slaapkamer is klein.
+      expect_annotated_text: '[De slaapkamer](concept:de slaapkamer) [[is](concept:zijn-copula) [klein](concept:klein)](concept:zijn-property).'

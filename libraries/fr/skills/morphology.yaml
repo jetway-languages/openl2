@@ -1,0 +1,3620 @@
+concept_sets:
+- name: Impératif affirmatif
+  kind: skill
+  skill:
+    type: morphology
+    name: Impératif affirmatif
+    description: Donner une consigne ou proposer une action commune avec les formes tu, nous et vous des
+      verbes réguliers en -er à radical inchangé; sans sujet exprimé ni pronom attaché.
+  concepts:
+  - id: fr-imperatif-er-tu
+    sense: impératif affirmatif adressé à une seule personne tutoyée; radical sans -er puis -e, sans sujet
+      ni s final, hors pronoms attachés y/en
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: <VERB, VerbForm=Fin, Number=Sing>
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif er tu
+  - id: fr-imperatif-er-vous
+    sense: impératif affirmatif adressé à plusieurs personnes ou à une personne vouvoyée; radical sans
+      -er puis -ez, sans sujet exprimé
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: <VERB, VerbForm=Fin, Number=Plur>
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif er vous
+  - id: fr-imperatif-er-nous
+    sense: impératif proposant une action au groupe qui inclut le locuteur ; radical sans -er puis -ons,
+      sans sujet nous exprimé ; verbes réguliers à radical inchangé, hors pronoms attachés
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: <VERB, VerbForm=Fin, Person=1, Number=Plur>
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif er nous
+- name: Avoir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Avoir au présent
+  concepts:
+  - id: migrated-avoir-au-présent-8f42707452-j-ai-a0dbc3b530
+    text: je/j' <AvoirVerbal, form=finite, tense=present, person=1, number=singular>
+    decomposition: '[je](concept:je)/j'' <AvoirVerbal, form=finite, tense=present, person=1, number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: j'/je
+    verb: ai
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: migrated-avoir-au-présent-8f42707452-tu-as-acf31c994e
+    text: tu <AvoirVerbal, form=finite, tense=present, person=2, number=singular>
+    decomposition: '[tu](concept:tu) <AvoirVerbal, form=finite, tense=present, person=2, number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: tu
+    verb: as
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-avoir-troisieme
+    text: il/elle/on <AvoirVerbal, form=finite, tense=present, person=3, number=singular>
+    sense: forme du présent avec il, elle ou on, à la troisième personne du singulier
+    decomposition: '[il](concept:il)/[elle](concept:elle)/on <AvoirVerbal, form=finite, tense=present,
+      person=3, number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: a
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-avoir-nous
+    text: nous <AvoirVerbal, form=finite, tense=present, person=1, number=plural>
+    sense: forme du présent avec nous, à la première personne du pluriel
+    decomposition: '[nous](concept:fr-sujet-nous) <AvoirVerbal, form=finite, tense=present, person=1,
+      number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: nous
+    verb: avons
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-avoir-vous
+    text: vous <AvoirVerbal, form=finite, tense=present, person=2, number=plural>
+    sense: forme du présent avec vous, pour plusieurs interlocuteurs ou une personne vouvoyée
+    decomposition: '[vous](concept:fr-sujet-vous) <AvoirVerbal, form=finite, tense=present, person=2,
+      number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: vous
+    verb: avez
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-avoir-ils
+    text: ils/elles <AvoirVerbal, form=finite, tense=present, person=3, number=plural>
+    sense: forme du présent avec ils ou elles, à la troisième personne du pluriel
+    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <AvoirVerbal, form=finite,
+      tense=present, person=3, number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: ont
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+- name: Présent des verbes en -ger
+  kind: skill
+  skill:
+    type: morphology
+    name: Présent des verbes en -ger
+  description: 'Présent des verbes en -ger avec insertion de e devant -ons pour conserver le son de g.
+    Première application A1 : manger ; réemploi A2 après préparation lexicale de changer et voyager. Les
+    réalisations avec élision de je ne sont pas dans cette portée.'
+  concepts:
+  - id: fr-ger-je
+    text: je <GerVerbal, form=finite, tense=present, person=1, number=singular>
+    sense: première personne du singulier devant consonne ; radical obtenu en retirant -er
+    decomposition: '[je](concept:je) <GerVerbal, form=finite, tense=present, person=1, number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <PRON, Person=1, Number=Sing>
+    verb: mange/voyage/change/partage/range/nage
+  - id: fr-ger-tu
+    text: tu <GerVerbal, form=finite, tense=present, person=2, number=singular>
+    sense: deuxième personne du singulier ; radical obtenu en retirant -er
+    decomposition: '[tu](concept:tu) <GerVerbal, form=finite, tense=present, person=2, number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <PRON, Person=2, Number=Sing>
+    verb: manges/voyages/changes/partages/ranges/nages
+  - id: fr-ger-troisieme
+    text: il/elle/on <GerVerbal, form=finite, tense=present, person=3, number=singular>
+    sense: troisième personne du singulier ; radical obtenu en retirant -er
+    decomposition: '[il](concept:il)/[elle](concept:elle)/on <GerVerbal, form=finite, tense=present, person=3,
+      number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: mange/voyage/change/partage/range/nage
+  - id: fr-ger-nous
+    text: nous <GerVerbal, form=finite, tense=present, person=1, number=plural>
+    sense: première personne du pluriel ; radical obtenu en retirant -er, puis ajout de -eons pour conserver
+      le son de g
+    decomposition: '[nous](concept:fr-sujet-nous) <GerVerbal, form=finite, tense=present, person=1, number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <PRON, Person=1, Number=Plur>
+    verb: mangeons/voyageons/changeons/partageons/rangeons/nageons
+  - id: fr-ger-vous
+    text: vous <GerVerbal, form=finite, tense=present, person=2, number=plural>
+    sense: deuxième personne du pluriel ou vouvoiement ; radical obtenu en retirant -er
+    decomposition: '[vous](concept:fr-sujet-vous) <GerVerbal, form=finite, tense=present, person=2, number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <PRON, Person=2, Number=Plur>
+    verb: mangez/voyagez/changez/partagez/rangez/nagez
+  - id: fr-ger-ils
+    text: ils/elles <GerVerbal, form=finite, tense=present, person=3, number=plural>
+    sense: troisième personne du pluriel ; radical obtenu en retirant -er
+    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <GerVerbal, form=finite,
+      tense=present, person=3, number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: mangent/voyagent/changent/partagent/rangent/nagent
+- name: Vouloir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Vouloir au présent
+  concepts:
+  - id: vous-voulez
+    text: vous voulez
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: vous
+    verb: voulez
+    action: <VERB|AUX>
+  - id: fr-vouloir-1s
+    text: je veux
+    sense: forme du présent de vouloir à la personne 1s
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: je
+    verb: veux
+    action: <VERB|AUX>
+  - id: fr-vouloir-2s
+    text: tu veux
+    sense: forme du présent de vouloir à la personne 2s
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: tu
+    verb: veux
+    action: <VERB|AUX>
+  - id: fr-vouloir-3s
+    text: il/elle/on veut
+    sense: forme du présent de vouloir à la personne 3s
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: veut
+    action: <VERB|AUX>
+  - id: fr-vouloir-1p
+    text: nous voulons
+    sense: forme du présent de vouloir à la personne 1p
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: nous
+    verb: voulons
+    action: <VERB|AUX>
+  - id: fr-vouloir-3p
+    text: ils/elles veulent
+    sense: forme du présent de vouloir à la personne 3p
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: veulent
+    action: <VERB|AUX>
+- name: Être au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Être au présent
+  concepts:
+  - id: migrated-être-au-présent-957f8d9cf8-est-3ba9bbb841
+    text: <ÊtreLexical, form=finite, tense=present, person=3, number=singular>
+    sense: forme du présent de être avec un sujet à la troisième personne du singulier
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be
+      - predicate -[cop|aux|aux:tense|aux:pass]-> be
+      - be -[nsubj]-> subject
+    be: est
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+    subject: <NOUN|PROPN|PRON>
+  - id: migrated-être-au-présent-957f8d9cf8-je-suis-02dfb5c0eb
+    text: je <ÊtreVerbal, form=finite, tense=present, person=1, number=singular>
+    decomposition: '[je](concept:je) <ÊtreVerbal, form=finite, tense=present, person=1, number=singular>'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: je
+    be: suis
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: migrated-être-au-présent-957f8d9cf8-tu-es-6f0816f54f
+    text: tu <ÊtreVerbal, form=finite, tense=present, person=2, number=singular>
+    decomposition: '[tu](concept:tu) <ÊtreVerbal, form=finite, tense=present, person=2, number=singular>'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: tu
+    be: es
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-troisieme
+    text: il/elle/on <ÊtreVerbal, form=finite, tense=present, person=3, number=singular>
+    sense: forme du présent de être avec il, elle ou on, à la troisième personne du singulier
+    decomposition: '[il](concept:il)/[elle](concept:elle)/on <ÊtreVerbal, form=finite, tense=present,
+      person=3, number=singular>'
+    pattern:
+      any_of:
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - predicate -[cop]-> be; be -[nsubj]-> subject; subject << be
+    subject: <NOUN|PROPN|PRON|ADJ, effective_person=3, effective_number=Sing>
+    be: est
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-nous
+    text: nous <ÊtreVerbal, form=finite, tense=present, person=1, number=plural>
+    sense: forme du présent de être avec nous, à la première personne du pluriel
+    decomposition: '[nous](concept:fr-sujet-nous) <ÊtreVerbal, form=finite, tense=present, person=1, number=plural>'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: nous
+    be: sommes
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-vous
+    text: vous <ÊtreVerbal, form=finite, tense=present, person=2, number=plural>
+    sense: forme du présent de être avec vous, pour plusieurs personnes ou une personne vouvoyée
+    decomposition: '[vous](concept:fr-sujet-vous) <ÊtreVerbal, form=finite, tense=present, person=2, number=plural>'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: vous
+    be: êtes
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-ils
+    text: ils/elles <ÊtreVerbal, form=finite, tense=present, person=3, number=plural>
+    sense: forme du présent de être avec ils ou elles, à la troisième personne du pluriel
+    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <ÊtreVerbal, form=finite,
+      tense=present, person=3, number=plural>'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - predicate -[cop]-> be; be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON|ADJ, effective_person=3, effective_number=Plur>
+    be: sont
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+- name: Partir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Partir au présent
+  concepts:
+  - id: part
+    text: part
+    sense: forme de partir au présent avec un sujet singulier à la troisième personne
+  - id: fr-partir-1s
+    text: je pars
+    sense: forme de partir au présent à la personne 1s
+    decomposition: je [pars](concept:fr-partir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: pars
+  - id: fr-partir-2s
+    text: tu pars
+    sense: forme de partir au présent à la personne 2s
+    decomposition: tu [pars](concept:fr-partir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: pars
+  - id: fr-partir-1p
+    text: nous partons
+    sense: forme de partir au présent à la personne 1p
+    decomposition: nous [partons](concept:fr-partir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: partons
+  - id: fr-partir-2p
+    text: vous partez
+    sense: forme de partir au présent à la personne 2p
+    decomposition: vous [partez](concept:fr-partir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: partez
+  - id: fr-partir-3p
+    text: ils/elles partent
+    sense: forme de partir au présent à la personne 3p
+    decomposition: ils/elles [partent](concept:fr-partir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: partent
+- name: Prendre au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Prendre au présent
+  concepts:
+  - id: fr-prendre-je
+    text: je prends
+    sense: forme de prendre au présent de l’indicatif avec je, à la première personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je/j'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma=prendre>
+  - id: fr-prendre-2s
+    text: tu prends
+    sense: forme de prendre au présent à la personne 2s ; le sens lexical dépend du complément préparé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: prends
+  - id: fr-prendre-3s
+    text: il/elle/on prend
+    sense: forme de prendre au présent à la personne 3s ; le sens lexical dépend du complément préparé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: prend
+  - id: fr-prendre-1p
+    text: nous prenons
+    sense: forme de prendre au présent à la personne 1p ; le sens lexical dépend du complément préparé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: prenons
+  - id: fr-prendre-2p
+    text: vous prenez
+    sense: forme de prendre au présent à la personne 2p ; le sens lexical dépend du complément préparé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: prenez
+  - id: fr-prendre-3p
+    text: ils/elles prennent
+    sense: forme de prendre au présent à la personne 3p ; le sens lexical dépend du complément préparé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: prennent
+- name: Pleuvoir au présent impersonnel
+  kind: skill
+  skill:
+    type: morphology
+    name: Pleuvoir au présent impersonnel
+    description: Employer la forme présente il pleut du verbe pleuvoir pour la pluie ; le sujet il est
+      impersonnel et ne renvoie à aucune personne.
+  concepts:
+  - id: fr-il-pleut
+    text: il pleut
+    sense: forme impersonnelle du présent de pleuvoir ; il est un sujet sans référent personnel
+    realizes_concept: fr-pleuvoir
+    pattern: verb -[expl:subj|nsubj]-> il; il << verb
+    il: il
+    verb: pleut
+- name: Se lever au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Se lever au présent
+    description: Employer les formes présentes de se lever en conservant le sujet, le pronom réfléchi
+      et la forme verbale correspondants ; je et tu sont enseignés en A1, les autres personnes en A2.
+  concepts:
+  - id: fr-se-lever-je
+    text: je me lève
+    sense: forme de se lever au présent avec je
+    decomposition: '[je](concept:je) [me lève](concept:fr-se-lever)'
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl; refl << verb
+    subj: je
+    refl: me
+    verb: lève
+  - id: fr-se-lever-tu
+    text: tu te lèves
+    sense: forme de se lever au présent avec tu
+    decomposition: '[tu](concept:tu) [te lèves](concept:fr-se-lever)'
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl; refl << verb
+    subj: tu
+    refl: te
+    verb: lèves
+  - id: fr-se-lever-3s
+    text: il/elle/on se lève
+    sense: forme du présent de se lever à la personne 3s, avec le pronom réfléchi correspondant
+    decomposition: il/elle/on [se lève](concept:fr-se-lever)
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    refl: se/s'
+    verb: lève
+  - id: fr-se-lever-1p
+    text: nous nous levons
+    sense: forme du présent de se lever à la personne 1p, avec le pronom réfléchi correspondant
+    decomposition: nous [nous levons](concept:fr-se-lever)
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: nous
+    refl: nous
+    verb: levons
+  - id: fr-se-lever-2p
+    text: vous vous levez
+    sense: forme du présent de se lever à la personne 2p, avec le pronom réfléchi correspondant
+    decomposition: vous [vous levez](concept:fr-se-lever)
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: vous
+    refl: vous
+    verb: levez
+  - id: fr-se-lever-3p
+    text: ils/elles se lèvent
+    sense: forme du présent de se lever à la personne 3p, avec le pronom réfléchi correspondant
+    decomposition: ils/elles [se lèvent](concept:fr-se-lever)
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    refl: se/s'
+    verb: lèvent
+- name: Lire au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Lire au présent
+  concepts:
+  - id: migrated-lire-au-présent-8fdc12fdee-je-lis-6c3fa6f7e5
+    text: je lis
+    sense: forme de lire au présent avec je
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: lis
+  - id: migrated-lire-au-présent-8fdc12fdee-tu-lis-e025037f76
+    text: tu lis
+    sense: forme de lire au présent avec tu
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: lis
+  - id: fr-lire-troisieme
+    text: il/elle/on <LireVerbal, form=finite, tense=present, person=3, number=singular>
+    sense: forme de lire au présent avec il, elle ou on, à la troisième personne du singulier
+    decomposition: '[il](concept:il)/[elle](concept:elle)/on <LireVerbal, form=finite, tense=present,
+      person=3, number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: lit
+  - id: fr-lire-nous
+    text: nous lisons
+    sense: forme de lire au présent avec nous, à la première personne du pluriel
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: lisons
+  - id: fr-lire-vous
+    text: vous lisez
+    sense: forme de lire au présent avec vous, pour plusieurs personnes ou une personne vouvoyée
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: lisez
+  - id: fr-lire-ils
+    text: ils/elles <LireVerbal, form=finite, tense=present, person=3, number=plural>
+    sense: forme de lire au présent avec ils ou elles, à la troisième personne du pluriel
+    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <LireVerbal, form=finite,
+      tense=present, person=3, number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: lisent
+- name: S’appeler au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: S’appeler au présent
+  concepts:
+  - id: migrated-s-appeler-au-présent-fc389b8d39-je-m-appelle-205d1926f7
+    text: je m'appelle
+    sense: forme de s’appeler au présent avec je
+    decomposition: je [m'appelle](concept:fr-sappeler-nom)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; verb -[xcomp|obj]-> name; subj << refl;
+        refl << verb
+      - verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl; refl << verb
+    subj: je
+    refl: m'
+    verb: appelle
+    name: <PROPN|NOUN|PRON>
+  - id: migrated-s-appeler-au-présent-fc389b8d39-tu-t-appelles-6cd5939bc3
+    text: tu t'appelles
+    sense: forme de s’appeler au présent avec tu
+    decomposition: tu [t'appelles](concept:fr-sappeler-nom)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; verb -[xcomp|obj]-> name; subj << refl;
+        refl << verb
+      - verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl; refl << verb
+    subj: tu
+    refl: t'
+    verb: appelles
+    name: <PROPN|NOUN|PRON>
+  - id: migrated-s-appeler-au-présent-fc389b8d39-vous-vous-appelez-522e84555d
+    text: vous vous appelez
+    sense: forme de s’appeler au présent avec vous ; ici une personne à qui on s’adresse poliment
+    decomposition: '[vous](concept:fr-sujet-vous) [vous appelez](concept:fr-sappeler-nom)'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; verb -[xcomp|obj]-> name; subj << refl;
+        refl << verb
+      - verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl; refl << verb
+    subj: vous
+    refl: vous
+    verb: appelez
+    name: <PROPN|NOUN|PRON>
+- name: Verbes réguliers en -er au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Verbes réguliers en -er au présent
+  description: Présent des verbes en -er à radical invariant, comme travailler et habiter. Exclut aller,
+    les verbes pronominaux et les alternances orthographiques ou de radical.
+  concepts:
+  - id: fr-present-je
+    text: je <ERVerbal, form=finite, tense=present, person=1, number=singular>
+    sense: première personne du singulier avec le pronom je non élidé devant une consonne prononcée, notamment
+      ne intercalé avant le verbe ; radical invariant obtenu en retirant -er
+    decomposition: '[je](concept:je) <ERVerbal, form=finite, tense=present, person=1, number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je/j'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
+  - id: fr-present-je-elide
+    text: j'<ERVerbal, form=finite, tense=present, person=1, number=singular>
+    sense: première personne du singulier devant voyelle ou h muet, radical invariant obtenu en retirant
+      -er ; élision de je
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: j'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
+  - id: fr-present-tu
+    text: tu <ERVerbal, form=finite, tense=present, person=2, number=singular>
+    sense: deuxième personne du singulier, radical invariant obtenu en retirant -er
+    decomposition: '[tu](concept:tu) <ERVerbal, form=finite, tense=present, person=2, number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing>
+  - id: fr-present-troisieme
+    text: il/elle/on <ERVerbal, form=finite, tense=present, person=3, number=singular>
+    sense: troisième personne du singulier ; radical invariant obtenu en retirant -er
+    decomposition: '[il](concept:il)/[elle](concept:elle)/on <ERVerbal, form=finite, tense=present, person=3,
+      number=singular>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+  - id: fr-present-nous
+    text: nous <ERVerbal, form=finite, tense=present, person=1, number=plural>
+    sense: première personne du pluriel ; radical invariant obtenu en retirant -er
+    decomposition: '[nous](concept:fr-sujet-nous) <ERVerbal, form=finite, tense=present, person=1, number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur>
+  - id: fr-present-vous
+    text: vous <ERVerbal, form=finite, tense=present, person=2, number=plural>
+    sense: deuxième personne du pluriel ou vouvoiement ; radical invariant obtenu en retirant -er
+    decomposition: '[vous](concept:fr-sujet-vous) <ERVerbal, form=finite, tense=present, person=2, number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur>
+  - id: fr-present-ils
+    text: ils/elles <ERVerbal, form=finite, tense=present, person=3, number=plural>
+    sense: troisième personne du pluriel ; radical invariant obtenu en retirant -er
+    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <ERVerbal, form=finite,
+      tense=present, person=3, number=plural>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur>
+- name: Accord de l'adjectif
+  kind: skill
+  skill:
+    type: morphology
+    name: Accord de l'adjectif
+  concepts:
+  - id: fr-adjectif-ms
+    sense: forme masculine singulière inchangée d'un adjectif régulier dont le féminin ajoute e, pour
+      qualifier un référent masculin singulier
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - verb -[advcl]-> adj
+    adj: <ADJ, Gender=Masc, Number=Sing>
+    noun: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+    text: adjectif ms
+  - id: fr-adjectif-fs-e
+    sense: forme féminine singulière obtenue par ajout de e à la forme masculine, pour qualifier un référent
+      féminin singulier
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - verb -[advcl]-> adj
+    adj: <ADJ, Gender=Fem, Number=Sing>
+    noun: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+    text: adjectif fs e
+  - id: fr-adjectif-mp-s
+    sense: forme masculine plurielle obtenue par ajout de s à la forme masculine singulière de cet adjectif
+      régulier, qui ne se termine pas déjà par s ou x, pour qualifier plusieurs référents masculins ou
+      un groupe mixte
+    pattern:
+      any_of:
+      - noun -[amod]-> adj
+      - adj -[nsubj]-> noun
+    adj: <ADJ, Gender=Masc, Number=Plur>
+    noun: <NOUN|PROPN|PRON>
+    text: adjectif mp s
+  - id: fr-adjectif-fp-es
+    sense: forme féminine plurielle obtenue par ajout de es à la forme masculine singulière de cet adjectif
+      régulier, pour qualifier plusieurs référents féminins
+    pattern:
+      any_of:
+      - noun -[amod]-> adj
+      - adj -[nsubj]-> noun
+    adj: <ADJ, Gender=Fem, Number=Plur>
+    noun: <NOUN|PROPN|PRON>
+    text: adjectif fp es
+- name: Venir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Venir au présent
+  concepts:
+  - id: fr-venir-je
+    text: je viens
+    sense: forme de venir au présent de l’indicatif avec je, à la première personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: viens
+  - id: fr-venir-tu
+    text: tu viens
+    sense: forme de venir au présent de l’indicatif avec tu, à la deuxième personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: viens
+  - id: fr-venir-3s
+    text: il/elle/on vient
+    sense: forme de venir au présent à la troisième personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: vient
+  - id: fr-venir-1p
+    text: nous venons
+    sense: forme de venir au présent à la première personne du pluriel
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: venons
+  - id: fr-venir-2p
+    text: vous venez
+    sense: forme de venir au présent à la deuxième personne du pluriel ou vouvoiement
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: venez
+  - id: fr-venir-3p
+    text: ils/elles viennent
+    sense: forme de venir au présent à la troisième personne du pluriel
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: viennent
+- name: Pouvoir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Pouvoir au présent
+  concepts:
+  - id: fr-pouvoir-je
+    text: je peux
+    sense: forme de pouvoir au présent de l’indicatif avec je, à la première personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: je
+    verb: peux
+    action: <VERB|AUX>
+  - id: fr-pouvoir-tu
+    text: tu peux
+    sense: forme de pouvoir au présent de l’indicatif avec tu, à la deuxième personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: tu
+    verb: peux
+    action: <VERB|AUX>
+  - id: fr-pouvoir-3s
+    text: il/elle/on peut
+    sense: forme de pouvoir au présent à la troisième personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: peut
+    action: <VERB|AUX>
+  - id: fr-pouvoir-1p
+    text: nous pouvons
+    sense: forme de pouvoir au présent à la première personne du pluriel
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: nous
+    verb: pouvons
+    action: <VERB|AUX>
+  - id: fr-pouvoir-2p
+    text: vous pouvez
+    sense: forme de pouvoir au présent à la deuxième personne du pluriel ou vouvoiement
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: vous
+    verb: pouvez
+    action: <VERB|AUX>
+  - id: fr-pouvoir-3p
+    text: ils/elles peuvent
+    sense: forme de pouvoir au présent à la troisième personne du pluriel
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: peuvent
+    action: <VERB|AUX>
+- name: Savoir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Savoir au présent
+  concepts:
+  - id: fr-savoir-je
+    text: je sais
+    sense: forme de savoir au présent de l’indicatif avec je, à la première personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: je
+    verb: sais
+    action: <VERB|AUX>
+  - id: fr-savoir-tu
+    text: tu sais
+    sense: forme de savoir au présent de l’indicatif avec tu, à la deuxième personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: tu
+    verb: sais
+    action: <VERB|AUX>
+  - id: fr-savoir-3s
+    text: il/elle/on sait
+    sense: forme de savoir au présent à la personne 3s
+    decomposition: il/elle/on [sait](concept:fr-savoir-lexical)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: sait
+    action: <VERB|AUX>
+  - id: fr-savoir-1p
+    text: nous savons
+    sense: forme de savoir au présent à la personne 1p
+    decomposition: nous [savons](concept:fr-savoir-lexical)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: nous
+    verb: savons
+    action: <VERB|AUX>
+  - id: fr-savoir-2p
+    text: vous savez
+    sense: forme de savoir au présent à la personne 2p
+    decomposition: vous [savez](concept:fr-savoir-lexical)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: vous
+    verb: savez
+    action: <VERB|AUX>
+  - id: fr-savoir-3p
+    text: ils/elles savent
+    sense: forme de savoir au présent à la personne 3p
+    decomposition: ils/elles [savent](concept:fr-savoir-lexical)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: savent
+    action: <VERB|AUX>
+- name: Pluriel régulier des noms
+  kind: skill
+  skill:
+    type: morphology
+    name: Pluriel régulier des noms
+  description: 'Pluriel écrit par ajout de -s au nom singulier sans déterminant. Premiers fournisseurs
+    A1 : livre, table, café et gare. Réemploi A2 avec les noms réguliers explicitement préparés des objets
+    et du logement. Hors noms invariables et pluriels exceptionnels.'
+  concepts:
+  - id: fr-nom-pluriel-s
+    sense: forme écrite plurielle obtenue en ajoutant -s au nom singulier de la classe régulière ; sans
+      article dans le radical, -s final muet dans les exemples sélectionnés
+    pattern: noun -[det|nummod|case]-> mod
+    noun: <NOUN, Number=Plur>
+    mod: <DET|NUM|ADP>
+    text: nom pluriel s
+- name: Aller au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Aller au présent
+  concepts:
+  - id: fr-aller-je
+    text: je vais
+    sense: forme du verbe aller au présent avec je, à la première personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: je
+    verb: vais
+    action: <VERB|AUX>
+  - id: fr-aller-tu
+    text: tu vas
+    sense: forme du verbe aller au présent avec tu, à la deuxième personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: tu
+    verb: vas
+    action: <VERB|AUX>
+  - id: fr-aller-3s
+    text: il/elle/on va
+    sense: forme d’aller au présent à la personne 3s
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: va
+    action: <VERB|AUX>
+  - id: fr-aller-1p
+    text: nous allons
+    sense: forme d’aller au présent à la personne 1p
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: nous
+    verb: allons
+    action: <VERB|AUX>
+  - id: fr-aller-2p
+    text: vous allez
+    sense: forme d’aller au présent à la personne 2p
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: vous
+    verb: allez
+    action: <VERB|AUX>
+  - id: fr-aller-3p
+    text: ils/elles vont
+    sense: forme d’aller au présent à la personne 3p
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: vont
+    action: <VERB|AUX>
+- name: Futur proche
+  kind: skill
+  skill:
+    type: morphology
+    name: Futur proche
+  concepts:
+  - id: fr-futur-proche-je
+    text: je vais <verbe à l'infinitif>
+    sense: action envisagée à venir du locuteur, avec aller au présent et un infinitif
+    decomposition: '[je vais](concept:fr-aller-je) <verbe à l''infinitif>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; subj << verb; verb << action
+    subj: je
+    verb: vais
+    action: <VERB, VerbForm=Inf>
+  - id: fr-futur-proche-tu
+    text: tu vas <verbe à l'infinitif>
+    sense: action envisagée à venir du destinataire familier, avec aller au présent et un infinitif
+    decomposition: '[tu vas](concept:fr-aller-tu) <verbe à l''infinitif>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; subj << verb; verb << action
+    subj: tu
+    verb: vas
+    action: <VERB, VerbForm=Inf>
+  - id: fr-near-3s
+    text: il/elle/on va <verbe à l'infinitif>
+    sense: action envisagée à venir, personne 3s ; aller au présent suivi de l’infinitif, sans sens de
+      déplacement nécessaire
+    decomposition: '[il/elle/on va](concept:fr-aller-3s) <verbe à l''infinitif>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; subj << verb; verb << action
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: va
+    action: <VERB, VerbForm=Inf>
+  - id: fr-near-1p
+    text: nous allons <verbe à l'infinitif>
+    sense: action envisagée à venir, personne 1p ; aller au présent suivi de l’infinitif, sans sens de
+      déplacement nécessaire
+    decomposition: '[nous allons](concept:fr-aller-1p) <verbe à l''infinitif>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; subj << verb; verb << action
+    subj: nous
+    verb: allons
+    action: <VERB, VerbForm=Inf>
+  - id: fr-near-2p
+    text: vous allez <verbe à l'infinitif>
+    sense: action envisagée à venir, personne 2p ; aller au présent suivi de l’infinitif, sans sens de
+      déplacement nécessaire
+    decomposition: '[vous allez](concept:fr-aller-2p) <verbe à l''infinitif>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; subj << verb; verb << action
+    subj: vous
+    verb: allez
+    action: <VERB, VerbForm=Inf>
+  - id: fr-near-3p
+    text: ils/elles vont <verbe à l'infinitif>
+    sense: action envisagée à venir, personne 3p ; aller au présent suivi de l’infinitif, sans sens de
+      déplacement nécessaire
+    decomposition: '[ils/elles vont](concept:fr-aller-3p) <verbe à l''infinitif>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; subj << verb; verb << action
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: vont
+    action: <VERB, VerbForm=Inf>
+- name: Boire au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Boire au présent
+  concepts:
+  - id: fr-boire-je
+    text: je bois
+    sense: présent de boire avec je, première personne du singulier
+    decomposition: je [bois](concept:fr-boire)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: bois
+  - id: fr-boire-tu
+    text: tu bois
+    sense: présent de boire avec tu, deuxième personne du singulier
+    decomposition: tu [bois](concept:fr-boire)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: bois
+- name: Participe passé régulier en -é
+  kind: skill
+  skill:
+    type: morphology
+    name: Participe passé régulier en -é
+  concepts:
+  - id: fr-participe-er-e
+    sense: forme de base du participe passé régulier obtenue en retirant -er à l’infinitif puis en ajoutant
+      -é ; le choix de l’auxiliaire et les marques d’accord sont des opérations distinctes
+    pattern: participle -[aux:tense|aux|aux:pass]-> auxiliary
+    participle: <VERB, VerbForm=Part>
+    auxiliary: <AUX, VerbForm=Fin>
+    text: participe er e
+- name: Passé composé avec avoir
+  kind: skill
+  skill:
+    type: morphology
+    name: Passé composé avec avoir
+    description: Passé composé avec auxiliaire avoir accordé à la personne et participes des verbes sélectionnés,
+      sans complément direct antéposé. Je/tu sont introduits en A1, les autres personnes en A2 ; placement
+      de la négation enseigné séparément en A2.
+  concepts:
+  - id: fr-passe-compose-je
+    text: j'ai <participe passé avec avoir>
+    sense: passé composé avec je; auxiliaire ai et participe passé du verbe sélectionné à auxiliaire avoir,
+      sans complément direct antéposé
+    decomposition: '[j''ai](concept:migrated-avoir-au-présent-8f42707452-j-ai-a0dbc3b530) <participe passé
+      avec avoir>'
+    pattern: participle -[nsubj]-> subj; participle -[aux:tense|aux]-> aux; subj << aux; aux << participle
+    subj: j'/je
+    aux: ai
+    participle: <VERB, VerbForm=Part>
+  - id: fr-passe-compose-tu
+    text: tu as <participe passé avec avoir>
+    sense: passé composé avec tu; auxiliaire as et participe passé du verbe sélectionné à auxiliaire avoir,
+      sans complément direct antéposé
+    decomposition: '[tu as](concept:migrated-avoir-au-présent-8f42707452-tu-as-acf31c994e) <participe
+      passé avec avoir>'
+    pattern: participle -[nsubj]-> subj; participle -[aux:tense|aux]-> aux; subj << aux; aux << participle
+    subj: tu
+    aux: as
+    participle: <VERB, VerbForm=Part>
+  - id: fr-pc-avoir-3s
+    text: il/elle/on a <participe passé avec avoir>
+    sense: passé composé, personne 3s ; auxiliaire avoir et participe du verbe sélectionné ; sans complément
+      direct antéposé
+    decomposition: '[il/elle/on a](concept:fr-avoir-troisieme) <participe passé avec avoir>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    aux: a
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-pc-avoir-1p
+    text: nous avons <participe passé avec avoir>
+    sense: passé composé, personne 1p ; auxiliaire avoir et participe du verbe sélectionné ; sans complément
+      direct antéposé
+    decomposition: '[nous avons](concept:fr-avoir-nous) <participe passé avec avoir>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: nous
+    aux: avons
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-pc-avoir-2p
+    text: vous avez <participe passé avec avoir>
+    sense: passé composé, personne 2p ; auxiliaire avoir et participe du verbe sélectionné ; sans complément
+      direct antéposé
+    decomposition: '[vous avez](concept:fr-avoir-vous) <participe passé avec avoir>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: vous
+    aux: avez
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-pc-avoir-3p
+    text: ils/elles ont <participe passé avec avoir>
+    sense: passé composé, personne 3p ; auxiliaire avoir et participe du verbe sélectionné ; sans complément
+      direct antéposé
+    decomposition: '[ils/elles ont](concept:fr-avoir-ils) <participe passé avec avoir>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    aux: ont
+    participle: <VERB|AUX, VerbForm=Part>
+- name: Attendre au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Attendre au présent
+  concepts:
+  - id: fr-attendre-1s
+    sense: forme d’attendre au présent avec la première personne du singulier
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je/j'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma=attendre>
+    text: attendre 1s
+  - id: fr-attendre-2s
+    text: tu attends
+    sense: forme d’attendre au présent avec la deuxième personne du singulier
+    decomposition: tu [attends](concept:fr-attendre)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: attends
+  - id: fr-attendre-3s
+    text: il/elle/on attend
+    sense: forme d’attendre au présent avec la troisième personne du singulier
+    decomposition: il/elle/on [attend](concept:fr-attendre)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: attend
+  - id: fr-attendre-1p
+    text: nous attendons
+    sense: forme d’attendre au présent avec la première personne du pluriel
+    decomposition: nous [attendons](concept:fr-attendre)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: attendons
+  - id: fr-attendre-2p
+    text: vous attendez
+    sense: forme d’attendre au présent avec la deuxième personne du pluriel ou vouvoiement
+    decomposition: vous [attendez](concept:fr-attendre)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: attendez
+  - id: fr-attendre-3p
+    text: ils/elles attendent
+    sense: forme d’attendre au présent avec la troisième personne du pluriel
+    decomposition: ils/elles [attendent](concept:fr-attendre)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: attendent
+- name: Situer une action en cours
+  kind: skill
+  skill:
+    type: morphology
+    name: Situer une action en cours
+  concepts:
+  - id: fr-prog-1s
+    text: je suis en train de <action>
+    sense: présente l’action du locuteur comme en cours au moment présent ; action à l’infinitif ; de
+      devient d’ devant une voyelle
+    decomposition: '[je suis](concept:migrated-être-au-présent-957f8d9cf8-je-suis-02dfb5c0eb) en train
+      de <action>'
+    pattern:
+      any_of:
+      - train -[nsubj]-> subj; train -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; en -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - train -[nsubj]-> subj; train -[cop]-> be; train -[case]-> en; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    subj: je
+    be: suis
+    en: en
+    train: train
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-prog-2s
+    text: tu es en train de <action>
+    sense: présente l’action de l’interlocuteur tutoyé comme en cours au moment présent ; action à l’infinitif
+      ; de devient d’ devant une voyelle
+    decomposition: '[tu es](concept:migrated-être-au-présent-957f8d9cf8-tu-es-6f0816f54f) en train de
+      <action>'
+    pattern:
+      any_of:
+      - train -[nsubj]-> subj; train -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; en -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - train -[nsubj]-> subj; train -[cop]-> be; train -[case]-> en; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    subj: tu
+    be: es
+    en: en
+    train: train
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-prog-3s
+    text: il/elle/on est en train de <action>
+    sense: présente l’action comme en cours au moment présent ; personne 3s ; action à l’infinitif ; de
+      devient d’ devant une voyelle
+    decomposition: '[il/elle/on est](concept:fr-etre-troisieme) en train de <action>'
+    pattern:
+      any_of:
+      - train -[nsubj]-> subj; train -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; en -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - train -[nsubj]-> subj; train -[cop]-> be; train -[case]-> en; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    be: est
+    en: en
+    train: train
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-prog-1p
+    text: nous sommes en train de <action>
+    sense: présente l’action comme en cours au moment présent ; personne 1p ; action à l’infinitif ; de
+      devient d’ devant une voyelle
+    decomposition: '[nous sommes](concept:fr-etre-nous) en train de <action>'
+    pattern:
+      any_of:
+      - train -[nsubj]-> subj; train -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; en -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - train -[nsubj]-> subj; train -[cop]-> be; train -[case]-> en; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    subj: nous
+    be: sommes
+    en: en
+    train: train
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-prog-2p
+    text: vous êtes en train de <action>
+    sense: présente l’action comme en cours au moment présent ; personne 2p ; action à l’infinitif ; de
+      devient d’ devant une voyelle
+    decomposition: '[vous êtes](concept:fr-etre-vous) en train de <action>'
+    pattern:
+      any_of:
+      - train -[nsubj]-> subj; train -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; en -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - train -[nsubj]-> subj; train -[cop]-> be; train -[case]-> en; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    subj: vous
+    be: êtes
+    en: en
+    train: train
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-prog-3p
+    text: ils/elles sont en train de <action>
+    sense: présente l’action comme en cours au moment présent ; personne 3p ; action à l’infinitif ; de
+      devient d’ devant une voyelle
+    decomposition: '[ils/elles sont](concept:fr-etre-ils) en train de <action>'
+    pattern:
+      any_of:
+      - train -[nsubj]-> subj; train -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; en -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action -[mark|case]->
+        de; subj << be; be << en; en << train; train << de; de << action
+      - train -[nsubj]-> subj; train -[cop]-> be; train -[case]-> en; train -[acl|xcomp]-> action; action
+        -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    be: sont
+    en: en
+    train: train
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+- name: Situer une action dans le passé récent
+  kind: skill
+  skill:
+    type: morphology
+    name: Situer une action dans le passé récent
+  concepts:
+  - id: fr-recent-1s
+    text: je viens de <action>
+    sense: présente l’action du locuteur comme accomplie très peu de temps auparavant ; action à l’infinitif
+      ; de devient d’ devant une voyelle ; ne décrit pas un déplacement ni une origine
+    decomposition: '[je viens](concept:fr-venir-je) de <action>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; action -[mark|case]-> de; subj << verb; verb
+      << de; de << action
+    subj: je
+    verb: viens
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-recent-2s
+    text: tu viens de <action>
+    sense: présente l’action de l’interlocuteur tutoyé comme accomplie très peu de temps auparavant ;
+      action à l’infinitif ; de devient d’ devant une voyelle ; ne décrit pas un déplacement ni une origine
+    decomposition: '[tu viens](concept:fr-venir-tu) de <action>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; action -[mark|case]-> de; subj << verb; verb
+      << de; de << action
+    subj: tu
+    verb: viens
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-recent-3s
+    text: il/elle/on vient de <action>
+    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens de déplacement ni
+      d’origine ; personne 3s ; action à l’infinitif ; de devient d’ devant une voyelle
+    decomposition: '[il/elle/on vient](concept:fr-venir-3s) de <action>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; action -[mark|case]-> de; subj << verb; verb
+      << de; de << action
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: vient
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-recent-1p
+    text: nous venons de <action>
+    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens de déplacement ni
+      d’origine ; personne 1p ; action à l’infinitif ; de devient d’ devant une voyelle
+    decomposition: '[nous venons](concept:fr-venir-1p) de <action>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; action -[mark|case]-> de; subj << verb; verb
+      << de; de << action
+    subj: nous
+    verb: venons
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-recent-2p
+    text: vous venez de <action>
+    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens de déplacement ni
+      d’origine ; personne 2p ; action à l’infinitif ; de devient d’ devant une voyelle
+    decomposition: '[vous venez](concept:fr-venir-2p) de <action>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; action -[mark|case]-> de; subj << verb; verb
+      << de; de << action
+    subj: vous
+    verb: venez
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-recent-3p
+    text: ils/elles viennent de <action>
+    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens de déplacement ni
+      d’origine ; personne 3p ; action à l’infinitif ; de devient d’ devant une voyelle
+    decomposition: '[ils/elles viennent](concept:fr-venir-3p) de <action>'
+    pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; action -[mark|case]-> de; subj << verb; verb
+      << de; de << action
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: viennent
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+- name: Conjuguer les verbes pronominaux réguliers au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjuguer les verbes pronominaux réguliers au présent
+  description: Personnes distinctes ; radical obtenu en retirant se et -er de se préparer ou se reposer
+    ; exclut les alternances de se lever et les verbes à élision du pronom réfléchi.
+  concepts:
+  - id: fr-reflexif-1s
+    text: je me <radical pronominal régulier>e
+    sense: forme pronominale régulière au présent à la personne 1s ; sujet et pronom réfléchi concordent
+      ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -e
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: je
+    refl: me/m'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
+  - id: fr-reflexif-2s
+    text: tu te <radical pronominal régulier>es
+    sense: forme pronominale régulière au présent à la personne 2s ; sujet et pronom réfléchi concordent
+      ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -es
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: tu
+    refl: te/t'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing>
+  - id: fr-reflexif-3s
+    text: il/elle/on se <radical pronominal régulier>e
+    sense: forme pronominale régulière au présent à la personne 3s ; sujet et pronom réfléchi concordent
+      ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -e
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    refl: se/s'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+  - id: fr-reflexif-1p
+    text: nous nous <radical pronominal régulier>ons
+    sense: forme pronominale régulière au présent à la personne 1p ; sujet et pronom réfléchi concordent
+      ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -ons
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: nous
+    refl: nous
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur>
+  - id: fr-reflexif-2p
+    text: vous vous <radical pronominal régulier>ez
+    sense: forme pronominale régulière au présent à la personne 2p ; sujet et pronom réfléchi concordent
+      ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -ez
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: vous
+    refl: vous
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur>
+  - id: fr-reflexif-3p
+    text: ils/elles se <radical pronominal régulier>ent
+    sense: forme pronominale régulière au présent à la personne 3p ; sujet et pronom réfléchi concordent
+      ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -ent
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb;
+      ! verb -[aux|aux:tense|aux:pass]-> _
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    refl: se/s'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur>
+- name: Faire au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Faire au présent
+  concepts:
+  - id: fr-faire-1s
+    text: je fais
+    sense: forme de faire au présent à la personne 1s
+    decomposition: je [fais](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: fais
+  - id: fr-faire-2s
+    text: tu fais
+    sense: forme de faire au présent à la personne 2s
+    decomposition: tu [fais](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: fais
+  - id: fr-faire-3s
+    text: il/elle/on fait
+    sense: forme de faire au présent à la personne 3s
+    decomposition: il/elle/on [fait](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: fait
+  - id: fr-faire-1p
+    text: nous faisons
+    sense: forme de faire au présent à la personne 1p
+    decomposition: nous [faisons](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: faisons
+  - id: fr-faire-2p
+    text: vous faites
+    sense: forme de faire au présent à la personne 2p
+    decomposition: vous [faites](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: faites
+  - id: fr-faire-3p
+    text: ils/elles font
+    sense: forme de faire au présent à la personne 3p
+    decomposition: ils/elles [font](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: font
+- name: Verbes réguliers en -ir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Verbes réguliers en -ir au présent
+  description: 'Classe de finir et choisir : radical sans -ir, puis -is/-is/-it/-issons/-issez/-issent
+    ; exclut venir, partir, sortir et les autres classes en -ir.'
+  concepts:
+  - id: fr-ir-1s
+    sense: présent à la personne 1s de la classe régulière de finir et choisir ; radical sans -ir puis
+      -is
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
+    text: ir 1s
+  - id: fr-ir-2s
+    sense: présent à la personne 2s de la classe régulière de finir et choisir ; radical sans -ir puis
+      -is
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
+    text: ir 2s
+  - id: fr-ir-3s
+    sense: présent à la personne 3s de la classe régulière de finir et choisir ; radical sans -ir puis
+      -it
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
+    text: ir 3s
+  - id: fr-ir-1p
+    sense: présent à la personne 1p de la classe régulière de finir et choisir ; radical sans -ir puis
+      -issons
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
+    text: ir 1p
+  - id: fr-ir-2p
+    sense: présent à la personne 2p de la classe régulière de finir et choisir ; radical sans -ir puis
+      -issez
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
+    text: ir 2p
+  - id: fr-ir-3p
+    sense: présent à la personne 3p de la classe régulière de finir et choisir ; radical sans -ir puis
+      -issent
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
+    text: ir 3p
+- name: Accorder beau et nouveau
+  kind: skill
+  skill:
+    type: morphology
+    name: Accorder beau et nouveau
+  concepts:
+  - id: fr-belle
+    sense: féminin singulier de beau au sens d’apparence agréable
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: belle/belles
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: belle
+  - id: fr-nouvelle
+    sense: féminin singulier de nouveau
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: nouvelle/nouvelles
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: nouvelle
+  - id: fr-beaux
+    sense: masculin pluriel de beau au sens d’apparence agréable
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: beaux
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: beaux
+  - id: fr-nouveaux
+    sense: masculin pluriel de nouveau
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: nouveaux
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: nouveaux
+  - id: fr-bel
+    sense: masculin singulier de beau immédiatement avant un nom commençant par voyelle ou h muet
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: bel
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: bel
+  - id: fr-nouvel
+    sense: masculin singulier de nouveau immédiatement avant un nom commençant par voyelle ou h muet
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: nouvel
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: nouvel
+- name: Accorder les adjectifs déjà terminés par e
+  kind: skill
+  skill:
+    type: morphology
+    name: Accorder les adjectifs déjà terminés par e
+  concepts:
+  - id: fr-adj-e-feminin
+    sense: forme féminine singulière inchangée d’un adjectif sélectionné terminé par e ; aucun e supplémentaire
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+    adj: <ADJ, Gender=Fem, Number=Sing>
+    noun: <NOUN|PROPN|PRON>
+    text: adj e feminin
+  - id: fr-adj-e-pluriel
+    sense: forme plurielle par ajout de s à rouge, calme, belle ou nouvelle ; conserver le genre de la
+      forme singulière choisie
+    pattern:
+      any_of:
+      - noun -[amod]-> adj
+      - adj -[nsubj]-> noun
+      - head -[conj]-> adj
+    adj: <ADJ, Number=Plur>
+    noun: <NOUN|PROPN|PRON>
+    head: <ADJ>
+    text: adj e pluriel
+- name: Accorder cher au féminin
+  kind: skill
+  skill:
+    type: morphology
+    name: Accorder cher au féminin
+  concepts:
+  - id: fr-chere
+    sense: féminin singulier de cher au sens de prix élevé
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: chère/chères
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: chere
+- name: Acheter au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Acheter au présent
+  concepts:
+  - id: fr-acheter-1s
+    sense: forme d’acheter au présent à la personne 1s
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je/j'
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma=acheter>
+    text: acheter 1s
+  - id: fr-acheter-2s
+    text: tu achètes
+    sense: forme d’acheter au présent à la personne 2s
+    decomposition: tu [achètes](concept:fr-acheter)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: achètes
+  - id: fr-acheter-3s
+    text: il/elle/on achète
+    sense: forme d’acheter au présent à la personne 3s
+    decomposition: il/elle/on [achète](concept:fr-acheter)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: achète
+  - id: fr-acheter-1p
+    text: nous achetons
+    sense: forme d’acheter au présent à la personne 1p
+    decomposition: nous [achetons](concept:fr-acheter)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: achetons
+  - id: fr-acheter-2p
+    text: vous achetez
+    sense: forme d’acheter au présent à la personne 2p
+    decomposition: vous [achetez](concept:fr-acheter)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: achetez
+  - id: fr-acheter-3p
+    text: ils/elles achètent
+    sense: forme d’acheter au présent à la personne 3p
+    decomposition: ils/elles [achètent](concept:fr-acheter)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: achètent
+- name: Employer les participes passés irréguliers
+  kind: skill
+  skill:
+    type: morphology
+    name: Employer les participes passés irréguliers
+  concepts:
+  - id: fr-pp-fait
+    sense: participe passé de faire pour une activité accomplie ou quelque chose produit
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: fait/faite/faits/faites
+    aux: <AUX>
+    text: pp fait
+  - id: fr-pp-pris
+    sense: participe passé de prendre ; emplois préparés de transport et de prise d’un objet
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: pris/prise/prises
+    aux: <AUX>
+    text: pp pris
+  - id: fr-pp-vu
+    sense: participe passé de voir au sens de perception visuelle
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: vu/vue/vus/vues
+    aux: <AUX>
+    text: pp vu
+  - id: fr-pp-lu
+    sense: participe passé de lire un texte
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: lu/lue/lus/lues
+    aux: <AUX>
+    text: pp lu
+  - id: fr-pp-eu
+    sense: participe passé d’avoir au sens de possession ou de disponibilité d’un bien
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: eu/eue/eus/eues
+    aux: <AUX>
+    text: pp eu
+  - id: fr-pp-ete
+    sense: participe passé d’être, avec les sens de localisation ou d’état déjà préparés
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: été
+    aux: <AUX>
+    text: pp ete
+- name: Accorder le participe passé avec le sujet
+  kind: skill
+  skill:
+    type: morphology
+    name: Accorder le participe passé avec le sujet
+    description: Choisir la forme masculine ou féminine, singulière ou plurielle du participe passé pour
+      les emplois sélectionnés avec être. Le participe de base et le choix lexical de l’auxiliaire sont
+      préparés séparément.
+  concepts:
+  - id: fr-accord-pp-ms
+    sense: accord du participe passé avec le sujet masculin singulier, sans ajout à la forme de base ;
+      emplois à auxiliaire être sélectionnés, sans généralisation aux participes avec avoir
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: <VERB, VerbForm=Part, Gender=Masc, Number=Sing>
+    aux: <AUX, lemma=être>
+    text: accord pp ms
+  - id: fr-accord-pp-fs
+    sense: accord du participe passé avec le sujet féminin singulier, avec -e ajouté à la forme de base
+      ; emplois à auxiliaire être sélectionnés, sans généralisation aux participes avec avoir
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: <VERB, VerbForm=Part, Gender=Fem, Number=Sing>
+    aux: <AUX, lemma=être>
+    text: accord pp fs
+  - id: fr-accord-pp-mp
+    sense: accord du participe passé avec le sujet masculin ou mixte pluriel, avec -s ajouté à la forme
+      de base ; emplois à auxiliaire être sélectionnés, sans généralisation aux participes avec avoir
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: <VERB, VerbForm=Part, Gender=Masc, Number=Plur>
+    aux: <AUX, lemma=être>
+    text: accord pp mp
+  - id: fr-accord-pp-fp
+    sense: accord du participe passé avec le sujet féminin pluriel, avec -es ajouté à la forme de base
+      ; emplois à auxiliaire être sélectionnés, sans généralisation aux participes avec avoir
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: <VERB, VerbForm=Part, Gender=Fem, Number=Plur>
+    aux: <AUX, lemma=être>
+    text: accord pp fp
+- name: Passé composé avec être
+  kind: skill
+  skill:
+    type: morphology
+    name: Passé composé avec être
+    description: Former le passé composé avec être au présent et le participe accordé avec le sujet, pour
+      les emplois intransitifs sélectionnés. Pas de règle générale pour tous les verbes de mouvement.
+  concepts:
+  - id: fr-pc-etre-3s
+    text: il/elle/on est <participe accordé avec être>
+    sense: passé composé avec auxiliaire être à la troisième personne du singulier et participe accordé
+      au référent du sujet ; on=nous reçoit ensuite un enseignement distinct
+    decomposition: '[il/elle/on est](concept:fr-etre-troisieme) <participe accordé avec être>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    aux: est
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-pc-etre-3p
+    text: ils/elles sont <participe accordé avec être>
+    sense: passé composé avec auxiliaire être à la troisième personne du pluriel et participe accordé
+      au sujet
+    decomposition: '[ils/elles sont](concept:fr-etre-ils) <participe accordé avec être>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    aux: sont
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-pc-etre-1s
+    text: je suis <participe accordé avec être>
+    sense: passé composé avec être au présent à la personne 1s ; participe accordé au référent du sujet
+      pour les emplois intransitifs sélectionnés
+    decomposition: '[je suis](concept:migrated-être-au-présent-957f8d9cf8-je-suis-02dfb5c0eb) <participe
+      accordé avec être>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: je
+    aux: suis
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-pc-etre-2s
+    text: tu es <participe accordé avec être>
+    sense: passé composé avec être au présent à la personne 2s ; participe accordé au référent du sujet
+      pour les emplois intransitifs sélectionnés
+    decomposition: '[tu es](concept:migrated-être-au-présent-957f8d9cf8-tu-es-6f0816f54f) <participe accordé
+      avec être>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: tu
+    aux: es
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-pc-etre-1p
+    text: nous sommes <participe accordé avec être>
+    sense: passé composé avec être au présent à la personne 1p ; participe accordé au référent du sujet
+      pour les emplois intransitifs sélectionnés
+    decomposition: '[nous sommes](concept:fr-etre-nous) <participe accordé avec être>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: nous
+    aux: sommes
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-pc-etre-2p
+    text: vous êtes <participe accordé avec être>
+    sense: passé composé avec être au présent à la personne 2p ; participe accordé au référent du sujet
+      pour les emplois intransitifs sélectionnés
+    decomposition: '[vous êtes](concept:fr-etre-vous) <participe accordé avec être>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: vous
+    aux: êtes
+    participle: <VERB|AUX, VerbForm=Part>
+- name: Sortir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Sortir au présent
+  concepts:
+  - id: fr-sortir-1s
+    text: je sors
+    sense: forme de sortir au présent à la personne 1s ; emploi intransitif préparé de passage vers l’extérieur
+    decomposition: je [sors](concept:fr-sortir-intransitif)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: sors
+  - id: fr-sortir-2s
+    text: tu sors
+    sense: forme de sortir au présent à la personne 2s ; emploi intransitif préparé de passage vers l’extérieur
+    decomposition: tu [sors](concept:fr-sortir-intransitif)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: sors
+  - id: fr-sortir-3s
+    text: il/elle/on sort
+    sense: forme de sortir au présent à la personne 3s ; emploi intransitif préparé de passage vers l’extérieur
+    decomposition: il/elle/on [sort](concept:fr-sortir-intransitif)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: sort
+  - id: fr-sortir-1p
+    text: nous sortons
+    sense: forme de sortir au présent à la personne 1p ; emploi intransitif préparé de passage vers l’extérieur
+    decomposition: nous [sortons](concept:fr-sortir-intransitif)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: sortons
+  - id: fr-sortir-2p
+    text: vous sortez
+    sense: forme de sortir au présent à la personne 2p ; emploi intransitif préparé de passage vers l’extérieur
+    decomposition: vous [sortez](concept:fr-sortir-intransitif)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: sortez
+  - id: fr-sortir-3p
+    text: ils/elles sortent
+    sense: forme de sortir au présent à la personne 3p ; emploi intransitif préparé de passage vers l’extérieur
+    decomposition: ils/elles [sortent](concept:fr-sortir-intransitif)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: sortent
+- name: Accorder le participe avec le référent de vous et on
+  kind: skill
+  skill:
+    type: morphology
+    name: Accorder le participe avec le référent de vous et on
+    description: Dans les emplois sélectionnés avec être, accorder le participe selon la personne ou le
+      groupe réellement désigné par vous de politesse ou on au sens de nous, tout en conservant êtes ou
+      est.
+  concepts:
+  - id: fr-accord-pp-vous-reference
+    text: vous êtes <participe accordé avec être>
+    sense: accord du participe selon le genre et le nombre de la personne réelle désignée par vous ; avec
+      le vous de politesse singulier, participe singulier malgré êtes
+    decomposition: '[vous êtes](concept:fr-etre-vous) <participe accordé avec être>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: vous
+    aux: êtes
+    participle: <VERB|AUX, VerbForm=Part>
+  - id: fr-accord-pp-on-reference
+    text: on est <participe accordé avec être>
+    sense: accord du participe au pluriel selon le groupe identifié par on au sens de nous ; masculin
+      pour un groupe masculin ou mixte, féminin pour un groupe de femmes ; l’auxiliaire reste est
+    decomposition: '[on est](concept:fr-etre-troisieme) <participe accordé avec être>'
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj <<
+      aux; aux << participle
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    aux: est
+    participle: <VERB|AUX, VerbForm=Part>
+- name: Former les participes irréguliers des déplacements
+  kind: skill
+  skill:
+    type: morphology
+    name: Former les participes irréguliers des déplacements
+  concepts:
+  - id: fr-pp-parti
+    sense: forme de base du participe passé de partir, sans marque d’accord ajoutée ; auxiliaire être
+      dans le sens de quitter un lieu
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: parti/partie/partis/parties
+    aux: <AUX>
+    text: pp parti
+  - id: fr-pp-sorti
+    sense: forme de base du participe passé de sortir, sans marque d’accord ajoutée ; auxiliaire être
+      dans l’emploi intransitif de passage vers l’extérieur
+    pattern: part -[aux:tense|aux|aux:pass]-> aux
+    part: sorti/sortie/sortis/sorties
+    aux: <AUX>
+    text: pp sorti
+- name: Former le passé composé pronominal
+  kind: skill
+  skill:
+    type: morphology
+    name: Former le passé composé pronominal
+    description: Former le passé composé de se lever et se préparer dans leurs emplois sans complément
+      d’objet direct suivant, avec le pronom réfléchi, être et le participe accordé au sujet. L’accord
+      n’est pas généralisé à tous les verbes pronominaux.
+  concepts:
+  - id: fr-reflexif-pc-1s
+    text: je me suis <participe pronominal accordé>
+    sense: passé composé d’un verbe pronominal à la personne 1s ; se lever et se préparer, sans complément
+      d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[expl:pv|expl:pass|obj|iobj]-> refl; participle
+      -[aux:tense|aux|aux:pass]-> aux; subj << refl; refl << aux; aux << participle
+    subj: je
+    refl: me/m'
+    aux: suis
+    participle: <VERB, VerbForm=Part>
+  - id: fr-reflexif-pc-2s
+    text: tu t’es <participe pronominal accordé>
+    sense: passé composé d’un verbe pronominal à la personne 2s ; se lever et se préparer, sans complément
+      d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[expl:pv|expl:pass|obj|iobj]-> refl; participle
+      -[aux:tense|aux|aux:pass]-> aux; subj << refl; refl << aux; aux << participle
+    subj: tu
+    refl: te/t'
+    aux: es
+    participle: <VERB, VerbForm=Part>
+  - id: fr-reflexif-pc-3s
+    text: il/elle/on s’est <participe pronominal accordé>
+    sense: passé composé d’un verbe pronominal à la personne 3s ; se lever et se préparer, sans complément
+      d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[expl:pv|expl:pass|obj|iobj]-> refl; participle
+      -[aux:tense|aux|aux:pass]-> aux; subj << refl; refl << aux; aux << participle
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    refl: se/s'
+    aux: est
+    participle: <VERB, VerbForm=Part>
+  - id: fr-reflexif-pc-1p
+    text: nous nous sommes <participe pronominal accordé>
+    sense: passé composé d’un verbe pronominal à la personne 1p ; se lever et se préparer, sans complément
+      d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[expl:pv|expl:pass|obj|iobj]-> refl; participle
+      -[aux:tense|aux|aux:pass]-> aux; subj << refl; refl << aux; aux << participle
+    subj: nous
+    refl: nous
+    aux: sommes
+    participle: <VERB, VerbForm=Part>
+  - id: fr-reflexif-pc-2p
+    text: vous vous êtes <participe pronominal accordé>
+    sense: passé composé d’un verbe pronominal à la personne 2p ; se lever et se préparer, sans complément
+      d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[expl:pv|expl:pass|obj|iobj]-> refl; participle
+      -[aux:tense|aux|aux:pass]-> aux; subj << refl; refl << aux; aux << participle
+    subj: vous
+    refl: vous
+    aux: êtes
+    participle: <VERB, VerbForm=Part>
+  - id: fr-reflexif-pc-3p
+    text: ils/elles se sont <participe pronominal accordé>
+    sense: passé composé d’un verbe pronominal à la personne 3p ; se lever et se préparer, sans complément
+      d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
+    pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[expl:pv|expl:pass|obj|iobj]-> refl; participle
+      -[aux:tense|aux|aux:pass]-> aux; subj << refl; refl << aux; aux << participle
+    subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    refl: se/s'
+    aux: sont
+    participle: <VERB, VerbForm=Part>
+- name: Commencer au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Commencer au présent
+  concepts:
+  - id: fr-commencer-1s
+    text: je commence
+    sense: forme de commencer au présent à la personne 1s
+    decomposition: je [commence](concept:fr-commencer)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: commence
+  - id: fr-commencer-3s
+    text: il/elle/on commence
+    sense: forme de commencer au présent à la personne 3s
+    decomposition: il/elle/on [commence](concept:fr-commencer)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: commence
+- name: Employer être à l’imparfait
+  kind: skill
+  skill:
+    type: morphology
+    name: Employer être à l’imparfait
+    description: Choisir les six formes d’être à l’imparfait pour décrire une situation passée ; distinguer
+      une description de fond d’une période présentée globalement au passé composé.
+  concepts:
+  - id: fr-etre-imparfait-1s
+    text: j’étais
+    sense: forme d’être à l’imparfait à la personne 1s ; décrire une situation ou un état à un moment
+      passé, sans le présenter comme un événement achevé
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: je/j'
+    be: étais
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-imparfait-2s
+    text: tu étais
+    sense: forme d’être à l’imparfait à la personne 2s ; décrire une situation ou un état à un moment
+      passé, sans le présenter comme un événement achevé
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: tu
+    be: étais
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-imparfait-3s
+    text: il/elle/on était
+    sense: forme d’être à l’imparfait à la personne 3s ; décrire une situation ou un état à un moment
+      passé, sans le présenter comme un événement achevé
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    be: était
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-imparfait-1p
+    text: nous étions
+    sense: forme d’être à l’imparfait à la personne 1p ; décrire une situation ou un état à un moment
+      passé, sans le présenter comme un événement achevé
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: nous
+    be: étions
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-imparfait-2p
+    text: vous étiez
+    sense: forme d’être à l’imparfait à la personne 2p ; décrire une situation ou un état à un moment
+      passé, sans le présenter comme un événement achevé
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: vous
+    be: étiez
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-etre-imparfait-3p
+    text: ils/elles étaient
+    sense: forme d’être à l’imparfait à la personne 3p ; décrire une situation ou un état à un moment
+      passé, sans le présenter comme un événement achevé
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    be: étaient
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+- name: Former l’imparfait à partir du présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Former l’imparfait à partir du présent
+    description: Retirer -ons à la forme nous du présent, puis ajouter la terminaison d’imparfait de chaque
+      personne ; sélection initiale travailler, habiter, parler et écouter. Être et les changements orthographiques
+      de -ger/-cer ne sont pas déduits de ce modèle limité.
+  concepts:
+  - id: fr-imparfait-1s
+    text: je <radical imparfait consonantique>ais
+    sense: imparfait à la personne 1s ; radical du nous présent sans -ons et terminaison indiquée, pour
+      les verbes sélectionnés ; décrire une habitude ou une situation passée
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=1, Number=Sing>
+  - id: fr-imparfait-1e
+    text: j’<radical imparfait élidé>ais
+    sense: imparfait à la personne 1s avec élision de je devant voyelle ou h muet ; radical du nous présent
+      sans -ons et terminaison indiquée, pour les verbes sélectionnés ; décrire une habitude ou une situation
+      passée
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: j'
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=1, Number=Sing>
+  - id: fr-imparfait-2s
+    text: tu <radical imparfait régulier>ais
+    sense: imparfait à la personne 2s ; radical du nous présent sans -ons et terminaison indiquée, pour
+      les verbes sélectionnés ; décrire une habitude ou une situation passée
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=2, Number=Sing>
+  - id: fr-imparfait-3s
+    text: il/elle/on <radical imparfait régulier>ait
+    sense: imparfait à la personne 3s ; radical du nous présent sans -ons et terminaison indiquée, pour
+      les verbes sélectionnés ; décrire une habitude ou une situation passée
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=3, Number=Sing>
+  - id: fr-imparfait-1p
+    text: nous <radical imparfait régulier>ions
+    sense: imparfait à la personne 1p ; radical du nous présent sans -ons et terminaison indiquée, pour
+      les verbes sélectionnés ; décrire une habitude ou une situation passée
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=1, Number=Plur>
+  - id: fr-imparfait-2p
+    text: vous <radical imparfait régulier>iez
+    sense: imparfait à la personne 2p ; radical du nous présent sans -ons et terminaison indiquée, pour
+      les verbes sélectionnés ; décrire une habitude ou une situation passée
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=2, Number=Plur>
+  - id: fr-imparfait-3p
+    text: ils/elles <radical imparfait régulier>aient
+    sense: imparfait à la personne 3p ; radical du nous présent sans -ons et terminaison indiquée, pour
+      les verbes sélectionnés ; décrire une habitude ou une situation passée
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=3, Number=Plur>
+- name: Choisir entre imparfait et passé composé
+  kind: skill
+  skill:
+    type: morphology
+    name: Choisir entre imparfait et passé composé
+    description: 'Sélectionner une forme passée déjà préparée selon le point de vue du récit : cadre ou
+      habitude à l’imparfait, événement présenté comme accompli au passé composé. La durée et le mot quand
+      ne décident pas mécaniquement du temps.'
+  concepts:
+  - id: fr-passe-choix-recit
+    sense: choisir l’imparfait pour présenter un cadre ou une habitude passée, ou le passé composé pour
+      présenter un événement accompli dans le récit ; la durée seule ne détermine pas le choix
+    pattern:
+      any_of:
+      - imp -[nsubj]-> subj
+      - part -[aux:tense|aux]-> aux
+    imp: <VERB|AUX, Tense=Imp>
+    part: <VERB, VerbForm=Part>
+    subj: <NOUN|PROPN|PRON>
+    aux: <AUX>
+    text: passe choix recit
+- name: Écrire au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Écrire au présent
+  concepts:
+  - id: fr-ecrire-1s
+    text: j’écris
+    sense: forme de écrire au présent à la personne 1s
+    decomposition: j’[écris](concept:fr-ecrire)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je/j'
+    verb: écris
+  - id: fr-ecrire-2s
+    text: tu écris
+    sense: forme de écrire au présent à la personne 2s
+    decomposition: tu [écris](concept:fr-ecrire)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: écris
+  - id: fr-ecrire-3s
+    text: il/elle/on écrit
+    sense: forme de écrire au présent à la personne 3s
+    decomposition: il/elle/on [écrit](concept:fr-ecrire)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: écrit
+  - id: fr-ecrire-1p
+    text: nous écrivons
+    sense: forme de écrire au présent à la personne 1p
+    decomposition: nous [écrivons](concept:fr-ecrire)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: écrivons
+  - id: fr-ecrire-2p
+    text: vous écrivez
+    sense: forme de écrire au présent à la personne 2p
+    decomposition: vous [écrivez](concept:fr-ecrire)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: écrivez
+  - id: fr-ecrire-3p
+    text: ils/elles écrivent
+    sense: forme de écrire au présent à la personne 3p
+    decomposition: ils/elles [écrivent](concept:fr-ecrire)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: écrivent
+- name: Envoyer au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Envoyer au présent
+  concepts:
+  - id: fr-envoyer-1s
+    text: j’envoie
+    sense: forme de envoyer au présent à la personne 1s
+    decomposition: j’[envoie](concept:fr-envoyer)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je/j'
+    verb: envoie
+  - id: fr-envoyer-2s
+    text: tu envoies
+    sense: forme de envoyer au présent à la personne 2s
+    decomposition: tu [envoies](concept:fr-envoyer)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: envoies
+  - id: fr-envoyer-3s
+    text: il/elle/on envoie
+    sense: forme de envoyer au présent à la personne 3s
+    decomposition: il/elle/on [envoie](concept:fr-envoyer)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: envoie
+  - id: fr-envoyer-1p
+    text: nous envoyons
+    sense: forme de envoyer au présent à la personne 1p
+    decomposition: nous [envoyons](concept:fr-envoyer)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: envoyons
+  - id: fr-envoyer-2p
+    text: vous envoyez
+    sense: forme de envoyer au présent à la personne 2p
+    decomposition: vous [envoyez](concept:fr-envoyer)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: envoyez
+  - id: fr-envoyer-3p
+    text: ils/elles envoient
+    sense: forme de envoyer au présent à la personne 3p
+    decomposition: ils/elles [envoient](concept:fr-envoyer)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: envoient
+- name: Prendre à l’impératif
+  kind: skill
+  skill:
+    type: morphology
+    name: Prendre à l’impératif
+  concepts:
+  - id: fr-imperatif-prendre-tu
+    sense: forme impérative de prendre adressée à une seule personne tutoyée, sans sujet exprimé
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: prends
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif prendre tu
+  - id: fr-imperatif-prendre-vous
+    sense: forme impérative de prendre adressée à plusieurs personnes ou une personne vouvoyée, sans sujet
+      exprimé
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: prenez
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif prendre vous
+- name: Faire à l’impératif
+  kind: skill
+  skill:
+    type: morphology
+    name: Faire à l’impératif
+  concepts:
+  - id: fr-imperatif-faire-tu
+    sense: forme impérative de faire adressée à une seule personne tutoyée, sans sujet exprimé
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: fais
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif faire tu
+  - id: fr-imperatif-faire-vous
+    sense: forme impérative de faire adressée à plusieurs personnes ou une personne vouvoyée, sans sujet
+      exprimé
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: faites
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif faire vous
+- name: Venir à l’impératif
+  kind: skill
+  skill:
+    type: morphology
+    name: Venir à l’impératif
+  concepts:
+  - id: fr-imperatif-venir-tu
+    sense: forme impérative de venir adressée à une seule personne tutoyée, sans sujet exprimé
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: viens
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif venir tu
+  - id: fr-imperatif-venir-vous
+    sense: forme impérative de venir adressée à plusieurs personnes ou une personne vouvoyée, sans sujet
+      exprimé
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]->
+        _
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    verb: venez
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: imperatif venir vous
+- name: Former et accorder meilleur
+  kind: skill
+  skill:
+    type: morphology
+    name: Former et accorder meilleur
+  concepts:
+  - id: fr-meilleur-ms
+    sense: comparatif de supériorité de bon, masculin singulier ; décrit la qualité du nom avec lequel
+      il s’accorde
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: meilleur
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: meilleur ms
+  - id: fr-meilleur-fs
+    sense: comparatif de supériorité de bon, féminin singulier ; décrit la qualité du nom avec lequel
+      il s’accorde
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: meilleure
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: meilleur fs
+  - id: fr-meilleur-mp
+    sense: comparatif de supériorité de bon, masculin pluriel ; décrit la qualité du nom avec lequel il
+      s’accorde
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: meilleurs
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: meilleur mp
+  - id: fr-meilleur-fp
+    sense: comparatif de supériorité de bon, féminin pluriel ; décrit la qualité du nom avec lequel il
+      s’accorde
+    pattern:
+      any_of:
+      - noun -[amod|nmod]-> adj
+      - adj -[nsubj]-> noun
+      - adj -[cop]-> be
+    adj: meilleures
+    noun: <NOUN|PROPN|PRON>
+    be: <AUX>
+    text: meilleur fp
+- name: Former le comparatif de bien
+  kind: skill
+  skill:
+    type: morphology
+    name: Former le comparatif de bien
+  concepts:
+  - id: fr-mieux
+    text: mieux
+    sense: comparatif de supériorité de bien ; décrit une manière plus satisfaisante d’accomplir l’action
+      et reste invariable
+    decomposition: '[mieux](concept:fr-bien-maniere)'
+    pattern: verb -[advmod]-> mieux
+    mieux: mieux
+    verb: <VERB|AUX|ADJ>
+- name: Devoir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Devoir au présent
+  concepts:
+  - id: fr-devoir-1s
+    text: je dois
+    sense: forme de devoir au présent à la personne 1s
+    decomposition: je [dois](concept:fr-devoir-obligation)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: je
+    verb: dois
+    action: <VERB|AUX>
+  - id: fr-devoir-2s
+    text: tu dois
+    sense: forme de devoir au présent à la personne 2s
+    decomposition: tu [dois](concept:fr-devoir-obligation)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: tu
+    verb: dois
+    action: <VERB|AUX>
+  - id: fr-devoir-3s
+    text: il/elle/on doit
+    sense: forme de devoir au présent à la personne 3s
+    decomposition: il/elle/on [doit](concept:fr-devoir-obligation)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: doit
+    action: <VERB|AUX>
+  - id: fr-devoir-1p
+    text: nous devons
+    sense: forme de devoir au présent à la personne 1p
+    decomposition: nous [devons](concept:fr-devoir-obligation)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: nous
+    verb: devons
+    action: <VERB|AUX>
+  - id: fr-devoir-2p
+    text: vous devez
+    sense: forme de devoir au présent à la personne 2p
+    decomposition: vous [devez](concept:fr-devoir-obligation)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: vous
+    verb: devez
+    action: <VERB|AUX>
+  - id: fr-devoir-3p
+    text: ils/elles doivent
+    sense: forme de devoir au présent à la personne 3p
+    decomposition: ils/elles [doivent](concept:fr-devoir-obligation)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+      - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: doivent
+    action: <VERB|AUX>
+- name: Former le futur simple régulier
+  kind: skill
+  skill:
+    type: morphology
+    name: Former le futur simple régulier
+  concepts:
+  - id: fr-futur-regulier-1s
+    text: je <infinitif futur consonantique>ai
+    sense: forme du futur simple à la personne 1s ; conserver l’infinitif complet de travailler, parler,
+      habiter ou écouter puis ajouter la terminaison ; seules ces bases régulières sont sélectionnées
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing>
+  - id: fr-futur-regulier-1e
+    text: j’<infinitif futur à élision>ai
+    sense: forme du futur simple à la personne 1s avec élision devant voyelle ou h muet ; conserver l’infinitif
+      complet de travailler, parler, habiter ou écouter puis ajouter la terminaison ; seules ces bases
+      régulières sont sélectionnées
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: j'
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing>
+  - id: fr-futur-regulier-2s
+    text: tu <infinitif futur régulier>as
+    sense: forme du futur simple à la personne 2s ; conserver l’infinitif complet de travailler, parler,
+      habiter ou écouter puis ajouter la terminaison ; seules ces bases régulières sont sélectionnées
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Sing>
+  - id: fr-futur-regulier-3s
+    text: il/elle/on <infinitif futur régulier>a
+    sense: forme du futur simple à la personne 3s ; conserver l’infinitif complet de travailler, parler,
+      habiter ou écouter puis ajouter la terminaison ; seules ces bases régulières sont sélectionnées
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Sing>
+  - id: fr-futur-regulier-1p
+    text: nous <infinitif futur régulier>ons
+    sense: forme du futur simple à la personne 1p ; conserver l’infinitif complet de travailler, parler,
+      habiter ou écouter puis ajouter la terminaison ; seules ces bases régulières sont sélectionnées
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Plur>
+  - id: fr-futur-regulier-2p
+    text: vous <infinitif futur régulier>ez
+    sense: forme du futur simple à la personne 2p ; conserver l’infinitif complet de travailler, parler,
+      habiter ou écouter puis ajouter la terminaison ; seules ces bases régulières sont sélectionnées
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Plur>
+  - id: fr-futur-regulier-3p
+    text: ils/elles <infinitif futur régulier>ont
+    sense: forme du futur simple à la personne 3p ; conserver l’infinitif complet de travailler, parler,
+      habiter ou écouter puis ajouter la terminaison ; seules ces bases régulières sont sélectionnées
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Plur>
+- name: Aller au futur simple
+  kind: skill
+  skill:
+    type: morphology
+    name: Aller au futur simple
+  concepts:
+  - id: fr-futur-aller-1s
+    text: j’irai
+    sense: forme de aller au futur simple à la personne 1s
+    decomposition: j’[irai](concept:fr-aller-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je/j'
+    verb: irai
+  - id: fr-futur-aller-2s
+    text: tu iras
+    sense: forme de aller au futur simple à la personne 2s
+    decomposition: tu [iras](concept:fr-aller-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: iras
+  - id: fr-futur-aller-3s
+    text: il/elle/on ira
+    sense: forme de aller au futur simple à la personne 3s
+    decomposition: il/elle/on [ira](concept:fr-aller-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: ira
+  - id: fr-futur-aller-1p
+    text: nous irons
+    sense: forme de aller au futur simple à la personne 1p
+    decomposition: nous [irons](concept:fr-aller-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: irons
+  - id: fr-futur-aller-2p
+    text: vous irez
+    sense: forme de aller au futur simple à la personne 2p
+    decomposition: vous [irez](concept:fr-aller-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: irez
+  - id: fr-futur-aller-3p
+    text: ils/elles iront
+    sense: forme de aller au futur simple à la personne 3p
+    decomposition: ils/elles [iront](concept:fr-aller-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: iront
+- name: Avoir au futur simple
+  kind: skill
+  skill:
+    type: morphology
+    name: Avoir au futur simple
+  concepts:
+  - id: fr-futur-avoir-1s
+    text: j’aurai
+    sense: forme de avoir au futur simple à la personne 1s
+    decomposition: j’[aurai](concept:fr-avoir-possession)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: je/j'
+    verb: aurai
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-futur-avoir-2s
+    text: tu auras
+    sense: forme de avoir au futur simple à la personne 2s
+    decomposition: tu [auras](concept:fr-avoir-possession)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: tu
+    verb: auras
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-futur-avoir-3s
+    text: il/elle/on aura
+    sense: forme de avoir au futur simple à la personne 3s
+    decomposition: il/elle/on [aura](concept:fr-avoir-possession)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: aura
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-futur-avoir-1p
+    text: nous aurons
+    sense: forme de avoir au futur simple à la personne 1p
+    decomposition: nous [aurons](concept:fr-avoir-possession)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: nous
+    verb: aurons
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-futur-avoir-2p
+    text: vous aurez
+    sense: forme de avoir au futur simple à la personne 2p
+    decomposition: vous [aurez](concept:fr-avoir-possession)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: vous
+    verb: aurez
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: fr-futur-avoir-3p
+    text: ils/elles auront
+    sense: forme de avoir au futur simple à la personne 3p
+    decomposition: ils/elles [auront](concept:fr-avoir-possession)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: auront
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+- name: Être au futur simple
+  kind: skill
+  skill:
+    type: morphology
+    name: Être au futur simple
+  concepts:
+  - id: fr-futur-etre-1s
+    text: je serai
+    sense: forme de être au futur simple à la personne 1s
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: je
+    be: serai
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-futur-etre-2s
+    text: tu seras
+    sense: forme de être au futur simple à la personne 2s
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: tu
+    be: seras
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-futur-etre-3s
+    text: il/elle/on sera
+    sense: forme de être au futur simple à la personne 3s
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    be: sera
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-futur-etre-1p
+    text: nous serons
+    sense: forme de être au futur simple à la personne 1p
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: nous
+    be: serons
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-futur-etre-2p
+    text: vous serez
+    sense: forme de être au futur simple à la personne 2p
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: vous
+    be: serez
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: fr-futur-etre-3p
+    text: ils/elles seront
+    sense: forme de être au futur simple à la personne 3p
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject
+        << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    be: seront
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+- name: Faire au futur simple
+  kind: skill
+  skill:
+    type: morphology
+    name: Faire au futur simple
+  concepts:
+  - id: fr-futur-faire-1s
+    text: je ferai
+    sense: forme de faire au futur simple à la personne 1s
+    decomposition: je [ferai](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: ferai
+  - id: fr-futur-faire-2s
+    text: tu feras
+    sense: forme de faire au futur simple à la personne 2s
+    decomposition: tu [feras](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: feras
+  - id: fr-futur-faire-3s
+    text: il/elle/on fera
+    sense: forme de faire au futur simple à la personne 3s
+    decomposition: il/elle/on [fera](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: fera
+  - id: fr-futur-faire-1p
+    text: nous ferons
+    sense: forme de faire au futur simple à la personne 1p
+    decomposition: nous [ferons](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: ferons
+  - id: fr-futur-faire-2p
+    text: vous ferez
+    sense: forme de faire au futur simple à la personne 2p
+    decomposition: vous [ferez](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: ferez
+  - id: fr-futur-faire-3p
+    text: ils/elles feront
+    sense: forme de faire au futur simple à la personne 3p
+    decomposition: ils/elles [feront](concept:fr-faire-action)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: feront
+- name: Venir au futur simple
+  kind: skill
+  skill:
+    type: morphology
+    name: Venir au futur simple
+  concepts:
+  - id: fr-futur-venir-1s
+    text: je viendrai
+    sense: forme de venir au futur simple à la personne 1s
+    decomposition: je [viendrai](concept:fr-venir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: je
+    verb: viendrai
+  - id: fr-futur-venir-2s
+    text: tu viendras
+    sense: forme de venir au futur simple à la personne 2s
+    decomposition: tu [viendras](concept:fr-venir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: tu
+    verb: viendras
+  - id: fr-futur-venir-3s
+    text: il/elle/on viendra
+    sense: forme de venir au futur simple à la personne 3s
+    decomposition: il/elle/on [viendra](concept:fr-venir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: viendra
+  - id: fr-futur-venir-1p
+    text: nous viendrons
+    sense: forme de venir au futur simple à la personne 1p
+    decomposition: nous [viendrons](concept:fr-venir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: nous
+    verb: viendrons
+  - id: fr-futur-venir-2p
+    text: vous viendrez
+    sense: forme de venir au futur simple à la personne 2p
+    decomposition: vous [viendrez](concept:fr-venir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: vous
+    verb: viendrez
+  - id: fr-futur-venir-3p
+    text: ils/elles viendront
+    sense: forme de venir au futur simple à la personne 3p
+    decomposition: ils/elles [viendront](concept:fr-venir-deplacement)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: viendront
+- name: Plus-que-parfait et antériorité
+  kind: skill
+  skill:
+    type: morphology
+    name: Plus-que-parfait et antériorité
+    description: Exprimer une action antérieure à un moment passé avec le plus-que-parfait et enchaîner
+      deux actions du même sujet avec avant de et après avoir ou être.
+  concepts:
+  - id: fr-b1-plus-que-parfait-avoir
+    text: <sujet> avais/avait/avions <participe passé>
+    sense: situer un fait accompli avant un autre moment du passé avec l'auxiliaire avoir à l'imparfait
+      et le participe passé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avais_a; subj << avais_a; avais_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avait_a; subj << avait_a; avait_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avions_a; subj << avions_a; avions_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> aviez_a; subj << aviez_a; aviez_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avaient_a; subj << avaient_a; avaient_a << verb
+    subj: <NOUN|PROPN|PRON>
+    avais_a: avais
+    avait_a: avait
+    avions_a: avions
+    aviez_a: aviez
+    avaient_a: avaient
+    verb: <VERB, VerbForm=Part>
+  - id: fr-b1-plus-que-parfait-etre
+    text: <sujet> étais/était/étaient <participe passé>
+    sense: situer un déplacement ou changement d'état antérieur dans le passé avec l'auxiliaire être à
+      l'imparfait et le participe passé accordé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etais_a; subj << etais_a; etais_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etait_a; subj << etait_a; etait_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etions_a; subj << etions_a; etions_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etiez_a; subj << etiez_a; etiez_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etaient_a; subj << etaient_a; etaient_a << verb
+    subj: <NOUN|PROPN|PRON>
+    etais_a: étais
+    etait_a: était
+    etions_a: étions
+    etiez_a: étiez
+    etaient_a: étaient
+    verb: <VERB, VerbForm=Part>
+  - id: fr-b1-avant-de-infinitif
+    text: avant de <infinitif>
+    sense: indiquer qu'une action a lieu avant une autre action du même sujet avec avant de suivi de l'infinitif
+    pattern:
+      any_of:
+      - main -[advmod]-> avant_w; avant_w -[xcomp]-> action; action -[mark|case]-> de_w; avant_w << de_w;
+        de_w << action
+      - main -[advmod]-> avant_w; avant_w -[xcomp]-> action; action -[mark|case]-> d_w; avant_w << d_w;
+        d_w << action
+      - main -[advcl]-> action; action -[mark]-> avant_w; action -[mark]-> de_w; avant_w << de_w; de_w
+        << action
+      - main -[advcl]-> action; action -[mark]-> avant_w; action -[mark]-> d_w; avant_w << d_w; d_w <<
+        action
+    main: <VERB|AUX|ADJ|NOUN>
+    avant_w: avant
+    de_w: de
+    d_w: d'
+    action: <VERB, VerbForm=Inf>
+  - id: fr-b1-apres-avoir-etre-infinitif
+    text: après avoir/être <participe passé>
+    sense: situer une action après l'accomplissement d'une première action du même sujet avec après suivi
+      de l'infinitif passé
+    pattern:
+      any_of:
+      - main -[advcl]-> verb; verb -[mark]-> apres_w; verb -[aux:tense|aux]-> avoir_w; apres_w << avoir_w;
+        avoir_w << verb
+      - main -[advcl]-> verb; verb -[mark]-> apres_w; verb -[aux:tense|aux]-> etre_w; apres_w << etre_w;
+        etre_w << verb
+    main: <VERB|AUX|ADJ|NOUN>
+    apres_w: après
+    avoir_w: avoir
+    etre_w: être
+    verb: <VERB, VerbForm=Part>
+- name: Former le subjonctif présent des verbes à un seul radical
+  kind: skill
+  skill:
+    type: morphology
+    name: Former le subjonctif présent des verbes à un seul radical
+  description: Former les six personnes des verbes dont le radical reste stable au subjonctif présent.
+  concepts:
+  - id: subj-regular-je
+    text: je radicale
+    sense: première personne du singulier
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=je>
+    verb: <VERB, Mood=Sub, Person=1, Number=Sing>
+  - id: subj-regular-tu
+    text: tu radicales
+    sense: deuxième personne du singulier
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=tu>
+    verb: <VERB, Mood=Sub, Person=2, Number=Sing>
+  - id: subj-regular-il
+    text: il/elle/on radicale
+    sense: troisième personne du singulier
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB, Mood=Sub, Person=3, Number=Sing>
+  - id: subj-regular-nous
+    text: nous radicalions
+    sense: première personne du pluriel
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=nous>
+    verb: <VERB, Mood=Sub, Person=1, Number=Plur>
+  - id: subj-regular-vous
+    text: vous radicaliez
+    sense: deuxième personne du pluriel
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=vous>
+    verb: <VERB, Mood=Sub, Person=2, Number=Plur>
+  - id: subj-regular-ils
+    text: ils/elles radicalent
+    sense: troisième personne du pluriel
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB, Mood=Sub, Person=3, Number=Plur>
+- name: Former le subjonctif présent des verbes à deux radicaux
+  kind: skill
+  skill:
+    type: morphology
+    name: Former le subjonctif présent des verbes à deux radicaux
+  description: Prendre le radical de ils au présent pour je, tu, il/elle/on et ils/elles, mais celui de
+    nous au présent pour nous et vous.
+  concepts:
+  - id: subj-two-je
+    text: je radical de ilse
+    sense: première personne du singulier
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=je>
+    verb: <VERB, Mood=Sub, Person=1, Number=Sing>
+  - id: subj-two-tu
+    text: tu radical de ilses
+    sense: deuxième personne du singulier
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=tu>
+    verb: <VERB, Mood=Sub, Person=2, Number=Sing>
+  - id: subj-two-il
+    text: il/elle/on radical de ilse
+    sense: troisième personne du singulier
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB, Mood=Sub, Person=3, Number=Sing>
+  - id: subj-two-nous
+    text: nous radical de nousions
+    sense: première personne du pluriel
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=nous>
+    verb: <VERB, Mood=Sub, Person=1, Number=Plur>
+  - id: subj-two-vous
+    text: vous radical de nousiez
+    sense: deuxième personne du pluriel
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=vous>
+    verb: <VERB, Mood=Sub, Person=2, Number=Plur>
+  - id: subj-two-ils
+    text: ils/elles radical de ilsent
+    sense: troisième personne du pluriel
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB, Mood=Sub, Person=3, Number=Plur>
+- name: Former être au subjonctif présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Former être au subjonctif présent
+  concepts:
+  - id: subj-etre-je
+    text: je sois
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=je>
+    verb: <VERB|AUX, lemma=être, Mood=Sub, Person=1, Number=Sing>
+  - id: subj-etre-tu
+    text: tu sois
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=tu>
+    verb: <VERB|AUX, lemma=être, Mood=Sub, Person=2, Number=Sing>
+  - id: subj-etre-il
+    text: il/elle/on soit
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB|AUX, lemma=être, Mood=Sub, Person=3, Number=Sing>
+  - id: subj-etre-nous
+    text: nous soyons
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=nous>
+    verb: <VERB|AUX, lemma=être, Mood=Sub, Person=1, Number=Plur>
+  - id: subj-etre-vous
+    text: vous soyez
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=vous>
+    verb: <VERB|AUX, lemma=être, Mood=Sub, Person=2, Number=Plur>
+  - id: subj-etre-ils
+    text: ils/elles soient
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB|AUX, lemma=être, Mood=Sub, Person=3, Number=Plur>
+- name: Former avoir au subjonctif présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Former avoir au subjonctif présent
+  concepts:
+  - id: subj-avoir-je
+    text: j’aie
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=je>
+    verb: <VERB|AUX, lemma=avoir, Mood=Sub, Person=1, Number=Sing>
+  - id: subj-avoir-tu
+    text: tu aies
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=tu>
+    verb: <VERB|AUX, lemma=avoir, Mood=Sub, Person=2, Number=Sing>
+  - id: subj-avoir-il
+    text: il/elle/on ait
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB|AUX, lemma=avoir, Mood=Sub, Person=3, Number=Sing>
+  - id: subj-avoir-nous
+    text: nous ayons
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=nous>
+    verb: <VERB|AUX, lemma=avoir, Mood=Sub, Person=1, Number=Plur>
+  - id: subj-avoir-vous
+    text: vous ayez
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=vous>
+    verb: <VERB|AUX, lemma=avoir, Mood=Sub, Person=2, Number=Plur>
+  - id: subj-avoir-ils
+    text: ils/elles aient
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB|AUX, lemma=avoir, Mood=Sub, Person=3, Number=Plur>
+- name: Former faire au subjonctif présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Former faire au subjonctif présent
+  concepts:
+  - id: subj-faire-je
+    text: je fasse
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=je>
+    verb: <VERB|AUX, lemma=faire, Mood=Sub, Person=1, Number=Sing>
+  - id: subj-faire-tu
+    text: tu fasses
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=tu>
+    verb: <VERB|AUX, lemma=faire, Mood=Sub, Person=2, Number=Sing>
+  - id: subj-faire-il
+    text: il/elle/on fasse
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB|AUX, lemma=faire, Mood=Sub, Person=3, Number=Sing>
+  - id: subj-faire-nous
+    text: nous fassions
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=nous>
+    verb: <VERB|AUX, lemma=faire, Mood=Sub, Person=1, Number=Plur>
+  - id: subj-faire-vous
+    text: vous fassiez
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=vous>
+    verb: <VERB|AUX, lemma=faire, Mood=Sub, Person=2, Number=Plur>
+  - id: subj-faire-ils
+    text: ils/elles fassent
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB|AUX, lemma=faire, Mood=Sub, Person=3, Number=Plur>
+- name: Former pouvoir au subjonctif présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Former pouvoir au subjonctif présent
+  concepts:
+  - id: subj-pouvoir-je
+    text: je puisse
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=je>
+    verb: <VERB|AUX, lemma=pouvoir, Mood=Sub, Person=1, Number=Sing>
+  - id: subj-pouvoir-tu
+    text: tu puisses
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=tu>
+    verb: <VERB|AUX, lemma=pouvoir, Mood=Sub, Person=2, Number=Sing>
+  - id: subj-pouvoir-il
+    text: il/elle/on puisse
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB|AUX, lemma=pouvoir, Mood=Sub, Person=3, Number=Sing>
+  - id: subj-pouvoir-nous
+    text: nous puissions
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=nous>
+    verb: <VERB|AUX, lemma=pouvoir, Mood=Sub, Person=1, Number=Plur>
+  - id: subj-pouvoir-vous
+    text: vous puissiez
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON, lemma=vous>
+    verb: <VERB|AUX, lemma=pouvoir, Mood=Sub, Person=2, Number=Plur>
+  - id: subj-pouvoir-ils
+    text: ils/elles puissent
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    subj: <PRON|NOUN|PROPN>
+    verb: <VERB|AUX, lemma=pouvoir, Mood=Sub, Person=3, Number=Plur>

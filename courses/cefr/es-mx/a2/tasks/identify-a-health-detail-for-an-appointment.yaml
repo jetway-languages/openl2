@@ -1,0 +1,60 @@
+task: identify-a-health-detail-for-an-appointment
+outcome: State the reason for a medical appointment and check that it was recorded accurately.
+level_outcome_refs:
+- ask-for-and-give-practical-advice
+- relay-a-short-practical-message
+register: formal
+lessons:
+- type: core
+  title: ¿La alergia?
+  concepts:
+  - dolor
+  - alergia
+  - lesion
+  - vacuna
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - dolor
+    - alergia
+    - lesion
+    - vacuna
+    id: ex_af2d9bbb
+    explanation: Dolor is pain, alergia an allergy, lesión an injury, and vacuna a vaccine. These words can identify what an appointment is about.
+    annotated_text: '[El dolor](concept:dolor). [La alergia](concept:alergia). [La lesión](concept:lesion). [La vacuna](concept:vacuna).'
+  - type: utterance
+    id: ex_b8f0fb2a
+    annotated_text: '[Tengo [alergia](concept:alergia)](concept:tengo-sintoma). [¿Me puede ayudar?](concept:me-puede-ayudar)'
+  - type: utterance
+    id: ex_ee813f5d
+    annotated_text: '[Tengo [dolor](concept:dolor)](concept:tengo-sintoma). ¿[La consulta](concept:consulta)?'
+- type: role_play
+  role_play:
+    title: El motivo de la cita
+    setting: A receptionist asks what kind of visit you need. Describe it in a short statement and repeat the recorded detail if necessary.
+    character_name: Gloria
+    character_role: clinic receptionist
+    partner_instructions: Ask for the reason for the appointment. Confirm the recorded information and next administrative step without giving health advice.
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - State the main reason for the visit.
+    - Check or correct the detail the receptionist repeats.
+    example_scenario:
+      setting: A receptionist asks what kind of visit you need. Describe it in a short statement and repeat the recorded detail if necessary.
+      turns:
+      - role: interlocutor
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect_annotated_text: '[Necesito](concept:necesitar) una [cita](concept:cita). Tengo [dolor](concept:dolor).'
+        achieved_goals:
+        - State the main reason for the visit.
+      - role: interlocutor
+        annotated_text: ¿[Necesita](concept:necesitar) [una](concept:numero-1) [vacuna](concept:vacuna)? [¿Es correcto?](concept:es-correcto)
+      - role: learner
+        expect_annotated_text: '[No](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.neg-no). Tengo [dolor](concept:dolor).'
+        achieved_goals:
+        - Check or correct the detail the receptionist repeats.
+      - role: interlocutor
+        annotated_text: '[Lo siento.](concept:lo-siento) [Un momento, por favor.](concept:un-momento)'

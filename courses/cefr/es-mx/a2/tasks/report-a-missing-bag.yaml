@@ -1,0 +1,182 @@
+task: report-a-missing-bag
+outcome: Identify a missing personal item, give a useful detail, and ask where to check next.
+level_outcome_refs:
+- handle-a-routine-service-problem
+- navigate-travel-and-local-services
+- write-a-short-connected-message
+register: formal
+lessons:
+- type: core
+  title: ¿Me puede ayudar?
+  concepts:
+  - me-puede-ayudar
+  - mochila
+  - cartera
+  - negro
+  - rojo
+  - todavia-no
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - me-puede-ayudar
+    id: ex_4a9099d3
+    explanation: Start with ¿Me puede ayudar? to get assistance at a desk without assuming the person can already see the problem.
+    annotated_text: '[¿Me puede ayudar?](concept:me-puede-ayudar)'
+  - type: presentation
+    presentation_concepts:
+    - mochila
+    - cartera
+    id: ex_36b3034c
+    explanation: Mochila is a backpack. Cartera here is a wallet for money or cards. Identifying the right item matters when you report a loss.
+    annotated_text: '[La mochila](concept:mochila). [La cartera](concept:cartera).'
+  - type: presentation
+    presentation_concepts:
+    - negro
+    - rojo
+    - todavia-no
+    id: ex_070ad3e7
+    explanation: 'Negro and rojo are black and red. Say negra with mochila and roja with cartera: both nouns are feminine. Todavía no means not yet.'
+    annotated_text: '[Negro](concept:negro). [Rojo](concept:rojo). [Todavía no.](concept:todavia-no)'
+  - type: utterance
+    id: ex_3960e01a
+    annotated_text: '[¿Me puede ayudar?](concept:me-puede-ayudar) [Hay un problema.](concept:hay-un-problema)'
+  - type: utterance
+    id: ex_5e4b357c
+    annotated_text: '[[La [mochila](concept:mochila)](concept:articulo-def-la) [negra](concept:negro)](concept:acuerdo-adj-fem-sing).'
+  - type: utterance
+    id: ex_a84390c8
+    annotated_text: '[[La [cartera](concept:cartera)](concept:articulo-def-la) [roja](concept:rojo)](concept:acuerdo-adj-fem-sing).'
+- type: listening
+  name: hear-which-item-is-missing
+  title: En objetos perdidos
+  speakers:
+  - id: luz
+    name: Luz
+    voice_gender: female
+  - id: alex
+    name: Ana
+    voice_gender: female
+  cues:
+  - id: c1
+    speaker: luz
+    annotated_text: '[¿Me puede ayudar?](concept:me-puede-ayudar) [Hay un problema.](concept:hay-un-problema)'
+  - id: c2
+    speaker: alex
+    annotated_text: ¿[La cartera](concept:cartera)?
+  - id: c3
+    speaker: luz
+    annotated_text: '[No](concept:neg-no). [[La [mochila](concept:mochila)](concept:articulo-def-la) [negra](concept:negro)](concept:acuerdo-adj-fem-sing).'
+  - id: c4
+    speaker: alex
+    annotated_text: '[Todavía no.](concept:todavia-no)'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Which item is the person looking for at the lost-and-found desk?
+    reference_answer: A backpack
+    choices:
+    - A wallet
+    - A backpack
+    - A phone
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Has someone found it yet?
+    reference_answer: No, it has not turned up yet.
+    choices:
+    - No, it has not turned up yet.
+    - Yes, it is here.
+    - Yes, someone took it home.
+- type: role_play
+  role_play:
+    title: En objetos perdidos
+    setting: You left a backpack on public transport. Ask at lost and found, describe it, and find out how to check again if it is not there.
+    character_name: Elena
+    character_role: lost and found attendant
+    partner_instructions: Ask what was lost, its color, and one detail about the trip. You have a similar backpack but it is a different color. Clarify that it may be turned in later and suggest one practical next step.
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - Name the missing item and give one identifying detail.
+    - Tell the attendant where you last had it.
+    - Confirm what to do if it is not there.
+    example_scenario:
+      id: example_dialogue
+      title: Reportar una mochila perdida
+      turns:
+      - role: interlocutor
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [¿Me puede ayudar?](concept:me-puede-ayudar)'
+      - role: interlocutor
+        annotated_text: '[Sí](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.afirm-si). [¿Qué pasó?](concept:que-paso)'
+      - role: learner
+        expect_annotated_text: Mi [mochila](concept:mochila) [negra](concept:negro). [Hay un problema.](concept:hay-un-problema)
+        achieved_goals:
+        - Name the missing item and give one identifying detail.
+      - role: interlocutor
+        annotated_text: '[Un momento, por favor.](concept:un-momento) ¿[El metro](concept:metro-longitud)?'
+      - role: learner
+        expect_annotated_text: '[Sí](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.afirm-si). [El metro](concept:metro-longitud), [hoy](concept:hoy).'
+        achieved_goals:
+        - Tell the attendant where you last had it.
+      - role: interlocutor
+        annotated_text: '[Todavía no.](concept:todavia-no) [Aquí](concept:aqui) hay una [mochila](concept:mochila) [roja](concept:rojo).'
+      - role: learner
+        expect_annotated_text: '[¿Qué recomienda?](concept:recomienda) [¿Hay otra opción?](concept:hay-otra-opcion)'
+        achieved_goals:
+        - Confirm what to do if it is not there.
+      - role: interlocutor
+        annotated_text: '[Lo vemos mañana.](concept:lo-vemos-manana) [No se preocupe.](concept:no-se-preocupe)'
+- type: writing
+  name: write-a-description-for-lost-and-found
+  title: Un objeto perdido
+  prompt: Fill out a short lost-property report in Spanish. Say what is missing, describe its color and one distinctive feature, say where you last saw it, and give an invented way to reach you. Write four short lines.
+  support_blocks:
+  - id: p1
+    annotated_text: '[Hay un problema.](concept:hay-un-problema)'
+    concept_occurrences: []
+  estimated_minutes: 6
+- type: expansion
+  title: ¿Recoger?
+  name: seguir-buscando-un-objeto
+  concepts:
+  - recoger
+  - rastrear
+  - extraviar
+  - recuperar
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - recoger
+    id: ex_27ec5a2b
+    explanation: Recoger means to pick up, rastrear to track through records or clues, extraviar to misplace, and recuperar to get something back.
+    annotated_text: '[Recoger](concept:recoger).'
+  - type: presentation
+    presentation_concepts:
+    - rastrear
+    id: ex_4abfed49
+    explanation: Recoger means to pick up, rastrear to track through records or clues, extraviar to misplace, and recuperar to get something back.
+    annotated_text: '[Rastrear](concept:rastrear).'
+  - type: presentation
+    presentation_concepts:
+    - extraviar
+    id: ex_f0f050a9
+    explanation: Recoger means to pick up, rastrear to track through records or clues, extraviar to misplace, and recuperar to get something back.
+    annotated_text: '[Extraviar](concept:extraviar).'
+  - type: presentation
+    presentation_concepts:
+    - recuperar
+    id: ex_93e458d3
+    explanation: Recoger means to pick up, rastrear to track through records or clues, extraviar to misplace, and recuperar to get something back.
+    annotated_text: '[Recuperar](concept:recuperar).'
+  - type: utterance
+    id: ex_99c993d9
+    annotated_text: ¿[Recoger](concept:recoger)?
+  - type: utterance
+    id: ex_b8028634
+    annotated_text: ¿[Recuperar](concept:recuperar)?

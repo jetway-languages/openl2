@@ -1,0 +1,148 @@
+concept_sets:
+- name: 日本語の基本語順と述語構造
+  kind: skill
+  skill:
+    type: syntax
+    name: 日本語の基本語順と述語構造
+    description: 主題・主語・目的語・斜格語を文末の述語（動詞・形容詞・名詞述語＋助動詞）へ係らせる日本語の基本SOV構文。
+  concepts:
+  - id: ja-sov-core
+    text: 主題・目的語・述語（SOV基本語順）
+    sense: 主題・主語・目的語・斜格語を文末の述語および助動詞・コピュラに結びつける日本語の基本文構造
+    pattern:
+      any_of:
+      - pred -[nsubj|csubj|dislocated]-> subj; subj << pred
+      - pred -[cop|aux]-> aux; pred << aux
+      - verb -[obj|iobj|obl]-> arg; arg << verb
+      - head -[advcl|xcomp|ccomp]-> dep; dep << head
+    pred: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM>
+    subj: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
+    aux: <AUX|VERB|SCONJ|PART>
+    verb: <VERB|AUX|ADJ|NOUN>
+    arg: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
+    head: <VERB|AUX|ADJ|NOUN>
+    dep: <VERB|AUX|ADJ|NOUN>
+- name: 名詞修飾と連体節
+  kind: skill
+  skill:
+    type: syntax
+    name: 名詞修飾と連体節
+    description: 指示詞・数量詞・「の」・形容詞・連体修飾節を名詞の前に置いて名詞句を限定・説明する。
+  concepts:
+  - id: ja-noun-mod
+    text: 修飾語＋名詞（NのN・形容詞＋N）
+    sense: 指示詞・数量詞・名詞＋の・形容詞を名詞の前に置いて修飾する構造
+    pattern:
+      any_of:
+      - noun -[det|nummod|nmod|amod|compound]-> mod; mod << noun
+      - head -[advmod]-> adv; adv << head
+    noun: <NOUN|PROPN|PRON|NUM>
+    mod: <DET|NUM|NOUN|PROPN|PRON|ADJ|VERB>
+    head: <VERB|ADJ|NOUN|ADV>
+    adv: <ADV|ADJ|NOUN>
+  - id: ja-relative-clause
+    text: 連体修飾節＋名詞
+    sense: 動詞や形容詞の普通形を名詞の前に直接置き、その名詞を詳しく説明する連体修飾節
+    pattern: noun -[acl]-> cl; cl << noun
+    noun: <NOUN|PROPN|PRON>
+    cl: <VERB|ADJ|NOUN>
+- name: アスペクトと補助動詞構文
+  kind: skill
+  skill:
+    type: syntax
+    name: アスペクトと補助動詞構文
+    description: 動詞て形に「いる・ある・おく・みる・しまう・いく・くる」を続けて進行・結果・準備・試行・完了を表す。
+  concepts:
+  - id: ja-te-iru
+    text: 〜ている
+    sense: 動作の進行・習慣、または変化の結果の状態を表す
+    pattern:
+      any_of:
+      - verb -[mark|fixed]-> te; te -[fixed]-> iru
+      - verb -[mark|fixed]-> te; verb -[aux|fixed]-> iru
+    verb: <VERB>
+    te: て/で
+    iru: いる/い
+  - id: ja-te-aru
+    text: 〜てある
+    sense: 意図的な行為の結果としてその状態が保たれていることを表す
+    pattern:
+      any_of:
+      - verb -[mark|fixed]-> te; te -[fixed]-> aru
+      - verb -[mark|fixed]-> te; verb -[aux|fixed]-> aru
+    verb: <VERB>
+    te: て/で
+    aru: ある/あり/あっ
+  - id: ja-te-oku
+    text: 〜ておく
+    sense: 将来のためにあらかじめ準備・処置をしておくことを表す
+    pattern:
+      any_of:
+      - verb -[mark|fixed]-> te; te -[fixed]-> oku
+      - verb -[mark|fixed]-> te; verb -[aux|fixed]-> oku
+    verb: <VERB>
+    te: て/で
+    oku: おく/おき/おい
+  - id: ja-te-miru
+    text: 〜てみる
+    sense: 試しに動作を行ってみることを表す
+    pattern:
+      any_of:
+      - verb -[mark|fixed]-> te; te -[fixed]-> miru
+      - verb -[mark|fixed]-> te; verb -[aux|fixed]-> miru
+    verb: <VERB>
+    te: て/で
+    miru: みる/み/見る/見
+  - id: ja-te-shimau
+    text: 〜てしまう
+    sense: 動作の完全な終了や、遺憾・後悔の気持ちを表す
+    pattern:
+      any_of:
+      - verb -[mark|fixed]-> te; te -[fixed]-> shimau
+      - verb -[mark|fixed]-> te; verb -[aux|fixed]-> shimau
+    verb: <VERB>
+    te: て/で
+    shimau: しまう/しまい/しまっ
+  - id: ja-te-iku-kuru
+    text: 〜ていく／〜てくる
+    sense: 話者の視点から遠ざかる変化（ていく）または近づく変化・これまでの推移（てくる）を表す
+    pattern:
+      any_of:
+      - verb -[mark|fixed]-> te; te -[fixed]-> dir
+      - verb -[mark|fixed]-> te; verb -[aux|fixed]-> dir
+    verb: <VERB>
+    te: て/で
+    dir: いく/いき/いっ/くる/き/行く/来る
+- name: 授受補助動詞
+  kind: skill
+  skill:
+    type: syntax
+    name: 授受補助動詞
+    description: 動詞て形に「あげる・くれる・もらう」を付けて行為の恩恵のやり取りを表す。
+  concepts:
+  - id: ja-te-ageru-kureru-morau
+    text: 〜てあげる／〜てくれる／〜てもらう
+    sense: 誰かのために行為をする（てあげる）、してもらう（てもらう）、相手が自分にしてくれる（てくれる）を表す
+    pattern:
+      any_of:
+      - verb -[mark|fixed]-> te; te -[fixed]-> giv
+      - verb -[mark|fixed]-> te; verb -[aux|fixed]-> giv
+    verb: <VERB>
+    te: て/で
+    giv: あげる/あげ/くれる/くれ/もらう/もらい/もらっ/くださる/くださっ/いただく/いただき
+- name: 名詞化構文
+  kind: skill
+  skill:
+    type: syntax
+    name: 名詞化構文
+    description: 動詞や形容詞の普通形に「の」「こと」を付けて節全体を名詞句として扱う。
+  concepts:
+  - id: ja-nominalizer-no-koto
+    text: 〜の／〜こと（名詞化）
+    sense: 動詞や節を名詞化して主語・目的語・述語として使えるようにする
+    pattern:
+      any_of:
+      - cl -[mark|case]-> nom; cl << nom
+      - nom -[acl]-> cl; cl << nom
+    cl: <VERB|ADJ>
+    nom: の/こと/事

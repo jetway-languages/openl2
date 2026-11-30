@@ -1,0 +1,97 @@
+task: distinguish-two-items-by-color
+outcome: Identify a garment or shoe by its color and check which of two items is meant.
+level_outcome_refs:
+- describe-familiar-people-and-places
+- handle-a-simple-transaction
+lessons:
+- type: core
+  title: La camisa blanca.
+  concepts:
+  - camisa
+  - zapato
+  - blanco
+  - acuerdo-adj-fem-sing
+  - acuerdo-adj-masc-sing
+  - azul
+  - cual
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - camisa
+    - zapato
+    id: ex_5e474c95
+    explanation: Camisa is a shirt. Zapato is a shoe. Camisa is feminine and zapato is masculine.
+    annotated_text: '[La camisa](concept:camisa). [El zapato](concept:zapato).'
+  - type: presentation
+    presentation_concepts:
+    - blanco
+    - acuerdo-adj-fem-sing
+    - acuerdo-adj-masc-sing
+    id: ex_59134561
+    explanation: Blanco means white. Use blanca with a singular feminine word and blanco with a singular masculine word.
+    annotated_text: '[[La [camisa](concept:camisa)](concept:articulo-def-la) [blanca](concept:blanco)](concept:acuerdo-adj-fem-sing). [[El [zapato](concept:zapato)](concept:articulo-def-el) [blanco](concept:blanco)](concept:acuerdo-adj-masc-sing).'
+  - type: presentation
+    presentation_concepts:
+    - azul
+    id: ex_d474c5a8
+    explanation: Azul means blue. The singular form is the same for a feminine or masculine noun.
+    annotated_text: '[[La [camisa](concept:camisa)](concept:articulo-def-la) [azul](concept:azul)](concept:acuerdo-adj-fem-sing).'
+  - type: presentation
+    presentation_concepts:
+    - cual
+    id: ex_3eca54db
+    explanation: Ask ¿Cuál de los dos? to choose between two things with a masculine name, such as two shoes. For two things with a feminine name, say ¿Cuál de las dos?
+    annotated_text: '[¿Cuál de los dos?](concept:cual)'
+  - type: utterance
+    id: ex_0fe56072
+    annotated_text: '[[El [zapato](concept:zapato)](concept:articulo-def-el) [azul](concept:azul)](concept:acuerdo-adj-masc-sing).'
+  - type: utterance
+    id: ex_30c14e16
+    annotated_text: '[[La [camisa](concept:camisa)](concept:articulo-def-la) [blanca](concept:blanco)](concept:acuerdo-adj-fem-sing).'
+- type: listening
+  name: hear-which-shirt
+  title: En la tienda
+  speakers:
+  - id: luz
+    name: Luz
+    voice_gender: female
+  - id: alex
+    name: Ana
+    voice_gender: female
+  cues:
+  - id: c0
+    speaker: alex
+    annotated_text: ¿[El [zapato](concept:zapato)](concept:articulo-def-el)?
+  - id: c1
+    speaker: luz
+    annotated_text: '[¿Cuál de los dos?](concept:cual)'
+  - id: c2
+    speaker: alex
+    annotated_text: '[[El [zapato](concept:zapato)](concept:articulo-def-el) [azul](concept:azul)](concept:acuerdo-adj-masc-sing).'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Which item does the speaker choose?
+    reference_answer: The blue shoe
+    choices:
+    - The blue shoe
+    - The white shoe
+    - The blue shirt
+- type: perform
+  scenario:
+    setting: The seller shows you one of two shoes. Ask which one it is. Tell the seller you want the white shoe. When the seller shows a blue shirt, choose the white one instead.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[El [zapato](concept:zapato)](concept:articulo-def-el)?
+    - role: learner
+      expect_annotated_text: '[¿Cuál de los dos?](concept:cual)'
+    - role: interlocutor
+      annotated_text: '[[El [zapato](concept:zapato)](concept:articulo-def-el) [azul](concept:azul)](concept:acuerdo-adj-masc-sing).'
+    - role: learner
+      expect_annotated_text: '[No](concept:neg-no). [[El [zapato](concept:zapato)](concept:articulo-def-el) [blanco](concept:blanco)](concept:acuerdo-adj-masc-sing).'
+    - role: interlocutor
+      annotated_text: ¿[[La [camisa](concept:camisa)](concept:articulo-def-la) [azul](concept:azul)](concept:acuerdo-adj-fem-sing)?
+    - role: learner
+      expect_annotated_text: '[No](concept:neg-no). [[La [camisa](concept:camisa)](concept:articulo-def-la) [blanca](concept:blanco)](concept:acuerdo-adj-fem-sing).'

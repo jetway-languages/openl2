@@ -1,0 +1,612 @@
+concept_sets:
+- name: Enchaîner deux actions avec puis
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Enchaîner deux actions avec puis
+  concepts:
+  - id: fr-enchainer-puis
+    text: <Clause>, puis <Clause>
+    sense: enchaîne deux actions dans leur ordre chronologique
+    pattern:
+      any_of:
+      - first -[conj]-> second; second -[cc|advmod]-> puis; first << puis; puis << second
+      - second -[advmod|cc]-> puis; puis << second
+    first: <VERB|AUX|NOUN|ADJ>
+    puis: puis
+    second: <VERB|AUX|NOUN|ADJ>
+- name: Expliquer une raison avec parce que
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Expliquer une raison avec parce que
+  concepts:
+  - id: fr-parceque-raison
+    text: <proposition> parce que <proposition>
+    sense: relie un fait à la raison qui l’explique ; parce que introduit une proposition avec un verbe
+      conjugué
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> parce; parce -[fixed]-> que; main << parce; parce << que; que
+        << sub
+      - sub -[mark]-> parce; parce -[fixed]-> que; parce << que; que << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    parce: parce
+    que: que/qu'
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Relier deux moments avec quand
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relier deux moments avec quand
+  concepts:
+  - id: fr-quand-temporel
+    text: <proposition> quand <proposition>
+    sense: relier deux propositions à verbes conjugués en situant une action ou situation au moment de
+      l’autre ; emploi narratif préparé avec imparfait et passé composé, sans règle qui imposerait automatiquement
+      un temps après quand
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark|advmod]-> quand; quand << sub
+      - sub -[mark|advmod]-> quand; quand << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    quand: quand
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Préciser un nom avec une relative
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Préciser un nom avec une relative
+  concepts:
+  - id: fr-relative-qui
+    text: <nom> qui <proposition sans sujet>
+    sense: précise un nom de personne ou de chose par une relative dont qui est le sujet ; le verbe s’accorde
+      avec l’antécédent, sans ajouter un autre sujet
+    pattern: noun -[acl:relcl]-> verb; verb -[nsubj|nsubj:pass]-> qui; noun << qui; qui << verb
+    noun: <NOUN|PROPN|PRON>
+    qui: qui
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: fr-relative-que
+    text: <nom> que <proposition sans objet direct>
+    sense: précise un nom par une relative où ce nom correspond à l’objet direct manquant ; garder le
+      sujet de la relative sans répéter l’objet ; que devient qu’ devant une voyelle ou un h muet
+    pattern: noun -[acl:relcl]-> verb; verb -[obj|mark]-> que; noun << que; que << verb
+    noun: <NOUN|PROPN|PRON>
+    que: que/qu'
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: fr-relative-ou-lieu
+    text: <lieu> où <proposition>
+    sense: précise un lieu par une relative qui situe l’action dans ce lieu ; où reprend le complément
+      de lieu, non un objet direct
+    pattern: noun -[acl:relcl]-> verb; verb -[obl:mod|obl:arg|advmod]-> ou; noun << ou; ou << verb
+    noun: <NOUN|PROPN>
+    ou: où
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: fr-relative-ou-temps
+    text: <repère temporel> où <proposition>
+    sense: précise un jour ou un autre repère temporel par l’action qui s’y situe ; où reprend le complément
+      de temps
+    pattern: noun -[acl:relcl]-> verb; verb -[obl:mod|obl:arg|advmod]-> ou; noun << ou; ou << verb
+    noun: <NOUN|PROPN>
+    ou: où
+    verb: <VERB|AUX|ADJ|NOUN>
+- name: Relier une situation à sa conséquence
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relier une situation à sa conséquence
+  concepts:
+  - id: fr-donc-consequence
+    text: <proposition> donc <proposition>
+    sense: relie une situation à la conséquence qui en découle ; les deux propositions gardent leur sujet
+      et leur verbe
+    pattern:
+      any_of:
+      - main -[conj|advcl]-> sub; sub -[cc|advmod]-> donc; main << donc
+      - sub -[cc|advmod]-> donc
+    main: <VERB|AUX|ADJ|NOUN>
+    donc: donc
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: fr-cest-pour-ca-que
+    text: <proposition> c’est pour ça que <proposition>
+    sense: reprend la première situation comme explication du résultat exprimé dans la seconde ; que devient
+      qu’ devant une voyelle ou un h muet
+    pattern:
+      any_of:
+      - main -[conj|parataxis]-> ca; ca -[nsubj|expl:subj]-> ce; ca -[cop]-> est; ca -[case]-> pour; ca
+        -[advcl:cleft|acl:relcl|ccomp]-> sub; sub -[mark]-> que; ce << est; est << pour; pour << ca; ca
+        << que; que << sub
+      - ca -[nsubj|expl:subj]-> ce; ca -[cop]-> est; ca -[case]-> pour; ca -[advcl:cleft|acl:relcl|ccomp]->
+        sub; sub -[mark]-> que; ce << est; est << pour; pour << ca; ca << que; que << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    ce: c'
+    est: est
+    pour: pour
+    ca: ça
+    que: que/qu'
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Subjonctif présent — nécessité, souhait, but et antériorité
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Subjonctif présent — nécessité, souhait, but et antériorité
+    description: Employer le subjonctif présent après il faut que, vouloir que, pour que et avant que
+      lorsque les deux propositions ont des sujets distincts.
+  concepts:
+  - id: fr-b1-il-faut-que-subjonctif
+    text: il faut que <sujet> <subjonctif>
+    sense: exprimer une nécessité ou une obligation personnelle avec il faut que suivi d'un sujet et d'un
+      verbe au subjonctif présent
+    pattern:
+      any_of:
+      - faut -[expl:subj|nsubj]-> il_p; faut -[ccomp]-> sub; sub -[mark]-> que_c; sub -[nsubj]-> subj;
+        il_p << faut; faut << que_c; que_c << sub
+      - faut -[expl:subj|nsubj]-> il_p; faut -[ccomp]-> sub; sub -[mark]-> qu_c; sub -[nsubj]-> subj;
+        il_p << faut; faut << qu_c; qu_c << sub
+    il_p: il
+    faut: faut
+    que_c: que
+    qu_c: qu'
+    subj: <NOUN|PROPN|PRON>
+    sub: <VERB, VerbForm=Fin>
+  - id: fr-b1-vouloir-que-subjonctif
+    text: vouloir que <sujet> <subjonctif>
+    sense: exprimer un souhait portant sur l'action d'une autre personne avec vouloir que suivi du subjonctif
+      présent
+    pattern:
+      any_of:
+      - want_veux -[nsubj]-> subj1; want_veux -[ccomp]-> sub; sub -[mark]-> que_c; sub -[nsubj]-> subj2;
+        want_veux << que_c; que_c << sub
+      - want_veux -[nsubj]-> subj1; want_veux -[ccomp]-> sub; sub -[mark]-> qu_c; sub -[nsubj]-> subj2;
+        want_veux << qu_c; qu_c << sub
+      - want_veut -[nsubj]-> subj1; want_veut -[ccomp]-> sub; sub -[mark]-> que_c; sub -[nsubj]-> subj2;
+        want_veut << que_c; que_c << sub
+      - want_veut -[nsubj]-> subj1; want_veut -[ccomp]-> sub; sub -[mark]-> qu_c; sub -[nsubj]-> subj2;
+        want_veut << qu_c; qu_c << sub
+      - want_voulons -[nsubj]-> subj1; want_voulons -[ccomp]-> sub; sub -[mark]-> que_c; sub -[nsubj]->
+        subj2; want_voulons << que_c; que_c << sub
+      - want_voulez -[nsubj]-> subj1; want_voulez -[ccomp]-> sub; sub -[mark]-> que_c; sub -[nsubj]->
+        subj2; want_voulez << que_c; que_c << sub
+      - want_veulent -[nsubj]-> subj1; want_veulent -[ccomp]-> sub; sub -[mark]-> que_c; sub -[nsubj]->
+        subj2; want_veulent << que_c; que_c << sub
+    subj1: <NOUN|PROPN|PRON>
+    want_veux: veux
+    want_veut: veut
+    want_voulons: voulons
+    want_voulez: voulez
+    want_veulent: veulent
+    que_c: que
+    qu_c: qu'
+    subj2: <NOUN|PROPN|PRON>
+    sub: <VERB, VerbForm=Fin>
+  - id: fr-b1-pour-que-subjonctif
+    text: pour que <sujet> <subjonctif>
+    sense: exprimer un but impliquant un sujet différent de la principale à l'aide de pour que suivi du
+      subjonctif présent
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> pour_c; sub -[mark]-> que_c; sub -[nsubj]-> subj; pour_c <<
+        que_c; que_c << sub
+      - main -[advcl]-> sub; sub -[mark]-> pour_c; sub -[mark]-> qu_c; sub -[nsubj]-> subj; pour_c <<
+        qu_c; qu_c << sub
+      - main -[advcl]-> sub; sub -[mark]-> pour_c; pour_c -[fixed]-> que_c; sub -[nsubj]-> subj; pour_c
+        << que_c; que_c << sub
+      - main -[advcl]-> sub; sub -[mark]-> pour_c; pour_c -[fixed]-> qu_c; sub -[nsubj]-> subj; pour_c
+        << qu_c; qu_c << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    pour_c: pour
+    que_c: que
+    qu_c: qu'
+    subj: <NOUN|PROPN|PRON>
+    sub: <VERB, VerbForm=Fin>
+  - id: fr-b1-avant-que-subjonctif
+    text: avant que <sujet> <subjonctif>
+    sense: situer une action avant un autre événement ayant un sujet différent avec avant que suivi du
+      subjonctif présent
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> avant_c; sub -[mark]-> que_c; sub -[nsubj]-> subj; avant_c
+        << que_c; que_c << sub
+      - main -[advcl]-> sub; sub -[mark]-> avant_c; sub -[mark]-> qu_c; sub -[nsubj]-> subj; avant_c <<
+        qu_c; qu_c << sub
+      - main -[advcl]-> sub; sub -[mark]-> avant_c; avant_c -[fixed]-> que_c; sub -[nsubj]-> subj; avant_c
+        << que_c; que_c << sub
+      - main -[advcl]-> sub; sub -[mark]-> avant_c; avant_c -[fixed]-> qu_c; sub -[nsubj]-> subj; avant_c
+        << qu_c; qu_c << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    avant_c: avant
+    que_c: que
+    qu_c: qu'
+    subj: <NOUN|PROPN|PRON>
+    sub: <VERB, VerbForm=Fin>
+- name: Conditionnel présent et hypothèses
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Conditionnel présent et hypothèses
+    description: Formuler des souhaits, des hypothèses avec si + imparfait, des conseils avec devoir au
+      conditionnel et des recommandations avec il faudrait.
+  concepts:
+  - id: fr-b1-conditionnel-present
+    text: <sujet> <verbe au conditionnel présent>
+    sense: exprimer un souhait poli ou une action envisagée à l'aide du conditionnel présent
+    pattern: verb -[nsubj]-> subj; subj << verb; ! verb -[mark]-> _
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB, Mood=Cnd, Tense=Pres, VerbForm=Fin>
+  - id: fr-b1-si-imparfait-conditionnel
+    text: si <imparfait>, <conditionnel présent>
+    sense: exprimer une hypothèse dans le présent ou le futur avec si suivi de l'imparfait et une principale
+      au conditionnel présent
+    pattern:
+      any_of:
+      - main -[advcl]-> cond; cond -[mark]-> si_c; cond -[nsubj]-> subj1; main -[nsubj]-> subj2; si_c
+        << cond
+      - main -[advcl]-> cond; cond -[mark]-> s_c; cond -[nsubj]-> subj1; main -[nsubj]-> subj2; s_c <<
+        cond
+      - main -[advcl]-> cond_pred; cond_pred -[mark]-> si_c; cond_pred -[cop]-> cop_imp; main -[nsubj]->
+        subj2; si_c << cond_pred
+    si_c: si
+    s_c: s'
+    subj1: <NOUN|PROPN|PRON>
+    subj2: <NOUN|PROPN|PRON>
+    cond: <VERB, Tense=Imp, VerbForm=Fin>
+    cond_pred: <ADJ|NOUN|ADV>
+    cop_imp: <AUX, Tense=Imp, VerbForm=Fin>
+    main: <VERB, VerbForm=Fin>
+  - id: fr-b1-conseil-devrais-pourrais
+    text: <sujet> devrais/devriez <infinitif>
+    sense: donner un conseil ou une recommandation avec devoir au conditionnel présent suivi de l'infinitif
+    pattern:
+      any_of:
+      - devrais_v -[nsubj]-> subj; devrais_v -[xcomp]-> action; subj << devrais_v; devrais_v << action
+      - devrait_v -[nsubj]-> subj; devrait_v -[xcomp]-> action; subj << devrait_v; devrait_v << action
+      - devrions_v -[nsubj]-> subj; devrions_v -[xcomp]-> action; subj << devrions_v; devrions_v << action
+      - devriez_v -[nsubj]-> subj; devriez_v -[xcomp]-> action; subj << devriez_v; devriez_v << action
+      - devraient_v -[nsubj]-> subj; devraient_v -[xcomp]-> action; subj << devraient_v; devraient_v <<
+        action
+    subj: <NOUN|PROPN|PRON>
+    devrais_v: devrais
+    devrait_v: devrait
+    devrions_v: devrions
+    devriez_v: devriez
+    devraient_v: devraient
+    action: <VERB, VerbForm=Inf>
+  - id: fr-b1-il-faudrait-infinitif
+    text: il faudrait <infinitif>
+    sense: formuler une suggestion ou une nécessité atténuée avec il faudrait suivi de l'infinitif
+    pattern: faudrait_v -[expl:subj|nsubj]-> il_p; faudrait_v -[ccomp|xcomp]-> action; il_p << faudrait_v;
+      faudrait_v << action
+    il_p: il
+    faudrait_v: faudrait
+    action: <VERB, VerbForm=Inf>
+- name: Pronoms relatifs complexes et sans + infinitif
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Pronoms relatifs complexes et sans + infinitif
+    description: Relier une proposition avec dont, ce qui et ce que, et exprimer l'absence d'action avec
+      sans suivi de l'infinitif.
+  concepts:
+  - id: fr-b1-relatif-dont
+    text: <nom> dont <proposition>
+    sense: reprendre un complément introduit par de dans une proposition relative avec dont
+    pattern:
+      any_of:
+      - head -[acl:relcl]-> verb; verb -[iobj|obl:arg|obl:mod|obl|nmod|dep:comp]-> dont_p; head << dont_p;
+        dont_p << verb
+      - head -[acl:relcl]-> verb; verb -[obj:lvc|obj]-> comp; comp -[dep:comp|nmod]-> dont_p; head <<
+        dont_p; dont_p << verb
+    head: <NOUN|PROPN|PRON>
+    dont_p: dont
+    comp: <NOUN>
+    verb: <VERB|AUX|ADJ>
+  - id: fr-b1-relatif-ce-qui
+    text: ce qui <verbe>
+    sense: désigner une chose ou un fait non précisé qui joue le rôle de sujet avec ce qui
+    pattern: ce_p -[acl:relcl]-> verb; verb -[nsubj]-> qui_p; ce_p << qui_p; qui_p << verb
+    ce_p: ce
+    qui_p: qui
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: fr-b1-relatif-ce-que
+    text: ce que <sujet> <verbe>
+    sense: désigner une chose ou un fait non précisé qui joue le rôle de complément d'objet direct avec
+      ce que
+    pattern:
+      any_of:
+      - ce_p -[acl:relcl]-> verb; verb -[obj]-> que_p; ce_p << que_p; que_p << verb
+      - ce_p -[acl:relcl]-> verb; verb -[obj]-> qu_p; ce_p << qu_p; qu_p << verb
+    ce_p: ce
+    que_p: que
+    qu_p: qu'
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: fr-b1-sans-infinitif
+    text: sans <infinitif>
+    sense: indiquer qu'une action principale se déroule sans accomplir une seconde action à l'infinitif
+    pattern: main -[advcl|obl]-> verb; verb -[mark|case]-> sans_p; sans_p << verb
+    main: <VERB|AUX|ADJ|NOUN>
+    sans_p: sans
+    verb: <VERB, VerbForm=Inf>
+- name: Discours rapporté, concession et liens logiques
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Discours rapporté, concession et liens logiques
+    description: Rapporter une déclaration ou une question avec que et si, exprimer la concession avec
+      bien que ou même si, et relier cause ou simultanéité avec puisque, comme, pendant que et alors que.
+  concepts:
+  - id: fr-b1-discours-rapporte-que
+    text: penser/savoir/dire que <proposition>
+    sense: rapporter une affirmation, une information ou une opinion dans une subordonnée introduite par
+      que
+    pattern:
+      any_of:
+      - verb -[nsubj]-> speaker; verb -[ccomp]-> sub; sub -[mark]-> que_c; verb << que_c; que_c << sub
+      - verb -[nsubj]-> speaker; verb -[ccomp]-> sub; sub -[mark]-> qu_c; verb << qu_c; qu_c << sub
+    speaker: <NOUN|PROPN|PRON>
+    verb: <VERB, lemma=dire|expliquer|penser|croire|savoir|répondre|annoncer>
+    que_c: que
+    qu_c: qu'
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: fr-b1-discours-rapporte-si
+    text: savoir/demander si <proposition>
+    sense: rapporter ou intégrer une question fermée à l'aide de si suivi d'une proposition
+    pattern:
+      any_of:
+      - verb -[nsubj]-> speaker; verb -[ccomp|advcl]-> sub; sub -[mark]-> si_c; verb << si_c; si_c <<
+        sub
+      - verb -[nsubj]-> speaker; verb -[ccomp|advcl]-> sub; sub -[mark]-> s_c; verb << s_c; s_c << sub
+    speaker: <NOUN|PROPN|PRON>
+    verb: <VERB, lemma=demander|savoir|vérifier|voir>
+    si_c: si
+    s_c: s'
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: fr-b1-concession-bien-que-meme-si
+    text: bien que/même si <proposition>
+    sense: introduire un fait qui n'empêche pas la réalisation de la principale avec bien que au subjonctif
+      ou même si à l'indicatif
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> bien_w; bien_w -[fixed]-> que_w; bien_w << que_w; que_w <<
+        sub
+      - main -[advcl]-> sub; sub -[mark]-> bien_w; bien_w -[fixed]-> qu_w; bien_w << qu_w; qu_w << sub
+      - main -[advcl]-> sub; sub -[advmod]-> meme_w; sub -[mark]-> si_w; meme_w << si_w; si_w << sub
+      - main -[advcl]-> sub; sub -[advmod]-> meme_w; sub -[mark]-> s_w; meme_w << s_w; s_w << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    bien_w: bien
+    que_w: que
+    qu_w: qu'
+    meme_w: même
+    si_w: si
+    s_w: s'
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: fr-b1-cause-comme-puisque-alors-que
+    text: puisque/comme/pendant que/alors que <proposition>
+    sense: exprimer une cause évidente avec puisque ou comme, ou la simultanéité et l'opposition avec
+      pendant que ou alors que
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> puisque_w; puisque_w << sub
+      - main -[advcl]-> sub; sub -[mark]-> comme_w; comme_w << sub
+      - main -[advcl]-> sub; sub -[mark]-> pendant_w; sub -[mark]-> que_w; pendant_w << que_w; que_w <<
+        sub
+      - main -[advcl]-> sub; sub -[mark]-> pendant_w; sub -[mark]-> qu_w; pendant_w << qu_w; qu_w << sub
+      - main -[advcl]-> sub; main -[advmod]-> alors_w; alors_w -[fixed]-> que_w; alors_w << que_w; que_w
+        << sub
+      - main -[advcl]-> sub; main -[advmod]-> alors_w; alors_w -[fixed]-> qu_w; alors_w << qu_w; qu_w
+        << sub
+      - main -[advcl]-> sub; sub -[mark]-> alors_w; alors_w -[fixed]-> que_w; alors_w << que_w; que_w
+        << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    puisque_w: puisque
+    comme_w: comme
+    pendant_w: pendant
+    alors_w: alors
+    que_w: que
+    qu_w: qu'
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Exprimer une volonté selon le sujet
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Exprimer une volonté selon le sujet
+  description: Employer l’infinitif quand le sujet reste le même et le subjonctif quand le sujet change.
+  concepts:
+  - id: volonte-meme-sujet
+    text: Je veux <infinitif>
+    sense: même sujet dans les deux actions
+    pattern: verb -[xcomp]-> inf; verb << inf
+    verb: <VERB, lemma=vouloir>
+    inf: <VERB, VerbForm=Inf>
+  - id: volonte-autre-sujet
+    text: Je veux que <proposition au subjonctif>
+    sense: sujet différent dans la proposition introduite par que
+    pattern: main -[ccomp]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB, lemma=vouloir, Mood=Ind>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: souhait-autre-sujet
+    text: Je voudrais que <proposition au subjonctif>
+    pattern: main -[ccomp]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB, lemma=vouloir, Mood=Cnd>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: preference-autre-sujet
+    text: Je préfère que <proposition au subjonctif>
+    pattern: main -[ccomp]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB, lemma=préférer>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: demande-autre-sujet
+    text: Je demande que <proposition au subjonctif>
+    pattern: main -[ccomp]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB, lemma=demander>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Exprimer une nécessité ou une appréciation
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Exprimer une nécessité ou une appréciation
+  concepts:
+  - id: necessite-il-faut
+    text: Il faut que <proposition au subjonctif>
+    pattern: main -[ccomp|csubj]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB, lemma=falloir>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: jugement-important
+    text: Il est important que <proposition au subjonctif>
+    pattern: main -[ccomp|csubj]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <ADJ, lemma=important>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: jugement-mieux
+    text: Il vaut mieux que <proposition au subjonctif>
+    pattern: main -[ccomp|csubj]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB|ADV, lemma=valoir|mieux>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: possibilite
+    text: Il est possible que <proposition au subjonctif>
+    pattern: main -[ccomp|csubj]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <ADJ, lemma=possible>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Réagir avec une émotion
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Réagir avec une émotion
+  concepts:
+  - id: emotion-content
+    text: Je suis content que <proposition au subjonctif>
+    pattern: main -[ccomp|advcl]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <ADJ, lemma=content>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: emotion-desole
+    text: Je suis désolé que <proposition au subjonctif>
+    pattern: main -[ccomp|advcl]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <ADJ|VERB, lemma=désoler|désolé>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: emotion-etonnement
+    text: Ça m’étonne que <proposition au subjonctif>
+    pattern: main -[ccomp|csubj]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB, lemma=étonner>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: emotion-peur
+    text: J’ai peur que <proposition au subjonctif>
+    pattern: main -[ccomp|acl|advcl]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <NOUN|VERB, lemma=peur|avoir>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Distinguer certitude et doute
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Distinguer certitude et doute
+  description: Choisir l’indicatif pour une affirmation tenue pour vraie et le subjonctif pour le doute
+    ou l’affirmation niée.
+  concepts:
+  - id: certitude-pense
+    text: Je pense que proposition à l’indicatif
+    pattern: main -[ccomp]-> sub; sub -[mark]-> que; main << que; que << sub; ! main -[advmod]-> _
+    main: <VERB, lemma=penser>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: doute-ne-pense-pas
+    text: Je ne pense pas que <proposition au subjonctif>
+    pattern: main -[advmod]-> neg; main -[ccomp]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB, lemma=penser>
+    neg: pas
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: certitude-sur
+    text: Je suis sûr que proposition à l’indicatif
+    pattern: main -[ccomp|advcl]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <ADJ, lemma=sûr>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: doute-douter
+    text: Je doute que <proposition au subjonctif>
+    pattern: main -[ccomp]-> sub; sub -[mark]-> que; main << que; que << sub
+    main: <VERB, lemma=douter>
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Relier des actions selon leur sujet
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relier des actions selon leur sujet
+  description: Choisir l’infinitif avec un seul sujet et que plus le subjonctif quand les sujets diffèrent.
+  concepts:
+  - id: but-meme-sujet
+    text: pour <infinitif>
+    sense: même sujet
+    pattern: inf -[mark]-> pour; pour << inf
+    pour: pour
+    inf: <VERB, VerbForm=Inf>
+  - id: but-autre-sujet
+    text: pour que <proposition au subjonctif>
+    sense: sujets différents
+    pattern:
+      any_of:
+      - sub -[mark]-> pour; pour -[fixed]-> que; pour << sub
+      - sub -[mark]-> pour; sub -[mark]-> que; pour << sub
+    pour: pour
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: avant-meme-sujet
+    text: avant de <infinitif>
+    sense: même sujet
+    pattern: inf -[mark|case]-> avant; avant << inf
+    avant: avant
+    inf: <VERB, VerbForm=Inf>
+  - id: avant-autre-sujet
+    text: avant que <proposition au subjonctif>
+    sense: sujets différents
+    pattern:
+      any_of:
+      - sub -[mark]-> avant; avant -[fixed]-> que; avant << sub
+      - sub -[mark]-> avant; sub -[mark]-> que; avant << sub
+    avant: avant
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: sans-meme-sujet
+    text: sans <infinitif>
+    sense: même sujet
+    pattern: inf -[mark|case]-> sans; sans << inf
+    sans: sans
+    inf: <VERB, VerbForm=Inf>
+  - id: sans-autre-sujet
+    text: sans que <proposition au subjonctif>
+    sense: sujets différents
+    pattern:
+      any_of:
+      - sub -[mark]-> sans; sans -[fixed]-> que; sans << sub
+      - sub -[mark]-> sans; sub -[mark]-> que; sans << sub
+    sans: sans
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Distinguer concession et hypothèse
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Distinguer concession et hypothèse
+  concepts:
+  - id: concession-bien-que
+    text: bien que <proposition au subjonctif>
+    pattern:
+      any_of:
+      - sub -[mark]-> bien; bien -[fixed]-> que; bien << sub
+      - sub -[mark]-> bien; sub -[mark]-> que; bien << sub
+    bien: bien
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: hypothese-meme-si
+    text: même si proposition à l’indicatif
+    pattern: sub -[mark]-> si; si << sub
+    si: <SCONJ, lemma=si>
+    sub: <VERB|AUX|ADJ|NOUN>

@@ -1,0 +1,107 @@
+task: cefr.a1.de.einen-preis-korrigieren
+outcome: ask a book's price, correct a mistaken two-digit amount and confirm the correction
+level_outcome_refs:
+- exchange-concrete-information
+- repair-understanding
+- handle-basic-service-transaction
+register: formal
+lessons:
+- type: core
+  title: Das kostet vierunddreißig Euro.
+  introduction: A price label and the amount repeated at the counter may differ. Practise ordinary tens and compound numbers so you can correct the amount.
+  concepts:
+  - dreißig
+  - vierzig
+  - fünfzig
+  - sechzig
+  - de-compound-number
+  - nein-antwort
+  - das stimmt
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - dreißig
+    id: de-batch-tens-30
+    explanation: '`dreißig` is 30. Write `ß` in `dreißig`.'
+    text: Das kostet dreißig Euro.
+    annotated_text: '[Das kostet [dreißig](concept:dreißig) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+  - type: presentation
+    presentation_concepts:
+    - vierzig
+    id: de-batch-tens-40
+    explanation: '`vierzig` is 40. Contrast this whole-ten amount with the teen numbers already learned.'
+    text: Das kostet vierzig Euro.
+    annotated_text: '[Das kostet [vierzig](concept:vierzig) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+  - type: presentation
+    presentation_concepts:
+    - fünfzig
+    id: de-batch-tens-50
+    explanation: '`fünfzig` is 50. Contrast this whole-ten amount with the teen numbers already learned.'
+    text: Das kostet fünfzig Euro.
+    annotated_text: '[Das kostet [fünfzig](concept:fünfzig) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+  - type: presentation
+    presentation_concepts:
+    - sechzig
+    id: de-batch-tens-60
+    explanation: '`sechzig` is 60. The form is `sechzig`, without the final `s` of `sechs`.'
+    text: Das kostet sechzig Euro.
+    annotated_text: '[Das kostet [sechzig](concept:sechzig) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+  - type: presentation
+    presentation_concepts:
+    - de-compound-number
+    id: de-batch-compound-34
+    explanation: 'For numbers from 21 to 99 with a nonzero units digit, say the units, then `und`, then the tens: `vier-und-dreißig` is 34. Write it as one word: `vierunddreißig`. Use `ein-`, not `eins-`, for one in this pattern: `einundfünfzig` is 51.'
+    text: Das kostet vierunddreißig Euro.
+    annotated_text: '[Das kostet [[vier](concept:vier)und[dreißig](concept:dreißig)](concept:de-compound-number) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+  - type: presentation
+    presentation_concepts:
+    - de-compound-number
+    id: de-batch-compound-51
+    explanation: 'For 51, use `ein-`, not `eins-`: `einundfünfzig`. Keep the units before the tens, joined by `und`.'
+    text: Das kostet einundfünfzig Euro.
+    annotated_text: '[Das kostet [[ein](concept:eins)und[fünfzig](concept:fünfzig)](concept:de-compound-number) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+  - type: presentation
+    presentation_concepts:
+    - nein-antwort
+    id: de-batch-price-no
+    explanation: '`Nein` rejects an incorrect amount. Follow it with the correct price; this makes the correction useful and clear.'
+    text: Nein. Das kostet vierunddreißig Euro.
+    annotated_text: '[Nein](concept:nein-antwort). [Das kostet [[vier](concept:vier)und[dreißig](concept:dreißig)](concept:de-compound-number) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+  - type: presentation
+    presentation_concepts:
+    - das stimmt
+    id: de-batch-price-correct
+    explanation: '`Das stimmt` means that is correct. Use it after someone repeats the right amount.'
+    text: Das stimmt.
+    annotated_text: '[Das stimmt](concept:das stimmt).'
+  - type: utterance
+    id: de-batch-compound-46
+    text: Das kostet sechsundvierzig Euro.
+    annotated_text: '[Das kostet [[sechs](concept:sechs)und[vierzig](concept:vierzig)](concept:de-compound-number) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+  - type: utterance
+    id: de-batch-compound-63
+    text: Das kostet dreiundsechzig Euro.
+    annotated_text: '[Das kostet [[drei](concept:drei)und[sechzig](concept:sechzig)](concept:de-compound-number) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Den Preis berichtigen
+    setting: The label on a book says €46. Ask its price, correct the employee's mistaken €64 quote, then confirm the corrected amount.
+    turns:
+    - role: learner
+      expect: Wie viel kostet das Buch?
+      expect_annotated_text: '[Wie viel kostet [das Buch](concept:migrated-das-buch-811e0ee92d)](concept:wie viel kostet <Gegenstand>)?'
+    - role: employee
+      text: Das kostet vierundsechzig Euro?
+      annotated_text: '[Das kostet [[vier](concept:vier)und[sechzig](concept:sechzig)](concept:de-compound-number) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc)?'
+    - role: learner
+      expect: Nein. Das kostet sechsundvierzig Euro.
+      expect_annotated_text: '[Nein](concept:nein-antwort). [Das kostet [[sechs](concept:sechs)und[vierzig](concept:vierzig)](concept:de-compound-number) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
+    - role: employee
+      text: Sechsundvierzig Euro?
+      annotated_text: '[[Sechs](concept:sechs)und[vierzig](concept:vierzig)](concept:de-compound-number) [Euro](concept:euro-waehrung)?'
+    - role: learner
+      expect: Das stimmt.
+      expect_annotated_text: '[Das stimmt](concept:das stimmt).'

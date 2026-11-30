@@ -1,0 +1,72 @@
+task: ask-about-a-simple-preference
+outcome: Say what you like and ask a friend what they like.
+level_outcome_refs:
+- say-what-you-do-or-like
+register: informal
+lessons:
+- type: core
+  title: Me gusta la música.
+  concepts:
+  - musica
+  - deporte
+  - pelicula
+  - gustar-singular
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - musica
+    - deporte
+    - pelicula
+    id: ex_cb9f42d1
+    explanation: Música is music, deporte is sport, and película is a film. The articles help you recognize the gender of each word.
+    annotated_text: '[La música](concept:musica). [El deporte](concept:deporte). [La película](concept:pelicula).'
+  - type: presentation
+    presentation_concepts:
+    - gustar-singular
+    id: ex_9dea2723
+    explanation: Use Me gusta to say you like one thing. Use ¿Te gusta…? to ask what a friend likes. Both use gusta with one thing.
+    annotated_text: '[Me gusta [la [música](concept:musica)](concept:articulo-def-la)](concept:gustar-singular).'
+  - type: utterance
+    id: ex_6bd07f0f
+    annotated_text: ¿[Te gusta [el [deporte](concept:deporte)](concept:articulo-def-el)](concept:gustar-singular)?
+  - type: utterance
+    id: ex_7ad40815
+    annotated_text: '[Me gusta [la [película](concept:pelicula)](concept:articulo-def-la)](concept:gustar-singular).'
+- type: listening
+  name: hear-what-someone-likes
+  title: Después de clase
+  speakers:
+  - id: luz
+    name: Luz
+    voice_gender: female
+  - id: alex
+    name: Ana
+    voice_gender: female
+  cues:
+  - id: c1
+    speaker: alex
+    annotated_text: ¿[Te gusta [el [deporte](concept:deporte)](concept:articulo-def-el)](concept:gustar-singular)?
+  - id: c2
+    speaker: luz
+    annotated_text: '[No](concept:neg-no). [Me gusta [la [música](concept:musica)](concept:articulo-def-la)](concept:gustar-singular).'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: What does the second speaker like?
+    reference_answer: Music
+    choices:
+    - Music
+    - Sports
+    - Films
+- type: perform
+  scenario:
+    setting: You are deciding what to do with a friend. Ask whether they like music and tell them what you like.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Hola.](concept:hola) ¿[Te gusta [la [música](concept:musica)](concept:articulo-def-la)](concept:gustar-singular)?'
+    - role: learner
+      expect_annotated_text: '[Me gusta [la [música](concept:musica)](concept:articulo-def-la)](concept:gustar-singular). ¿[Te gusta [el [deporte](concept:deporte)](concept:articulo-def-el)](concept:gustar-singular)?'
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si). [Me gusta [el [deporte](concept:deporte)](concept:articulo-def-el)](concept:gustar-singular).'

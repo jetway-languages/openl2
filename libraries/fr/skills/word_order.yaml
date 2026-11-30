@@ -1,0 +1,64 @@
+concept_sets:
+- name: Placer un adverbe de fréquence après un verbe simple
+  kind: skill
+  skill:
+    type: word_order
+    name: Placer un adverbe de fréquence après un verbe simple
+    description: Placer souvent après un verbe au présent simple, indépendamment du choix lexical et de
+      la personne; autres adverbes et temps hors de cette portée.
+  concepts:
+  - id: fr-ordre-souvent
+    text: <VerbeConjugué, form=finite> souvent
+    sense: placer souvent immédiatement après le verbe conjugué au présent dans une proposition affirmative;
+      le verbe est déjà choisi et accordé avec son sujet
+    decomposition: <VerbeConjugué, form=finite> [souvent](concept:fr-souvent)
+    pattern: verb -[advmod]-> adv; verb << adv
+    verb: <VERB, VerbForm=Fin>
+    adv: souvent
+- name: Place de l'adjectif
+  kind: skill
+  skill:
+    type: word_order
+    name: Place de l'adjectif
+  description: Placement ordinaire des adjectifs explicitement préparés ; le nom et la forme accordée
+    de l’adjectif sont déjà choisis. Portées expressives et poétiques exclues.
+  concepts:
+  - id: fr-adj-apres-nom
+    sense: 'ordre ordinaire du nom suivi d’un adjectif descriptif sélectionné : rouge, calme, bruyant,
+      pratique, confortable, rapide, lent, bon marché ou noir ; accord de l’adjectif choisi séparément'
+    pattern: noun -[amod]-> adj; noun << adj
+    noun: <NOUN|PROPN>
+    adj: <ADJ>
+    text: adj apres nom
+  - id: fr-adj-avant-nom
+    sense: ordre ordinaire de beau ou nouveau, déjà accordé, avant le nom ; sans portée expressive
+    pattern: noun -[amod]-> adj; adj << noun
+    noun: <NOUN|PROPN>
+    adj: <ADJ>
+    text: adj avant nom
+- name: Placer un seul pronom complément avant son verbe
+  kind: skill
+  skill:
+    type: word_order
+    name: Placer un seul pronom complément avant son verbe
+  concepts:
+  - id: fr-objet-place-fini
+    sense: place un seul pronom complément avant le verbe simple conjugué dont il dépend, dans une phrase
+      affirmative ; le sujet reste avant ce groupe ; hors impératif
+    pattern:
+      any_of:
+      - verb -[obj|iobj|obl:arg|obl:mod|expl:comp]-> pron; pron << verb; ! verb -[expl:pv|expl:pass]->
+        _
+      - verb -[obj]-> qty; qty -[nmod]-> pron; pron << verb; ! verb -[expl:pv|expl:pass]-> _
+    pron: le/la/l'/les/lui/leur/me/m'/te/t'/nous/vous/y/en
+    verb: <VERB, VerbForm=Fin>
+    qty: <NUM|NOUN|PRON>
+    text: objet place fini
+  - id: fr-objet-place-infinitif
+    sense: place un seul pronom complément immédiatement avant l’infinitif dont il dépend après une forme
+      de aller au futur proche ou de pouvoir ; le pronom ne précède pas ces verbes introducteurs
+    pattern: verb -[obj|iobj|obl:arg|obl:mod|expl:comp]-> pron; pron << verb; ! verb -[expl:pv|expl:pass]->
+      _
+    pron: le/la/l'/les/lui/leur/me/m'/te/t'/nous/vous/y/en
+    verb: <VERB, VerbForm=Inf>
+    text: objet place infinitif

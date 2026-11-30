@@ -1,0 +1,166 @@
+task: cefr.a1.nl.een-afspraak-maken
+outcome: ask about availability and accept or decline a familiar meeting time
+level_outcome_refs:
+- exchange-concrete-information
+- coordinate-simple-plan
+- understand-short-recorded-information
+register: informal
+lessons:
+- type: core
+  title: Heb je morgen tijd?
+  concepts:
+  - Heb je <dag> tijd?
+  - zullen we <handeling>
+  - meeting-arrange
+  - Ja, dat kan.
+  - Nee, dan kan ik niet.
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - Heb je <dag> tijd?
+    id: ex_d7e47aba
+    explanation: '`Heb je morgen tijd?` means “Do you have time tomorrow?” Put the day between `heb je` and `tijd`.'
+    text: Heb je morgen tijd?
+    annotated_text: '[Heb je [morgen](concept:relative-tomorrow) tijd?](concept:Heb je <dag> tijd?)'
+  - type: presentation
+    presentation_concepts:
+    - zullen we <handeling>
+    - meeting-arrange
+    id: ex_e8f38cfd
+    explanation: '`Zullen we ...?` proposes a shared activity. `Afspreken` means arrange to meet. Use the full infinitive without te at the end; af stays joined to spreken here. Put the prepared time before it: `Zullen we om twee uur afspreken?` You can change the activity too: `Zullen we koken?` means shall we cook. Do not use a finite form such as spreekt after zullen we.'
+    text: Zullen we om twee uur afspreken?
+    annotated_text: '[Zullen we [om [twee](concept:twee) uur](concept:om <uur> uur) [afspreken](concept:meeting-arrange)](concept:zullen we <handeling>)?'
+  - type: presentation
+    presentation_concepts:
+    - Ja, dat kan.
+    id: ex_25d1e02e
+    explanation: '`Ja, dat kan` means “Yes, that works.” Use it to accept a suggested day or time.'
+    text: Ja, dat kan.
+    annotated_text: '[Ja, dat kan.](concept:Ja, dat kan.)'
+  - type: presentation
+    presentation_concepts:
+    - Nee, dan kan ik niet.
+    id: ex_eacc85f1
+    explanation: '`Nee, dan kan ik niet` means “No, I can’t then.” `Dan` refers to the suggested day or time.'
+    text: Nee, dan kan ik niet.
+    annotated_text: '[Nee, dan kan ik niet.](concept:Nee, dan kan ik niet.)'
+  - type: utterance
+    id: meet-later
+    text: Zullen we om tien uur afspreken?
+    annotated_text: '[Zullen we [om [tien](concept:tien) uur](concept:om <uur> uur) [afspreken](concept:meeting-arrange)](concept:zullen we <handeling>)?'
+  - type: utterance
+    id: propose-cooking
+    text: Zullen we koken?
+    annotated_text: '[Zullen we [koken](concept:koken)](concept:zullen we <handeling>)?'
+- type: listening
+  name: choose-the-agreed-time
+  title: Twee vrienden
+  introduction: Listen to the two friends. Follow the rejected suggestion and the final agreement. Give short answers.
+  speakers:
+  - id: first
+    name: First speaker
+    voice_gender: female
+  - id: second
+    name: Second speaker
+    voice_gender: male
+  cues:
+  - id: plan-1
+    speaker: first
+    text: Heb je morgen tijd?
+    annotated_text: '[Heb je [morgen](concept:relative-tomorrow) tijd?](concept:Heb je <dag> tijd?)'
+  - id: plan-2
+    speaker: second
+    text: Ja, dat kan.
+    annotated_text: '[Ja, dat kan.](concept:Ja, dat kan.)'
+  - id: plan-3
+    speaker: first
+    text: Zullen we om acht uur afspreken?
+    annotated_text: '[Zullen we [om [acht](concept:acht) uur](concept:om <uur> uur) [afspreken](concept:meeting-arrange)](concept:zullen we <handeling>)?'
+  - id: plan-4
+    speaker: second
+    text: Nee, dan kan ik niet. Ik werk om acht uur.
+    annotated_text: '[Nee, dan kan ik niet.](concept:Nee, dan kan ik niet.) [Ik [werk](concept:werken)](concept:ik <werkwoordstam>) [om [acht](concept:acht) uur](concept:om <uur> uur).'
+  - id: plan-5
+    speaker: first
+    text: Zullen we om tien uur koken?
+    annotated_text: '[Zullen we [om [tien](concept:tien) uur](concept:om <uur> uur) [koken](concept:koken)](concept:zullen we <handeling>)?'
+  - id: plan-6
+    speaker: second
+    text: Ja, dat kan. Ik heb kaas. Ik heb brood.
+    annotated_text: '[Ja, dat kan.](concept:Ja, dat kan.) [Ik [heb](concept:hebben-possession)](concept:hebben-ik) [kaas](concept:de kaas). [Ik [heb](concept:hebben-possession)](concept:hebben-ik) [brood](concept:het brood).'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Why does the first suggested time not work?
+    reference_answer: The second speaker is working at eight.
+  - question_language: instruction
+    response_language: instruction
+    question: What activity do they finally agree to do?
+    reference_answer: Cook together.
+  - question_language: instruction
+    response_language: instruction
+    question: At what time will they cook tomorrow?
+    reference_answer: At ten.
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Een afspraak met een vriend
+    setting: You and a friend arrange a time to meet tomorrow. You cannot meet at one.
+    turns:
+    - role: learner
+      expect: Heb je morgen tijd?
+      expect_annotated_text: '[Heb je [morgen](concept:relative-tomorrow) tijd?](concept:Heb je <dag> tijd?)'
+    - role: friend
+      text: Ja, dat kan. Zullen we om één uur afspreken?
+      annotated_text: '[Ja, dat kan.](concept:Ja, dat kan.) [Zullen we [om [één](concept:één) uur](concept:om <uur> uur) [afspreken](concept:meeting-arrange)](concept:zullen we <handeling>)?'
+    - role: learner
+      expect: Nee. Zullen we om twee uur afspreken?
+      expect_annotated_text: '[Nee](concept:nee). [Zullen we [om [twee](concept:twee) uur](concept:om <uur> uur) [afspreken](concept:meeting-arrange)](concept:zullen we <handeling>)?'
+    - role: friend
+      text: Ja, dat kan.
+      annotated_text: '[Ja, dat kan.](concept:Ja, dat kan.)'
+    - role: learner
+      expect: Tot morgen.
+      expect_annotated_text: '[Tot morgen](concept:tot morgen).'
+    - role: friend
+      text: Tot morgen.
+      annotated_text: '[Tot morgen](concept:tot morgen).'
+- type: expansion
+  title: Heb je woensdag tijd?
+  name: Arrange plans on more days
+  concepts:
+  - woensdag
+  - donderdag
+  - vrijdag
+  - zaterdag
+  exercises:
+  - type: utterance
+    id: ex_d96a6506
+    text: Heb je woensdag tijd?
+    annotated_text: '[Heb je [woensdag](concept:woensdag) tijd?](concept:Heb je <dag> tijd?)'
+  - type: utterance
+    id: ex_8fe9652e
+    text: Heb je donderdag tijd?
+    annotated_text: '[Heb je [donderdag](concept:donderdag) tijd?](concept:Heb je <dag> tijd?)'
+  - type: utterance
+    id: ex_d2cc6847
+    text: Heb je vrijdag tijd?
+    annotated_text: '[Heb je [vrijdag](concept:vrijdag) tijd?](concept:Heb je <dag> tijd?)'
+  - type: utterance
+    id: ex_16522f1d
+    text: Heb je zaterdag tijd?
+    annotated_text: '[Heb je [zaterdag](concept:zaterdag) tijd?](concept:Heb je <dag> tijd?)'
+  - type: utterance
+    id: ex_53da86fe
+    text: Heb je woensdag of donderdag tijd?
+    annotated_text: '[Heb je [[woensdag](concept:woensdag) of [donderdag](concept:donderdag)](concept:<optie> of <optie>) tijd?](concept:Heb je <dag> tijd?)'
+  - type: utterance
+    id: ex_bd2a4640
+    text: Heb je vrijdag of zaterdag tijd?
+    annotated_text: '[Heb je [[vrijdag](concept:vrijdag) of [zaterdag](concept:zaterdag)](concept:<optie> of <optie>) tijd?](concept:Heb je <dag> tijd?)'
+  - type: utterance
+    id: ex_bbe6b7cc-recall-2
+    text: Zullen we om tien uur afspreken?
+    annotated_text: '[Zullen we [om [tien](concept:tien) uur](concept:om <uur> uur) [afspreken](concept:meeting-arrange)](concept:zullen we <handeling>)?'

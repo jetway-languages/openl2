@@ -1,0 +1,113 @@
+task: cefr.a1.nl.over-je-buurt-praten
+outcome: ask about and describe nearby places in your neighbourhood
+level_outcome_refs:
+- produce-short-personal-description
+- exchange-concrete-information
+register: informal
+lessons:
+- type: core
+  title: Er is een park.
+  concepts:
+  - de buurt
+  - het park
+  - de supermarkt
+  - dichtbij
+  - existential-singular
+  - existential-singular-question
+  - zijn-location
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - het park
+    - existential-singular
+    id: park-present
+    explanation: '`Het park` means “the park”. `Er is een park` means “There is a park”: introduce a park that has not yet been identified, using een. This pattern also introduces a person or thing, not just a local facility. Use is with one person or thing. Here er introduces that new information; it does not refer to a previously named place. Once the park is identified, you can say Het park is dichtbij.'
+    text: Er is een park.
+    annotated_text: '[Er is [een [park](concept:het park)](concept:een <zelfstandig naamwoord>)](concept:existential-singular).'
+  - type: presentation
+    presentation_concepts:
+    - de supermarkt
+    - existential-singular-question
+    id: supermarket-question
+    explanation: '`De supermarkt` means “the supermarket”. To ask “Is there a supermarket?”, put is before er: `Is er een supermarkt?` Keep the indefinite singular noun phrase een supermarkt after er. This asks whether one exists in the relevant area; it does not ask where an already identified supermarket is.'
+    text: Is er een supermarkt?
+    annotated_text: '[Is er [een [supermarkt](concept:de supermarkt)](concept:een <zelfstandig naamwoord>)](concept:existential-singular-question)?'
+  - type: presentation
+    presentation_concepts:
+    - de buurt
+    id: nearby-area
+    explanation: '`In de buurt` means “in the neighbourhood” or “nearby”. `In` locates something within an area; the noun `de buurt` names the area around your home.'
+    text: Er is een park in de buurt.
+    annotated_text: '[Er is [een [park](concept:het park)](concept:een <zelfstandig naamwoord>)](concept:existential-singular) [in [de buurt](concept:de buurt)](concept:in <gebied>).'
+  - type: presentation
+    presentation_concepts:
+    - dichtbij
+    - zijn-location
+    id: park-near
+    explanation: '`Dichtbij` means “nearby”. Here zijn means “be located”, not the linking use for a quality: `Het park is dichtbij` locates the park at a short distance. With the singular noun subject het park, use is. The same location meaning works with de supermarkt.'
+    text: Het park is dichtbij.
+    annotated_text: '[Het park](concept:het park) [is](concept:zijn-location) [dichtbij](concept:dichtbij).'
+  - type: utterance
+    id: market-present
+    text: Er is een supermarkt.
+    annotated_text: '[Er is [een [supermarkt](concept:de supermarkt)](concept:een <zelfstandig naamwoord>)](concept:existential-singular).'
+  - type: utterance
+    id: market-near
+    text: De supermarkt is dichtbij.
+    annotated_text: '[De supermarkt](concept:de supermarkt) [is](concept:zijn-location) [dichtbij](concept:dichtbij).'
+  - type: presentation
+    presentation_concepts:
+    - zijn-location
+    id: speaker-nearby
+    explanation: A neighbour is waiting at the park and you are already nearby. Send `Ik ben dichtbij` (“I’m nearby”). Reuse the prepared first-person form ik ben with the location meaning of zijn; this is where you are, not a quality or occupation.
+    text: Ik ben dichtbij.
+    annotated_text: Ik [ben](concept:zijn-location) [dichtbij](concept:dichtbij).
+    concept_occurrences:
+    - concept_ref: zijn-ik
+      segments:
+      - start: 0
+        end: 6
+        text: Ik ben
+  - type: presentation
+    presentation_concepts:
+    - existential-singular
+    id: teacher-present
+    explanation: 'You are at a course meeting in your neighbourhood and tell a neighbour that a teacher is present: `Er is een docent` (“There is a teacher”). Docent is the teacher word you already know. The same singular er is pattern introduces a person; it is not limited to buildings or facilities.'
+    text: Er is een docent.
+    annotated_text: '[Er is [een [docent](concept:role-docent)](concept:een <zelfstandig naamwoord>)](concept:existential-singular).'
+  - type: presentation
+    presentation_concepts:
+    - existential-singular-question
+    id: teacher-presence-question
+    explanation: 'Before joining that neighbourhood course meeting, ask whether a teacher is present: `Is er een docent?` (“Is there a teacher?”). Reuse is er with the indefinite singular phrase een docent. You are asking about the presence of a teacher, not the identity or location of a particular named person.'
+    text: Is er een docent?
+    annotated_text: '[Is er [een [docent](concept:role-docent)](concept:een <zelfstandig naamwoord>)](concept:existential-singular-question)?'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Het park en de supermarkt
+    setting: A new neighbour asks about green space. Explain that the park is nearby, ask whether there is a supermarket, then ask where it is so you can find it.
+    turns:
+    - role: neighbour
+      text: Is er een park in de buurt?
+      annotated_text: '[Is er [een [park](concept:het park)](concept:een <zelfstandig naamwoord>)](concept:existential-singular-question) [in [de buurt](concept:de buurt)](concept:in <gebied>)?'
+    - role: learner
+      expect: Ja. Het park is dichtbij.
+      expect_annotated_text: '[Ja](concept:ja). [Het park](concept:het park) [is](concept:zijn-location) [dichtbij](concept:dichtbij).'
+    - role: neighbour
+      text: Dank je.
+      annotated_text: '[Dank je](concept:dank je).'
+    - role: learner
+      expect: Is er een supermarkt?
+      expect_annotated_text: '[Is er [een [supermarkt](concept:de supermarkt)](concept:een <zelfstandig naamwoord>)](concept:existential-singular-question)?'
+    - role: neighbour
+      text: Ja. De supermarkt is dichtbij.
+      annotated_text: '[Ja](concept:ja). [De supermarkt](concept:de supermarkt) [is](concept:zijn-location) [dichtbij](concept:dichtbij).'
+    - role: learner
+      expect: Waar is de supermarkt?
+      expect_annotated_text: '[Waar is [de supermarkt](concept:de supermarkt)](concept:waar is <plaats>)?'
+    - role: neighbour
+      text: Links.
+      annotated_text: '[Links](concept:links).'

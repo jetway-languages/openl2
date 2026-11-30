@@ -1,0 +1,59 @@
+task: check-a-restaurant-charge
+outcome: Ask about a restaurant charge and check what is included before paying.
+level_outcome_refs:
+- handle-a-routine-service-problem
+- describe-and-compare-everyday-options
+register: formal
+lessons:
+- type: core
+  title: ¿Me trae la cuenta, por favor?
+  concepts:
+  - propina
+  - consumo
+  - cobrar
+  - moneda
+  - me-trae-la-cuenta
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - propina
+    - consumo
+    - cobrar
+    - moneda
+    - me-trae-la-cuenta
+    id: ex_f9d97ce7
+    explanation: Propina is a tip, consumo is what you ordered or used, cobrar is to charge or collect payment, and moneda is a coin or currency unit. Ask ¿Me trae la cuenta, por favor? when you are ready to check out.
+    annotated_text: '[La propina](concept:propina). [El consumo](concept:consumo). [Cobrar](concept:cobrar). [La moneda](concept:moneda). [¿Me trae la cuenta, por favor?](concept:me-trae-la-cuenta)'
+  - type: utterance
+    id: ex_9a32ba72
+    annotated_text: '[¿Me trae la cuenta, por favor?](concept:me-trae-la-cuenta)'
+- type: role_play
+  role_play:
+    title: Una duda sobre la cuenta
+    setting: Your restaurant total seems higher than expected. Ask what it includes and confirm whether the tip is separate.
+    character_name: Eugenio
+    character_role: server
+    partner_instructions: Explain one charge, such as an additional drink. Clarify whether tip is included if asked and offer to correct an error.
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - Ask which charge is included.
+    - Confirm what you plan to pay.
+    example_scenario:
+      setting: Your restaurant total seems higher than expected. Ask what it includes and confirm whether the tip is separate.
+      turns:
+      - role: interlocutor
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect_annotated_text: '[¿Me trae la cuenta, por favor?](concept:me-trae-la-cuenta) ¿[Pago](concept:pago) [la propina](concept:propina)?'
+        achieved_goals:
+        - Ask which charge is included.
+      - role: interlocutor
+        annotated_text: '[Aquí tiene.](concept:aqui-tiene) Hay una [bebida](concept:bebida).'
+      - role: learner
+        expect_annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta) [Pago](concept:pago) [la propina](concept:propina).'
+        achieved_goals:
+        - Confirm what you plan to pay.
+      - role: interlocutor
+        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Un momento, por favor.](concept:un-momento)'

@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openl2"
+version = "0.1.0.dev0"
+description = "Typed course-authoring toolkit for language learning"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = [
+    "jieba==0.42.1",
+    "mcp>=1.27.1,<2",
+    "python-dotenv",
+    "pykakasi==2.3.0",
+    "SudachiPy==0.7.0",
+    "SudachiDict-core==20261015",
+    "pydantic==2.14.1",
+    "pydantic-yaml",
+    "pyyaml",
+    "ruyaml",
+    "typer>=0.9.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+analysis = ["openai>=1.99,<3"]
+dev = [
+    "ruff==0.16.9",
+    "pytest",
+    "pytest-mock",
+    "pytest-xdist==3.8.0",
+    "ipykernel",
+]
+
+[project.scripts]
+openl2 = "openl2.courses.cli:app"
+openl2-course-design-mcp = "openl2.mcp.course_design:main"
+openl2-course-design-call = "openl2.mcp.dev_call:main"
+
+[project.urls]
+"Repository" = "https://github.com/jetway-languages/openl2"
+"Homepage" = "https://jetway-languages.github.io/openl2/"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["openl2*"]
+exclude = ["tests*", "docs*"]
+
+[tool.setuptools.package-data]
+"openl2.courses" = ["concept_authoring_rules/*.yaml", "data/*.json"]
+"openl2.courses.course_rulebook" = ["*.yaml"]
+"openl2.courses.site" = ["assets/*"]
+
+[tool.ruff]
+required-version = "==0.16.9"
+extend-exclude = ["*.ipynb"]
+line-length = 140
+src = ["src", "courses", "tests"]
+target-version = "py311"
+
+[tool.ruff.lint]
+ignore = ["F403", "F405"]
+
+[tool.pytest.ini_options]
+markers = [
+    "serial",
+]

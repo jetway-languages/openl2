@@ -1,0 +1,125 @@
+task: cefr.a1.nl.in-een-restaurant-bestellen
+outcome: ask for a table and menu, order a familiar item, and request the bill
+level_outcome_refs:
+- handle-basic-service-transaction
+register: formal
+lessons:
+- type: core
+  title: Hebt u een tafel voor twee personen?
+  concepts:
+  - restaurant-table
+  - de menukaart
+  - De rekening, alstublieft.
+  - zonder <ingrediënt>
+  - de pizza
+  - de kaas
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - restaurant-table
+    id: ex_aefcc0af
+    explanation: '`De tafel` is a table. Reuse the prepared polite availability question for the table you want: `Hebt u een tafel ...?`. `Voor twee personen` specifies the party size using the earlier voor pattern. A restaurant table is a service facility here, not an object you are buying.'
+    text: Hebt u een tafel voor twee personen?
+    annotated_text: '[Hebt u [een [tafel](concept:restaurant-table)](concept:een <zelfstandig naamwoord>) [voor [twee](concept:twee) personen](concept:voor <aantal> personen)?](concept:polite-availability)'
+  - type: presentation
+    presentation_concepts:
+    - de menukaart
+    id: ex_01229d58
+    explanation: '`Mag ik de menukaart?` means “May I have the menu?” It reuses `mag ik` to make a polite request.'
+    text: Mag ik de menukaart?
+    annotated_text: '[Mag ik [de menukaart](concept:de menukaart)?](concept:Mag ik <gevraagd voorwerp>?)'
+  - type: presentation
+    presentation_concepts:
+    - De rekening, alstublieft.
+    id: ex_9fdcebca
+    explanation: '`De rekening, alstublieft` means “The bill, please.” Use it when you are ready to pay after your meal or drinks.'
+    text: De rekening, alstublieft.
+    annotated_text: '[De rekening, alstublieft.](concept:De rekening, alstublieft.)'
+  - type: presentation
+    presentation_concepts:
+    - de pizza
+    id: ex_2fea7d55
+    explanation: '`De pizza` is a pizza. Use the familiar order `Ik wil graag pizza` for the dish; add an ingredient choice when needed.'
+    text: Ik wil graag pizza.
+    annotated_text: '[Ik wil graag [pizza](concept:de pizza)](concept:ik wil graag <bestelling>).'
+  - type: presentation
+    presentation_concepts:
+    - de kaas
+    id: ex_37fce882
+    explanation: '`De kaas` is cheese. In a food order, `kaas` names the food without an article. You can ask for it or specify that your dish should come without it.'
+    text: Ik wil graag kaas.
+    annotated_text: '[Ik wil graag [kaas](concept:de kaas)](concept:ik wil graag <bestelling>).'
+  - type: presentation
+    presentation_concepts:
+    - zonder <ingrediënt>
+    id: omit-an-ingredient
+    explanation: '`Zonder kaas` means “without cheese”. Put the ingredient after `zonder` to ask for it to be left out of your meal.'
+    text: Ik wil graag pizza, zonder kaas.
+    annotated_text: '[Ik wil graag [pizza](concept:de pizza)](concept:ik wil graag <bestelling>), [zonder [kaas](concept:de kaas)](concept:zonder <ingrediënt>).'
+  - type: utterance
+    id: omit-ingredient-short-request
+    text: Zonder kaas, alstublieft.
+    annotated_text: '[Zonder [kaas](concept:de kaas)](concept:zonder <ingrediënt>), [alstublieft](concept:alstublieft).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Aan tafel in het restaurant
+    setting: You arrive with a companion at a restaurant. Ask for a table and menu, order pizza without cheese, then request the bill after the meal.
+    turns:
+    - role: server
+      text: Kan ik u helpen?
+      annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
+    - role: learner
+      expect: Hebt u een tafel voor twee personen?
+      expect_annotated_text: '[Hebt u [een [tafel](concept:restaurant-table)](concept:een <zelfstandig naamwoord>) [voor [twee](concept:twee) personen](concept:voor <aantal> personen)?](concept:polite-availability)'
+    - role: server
+      text: Ja.
+      annotated_text: '[Ja](concept:ja).'
+    - role: learner
+      expect: Mag ik de menukaart?
+      expect_annotated_text: '[Mag ik [de menukaart](concept:de menukaart)?](concept:Mag ik <gevraagd voorwerp>?)'
+    - role: server
+      text: Hier alstublieft.
+      annotated_text: '[Hier alstublieft](concept:hier alstublieft).'
+    - role: learner
+      expect: Ik wil graag pizza, zonder kaas.
+      expect_annotated_text: '[Ik wil graag [pizza](concept:de pizza)](concept:ik wil graag <bestelling>), [zonder [kaas](concept:de kaas)](concept:zonder <ingrediënt>).'
+    - role: server
+      text: Hier alstublieft, de pizza.
+      annotated_text: '[Hier alstublieft](concept:hier alstublieft), [de pizza](concept:de pizza).'
+    - role: learner
+      expect: De rekening, alstublieft.
+      expect_annotated_text: '[De rekening, alstublieft.](concept:De rekening, alstublieft.)'
+    - role: server
+      text: Hier alstublieft.
+      annotated_text: '[Hier alstublieft](concept:hier alstublieft).'
+    - role: learner
+      expect: Dank u wel.
+      expect_annotated_text: '[Dank u wel](concept:dank u wel).'
+- type: expansion
+  title: Ik wil graag pasta.
+  name: Order more dishes
+  concepts:
+  - de pasta
+  - de rijst
+  - de kip
+  - het brood
+  exercises:
+  - type: utterance
+    id: ex_f813cc7a
+    text: Ik wil graag pasta.
+    annotated_text: '[Ik wil graag [pasta](concept:de pasta)](concept:ik wil graag <bestelling>).'
+  - type: utterance
+    id: ex_660835a2
+    text: Ik wil graag rijst.
+    annotated_text: '[Ik wil graag [rijst](concept:de rijst)](concept:ik wil graag <bestelling>).'
+  - type: utterance
+    id: ex_ebb8ad52
+    text: Ik wil graag kip.
+    annotated_text: '[Ik wil graag [kip](concept:de kip)](concept:ik wil graag <bestelling>).'
+  - type: utterance
+    id: ex_b4e62909
+    text: Ik wil graag brood.
+    annotated_text: '[Ik wil graag [brood](concept:het brood)](concept:ik wil graag <bestelling>).'

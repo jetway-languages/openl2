@@ -1,0 +1,219 @@
+concept_sets:
+- name: 因果连词
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 因果连词
+    description: 用因为引出原因，用所以引出结果；可以单独标明一侧，也可以将两侧连用。
+  concepts:
+  - id: zh-concept-25
+    text: 因为<原因>
+    sense: 引出解释前述或后述结果的原因
+    pattern:
+      any_of:
+      - obj -[case|mark]-> prep; prep << obj
+      - prep -[obj|obl|xcomp|ccomp]-> obj; prep << obj
+      - head -[mark|case]-> prep; head -[obj|obl|iobj]-> obj; prep << obj
+    prep: 因为
+    obj: <VERB|AUX|ADJ|NOUN|PROPN|PRON>
+    head: <VERB|ADJ|NOUN|PROPN|PRON>
+  - id: zh-concept-26
+    text: 所以<结果>
+    sense: 引出由前述原因产生的结果
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 所以
+    verb: <VERB|AUX|ADJ|NOUN>
+- name: 转折连词
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 转折连词
+    description: 在后一分句中提出与前一分句相反或限制前述判断的情况。
+  concepts:
+  - id: zh-concept-27
+    text: 但是<对比情况>
+    sense: 引出与前述情况相反或限制前述判断的情况
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 但是
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: zh-concept-28
+    text: 但<对比情况>
+    sense: 引出与前述情况相反或限制前述判断的情况
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 但
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: zh-concept-56
+    text: 可是<对比情况>
+    sense: 引出与前述情况相反或限制前述判断的情况
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 可是
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+- name: 表达让步
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 表达让步
+    description: 承认一个事实，同时指出结果与该事实通常带来的预期不同。
+  concepts:
+  - id: zh-concept-29
+    text: 虽然<让步情况>
+    sense: 承认一个事实，并为后续与预期不同的情况作铺垫
+    pattern:
+      any_of:
+      - obj -[case|mark]-> prep; prep << obj
+      - prep -[obj|obl|xcomp|ccomp]-> obj; prep << obj
+      - head -[mark|case]-> prep; head -[obj|obl|iobj]-> obj; prep << obj
+    prep: 虽然
+    obj: <VERB|AUX|ADJ|NOUN|ADV>
+    head: <VERB|ADJ|NOUN|PROPN|PRON>
+- name: 顺承连词
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 顺承连词
+    description: 按照发生或计划的先后顺序衔接动作。
+  concepts:
+  - id: zh-concept-30
+    text: 再<后续动作>
+    sense: 引出在前一动作之后进行的动作
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 再
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+  - id: zh-concept-59
+    text: 然后<后续动作>
+    sense: 引出前一动作之后发生或计划进行的动作
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 然后
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+  - id: zh-concept-60
+    text: 先<初始动作>
+    sense: 引出先进行的动作
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 先
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+  - id: zh-concept-61
+    text: 最后<最终动作>
+    sense: 引出顺序中的最后一个动作
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 最后
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+- name: 递进并列连词
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 递进并列连词
+    description: 在已有情况之上补充另一项信息，或用不但和而且突出后一项。
+  concepts:
+  - id: zh-concept-57
+    text: 不但<已有情况>
+    sense: 引出第一项情况并提示后面还有进一步的信息
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 不但
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+  - id: zh-concept-58
+    text: 而且<补充情况>
+    sense: 在前述情况之外进一步补充信息
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    adv: 而且
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+- name: 表达条件关系
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 表达条件关系
+    description: 把条件与结果联系起来，区分假设条件、充分条件和必要条件。
+  concepts:
+  - id: zh-concept-64
+    text: 如果<条件>
+    sense: 假设某种情况成立，并说明相应的结果或做法
+    pattern:
+      any_of:
+      - obj -[case|mark]-> prep; prep << obj
+      - prep -[obj|obl|xcomp|ccomp]-> obj; prep << obj
+      - head -[mark|case]-> prep; head -[obj|obl|iobj]-> obj; prep << obj
+    prep: 如果
+    obj: <VERB|AUX|ADJ|NOUN>
+    head: <VERB|ADJ|NOUN|PROPN|PRON>
+  - id: zh-concept-65
+    text: <条件>的话
+    sense: 把前述情况设为后续结果或建议的假设条件
+    pattern:
+      any_of:
+      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part;
+        head << part
+      - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
+    head: <VERB|AUX|ADJ|NOUN>
+    part: 的话
+  - id: zh-concept-66
+    text: 只要<充分条件>就<结果>
+    sense: 表示条件一旦满足，结果便成立
+    pattern:
+      any_of:
+      - cond -[case|mark|advmod]-> zhiyao; res -[mark|advmod]-> jiu; zhiyao << cond;
+        cond << jiu; jiu << res
+    zhiyao: 只要
+    cond: <VERB|ADJ|NOUN>
+    jiu: 就
+    res: <VERB|ADJ|NOUN>
+  - id: zh-concept-67
+    text: 只有<必要条件>才<结果>
+    sense: 表示该条件必须满足，结果才有可能成立
+    pattern:
+      any_of:
+      - cond -[case|mark|advmod]-> zhiyou; res -[mark|advmod|aux]-> cai; zhiyou <<
+        cond; cond << cai; cai << res
+      - zhiyou -[xcomp|ccomp|obj|advcl]-> cond; res -[mark|advmod|aux]-> cai; zhiyou
+        << cond; cond << cai; cai << res
+    zhiyou: 只有
+    cond: <VERB|ADJ|NOUN>
+    cai: 才
+    res: <VERB|ADJ|NOUN>
+- name: 同时进行两个动作
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 同时进行两个动作
+  concepts:
+  - id: zh-concept-90
+    text: 一边<动作一>一边<动作二>
+    sense: 表示两个动作同时进行
+    pattern:
+      any_of:
+      - a -[advmod]-> y1; b -[advmod|compound]-> y2; a -[xcomp|ccomp|advcl|parataxis|conj|obj]->
+        b; y1 << a; a << y2; y2 << b
+      - a -[advmod]-> y1; b -[advmod|compound]-> y2; b -[xcomp|ccomp|advcl|parataxis|conj|obj]->
+        a; y1 << a; a << y2; y2 << b
+    y1: 一边
+    a: <VERB|PART>
+    y2: 一边
+    b: <VERB|PART>

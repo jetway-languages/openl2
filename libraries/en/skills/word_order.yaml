@@ -1,0 +1,158 @@
+concept_sets:
+- name: Mid-position adverbs
+  kind: skill
+  skill:
+    type: word_order
+    name: Mid-position adverbs
+    description: Put a mid-position adverb before a lexical main verb. Frequency adverbs follow finite
+      main-verb be.
+  concepts:
+  - id: frequency-before-main-verb
+    text: Subject Adverb before a main verb Main verb after a mid-position adverb
+    sense: place a frequency or focusing adverb between the subject and its main verb
+    pattern: predicate -[advmod]-> adverb; predicate -[nsubj]-> subject; subject << adverb; adverb <<
+      predicate
+    subject: <NOUN|PROPN|PRON>
+    adverb: always/usually/often/sometimes/never/also
+    predicate: <VERB>
+  - id: frequency-after-be
+    text: <be> Adverbs of frequency <be complement>
+    pattern: predicate -[cop|aux]-> copula; predicate -[advmod]-> adverb; copula << adverb
+    copula: am/is/are/'m/'s/'re
+    adverb: always/usually/often/sometimes/never/also
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+- name: Positioning an adjective before a noun
+  kind: skill
+  skill:
+    type: word_order
+    name: Positioning an adjective before a noun
+    description: Place a single descriptive adjective before the noun it modifies in an ordinary noun
+      phrase.
+  concepts:
+  - id: adjective-before-noun
+    text: Adjective <modifiable noun>
+    pattern: noun -[amod]-> adjective; adjective << noun
+    noun: <NOUN|PROPN>
+    adjective: <ADJ>
+- name: Placing a direct object after its verb
+  kind: skill
+  skill:
+    type: word_order
+    name: Placing a direct object after its verb
+  concepts:
+  - id: direct-object-after-verb
+    pattern: verb -[obj|iobj]-> object; verb << object
+    verb: <VERB>
+    object: <NOUN|PROPN|PRON|DET|ADJ|NUM>
+    text: direct object after verb
+- name: Noun-noun compounds
+  kind: skill
+  skill:
+    type: word_order
+    name: Noun-noun compounds
+    description: Place a modifying noun before a head noun to form a transparent compound noun (e.g. library
+      card, train ticket, birthday party).
+  concepts:
+  - id: noun-noun-compound
+    text: Noun Noun
+    sense: modifies a head noun with a preceding noun in a transparent compound
+    pattern: head -[compound]-> modifier; modifier << head
+    modifier: <NOUN>
+    head: <NOUN>
+- name: Adverb after an auxiliary
+  kind: skill
+  skill:
+    type: word_order
+    name: Adverb after an auxiliary
+    description: Place a focusing, frequency or certainty adverb between an auxiliary and the action it
+      modifies.
+  concepts:
+  - id: frequency-after-auxiliary
+    text: Mid-position adverb Action after an auxiliary
+    pattern: action -[aux]-> auxiliary; action -[advmod]-> adverb; auxiliary << adverb; adverb << action
+    adverb: always/usually/often/sometimes/never/also/still/already/just/probably/definitely
+    action: <VERB>
+    auxiliary: <AUX>
+- name: Introducing a place after its location
+  kind: skill
+  skill:
+    type: word_order
+    name: Introducing a place after its location
+  concepts:
+  - id: locative-be-inversion
+    text: Fronted place phrase is/are <subject>
+    sense: point out a place by giving its location first and then naming it
+    pattern:
+      any_of:
+      - location -[cop]-> copula; location -[nsubj]-> subject; location << copula; copula << subject
+      - subject -[cop]-> copula; subject -[nsubj|obl|advmod]-> location; location << copula; copula <<
+        subject
+      - copula -[nsubj]-> subject; copula -[obl|advmod]-> location; location << copula; copula << subject
+      - subject -[obl|advmod]-> location; location -[cop]-> copula; location << copula; copula << subject
+    location: <NOUN|PROPN|ADV|ADJ>
+    copula: is/are/was/were
+    subject: <NOUN|PROPN|PRON>
+- name: Saying a number digit by digit
+  kind: skill
+  skill:
+    type: word_order
+    name: Saying a number digit by digit
+  concepts:
+  - id: serial-digit-order
+    text: Spoken digit group Spoken digit group
+    sense: say successive digits of an identifying number in their original order
+    pattern:
+      any_of:
+      - earlier -[flat]-> later; earlier << later
+      - later -[nummod]-> earlier; earlier << later
+      - later -[compound]-> earlier; earlier << later
+    earlier: <NUM>
+    later: <NUM>
+- name: Placing the object before a verb particle
+  kind: skill
+  skill:
+    type: word_order
+    name: Placing the object before a verb particle
+    description: Put an object pronoun between a separable verb and its particle. A full noun phrase can
+      stand there too.
+  concepts:
+  - id: object-before-verb-particle
+    text: Head of a separable verb <object phrase> Particle of a separable verb
+    pattern: verb -[obj]-> object; verb -[compound:prt]-> particle; verb << object; object << particle
+    verb: <VERB>
+    object: <NOUN|PROPN|PRON>
+    particle: <ADP|ADV>
+- name: Frequency before a main verb
+  kind: skill
+  skill:
+    type: word_order
+    name: Frequency before a main verb
+  concepts:
+  - id: frequency-before
+    pattern: verb -[advmod]-> adverb; adverb < verb
+    adverb: <FrequencyAdverb>
+    verb: <VERB, VerbForm=Fin|Inf>
+    text: frequency before
+- name: Frequency after be
+  kind: skill
+  skill:
+    type: word_order
+    name: Frequency after be
+  concepts:
+  - id: frequency-after
+    pattern: predicate -[cop|aux]-> be; predicate -[advmod]-> adverb; be < adverb
+    be: am/is/are
+    adverb: <FrequencyAdverb>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    text: frequency after
+- name: Describing a colleague
+  kind: skill
+  skill:
+    type: word_order
+    name: Describing a colleague
+  concepts:
+  - id: adjective-before-person
+    pattern: noun -[amod]-> adjective; adjective << noun
+    adjective: <Workplace adjectives>
+    noun: <PersonNoun>
+    text: adjective before person

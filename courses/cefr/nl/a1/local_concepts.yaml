@@ -1,0 +1,224 @@
+concept_sets:
+- name: Asking and paying prices
+  kind: communicative_expression
+  concepts:
+  - text: hoeveel kost dit
+    sense: vraag naar de prijs van een aangewezen artikel
+- name: Asking for names
+  kind: communicative_expression
+  concepts:
+  - text: hoe heet je
+    sense: informele vraag naar de naam van de ander
+- name: Making and answering requests
+  kind: communicative_expression
+  concepts:
+  - text: kunt u mij helpen
+    sense: beleefd verzoek om hulp van de ander
+- name: Repairing communication
+  kind: communicative_expression
+  concepts:
+  - text: ik begrijp het niet
+    sense: mededeling dat een uitleg of uitspraak niet begrepen wordt
+  - text: kunt u dat herhalen
+    sense: beleefd verzoek om iets opnieuw te zeggen
+- name: Saying where you are from
+  kind: communicative_expression
+  concepts:
+  - text: waar kom je vandaan
+    sense: informele vraag naar de herkomst van de ander
+- name: Saying where you live
+  kind: communicative_expression
+  concepts:
+  - text: waar woon je
+    sense: informele vraag naar de woonplaats van de ander
+- name: Talking about days
+  kind: communicative_expression
+  concepts:
+  - text: welke dag is het
+    sense: vraag naar de huidige dag van de week
+- name: Vragen en zeggen wat iets is
+  kind: communicative_expression
+  concepts:
+  - text: wat is dit
+    sense: vraag naar de identiteit van een onbekend voorwerp
+- name: Een eenvoudige winkelbestelling doen
+  kind: communicative_expression
+  description: In een winkel om een product of hoeveelheid vragen en de bestelling
+    afronden.
+  concepts:
+  - text: Dat is alles.
+    sense: formule waarmee iemand aangeeft dat de bestelling compleet is
+- name: Een eenvoudige afspraak maken
+  kind: communicative_expression
+  concepts:
+  - text: Nee, dan kan ik niet.
+    sense: afwijzing van een tijdstip waarop iemand niet beschikbaar is
+- name: Bij de apotheek om hulp vragen
+  kind: communicative_expression
+  concepts:
+  - text: Hoe vaak moet ik dit nemen?
+    sense: vraag naar hoe vaak een geneesmiddel gebruikt moet worden
+- name: In een noodgeval om hulp vragen
+  kind: communicative_expression
+  concepts:
+  - text: Ik heb een dokter nodig.
+    sense: dringend verzoek om medische hulp
+    pattern:
+      any_of:
+      - nodig -[nsubj]-> ik; nodig -[aux]-> heb; ik << heb
+      - heb -[nsubj]-> ik; heb -[xcomp|advmod]-> nodig; ik << heb
+    ik: ik
+    heb: heb
+    nodig: nodig
+  - text: Het is een noodgeval.
+    sense: waarschuwing dat onmiddellijke hulp nodig is
+- name: Naar de huidige locatie vragen
+  kind: communicative_expression
+  concepts:
+  - text: waar ben je
+    sense: informele vraag naar de huidige locatie van de ander
+- name: Over vrije tijd praten
+  kind: communicative_expression
+  concepts:
+  - text: wat doe je in je vrije tijd
+    sense: informele vraag naar activiteiten buiten werk of verplichtingen
+- name: Naar leeftijd vragen
+  kind: communicative_expression
+  concepts:
+  - text: hoe oud ben je
+    sense: informele vraag naar iemands leeftijd
+- name: Naar iemands identiteit vragen
+  kind: communicative_expression
+  description: Vragen wie een aanwezige of genoemde persoon is.
+  concepts:
+  - text: wie is dit
+    sense: vraag naar de identiteit van een aanwezige persoon
+- name: Persoonsnamen
+  kind: lexical
+  description: Incidentele eigennamen als concrete voorbeeldinvulling. Ze tellen niet
+    als leertarget; de omringende taal en slotfunctie worden wel onderwezen.
+  support_only: true
+  prerequisites: []
+  concepts:
+  - kind: lexical
+    id: name-anna
+    text: Anna
+    sense: de voornaam Anna
+    pos: proper_noun
+  - kind: lexical
+    id: name-thomas
+    text: Thomas
+    sense: de voornaam Thomas
+    pos: proper_noun
+  concept_sets: []
+  templates: []
+- name: Nederlandse steden
+  kind: lexical
+  description: Incidentele eigennamen als concrete voorbeeldinvulling. Ze tellen niet
+    als leertarget; de omringende taal en slotfunctie worden wel onderwezen.
+  support_only: true
+  prerequisites: []
+  concepts:
+  - kind: lexical
+    id: city-amsterdam
+    text: Amsterdam
+    sense: de stad Amsterdam
+    pos: proper_noun
+  - kind: lexical
+    id: city-utrecht
+    text: Utrecht
+    sense: de stad Utrecht
+    pos: proper_noun
+  concept_sets: []
+  templates: []
+- name: Hulp toezeggen in een noodgeval
+  kind: communicative_expression
+  description: Achtergrondreactie van de telefonist; geen productief leerdoel voor
+    de beller.
+  support_only: true
+  prerequisites: []
+  concepts:
+  - kind: communicative_expression
+    text: Ik stuur hulp.
+    sense: geruststellende mededeling dat hulp onderweg wordt gestuurd
+  concept_sets: []
+  templates: []
+- name: Fictieve registratiegegevens
+  kind: lexical
+  support_only: true
+  prerequisites: []
+  concepts:
+  - kind: lexical
+    text: Bos
+    sense: fictieve achternaam in registratieoefeningen
+    pos: proper_noun
+  - kind: lexical
+    text: Parkstraat
+    sense: straatnaam in een fictief oefenadres
+    pos: proper_noun
+  concept_sets: []
+  templates: []
+- name: Email example domain labels
+  kind: lexical
+  support_only: true
+  prerequisites: []
+  concepts:
+  - kind: lexical
+    id: nl-email-example
+    text: example
+    sense: domeinlabel in een opgegeven fictief e-mailadres
+  - kind: lexical
+    id: nl-email-com
+    text: com
+    sense: domeinlabel in een opgegeven fictief e-mailadres
+  concept_sets: []
+  templates: []
+- name: Example email addresses
+  kind: lexical
+  support_only: true
+  prerequisites: []
+  concepts:
+  - kind: lexical
+    id: nl-sample-email-anna
+    text: anna@example.com
+    sense: fictief e-mailadres dat als voorbeeld voor contactgegevens is gegeven
+    decomposition: '[anna](concept:name-anna) [apenstaartje](concept:nl-email-at)
+      [example](concept:nl-email-example) [punt](concept:nl-email-dot) [com](concept:nl-email-com)'
+  concept_sets: []
+  templates: []
+- name: Korte sociale reacties
+  kind: communicative_expression
+  description: Incidentele reacties van de gesprekspartner; deze taakreeks toetst
+    ze niet als leerderantwoord.
+  support_only: true
+  prerequisites: []
+  concepts:
+  - kind: communicative_expression
+    text: oké
+    sense: korte reactie waarmee iemand instemt
+  - kind: communicative_expression
+    text: leuk
+    sense: korte positieve reactie waarmee iemand waardering of plezier uitdrukt
+  - kind: communicative_expression
+    text: dank je
+    sense: informele formule om iemand te bedanken
+  - kind: communicative_expression
+    text: graag gedaan
+    sense: vriendelijke reactie op een bedankje
+  concept_sets: []
+  templates: []
+- name: Hulp aanbieden en behoeften uitvragen
+  kind: communicative_expression
+  description: Incidentele openingsvragen van dienstverleners. De situaties leggen
+    de eigen hulpvraag uit; deze openingsformules zijn geen getoetste leerdertaal.
+  support_only: true
+  prerequisites: []
+  concepts:
+  - kind: communicative_expression
+    text: kan ik u helpen
+    sense: beleefd aanbod om de ander te helpen
+  - kind: communicative_expression
+    text: waarmee kan ik u helpen
+    sense: beleefde vraag naar de hulp die iemand nodig heeft
+  concept_sets: []
+  templates: []

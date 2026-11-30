@@ -1,0 +1,89 @@
+task: cefr.a1.nl.naar-hotelfaciliteiten-vragen
+outcome: ask about hotel internet access and the breakfast time
+level_outcome_refs:
+- understand-short-direct-speech
+- exchange-concrete-information
+- handle-basic-service-transaction
+register: formal
+lessons:
+- type: core
+  title: Is er wifi?
+  introduction: Ask whether Wi-Fi is available, ask for its password and find out the breakfast time. Reuse the prepared presence and question patterns. Distinguish is linking a value from is saying when an event takes place.
+  concepts:
+  - hotel-wifi
+  - hotel-password
+  - hotel-breakfast
+  - zijn-event
+  - question-what-value
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - hotel-wifi
+    id: ex_c4a3b448
+    explanation: '`Wifi` is wireless internet access. Use the prepared presence question: `Is er wifi?` Unlike `een supermarkt`, this uncounted service does not take `een`; keep singular `is`. This asks whether the service is available.'
+    text: Is er wifi?
+    annotated_text: '[Is er [wifi](concept:hotel-wifi)](concept:existential-singular-question)?'
+  - type: utterance
+    id: wifi-present
+    text: Er is wifi.
+    annotated_text: '[Er is [wifi](concept:hotel-wifi)](concept:existential-singular).'
+  - type: presentation
+    presentation_concepts:
+    - hotel-password
+    - question-what-value
+    id: ex_013fced5
+    explanation: '`Het wifiwachtwoord` is the Wi-Fi password. `Wat` asks for its unknown value, such as a word or code. The known subject is `het wifiwachtwoord`; put `wat` before `is` and that subject. The same question part can ask `Wat is het telefoonnummer?` for a phone number.'
+    text: Wat is het wifiwachtwoord?
+    annotated_text: '[[Wat](concept:question-what-value) [is](concept:zijn-copula) [het wifiwachtwoord](concept:hotel-password)](concept:wh-question-order)?'
+  - type: utterance
+    id: value-question-transfer
+    text: Wat is het telefoonnummer?
+    annotated_text: '[[Wat](concept:question-what-value) [is](concept:zijn-copula) [het telefoonnummer](concept:het telefoonnummer)](concept:wh-question-order)?'
+  - type: presentation
+    presentation_concepts:
+    - hotel-breakfast
+    - zijn-event
+    id: breakfast-event
+    explanation: '`Het ontbijt` is breakfast. Here `zijn` says when an event takes place: `Het ontbijt is om acht uur`. Use `is` for the singular event. This is a scheduled meal, not a description of its size or a statement that a person is at a place.'
+    text: Het ontbijt is om acht uur.
+    annotated_text: '[Het ontbijt](concept:hotel-breakfast) [is](concept:zijn-event) [om [acht](concept:acht) uur](concept:om <uur> uur).'
+  - type: utterance
+    id: ex_d85dcc02
+    text: Hoe laat is het ontbijt?
+    annotated_text: '[[Hoe laat](concept:question-clock-time) [is](concept:zijn-event) [het ontbijt](concept:hotel-breakfast)](concept:wh-question-order)?'
+  - type: utterance
+    id: breakfast-other-time
+    text: Het ontbijt is om half negen.
+    annotated_text: '[Het ontbijt](concept:hotel-breakfast) [is](concept:zijn-event) [om [half [negen](concept:negen)](concept:half <uur>)](concept:om <tijdstip>).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Wifi en ontbijt in het hotel
+    setting: You have checked in. Ask the receptionist about internet access and the time of the hotel breakfast.
+    turns:
+    - role: receptionist
+      text: Kan ik u helpen?
+      annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
+    - role: learner
+      expect: Is er wifi?
+      expect_annotated_text: '[Is er [wifi](concept:hotel-wifi)](concept:existential-singular-question)?'
+    - role: receptionist
+      text: Ja.
+      annotated_text: '[Ja](concept:ja).'
+    - role: learner
+      expect: Wat is het wifiwachtwoord?
+      expect_annotated_text: '[[Wat](concept:question-what-value) [is](concept:zijn-copula) [het wifiwachtwoord](concept:hotel-password)](concept:wh-question-order)?'
+    - role: receptionist
+      text: Nederland.
+      annotated_text: '[Nederland](concept:Nederland).'
+    - role: learner
+      expect: Hoe laat is het ontbijt?
+      expect_annotated_text: '[[Hoe laat](concept:question-clock-time) [is](concept:zijn-event) [het ontbijt](concept:hotel-breakfast)](concept:wh-question-order)?'
+    - role: receptionist
+      text: Om acht uur.
+      annotated_text: '[Om [acht](concept:acht) uur](concept:om <uur> uur).'
+    - role: learner
+      expect: Dank u wel.
+      expect_annotated_text: '[Dank u wel](concept:dank u wel).'

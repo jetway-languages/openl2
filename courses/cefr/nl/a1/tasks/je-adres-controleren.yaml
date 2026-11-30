@@ -1,0 +1,99 @@
+task: cefr.a1.nl.je-adres-controleren
+outcome: give a street address, correct a wrong house number and identify the postcode field on a registration form
+level_outcome_refs:
+- exchange-basic-personal-information
+- write-basic-information-or-message
+- repair-understanding
+register: informal
+lessons:
+- type: core
+  title: Mijn adres is Parkstraat drieëntwintig.
+  introduction: 'Reuse the same contact-detail question and answer with four new address fields: `het adres` (address), `de postcode` (postcode), `de straat` (street) and `het nummer` (house number here). Give one value at a time.'
+  concepts:
+  - het adres
+  - de postcode
+  - de straat
+  - het nummer
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - het adres
+    id: ask-address
+    explanation: '`Het adres` is the address. Ask `Wat is het adres?` when the person''s registration entry is already clear. The same question order works with `de postcode`.'
+    text: Wat is het adres?
+    annotated_text: '[Wat is [het adres](concept:het adres)?](concept:Wat is <registratiegegeven>?)'
+  - type: presentation
+    presentation_concepts:
+    - het adres
+    id: give-address
+    explanation: '`Mijn adres is ...` gives where you live. Say the street name, then the house number. `Parkstraat drieëntwintig` is a fictional street address; 23 is `drieëntwintig`, not `tweeëndertig` (32).'
+    text: Mijn adres is Parkstraat drieëntwintig.
+    annotated_text: '[Mijn [adres](concept:het adres) is [Parkstraat](concept:Parkstraat) [[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+  - type: presentation
+    presentation_concepts:
+    - de straat
+    id: check-street
+    explanation: '`De straat` is the street. Ask `Wat is de straat?` when you need that part of an address separately; the answer gives the street''s name.'
+    text: Wat is de straat?
+    annotated_text: '[Wat is [de straat](concept:de straat)?](concept:Wat is <registratiegegeven>?)'
+  - type: presentation
+    presentation_concepts:
+    - het nummer
+    id: check-house-number
+    explanation: '`Het nummer` is the number identifying the house in this address. `Wat is het nummer?` asks for that number separately.'
+    text: Wat is het nummer?
+    annotated_text: '[Wat is [het nummer](concept:het nummer)?](concept:Wat is <registratiegegeven>?)'
+  - type: presentation
+    presentation_concepts:
+    - de postcode
+    id: check-postcode
+    explanation: De postcode is the postal code. Wat is de postcode? asks for that field. In this exchange, the code is already on your form; hand the form to the organiser rather than reading its characters aloud.
+    text: Wat is de postcode?
+    annotated_text: '[Wat is [de postcode](concept:de postcode)?](concept:Wat is <registratiegegeven>?)'
+  - type: utterance
+    id: correct-number
+    text: Dat klopt niet. drieëntwintig.
+    annotated_text: '[Dat klopt niet.](concept:Dat klopt niet.) [[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>).'
+  - type: utterance
+    id: alternative-house-number
+    text: Mijn adres is Parkstraat vierendertig.
+    annotated_text: '[Mijn [adres](concept:het adres) is [Parkstraat](concept:Parkstraat) [[vier](concept:vier)en[dertig](concept:dertig)](concept:<eenheid>en<tiental>).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+  - type: utterance
+    id: show-postcode-field
+    text: Hier alstublieft.
+    annotated_text: '[Hier alstublieft](concept:hier alstublieft).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Het adres op de clublijst
+    setting: A club organiser checks your registration entry. Your fictional street address is Parkstraat drieëntwintig. Correct the transposed house number. Your postcode is already printed on the form; hand over the form when asked for it. Give your surname Bos without spelling it.
+    turns:
+    - role: organiser
+      text: Wat is het adres?
+      annotated_text: '[Wat is [het adres](concept:het adres)?](concept:Wat is <registratiegegeven>?)'
+    - role: learner
+      expect: Mijn adres is Parkstraat drieëntwintig.
+      expect_annotated_text: '[Mijn [adres](concept:het adres) is [Parkstraat](concept:Parkstraat) [[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+    - role: organiser
+      text: Parkstraat tweeëndertig. Klopt dat?
+      annotated_text: '[Parkstraat](concept:Parkstraat) [[twee](concept:twee)ën[dertig](concept:dertig)](concept:<eenheid>ën<tiental>). [Klopt dat](concept:klopt dat)?'
+    - role: learner
+      expect: Dat klopt niet. drieëntwintig.
+      expect_annotated_text: '[Dat klopt niet.](concept:Dat klopt niet.) [[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>).'
+    - role: organiser
+      text: Wat is de postcode?
+      annotated_text: '[Wat is [de postcode](concept:de postcode)?](concept:Wat is <registratiegegeven>?)'
+    - role: learner
+      expect: Hier alstublieft.
+      expect_annotated_text: '[Hier alstublieft](concept:hier alstublieft).'
+    - role: organiser
+      text: Wat is de achternaam?
+      annotated_text: '[Wat is [de achternaam](concept:registration-last-name)?](concept:Wat is <registratiegegeven>?)'
+    - role: learner
+      expect: Mijn achternaam is Bos.
+      expect_annotated_text: '[Mijn [achternaam](concept:registration-last-name) is [Bos](concept:Bos).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+    - role: organiser
+      text: Dank je.
+      annotated_text: '[Dank je](concept:dank je).'

@@ -1,0 +1,125 @@
+"""Read-only, bounded material review using the local viewer's representation."""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal
+
+from pydantic import Field
+
+from openl2.courses.exercise_preview import REVIEW_BOUNDARY, preview_exercise, preview_integrative_lesson
+from openl2.courses.inventory_models import ConceptKind
+from openl2.courses.repository import LevelRepository
+from openl2.courses.task_material_text import build_context_concept_catalog
+from openl2.mcp.audit_tools import _context, _workspace
+from openl2.mcp.payloads import WireModel
+
+
+class DeclaredTeachingTarget(WireModel):
+    ref: str
+    text: str | None = None
+    kind: ConceptKind | None = None
+    sense: str | None = None
+    skill: str | None = None
+
+
+class MaterialReviewerMetadata(WireModel):
+    declared_teaching_targets: list[DeclaredTeachingTarget]
+
+
+class MaterialReviewItem(WireModel):
+    level: str
+    task_id: str
+    lesson: str
+    exercise_id: str | None = None
+    lesson_introduction: str | None = None
+    markdown: str
+    reviewer_metadata: MaterialReviewerMetadata | None = None
+
+
+class MaterialReviewResponse(WireModel):
+    course: str
+    track: str
+    levels: list[str]
+    boundary: str
+    items: list[MaterialReviewItem]
+    total: int
+    offset: int
+    limit: int
+    returned: int
+    next_offset: int | None = None
+    mutated: Literal[False] = False
+
+
+def render_course_material(
+    course: str,
+    level: str = "",
+    track: str = "",
+    task_id: str = "",
+    exercise_id: str = "",
+    offset: Annotated[int, Field(ge=0)] = 0,
+    limit: Annotated[int, Field(ge=1, le=50)] = 20,
+) -> MaterialReviewResponse:
+    """Review authored exercises and integrative lessons as functional Markdown.
+
+    Uses the same rendering as the local viewer. Pass level='all' for a track,
+    task_id for one task, or task_id plus exercise_id for one exercise. Pages
+    follow authored order, not Jetway scheduling. Missing instructions stay
+    missing; no multiple-choice, cloze or modality-specific prompts are generated.
+    """
+    if offset < 0 or not 1 <= limit <= 50:
+        raise ValueError("offset must be nonnegative and limit must be between 1 and 50")
+    if exercise_id and not task_id:
+        raise ValueError("exercise_id requires task_id")
+    workspace = _workspace(course, level, track)
+    context = _context(course, workspace, level)
+    catalog = build_context_concept_catalog(workspace.level(workspace.focus).context())
+    levels = list(workspace.level_names) if level.strip().lower() in {"all", "course"} else [workspace.focus]
+    items: list[MaterialReviewItem] = []
+    matched_tasks = 0
+    for level_name in levels:
+        sources = LevelRepository(workspace.level(level_name).level_dir).load_level_tasks(required=False).tasks
+        for source in sources:
+            if task_id and task_id not in {source.task_id, source.task_id.rsplit(".", 1)[-1]}:
+                continue
+            matched_tasks += 1
+            for lesson in source.document.lessons:
+                lesson_key = f"{lesson.type}:{lesson.name}" if lesson.type in {"expansion", "listening", "video", "writing"} else lesson.type
+                if lesson.type in {"core", "expansion"}:
+                    for index, exercise in enumerate(lesson.exercises):
+                        key = exercise.id or f"legacy:{lesson_key}:{index}"
+                        if exercise_id and key != exercise_id:
+                            continue
+                        items.append(MaterialReviewItem(
+                            level=level_name, task_id=source.task_id, lesson=lesson_key,
+                            exercise_id=key, lesson_introduction=lesson.introduction,
+                            markdown=preview_exercise(exercise).markdown(key),
+                            reviewer_metadata=MaterialReviewerMetadata(declared_teaching_targets=[
+                                DeclaredTeachingTarget(
+                                    ref=ref,
+                                    text=catalog.get(ref, {}).get("concept"),
+                                    kind=catalog.get(ref, {}).get("kind"),
+                                    sense=catalog.get(ref, {}).get("concept_sense") or None,
+                                    skill=catalog.get(ref, {}).get("skill") or None,
+                                )
+                                for ref in exercise.presentation_concepts
+                            ]) if exercise.type == "presentation" else None,
+                        ))
+                elif not exercise_id:
+                    review = preview_integrative_lesson(lesson)
+                    assert review is not None
+                    items.append(MaterialReviewItem(
+                        level=level_name, task_id=source.task_id, lesson=lesson_key,
+                        markdown=review.markdown(lesson_key),
+                    ))
+    if task_id and not matched_tasks:
+        raise KeyError(f"Unknown task {task_id!r}")
+    if task_id and matched_tasks > 1:
+        raise ValueError(f"Task {task_id!r} is ambiguous; specify its level or full ID")
+    if exercise_id and not items:
+        raise KeyError(f"Unknown exercise {exercise_id!r} in task {task_id!r}")
+    page = items[offset:offset + limit]
+    return MaterialReviewResponse(
+        course=context["course"], track=context["track"], levels=levels, boundary=REVIEW_BOUNDARY,
+        items=page, total=len(items), offset=offset, limit=limit, returned=len(page),
+        next_offset=offset + len(page) if offset + len(page) < len(items) else None,
+    )

@@ -1,0 +1,75 @@
+task: jlpt.n5.ja-jp.shop-and-ask-prices
+outcome: point to items with demonstratives, ask prices, and complete a simple purchase
+level_outcome_refs:
+- shopping-and-prices
+register: formal
+lessons:
+- type: core
+  title: これはいくらですか。
+  concepts:
+  - expr-sumimasen
+  - ja-dem-kore
+  - ja-interrog-ikura
+  - ja-part-ka
+  - lex-en
+  - expr-arigatou-gozaimasu
+  exercises:
+  - type: presentation
+    id: ex_n5_t3_p1
+    presentation_concepts:
+    - expr-sumimasen
+    - ja-dem-kore
+    - ja-interrog-ikura
+    - ja-part-ka
+    explanation: '`すみません` politely gets attention. `これはいくらですか` asks ''How much is this?'' with question particle `か`.'
+    text: すみません。これはいくらですか。
+    annotated_text: '[すみません](concept:expr-sumimasen)。[これ](concept:ja-dem-kore)[は](concept:ja-part-wa)[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+  - type: presentation
+    id: ex_n5_t3_p2
+    presentation_concepts:
+    - lex-en
+    - expr-arigatou-gozaimasu
+    explanation: '`円` is yen. Thank the clerk with `ありがとうございます`.'
+    text: 三百円です。ありがとうございます。
+    annotated_text: 三百[円](concept:lex-en)[です](concept:ja-copula-desu)。[ありがとうございます](concept:expr-arigatou-gozaimasu)。
+  - type: utterance
+    id: ex_n5_t3_u1
+    text: すみません。これは三百円ですか。
+    annotated_text: '[すみません](concept:expr-sumimasen)。[これ](concept:ja-dem-kore)[は](concept:ja-part-wa)三百[円](concept:lex-en)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+  - type: utterance
+    id: ex_n5_t3_u2
+    text: 二百円ですね。これをお願いします。ありがとうございます。
+    annotated_text: 二百[円](concept:lex-en)[です](concept:ja-copula-desu)ね。[これ](concept:ja-dem-kore)[を](concept:ja-part-o)[お願いします](concept:expr-onegaishimasu)。[ありがとうございます](concept:expr-arigatou-gozaimasu)。
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 店で買い物をする
+    setting: You are asking the price of an item at a small shop and buying it.
+    turns:
+    - role: learner
+      expect: すみません。これはいくらですか。
+      expect_annotated_text: '[すみません](concept:expr-sumimasen)。[これ](concept:ja-dem-kore)[は](concept:ja-part-wa)[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: staff
+      text: 二百円です。
+      annotated_text: 二百[円](concept:lex-en)[です](concept:ja-copula-desu)。
+    - role: learner
+      expect: これをお願いします。ありがとうございます。
+      expect_annotated_text: '[これ](concept:ja-dem-kore)[を](concept:ja-part-o)[お願いします](concept:expr-onegaishimasu)。[ありがとうございます](concept:expr-arigatou-gozaimasu)。'
+- type: expansion
+  name: items-and-prices
+  title: このりんごは安いです。この本は高いです。
+  concepts:
+  - lex-ringo
+  - lex-hon
+  - lex-yasui
+  - lex-takai
+  exercises:
+  - type: utterance
+    id: ex_n5_t3_eu1
+    text: このりんごは安いです。二百円です。
+    annotated_text: この[りんご](concept:lex-ringo)[は](concept:ja-part-wa)[安い](concept:lex-yasui)[です](concept:ja-copula-desu)。二百[円](concept:lex-en)[です](concept:ja-copula-desu)。
+  - type: utterance
+    id: ex_n5_t3_eu2
+    text: この本は高いですか。いくらですか。
+    annotated_text: この[本](concept:lex-hon)[は](concept:ja-part-wa)[高い](concept:lex-takai)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。

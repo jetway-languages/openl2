@@ -1,0 +1,597 @@
+concept_sets:
+- name: Presentarse con me llamo y soy
+  kind: skill
+  skill:
+    type: construction
+    name: Presentarse con me llamo y soy
+    description: Introduce yourself by giving your name with me llamo or soy.
+  concepts:
+  - id: me-llamo-nombre
+    text: Me llamo <nombre>.
+    sense: Decir el propio nombre al presentarse
+    pattern: verb -[expl:pv|iobj|obj]-> me; verb -[obj|xcomp|nsubj]-> name; me << verb; verb << name
+    me: me
+    verb: llamo
+    name: <PROPN|NOUN>
+  - id: soy-nombre
+    text: Soy <nombre>.
+    sense: Presentarse diciendo el propio nombre con ser
+    pattern: name -[cop]-> copula; copula << name
+    copula: soy
+    name: <PROPN>
+- name: Usar hay para indicar existencia
+  kind: skill
+  skill:
+    type: construction
+    name: Usar hay para indicar existencia
+    description: Indicar si algo existe o está disponible sin hacer concordar hay con el nombre.
+  concepts:
+  - id: hay-existencia
+    text: hay
+    sense: Presenta como existente o disponible lo que se menciona
+    pattern: verbo; ! verbo -[xcomp]-> <VERB, VerbForm=Inf>
+    verbo: hay
+- name: Expresar planes con ir a
+  kind: skill
+  skill:
+    type: construction
+    name: Expresar planes con ir a
+    description: Usar el presente de ir más a e infinitivo para anunciar una intención o una previsión
+      cercana.
+  concepts:
+  - id: ir-a-plan
+    text: ir a <infinitivo>
+    sense: Presenta una acción prevista o próxima
+    pattern:
+      any_of:
+      - ir -[xcomp]-> accion; accion -[mark|case]-> a; ir << a; a << accion
+      - accion -[aux]-> ir; accion -[mark|case]-> a; ir << a; a << accion
+    ir: <VERB|AUX, lemma=ir, Tense=Pres, Mood=Ind, VerbForm=Fin>
+    accion: <VERB, VerbForm=Inf>
+    a: a
+- name: Describir una acción en curso con estar y gerundio
+  kind: skill
+  skill:
+    type: construction
+    name: Describir una acción en curso con estar y gerundio
+    description: Presentar una actividad que está en desarrollo en el tiempo indicado por estar.
+  concepts:
+  - id: estar-gerundio
+    text: estar <gerundio>
+    sense: Presenta una acción en progreso
+    pattern:
+      any_of:
+      - accion -[aux]-> estar; estar << accion
+      - estar -[xcomp]-> accion; estar << accion
+      - primera -[aux]-> estar; primera -[conj]-> accion; estar << primera; primera << accion; ! accion
+        -[aux|cop]-> _; ! accion -[nsubj|csubj]-> _
+      - estar -[xcomp]-> primera; primera -[conj]-> accion; estar << primera; primera << accion; ! accion
+        -[aux|cop]-> _; ! accion -[nsubj|csubj]-> _
+    estar: <VERB|AUX, lemma=estar, VerbForm=Fin>
+    accion: <VERB, VerbForm=Ger>
+    primera: <VERB, VerbForm=Ger>
+- name: Indicar gustos con gustar
+  kind: skill
+  skill:
+    type: construction
+    name: Indicar gustos con gustar
+    description: Identificar a quien siente el gusto y hacer concordar gusta o gustan con lo que le agrada.
+  concepts:
+  - id: gustar-singular
+    text: Clítico dativo gusta <sustantivo> singular
+    sense: Indica que a alguien le agrada una cosa singular
+    pattern: gusto -[iobj|obj|expl|obl:arg]-> persona; gusto -[nsubj]-> cosa
+    gusto: gusta
+    persona: me/te/le/nos/les
+    cosa: <NOUN|PROPN, Number=Sing>
+  - id: gustar-plural
+    text: Clítico dativo gustan <sustantivo> plural
+    sense: Indica que a alguien le agradan varias cosas
+    pattern: gusto -[iobj|obj|expl|obl:arg]-> persona; gusto -[nsubj]-> cosa
+    gusto: gustan
+    persona: me/te/le/nos/les
+    cosa: <NOUN, Number=Plur>
+  - id: gustar-infinitivo
+    text: Clítico dativo gusta <infinitivo>
+    sense: Indica que a alguien le agrada una actividad
+    pattern: gusto -[iobj|obj|expl|obl:arg]-> persona; gusto -[csubj|xcomp]-> actividad
+    gusto: gusta
+    persona: me/te/le/nos/les
+    actividad: <VERB, VerbForm=Inf>
+- name: Describir dolor con doler
+  kind: skill
+  skill:
+    type: construction
+    name: Describir dolor con doler
+    description: Identificar a quien siente el dolor y concordar duele o duelen con la parte afectada.
+  concepts:
+  - id: doler-singular
+    text: Clítico dativo duele <sustantivo> singular
+    sense: Identifica una sola parte afectada por dolor
+    pattern: dolor -[iobj|obj|expl]-> persona; dolor -[nsubj]-> parte
+    dolor: duele
+    persona: me/te/le/nos/les
+    parte: <NOUN, Number=Sing>
+  - id: doler-plural
+    text: Clítico dativo duelen <sustantivo> plural
+    sense: Identifica varias partes afectadas por dolor
+    pattern: dolor -[iobj|obj|expl]-> persona; dolor -[nsubj]-> parte
+    dolor: duelen
+    persona: me/te/le/nos/les
+    parte: <NOUN, Number=Plur>
+- name: Comparar dos referentes
+  kind: skill
+  skill:
+    type: construction
+    name: Comparar dos referentes
+    description: Expresar una diferencia o igualdad de grado entre dos referentes.
+  concepts:
+  - id: mas-adjetivo-que
+    text: <referente> ser más <adjetivo> que <referente>
+    sense: Compara dos referentes indicando que el primero tiene una cualidad en mayor grado
+    pattern: calidad -[nsubj]-> primero; calidad -[cop]-> ser; calidad -[advmod]-> grado; calidad -[nmod|obl]->
+      referencia; referencia -[case|mark]-> que
+    calidad: <ADJ>
+    primero: <NOUN|PROPN|PRON>
+    ser: <VERB|AUX, lemma=ser|estar, VerbForm=Fin>
+    grado: más
+    referencia: <NOUN|PROPN|PRON>
+    que: que
+  - id: menos-adjetivo-que
+    text: <referente> ser menos <adjetivo> que <referente>
+    sense: Compara dos referentes indicando que el primero tiene una cualidad en menor grado
+    pattern: calidad -[nsubj]-> primero; calidad -[cop]-> ser; calidad -[advmod]-> grado; calidad -[nmod|obl]->
+      referencia; referencia -[case|mark]-> que
+    calidad: <ADJ>
+    primero: <NOUN|PROPN|PRON>
+    ser: <VERB|AUX, lemma=ser|estar, VerbForm=Fin>
+    grado: menos
+    referencia: <NOUN|PROPN|PRON>
+    que: que
+  - id: tan-adjetivo-como
+    text: tan <adjetivo> como <referente>
+    sense: Indica un grado igual o comparable de una cualidad
+    pattern:
+      any_of:
+      - calidad -[advmod]-> tan; calidad -[nmod|obl|advcl]-> referencia; referencia -[case|mark]-> como;
+        tan < calidad; calidad << como
+      - calidad -[advmod]-> tan; tan < calidad
+    tan: tan
+    calidad: <ADJ|ADV>
+    como: como
+    referencia: <NOUN|PROPN|PRON|VERB>
+  - id: mejor-que
+    text: mejor que <referente>
+    sense: Valora un referente de manera más favorable que otro
+    pattern:
+      any_of:
+      - comp -[nmod|obl|advcl]-> referencia; referencia -[case|mark]-> que; comp < que; que << referencia
+      - comp -[fixed|case]-> que; comp < que
+    comp: mejor
+    que: que
+    referencia: <NOUN|PROPN|PRON|VERB|ADJ>
+  - id: peor-que
+    text: peor que <referente>
+    sense: Valora un referente de manera menos favorable que otro
+    pattern:
+      any_of:
+      - comp -[nmod|obl|advcl]-> referencia; referencia -[case|mark]-> que; comp < que; que << referencia
+      - comp -[fixed|case]-> que; comp < que
+    comp: peor
+    que: que
+    referencia: <NOUN|PROPN|PRON|VERB|ADJ>
+- name: Expresar intención, posibilidad y obligación con infinitivo
+  kind: skill
+  skill:
+    type: construction
+    name: Expresar intención, posibilidad y obligación con infinitivo
+    description: Relacionar una acción en infinitivo con la intención, la posibilidad, la obligación o
+      la necesidad.
+  concepts:
+  - id: querer-infinitivo
+    text: querer <infinitivo>
+    sense: Presenta una acción que el sujeto desea realizar
+    pattern:
+      any_of:
+      - modal -[xcomp]-> accion; modal << accion
+      - accion -[aux]-> modal; modal << accion
+    modal: <VERB|AUX, lemma=querer, VerbForm=Fin>
+    accion: <VERB, VerbForm=Inf>
+  - id: poder-infinitivo
+    text: poder <infinitivo>
+    sense: Presenta una acción como posible, permitida o al alcance del sujeto
+    pattern:
+      any_of:
+      - modal -[xcomp]-> accion; modal << accion
+      - accion -[aux]-> modal; modal << accion
+    modal: <VERB|AUX, lemma=poder, VerbForm=Fin>
+    accion: <VERB, VerbForm=Inf>
+  - id: deber-infinitivo
+    text: deber <infinitivo>
+    sense: Indica que una acción es aconsejable u obligatoria
+    pattern:
+      any_of:
+      - modal -[xcomp]-> accion; modal << accion
+      - accion -[aux]-> modal; modal << accion
+    modal: <VERB|AUX, lemma=deber, VerbForm=Fin>
+    accion: <VERB, VerbForm=Inf>
+  - id: necesitar-infinitivo
+    text: necesitar <infinitivo>
+    sense: Presenta una acción que el sujeto necesita llevar a cabo
+    pattern:
+      any_of:
+      - modal -[xcomp]-> accion; modal << accion
+      - accion -[aux]-> modal; modal << accion
+    modal: <VERB|AUX, lemma=necesitar, VerbForm=Fin>
+    accion: <VERB, VerbForm=Inf>
+  - id: tener-que
+    text: tener que <infinitivo>
+    sense: Presenta una acción como necesaria para el sujeto
+    pattern:
+      any_of:
+      - modal -[xcomp]-> accion; accion -[mark]-> que; modal << que; que << accion
+      - accion -[aux]-> modal; accion -[mark]-> que; modal << que; que << accion
+    modal: <VERB|AUX, lemma=tener, VerbForm=Fin>
+    que: que
+    accion: <VERB, VerbForm=Inf>
+  - id: hay-que
+    text: hay que <infinitivo>
+    sense: Expresa una necesidad u obligación sin identificar a la persona responsable
+    pattern: modal -[xcomp]-> accion; accion -[mark]-> que; modal << que; que << accion
+    modal: hay
+    que: que
+    accion: <VERB, VerbForm=Inf>
+- name: Informar sobre una actividad recién iniciada, concluida o retomada
+  kind: skill
+  skill:
+    type: construction
+    name: Informar sobre una actividad recién iniciada, concluida o retomada
+    description: Marcar la fase de una actividad con una perífrasis de infinitivo.
+  concepts:
+  - id: acabar-de
+    text: acabar de <infinitivo>
+    sense: Presenta una acción como ocurrida muy poco antes del momento de referencia
+    pattern:
+      any_of:
+      - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+      - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    fase: <VERB|AUX, lemma=acabar>
+    accion: <VERB, VerbForm=Inf>
+    enlace: de
+  - id: empezar-a
+    text: empezar a <infinitivo>
+    sense: Marca el comienzo de una actividad
+    pattern:
+      any_of:
+      - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+      - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    fase: <VERB|AUX, lemma=empezar>
+    accion: <VERB, VerbForm=Inf>
+    enlace: a
+  - id: dejar-de
+    text: dejar de <infinitivo>
+    sense: Marca que una actividad se interrumpe o termina
+    pattern:
+      any_of:
+      - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+      - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    fase: <VERB|AUX, lemma=dejar>
+    accion: <VERB, VerbForm=Inf>
+    enlace: de
+  - id: volver-a
+    text: volver a <infinitivo>
+    sense: Marca que una acción se realiza otra vez
+    pattern:
+      any_of:
+      - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+      - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    fase: <VERB|AUX, lemma=volver>
+    accion: <VERB, VerbForm=Inf>
+    enlace: a
+  - id: seguir-gerundio
+    text: seguir <gerundio>
+    sense: Marca que una actividad continúa en el momento de referencia
+    pattern:
+      any_of:
+      - fase -[xcomp]-> accion; fase << accion
+      - accion -[aux]-> fase; fase << accion
+    fase: <VERB|AUX, lemma=seguir>
+    accion: <VERB, VerbForm=Ger>
+- name: Situar una situación con respecto a su duración
+  kind: skill
+  skill:
+    type: construction
+    name: Situar una situación con respecto a su duración
+    description: Distinguir comienzo, tiempo transcurrido y duración en curso.
+  concepts:
+  - id: hace-tiempo-que
+    text: hace <duración> que <oración>
+    sense: Indica cuánto tiempo ha transcurrido desde el comienzo de una situación que todavía continúa
+    pattern:
+      any_of:
+      - principal -[advcl]-> hacer; hacer -[obj]-> duracion; hacer << duracion
+      - hacer -[obj]-> duracion; hacer << duracion
+    hacer: <VERB, lemma=hacer>
+    duracion: <NOUN|NUM>
+    principal: <VERB|ADJ>
+  - id: desde-punto-de-partida
+    text: desde <momento>
+    sense: Indica el momento en que comenzó una situación que se considera hasta otro momento
+    pattern: momento -[case]-> prep; prep << momento
+    prep: desde
+    momento: <NOUN|PROPN|NUM|ADV>
+  - id: desde-hace-duracion
+    text: desde hace <duración>
+    sense: Indica cuánto tiempo lleva ocurriendo o existiendo una situación
+    pattern:
+      any_of:
+      - hacer -[mark|case]-> desde; hacer -[obj]-> duracion; desde < hacer; hacer << duracion
+      - duracion -[case]-> desde; desde << duracion
+    desde: desde
+    hacer: <VERB, lemma=hacer>
+    duracion: <NOUN|NUM>
+  - id: hace-tiempo-pasado
+    text: hace <duración>
+    sense: Sitúa un hecho pasado a la distancia temporal indicada
+    pattern: hace -[obj|obl]-> tiempo; hace << tiempo; ! hace -[nsubj]-> _; ! hace -[ccomp|advcl]-> _
+    hace: hace
+    tiempo: <NOUN, lemma=segundo|minuto|hora|día|semana|mes|año|rato|tiempo>
+  - id: llevar-duracion-gerundio
+    text: llevar <duración> <gerundio>
+    sense: Indica cuánto tiempo lleva alguien realizando una actividad
+    pattern:
+      any_of:
+      - fase -[xcomp]-> accion; accion -[obl|obj]-> tiempo; fase << accion
+      - fase -[xcomp]-> accion; fase -[obl|obj]-> tiempo; fase << accion
+      - accion -[aux]-> fase; accion -[obl|obj]-> tiempo; fase << accion
+      - fase -[advcl]-> accion; fase -[obl|obj]-> tiempo; fase << accion
+    fase: <VERB|AUX, lemma=llevar, VerbForm=Fin>
+    accion: <VERB, VerbForm=Ger>
+    tiempo: <NOUN, lemma=segundo|minuto|hora|día|semana|mes|año|rato|tiempo>
+- name: Relacionar una experiencia anterior con el presente
+  kind: skill
+  skill:
+    type: construction
+    name: Relacionar una experiencia anterior con el presente
+    description: Emplear haber en presente con participio si la experiencia o situación anterior conserva
+      vigencia en el periodo pertinente.
+  concepts:
+  - id: perfecto-vigencia
+    text: haber en presente <participio>
+    sense: Presenta un hecho anterior como relevante para el periodo o la situación actual
+    pattern: accion -[aux]-> haber; haber << accion
+    coverage_anchors:
+    - haber
+    accion: <VERB, VerbForm=Part>
+    haber: <AUX, lemma=haber, Tense=Pres, Mood=Ind, VerbForm=Fin>
+- name: Indicar una acción anterior a otra en pasado
+  kind: skill
+  skill:
+    type: construction
+    name: Indicar una acción anterior a otra en pasado
+    description: Emplear había y otras formas del imperfecto de haber con participio para situar un hecho
+      antes del momento pasado de referencia.
+  concepts:
+  - id: pluscuamperfecto-anterior
+    text: haber en imperfecto <participio>
+    sense: Sitúa un hecho antes de otro momento pasado
+    pattern: accion -[aux]-> haber; haber << accion
+    coverage_anchors:
+    - haber
+    accion: <VERB, VerbForm=Part>
+    haber: <AUX, lemma=haber, Tense=Imp, Mood=Ind, VerbForm=Fin>
+- name: Pedir algo con por favor
+  kind: skill
+  skill:
+    type: construction
+    name: Pedir algo con por favor
+    description: Formular un pedido breve con un grupo nominal seguido de por favor.
+  concepts:
+  - id: pedido-nominal-por-favor
+    text: <pedido> por favor
+    sense: Pide un objeto o producto con cortesía nombrándolo y añadiendo por favor
+    pattern: pedido -[nmod|obl|advmod]-> favor; favor -[case]-> por; pedido << por; por << favor
+    pedido: <NOUN>
+    favor: favor
+    por: por
+- name: Preguntar dónde está algo
+  kind: skill
+  skill:
+    type: construction
+    name: Preguntar dónde está algo
+    description: Preguntar por la ubicación de una persona, objeto o lugar identificable.
+  concepts:
+  - id: donde-esta-referente
+    text: dónde está <referente>
+    sense: Pregunta por la ubicación de un referente singular que se puede identificar
+    pattern: estar -[advmod]-> donde; estar -[nsubj]-> referente; donde << estar; estar << referente
+    estar: está
+    donde: dónde
+    referente: <NOUN|PROPN>
+- name: Dar la ubicación de un referente con estar
+  kind: skill
+  skill:
+    type: construction
+    name: Dar la ubicación de un referente con estar
+    description: Localizar un referente identificable mediante estar y una expresión de lugar.
+  concepts:
+  - id: esta-adverbio-locativo
+    text: está <adverbio de lugar>
+    sense: Indica la ubicación de un referente singular ya mencionado
+    pattern:
+      any_of:
+      - estar -[advmod|obl]-> lugar; estar << lugar
+      - lugar -[cop]-> estar; estar << lugar
+    estar: está
+    lugar: aquí/ahí/allá/cerca/lejos
+- name: Preguntar o decir qué hay
+  kind: skill
+  skill:
+    type: construction
+    name: Preguntar o decir qué hay
+    description: Usar hay con lo que se presenta como existente, sin exigir concordancia de número.
+  concepts:
+  - id: hay-referente
+    text: hay <referente>
+    sense: Pregunta o afirma que un referente está disponible o existe
+    pattern: hay -[obj|nsubj]-> referente; hay << referente
+    hay: hay
+    referente: <NOUN>
+- name: Identificar qué se compra o se paga
+  kind: skill
+  skill:
+    type: construction
+    name: Identificar qué se compra o se paga
+    description: Expresar el objeto que se compra o paga en una frase, sin la preposición a cuando se
+      trata de una cosa.
+  concepts:
+  - id: compra-objeto
+    text: comprar o pagar Objeto
+    sense: Indica qué bien se adquirió o qué cuenta se pagó
+    pattern: verbo -[obj]-> objeto; verbo << objeto
+    verbo: <VERB, lemma=comprar|pagar, VerbForm=Fin|Inf>
+    objeto: <NOUN>
+- name: Expresar la hora en que ocurre una actividad
+  kind: skill
+  skill:
+    type: construction
+    name: Expresar la hora en que ocurre una actividad
+    description: Usar a la una para la hora singular y a las para las demás horas.
+  concepts:
+  - id: a-la-una
+    text: a la una
+    sense: Indica que una actividad ocurre cuando el reloj marca la una
+    pattern: hora -[case]-> a; hora -[det]-> la; a << la; la << hora
+    hora: <NUM|PRON|NOUN, lemma=uno|una|1>
+    a: a
+    la: la
+  - id: a-las-hora
+    text: a las <número>
+    sense: Indica la hora señalada por un número distinto de uno
+    pattern: hora -[case]-> a; hora -[det]-> las; a << las; las << hora
+    hora: <NUM, lemma=dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuna|veintiuno|veintidós|veintitrés|veinticuatro|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24,
+      NumType=Card>
+    a: a
+    las: las
+- name: Anunciar una llegada o salida
+  kind: skill
+  skill:
+    type: construction
+    name: Anunciar una llegada o salida
+    description: Presentar la llegada o salida de una persona o vehículo y mencionar quién o qué llegó
+      o salió.
+  concepts:
+  - id: llega-sujeto-final
+    text: llegar o salir Sujeto
+    sense: Presenta la llegada o salida y menciona a quien la realiza después del verbo
+    pattern: verbo -[nsubj]-> sujeto; verbo << sujeto
+    verbo: <VERB, lemma=llegar|salir|venir, VerbForm=Fin>
+    sujeto: <NOUN|PROPN>
+- name: Decir de dónde es una persona
+  kind: skill
+  skill:
+    type: construction
+    name: Decir de dónde es una persona
+    description: Relacionar a quien habla con su lugar de origen mediante soy de.
+  concepts:
+  - id: soy-de-origen
+    text: soy de Origen
+    sense: Indica el lugar de procedencia de quien habla
+    decomposition: '[[soy](concept:ser)](concept:soy-presente) de Origen'
+    pattern:
+      any_of:
+      - origen -[cop]-> verbo; origen -[case]-> de; verbo << de; de << origen
+      - verbo -[obl|xcomp]-> origen; origen -[case]-> de; verbo << de; de << origen
+    verbo: soy
+    de: de
+    origen: <PROPN>
+- name: Contar referentes plurales con un cardinal
+  kind: skill
+  skill:
+    type: construction
+    name: Contar referentes plurales con un cardinal
+    description: Expresar la cantidad exacta de referentes haciendo que el nombre esté en plural después
+      de un cardinal mayor que uno.
+  concepts:
+  - id: cardinal-nombre-plural
+    text: Cardinal mayor que uno <sustantivo> plural
+    sense: Da el número de elementos de un grupo con un cardinal mayor que uno
+    pattern: nombre -[nummod]-> numero; numero << nombre
+    nombre: <NOUN, Number=Plur>
+    numero: <NUM, lemma!=uno|un|una|cero>
+- name: Describir rutinas con verbos pronominales
+  kind: skill
+  skill:
+    type: construction
+    name: Describir rutinas con verbos pronominales
+    description: Vincular el clítico pronominal me, te o se con la persona de una rutina habitual.
+  concepts:
+  - id: rutina-pronominal-me
+    text: me <verbo> de rutina
+    sense: Describe una acción cotidiana que realiza quien habla
+    pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
+    verbo: <VERB, lemma=levantar|bañar, Person=1, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
+    clitico: me
+  - id: rutina-pronominal-te
+    text: te <verbo> de rutina
+    sense: Describe o pregunta por una acción cotidiana de la persona tratada de tú
+    pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
+    verbo: <VERB, lemma=levantar|bañar, Person=2, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
+    clitico: te
+  - id: rutina-pronominal-se
+    text: se <verbo> de rutina
+    sense: Describe una acción cotidiana que realiza la tercera persona singular o la persona tratada
+      de usted
+    pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
+    verbo: <VERB, lemma=levantar|bañar, Person=3, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
+    clitico: se
+- name: Describir un síntoma con tener
+  kind: skill
+  skill:
+    type: construction
+    name: Describir un síntoma con tener
+    description: Nombrar un síntoma propio con tengo y el nombre del síntoma.
+  concepts:
+  - id: tengo-sintoma
+    text: tengo Síntoma
+    sense: Informa de un síntoma que experimenta quien habla
+    pattern: tengo -[obj]-> sintoma; tengo << sintoma
+    tengo: tengo
+    sintoma: <NOUN, lemma=tos|fiebre|dolor|mareo|náusea|alergia|gripa>
+- name: Indicar existencia en el pasado
+  kind: skill
+  skill:
+    type: construction
+    name: Indicar existencia en el pasado
+  concepts:
+  - id: habia-existencia-de-fondo
+    text: había <referente>
+    sense: Indica qué existía o estaba disponible en un momento pasado
+    pattern: existencia -[obj]-> referente; ! existencia -[xcomp]-> _
+    existencia: había
+    referente: <NOUN|PROPN|PRON|NUM>
+  - id: hubo-existencia-pasada
+    text: hubo <referente>
+    sense: Presenta algo que ocurrió o existió en un periodo pasado delimitado
+    pattern: existencia -[obj]-> referente; ! existencia -[xcomp]-> _
+    existencia: hubo
+    referente: <NOUN|PROPN|PRON|NUM>
+- name: Informar qué le ocurrió a una persona o cosa
+  kind: skill
+  skill:
+    type: construction
+    name: Informar qué le ocurrió a una persona o cosa
+  concepts:
+  - id: pasiva-ser-participio
+    text: ser <participio>
+    sense: Presenta al referente como receptor de la acción, con ser y participio
+    pattern:
+      any_of:
+      - participio -[aux:pass]-> auxiliar; participio -[nsubj:pass]-> paciente; auxiliar << participio
+      - participio -[aux:pass]-> auxiliar; auxiliar << participio; ! participio -[nsubj:pass]-> _
+      - participio -[aux]-> auxiliar; participio -[nsubj|nsubj:pass]-> paciente; auxiliar << participio
+    coverage_anchors:
+    - auxiliar
+    participio: <VERB|ADJ, VerbForm=Part>
+    auxiliar: <AUX, lemma=ser, VerbForm=Fin>
+    paciente: <NOUN|PROPN|PRON>

@@ -1,0 +1,267 @@
+concept_sets:
+- name: 年龄表达
+  kind: skill
+  skill:
+    type: construction
+    name: 年龄表达
+  concepts:
+  - id: 岁
+    text: 岁
+    sense: 跟在数词后表示人的年龄岁数
+- name: 是字句
+  kind: skill
+  skill:
+    type: construction
+    name: 是字句
+  concepts:
+  - id: 是
+    text: 是
+    sense: 连接主语和名词性成分，表示等同或归属关系
+- name: 有字句
+  kind: skill
+  skill:
+    type: construction
+    name: 有字句
+  concepts:
+  - id: 有
+    text: 有
+    sense: 表示领有或存在
+    pos: verb
+- name: 钟点表达
+  kind: skill
+  skill:
+    type: construction
+    name: 钟点表达
+  concepts:
+  - id: zh-concept
+    text: <数字>点
+    pattern:
+      any_of:
+      - dian -[nummod]-> num; num << dian
+      - num -[clf|mark:clf]-> dian; num << dian
+    num: <NUM>
+    dian: 点
+    sense: 用数词加点表示钟表上的整点时间
+  - id: 几点
+    text: 几点
+    sense: 询问具体钟点时刻的疑问表达
+- name: 序数表达
+  kind: skill
+  skill:
+    type: construction
+    name: 序数表达
+    description: 在数字前加第，按顺序指出人或事物的位置。
+  concepts:
+  - id: 第
+    text: 第
+    sense: 在数词前标明顺序位置
+- name: 承接话题提问
+  kind: skill
+  skill:
+    type: construction
+    name: 承接话题提问
+    description: 用话题加呢提出省略的追问；具体询问内容由对话或共同情境确定。
+  concepts:
+  - id: zh-concept-2
+    text: <话题>呢
+    sense: 提出人或事物为话题，承接已有问题或询问其相关情况
+    pattern:
+      any_of:
+      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part;
+        head << part
+      - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
+    head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
+    part: 呢
+- name: 表达领属关系
+  kind: skill
+  skill:
+    type: construction
+    name: 表达领属关系
+    description: 用的连接所属者与事物或关系；事物已知时可以省略中心名词，亲属称谓前的人称代词后可以省略的。
+  concepts:
+  - id: zh-concept-10
+    text: <所属者>的<事物或关系>
+    sense: 表示事物的拥有者或人与人之间的关联
+    pattern:
+      any_of:
+      - item -[det|nmod|nmod:poss|amod]-> owner; owner -[case|mark|mark:rel]-> de;
+        owner << de; de << item
+      - item -[det|nmod|nmod:poss|amod]-> owner; item -[case|mark]-> de; owner <<
+        de; de << item
+    owner: <PRON|NOUN|PROPN>
+    de: 的
+    item: <NOUN|PROPN|PRON|ADJ|PART>
+  - id: zh-concept-11
+    text: <所属者>的
+    sense: 省略已知事物，单独指某人所有的东西
+    pattern:
+      any_of:
+      - owner -[case|mark|discourse]-> de; owner << de
+      - head -[xcomp|obj|ccomp|nmod]-> owner; head -[discourse|case|mark]-> de; owner
+        << de
+    owner: <PRON|NOUN|PROPN>
+    de: 的
+    head: <VERB|AUX|NOUN|ADJ>
+  - id: hsk1-pronoun-kinship
+    text: 人称代词+亲属称谓
+    sense: 亲属称谓前省略的，表达亲属关系
+    pattern: noun -[det|nmod|nmod:poss|compound]-> pron; pron << noun
+    pron: <PRON>
+    noun: 爸爸/妈妈/哥哥/姐姐/弟弟/妹妹/家/儿子/女儿/丈夫/妻子/爷爷/奶奶/家人
+- name: 地字结构
+  kind: skill
+  skill:
+    type: construction
+    name: 地字结构
+  concepts:
+  - id: 地
+    text: 地
+    sense: 用在状语和动词之间，标明动作的方式或状态
+- name: 得字补语句
+  kind: skill
+  skill:
+    type: construction
+    name: 得字补语句
+    description: 用得把动作与对动作表现的评价连起来；得后的评价说明动作做得怎么样。
+  concepts:
+  - id: zh-concept-34
+    text: <动作>得<评价>
+    sense: 引出对动作表现或完成质量的评价
+    pattern:
+      any_of:
+      - verb -[compound:ext|mark|advmod|aux]-> de; verb -[xcomp|ccomp|advcl|advmod|obj]->
+        eval; verb << de; de << eval
+      - eval -[mark|case]-> de; verb -[xcomp|advcl]-> eval; verb << de; de << eval
+    verb: <VERB|ADJ>
+    de: 得
+    eval: <ADJ|VERB|ADV>
+- name: 用比作比较
+  kind: skill
+  skill:
+    type: construction
+    name: 用比作比较
+    description: 在比后放比较标准，再说明比较结果；句子前部说明被比较的人或事物。
+  concepts:
+  - id: zh-concept-39
+    text: 比<比较标准><比较结果>
+    sense: 引出比较标准并说明某方面的差异
+    pattern:
+      any_of:
+      - std -[case]-> bi; res -[obl|advcl|nmod]-> std; bi << std; std << res
+      - bi -[obj|obl]-> std; res -[advcl|obl]-> bi; bi << std; std << res
+    bi: 比
+    std: <NOUN|PROPN|PRON|NUM|VERB>
+    res: <ADJ|VERB>
+- name: 允许他人行动
+  kind: skill
+  skill:
+    type: construction
+    name: 允许他人行动
+    description: 用让或准引出被允许做某事的人和行动；此处不表示造成某种结果。
+  concepts:
+  - id: zh-concept-41
+    text: 让<行动者><动作>
+    sense: 允许或请某人做某事
+    pattern:
+      any_of:
+      - rang -[ccomp|xcomp]-> verb; verb -[nsubj]-> actor; rang << actor; actor <<
+        verb
+      - rang -[obj]-> actor; rang -[xcomp|ccomp]-> verb; rang << actor; actor << verb
+    rang: 让
+    actor: <NOUN|PROPN|PRON>
+    verb: <VERB|ADJ>
+- name: 按性质指代已知事物
+  kind: skill
+  skill:
+    type: construction
+    name: 按性质指代已知事物
+    description: 用形容词加的指代语境中已知的事物，省略名词。
+  concepts:
+  - id: zh-concept-52
+    text: <形容词>的
+    sense: 用性质描述指代语境中已知的人或物，省略中心名词
+    pattern: adj -[mark|mark:rel|case|discourse]-> de; adj << de
+    adj: <ADJ|VERB|NOUN>
+    de: 的
+- name: 用形容词修饰名词
+  kind: skill
+  skill:
+    type: construction
+    name: 用形容词修饰名词
+    description: 形容词通过的放在名词前说明事物的性质。
+  concepts:
+  - id: zh-concept-54
+    text: <形容词>的<名词>
+    sense: 用带的的形容词短语限定后面的名词
+    pattern:
+      any_of:
+      - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[mark|mark:rel|case]-> de; adj
+        << de; de << noun
+      - noun -[amod|acl|acl:relcl|nmod]-> adj; noun -[case|mark]-> de; adj << de;
+        de << noun
+      - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[advmod]-> mod; mod -[mark|mark:rel|case]->
+        de; adj << de; de << noun
+    adj: <ADJ|VERB|NOUN>
+    mod: <ADV>
+    de: 的
+    noun: <NOUN|PROPN|PART>
+- name: 随变化递增的程度
+  kind: skill
+  skill:
+    type: construction
+    name: 随变化递增的程度
+    description: 用两个越把变化与随之加深的程度联系起来，例如风越刮越大。
+  concepts:
+  - id: zh-concept-55
+    text: 越<变化>越<程度>
+    sense: 随着一种情况的变化，另一种情况的程度随之加深
+    pattern: a -[advmod]-> y1; b -[advmod]-> y2; y1 << a; a << y2; y2 << b
+    y1: 越
+    a: <VERB|ADJ>
+    y2: 越
+    b: <VERB|ADJ>
+- name: 把字句
+  kind: skill
+  skill:
+    type: construction
+    name: 把字句
+    description: 用把将特定受影响对象放在处置动作前；谓语说明对该对象的处置及其结果、方向或去向。
+  concepts:
+  - id: zh-concept-72
+    text: 把<对象><处置动作>
+    sense: 把特定的受影响对象置于动作前，说明对它的处置
+    pattern:
+      any_of:
+      - obj -[case]-> ba; verb -[obl:patient|obl|advcl]-> obj; ba << obj; obj << verb
+      - ba -[obj]-> obj; verb -[advcl|xcomp]-> ba; ba << obj; obj << verb
+    ba: 把
+    obj: <NOUN|PROPN|PRON|PART>
+    verb: <VERB>
+- name: 被字句
+  kind: skill
+  skill:
+    type: construction
+    name: 被字句
+    description: 把受影响的人或事物放在被之前，随后说明发生的动作；知道且需要说明施事时，把施事放在被后。
+  concepts:
+  - id: zh-concept-73
+    text: <受事>被<动作>
+    sense: 以受影响的人或事物为主语，不说明动作发出者
+    pattern: verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux|case|mark]-> bei;
+      pat << bei; bei << verb
+    pat: <NOUN|PROPN|PRON|PART>
+    bei: 被
+    verb: <VERB>
+  - id: zh-concept-74
+    text: <受事>被<施事><动作>
+    sense: 以受影响的人或事物为主语，并说明动作发出者
+    pattern:
+      any_of:
+      - verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux]-> bei; verb -[obl:agent|obl]->
+        ag; pat << bei; bei << ag; ag << verb
+      - verb -[nsubj:pass|nsubj]-> pat; ag -[case]-> bei; verb -[obl:agent|obl]->
+        ag; pat << bei; bei << ag; ag << verb
+    pat: <NOUN|PROPN|PRON|PART>
+    bei: 被
+    ag: <NOUN|PROPN|PRON|PART>
+    verb: <VERB>

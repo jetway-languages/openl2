@@ -1,0 +1,246 @@
+concept_sets:
+- name: Soggetto e copula
+  kind: skill
+  skill:
+    type: syntax
+    name: Soggetto e copula
+    description: Attach overt subjects and copula or auxiliary verbs to Italian predicates.
+  concepts:
+  - id: it-soggetto-copula
+    sense: collega soggetto, copula e ausiliare al predicato nella frase italiana
+    pattern:
+      any_of:
+      - pred -[cop|aux|aux:pass]-> be
+      - pred -[nsubj|nsubj:pass]-> subj
+    pred: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|DET>
+    be: <AUX|VERB>
+    subj: <NOUN|PROPN|PRON|DET|NUM|ADJ|VERB>
+    text: <soggetto> <copula/ausiliare> <predicato>
+- name: Complementi obliqui e modificatori nominali
+  kind: skill
+  skill:
+    type: syntax
+    name: Complementi obliqui e modificatori nominali
+    description: Attach prepositional, temporal, adverbial, and nominal modifiers to Italian clauses and
+      nouns.
+  concepts:
+  - id: it-complemento-obliquo
+    sense: collega complementi obliqui, di tempo, di luogo, avverbi e apposizioni al verbo o al nome
+    pattern: head -[obl|nmod|appos|advmod|compound]-> dep
+    head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM>
+    dep: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
+    text: <verbo> <complemento obliquo>
+- name: Oggetto e complementi del verbo
+  kind: skill
+  skill:
+    type: syntax
+    name: Oggetto e complementi del verbo
+    description: Attach direct objects, indirect clitic pronouns, and infinitival or clausal complements
+      to Italian verbs.
+  concepts:
+  - id: it-oggetto-verbo
+    sense: collega oggetto diretto, complemento indiretto e complementi verbali al verbo
+    pattern: verb -[obj|iobj|xcomp|ccomp|expl]-> arg
+    verb: <VERB|AUX|ADJ>
+    arg: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM|DET>
+    text: <verbo> <oggetto>
+- name: Determinanti e aggettivi
+  kind: skill
+  skill:
+    type: syntax
+    name: Determinanti e aggettivi
+    description: Attach articles, possessives, demonstratives, numerals, and attributive adjectives to
+      Italian nouns.
+  concepts:
+  - id: it-determinanti-modificatori
+    sense: collega articoli, dimostrativi, possessivi, numerali e aggettivi attributivi al nome
+    pattern:
+      any_of:
+      - noun -[det|det:poss|nummod]-> d
+      - noun -[amod]-> adj
+    noun: <NOUN|PROPN|PRON|ADJ|NUM|VERB|INTJ|ADV>
+    d: <DET|PRON|NUM>
+    adj: <ADJ|VERB|NOUN>
+    text: <determinante> <nome> <aggettivo>
+- name: Coordinazione di elementi e frasi
+  kind: skill
+  skill:
+    type: syntax
+    name: Coordinazione di elementi e frasi
+    description: Link coordinated words or clauses in Italian with a conjunction or comma.
+  concepts:
+  - id: it-coordinazione
+    sense: collega parole o proposizioni coordinate nella frase italiana
+    pattern:
+      any_of:
+      - head -[conj]-> dep
+      - dep -[cc]-> cconj
+    head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|INTJ>
+    dep: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM>
+    cconj: <CCONJ>
+    text: <elemento> e/o/ma <elemento>
+- name: Articolo con possessivi e parentela
+  kind: skill
+  skill:
+    type: syntax
+    name: Articolo con possessivi e parentela
+  concepts:
+  - id: it2-kin
+    text: il/la loro <parente singolare>
+    sense: mantiene l’articolo con loro anche davanti a un nome singolare di parentela; contrasta con
+      sua sorella e nostro padre senza articolo
+    pattern: noun -[det]-> det; noun -[det:poss]-> poss; det << poss; poss << noun
+    det: il/la/lo/l'
+    poss: loro
+    noun: madre/padre/fratello/sorella/figlio/figlia
+- name: Possessivo con nome sottinteso
+  kind: skill
+  skill:
+    type: syntax
+    name: Possessivo con nome sottinteso
+  concepts:
+  - id: it2-possanswer
+    text: <articolo determinativo> <possessivo>
+    sense: riprende un nome già identificato mediante articolo e possessivo, con genere e numero del referente
+      sottinteso
+    pattern: poss -[det]-> det; det << poss
+    det: <DET, Definite=Def>
+    poss: <PRON|DET, Poss=Yes>
+- name: Accordare il pronome riflessivo al soggetto
+  kind: skill
+  skill:
+    type: syntax
+    name: Accordare il pronome riflessivo al soggetto
+  concepts:
+  - id: it2-refl1
+    text: io mi <verbo riflessivo coniugato>
+    sense: pronome riflessivo coreferente al soggetto di prima singolare; verbo regolare accordato allo
+      stesso soggetto
+    pattern: verb -[expl|expl:impers|iobj|obj]-> clitic; clitic << verb
+    clitic: mi
+    verb: <VERB, VerbForm=Fin, Person=1, Number=Sing>
+  - id: it2-refl2
+    text: tu ti <verbo riflessivo coniugato>
+    sense: pronome riflessivo coreferente al soggetto di seconda singolare; verbo regolare accordato allo
+      stesso soggetto
+    pattern: verb -[expl|expl:impers|iobj|obj]-> clitic; clitic << verb
+    clitic: ti
+    verb: <VERB, VerbForm=Fin, Person=2, Number=Sing>
+  - id: it2-refl3
+    text: lui/lei si <verbo riflessivo coniugato>
+    sense: pronome riflessivo coreferente al soggetto di terza singolare; verbo regolare accordato allo
+      stesso soggetto
+    pattern: verb -[expl|expl:impers|iobj|obj]-> clitic; clitic << verb
+    clitic: si
+    verb: <VERB, VerbForm=Fin, Person=3, Number=Sing>
+  - id: it2-refl4
+    text: noi ci <verbo riflessivo coniugato>
+    sense: pronome riflessivo coreferente al soggetto di prima plurale; verbo regolare accordato allo
+      stesso soggetto
+    pattern: verb -[expl|expl:impers|iobj|obj]-> clitic; clitic << verb
+    clitic: ci
+    verb: <VERB, VerbForm=Fin, Person=1, Number=Plur>
+  - id: it2-refl5
+    text: voi vi <verbo riflessivo coniugato>
+    sense: pronome riflessivo coreferente al soggetto di seconda plurale; verbo regolare accordato allo
+      stesso soggetto
+    pattern: verb -[expl|expl:impers|iobj|obj]-> clitic; clitic << verb
+    clitic: vi
+    verb: <VERB, VerbForm=Fin, Person=2, Number=Plur>
+  - id: it2-refl6
+    text: loro si <verbo riflessivo coniugato>
+    sense: pronome riflessivo coreferente al soggetto di terza plurale; verbo regolare accordato allo
+      stesso soggetto
+    pattern: verb -[expl|expl:impers|iobj|obj]-> clitic; clitic << verb
+    clitic: si
+    verb: <VERB, VerbForm=Fin, Person=3, Number=Plur>
+- name: Riferimento reciproco nel gruppo
+  kind: skill
+  skill:
+    type: syntax
+    name: Riferimento reciproco nel gruppo
+  concepts:
+  - id: it2-recip
+    text: ci/vi/si <verbo reciproco coniugato>
+    sense: azione reciproca tra persone di un gruppo; ci per noi, vi per voi, si per loro con verbo plurale
+      e antecedenti chiari
+    pattern: verb -[expl|expl:impers|iobj|obj]-> clitic; clitic << verb
+    clitic: ci/vi/si
+    verb: <VERB, lemma!=alzare|alzarsi|preparare|prepararsi, VerbForm=Fin, Number=Plur>
+- name: Imperativo negativo familiare singolare
+  kind: skill
+  skill:
+    type: syntax
+    name: Imperativo negativo familiare singolare
+  concepts:
+  - id: it2-negtu
+    text: tu non <infinito>
+    sense: divieto rivolto a una persona con il tu; non seguito dall’infinito anziché dalla forma affermativa
+    pattern: inf -[advmod]-> non; non << inf
+    non: non
+    inf: <VERB, VerbForm=Inf>
+- name: Pronomi relativi B1 e forma passiva
+  kind: skill
+  skill:
+    type: syntax
+    name: Pronomi relativi B1 e forma passiva
+    description: Link clauses with preposition + cui and dove, and form passive sentences with essere
+      and venire.
+  concepts:
+  - id: relativo-preposizione-cui
+    text: <nome> in/con/di/a cui <frase>
+    sense: introduce an indirect relative clause using a preposition followed by cui
+    pattern:
+      any_of:
+      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> in_p; head << in_p; in_p << cui_p
+      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> con_p; head << con_p; con_p <<
+        cui_p
+      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> di_p; head << di_p; di_p << cui_p
+      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> a_p; head << a_p; a_p << cui_p
+      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> per_p; head << per_p; per_p <<
+        cui_p
+    head: <NOUN|PROPN>
+    in_p: in
+    con_p: con
+    di_p: di
+    a_p: a
+    per_p: per
+    cui_p: cui
+    verb: <VERB|ADJ|NOUN>
+  - id: relativo-dove
+    text: <luogo> dove <frase>
+    sense: identify a place with a relative clause introduced by dove
+    pattern: place -[acl:relcl]-> verb; verb -[advmod]-> dove_w; place << dove_w; dove_w << verb
+    place: <NOUN|PROPN>
+    dove_w: dove
+    verb: <VERB|ADJ|NOUN>
+  - id: passivo-essere
+    text: <soggetto> essere <participio passato>
+    sense: form a passive sentence with essere and an agreeing past participle
+    pattern:
+      any_of:
+      - part -[nsubj:pass]-> subj; part -[aux:pass]-> stato_p; subj << stato_p; stato_p << part
+      - part -[nsubj:pass]-> subj; part -[aux:pass]-> stata_p; subj << stata_p; stata_p << part
+      - part -[nsubj:pass]-> subj; part -[aux:pass]-> stati_p; subj << stati_p; stati_p << part
+      - part -[nsubj:pass]-> subj; part -[aux:pass]-> state_p; subj << state_p; state_p << part
+      - part -[nsubj:pass]-> subj; part -[aux:pass]-> aux_p; subj << aux_p; aux_p << part
+    subj: <NOUN|PROPN|PRON>
+    stato_p: stato
+    stata_p: stata
+    stati_p: stati
+    state_p: state
+    aux_p: <AUX, lemma=essere>
+    part: <VERB, VerbForm=Part>
+  - id: passivo-venire
+    text: <soggetto> venire <participio passato>
+    sense: form a dynamic passive in simple tenses using venire and an agreeing past participle
+    pattern:
+      any_of:
+      - part -[nsubj:pass]-> subj; part -[aux:pass]-> viene_v; subj << viene_v; viene_v << part
+      - part -[nsubj:pass]-> subj; part -[aux:pass]-> vengono_v; subj << vengono_v; vengono_v << part
+      - part -[nsubj:pass]-> subj; part -[aux:pass]-> aux_v; subj << aux_v; aux_v << part
+    subj: <NOUN|PROPN|PRON>
+    viene_v: viene
+    vengono_v: vengono
+    aux_v: <AUX, lemma=venire>
+    part: <VERB, VerbForm=Part>

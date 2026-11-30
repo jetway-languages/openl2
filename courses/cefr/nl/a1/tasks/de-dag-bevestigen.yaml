@@ -1,0 +1,75 @@
+task: cefr.a1.nl.de-dag-bevestigen
+outcome: confirm the current day, arrange the next day's meeting time and close the exchange
+level_outcome_refs:
+- exchange-concrete-information
+register: informal
+lessons:
+- type: core
+  title: Welke dag is het?
+  concepts:
+  - welke dag is het
+  - current-calendar-day
+  - day-monday
+  - day-tuesday
+  - tot morgen
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - welke dag is het
+    id: NL018-EX001
+    explanation: '`Welke dag is het?` means “What day is it?” Use it to ask for the current day of the week.'
+    text: Welke dag is het?
+    annotated_text: '[Welke dag is het](concept:welke dag is het)?'
+  - type: presentation
+    presentation_concepts:
+    - current-calendar-day
+    - day-monday
+    id: NL018-EX002
+    explanation: '`Maandag` means Monday. `Het is maandag` identifies the current calendar day; het is impersonal here, not a pronoun referring back to an object. Dutch weekday names use lower-case letters. The same current-day frame later accepts a prepared calendar date; no op follows is.'
+    text: Het is maandag.
+    annotated_text: '[Het is [maandag](concept:day-monday)](concept:current-calendar-day).'
+  - type: presentation
+    presentation_concepts:
+    - day-tuesday
+    id: NL018-EX003
+    explanation: '`Dinsdag` means Tuesday. It follows Monday. Use a small initial letter inside a sentence: `Het is dinsdag`. Reuse the prepared current-day frame with this different weekday.'
+    text: Het is dinsdag.
+    annotated_text: '[Het is [dinsdag](concept:day-tuesday)](concept:current-calendar-day).'
+  - type: presentation
+    presentation_concepts:
+    - tot morgen
+    id: NL018-EX005
+    explanation: '`Tot morgen` means “See you tomorrow.” Use it when you expect to meet again the following day.'
+    text: Tot morgen.
+    annotated_text: '[Tot morgen](concept:tot morgen).'
+  - type: utterance
+    id: tomorrow-short-answer
+    text: Morgen.
+    annotated_text: '[Morgen](concept:relative-tomorrow).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    id: NL018-SC001
+    title: Een afspraak voor morgen
+    setting: After class, confirm that today is Tuesday, arrange to meet tomorrow at ten instead of eight, then say goodbye.
+    turns:
+    - role: classmate
+      text: Welke dag is het?
+      annotated_text: '[Welke dag is het](concept:welke dag is het)?'
+    - role: learner
+      expect: Het is dinsdag.
+      expect_annotated_text: '[Het is [dinsdag](concept:day-tuesday)](concept:current-calendar-day).'
+    - role: classmate
+      text: Morgen om acht uur?
+      annotated_text: '[Morgen](concept:relative-tomorrow) [om [acht](concept:acht) uur](concept:om <uur> uur)?'
+    - role: learner
+      expect: Om tien uur.
+      expect_annotated_text: '[Om [tien](concept:tien) uur](concept:om <uur> uur).'
+    - role: classmate
+      text: Tot morgen.
+      annotated_text: '[Tot morgen](concept:tot morgen).'
+    - role: learner
+      expect: Tot morgen.
+      expect_annotated_text: '[Tot morgen](concept:tot morgen).'

@@ -1,0 +1,1194 @@
+concept_sets:
+- name: Past simple common irregular verbs
+  kind: skill
+  skill:
+    type: morphology
+    name: Past simple common irregular verbs
+    description: Recall exact finite simple-past forms of lexical verbs, not perfect auxiliaries or participles.
+      The lexical annotation identifies the intended meaning.
+  concepts:
+  - id: went
+    text: went
+    realizes_concept: go-3ea754e6cf
+    decomposition: '[went](concept:go-3ea754e6cf)'
+  - id: past-simple-common-irregular-verbs-79e836b6e7-had-64a4bd3854
+    text: had
+    pattern: verb
+    verb: <VERB|AUX, lemma=have, Tense=Past>
+  - id: saw
+    text: saw
+    realizes_concept: see
+    decomposition: '[saw](concept:see)'
+  - id: ate
+    text: ate
+    realizes_concept: eat
+    decomposition: '[ate](concept:eat)'
+  - id: bought
+    text: bought
+    realizes_concept: buy
+    decomposition: '[bought](concept:buy)'
+  - id: took
+    text: took
+    realizes_concept: take-transport
+    decomposition: '[took](concept:take-transport)'
+  - id: finite-found
+    text: found
+    sense: Exact finite simple-past form of find when discovering where someone or something is. Excludes
+      the separately modeled past-participle function
+    realizes_concept: find-discover
+    decomposition: '[found](concept:find-discover)'
+  - id: finite-lost
+    text: lost
+    sense: Exact finite simple-past form of lose when unable to find an object previously possessed. Excludes
+      the separately modeled past-participle function
+    realizes_concept: lose
+    decomposition: '[lost](concept:lose)'
+  - id: finite-sent
+    text: sent
+    sense: Exact finite simple-past form of send a message or item. Excludes the separately modeled past-participle
+      function
+    realizes_concept: send
+    decomposition: '[sent](concept:send)'
+  - id: left-past-simple-common-irregular-verbs
+    text: left
+    sense: Exact finite simple-past form of leave when departing from a place; excludes leaving objects
+      behind. Excludes the separately modeled past-participle function
+    pos: verb
+    realizes_concept: leave
+    decomposition: '[left](concept:leave)'
+  - id: finite-brought
+    text: brought
+    sense: Exact finite simple-past form of bring someone or something to a place. Excludes the separately
+      modeled past-participle function
+    realizes_concept: bring
+    decomposition: '[brought](concept:bring)'
+  - id: finite-said
+    text: said
+    sense: Exact finite simple-past form of say when expressing something in words; excludes the past-participle
+      function
+    realizes_concept: say
+    decomposition: '[said](concept:say)'
+  - id: finite-told
+    text: told
+    sense: Exact finite simple-past form of tell when giving information to someone; excludes the past-participle
+      function
+    realizes_concept: tell
+    decomposition: '[told](concept:tell)'
+  - id: finite-did-action
+    text: did
+    sense: simple past of do when performing an action or activity
+    realizes_concept: do
+    decomposition: '[did](concept:do)'
+    pattern:
+      any_of:
+      - predicate -[obj]-> object; predicate << object
+      - predicate -[obj]-> object; object << predicate
+    predicate: did
+    object: <NOUN|PROPN|PRON>
+- name: Past simple regular verbs
+  kind: skill
+  skill:
+    type: morphology
+    name: Past simple regular verbs
+    description: Default regular simple-past formation adds -ed to an unchanged verb base. Other spelling
+      changes and irregular forms need separate preparation.
+  concepts:
+  - id: past-simple-regular-verbs-dbc2a7bd45-verb-ed-16740d6ef6
+    text: verb-ed
+    pattern: verb
+    verb: <VERB, Tense=Past, VerbForm=Fin>
+- name: Regular plural nouns
+  kind: skill
+  skill:
+    type: morphology
+    name: Regular plural nouns
+  concepts:
+  - id: regular-plural-nouns-9d2c97467f-noun-s-b5c8d24739
+    text: noun-s
+    pattern: noun
+    noun: <NOUN, Number=Plur, lemma!=people|person|child|man|woman>
+  - id: noun-es-50e88f5259
+    text: noun-es
+    pattern: noun
+    noun: boxes/buses/dishes/potatoes/tomatoes
+  - id: plural-consonant-y
+    text: noun-ies
+    sense: plural of a count noun whose singular ends in consonant plus y
+    pattern: noun
+    noun: cities
+- name: Possessive 's
+  kind: skill
+  skill:
+    type: morphology
+    name: Possessive 's
+  concepts:
+  - id: possessive-s-842a3fd0e5-person-s-noun-e59a566c5d
+    text: Possessor's
+    pattern:
+      any_of:
+      - noun -[nmod:poss]-> owner; owner -[case]-> marker; owner << marker; marker << noun
+      - owner -[case]-> marker; owner << marker
+    owner: <PROPN|NOUN>
+    marker: '''s'
+    noun: <NOUN|PROPN>
+- name: Present continuous
+  kind: skill
+  skill:
+    type: morphology
+    name: Present continuous
+  concepts:
+  - id: affirmative-present-progressive
+    text: Using be in the present Verb
+    pattern: participle -[aux]-> auxiliary; auxiliary << participle
+    auxiliary: am/is/are/'s/'m/'re
+    participle: <VERB, VerbForm=Part|Ger>
+- name: Present simple conjugation
+  kind: skill
+  skill:
+    type: morphology
+    name: Present simple conjugation
+  concepts:
+  - id: present-simple-conjugation-0f74281df9-i-verb-8dd1511a2a
+    text: I Verb
+    decomposition: '[I](concept:subject-pronouns-d308578c66-i-ad71141f2f) Verb'
+    pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]->
+      not/n't
+    subject: I
+    verb: <VERB, VerbForm=Fin, Tense=Pres>
+  - id: present-simple-conjugation-0f74281df9-he-she-it-verb-s-6f9f364915
+    text: <third person pronoun> Verb
+    pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]->
+      not/n't
+    subject: he/she/it
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+  - id: present-simple-singular-noun-s
+    text: <singular noun phrase> Verb
+    sense: Use the regular present -s form with a singular noun-phrase subject denoting a person or thing.
+      This target excludes verbs requiring -es, -ies or an irregular form
+    pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]->
+      not/n't
+    subject: <NOUN|PROPN, effective_person=3, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+  - id: present-3sg-es
+    text: he/she/it verb-es
+    sense: Third-person singular present with the taught -es spelling class, including finish and the
+      bounded go spelling subcase. Not a rule for every verb ending in o; do is separately taught as does
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: <PRON|NOUN|PROPN>
+    verb: <VERB, lemma=finish|go|watch|wash|pass|teach, Tense=Pres, VerbForm=Fin>
+  - id: present-3sg-ies
+    text: he/she/it verb-ies
+    sense: 'Third-person singular present for a base verb ending in a consonant followed by y: remove
+      the final y before ies. The stem is the remaining part of the base verb; study becomes studies and
+      try becomes tries. Vowel plus y keeps y and adds s'
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: <PRON|NOUN|PROPN>
+    verb: <VERB, lemma=study|try|carry|fly|cry|worry, Tense=Pres, VerbForm=Fin>
+  - id: present-simple-conjugation-0f74281df9-you-verb-e93afdfd18
+    text: you Verb
+    decomposition: '[you](concept:you-subject-pronouns) Verb'
+    pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]->
+      not/n't
+    subject: you
+    verb: <VERB, VerbForm=Fin, Tense=Pres>
+  - id: present-simple-conjugation-0f74281df9-we-verb-12b0d3d1bc
+    text: we Verb
+    decomposition: '[we](concept:subject-pronouns-d308578c66-we-4f61fc59fe) Verb'
+    pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]->
+      not/n't
+    subject: we
+    verb: <VERB, VerbForm=Fin, Tense=Pres>
+  - id: present-simple-conjugation-0f74281df9-they-verb-51c26be0ef
+    text: they Verb
+    decomposition: '[they](concept:subject-pronouns-d308578c66-they-bd49dbaee6) Verb'
+    pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]->
+      not/n't
+    subject: they
+    verb: <VERB, VerbForm=Fin, Tense=Pres>
+- name: Using be in the present
+  kind: skill
+  skill:
+    type: morphology
+    name: Using be in the present
+  concepts:
+  - id: using-be-in-the-present-30865c5e19-i-am-6eb16226ec
+    text: I am
+    decomposition: '[I](concept:subject-pronouns-d308578c66-i-ad71141f2f) am'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: I
+    copula: am
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+    aliases:
+    - i-am
+  - id: using-be-in-the-present-30865c5e19-they-are-c683a8e317
+    text: they are
+    decomposition: '[they](concept:subject-pronouns-d308578c66-they-bd49dbaee6) are'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: they
+    copula: are
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: using-be-in-the-present-30865c5e19-we-are-0342306e4d
+    text: we are
+    decomposition: '[we](concept:subject-pronouns-d308578c66-we-4f61fc59fe) are'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: we
+    copula: are
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: using-be-in-the-present-30865c5e19-you-are-4088f23cf8
+    text: you are
+    decomposition: '[you](concept:you-subject-pronouns) are'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: you
+    copula: are
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: using-be-in-the-present-30865c5e19-plural-subject-are-f22e2be2bf
+    text: <plural subject> are
+    sense: present be agreeing with a plural noun phrase or coordinated subject
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    copula: are
+    subject: <NOUN|PROPN|PRON|DET, effective_number=Plur>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: using-be-in-the-present-30865c5e19-i-m-799b40a58f
+    text: I'm
+    sense: contracted present be with the first-person singular subject
+    decomposition: '[I](concept:subject-pronouns-d308578c66-i-ad71141f2f)''m'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject << copula
+      - copula -[nsubj|nsubj:pass]-> subject; subject << copula
+    subject: I
+    copula: '''m'
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON|PART>
+  - id: present-be-third-person
+    text: he/she/it is
+    sense: Present indicative be associated with third-person singular personal subject pronouns. Predicates,
+      objects and adjuncts are outside this form
+    decomposition: '[he](concept:subject-pronouns-d308578c66-he-ce0d7edb77)/[she](concept:subject-pronouns-d308578c66-she-0babd0ac2a)/[it](concept:subject-pronouns-d308578c66-it-240971a7aa)
+      is'
+    pattern: predicate -[nsubj|nsubj:pass|expl]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: he/she/it
+    copula: is
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: present-be-singular-nominal
+    text: <subject> is
+    sense: Present be with a singular noun phrase, name, nominal expression or standalone this/that. Personal
+      subject pronouns are excluded and retain their separate forms. The complement and other following
+      material remain outside
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject << copula
+      - copula -[nsubj|nsubj:pass]-> subject; subject << copula
+    copula: is
+    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: present-be-third-person-contracted
+    text: he's/she's/it's
+    sense: Contracted present is associated with he, she or it. This form is not possession or contracted
+      has; the predicate remains outside
+    decomposition: '[he](concept:subject-pronouns-d308578c66-he-ce0d7edb77)''s/[she](concept:subject-pronouns-d308578c66-she-0babd0ac2a)''s/[it](concept:subject-pronouns-d308578c66-it-240971a7aa)''s'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject << copula
+      - copula -[nsubj|nsubj:pass]-> subject; subject << copula
+    subject: he/she/it
+    copula: '''s'
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON|PART>
+  - id: present-be-singular-nominal-contracted
+    text: <subject>'s
+    sense: Contracted present is after a natural singular noun phrase, name or standalone that. Teach
+      uncontracted this is, not written this's, for standalone this. Personal subject pronouns have separate
+      forms. This is not possession or contracted has; the predicate remains outside
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    copula: '''s'
+    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: contracted-present-are
+    text: you're/we're/they're
+    sense: contracted present are with you, we or they
+    decomposition: '[you](concept:you-subject-pronouns)''re/[we](concept:subject-pronouns-d308578c66-we-4f61fc59fe)''re/[they](concept:subject-pronouns-d308578c66-they-bd49dbaee6)''re'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: you/we/they
+    copula: '''re'
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: i-am-2
+    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    subject: I
+    be: am
+    text: I am <predicate>
+  - id: she-is
+    aliases:
+    - she-is-2
+    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    subject: she
+    be: is
+    text: she is <predicate>
+  - id: singular-is
+    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    subject: <NOUN|PROPN, effective_person=3, effective_number=Sing>
+    be: is
+    text: <singular subject> is
+  - id: plural-are
+    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    subject: <NOUN|PROPN|PRON, effective_number=Plur>
+    be: are
+    text: <plural subject> are <predicate>
+- name: Present be negation
+  kind: skill
+  skill:
+    type: morphology
+    name: Present be negation
+  concepts:
+  - id: present-be-negation-6fdf823546-i-am-not-bbf4b27732
+    text: I am not
+    decomposition: '[I](concept:subject-pronouns-d308578c66-i-ad71141f2f) am not'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; predicate -[advmod]->
+        neg; subject << copula; copula << neg
+      - copula -[nsubj]-> subject; copula -[advmod]-> neg; subject << copula; copula << neg
+    subject: I
+    copula: am
+    neg: not
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: present-be-third-person-negative
+    text: he/she/it is not
+    sense: Uncontracted negative present be associated with he, she or it. Not follows is; the predicate
+      remains outside
+    decomposition: '[he](concept:subject-pronouns-d308578c66-he-ce0d7edb77)/[she](concept:subject-pronouns-d308578c66-she-0babd0ac2a)/[it](concept:subject-pronouns-d308578c66-it-240971a7aa)
+      is not'
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; predicate -[advmod]->
+        neg; subject << copula; copula << neg
+      - copula -[nsubj]-> subject; copula -[advmod]-> neg; subject << copula; copula << neg
+    subject: he/she/it
+    copula: is
+    neg: not
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: present-be-singular-nominal-negative
+    text: <subject> is not
+    sense: Uncontracted negative present be with a singular noun phrase, name, nominal expression or standalone
+      this/that. Personal pronouns retain separate forms. Not follows is and the predicate remains outside
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; predicate -[advmod]->
+        neg; subject << copula; copula << neg
+      - copula -[nsubj]-> subject; copula -[advmod]-> neg; subject << copula; copula << neg
+    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    copula: is
+    neg: not
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: contracted-be-with-not
+    text: <pronoun>'m/'s/'re not
+    sense: Negate a contracted subject and present be by following it with stressed not, also in a short
+      reply
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; predicate -[advmod]->
+        negative; subject << copula; copula << negative
+      - copula -[nsubj]-> subject; copula -[advmod]-> negative; subject << copula; copula << negative
+      - predicate -[cop|aux]-> copula; predicate -[advmod]-> negative; copula << negative
+      - negative -[nsubj]-> subject; negative -[cop]-> copula; subject << copula; copula << negative
+      - negative -[cop]-> copula; copula -[nsubj]-> subject; subject << copula; copula << negative
+    copula: '''m/''s/''re/am/is/are'
+    negative: not
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON|PART>
+    subject: <NOUN|PROPN|PRON>
+- name: Irregular present simple forms
+  kind: skill
+  skill:
+    type: morphology
+    name: Irregular present simple forms
+    description: Recall the needed third-person singular present forms of have and do, keeping their person
+      association distinct from regular suffix formation.
+  concepts:
+  - id: present-has-possession
+    text: he/she/it has
+    sense: Third-person singular present of have when it means possess or hold something
+    realizes_concept: have
+    decomposition: '[he](concept:subject-pronouns-d308578c66-he-ce0d7edb77)/[she](concept:subject-pronouns-d308578c66-she-0babd0ac2a)/[it](concept:subject-pronouns-d308578c66-it-240971a7aa)
+      has'
+  - id: present-does-action
+    text: he/she/it does
+    sense: Third-person singular present of lexical do meaning perform an action or activity; pronounced
+      with the vowel in does rather than do
+    realizes_concept: do
+    decomposition: '[he](concept:subject-pronouns-d308578c66-he-ce0d7edb77)/[she](concept:subject-pronouns-d308578c66-she-0babd0ac2a)/[it](concept:subject-pronouns-d308578c66-it-240971a7aa)
+      does'
+- name: Past simple person forms
+  kind: skill
+  skill:
+    type: morphology
+    name: Past simple person forms
+    description: Select a finite simple-past lexical verb for the stated subject; regular formation and
+      exact irregular forms are separate targets. Excludes past be and perfect auxiliaries.
+  concepts:
+  - id: past-i
+    text: I <past verb>
+    sense: first-person singular affirmative simple past with a lexical verb; the slot contains only its
+      finite past form, not objects or adjuncts
+    decomposition: '[I](concept:subject-pronouns-d308578c66-i-ad71141f2f) <past verb>'
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: I
+    verb: <VERB, VerbForm=Fin, Tense=Past>
+  - id: past-we
+    text: we <past verb>
+    sense: first-person plural affirmative simple past with a lexical verb; the slot contains only its
+      finite past form, not objects or adjuncts
+    decomposition: '[we](concept:subject-pronouns-d308578c66-we-4f61fc59fe) <past verb>'
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: we
+    verb: <VERB, VerbForm=Fin, Tense=Past>
+  - id: past-singular-noun
+    text: <singular noun phrase> <past verb>
+    sense: affirmative simple-past lexical verb with a singular noun phrase, including a person's name;
+      excludes pronoun subjects and past be; the verb slot excludes objects and adjuncts
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: <NOUN|PROPN, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Past>
+  - id: past-simple-statement
+    text: Subject <past verb>
+    sense: Affirmative simple past with a lexical verb for any subject; excludes past be and perfect auxiliaries
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - subject -[acl:relcl]-> verb; verb -[nsubj]-> rel; subject << rel; rel << verb
+    verb: <VERB, VerbForm=Fin, Tense=Past>
+    subject: <NOUN|PROPN|PRON>
+    rel: who/which/that
+- name: Was and were
+  kind: skill
+  skill:
+    type: morphology
+    name: Was and were
+  concepts:
+  - id: i-was
+    text: I was
+    decomposition: '[I](concept:subject-pronouns-d308578c66-i-ad71141f2f) was'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: I
+    copula: was
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: you-were
+    text: you were
+    decomposition: '[you](concept:you-subject-pronouns) were'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: you
+    copula: were
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: he-she-it-was
+    text: he/she/it was
+    decomposition: '[he](concept:subject-pronouns-d308578c66-he-ce0d7edb77)/[she](concept:subject-pronouns-d308578c66-she-0babd0ac2a)/[it](concept:subject-pronouns-d308578c66-it-240971a7aa)
+      was'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: he/she/it
+    copula: was
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: we-were
+    text: we were
+    decomposition: '[we](concept:subject-pronouns-d308578c66-we-4f61fc59fe) were'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: we
+    copula: were
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: they-were
+    text: they were
+    decomposition: '[they](concept:subject-pronouns-d308578c66-they-bd49dbaee6) were'
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    subject: they
+    copula: were
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: past-be-singular-noun
+    text: <singular noun phrase> was
+    sense: Past be with a singular noun-phrase subject denoting a person or thing; excludes pronoun subjects.
+      Predicative descriptions and locations remain outside the form
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    copula: was
+    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: plural-subject-were
+    text: plural subject were
+    sense: past be agreeing with a plural noun phrase or coordinated subject
+    pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject
+      << copula
+    copula: were
+    subject: <NOUN|PROPN, effective_number=Plur>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+- name: Form comparatives with the default er ending
+  kind: skill
+  skill:
+    type: morphology
+    name: Form comparatives with the default er ending
+    description: Add er to eligible short gradable adjectives without changing the base spelling. Other
+      spelling classes, irregular forms and more comparisons are separate.
+  concepts:
+  - id: comparative-default-er
+    text: adjective-er
+    sense: Comparative degree of an eligible short gradable adjective whose base spelling is unchanged
+      before er, such as small or cheap. Excludes final e, consonant plus y, final consonant doubling
+      and irregular comparison
+    pattern: adj
+    adj: <ADJ, Degree=Cmp>
+- name: Going to for plans
+  kind: skill
+  skill:
+    type: morphology
+    name: Going to for plans
+  concepts:
+  - id: going-to-for-plans-01f7adb423-i-am-going-to-verb-5582ebd2d6
+    text: First person present be going to <verb phrase>
+    pattern: going -[nsubj]-> subject; going -[aux]-> be; going -[xcomp]-> action; action -[mark]-> to;
+      subject << be; be << going; going << to; to << action
+    subject: I
+    be: am/'m
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+  - id: going-to-for-plans-01f7adb423-we-are-going-to-verb-11ea7cf33b
+    text: we are going to <verb phrase>
+    decomposition: '[we](concept:subject-pronouns-d308578c66-we-4f61fc59fe) are going to <verb phrase>'
+    pattern: going -[nsubj]-> subject; going -[aux]-> be; going -[xcomp]-> action; action -[mark]-> to;
+      subject << be; be << going; going << to; to << action
+    subject: we
+    be: are/'re
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+  - id: you-are-going-to-verb-15462790d5
+    text: you are going to <verb phrase>
+    decomposition: '[you](concept:you-subject-pronouns) are going to <verb phrase>'
+    pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
+      to; subject << auxiliary; auxiliary << going; going << to; to << action
+    subject: you
+    auxiliary: are
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+  - id: he-she-it-is-going-to-verb-df00c2a0c2
+    text: he/she/it is going to <verb phrase>
+    decomposition: '[he](concept:subject-pronouns-d308578c66-he-ce0d7edb77)/[she](concept:subject-pronouns-d308578c66-she-0babd0ac2a)/[it](concept:subject-pronouns-d308578c66-it-240971a7aa)
+      is going to <verb phrase>'
+    pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
+      to; subject << auxiliary; auxiliary << going; going << to; to << action
+    subject: he/she/it
+    auxiliary: is
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+  - id: they-are-going-to-verb-ba9e553878
+    text: they are going to <verb phrase>
+    decomposition: '[they](concept:subject-pronouns-d308578c66-they-bd49dbaee6) are going to <verb phrase>'
+    pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
+      to; subject << auxiliary; auxiliary << going; going << to; to << action
+    subject: they
+    auxiliary: are
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+  - id: going-singular-noun
+    text: <singular noun phrase> is going to <verb phrase>
+    sense: Affirmative planned future with a singular noun phrase or name; selects is going to and a base
+      lexical verb, excluding personal pronoun associations, objects and adjuncts
+    pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
+      to; subject << auxiliary; auxiliary << going; going << to; to << action
+    subject: <NOUN|PROPN|PRON, effective_number=Sing>
+    auxiliary: is
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+  - id: going-plural-noun
+    text: <plural noun phrase> are going to <verb phrase>
+    sense: Affirmative planned future with a plural or coordinated noun phrase; selects are going to and
+      a base lexical verb, excluding personal pronoun associations, objects and adjuncts
+    pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
+      to; subject << auxiliary; auxiliary << going; going << to; to << action
+    subject: <NOUN|PROPN|PRON, effective_number=Plur>
+    auxiliary: are
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+- name: Irregular plural nouns
+  kind: skill
+  skill:
+    type: morphology
+    name: Irregular plural nouns
+  concepts:
+  - id: irregular-plural-nouns-52c275e633-people-a81ad45b5e
+    text: people
+    realizes_concept: person-c928b33148
+    decomposition: '[people](concept:person-c928b33148)'
+  - id: children-6e5df4ad8d
+    text: children
+    sense: the irregular plural children of the noun child
+    pattern: noun
+    noun: <NOUN, lemma=child, Number=Plur>
+- name: Forming adverbs with -ly
+  kind: skill
+  skill:
+    type: morphology
+    name: Forming adverbs with -ly
+  concepts:
+  - id: manner-regular-ly
+    text: adjective-ly
+    sense: derive a manner adverb by adding -ly to a prepared adjective whose stem stays unchanged
+    pattern: adv
+    adv: quickly/slowly
+- name: Past continuous
+  kind: skill
+  skill:
+    type: morphology
+    name: Past continuous
+  concepts:
+  - id: past-continuous-was
+    text: Subject was Verb
+    sense: Affirmative past continuous with I, he, she, it, or a singular subject and was + -ing
+    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
+      << predicate; ! predicate -[advmod]-> not/n't
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: was
+    predicate: <VERB, VerbForm=Part|Ger>
+  - id: past-continuous-were
+    text: Subject were Verb
+    sense: Affirmative past continuous with you, we, they, or a plural subject and were + -ing
+    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
+      << predicate; ! predicate -[advmod]-> not/n't
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: were
+    predicate: <VERB, VerbForm=Part|Ger>
+- name: Present perfect with have/has
+  kind: skill
+  skill:
+    type: morphology
+    name: Present perfect with have/has
+  concepts:
+  - id: present-perfect-have
+    text: Subject have <perfect participle>
+    sense: Relate a completed event or experience to the present with a non-third-person-singular subject
+      (I, you, we, they, or plural noun), have, and a past participle
+    pattern:
+      any_of:
+      - predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary <<
+        predicate
+      - predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; predicate -[cop]-> copula; subject
+        << auxiliary; auxiliary << copula
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: have
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+    copula: been
+  - id: he-she-it-has-past-participle-f6172942c3
+    text: <subject> has/'s <perfect participle>
+    sense: Relate a completed event to the present with a third-person singular subject, has or contracted
+      has, and a separately prepared past participle
+    pattern:
+      any_of:
+      - predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary <<
+        predicate
+      - predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; predicate -[cop]-> copula; subject
+        << auxiliary; auxiliary << copula
+    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    auxiliary: has/'s
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+    copula: been
+- name: Regular superlatives
+  kind: skill
+  skill:
+    type: morphology
+    name: Regular superlatives
+  concepts:
+  - id: the-adjective-est-6ec5235921
+    text: the <adjective>-est
+    pattern:
+      any_of:
+      - quality -[det]-> article; article << quality
+      - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
+    article: the
+    quality: <ADJ, Degree=Sup>
+    noun: <NOUN|PROPN>
+  - id: the-most-adjective
+    text: the most adjective
+    pattern:
+      any_of:
+      - quality -[det]-> article; article << degree; degree << quality; quality -[advmod]-> degree
+      - noun -[det]-> article; noun -[amod]-> quality; article << degree; degree << quality; quality <<
+        noun; quality -[advmod]-> degree
+    article: the
+    quality: <ADJ>
+    noun: <NOUN|PROPN>
+    degree: most
+  - id: superlative-consonant-y
+    text: the <adjective>-iest
+    sense: superlative of an adjective ending in consonant plus y
+    pattern:
+      any_of:
+      - quality -[det]-> article; article << quality
+      - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
+    article: the
+    quality: <ADJ, Degree=Sup>
+    noun: <NOUN|PROPN>
+  - id: superlative-final-e-st
+    text: the <adjective>-st
+    sense: Superlative of a selected adjective ending in e, here large or late; append st without adding
+      another e, and retain the definite article
+    pattern:
+      any_of:
+      - quality -[det]-> article; article << quality
+      - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
+    article: the
+    quality: <ADJ, Degree=Sup>
+    noun: <NOUN|PROPN>
+  - id: superlative-doubled-consonant-est
+    text: the <short adjective>-est
+    sense: Superlative of a selected short stressed consonant-vowel-consonant adjective, here big or hot;
+      the stem has its final consonant doubled before est. Retain the definite article; excludes final
+      w, x, y and other spelling classes
+    pattern:
+      any_of:
+      - quality -[det]-> article; article << quality
+      - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
+    article: the
+    quality: <ADJ, Degree=Sup>
+    noun: <NOUN|PROPN>
+- name: Irregular manner adverbs
+  kind: skill
+  skill:
+    type: morphology
+    name: Irregular manner adverbs
+  concepts:
+  - id: manner-well
+    text: well
+    sense: Manner adverb corresponding to good, meaning performing an action to a good standard; excludes
+      health adjective and discourse-marker uses
+    realizes_concept: good
+    decomposition: '[well](concept:good)'
+    pattern: action -[advmod]-> modifier; action << modifier
+    modifier: well
+    action: <VERB>
+  - id: manner-fast
+    text: fast
+    sense: Manner adverb corresponding to fast, with unchanged form and high-speed meaning; not fastly
+    realizes_concept: fast
+    decomposition: '[fast](concept:fast)'
+    pattern: action -[advmod]-> modifier; action << modifier
+    modifier: fast
+    action: <VERB>
+- name: Irregular comparatives
+  kind: skill
+  skill:
+    type: morphology
+    name: Irregular comparatives
+  concepts:
+  - id: better-than
+    text: better than
+    pattern:
+      any_of:
+      - comp -[obl|advcl]-> target; target -[case|mark]-> than; comp < than; than << target
+      - comp -[fixed|case]-> than; comp < than
+    comp: better
+    than: than
+    target: <NOUN|PROPN|PRON|VERB|ADJ>
+  - id: comparative-good-better
+    text: better
+    sense: The irregular comparative of good for quality; contrasts two options or a previous standard
+    realizes_concept: good
+  - id: comparative-bad-worse
+    text: worse
+    sense: The irregular comparative of bad for poor quality; contrasts two options or a previous standard
+    realizes_concept: bad-quality
+- name: Irregular superlatives
+  kind: skill
+  skill:
+    type: morphology
+    name: Irregular superlatives
+  concepts:
+  - id: the-best
+    text: the best
+    pattern:
+      any_of:
+      - quality -[det]-> article; article << quality
+      - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
+    article: the
+    quality: best
+    noun: <NOUN|PROPN>
+  - id: the-worst
+    text: the worst
+    pattern:
+      any_of:
+      - quality -[det]-> article; article << quality
+      - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
+    article: the
+    quality: worst
+    noun: <NOUN|PROPN>
+- name: Past be negation
+  kind: skill
+  skill:
+    type: morphology
+    name: Past be negation
+  prerequisites:
+  - concept:i-was
+  - concept:you-were
+  - concept:he-she-it-was
+  concepts:
+  - id: past-be-negative-was
+    text: Subject was not
+    sense: Negative past be with I, he, she, it, or a singular subject describing a past state or location
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; predicate -[advmod]->
+        negative; subject << be; be << negative
+      - be -[nsubj]-> subject; be -[advmod]-> negative; subject << be; be << negative
+    subject: <NOUN|PROPN|PRON>
+    be: was
+    negative: not
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: past-be-negative-were
+    text: Subject were not
+    sense: Negative past be with you, we, they, or a plural subject describing a past state or location
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; predicate -[advmod]->
+        negative; subject << be; be << negative
+      - be -[nsubj]-> subject; be -[advmod]-> negative; subject << be; be << negative
+    subject: <NOUN|PROPN|PRON>
+    be: were
+    negative: not
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+- name: Regular comparatives
+  kind: skill
+  skill:
+    type: morphology
+    name: Regular comparatives
+  concepts:
+  - id: comparative-more-adjective
+    text: more adjective
+    sense: Comparative degree formed with more before an eligible adjective such as expensive, comfortable
+      or popular; do not combine more with an er comparative
+    pattern: quality -[advmod]-> degree; degree << quality
+    quality: <ADJ>
+    degree: more
+  - id: comparative-y-ier
+    text: adjective-ier
+    sense: Comparative of a selected adjective ending in consonant plus y, such as easy or happy; replace
+      y with ier, with the stem denoting the base without y
+    pattern: adj
+    adj: easier/happier
+  - id: comparative-final-e-r
+    text: adjective-r
+    sense: Comparative of an eligible adjective ending in e, here large or late; append r without adding
+      another e
+    pattern: adj
+    adj: larger/later
+  - id: comparative-doubled-consonant-er
+    text: adjective-doubled-er
+    sense: Comparative of a selected short stressed consonant-vowel-consonant adjective, here big or hot;
+      the stem is the base with its final consonant doubled before er. Excludes final w, x, y, unstressed
+      endings and other spelling classes
+    pattern: adj
+    adj: bigger/hotter
+- name: Past spelling after final e
+  kind: skill
+  skill:
+    type: morphology
+    name: Past spelling after final e
+    description: Form the regular past of a base ending in e by adding d; selected providers are arrive
+      and invite. This spelling operation does not determine the subject or grammatical function.
+  concepts:
+  - id: past-final-e
+    text: verb-d
+    sense: regular past spelling after a verb base ending in e, retaining the final e and adding d; selected
+      examples arrive and invite
+    pattern: verb
+    verb: arrived/decided/invited/liked
+- name: Past spelling with a doubled final consonant
+  kind: skill
+  skill:
+    type: morphology
+    name: Past spelling with a doubled final consonant
+    description: Double the final consonant of a selected one-syllable stressed consonant-vowel-consonant
+      verb before ed. Selected providers are drop and stop. Excludes final w, x and y, unstressed or multisyllabic
+      extensions and dialect-sensitive classes.
+  concepts:
+  - id: past-final-double
+    text: verb-doubled-ed
+    sense: regular past spelling with a doubled final consonant; the stem is the base plus its repeated
+      final consonant, as dropp or stopp
+    pattern: verb
+    verb: dropped/stopped
+- name: Exact past form of fall
+  kind: skill
+  skill:
+    type: morphology
+    name: Exact past form of fall
+    description: Recall fell as the finite simple-past form of fall, moving down without control; this
+      does not introduce the participle fallen.
+  concepts:
+  - id: fell
+    text: fell
+    realizes_concept: fall
+    decomposition: '[fell](concept:fall)'
+- name: Past spelling after consonant y
+  kind: skill
+  skill:
+    type: morphology
+    name: Past spelling after consonant y
+    description: Form the regular simple past of selected consonant-y verbs study and try by replacing
+      final y with ied; exclude vowel-y verbs such as play.
+  concepts:
+  - id: past-consonant-y
+    text: verb-ied
+    sense: The stem is a consonant-y base with its final y removed, as stud from study and tr from try;
+      add ied for the finite past
+    pattern: verb
+    verb: studied/tried
+- name: Going to negatives
+  kind: skill
+  skill:
+    type: morphology
+    name: Going to negatives
+    description: Associate each selected personal subject with am/is/are not going to and a base verb
+      to deny a planned intention, distinct from inability or prohibition.
+  concepts:
+  - id: going-negative-i
+    text: I am not going to <verb phrase>
+    sense: Negative planned intention with personal I; not follows am and the lexical verb stays base;
+      excludes other subject associations, objects and adjuncts
+    decomposition: '[I](concept:subject-pronouns-d308578c66-i-ad71141f2f) am not going to <verb phrase>'
+    pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
+      to; subject << auxiliary; auxiliary << going; going << to; to << action; going -[advmod]-> negative;
+      auxiliary << negative; negative << going
+    subject: I
+    auxiliary: am
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+    negative: not
+  - id: going-negative-third
+    text: he/she/it is not going to <verb phrase>
+    sense: Negative planned intention with personal he/she/it; not follows is and the lexical verb stays
+      base; excludes other subject associations, objects and adjuncts
+    decomposition: '[he](concept:subject-pronouns-d308578c66-he-ce0d7edb77)/[she](concept:subject-pronouns-d308578c66-she-0babd0ac2a)/[it](concept:subject-pronouns-d308578c66-it-240971a7aa)
+      is not going to <verb phrase>'
+    pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
+      to; subject << auxiliary; auxiliary << going; going << to; to << action; going -[advmod]-> negative;
+      auxiliary << negative; negative << going
+    subject: he/she/it
+    auxiliary: is
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+    negative: not
+  - id: going-negative-are
+    text: Subject are not going to <verb phrase>
+    sense: Negative future intention with you, we, they, or a plural subject and are not going to + base
+      verb
+    pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
+      to; subject << auxiliary; auxiliary << going; going << to; to << action; going -[advmod]-> negative;
+      auxiliary << negative; negative << going
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: are
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+    negative: not
+- name: Regular past participles
+  kind: skill
+  skill:
+    type: morphology
+    name: Regular past participles
+    description: Form regular past participles for separately taught perfect or passive constructions;
+      excludes finite simple-past use. Selected classes retain the unchanged base plus ed or retain final
+      e plus d; other spelling classes require separate preparation.
+  concepts:
+  - id: participle-regular-ed
+    text: participle-ed
+    sense: Past participle of a regular verb retaining its base and adding ed, selected work cook finish
+      visit wait play walk call. Not a finite simple-past use; final-e, consonant-y and doubled-consonant
+      classes require separate preparation
+    pattern: part
+    part: <VERB, lemma=check|cook|finish|switch|visit|work, Tense=Past, VerbForm=Part>
+  - id: participle-final-e
+    text: participle-d
+    sense: Regular past participle after a verb base ending in e, retaining the e and adding d; selected
+      live arrive invite prepare. Excludes finite simple-past use
+    pattern: part
+    part: <VERB, lemma=arrive|live|prepare, Tense=Past, VerbForm=Part>
+- name: Common irregular past participles
+  kind: skill
+  skill:
+    type: morphology
+    name: Common irregular past participles
+    description: Recall exact past participles with their actual lexical or copular meanings for separately
+      taught compound constructions. Similar spelling to a finite past form does not erase the distinct
+      grammatical function.
+  concepts:
+  - id: participle-been
+    text: been
+    sense: Exact past participle of copular be in a separately taught perfect construction. Here denotes
+      a prior state or location; have or has been to a place expresses a completed visit with return,
+      not current absence as in gone. This copular morphology has no lexical go or possession have realization;
+      excludes passive auxiliary been and finite was or were
+  - id: participle-done
+    text: done
+    sense: Exact past participle of do when it means perform an action or activity, selected after a separately
+      taught perfect auxiliary; excludes finite simple-past use
+    realizes_concept: do
+    decomposition: '[done](concept:do)'
+  - id: participle-eaten
+    text: eaten
+    sense: Exact past participle of eat food, selected after a separately taught perfect auxiliary; excludes
+      finite simple-past use
+    realizes_concept: eat
+    decomposition: '[eaten](concept:eat)'
+  - id: participle-seen
+    text: seen
+    sense: Exact past participle of see when it means visually perceive, selected after a separately taught
+      perfect auxiliary; excludes finite simple-past use
+    realizes_concept: see
+    decomposition: '[seen](concept:see)'
+  - id: participle-taken
+    text: taken
+    sense: Exact past participle of take when it means use transport, selected after a separately taught
+      perfect auxiliary; excludes finite simple-past use
+    realizes_concept: take-transport
+    decomposition: '[taken](concept:take-transport)'
+  - id: participle-written
+    text: written
+    sense: Exact past participle of write words on paper or a screen, selected after a separately taught
+      perfect auxiliary; excludes finite simple-past use
+    realizes_concept: write
+    decomposition: '[written](concept:write)'
+  - id: participle-bought
+    text: bought
+    sense: Exact past participle of buy when it means purchase, selected after a separately taught perfect
+      auxiliary; excludes finite simple-past use
+    realizes_concept: buy
+    decomposition: '[bought](concept:buy)'
+  - id: participle-found
+    text: found
+    sense: Exact past participle of find when discovering where someone or something is, selected by a
+      separately taught compound construction. Excludes the finite simple-past function
+    realizes_concept: find-discover
+    decomposition: '[found](concept:find-discover)'
+  - id: participle-lost
+    text: lost
+    sense: Exact past participle of lose when unable to find an object previously possessed, selected
+      by a separately taught compound construction. Excludes the finite simple-past function
+    realizes_concept: lose
+    decomposition: '[lost](concept:lose)'
+  - id: participle-sent
+    text: sent
+    sense: Exact past participle of send a message or item, selected by a separately taught compound construction.
+      Excludes the finite simple-past function
+    realizes_concept: send
+    decomposition: '[sent](concept:send)'
+  - id: participle-left
+    text: left
+    sense: Exact past participle of leave when departing from a place; excludes leaving objects behind,
+      selected by a separately taught compound construction. Excludes the finite simple-past function
+    realizes_concept: leave
+    decomposition: '[left](concept:leave)'
+  - id: participle-brought
+    text: brought
+    sense: Exact past participle of bring someone or something to a place, selected by a separately taught
+      compound construction. Excludes the finite simple-past function
+    realizes_concept: bring
+    decomposition: '[brought](concept:bring)'
+  - id: participle-made
+    text: made
+    sense: Exact past participle of make when creating or producing something for separately taught compound
+      or passive constructions; excludes finite simple-past use
+    realizes_concept: make
+    decomposition: '[made](concept:make)'
+  - id: participle-built
+    text: built
+    sense: Exact past participle of build when constructing something for separately taught compound or
+      passive constructions; excludes finite simple-past use
+    realizes_concept: build
+    decomposition: '[built](concept:build)'
+- name: Future states with will be
+  kind: skill
+  skill:
+    type: morphology
+    name: Future states with will be
+    description: Select the affirmative person-associated future form of be for a future state; complements
+      remain outside the verb form.
+  concepts:
+  - id: future-will-be
+    text: Subject will be
+    sense: Affirmative future state with any subject and will be; the verb form ends at be, with descriptions
+      and place/time phrases outside; excludes negatives, questions and passive voice
+    pattern:
+      any_of:
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> will; predicate -[cop|aux|aux:pass]->
+        be; subject << will; will << be
+      - be -[nsubj]-> subject; be -[aux]-> will; subject << will; will << be
+    subject: <NOUN|PROPN|PRON>
+    will: will
+    be: be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+- name: Present simple agreement with plural noun phrases
+  kind: skill
+  skill:
+    type: morphology
+    name: Present simple agreement with plural noun phrases
+  concepts:
+  - id: present-plural-noun
+    text: <plural noun phrase> Verb
+    sense: Use the base present-tense form after a plural noun phrase
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - subject -[acl:relcl]-> verb; verb -[nsubj]-> rel; subject << rel; rel << verb
+    subject: <NOUN|PROPN, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Pres>
+    rel: who/which/that
+- name: Present with she
+  kind: skill
+  skill:
+    type: morphology
+    name: Present with she
+  concepts:
+  - id: she-present
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: she
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+    text: she present
+- name: Present progressive
+  kind: skill
+  skill:
+    type: morphology
+    name: Present progressive
+  concepts:
+  - id: progressive
+    pattern: verb -[aux]-> be; be << verb
+    be: am/is/are
+    verb: <VERB, VerbForm=Part, Tense=Pres>
+    text: progressive
+- name: Present with a plural subject
+  kind: skill
+  skill:
+    type: morphology
+    name: Present with a plural subject
+  concepts:
+  - id: plural-present
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: <NOUN|PROPN|PRON, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin|Inf>
+    text: plural present

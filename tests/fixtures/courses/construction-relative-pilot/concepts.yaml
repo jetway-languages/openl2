@@ -1,0 +1,64 @@
+course: construction-relative-pilot
+language: de
+concept_sets:
+- name: Animals
+  kind: lexical
+  concepts:
+  - id: dog
+    text: der Hund
+    sense: a dog
+    pos: noun
+- name: People
+  kind: lexical
+  concepts:
+  - id: anna
+    text: Anna
+    sense: a given name
+    pos: proper_noun
+- name: Verbs
+  kind: lexical
+  concepts:
+  - id: see
+    text: sehen
+    sense: perceive with the eyes
+    pos: verb
+- name: NounPhrase
+  concepts: []
+  concept_sets:
+  - name: Animals
+    pos: noun
+    features: {}
+    slots: {}
+- name: Object
+  concepts: []
+  concept_sets:
+  - name: People
+    features: {}
+    slots: {}
+- name: Verb
+  concepts: []
+  concept_sets:
+  - name: Verbs
+    pos: verb
+    features: {}
+    slots: {}
+- name: FiniteVerb
+  kind: skill
+  skill:
+    type: morphology
+    name: Third-person singular present
+  concepts:
+  - id: finite
+    text: <Verb, form=finite, number=singular, person=3>
+- name: RelativeBody
+  concepts: []
+  templates:
+  - <Object, case=Acc> <FiniteVerb>
+- name: Relative clauses
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Nominative relative clauses
+  concepts:
+  - id: relative
+    text: <NounPhrase, gender=Masc, number=singular>, der <RelativeBody>

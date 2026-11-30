@@ -1,0 +1,611 @@
+concept_sets:
+- name: Elegir artículos definidos e indefinidos
+  kind: skill
+  skill:
+    type: function_words
+    name: Elegir artículos definidos e indefinidos
+    description: Elegir el artículo según el género, número y grado de identificación del sustantivo.
+  concepts:
+  - id: articulo-def-el
+    text: el <sustantivo>
+    sense: Identifica un sustantivo masculino singular ya reconocible en la situación
+    pattern: nombre -[det]-> articulo; articulo << nombre
+    nombre: <NOUN, Gender=Masc, Number=Sing>
+    articulo: el
+  - id: articulo-def-la
+    text: la <sustantivo>
+    sense: Identifica un sustantivo femenino singular ya reconocible en la situación
+    pattern: nombre -[det]-> articulo; articulo << nombre
+    nombre: <NOUN, Gender=Fem, Number=Sing>
+    articulo: la
+  - id: articulo-def-los
+    text: los <sustantivo>
+    sense: Identifica referentes masculinos o de género mixto en plural
+    pattern: nombre -[det]-> articulo; articulo << nombre
+    nombre: <NOUN, Gender=Masc, Number=Plur>
+    articulo: los
+  - id: articulo-def-las
+    text: las <sustantivo>
+    sense: Identifica referentes femeninos en plural
+    pattern: nombre -[det]-> articulo; articulo << nombre
+    nombre: <NOUN, Gender=Fem, Number=Plur>
+    articulo: las
+  - id: articulo-ind-un
+    text: un <sustantivo>
+    sense: Introduce un referente masculino singular sin identificarlo de antemano
+    pattern: nombre -[det]-> articulo; articulo << nombre
+    nombre: <NOUN, Gender=Masc, Number=Sing>
+    articulo: un
+  - id: articulo-ind-una
+    text: una <sustantivo>
+    sense: Introduce un referente femenino singular sin identificarlo de antemano
+    pattern: nombre -[det]-> articulo; articulo << nombre
+    nombre: <NOUN, Gender=Fem, Number=Sing>
+    articulo: una
+  - id: articulo-ind-unos
+    text: unos <sustantivo>
+    sense: Introduce referentes masculinos o mixtos de cantidad no especificada
+    pattern: nombre -[det]-> articulo; articulo << nombre
+    nombre: <NOUN, Gender=Masc, Number=Plur>
+    articulo: unos
+  - id: articulo-ind-unas
+    text: unas <sustantivo>
+    sense: Introduce referentes femeninos de cantidad no especificada
+    pattern: nombre -[det]-> articulo; articulo << nombre
+    nombre: <NOUN, Gender=Fem, Number=Plur>
+    articulo: unas
+- name: Elegir pronombres de sujeto
+  kind: skill
+  skill:
+    type: function_words
+    name: Elegir pronombres de sujeto
+    description: Escoger una forma explícita para identificar, contrastar o desambiguar el sujeto; omitirla
+      cuando el referente es claro y no hace falta destacarlo.
+  concepts:
+  - id: pron-yo
+    text: yo
+    sense: Se refiere a quien habla
+  - id: pron-tu
+    text: tú
+    sense: Se refiere a una persona a la que se trata con confianza
+  - id: pron-usted
+    text: usted
+    sense: Se refiere a la persona que escucha con un trato respetuoso o distante
+  - id: pron-el
+    text: él
+    sense: Se refiere como sujeto a un varón u otro referente masculino recuperable
+  - id: pron-ella
+    text: ella
+    sense: Se refiere como sujeto a una mujer u otro referente femenino recuperable
+  - id: pron-nosotros
+    text: nosotros
+    sense: Se refiere a un grupo masculino o mixto del que forma parte quien habla
+  - id: pron-nosotras
+    text: nosotras
+    sense: Se refiere a un grupo femenino del que forma parte quien habla
+  - id: pron-ustedes
+    text: ustedes
+    sense: Se refiere a las personas a quienes se dirige la palabra, con cualquier grado de confianza
+      en México
+  - id: pron-ellos
+    text: ellos
+    sense: Se refiere a un grupo masculino o mixto que no incluye a quienes participan en el intercambio
+  - id: pron-ellas
+    text: ellas
+    sense: Se refiere a un grupo femenino que no incluye a quienes participan en el intercambio
+- name: Preguntar por información específica
+  kind: skill
+  skill:
+    type: function_words
+    name: Preguntar por información específica
+  concepts:
+  - id: preg-que
+    text: qué
+    sense: Pregunta por una cosa, categoría o actividad
+  - id: preg-quien
+    text: quién
+    sense: Pregunta por la identidad de una persona
+  - id: preg-quienes
+    text: quiénes
+    sense: Pregunta por la identidad de varias personas
+  - id: preg-cual
+    text: cuál
+    sense: Pide identificar una opción dentro de un conjunto conocido
+  - id: preg-donde
+    text: dónde
+    sense: Pregunta por un lugar
+  - id: preg-cuando
+    text: cuándo
+    sense: Pregunta por el momento en que ocurre algo
+  - id: preg-como
+    text: cómo
+    sense: Pregunta por una manera, un estado o una característica
+  - id: preg-cuanto
+    text: cuánto
+    sense: Pregunta por una cantidad o un precio
+  - id: preg-por-que
+    text: por qué
+    sense: Pregunta por la causa o el motivo
+    pattern: wh -[case]-> prep; prep < wh
+    prep: por
+    wh: qué
+- name: Vincular elementos y enunciados breves
+  kind: skill
+  skill:
+    type: function_words
+    name: Vincular elementos y enunciados breves
+  concepts:
+  - id: conj-y
+    text: y
+    sense: Añade otro elemento, acción o hecho
+  - id: conj-o
+    text: o
+    sense: Presenta opciones
+  - id: conj-pero
+    text: pero
+    sense: Introduce un contraste o una salvedad respecto de lo anterior
+  - id: conj-ni
+    text: ni
+    sense: Añade elementos a los que se aplica una negación
+- name: Marcar la negación y la polaridad de una respuesta
+  kind: skill
+  skill:
+    type: function_words
+    name: Marcar la negación y la polaridad de una respuesta
+  concepts:
+  - id: neg-no
+    text: 'no'
+    sense: Niega lo dicho o la predicación que sigue
+    pattern: pred -[advmod]-> neg; neg << pred
+    neg: 'no'
+    pred: <VERB|AUX|ADJ|NOUN|ADV>
+  - id: afirm-si
+    text: sí
+    sense: Confirma lo preguntado o afirma frente a una negación
+- name: Expresar posesión con determinantes
+  kind: skill
+  skill:
+    type: function_words
+    name: Expresar posesión con determinantes
+  concepts:
+  - id: pos-mi
+    text: mi
+    sense: Relaciona un referente singular con quien habla
+    pattern: referente -[det]-> posesivo; posesivo << referente
+    referente: <NOUN, Number=Sing>
+    posesivo: mi
+  - id: pos-mis
+    text: mis <referente>
+    sense: Relaciona referentes plurales con quien habla
+    pattern: referente -[det]-> determinante; determinante << referente
+    referente: <NOUN, Number=Plur>
+    determinante: mis
+  - id: pos-tu
+    text: tu <referente>
+    sense: Relaciona un referente singular con la persona tratada de tú
+    pattern: referente -[det]-> determinante; determinante << referente
+    referente: <NOUN, Number=Sing>
+    determinante: tu
+  - id: pos-tus
+    text: tus <referente>
+    sense: Relaciona referentes plurales con la persona tratada de tú
+    pattern: referente -[det]-> determinante; determinante << referente
+    referente: <NOUN, Number=Plur>
+    determinante: tus
+  - id: pos-su
+    text: su <referente>
+    sense: Relaciona un referente singular con usted, ustedes o una tercera persona
+    pattern: referente -[det]-> determinante; determinante << referente
+    referente: <NOUN, Number=Sing>
+    determinante: su
+  - id: pos-sus
+    text: sus
+    sense: Relaciona varios referentes con usted, ustedes o una tercera persona
+  - id: pos-nuestro
+    text: nuestro
+    sense: Relaciona un referente masculino singular con un grupo que incluye a quien habla
+  - id: pos-nuestra
+    text: nuestra
+    sense: Relaciona un referente femenino singular con un grupo que incluye a quien habla
+  - id: pos-nuestros
+    text: nuestros
+    sense: Relaciona referentes masculinos o mixtos plurales con un grupo que incluye a quien habla
+  - id: pos-nuestras
+    text: nuestras
+    sense: Relaciona referentes femeninos plurales con un grupo que incluye a quien habla
+- name: Ubicar con demostrativos
+  kind: skill
+  skill:
+    type: function_words
+    name: Ubicar con demostrativos
+  concepts:
+  - id: dem-este
+    text: este <referente>
+    sense: Señala un referente masculino singular cercano a quien habla
+    pattern: referente -[det]-> determinante; determinante << referente
+    referente: <NOUN, Gender=Masc, Number=Sing>
+    determinante: este
+  - id: dem-esta
+    text: esta <referente>
+    sense: Señala un referente femenino singular cercano a quien habla
+    pattern: referente -[det]-> determinante; determinante << referente
+    referente: <NOUN, Gender=Fem, Number=Sing>
+    determinante: esta
+  - id: dem-estos
+    text: estos
+    sense: Señala referentes masculinos o mixtos plurales cercanos a quien habla
+  - id: dem-estas
+    text: estas
+    sense: Señala referentes femeninos plurales cercanos a quien habla
+  - id: dem-ese
+    text: ese <referente>
+    sense: Señala un referente masculino singular cercano a quien escucha o más distante de quien habla
+    pattern: referente -[det]-> determinante; determinante << referente
+    referente: <NOUN, Gender=Masc, Number=Sing>
+    determinante: ese
+  - id: dem-esa
+    text: esa <referente>
+    sense: Señala un referente femenino singular cercano a quien escucha o más distante de quien habla
+    pattern: referente -[det]-> determinante; determinante << referente
+    referente: <NOUN, Gender=Fem, Number=Sing>
+    determinante: esa
+  - id: dem-esos
+    text: esos
+    sense: Señala referentes masculinos o mixtos plurales cercanos a quien oye o más distantes de quien
+      habla
+  - id: dem-esas
+    text: esas
+    sense: Señala referentes femeninos plurales cercanos a quien oye o más distantes de quien habla
+  - id: dem-esto
+    text: esto
+    sense: Señala una cosa cercana todavía sin identificar o lo que se acaba de mostrar
+  - id: dem-eso
+    text: eso
+    sense: Señala algo cercano a quien oye o una idea que acaba de mencionarse
+- name: Elegir preposiciones de lugar y dirección
+  kind: skill
+  skill:
+    type: function_words
+    name: Elegir preposiciones de lugar y dirección
+    description: Distinguir ubicación, origen y destino.
+  concepts:
+  - id: en-ubicacion
+    text: en <lugar>
+    sense: Sitúa algo dentro de un lugar, en su superficie o en su ámbito
+    pattern: situacion -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
+    prep: en
+    lugar: <NOUN|PROPN, lemma!=efectivo|mañana|tarde|noche|resumen|español|inglés|pasado|futuro|peligro|paz|silencio>
+    situacion: <VERB|AUX, lemma=estar|vivir|trabajar|estudiar|residir|permanecer|quedar|dormir|esperar|sentar>
+  - id: a-destino
+    text: a Destino
+    sense: Señala el destino de un desplazamiento
+    pattern: movimiento -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
+    movimiento: <VERB, lemma=ir|llegar|viajar|regresar|volver|subir|bajar|caminar>
+    prep: a
+    lugar: <NOUN|PROPN>
+  - id: de-origen
+    text: de Origen
+    sense: Señala el lugar del que procede alguien o algo
+    pattern: procedencia -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
+    prep: de
+    lugar: <NOUN|PROPN, lemma!=mañana|tarde|noche|semana|mes|día|año|viaje>
+    procedencia: <VERB|AUX, lemma=ser|venir|salir|regresar|volver|llegar|bajar|proceder>
+- name: Distinguir clíticos de objeto directo
+  kind: skill
+  skill:
+    type: function_words
+    name: Distinguir clíticos de objeto directo
+    description: Elegir el clítico de objeto directo y colocarlo antes del verbo conjugado en los enunciados
+      de práctica.
+  concepts:
+  - id: obj-dir-me
+    text: me
+    sense: Objeto directo que se refiere a quien habla
+  - id: obj-dir-te
+    text: te
+    sense: Objeto directo referido a la persona tratada de tú
+  - id: obj-dir-lo
+    text: lo
+    sense: Objeto directo masculino singular o proposición recuperable
+  - id: obj-dir-la
+    text: la
+    sense: Objeto directo femenino singular
+  - id: obj-dir-nos
+    text: nos
+    sense: Objeto directo que incluye a quien habla
+  - id: obj-dir-los
+    text: los
+    sense: Objeto directo masculino o mixto en plural
+  - id: obj-dir-las
+    text: las
+    sense: Objeto directo femenino plural
+- name: Distinguir clíticos de objeto indirecto
+  kind: skill
+  skill:
+    type: function_words
+    name: Distinguir clíticos de objeto indirecto
+    description: Elegir el clítico de objeto indirecto y reconocer el cambio de le o les a se cuando lo
+      sigue un clítico acusativo.
+  concepts:
+  - id: obj-ind-me
+    text: me
+    sense: Destinatario, beneficiario o experimentante que coincide con quien habla
+  - id: obj-ind-te
+    text: te
+    sense: Destinatario, beneficiario o experimentante tratado de tú
+  - id: obj-ind-le
+    text: le
+    sense: Destinatario, beneficiario o experimentante singular tratado de usted o mencionado en tercera
+      persona
+  - id: obj-ind-nos
+    text: nos
+    sense: Destinatarios o experimentantes que incluyen a quien habla
+  - id: obj-ind-les
+    text: les
+    sense: Destinatarios o experimentantes en plural tratados de ustedes o mencionados en tercera persona
+  - id: obj-ind-se
+    text: se
+    sense: Sustituye a le o les antes de lo, la, los o las en el mismo grupo de clíticos
+- name: Asociar clíticos reflexivos con el sujeto
+  kind: skill
+  skill:
+    type: function_words
+    name: Asociar clíticos reflexivos con el sujeto
+  concepts:
+  - id: refl-me
+    text: me
+    sense: Acompaña un verbo reflexivo o pronominal cuyo sujeto es quien habla
+  - id: refl-te
+    text: te
+    sense: Acompaña un verbo reflexivo o pronominal cuyo sujeto es la persona tratada de tú
+  - id: refl-se
+    text: se
+    sense: Acompaña un verbo reflexivo o pronominal con sujeto de tercera persona o tratado de usted o
+      ustedes
+  - id: refl-nos
+    text: nos
+    sense: Acompaña un verbo reflexivo o pronominal cuyo sujeto es un grupo que incluye a quien habla
+- name: Relacionar finalidad, destinatario y motivo
+  kind: skill
+  skill:
+    type: function_words
+    name: Relacionar finalidad, destinatario y motivo
+    description: Elegir por o para cuando la relación con un hecho se interpreta por su razón, finalidad
+      o destinatario.
+  concepts:
+  - id: para-finalidad
+    text: para <infinitivo>
+    sense: Presenta la finalidad de la acción principal
+    pattern: principal -[advcl]-> fin; fin -[mark|case]-> prep; prep << fin
+    principal: <VERB|ADJ>
+    fin: <VERB, VerbForm=Inf>
+    prep: para
+  - id: para-destinatario
+    text: para <destinatario>
+    sense: Indica la persona o institución que debe recibir algo
+    pattern: obj -[case]-> prep; prep << obj
+    prep: para
+    obj: <NOUN|PROPN|PRON>
+  - id: para-plazo
+    text: para <plazo>
+    sense: Señala la fecha para la cual algo tiene que hacerse o estar listo
+    pattern: obj -[case]-> prep; prep << obj
+    prep: para
+    obj: <NOUN|PROPN|NUM|ADV>
+  - id: por-motivo
+    text: por <motivo>
+    sense: Indica la causa o motivo de algo
+    pattern: obj -[case]-> prep; prep << obj
+    prep: por
+    obj: <NOUN|PROPN|PRON>
+  - id: por-trayecto
+    text: por <lugar>
+    sense: Indica por dónde pasa un recorrido sin señalar el destino
+    pattern: obj -[case]-> prep; prep << obj
+    prep: por
+    obj: <NOUN|PROPN>
+  - id: por-intercambio
+    text: por <contrapartida>
+    sense: Indica el precio o la contrapartida de un intercambio
+    pattern: obj -[case]-> prep; prep << obj
+    prep: por
+    obj: <NOUN|PROPN|NUM>
+- name: Cuantificar sin dar una cifra exacta
+  kind: skill
+  skill:
+    type: function_words
+    name: Cuantificar sin dar una cifra exacta
+  concepts:
+  - id: cuant-algun
+    text: algún
+    sense: Indica una cosa masculina singular sin identificarla
+  - id: cuant-alguna
+    text: alguna
+    sense: Indica una cosa femenina singular sin identificarla
+  - id: cuant-algunos
+    text: algunos
+    sense: Indica un grupo sin identificar a todos sus miembros
+  - id: cuant-algunas
+    text: algunas
+    sense: Indica un grupo femenino sin identificar a todos sus miembros
+  - id: cuant-cada
+    text: cada
+    sense: Distribuye una afirmación o acción sobre los miembros de un grupo individualmente
+  - id: cuant-todo
+    text: todo
+    sense: Incluye la totalidad de un referente masculino singular
+  - id: cuant-toda
+    text: toda
+    sense: Incluye la totalidad de un referente femenino singular
+  - id: cuant-todos
+    text: todos
+    sense: Incluye a la totalidad de un grupo masculino o mixto
+  - id: cuant-todas
+    text: todas
+    sense: Incluye a la totalidad de un grupo femenino
+  - id: cuant-ningun
+    text: ningún
+    sense: Excluye a todos los miembros pertinentes con un sustantivo masculino singular
+  - id: cuant-ninguna
+    text: ninguna
+    sense: Excluye a todos los miembros pertinentes con un sustantivo femenino singular
+  - id: indef-alguien
+    text: alguien
+    sense: Se refiere a una persona no identificada
+  - id: indef-nadie
+    text: nadie
+    sense: Niega que haya una persona que cumpla lo expresado
+  - id: indef-algo
+    text: algo
+    sense: Se refiere a una cosa, situación o cantidad no identificada
+  - id: indef-nada
+    text: nada
+    sense: Niega la existencia de una cosa o hecho pertinente
+- name: Ajustar la cantidad o el grado
+  kind: skill
+  skill:
+    type: function_words
+    name: Ajustar la cantidad o el grado
+  concepts:
+  - id: grado-muy
+    text: muy
+    sense: Presenta una propiedad o manera en grado alto
+  - id: grado-mucho
+    text: mucho
+    sense: Expresa una cantidad o intensidad alta con el elemento que cuantifica
+  - id: grado-poco
+    text: poco
+    sense: Expresa cantidad o intensidad baja con el elemento que cuantifica
+  - id: grado-bastante
+    text: bastante
+    sense: Expresa una cantidad o intensidad considerable o suficiente
+  - id: grado-mas
+    text: más
+    sense: Expresa aumento o un grado mayor respecto de una referencia
+  - id: grado-menos
+    text: menos
+    sense: Expresa reducción o un grado menor respecto de una referencia
+  - id: grado-tan
+    text: tan
+    sense: Presenta una intensidad o grado señalado por el contexto o la comparación
+- name: Coordinar relaciones temporales con preposiciones
+  kind: skill
+  skill:
+    type: function_words
+    name: Coordinar relaciones temporales con preposiciones
+  concepts:
+  - id: tiempo-durante
+    text: durante
+    sense: Sitúa la acción en un periodo o da su duración
+  - id: tiempo-hasta
+    text: hasta
+    sense: Marca el límite final de un periodo
+  - id: tiempo-desde
+    text: desde
+    sense: Marca el punto de inicio de un periodo
+  - id: tiempo-entre
+    text: entre
+    sense: Sitúa algo en un intervalo con dos extremos
+- name: Marcar dirección con a más el
+  kind: skill
+  skill:
+    type: function_words
+    name: Marcar dirección con a más el
+    description: Contraer a y el delante de un sustantivo masculino, conservando la interpretación de
+      destino.
+  concepts:
+  - id: al-direccion
+    text: al <lugar>
+    sense: Señala un destino con la contracción de a y el
+    pattern:
+      any_of:
+      - lugar -[case]-> a; lugar -[det]-> el; a << lugar
+      - lugar -[case]-> al; al << lugar
+    a: a
+    el: el
+    al: al
+    lugar: <NOUN|PROPN>
+- name: Relacionar un sustantivo con su origen o pertenencia
+  kind: skill
+  skill:
+    type: function_words
+    name: Relacionar un sustantivo con su origen o pertenencia
+    description: Usar de para relacionar un sustantivo con algo que lo identifica o caracteriza.
+  concepts:
+  - id: de-pertenencia
+    text: <sustantivo> de <referente>
+    sense: Relaciona algo con quien lo posee o con la entidad a la que pertenece
+    pattern: head -[nmod]-> mod; mod -[case]-> de; head << de; de << mod
+    head: <NOUN|PROPN|PRON>
+    de: de
+    mod: <NOUN|PROPN|PRON>
+  - id: del-pertenencia
+    text: <sustantivo> del <referente>
+    sense: Relaciona algo con un referente masculino mediante la contracción de de y el
+    pattern:
+      any_of:
+      - head -[nmod]-> mod; mod -[case]-> de; mod -[det]-> el; head << de; de << mod
+      - head -[nmod]-> mod; mod -[case]-> del; head << del; del << mod
+    head: <NOUN|PROPN|PRON>
+    de: de
+    el: el
+    del: del
+    mod: <NOUN|PROPN|PRON>
+  - id: de-material
+    text: <sustantivo> de <material>
+    sense: Indica con qué material está hecho un objeto
+    pattern: head -[nmod]-> mod; mod -[case]-> de; head << de; de << mod
+    head: <NOUN|PROPN|PRON>
+    de: de
+    mod: <NOUN|PROPN>
+- name: Añadir una alternativa con otro
+  kind: skill
+  skill:
+    type: function_words
+    name: Añadir una alternativa con otro
+  concepts:
+  - id: indef-otro
+    text: otro
+    sense: Presenta un referente masculino singular distinto del que se acaba de mencionar
+  - id: indef-otra
+    text: otra
+    sense: Presenta un referente femenino singular distinto del que se acaba de mencionar
+  - id: indef-otros
+    text: otros
+    sense: Presenta referentes plurales masculinos o mixtos distintos de los anteriores
+  - id: indef-otras
+    text: otras
+    sense: Presenta referentes femeninos plurales distintos de los anteriores
+- name: Indicar ausencia o compañía
+  kind: skill
+  skill:
+    type: function_words
+    name: Indicar ausencia o compañía
+    description: Usar sin para indicar que falta algo o con para identificar una compañía, en los contextos
+      practicados.
+  concepts:
+  - id: sin-referente
+    text: sin <referente>
+    sense: Indica la ausencia o exclusión del elemento nombrado
+    pattern: referente -[case]-> enlace; enlace << referente
+    enlace: sin
+    referente: <NOUN|PRON|PROPN>
+  - id: con-compania
+    text: con <persona>
+    sense: Indica con quién se hace algo cuando se nombra a una persona o se usa un pronombre
+    pattern: referente -[case]-> enlace; enlace << referente
+    enlace: con
+    referente: <PRON|PROPN>
+- name: Relacionar un sustantivo con un complemento introducido por de
+  kind: skill
+  skill:
+    type: function_words
+    name: Relacionar un sustantivo con un complemento introducido por de
+  concepts:
+  - id: de-complemento-nominal
+    text: <sustantivo> de Complemento
+    sense: Vincula un sustantivo con una entidad que lo precisa, por ejemplo su contenido, tema o referente
+    pattern: nombre -[nmod]-> complemento; complemento -[case]-> de; nombre << de; de << complemento
+    nombre: <NOUN>
+    complemento: <NOUN|PROPN|PRON|NUM>
+    de: de

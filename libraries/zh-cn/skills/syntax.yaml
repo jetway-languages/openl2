@@ -1,0 +1,68 @@
+concept_sets:
+- name: 汉语主谓宾与连动句型
+  kind: skill
+  skill:
+    type: syntax
+    name: 汉语主谓宾与连动句型
+    description: Attach subjects, copulas, auxiliaries, objects, and chained verb clauses in Mandarin.
+  concepts:
+  - id: zh-zhuwei-bin
+    sense: 连接汉语基本句型中的主语、系动词、助动词、宾语及连动分句
+    pattern:
+      any_of:
+      - pred -[nsubj|csubj|dislocated]-> subj
+      - pred -[cop|aux]-> aux
+      - verb -[obj|iobj|obl]-> arg
+      - head -[advcl|xcomp|ccomp|conj|appos|compound|mark]-> dep
+    pred: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|PART|ADP>
+    subj: <NOUN|PROPN|PRON|VERB|ADJ|NUM|DET|ADV|PART>
+    aux: <AUX|VERB|PART|ADV>
+    verb: <VERB|AUX|ADJ|ADV|NOUN|ADP>
+    arg: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM|DET|PART>
+    head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|PART|INTJ|ADP>
+    dep: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|PART|DET|ADP|SCONJ>
+    text: <主语> <谓语> <宾语>
+- name: 汉语定语、数量与时间修饰
+  kind: skill
+  skill:
+    type: syntax
+    name: 汉语定语、数量与时间修饰
+    description: Attach determiners, numerals, classifiers, time expressions, and noun modifiers in Mandarin.
+  concepts:
+  - id: zh-mingci-xiushi
+    sense: 连接汉语中的指示词、数量词、时间状语与名词定语修饰成分
+    pattern:
+      any_of:
+      - noun -[det|nummod|clf|nmod|nmod:tmod|amod|acl|case]-> mod
+      - head -[advmod|mark:adv]-> adv
+    noun: <NOUN|PROPN|PRON|VERB|AUX|ADJ|NUM|ADV|DET|PART>
+    mod: <DET|NUM|NOUN|PROPN|PRON|VERB|AUX|ADJ|ADV|ADP|PART>
+    head: <VERB|AUX|ADJ|NOUN|ADV|NUM>
+    adv: <ADV|PART|ADJ|NOUN|SCONJ|ADP, lemma!=不>
+    text: <定语>的<名词>
+- name: 吗疑问句
+  kind: skill
+  skill:
+    type: syntax
+    name: 吗疑问句
+  concepts:
+  - id: 吗
+    text: 吗
+    sense: 句末疑问助词，把陈述句变成是非问句
+- name: 用小句说明名词
+  kind: skill
+  skill:
+    type: syntax
+    name: 用小句说明名词
+    description: 把动作或情况的小句放在的和名词前，说明所指的人、事物或相关内容；不是单纯的所属关系，也不省略中心名词。
+  concepts:
+  - id: descriptive-clause-de-noun
+    text: <动作或情况>的<名词>
+    sense: 把动作或情况描述放在的前，再接所说明的名词；描述施事时可以省略与该名词相同的小句主语
+    pattern:
+      any_of:
+      - noun -[acl:relcl|acl|amod|nmod]-> cl; cl -[mark:rel|mark|case]-> de; cl << de; de << noun
+      - noun -[nmod|acl]-> cl; noun -[case|mark]-> de; cl << de; de << noun
+    cl: <VERB|ADJ|NOUN|PROPN>
+    de: 的
+    noun: <NOUN|PROPN|PART>

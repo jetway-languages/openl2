@@ -1,0 +1,156 @@
+from __future__ import annotations
+
+import json
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import openl2.courses.construction_matching as matching
+from openl2.courses.compiler_cache import CompilerCache, fingerprint
+from openl2.courses.construction_matching import Resolver
+from openl2.courses.inventory_models import CourseInventoryAuthoringSource
+from openl2.courses.inventory_storage import load_inventory
+from openl2.courses.linguistic_analysis import TextAnalyzer
+from openl2.courses.material_context import material_context, material_context_session
+from openl2.courses.material_derivations import validate_material_derivation
+from openl2.courses.viewer.builder import _workspace_from_path
+from openl2.courses.viewer.explorer import ExplorerRequest, explore_sentence, explorer_checkpoints
+
+COURSE = Path(__file__).resolve().parents[1] / 'courses/where-are-you'
+
+
+def checkpoint(name):
+    return next(c.address for c in explorer_checkpoints(COURSE) if c.address.exercise_id == name)
+
+
+def matcher_for(cache):
+    course = _workspace_from_path(COURSE)
+    session = material_context_session(course, 'main', compiler_cache=cache)
+    material = material_context(course, checkpoint('OWN-LOCATION'), _session=session)
+    return session, material, session.matcher(material.facts)
+
+
+def test_disk_chart_roundtrip_is_independent_and_bypasses_compilation(tmp_path, monkeypatch):
+    cache = CompilerCache(tmp_path)
+    _session, material, matcher = matcher_for(cache)
+    expected = matcher.resolve(material.text, include_chart=True)
+    _, _, warm = matcher_for(CompilerCache(tmp_path))
+    monkeypatch.setattr(warm, '_resolve', lambda *a, **kw: (_ for _ in ()).throw(AssertionError('Unexpected compile')))
+    actual = warm.resolve(material.text, include_chart=True)
+    assert actual == expected
+    actual['diagnostics']['truncated'] = True
+    assert not warm.resolve(material.text)['diagnostics']['truncated']
+    assert 'chart' not in warm.resolve(material.text)
+
+
+def test_same_sentence_reuses_matches_but_not_another_checkpoints_closure(tmp_path):
+    cache = CompilerCache(tmp_path)
+    before = explore_sentence(COURSE, ExplorerRequest(level='main', text='I am at the office.', checkpoint=checkpoint('OWN-LOCATION'), analyzer='exact'), compiler_cache=cache)
+    after = explore_sentence(COURSE, ExplorerRequest(level='main', text='I am at the office.', checkpoint=checkpoint('OFFICE'), analyzer='exact'), compiler_cache=cache)
+    assert before.proposals.state == 'unresolved'
+    assert any(issue.code == 'unprepared_concept' for c in before.proposals.candidates for issue in c.issues)
+    assert after.proposals.state == 'unique'
+    assert after.review_status == before.review_status == 'not_checked'
+    assert cache.stats['matches_memory_hits'] > 0
+    annotation = after.proposals.candidates[0].annotated_text
+    session, _, _ = matcher_for(cache)
+    material = material_context(_workspace_from_path(COURSE), checkpoint('OFFICE'), _session=session)
+    matcher = session.matcher(material.facts)
+    inventory = session.context.target_inventory
+    empty = validate_material_derivation(inventory, annotation, level='main', analysis=material.facts.analysis, prepared=set(), _matcher=matcher)
+    assert empty.issues
+    # A selected annotation remains checked against its own complete context.
+    inputs = {'level': 'main', 'prepared': set(after.proposals.candidates[0].concept_refs), 'analysis': material.facts.analysis, '_matcher': matcher}
+    selected = validate_material_derivation(inventory, annotation, **inputs)
+    assert not selected.issues
+    selected.issues.extend(empty.issues)
+    assert not validate_material_derivation(inventory, annotation, **inputs).issues
+    assert cache.stats['validation_memory_hits'] > 0
+
+
+def test_inventory_edits_and_fact_corrections_invalidate_cached_negative_matches(tmp_path):
+    cache = CompilerCache(tmp_path)
+    source = load_inventory(COURSE / 'concepts.yaml')
+    inventory = source.compile()
+    matcher = Resolver.from_inventory(inventory, level='main')
+    matcher.compiler_cache = cache
+    assert not matcher.resolve('observatory')['solutions']
+    payload = source.model_dump(mode='json')
+    payload['concept_sets'][0]['concepts'].append({'id':'observatory','text':'observatory','sense':'an astronomical observatory','pos':'noun'})
+    updated = CourseInventoryAuthoringSource.model_validate(payload).compile()
+    changed = Resolver.from_inventory(updated, level='main')
+    changed.compiler_cache = cache
+    assert changed.resolve('observatory')['solutions']
+    _session, material, contextual = matcher_for(cache)
+    contextual.resolve(material.text)
+    misses = cache.stats['matches_misses']
+    facts = material.facts.analysis.model_copy(deep=True)
+    facts.tokens[1].morphology['Tense'] = 'Past'
+    corrected = contextual.with_analyzer(TextAnalyzer('en', [facts]))
+    corrected.resolve(material.text)
+    assert cache.stats['matches_misses'] == misses + 1
+
+
+def test_cache_corruption_version_changes_and_concurrent_writes_are_safe(tmp_path):
+    cache = CompilerCache(tmp_path)
+    key = 'a' * 64
+    payload = {'items':[1,2,3], 'truncated':True}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(lambda _: cache.put('matches', key, payload), range(12)))
+    assert CompilerCache(tmp_path).get('matches', key) == payload
+    record = tmp_path / 'matches' / f'{key}.json'
+    data = json.loads(record.read_text())
+    data['payload']['truncated'] = False
+    record.write_text(json.dumps(data))
+    assert CompilerCache(tmp_path).get('matches', key) is None
+    record.write_text('{broken')
+    assert CompilerCache(tmp_path).get('matches', key) is None
+    record.write_bytes(b'\xff\xfe')
+    assert CompilerCache(tmp_path).get('matches', key) is None
+    assert CompilerCache(tmp_path).get('matches', 'b'*64) is None
+    # Cache availability must not determine compiler correctness.
+    unavailable = CompilerCache(Path('/dev/null'))
+    unavailable.put('matches', key, payload)
+    assert unavailable.get('matches', key) == payload
+
+
+def test_limits_anchors_and_compiler_versions_have_distinct_cache_keys(tmp_path, monkeypatch):
+    source = CourseInventoryAuthoringSource.model_validate({
+        'course':'sample','language':'en','concept_sets':[
+            {'name':'Nouns','kind':'lexical','concepts':[
+                {'id':'bank-finance','text':'bank','sense':'a financial institution'},
+                {'id':'bank-river','text':'bank','sense':'the side of a river'},
+            ]},
+        ],
+    })
+    cache = CompilerCache(tmp_path)
+    matcher = Resolver.from_inventory(source.compile())
+    matcher.compiler_cache = cache
+    original = matcher.resolve('bank')
+    assert len(original['solutions']) == 2 and not original['diagnostics']['truncated']
+    selected = matcher.graph.resolve_ref('bank-finance')
+    anchored = matcher.resolve('bank', lexical_anchors=iter(((0,4,selected),)))
+    assert len(anchored['solutions']) == 1
+    assert matcher.resolve('bank', lexical_anchors=((0,4,selected),)) == anchored
+    limit = matching.SOLUTION_LIMIT
+    monkeypatch.setattr(matching,'SOLUTION_LIMIT',1)
+    assert matcher.resolve('bank')['diagnostics']['truncated']
+    monkeypatch.setattr(matching,'SOLUTION_LIMIT',limit)
+    assert not matcher.resolve('bank')['diagnostics']['truncated']
+    misses = cache.stats['matches_misses']
+    monkeypatch.setattr(matching,'compiler_revision',lambda:'new-compiler')
+    assert matcher.resolve('bank') == original
+    assert cache.stats['matches_misses'] == misses + 1
+
+
+def test_compact_viewer_record_fits_disk_limit_without_changing_its_payload(tmp_path):
+    payload = {"lessons": [{"lesson_id": f"task-{i}", "concepts": ["coffee", "water"]} for i in range(100)]}
+    record = {"schema_version": 1, "key": "snapshot", "checksum": fingerprint(payload), "payload": payload}
+    compact = json.dumps(record, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n"
+    pretty = json.dumps(record, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
+    limit = (len(compact.encode()) + len(pretty.encode())) // 2
+    cache = CompilerCache(tmp_path, max_entry_bytes=limit)
+    cache.put("viewer", "snapshot", payload)
+    assert (tmp_path / "viewer" / "snapshot.json").stat().st_size < limit
+    reopened = CompilerCache(tmp_path, max_entry_bytes=limit)
+    assert reopened.get("viewer", "snapshot") == payload
+    assert reopened.stats["viewer_disk_hits"] == 1

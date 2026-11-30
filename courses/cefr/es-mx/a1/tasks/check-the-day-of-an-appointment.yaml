@@ -1,0 +1,97 @@
+task: check-the-day-of-an-appointment
+outcome: Recognize a weekday and check whether you have the appointment day right.
+level_outcome_refs:
+- navigate-places-and-times
+- understand-basic-practical-information
+register: formal
+lessons:
+- type: core
+  title: Martes. ¿Es correcto?
+  concepts:
+  - lunes
+  - martes
+  - miercoles
+  - jueves
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lunes
+    - martes
+    - miercoles
+    - jueves
+    id: ex_09af7c8a
+    explanation: These are the first four days of a workweek in order. Use lowercase for weekdays in ordinary Spanish writing.
+    annotated_text: '[El lunes](concept:lunes). [El martes](concept:martes). [El miércoles](concept:miercoles). [El jueves](concept:jueves).'
+  - type: utterance
+    id: ex_5cbb490a
+    annotated_text: '[Martes](concept:martes). [¿Es correcto?](concept:es-correcto)'
+- type: listening
+  name: hear-the-confirmed-day
+  title: Una cita
+  speakers:
+  - id: luz
+    name: Luz
+    voice_gender: female
+  - id: alex
+    name: Ana
+    voice_gender: female
+  cues:
+  - id: c1
+    speaker: alex
+    annotated_text: '[Miércoles](concept:miercoles). [¿Es correcto?](concept:es-correcto)'
+  - id: c2
+    speaker: luz
+    annotated_text: '[No](concept:neg-no). [Martes](concept:martes).'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: When is the appointment?
+    reference_answer: Tuesday
+    choices:
+    - Monday
+    - Tuesday
+    - Wednesday
+- type: role_play
+  role_play:
+    title: El día de la cita
+    setting: You have to confirm a visit planned for one of the first four weekdays. Ask which day is correct before writing it down.
+    character_name: Beatriz
+    character_role: receptionist
+    partner_instructions: Offer Tuesday or Thursday. If the learner asks again, repeat one day slowly. Confirm the agreed day in the final turn.
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - Identify the offered weekdays.
+    - Repeat or write the day you choose.
+    example_scenario:
+      id: S-RP-CHECK-THE-DAY-OF-AN-APPOINTMENT
+      setting: You have to confirm a visit planned for one of the first four weekdays. Ask which day is correct before writing it down.
+      turns:
+      - role: interlocutor
+        text: Buenos días.
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect: Buenos días.
+        expect_annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: interlocutor
+        text: El martes. El jueves.
+        annotated_text: '[El martes](concept:martes). [El jueves](concept:jueves).'
+      - role: learner
+        expect: El martes. El jueves.
+        expect_annotated_text: '[El martes](concept:martes). [El jueves](concept:jueves).'
+        achieved_goals:
+        - Identify the offered weekdays.
+      - role: interlocutor
+        text: ¿Cuál de los dos?
+        annotated_text: '[¿Cuál de los dos?](concept:cual)'
+      - role: learner
+        expect: El jueves, por favor.
+        expect_annotated_text: '[El jueves](concept:jueves), por favor.'
+        achieved_goals:
+        - Repeat or write the day you choose.
+      - role: interlocutor
+        text: El jueves. Muchas gracias.
+        annotated_text: '[El jueves](concept:jueves). [Muchas gracias.](concept:muchas-gracias)'

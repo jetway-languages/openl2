@@ -1,0 +1,592 @@
+concept_sets:
+- name: Eine berufliche Tätigkeit mit arbeiten als angeben
+  kind: skill
+  skill:
+    type: construction
+    name: Eine berufliche Tätigkeit mit arbeiten als angeben
+    description: Arbeiten als nennt die berufliche Tätigkeit oder Rolle einer Person. Arbeiten bleibt
+      als auswählender lexikalischer Kopf erhalten und wird passend zum Subjekt konjugiert. Nach als steht
+      in den ersten Übungen eine artikellose Berufsbezeichnung in der zum bezeichneten Menschen passenden
+      Form. Subjekt, Personenform und andere Ergänzungen gehören nicht zur Identität dieser Valenzkonstruktion.
+  concepts:
+  - id: arbeiten-als-beruf
+    text: <ArbeitenClause> als <Beruf, article=absent>
+    pattern: verb -[obl|xcomp]-> job; job -[case|mark]-> als; verb << als; als << job
+    verb: <VERB>
+    als: als
+    job: <NOUN>
+- name: Volle Stunden angeben
+  kind: skill
+  skill:
+    type: construction
+    name: Volle Stunden angeben
+    description: Eine Stundenzahl steht vor Uhr. Die volle Stunde kann allein oder im festen Rahmen es
+      ist … Uhr genannt werden; Uhr bleibt nach der Zahl unverändert.
+  concepts:
+  - id: es-ist-uhr
+    text: es ist <Zahl> Uhr
+    pattern: uhr -[nsubj|expl]-> es; uhr -[cop]-> ist; uhr -[nummod]-> num; es << ist; ist << num; num
+      << uhr
+    es: es
+    ist: ist
+    num: <NUM>
+    uhr: Uhr
+  - id: uhr
+    text: <Zahl> Uhr
+    pattern: uhr -[nummod]-> num; num << uhr
+    num: <NUM>
+    uhr: Uhr
+- name: Beschwerden mit haben ausdrücken
+  kind: skill
+  skill:
+    type: construction
+    name: Beschwerden mit haben ausdrücken
+    description: Eine empfundene Beschwerde wird als Akkusativergänzung mit haben verbunden. Das Subjekt
+      und die passende Präsensform von haben werden unabhängig gewählt. Bei den eingeführten pluralischen
+      Schmerzbezeichnungen Kopfschmerzen und Bauchschmerzen steht kein Artikel. Die Konstruktion beschreibt
+      einen körperlichen Zustand; sie behauptet keinen Besitz eines Gegenstands.
+  concepts:
+  - id: haben-koerperliche-beschwerde
+    pattern: verb -[obj]-> symptom; verb << symptom
+    verb: habe/hast/hat/haben/habt
+    symptom: Kopfschmerzen/Bauchschmerzen/Schmerzen/Fieber/Husten/Schnupfen
+    text: <Beschwerde> haben
+- name: Eine Vorliebe mit mögen ausdrücken
+  kind: skill
+  skill:
+    type: construction
+    name: Eine Vorliebe mit mögen ausdrücken
+    description: 'Mögen in der Vorliebenbedeutung verbindet sich mit einer nominalen Ergänzung im Akkusativ:
+      eine Person, Sache oder ein Ort, den man mag. Der lexikalische Kopf mögen bleibt erhalten und wird
+      passend zum Subjekt konjugiert; die Konstruktion ist nicht auf Essen oder die erste Person beschränkt.
+      Die ersten Beispiele verwenden artikellose Stoffnamen und Eigennamen. Determiner- und Pronomenkasus,
+      Infinitivergänzungen, Möglichkeit als Modalbedeutung und Negation werden getrennt vorbereitet.'
+  concepts:
+  - id: moegen-nominales-objekt
+    text: mögen <Akkusativ>
+    decomposition: '[mögen](concept:moegen-vorliebe) <Akkusativ>'
+    pattern: verb -[obj]-> item; verb << item
+    verb: mag/magst/mögen/mögt
+    item: <NOUN|PROPN|PRON>
+- name: Die Herkunft mit kommen aus angeben
+  kind: skill
+  skill:
+    type: construction
+    name: Die Herkunft mit kommen aus angeben
+    description: 'Kommen in der Herkunftsbedeutung verbindet sich mit aus und einem geografischen Herkunftsort
+      im Dativ. Die Konstruktion ist unabhängig davon, ob das Subjekt ich, ein anderer Personenbezug oder
+      ein Name ist; die finite Personenform wird getrennt gelernt. Zunächst werden artikellose Länder-
+      und Städtenamen wie Deutschland, Österreich und Wien verwendet. Artikelhaltige Ländernamen und ihre
+      Dativformen brauchen eigene Vorbereitung. Der Dativplatz ist kein Freibrief für beliebige Personen-
+      oder Sachnomen: gemeint ist die geografische Herkunft, nicht die Bewegung aus einem Behälter oder
+      zu einem Ziel.'
+  concepts:
+  - id: kommen-aus-herkunftsort
+    text: <KommenClause> aus <Land>
+    pattern: verb -[obl]-> place; place -[case]-> aus; verb << aus; aus << place
+    verb: <VERB>
+    aus: aus
+    place: <PROPN|NOUN>
+- name: Eine Eigenschaft mit sein nennen
+  kind: skill
+  skill:
+    type: construction
+    name: Eine Eigenschaft mit sein nennen
+    description: Eine einzelne Person oder Sache wird mit ist und einem ungebeugten Adjektiv beschrieben.
+      Das Subjekt steht vor ist, die Eigenschaft danach.
+  concepts:
+  - id: migrated-eine-eigenschaft-mit-sein-nennen-69b1b146f8-subjekt-ist-adjektiv-7031f79287
+    text: <NominalSubject> ist <Adjektiv>
+    pattern:
+      any_of:
+      - adj -[nsubj]-> subject; adj -[cop]-> ist; subject << ist; ist << adj
+      - adj -[nsubj]-> subject; adj -[cop]-> ist; subject << adj; adj << ist
+    subject: <NOUN|PROPN|PRON>
+    ist: ist
+    adj: <ADJ|ADV>
+- name: Uhrzeiten mit Stunden und Minuten angeben
+  kind: skill
+  skill:
+    type: construction
+    name: Uhrzeiten mit Stunden und Minuten angeben
+  concepts:
+  - id: uhr-2
+    text: <Zahl> Uhr <Zahl>
+    pattern:
+      any_of:
+      - uhr -[nummod]-> hour; uhr -[nmod|nummod|appos|dep]-> minute; hour << uhr; uhr << minute
+      - hour -[nmod|appos|dep]-> minute; uhr -[nummod]-> hour; hour << uhr; uhr << minute
+    hour: <NUM>
+    uhr: Uhr
+    minute: <NUM>
+- name: Relative Uhrzeiten mit halb und Viertel angeben
+  kind: skill
+  skill:
+    type: construction
+    name: Relative Uhrzeiten mit halb und Viertel angeben
+    description: Die genannte Stunde ist bei halb und Viertel vor die folgende, bei Viertel nach die vergangene
+      volle Stunde. Geübt wird die Zuordnung von Uhrzeit und Bezugspunkt.
+  concepts:
+  - id: halb
+    text: halb <Zahl>
+    sense: eine halbe Stunde vor der genannten vollen Stunde
+    pattern:
+      any_of:
+      - num -[amod|advmod]-> halb; halb << num
+      - halb -[nmod|nummod|dep]-> num; halb << num
+    halb: halb
+    num: <NUM>
+  - id: viertel-vor
+    text: Viertel vor <Zahl>
+    sense: fünfzehn Minuten vor der genannten vollen Stunde
+    pattern: viertel -[nmod|obl]-> num; num -[case]-> vor; viertel << vor; vor << num
+    viertel: Viertel
+    vor: vor
+    num: <NUM>
+  - id: viertel-nach
+    text: Viertel nach <Zahl>
+    sense: fünfzehn Minuten nach der genannten vollen Stunde
+    pattern: viertel -[nmod|obl]-> num; num -[case]-> nach; viertel << nach; nach << num
+    viertel: Viertel
+    nach: nach
+    num: <NUM>
+- name: Persönliche Angaben erfragen
+  kind: skill
+  skill:
+    type: construction
+    name: Persönliche Angaben mit wie ist erfragen
+    description: Mit wie ist wird nach dem Inhalt eines bekannten persönlichen Informationsfeldes im Singular
+      gefragt. Die Bezeichnung steht im Nominativ; wie ist bleibt vor ihr. Die Frage bewertet keine Eigenschaft.
+  concepts:
+  - id: wie-ist
+    text: wie ist <Angabe im Nominativ>
+    pattern:
+      any_of:
+      - wie -[cop]-> ist; wie -[nsubj]-> item; wie << ist; ist << item
+      - ist -[advmod]-> wie; ist -[nsubj]-> item; wie << ist; ist << item
+      - item -[advmod]-> wie; item -[cop]-> ist; wie << ist; ist << item
+    wie: wie
+    ist: ist
+    item: <NOUN|PROPN>
+- name: Namen und Nummern zuordnen
+  kind: skill
+  skill:
+    type: construction
+    name: Namen und Nummern mit ist zuordnen
+    description: Eine einzelne Bezeichnung im Nominativ wird mit ist einem Namen oder einer Nummer zugeordnet.
+      Namensfelder erhalten Namen, Telefonnummer und Postleitzahl erhalten Ziffernfolgen. Ist bleibt zwischen
+      Bezeichnung und Wert.
+  concepts:
+  - id: ist
+    text: <Namensangabe im Nominativ> ist <Name>
+    pattern: name -[nsubj]-> label; name -[cop]-> ist; label << ist; ist << name
+    label: <NOUN>
+    ist: ist
+    name: <PROPN|NOUN>
+  - id: ist-2
+    text: <Nummernangabe im Nominativ> ist <Ziffernfolge>
+    pattern: value -[nsubj]-> label; value -[cop]-> ist; label << ist; ist << value
+    label: <NOUN>
+    ist: ist
+    value: <NUM|NOUN|PROPN>
+- name: Einem relativen Tag einen Wochentag zuordnen
+  kind: skill
+  skill:
+    type: construction
+    name: Einem relativen Tag einen Wochentag zuordnen
+    description: Ein relativer Tagesbezug wie heute oder morgen wird mit ist einem Wochentag zugeordnet.
+      Der Wochentag steht ohne Artikel und ohne am. Gemeint ist die Identität des Tages, nicht der Termin
+      eines Ereignisses. Der einzelne Tagesbezug bestimmt den passenden Wochentag im gegebenen Kalender;
+      das Schema berechnet ihn nicht.
+  concepts:
+  - id: relativer-tag-ist-wochentag
+    text: <Tagesbezug> ist <Wochentag ohne Artikel>
+    pattern:
+      any_of:
+      - ist -[advmod|obl|nsubj]-> ref; ist -[dep|nsubj|obl|xcomp]-> weekday; ref << ist; ist << weekday
+      - weekday -[nsubj|advmod]-> ref; weekday -[cop]-> ist; ref << ist; ist << weekday
+    ref: <ADV|NOUN>
+    ist: ist
+    weekday: <NOUN|PROPN>
+- name: Eine andere Person mit heißen benennen
+  kind: skill
+  skill:
+    type: construction
+    name: Eine andere Person mit heißen benennen
+    description: Eine Personenbezeichnung im Nominativ Singular wird durch heißt mit dem Namen dieser
+      Person verbunden. Die Benennung gilt einer einzelnen dritten Person, etwa dem Bruder oder der Schwester;
+      heißt bleibt fest. Die Personenbezeichnung einschließlich ihres Possessivbegleiters wird unabhängig
+      gebildet. Andere Personenformen und Mehrzahl brauchen eigene Vorbereitung.
+  concepts:
+  - id: person-singular-heisst-name
+    text: <Personenbezeichnung im Nominativ Singular> heißt <Name>
+    decomposition: <Personenbezeichnung im Nominativ Singular> [heißt](concept:heißen) <Name>
+    pattern: verb -[nsubj]-> person; verb -[obj|xcomp|appos|obl]-> name; person << verb; verb << name
+    person: <NOUN|PROPN|PRON>
+    verb: heißt
+    name: <PROPN|NOUN>
+- name: Den Namen einer anderen Person erfragen
+  kind: skill
+  skill:
+    type: construction
+    name: Den Namen einer anderen Person erfragen
+    description: Wie heißt steht vor einer Personenbezeichnung im Nominativ Singular, um nach dem Namen
+      einer einzelnen dritten Person zu fragen. Gefragt wird nach dem Namen, nicht nach einer Eigenschaft.
+      Der Possessivbegleiter bestimmt die gemeinte Beziehung unabhängig vom Fragerahmen; Mehrzahl und
+      direkte Anrede haben andere Personenformen.
+  concepts:
+  - id: wie-heisst-person-singular
+    text: wie heißt <Personenbezeichnung im Nominativ Singular>
+    decomposition: '[wie](concept:wie) [heißt](concept:heißen) <Personenbezeichnung im Nominativ Singular>'
+    pattern: verb -[advmod]-> wie; verb -[nsubj]-> person; wie << verb; verb << person
+    wie: wie
+    verb: heißt
+    person: <NOUN|PROPN|PRON>
+- name: Einen Ort mit wo ist lokalisieren
+  kind: skill
+  skill:
+    type: construction
+    name: Einen Ort mit wo ist lokalisieren
+    description: Wo ist fragt nach der Lage eines einzelnen gesuchten Ortes. Die Ortsbezeichnung steht
+      im Nominativ Singular. Die Frage lokalisiert den Ort; sie bewertet keine Eigenschaft und verlangt
+      noch keine Wegbeschreibung.
+  concepts:
+  - id: wo-ist-ort-nominativ-singular
+    text: wo ist <Gesuchter Ort im Nominativ Singular>
+    pattern:
+      any_of:
+      - ist -[advmod]-> wo; ist -[nsubj]-> place; wo << ist; ist << place
+      - place -[advmod]-> wo; place -[cop]-> ist; wo << ist; ist << place
+      - wo -[cop]-> ist; wo -[nsubj]-> place; wo << ist; ist << place
+    wo: wo
+    ist: ist
+    place: <NOUN|PROPN>
+- name: Verb mit Akkusativobjekt
+  kind: skill
+  skill:
+    type: construction
+    name: Ein direktes Objekt nach dem Verb nennen
+  concepts:
+  - id: verb-akkusativ-objekt
+    sense: combine a transitive verb with its direct object
+    pattern: verb -[obj]-> object
+    verb: <VERB|AUX>
+    object: <NOUN|PROPN|PRON>
+    text: <Verb> + <Akkusativobjekt>
+- name: Empfänger und Sache bei geben und schicken
+  kind: skill
+  skill:
+    type: construction
+    name: Bei geben und schicken Empfänger im Dativ und Sache im Akkusativ ausdrücken
+    description: Bei den beiden ausgewählten lexikalischen Verben steht die empfangende Person im Dativ
+      und der übergebene oder gesendete Gegenstand im Akkusativ. Beide Köpfe bleiben als eigene Konzepte
+      sichtbar; die gleiche Rollenauswahl und Korrekturregel verbindet sie. Die neutral vorgegebene Reihenfolge
+      voller Nominalgruppen ist zunächst Empfänger vor Sache. Die Formen dem sowie einen, eine und ein
+      und die ausgewählten regelmäßigen Präsensformen sind aus A1 vorbereitet; feminine dative der wird
+      im selben Core als eigene produktive Artikelauswahl eingeführt. Weitere Verben, Pronomenreihenfolgen
+      und die Stammwechsel du gibst beziehungsweise er gibt werden nicht mitbehauptet.
+  concepts:
+  - id: de2-geben-dat-acc
+    text: geben <Dativ> <Akkusativ>
+    sense: eine empfangende Person im Dativ und die übergebene Sache im Akkusativ verbinden
+    decomposition: '[geben](concept:de2-geben) <Dativ> <Akkusativ>'
+    pattern: verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    verb: gebe/gibst/gibt/geben/gebt/gegeben/gab
+    dat: <NOUN|PROPN|PRON>
+    acc: <NOUN|PROPN|PRON>
+  - id: de2-schicken-dat-acc
+    text: schicken <Dativ> <Akkusativ>
+    sense: eine empfangende Person im Dativ und die gesendete Sache im Akkusativ verbinden
+    decomposition: '[schicken](concept:de2-schicken) <Dativ> <Akkusativ>'
+    pattern: verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    verb: schicke/schickst/schickt/schicken/geschickt
+    dat: <NOUN|PROPN|PRON>
+    acc: <NOUN|PROPN|PRON>
+- name: Helfen mit Dativ
+  kind: skill
+  skill:
+    type: construction
+    name: Die unterstützte Person bei helfen im Dativ ausdrücken
+    description: Helfen verlangt für die unterstützte Person ein Dativobjekt. Geübt wird der Unterschied
+      zwischen der helfenden Person als Subjekt und der unterstützten Person im Dativ, mit vollen Nominalgruppen
+      und vorbereiteten Personalpronomen. Die Verbformen ich helfe, wir helfen und formal Sie helfen verwenden
+      bekannte Endungen; du hilfst und er hilft sind nicht eingeschlossen.
+  concepts:
+  - id: de2-helfen-dat
+    text: helfen <Dativ>
+    sense: die unterstützte Person als Dativobjekt von helfen ausdrücken
+    decomposition: '[helfen](concept:helfen-unterstuetzen) <Dativ>'
+    pattern: verb -[obl:arg|iobj]-> dat
+    verb: helfe/hilfst/hilft/helfen/helft/geholfen
+    dat: <NOUN|PROPN|PRON>
+- name: Person und Gegenstand bei zeigen
+  kind: skill
+  skill:
+    type: construction
+    name: Bei zeigen die Person im Dativ und den Gegenstand im Akkusativ ausdrücken
+    description: Zeigen verbindet die Person, die etwas sehen soll, im Dativ mit dem gezeigten Gegenstand
+      im Akkusativ. Die Rollen sind unabhängig von der Flexion und der Reihenfolge voller Nominalgruppen
+      beziehungsweise Pronomen. Geübt werden vorbereitete Präsensformen und bekannte Kasusformen.
+  concepts:
+  - id: de2-zeigen-dat-acc
+    text: zeigen <Dativ> <Akkusativ>
+    sense: eine betrachtende Person im Dativ mit dem gezeigten Gegenstand im Akkusativ verbinden
+    decomposition: '[zeigen](concept:de2-zeigen) <Dativ> <Akkusativ>'
+    pattern: verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    verb: zeige/zeigst/zeigt/zeigen/gezeigt
+    dat: <NOUN|PROPN|PRON>
+    acc: <NOUN|PROPN|PRON>
+- name: Eine notwendige Handlung mit müssen ausdrücken
+  skill:
+    type: construction
+    name: Eine notwendige Handlung mit müssen ausdrücken
+    description: Müssen mit einem Infinitiv bezeichnet eine praktische Notwendigkeit. Die finite Personenform
+      wird getrennt gewählt; das bekannte Modalgerüst hält den Infinitiv am Ende. Keine Negation, Erlaubnis
+      oder bloße Absicht.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-muessen-inf
+    text: <Form von müssen> <Infinitiv>
+    sense: eine praktische notwendige Handlung ausdrücken
+    pattern: action -[aux]-> modal
+    modal: muss/musst/müssen/müsst/musste/mussten
+    action: <VERB, VerbForm=Inf>
+- name: Eine Erlaubnis mit dürfen ausdrücken
+  skill:
+    type: construction
+    name: Eine Erlaubnis mit dürfen ausdrücken
+    description: Dürfen mit Infinitiv fragt nach einer Erlaubnis oder gibt sie. Das ist von Fähigkeit
+      mit können getrennt. Die vorbereitete finite Form stimmt mit der Person überein, der Infinitiv steht
+      im bekannten Modalgerüst am Ende.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-duerfen-inf
+    text: <Form von dürfen> <Infinitiv>
+    sense: eine erlaubte Handlung ausdrücken oder nach Erlaubnis fragen
+    pattern: action -[aux]-> modal
+    modal: darf/darfst/dürfen/dürft
+    action: <VERB, VerbForm=Inf>
+- name: Verbot und fehlende Pflicht unterscheiden
+  skill:
+    type: construction
+    name: Verbot und fehlende Pflicht unterscheiden
+    description: Nicht dürfen verbietet die Handlung; nicht müssen hebt eine Pflicht auf und verbietet
+      sie nicht. Die Negation steht vor dem finalen Infinitiv; vorbereitete Personenformen und Handlungen
+      bleiben eigenständig. Geübt werden die beiden Bedeutungen in praktischen Regeln.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-nicht-duerfen
+    text: <Form von dürfen> nicht <Infinitiv>
+    sense: eine Handlung als nicht erlaubt ausdrücken
+    pattern: action -[aux]-> modal; action -[advmod]-> neg; neg << action
+    modal: darf/darfst/dürfen/dürft
+    neg: nicht
+    action: <VERB, VerbForm=Inf>
+  - kind: skill
+    id: de2-nicht-muessen
+    text: <Form von müssen> nicht <Infinitiv>
+    sense: ausdrücken, dass eine Handlung nicht notwendig ist, ohne sie zu verbieten
+    pattern: action -[aux]-> modal; action -[advmod]-> neg; neg << action
+    modal: muss/musst/müssen/müsst
+    neg: nicht
+    action: <VERB, VerbForm=Inf>
+- name: Eine feste Absicht mit wollen ausdrücken
+  skill:
+    type: construction
+    name: Eine feste Absicht mit wollen ausdrücken
+    description: Wollen plus Infinitiv bezeichnet eine Absicht oder einen deutlichen Wunsch. Die Personenform
+      ist eigenständig; der bekannte Infinitiv steht am Ende. Eine erklärte Absicht ist keine Erlaubnis
+      oder Pflicht und nicht die höfliche Bitte mit möchte.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-wollen-inf
+    text: <Form von wollen> <Infinitiv>
+    sense: eine beabsichtigte Handlung ausdrücken
+    pattern: action -[aux]-> modal
+    modal: will/willst/wollen/wollt
+    action: <VERB, VerbForm=Inf>
+- name: Den erwarteten Gegenstand bei warten angeben
+  skill:
+    type: construction
+    name: Den erwarteten Gegenstand bei warten angeben
+    description: Warten verbindet das Erwartete mit auf plus Akkusativ, etwa auf eine Antwort oder auf
+      den Bus. Das bezeichnet keinen räumlichen Zielort; die Präposition ist vom Verb abhängig. Die lexikalische
+      Verbbedeutung und Kasusformen bleiben eigenständig.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-warten-auf
+    text: warten auf <Akkusativ>
+    sense: das erwartete Ereignis, die Sache oder Person mit auf und Akkusativ ergänzen
+    decomposition: '[warten](concept:de2-warten) auf <Akkusativ>'
+    pattern: verb -[obl]-> target; target -[case]-> auf; auf << target
+    verb: warte/wartest/wartet/warten/gewartet
+    auf: auf
+    target: <NOUN|PROPN|PRON>
+- name: Ein Interessengebiet mit für anschließen
+  skill:
+    type: construction
+    name: Ein Interessengebiet mit für anschließen
+    description: Die lexikalische reflexive Bedeutung sich interessieren verbindet die Person mit einem
+      Interessengebiet über für und Akkusativ. Die konkrete Reflexivform wird passend zum Subjekt separat
+      gewählt. Der Verbteil trägt nur seine separat vorbereitete Personenform. Nicht transitives jemanden
+      interessieren und nicht eine allgemeine freie Zweckangabe mit für.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-interessieren-fuer
+    text: interessieren <Reflexivpronomen> für <Akkusativ>
+    sense: das Interessengebiet der reflexiven Bedeutung sich interessieren mit für und Akkusativ anschließen
+    decomposition: '[interessieren](concept:de2-interessieren) <Reflexivpronomen> für <Akkusativ>'
+    pattern: verb -[expl:pv|obj]-> refl; verb -[obl]-> topic; topic -[case]-> fuer; fuer << topic
+    verb: interessiere/interessierst/interessiert/interessieren
+    refl: mich/uns/dich/sich
+    fuer: für
+    topic: <NOUN|PROPN|PRON>
+- name: Eine spätere Handlung zusagen oder vorhersagen
+  skill:
+    type: construction
+    name: Eine spätere Handlung mit werden ankündigen
+    description: Eine vorbereitete finite Form des Futurhilfsverbs wird mit dem finalen Tätigkeitsinfinitiv
+      zu einer späteren Zusage oder begründeten Vorhersage verbunden. Kontext unterscheidet eigene Zusage
+      und erwarteten Verlauf. Präsens mit Zeitangabe bleibt eine gültige Zukunftsangabe. Keine Vermutung
+      über die Gegenwart und kein Passiv.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-werden-inf
+    text: <Form von werden> <Infinitiv>
+    sense: eine zukünftige Zusage oder Vorhersage mit werden und finalem Infinitiv ausdrücken
+    pattern: action -[aux]-> modal
+    modal: werde/wirst/wird/werden/werdet
+    action: <VERB, VerbForm=Inf>
+- name: Die betroffene Sache als Subjekt darstellen
+  skill:
+    type: construction
+    name: Eine laufende Handlung aus Sicht der betroffenen Sache darstellen
+    description: Bei einer vorbereiteten transitiven Handlung wird die betroffene Sache statt des Handelnden
+      zum grammatischen Subjekt. Die Einführung übt reparieren und prüfen; der folgende Zustandsvergleich
+      überträgt dieselbe Perspektive ausdrücklich auf die dann vorbereiteten physischen Bedeutungen öffnen
+      und schließen. Bei genau einer Sache steht wird und das vorbereitete Partizip II. Die handelnde
+      Person bleibt ungenannt. Die patientenbezogene Perspektive ist unabhängig vom separat geübten pronominalen
+      Personenformmuster. Kein Zukunftsinfinitiv und keine fertige Ergebniszustandsaussage.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-passive-role
+    text: <Subjekt> wird <Partizip II>
+    sense: eine einzelne betroffene Sache als Subjekt einer an ihr ausgeführten Handlung darstellen
+    pattern: participle -[nsubj:pass|nsubj]-> subject; participle -[aux:pass|aux]-> aux; subject << aux;
+      aux << participle
+    subject: <NOUN|PROPN|PRON>
+    aux: wird/werden
+    participle: <VERB, VerbForm=Part>
+- name: Den erreichten Zustand einer Sache beschreiben
+  skill:
+    type: construction
+    name: Einen erreichten Zustand mit sein und Partizip beschreiben
+    description: Ein einzelner vorbereiteter Gegenstand ist geöffnet oder geschlossen; sein plus Partizip
+      II beschreibt den erreichten Zustand nach einer entsprechenden Handlung. Anders als wird plus Partizip
+      im Vorgangspassiv steht der vorhandene Zustand im Vordergrund. Anders als aktives Perfekt mit haben
+      wird weder ein handelndes Subjekt noch dessen abgeschlossene Handlung berichtet. Die Einführung
+      beschränkt sich auf physisch öffnen und schließen; kein allgemeines sein-Passiv für jedes Verb.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-result-state
+    text: <Subjekt> ist <Partizip II>
+    sense: den erreichten offenen oder geschlossenen Zustand einer einzelnen Sache mit sein und Partizip
+      beschreiben
+    pattern: participle -[nsubj|nsubj:pass]-> subject; participle -[cop|aux:pass|aux]-> aux; subject <<
+      aux; aux << participle
+    subject: <NOUN|PROPN|PRON>
+    aux: ist/sind
+    participle: <VERB|ADJ>
+- name: Wetter mit Eigenschaften beschreiben
+  kind: skill
+  skill:
+    type: construction
+    name: Wetter mit Eigenschaften beschreiben
+    description: Die unpersönliche Wetterbeschreibung verwendet es als nichtreferierendes Subjekt, ist
+      und ein unverändertes Wetteradjektiv. Das Muster beschreibt Temperatur, Sonnenschein oder Wind.
+      Zeitangaben können zusätzlich stehen; die bekannte Hauptsatzstellung gilt. Es ist kein allgemeines
+      Pronomen für zuvor genannte Sachen und kein Muster für Wetterverben wie regnen.
+  concepts:
+  - id: de2-weather-adjective
+    text: es ist <Wetteradjektiv>
+    sense: eine Wetterlage mit nichtreferierendem es und einem prädikativen Adjektiv beschreiben
+    pattern: adj -[nsubj|expl]-> es; adj -[cop]-> ist; es << ist; ist << adj
+    es: es
+    ist: ist
+    adj: <ADJ>
+- name: Kurze Anweisungen im Infinitiv
+  kind: skill
+  skill:
+    type: construction
+    name: Kurze Anweisungen im Infinitiv
+    description: Eine kurze unpersönliche Bitte oder Anleitung nennt bitte, das betroffene Akkusativobjekt
+      und den vollständigen Handlungsinfinitiv am Ende. Ein ausgesprochenes Subjekt und eine finite Verbform
+      entfallen in diesem begrenzten Anweisungstyp. Die Höflichkeit hängt auch vom Kontext ab; es ist
+      kein allgemeiner Ersatz für persönliche Bitten oder für eine Konjugation im Imperativ.
+  concepts:
+  - id: de2-infinitive-instruction
+    text: Bitte <Akkusativ> <Infinitiv>.
+    sense: eine kurze sachliche Handlungsanweisung mit höflichem bitte und abschließendem Infinitiv formulieren
+    pattern: verb -[advmod|discourse]-> bitte; verb -[obj|obl]-> item; bitte << item; item << verb
+    bitte: bitte
+    item: <NOUN|PROPN>
+    verb: <VERB, VerbForm=Inf>
+- name: Menge und Wareninhalt verbinden
+  kind: skill
+  skill:
+    type: construction
+    name: Eine Warenmenge mit Maß und Inhalt angeben
+    description: Eine Mengenangabe aus Zahl und Maß- oder Verpackungsnomen steht unmittelbar vor dem Wareninhalt
+      ohne von. Der Inhalt ist hier ein Stoffname ohne Artikel oder ein unbestimmter Plural. Kilo und
+      Gramm bleiben nach Zahlen als Maße unverändert; Packung hat den Zählplural Packungen. Für eins stehen
+      vor dem Nomen ein oder eine nach dem separat vorbereiteten Genus und Kasus. Die bekannten Akkusativformen
+      tragen die Mengenangabe als gewünschtes Objekt.
+  concepts:
+  - id: de2-warenmenge
+    text: <Mengenangabe> <Wareninhalt>
+    sense: Zahl, Maß oder Verpackung und artikellosen Wareninhalt zu einer Bestellmenge verbinden
+    pattern:
+      any_of:
+      - item -[nmod|appos|nummod|compound]-> measure; measure << item
+      - measure -[nmod|appos|dep|conj]-> item; measure << item
+    measure: Kilo/Liter/Packung/Packungen/Flasche/Flaschen/Glas/Gläser/Tasse/Tassen/Stück/Gramm/Pfund/Dose/Dosen
+    item: <NOUN>
+- name: Höflich bestellen
+  kind: skill
+  skill:
+    type: construction
+    name: Höflich bestellen
+  concepts:
+  - text: ich hätte gern <Speise oder Getränk>
+    sense: höfliche Bestellung einer Speise oder eines Getränks im Restaurant
+    pattern: verb -[nsubj]-> ich; verb -[advmod]-> gern; verb -[obj]-> item; ich << verb; verb << gern;
+      gern << item
+    ich: ich
+    verb: hätte
+    gern: gern/gerne
+    item: <NOUN|PROPN>
+    id: ich-haette-gern
+- name: Höflich um etwas bitten
+  kind: skill
+  skill:
+    type: construction
+    name: Höflich um etwas bitten
+  concepts:
+  - id: sache-bitte
+    aliases:
+    - migrated-sache-bitte-c94f6e5cb9
+    text: <Sache>, bitte
+    sense: kurze höfliche Bitte um einen Gegenstand
+    decomposition: <Sache>, [bitte](concept:bitte-hoeflich)
+    pattern: item -[appos|advmod|discourse|dep]-> bitte; item << bitte
+    item: <NOUN|PROPN>
+    bitte: bitte

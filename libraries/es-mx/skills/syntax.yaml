@@ -1,0 +1,104 @@
+concept_sets:
+- name: Anclar un relato con ayer, hoy o mañana
+  kind: skill
+  skill:
+    type: syntax
+    name: Anclar un relato con ayer, hoy o mañana
+    description: Situar el hecho en un día relativo al momento de habla mediante un adverbio temporal.
+  concepts:
+  - id: accion-dia-relativo
+    text: Día relativo <oración>
+    sense: Indica que una acción ocurre, ocurrió u ocurrirá en el día relativo indicado
+    pattern: accion -[advmod|obl:tmod]-> dia; dia << accion
+    accion: <VERB, VerbForm=Fin>
+    dia: ayer/hoy/mañana
+- name: Marcar la secuencia en un relato
+  kind: skill
+  skill:
+    type: syntax
+    name: Marcar la secuencia en un relato
+    description: Usar primero y después para orientar sobre el orden de acciones narradas o indicadas.
+  concepts:
+  - id: primero-accion
+    text: primero <oración>
+    sense: Presenta la primera acción de la secuencia que se relata
+    pattern: accion -[advmod]-> orden
+    accion: <VERB, VerbForm=Fin|Inf>
+    orden: primero
+  - id: despues-accion
+    text: después <oración>
+    sense: Presenta una acción posterior a otra en una secuencia
+    pattern: accion -[advmod]-> orden
+    accion: <VERB, VerbForm=Fin|Inf>
+    orden: después/luego
+- name: Vincular el sujeto explícito con su acción
+  kind: skill
+  skill:
+    type: syntax
+    name: Vincular el sujeto explícito con su acción
+    description: Identificar de quién se predica una acción cuando se expresa el sujeto.
+  concepts:
+  - id: sujeto-expreso-verbo
+    text: Sujeto <verbo> en indicativo
+    sense: Relaciona a la persona o cosa nombrada con la acción que se le atribuye
+    pattern: verbo -[nsubj]-> sujeto; sujeto << verbo
+    verbo: <VERB, Mood=Ind, VerbForm=Fin>
+    sujeto: <NOUN|PROPN|PRON>
+- name: Indicar una actividad que ocurre en un lugar
+  kind: skill
+  skill:
+    type: syntax
+    name: Indicar una actividad que ocurre en un lugar
+    description: Vincular una actividad con una referencia espacial introducida por en.
+  concepts:
+  - id: verbo-en-lugar
+    text: <verbo> en <lugar>
+    sense: Indica dónde se realiza la actividad expresada por el verbo
+    pattern: verbo -[obl]-> lugar; lugar -[case]-> prep; verbo << prep; prep << lugar
+    verbo: <VERB, lemma=trabajar|vivir|estudiar|comer|cenar|desayunar|comprar|reunirse>
+    lugar: <NOUN|PROPN>
+    prep: en
+- name: Contrastar lo que haría otra persona o quien habla
+  kind: skill
+  skill:
+    type: syntax
+    name: Contrastar lo que haría otra persona o quien habla
+    description: Vincular un sujeto explícito con un condicional en una recomendación o hipótesis.
+  concepts:
+  - id: sujeto-expreso-condicional
+    text: Sujeto <verbo> en condicional
+    sense: Identifica a la persona que realizaría la acción en la hipótesis o propuesta
+    pattern: verbo -[nsubj]-> sujeto; sujeto << verbo
+    verbo: <VERB, Mood=Cnd, VerbForm=Fin>
+    sujeto: <PRON|NOUN|PROPN>
+- name: Nombrar el objeto de una acción
+  kind: skill
+  skill:
+    type: syntax
+    name: Nombrar el objeto de una acción
+    description: Colocar después de un verbo de acción el sustantivo que identifica qué se busca, necesita
+      o revisa.
+  concepts:
+  - id: accion-objeto-directo
+    text: <verbo> Objeto directo
+    sense: Identifica el objeto directo de acciones como recoger una compra, necesitar un recibo o revisar
+      un cable
+    pattern: verbo -[obj]-> objeto; verbo << objeto
+    verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar>
+    objeto: <NOUN>
+- name: Relacionar una actividad con su hora
+  kind: skill
+  skill:
+    type: syntax
+    name: Relacionar una actividad con su hora
+    description: Añadir la hora del reloj después de la actividad que se programa o se menciona.
+  concepts:
+  - id: accion-a-hora
+    text: Actividad a Hora
+    sense: Sitúa una acción o acontecimiento en la hora indicada
+    pattern: accion -[obl|obj|advmod|nmod]-> hora; hora -[case]-> enlace; hora -[det]-> articulo; accion
+      << enlace; enlace << articulo; articulo << hora
+    accion: <VERB|AUX>
+    hora: <NUM|PRON, lemma=uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintidós|veintitrés|veinticuatro>
+    enlace: a
+    articulo: la/las

@@ -1,0 +1,1580 @@
+concept_sets:
+- name: Chiamarsi al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Chiamarsi al presente
+  concepts:
+  - id: mi-chiamo
+    text: io mi chiamo
+    sense: prima persona singolare di chiamarsi per dire il proprio nome
+    realizes_concept: chiamarsi
+    decomposition: io [mi chiamo](concept:chiamarsi)
+    pattern:
+      any_of:
+      - verb -[expl|iobj|obj]-> mi; verb -[nsubj|xcomp|obj|obl]-> nome; mi << verb; verb << nome
+      - verb -[expl|iobj|obj]-> mi; mi << verb
+    mi: mi
+    verb: chiamo
+    nome: <PROPN|NOUN>
+  - id: ti-chiami
+    text: tu ti chiami
+    sense: seconda persona singolare informale di chiamarsi per indicare il nome dell’interlocutore
+    realizes_concept: chiamarsi
+    decomposition: tu [ti chiami](concept:chiamarsi)
+    pattern:
+      any_of:
+      - verb -[expl|iobj|obj]-> ti; verb -[nsubj|xcomp|obj|obl]-> nome; ti << verb; verb << nome
+      - verb -[expl|iobj|obj]-> ti; ti << verb
+    ti: ti
+    verb: chiami
+    nome: <PROPN|NOUN>
+- name: Essere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Essere al presente
+  concepts:
+  - id: sono-singolare
+    text: io sono
+    sense: prima persona singolare di essere
+    pattern: verb
+    verb: sono
+  - id: sei-persona
+    text: tu sei
+    sense: seconda persona singolare di essere
+    pattern: verb
+    verb: sei
+  - id: e-verbo
+    text: lui/lei è
+    sense: terza persona singolare di essere
+    pattern: verb
+    verb: è
+  - id: siamo
+    text: noi siamo
+    sense: prima persona plurale di essere
+    pattern: verb
+    verb: siamo
+  - id: sono-plurale
+    text: loro sono
+    sense: terza persona plurale di essere
+    pattern:
+      any_of:
+      - pred -[cop|aux|aux:pass]-> verb; pred -[nsubj|nsubj:pass]-> subj; subj -[conj]-> conj_subj
+      - pred -[cop|aux|aux:pass]-> verb; pred -[conj]-> conj_subj
+      - pred -[cop|aux|aux:pass]-> verb; pred -[nsubj|nsubj:pass]-> pl_subj
+      - pred -[cop|aux|aux:pass]-> verb; pred -[det]-> le_det
+      - verb -[nsubj|nsubj:pass]-> subj; subj -[conj]-> conj_subj
+      - verb -[nsubj|nsubj:pass]-> pl_subj
+      - pl_pred -[cop|aux|aux:pass]-> verb
+    verb: sono
+    pred: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|DET>
+    subj: <NOUN|PROPN|PRON|DET>
+    conj_subj: <NOUN|PROPN|PRON|DET>
+    pl_subj: <NOUN|PROPN|PRON|DET, Number=Plur>
+    pl_pred: <VERB|AUX|ADJ|NOUN|DET|PRON, Number=Plur>
+    le_det: <DET, Definite=Def, Number=Plur>
+  - id: siete
+    text: voi siete
+    sense: seconda persona plurale di essere
+    pattern: verb
+    verb: siete
+- name: Stare e benessere
+  kind: skill
+  skill:
+    type: morphology
+    name: Stare e benessere
+  concepts:
+  - id: stai
+    text: tu stai
+    sense: seconda persona singolare di stare per il benessere
+    pattern: verb
+    verb: stai
+  - id: sto
+    text: io sto
+    sense: prima persona singolare di stare per il benessere
+    pattern: verb
+    verb: sto
+  - id: sta
+    text: lui/lei sta
+    sense: terza persona singolare di stare per il benessere
+    pattern: verb
+    verb: sta
+  - id: stiamo
+    text: noi stiamo
+    sense: prima persona plurale di stare per il benessere
+    pattern: verb
+    verb: stiamo
+  - id: state
+    text: voi state
+    sense: seconda persona plurale di stare per il benessere
+    pattern: verb
+    verb: state
+  - id: stanno
+    text: loro stanno
+    sense: terza persona plurale di stare per il benessere
+    pattern: verb
+    verb: stanno
+- name: Volere al condizionale
+  kind: skill
+  skill:
+    type: morphology
+    name: Volere al condizionale
+  concepts:
+  - id: vorrei
+    text: io vorrei
+    sense: prima persona singolare del condizionale presente di volere, usata qui per desideri e richieste cortesi
+    realizes_concept: volere
+    pattern: verb
+    verb: vorrei
+- name: Avere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Avere al presente
+  concepts:
+  - id: ho
+    text: io ho
+    sense: prima persona singolare di avere
+    pattern: verb
+    verb: ho
+  - id: hai
+    text: tu hai
+    sense: seconda persona singolare di avere
+    pattern: verb
+    verb: hai
+  - id: ha
+    text: lui/lei/Lei ha
+    sense: terza persona singolare di avere e forma di cortesia
+    pattern: verb
+    verb: ha
+  - id: abbiamo
+    text: noi abbiamo
+    sense: prima persona plurale di avere
+    pattern: verb
+    verb: abbiamo
+  - id: avete
+    text: voi avete
+    sense: seconda persona plurale di avere
+    pattern: verb
+    verb: avete
+  - id: hanno
+    text: loro hanno
+    sense: terza persona plurale di avere
+    pattern: verb
+    verb: hanno
+- name: Esserci al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Esserci al presente
+  concepts:
+  - id: ce
+    text: c’è
+    sense: terza persona singolare del presente di esserci, per la presenza di un soggetto singolare
+    realizes_concept: esserci
+  - id: ci-sono
+    text: ci sono
+    sense: terza persona plurale del presente di esserci, per la presenza di un soggetto plurale
+    realizes_concept: esserci
+    pattern: verb -[expl|advmod]-> clitic; clitic < verb
+    clitic: ci
+    verb: sono
+- name: Vedersi al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Vedersi al presente
+  concepts:
+  - id: ci-vediamo
+    text: noi ci vediamo
+    sense: prima persona plurale di vedersi nel senso di incontrarsi reciprocamente
+    decomposition: noi [ci vediamo](concept:vedersi-incontro)
+    pattern: verb -[expl|obj|iobj]-> ci; ci << verb
+    ci: ci
+    verb: vediamo
+- name: Mangiare al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Mangiare al presente
+  concepts:
+  - id: mangio
+    text: io mangio
+    sense: prima persona singolare di mangiare
+    realizes_concept: mangiare
+    pattern: verb
+    verb: mangio
+  - id: it2-mang2
+    text: tu mangi
+    sense: seconda persona singolare del presente di mangiare
+    realizes_concept: mangiare
+    pattern: verb
+    verb: mangi
+  - id: it2-mang3
+    text: lui/lei mangia
+    sense: terza persona singolare del presente di mangiare
+    realizes_concept: mangiare
+    pattern: verb
+    verb: mangia
+  - id: it2-mang4
+    text: noi mangiamo
+    sense: prima persona plurale del presente di mangiare
+    realizes_concept: mangiare
+    pattern: verb
+    verb: mangiamo
+  - id: it2-mang5
+    text: voi mangiate
+    sense: seconda persona plurale del presente di mangiare
+    realizes_concept: mangiare
+    pattern: verb
+    verb: mangiate
+  - id: it2-mang6
+    text: loro mangiano
+    sense: terza persona plurale del presente di mangiare
+    realizes_concept: mangiare
+    pattern: verb
+    verb: mangiano
+- name: Bere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Bere al presente
+  concepts:
+  - id: bevo
+    text: io bevo
+    sense: prima persona singolare di bere
+    realizes_concept: bere
+    pattern: verb
+    verb: bevo
+  - id: it2-bere2
+    text: tu bevi
+    sense: seconda persona singolare del presente di bere
+    realizes_concept: bere
+    pattern: verb
+    verb: bevi
+  - id: it2-bere3
+    text: lui/lei beve
+    sense: terza persona singolare del presente di bere
+    realizes_concept: bere
+    pattern: verb
+    verb: beve
+  - id: it2-bere4
+    text: noi beviamo
+    sense: prima persona plurale del presente di bere
+    realizes_concept: bere
+    pattern: verb
+    verb: beviamo
+  - id: it2-bere5
+    text: voi bevete
+    sense: seconda persona plurale del presente di bere
+    realizes_concept: bere
+    pattern: verb
+    verb: bevete
+  - id: it2-bere6
+    text: loro bevono
+    sense: terza persona plurale del presente di bere
+    realizes_concept: bere
+    pattern: verb
+    verb: bevono
+- name: Sapere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Sapere al presente
+  concepts:
+  - id: so
+    text: io so
+    sense: prima persona singolare di sapere per esprimere un’abilità acquisita
+    realizes_concept: sapere-capacita
+    pattern: verb
+    verb: so
+  - id: sai
+    text: tu sai
+    sense: seconda persona singolare di sapere per esprimere un’abilità acquisita
+    realizes_concept: sapere-capacita
+    pattern: verb
+    verb: sai
+  - id: it2-sap3
+    text: lui/lei sa
+    sense: terza persona singolare del presente di sapere per un’abilità acquisita
+    realizes_concept: sapere-capacita
+    pattern: verb
+    verb: sa
+  - id: it2-sap4
+    text: noi sappiamo
+    sense: prima persona plurale del presente di sapere per un’abilità acquisita
+    realizes_concept: sapere-capacita
+    pattern: verb
+    verb: sappiamo
+  - id: it2-sap5
+    text: voi sapete
+    sense: seconda persona plurale del presente di sapere per un’abilità acquisita
+    realizes_concept: sapere-capacita
+    pattern: verb
+    verb: sapete
+  - id: it2-sap6
+    text: loro sanno
+    sense: terza persona plurale del presente di sapere per un’abilità acquisita
+    realizes_concept: sapere-capacita
+    pattern: verb
+    verb: sanno
+- name: Imperativo di cortesia
+  kind: skill
+  skill:
+    type: morphology
+    name: Imperativo di cortesia
+  concepts:
+  - id: entri
+    text: entri
+    sense: imperativo di cortesia di entrare
+  - id: aspetti
+    text: aspetti
+    sense: imperativo di cortesia di aspettare
+  - id: firmi-qui
+    text: firmi
+    sense: richiesta o istruzione rivolta a una persona con il Lei di cortesia; terza persona singolare del congiuntivo presente di firmare usata con valore esortativo
+    realizes_concept: firmare
+- name: Andare al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Andare al presente
+  concepts:
+  - id: vado
+    text: io vado
+    sense: prima persona singolare di andare
+    pattern: verb
+    verb: vado
+  - id: vai
+    text: tu vai
+    sense: seconda persona singolare di andare
+    pattern: verb
+    verb: vai
+  - id: va
+    text: lui/lei va
+    sense: terza persona singolare di andare
+    pattern: verb
+    verb: va
+  - id: andiamo
+    text: noi andiamo
+    sense: prima persona plurale di andare
+    pattern: verb
+    verb: andiamo
+  - id: andate
+    text: voi andate
+    sense: seconda persona plurale di andare
+    pattern: verb
+    verb: andate
+  - id: vanno
+    text: loro vanno
+    sense: terza persona plurale di andare
+    pattern: verb
+    verb: vanno
+- name: Verbi meteorologici impersonali
+  kind: skill
+  skill:
+    type: morphology
+    name: Verbi meteorologici impersonali
+  concepts:
+  - id: piove
+    text: piove
+    sense: forma impersonale di piovere
+    realizes_concept: piovere
+    decomposition: '[piove](concept:piovere)'
+    pattern: verb
+    verb: piove
+- name: Comporre numerali
+  kind: skill
+  skill:
+    type: morphology
+    name: Comporre numerali
+  concepts:
+  - id: numero-composto
+    text: <decina><unità>
+    sense: numero da ventuno a novantanove formato unendo decina e unità
+    pattern: num
+    num: <NUM, lemma!=zero|uno|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|tredici|quattordici|quindici|sedici|diciassette|diciotto|diciannove|venti|trenta|quaranta|cinquanta|sessanta|settanta|ottanta|novanta|cento|mille|duemila|millenovecento|millenovecentottantadue|millenovecentonovantaquattro|millenovecentosettantotto|duemilacinque|duemilatré>
+  - id: anno-composto
+    text: <base dell’anno><numero>
+    sense: anno formato da millenovecento o duemila seguito dal numero restante
+    pattern: num
+    num: millenovecentottantadue/millenovecentonovantaquattro/millenovecentosettantotto/duemilacinque/duemilatré
+- name: Fare al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Fare al presente
+  concepts:
+  - id: fai
+    text: tu fai
+    sense: seconda persona singolare informale di fare
+    realizes_concept: fare-attivita
+    pattern: verb
+    verb: fai
+  - id: it2-fare1
+    text: io faccio
+    sense: prima persona singolare del presente di fare
+    realizes_concept: fare-attivita
+    pattern: verb
+    verb: faccio
+  - id: it2-fare3
+    text: lui/lei fa
+    sense: terza persona singolare del presente di fare
+    realizes_concept: fare-attivita
+    pattern: verb
+    verb: fa
+  - id: it2-fare4
+    text: noi facciamo
+    sense: prima persona plurale del presente di fare
+    realizes_concept: fare-attivita
+    pattern: verb
+    verb: facciamo
+  - id: it2-fare5
+    text: voi fate
+    sense: seconda persona plurale del presente di fare
+    realizes_concept: fare-attivita
+    pattern: verb
+    verb: fate
+  - id: it2-fare6
+    text: loro fanno
+    sense: terza persona plurale del presente di fare
+    realizes_concept: fare-attivita
+    pattern: verb
+    verb: fanno
+- name: Primo giorno del mese
+  kind: skill
+  skill:
+    type: morphology
+    name: Primo giorno del mese
+  concepts:
+  - id: primo-data
+    text: il primo
+    sense: forma ordinale per il giorno uno in una data
+    pattern: ord -[det]-> det; det < ord
+    det: il
+    ord: primo
+- name: Presente regolare
+  kind: skill
+  skill:
+    type: morphology
+    name: Presente regolare
+    description: Formare il presente dei verbi regolari selezionati in -are, -ere e -ire senza -isc-, scegliendo la desinenza secondo persona e classe.
+  concepts:
+  - id: presente-are-io
+    text: io <radice del presente>o
+    sense: prima persona singolare dell’indicativo presente dei verbi regolari selezionati in -are, -ere e -ire senza -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: presente-are-tu
+    text: tu <radice del presente>i
+    sense: seconda persona singolare dell’indicativo presente dei verbi regolari selezionati in -are, -ere e -ire senza -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: presente-are-terza
+    text: lui/lei <radice regolare in -are>a
+    sense: terza persona singolare dell’indicativo presente dei verbi regolari in -are
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: presente-are-noi
+    text: noi <radice del presente>iamo
+    sense: prima persona plurale dell’indicativo presente dei verbi regolari selezionati in -are, -ere e -ire senza -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|conoscere|piacere|piovere>
+  - id: presente-are-voi
+    text: voi <radice regolare in -are>ate
+    sense: seconda persona plurale dell’indicativo presente dei verbi regolari in -are
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: presente-are-loro
+    text: loro <radice regolare in -are>ano
+    sense: terza persona plurale dell’indicativo presente dei verbi regolari in -are
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: presente-ere-ire-terza
+    text: lui/lei <radice in -ere o -ire>e
+    sense: terza persona singolare dell’indicativo presente dei verbi selezionati in -ere e -ire senza -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: presente-ere-voi
+    text: voi <radice in -ere>ete
+    sense: seconda persona plurale dell’indicativo presente dei verbi regolari selezionati in -ere
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: presente-ire-voi
+    text: voi <radice in -ire>ite
+    sense: seconda persona plurale dell’indicativo presente dei verbi regolari selezionati in -ire
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: presente-ere-ire-loro
+    text: loro <radice in -ere o -ire>ono
+    sense: terza persona plurale dell’indicativo presente dei verbi selezionati in -ere e -ire senza -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+- name: Preposizioni articolate con il
+  kind: skill
+  skill:
+    type: morphology
+    name: Preposizioni articolate con il
+  concepts:
+  - id: al
+    text: al <nome con il>
+    sense: unisce a e il davanti a un nome maschile singolare che richiede il
+    pattern:
+      any_of:
+      - obj -[case]-> prep; prep << obj
+      - obj -[case]-> adv; adv -[fixed]-> prep; adv << prep; prep << obj
+      - obj -[case]-> a; obj -[det]-> il; a << il; il << obj
+    prep: al
+    adv: <ADV|ADP>
+    a: a
+    il: il
+    obj: <NOUN|PROPN|ADJ>
+  - id: dal
+    text: dal <nome con il>
+    sense: unisce da e il davanti a un nome maschile singolare che richiede il
+    pattern: obj -[case]-> prep; prep << obj
+    prep: dal
+    obj: <NOUN|PROPN|ADJ>
+- name: Piacere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Piacere al presente
+  concepts:
+  - id: piace-singolare
+    text: piace
+    sense: terza persona singolare del presente indicativo di piacere, concordata con il soggetto singolare o frasale e non con l’esperiente
+    realizes_concept: piacere-gradimento
+  - id: piacciono
+    text: piacciono
+    sense: terza persona plurale del presente indicativo di piacere, concordata con il soggetto plurale e non con l’esperiente
+    realizes_concept: piacere-gradimento
+- name: Participio passato regolare in -are
+  kind: skill
+  skill:
+    type: morphology
+    name: Participio passato regolare in -are
+  concepts:
+  - id: participio-are
+    text: <radice participio in -are>ato
+    sense: participio passato regolare dei verbi in -are selezionati
+    pattern: verb
+    verb: <VERB, VerbForm=Part, Tense=Past>
+- name: Participi passati irregolari iniziali
+  kind: skill
+  skill:
+    type: morphology
+    name: Participi passati irregolari iniziali
+  concepts:
+  - id: participio-perso
+    text: perso
+    sense: participio passato di perdere
+    realizes_concept: perdere
+- name: 'Passato prossimo con avere: singolare'
+  kind: skill
+  skill:
+    type: morphology
+    name: 'Passato prossimo con avere: singolare'
+  concepts:
+  - id: passato-avere-io
+    text: io ho <participio iniziale con avere>
+    sense: prima persona singolare del passato prossimo con avere
+    decomposition: io [ho](concept:ho) <participio iniziale con avere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: ho
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  - id: passato-avere-tu
+    text: tu hai <participio iniziale con avere>
+    sense: seconda persona singolare informale del passato prossimo con avere
+    decomposition: tu [hai](concept:hai) <participio iniziale con avere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: hai
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  - id: passato-avere-terza
+    text: lui/lei ha <participio iniziale con avere>
+    sense: terza persona singolare del passato prossimo con avere
+    decomposition: lui/lei [ha](concept:ha) <participio iniziale con avere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: ha
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+- name: Plurale dei nomi regolari
+  kind: skill
+  skill:
+    type: morphology
+    name: Plurale dei nomi regolari
+  concepts:
+  - id: plurale-nome-o
+    text: <radice nome in -o>i
+    sense: plurale dei nomi regolari selezionati in -o, con finale -i
+    pattern: noun
+    noun: <NOUN, Number=Plur>
+  - id: plurale-nome-a
+    text: <radice nome in -a>e
+    sense: plurale dei nomi regolari selezionati in -a, con finale -e
+    pattern: noun
+    noun: <NOUN, Number=Plur>
+  - id: plurale-nome-e
+    text: <radice nome in -e>i
+    sense: plurale dei nomi regolari selezionati in -e, con finale -i
+    pattern: noun
+    noun: <NOUN, Number=Plur>
+- name: Accordo degli aggettivi regolari
+  kind: skill
+  skill:
+    type: morphology
+    name: Accordo degli aggettivi regolari
+  concepts:
+  - id: accordo-aggettivo-o-ms
+    text: <radice aggettivo in -o>o
+    sense: accordo maschile singolare degli aggettivi selezionati in -o
+    pattern: adj
+    adj: <ADJ, Gender=Masc, Number=Sing>
+  - id: accordo-aggettivo-o-fs
+    text: <radice aggettivo in -o>a
+    sense: accordo femminile singolare degli aggettivi selezionati in -o
+    pattern: adj
+    adj: <ADJ, Gender=Fem, Number=Sing>
+  - id: accordo-aggettivo-o-mp
+    text: <radice aggettivo in -o>i
+    sense: accordo maschile plurale degli aggettivi selezionati in -o
+    pattern: adj
+    adj: <ADJ, Gender=Masc, Number=Plur>
+  - id: accordo-aggettivo-o-fp
+    text: <radice aggettivo in -o>e
+    sense: accordo femminile plurale degli aggettivi selezionati in -o
+    pattern: adj
+    adj: <ADJ, Gender=Fem, Number=Plur>
+  - id: accordo-aggettivo-e-sg
+    text: <radice aggettivo in -e>e
+    sense: accordo singolare, maschile o femminile, degli aggettivi selezionati in -e
+    pattern: adj
+    adj: <ADJ, Number=Sing>
+  - id: accordo-aggettivo-e-pl
+    text: <radice aggettivo in -e>i
+    sense: accordo plurale, maschile o femminile, degli aggettivi selezionati in -e
+    pattern: adj
+    adj: <ADJ, Number=Plur>
+- name: Presente con ampliamento -isc
+  kind: skill
+  skill:
+    type: morphology
+    name: Presente con ampliamento -isc
+    description: Inserire -isc- nelle persone singolari e nella terza plurale dei verbi selezionati; noi e voi mantengono le forme regolari in -iamo e -ite.
+  concepts:
+  - id: it2-isc1
+    text: io <radice presente in -isc>isco
+    sense: prima persona singolare del presente dei verbi selezionati con ampliamento -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: it2-isc2
+    text: tu <radice presente in -isc>isci
+    sense: seconda persona singolare del presente dei verbi selezionati con ampliamento -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: it2-isc3
+    text: lui/lei <radice presente in -isc>isce
+    sense: terza persona singolare del presente dei verbi selezionati con ampliamento -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+  - id: it2-isc6
+    text: loro <radice presente in -isc>iscono
+    sense: terza persona plurale del presente dei verbi selezionati con ampliamento -isc-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur, lemma!=essere|avere|stare|andare|fare|bere|sapere|volere|potere|dovere|venire|conoscere|piacere|piovere>
+- name: Preposizioni articolate selezionate con a
+  kind: skill
+  skill:
+    type: morphology
+    name: Preposizioni articolate selezionate con a
+  concepts:
+  - id: it2-acontr0
+    text: alla <gruppo nominale>
+    sense: forma contratta di a e articolo determinativo femminile singolare
+    pattern:
+      any_of:
+      - obj -[case]-> prep; prep << obj
+      - obj -[case]-> adv; adv -[fixed]-> prep; adv << prep; prep << obj
+      - obj -[case]-> a; obj -[det]-> la; a << la; la << obj
+    prep: alla
+    adv: <ADV|ADP>
+    a: a
+    la: la
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-acontr1
+    text: all’<gruppo nominale>
+    sense: forma contratta di a e articolo determinativo singolare davanti a vocale
+    pattern:
+      any_of:
+      - obj -[case]-> prep; prep << obj
+      - obj -[case]-> adv; adv -[fixed]-> prep; adv << prep; prep << obj
+      - obj -[case]-> a; obj -[det]-> l; a << l; l << obj
+    prep: all'/all’
+    adv: <ADV|ADP>
+    a: a
+    l: l'/l’
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-acontr2
+    text: ai <gruppo nominale>
+    sense: forma contratta di a e articolo determinativo maschile plurale con i
+    pattern:
+      any_of:
+      - obj -[case]-> prep; prep << obj
+      - obj -[case]-> a; obj -[det]-> i; a << i; i << obj
+    prep: ai
+    a: a
+    i: i
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-acontr3
+    text: alle <gruppo nominale>
+    sense: forma contratta di a e articolo determinativo femminile plurale
+    pattern: obj -[case]-> prep; prep << obj
+    prep: alle
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+- name: Preposizioni articolate selezionate con di
+  kind: skill
+  skill:
+    type: morphology
+    name: Preposizioni articolate selezionate con di
+  concepts:
+  - id: it2-dicontr0
+    text: della <gruppo nominale>
+    sense: forma contratta di di e articolo determinativo femminile singolare
+    pattern: obj -[case]-> prep; prep << obj
+    prep: della
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-dicontr1
+    text: dell’<gruppo nominale>
+    sense: forma contratta di di e articolo determinativo singolare davanti a vocale
+    pattern: obj -[case]-> prep; prep << obj
+    prep: dell'/dell’
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-dicontr2
+    text: dei <gruppo nominale>
+    sense: forma contratta di di e articolo determinativo maschile plurale con i
+    pattern: obj -[case]-> prep; prep << obj
+    prep: dei
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-dicontr3
+    text: delle <gruppo nominale>
+    sense: forma contratta di di e articolo determinativo femminile plurale
+    pattern: obj -[case]-> prep; prep << obj
+    prep: delle
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+- name: Preposizioni articolate selezionate con su
+  kind: skill
+  skill:
+    type: morphology
+    name: Preposizioni articolate selezionate con su
+  concepts:
+  - id: it2-sucontr0
+    text: sul <gruppo nominale>
+    sense: forma contratta di su e articolo determinativo maschile singolare con il
+    pattern: obj -[case]-> prep; prep << obj
+    prep: sul
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-sucontr1
+    text: sulla <gruppo nominale>
+    sense: forma contratta di su e articolo determinativo femminile singolare
+    pattern: obj -[case]-> prep; prep << obj
+    prep: sulla
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-sucontr2
+    text: sui <gruppo nominale>
+    sense: forma contratta di su e articolo determinativo maschile plurale con i
+    pattern:
+      any_of:
+      - obj -[case]-> prep; prep << obj
+      - obj -[case]-> su; obj -[det]-> i; su << i; i << obj
+    prep: sui
+    su: su
+    i: i
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-sucontr3
+    text: sulle <gruppo nominale>
+    sense: forma contratta di su e articolo determinativo femminile plurale
+    pattern: obj -[case]-> prep; prep << obj
+    prep: sulle
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+- name: Preposizioni articolate selezionate con in
+  kind: skill
+  skill:
+    type: morphology
+    name: Preposizioni articolate selezionate con in
+  concepts:
+  - id: it2-incontr0
+    text: nel <gruppo nominale>
+    sense: forma contratta di in e articolo determinativo maschile singolare con il
+    pattern: obj -[case]-> prep; prep << obj
+    prep: nel
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-incontr1
+    text: nella <gruppo nominale>
+    sense: forma contratta di in e articolo determinativo femminile singolare
+    pattern: obj -[case]-> prep; prep << obj
+    prep: nella
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-incontr2
+    text: nei <gruppo nominale>
+    sense: forma contratta di in e articolo determinativo maschile plurale con i
+    pattern: obj -[case]-> prep; prep << obj
+    prep: nei
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+  - id: it2-incontr3
+    text: nelle <gruppo nominale>
+    sense: forma contratta di in e articolo determinativo femminile plurale
+    pattern: obj -[case]-> prep; prep << obj
+    prep: nelle
+    obj: <NOUN|PROPN|PRON|NUM|ADV|ADJ>
+- name: Potere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Potere al presente
+  concepts:
+  - id: it2-pot1
+    text: io posso
+    sense: prima persona singolare del presente indicativo di potere
+    realizes_concept: it2-potere
+    pattern: verb
+    verb: posso
+  - id: it2-pot2
+    text: tu puoi
+    sense: seconda persona singolare del presente indicativo di potere
+    realizes_concept: it2-potere
+    pattern: verb
+    verb: puoi
+  - id: it2-pot3
+    text: lui/lei può
+    sense: terza persona singolare del presente indicativo di potere
+    realizes_concept: it2-potere
+    pattern: verb
+    verb: può
+  - id: it2-pot4
+    text: noi possiamo
+    sense: prima persona plurale del presente indicativo di potere
+    realizes_concept: it2-potere
+    pattern: verb
+    verb: possiamo
+  - id: it2-pot5
+    text: voi potete
+    sense: seconda persona plurale del presente indicativo di potere
+    realizes_concept: it2-potere
+    pattern: verb
+    verb: potete
+  - id: it2-pot6
+    text: loro possono
+    sense: terza persona plurale del presente indicativo di potere
+    realizes_concept: it2-potere
+    pattern: verb
+    verb: possono
+- name: Dovere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Dovere al presente
+  concepts:
+  - id: it2-dov1
+    text: io devo
+    sense: prima persona singolare del presente indicativo di dovere
+    realizes_concept: it2-dovere
+    pattern: verb
+    verb: devo
+  - id: it2-dov2
+    text: tu devi
+    sense: seconda persona singolare del presente indicativo di dovere
+    realizes_concept: it2-dovere
+    pattern: verb
+    verb: devi
+  - id: it2-dov3
+    text: lui/lei deve
+    sense: terza persona singolare del presente indicativo di dovere
+    realizes_concept: it2-dovere
+    pattern: verb
+    verb: deve
+  - id: it2-dov4
+    text: noi dobbiamo
+    sense: prima persona plurale del presente indicativo di dovere
+    realizes_concept: it2-dovere
+    pattern: verb
+    verb: dobbiamo
+  - id: it2-dov5
+    text: voi dovete
+    sense: seconda persona plurale del presente indicativo di dovere
+    realizes_concept: it2-dovere
+    pattern: verb
+    verb: dovete
+  - id: it2-dov6
+    text: loro devono
+    sense: terza persona plurale del presente indicativo di dovere
+    realizes_concept: it2-dovere
+    pattern: verb
+    verb: devono
+- name: Volere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Volere al presente
+  concepts:
+  - id: it2-vol1
+    text: io voglio
+    sense: prima persona singolare del presente indicativo di volere
+    realizes_concept: volere
+    pattern: verb
+    verb: voglio
+  - id: it2-vol2
+    text: tu vuoi
+    sense: seconda persona singolare del presente indicativo di volere
+    realizes_concept: volere
+    pattern: verb
+    verb: vuoi
+  - id: it2-vol3
+    text: lui/lei vuole
+    sense: terza persona singolare del presente indicativo di volere
+    realizes_concept: volere
+    pattern: verb
+    verb: vuole
+  - id: it2-vol4
+    text: noi vogliamo
+    sense: prima persona plurale del presente indicativo di volere
+    realizes_concept: volere
+    pattern: verb
+    verb: vogliamo
+  - id: it2-vol5
+    text: voi volete
+    sense: seconda persona plurale del presente indicativo di volere
+    realizes_concept: volere
+    pattern: verb
+    verb: volete
+  - id: it2-vol6
+    text: loro vogliono
+    sense: terza persona plurale del presente indicativo di volere
+    realizes_concept: volere
+    pattern: verb
+    verb: vogliono
+- name: 'Passato prossimo con avere: plurale'
+  kind: skill
+  skill:
+    type: morphology
+    name: 'Passato prossimo con avere: plurale'
+  concepts:
+  - id: it2-avpast4
+    text: noi abbiamo <participio iniziale con avere>
+    sense: passato prossimo con avere alla prima plurale
+    decomposition: noi [abbiamo](concept:abbiamo) <participio iniziale con avere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: abbiamo
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  - id: it2-avpast5
+    text: voi avete <participio iniziale con avere>
+    sense: passato prossimo con avere alla seconda plurale
+    decomposition: voi [avete](concept:avete) <participio iniziale con avere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: avete
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  - id: it2-avpast6
+    text: loro hanno <participio iniziale con avere>
+    sense: passato prossimo con avere alla terza plurale
+    decomposition: loro [hanno](concept:hanno) <participio iniziale con avere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: hanno
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+- name: Scegliere essere nel passato prossimo
+  kind: skill
+  skill:
+    type: morphology
+    name: Scegliere essere nel passato prossimo
+  concepts:
+  - id: it2-auxess
+    text: sono/sei/è/siamo/siete <participio concordato con essere>
+    sense: seleziona essere anziché avere nel passato prossimo di arrivare e tornare; la forma dell’ausiliare dipende dal soggetto
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: sono/sei/è/siamo/siete
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+- name: Accordo del participio con essere
+  kind: skill
+  skill:
+    type: morphology
+    name: Accordo del participio con essere
+  concepts:
+  - id: it2-ppms
+    text: <radice participio in -are>ato
+    sense: participio dei verbi regolari selezionati in -are concordato con un soggetto maschile singolare
+    pattern: verb
+    verb: <VERB, VerbForm=Part, Tense=Past, Gender=Masc, Number=Sing>
+  - id: it2-ppfs
+    text: <radice participio in -are>ata
+    sense: participio dei verbi regolari selezionati in -are concordato con un soggetto femminile singolare
+    pattern: verb
+    verb: <VERB, VerbForm=Part, Tense=Past, Gender=Fem, Number=Sing>
+  - id: it2-ppmp
+    text: <radice participio in -are>ati
+    sense: participio dei verbi regolari selezionati in -are concordato con un soggetto maschile plurale o gruppo misto
+    pattern: verb
+    verb: <VERB, VerbForm=Part, Tense=Past, Gender=Masc, Number=Plur>
+  - id: it2-ppfp
+    text: <radice participio in -are>ate
+    sense: participio dei verbi regolari selezionati in -are concordato con un soggetto femminile plurale
+    pattern: verb
+    verb: <VERB, VerbForm=Part, Tense=Past, Gender=Fem, Number=Plur>
+- name: Passato prossimo con essere
+  kind: skill
+  skill:
+    type: morphology
+    name: Passato prossimo con essere
+  concepts:
+  - id: it2-esspast1
+    text: io sono <participio concordato con essere>
+    sense: passato prossimo con essere alla prima singolare; il participio concorda con genere e numero del soggetto
+    decomposition: io [sono](concept:sono-singolare) <participio concordato con essere>
+    pattern: part -[aux|aux:pass]-> aux; aux << part
+    aux: sono
+    part: <VERB|AUX, VerbForm=Part, Number=Sing>
+  - id: it2-esspast2
+    text: tu sei <participio concordato con essere>
+    sense: passato prossimo con essere alla seconda singolare; il participio concorda con genere e numero del soggetto
+    decomposition: tu [sei](concept:sei-persona) <participio concordato con essere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: sei
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  - id: it2-esspast3
+    text: lui/lei è <participio concordato con essere>
+    sense: passato prossimo con essere alla terza singolare; il participio concorda con genere e numero del soggetto
+    decomposition: lui/lei [è](concept:e-verbo) <participio concordato con essere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: è
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  - id: it2-esspast4
+    text: noi siamo <participio concordato con essere>
+    sense: passato prossimo con essere alla prima plurale; il participio concorda con genere e numero del soggetto
+    decomposition: noi [siamo](concept:siamo) <participio concordato con essere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: siamo
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  - id: it2-esspast5
+    text: voi siete <participio concordato con essere>
+    sense: passato prossimo con essere alla seconda plurale; il participio concorda con genere e numero del soggetto
+    decomposition: voi [siete](concept:siete) <participio concordato con essere>
+    pattern:
+      any_of:
+      - part -[aux]-> aux; aux << part
+      - part -[aux]-> aux; part -[nsubj]-> subj
+    aux: siete
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  - id: it2-esspast6
+    text: loro sono <participio concordato con essere>
+    sense: passato prossimo con essere alla terza plurale; il participio concorda con genere e numero del soggetto
+    decomposition: loro [sono](concept:sono-plurale) <participio concordato con essere>
+    pattern: part -[aux|aux:pass]-> aux; aux << part
+    aux: sono
+    part: <VERB|AUX, VerbForm=Part, Number=Plur>
+- name: Passato prossimo riflessivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Passato prossimo riflessivo
+  concepts:
+  - id: it2-reflpast1
+    text: io mi sono <participio riflessivo concordato>
+    sense: passato prossimo riflessivo alla prima singolare; pronome coreferente al soggetto ed essere con participio concordato
+    decomposition: io mi [sono](concept:sono-singolare) <participio riflessivo concordato>
+    pattern: part -[expl|expl:impers|iobj|obj]-> refl; part -[aux|aux:pass]-> aux; refl << aux; aux << part
+    refl: mi
+    aux: sono
+    part: <VERB, VerbForm=Part>
+  - id: it2-reflpast2
+    text: tu ti sei <participio riflessivo concordato>
+    sense: passato prossimo riflessivo alla seconda singolare; pronome coreferente al soggetto ed essere con participio concordato
+    decomposition: tu ti [sei](concept:sei-persona) <participio riflessivo concordato>
+    pattern: part -[expl|expl:impers|iobj|obj]-> refl; part -[aux|aux:pass]-> aux; refl << aux; aux << part
+    refl: ti
+    aux: sei
+    part: <VERB, VerbForm=Part>
+  - id: it2-reflpast3
+    text: lui/lei si è <participio riflessivo concordato>
+    sense: passato prossimo riflessivo alla terza singolare; pronome coreferente al soggetto ed essere con participio concordato
+    decomposition: lui/lei si [è](concept:e-verbo) <participio riflessivo concordato>
+    pattern: part -[expl|expl:impers|iobj|obj]-> refl; part -[aux|aux:pass]-> aux; refl << aux; aux << part
+    refl: si
+    aux: è
+    part: <VERB, VerbForm=Part>
+  - id: it2-reflpast4
+    text: noi ci siamo <participio riflessivo concordato>
+    sense: passato prossimo riflessivo alla prima plurale; pronome coreferente al soggetto ed essere con participio concordato
+    decomposition: noi ci [siamo](concept:siamo) <participio riflessivo concordato>
+    pattern: part -[expl|expl:impers|iobj|obj]-> refl; part -[aux|aux:pass]-> aux; refl << aux; aux << part
+    refl: ci
+    aux: siamo
+    part: <VERB, VerbForm=Part>
+  - id: it2-reflpast5
+    text: voi vi siete <participio riflessivo concordato>
+    sense: passato prossimo riflessivo alla seconda plurale; pronome coreferente al soggetto ed essere con participio concordato
+    decomposition: voi vi [siete](concept:siete) <participio riflessivo concordato>
+    pattern: part -[expl|expl:impers|iobj|obj]-> refl; part -[aux|aux:pass]-> aux; refl << aux; aux << part
+    refl: vi
+    aux: siete
+    part: <VERB, VerbForm=Part>
+  - id: it2-reflpast6
+    text: loro si sono <participio riflessivo concordato>
+    sense: passato prossimo riflessivo alla terza plurale; pronome coreferente al soggetto ed essere con participio concordato
+    decomposition: loro si [sono](concept:sono-plurale) <participio riflessivo concordato>
+    pattern: part -[expl|expl:impers|iobj|obj]-> refl; part -[aux|aux:pass]-> aux; refl << aux; aux << part
+    refl: si
+    aux: sono
+    part: <VERB, VerbForm=Part>
+- name: Participi passati irregolari A2
+  kind: skill
+  skill:
+    type: morphology
+    name: Participi passati irregolari A2
+  concepts:
+  - id: it2-letto
+    text: letto
+    sense: participio passato di leggere
+    realizes_concept: it2-leggere
+  - id: it2-scritto
+    text: scritto
+    sense: participio passato di scrivere
+    realizes_concept: it2-scrivere
+  - id: it2-visto
+    text: visto
+    sense: participio passato di vedere
+    realizes_concept: it2-vedere
+  - id: it2-fatto
+    text: fatto
+    sense: participio passato di fare
+    realizes_concept: fare-attivita
+- name: Essere all’imperfetto
+  kind: skill
+  skill:
+    type: morphology
+    name: Essere all’imperfetto
+  concepts:
+  - id: it2-imess1
+    text: io ero
+    sense: prima singolare di essere all’imperfetto
+    pattern: verb
+    verb: ero
+  - id: it2-imess2
+    text: tu eri
+    sense: seconda singolare di essere all’imperfetto
+    pattern: verb
+    verb: eri
+  - id: it2-imess3
+    text: lui/lei era
+    sense: terza singolare di essere all’imperfetto
+    pattern: verb
+    verb: era
+  - id: it2-imess4
+    text: noi eravamo
+    sense: prima plurale di essere all’imperfetto
+    pattern: verb
+    verb: eravamo
+  - id: it2-imess5
+    text: voi eravate
+    sense: seconda plurale di essere all’imperfetto
+    pattern: verb
+    verb: eravate
+  - id: it2-imess6
+    text: loro erano
+    sense: terza plurale di essere all’imperfetto
+    pattern: verb
+    verb: erano
+- name: Avere all’imperfetto
+  kind: skill
+  skill:
+    type: morphology
+    name: Avere all’imperfetto
+  concepts:
+  - id: it2-imav1
+    text: io avevo
+    sense: prima singolare di avere all’imperfetto
+    pattern: verb
+    verb: avevo
+  - id: it2-imav2
+    text: tu avevi
+    sense: seconda singolare di avere all’imperfetto
+    pattern: verb
+    verb: avevi
+  - id: it2-imav3
+    text: lui/lei aveva
+    sense: terza singolare di avere all’imperfetto
+    pattern: verb
+    verb: aveva
+  - id: it2-imav4
+    text: noi avevamo
+    sense: prima plurale di avere all’imperfetto
+    pattern: verb
+    verb: avevamo
+  - id: it2-imav5
+    text: voi avevate
+    sense: seconda plurale di avere all’imperfetto
+    pattern: verb
+    verb: avevate
+  - id: it2-imav6
+    text: loro avevano
+    sense: terza plurale di avere all’imperfetto
+    pattern: verb
+    verb: avevano
+- name: Essere al futuro semplice
+  kind: skill
+  skill:
+    type: morphology
+    name: Essere al futuro semplice
+  concepts:
+  - id: it2-fuess1
+    text: io sarò
+    sense: prima singolare di essere al futuro semplice
+    pattern: verb
+    verb: sarò
+  - id: it2-fuess2
+    text: tu sarai
+    sense: seconda singolare di essere al futuro semplice
+    pattern: verb
+    verb: sarai
+  - id: it2-fuess3
+    text: lui/lei sarà
+    sense: terza singolare di essere al futuro semplice
+    pattern: verb
+    verb: sarà
+  - id: it2-fuess4
+    text: noi saremo
+    sense: prima plurale di essere al futuro semplice
+    pattern: verb
+    verb: saremo
+  - id: it2-fuess5
+    text: voi sarete
+    sense: seconda plurale di essere al futuro semplice
+    pattern: verb
+    verb: sarete
+  - id: it2-fuess6
+    text: loro saranno
+    sense: terza plurale di essere al futuro semplice
+    pattern: verb
+    verb: saranno
+- name: Avere al futuro semplice
+  kind: skill
+  skill:
+    type: morphology
+    name: Avere al futuro semplice
+  concepts:
+  - id: it2-fuav1
+    text: io avrò
+    sense: prima singolare di avere al futuro semplice
+    pattern: verb
+    verb: avrò
+  - id: it2-fuav2
+    text: tu avrai
+    sense: seconda singolare di avere al futuro semplice
+    pattern: verb
+    verb: avrai
+  - id: it2-fuav3
+    text: lui/lei avrà
+    sense: terza singolare di avere al futuro semplice
+    pattern: verb
+    verb: avrà
+  - id: it2-fuav4
+    text: noi avremo
+    sense: prima plurale di avere al futuro semplice
+    pattern: verb
+    verb: avremo
+  - id: it2-fuav5
+    text: voi avrete
+    sense: seconda plurale di avere al futuro semplice
+    pattern: verb
+    verb: avrete
+  - id: it2-fuav6
+    text: loro avranno
+    sense: terza plurale di avere al futuro semplice
+    pattern: verb
+    verb: avranno
+- name: Imperfetto regolare
+  kind: skill
+  skill:
+    type: morphology
+    name: Imperfetto regolare
+  concepts:
+  - id: it2-imreg1
+    text: io <base dell’imperfetto regolare>vo
+    sense: imperfetto regolare alla prima singolare; la base conserva la vocale tematica -a-, -e- o -i-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=1, Number=Sing, lemma!=essere|avere>
+  - id: it2-imreg2
+    text: tu <base dell’imperfetto regolare>vi
+    sense: imperfetto regolare alla seconda singolare; la base conserva la vocale tematica -a-, -e- o -i-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=2, Number=Sing, lemma!=essere|avere>
+  - id: it2-imreg3
+    text: lui/lei <base dell’imperfetto regolare>va
+    sense: imperfetto regolare alla terza singolare; la base conserva la vocale tematica -a-, -e- o -i-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=3, Number=Sing, lemma!=essere|avere>
+  - id: it2-imreg4
+    text: noi <base dell’imperfetto regolare>vamo
+    sense: imperfetto regolare alla prima plurale; la base conserva la vocale tematica -a-, -e- o -i-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=1, Number=Plur, lemma!=essere|avere>
+  - id: it2-imreg5
+    text: voi <base dell’imperfetto regolare>vate
+    sense: imperfetto regolare alla seconda plurale; la base conserva la vocale tematica -a-, -e- o -i-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=2, Number=Plur, lemma!=essere|avere>
+  - id: it2-imreg6
+    text: loro <base dell’imperfetto regolare>vano
+    sense: imperfetto regolare alla terza plurale; la base conserva la vocale tematica -a-, -e- o -i-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Imp, Person=3, Number=Plur, lemma!=essere|avere>
+- name: Futuro semplice regolare
+  kind: skill
+  skill:
+    type: morphology
+    name: Futuro semplice regolare
+  concepts:
+  - id: it2-future1
+    text: io <radice futuro regolare>ò
+    sense: futuro semplice temporale alla prima singolare dei verbi regolari selezionati; radice in -er- o -ir-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing, lemma!=essere|avere>
+  - id: it2-future2
+    text: tu <radice futuro regolare>ai
+    sense: futuro semplice temporale alla seconda singolare dei verbi regolari selezionati; radice in -er- o -ir-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Sing, lemma!=essere|avere>
+  - id: it2-future3
+    text: lui/lei <radice futuro regolare>à
+    sense: futuro semplice temporale alla terza singolare dei verbi regolari selezionati; radice in -er- o -ir-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Sing, lemma!=essere|avere>
+  - id: it2-future4
+    text: noi <radice futuro regolare>emo
+    sense: futuro semplice temporale alla prima plurale dei verbi regolari selezionati; radice in -er- o -ir-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Plur, lemma!=essere|avere>
+  - id: it2-future5
+    text: voi <radice futuro regolare>ete
+    sense: futuro semplice temporale alla seconda plurale dei verbi regolari selezionati; radice in -er- o -ir-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Plur, lemma!=essere|avere>
+  - id: it2-future6
+    text: loro <radice futuro regolare>anno
+    sense: futuro semplice temporale alla terza plurale dei verbi regolari selezionati; radice in -er- o -ir-
+    pattern: verb
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Plur, lemma!=essere|avere>
+- name: Gerundio regolare
+  kind: skill
+  skill:
+    type: morphology
+    name: Gerundio regolare
+  concepts:
+  - id: it2-gerare
+    text: <radice gerundio in -are>ando
+    sense: gerundio dei verbi regolari selezionati in -are
+    pattern: verb
+    verb: <VERB, VerbForm=Ger>
+  - id: it2-gerere
+    text: <radice gerundio in -ere>endo
+    sense: gerundio dei verbi regolari selezionati in -ere
+    pattern: verb
+    verb: <VERB, VerbForm=Ger>
+  - id: it2-gerire
+    text: <radice gerundio in -ire>endo
+    sense: gerundio dei verbi regolari selezionati in -ire
+    pattern: verb
+    verb: <VERB, VerbForm=Ger>
+- name: Presente progressivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Presente progressivo
+  concepts:
+  - id: it2-prog1
+    text: io sto <gerundio regolare>
+    sense: azione in corso nel momento considerato con soggetto io; stare seguito dal gerundio
+    pattern:
+      any_of:
+      - ger -[aux]-> stare; stare << ger
+      - stare -[xcomp|advcl]-> ger; stare << ger
+    stare: sto
+    ger: <VERB, VerbForm=Ger>
+  - id: it2-prog2
+    text: tu stai <gerundio regolare>
+    sense: azione in corso nel momento considerato con soggetto tu; stare seguito dal gerundio
+    pattern:
+      any_of:
+      - ger -[aux]-> stare; stare << ger
+      - stare -[xcomp|advcl]-> ger; stare << ger
+    stare: stai
+    ger: <VERB, VerbForm=Ger>
+  - id: it2-prog3
+    text: lui/lei sta <gerundio regolare>
+    sense: azione in corso nel momento considerato con soggetto lui/lei; stare seguito dal gerundio
+    pattern:
+      any_of:
+      - ger -[aux]-> stare; stare << ger
+      - stare -[xcomp|advcl]-> ger; stare << ger
+    stare: sta
+    ger: <VERB, VerbForm=Ger>
+  - id: it2-prog4
+    text: noi stiamo <gerundio regolare>
+    sense: azione in corso nel momento considerato con soggetto noi; stare seguito dal gerundio
+    pattern:
+      any_of:
+      - ger -[aux]-> stare; stare << ger
+      - stare -[xcomp|advcl]-> ger; stare << ger
+    stare: stiamo
+    ger: <VERB, VerbForm=Ger>
+  - id: it2-prog5
+    text: voi state <gerundio regolare>
+    sense: azione in corso nel momento considerato con soggetto voi; stare seguito dal gerundio
+    pattern:
+      any_of:
+      - ger -[aux]-> stare; stare << ger
+      - stare -[xcomp|advcl]-> ger; stare << ger
+    stare: state
+    ger: <VERB, VerbForm=Ger>
+  - id: it2-prog6
+    text: loro stanno <gerundio regolare>
+    sense: azione in corso nel momento considerato con soggetto loro; stare seguito dal gerundio
+    pattern:
+      any_of:
+      - ger -[aux]-> stare; stare << ger
+      - stare -[xcomp|advcl]-> ger; stare << ger
+    stare: stanno
+    ger: <VERB, VerbForm=Ger>
+- name: Imperativo familiare regolare
+  kind: skill
+  skill:
+    type: morphology
+    name: Imperativo familiare regolare
+  concepts:
+  - id: it2-cmdtu
+    text: tu <radice imperativo regolare>a/i
+    sense: comando o invito a una persona familiare; -a per -are, -i per -ere e -ire regolare senza -isc-
+    pattern: verb
+    verb: <VERB, Mood=Imp, Person=2, Number=Sing>
+  - id: it2-cmdnoi
+    text: noi <radice imperativo regolare>iamo
+    sense: proposta inclusiva alla prima persona plurale per i verbi regolari selezionati
+    pattern: verb
+    verb: <VERB, Mood=Imp, Person=1, Number=Plur>
+  - id: it2-cmdvoi
+    text: voi <radice imperativo regolare>ate/ete/ite
+    sense: comando o invito a più persone; -ate per -are, -ete per -ere, -ite per -ire regolare
+    pattern: verb
+    verb: <VERB, Mood=Imp, Person=2, Number=Plur>
+- name: Imperativo di venire
+  kind: skill
+  skill:
+    type: morphology
+    name: Imperativo di venire
+  concepts:
+  - id: it2-vieni
+    text: tu vieni
+    sense: invito o comando di venire rivolto a una persona familiare
+    realizes_concept: it2-venire
+    pattern: verb
+    verb: vieni
+- name: Comparativi sintetici di qualità
+  kind: skill
+  skill:
+    type: morphology
+    name: Comparativi sintetici di qualità
+  concepts:
+  - id: it2-migliore
+    text: migliore
+    sense: comparativo di qualità positiva superiore secondo il criterio stabilito
+  - id: it2-peggiore
+    text: peggiore
+    sense: comparativo di qualità inferiore secondo il criterio stabilito
+- name: Conoscere al presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conoscere al presente
+  concepts:
+  - id: it2-conosco
+    text: io conosco
+    sense: prima persona singolare del presente di conoscere
+    realizes_concept: it2-conoscere
+    pattern: verb
+    verb: conosco
+- name: Participio passato regolare in -ire
+  kind: skill
+  skill:
+    type: morphology
+    name: Participio passato regolare in -ire
+  concepts:
+  - id: it2-ppire
+    text: <radice participio regolare in -ire>ito
+    sense: participio passato in -ito dei verbi regolari selezionati finire e dormire; non include aprire
+    pattern: verb
+    verb: <VERB, VerbForm=Part, Tense=Past>
+- name: Esserci all’imperfetto
+  kind: skill
+  skill:
+    type: morphology
+    name: Esserci all’imperfetto
+  concepts:
+  - id: it2-cera
+    text: c’era
+    sense: terza persona singolare dell’imperfetto di esserci per una presenza o disponibilità in un periodo passato
+    realizes_concept: esserci
+  - id: it2-cerano
+    text: c’erano
+    sense: terza persona plurale dell’imperfetto di esserci per presenze o disponibilità in un periodo passato
+    realizes_concept: esserci
+- name: Piacere all’imperfetto
+  kind: skill
+  skill:
+    type: morphology
+    name: Piacere all’imperfetto
+  concepts:
+  - id: it2-piaceva
+    text: piaceva
+    sense: imperfetto di piacere con soggetto singolare o frasale, non con la persona che prova gradimento
+    realizes_concept: piacere-gradimento
+  - id: it2-piacevano
+    text: piacevano
+    sense: imperfetto di piacere con soggetto plurale, non con la persona che prova gradimento
+    realizes_concept: piacere-gradimento

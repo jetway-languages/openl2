@@ -1,0 +1,529 @@
+concept_sets:
+- name: Coordinating phrases
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Coordinating phrases
+  concepts:
+  - id: coordinate-noun-phrases-and
+    text: <phrase> and <phrase>
+    decomposition: <phrase> [and](concept:and) <phrase>
+    pattern: left -[conj]-> right; right -[cc]-> link; left << link; link << right
+    left: <NOUN|PROPN|PRON|VERB|ADJ|ADV>
+    link: and
+    right: <NOUN|PROPN|PRON|VERB|ADJ|ADV>
+  - id: coordinate-noun-phrases-or
+    text: <phrase> or <phrase>
+    pattern: left -[conj]-> right; right -[cc]-> coordinator; left << coordinator; coordinator << right
+    left: <NOUN|PROPN|PRON|VERB|ADJ|ADV|ADP>
+    coordinator: or
+    right: <NOUN|PROPN|PRON|VERB|ADJ|ADV|ADP>
+- name: Giving a reason with because
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Giving a reason with because
+  concepts:
+  - id: reason-because-clause
+    text: clause because clause
+    sense: give the reason for a statement using because followed by a clause
+    pattern: main -[advcl]-> reason; reason -[mark]-> because_c
+    main: <VERB|AUX|ADJ|NOUN>
+    because_c: because
+    reason: <VERB|AUX|ADJ|NOUN>
+- name: Defining relative clauses
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Defining relative clauses
+  concepts:
+  - id: subject-relative-who
+    text: who
+    sense: Identifying relative clause with a human noun phrase as the referent of subject who. The verb
+      slot is a finite lexical verb agreeing with that referent, not an infinitive or a whole predicate.
+      Selected regular present base or s forms and separately prepared past forms; objects and adjuncts
+      remain outside. Who cannot be omitted
+    pattern:
+      any_of:
+      - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
+        relative << singularform
+      - plural -[acl:relcl]-> pluralform; pluralform -[nsubj]-> relative; plural << relative; relative
+        << pluralform
+      - head -[acl:relcl]-> pastform; pastform -[nsubj]-> relative; head << relative; relative << pastform
+    head: <NOUN|PROPN|PRON>
+    relative: who
+    singular: <NOUN|PROPN|PRON, effective_number=Sing>
+    singularform: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+    plural: <NOUN|PROPN|PRON, effective_number=Plur>
+    pluralform: <VERB, VerbForm=Fin, Tense=Pres>
+    pastform: <VERB, VerbForm=Fin, Tense=Past>
+  - id: subject-relative-which
+    text: which
+    sense: Identifying relative clause with a thing noun phrase as the referent of subject which. The
+      verb slot is a finite lexical verb agreeing with that referent. Selected regular present base or
+      s forms and separately prepared past forms; excludes human referents, infinitives, objects and adjuncts
+      in the verb slot. Subject which cannot be omitted
+    pattern:
+      any_of:
+      - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
+        relative << singularform
+      - plural -[acl:relcl]-> pluralform; pluralform -[nsubj]-> relative; plural << relative; relative
+        << pluralform
+      - head -[acl:relcl]-> pastform; pastform -[nsubj]-> relative; head << relative; relative << pastform
+    head: <NOUN|PROPN|PRON>
+    relative: which
+    singular: <NOUN|PROPN|PRON, effective_number=Sing>
+    singularform: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+    plural: <NOUN|PROPN|PRON, effective_number=Plur>
+    pluralform: <VERB, VerbForm=Fin, Tense=Pres>
+    pastform: <VERB, VerbForm=Fin, Tense=Past>
+  - id: subject-relative-that
+    text: that
+    sense: Identifying relative clause with a thing noun phrase as the referent of subject that. The verb
+      slot is a finite lexical verb agreeing with that referent. Selected regular present base or s forms
+      and separately prepared past forms; excludes infinitives, objects and adjuncts in the verb slot.
+      Subject that cannot be omitted
+    pattern:
+      any_of:
+      - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
+        relative << singularform
+      - plural -[acl:relcl]-> pluralform; pluralform -[nsubj]-> relative; plural << relative; relative
+        << pluralform
+      - head -[acl:relcl]-> pastform; pastform -[nsubj]-> relative; head << relative; relative << pastform
+    head: <NOUN|PROPN|PRON>
+    relative: that
+    singular: <NOUN|PROPN|PRON, effective_number=Sing>
+    singularform: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+    plural: <NOUN|PROPN|PRON, effective_number=Plur>
+    pluralform: <VERB, VerbForm=Fin, Tense=Pres>
+    pastform: <VERB, VerbForm=Fin, Tense=Past>
+  - id: object-relative-zero
+    text: <noun phrase> <subject> <verb>
+    sense: Identifying relative clause with a thing noun phrase as the object of the following clause.
+      An overt subject precedes a finite lexical verb, using independently prepared person and tense forms.
+      The verb slot excludes adjuncts and a repeated object pronoun; the relative object pronoun is omitted;
+      omission does not apply to a relative subject
+    pattern: head -[acl:relcl]-> predicate; head << predicate; predicate -[nsubj]-> subject; subject <<
+      predicate; head << subject
+    head: <NOUN|PROPN|PRON>
+    predicate: <VERB, VerbForm=Fin>
+    subject: <NOUN|PROPN|PRON|NUM>
+  - id: object-relative-that
+    text: <noun phrase> that <subject> <verb>
+    sense: Identifying relative clause with a thing noun phrase as the object of the following clause.
+      An overt subject precedes a finite lexical verb, using independently prepared person and tense forms.
+      The verb slot excludes adjuncts and a repeated object pronoun; that marks the relative object
+    pattern: head -[acl:relcl]-> predicate; head << predicate; predicate -[nsubj]-> subject; subject <<
+      predicate; predicate -[obj]-> relative; head << relative; relative << predicate
+    head: <NOUN|PROPN|PRON>
+    predicate: <VERB, VerbForm=Fin>
+    subject: <NOUN|PROPN|PRON|NUM>
+    relative: that
+  - id: object-relative-which
+    text: <noun phrase> which <subject> <verb>
+    sense: Identifying relative clause with a thing noun phrase as the object of the following clause.
+      An overt subject precedes a finite lexical verb, using independently prepared person and tense forms.
+      The verb slot excludes adjuncts and a repeated object pronoun; which marks the relative object
+    pattern: head -[acl:relcl]-> predicate; head << predicate; predicate -[nsubj]-> subject; subject <<
+      predicate; predicate -[obj]-> relative; head << relative; relative << predicate
+    head: <NOUN|PROPN|PRON>
+    predicate: <VERB, VerbForm=Fin>
+    subject: <NOUN|PROPN|PRON|NUM>
+    relative: which
+- name: First conditional
+  kind: skill
+  skill:
+    type: clause_linking
+    name: First conditional
+  concepts:
+  - id: future-result-if-condition
+    text: Stating a possible condition, subject will verb
+    pattern: consequence -[advcl]-> condition; consequence -[aux]-> will; consequence -[nsubj]-> subject;
+      condition << subject; subject << will; will << consequence
+    condition: <VERB|ADJ|NOUN|PROPN|PRON>
+    subject: <NOUN|PROPN|PRON|NUM>
+    will: will
+    consequence: <VERB, VerbForm=Inf>
+- name: Time clauses
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Time clauses
+    description: Use when, while, before, or after with a clause to relate the timing of two events; distinguish
+      a locating event, simultaneous activity, and earlier or later events.
+  concepts:
+  - id: when-clause
+    text: when clause
+    sense: locates the main event at the time described in the following clause
+    pattern:
+      any_of:
+      - main -[advcl]-> subordinate; subordinate -[mark]-> marker; marker << subordinate
+      - main -[advcl]-> subordinate; subordinate -[advmod]-> marker; marker << subordinate
+    marker: when
+    subordinate: <VERB|ADJ|NOUN|PROPN|PRON|NUM>
+    main: <VERB|ADJ|NOUN|PROPN|PRON>
+  - id: while-clause-clause-52c4937b51
+    text: while clause, <clause>
+    decomposition: '[while](concept:while) <clause>, Statement or instruction'
+    pattern: main -[advcl]-> subordinate; subordinate -[mark]-> marker; marker << subordinate; subordinate
+      << main
+    marker: while
+    subordinate: <VERB|ADJ|NOUN|PROPN|PRON|ADV|ADP>
+    main: <VERB|ADJ|NOUN|PROPN|PRON>
+  - id: before-time-clause
+    text: before clause
+    sense: places the main event earlier than the event described in the following clause
+    pattern: main -[advcl]-> subordinate; subordinate -[mark]-> marker; marker << subordinate
+    marker: before
+    subordinate: <VERB|ADJ|NOUN|PROPN|PRON|ADV|ADP>
+    main: <VERB|ADJ|NOUN|PROPN|PRON>
+  - id: after-time-clause
+    text: after clause
+    sense: places the main event later than the event described in the following clause
+    pattern: main -[advcl]-> subordinate; subordinate -[mark]-> marker; marker << subordinate
+    marker: after
+    subordinate: <VERB|ADJ|NOUN|PROPN|PRON>
+    main: <VERB|ADJ|NOUN|PROPN|PRON>
+- name: Practical consequences
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Practical consequences
+  concepts:
+  - id: clause-so-clause-f9e138c330
+    text: clause, so <consequence>
+    sense: Link a preceding situation to its resulting consequence with so; the second clause states the
+      effect, not its cause
+    pattern:
+      any_of:
+      - cause -[parataxis|advcl|conj]-> effect; effect -[advmod|mark|cc]-> connector; cause << connector;
+        connector << effect
+      - cause -[conj]-> effect; cause -[cc]-> connector; cause << connector; connector << effect
+    cause: <VERB|ADJ|NOUN|PROPN|PRON>
+    connector: so
+    effect: <VERB|ADJ|NOUN|PROPN|PRON>
+- name: Reported content clauses
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Reported content clauses
+    description: Embed the content of a statement after say or tell, preserving each head's recipient
+      pattern and adjusting reference to the actual speaker. Reporting-verb person and tense forms are
+      independently prepared. A2 relays facts still current, without obligatory backshift.
+  concepts:
+  - id: report-say-clause
+    text: that clause
+    sense: introduces the content of a statement with say; the lexical head may take a separately taught
+      finite form. No direct recipient after say
+    pattern: verb -[ccomp]-> content; content -[mark]-> marker; verb << marker; marker << content
+    verb: <VERB>
+    marker: that
+    content: <VERB|ADJ|NOUN|PROPN|PRON>
+  - id: report-tell-clause
+    text: Recipient that clause
+    sense: introduces the content of a statement with tell and its required recipient; the lexical head
+      may take a separately taught finite form
+    pattern:
+      any_of:
+      - verb -[ccomp]-> content; content -[mark]-> marker; verb << marker; marker << content; verb -[obj]->
+        recipient; verb << recipient; recipient << marker
+      - verb -[ccomp]-> content; content -[mark]-> marker; verb << marker; marker << content; verb -[iobj]->
+        recipient; verb << recipient; recipient << marker
+    verb: <VERB>
+    marker: that
+    content: <VERB|ADJ|NOUN|PROPN|PRON>
+    recipient: <NOUN|PROPN|PRON>
+  - id: report-tell-without-that
+    text: Recipient clause
+    sense: Tell a listener what someone said using a complete reported clause after the recipient. In
+      this conversational form the linking word that is omitted
+    pattern:
+      any_of:
+      - verb -[ccomp]-> content; verb -[obj]-> recipient; verb << recipient; recipient << content
+      - verb -[ccomp]-> content; verb -[iobj]-> recipient; verb << recipient; recipient << content
+    verb: <VERB>
+    content: <VERB|ADJ|NOUN|PROPN|PRON>
+    recipient: <NOUN|PROPN|PRON>
+- name: Attributing direct speech
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Attributing direct speech
+  concepts:
+  - id: quoted-speech-before-report
+    text: Reporting speech verbs
+    sense: identify the words someone says or asks and the following attribution
+    pattern:
+      any_of:
+      - report -[ccomp|parataxis]-> quotation; report -[nsubj]-> speaker; quotation << report
+      - report -[ccomp|parataxis]-> quotation; quotation << report
+    report: say/says/said/ask/asks/asked/tell/tells/told
+    quotation: <VERB|ADJ|NOUN|PROPN|PRON|INTJ>
+    speaker: <NOUN|PROPN|PRON>
+- name: Stating a possible condition
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Stating a possible condition
+  concepts:
+  - id: possible-if-clause
+    text: if present-simple clause
+    sense: name a possible situation as a condition for what happens next
+    pattern:
+      any_of:
+      - condition -[mark]-> marker; marker << condition; consequence -[advcl]-> condition
+      - condition -[mark]-> marker; marker << condition; condition -[punct]-> question; condition << question
+    marker: if
+    condition: <VERB|ADJ|NOUN|PROPN|PRON>
+    consequence: <VERB|ADJ|NOUN|PROPN|PRON>
+    question: '?'
+- name: Embedded wh- and if/whether questions
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Embedded wh- and if/whether questions
+    description: Report or embed why-, wh-, and if/whether-questions using statement word order.
+  concepts:
+  - id: embedded-why-statement-order
+    text: ask/tell someone why <statement>
+    sense: ask or tell someone the reason, using statement order after why in the embedded question
+    pattern:
+      any_of:
+      - report -[iobj|obj]-> recipient; report -[ccomp]-> pred; pred -[advmod]-> reason; report << recipient;
+        recipient << reason; reason << pred
+      - report -[iobj|obj]-> recipient; report -[obj]-> reason; reason -[advcl:relcl|ccomp]-> pred; report
+        << recipient; recipient << reason; reason << pred
+    report: <VERB, lemma=ask|tell>
+    recipient: <PRON|NOUN|PROPN>
+    reason: why
+    pred: <VERB|AUX|ADJ|NOUN|ADV>
+  - id: embedded-if-whether-question
+    text: ask/know if/whether <statement>
+    sense: embed a yes/no question using if or whether with statement word order
+    pattern:
+      any_of:
+      - verb -[ccomp|advcl]-> pred; pred -[mark]-> if_m; verb << if_m; if_m << pred
+      - verb -[ccomp|advcl]-> pred; pred -[mark]-> whether_m; verb << whether_m; whether_m << pred
+    verb: <VERB, lemma=ask|know|check|tell|see>
+    if_m: if
+    whether_m: whether
+    pred: <VERB|AUX|ADJ|NOUN|ADV>
+  - id: embedded-wh-question
+    text: know/tell where/when/what/how <statement>
+    sense: embed an information question using statement word order after the question word
+    pattern:
+      any_of:
+      - verb -[ccomp]-> wh; wh -[nsubj]-> subj; wh -[cop]-> cop; verb << wh; wh << subj; subj << cop
+      - verb -[ccomp]-> pred; pred -[advmod|obj|nsubj]-> wh; verb << wh; wh << pred
+    verb: <VERB, lemma=ask|know|tell|check|see>
+    wh: <ADV|PRON|DET, lemma=where|when|what|how|who>
+    subj: <NOUN|PROPN|PRON>
+    cop: <AUX, lemma=be>
+    pred: <VERB|AUX|ADJ|NOUN>
+- name: Second conditional and condition linkers
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Second conditional and condition linkers
+    description: Express hypothetical situations with if + past / would, negative conditions with unless,
+      and immediate sequence with as soon as.
+  concepts:
+  - id: second-conditional-if
+    text: if <subject> <past>, <subject> would <verb>
+    sense: state an imaginary or unlikely present/future condition and its hypothetical result
+    pattern:
+      any_of:
+      - main -[advcl]-> cond; cond -[mark]-> if_word; main -[nsubj]-> subj; main -[aux]-> would_m
+      - main -[advcl]-> cond; cond -[mark]-> if_word; main -[nsubj]-> subj; main -[aux]-> could_m
+    if_word: if
+    cond: <VERB|AUX|ADJ|NOUN, Tense=Past>
+    subj: <NOUN|PROPN|PRON>
+    would_m: would
+    could_m: could
+    main: <VERB|AUX|ADJ|NOUN>
+  - id: second-conditional-would-could
+    text: <subject> would/could <verb> if <clause>
+    sense: state a hypothetical result followed by its if-condition
+    pattern:
+      any_of:
+      - main -[nsubj]-> subj; main -[aux]-> would_m; main -[advcl]-> cond; cond -[mark]-> if_word; main
+        << if_word
+      - main -[nsubj]-> subj; main -[aux]-> could_m; main -[advcl]-> cond; cond -[mark]-> if_word; main
+        << if_word
+    subj: <NOUN|PROPN|PRON>
+    would_m: would
+    could_m: could
+    main: <VERB|AUX|ADJ|NOUN>
+    if_word: if
+    cond: <VERB|AUX|ADJ|NOUN>
+  - id: condition-unless
+    text: <clause> unless <clause>
+    sense: state an exception meaning if not
+    pattern: main -[advcl]-> cond; cond -[mark]-> unless_word
+    main: <VERB|AUX|ADJ|NOUN>
+    unless_word: unless
+    cond: <VERB|AUX|ADJ|NOUN>
+  - id: time-as-soon-as
+    text: as soon as <clause>
+    sense: link two actions where the second happens immediately after the first
+    pattern: main -[advmod]-> soon; soon -[advmod]-> as1; soon -[advcl]-> sub; sub -[mark]-> as2
+    main: <VERB|AUX|ADJ|NOUN>
+    as1: as
+    soon: soon
+    as2: as
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: time-until-once
+    text: <clause> until/once <clause>
+    sense: connect an action to its endpoint or trigger using until or once
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> until_c
+      - main -[advcl]-> sub; sub -[mark]-> once_c
+    main: <VERB|AUX|ADJ|NOUN>
+    until_c: until
+    once_c: once
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Concession, contrast, and degree results
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Concession, contrast, and degree results
+    description: Connect contrasting ideas with although/even though/while and express limits or results
+      with too...to, enough to, and so...that.
+  concepts:
+  - id: concession-although
+    text: although <clause>, <clause>
+    sense: introduce a surprising fact that contrasts with the main clause
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> although_c
+      - main -[advcl]-> sub; sub -[mark]-> though_c
+    main: <VERB|AUX|ADJ|NOUN>
+    although_c: although
+    though_c: though
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: concession-even-though
+    text: even though <clause>, <clause>
+    sense: introduce an emphatic concession contrasting with the main clause
+    pattern: main -[advcl]-> sub; sub -[advmod]-> even_adv; sub -[mark]-> though_conj; even_adv << though_conj
+    main: <VERB|AUX|ADJ|NOUN>
+    even_adv: even
+    though_conj: though
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: contrast-while
+    text: <clause> while <clause>
+    sense: contrast two facts or simultaneous situations using while
+    pattern: main -[advcl]-> sub; sub -[mark]-> while_conj
+    main: <VERB|AUX|ADJ|NOUN>
+    while_conj: while
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: too-adj-to-verb
+    text: too <adjective> to <verb>
+    sense: express that an excessive degree prevents an action
+    pattern: adj -[advmod]-> too_adv; adj -[advcl|xcomp]-> verb; verb -[mark]-> to_part; too_adv << adj;
+      adj << to_part; to_part << verb
+    too_adv: too
+    adj: <ADJ|ADV>
+    to_part: to
+    verb: <VERB, VerbForm=Inf>
+  - id: adj-enough-to-verb
+    text: <adjective> enough to <verb>
+    sense: express that a degree is sufficient for an action
+    pattern: adj -[advmod]-> enough_adv; adj -[advcl|xcomp]-> verb; verb -[mark]-> to_part; adj << enough_adv;
+      enough_adv << to_part; to_part << verb
+    adj: <ADJ|ADV>
+    enough_adv: enough
+    to_part: to
+    verb: <VERB, VerbForm=Inf>
+  - id: so-adj-that-clause
+    text: so <adjective> that <clause>
+    sense: link a high degree of a quality to its result clause
+    pattern: adj -[advmod]-> so_adv; adj -[advcl|ccomp]-> res_clause; res_clause -[mark]-> that_conj;
+      so_adv << adj; adj << that_conj; that_conj << res_clause
+    so_adv: so
+    adj: <ADJ|ADV>
+    that_conj: that
+    res_clause: <VERB|AUX|ADJ|NOUN>
+- name: Past modals and reported speech
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Past modals and reported speech
+    description: Express past advice or deduction with modal + have + past participle, and report statements
+      or requests.
+  concepts:
+  - id: should-have-past-regret
+    text: <subject> should have <past participle>
+    sense: express past advice, criticism, or regret about something not done
+    pattern: verb -[nsubj]-> subj; verb -[aux]-> should_aux; verb -[aux]-> have_aux; subj << should_aux;
+      should_aux << have_aux; have_aux << verb
+    subj: <NOUN|PROPN|PRON>
+    should_aux: should
+    have_aux: have
+    verb: <VERB, VerbForm=Part>
+  - id: modal-have-past-deduction
+    text: <subject> must/might/could have <past participle>
+    sense: make a logical deduction or guess about a past event
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux]-> must_m; verb -[aux]-> have_aux; subj << must_m; must_m <<
+        have_aux; have_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> might_m; verb -[aux]-> have_aux; subj << might_m; might_m
+        << have_aux; have_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> could_m; verb -[aux]-> have_aux; subj << could_m; could_m
+        << have_aux; have_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> may_m; verb -[aux]-> have_aux; subj << may_m; may_m << have_aux;
+        have_aux << verb
+    subj: <NOUN|PROPN|PRON>
+    must_m: must
+    might_m: might
+    could_m: could
+    may_m: may
+    have_aux: have
+    verb: <VERB, VerbForm=Part>
+  - id: reported-speech-said-told
+    text: <subject> said that <past clause>
+    sense: report what someone stated using said/told with a content clause
+    pattern: say -[nsubj]-> speaker; say -[ccomp]-> reported; say << reported
+    speaker: <NOUN|PROPN|PRON>
+    say: <VERB, lemma=say|tell, Tense=Past>
+    reported: <VERB|AUX|ADJ|NOUN>
+  - id: reported-request-told-asked-to
+    text: <subject> asked/told <person> to <verb>
+    sense: report a request or instruction using asked/told + object + to-infinitive
+    pattern: report -[nsubj]-> speaker; report -[iobj|obj]-> recipient; report -[xcomp]-> action; action
+      -[mark]-> to_part; report << recipient; recipient << to_part; to_part << action
+    speaker: <NOUN|PROPN|PRON>
+    report: <VERB, lemma=ask|tell, Tense=Past>
+    recipient: <PRON|NOUN|PROPN>
+    to_part: to
+    action: <VERB, VerbForm=Inf>
+  - id: causative-let-make
+    text: let/make <person> <verb>
+    sense: express permission or causation using let or make + object + bare infinitive
+    pattern:
+      any_of:
+      - let_v -[obj]-> person; let_v -[xcomp]-> action; let_v << person; person << action
+      - lets_v -[obj]-> person; lets_v -[xcomp]-> action; lets_v << person; person << action
+      - make_v -[obj]-> person; make_v -[xcomp]-> action; make_v << person; person << action
+      - makes_v -[obj]-> person; makes_v -[xcomp]-> action; makes_v << person; person << action
+      - made_v -[obj]-> person; made_v -[xcomp]-> action; made_v << person; person << action
+    let_v: let
+    lets_v: lets
+    make_v: make
+    makes_v: makes
+    made_v: made
+    person: <PRON|NOUN|PROPN>
+    action: <VERB, VerbForm=Inf>
+- name: Coordinating people
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Coordinating people
+  concepts:
+  - id: and-people
+    pattern: left -[conj]-> right; right -[cc]-> conjunction; left << conjunction; conjunction << right
+    left: <PROPN|NOUN>
+    right: <PROPN|NOUN>
+    conjunction: and
+    text: <person> and <person>

@@ -1,0 +1,241 @@
+concept_sets:
+- name: Ora con essere
+  kind: skill
+  skill:
+    type: construction
+    name: Ora con essere
+  concepts:
+  - id: sono-le
+    text: sono le <ora plurale>
+    sense: indica l’ora con accordo plurale nelle espressioni con le, nel sistema
+      a dodici ore
+    pattern:
+      any_of:
+      - ora -[cop]-> sono; ora -[det]-> le; sono << le; le << ora
+      - sono -[nsubj|obj|obl]-> ora; ora -[det]-> le; sono << le; le << ora
+    sono: sono
+    le: le
+    ora: <NUM|NOUN>
+  - id: e-luna
+    text: è l’una
+    sense: indica l’ora una
+    pattern: una -[cop]-> e; una -[det]-> l; e << l; l << una
+    e: <AUX|VERB, lemma=essere>
+    l: l'/l’
+    una: una
+  - id: mezza
+    text: <numero ora> e mezza
+    sense: indica trenta minuti dopo l’ora nominata; anche e mezzo è una variante
+      corretta
+    pattern: ora -[conj]-> mezza; mezza -[cc]-> e; ora << e; e << mezza
+    ora: <NUM|NOUN>
+    e: e
+    mezza: mezza/mezzo
+- name: Necessità con avere bisogno
+  kind: skill
+  skill:
+    type: construction
+    name: Necessità con avere bisogno
+  concepts:
+  - id: ho-bisogno
+    text: avere bisogno di <gruppo nominale>
+    sense: specificare la cosa o la persona necessaria con di e un gruppo nominale;
+      la persona è espressa dalla forma di avere
+    realizes_concept: avere-bisogno
+    decomposition: '[avere bisogno](concept:avere-bisogno) di <gruppo nominale>'
+    pattern: verb -[obj]-> bisogno; bisogno -[nmod]-> item; item -[case]-> di; verb
+      << bisogno; bisogno << di; di << item
+    verb: <VERB, lemma=avere, VerbForm=Fin|Inf>
+    bisogno: bisogno
+    di: di/del/della/dell'/dei/degli/delle
+    item: <NOUN|PROPN|PRON>
+  - id: bisogno-infinito
+    text: avere bisogno di <infinito>
+    sense: esprimere la necessità di compiere un’azione, con lo stesso soggetto per
+      avere bisogno e l’infinito
+    realizes_concept: avere-bisogno
+    decomposition: '[avere bisogno](concept:avere-bisogno) di <infinito>'
+    pattern: verb -[obj]-> bisogno; bisogno -[acl]-> inf; inf -[mark]-> di; verb <<
+      bisogno; bisogno << di; di << inf
+    verb: <VERB, lemma=avere, VerbForm=Fin|Inf>
+    bisogno: bisogno
+    di: di
+    inf: <VERB, VerbForm=Inf>
+- name: Divieto con vietato
+  kind: skill
+  skill:
+    type: construction
+    name: Divieto con vietato
+  concepts:
+  - id: vietato
+    text: vietato <infinito>
+    sense: formula di divieto che indica con un infinito l’azione non consentita,
+      spesso senza è nei cartelli
+    pattern:
+      any_of:
+      - vietato -[csubj|xcomp|ccomp|obl]-> inf; vietato << inf
+      - inf -[amod|advmod]-> vietato; vietato << inf
+    vietato: vietato
+    inf: <VERB, VerbForm=Inf>
+- name: Tempo atmosferico con fare
+  kind: skill
+  skill:
+    type: construction
+    name: Tempo atmosferico con fare
+  concepts:
+  - id: fa-caldo
+    text: fa caldo
+    sense: esprime temperatura alta nell’ambiente
+    pattern:
+      any_of:
+      - verb -[obj|xcomp|advmod]-> temp; verb < temp
+      - temp -[cop]-> verb; verb < temp
+    verb: fa
+    temp: caldo
+  - id: fa-freddo
+    text: fa freddo
+    sense: esprime temperatura bassa nell’ambiente
+    pattern:
+      any_of:
+      - verb -[obj|xcomp|advmod]-> temp; verb < temp
+      - temp -[cop]-> verb; verb < temp
+    verb: fa
+    temp: freddo
+- name: Capacità con sapere
+  kind: skill
+  skill:
+    type: construction
+    name: Capacità con sapere
+  concepts:
+  - id: sapere-infinito
+    text: sapere <infinito>
+    sense: collega sapere a un’azione all’infinito, senza preposizione, per esprimere
+      un’abilità dello stesso soggetto
+    decomposition: '[sapere](concept:sapere-capacita) <infinito>'
+    pattern:
+      any_of:
+      - inf -[aux]-> modal; modal << inf
+      - modal -[xcomp|ccomp]-> inf; modal << inf
+    modal: <AUX|VERB, lemma=sapere|sapete>
+    inf: <VERB, VerbForm=Inf>
+- name: Volere con infinito
+  kind: skill
+  skill:
+    type: construction
+    name: Volere con infinito
+  concepts:
+  - id: volere-infinito
+    text: volere <infinito>
+    sense: esprimere il desiderio di compiere un’azione con lo stesso soggetto e l’infinito
+      diretto senza preposizione
+    decomposition: '[volere](concept:volere) <infinito>'
+    pattern:
+      any_of:
+      - inf -[aux]-> modal; modal << inf
+      - modal -[xcomp|ccomp]-> inf; modal << inf
+    modal: <AUX|VERB, lemma=volere>
+    inf: <VERB, VerbForm=Inf>
+- name: Potere con infinito
+  kind: skill
+  skill:
+    type: construction
+    name: Potere con infinito
+  concepts:
+  - id: it2-potinf
+    text: potere <infinito>
+    sense: regge direttamente l’infinito senza preposizione; lo stesso soggetto ha
+      la possibilità o il permesso di compiere l’azione
+    decomposition: '[potere](concept:it2-potere) <infinito>'
+    pattern:
+      any_of:
+      - inf -[aux]-> modal; modal << inf
+      - modal -[xcomp|ccomp]-> inf; modal << inf
+    modal: <AUX|VERB, lemma=potere>
+    inf: <VERB, VerbForm=Inf>
+- name: Dovere con infinito
+  kind: skill
+  skill:
+    type: construction
+    name: Dovere con infinito
+  concepts:
+  - id: it2-dovinf
+    text: dovere <infinito>
+    sense: regge direttamente l’infinito senza preposizione; lo stesso soggetto ha
+      l’obbligo o la necessità di compiere l’azione
+    decomposition: '[dovere](concept:it2-dovere) <infinito>'
+    pattern:
+      any_of:
+      - inf -[aux]-> modal; modal << inf
+      - modal -[xcomp|ccomp]-> inf; modal << inf
+    modal: <AUX|VERB, lemma=dovere>
+    inf: <VERB, VerbForm=Inf>
+- name: Mandare qualcosa a un destinatario
+  kind: skill
+  skill:
+    type: construction
+    name: Mandare qualcosa a un destinatario
+  concepts:
+  - id: it2-arecipient
+    text: mandare <messaggio> a <persona>
+    sense: indica il messaggio inviato e introduce con a la persona che lo riceve
+    decomposition: '[mandare](concept:it2-mandare) <messaggio> a <persona>'
+    pattern: verb -[obj]-> msg; verb -[obl|iobj]-> rec; rec -[case]-> a; verb << msg;
+      msg << a; a << rec
+    verb: <VERB, lemma=mandare>
+    msg: <NOUN|PRON>
+    a: a/al/alla/all'/all’/ai/agli/alle
+    rec: <PROPN|NOUN|PRON>
+- name: Telefonare a una persona
+  kind: skill
+  skill:
+    type: construction
+    name: Telefonare a una persona
+  concepts:
+  - id: it2-telefonarea
+    text: telefonare a <persona>
+    sense: introduce con a la persona contattata per telefono; con chiamare la stessa
+      persona è oggetto diretto senza a
+    decomposition: '[telefonare](concept:it2-telefonare) a <persona>'
+    pattern: verb -[obl|iobj]-> rec; rec -[case]-> a; verb << a; a << rec
+    verb: <VERB, lemma=telefonare>
+    a: a/al/alla/all'/all’/ai/agli/alle
+    rec: <PROPN|NOUN|PRON>
+- name: Confrontare qualità
+  kind: skill
+  skill:
+    type: construction
+    name: Confrontare qualità
+  concepts:
+  - id: it2-compmore
+    text: più <aggettivo> di <termine di paragone>
+    sense: confronto di maggioranza relativo alla qualità espressa dall’aggettivo
+    pattern: adj -[advmod]-> piu; adj -[obl|nmod|advcl]-> term; term -[case|mark]->
+      di; piu << adj; adj << di; di << term
+    piu: più
+    adj: <ADJ|ADV>
+    di: di/del/dello/della/dell'/dell’/dei/degli/delle
+    term: <NOUN|PROPN|PRON|ADJ>
+  - id: it2-compless
+    text: meno <aggettivo> di <termine di paragone>
+    sense: confronto di minoranza relativo alla qualità espressa dall’aggettivo
+    pattern: adj -[advmod]-> meno; adj -[obl|nmod|advcl]-> term; term -[case|mark]->
+      di; meno << adj; adj << di; di << term
+    meno: meno
+    adj: <ADJ|ADV>
+    di: di/del/dello/della/dell'/dell’/dei/degli/delle
+    term: <NOUN|PROPN|PRON|ADJ>
+- name: Andare a svolgere un’attività
+  kind: skill
+  skill:
+    type: construction
+    name: Andare a svolgere un’attività
+  concepts:
+  - id: it2-goinf
+    text: <forma di andare> a <infinito>
+    sense: esprime uno spostamento per svolgere l’attività indicata; il primo slot
+      è limitato alle forme del presente di andare già apprese
+    pattern: verb -[xcomp|ccomp|advcl]-> inf; inf -[mark|case]-> a; verb << a; a <<
+      inf
+    verb: vado/vai/va/andiamo/andate/vanno/andare/andato/andata/andati/andate
+    a: a
+    inf: <VERB, VerbForm=Inf>

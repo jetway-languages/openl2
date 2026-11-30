@@ -1,0 +1,94 @@
+object: concept
+rules:
+- id: concept.lexical_shape
+  applies_when: The Concept kind is lexical.
+  requirement: >-
+    A Lexical Concept is an independently meaningful word, proper name, stable compound, or lexicalized
+    expression. A lexical head may retain a governed preposition or complement slot without requiring a Skill.
+    Ordinary compositional sentences, general grammar frames, and conventional social routines are not lexical
+    identities.
+  finding:
+    warn_when: >-
+      The item is an ordinary compositional sentence, productive grammar frame, or social routine rather than
+      a lexical identity.
+- id: concept.target_language
+  requirement: >-
+    Concept text and sense are written in the language being learned.
+  finding:
+    error_when: >-
+      Concept text or sense is not written in the language being learned.
+- id: concept.sense
+  applies_when: The Concept kind is lexical.
+  requirement: >-
+    A lexical sense is one concise target-language clause (typically 6-15 words) that distinguishes the
+    intended meaning. It is not a topic, translation, grammar label, example, or course note. Keep distinct
+    meanings separate rather than joining them with "or".
+  finding:
+    warn_when: >-
+      The sense is wrong, generic, circular, in another language, or merges materially different meanings.
+- id: concept.citation_form
+  applies_when: The Concept kind is lexical.
+  requirement: >-
+    A Lexical Concept uses the conventional dictionary or study citation form for its language, following
+    the language rules referenced by the manifest.
+  finding:
+    warn_when: >-
+      The Concept uses a surface form that is not the conventional citation form for its language.
+- id: concept.lexicalized_marked_form
+  applies_when: The Concept text is, or derives from, a marked grammatical form.
+  requirement: >-
+    A plural, participle, or other marked form remains its own Lexical Concept when it has an independently
+    lexicalized meaning or is the conventional citation form for that meaning.
+  finding:
+    warn_when: >-
+      An independently lexicalized marked form has been collapsed into a base form that loses its meaning.
+- id: concept.exact_form
+  scope: skill
+  applies_when: The Concept belongs to a Skill and represents an exact marked surface form.
+  requirement: >-
+    An exact inflected or contracted form may be a Skill Concept whether regular or irregular, retaining
+    only the context needed to identify the grammatical choice. In conjugation paradigms, keep distinct
+    person-associated targets even when endings coincide.
+  finding:
+    warn_when: >-
+      The form lacks context needed to identify the grammatical choice or includes incidental content.
+      Regularity alone is not a finding.
+- id: concept.realization_link
+  scope: skill
+  applies_when: The Concept declares a lexical realization link.
+  requirement: >-
+    A Skill Concept may link to one Lexical Concept only when it is an exact grammatical realization of
+    that lexeme, not a productive multiword pattern or construction.
+  finding:
+    warn_when: >-
+      The link points to a different meaning or is attached to a productive multiword pattern.
+- id: concept.placeholder
+  applies_when: The Concept text contains one or more placeholders.
+  requirement: >-
+    A placeholder encloses only productive variable material; fixed required language stays outside it.
+    In Concept Set template courses, each placeholder names a fitting provider set with accurate feature
+    constraints; otherwise it names a meaningful target-language grammatical or semantic role.
+  finding:
+    warn_when: >-
+      A placeholder hides fixed required language, exposes no productive choice, or uses an inaccurate
+      provider set, constraint, or role label.
+- id: concept.pattern_fidelity
+  applies_when: The Concept declares a UD dependency pattern and roles.
+  requirement: >-
+    The UD pattern, role UPOS/feature constraints, and negative edges accurately capture the construction
+    expressed by text without over-matching unrelated structures or excluding valid realizations.
+  finding:
+    warn_when: >-
+      Role constraints are overly broad, missing key negative or feature constraints, or misaligned with text.
+    error_when: >-
+      The pattern contradicts the construction's text or matches a materially different grammatical structure.
+- id: concept.communicative_expression
+  applies_when: The Concept kind is communicative_expression.
+  requirement: >-
+    The Concept is a conventional communicative expression or interaction frame with no owning Skill. Its
+    target-language sense identifies one communicative use (including register when distinctive). Preserve
+    fixed wording and expose only productive slots.
+  finding:
+    warn_when: >-
+      The target lacks a clear communicative sense, conflates distinct uses, contains incidental content, or
+      belongs to lexical vocabulary or productive grammar instead.

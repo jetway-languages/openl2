@@ -1,0 +1,94 @@
+task: cefr.a1.nl.een-vertrek-bevestigen
+outcome: confirm your departure, check whether a colleague is leaving too, and close the exchange
+level_outcome_refs:
+- exchange-basic-personal-information
+- manage-simple-social-exchange
+lessons:
+- type: core
+  title: Ik ga.
+  introduction: 'Use `ik ga` when you are leaving. With singular informal `je/jij` before the verb, use `gaat`. When that subject follows the verb, use the prepared form `ga`: `Ga je?` Question order and the chosen verb form are separate decisions.'
+  concepts:
+  - gaan
+  - gaan-ik
+  - subject-jij-je
+  - gaan-jij
+  - gaan-jij-inversie
+  - <persoonsvorm> <onderwerp>
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - gaan
+    - gaan-ik
+    id: departure-ik
+    explanation: '`Gaan` means “go”. When you are about to leave, `Ik ga` means “I’m going” or “I’m leaving”. With `ik`, use `ga`.'
+    text: Ik ga.
+    annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik).'
+  - type: presentation
+    presentation_concepts:
+    - subject-jij-je
+    - gaan-jij
+    id: departure-je
+    explanation: '`Je` refers to the one person you are speaking to informally. Use `jij` to stress that person; both are subjects here. `Je gaat` means “you’re going”. With `je/jij` before the verb, use `gaat`.'
+    text: Je gaat.
+    annotated_text: '[Je [gaat](concept:gaan)](concept:gaan-jij).'
+  - type: utterance
+    id: departure-jij
+    text: Jij gaat.
+    annotated_text: '[Jij [gaat](concept:gaan)](concept:gaan-jij).'
+  - type: presentation
+    presentation_concepts:
+    - gaan-jij-inversie
+    - <persoonsvorm> <onderwerp>
+    id: departure-question
+    explanation: 'To ask a yes-or-no question, put the verb that changes with the person before the person doing the action: `Je gaat` becomes `Ga je?` This verb is called the finite verb and that person is the subject. When informal singular `je/jij` follows `gaan`, use `ga` without `t`. Polite `u` keeps `gaat`.'
+    text: Ga je?
+    annotated_text: '[[Ga](concept:gaan) [je](concept:subject-jij-je)](concept:<persoonsvorm> <onderwerp>)?'
+    concept_occurrences:
+    - concept_ref: gaan-jij-inversie
+      segments:
+      - start: 0
+        end: 5
+        text: Ga je
+  - type: utterance
+    id: departure-jij-question
+    text: Ga jij?
+    annotated_text: '[[Ga](concept:gaan) [jij](concept:subject-jij-je)](concept:<persoonsvorm> <onderwerp>)?'
+    concept_occurrences:
+    - concept_ref: gaan-jij-inversie
+      segments:
+      - start: 0
+        end: 6
+        text: Ga jij
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    id: departure-confirmation
+    title: Bij het vertrek
+    setting: A colleague checks whether you are leaving. Confirm your departure, find out whether the colleague is leaving too, and say goodbye.
+    turns:
+    - role: colleague
+      text: Ga je?
+      annotated_text: '[[Ga](concept:gaan) [je](concept:subject-jij-je)](concept:<persoonsvorm> <onderwerp>)?'
+    - role: learner
+      expect: Ja. Ik ga.
+      expect_annotated_text: '[Ja](concept:ja). [Ik [ga](concept:gaan)](concept:gaan-ik).'
+    - role: colleague
+      text: Oké.
+      annotated_text: '[Oké](concept:oké).'
+    - role: learner
+      expect: Ga je?
+      expect_annotated_text: '[[Ga](concept:gaan) [je](concept:subject-jij-je)](concept:<persoonsvorm> <onderwerp>)?'
+      concept_occurrences:
+      - concept_ref: gaan-jij-inversie
+        segments:
+        - start: 0
+          end: 5
+          text: Ga je
+    - role: colleague
+      text: Nee. Tot ziens.
+      annotated_text: '[Nee](concept:nee). [Tot ziens](concept:tot ziens).'
+    - role: learner
+      expect: Tot ziens.
+      expect_annotated_text: '[Tot ziens](concept:tot ziens).'

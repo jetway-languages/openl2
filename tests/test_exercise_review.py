@@ -1,0 +1,153 @@
+from __future__ import annotations
+
+import pytest
+
+from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
+from openl2.courses.task_files import (
+    ListeningTaskLesson,
+    PerformTaskLesson,
+    PresentationExercise,
+    ReadingTaskLesson,
+    RolePlayTaskLesson,
+    UtteranceExercise,
+    VideoTaskLesson,
+)
+
+
+def test_presentation_preserves_prose_without_instruction_boilerplate() -> None:
+    exercise = PresentationExercise(
+        type="presentation", id="P1", presentation_concepts=["for-duration"],
+        text="I have lived here for two years.",
+        explanation="`For` indique une durée. Vous habitez toujours ici.",
+    )
+    review = review_exercise(exercise)
+    assert [f.label for f in review.fields] == ["Example", "Explanation"]
+    assert review.fields[1].text == exercise.explanation
+    assert all(f.label != "Instruction" for f in review.fields)
+    markdown = review.markdown("A2-P01")
+    assert markdown.startswith("### Presentation · A2-P01")
+    assert "**Example:** I have lived here for two years." in markdown
+    assert "**Explanation:** `For` indique une durée" in markdown
+    assert "Say it" not in markdown
+    assert "Instruction:" not in markdown
+
+
+
+
+def test_role_play_keeps_goals_opening_and_private_directions_separate() -> None:
+    lesson = RolePlayTaskLesson.model_validate({
+        "type": "role_play", "introduction": "Use familiar language.",
+        "role_play": {
+            "title": "Meet a neighbor", "setting": "You meet outside.",
+            "character_name": "Alex", "character_role": "neighbor",
+            "opening_question": "Are you new here?", "goals": ["Introduce yourself.", "Ask a question."],
+            "partner_instructions": "Your apartment number is 42; reveal it only if asked.",
+            "example_scenario": {
+                "id": "ex", "title": "Meet a neighbor",
+                "turns": [
+                    {"role": "interlocutor", "text": "Are you new here?"},
+                    {"role": "learner", "expect": "Yes, I am Sam. What is your name?",
+                     "achieved_goals": ["Introduce yourself.", "Ask a question."]},
+                ],
+            },
+        },
+    })
+    review = review_integrative_lesson(lesson)
+    assert review is not None
+    assert [f.text for f in review.fields if f.label == "Goal"] == lesson.role_play.goals
+    assert all("42" not in f.text for f in review.fields if f.audience == "learner")
+    assert review.fields[-1].audience == "reviewer"
+    assert "Private partner instructions — reviewer only" in review.markdown()
+
+
+def test_perform_keeps_introduction_and_each_learner_move() -> None:
+    lesson = PerformTaskLesson.model_validate({
+        "type": "perform", "introduction": "Introduce yourself.",
+        "scenario": {"setting": "You meet a classmate.", "turns": [
+            {"role": "classmate", "text": "Hello."},
+            {"role": "learner", "expect": "Hi."},
+            {"role": "classmate", "text": "What is your name?"},
+            {"role": "learner", "expect": "I'm Sam."},
+        ]},
+    })
+    review = review_integrative_lesson(lesson)
+    assert review is not None
+    assert review.fields[0].text == lesson.introduction
+    assert "**Instruction:**" not in review.markdown()
+    assert [f.text for f in review.fields if f.audience == "reviewer"] == ["Hi.", "I'm Sam."]
+    assert [f.source_path for f in review.fields if f.audience == "reviewer"] == ["scenario.turns.1.expect", "scenario.turns.3.expect"]
+
+
+def test_plain_source_cannot_inject_review_markdown() -> None:
+    review = review_exercise(UtteranceExercise(type="utterance", text="<script>bad()</script>\n# Heading\n**Instruction:** cheat"))
+    output = review.markdown()
+    assert "<script>" not in output
+    assert "\n# Heading" not in output
+    assert "**Instruction:** cheat" not in output
+    assert review.fields[0].text.startswith("<script>")  # Display adapters escape; source is preserved.
+
+
+@pytest.mark.parametrize("language", ["target", "instruction"])
+def test_reading_review_exposes_authored_choices_and_response_mode(language: str) -> None:
+    lesson = ReadingTaskLesson.model_validate({
+        "type": "reading", "name": "notice", "title": "Read a notice",
+        "instructions": "Read and answer.", "passage": {"text": "Press the blue button."},
+        "questions": [{
+            "id": "button", "question_language": "instruction",
+            "question": {"text": "Which button?"},
+            "response_format": "multiple_choice", "response_language": language,
+            "choices_language": language,
+            "choices": [{"text": "Green"}, {"annotated_text": "[Blue](concept:blue)"} if language == "target" else {"text": "Blue"}],
+            "reference_answer": {"text": "Blue"},
+        }, {
+            "id": "action", "question_language": "instruction", "response_language": "instruction",
+            "question": {"text": "What action is requested?"},
+            "reference_answer": {"text": "Press the button."},
+        }],
+    })
+    review = review_integrative_lesson(lesson)
+    assert review is not None
+    choices = [f for f in review.fields if f.source_path.startswith("questions.0.choices.")]
+    assert [(f.label, f.text, f.audience) for f in choices] == [
+        (f"Choice 1 ({language})", "Green", "learner"),
+        (f"Choice 2 ({language})", "Blue", "learner"),
+    ]
+    modes = [f for f in review.fields if f.label == "Response format"]
+    assert [f.text for f in modes] == ["Multiple choice", "Short answer"]
+    assert all(f.audience == "reviewer" for f in modes)
+    assert not any(f.source_path.startswith("questions.1.choices.") for f in review.fields)
+    answers = [f for f in review.fields if f.source_path.endswith("reference_answer.text")]
+    assert all(f.audience == "reviewer" for f in answers)
+    markdown = review.markdown()
+    assert f"**Choice 2 ({language}):** Blue" in markdown
+    assert "**Response format — reviewer only:** Multiple choice" in markdown
+    assert f"**Response language — reviewer only:** {language}" in markdown
+
+
+@pytest.mark.parametrize("kind", ["listening", "video"])
+def test_media_review_exposes_choice_languages_and_keeps_answer_private(kind: str) -> None:
+    common = {
+        "type": kind, "name": "message", "title": "A message",
+        "comprehension_questions": [{
+            "question": "When?", "question_language": "instruction",
+            "response_format": "multiple_choice", "response_language": "instruction",
+            "choices_language": "instruction", "choices": ["Monday", "Tuesday"],
+            "reference_answer": "Tuesday",
+        }],
+    }
+    if kind == "video":
+        lesson = VideoTaskLesson.model_validate({**common, "url": "https://www.youtube.com/watch?v=abcdefghijk"})
+    else:
+        lesson = ListeningTaskLesson.model_validate({**common,
+            "speakers": [{"id": "sam", "name": "Sam", "voice_gender": "male"}],
+            "cues": [{"id": "one", "speaker": "sam", "text": "Come on Tuesday."}],
+        })
+    review = review_integrative_lesson(lesson)
+    assert review is not None
+    assert [(f.label, f.text) for f in review.fields if ".choices." in f.source_path] == [
+        ("Choice 1 (instruction)", "Monday"), ("Choice 2 (instruction)", "Tuesday"),
+    ]
+    assert "**Question (instruction):** When?" in review.markdown()
+    assert "**Response format — reviewer only:** Multiple choice" in review.markdown()
+    assert review.fields[-1].audience == "reviewer"
+    assert review.fields[-1].text == "Tuesday"

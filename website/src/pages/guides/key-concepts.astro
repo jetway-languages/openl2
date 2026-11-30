@@ -1,0 +1,218 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ConceptModel from '../../components/ConceptModel.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+const headings = [
+  { depth: 2, slug: 'concepts-and-skills', text: '1. Concepts & Skills' },
+  { depth: 2, slug: 'libraries-vs-courses', text: '2. Language Libraries vs. Courses' },
+  { depth: 2, slug: 'outcomes-tasks-lessons', text: '3. Outcomes → Tasks → Lessons' },
+  { depth: 2, slug: 'annotations-and-grammar', text: '4. Annotations & Grammar Matching' },
+  { depth: 2, slug: 'closure-and-compilation', text: '5. Closure & Compilation' },
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Key Concepts',
+    description: 'A visual tour of OpenL2’s five building blocks: Concepts & Skills, Language Libraries, Tasks & Lessons, Annotations, and Compilation.',
+  }}
+  headings={headings}
+>
+  <p>
+    OpenL2 is a typed knowledge model and compiler for second-language curricula. Instead of burying
+    teaching decisions inside prose slides or spreadsheets, it breaks language learning into five
+    explicit, machine-checkable building blocks.
+  </p>
+
+  <h2 id="concepts-and-skills">1. Concepts &amp; Skills</h2>
+  <p>
+    Everything starts with a <strong>Concept</strong>—a canonical, typed unit inside a language
+    library (<code>libraries/&lt;lang&gt;/</code>) or course-local file (<code>local_concepts.yaml</code>).
+    Every Concept has one of four explicit <code>kind</code> values: <code>lexical</code>,
+    <code>skill</code>, <code>communicative_expression</code>, or <code>orthography</code>.
+  </p>
+
+  <ConceptModel />
+
+  <p>
+    Because identity is explicit and senses are written in the study language, learner models and
+    compilers can disambiguate homographs (<code>drink</code> verb vs. noun), match grammatical Skills
+    via Universal Dependencies patterns, and reuse the same library across learners from any first language.
+  </p>
+
+  <h2 id="libraries-vs-courses">2. Language Libraries vs. Courses</h2>
+  <p>
+    OpenL2 separates <strong>what exists in a language</strong> (<code>libraries/&lt;lang&gt;/</code>)
+    from <strong>what order to teach it</strong> (<code>courses/&lt;id&gt;/</code>). Multiple courses
+    declare <code>uses_library: de@^1.0</code> to share the same canonical grammar Skills and lexicon
+    while sequencing them completely differently—and adding domain vocabulary in an optional
+    <code>local_concepts.yaml</code>.
+  </p>
+
+  <div class="not-content hw-diagram">
+    <div class="hw-col">
+      <div class="hw-node hw-node-accent">
+        <span class="hw-node-tag">Language Library</span>
+        <strong><code>libraries/de</code> (v1.0.0)</strong>
+        <ul class="hw-mini-list">
+          <li><code>skills/*.yaml</code> — 137 UD-matched grammar skill groups</li>
+          <li><code>expressions.yaml</code> — 40 communicative expressions</li>
+          <li><code>lexicon/*.yaml</code> — 374 canonical lexical entries</li>
+        </ul>
+        <a class="hw-node-link" href={`${base}/sites/libraries/de/`}>Browse German library →</a>
+      </div>
+    </div>
+    <div class="hw-arrow" aria-hidden="true">→</div>
+    <div class="hw-col hw-stack">
+      <div class="hw-node">
+        <span class="hw-node-tag">Full Progression</span>
+        <strong>CEFR German (A1–B1)</strong>
+        <p>118 ordered tasks from survival basics to connected speech.</p>
+        <a class="hw-node-link" href={`${base}/sites/courses/cefr/de/`}>Browse CEFR German →</a>
+      </div>
+      <div class="hw-node">
+        <span class="hw-node-tag">Focused / Customized</span>
+        <strong>Domain or Goal Course</strong>
+        <p>Reorders tasks for a specific job or goal + adds <code>local_concepts.yaml</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="outcomes-tasks-lessons">3. Outcomes → Tasks → Lessons</h2>
+  <p>
+    Courses are designed backward from observable real-world performance—not alphabetical vocabulary
+    lists. Each level defines explicit exit criteria and boundaries, fulfilled by ordered
+    <strong>Tasks</strong>, each taught through focused <strong>Lessons</strong> and
+    <strong>Exercises</strong>.
+  </p>
+
+  <div class="not-content hw-trace">
+    <div class="hw-trace-step">
+      <span class="hw-step-badge">Level Outcome</span>
+      <strong>Handle a basic service transaction</strong>
+      <p>Complete a short predictable transaction for basic food, drink, or travel (<code>level.yaml</code>).</p>
+    </div>
+    <div class="hw-trace-step">
+      <span class="hw-step-badge">Task</span>
+      <strong>Order a drink politely and confirm the choice</strong>
+      <p>Concrete communicative scenario in <a href={`${base}/sites/courses/cefr/it/a1/tasks/ordinare-un-caffe/`}>CEFR A1 Italian</a>.</p>
+    </div>
+    <div class="hw-trace-step">
+      <span class="hw-step-badge">Lessons</span>
+      <strong>Core lesson → Perform / Role-play lesson</strong>
+      <p>Core introduces only the Concepts needed for the task; Perform practices them in a guided exchange.</p>
+    </div>
+    <div class="hw-trace-step">
+      <span class="hw-step-badge">Typed Sentence</span>
+      <strong><code>[Vorrei](concept:vorrei) [un caffè](concept:caffè).</code></strong>
+      <p>Links directly to the lexical Concept <code>caffè</code> and the conditional Skill <code>io vorrei</code>.</p>
+    </div>
+  </div>
+
+  <h2 id="annotations-and-grammar">4. Annotations &amp; Grammar Matching</h2>
+  <p>
+    Authors annotate lexical spans in target sentences, while OpenL2’s analyzer parses each sentence
+    with Universal Dependencies to match grammatical Skills automatically. Click through the four
+    states below at a checkpoint where <em>cafe</em> and <em>book</em> are taught and
+    <em>office</em> is in the library (taught later):
+  </p>
+
+  <div class="not-content hw-checker" data-hw-checker>
+    <div class="hw-checker-tabs" role="tablist" aria-label="Compiler check states">
+      <button type="button" role="tab" aria-selected="true" data-hw-case="prepared">Prepared</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-hw-case="untaught">Untaught</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-hw-case="provider">Slot mismatch</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-hw-case="ungrammatical">Ungrammatical</button>
+    </div>
+
+    <div class="hw-checker-panel" data-hw-panel="prepared">
+      <div class="hw-sent">
+        <span class="hw-tok hw-tok-ok">I am</span>
+        <span class="hw-tok hw-tok-skill">at the <span class="hw-tok hw-tok-ok">cafe</span></span>.
+      </div>
+      <div class="hw-verdict hw-verdict-ok">Valid &amp; prepared at this checkpoint</div>
+      <p>Every lexical span is taught, <code>cafe</code> belongs to the <code>&lt;place&gt;</code> provider set, and the UD parse credits the <code>be at &lt;place&gt;</code> Skill automatically.</p>
+    </div>
+
+    <div class="hw-checker-panel" data-hw-panel="untaught" hidden>
+      <div class="hw-sent">
+        <span class="hw-tok hw-tok-ok">I am</span>
+        <span class="hw-tok hw-tok-skill">at the <span class="hw-tok hw-tok-warn">office</span></span>.
+      </div>
+      <div class="hw-verdict hw-verdict-warn">Prerequisite gap: <code>office</code> is not taught yet</div>
+      <p><code>office</code> is a valid <code>&lt;place&gt;</code> filler in the library, but it is introduced in a later task—separating “known to the language” from “prepared for this learner.”</p>
+    </div>
+
+    <div class="hw-checker-panel" data-hw-panel="provider" hidden>
+      <div class="hw-sent">
+        <span class="hw-tok hw-tok-ok">I am</span>
+        <span class="hw-tok hw-tok-skill">at the <span class="hw-tok hw-tok-err">book</span></span>.
+      </div>
+      <div class="hw-verdict hw-verdict-err">Provider restriction failed: <code>book</code> is not a <code>&lt;place&gt;</code></div>
+      <p>Even though <code>book</code> is a known noun, the <code>&lt;place&gt;</code> slot is constrained to place-noun providers—preventing nonsensical substitutions from earning grammar credit.</p>
+    </div>
+
+    <div class="hw-checker-panel" data-hw-panel="ungrammatical" hidden>
+      <div class="hw-sent">
+        <span class="hw-tok hw-tok-err">She am</span>
+        <span class="hw-tok hw-tok-skill">at the <span class="hw-tok hw-tok-ok">cafe</span></span>.
+      </div>
+      <div class="hw-verdict hw-verdict-err">Rejected: verb agreement mismatch</div>
+      <p>The library defines <code>I am</code> and <code>she is</code>; <code>She am</code> fails surface and UD pattern validation.</p>
+    </div>
+  </div>
+
+  <h2 id="closure-and-compilation">5. Closure &amp; Compilation</h2>
+  <p>
+    Different courses need different strictness, and one validated course source compiles to any
+    delivery surface:
+  </p>
+
+  <div class="not-content hw-closure-grid">
+    <div class="hw-node">
+      <strong><code>validation.closure: strict</code> — Full progressions</strong>
+      <p>Every word in every sentence must be accounted for by a prepared Concept. Ideal for ground-up CEFR A1–B1, HSK, or JLPT tracks.</p>
+    </div>
+    <div class="hw-node">
+      <strong><code>validation.closure: open</code> — Focused courses</strong>
+      <p>Only annotated target Concepts are checked for teaching order; surrounding everyday words are allowed. Ideal for short domain courses.</p>
+    </div>
+  </div>
+
+  <div class="not-content hw-pipeline">
+    <div class="hw-pipe-box"><strong>YAML in Git</strong><span>Courses + Libraries</span></div>
+    <div class="hw-arrow" aria-hidden="true">→</div>
+    <div class="hw-pipe-box"><strong>Validate &amp; Audit</strong><span>CLI + MCP gates</span></div>
+    <div class="hw-arrow" aria-hidden="true">→</div>
+    <div class="hw-pipe-box"><strong>Compile &amp; Publish</strong><span>Course Reference · HTML Analysis · Anki · Jetway · Python API</span></div>
+  </div>
+
+  <h2>Next steps</h2>
+  <ul>
+    <li><a href={`${base}/guides/getting-started/`}>Getting started</a> — install OpenL2 and pick your workflow (adapt a course, analyze text, export to Anki/Jetway, or integrate in Python).</li>
+    <li><a href={`${base}/guides/learner-modeling/`}>Build a learner model &amp; SRS</a> — track per-Concept/Skill mastery and exchange state with <code>openl2-study</code>.</li>
+    <li><a href={`${base}/spec/overview/`}>Read the OpenL2 Specification</a> — schemas for Concepts &amp; Skills, <a href={`${base}/spec/library-format/`}>Language Libraries</a>, <a href={`${base}/spec/course-format/`}>Courses</a>, and <a href={`${base}/spec/study-interchange-format/`}>Study Interchange</a>.</li>
+  </ul>
+</StarlightPage>
+
+<script>
+  for (const checker of document.querySelectorAll<HTMLElement>('[data-hw-checker]')) {
+    const tabs = Array.from(checker.querySelectorAll<HTMLButtonElement>('[data-hw-case]'));
+    const panels = Array.from(checker.querySelectorAll<HTMLElement>('[data-hw-panel]'));
+    function show(name: string) {
+      for (const t of tabs) {
+        const active = t.dataset.hwCase === name;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.tabIndex = active ? 0 : -1;
+      }
+      for (const p of panels) {
+        p.hidden = p.dataset.hwPanel !== name;
+      }
+    }
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => show(tab.dataset.hwCase || 'prepared'));
+    }
+  }
+</script>

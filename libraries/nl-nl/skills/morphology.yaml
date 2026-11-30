@@ -1,0 +1,2002 @@
+concept_sets:
+- name: Tegenwoordige persoonsvormen van komen gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Tegenwoordige persoonsvormen van komen gebruiken
+    description: Kies de voorbereide tegenwoordige vormen van komen bij ik, een enkelvoudige genoemde
+      persoon en informeel jij/je na de persoonsvorm. Deel de vormen over de afzonderlijk voorbereide
+      betekenissen herkomst en aankomst; leer woordbetekenis, aanvullingen en vraagvolgorde afzonderlijk.
+  concepts:
+  - id: komen-ik
+    text: ik kom
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: ik
+    verb: kom
+  - id: komen-third-named
+    text: <persoon derde persoon enkelvoud> komt
+    sense: derde persoon enkelvoud in de tegenwoordige tijd; een enkelvoudige naam of verwijzing naar
+      één persoon
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: komt
+  - id: komen-jij-inversie
+    text: kom jij/je
+    sense: tweede persoon enkelvoud in de tegenwoordige tijd; informeel jij of je na de persoonsvorm,
+      zonder toegevoegde t
+    pattern: verb -[nsubj]-> subj; verb << subj
+    verb: kom
+    subj: jij/je
+- name: Regelmatige persoonsvormen in de tegenwoordige tijd vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Regelmatige persoonsvormen in de tegenwoordige tijd vormen
+    description: Kies de regelmatige tegenwoordige persoonsvorm bij de persoon en het getal van het onderwerp.
+      Gebruik bij ik de voorbereide stam; bij jij/je vóór de persoonsvorm, beleefd u en de derde persoon
+      enkelvoud de stam met t, zonder een bestaande slot-t te verdubbelen. Gebruik bij wij/we, jullie
+      en meervoudig zij/ze de infinitiefvorm. Spel de stam correct. Houd persoonsvorm, aanvullingen en
+      zinsvolgorde afzonderlijk; onvoorspelbare vormen en inversie worden apart voorbereid.
+  concepts:
+  - id: ik
+    text: ik <werkwoordstam>
+    sense: eerste persoon enkelvoud in de tegenwoordige tijd; de uitgesproken en correct gespelde stam
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: ik
+    verb: <VERB, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten>
+  - id: t
+    text: <onderwerp derde persoon enkelvoud> <werkwoordstam zonder t>t
+    sense: derde persoon enkelvoud in de tegenwoordige tijd; voeg t toe aan een stam die niet op t eindigt
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+      - verb_sg -[nsubj]-> rel_subj; rel_subj << verb_sg; ! verb_sg -[aux|aux:pass]-> _
+    subject: <NOUN|PROPN, effective_number=Sing>
+    rel_subj: <PRON, PronType=Rel>
+    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
+    verb_sg: <VERB, VerbForm=Fin, Number=Sing, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
+  - id: regular-present-wij
+    text: wij/we <infinitief>
+    sense: eerste persoon meervoud in de tegenwoordige tijd; de vervoegde vorm is gelijk aan de infinitief
+      van het gekozen werkwoord
+    decomposition: '[wij/we](concept:subject-wij-we) <infinitief>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: wij/we
+    verb: <VERB, VerbForm=Fin>
+  - id: regular-present-jullie
+    text: jullie <infinitief>
+    sense: tweede persoon meervoud in de tegenwoordige tijd; de vervoegde vorm is gelijk aan de infinitief
+      van het gekozen werkwoord
+    decomposition: '[jullie](concept:subject-jullie) <infinitief>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: jullie
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Plur, lemma!=hebben|zijn|gaan|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
+  - id: regular-present-zij-meervoud
+    text: zij/ze <infinitief>
+    sense: derde persoon meervoud in de tegenwoordige tijd; zij/ze verwijst naar een groep en de vervoegde
+      vorm is gelijk aan de infinitief van het gekozen werkwoord
+    decomposition: '[zij/ze](concept:subject-zij-ze-meervoud) <infinitief>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: zij/ze
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Plur, lemma!=hebben|zijn|gaan|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
+  - id: regular-present-jij-plus-t
+    text: jij/je <werkwoordstam zonder t>t
+    sense: tweede persoon enkelvoud met het onderwerp vóór de persoonsvorm in de tegenwoordige tijd; voeg
+      t toe aan de voorbereide correct gespelde stam zonder slot-t
+    decomposition: '[jij/je](concept:subject-jij-je) <werkwoordstam zonder t>t'
+    pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+    subject: jij/je
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
+  - id: regular-present-jij-final-t
+    text: jij/je <werkwoordstam op t>
+    sense: tweede persoon enkelvoud met het onderwerp vóór de persoonsvorm in de tegenwoordige tijd; gebruik
+      de voorbereide correct gespelde stam die al op t eindigt; voeg geen tweede t toe
+    decomposition: '[jij/je](concept:subject-jij-je) <werkwoordstam op t>'
+    pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+    subject: jij/je
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden>
+  - id: regular-present-u-plus-t
+    text: u <werkwoordstam zonder t>t
+    sense: beleefde aanspreekvorm in de tegenwoordige tijd; voeg t toe aan de voorbereide correct gespelde
+      stam zonder slot-t
+    decomposition: '[u](concept:subject-u) <werkwoordstam zonder t>t'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: u
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
+  - id: regular-present-u-final-t
+    text: u <werkwoordstam op t>
+    sense: beleefde aanspreekvorm in de tegenwoordige tijd; gebruik de voorbereide correct gespelde stam
+      die al op t eindigt; voeg geen tweede t toe
+    decomposition: '[u](concept:subject-u) <werkwoordstam op t>'
+    pattern: &id001
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: u
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden>
+  - id: regular-present-derde-plus-t
+    text: hij/zij/het <werkwoordstam zonder t>t
+    sense: derde persoon enkelvoud; kies een werkwoord dat bij de bedoelde persoon of zaak past in de
+      tegenwoordige tijd; voeg t toe aan de voorbereide correct gespelde stam zonder slot-t
+    decomposition: '[hij](concept:hij)/[zij](concept:zij)/[het](concept:subject-het) <werkwoordstam zonder
+      t>t'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: hij/zij/het
+    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
+  - id: regular-present-derde-final-t
+    text: hij/zij/het <werkwoordstam op t>
+    sense: derde persoon enkelvoud; kies een werkwoord dat bij de bedoelde persoon of zaak past in de
+      tegenwoordige tijd; gebruik de voorbereide correct gespelde stam die al op t eindigt; voeg geen
+      tweede t toe
+    decomposition: '[hij](concept:hij)/[zij](concept:zij)/[het](concept:subject-het) <werkwoordstam op
+      t>'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: hij/zij/het
+    verb: <VERB, lemma=heten|wachten|ontbijten|rusten|zitten|zetten|eten|praten|vergeten>
+  - id: regular-present-jij-inversie
+    text: <werkwoordstam> jij/je
+    sense: tweede persoon enkelvoud in de tegenwoordige tijd met jij/je na de persoonsvorm; gebruik de
+      voorbereide stam zonder toegevoegde t en behoud een t die al tot de stam behoort
+    decomposition: <werkwoordstam> [jij/je](concept:subject-jij-je)
+    pattern: verb -[nsubj]-> subj; verb << subj; ! verb -[aux|aux:pass]-> _
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
+    subj: jij/je
+  - id: regular-noun-third-final-t
+    text: <onderwerp derde persoon enkelvoud> <werkwoordstam op t>
+    sense: derde persoon enkelvoud met één genoemd persoon of één genoemde zaak; behoud de voorbereide
+      stam die al op t eindigt, zonder tweede t
+    pattern: *id001
+    subject: <NOUN|PROPN, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten>
+- name: Samengestelde getallen tot honderd vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Samengestelde getallen tot honderd vormen
+  concepts:
+  - id: en
+    text: <eenheid>en<tiental>
+    sense: eenheden vóór tientallen, behalve twee en drie; aaneengeschreven
+    pattern:
+      any_of:
+      - head -[nummod]-> num; num << head
+      - num
+    head: <NOUN>
+    num: <NUM, lemma=eenentwintig|vierentwintig|vijfentwintig|zesentwintig|zevenentwintig|achtentwintig|negenentwintig|eenendertig|vierendertig|vijfendertig|zesendertig|zevenendertig|achtendertig|negenendertig|eenenveertig|vierenveertig|vijfenveertig|zesenveertig|zevenenveertig|achtenveertig|negenenveertig|eenenvijftig|vierenvijftig|vijfenvijftig|zesenvijftig|zevenenvijftig|achtenvijftig|negenenvijftig|eenenzestig|vierenzestig|vijfenzestig|zesenzestig|zevenenzestig|achtenzestig|negenenzestig|eenenzeventig|vierenzeventig|vijfenzeventig|zesenzeventig|zevenenzeventig|achtenzeventig|negenenzeventig|eenentachtig|vierentachtig|vijfentachtig|zesentachtig|zevenentachtig|achtentachtig|negenentachtig|eenennegentig|vierennegentig|vijfennegentig|zesennegentig|zevenennegentig|achtennegentig|negenennegentig>
+  - id: en-2
+    text: <eenheid>ën<tiental>
+    sense: twee of drie vóór een tiental, aaneengeschreven met een trema
+    pattern:
+      any_of:
+      - head -[nummod]-> num; num << head
+      - num
+    head: <NOUN>
+    num: <NUM, lemma=tweeëntwintig|drieëntwintig|tweeëndertig|drieëndertig|tweeënveertig|drieënveertig|tweeënvijftig|drieënvijftig|tweeënzestig|drieënzestig|tweeënzeventig|drieënzeventig|tweeëntachtig|drieëntachtig|tweeënnegentig|drieënnegentig>
+- name: Regelmatige voltooide deelwoorden op t vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Regelmatige voltooide deelwoorden op t vormen
+    description: 'Vorm een voltooid deelwoord bij de geselecteerde zwakke werkwoorden met een t-uitgang.
+      Gebruik de correct gespelde, voorbereide stam tussen ge- en -t: eerst werk en kook, later expliciet
+      fiets. Dit is geen regel voor alle Nederlandse werkwoorden.'
+  description: Eerste begrensde introductie in laat A1; de voorbereide stammen werk en kook krijgen ge-
+    en -t. Andere spellingklassen, voorvoegsels en onregelmatige deelwoorden worden later afzonderlijk
+    voorbereid.
+  concepts:
+  - id: get
+    text: ge<deelwoordstam>t
+    sense: voltooid deelwoord bij de voorbereide zwakke stammen werk, kook en fiets met ge en slot-t
+    pattern:
+      any_of:
+      - part -[aux]-> aux
+      - part -[punct]-> p
+    part: <VERB, VerbForm=Part, lemma=werken|koken|fietsen|schoonmaken>
+    aux: <AUX, lemma=hebben|zijn>
+    p: <PUNCT>
+- name: De voltooide tijd met hebben gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: De voltooide tijd met hebben gebruiken
+    description: Kies de voorbereide persoonsgebonden vorm van hebben met een voorbereid voltooid deelwoord
+      om een voltooide activiteit uit te drukken. A1 introduceert ik heb; A2 breidt dit uit met de overige
+      personen en geselecteerde vormen met het onderwerp na het hulpwerkwoord. Elke persoonsassociatie
+      blijft een eigen Concept. Hebben is hier een hulpwerkwoord en drukt geen bezit uit. Deelwoordvorming,
+      zinsvolgorde, tijd en objecten worden afzonderlijk voorbereid.
+  description: Eerste persoon enkelvoud als begin van een later uit te breiden persoonsparadigma. Gebruik
+    een reeds voorbereid deelwoord; tijdsbepalingen, aanvullingen en woordvolgorde worden afzonderlijk
+    samengesteld.
+  concepts:
+  - id: ik-heb-2
+    text: ik heb <voltooid deelwoord>
+    sense: eerste persoon enkelvoud in de voltooide tijd; hebben als hulpwerkwoord bij een reeds voorbereid
+      deelwoord
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: ik
+    aux: heb
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-jij
+    text: jij/je hebt <voltooid deelwoord>
+    sense: 'voltooide tijd met hebben: tweede persoon enkelvoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: jij/je
+    aux: hebt
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-u
+    text: u hebt/heeft <voltooid deelwoord>
+    sense: 'voltooide tijd met hebben: beleefde aanspreekvorm; hebt en heeft zijn beide correct'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: u
+    aux: hebt/heeft
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-third
+    text: hij/zij/het heeft <voltooid deelwoord>
+    sense: 'voltooide tijd met hebben: derde persoon enkelvoud; ook een enkelvoudige benoemde persoon'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    aux: heeft
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-wij
+    text: wij/we hebben <voltooid deelwoord>
+    sense: 'voltooide tijd met hebben: eerste persoon meervoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: wij/we
+    aux: hebben
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-jullie
+    text: jullie hebben <voltooid deelwoord>
+    sense: 'voltooide tijd met hebben: tweede persoon meervoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: jullie
+    aux: hebben
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-zij
+    text: zij/ze hebben <voltooid deelwoord>
+    sense: 'voltooide tijd met hebben: derde persoon meervoud; ook een meervoudige benoemde groep'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    aux: hebben
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-heb-jij
+    text: heb jij/je <voltooid deelwoord>
+    sense: tweede persoon enkelvoud van de voltooide tijd met hebben bij inversie; informeel
+    pattern: part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject <<
+      part
+    subject: jij/je
+    aux: heb
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-hebt-u
+    text: hebt/heeft u <voltooid deelwoord>
+    sense: beleefde aanspreekvorm van de voltooide tijd met hebben bij inversie
+    pattern: part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject <<
+      part
+    subject: u
+    aux: hebt/heeft
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-heb-ik
+    text: heb ik <voltooid deelwoord>
+    sense: dezelfde eerste persoon enkelvoud van de voltooide tijd met hebben bij de al voorbereide tijdsvooropplaatsing
+    pattern: part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject <<
+      part
+    subject: ik
+    aux: heb
+    part: <VERB|AUX, VerbForm=Part>
+- name: Tegenwoordige persoonsvormen van gaan gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Tegenwoordige persoonsvormen van gaan gebruiken
+    description: Kies de voorbereide vorm van gaan bij de persoon van het onderwerp. Leer ga, gaat en
+      gaan in hun persoonscontext; schrijf gaat met aa. De persoonsvorm is herbruikbaar bij fysieke beweging
+      en bij een later voorbereide voorgenomen handeling. Betekenis, vervoermiddel, bestemming en zinsvolgorde
+      zijn afzonderlijke keuzes.
+  description: Persoonsgebonden vormen van gaan, eerst voorbereid voor beweging en later hergebruikt bij
+    een voorgenomen handeling. De betekenis wordt afzonderlijk bij de concrete handeling aangegeven. De
+    concrete vormen bereiden de spelling voor zonder een nog niet geleerde spellingregel te veronderstellen.
+  concepts:
+  - id: gaan-ik
+    text: ik ga
+    sense: tegenwoordige persoonsvorm ga bij ik, eerste persoon enkelvoud; de context geeft afzonderlijk
+      aan of gaan fysieke beweging of een voorgenomen handeling uitdrukt
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: ik
+    verb: ga
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: gaan-jij
+    text: jij/je gaat
+    sense: tegenwoordige persoonsvorm gaat bij informeel jij of je vóór de persoonsvorm, tweede persoon
+      enkelvoud; de context geeft afzonderlijk aan of gaan fysieke beweging of een voorgenomen handeling
+      uitdrukt
+    decomposition: '[jij/je](concept:subject-jij-je) gaat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jij/je
+    verb: gaat
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: gaan-u
+    text: u gaat
+    sense: tegenwoordige persoonsvorm gaat bij beleefd u als onderwerp; de context geeft afzonderlijk
+      aan of gaan fysieke beweging of een voorgenomen handeling uitdrukt
+    decomposition: '[u](concept:subject-u) gaat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: u
+    verb: gaat
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: gaan-derde-enkelvoud
+    text: hij/zij/het gaat
+    sense: tegenwoordige persoonsvorm gaat bij hij, zij of het als verwijzend onderwerp, derde persoon
+      enkelvoud; de context geeft afzonderlijk aan of gaan fysieke beweging of een voorgenomen handeling
+      uitdrukt
+    decomposition: '[hij](concept:hij)/[zij](concept:zij)/[het](concept:subject-het) gaat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON|DET, effective_person=3, effective_number=Sing>
+    verb: gaat
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: gaan-wij
+    text: wij/we gaan
+    sense: tegenwoordige persoonsvorm gaan bij wij of we, eerste persoon meervoud; de context geeft afzonderlijk
+      aan of gaan fysieke beweging of een voorgenomen handeling uitdrukt
+    decomposition: '[wij/we](concept:subject-wij-we) gaan'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: wij/we
+    verb: gaan
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: gaan-jullie
+    text: jullie gaan
+    sense: tegenwoordige persoonsvorm gaan bij jullie, tweede persoon meervoud; de context geeft afzonderlijk
+      aan of gaan fysieke beweging of een voorgenomen handeling uitdrukt
+    decomposition: '[jullie](concept:subject-jullie) gaan'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jullie
+    verb: gaan
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: gaan-zij-meervoud
+    text: zij/ze gaan
+    sense: tegenwoordige persoonsvorm gaan bij zij of ze voor een andere groep, derde persoon meervoud;
+      de context geeft afzonderlijk aan of gaan fysieke beweging of een voorgenomen handeling uitdrukt
+    decomposition: '[zij/ze](concept:subject-zij-ze-meervoud) gaan'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: zij/ze
+    verb: gaan
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: gaan-jij-inversie
+    text: ga jij/je
+    sense: tegenwoordige persoonsvorm ga bij informeel jij of je ná de persoonsvorm, tweede persoon enkelvoud
+      zonder toegevoegde t; de context geeft afzonderlijk aan of gaan fysieke beweging of een voorgenomen
+      handeling uitdrukt
+    decomposition: ga [jij/je](concept:subject-jij-je)
+    pattern: verb -[nsubj]-> subj; verb << subj
+    verb: ga
+    subj: jij/je
+- name: De eerste persoonsvorm van houden gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: De eerste persoonsvorm van houden gebruiken
+    description: Gebruik ik houd of het gewone gesproken alternatief ik hou. Beide vormen horen bij dezelfde
+      eerste persoon; dit is geen algemene regel om een slot-d weg te laten.
+  concepts:
+  - id: houden-ik
+    text: ik houd/hou
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: ik
+    verb: houd/hou
+- name: Regelmatige meervouden vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Regelmatige meervouden vormen
+    description: Vorm het meervoud van telbare zelfstandige naamwoorden met de voorbereide uitgang. Begin
+      met -en zonder stamspellingverandering en -s bij de geselecteerde woorden op onbeklemtoond -el.
+      Niet elk naamwoord kiest dezelfde uitgang. Dubbele medeklinkers, klinker- en klankwisselingen, apostroffen
+      en onregelmatige meervouden vallen buiten deze eerste dosis; bekende alternatieven worden niet als
+      fout behandeld.
+  concepts:
+  - id: noun-plural-en-simple
+    sense: regelmatig meervoud op -en bij voorbereide telbare naamwoorden zonder verandering van de stamspelling
+    pattern: noun -[det|nummod|amod|case|punct|nmod:poss]-> mod
+    noun: <NOUN, Number=Plur, lemma!=persoon|kaart|kaartje|appel|sleutel|tafel|winkel|auto|euro>
+    mod: <DET|NUM|ADJ|ADP|PUNCT|PRON>
+    text: <naamwoord>-en
+  - id: noun-plural-s-el
+    text: <zelfstandig naamwoord op onbeklemtoond el>s
+    sense: regelmatig meervoud op -s bij geselecteerde telbare naamwoorden op onbeklemtoond -el; andere
+      toegelaten varianten blijven mogelijk
+    pattern: noun
+    noun: <NOUN, Number=Plur, lemma=sleutel|appel|tafel|winkel|artikel|middel|toestel|hotel|spiegel|regel|titel>
+- name: Bijvoeglijke naamwoorden voor een naamwoord verbuigen
+  kind: skill
+  skill:
+    type: morphology
+    name: Bijvoeglijke naamwoorden voor een naamwoord verbuigen
+    description: Kies bij de voorbereide bijvoeglijke naamwoorden de vorm met -e voor een enkelvoudig
+      de-woord, een bepaald enkelvoudig het-woord en een meervoud. Gebruik de onverbogen vorm bij een
+      onbepaald enkelvoudig het-woord, hier na een of geen. Oefen klein/kleine en nieuw/nieuwe zonder
+      stamspellingverandering. Predicatieve vormen, onveranderlijke bijvoeglijke naamwoorden, spellingwisselingen
+      en vaste uitzonderingen worden afzonderlijk behandeld.
+  concepts:
+  - id: adjective-attributive-e
+    sense: verbogen attributieve vorm bij een de-woord, bepaald het-woord of meervoud; hier met voorbereide
+      stam zonder spellingverandering
+    pattern:
+      any_of:
+      - noun_com -[amod]-> adj; adj << noun_com
+      - noun_pl -[amod]-> adj; adj << noun_pl
+      - noun_neut -[amod]-> adj; noun_neut -[det]-> det_def; adj << noun_neut
+      - noun_neut -[amod]-> adj; noun_neut -[nmod:poss]-> poss; adj << noun_neut
+    noun_com: <NOUN, Gender=Com>
+    noun_pl: <NOUN, Number=Plur>
+    noun_neut: <NOUN, Gender=Neut, Number=Sing>
+    det_def: de/het/dit/dat/deze/die
+    poss: <PRON, Poss=Yes>
+    adj: <ADJ, Degree=Pos>
+    text: <bijvoeglijk naamwoord>-e <naamwoord>
+  - id: adjective-attributive-zero
+    text: <onverbogen bijvoeglijk naamwoord>
+    sense: attributieve vorm zonder buigings-e bij een onbepaald enkelvoudig het-woord, hier na een of
+      geen
+    pattern: noun -[amod]-> adj; noun -[det]-> det; det << adj; adj << noun
+    noun: <NOUN, Gender=Neut, Number=Sing>
+    det: een/geen
+    adj: <ADJ, Degree=Pos>
+- name: Een regelmatige vergrotende trap vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Een regelmatige vergrotende trap vormen
+    description: Vorm de vergrotende trap van voorbereide bijvoeglijke naamwoorden met -er. Deze dosis
+      gebruikt klein/kleiner, groot/groter en lang/langer, met expliciete voorbereiding van de enkele
+      o in groter. De vergelijking met dan en gelijkheid met even/als worden afzonderlijk gekozen. Uitgangen
+      op -der, onregelmatige vormen, attributieve vergelijking en de overtreffende trap vallen buiten
+      deze dosis.
+  concepts:
+  - id: comparative-er-basic
+    sense: regelmatige vergrotende trap op -er bij een voorbereide en correct gespelde bijvoeglijke stam
+    pattern:
+      any_of:
+      - adj -[nsubj|cop]-> h
+      - noun -[amod]-> adj
+    adj: <ADJ, Degree=Cmp>
+    h: <NOUN|PROPN|PRON|AUX>
+    noun: <NOUN>
+    text: <bijvoeglijk naamwoord>-er
+- name: Tegenwoordige persoonsvormen van kunnen gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Tegenwoordige persoonsvormen van kunnen gebruiken
+    description: Kies de persoonsgebonden tegenwoordige vorm van kunnen. A1 bereidt ik kan en geïnverteerd
+      kun jij/je voor; kan je is ook correct, vooral informeel in Nederland. A2 voegt de overige zes personen
+      vóór het werkwoord toe; jij/je en u laten kunt en kan toe. Betekenis, infinitiefaanvulling, negatie
+      en zinsvolgorde blijven afzonderlijk.
+  concepts:
+  - id: kunnen-ik
+    text: ik kan
+    sense: eerste persoon enkelvoud van kunnen in de tegenwoordige tijd
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: ik
+    verb: kan
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: kunnen-jij-inversie
+    text: kun jij/je
+    sense: tweede persoon enkelvoud van kunnen met jij of je na de persoonsvorm; neutrale variant
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb << subj
+      - pred -[nsubj|nsubj:pass]-> subj; pred -[aux|aux:pass]-> verb; verb << subj
+    verb: kun
+    subj: jij/je
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: kunnen-jij
+    text: jij/je kunt/kan
+    sense: 'tegenwoordige tijd van kunnen: tweede persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jij/je
+    verb: kunt/kan
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: kunnen-u
+    text: u kunt/kan
+    sense: 'tegenwoordige tijd van kunnen: beleefde aanspreekvorm'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: u
+    verb: kunt/kan
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: kunnen-third
+    text: hij/zij/het kan
+    sense: 'tegenwoordige tijd van kunnen: derde persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: kan
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: kunnen-wij
+    text: wij/we kunnen
+    sense: 'tegenwoordige tijd van kunnen: eerste persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: wij/we
+    verb: kunnen
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: kunnen-jullie
+    text: jullie kunnen
+    sense: 'tegenwoordige tijd van kunnen: tweede persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jullie
+    verb: kunnen
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: kunnen-zij
+    text: zij/ze kunnen
+    sense: 'tegenwoordige tijd van kunnen: derde persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: kunnen
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+- name: De eerste persoonsvorm van spreken gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: De eerste persoonsvorm van spreken gebruiken
+    description: Selecteer de begrensde eerste-persoonsvorm ik spreek voor een vroege uitspraak over taalbeheersing.
+      Behoud de lange klinker met ee; voeg geen t toe bij ik. De taalnaam en de mate zijn afzonderlijke
+      keuzes. Dit vroege exacte anker gaat vooraf aan de latere productieve stamvorming voor meerdere
+      werkwoorden.
+  concepts:
+  - id: spreken-ik
+    text: ik spreek
+    sense: eerste persoon enkelvoud van spreken in de tegenwoordige tijd; de stam spreek met ee
+    decomposition: ik [spreek](concept:language-speak)
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: ik
+    verb: spreek
+- name: Tegenwoordige persoonsvormen van moeten gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Tegenwoordige persoonsvormen van moeten gebruiken
+    description: Kies de persoonsgebonden tegenwoordige vorm moet of moeten voor noodzaak. A1 bereidt
+      wij/we moeten voor; A2 vult de overige zes personen aan. Een bestaande t in moet krijgt geen tweede
+      t bij jij of u. Handeling, tijd en zinsvolgorde blijven afzonderlijk; geen verleden of epistemisch
+      gebruik in deze Skill.
+  concepts:
+  - id: moeten-wij
+    text: wij/we moeten
+    sense: eerste persoon meervoud van moeten in de tegenwoordige tijd
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: wij/we
+    verb: moeten
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: moeten-ik
+    text: ik moet
+    sense: 'tegenwoordige tijd van moeten: eerste persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: ik
+    verb: moet
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: moeten-jij
+    text: jij/je moet
+    sense: 'tegenwoordige tijd van moeten: tweede persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jij/je
+    verb: moet
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: moeten-u
+    text: u moet
+    sense: 'tegenwoordige tijd van moeten: beleefde aanspreekvorm'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: u
+    verb: moet
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: moeten-third
+    text: hij/zij/het moet
+    sense: 'tegenwoordige tijd van moeten: derde persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: moet
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: moeten-jullie
+    text: jullie moeten
+    sense: 'tegenwoordige tijd van moeten: tweede persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jullie
+    verb: moeten
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: moeten-zij
+    text: zij/ze moeten
+    sense: 'tegenwoordige tijd van moeten: derde persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: moeten
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+- name: Een opdracht met een voorbereide werkwoordstam geven
+  kind: skill
+  skill:
+    type: morphology
+    name: Een opdracht met een voorbereide werkwoordstam geven
+    description: Gebruik in een gewone gebiedende wijs zonder uitgesproken onderwerp de voorbereide werkwoordstam,
+      zonder extra t. Deze eerste vormdosis oefent bel en help; het object en alstublieft blijven afzonderlijk.
+      Een dringend verzoek rechtvaardigt hier de directe formulering. Stamspelling, uitzonderingen zoals
+      wees, negatieve bevelen en andere bevelszinnen worden niet stilzwijgend afgeleid.
+  concepts:
+  - id: imperative-stem
+    sense: gewone gebiedende wijs zonder uitgesproken onderwerp; gebruik de voorbereide stam zonder extra
+      t
+    pattern:
+      any_of:
+      - verb -[obj|obl|advmod|xcomp]-> arg; ! verb -[nsubj|aux|aux:pass]-> _
+      - verb -[punct]-> p; ! verb -[nsubj|aux|aux:pass]-> _
+    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|ontbijten|kosten|kloppen|heten|blieven|alstublieft|alsjeblieft>
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+    text: <stam>!
+- name: Tegenwoordige persoonsvormen van mogen gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Tegenwoordige persoonsvormen van mogen gebruiken
+    description: Kies de persoonsgebonden tegenwoordige vorm mag of mogen voor toestemming. A1 bereidt
+      de vraagvorm mag ik voor; A2 voegt de zeven persoonsassociaties voor verklarende zinnen toe. Jij
+      en u nemen mag zonder extra t. Infinitiefaanvulling, zinsvolgorde en negatie worden afzonderlijk
+      voorbereid.
+  concepts:
+  - id: mogen-ik-question
+    text: mag ik
+    sense: eerste persoon enkelvoud van mogen met ik na de persoonsvorm in een vraag
+    pattern:
+      any_of:
+      - verb -[nsubj]-> ik; verb << ik
+      - pred -[nsubj|nsubj:pass]-> ik; pred -[aux|aux:pass]-> verb; verb << ik
+    verb: mag
+    ik: ik
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: mogen-ik
+    text: ik mag
+    sense: 'tegenwoordige tijd van mogen: eerste persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: ik
+    verb: mag
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: mogen-jij
+    text: jij/je mag
+    sense: 'tegenwoordige tijd van mogen: tweede persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jij/je
+    verb: mag
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: mogen-u
+    text: u mag
+    sense: 'tegenwoordige tijd van mogen: beleefde aanspreekvorm'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: u
+    verb: mag
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: mogen-third
+    text: hij/zij/het mag
+    sense: 'tegenwoordige tijd van mogen: derde persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: mag
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: mogen-wij
+    text: wij/we mogen
+    sense: 'tegenwoordige tijd van mogen: eerste persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: wij/we
+    verb: mogen
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: mogen-jullie
+    text: jullie mogen
+    sense: 'tegenwoordige tijd van mogen: tweede persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jullie
+    verb: mogen
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: mogen-zij
+    text: zij/ze mogen
+    sense: 'tegenwoordige tijd van mogen: derde persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: mogen
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+- name: Tegenwoordige persoonsvormen van zijn gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Tegenwoordige persoonsvormen van zijn gebruiken
+    description: Kies de afzonderlijk voorbereide tegenwoordige persoonsvorm van zijn bij het werkelijk
+      uitgesproken persoonlijke voornaamwoord. Houd informeel enkelvoud, beleefde aanspreking en de drie
+      meervoudige personen apart. Bij inversie krijgen informeel jij/je en beleefd u hun eigen voorbereide
+      vorm. A1 behandelt koppelwerkwoordelijke en plaatsaanduidende toepassingen; A2 kan de bekende vorm
+      hergebruiken als onderdeel van een afzonderlijk voorbereide hulpwerkwoord- of aspectvorm. De persoonsvorm
+      alleen onderwijst dat samengestelde gebruik niet.
+  concepts:
+  - id: zijn-ik
+    text: ik ben
+    sense: eerste persoon enkelvoud van zijn in voorbereide koppelwerkwoordelijke en plaatsaanduidende
+      toepassingen
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: ik
+    be: ben
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: zijn-jij
+    text: jij/je bent
+    sense: tweede persoon enkelvoud vóór de persoonsvorm van zijn bij informele aanspreking
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: jij/je
+    be: bent
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: zijn-third
+    text: hij/zij/het is
+    sense: derde persoon enkelvoud van zijn met een verwijzend persoonlijk voornaamwoord; zij verwijst
+      hier naar een persoon, niet een groep
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON|DET, effective_person=3, effective_number=Sing>
+    be: is
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: zijn-wij
+    text: wij/we zijn
+    sense: eerste persoon meervoud van zijn met wij of we; de groep omvat de spreker
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: wij/we
+    be: zijn
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: zijn-u
+    text: u bent
+    sense: tegenwoordige vorm van zijn bij beleefde aanspreking met u vóór de persoonsvorm
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: u
+    be: bent
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: zijn-jullie
+    text: jullie zijn
+    sense: tweede persoon meervoud van zijn bij informele aanspreking van een groep
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: jullie
+    be: zijn
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: zijn-zij-plural
+    text: zij/ze zijn
+    sense: derde persoon meervoud van zijn; zij of ze verwijst naar een groep buiten spreker en aangesprokene
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON|DET, effective_person=3, effective_number=Plur>
+    be: zijn
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: zijn-jij-inversie
+    text: ben jij/je
+    sense: tweede persoon enkelvoud van zijn met informeel jij of je na de persoonsvorm; ben zonder t
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; be << subject
+    subject: jij/je
+    be: ben
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: zijn-u-inversie
+    text: bent u
+    sense: tegenwoordige vorm van zijn met beleefd u na de persoonsvorm; bent behoudt t
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; be << subject
+    subject: u
+    be: bent
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+- name: Tegenwoordige persoonsvormen van hebben gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Tegenwoordige persoonsvormen van hebben gebruiken
+    description: Kies de afzonderlijk voorbereide tegenwoordige persoonsvorm van hebben voor bezit of
+      een familieband. Houd de drie enkelvoudige en drie meervoudige personen en beleefde u-vormen apart.
+      Inversie met jij/je en u krijgt eigen voorbereide vormen; naamwoordgroepen en vraagvolgorde worden
+      afzonderlijk samengesteld. Hulpwerkwoordgebruik en klachten vallen buiten deze dosis.
+  concepts:
+  - id: hebben-ik
+    text: ik heb
+    sense: eerste persoon enkelvoud van hebben voor bezit of een familieband
+    realizes_concept: hebben-possession
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: ik
+    verb: heb
+  - id: hebben-jij-inversie
+    text: heb jij/je
+    sense: tweede persoon enkelvoud van hebben voor bezit of een familieband met jij of je na de persoonsvorm
+    realizes_concept: hebben-possession
+    pattern: verb -[nsubj]-> subject; verb << subject
+    subject: jij/je
+    verb: heb
+  - id: hebben-u
+    text: u hebt/heeft
+    sense: beleefde aanspreekvorm vóór de persoonsvorm van hebben voor bezit of een familieband; hebt
+      en heeft zijn beide correct
+    realizes_concept: hebben-possession
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: u
+    verb: hebt/heeft
+  - id: hebben-jullie
+    text: jullie hebben
+    sense: tweede persoon meervoud van hebben voor bezit of een familieband bij informele aanspreking
+      van een groep
+    realizes_concept: hebben-possession
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: jullie
+    verb: hebben
+  - id: hebben-zij-plural
+    text: zij/ze hebben
+    sense: derde persoon meervoud van hebben voor bezit of een familieband; zij of ze verwijst naar een
+      andere groep
+    realizes_concept: hebben-possession
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: <NOUN|PROPN|PRON|DET, effective_person=3, effective_number=Plur>
+    verb: hebben
+  - id: hebben-u-inversie
+    text: hebt/heeft u
+    sense: beleefde aanspreekvorm na de persoonsvorm van hebben voor bezit of een familieband; hebt u
+      en heeft u zijn beide correct
+    realizes_concept: hebben-possession
+    pattern: verb -[nsubj]-> subject; verb << subject
+    subject: u
+    verb: hebt/heeft
+  - id: hebben-jij
+    text: jij/je hebt
+    sense: tweede persoon enkelvoud vóór de persoonsvorm van hebben voor bezit of een familieband
+    realizes_concept: hebben-possession
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: jij/je
+    verb: hebt
+  - id: hebben-third
+    text: hij/zij/het heeft
+    sense: derde persoon enkelvoud van hebben voor bezit of een familieband met een verwijzend persoonlijk
+      voornaamwoord
+    realizes_concept: hebben-possession
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: <NOUN|PROPN|PRON|DET, effective_person=3, effective_number=Sing>
+    verb: heeft
+  - id: hebben-wij
+    text: wij/we hebben
+    sense: eerste persoon meervoud van hebben voor bezit of een familieband; de groep omvat de spreker
+    realizes_concept: hebben-possession
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+    subject: wij/we
+    verb: hebben
+- name: Opengaan bij één zaak vervoegen
+  kind: skill
+  skill:
+    type: morphology
+    name: Opengaan bij één zaak vervoegen
+    description: Kies gaat open als tegenwoordige vorm van opengaan bij één genoemde zaak, zoals een winkel
+      of supermarkt. De lexicale betekenis hoort bij het hele werkwoord opengaan; gaat krijgt hier geen
+      bewegingsbetekenis. De plaatsing van beide delen en eventuele aanvullingen is afzonderlijk voorbereid.
+  concepts:
+  - id: opengaan-noun-third
+    text: <onderwerp derde persoon enkelvoud> gaat open
+    sense: tegenwoordige derde persoon enkelvoud van opengaan bij één genoemde zaak
+    pattern: verb -[nsubj]-> subject; verb -[compound:prt]-> prt; verb << prt
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: gaat
+    prt: open
+- name: Regelmatige voltooide deelwoorden op d vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Regelmatige voltooide deelwoorden op d vormen
+    description: Vorm ge plus een voorbereide zwakke stam plus d, aanvankelijk bel en woon. Selecteer
+      d op grond van de stamklasse van het hele werkwoord; de uitspraak van een eindklank alleen is geen
+      voldoende regel.
+  concepts:
+  - id: participle-d
+    text: ge<deelwoordstam met d-uitgang>d
+    sense: zwak voltooid deelwoord met ge en slot-d bij de voorbereide stammen bel en woon
+    pattern: verb
+    verb: <VERB, VerbForm=Part, lemma=bellen|wonen|reserveren>
+- name: Een bestaande slot-t of slot-d in een deelwoord behouden
+  kind: skill
+  skill:
+    type: morphology
+    name: Een bestaande slot-t of slot-d in een deelwoord behouden
+    description: 'Behoud precies één t of d wanneer de voorbereide zwakke stam al op die deelwoorduitgang
+      eindigt: praat wordt gepraat en antwoord wordt geantwoord. De uitgang wordt niet verdubbeld.'
+  concepts:
+  - id: participle-existing-td
+    text: ge<deelwoordstam op t of d>
+    sense: voltooid deelwoord met de bestaande slot-t of slot-d zonder verdubbeling
+    pattern: verb
+    verb: <VERB, VerbForm=Part, lemma=praten|antwoorden>
+- name: Ge achter het scheidbare voorvoegsel op plaatsen
+  kind: skill
+  skill:
+    type: morphology
+    name: Ge achter het scheidbare voorvoegsel op plaatsen
+    description: 'Plaats ge na op bij het geselecteerde scheidbare zwakke werkwoord opbellen: opgebeld.
+      De eerder voorbereide stam bel en slot-d blijven behouden; ge komt niet vóór op. Andere scheidbare
+      voorvoegsels zijn geen nieuwe doelvormen in deze dosis.'
+  concepts:
+  - id: participle-op-ge
+    text: opge<stam van bellen>d
+    sense: plaatsing van ge na op in het zwakke deelwoord van opbellen
+    pattern: verb
+    verb: <VERB, VerbForm=Part, lemma=opbellen>
+- name: Ge weglaten na een onbeklemtoond voorvoegsel
+  kind: skill
+  skill:
+    type: morphology
+    name: Ge weglaten na een onbeklemtoond voorvoegsel
+    description: Voeg bij de geselecteerde zwakke stammen betaal en vertel alleen d toe. Het onbeklemtoonde
+      be of ver is al onderdeel van de stam; zet er geen ge voor. Deze dosis omvat betaald en verteld,
+      geen onregelmatige stammen.
+  concepts:
+  - id: participle-no-ge
+    text: <deelwoordstam met be of ver>d
+    sense: zwak voltooid deelwoord op d zonder ge na onbeklemtoond be of ver
+    pattern: verb
+    verb: <VERB, VerbForm=Part, lemma=betalen|vertellen|bezorgen|versturen|bedanken|gebeuren>
+- name: Onregelmatige voltooide deelwoorden gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Onregelmatige voltooide deelwoorden gebruiken
+    description: Kies het afzonderlijk geleerde volledige deelwoord bij de bedoelde lexicale handeling.
+      Deze vormen worden per werkwoord onthouden; er is geen algemene regel die hun stam of uitgang voorspelt.
+      De persoonsvorm van het hulpwerkwoord en de keuze tussen hebben en zijn worden afzonderlijk voorbereid.
+  concepts:
+  - id: part-eaten
+    text: gegeten
+    sense: voltooid deelwoord van eten
+    realizes_concept: eat-food
+  - id: part-read
+    text: gelezen
+    sense: voltooid deelwoord van lezen
+    realizes_concept: lezen
+  - id: part-slept
+    text: geslapen
+    sense: voltooid deelwoord van slapen
+    realizes_concept: slapen
+  - id: part-drunk
+    text: gedronken
+    sense: voltooid deelwoord van drinken
+    realizes_concept: drinken
+  - id: part-gone
+    text: gegaan
+    sense: voltooid deelwoord van gaan in de betekenis zich verplaatsen
+    realizes_concept: gaan
+  - id: part-come
+    text: gekomen
+    sense: voltooid deelwoord van komen in de betekenis naar de spreker of ontmoetingsplaats bewegen
+    realizes_concept: komen-arrival
+  - id: part-departed
+    text: vertrokken
+    sense: voltooid deelwoord van vertrekken
+    realizes_concept: vertrekken
+  - id: part-arrived
+    text: aangekomen
+    sense: voltooid deelwoord van aankomen op een bestemming
+    realizes_concept: arrive-destination
+  - id: part-lost-belonging
+    text: verloren
+    sense: voltooid deelwoord van verliezen bij het kwijtraken van een voorwerp
+    realizes_concept: lose-belonging
+- name: De voltooide tijd met zijn gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: De voltooide tijd met zijn gebruiken
+    description: 'Kies de persoonsgebonden vorm van zijn met een voorbereid voltooid deelwoord bij de
+      geselecteerde verplaatsing of aankomst. Gaan, komen, vertrekken en aankomen gebruiken hier zijn.
+      Bij fietsen bepaalt de betekenis het hulpwerkwoord: een gerichte verplaatsing naar een bestemming
+      gebruikt zijn; alleen de activiteit gebruikt hebben. Het deelwoord blijft gelijk bij alle personen;
+      zinsvolgorde en bestemmingen worden apart gekozen.'
+  concepts:
+  - id: perfect-zijn-ik
+    text: ik ben <voltooid deelwoord>
+    sense: 'voltooide tijd met zijn bij verplaatsing of aankomst: eerste persoon enkelvoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: ik
+    aux: ben
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-zijn-jij
+    text: jij/je bent <voltooid deelwoord>
+    sense: 'voltooide tijd met zijn bij verplaatsing of aankomst: tweede persoon enkelvoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: jij/je
+    aux: bent
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-zijn-u
+    text: u bent <voltooid deelwoord>
+    sense: 'voltooide tijd met zijn bij verplaatsing of aankomst: beleefde aanspreekvorm'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: u
+    aux: bent
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-zijn-third
+    text: hij/zij/het is <voltooid deelwoord>
+    sense: 'voltooide tijd met zijn bij verplaatsing of aankomst: derde persoon enkelvoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    aux: is
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-zijn-wij
+    text: wij/we zijn <voltooid deelwoord>
+    sense: 'voltooide tijd met zijn bij verplaatsing of aankomst: eerste persoon meervoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: wij/we
+    aux: zijn
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-zijn-jullie
+    text: jullie zijn <voltooid deelwoord>
+    sense: 'voltooide tijd met zijn bij verplaatsing of aankomst: tweede persoon meervoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: jullie
+    aux: zijn
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-zijn-zij
+    text: zij/ze zijn <voltooid deelwoord>
+    sense: 'voltooide tijd met zijn bij verplaatsing of aankomst: derde persoon meervoud'
+    pattern:
+      any_of:
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+      - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    aux: zijn
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-ben-jij
+    text: ben jij/je <voltooid deelwoord>
+    sense: tweede persoon enkelvoud van de voltooide tijd met zijn bij inversie; informeel
+    pattern: part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject <<
+      part
+    subject: jij/je
+    aux: ben
+    part: <VERB|AUX, VerbForm=Part>
+  - id: perfect-bent-u
+    text: bent u <voltooid deelwoord>
+    sense: beleefde aanspreekvorm van de voltooide tijd met zijn bij inversie
+    pattern: part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject <<
+      part
+    subject: u
+    aux: bent
+    part: <VERB|AUX, VerbForm=Part>
+- name: Verleden persoonsvormen van zijn gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Verleden persoonsvormen van zijn gebruiken
+    description: Kies was bij de afzonderlijke enkelvoudige personen en beleefd u, en waren bij de meervoudige
+      personen om een eerdere toestand of locatie te beschrijven. Elke persoonsassociatie blijft afzonderlijk.
+      Plaats, tijd en andere aanvullingen horen niet bij de persoonsvorm; hulpwerkwoordelijk gebruik in
+      een eerdere voltooide tijd wordt later voorbereid.
+  concepts:
+  - id: past-zijn-ik
+    text: ik was
+    sense: 'onvoltooid verleden tijd van zijn voor toestand of locatie: eerste persoon enkelvoud'
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: ik
+    be: was
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: past-zijn-jij
+    text: jij/je was
+    sense: 'onvoltooid verleden tijd van zijn voor toestand of locatie: tweede persoon enkelvoud'
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: jij/je
+    be: was
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: past-zijn-u
+    text: u was
+    sense: 'onvoltooid verleden tijd van zijn voor toestand of locatie: beleefde aanspreekvorm'
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: u
+    be: was
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: past-zijn-third
+    text: hij/zij/het was
+    sense: 'onvoltooid verleden tijd van zijn voor toestand of locatie: derde persoon enkelvoud'
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    be: was
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: past-zijn-wij
+    text: wij/we waren
+    sense: 'onvoltooid verleden tijd van zijn voor toestand of locatie: eerste persoon meervoud'
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: wij/we
+    be: waren
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: past-zijn-jullie
+    text: jullie waren
+    sense: 'onvoltooid verleden tijd van zijn voor toestand of locatie: tweede persoon meervoud'
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: jullie
+    be: waren
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  - id: past-zijn-zij
+    text: zij/ze waren
+    sense: 'onvoltooid verleden tijd van zijn voor toestand of locatie: derde persoon meervoud'
+    pattern:
+      any_of:
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+      - be -[nsubj]-> subject; subject << be
+      - be -[nsubj]-> subject; be << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    be: waren
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+- name: Verleden persoonsvormen van hebben gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Verleden persoonsvormen van hebben gebruiken
+    description: Kies had bij de afzonderlijke enkelvoudige personen en beleefd u, en hadden bij de meervoudige
+      personen voor vroeger bezit, beschikbaarheid of een persoonlijke relatie. Hadden benoemt geen voltooide
+      handeling. Een voltooid deelwoord hoort niet bij deze doelvormen; hulpwerkwoordelijk gebruik wordt
+      later voorbereid.
+  concepts:
+  - id: past-hebben-ik
+    text: ik had
+    sense: 'onvoltooid verleden tijd van hebben voor bezit of beschikbaarheid: eerste persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: ik
+    verb: had
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: past-hebben-jij
+    text: jij/je had
+    sense: 'onvoltooid verleden tijd van hebben voor bezit of beschikbaarheid: tweede persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jij/je
+    verb: had
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: past-hebben-u
+    text: u had
+    sense: 'onvoltooid verleden tijd van hebben voor bezit of beschikbaarheid: beleefde aanspreekvorm'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: u
+    verb: had
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: past-hebben-third
+    text: hij/zij/het had
+    sense: 'onvoltooid verleden tijd van hebben voor bezit of beschikbaarheid: derde persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: had
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: past-hebben-wij
+    text: wij/we hadden
+    sense: 'onvoltooid verleden tijd van hebben voor bezit of beschikbaarheid: eerste persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: wij/we
+    verb: hadden
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: past-hebben-jullie
+    text: jullie hadden
+    sense: 'onvoltooid verleden tijd van hebben voor bezit of beschikbaarheid: tweede persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jullie
+    verb: hadden
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: past-hebben-zij
+    text: zij/ze hadden
+    sense: 'onvoltooid verleden tijd van hebben voor bezit of beschikbaarheid: derde persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: hadden
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+- name: Regelmatige persoonsvormen in de verleden tijd vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Regelmatige persoonsvormen in de verleden tijd vormen
+    description: 'Vorm de persoonsgebonden onvoltooid verleden tijd bij voorbereide zwakke stammen. Werk,
+      kook, fiets en praat krijgen te of ten; woon, bel en antwoord krijgen de of den. Elke persoon behoudt
+      een eigen Concept. Voeg de hele uitgang toe: de bestaande slot-t of slot-d blijft staan, zodat praatte
+      en antwoordde een dubbele medeklinker hebben. Het voltooide deelwoord houdt daarentegen één slot-t
+      of slot-d: gepraat en geantwoord. Geen ge of extra hulpwerkwoord in de onvoltooid verleden vorm;
+      geen tegenwoordige-tijd-t bij jij of u.'
+  concepts:
+  - id: past-regular-te-ik
+    text: ik <verleden stam met te>te
+    sense: 'onvoltooid verleden tijd met -te: eerste persoon enkelvoud; voorbereide stammen werk, kook,
+      fiets en praat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: ik
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+  - id: past-regular-te-jij
+    text: jij/je <verleden stam met te>te
+    sense: 'onvoltooid verleden tijd met -te: tweede persoon enkelvoud; voorbereide stammen werk, kook,
+      fiets en praat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: jij/je
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+  - id: past-regular-te-u
+    text: u <verleden stam met te>te
+    sense: 'onvoltooid verleden tijd met -te: beleefde aanspreekvorm; voorbereide stammen werk, kook,
+      fiets en praat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: u
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+  - id: past-regular-te-third
+    text: hij/zij/het <verleden stam met te>te
+    sense: 'onvoltooid verleden tijd met -te: derde persoon enkelvoud; voorbereide stammen werk, kook,
+      fiets en praat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+  - id: past-regular-te-wij
+    text: wij/we <verleden stam met te>ten
+    sense: 'onvoltooid verleden tijd met -ten: eerste persoon meervoud; voorbereide stammen werk, kook,
+      fiets en praat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: wij/we
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+  - id: past-regular-te-jullie
+    text: jullie <verleden stam met te>ten
+    sense: 'onvoltooid verleden tijd met -ten: tweede persoon meervoud; voorbereide stammen werk, kook,
+      fiets en praat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: jullie
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+  - id: past-regular-te-zij
+    text: zij/ze <verleden stam met te>ten
+    sense: 'onvoltooid verleden tijd met -ten: derde persoon meervoud; voorbereide stammen werk, kook,
+      fiets en praat'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+  - id: past-regular-de-ik
+    text: ik <verleden stam met de>de
+    sense: 'onvoltooid verleden tijd met -de: eerste persoon enkelvoud; voorbereide stammen woon, bel
+      en antwoord'
+    pattern: &id002
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: ik
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+  - id: past-regular-de-jij
+    text: jij/je <verleden stam met de>de
+    sense: 'onvoltooid verleden tijd met -de: tweede persoon enkelvoud; voorbereide stammen woon, bel
+      en antwoord'
+    pattern: *id002
+    subject: jij/je
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+  - id: past-regular-de-u
+    text: u <verleden stam met de>de
+    sense: 'onvoltooid verleden tijd met -de: beleefde aanspreekvorm; voorbereide stammen woon, bel en
+      antwoord'
+    pattern: *id002
+    subject: u
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+  - id: past-regular-de-third
+    text: hij/zij/het <verleden stam met de>de
+    sense: 'onvoltooid verleden tijd met -de: derde persoon enkelvoud; voorbereide stammen woon, bel en
+      antwoord'
+    pattern: *id002
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+  - id: past-regular-de-wij
+    text: wij/we <verleden stam met de>den
+    sense: 'onvoltooid verleden tijd met -den: eerste persoon meervoud; voorbereide stammen woon, bel
+      en antwoord'
+    pattern: *id002
+    subject: wij/we
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+  - id: past-regular-de-jullie
+    text: jullie <verleden stam met de>den
+    sense: 'onvoltooid verleden tijd met -den: tweede persoon meervoud; voorbereide stammen woon, bel
+      en antwoord'
+    pattern: *id002
+    subject: jullie
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+  - id: past-regular-de-zij
+    text: zij/ze <verleden stam met de>den
+    sense: 'onvoltooid verleden tijd met -den: derde persoon meervoud; voorbereide stammen woon, bel en
+      antwoord'
+    pattern: *id002
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+- name: Verleden persoonsvormen van komen gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Verleden persoonsvormen van komen gebruiken
+    description: Kies de afzonderlijk geleerde verleden persoonsvorm kwam of kwamen voor de aankomstbetekenis
+      van komen. Deze dosis bereidt ik, derde enkelvoud, wij/we en derde meervoud voor; geen overige personen
+      of andere onregelmatige verleden werkwoorden. Tijd, plaats en zinsvolgorde worden onafhankelijk
+      gekozen.
+  concepts:
+  - id: past-komen-ik
+    text: ik kwam
+    sense: 'onvoltooid verleden tijd van komen bij aankomst: eerste persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: ik
+    verb: kwam
+  - id: past-komen-third
+    text: hij/zij/het kwam
+    sense: 'onvoltooid verleden tijd van komen bij aankomst: derde persoon enkelvoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: kwam
+  - id: past-komen-wij
+    text: wij/we kwamen
+    sense: 'onvoltooid verleden tijd van komen bij aankomst: eerste persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: wij/we
+    verb: kwamen
+  - id: past-komen-zij
+    text: zij/ze kwamen
+    sense: 'onvoltooid verleden tijd van komen bij aankomst: derde persoon meervoud'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
+    verb: kwamen
+- name: Voorbereide persoonsvormen van willen gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Voorbereide persoonsvormen van willen gebruiken
+    description: Kies ik wil, jij/je wilt of wil, en wij/we willen voor de voorbereide tegenwoordige persoonsassociaties.
+      Beide tweede-persoonsvarianten zijn correct. Andere personen vallen buiten deze dosis; infinitiefaanvulling
+      en intentiebetekenis blijven afzonderlijk.
+  concepts:
+  - id: willen-ik
+    text: ik wil
+    sense: eerste persoon enkelvoud van willen in de tegenwoordige tijd
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: ik
+    verb: wil
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: willen-jij
+    text: jij/je wilt/wil
+    sense: tweede persoon enkelvoud van willen in de tegenwoordige tijd; wilt en wil zijn beide mogelijk
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: jij/je
+    verb: wilt/wil
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  - id: willen-wij
+    text: wij/we willen
+    sense: eerste persoon meervoud van willen in de tegenwoordige tijd
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: wij/we
+    verb: willen
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+- name: De eerste persoonsvorm van hoeven gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: De eerste persoonsvorm van hoeven gebruiken
+    description: Kies hoef bij ik in de tegenwoordige tijd. De spelling wisselt v in hoeven voor slot-f
+      in hoef. De ontkennende infinitiefaanvulling wordt apart voorbereid; andere persoonsassociaties
+      zijn hier geen nieuwe doelvormen.
+  concepts:
+  - id: hoeven-ik
+    text: ik hoef
+    sense: eerste persoon enkelvoud van hoeven in de tegenwoordige tijd
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb
+      - verb -[nsubj]-> subject; verb << subject
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+      - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+    subject: ik
+    verb: hoef
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+- name: Meervouden met verdubbelde slotmedeklinker vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Meervouden met verdubbelde slotmedeklinker vormen
+    description: Vorm de geselecteerde regelmatige meervouden bussen en flessen met verdubbeling van s
+      vóór en, zodat de korte klinker behouden blijft. De twee exacte vormtargets delen dezelfde spellingregel;
+      zij claimen geen automatisch beoordeelde omzetting van iedere willekeurige naamwoordstam.
+  concepts:
+  - id: plural-bussen
+    text: bussen
+    sense: meervoud van bus met dubbele s om de korte klinker te behouden
+    realizes_concept: de-bus
+  - id: plural-flessen
+    text: flessen
+    sense: meervoud van fles met dubbele s om de korte klinker te behouden
+    realizes_concept: de-fles
+- name: Meervouden met één geschreven lange klinker vormen
+  kind: skill
+  skill:
+    type: morphology
+    name: Meervouden met één geschreven lange klinker vormen
+    description: Vorm de geselecteerde regelmatige meervouden straten en jaren. De lange aa van straat
+      en jaar wordt met één a geschreven in de open lettergreep vóór en. De exact getargete vormen ondersteunen
+      regelonderwijs over twee bases, geen onbeperkte automatische stamtransformatie. Jaren verwijst naar
+      onderscheiden kalenderperioden; leeftijds- en gewone maatconstructies met jaar blijven afzonderlijk.
+  concepts:
+  - id: plural-straten
+    text: straten
+    sense: meervoud van straat met behoud van de lange klinker als enkele a
+    realizes_concept: de-straat
+  - id: plural-jaren
+    text: jaren
+    sense: meervoud van jaar voor afzonderlijk bedoelde jaarperioden, met enkele a
+    realizes_concept: year-unit
+- name: Een apostrof vóór de meervouds-s schrijven
+  kind: skill
+  skill:
+    type: morphology
+    name: Een apostrof vóór de meervouds-s schrijven
+    description: Voeg apostrof-s toe bij de geselecteerde naamwoorden auto en euro met een enkele geschreven
+      lange slot-o. Euro's telt hier afzonderlijke één-euromunten; een geldbedrag blijft drie euro. Dit
+      is geen regel voor alle woorden die op een klinker eindigen.
+  concepts:
+  - id: plural-apostrophe-s
+    text: <zelfstandig naamwoord op o>'s
+    sense: meervoud van de voorbereide auto/euro met apostrof vóór s; euro's als afzonderlijke één-euromunten
+    pattern: noun
+    noun: <NOUN, Number=Plur>
+- name: Het onregelmatige meervoud kinderen gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: Het onregelmatige meervoud kinderen gebruiken
+    description: Kies kinderen als het afzonderlijk geleerde meervoud van kind; maak geen algemeen productief
+      patroon met eren.
+  concepts:
+  - id: plural-kinderen
+    text: kinderen
+    sense: onregelmatig meervoud van kind
+    realizes_concept: family-child
+- name: Bijvoeglijke vormen met verdubbelde slotmedeklinker maken
+  kind: skill
+  skill:
+    type: morphology
+    name: Bijvoeglijke vormen met verdubbelde slotmedeklinker maken
+    description: Vorm de geselecteerde attributieve e-vormen dikke en snelle door de laatste medeklinker
+      te verdubbelen, zodat de korte klinker behouden blijft. De bekende A1-regel bepaalt wanneer de e-vorm
+      nodig is; deze Skill bereidt de spelling voor. Exacte vormtargets met onderwijs van de gedeelde
+      regel, geen claim van onbeperkte automatische stamtransformatie.
+  concepts:
+  - id: adjective-dikke
+    text: dikke
+    sense: attributieve e-vorm van dik met dubbele k
+    realizes_concept: thick-object
+  - id: adjective-snelle
+    text: snelle
+    sense: attributieve e-vorm van snel met dubbele l
+    realizes_concept: fast-speed
+- name: Een bijvoeglijke e-vorm met enkele lange klinker maken
+  kind: skill
+  skill:
+    type: morphology
+    name: Een bijvoeglijke e-vorm met enkele lange klinker maken
+    description: Vorm grote als de geselecteerde attributieve e-vorm van groot. Eén o in de open lettergreep
+      behoudt de lange klinker. De A1-context bepaalt of een e-vorm nodig is; de predicatieve vorm groot
+      en de onbepaalde enkelvoudige het-context blijven onveranderd.
+  concepts:
+  - id: adjective-grote
+    text: grote
+    sense: attributieve e-vorm van groot met één geschreven o
+    realizes_concept: groot
+- name: Voorbereide onregelmatige vergrotende trappen kiezen
+  kind: skill
+  skill:
+    type: morphology
+    name: Voorbereide onregelmatige vergrotende trappen kiezen
+    description: Kies de afzonderlijk geleerde vergelijking beter bij goed voor kwaliteit, en meer bij
+      veel voor aantal of hoeveelheid. Deze vormen zijn geen algemeen voorspelbare stam-plus-er-regel.
+      Vergelijkingspunt, naamwoordgroep en zinsbouw worden onafhankelijk gekozen.
+  concepts:
+  - id: comparative-beter
+    text: beter
+    sense: vergrotende trap van goed bij kwaliteit
+    realizes_concept: good-quality
+  - id: comparative-meer
+    text: meer
+    sense: vergelijkende vorm van veel bij aantal of hoeveelheid
+    realizes_concept: large-quantity
+    pattern: noun -[det|amod]-> det; det << noun
+    det: meer
+    noun: <NOUN|PROPN>
+- name: Voorbereide overtreffende vormen op st maken
+  kind: skill
+  skill:
+    type: morphology
+    name: Voorbereide overtreffende vormen op st maken
+    description: 'Voeg st toe aan de voorbereide stammen klein en groot: kleinst en grootst. De stam blijft
+      behouden. Deze dosis omvat geen onregelmatig best of meest en geen attributieve e-vormen van de
+      overtreffende trap.'
+  concepts:
+  - id: superlative-st
+    sense: regelmatige overtreffende vorm van de voorbereide klein/groot met st
+    pattern:
+      any_of:
+      - adj -[det|cop|nsubj]-> h
+      - noun -[amod]-> adj
+    adj: <ADJ, Degree=Sup>
+    h: <DET|AUX|NOUN|PROPN|PRON>
+    noun: <NOUN>
+    text: <bijvoeglijk naamwoord>-st
+- name: Een handeling in uitvoering met aan het uitdrukken
+  kind: skill
+  skill:
+    type: morphology
+    name: Een handeling in uitvoering met aan het uitdrukken
+    description: Vorm de geselecteerde persoonsgebonden tegenwoordige aan-het-vormen met zijn en een voorbereide
+      activiteitsinfinitief. De gewone tegenwoordige tijd kan eveneens een huidige handeling aangeven;
+      aan het benadrukt het bezig zijn. Eerste enkelvoud, informeel tweede enkelvoud, derde enkelvoud
+      en eerste meervoud; geen nieuwe andere persoonsvormen, statieve aanbieders of bijzinclusters.
+  concepts:
+  - id: ongoing-ik
+    text: ik ben aan het <infinitief>
+    sense: eerste persoon enkelvoud; een lopende activiteit
+    decomposition: '[ik ben](concept:zijn-ik) aan het <infinitief>'
+    pattern:
+      any_of:
+      - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; aan -[fixed]-> het
+      - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; inf -[det|fixed]-> het
+      - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; aan -[fixed]->
+        het
+      - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; inf -[det|fixed]->
+        het
+      - inf -[aux|cop]-> be; be -[nsubj]-> subject; inf -[mark|case]-> aan; aan -[fixed]-> het
+    subject: ik
+    be: ben
+    aan: aan
+    het: het
+    inf: <VERB>
+  - id: ongoing-jij
+    text: jij/je bent aan het <infinitief>
+    sense: informeel tweede persoon enkelvoud; een lopende activiteit
+    decomposition: '[jij/je bent](concept:zijn-jij) aan het <infinitief>'
+    pattern:
+      any_of:
+      - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; aan -[fixed]-> het
+      - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; inf -[det|fixed]-> het
+      - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; aan -[fixed]->
+        het
+      - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; inf -[det|fixed]->
+        het
+      - inf -[aux|cop]-> be; be -[nsubj]-> subject; inf -[mark|case]-> aan; aan -[fixed]-> het
+    subject: jij/je
+    be: bent
+    aan: aan
+    het: het
+    inf: <VERB>
+  - id: ongoing-third
+    text: hij/zij/het is aan het <infinitief>
+    sense: derde persoon enkelvoud; een lopende activiteit
+    decomposition: '[hij/zij/het is](concept:zijn-third) aan het <infinitief>'
+    pattern:
+      any_of:
+      - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; aan -[fixed]-> het
+      - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; inf -[det|fixed]-> het
+      - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; aan -[fixed]->
+        het
+      - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; inf -[det|fixed]->
+        het
+      - inf -[aux|cop]-> be; be -[nsubj]-> subject; inf -[mark|case]-> aan; aan -[fixed]-> het
+    subject: hij/zij/het
+    be: is
+    aan: aan
+    het: het
+    inf: <VERB>
+  - id: ongoing-wij
+    text: wij/we zijn aan het <infinitief>
+    sense: eerste persoon meervoud; een lopende activiteit
+    decomposition: '[wij/we zijn](concept:zijn-wij) aan het <infinitief>'
+    pattern:
+      any_of:
+      - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; aan -[fixed]-> het
+      - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; inf -[det|fixed]-> het
+      - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; aan -[fixed]->
+        het
+      - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; inf -[det|fixed]->
+        het
+      - inf -[aux|cop]-> be; be -[nsubj]-> subject; inf -[mark|case]-> aan; aan -[fixed]-> het
+    subject: wij/we
+    be: zijn
+    aan: aan
+    het: het
+    inf: <VERB>
+- name: De eerste persoonsvorm van geven gebruiken
+  kind: skill
+  skill:
+    type: morphology
+    name: De eerste persoonsvorm van geven gebruiken
+    description: Gebruik de geselecteerde eerste persoon ik geef, met de voorbereide f-spelling van de
+      stam. De groepsvorm geven kan met de al voorbereide regelmatige meervoudspersonen worden gecombineerd;
+      geen overige onvoorbereide vormen.
+  concepts:
+  - id: geven-ik
+    text: ik geef
+    sense: eerste persoon enkelvoud van geven
+    decomposition: '[ik](concept:subject-ik) [geef](concept:transfer-give)'
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+    subject: ik
+    verb: geef

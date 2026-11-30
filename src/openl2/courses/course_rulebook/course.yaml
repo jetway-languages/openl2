@@ -1,0 +1,61 @@
+object: course
+rules:
+- id: course.title
+  requirement: >-
+    Course and authored level titles are concise, recognizable names for what the learner will explore.
+    Omit redundant language or proficiency suffixes when catalog metadata already supplies them, and avoid
+    internal IDs or long teaching objectives.
+  finding:
+    warn_when: >-
+      A course or level title is an internal identifier, a long objective, or carries redundant language
+      or level wording.
+- id: course.description
+  requirement: >-
+    The optional course description and published level summary help a learner decide whether to take the
+    course in one to two concise sentences. Write for the learner—avoid inventory taxonomies, exercise
+    mechanics, or repeating the title.
+  finding:
+    warn_when: >-
+      A description exceeds two sentences, repeats the title, describes teaching machinery, or adds no
+      useful learner-facing information.
+- id: course.progression
+  requirement: >-
+    The course task arc grows learner capability coherently across levels without unexplained jumps,
+    inversions, or plateaus, respecting declared prerequisites and level exit criteria. (Cross-Skill
+    explanation progression is reviewed separately through presentation progression evidence.)
+  finding:
+    warn_when: >-
+      The task arc reveals a material progression gap, prerequisite inversion, or plateau.
+    error_when: >-
+      A foundational break makes the published course arc incoherent.
+- id: course.communicative_priority
+  requirement: >-
+    The course teaches its most useful capabilities early: tasks unlocking frequent, consequential,
+    reusable interactions precede less useful tasks of similar difficulty unless prerequisites or course
+    focus justify another order.
+  finding:
+    warn_when: >-
+      A task precedes a materially more useful task of similar difficulty without a prerequisite, audience,
+      or progression justification.
+- id: course.task_duplication
+  applies_when: A task outcome recurs at more than one course level.
+  requirement: >-
+    A repeated task outcome at a later level adds meaningful complexity, independence, register,
+    conditions, or scope.
+  finding:
+    warn_when: >-
+      Substantially the same outcome and target load recur without progression.
+- id: course.task_placement
+  requirement: >-
+    Each task sits at the earliest sensible level given its demands, prerequisites, surrounding tasks,
+    and explicit level criteria.
+  finding:
+    warn_when: >-
+      A task is materially misplaced relative to surrounding levels and explicit criteria.
+- id: course.concept_load
+  requirement: >-
+    Concept demand grows smoothly across the course without unexplained spikes or missing support, judged
+    by semantic burden rather than raw counts alone.
+  finding:
+    warn_when: >-
+      A task introduces a conspicuous unsupported jump or leaves a load-bearing progression gap.

@@ -1,0 +1,511 @@
+concept_sets:
+- name: Kausale, konzessive und temporale Verweisadverbien wählen
+  kind: skill
+  skill:
+    type: function_words
+    name: Kausale, konzessive und temporale Verweisadverbien wählen
+    description: 'Aus vorgegebenen Verweisadverbien wird die passende Beziehung zum vorherigen Kontext
+      gewählt: Grund und Folge, unerwartete Folge oder zeitliche Reihenfolge. Geübt wird diese Verweisfunktion,
+      nicht die Satzstellung.'
+  concepts:
+  - id: dann
+    text: dann
+    sense: kennzeichnet den nächsten Schritt einer zeitlichen Abfolge
+- name: Zeitpräpositionen
+  kind: skill
+  skill:
+    type: function_words
+    name: Zeitpräpositionen
+  concepts:
+  - id: um-uhr
+    text: um <Zahl> Uhr
+    pattern:
+      any_of:
+      - uhr -[case]-> um; uhr -[nummod]-> num; um << num; num << uhr
+      - num -[case]-> um; um << num
+    um: um
+    num: <NUM>
+    uhr: Uhr
+  - id: am
+    text: am <Wochentag>
+    pattern: day -[case]-> am; am << day
+    am: am
+    day: <NOUN|PROPN>
+  - id: von-bis-uhr
+    text: von <Zahl> bis <Zahl> Uhr
+    pattern:
+      any_of:
+      - start_num -[case]-> von; end_num -[case]-> bis; uhr -[nummod]-> start_num; uhr -[nmod|nummod]->
+        end_num; von << start_num; start_num << bis; bis << end_num; end_num << uhr
+      - uhr -[case]-> von; uhr -[nummod]-> start_num; start_num -[nmod|conj|dep]-> end_num; end_num -[case]->
+        bis; von << start_num; start_num << bis; bis << end_num; end_num << uhr
+      - uhr -[nummod]-> end_num; uhr -[case]-> bis; start_num -[case]-> von; von << start_num; start_num
+        << bis; bis << end_num; end_num << uhr
+    von: von
+    start_num: <NUM>
+    bis: bis
+    end_num: <NUM>
+    uhr: Uhr
+- name: Fragewörter
+  kind: skill
+  skill:
+    type: function_words
+    name: Fragewörter
+  concepts:
+  - id: was
+    text: was
+  - id: wo
+    text: wo
+  - id: woher
+    text: woher
+  - id: wie
+    text: wie
+  - id: wie-viel
+    text: wie viel
+    pattern:
+      any_of:
+      - noun -[amod|det]-> much; much -[advmod]-> how; how < much; much << noun
+      - much -[advmod]-> how; how < much
+    how: wie
+    much: viel
+    noun: <NOUN|PROPN>
+  - id: zeitpunkt-wann
+    text: wann
+  - id: wer
+    text: wer
+  - id: wohin
+    text: wohin
+- name: Personalpronomen
+  kind: skill
+  skill:
+    type: function_words
+    name: Personalpronomen
+    description: Das Subjektpronomen im Nominativ wird nach Person, Zahl, dem Genus des Bezugsworts und
+      dem Anrederegister gewählt. Es verweist hier auf eine bekannte Sache mit neutralem Genus oder ein
+      Kind; unpersönliches Wetter-es und Objektpronomen werden getrennt gelernt. Formelles Sie spricht
+      eine oder mehrere Personen an; pluralisches sie verweist auf mehrere Personen oder Dinge.
+  concepts:
+  - id: ich
+    text: ich
+  - id: sie-personalpronomen-3
+    text: Sie
+    sense: formell
+  - id: du
+    text: du
+  - id: er
+    text: er
+  - id: sie-personalpronomen
+    text: sie
+    sense: Nominativ der dritten Person Singular feminin; verweist auf eine weibliche Person oder ein
+      feminines Nomen
+  - id: es-personalpronomen
+    text: es
+  - id: wir
+    text: wir
+  - id: ihr-personalpronomen
+    text: ihr
+    sense: Nominativ der zweiten Person Plural; spricht mehrere vertraute Personen direkt an
+  - id: sie-personalpronomen-2
+    text: sie
+    sense: Nominativ der dritten Person Plural; verweist auf mehrere Personen oder Dinge
+- name: Personalpronomen im Dativ
+  kind: skill
+  skill:
+    type: function_words
+    name: Personalpronomen im Dativ
+  concepts:
+  - id: ihnen-personalpronomen-im-dativ-formell
+    text: Ihnen
+    sense: Dativ formell
+  - id: de2-mir
+    text: mir
+    sense: die sprechende Person als Dativobjekt; erste Person Singular
+  - id: de2-dir
+    text: dir
+    sense: eine mit du angesprochene Person als Dativobjekt; zweite Person Singular
+  - id: de2-ihm
+    text: ihm
+    sense: eine bekannte männliche Person oder ein neutrales Bezugswort im Dativ; dritte Person Singular
+  - id: de2-ihr-dat
+    text: ihr
+    sense: eine bekannte weibliche Person als Dativobjekt; dritte Person Singular
+- name: Einen bestehenden Ort mit in angeben
+  kind: skill
+  skill:
+    type: function_words
+    name: Einen bestehenden Ort mit in angeben
+    description: In bezeichnet einen bestehenden Ort oder den Ort eines Geschehens, nicht ein Bewegungsziel.
+      Die A1-Einführung übt den Wohnort als erste Anwendung. A2 überträgt die bekannte Ortsbeziehung ausdrücklich
+      auf andere Orte und Bewegung innerhalb eines Ortes. Artikellose Städtenamen stehen unmittelbar nach
+      in; eine Ortsbezeichnung mit Artikel steht im Dativ.
+  concepts:
+  - id: in
+    text: in <Stadt>
+    sense: einen bestehenden Ort mit einem artikellosen Städtenamen angeben; kein Bewegungsziel
+    pattern: place -[case]-> prep; prep << place
+    prep: in
+    place: <PROPN|NOUN>
+  - id: migrated-einen-bestehenden-ort-mit-in-angeben-40d7d93bd1-in-ort-im-dativ-1f670bf941
+    sense: einen bestehenden Ort oder den Ort eines Geschehens mit Dativ angeben, einschließlich des Wohnorts;
+      kein Bewegungsziel
+    pattern:
+      any_of:
+      - street -[case]-> prep; street -[det]-> det; street -[appos|nummod|nmod|dep]-> num; prep << det;
+        det << street; street << num
+      - street -[case]-> prep; street -[det]-> det; prep << det; det << street
+      - street -[case]-> im; im << street
+    prep: in/im
+    im: im/am/zum/zur
+    det: der/dem/einem/einer
+    street: <NOUN|PROPN>
+    num: <NUM>
+    text: in <Ort im Dativ>
+- name: Präpositionen mit Dativ
+  kind: skill
+  skill:
+    type: function_words
+    name: Präpositionen mit Dativ
+    description: 'Die jeweilige Präposition verlangt eine Ergänzung im Dativ; Artikel-, Pronomen- und
+      Nomenformen werden gesondert gelernt. Die Bedeutung der Präposition und der Ergänzung muss zum gemeinten
+      Verhältnis passen. Mit kann unter anderem ein Mittel oder eine Begleitung nennen: mit dem Bus bezeichnet
+      hier das Verkehrsmittel, mit dem Lehrer eine begleitende Person. Beide verwenden denselben Dativrahmen,
+      sind aber keine austauschbaren Bedeutungen. Die ersten A1-Aufgaben üben Verkehrsmittel; Begleitung
+      und weitere Verwendungen brauchen eigene inhaltliche Vorbereitung und passende Dativformen.'
+  concepts:
+  - id: mit
+    text: mit <Dativ>
+    pattern: noun -[case]-> prep; prep << noun
+    prep: mit
+    noun: <NOUN|PROPN|PRON>
+  - kind: skill
+    id: de2-seit
+    text: seit <Dativ>
+    sense: einen vergangenen Beginn oder eine bis jetzt andauernde Zeitspanne angeben
+    pattern: time -[case]-> prep; prep << time
+    prep: seit
+    time: <NOUN|PROPN|NUM>
+- name: Städte als Reiseziele nennen
+  kind: skill
+  description: Nach mit einem artikellosen Städtenamen bezeichnet das Reiseziel. Keine Aussage über Herkunft,
+    gegenwärtigen Wohnort oder die Wahl anderer Zielpräpositionen.
+  skill:
+    type: function_words
+    name: Präpositionen für Ziel und Herkunft
+  concepts:
+  - id: nach
+    text: nach <Stadt>
+    pattern: place -[case]-> prep; prep << place
+    prep: nach
+    place: <PROPN|NOUN>
+- name: Eine Fähigkeit mit nicht verneinen
+  kind: skill
+  skill:
+    type: function_words
+    name: Eine Fähigkeit mit nicht verneinen
+    description: Nicht verneint eine mit können ausgedrückte Fähigkeit oder praktische Möglichkeit und
+      steht vor dem Tätigkeitsinfinitiv. Die A1-Einführung übt fehlende Fähigkeit. A2 überträgt die bekannte
+      Negationsstellung ausdrücklich auf eine durch ein konkretes Hindernis fehlende Möglichkeit, etwa
+      ein kaputtes Fahrrad. Die gewählte Zeit und Person kommen von der separat vorbereiteten können-Form.
+      Eine bloße Ablehnung einer Einladung oder ein verneintes Nomen sind nicht eingeschlossen.
+  concepts:
+  - id: faehigkeit-nicht
+    text: nicht <Infinitiv>
+    pattern: action -[advmod]-> neg; neg << action
+    neg: nicht
+    action: <VERB, VerbForm=Inf>
+- name: Präpositionen mit Akkusativ
+  kind: skill
+  skill:
+    type: function_words
+    name: Präpositionen mit Akkusativ
+    description: Die Präposition regiert eine Ergänzung im Akkusativ; deren Nomen-, Artikel- und Pronomenformen
+      werden gesondert gelernt. A1 führt für mit geplanter Aufenthaltsdauer (für zwei Nächte) und gegen
+      mit der zu lindernden Beschwerde (gegen Kopfschmerzen) ein. Gegen bezeichnet hier die angestrebte
+      Wirkung eines Mittels, nicht eine Ortsrichtung. Andere Bedeutungen und weitere Präpositionen brauchen
+      eigene Vorbereitung.
+  concepts:
+  - id: für
+    text: für <Akkusativ>
+    pattern: noun -[case]-> prep; prep << noun
+    prep: für
+    noun: <NOUN|PROPN|PRON>
+  - id: gegen
+    text: gegen <Akkusativ>
+    pattern: noun -[case]-> prep; prep << noun
+    prep: gegen
+    noun: <NOUN|PROPN|PRON>
+  - id: ohne
+    text: ohne <Akkusativ>
+    pattern: noun -[case]-> prep; prep << noun
+    prep: ohne
+    noun: <NOUN|PROPN|PRON>
+- name: Indefinitpronomen
+  kind: skill
+  skill:
+    type: function_words
+    name: Indefinitpronomen
+  concepts:
+  - id: etwas
+    text: etwas
+    sense: unbestimmte Sache oder nicht näher bezeichnetes Mittel, hier im Akkusativobjekt
+- name: Ein Satzglied gezielt verneinen
+  kind: skill
+  skill:
+    type: function_words
+    name: Mit nicht einen bestimmten Satzteil zurückweisen
+    description: 'Nicht steht direkt vor der Zeit- oder Ortsangabe, die gezielt zurückgewiesen wird. Die
+      positive Tätigkeit selbst bleibt vorausgesetzt: Ich wohne nicht hier heißt in diesem Kontrast, dass
+      ich wohne, aber der genannte Ort falsch ist. Die ausdrückliche Ersetzung durch sondern wird als
+      eigene Verknüpfung vorbereitet. Adjektivnegation, Nominalgruppen mit kein und weitere Fokuspartikeln
+      sind nicht eingeschlossen.'
+  concepts:
+  - id: de2-constituent-nicht
+    text: nicht <Satzglied>
+    sense: eine bestimmte Zeit- oder Ortsangabe im Kontrast zurückweisen
+    pattern:
+      any_of:
+      - item -[advmod]-> neg; neg << item
+      - verb -[advmod]-> neg; verb -[obl|obj|advmod]-> item; neg << item
+    neg: nicht
+    item: <NOUN|PROPN|ADV|ADJ|NUM>
+    verb: <VERB|AUX>
+- name: Personalpronomen im Akkusativ
+  kind: skill
+  skill:
+    type: function_words
+    name: Personalpronomen im Akkusativ
+  concepts:
+  - id: de2-acc-mich
+    text: mich
+    sense: die sprechende Person als nichtreflexives Akkusativobjekt; erste Person Singular
+  - id: de2-acc-dich
+    text: dich
+    sense: eine mit du angesprochene Person als nichtreflexives Akkusativobjekt; zweite Person Singular
+  - id: de2-acc-ihn
+    text: ihn
+    sense: eine bekannte männliche Person oder ein maskulines Bezugswort als Akkusativobjekt; dritte Person
+      Singular
+  - id: de2-acc-sie
+    text: sie
+    sense: eine bekannte weibliche Person oder ein feminines Bezugswort als Akkusativobjekt; dritte Person
+      Singular
+  - id: de2-acc-es
+    text: es
+    sense: ein bekanntes neutrales Bezugswort als Akkusativobjekt; dritte Person Singular
+- name: Mit in ein Bewegungsziel angeben
+  kind: skill
+  skill:
+    type: function_words
+    name: Mit in ein räumliches Ziel ausdrücken
+    description: In mit Akkusativ bezeichnet den Zielbereich einer Bewegung in einen Raum oder Bereich
+      hinein. Bewegung innerhalb eines bereits erreichten Ortes bleibt Ortsangabe mit Dativ. Die Artikelwahl
+      wird separat geübt.
+  concepts:
+  - id: de2-in-ziel
+    text: in <Ziel im Akkusativ>
+    sense: einen Raum oder Bereich als Ziel einer Bewegung hinein angeben
+    pattern: place -[case]-> prep; prep << place
+    prep: in/ins
+    place: <NOUN|PROPN>
+- name: Auf einer Fläche oder auf eine Fläche
+  kind: skill
+  skill:
+    type: function_words
+    name: Mit auf Ort und Ziel unterscheiden
+    description: Auf mit Dativ bezeichnet eine vorhandene Lage auf einer Fläche; auf mit Akkusativ bezeichnet
+      eine Fläche als Ziel einer Platzierung oder Bewegung. Der Unterschied ist die räumliche Beziehung,
+      nicht Bewegung allein. Die Artikelwahl und die Bedeutung der Positionsverben bleiben eigenständig.
+  concepts:
+  - id: de2-auf-ort
+    text: auf <Ort im Dativ>
+    sense: eine Fläche als bestehenden Ort einer Person oder Sache angeben
+    pattern: place -[case]-> prep; prep << place
+    prep: auf
+    place: <NOUN|PROPN, Case=Dat>
+  - id: de2-auf-ziel
+    text: auf <Ziel im Akkusativ>
+    sense: eine Fläche als Ziel einer Bewegung oder Platzierung angeben
+    pattern: place -[case]-> prep; prep << place
+    prep: auf
+    place: <NOUN|PROPN, Case=Acc>
+- name: Mit als den Bezug einer Steigerung angeben
+  skill:
+    type: function_words
+    name: Mit als den Bezug einer Steigerung angeben
+    description: 'Als schließt nach einem bereits gewählten Komparativ die Vergleichsgröße als Nominalgruppe
+      an: größer als das Zimmer, schneller als der Bus. Die Komparativbildung und die lexikalische Qualität
+      sind separat vorbereitet. Kein Gleichheitsvergleich mit wie und kein als-Nebensatz.'
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-comparative-als
+    text: <Adjektiv> als <Nomen>
+    sense: einen bereits gewählten Komparativ mit seiner nominalen Vergleichsgröße verbinden
+    pattern:
+      any_of:
+      - adj -[nmod|obl|advcl|conj|dep]-> target; target -[case|mark|cc]-> als; adj << als; als << target
+      - verb -[obl|nmod]-> target; target -[case|mark]-> als; adj << als; als << target
+    adj: <ADJ>
+    als: als
+    target: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+- name: Auf einen Sachverhalt mit das verweisen
+  skill:
+    type: function_words
+    name: Auf einen Sachverhalt mit das verweisen
+    description: Das greift als Subjekt eine gerade genannte Handlung oder Situation auf. Es ersetzt keine
+      nach Genus gewählte einzelne Person und ist hier kein Artikel.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-das-subject
+    text: das
+    sense: auf die gerade genannte Handlung oder Situation als Subjekt verweisen
+- name: Einen zeitlichen Endpunkt mit bis angeben
+  skill:
+    type: function_words
+    name: Einen zeitlichen Endpunkt mit bis angeben
+    description: Bis nennt den Endpunkt einer Tätigkeit oder Gültigkeit. Zunächst folgen artikellose Wochentage
+      und Monate, etwa bis Freitag oder bis Juni. Keine Ortsgrenze und keine bis-zu-Konstruktion; der
+      Beginn wird damit nicht angegeben.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-bis
+    text: bis <Zeitangabe>
+    sense: einen zeitlichen Endpunkt mit einem artikellosen Wochentag oder Monat nennen
+    pattern: time -[case]-> prep; prep << time
+    prep: bis
+    time: <NOUN|PROPN|NUM|ADV>
+- name: Ein erwartetes Ereignis als noch nicht geschehen markieren
+  skill:
+    type: function_words
+    name: Ein erwartetes Ereignis als noch nicht geschehen markieren
+    description: Noch nicht sagt, dass das erwartete Ereignis bis jetzt nicht eingetreten ist. Der Ausdruck
+      steht in den vorbereiteten Perfektsätzen vor dem finalen Partizip. Er unterscheidet sich von schon
+      für bereits geschehen und von noch für weiterhin bestehend.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-noch-nicht
+    text: noch nicht <Partizip II>
+    sense: ein erwartetes Ereignis als bis jetzt nicht geschehen kennzeichnen
+    pattern:
+      any_of:
+      - participle -[advmod]-> neg; neg -[advmod]-> noch; noch << neg; neg << participle
+      - participle -[advmod]-> noch; participle -[advmod]-> neg; noch << neg; neg << participle
+    noch: noch
+    neg: nicht
+    participle: <VERB, VerbForm=Part>
+- name: Den eigenen Wohnort mit zu Hause nennen
+  skill:
+    type: function_words
+    name: Den eigenen Wohnort mit zu Hause nennen
+    description: Zu Hause bezeichnet den eigenen Wohnort als bestehenden Aufenthalts- oder Tätigkeitsort.
+      Die feste Form wird ohne Artikel verwendet. Sie bezeichnet kein Bewegungsziel; nach Hause ist ein
+      anderes, hier nicht produktiv eingeführtes Zielmuster.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-zu-hause
+    text: zu Hause
+    sense: am eigenen Wohnort als bestehendem Aufenthalts- oder Tätigkeitsort
+    pattern: house -[case]-> prep; prep < house
+    prep: zu
+    house: Hause
+- name: Eine Folge oder einen Gegengrund aufnehmen
+  skill:
+    type: function_words
+    name: Kausale, konzessive und temporale Verweisadverbien wählen
+    description: 'Aus vorgegebenen Verweisadverbien wird die passende Beziehung zum vorherigen Kontext
+      gewählt: Grund und Folge, unerwartete Folge oder zeitliche Reihenfolge. Geübt wird diese Verweisfunktion,
+      nicht die Satzstellung.'
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-deshalb
+    text: deshalb
+    sense: verweist auf den zuvor genannten Grund einer Folge
+  - kind: skill
+    id: de2-trotzdem
+    text: trotzdem
+    sense: kennzeichnet eine Folge entgegen der zuvor geweckten Erwartung
+- name: Reflexiv auf ich und wir zurückverweisen
+  skill:
+    type: function_words
+    name: Reflexivpronomen im Akkusativ
+  kind: skill
+  concepts:
+  - kind: skill
+    id: mich-reflexivpronomen-im-akkusativ
+    text: mich
+    sense: reflexiv
+  - kind: skill
+    id: uns-reflexivpronomen-im-akkusativ
+    text: uns
+    sense: reflexiv
+- name: Auf Erwartetes zurückverweisen oder danach fragen
+  skill:
+    type: function_words
+    name: Pronominaladverbien
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-darauf
+    text: darauf
+    sense: verweist bei warten auf eine erwartete Sache oder ein erwartetes Ereignis, nicht auf eine Person
+  - kind: skill
+    id: de2-worauf
+    text: worauf
+    sense: fragt bei warten nach einer erwarteten Sache oder einem erwarteten Ereignis, nicht nach einer
+      Person
+- name: Nach einer Person im Akkusativ fragen
+  skill:
+    type: function_words
+    name: Nach einer Person im Akkusativ fragen
+    description: Wen fragt nach einer Person als Akkusativobjekt oder als Ergänzung einer vorbereiteten
+      Akkusativpräposition. Wer fragt dagegen nach dem Subjekt. Die Fragewortstellung und die verbabhängige
+      Präposition sind getrennt vorbereitet.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-wen
+    text: wen
+    sense: Frage nach einer Person in einer Akkusativrolle
+- name: Einen bekannten Besitzer auswählen
+  skill:
+    type: function_words
+    name: Einen bekannten Besitzer mit sein ihr oder unser auswählen
+    description: Sein wählt einen männlichen oder neutralen einzelnen Besitzer, ihr eine weibliche einzelne
+      Besitzerin und unser die Gruppe einschließlich Sprecher. Die Flexionsendung richtet sich separat
+      nach Kasus und Genus des besessenen Nomens. Pluralisches ihr und formelles Ihr werden hier nicht
+      neu gelehrt.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-owner-sein
+    text: sein
+    sense: Besitz oder Zugehörigkeit einer bekannten männlichen oder neutralen dritten Person Singular
+  - kind: skill
+    id: de2-owner-ihr
+    text: ihr
+    sense: Besitz oder Zugehörigkeit einer bekannten weiblichen dritten Person Singular
+  - kind: skill
+    id: de2-owner-unser
+    text: unser
+    sense: Besitz oder Zugehörigkeit der Gruppe einschließlich der sprechenden Person
+- name: Mit an einen bestehenden Ort angeben
+  kind: skill
+  skill:
+    type: function_words
+    name: Mit an einen bestehenden Ort angeben
+    description: An mit einer lokalen Ergänzung im Dativ nennt eine bestehende Position unmittelbar bei
+      einem räumlichen Bezugspunkt wie einer Ecke, Brücke oder Haltestelle. Es ist hier kein Bewegungsziel.
+      Die passende Artikelform wird gesondert gewählt; feminine Bezugspunkte verwenden der.
+  concepts:
+  - id: de2-an-location
+    text: an <Ort im Dativ>
+    sense: eine bestehende Position unmittelbar bei einem räumlichen Bezugspunkt angeben
+    pattern: place -[case]-> prep; prep << place
+    prep: an/am
+    place: <NOUN|PROPN>

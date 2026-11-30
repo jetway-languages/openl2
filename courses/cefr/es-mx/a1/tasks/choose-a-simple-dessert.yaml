@@ -1,0 +1,68 @@
+task: choose-a-simple-dessert
+outcome: Choose and request one basic dessert from two options.
+level_outcome_refs:
+- handle-a-simple-transaction
+register: formal
+lessons:
+- type: core
+  title: Un helado, por favor.
+  concepts:
+  - postre
+  - helado
+  - arroz-con-leche
+  - dulce
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - postre
+    - helado
+    - arroz-con-leche
+    - dulce
+    id: ex_9204f0ca
+    explanation: Postre is dessert. Helado is a frozen dessert. Arroz con leche is sweet rice pudding and dulce can describe its taste.
+    annotated_text: '[El postre](concept:postre). [El helado](concept:helado). [El arroz con leche](concept:arroz-con-leche). [Dulce](concept:dulce).'
+  - type: utterance
+    id: ex_fd44cdf8
+    annotated_text: '[[Un [helado](concept:helado)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+- type: role_play
+  role_play:
+    title: El postre
+    setting: Choose between ice cream and rice pudding at a counter. Say which one you want and check the price.
+    character_name: Hugo
+    character_role: server
+    partner_instructions: Offer two desserts and a simple price. Let the learner repeat the requested item if needed.
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - Choose and request a dessert.
+    - Ask about or confirm its price.
+    example_scenario:
+      id: S-RP-CHOOSE-A-SIMPLE-DESSERT
+      setting: Choose between ice cream and rice pudding at a counter. Say which one you want and check the price.
+      turns:
+      - role: interlocutor
+        text: Buenos días.
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect: Buenos días. ¿Hay postre?
+        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿Hay [postre](concept:postre)?'
+      - role: interlocutor
+        text: Hay helado. Hay arroz con leche.
+        annotated_text: Hay [helado](concept:helado). Hay [arroz con leche](concept:arroz-con-leche).
+      - role: learner
+        expect: El arroz con leche, por favor.
+        expect_annotated_text: '[El arroz con leche](concept:arroz-con-leche), por favor.'
+        achieved_goals:
+        - Choose and request a dessert.
+      - role: interlocutor
+        text: Treinta.
+        annotated_text: '[Treinta](concept:numero-30).'
+      - role: learner
+        expect: ¿Treinta? Muchas gracias.
+        expect_annotated_text: ¿[Treinta](concept:numero-30)? [Muchas gracias.](concept:muchas-gracias)
+        achieved_goals:
+        - Ask about or confirm its price.
+      - role: interlocutor
+        text: Sí. De nada.
+        annotated_text: '[Sí](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.afirm-si). [De nada.](concept:de-nada)'

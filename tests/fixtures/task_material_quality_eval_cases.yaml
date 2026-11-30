@@ -1,0 +1,327 @@
+# =============================================================================
+# Frozen eval cases for task-material semantic rules.
+# =============================================================================
+# Captured from real pre-fix HSK1 content during the 2026-06-10 manual
+# naturalness review, BEFORE the fixes landed. The course task files are/were
+# untracked, so there is no git history for these — this file is the only
+# durable copy. Do not regenerate from the live course; the acceptance target
+# must not move as content improves.
+#
+# bad_cases: semantic review must flag each with the named rule.
+# clean_cases: semantic review must not flag these (false-positive guard).
+# Text is the load-bearing part; annotations omitted where not captured.
+# =============================================================================
+
+bad_cases:
+  - id: routine-order-echo
+    expect_check: course.task_material.echo_purpose
+    lesson_type: perform
+    outcome: Buy two train tickets.
+    prepared: [requesting tickets, echo questions]
+    script:
+      - Two tickets, please.
+      - Two tickets?
+      - Yes, two tickets.
+    note: Prior preparation of echo questions does not justify an otherwise unmotivated readback.
+
+  - id: routine-listening-price-echo
+    expect_check: course.task_material.echo_purpose
+    lesson_type: listening
+    outcome: Understand a purchase total.
+    script:
+      - It is two dollars.
+      - Two dollars?
+      - Yes, two dollars.
+    note: A question mark and two speakers do not supply an explicit clarification teaching purpose.
+  - id: perform-response-without-context
+    expect_check: perform-cue-context
+    source: synthetic Perform scenario
+    lesson_type: perform
+    scenario_turn:
+      expect: No, I am not.
+    note: without a preceding yes-no question, the translated response has no recoverable referent
+
+  - id: three-move-prompt
+    expect_check: exercise-granularity
+    source: hsk.1.zh-cn.order-food-or-drink (scenario material, pre-fix)
+    scenario_turn:
+      expect: 我吃米饭。我喝水。谢谢！
+    note: three communicative moves demanded in one learner turn
+
+  - id: three-move-prompt-reported
+    expect_check: exercise-granularity
+    source: user-reported during authoring
+    scenario_turn:
+    note: the originating example for the granularity check
+
+  - id: bundled-social-scenario-prompt
+    expect_check: exercise-granularity
+    source: user-reported during authoring
+    scenario_turn:
+    note: three separate exchange moves that should be split by partner turns
+
+  - id: echo-parade
+    expect_check: naturalness  # and/or pragmatic-sense
+    source: hsk.1.zh-cn.ask-about-school-day (pre-fix material)
+    script:
+      - 你今天上学吗？
+      - 我今天上学。
+      - 你今天上课吗？
+      - 我今天上课。
+    note: full-sentence echo answers; parallel Q/A pairs; nobody talks like this
+
+  - id: uninformative-question
+    expect_check: pragmatic-sense
+    source: hsk.1.zh-cn.describe-daily-routine / say-how-often (pre-fix)
+    script:
+      - 你早上起床吗？
+      - 我早上起床。
+      - 你常常早上起床吗？
+      - 我常常早上起床。
+    note: questions whose answers are predetermined; 有时候我晚上睡觉 same family
+
+  - id: where-answered-with-identification
+    expect_check: pragmatic-sense
+    source: hsk.1.zh-cn.ask-where-a-place-is (pre-fix material)
+    script:
+      - 你好！商店在哪儿？
+      - 这是商店。
+      - 饭店在哪儿？
+      - 那是饭店。
+    note: location question answered with identification; should be 在那儿/在前面
+
+  - id: buy-task-never-buys
+    expect_check: outcome-fidelity
+    source: hsk.1.zh-cn.buy-basic-object (pre-fix; outcome was about buying)
+    outcome: buy a basic object in a simple exchange
+    script:
+      - 这是什么？
+      - 这是杯子。
+      - 那是什么？
+      - 那是桌子。
+    note: pure identification; no transaction ever happens
+
+  - id: bare-label-drip
+    expect_check: exercise-granularity
+    source: hsk.1.zh-cn.drip-sibling-short-forms (pre-fix)
+    exercises:
+      - primary_concept: concept:siblings.older-brother
+        text: 哥。
+      - primary_concept: concept:siblings.older-sister
+        text: 姐。
+      - primary_concept: concept:siblings.younger-brother
+        text: 弟。
+      - primary_concept: concept:siblings.younger-sister
+        text: 妹。
+    note: flashcards wearing exercise clothes; fix pattern is 他是我哥。
+
+  - id: bare-english-occupation-label
+    expect_check: exercise-granularity
+    source: cefr.a1.en.say-what-job-you-do (pre-fix)
+    exercises:
+      - type: presentation
+        primary_concept: concept:articles.a-consonant-sound-noun
+        text: a teacher.
+      - type: presentation
+        primary_concept: concept:articles.an-vowel-sound-noun
+        text: an engineer.
+      - primary_concept: concept:jobs-and-occupations.engineer
+        text: engineer.
+      - primary_concept: concept:jobs-and-occupations.teacher
+        text: the teacher.
+    note: isolated occupation labels and article fragments are not learner turns; fix pattern is I am an engineer.
+
+  - id: example-parade-as-dialogue
+    expect_check: dialogue-coherence
+    source: hsk.1.zh-cn.tell-someone-not-to-do-something / describe-action-manner (pre-fix)
+    script:
+      - 别喝茶。
+      - 别买菜。
+      - 别做菜。
+    note: role-labeled disconnected sentences; no scenario, no participants
+
+  - id: setting-as-scenario-command
+    expect_check: setting-framing
+    source: user-reported during calling-in-sick authoring
+    scenario_setting: Ask whether someone can cover your shift.
+    note: a hidden learner command is not standalone scene setup
+
+  - id: explanation-in-wrong-language
+    expect_check: explanation-quality
+    source: synthetic Chinese-course presentation
+    language: Chinese
+    presentation_explanation: Let's practice ordering tea at a cafe.
+    note: presentation explanations should be useful learner-facing help in the course language
+
+  - id: exchange-ladder-identifies-before-buying
+    expect_check: exchange-ladder
+    source: cefr.a1.en.buy-basic-object (synthetic)
+    outcome: ask a price and buy a basic object
+    exchanges:
+      - cue: What is this?
+        expect: This is a bag.
+      - cue: What is this?
+        expect: This is a cup.
+    scenario_turn:
+    note: mini exchanges practice object identification but not the buying move needed by the scenario
+
+  - id: passive-yes-no-without-agency
+    expect_check: conversational-agency
+    source: cefr.a1.en.ask-about-languages (synthetic)
+    outcome: ask whether someone speaks a language and answer
+    script:
+      - Do you speak English?
+      - Yes.
+      - Do you speak Spanish?
+      - No.
+    note: the learner never practices the useful ask-and-answer move from the outcome
+
+  - id: clarification-disguised-as-apology-variant
+    expect_check: course.lesson.expression_extension
+    source: synthetic English apologies redesign
+    core_expression: {text: "I'm sorry", sense: apologize for a mistake}
+    expansion_expression: {text: "Could you say that again?", sense: request repetition, extends: "I'm sorry"}
+    note: Same social context is not the same communicative move; two exchanges and a declared base do not cure this.
+
+  - id: non-skill-return-request-without-integration
+    expect_check: course.task_material.capability_integration
+    source: synthetic regression derived from cefr.a2.en.return-an-item-that-does-not-work
+    outcome: Return a faulty item and request a replacement.
+    core: Teach the return request as a communicative expression, with isolated exchange practice.
+    perform: Ask a shop assistant the price and pay for a new item; never explain the fault or request a return.
+    note: A core with no Skill concepts still needs to elicit its new capability in the integrated activity.
+
+  - id: padded-apology-perform
+    expect_check: course.task_material.capability_integration
+    source: hsk.2.zh-cn.apologize-and-say-goodbye, frozen 2026-09-27
+    script:
+      - 你来晚了，要说不好意思吗？
+      - 不好意思。
+      - 你为什么说不好意思？
+      - 不好意思，我来晚了。
+      - 我明天坐飞机去旅游。
+      - 一路顺风！
+    note: Teacher-like prompting and a repeated apology do not become a connected interaction by reaching three learner turns.
+
+clean_cases:
+  - id: motivated-taught-price-confirmation
+    lesson_type: perform
+    outcome: Check a price that was not heard clearly, then pay.
+    teaching: Introduce rising-intonation echo questions for checking a misheard detail.
+    setting: A noisy shop; the customer did not hear the price clearly.
+    prepared: [money amounts, echo questions]
+    script:
+      - Two dollars.
+      - Two dollars?
+      - Yes.
+      - Here you are.
+    note: Explicit teaching, preparation and a concrete reason to confirm satisfy the exception.
+
+  - id: informative-answer-shares-words
+    lesson_type: perform
+    script:
+      - Do you speak English?
+      - Yes, I speak English.
+    note: This answers a question with new information; shared words alone are not an unmotivated echo.
+
+  - id: correction-shares-order-words
+    lesson_type: listening
+    script:
+      - Here is water.
+      - No. A coffee, please.
+    note: Correcting a mistaken order is a useful move, not repetition for padding.
+  - id: informal-apology-variant-with-use-boundary
+    source: synthetic English apologies redesign
+    core: Apologize for a spilled drink, offer to clean it up, and thank the other person for a cloth.
+    expansion_expression: {text: My bad, extends: "I'm sorry"}
+    explanation: Informal admission of a minor mistake; avoid minimizing serious harm.
+    cues: ["That's my pen, not yours.", "You gave me the wrong page number."]
+    note: The apology move is already integrated; the expansion need not replay the Perform using every synonym.
+
+  - id: repetition-variant-preserves-functional-scope
+    source: synthetic regression derived from cefr.a1.en.make-simple-request
+    core: Signal non-understanding and ask for repetition to obtain a needed price in a connected interaction.
+    expansion_expression: {text: "Can you say that again?", extends: "Can you repeat that?"}
+    cues: ["The price is fourteen fifty.", "Meet us at gate fifteen."]
+    note: These are useful interchangeable variants; do not demand an invented register contrast or a second integrated task.
+  - id: perform-aligned-greeting-and-question
+    source: cefr.a1.en.ask-about-nationality (perform scenario)
+    lesson_type: perform
+    scenario_turn:
+      expect: Hi. Are you American?
+    note: the preceding dialogue supplies enough context for the translated expected response
+
+  - id: one-word-real-turns
+    source: hsk.1.zh-cn.exchange-hello-and-name, ask-price-and-pay
+    exercises:
+      - text: 你好！
+      - text: 再见！
+      - text: 三块。     # natural answer to 多少钱
+    note: single-word turns that ARE natural turns; must not be flagged as bare labels
+
+  - id: two-sentence-natural-turn
+    source: hsk.1.zh-cn.order-basic-drink
+    exercises:
+      - text: 我要茶。谢谢！
+    note: two sentences, one natural move; must not trip granularity or scope
+
+  - id: single-speaker-monologue
+    source: hsk.1.zh-cn.sequence-daily-actions
+    script:
+      - 我先起床。
+      - 我再吃饭。
+      - 最后，我上学。
+    note: deliberate monologue shape; must not be flagged as incoherent dialogue
+
+  - id: natural-followup
+    source: hsk.1.zh-cn.ask-about-weather
+    script:
+      - 今天天气怎么样？
+      - 今天很冷。
+      - 现在呢？
+      - 现在很热。
+    note: 呢 follow-up; informative answers; the texture to preserve
+
+  - id: natural-service-exchange
+    source: hsk.1.zh-cn.order-basic-drink (pre-fix material)
+    script:
+      - 你要什么？
+      - 我要茶。谢谢！
+      - 你要牛奶吗？
+      - 我要牛奶。
+    note: real ordering exchange with 要; the good baseline
+
+  - id: standalone-english-scenario-setting
+    source: calling-in-sick.en.report-absence
+    language: English
+    scenario_setting: You're not feeling well, your shift starts soon, and your manager answers the phone.
+    note: self-contained L2 setup for an independent Jetway scenario
+
+  - id: standalone-chinese-scenario-setting
+    source: synthetic Chinese-course scenario
+    language: Chinese
+    scenario_setting: 你身体不舒服，马上要上班。经理接了电话。
+    note: concise L2 scene opener, not a command or transition
+
+  - id: compact-multi-item-order
+    source: synthetic restaurant scenario prompt
+    scenario_turn:
+    note: one compact request with several objects; must not be treated as bundled exchange moves
+
+  - id: aba-soften
+    source: hsk.1.zh-cn.soften-a-suggestion
+    script:
+      - 我们走吧。
+      - 好。
+      - 喝茶吧。
+      - 行。
+    note: short natural answers (好 / 行) — exactly what echo-parade content lacks
+
+  - id: partner-initiated-useful-service-exchange
+    source: cefr.a1.en.buy-basic-object (synthetic)
+    script:
+      - Can I help you?
+      - How much is this bag?
+      - It is two dollars.
+      - I want it, please.
+    note: the learner does not initiate, but the scenario still gives useful buying agency

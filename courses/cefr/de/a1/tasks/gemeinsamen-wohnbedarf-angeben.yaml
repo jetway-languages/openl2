@@ -1,0 +1,79 @@
+task: cefr.a1.de.gemeinsamen-wohnbedarf-angeben
+outcome: tell a housing adviser where you and your household live, how many rooms you have, and how many you need
+level_outcome_refs:
+- exchange-basic-personal-information
+- exchange-concrete-information
+register: formal
+lessons:
+- type: core
+  title: Wir brauchen drei Zimmer.
+  introduction: Speak for yourself and the person or people you live with. Reuse familiar cities and room counts to describe your current home, then state what you need.
+  concepts:
+  - wir
+  - migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea
+  - migrated-konjugation-von-haben-im-präsens-155e74e1a1-wir-haben-8af9672a37
+  - brauchen
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - wir
+    - migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea
+    id: de-a1-household-wir-wohnen
+    explanation: '`wir` means we: you include yourself and at least one other person. Use it when speaking for your household. With `wir`, the regular verb has `-en`: `wohn-` plus `-en` gives `wir wohnen`. Compare the familiar `ich wohne`. Keep the city phrase separate.'
+    text: Wir wohnen in Berlin.
+    annotated_text: '[Wir [wohnen](concept:wohnen)](concept:migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea) [in [Berlin](concept:Berlin)](concept:in <Stadt>).'
+  - type: utterance
+    id: de-a1-household-wir-wien
+    text: Wir wohnen in Wien.
+    annotated_text: '[Wir [wohnen](concept:wohnen)](concept:migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea) [in [Wien](concept:Wien)](concept:in <Stadt>).'
+  - type: presentation
+    presentation_concepts:
+    - migrated-konjugation-von-haben-im-präsens-155e74e1a1-wir-haben-8af9672a37
+    id: de-a1-household-wir-haben
+    explanation: '`wir haben` means we have. Use it for something you have together: `Wir haben zwei Zimmer`. Compare `ich habe` for yourself alone.'
+    text: Wir haben zwei Zimmer.
+    annotated_text: '[Wir haben](concept:migrated-konjugation-von-haben-im-präsens-155e74e1a1-wir-haben-8af9672a37) [[zwei](concept:zwei) [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82).'
+  - type: utterance
+    id: de-a1-household-have-three
+    text: Wir haben drei Zimmer.
+    annotated_text: '[Wir haben](concept:migrated-konjugation-von-haben-im-präsens-155e74e1a1-wir-haben-8af9672a37) [[drei](concept:drei) [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82).'
+  - type: presentation
+    presentation_concepts:
+    - brauchen
+    - migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea
+    id: de-a1-household-wir-brauchen
+    explanation: '`brauchen` means need. With `wir`, regular verbs take `-en`: `Wir brauchen drei Zimmer`. Compare `Wir haben zwei Zimmer`, what you have, with `Wir brauchen drei Zimmer`, what you need.'
+    text: Wir brauchen drei Zimmer.
+    annotated_text: '[Wir [brauchen](concept:brauchen)](concept:migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea) [[drei](concept:drei) [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82).'
+  - type: utterance
+    id: de-a1-household-need-two
+    text: Wir brauchen zwei Zimmer.
+    annotated_text: '[Wir [brauchen](concept:brauchen)](concept:migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea) [[zwei](concept:zwei) [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82).'
+  - type: utterance
+    id: de-a1-household-need-question
+    text: Brauchen Sie drei Zimmer?
+    annotated_text: '[[Brauchen](concept:brauchen) [Sie](concept:sie-personalpronomen-3)](concept:migrated-das-finite-verb-in-ja-nein-fragen-vor-das-subjekt-stellen-4462ce3a45-verb-subjekt-4ae75810ac) [[drei](concept:drei) [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82)?'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    id: de-a1-household-housing-scene
+    title: Eine größere Wohnung suchen
+    setting: Speak for your household to a housing adviser. You live in Berlin, have two rooms, and need three. Explain the difference between your current home and what you need.
+    turns:
+    - role: adviser
+      text: Wo wohnen Sie?
+      annotated_text: '[Wo wohnen Sie](concept:wo wohnen Sie)?'
+    - role: learner
+      expect: Wir wohnen in Berlin.
+      expect_annotated_text: '[Wir [wohnen](concept:wohnen)](concept:migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea) [in [Berlin](concept:Berlin)](concept:in <Stadt>).'
+    - role: adviser
+      text: Brauchen Sie drei Zimmer?
+      annotated_text: '[[Brauchen](concept:brauchen) [Sie](concept:sie-personalpronomen-3)](concept:migrated-das-finite-verb-in-ja-nein-fragen-vor-das-subjekt-stellen-4462ce3a45-verb-subjekt-4ae75810ac) [[drei](concept:drei) [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82)?'
+    - role: learner
+      expect: Wir haben zwei Zimmer. Wir brauchen drei Zimmer.
+      expect_annotated_text: '[Wir haben](concept:migrated-konjugation-von-haben-im-präsens-155e74e1a1-wir-haben-8af9672a37) [[zwei](concept:zwei) [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82). [Wir [brauchen](concept:brauchen)](concept:migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea) [[drei](concept:drei) [Zimmer](concept:migrated-das-zimmer-32450a09dd)](concept:migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82).'
+    - role: adviser
+      text: Danke.
+      annotated_text: '[Danke](concept:danke).'

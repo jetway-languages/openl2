@@ -1,0 +1,1298 @@
+"""Tests for UD v2 enrichment, open-world pattern matching, tiered closure, and passage analysis."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from openl2.courses.analysis_provider import analyze_text, udpipe_configuration
+from openl2.courses.analysis_store import TextLocation
+from openl2.courses.annotation_validation import propose_annotations, validate_annotation
+from openl2.courses.construction_matching import lexical_citation_head
+from openl2.courses.construction_providers import ProviderGraph
+from openl2.courses.inventory_models import CourseInventoryAuthoringSource
+from openl2.courses.libraries import load_library
+from openl2.courses.linguistic_analysis import AnalysisToken, AnalyzerIdentity, LinguisticAnalysis, udpipe_analyses
+from openl2.courses.passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
+from openl2.courses.spanish_analysis import spanish_interpretation
+from openl2.courses.text_context import text_context, text_context_session
+from openl2.courses.ud_enrichment import (
+    effective_initial_sound,
+    effective_number,
+    effective_person,
+    is_peripheral_ud_relation,
+)
+from openl2.courses.workspace import CourseWorkspace
+
+
+def _ud_sentence(text: str, specs: list[tuple[str, str, str, dict[str, str], str, int]]) -> LinguisticAnalysis:
+    """Build a UD v2 LinguisticAnalysis from (word, lemma, pos, morph, dep, head_idx) specs."""
+    tokens = []
+    cursor = 0
+    starts = []
+    for word, *_ in specs:
+        pos = text.index(word, cursor)
+        starts.append(pos)
+        cursor = pos + len(word)
+    for idx, (word, lemma, pos, morph, dep, head_idx) in enumerate(specs):
+        start = starts[idx]
+        tokens.append(
+            AnalysisToken(
+                text=word,
+                start=start,
+                end=start + len(word),
+                lemma=lemma,
+                pos=pos,
+                morphology=morph,
+                dependency=dep,
+                head_start=starts[head_idx],
+            )
+        )
+    return LinguisticAnalysis(text=text, tokens=tokens, provenance="udpipe:en:ud2")
+
+
+@pytest.mark.parametrize(("specs", "expected"), [
+    ([
+        ("El", "el", "DET", "det", 1), ("libro", "libro", "NOUN", "root", 1),
+        ("que", "que", "PRON", "obj", 3), ("compré", "comprar", "VERB", "acl:relcl", 1),
+    ], {"relativa-que"}),
+    ([
+        ("La", "el", "DET", "det", 1), ("tienda", "tienda", "NOUN", "root", 1),
+        ("donde", "donde", "ADV", "advmod", 3), ("compro", "comprar", "VERB", "acl:relcl", 1),
+    ], {"relativa-donde"}),
+    ([
+        ("La", "el", "DET", "det", 1), ("vecina", "vecina", "NOUN", "root", 1),
+        ("con", "con", "ADP", "case", 4), ("la", "el", "DET", "det", 4),
+        ("que", "que", "PRON", "obl", 5), ("hablé", "hablar", "VERB", "acl:relcl", 1),
+    ], {"relativa-con-preposicion"}),
+    ([
+        ("La", "el", "DET", "det", 1), ("lengua", "lengua", "NOUN", "root", 1),
+        ("que", "que", "PRON", "obj", 3), ("hablo", "hablar", "VERB", "acl:relcl", 1),
+        ("y", "y", "CCONJ", "cc", 8), ("en", "en", "ADP", "case", 7),
+        ("la", "el", "DET", "det", 7), ("que", "que", "PRON", "obl", 8),
+        ("escribo", "escribir", "VERB", "conj", 3),
+    ], {"relativa-que", "relativa-con-preposicion"}),
+    ([
+        ("Entiendo", "entender", "VERB", "root", 0), ("lo", "él", "PRON", "det", 3),
+        ("que", "que", "PRON", "obj", 3), ("dijeron", "decir", "VERB", "ccomp", 0),
+    ], {"relativa-lo-que"}),
+    ([
+        ("Entiendo", "entender", "VERB", "root", 0), ("lo", "él", "PRON", "obj", 0),
+        ("que", "que", "PRON", "nsubj", 4), ("ha", "haber", "AUX", "aux", 4),
+        ("pasado", "pasar", "VERB", "acl:relcl", 1),
+    ], {"relativa-lo-que"}),
+    ([
+        ("Una", "uno", "PRON", "root", 0), ("que", "que", "PRON", "mark", 2),
+        ("sobresale", "sobresalir", "VERB", "acl:relcl", 0),
+    ], {"relativa-que"}),
+    ([
+        ("Dijo", "decir", "VERB", "root", 0), ("que", "que", "SCONJ", "mark", 2),
+        ("llovía", "llover", "VERB", "ccomp", 0),
+    ], set()),
+])
+def test_mexican_spanish_relative_families_are_distinct_from_complements(specs, expected):
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "es-mx")
+    text = " ".join(word for word, *_ in specs)
+    analysis = _ud_sentence(text, [
+        (word, lemma, pos, {"PronType": "Rel"} if word == "que" and pos == "PRON" else {}, dep, head)
+        for word, lemma, pos, dep, head in specs
+    ])
+    report = analyze_passage(source.compile(), analysis)
+    slugs = {match.concept_ref.rsplit(".", 1)[-1] for match in report.matched_skills}
+    assert {slug for slug in slugs if slug.startswith("relativa-")} == expected
+
+
+@pytest.mark.parametrize(("form", "lemma", "raw", "tense"), [
+    ("paseábamos", "pasear", {"Tense": "Imp", "Mood": "Sub"}, "Imp"),
+    ("estudiaremos", "estudiar", {"Tense": "Pres", "Mood": "Sub"}, "Fut"),
+    ("estudiemos", "estudiar", {"Tense": "Pres", "Mood": "Sub"}, None),
+])
+def test_spanish_interpretation_keeps_raw_stanza_morphology(form, lemma, raw, tense):
+    analysis = _ud_sentence(form, [(form, lemma, "VERB", raw, "root", 0)])
+    analysis.analyzer = AnalyzerIdentity(
+        engine="stanza", engine_version="test", model="es", model_version="test", config_digest="test",
+    )
+    interpreted = spanish_interpretation(analysis)
+    assert analysis.tokens[0].morphology == raw
+    if tense is None:
+        assert interpreted is analysis
+    else:
+        assert interpreted.tokens[0].morphology == {
+            "Tense": tense, "Mood": "Ind", "Person": "1", "Number": "Plur", "VerbForm": "Fin",
+        }
+
+
+@pytest.mark.parametrize(("auxiliary", "lemma", "expected"), [
+    ("fue", "ser", True), ("estaba", "estar", False), ("había", "haber", False),
+])
+def test_mexican_spanish_passive_accepts_stanza_unqualified_aux_edge(auxiliary, lemma, expected):
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "es-mx")
+    analysis = _ud_sentence(f"La noticia {auxiliary} compartida", [
+        ("La", "el", "DET", {}, "det", 1), ("noticia", "noticia", "NOUN", {}, "nsubj", 3),
+        (auxiliary, lemma, "AUX", {"VerbForm": "Fin"}, "aux", 3),
+        ("compartida", "compartir", "VERB", {"VerbForm": "Part"}, "root", 3),
+    ])
+    report = analyze_passage(source.compile(), analysis)
+    assert any(m.concept_ref.endswith(".pasiva-ser-participio") for m in report.matched_skills) == expected
+
+
+def test_mexican_spanish_passage_counts_a_taught_connector_and_nested_conditional():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "es-mx")
+    inventory = source.compile()
+    levels = {"poder-infinitivo": "a1", "sin-embargo-contraste": "b1", "podrian-condicional": "b1"}
+    refs = {ref: levels[slug] for slug, ref in ProviderGraph(inventory, "b1").ids.items() if slug in levels}
+    inventory = inventory.model_copy(update={"concept_levels": refs})
+    analysis = _ud_sentence("Sin embargo, podrían estudiar.", [
+        ("Sin", "sin", "ADP", {}, "advmod", 4), ("embargo", "embargo", "NOUN", {}, "fixed", 0),
+        (",", ",", "PUNCT", {}, "punct", 4),
+        ("podrían", "poder", "AUX", {"VerbForm": "Fin", "Mood": "Cnd", "Person": "3", "Number": "Plur"}, "aux", 4),
+        ("estudiar", "estudiar", "VERB", {"VerbForm": "Inf"}, "root", 4),
+        (".", ".", "PUNCT", {}, "punct", 4),
+    ])
+    current = analyze_passage(inventory, analysis)
+    legacy = analyze_passage(inventory, analysis, legacy_coverage=True)
+    matched_refs = {m.concept_ref for m in current.matched_skills}
+    assert any(ref.endswith(".sin-embargo-contraste") for ref in matched_refs)
+    assert any(ref.endswith(".podrian-condicional") for ref in matched_refs)
+    assert current.skills_by_level.get("b1") == 2
+    assert current.skills_by_level.get("a1") == 1
+    assert not legacy.matched_chunks
+    assert legacy.skills_by_level.get("b1", 0) == 1
+
+
+def _wrapper_free_inventory():
+    """Minimal English inventory with ZERO syntactic wrapper sets or gluing templates."""
+    return CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "ud-pilot",
+            "language": "en",
+            "concept_sets": [
+                {
+                    "name": "Place",
+                    "kind": "lexical",
+                    "concepts": [
+                        {"id": "office", "text": "office", "sense": "a workplace", "pos": "noun"},
+                        {"id": "cafe", "text": "cafe", "sense": "a coffee shop", "pos": "noun"},
+                    ],
+                },
+                {
+                    "name": "People",
+                    "kind": "lexical",
+                    "concepts": [
+                        {"id": "colleague", "text": "colleague", "sense": "coworker", "pos": "noun"},
+                        {"id": "anna", "text": "Anna", "sense": "first name", "pos": "proper_noun"},
+                        {"id": "martin", "text": "Martin", "sense": "family name", "pos": "proper_noun"},
+                        {"id": "ben", "text": "Ben", "sense": "first name", "pos": "proper_noun"},
+                    ],
+                },
+                {
+                    "name": "Actions",
+                    "kind": "lexical",
+                    "concepts": [
+                        {"id": "work", "text": "work", "sense": "do one's job", "pos": "verb"},
+                        {"id": "book-verb", "text": "book", "sense": "reserve a room", "pos": "verb"},
+                        {"id": "book-noun", "text": "book", "sense": "a printed volume", "pos": "noun"},
+                        {"id": "book-noun-alt", "text": "book", "sense": "an accounting ledger", "pos": "noun"},
+                    ],
+                },
+                {
+                    "name": "Modifiers",
+                    "kind": "lexical",
+                    "concepts": [
+                        {"id": "new", "text": "new", "sense": "recently arrived", "pos": "adjective"},
+                    ],
+                },
+                {
+                    "name": "Greetings",
+                    "kind": "communicative_expression",
+                    "concepts": [
+                        {"id": "where-are-you", "text": "where are you", "sense": "ask location"},
+                    ],
+                },
+                {
+                    "name": "Questions with does",
+                    "kind": "skill",
+                    "skill": {"type": "syntax", "name": "Questions with does"},
+                    "concepts": [
+                        {
+                            "id": "does-question",
+                            "auxiliary": "does",
+                            "subject": "<NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>",
+                            "verb": "<VERB, VerbForm=Inf>",
+                            "pattern": "verb -[nsubj]-> subject; verb -[aux]-> auxiliary; auxiliary << subject; subject << verb",
+                        }
+                    ],
+                },
+                {
+                    "name": "Definite article",
+                    "kind": "skill",
+                    "skill": {"type": "function_words", "name": "Definite article"},
+                    "concepts": [
+                        {
+                            "id": "definite-article",
+                            "article": "the",
+                            "noun": "<NOUN>",
+                            "pattern": "noun -[det]-> article; article << noun",
+                        }
+                    ],
+                },
+                {
+                    "name": "Adjective before noun",
+                    "kind": "skill",
+                    "skill": {"type": "word_order", "name": "Adjective before noun"},
+                    "concepts": [
+                        {
+                            "id": "adjective-before-noun",
+                            "adjective": "<ADJ>",
+                            "noun": "<NOUN>",
+                            "pattern": "noun -[amod]-> adjective; adjective << noun",
+                        }
+                    ],
+                },
+                {
+                    "name": "Locative at",
+                    "kind": "skill",
+                    "skill": {"type": "function_words", "name": "Locative at"},
+                    "concepts": [
+                        {
+                            "id": "at-place",
+                            "preposition": "at",
+                            "place": "<Place>",
+                            "governor": "<VERB|AUX>",
+                            "pattern": "governor -[obl]-> place; place -[case]-> preposition; preposition << place",
+                        }
+                    ],
+                },
+            ],
+        }
+    ).compile()
+
+
+def test_ud_enrichment_effective_number_person_and_initial_sound():
+    coord = _ud_sentence(
+        "Anna and Ben work.",
+        [
+            ("Anna", "Anna", "PROPN", {"Number": "Sing"}, "nsubj", 3),
+            ("and", "and", "CCONJ", {}, "cc", 2),
+            ("Ben", "Ben", "PROPN", {"Number": "Sing"}, "conj", 0),
+            ("work", "work", "VERB", {"VerbForm": "Fin"}, "root", 3),
+            (".", ".", "PUNCT", {}, "punct", 3),
+        ],
+    )
+    assert effective_number(coord, 0) == "Plur"
+    assert effective_person(coord, 0) == "3"
+
+    disj = _ud_sentence(
+        "Anna or Ben works.",
+        [
+            ("Anna", "Anna", "PROPN", {"Number": "Sing"}, "nsubj", 3),
+            ("or", "or", "CCONJ", {}, "cc", 2),
+            ("Ben", "Ben", "PROPN", {"Number": "Sing"}, "conj", 0),
+            ("works", "work", "VERB", {"VerbForm": "Fin"}, "root", 3),
+            (".", ".", "PUNCT", {}, "punct", 3),
+        ],
+    )
+    assert effective_number(disj, 0) == "Sing"
+
+    np = _ud_sentence(
+        "a new office",
+        [
+            ("a", "a", "DET", {}, "det", 2),
+            ("new", "new", "ADJ", {}, "amod", 2),
+            ("office", "office", "NOUN", {"Number": "Sing"}, "root", 2),
+        ],
+    )
+    assert effective_initial_sound(np, 2, language="en") == "consonant"
+
+    hour = _ud_sentence(
+        "an hour",
+        [
+            ("an", "a", "DET", {}, "det", 1),
+            ("hour", "hour", "NOUN", {"Number": "Sing"}, "root", 1),
+        ],
+    )
+    assert effective_initial_sound(hour, 1, language="en") == "vowel"
+
+    uni = _ud_sentence(
+        "a university",
+        [
+            ("a", "a", "DET", {}, "det", 1),
+            ("university", "university", "NOUN", {"Number": "Sing"}, "root", 1),
+        ],
+    )
+    assert effective_initial_sound(uni, 1, language="en") == "consonant"
+
+
+def test_open_world_ud_patterns_close_sentence_with_zero_wrapper_sets():
+    inventory = _wrapper_free_inventory()
+    graph = ProviderGraph(inventory)
+    analysis = _ud_sentence(
+        "Does the new colleague work at the office?",
+        [
+            ("Does", "do", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 4),
+            ("the", "the", "DET", {}, "det", 3),
+            ("new", "new", "ADJ", {}, "amod", 3),
+            ("colleague", "colleague", "NOUN", {"Number": "Sing"}, "nsubj", 4),
+            ("work", "work", "VERB", {"VerbForm": "Inf"}, "root", 4),
+            ("at", "at", "ADP", {}, "case", 7),
+            ("the", "the", "DET", {}, "det", 7),
+            ("office", "office", "NOUN", {"Number": "Sing"}, "obl", 4),
+            ("?", "?", "PUNCT", {}, "punct", 4),
+        ],
+    )
+    report = analyze_passage(inventory, analysis)
+    matched_ids = {graph.definition(m.concept_ref).authoring_id for m in report.matched_skills}
+    assert matched_ids == {"does-question", "definite-article", "adjective-before-noun", "at-place"}
+    assert report.lexical_coverage == 1.0
+    assert report.unmatched_tokens == []
+    assert report.unexplained_core_edges == []
+
+    # Coordinated plural subject must NOT trigger 3sg does-question!
+    plural_analysis = _ud_sentence(
+        "Does Anna and Ben work?",
+        [
+            ("Does", "do", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 4),
+            ("Anna", "Anna", "PROPN", {"Number": "Sing"}, "nsubj", 4),
+            ("and", "and", "CCONJ", {}, "cc", 3),
+            ("Ben", "Ben", "PROPN", {"Number": "Sing"}, "conj", 1),
+            ("work", "work", "VERB", {"VerbForm": "Inf"}, "root", 4),
+            ("?", "?", "PUNCT", {}, "punct", 4),
+        ],
+    )
+    plural_report = analyze_passage(inventory, plural_analysis)
+    plural_ids = {graph.definition(m.concept_ref).authoring_id for m in plural_report.matched_skills}
+    assert "does-question" not in plural_ids
+
+
+def test_mexican_spanish_noun_citation_article_is_separate_from_realized_article():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "spanish-citations",
+        "language": "es-mx",
+        "concept_sets": [
+            {"name": "Servicios", "kind": "lexical", "concepts": [
+                {"id": "farmacia", "text": "la farmacia", "pos": "noun", "sense": "Lugar donde se venden medicamentos"},
+            ]},
+            {"name": "Artículos", "kind": "skill", "skill": {"type": "function_words"}, "concepts": [
+                {"id": "una", "text": "una Sustantivo", "pattern": "nombre -[det]-> articulo; articulo << nombre",
+                 "nombre": "<NOUN, Gender=Fem, Number=Sing>", "articulo": "una"},
+            ]},
+        ],
+    }).compile()
+    analysis = _ud_sentence("Una farmacia", [
+        ("Una", "uno", "DET", {"Gender": "Fem", "Number": "Sing"}, "det", 1),
+        ("farmacia", "farmacia", "NOUN", {"Gender": "Fem", "Number": "Sing"}, "root", 1),
+    ])
+    annotation = "[Una [farmacia](concept:farmacia)](concept:una)"
+    assert not validate_annotation(inventory, annotation, analysis=analysis).issues
+    assert analyze_passage(inventory, analysis).lexical_coverage == 1.0
+
+
+def test_mexican_spanish_proper_names_keep_their_article():
+    assert lexical_citation_head("El Salvador", "es-mx", "proper_noun") is None
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("¿Cómo te llamas?", ["¿Cómo te llamas?"]),
+    ("¡Alto!", ["¡Alto!"]),
+    ("Mucho gusto.", ["Mucho gusto."]),
+    ("Mucho gusto, Ana.", ["Mucho gusto"]),
+    ("Mucho gustoso.", []),
+    ("remucho gusto.", []),
+])
+def test_passage_chunk_bounds_preserve_span_and_allow_optional_period(text, expected):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "spanish-expressions", "language": "es-mx",
+        "concept_sets": [{"name": "Expresiones", "kind": "communicative_expression", "concepts": [
+            {"text": "¿Cómo te llamas?", "sense": "Pregunta por el nombre"},
+            {"text": "¡Alto!", "sense": "Orden de detenerse"},
+            {"text": "Mucho gusto.", "sense": "Saludo al conocer a alguien"},
+        ]}],
+    }).compile()
+    analysis = LinguisticAnalysis(text=text, tokens=[
+        AnalysisToken(text=token.group(), start=token.start(), end=token.end())
+        for token in re.finditer(r"\w+|[^\w\s]", text)
+    ])
+    report = analyze_passage(inventory, analysis)
+    assert [text[match.start:match.end] for match in report.matched_chunks] == expected
+    assert not analyze_passage(inventory, analysis, legacy_coverage=True).matched_chunks
+
+
+def test_typed_grammar_anchor_credits_only_the_declared_word_at_its_level():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "spanish-anchors", "language": "es-mx",
+        "concept_sets": [{
+            "name": "Relativas", "kind": "skill", "level": "a2", "skill": {"type": "clause_linking"},
+            "concepts": [{"id": "relativa-que", "text": "Antecedente que Oración",
+                "coverage_anchors": ["que"], "pattern": "nombre -[acl:relcl]-> predicado; predicado -[nsubj]-> que",
+                "nombre": "<NOUN>", "predicado": "<VERB>", "que": "<PRON, lemma=que>"}],
+        }],
+    }).compile()
+    analysis = _ud_sentence("Infante que bosqueja", [
+        ("Infante", "infante", "NOUN", {}, "root", 0),
+        ("que", "que", "PRON", {}, "nsubj", 2),
+        ("bosqueja", "bosquejar", "VERB", {}, "acl:relcl", 0),
+    ])
+    report = analyze_passage(inventory, analysis, level="a1")
+    assert [token.text for token in report.unmatched_tokens] == ["Infante", "bosqueja"]
+    assert [token.text for token in report.later_level_tokens] == ["que"]
+    assert report.matched_token_count == report.grammar_only_token_count == 1
+    assert report.matched_lexical_refs == []
+    assert report.prepared_token_count == 0
+    assert analyze_passage(inventory, analysis, level="a2").prepared_token_count == 1
+    assert analyze_passage(inventory, analysis, legacy_coverage=True).matched_token_count == 0
+
+
+def test_spanish_progressive_only_propagates_to_gerunds_sharing_the_same_auxiliary():
+    _, library = load_library(Path(__file__).resolve().parents[1] / "libraries" / "es-mx")
+    inventory = library.compile()
+    graph = ProviderGraph(inventory)
+    finite = {"VerbForm": "Fin"}
+    gerund = {"VerbForm": "Ger"}
+    shared = _ud_sentence("Estaban limpiando y pintando", [
+        ("Estaban", "estar", "AUX", finite, "aux", 1),
+        ("limpiando", "limpiar", "VERB", gerund, "root", 1),
+        ("y", "y", "CCONJ", {}, "cc", 3),
+        ("pintando", "pintar", "VERB", gerund, "conj", 1),
+    ])
+    separate = _ud_sentence("Estaban limpiando y siguieron pintando", [
+        ("Estaban", "estar", "AUX", finite, "aux", 1),
+        ("limpiando", "limpiar", "VERB", gerund, "root", 1),
+        ("y", "y", "CCONJ", {}, "cc", 4),
+        ("siguieron", "seguir", "AUX", finite, "aux", 4),
+        ("pintando", "pintar", "VERB", gerund, "conj", 1),
+    ])
+    for facts, covered in ((shared, {"limpiando", "pintando"}), (separate, {"limpiando"})):
+        report = analyze_passage(inventory, facts, graph=graph)
+        assert {binding.text for match in report.matched_skills if match.concept_ref.endswith(".estar-gerundio")
+                for binding in match.bindings if binding.role in {"primera", "accion"}} == covered
+
+
+def test_mexican_spanish_conditional_accepts_finite_copula_under_adjective():
+    _, library = load_library(Path(__file__).resolve().parents[1] / "libraries" / "es-mx")
+    inventory = library.compile()
+    indicative = {"Mood": "Ind", "Tense": "Pres", "VerbForm": "Fin"}
+    result = {"Person": "1", "Number": "Plur", **indicative}
+    graph = ProviderGraph(inventory)
+
+    def hits(analysis):
+        report = analyze_passage(inventory, analysis, graph=graph)
+        return {graph.definition(match.concept_ref).authoring_id for match in report.matched_skills}
+
+    condition = _ud_sentence(
+        "Si está cerrado, regresamos mañana.",
+        [
+            ("Si", "si", "SCONJ", {}, "mark", 2),
+            ("está", "estar", "AUX", indicative, "cop", 2),
+            ("cerrado", "cerrado", "ADJ", {}, "advcl", 4),
+            (",", ",", "PUNCT", {}, "punct", 2),
+            ("regresamos", "regresar", "VERB", result, "root", 4),
+            ("mañana", "mañana", "ADV", {}, "advmod", 4),
+            (".", ".", "PUNCT", {}, "punct", 4),
+        ],
+    )
+    question = _ud_sentence(
+        "Preguntó si estaba abierto.",
+        [
+            ("Preguntó", "preguntar", "VERB", {**indicative, "Tense": "Past"}, "root", 0),
+            ("si", "si", "SCONJ", {}, "mark", 3),
+            ("estaba", "estar", "AUX", {**indicative, "Tense": "Imp"}, "cop", 3),
+            ("abierto", "abierto", "ADJ", {}, "ccomp", 0),
+            (".", ".", "PUNCT", {}, "punct", 0),
+        ],
+    )
+
+    assert "si-condicion-abierta" in hits(condition)
+    assert "si-condicion-abierta" not in hits(question)
+    assert "preguntar-si-reporte" in hits(question)
+
+
+def test_mexican_spanish_shared_imperfect_uses_subject_evidence():
+    _, library = load_library(Path(__file__).resolve().parents[1] / "libraries" / "es-mx")
+    inventory = library.compile()
+    graph = ProviderGraph(inventory)
+    imperfect = {"Mood": "Ind", "Tense": "Imp", "Number": "Sing", "Person": "3", "VerbForm": "Fin"}
+    coordinated = _ud_sentence(
+        "Yo compraba y trabajaba.",
+        [
+            ("Yo", "yo", "PRON", {"Person": "1"}, "nsubj", 1),
+            ("compraba", "comprar", "VERB", imperfect, "root", 1),
+            ("y", "y", "CCONJ", {}, "cc", 3),
+            ("trabajaba", "trabajar", "VERB", imperfect, "conj", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    implicit = _ud_sentence(
+        "Compraba.",
+        [
+            ("Compraba", "comprar", "VERB", imperfect, "root", 0),
+            (".", ".", "PUNCT", {}, "punct", 0),
+        ],
+    )
+
+    explicit_hits = analyze_passage(inventory, coordinated, graph=graph).matched_skills
+    first_person = [
+        match for match in explicit_hits
+        if graph.definition(match.concept_ref).authoring_id == "imperfecto-ar-primera-singular"
+    ]
+    assert len(first_person) == 2
+    implicit_refs = {
+        graph.definition(match.concept_ref).authoring_id
+        for match in analyze_passage(inventory, implicit, graph=graph).matched_skills
+    }
+    assert "imperfecto-ar-singular-compartido" in implicit_refs
+    assert "imperfecto-ar-tercera-singular" not in implicit_refs
+
+
+def test_tiered_closure_exempts_peripheral_ud_relations_and_flags_core_edges():
+    assert is_peripheral_ud_relation("flat:name")
+    assert is_peripheral_ud_relation("discourse")
+    assert is_peripheral_ud_relation("parataxis")
+    assert not is_peripheral_ud_relation("obl")
+    assert not is_peripheral_ud_relation("acl:relcl")
+    assert not is_peripheral_ud_relation("compound:prt")
+
+    inventory = _wrapper_free_inventory()
+    # "Well, does Anna Martin work at the office?" has discourse + flat:name (both peripheral).
+    analysis = _ud_sentence(
+        "Well, does Anna Martin work at the office?",
+        [
+            ("Well", "well", "INTJ", {}, "discourse", 5),
+            (",", ",", "PUNCT", {}, "punct", 0),
+            ("does", "do", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 5),
+            ("Anna", "Anna", "PROPN", {"Number": "Sing"}, "nsubj", 5),
+            ("Martin", "Martin", "PROPN", {"Number": "Sing"}, "flat:name", 3),
+            ("work", "work", "VERB", {"VerbForm": "Inf"}, "root", 5),
+            ("at", "at", "ADP", {}, "case", 8),
+            ("the", "the", "DET", {}, "det", 8),
+            ("office", "office", "NOUN", {"Number": "Sing"}, "obl", 5),
+            ("?", "?", "PUNCT", {}, "punct", 5),
+        ],
+    )
+    report = analyze_passage(inventory, analysis)
+    assert report.unexplained_core_edges == []
+    assert report.peripheral_edges_ignored == 2
+
+    # Unmodeled core edge (advmod) MUST still be reported.
+    with_advmod = _ud_sentence(
+        "Does Anna work quickly?",
+        [
+            ("Does", "do", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 2),
+            ("Anna", "Anna", "PROPN", {"Number": "Sing"}, "nsubj", 2),
+            ("work", "work", "VERB", {"VerbForm": "Inf"}, "root", 2),
+            ("quickly", "quickly", "ADV", {}, "advmod", 2),
+            ("?", "?", "PUNCT", {}, "punct", 2),
+        ],
+    )
+    adv_report = analyze_passage(inventory, with_advmod)
+    assert [e.message for e in adv_report.unexplained_core_edges] == [
+        "No matched Concept explains work -[advmod]-> quickly."
+    ]
+    assert [t.text for t in adv_report.unmatched_tokens] == ["quickly"]
+
+
+def test_open_world_passage_analyzer_flags_polysemy_chunks_and_unknown_words():
+    inventory = _wrapper_free_inventory()
+    analysis = _ud_sentence(
+        "Where are you? The book.",
+        [
+            ("Where", "where", "ADV", {}, "advmod", 1),
+            ("are", "be", "AUX", {}, "root", 1),
+            ("you", "you", "PRON", {}, "nsubj", 1),
+            ("?", "?", "PUNCT", {}, "punct", 1),
+            ("The", "the", "DET", {}, "det", 5),
+            ("book", "book", "NOUN", {"Number": "Sing"}, "root", 5),
+            (".", ".", "PUNCT", {}, "punct", 5),
+        ],
+    )
+    report = analyze_passage(inventory, analysis)
+    assert len(report.matched_chunks) == 1
+    assert report.matched_chunks[0].text == "Where are you"
+    assert len(report.polysemous_tokens) == 1
+    assert report.polysemous_tokens[0].text == "book"
+    assert len(report.polysemous_tokens[0].candidate_refs) == 2
+    assert report.unexplained_core_edges == []
+
+
+def test_udpipe_provider_configuration_and_dispatch(monkeypatch, tmp_path):
+    fake_python = tmp_path / "python"
+    fake_python.write_text("")
+    monkeypatch.setenv("OPENL2_UDPIPE_PYTHON", str(fake_python))
+    monkeypatch.setenv("OPENL2_UDPIPE_MODELS", '{"de": "de-gsd"}')
+    runtime, model = udpipe_configuration("de")
+    assert runtime == fake_python
+    assert model == "de-gsd"
+
+    sample = _ud_sentence("Work.", [("Work", "work", "VERB", {}, "root", 0), (".", ".", "PUNCT", {}, "punct", 0)])
+    monkeypatch.setattr("openl2.courses.analysis_provider.udpipe_analyses", lambda texts, **kwargs: [sample])
+    preview = analyze_text("en", "Work.", analyzer="udpipe")
+    assert preview.source == "udpipe"
+    assert preview.analysis == sample
+
+
+def test_validate_annotation_passes_strict_closure_without_wrapper_sets():
+    inventory = _wrapper_free_inventory()
+    analysis = _ud_sentence(
+        "Does the new colleague work at the office?",
+        [
+            ("Does", "do", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 4),
+            ("the", "the", "DET", {}, "det", 3),
+            ("new", "new", "ADJ", {}, "amod", 3),
+            ("colleague", "colleague", "NOUN", {"Number": "Sing"}, "nsubj", 4),
+            ("work", "work", "VERB", {"VerbForm": "Inf"}, "root", 4),
+            ("at", "at", "ADP", {}, "case", 7),
+            ("the", "the", "DET", {}, "det", 7),
+            ("office", "office", "NOUN", {"Number": "Sing"}, "obl", 4),
+            ("?", "?", "PUNCT", {}, "punct", 4),
+        ],
+    )
+    markup = "Does the [new](concept:new) [colleague](concept:colleague) [work](concept:work) at the [office](concept:office)?"
+    result = validate_annotation(inventory, markup, analysis=analysis)
+    assert result.issues == []
+    assert len(result.dependency_matches) == 5
+
+
+def test_word_order_rule_cannot_accidentally_license_verb_conjugation():
+    """Finding 1: a word_order rule checking VerbForm=Fin must not grant morphological credit."""
+    inventory = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "morph-gate",
+            "language": "en",
+            "concept_sets": [
+                {
+                    "name": "Lexical",
+                    "kind": "lexical",
+                    "concepts": [
+                        {"id": "she", "text": "she", "sense": "female pronoun", "pos": "pronoun"},
+                        {"id": "often", "text": "often", "sense": "frequently", "pos": "adverb"},
+                        {"id": "work", "text": "work", "sense": "do one's job", "pos": "verb"},
+                    ],
+                },
+                {
+                    "name": "Subject before verb",
+                    "kind": "skill",
+                    "skill": {"type": "word_order", "name": "Subject before verb"},
+                    "concepts": [
+                        {
+                            "id": "subject-order",
+                            "subject": "<PRON>",
+                            "verb": "<VERB>",
+                            "pattern": "verb -[nsubj]-> subject; subject << verb",
+                        }
+                    ],
+                },
+                {
+                    "name": "Frequency before verb",
+                    "kind": "skill",
+                    "skill": {"type": "word_order", "name": "Frequency before verb"},
+                    "concepts": [
+                        {
+                            "id": "freq-before",
+                            "adverb": "often",
+                            "verb": "<VERB, VerbForm=Fin>",
+                            "pattern": "verb -[advmod]-> adverb; adverb < verb",
+                        }
+                    ],
+                },
+            ],
+        }
+    ).compile()
+    analysis = _ud_sentence(
+        "She often works.",
+        [
+            ("She", "she", "PRON", {"Number": "Sing", "Person": "3"}, "nsubj", 2),
+            ("often", "often", "ADV", {}, "advmod", 2),
+            ("works", "work", "VERB", {"Number": "Sing", "Person": "3", "Tense": "Pres", "VerbForm": "Fin"}, "root", 2),
+            (".", ".", "PUNCT", {}, "punct", 2),
+        ],
+    )
+    markup = "[She](concept:she) [often](concept:often) [works](concept:work)."
+    result = validate_annotation(inventory, markup, analysis=analysis)
+    assert any(i.code == "unlicensed_verb_realization" for i in result.issues)
+
+
+def test_passage_profiler_separates_inventory_recognition_from_level_preparation():
+    """Finding 2: later-level vocabulary is recognized in the course but not prepared at A1."""
+    inventory = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "level-gate",
+            "language": "en",
+            "concept_sets": [
+                {
+                    "name": "A1 nouns",
+                    "level": "a1",
+                    "kind": "lexical",
+                    "concepts": [{"id": "office", "text": "office", "sense": "workplace", "pos": "noun"}],
+                },
+                {
+                    "name": "A2 nouns",
+                    "level": "a2",
+                    "kind": "lexical",
+                    "concepts": [{"id": "booking", "text": "booking", "sense": "reservation", "pos": "noun"}],
+                },
+            ],
+        }
+    ).compile()
+    analysis = _ud_sentence(
+        "Booking.",
+        [
+            ("Booking", "booking", "NOUN", {"Number": "Sing"}, "root", 0),
+            (".", ".", "PUNCT", {}, "punct", 0),
+        ],
+    )
+    report = analyze_passage(inventory, analysis, level="a1")
+    assert report.lexical_coverage == 1.0
+    assert report.prepared_coverage == 0.0
+    assert report.prepared_token_count == 0
+    assert [t.text for t in report.later_level_tokens] == ["Booking"]
+
+
+def test_empty_semantic_provider_admits_zero_fillers():
+    """Finding 3: an empty Concept Set provider must never match unrelated nouns."""
+    inventory = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "empty-provider-gate",
+            "language": "en",
+            "concept_sets": [
+                {"name": "Places", "kind": "lexical", "concepts": []},
+                {
+                    "name": "Objects",
+                    "kind": "lexical",
+                    "concepts": [{"id": "book", "text": "book", "sense": "volume", "pos": "noun"}],
+                },
+                {
+                    "name": "Locative at",
+                    "kind": "skill",
+                    "skill": {"type": "function_words", "name": "Locative at"},
+                    "concepts": [
+                        {
+                            "id": "at-place",
+                            "preposition": "at",
+                            "place": "<Places>",
+                            "pattern": "place -[case]-> preposition; preposition << place",
+                        }
+                    ],
+                },
+            ],
+        }
+    ).compile()
+    analysis = _ud_sentence(
+        "at book",
+        [
+            ("at", "at", "ADP", {}, "case", 1),
+            ("book", "book", "NOUN", {"Number": "Sing"}, "root", 1),
+        ],
+    )
+    report = analyze_passage(inventory, analysis)
+    assert report.matched_skills == []
+
+
+def test_propose_annotations_preserves_multi_sense_ambiguity():
+    """Finding 4: both valid noun senses of 'book' stay available to the author."""
+    inventory = _wrapper_free_inventory()
+    analysis = _ud_sentence(
+        "The book.",
+        [
+            ("The", "the", "DET", {}, "det", 1),
+            ("book", "book", "NOUN", {"Number": "Sing"}, "root", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    proposals = propose_annotations(inventory, analysis.text, analysis=analysis)
+    assert proposals.valid_candidate_count == 2
+    assert proposals.state == "ambiguous"
+
+
+def test_peripheral_edges_remain_visible_in_report():
+    inventory = _wrapper_free_inventory()
+    analysis = _ud_sentence(
+        "Work, work.",
+        [
+            ("Work", "work", "VERB", {}, "root", 0),
+            (",", ",", "PUNCT", {}, "punct", 0),
+            ("work", "work", "VERB", {}, "parataxis", 0),
+            (".", ".", "PUNCT", {}, "punct", 0),
+        ],
+    )
+    report = analyze_passage(inventory, analysis)
+    assert report.unexplained_core_edges == []
+    assert [e.message for e in report.peripheral_edges] == ["Work -[parataxis]-> work"]
+
+
+@pytest.mark.parametrize(
+    "task,exercise,expected_new",
+    [
+        ("location", "OWN-LOCATION", {"i-am-2", "at-place-2", "the-place", "cafe"}),
+        ("work-update", "OFTEN-WORKS", {"often", "frequency-before"}),
+        ("work-update", "OFTEN-THERE", {"frequency-after"}),
+        ("work-update", "WORKING-NOW", {"progressive"}),
+        ("team-update", "THEY-WORK", {"they", "plural-present"}),
+        ("team-update", "TEAM-WORKS", {"and-people"}),
+        ("ask-location", "ASK-COLLEAGUE", {"the-person", "colleague"}),
+    ],
+)
+def test_work_location_acceptance_gate_checkpoints_and_withholding(task, exercise, expected_new):
+    """Acceptance gate: Work Location sentences close at their real checkpoints and fail when withheld."""
+    course = CourseWorkspace.from_level(Path(__file__).resolve().parents[1] / "courses" / "work-location")
+    session = text_context_session(course, "main")
+    location = TextLocation(level="main", task_id=f"work-location.{task}", lesson_type="core", exercise_id=exercise)
+    material = text_context(course, location, _session=session)
+    prepared = material.available_concept_refs | material.presentation_target_refs
+    refs = {session.graph.resolve_ref(name) for name in expected_new}
+    assert refs <= prepared
+
+    after = propose_annotations(
+        session.context.target_inventory,
+        material.text,
+        level="main",
+        analysis=material.linguistic_analysis.analysis,
+        prepared=prepared,
+        _matcher=session.matcher(material.linguistic_analysis),
+    )
+    assert after.valid_candidate_count >= 1
+
+    for withheld in refs:
+        without = propose_annotations(
+            session.context.target_inventory,
+            material.text,
+            level="main",
+            analysis=material.linguistic_analysis.analysis,
+            prepared=prepared - {withheld},
+            _matcher=session.matcher(material.linguistic_analysis),
+        )
+        assert without.valid_candidate_count == 0
+
+
+def test_unknown_name_leaves_surrounding_grammar_detectable():
+    course = CourseWorkspace.from_level(Path(__file__).resolve().parents[1] / "courses" / "work-location")
+    inventory = course.focus_view.context().target_inventory
+    graph = ProviderGraph(inventory, "main")
+    analysis = _ud_sentence(
+        "Lukas works at the office.",
+        [
+            ("Lukas", "Lukas", "PROPN", {"Number": "Sing"}, "nsubj", 1),
+            ("works", "work", "VERB", {"Number": "Sing", "Person": "3", "Tense": "Pres", "VerbForm": "Fin"}, "root", 1),
+            ("at", "at", "ADP", {}, "case", 4),
+            ("the", "the", "DET", {}, "det", 4),
+            ("office", "office", "NOUN", {"Number": "Sing"}, "obl", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    report = analyze_passage(inventory, analysis, level="main")
+    assert [t.text for t in report.unmatched_tokens] == ["Lukas"]
+    matched_ids = {graph.definition(m.concept_ref).authoring_id for m in report.matched_skills}
+    assert {"at-place-2", "the-place"} <= matched_ids
+
+
+def test_load_passages_from_path_formats(tmp_path):
+    source_dir = tmp_path / "source-data"
+    source_dir.mkdir()
+    (tmp_path / "analysis").mkdir()
+    (tmp_path / "analysis" / "ignored.json").write_text('["Should be skipped."]', encoding="utf-8")
+    (source_dir / "tuples.json").write_text(
+        json.dumps([["cat", 1, 1, "A cat sits."], ["cat", 1, 2, "It waits."], ["shop", 1, 1, "Hello."]]),
+        encoding="utf-8",
+    )
+    (source_dir / "mapping.json").write_text(
+        json.dumps({"dialogue": ["Hi.", "How are you?"]}),
+        encoding="utf-8",
+    )
+    (source_dir / "list.json").write_text(json.dumps(["One line.", "Two lines."]), encoding="utf-8")
+    md_file = tmp_path / "notes.md"
+    md_file.write_text("# Title\n\n## First\nHello world. Bye.\n\n## Second\nGood morning.\n", encoding="utf-8")
+
+    dir_passages = load_passages_from_path(tmp_path)
+    assert [(p.name, len(p.sentences)) for p in dir_passages] == [
+        ("list", 2),
+        ("dialogue", 2),
+        ("cat", 2),
+        ("shop", 1),
+    ]
+    md_passages = load_passages_from_path(md_file)
+    assert [(p.name, list(p.sentences)) for p in md_passages] == [
+        ("First", ["Hello world.", "Bye."]),
+        ("Second", ["Good morning."]),
+    ]
+
+
+def test_analyze_passage_corpus_aggregates_stats(tmp_path):
+    course = CourseWorkspace.from_level(Path(__file__).resolve().parents[1] / "courses" / "work-location")
+    inventory = course.focus_view.context().target_inventory
+    passage_file = tmp_path / "sample.json"
+    passage_file.write_text(json.dumps(["Lukas works at the office."]), encoding="utf-8")
+    passages = load_passages_from_path(passage_file)
+
+    analysis = _ud_sentence(
+        "Lukas works at the office.",
+        [
+            ("Lukas", "Lukas", "PROPN", {"Number": "Sing"}, "nsubj", 1),
+            ("works", "work", "VERB", {"Number": "Sing", "Person": "3", "Tense": "Pres", "VerbForm": "Fin"}, "root", 1),
+            ("at", "at", "ADP", {}, "case", 4),
+            ("the", "the", "DET", {}, "det", 4),
+            ("office", "office", "NOUN", {"Number": "Sing"}, "obl", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    report = analyze_passage_corpus(inventory, passages, lambda _s: analysis, level="main", top_n=5)
+    assert report.passage_count == 1
+    assert report.sentence_count == 1
+    assert report.content_token_count == 5
+    assert report.matched_token_count == 4
+    assert [m.lemma for m in report.top_missing_lemmas] == ["lukas"]
+    assert report.passages[0].name == "sample"
+
+
+def test_without_constraint_blocks_negated_and_auxiliary_clauses():
+    inventory = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "test",
+            "language": "en",
+            "concept_sets": [
+                {
+                    "name": "Present simple",
+                    "kind": "skill",
+                    "skill": {"type": "morphology", "name": "Present simple"},
+                    "concepts": [
+                        {
+                            "id": "affirmative-present",
+                            "text": "they <Verb>",
+                            "pattern": "verb -[nsubj]-> subject; subject << verb",
+                            "without": "verb -[aux|aux:pass]-> _; verb -[advmod]-> not/n't",
+                            "subject": "they",
+                            "verb": "<VERB, VerbForm=Fin, Tense=Pres>",
+                        }
+                    ],
+                },
+            ],
+        }
+    ).compile()
+    affirmative = _ud_sentence(
+        "They work.",
+        [
+            ("They", "they", "PRON", {"Number": "Plur", "Person": "3"}, "nsubj", 1),
+            ("work", "work", "VERB", {"Tense": "Pres", "VerbForm": "Fin"}, "root", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    negated = _ud_sentence(
+        "They don't work.",
+        [
+            ("They", "they", "PRON", {"Number": "Plur", "Person": "3"}, "nsubj", 3),
+            ("do", "do", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 3),
+            ("n't", "not", "PART", {"Polarity": "Neg"}, "advmod", 3),
+            ("work", "work", "VERB", {"Tense": "Pres", "VerbForm": "Fin"}, "root", 3),
+            (".", ".", "PUNCT", {}, "punct", 3),
+        ],
+    )
+    assert len(analyze_passage(inventory, affirmative).matched_skills) == 1
+    assert len(analyze_passage(inventory, negated).matched_skills) == 0
+
+
+def test_specificity_pruning_supersedes_generic_subset_but_keeps_composition():
+    inventory = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "test",
+            "language": "en",
+            "concept_sets": [
+                {
+                    "name": "Direct object",
+                    "kind": "skill",
+                    "skill": {"type": "word_order", "name": "Direct object"},
+                    "concepts": [
+                        {
+                            "id": "generic-obj",
+                            "text": "<Verb> <Obj>",
+                            "pattern": "verb -[obj]-> obj",
+                            "verb": "<VERB>",
+                            "obj": "<NOUN|PRON>",
+                        }
+                    ],
+                },
+                {
+                    "name": "Object relative",
+                    "kind": "skill",
+                    "skill": {"type": "syntax", "name": "Object relative"},
+                    "concepts": [
+                        {
+                            "id": "obj-relcl",
+                            "text": "<Noun> that <Clause>",
+                            "pattern": "noun -[acl:relcl]-> verb; verb -[obj]-> rel",
+                            "noun": "<NOUN>",
+                            "verb": "<VERB>",
+                            "rel": "that",
+                        }
+                    ],
+                },
+                {
+                    "name": "Passive",
+                    "kind": "skill",
+                    "skill": {"type": "syntax", "name": "Passive"},
+                    "concepts": [
+                        {
+                            "id": "passive-be",
+                            "text": "was <Participle>",
+                            "pattern": "verb -[aux:pass]-> aux; verb -[nsubj:pass]-> subj",
+                            "verb": "<VERB>",
+                            "aux": "was",
+                            "subj": "<NOUN|PRON>",
+                        }
+                    ],
+                },
+                {
+                    "name": "Subject relative",
+                    "kind": "skill",
+                    "skill": {"type": "syntax", "name": "Subject relative"},
+                    "concepts": [
+                        {
+                            "id": "subj-relcl",
+                            "text": "<Noun> that <Verb>",
+                            "pattern": "noun -[acl:relcl]-> verb; verb -[nsubj|nsubj:pass]-> rel",
+                            "noun": "<NOUN>",
+                            "verb": "<VERB>",
+                            "rel": "that",
+                        }
+                    ],
+                },
+            ],
+        }
+    ).compile()
+    graph = ProviderGraph(inventory)
+
+    # 1. Generic verb-[obj]->obj is strictly subsumed by obj-relcl and pruned.
+    obj_rel = _ud_sentence(
+        "the book that I read",
+        [
+            ("the", "the", "DET", {}, "det", 1),
+            ("book", "book", "NOUN", {}, "root", 1),
+            ("that", "that", "PRON", {}, "obj", 4),
+            ("I", "I", "PRON", {}, "nsubj", 4),
+            ("read", "read", "VERB", {}, "acl:relcl", 1),
+        ],
+    )
+    matched_obj_rel = {graph.definition(m.concept_ref).authoring_id for m in analyze_passage(inventory, obj_rel).matched_skills}
+    assert matched_obj_rel == {"obj-relcl"}
+
+    # 2. Compositional overlap (subject relative + passive) has neither edge set a subset of the other: BOTH kept.
+    comp = _ud_sentence(
+        "the letter that was sent",
+        [
+            ("the", "the", "DET", {}, "det", 1),
+            ("letter", "letter", "NOUN", {}, "root", 1),
+            ("that", "that", "PRON", {}, "nsubj:pass", 4),
+            ("was", "be", "AUX", {}, "aux:pass", 4),
+            ("sent", "send", "VERB", {}, "acl:relcl", 1),
+        ],
+    )
+    matched_comp = {graph.definition(m.concept_ref).authoring_id for m in analyze_passage(inventory, comp).matched_skills}
+    assert matched_comp == {"subj-relcl", "passive-be"}
+
+
+def test_german_inverted_v2_modal_and_citation_article_plurale_tantum():
+    """German V2/Yes-No inversion (Kannst du), citation-article nouns (die Kopfschmerzen),
+    and verbal UD skills (ich habe) licensing conjugated verbs without blocking object edges."""
+    inventory = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "de-regression",
+            "language": "de",
+            "concept_sets": [
+                {
+                    "name": "Lexical",
+                    "kind": "lexical",
+                    "concepts": [
+                        {"id": "ich", "text": "ich", "sense": "I", "pos": "pronoun"},
+                        {"id": "du", "text": "du", "sense": "you", "pos": "pronoun"},
+                        {"id": "haben", "text": "haben", "sense": "have", "pos": "verb"},
+                        {"id": "schwimmen", "text": "schwimmen", "sense": "swim", "pos": "verb"},
+                        {"id": "kopfschmerzen", "text": "die Kopfschmerzen", "sense": "headache", "pos": "noun"},
+                    ],
+                },
+                {
+                    "name": "Können",
+                    "kind": "skill",
+                    "skill": {"type": "morphology", "name": "du kannst"},
+                    "concepts": [
+                        {
+                            "id": "du-kannst",
+                            "text": "du kannst",
+                            "pattern": {
+                                "any_of": [
+                                    "action -[nsubj]-> subject; action -[aux]-> modal; subject << modal",
+                                    "action -[nsubj]-> subject; action -[aux]-> modal; modal << subject",
+                                ]
+                            },
+                            "subject": "du",
+                            "modal": "kannst",
+                            "action": "<VERB>",
+                        }
+                    ],
+                },
+                {
+                    "name": "Haben",
+                    "kind": "skill",
+                    "skill": {"type": "morphology", "name": "ich habe"},
+                    "concepts": [
+                        {
+                            "id": "ich-habe",
+                            "text": "ich habe",
+                            "pattern": "verb -[nsubj]-> subject; subject << verb",
+                            "subject": "ich",
+                            "verb": "habe",
+                        }
+                    ],
+                },
+                {
+                    "name": "Verb mit Objekt",
+                    "kind": "skill",
+                    "skill": {"type": "construction", "name": "Akkusativobjekt"},
+                    "concepts": [
+                        {
+                            "id": "verb-obj",
+                            "pattern": "verb -[obj]-> object",
+                            "verb": "<VERB|AUX>",
+                            "object": "<NOUN>",
+                        }
+                    ],
+                },
+            ],
+        }
+    ).compile()
+
+    # 1. Inverted Yes/No modal: 'Kannst du schwimmen?' matches 'du kannst' despite reversed surface order.
+    inv_analysis = _ud_sentence(
+        "Kannst du schwimmen?",
+        [
+            ("Kannst", "können", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 2),
+            ("du", "du", "PRON", {"Case": "Nom", "Number": "Sing", "Person": "2"}, "nsubj", 2),
+            ("schwimmen", "schwimmen", "VERB", {"VerbForm": "Inf"}, "root", 2),
+            ("?", "?", "PUNCT", {}, "punct", 2),
+        ],
+    )
+    inv_res = validate_annotation(
+        inventory,
+        "[Kannst du](concept:du-kannst) [schwimmen](concept:schwimmen)?",
+        analysis=inv_analysis,
+    )
+    assert inv_res.issues == []
+
+    # 2. Bare plurale tantum 'Kopfschmerzen' (canonical 'die Kopfschmerzen') needs no plural rule,
+    #    and '[Ich habe]' (verbal UD skill) does not block 'verb-obj' from explaining 'habe -[obj]-> Kopfschmerzen'.
+    health_analysis = _ud_sentence(
+        "Ich habe Kopfschmerzen.",
+        [
+            ("Ich", "ich", "PRON", {"Case": "Nom", "Number": "Sing", "Person": "1"}, "nsubj", 1),
+            ("habe", "haben", "VERB", {"Number": "Sing", "Person": "1", "Tense": "Pres", "VerbForm": "Fin"}, "root", 1),
+            ("Kopfschmerzen", "Kopfschmerzen", "NOUN", {"Case": "Acc", "Number": "Plur"}, "obj", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    health_res = validate_annotation(
+        inventory,
+        "[Ich habe](concept:ich-habe) [Kopfschmerzen](concept:kopfschmerzen).",
+        analysis=health_analysis,
+    )
+    assert health_res.issues == []
+    assert any(m.concept_ref.endswith("verb-obj") or "verb-obj" in m.concept_ref for m in health_res.dependency_matches)
+
+
+@pytest.mark.skipif(importlib.util.find_spec("spacy_udpipe") is None, reason="spacy-udpipe not installed")
+@pytest.mark.parametrize(
+    "lang,text,expected_deps",
+    [
+        ("en", "She works at the office.", {"nsubj", "case", "det", "obl"}),
+        ("de", "Sie arbeitet im Büro.", {"nsubj", "obl"}),
+        ("fr", "Elle travaille au bureau.", {"nsubj", "obl"}),
+    ],
+)
+def test_live_udpipe_multilingual_ud_v2_parity(lang, text, expected_deps):
+    analyses = udpipe_analyses([text], language=lang)
+    assert len(analyses) == 1
+    deps = {t.dependency.split(":")[0] for t in analyses[0].tokens if t.dependency}
+    assert expected_deps <= deps
+
+
+def test_skills_by_level_shadows_redundant_higher_level_and_duplicate_footprints():
+    """Higher-level semantic sub-senses with identical token footprints to an earlier level
+    should not inflate skills_by_level, and duplicate same-level footprints count once."""
+    inventory = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "cefr",
+            "language": "en",
+            "concept_sets": [
+                {
+                    "name": "A1 Location",
+                    "kind": "skill",
+                    "level": "a1",
+                    "skill": {"type": "syntax", "name": "Location in"},
+                    "concepts": [
+                        {
+                            "id": "in-place",
+                            "text": "in <place>",
+                            "pattern": "noun -[case]-> prep; prep << noun",
+                            "prep": "in",
+                            "noun": "<NOUN|PROPN>",
+                        }
+                    ],
+                },
+                {
+                    "name": "A2 Image Location",
+                    "kind": "skill",
+                    "level": "a2",
+                    "skill": {"type": "syntax", "name": "Image in"},
+                    "concepts": [
+                        {
+                            "id": "in-image",
+                            "text": "in <image>",
+                            "pattern": "noun -[case]-> prep; prep << noun",
+                            "prep": "in",
+                            "noun": "<NOUN|PROPN>",
+                        }
+                    ],
+                },
+                {
+                    "name": "A2 Material Of",
+                    "kind": "skill",
+                    "level": "a2",
+                    "skill": {"type": "syntax", "name": "Material of"},
+                    "concepts": [
+                        {
+                            "id": "of-material",
+                            "text": "of <material>",
+                            "pattern": "noun -[case]-> prep; prep << noun",
+                            "prep": "of",
+                            "noun": "<NOUN>",
+                        },
+                        {
+                            "id": "of-whole",
+                            "text": "of <whole>",
+                            "pattern": "noun -[case]-> prep; prep << noun",
+                            "prep": "of",
+                            "noun": "<NOUN>",
+                        },
+                    ],
+                },
+            ],
+        }
+    ).compile()
+
+    in_madrid = _ud_sentence(
+        "in Madrid",
+        [
+            ("in", "in", "ADP", {}, "case", 1),
+            ("Madrid", "Madrid", "PROPN", {}, "root", 1),
+        ],
+    )
+    rep_in = analyze_passage(inventory, in_madrid, level="a2")
+    assert rep_in.skills_by_level == {"a1": 1}
+
+    of_coffee = _ud_sentence(
+        "of coffee",
+        [
+            ("of", "of", "ADP", {}, "case", 1),
+            ("coffee", "coffee", "NOUN", {}, "root", 1),
+        ],
+    )
+    rep_of = analyze_passage(inventory, of_coffee, level="a2")
+    assert rep_of.skills_by_level == {"a2": 1}

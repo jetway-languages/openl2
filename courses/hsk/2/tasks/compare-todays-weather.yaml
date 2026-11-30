@@ -1,0 +1,122 @@
+task: hsk.2.zh-cn.compare-todays-weather
+outcome: compare today's weather with yesterday's in a short exchange
+level_outcome_refs:
+- weather
+register: informal
+lessons:
+- type: core
+  title: 昨天很冷，但今天很舒服。
+  concepts:
+  - 晴
+  - 阴
+  - 舒服
+  - zh-concept-39
+  - zh-concept-28
+  - zh-concept-27
+  - zh-concept-29
+  exercises:
+  - type: utterance
+    id: ex_35dacbe3
+    text: 今天晴。
+    annotated_text: '[今天](concept:今天)[晴](concept:晴)。'
+  - type: utterance
+    id: ex_69c0c825
+    text: 昨天阴。
+    annotated_text: '[昨天](concept:昨天)[阴](concept:阴)。'
+  - type: presentation
+    presentation_concepts:
+    - zh-concept-39
+    id: ex_61585f5e
+    explanation: '`比` introduces the person or thing used as the comparison standard; the description follows that standard. `今天比昨天舒服` means “Today feels more comfortable than yesterday.”'
+    text: 今天比昨天舒服。
+    annotated_text: '[今天](concept:今天)[比[昨天](concept:昨天)[舒服](concept:舒服)](concept:zh-concept-39)。'
+  - type: utterance
+    id: ex_d98a62af
+    text: 今天晴，昨天阴。今天比昨天舒服。
+    annotated_text: '[今天](concept:今天)[晴](concept:晴)，[昨天](concept:昨天)[阴](concept:阴)。[今天](concept:今天)[比[昨天](concept:昨天)[舒服](concept:舒服)](concept:zh-concept-39)。'
+  - type: presentation
+    presentation_concepts:
+    - zh-concept-28
+    id: ex_d86a56d4
+    explanation: '`但` means “but” and introduces a contrast. It is a shorter form of `但是`.'
+    text: 昨天很冷，但今天很舒服。
+    annotated_text: '[昨天](concept:昨天)[很[冷](concept:冷)](concept:zh-concept-21)，[但[今天](concept:今天)[很[舒服](concept:舒服)](concept:zh-concept-21)](concept:zh-concept-28)。'
+  - type: presentation
+    presentation_concepts:
+    - zh-concept-29
+    - zh-concept-27
+    id: ex_d86a56d4_focus2
+    explanation: '`虽然` introduces a fact, and `但是` introduces something that holds despite it. The speaker wants to go for tea even though it is cold.'
+    text: 虽然很冷，但是我想去喝茶。
+    annotated_text: '[虽然[很[冷](concept:冷)](concept:zh-concept-21)](concept:zh-concept-29)，[但是[我](concept:我)[想[去](concept:去)[喝](concept:喝)[茶](concept:茶)](concept:zh-concept-12)](concept:zh-concept-27)。'
+  - type: utterance
+    id: ex_c440332e
+    text: 昨天很热，但今天不热。
+    annotated_text: '[昨天](concept:昨天)[很[热](concept:热)](concept:zh-concept-21)，[但[今天](concept:今天)[不](concept:不)[热](concept:热)](concept:zh-concept-28)。'
+  - type: utterance
+    id: ex_4fb110b8
+    text: 虽然今天很冷，但是我想去喝茶。
+    annotated_text: '[虽然[今天](concept:今天)[很[冷](concept:冷)](concept:zh-concept-21)](concept:zh-concept-29)，[但是[我](concept:我)[想[去](concept:去)[喝](concept:喝)[茶](concept:茶)](concept:zh-concept-12)](concept:zh-concept-27)。'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: 看天气决定出门
+    setting: Yesterday was cloudy and cold. Today is sunny but cold. Compare the days and decide whether to go for tea.
+    turns:
+    - role: friend
+      text: 今天天气怎么样？
+      annotated_text: '[[今天](concept:今天)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
+    - role: learner
+      expect: 虽然今天晴，但是很冷。
+      expect_annotated_text: '[虽然[今天](concept:今天)[晴](concept:晴)](concept:zh-concept-29)，[但是[很[冷](concept:冷)](concept:zh-concept-21)](concept:zh-concept-27)。'
+    - role: friend
+      text: 今天比昨天舒服吗？
+      annotated_text: '[今天](concept:今天)[比[昨天](concept:昨天)[舒服](concept:舒服)](concept:zh-concept-39)[吗](concept:吗)？'
+    - role: learner
+      expect: 今天比昨天舒服，昨天阴。
+      expect_annotated_text: '[今天](concept:今天)[比[昨天](concept:昨天)[舒服](concept:舒服)](concept:zh-concept-39)，[昨天](concept:昨天)[阴](concept:阴)。'
+    - role: friend
+      text: 我们去喝茶，好吗？
+      annotated_text: '[我们](concept:我们)[去](concept:去)[喝](concept:喝)[茶](concept:茶)，[好](concept:好)[吗](concept:吗)？'
+    - role: learner
+      expect: 好，我也想喝茶。
+      expect_annotated_text: '[好](concept:好-2)，[我](concept:我)[也](concept:也)[想[喝](concept:喝)[茶](concept:茶)](concept:zh-concept-12)。'
+- type: listening
+  name: weather-comparison-chat
+  title: 今天和昨天的天气
+  introduction: Listen to two friends comparing today’s weather with yesterday’s.
+  speakers:
+  - id: a
+    name: 李月
+    voice_gender: female
+  - id: b
+    name: 王明
+    voice_gender: male
+  cues:
+  - id: hsk2-weather-listen-1
+    speaker: a
+    text: 今天天气怎么样？
+    annotated_text: '[[今天](concept:今天)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
+  - id: hsk2-weather-listen-2
+    speaker: b
+    text: 虽然今天晴，但是有点儿冷。
+    annotated_text: '[虽然[今天](concept:今天)[晴](concept:晴)](concept:zh-concept-29)，[但是[有点儿](concept:有点儿)[冷](concept:冷)](concept:zh-concept-27)。'
+  - id: hsk2-weather-listen-3
+    speaker: a
+    text: 昨天阴，今天比昨天舒服吗？
+    annotated_text: '[昨天](concept:昨天)[阴](concept:阴)，[今天](concept:今天)[比[昨天](concept:昨天)[舒服](concept:舒服)](concept:zh-concept-39)[吗](concept:吗)？'
+  - id: hsk2-weather-listen-4
+    speaker: b
+    text: 今天比昨天舒服。
+    annotated_text: '[今天](concept:今天)[比[昨天](concept:昨天)[舒服](concept:舒服)](concept:zh-concept-39)。'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: What is today’s weather like?
+    reference_answer: Sunny, though a bit cold.
+  - question_language: instruction
+    response_language: instruction
+    question: Which day is more comfortable, today or yesterday?
+    reference_answer: Today.

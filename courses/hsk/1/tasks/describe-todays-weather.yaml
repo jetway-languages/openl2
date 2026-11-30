@@ -1,0 +1,136 @@
+task: hsk.1.zh-cn.describe-todays-weather
+outcome: describe local weather and ask about the weather in another city
+level_outcome_refs:
+- weather
+register: informal
+lessons:
+- type: core
+  title: 今天天气很好。
+  concepts:
+  - 天气
+  - 热
+  - 冷
+  - 下雨
+  - zh-concept-24
+  - 还
+  - shanghai-city
+  exercises:
+  - type: utterance
+    id: ex_bec436ab
+    text: 今天天气很好。
+    annotated_text: '[今天](concept:今天)[天气](concept:天气)[很[好](concept:好)](concept:zh-concept-21)。'
+  - type: utterance
+    id: ex_5e6ccce8
+    text: 北京很热。
+    annotated_text: '[北京](concept:北京)[很[热](concept:热)](concept:zh-concept-21)。'
+  - type: presentation
+    presentation_concepts:
+    - shanghai-city
+    id: ex_4053ecb2
+    explanation: '`上海` is Shanghai, a city in eastern China.'
+    text: 上海很冷。
+    annotated_text: '[上海](concept:shanghai-city)[很[冷](concept:冷)](concept:zh-concept-21)。'
+  - type: utterance
+    id: ex_dd8c5a09
+    text: 上海下雨。
+    annotated_text: '[上海](concept:shanghai-city)[下雨](concept:下雨)。'
+  - type: utterance
+    id: ex_eaa662b2
+    text: 今天上海不下雨。
+    annotated_text: '[今天](concept:今天)[上海](concept:shanghai-city)[不](concept:不)[下雨](concept:下雨)。'
+  - type: presentation
+    presentation_concepts:
+    - zh-concept-24
+    id: ex_bf4d3c7d
+    explanation: '`怎么样` asks what something is like or how it is going. After `天气`, it asks about the weather.'
+    text: 今天天气怎么样？
+    annotated_text: '[[今天](concept:今天)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
+  - type: utterance
+    id: ex_hsk1_weather_cold
+    text: 今天很冷。
+    annotated_text: '[今天](concept:今天)[很[冷](concept:冷)](concept:zh-concept-21)。'
+  - type: utterance
+    id: ex_hsk1_weather_rain
+    text: 下雨。
+    annotated_text: '[下雨](concept:下雨)。'
+  - type: utterance
+    id: ex_hsk1_weather_question
+    text: 上海天气怎么样？
+    annotated_text: '[[上海](concept:shanghai-city)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
+  - type: utterance
+    id: ex_hsk1_weather_also
+    text: 今天很冷，还下雨。
+    annotated_text: '[今天](concept:今天)[很[冷](concept:冷)](concept:zh-concept-21)，[还](concept:还)[下雨](concept:下雨)。'
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 打电话聊天气
+    setting: You are in Beijing, speaking to a friend in Shanghai about the weather.
+    turns:
+    - role: partner
+      text: 北京天气怎么样？
+      annotated_text: '[[北京](concept:北京)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
+    - role: learner
+      expect: 北京很热，还下雨。
+      expect_annotated_text: '[北京](concept:北京)[很[热](concept:热)](concept:zh-concept-21)，[还](concept:还)[下雨](concept:下雨)。'
+    - role: partner
+      text: 上海不下雨。
+      annotated_text: '[上海](concept:shanghai-city)[不](concept:不)[下雨](concept:下雨)。'
+    - role: learner
+      expect: 上海天气怎么样？
+      expect_annotated_text: '[[上海](concept:shanghai-city)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
+    - role: partner
+      text: 上海很冷。
+      annotated_text: '[上海](concept:shanghai-city)[很[冷](concept:冷)](concept:zh-concept-21)。'
+    - role: learner
+      expect: 你现在冷吗？
+      expect_annotated_text: '[你](concept:你)[现在](concept:现在)[冷](concept:冷)[吗](concept:吗)？'
+    - role: partner
+      text: 我现在不冷。
+      annotated_text: '[我](concept:我)[现在](concept:现在)[不](concept:不)[冷](concept:冷)。'
+- type: expansion
+  title: 今天有雨。
+  name: weather timing and degree
+  concepts:
+  - 雪
+  - 雨
+  - 早
+  - 有点儿
+  exercises:
+  - type: utterance
+    id: ex_98773489
+    text: 今天有雨。
+    annotated_text: '[今天](concept:今天)[有](concept:有)[雨](concept:雨)。'
+  - type: utterance
+    id: ex_3dcb60c1
+    text: 现在很早。
+    annotated_text: '[现在](concept:现在)[很[早](concept:早)](concept:zh-concept-21)。'
+  - type: utterance
+    id: ex_e3f64fda
+    text: 今天有雪。
+    annotated_text: '[今天](concept:今天)[有](concept:有)[雪](concept:雪)。'
+  - type: utterance
+    id: ex_d7766663
+    text: 今天有点儿冷。
+    annotated_text: '[今天](concept:今天)[有点儿](concept:有点儿)[冷](concept:冷)。'
+  - type: utterance
+    id: ex_ab733694
+    text: 有点儿冷。
+    annotated_text: '[有点儿](concept:有点儿)[冷](concept:冷)。'
+  - type: utterance
+    id: ex_hsk1_rain_now
+    text: 明天有雨。
+    annotated_text: '[明天](concept:明天)[有](concept:有)[雨](concept:雨)。'
+  - type: utterance
+    id: ex_hsk1_snow_trip
+    text: 明天有雪。
+    annotated_text: '[明天](concept:明天)[有](concept:有)[雪](concept:雪)。'
+  - type: utterance
+    id: ex_hsk1_too_early
+    text: 现在不早。
+    annotated_text: '[现在](concept:现在)[不](concept:不)[早](concept:早)。'
+  - type: utterance
+    id: ex_hsk1_degree_water
+    text: 今天有点儿热。
+    annotated_text: '[今天](concept:今天)[有点儿](concept:有点儿)[热](concept:热)。'

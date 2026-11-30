@@ -1,0 +1,119 @@
+object: skill
+rules:
+- id: skill.capability
+  requirement: >-
+    A Skill is one independently teachable and assessable grammatical ability, not a topic, vocabulary
+    category, course unit, activity, or metadata group.
+  finding:
+    warn_when: >-
+      The Skill is a topic, vocabulary grouping, example, or administrative label rather than an assessable
+      ability.
+- id: skill.decomposition
+  requirement: >-
+    One concise teaching instruction, practice design, and correction rubric cover the Skill. Split
+    operations that need materially different teaching or correction (such as regular rules vs. irregular
+    recall). Keep alternatives together when choosing among them is the ability, and keep inseparable
+    constraints embedded in the pattern rather than fragmenting bounded paradigms.
+  finding:
+    warn_when: >-
+      The Skill combines independently taught operations or fragments one coherent capability into unusable
+      pieces.
+- id: skill.type
+  requirement: >-
+    The Skill type matches the assessed learner operation, chosen in order from: clause_linking,
+    word_order, morphology, construction, function_words, then syntax.
+  finding:
+    warn_when: >-
+      The Concepts clearly require a different supported type rather than a merely plausible alternative.
+    error_when: >-
+      The declared type makes the Skill unusable or likely to generate invalid exercises.
+- id: skill.transfer
+  applies_when: The Skill represents a productive capability rather than a bounded set of exact forms.
+  requirement: >-
+    A productive Skill exposes the shared operation, fixed wording, and constrained variable slots so
+    learners can transfer it to new vocabulary and contexts, rather than encoding incidental sentences
+    or relying on unstated constraints.
+  finding:
+    warn_when: >-
+      Supposedly productive learning is represented only by incidental sentences, hidden grammatical
+      choices, or unsupported constraint claims.
+- id: skill.name
+  requirement: >-
+    The Skill name is in the target language, states the learner ability clearly, and accurately predicts
+    all and only its Concepts.
+  finding:
+    warn_when: >-
+      The name is not in the target language, is unclear or implementation-oriented, or is materially
+      broader or narrower than its Concepts.
+- id: skill.concepts
+  requirement: >-
+    Every member is a target-language form, pattern, or paradigm cell assessed by this Skill, ordered
+    pedagogically. Add a sense whenever text plus Skill could identify more than one function; combine
+    same-text functions only when learner response and correction are identical.
+  finding:
+    warn_when: >-
+      A member belongs to another operation, is independently lexical, is an incidental example, or remains
+      ambiguous without a sense.
+    error_when: >-
+      A Concept mismatch makes the Skill unusable for coherent teaching or assessment.
+- id: skill.morphology
+  applies_when: The Skill type is morphology.
+  requirement: >-
+    Morphology Concepts expose the exact inflectional, agreement, auxiliary, or case choice being assessed.
+    Use patterns for productive rules and exact forms for irregulars or bounded targets. Preserve distinct
+    person-associated conjugation targets even when endings coincide (combining pronouns like he/she/it only
+    when form and correction coincide). Keep conjugation targets focused on the verb form; complements,
+    adjuncts, and clause order compose separately. Reuse participle operations across tense and passive
+    patterns where appropriate.
+  finding:
+    warn_when: >-
+      A target hides the assessed form choice, treats an irregular form as a productive rule, collapses
+      distinct person associations, or bundles unrelated complements. A regular exact form or repeated
+      ending across distinct persons is not itself a finding.
+- id: skill.function_words
+  applies_when: The Skill type is function_words.
+  requirement: >-
+    A function-word Concept exposes its grammatical or semantic complement rather than an ambiguous
+    isolated word. Standalone pronouns are valid when Skill and sense clearly identify person, number,
+    role, and register. Prepositions governed by a lexical head belong with that head in construction.
+  finding:
+    warn_when: >-
+      A Concept presents an ambiguous isolated function word or omits the complement needed to distinguish
+      its use.
+- id: skill.syntax
+  applies_when: The Skill type is syntax.
+  requirement: >-
+    A syntax Concept exposes the sentence-level operation named by the Skill in a specific instance or
+    productive pattern, including only the context needed to assess that operation.
+  finding:
+    warn_when: >-
+      A Concept is needlessly abstract, fails to expose the grammatical operation, or includes work from
+      another Skill.
+- id: skill.clause_linking
+  applies_when: The Skill type is clause_linking.
+  requirement: >-
+    A clause-linking Concept includes the connector and enough clause context to expose the grammatical
+    relationship. Require both clauses only when the operation depends on both; learning a connector's
+    meaning alone is lexical.
+  finding:
+    warn_when: >-
+      A Concept omits a clause or relationship needed to expose the learner's linking choice.
+- id: skill.word_order
+  applies_when: The Skill type is word_order.
+  requirement: >-
+    A word-order Concept shows the ordered constituents in a specific phrase or placeholder sequence,
+    retaining every constituent needed to expose the position constraint.
+  finding:
+    warn_when: >-
+      A Concept fails to expose the ordered constituents or conflates lexical selection or morphology
+      with ordering.
+- id: skill.construction
+  applies_when: The Skill type is construction.
+  requirement: >-
+    A construction preserves the governing head or fixed wording and enough context to assess its
+    grammatical constraint. Omit a construction Skill when a lexical or communicative sense already
+    specifies the practice.
+  finding:
+    warn_when: >-
+      A Concept hides the governing head or fixed wording, turns fixed language into a slot, or is not a
+      reusable form-and-meaning frame.

@@ -1,0 +1,803 @@
+concept_sets:
+- name: Domande con come
+  kind: skill
+  skill:
+    type: function_words
+    name: Domande con come
+  concepts:
+  - id: come-mezzo
+    text: come
+    sense: domanda il modo o il mezzo con cui si compie un’azione
+  - id: come-persona
+    text: come
+    sense: domanda le caratteristiche di una persona o di una cosa
+    pattern: w
+    w: <ADV|SCONJ, lemma=come>
+- name: Origine con di
+  kind: skill
+  skill:
+    type: function_words
+    name: Origine con di
+  concepts:
+  - id: di-origine
+    text: di <città>
+    sense: introduce la città di origine di una persona
+    pattern: obj -[case]-> prep; prep << obj
+    prep: di
+    obj: <PROPN>
+  - id: di-dove-origine
+    text: di dove
+    sense: domanda il luogo di origine di una persona
+    decomposition: di [dove](concept:dove)
+    pattern: wh -[case]-> prep; prep < wh
+    prep: di
+    wh: dove
+- name: Domande di luogo
+  kind: skill
+  skill:
+    type: function_words
+    name: Domande di luogo
+  concepts:
+  - id: dove
+    text: dove
+    sense: domanda il luogo
+    pattern: w
+    w: dove/dov'/dov’
+- name: Luogo con a
+  kind: skill
+  skill:
+    type: function_words
+    name: Luogo con a
+  concepts:
+  - id: a-citta
+    text: a <città>
+    sense: introduce una città come luogo in cui ci si trova o destinazione
+    pattern: obj -[case]-> prep; prep << obj
+    prep: a
+    obj: <PROPN>
+  - id: a-luogo-abituale
+    text: a <luogo abituale>
+    sense: indica casa o scuola come luogo o meta abituale senza articolo
+    pattern: obj -[case]-> prep; prep << obj
+    prep: a
+    obj: casa/scuola/letto/piedi/destra/sinistra
+- name: Coordinazione con e
+  kind: skill
+  skill:
+    type: function_words
+    name: Coordinazione con e
+  concepts:
+  - id: e
+    text: e
+    sense: collega elementi o aggiunge una domanda
+- name: Pronomi personali
+  kind: skill
+  skill:
+    type: function_words
+    name: Pronomi personali
+  concepts:
+  - id: tu
+    text: tu
+    sense: pronome soggetto di seconda persona singolare informale
+  - id: lui
+    text: lui
+    sense: pronome che identifica una persona maschile
+  - id: lei
+    text: lei
+    sense: pronome che identifica una persona femminile
+  - id: it2-subjectio
+    text: io
+    sense: 'pronome soggetto di prima persona singolare: chi parla'
+  - id: it2-subjectnoi
+    text: noi
+    sense: 'pronome soggetto di prima persona plurale: chi parla con altre persone'
+  - id: it2-subjectvoi
+    text: voi
+    sense: 'pronome soggetto di seconda persona plurale: più interlocutori'
+  - id: it2-subjectloro
+    text: loro
+    sense: 'pronome soggetto di terza persona plurale: altre persone'
+- name: Quantità interrogativa
+  kind: skill
+  skill:
+    type: function_words
+    name: Quantità interrogativa
+  concepts:
+  - id: quanti
+    text: quanti
+    sense: domanda la quantità di nomi maschili plurali
+  - id: quanto
+    text: quanto
+    sense: domanda una quantità o un prezzo
+  - id: quante
+    text: quante
+    sense: domanda il numero di elementi espressi da un nome femminile plurale
+- name: Mezzo con con
+  kind: skill
+  skill:
+    type: function_words
+    name: Mezzo con con
+  concepts:
+  - id: con-mezzo
+    text: con <strumento>
+    sense: indica lo strumento usato per compiere un’azione, non il compagno o un
+      ingrediente
+    pattern: obj -[case]-> prep; prep << obj
+    prep: con
+    obj: <NOUN>
+- name: Esclusione con senza
+  kind: skill
+  skill:
+    type: function_words
+    name: Esclusione con senza
+  concepts:
+  - id: senza
+    text: senza <ingrediente>
+    sense: indica un ingrediente da escludere da un cibo o una bevanda
+    pattern: obj -[case]-> prep; prep << obj
+    prep: senza
+    obj: <NOUN|PROPN|PRON>
+- name: Ingredienti con con
+  kind: skill
+  skill:
+    type: function_words
+    name: Ingredienti con con
+  concepts:
+  - id: con-ingrediente
+    text: con <ingrediente>
+    sense: indica un ingrediente incluso o aggiunto a un cibo o una bevanda
+    pattern: obj -[case]-> prep; prep << obj
+    prep: con
+    obj: <NOUN>
+- name: Alternative con o
+  kind: skill
+  skill:
+    type: function_words
+    name: Alternative con o
+  concepts:
+  - id: o
+    text: o
+    sense: propone alternative
+- name: Negazione con non
+  kind: skill
+  skill:
+    type: function_words
+    name: Negazione con non
+  concepts:
+  - id: non
+    text: non
+    sense: nega il verbo o la costruzione che segue
+- name: Dimostrativi
+  kind: skill
+  skill:
+    type: function_words
+    name: Dimostrativi
+  concepts:
+  - id: questo
+    text: questo
+    sense: dimostrativo maschile singolare che indica una persona o cosa vicina, da
+      solo o davanti al nome
+  - id: questa
+    text: questa
+    sense: dimostrativo femminile singolare che indica una persona o cosa vicina,
+      da solo o davanti al nome
+  - id: questi
+    text: questi
+    sense: dimostrativo maschile plurale che indica persone o cose vicine, da solo
+      o davanti al nome
+  - id: queste
+    text: queste
+    sense: dimostrativo femminile plurale che indica persone o cose vicine, da solo
+      o davanti al nome
+- name: Possessivi
+  kind: skill
+  skill:
+    type: function_words
+    name: Possessivi
+  concepts:
+  - id: mio
+    text: mio
+    sense: possessivo maschile singolare di prima persona
+  - id: mia
+    text: mia
+    sense: possessivo femminile singolare di prima persona
+  - id: tua
+    text: tua
+    sense: possessivo femminile singolare rivolto a una persona informale
+  - id: tuo
+    text: tuo
+    sense: possessivo maschile singolare rivolto a una persona informale
+  - id: miei
+    text: miei
+    sense: possessivo maschile plurale riferito a ciò che appartiene al parlante
+  - id: mie
+    text: mie
+    sense: possessivo femminile plurale riferito a ciò che appartiene al parlante
+  - id: tuoi
+    text: tuoi
+    sense: possessivo maschile plurale riferito a ciò che appartiene a un interlocutore
+      informale
+  - id: tue
+    text: tue
+    sense: possessivo femminile plurale riferito a ciò che appartiene a un interlocutore
+      informale
+  - id: it2-su0
+    text: suo
+    sense: possessivo maschile singolare riferito a ciò che appartiene a una terza
+      persona singolare
+  - id: it2-su1
+    text: sua
+    sense: possessivo femminile singolare riferito a ciò che appartiene a una terza
+      persona singolare
+  - id: it2-su2
+    text: suoi
+    sense: possessivo maschile plurale riferito a ciò che appartiene a una terza persona
+      singolare
+  - id: it2-su3
+    text: sue
+    sense: possessivo femminile plurale riferito a ciò che appartiene a una terza
+      persona singolare
+  - id: it2-nostr0
+    text: nostro
+    sense: possessivo maschile singolare riferito a ciò che appartiene al parlante
+      insieme ad altre persone
+  - id: it2-nostr1
+    text: nostra
+    sense: possessivo femminile singolare riferito a ciò che appartiene al parlante
+      insieme ad altre persone
+  - id: it2-nostr2
+    text: nostri
+    sense: possessivo maschile plurale riferito a ciò che appartiene al parlante insieme
+      ad altre persone
+  - id: it2-nostr3
+    text: nostre
+    sense: possessivo femminile plurale riferito a ciò che appartiene al parlante
+      insieme ad altre persone
+  - id: it2-vostr0
+    text: vostro
+    sense: possessivo maschile singolare riferito a ciò che appartiene a più interlocutori
+  - id: it2-vostr1
+    text: vostra
+    sense: possessivo femminile singolare riferito a ciò che appartiene a più interlocutori
+  - id: it2-vostr2
+    text: vostri
+    sense: possessivo maschile plurale riferito a ciò che appartiene a più interlocutori
+  - id: it2-vostr3
+    text: vostre
+    sense: possessivo femminile plurale riferito a ciò che appartiene a più interlocutori
+  - id: it2-loroposs
+    text: loro
+    sense: possessivo invariabile riferito a ciò che appartiene a più persone diverse
+      dal parlante e dagli interlocutori
+- name: Luogo con in
+  kind: skill
+  skill:
+    type: function_words
+    name: Luogo con in
+  concepts:
+  - id: in-luogo
+    text: in <luogo senza articolo>
+    sense: indica il luogo negli usi convenzionali senza articolo selezionati, come
+      in centro, in ufficio e in piazza
+    pattern: obj -[case]-> prep; prep << obj
+    prep: in
+    obj: <NOUN>
+  - id: in-paese
+    text: in <paese>
+    sense: introduce un paese come luogo, senza articolo con i nomi selezionati
+    pattern: obj -[case]-> prep; prep << obj
+    prep: in
+    obj: <PROPN>
+  - id: in-strada
+    text: in <nome di strada>
+    sense: indica la via in cui si trova o si abita, con il nome proprio completo
+      della strada senza articolo
+    pattern: obj -[case]-> prep; prep << obj
+    prep: in
+    obj: <PROPN|NOUN>
+- name: Articoli determinativi
+  kind: skill
+  skill:
+    type: function_words
+    name: Articoli determinativi
+  concepts:
+  - id: la
+    text: la
+    sense: articolo determinativo femminile singolare
+  - id: articolo-i
+    text: i
+    sense: articolo determinativo maschile plurale davanti ai nomi che al singolare
+      prendono il
+  - id: articolo-le
+    text: le
+    sense: articolo determinativo femminile plurale, anche davanti a vocale
+  - id: articolo-il
+    text: il
+    sense: articolo determinativo maschile singolare davanti a consonante ordinaria,
+      distinto da lo e l’
+  - id: articolo-lo
+    text: lo
+    sense: articolo determinativo maschile singolare davanti a s più consonante, z
+      e altri attacchi consonantici che richiedono lo
+  - id: articolo-l-eliso
+    text: l’
+    sense: articolo determinativo singolare maschile o femminile eliso davanti a vocale
+  - id: articolo-gli
+    text: gli
+    sense: articolo determinativo maschile plurale corrispondente a lo e l’ maschile
+- name: Tempo con a
+  kind: skill
+  skill:
+    type: function_words
+    name: Tempo con a
+  concepts:
+  - id: alle
+    text: alle <ora plurale>
+    sense: indica l’ora in cui avviene un evento, con a più le e un numero plurale
+      dell’ora
+    pattern: obj -[case]-> prep; prep << obj
+    prep: alle
+    obj: <NUM|NOUN>
+  - id: all-una
+    text: all’una
+    sense: indica che un evento avviene all’ora una, con a più l’una
+- name: Domande di tempo
+  kind: skill
+  skill:
+    type: function_words
+    name: Domande di tempo
+  concepts:
+  - id: quando
+    text: quando
+    sense: domanda il momento di un’azione
+- name: Destinazione con per
+  kind: skill
+  skill:
+    type: function_words
+    name: Destinazione con per
+  concepts:
+  - id: per-destinazione
+    text: per <città>
+    sense: introduce la città di destinazione di un viaggio o servizio
+    pattern: obj -[case]-> prep; prep << obj
+    prep: per
+    obj: <PROPN>
+- name: Partenza con da
+  kind: skill
+  skill:
+    type: function_words
+    name: Partenza con da
+  concepts:
+  - id: da-citta
+    text: da <città>
+    sense: introduce la città da cui inizia un viaggio
+    pattern: obj -[case]-> prep; prep << obj
+    prep: da
+    obj: <PROPN>
+- name: Durata con per
+  kind: skill
+  skill:
+    type: function_words
+    name: Durata con per
+  concepts:
+  - id: per-durata
+    text: per <durata>
+    sense: introduce quanto dura un’attività, una situazione o un soggiorno
+    pattern: obj -[case]-> prep; prep << obj
+    prep: per
+    obj: <NOUN|NUM>
+- name: Intervalli di tempo
+  kind: skill
+  skill:
+    type: function_words
+    name: Intervalli di tempo
+  concepts:
+  - id: dalle
+    text: dalle <ora plurale> alle <ora plurale>
+    sense: indica l’inizio e la fine di un intervallo, con entrambi gli orari al plurale
+    pattern:
+      any_of:
+      - t1 -[case]-> dalle; t2 -[case]-> alle; dalle << t1; t1 << alle; alle << t2
+    dalle: dalle
+    t1: <NUM|NOUN>
+    alle: alle
+    t2: <NUM|NOUN>
+  - id: dall-una-alle
+    text: dall’una alle <ora plurale>
+    sense: indica un intervallo che inizia all’una e termina a un orario plurale
+    pattern: una -[case]-> dall; t2 -[case]-> alle; dall << una; una << alle; alle
+      << t2
+    dall: dall'/dall’
+    una: una
+    alle: alle
+    t2: <NUM|NOUN>
+  - id: dalle-all-una
+    text: dalle <ora plurale> all’una
+    sense: indica un intervallo che inizia a un orario plurale e termina all’una
+    pattern: t1 -[case]-> dalle; una -[case]-> all; dalle << t1; t1 << all; all <<
+      una
+    dalle: dalle
+    t1: <NUM|NOUN>
+    all: all'/all’
+    una: una
+- name: Domande di identità
+  kind: skill
+  skill:
+    type: function_words
+    name: Domande di identità
+  concepts:
+  - id: chi
+    text: chi
+    sense: domanda l’identità di una persona
+- name: Quantità con di
+  kind: skill
+  skill:
+    type: function_words
+    name: Quantità con di
+  concepts:
+  - id: di-quantita
+    text: <misura> di <gruppo nominale>
+    sense: collega una quantità espressa con un’unità o un contenitore a ciò che viene
+      misurato
+    pattern: mis -[nmod]-> item; item -[case]-> di; mis << di; di << item
+    mis: <NOUN|NUM, lemma!=mal|male|bisogno>
+    di: di/d'/d’
+    item: <NOUN|PROPN>
+- name: Mezzo di trasporto con in
+  kind: skill
+  skill:
+    type: function_words
+    name: Mezzo di trasporto con in
+  concepts:
+  - id: in-mezzo
+    text: in <mezzo di trasporto>
+    sense: indica il mezzo con cui ci si sposta, con il nome del veicolo senza articolo
+      nell’uso generale di modalità di viaggio
+    pattern: obj -[case]-> prep; prep << obj
+    prep: in
+    obj: treno/autobus/aereo/macchina/bici/bicicletta/metro/taxi/barca/nave
+- name: Domande con che
+  kind: skill
+  skill:
+    type: function_words
+    name: Domande con che
+  concepts:
+  - id: che
+    text: che
+    sense: determina un nome in una domanda sul tipo o sull’identità
+- name: Pronomi indiretti atoni
+  kind: skill
+  skill:
+    type: function_words
+    name: Pronomi indiretti atoni
+  concepts:
+  - id: mi-indiretto
+    text: mi
+    sense: pronome personale atono di prima persona singolare con funzione di complemento
+      indiretto, equivalente ad a me
+  - id: ti-indiretto
+    text: ti
+    sense: pronome personale atono di seconda persona singolare informale con funzione
+      di complemento indiretto, equivalente ad a te
+  - id: it2-gliindirect
+    text: gli
+    sense: pronome personale atono di terza persona singolare maschile con funzione
+      di complemento indiretto, equivalente ad a lui
+  - id: it2-leindirect
+    text: le
+    sense: pronome personale atono di terza persona singolare femminile con funzione
+      di complemento indiretto, equivalente ad a lei
+  - id: it2-indci
+    text: ci
+    sense: pronome personale atono di prima persona plurale con funzione di complemento
+      indiretto, equivalente ad a noi
+  - id: it2-indvi
+    text: vi
+    sense: pronome personale atono di seconda persona plurale con funzione di complemento
+      indiretto, equivalente ad a voi
+- name: Posizione con davanti a
+  kind: skill
+  skill:
+    type: function_words
+    name: Posizione con davanti a
+  concepts:
+  - id: davanti-a
+    text: davanti a <gruppo nominale>
+    sense: localizza qualcosa o qualcuno nella parte anteriore rispetto al punto di
+      riferimento espresso dal gruppo nominale
+    decomposition: '[davanti](concept:davanti) a <gruppo nominale>'
+    pattern:
+      any_of:
+      - obj -[case]-> davanti; davanti -[fixed]-> a; davanti << a; a << obj
+      - obj -[case]-> davanti; obj -[case]-> a; davanti << a; a << obj
+      - davanti -[obl|nmod]-> obj; obj -[case]-> a; davanti << a; a << obj
+    davanti: davanti
+    a: a/al/allo/alla/all'/all’/ai/agli/alle
+    obj: <NOUN|PROPN|PRON>
+- name: Articoli indeterminativi
+  kind: skill
+  skill:
+    type: function_words
+    name: Articoli indeterminativi
+  concepts:
+  - id: articolo-un
+    text: un
+    sense: articolo indeterminativo maschile singolare davanti a consonante ordinaria
+      o vocale, senza apostrofo
+  - id: articolo-uno
+    text: uno
+    sense: articolo indeterminativo maschile singolare davanti agli attacchi consonantici
+      che richiedono lo
+  - id: articolo-una
+    text: una
+    sense: articolo indeterminativo femminile singolare davanti a consonante
+  - id: articolo-un-eliso
+    text: un’
+    sense: articolo indeterminativo femminile singolare eliso davanti a vocale
+- name: Domande sulla ragione
+  kind: skill
+  skill:
+    type: function_words
+    name: Domande sulla ragione
+  concepts:
+  - id: perche-domanda
+    text: perché
+    sense: chiede la ragione o il motivo di una situazione
+- name: Dimostrativi distanti davanti al nome
+  kind: skill
+  skill:
+    type: function_words
+    name: Dimostrativi distanti davanti al nome
+  concepts:
+  - id: it2-distm0
+    text: quel
+    sense: dimostrativo distante usato come determinante maschile singolare davanti
+      a consonante ordinaria
+  - id: it2-distm1
+    text: quello
+    sense: dimostrativo distante usato come determinante maschile singolare davanti
+      a s più consonante, z e gli altri attacchi che richiedono lo
+  - id: it2-distm2
+    text: quei
+    sense: dimostrativo distante usato come determinante maschile plurale corrispondente
+      a quel
+  - id: it2-distm3
+    text: quegli
+    sense: dimostrativo distante usato come determinante maschile plurale corrispondente
+      a quello o all’elisione maschile
+  - id: it2-distf0
+    text: quella
+    sense: dimostrativo distante usato come determinante femminile singolare davanti
+      a consonante
+  - id: it2-distf1
+    text: quell’
+    sense: dimostrativo distante usato come determinante femminile singolare davanti
+      a vocale
+  - id: it2-distf2
+    text: quelle
+    sense: dimostrativo distante usato come determinante femminile plurale
+  - id: it2-distf3
+    text: quell’
+    sense: dimostrativo distante usato come determinante maschile singolare davanti
+      a vocale
+- name: Dimostrativi distanti pronominali
+  kind: skill
+  skill:
+    type: function_words
+    name: Dimostrativi distanti pronominali
+  concepts:
+  - id: it2-proquello
+    text: quello
+    sense: pronome dimostrativo distante maschile singolare che sostituisce un nome
+      identificato nel contesto
+  - id: it2-proquella
+    text: quella
+    sense: pronome dimostrativo distante femminile singolare che sostituisce un nome
+      identificato nel contesto
+  - id: it2-proquelli
+    text: quelli
+    sense: pronome dimostrativo distante maschile plurale che sostituisce un nome
+      identificato nel contesto
+  - id: it2-proquelle
+    text: quelle
+    sense: pronome dimostrativo distante femminile plurale che sostituisce un nome
+      identificato nel contesto
+- name: Luogo presso una persona
+  kind: skill
+  skill:
+    type: function_words
+    name: Luogo presso una persona
+  concepts:
+  - id: it2-daperson
+    text: da <persona>
+    sense: indica il luogo dove abita o lavora una persona, come posizione o destinazione
+    pattern: obj -[case]-> prep; prep << obj
+    prep: da
+    obj: <PROPN|NOUN|PRON>
+- name: Posizione su una superficie
+  kind: skill
+  skill:
+    type: function_words
+    name: Posizione su una superficie
+  concepts:
+  - id: it2-suplace
+    text: su <gruppo nominale>
+    sense: indica la superficie che sostiene una persona o una cosa
+    pattern: obj -[case]-> prep; prep << obj
+    prep: su
+    obj: <NOUN|PROPN|PRON>
+- name: Possesso con di
+  kind: skill
+  skill:
+    type: function_words
+    name: Possesso con di
+  concepts:
+  - id: it2-diown
+    text: di <persona>
+    sense: indica la persona a cui appartiene una cosa
+    pattern: obj -[case]-> prep; prep << obj
+    prep: di
+    obj: <PROPN|NOUN|PRON>
+- name: Compagnia con con
+  kind: skill
+  skill:
+    type: function_words
+    name: Compagnia con con
+  concepts:
+  - id: it2-concomp
+    text: con <persona>
+    sense: indica la persona insieme alla quale si svolge un’azione
+    pattern: obj -[case]-> prep; prep << obj
+    prep: con
+    obj: <PROPN|NOUN|PRON>
+- name: Posizione in un interno
+  kind: skill
+  skill:
+    type: function_words
+    name: Posizione in un interno
+  concepts:
+  - id: it2-ininterior
+    text: in <gruppo nominale>
+    sense: colloca una persona o attività dentro un luogo specificato, distinto dagli
+      usi convenzionali senza articolo
+    pattern: obj -[case]-> prep; prep << obj
+    prep: in
+    obj: <NOUN|PROPN>
+- name: Ripresa di un luogo con ci
+  kind: skill
+  skill:
+    type: function_words
+    name: Ripresa di un luogo con ci
+  concepts:
+  - id: it2-ciloc
+    text: ci
+    sense: pronome avverbiale che riprende un luogo già identificato, con verbi di
+      stato o movimento appropriati
+- name: Pronomi diretti atoni
+  kind: skill
+  skill:
+    type: function_words
+    name: Pronomi diretti atoni
+  concepts:
+  - id: it2-objlo
+    text: lo
+    sense: pronome complemento oggetto diretto maschile singolare
+  - id: it2-objla
+    text: la
+    sense: pronome complemento oggetto diretto femminile singolare
+  - id: it2-objli
+    text: li
+    sense: pronome complemento oggetto diretto maschile plurale
+  - id: it2-objle
+    text: le
+    sense: pronome complemento oggetto diretto femminile plurale
+  - id: it2-objmi
+    text: mi
+    sense: pronome complemento oggetto diretto di prima persona singolare
+  - id: it2-objti
+    text: ti
+    sense: pronome complemento oggetto diretto di seconda persona singolare informale
+  - id: it2-objci
+    text: ci
+    sense: pronome complemento oggetto diretto di prima persona plurale
+  - id: it2-objvi
+    text: vi
+    sense: pronome complemento oggetto diretto di seconda persona plurale
+- name: Pronomi tonici dopo preposizione
+  kind: skill
+  skill:
+    type: function_words
+    name: Pronomi tonici dopo preposizione
+  concepts:
+  - id: it2-tonme
+    text: me
+    sense: pronome tonico di prima persona singolare dopo preposizione
+  - id: it2-tonte
+    text: te
+    sense: pronome tonico di seconda persona singolare informale dopo preposizione
+- name: Beneficiario con per
+  kind: skill
+  skill:
+    type: function_words
+    name: Beneficiario con per
+  concepts:
+  - id: it2-perbenef
+    text: per <persona>
+    sense: indica la persona a cui è destinato un oggetto o a favore della quale è
+      pensato
+    pattern: obj -[case]-> prep; prep << obj
+    prep: per
+    obj: <PROPN|NOUN|PRON>
+- name: Durata iniziata nel passato con da
+  kind: skill
+  skill:
+    type: function_words
+    name: Durata iniziata nel passato con da
+  concepts:
+  - id: it2-daduration
+    text: da <durata>
+    sense: indica da quanto tempo continua una situazione espressa al presente
+    pattern: obj -[case]-> prep; prep << obj
+    prep: da
+    obj: <NOUN|NUM>
+- name: Distanza temporale con tra o fra
+  kind: skill
+  skill:
+    type: function_words
+    name: Distanza temporale con tra o fra
+  concepts:
+  - id: it2-fradelay
+    text: tra/fra <durata>
+    sense: indica l’intervallo dopo il quale avverrà un evento futuro
+    pattern: obj -[case]-> prep; prep << obj
+    prep: tra/fra
+    obj: <NOUN|NUM>
+- name: Aggiunta con anche
+  kind: skill
+  skill:
+    type: function_words
+    name: Aggiunta con anche
+  concepts:
+  - id: it2-anche
+    text: anche
+    sense: aggiunge al discorso un elemento o fatto dello stesso tipo
+- name: Riferimento indefinito e negativo
+  kind: skill
+  skill:
+    type: function_words
+    name: Riferimento indefinito e negativo
+  concepts:
+  - id: it2-qualcuno
+    text: qualcuno
+    sense: riferimento indefinito a una persona; accordo al singolare
+  - id: it2-qualcosa
+    text: qualcosa
+    sense: riferimento indefinito a una cosa o un contenuto
+  - id: it2-nessuno
+    text: nessuno
+    sense: nega l’esistenza di persone nel ruolo indicato; non precede il verbo quando
+      nessuno lo segue
+  - id: it2-niente
+    text: niente
+    sense: nega l’esistenza di cose nel ruolo indicato; non precede il verbo quando
+      niente lo segue
+- name: Frequenza negativa con mai
+  kind: skill
+  skill:
+    type: function_words
+    name: Frequenza negativa con mai
+  concepts:
+  - id: it2-mai
+    text: mai
+    sense: nega che un evento avvenga in qualunque momento del periodo; con non prima
+      del verbo nella posizione postverbale
+- name: Aspettativa non ancora realizzata
+  kind: skill
+  skill:
+    type: function_words
+    name: Aspettativa non ancora realizzata
+  concepts:
+  - id: it2-ancoraneg
+    text: ancora
+    sense: con non esprime che un evento atteso non si è realizzato fino al momento
+      considerato

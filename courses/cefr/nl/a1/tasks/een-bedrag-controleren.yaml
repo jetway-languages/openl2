@@ -1,0 +1,98 @@
+task: cefr.a1.nl.een-bedrag-controleren
+outcome: understand and correct an ordinary price using compound numbers below one hundred and a euro-and-cent amount
+level_outcome_refs:
+- exchange-concrete-information
+- handle-basic-service-transaction
+- repair-understanding
+register: formal
+lessons:
+- type: core
+  title: Vijfentwintig euro.
+  concepts:
+  - <eenheid>en<tiental>
+  - <eenheid>ën<tiental>
+  - honderd
+  - de cent
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - <eenheid>en<tiental>
+    id: units-first
+    explanation: 'For numbers such as 25, say the unit first, then `en`, then the tens: `vijfentwintig`. Write it as one word. The same rule gives `eenentwintig` (21) and `vijfendertig` (35). Inside a compound, write `een` without accent marks.'
+    text: vijfentwintig euro.
+    annotated_text: '[[vijf](concept:vijf)en[twintig](concept:twintig)](concept:<eenheid>en<tiental>) [euro](concept:de euro).'
+  - type: utterance
+    id: twenty-one
+    text: eenentwintig euro.
+    annotated_text: '[[een](concept:één)en[twintig](concept:twintig)](concept:<eenheid>en<tiental>) [euro](concept:de euro).'
+  - type: presentation
+    presentation_concepts:
+    - <eenheid>ën<tiental>
+    id: vowel-boundary
+    explanation: 'After `twee` and `drie`, write `ën` so the vowels are read separately: `tweeëntwintig` is 22 and `drieëndertig` is 33. The order is still unit + `en` + tens.'
+    text: tweeëntwintig euro.
+    annotated_text: '[[twee](concept:twee)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>) [euro](concept:de euro).'
+  - type: utterance
+    id: thirty-three
+    text: drieëndertig euro.
+    annotated_text: '[[drie](concept:drie)ën[dertig](concept:dertig)](concept:<eenheid>ën<tiental>) [euro](concept:de euro).'
+  - type: utterance
+    id: forty-seven
+    text: zevenenveertig euro.
+    annotated_text: '[[zeven](concept:zeven)en[veertig](concept:veertig)](concept:<eenheid>en<tiental>) [euro](concept:de euro).'
+  - type: presentation
+    presentation_concepts:
+    - honderd
+    id: hundred
+    explanation: '`Honderd` means one hundred. You can say `honderd euro`; `één` is not needed before `honderd` for this amount.'
+    text: Honderd euro.
+    annotated_text: '[Honderd](concept:honderd) [euro](concept:de euro).'
+  - type: presentation
+    presentation_concepts:
+    - de cent
+    id: cents
+    explanation: 'A `cent` is one hundredth of a euro. `Vijftig cent` is 50 cents. An amount such as €23.50 can be said as `drieëntwintig euro vijftig`: after `euro`, the last number gives the cents.'
+    text: Vijftig cent.
+    annotated_text: '[Vijftig](concept:vijftig) [cent](concept:de cent).'
+  - type: utterance
+    id: amount-with-cents
+    text: drieëntwintig euro vijftig.
+    annotated_text: '[[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>) [euro](concept:de euro) [vijftig](concept:vijftig).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: De prijs controleren
+    setting: You check an item's price. You initially hear 32 euros; clarify the amount before handing over payment.
+    turns:
+    - role: seller
+      text: Hallo.
+      annotated_text: '[Hallo](concept:hallo).'
+    - role: learner
+      expect: Hoeveel kost dit?
+      expect_annotated_text: '[Hoeveel kost dit](concept:hoeveel kost dit)?'
+    - role: seller
+      text: drieëntwintig euro vijftig.
+      annotated_text: '[[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>) [euro](concept:de euro) [vijftig](concept:vijftig).'
+    - role: learner
+      expect: tweeëndertig euro?
+      expect_annotated_text: '[[twee](concept:twee)ën[dertig](concept:dertig)](concept:<eenheid>ën<tiental>) [euro](concept:de euro)?'
+    - role: seller
+      text: Nee. drieëntwintig euro vijftig.
+      annotated_text: '[Nee](concept:nee). [[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>) [euro](concept:de euro) [vijftig](concept:vijftig).'
+    - role: learner
+      expect: Kunt u dat herhalen?
+      expect_annotated_text: '[Kunt u dat herhalen](concept:kunt u dat herhalen)?'
+    - role: seller
+      text: drieëntwintig euro vijftig.
+      annotated_text: '[[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>) [euro](concept:de euro) [vijftig](concept:vijftig).'
+    - role: learner
+      expect: drieëntwintig euro vijftig?
+      expect_annotated_text: '[[drie](concept:drie)ën[twintig](concept:twintig)](concept:<eenheid>ën<tiental>) [euro](concept:de euro) [vijftig](concept:vijftig)?'
+    - role: seller
+      text: Ja.
+      annotated_text: '[Ja](concept:ja).'
+    - role: learner
+      expect: Hier alstublieft.
+      expect_annotated_text: '[Hier alstublieft](concept:hier alstublieft).'

@@ -1,0 +1,61 @@
+task: greet-and-introduce-yourself
+outcome: Greet a new acquaintance, ask their name, and take leave politely.
+level_outcome_refs:
+- manage-simple-social-exchange
+- exchange-basic-personal-information
+register: informal
+lessons:
+- type: core
+  title: Hola, ¿cómo te llamas?
+  concepts:
+  - hola
+  - buenos-dias
+  - como-te-llamas
+  - mucho-gusto
+  - hasta-luego
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - hola
+    - buenos-dias
+    id: E001
+    explanation: Use Hola. anytime and Buenos días. in the morning to greet someone in Mexican Spanish.
+    annotated_text: '[Hola.](concept:hola) [Buenos días.](concept:buenos-dias)'
+  - type: presentation
+    presentation_concepts:
+    - como-te-llamas
+    id: E002
+    explanation: Ask someone their name informally with ¿Cómo te llamas?
+    annotated_text: '[¿Cómo te llamas?](concept:como-te-llamas)'
+  - type: presentation
+    presentation_concepts:
+    - mucho-gusto
+    - hasta-luego
+    id: E003
+    explanation: Say Mucho gusto. when meeting someone and Hasta luego. when parting.
+    annotated_text: '[Mucho gusto.](concept:mucho-gusto) [Hasta luego.](concept:hasta-luego)'
+  - type: utterance
+    id: E004
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+  - type: utterance
+    id: E005
+    annotated_text: '[Hola.](concept:hola) [¿Cómo te llamas?](concept:como-te-llamas)'
+  - type: utterance
+    id: E006
+    annotated_text: '[Mucho gusto.](concept:mucho-gusto)'
+  - type: utterance
+    id: E007
+    annotated_text: '[Hasta luego.](concept:hasta-luego)'
+- type: perform
+  scenario:
+    id: S001
+    setting: You run into a new neighbor in the hallway in the morning.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Hola.](concept:hola)'
+    - role: learner
+      expect_annotated_text: '[Buenos días.](concept:buenos-dias) [¿Cómo te llamas?](concept:como-te-llamas)'
+    - role: interlocutor
+      annotated_text: '[Ana](concept:name-ana). [Mucho gusto.](concept:mucho-gusto)'
+    - role: learner
+      expect_annotated_text: '[Mucho gusto.](concept:mucho-gusto) [Hasta luego.](concept:hasta-luego)'

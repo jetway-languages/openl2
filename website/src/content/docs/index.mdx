@@ -1,0 +1,115 @@
+---
+title: OpenL2
+description: An open knowledge model for language learning — a type system, language libraries, a compiler, and open curricula for second-language learning.
+template: splash
+hero:
+  title: An open knowledge model for language learning
+  tagline: A type system, language libraries, a compiler, and open curricula for second-language learning.
+  actions:
+    - text: Browse curricula
+      link: /openl2/courses/
+      icon: open-book
+      variant: primary
+    - text: Get started
+      link: /openl2/guides/getting-started/
+      icon: right-arrow
+      variant: secondary
+    - text: Read the Spec
+      link: /openl2/spec/overview/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import ConceptModel from '../../components/ConceptModel.astro';
+
+export const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+## Why OpenL2?
+
+<CardGrid>
+  <LinkCard
+    title="Reliable human & AI authoring"
+    description="Catch broken prerequisites, new-concept overload, and stale reviews automatically whenever a human or agent edits."
+    href={`${base}/guides/quality-and-review/`}
+  />
+  <LinkCard
+    title="Open, forkable curricula"
+    description="Fork an existing course for a specific learner, job, or goal without breaking teaching order, and compile to Anki, Jetway, or your own app."
+    href={`${base}/guides/adapt-a-course/`}
+  />
+  <LinkCard
+    title="Deterministic difficulty & text analysis"
+    description="Score lessons or real-world passages against a language library to estimate level and pinpoint exact vocabulary or grammar gaps."
+    href={`${base}/guides/text-analysis/`}
+  />
+  <LinkCard
+    title="Granular learner modeling"
+    description="Track mastery per Concept and grammatical Skill to diagnose why a learner struggled."
+    href={`${base}/guides/learner-modeling/`}
+  />
+  <LinkCard
+    title="Intelligent spaced repetition"
+    description="Schedule reviews across real sentences and related Skills rather than isolated flashcards, crediting implicit reuse automatically."
+    href={`${base}/guides/learner-modeling/#2-schedule-contextual-spaced-repetition`}
+  />
+  <LinkCard
+    title="Portable study state & ecosystem"
+    description="Exchange spaced-repetition memory state and review history across apps and plugins using the openl2-study format."
+    href={`${base}/spec/study-interchange-format/`}
+  />
+</CardGrid>
+
+## From learning goal to typed sentence
+
+In <a href={`${base}/sites/courses/cefr/it/a1/tasks/ordinare-un-caffe/`}>CEFR A1 Italian — Order a drink politely</a>, one sentence connects a communicative outcome directly to lexical Concepts and grammatical Skills:
+
+```yaml
+outcome: order a drink politely and confirm the choice
+annotated_text: "[Vorrei](concept:vorrei) [un caffè](concept:caffè)."
+#  └─ Lexical Concept: caffè (coffee)
+#  └─ Communicative / Grammatical Skill: polite request with vorrei
+```
+
+<ConceptModel compact />
+
+<a href={`${base}/guides/key-concepts/`}>Explore OpenL2’s Key Concepts →</a>
+
+## Components
+
+<CardGrid>
+  <LinkCard
+    title="OpenL2 Specification"
+    description="Open schemas for Concepts & Skills, Language Libraries, Courses, and Study Interchange (openl2-study)."
+    href={`${base}/spec/overview/`}
+  />
+  <LinkCard
+    title="Language Libraries"
+    description="Canonical grammar skills with Universal Dependencies patterns, communicative expressions, and lexicons across 9 languages."
+    href={`${base}/libraries/`}
+  />
+  <LinkCard
+    title="Open Curricula"
+    description="CC BY-SA 4.0 progressions (CEFR, HSK, JLPT, Lingua Latina) plus focused, goal-specific courses ready to browse or fork."
+    href={`${base}/courses/`}
+  />
+  <LinkCard
+    title="Compiler & CLI"
+    description="Validate prerequisites and coverage, compile course graphs in Python, and publish static reference sites via openl2."
+    href={`${base}/guides/integrating/`}
+  />
+  <LinkCard
+    title="Text & Difficulty Analyzer"
+    description="Deterministically profile real-world passages and estimate level against a language library."
+    href={`${base}/guides/text-analysis/`}
+  />
+  <LinkCard
+    title="MCP Server"
+    description="Connect openl2-course-design-mcp to Claude, Cursor, or Codex to draft, fork, and validate courses with live compiler checks."
+    href={`${base}/guides/authoring-a-course/`}
+  />
+  <LinkCard
+    title="Plugins"
+    description="Built-in Anki and Jetway exporters, AI client plugins, and third-party extensions via openl2.plugins and openl2-study."
+    href={`${base}/guides/plugins/`}
+  />
+</CardGrid>

@@ -1,0 +1,126 @@
+task: cefr.a1.nl.iemand-voorstellen
+outcome: introduce another person by name and say one simple fact about them
+level_outcome_refs:
+- manage-simple-social-exchange
+- exchange-basic-personal-information
+lessons:
+- type: core
+  title: Dit is Anna.
+  concepts:
+  - dit is <persoon>
+  - person-be-called
+  - regular-present-derde-final-t
+  - zijn-third
+  - wie is dit
+  - hij
+  - zij
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - dit is <persoon>
+    id: NL014-EX001
+    explanation: '`Dit is Anna` means “This is Anna.” Use `dit is` with a name to introduce someone who is with you.'
+    text: Dit is Anna.
+    annotated_text: '[Dit is [Anna](concept:name-anna)](concept:dit is <persoon>).'
+  - type: presentation
+    presentation_concepts:
+    - person-be-called
+    - regular-present-derde-final-t
+    - hij
+    id: NL014-EX002
+    explanation: '`Hij` means he. `Heten` means to be called by a name, with the stem `heet`. A stem ending in `t` keeps just one `t` with `hij`, `zij` or one person''s name: `Hij heet Thomas`, not `heett`. The `ee` keeps the vowel long.'
+    text: Hij heet Thomas.
+    annotated_text: '[Hij [heet](concept:person-be-called)](concept:regular-present-derde-final-t) [Thomas](concept:name-thomas).'
+  - type: presentation
+    presentation_concepts:
+    - regular-present-derde-final-t
+    - zij
+    id: NL014-EX003
+    explanation: '`Zij` here means she and refers to one known female person. It can be stressed; unstressed ze is also common. Reuse the third-person stem choice with this subject: `Zij heet Anna`. Heet still ends in just one t, and the name remains separate.'
+    text: Zij heet Anna.
+    annotated_text: '[Zij [heet](concept:person-be-called)](concept:regular-present-derde-final-t) [Anna](concept:name-anna).'
+  - type: presentation
+    presentation_concepts:
+    - zijn-third
+    id: NL014-EX004
+    explanation: 'To describe Thomas, use the exact third-person form `hij is`, rather than ik ben. Reuse the already learned bare-role construction: `Hij is student`. The form changes with the person; student still follows without an article.'
+    text: Hij is student.
+    annotated_text: '[Hij](concept:hij) [is](concept:zijn-copula) [student](concept:role-student).'
+    concept_occurrences:
+    - concept_ref: zijn-third
+      segments:
+      - start: 0
+        end: 6
+        text: Hij is
+    - concept_ref: zijn-role
+      segments:
+      - start: 4
+        end: 14
+        text: is student
+  - type: presentation
+    presentation_concepts:
+    - zijn-third
+    id: NL014-EX005
+    explanation: 'For Anna, singular zij has the same third-person form is: `Zij is docent`. This is another realization of the same third-person choice, with a different prepared role; do not use first-person ben.'
+    text: Zij is docent.
+    annotated_text: '[Zij](concept:zij) [is](concept:zijn-copula) [docent](concept:role-docent).'
+    concept_occurrences:
+    - concept_ref: zijn-third
+      segments:
+      - start: 0
+        end: 6
+        text: Zij is
+    - concept_ref: zijn-role
+      segments:
+      - start: 4
+        end: 13
+        text: is docent
+  - type: presentation
+    presentation_concepts:
+    - wie is dit
+    id: person-identity-question
+    explanation: '`Wie is dit?` means “Who is this?” Use `wie` to ask about a person you can point to or see.'
+    text: Wie is dit?
+    annotated_text: '[Wie is dit](concept:wie is dit)?'
+  - type: utterance
+    id: third-person-job-question
+    text: Wat doet Thomas?
+    annotated_text: '[Wat doet [Thomas](concept:name-thomas)](concept:wat doet <persoon>)?'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    id: NL014-SC001
+    title: Thomas en Anna voorstellen
+    setting: A colleague asks about Thomas standing beside you. Give Thomas's name and role. Anna then joins you; introduce her as well.
+    turns:
+    - role: colleague
+      text: Wie is dit?
+      annotated_text: '[Wie is dit](concept:wie is dit)?'
+    - role: learner
+      expect: Hij heet Thomas.
+      expect_annotated_text: '[Hij [heet](concept:person-be-called)](concept:regular-present-derde-final-t) [Thomas](concept:name-thomas).'
+    - role: colleague
+      text: Wat doet Thomas?
+      annotated_text: '[Wat doet [Thomas](concept:name-thomas)](concept:wat doet <persoon>)?'
+    - role: learner
+      expect: Hij is student.
+      expect_annotated_text: '[Hij](concept:hij) [is](concept:zijn-copula) [student](concept:role-student).'
+      concept_occurrences:
+      - concept_ref: zijn-third
+        segments:
+        - start: 0
+          end: 6
+          text: Hij is
+      - concept_ref: zijn-role
+        segments:
+        - start: 4
+          end: 14
+          text: is student
+    - role: colleague
+      text: Leuk.
+      annotated_text: '[Leuk](concept:leuk).'
+    - role: learner
+      expect: Dit is Anna.
+      expect_annotated_text: '[Dit is [Anna](concept:name-anna)](concept:dit is <persoon>).'

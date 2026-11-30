@@ -1,0 +1,100 @@
+task: cefr.a1.nl.je-e-mailadres-doorgeven
+outcome: give first and last names and an email address, and confirm a written contact detail in a supported short message exchange
+level_outcome_refs:
+- exchange-basic-personal-information
+- write-basic-information-or-message
+register: informal
+lessons:
+- type: core
+  title: Mijn e-mailadres is anna@example.com.
+  introduction: Give and check first and last names and an email address for a club list. The supplied address is fictional. When saying it aloud, use apenstaartje for @ and punt for the dot; keep the normal address when writing.
+  concepts:
+  - het e-mailadres
+  - registration-first-name
+  - registration-last-name
+  - Is dit <registratiegegeven>?
+  - nl-email-at
+  - nl-email-dot
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - registration-first-name
+    id: registration-first-name
+    explanation: '`De voornaam` is the first name. Reuse `Mijn ... is ...` with `voornaam` as the field and the familiar practice name Anna as its value.'
+    text: Mijn voornaam is Anna.
+    annotated_text: '[Mijn [voornaam](concept:registration-first-name) is [Anna](concept:name-anna).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+  - type: presentation
+    presentation_concepts:
+    - registration-last-name
+    id: registration-last-name
+    explanation: '`De achternaam` is the family name or surname. Keep the whole family name as the value: `Mijn achternaam is Bos`. Bos is the fictional surname in this practice.'
+    text: Mijn achternaam is Bos.
+    annotated_text: '[Mijn [achternaam](concept:registration-last-name) is [Bos](concept:Bos).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+  - type: presentation
+    presentation_concepts:
+    - het e-mailadres
+    id: email-question
+    explanation: '`Het e-mailadres` is the address for receiving email. Reuse the contact-field question `Wat is het e-mailadres?` when the person''s entry is already clear.'
+    text: Wat is het e-mailadres?
+    annotated_text: '[Wat is [het e-mailadres](concept:het e-mailadres)?](concept:Wat is <registratiegegeven>?)'
+  - type: utterance
+    id: ex_c140f2cf
+    text: Mijn e-mailadres.
+    annotated_text: '[Mijn [e-mailadres](concept:het e-mailadres)](concept:mijn <bezit>).'
+  - type: presentation
+    presentation_concepts:
+    - nl-email-at
+    id: email-at-name
+    explanation: Het apenstaartje is the Dutch name of @. When saying anna@example.com, say anna apenstaartje example punt com. Use the noun without het inside the address.
+    text: Het apenstaartje.
+    annotated_text: '[Het apenstaartje](concept:nl-email-at).'
+  - type: presentation
+    presentation_concepts:
+    - nl-email-dot
+    id: email-dot-name
+    explanation: De punt names the dot separating address parts. Say punt, without de, inside anna apenstaartje example punt com. Keep the symbol . in the written address.
+    text: De punt.
+    annotated_text: '[De punt](concept:nl-email-dot).'
+  - type: presentation
+    presentation_concepts:
+    - het e-mailadres
+    id: email-answer
+    explanation: 'Use Mijn ... is ... with e-mailadres as the field. The supplied address is example data: say its parts using apenstaartje and punt, and write it in the normal address format.'
+    text: Mijn e-mailadres is anna@example.com.
+    annotated_text: '[Mijn [e-mailadres](concept:het e-mailadres) is [anna@example.com](concept:nl-sample-email-anna).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+  - type: presentation
+    presentation_concepts:
+    - Is dit <registratiegegeven>?
+    id: email-check
+    explanation: '`Is dit het e-mailadres?` checks whether a displayed value is the email address for the entry you are discussing. Put `is` before `dit`, then the singular field. The same check can confirm another prepared field.'
+    text: Is dit het e-mailadres?
+    annotated_text: '[Is dit [het e-mailadres](concept:het e-mailadres)?](concept:Is dit <registratiegegeven>?)'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Contactgegevens voor de club
+    setting: A club organiser checks your entry. Your first name is Anna, your surname is Bos and your fictional email address is anna@example.com. Correct the organiser if they confuse your first name with your surname, then supply the email address.
+    turns:
+    - role: organiser
+      text: Wat is de voornaam?
+      annotated_text: '[Wat is [de voornaam](concept:registration-first-name)?](concept:Wat is <registratiegegeven>?)'
+    - role: learner
+      expect: Mijn voornaam is Anna.
+      expect_annotated_text: '[Mijn [voornaam](concept:registration-first-name) is [Anna](concept:name-anna).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+    - role: organiser
+      text: Anna. Is dit de achternaam?
+      annotated_text: '[Anna](concept:name-anna). [Is dit [de achternaam](concept:registration-last-name)?](concept:Is dit <registratiegegeven>?)'
+    - role: learner
+      expect: Nee. Mijn achternaam is Bos.
+      expect_annotated_text: '[Nee](concept:nee). [Mijn [achternaam](concept:registration-last-name) is [Bos](concept:Bos).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+    - role: organiser
+      text: Wat is het e-mailadres?
+      annotated_text: '[Wat is [het e-mailadres](concept:het e-mailadres)?](concept:Wat is <registratiegegeven>?)'
+    - role: learner
+      expect: Mijn e-mailadres is anna@example.com.
+      expect_annotated_text: '[Mijn [e-mailadres](concept:het e-mailadres) is [anna@example.com](concept:nl-sample-email-anna).](concept:Mijn <registratieveld> is <gegevenwaarde>.)'
+    - role: organiser
+      text: Dank je.
+      annotated_text: '[Dank je](concept:dank je).'

@@ -1,0 +1,79 @@
+task: calling-in-sick.en.give-health-reason
+outcome: answer a manager's symptom question with one brief sick-call health reason and say you need to rest
+lessons:
+- type: core
+  title: I have a fever.
+  concepts:
+  - have-symptom
+  - fever
+  - cough
+  - sore-throat
+  - headache
+  - rest
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - have-symptom
+    - fever
+    id: sick-call-health-reason
+    explanation: 'Pour nommer un symptôme, on utilise `have` : `I have a fever` signifie « j’ai de la fièvre ». Ici, l’anglais emploie `a` devant `fever`.'
+    text: I have a fever.
+    annotated_text: I [have [a fever](concept:fever)](concept:have-symptom).
+  - type: utterance
+    id: sick-call-cough
+    text: I have a cough.
+    annotated_text: I [have [a cough](concept:cough)](concept:have-symptom).
+  - type: utterance
+    id: sick-call-sore-throat
+    text: I have a sore throat.
+    annotated_text: I [have [a sore throat](concept:sore-throat)](concept:have-symptom).
+  - type: utterance
+    id: sick-call-headache
+    text: I have a headache.
+    annotated_text: I [have [a headache](concept:headache)](concept:have-symptom).
+  - type: utterance
+    id: sick-call-rest
+    text: I need some rest.
+    annotated_text: I need [some rest](concept:rest).
+- type: role_play
+  modalities:
+  - listening_speaking
+  - reading_writing
+  role_play:
+    title: Expliquer brièvement la situation
+    setting: Après avoir annoncé votre absence, vous choisissez de donner une courte explication à Alex.
+    character_name: Alex
+    character_role: Your manager
+    partner_instructions: Use short A2 English. Accept one brief symptom statement or a general description; do not demand private medical detail. Acknowledge it and ask if the learner needs to rest today. Confirm the absence and close supportively. Do not give medical advice or request a particular symptom.
+    register: neutral
+    opening_question: I'm sorry you're unwell. How are you feeling?
+    goals:
+    - Donnez une brève raison liée à votre état de santé.
+    - Dites que vous avez besoin de repos et confirmez votre absence aujourd’hui.
+    example_scenario:
+      id: S-RP-GIVE-HEALTH-REASON
+      title: ''
+      setting: After reporting your absence, you briefly explain how you are feeling to your manager Alex.
+      turns:
+      - role: interlocutor
+        text: I'm sorry you're unwell. How are you feeling?
+        concept_occurrences: []
+        annotated_text: I'm sorry you're unwell. How are you feeling?
+      - role: learner
+        expect_annotated_text: I [have [a fever](concept:fever)](concept:have-symptom) and I [have [a sore throat](concept:sore-throat)](concept:have-symptom).
+        concept_occurrences: []
+        achieved_goals:
+        - Donnez une brève raison liée à votre état de santé.
+      - role: interlocutor
+        text: That sounds rough. Do you need to rest today?
+        concept_occurrences: []
+        annotated_text: That sounds rough. Do you need to rest today?
+      - role: learner
+        expect_annotated_text: Yes, I need [some rest](concept:rest). I can't [come in](concept:lex-come-in) today.
+        concept_occurrences: []
+        achieved_goals:
+        - Dites que vous avez besoin de repos et confirmez votre absence aujourd’hui.
+      - role: interlocutor
+        text: Of course, take the day to rest and feel better soon.
+        concept_occurrences: []
+        annotated_text: Of course, take the day to rest and feel better soon.

@@ -1,0 +1,511 @@
+concept_sets:
+- name: C'est et ce sont
+  kind: skill
+  skill:
+    type: construction
+    name: C'est et ce sont
+  concepts:
+  - id: fr-cest-nom
+    text: c'est <nom>
+    sense: présente ou identifie le référent ou la valeur désignée au moyen d’un nom propre ou d’un groupe
+      nominal avec sa détermination appropriée
+    pattern:
+      any_of:
+      - item -[dislocated:subj|dislocated]-> topic; item -[nsubj|expl:subj]-> ce; item -[cop]-> est; ce
+        << est; est << item
+      - item -[nsubj|expl:subj]-> ce; item -[cop]-> est; ce << est; est << item
+    topic: <NOUN|PROPN|PRON>
+    ce: c'
+    est: est
+    item: <NOUN|PROPN|ADJ|PRON|NUM>
+  - id: fr-cesont-nom
+    text: ce sont <nom pluriel>
+    sense: présente ou identifie plusieurs référents au moyen d’un groupe nominal pluriel ou de groupes
+      nominaux coordonnés, avec leur détermination appropriée ; forme plurielle soignée
+    pattern: item -[nsubj|expl:subj]-> ce; item -[cop]-> sont; ce << sont; sont << item
+    ce: ce
+    sont: sont
+    item: <NOUN|PROPN|PRON|NUM>
+- name: Demander avec je voudrais
+  kind: skill
+  skill:
+    type: construction
+    name: Demander avec je voudrais
+  concepts:
+  - id: fr-demande-objet
+    text: je voudrais <objet demandé>
+    sense: demande poliment un objet ou un service nommé par un groupe nominal avec son déterminant approprié
+      ; la construction inclut ce groupe nominal, mais pas les formules de politesse ni les compléments
+      de temps
+    pattern: verb -[nsubj]-> je; verb -[obj|xcomp|obl:arg]-> item; je << verb; verb << item
+    je: je
+    verb: voudrais
+    item: <NOUN|PROPN|VERB|DET|ADV>
+- name: Il y a
+  kind: skill
+  skill:
+    type: construction
+    name: Il y a
+  concepts:
+  - id: fr-il-y-a
+    text: il y a <nom>
+    sense: indique la présence ou l’existence d’un élément désigné par un groupe nominal avec la détermination
+      appropriée ; forme impersonnelle du présent, a reste au singulier même avec plusieurs éléments
+    pattern: verb -[expl:subj|nsubj]-> il; verb -[expl:comp|advmod]-> y; verb -[obj]-> item; il << y;
+      y << verb; verb << item
+    il: il
+    y: y
+    verb: a
+    item: <NOUN|PROPN|NUM>
+- name: Négation avec ne...pas
+  kind: skill
+  skill:
+    type: construction
+    name: Négation avec ne...pas
+  concepts:
+  - id: migrated-négation-avec-ne-pas-6d214e3e07-ne-pas-302b8e9114
+    text: ne/n' <VerbeConjugué, form=finite> pas
+    sense: encadre un verbe conjugué pour nier la proposition
+    pattern:
+      any_of:
+      - verb -[advmod]-> ne; verb -[advmod]-> pas; ne << verb; verb << pas
+      - pred -[advmod]-> ne; pred -[advmod]-> pas; ne << pas
+    ne: ne/n'
+    verb: <VERB|AUX>
+    pred: <NOUN|PROPN|ADJ|ADV|VERB>
+    pas: pas
+- name: Venir pour donner son origine
+  kind: skill
+  skill:
+    type: construction
+    name: Venir pour donner son origine
+  concepts:
+  - id: fr-venir-de-origine
+    text: <VenirForm> de <ville>
+    sense: indique le lieu dont une personne est originaire ; venir prend la forme correspondant à la
+      personne ; de introduit le lieu et devient d’ devant une voyelle ; le lieu garde la détermination
+      et les contractions qui lui conviennent ; premières réalisations avec Paris et Lyon, sans article
+    pattern: verb -[obl:arg|obl:mod|obl]-> place; place -[case]-> de; verb << de; de << place
+    verb: viens/vient/venons/venez/viennent/venir
+    de: de/d'/du
+    place: <PROPN|NOUN>
+- name: Indiquer le montant
+  kind: skill
+  skill:
+    type: construction
+    name: Indiquer le montant
+  concepts:
+  - id: fr-ca-fait-montant
+    text: ça fait <montant>
+    sense: indique le montant total à payer ; le complément donne la somme et sa monnaie, ou combien pour
+      demander cette somme ; ça fait reste au singulier
+    pattern: verb -[nsubj]-> ca; verb -[obj|advmod|xcomp]-> amount; ca << verb; verb << amount
+    ca: ça
+    verb: fait
+    amount: <NOUN|NUM|ADV>
+- name: Indiquer et demander l’heure
+  kind: skill
+  skill:
+    type: construction
+    name: Indiquer et demander l’heure
+  concepts:
+  - id: a-2
+    text: à <heure>
+    sense: situe un événement à l’heure indiquée
+    pattern:
+      any_of:
+      - time -[case]-> prep; time -[nummod]-> num; prep << num; num << time
+      - noon -[case]-> prep; prep << noon
+    prep: à
+    num: <NUM>
+    time: heure/heures
+    noon: midi/minuit
+  - id: a-quelle-heure
+    text: à quelle heure
+    sense: demande l’heure à laquelle un événement a lieu
+    pattern: time -[case]-> prep; time -[det]-> det; prep < det; det < time
+    prep: à
+    det: quelle
+    time: heure
+- name: Exprimer un besoin
+  kind: skill
+  skill:
+    type: construction
+    name: Exprimer un besoin
+  concepts:
+  - id: fr-besoin-avoir
+    text: avoir besoin de <chose nécessaire>
+    sense: exprime ce dont une personne a besoin ; avoir prend la forme correspondant à la personne ;
+      de devient d’ devant une voyelle ; le complément nominal conserve la détermination adaptée au nom
+    decomposition: '[avoir](concept:fr-avoir-etat) besoin de <chose nécessaire>'
+    pattern: verb -[obj|obj:lvc]-> besoin; besoin -[nmod|obl:arg]-> item; item -[case]-> de; verb << besoin;
+      besoin << de; de << item
+    verb: ai/as/a/avons/avez/ont/avoir
+    besoin: besoin
+    de: de/d'/du
+    item: <NOUN|PROPN|VERB>
+- name: Indiquer et demander un âge
+  kind: skill
+  skill:
+    type: construction
+    name: Indiquer et demander un âge
+  concepts:
+  - id: fr-age-avoir
+    text: <AgeAvoirForm> <Number> ans
+    sense: indique un âge en années révolues ; avoir prend la forme correspondant à la personne ; le nombre
+      est suivi de ans au pluriel pour les âges ici enseignés, tous supérieurs à un
+    pattern: verb -[obj]-> ans; ans -[nummod]-> num; verb << num; num << ans
+    verb: ai/as/a/avons/avez/ont/avoir
+    num: <NUM>
+    ans: ans/an
+  - id: fr-age-question
+    text: <AgeAvoirForm> quel <AgeNoun, article=absent>
+    sense: demande l’âge dans une question orale courante sans inversion ; avoir prend la forme correspondant
+      à la personne et quel âge suit le verbe
+    decomposition: <AgeAvoirForm> [quel](concept:fr-quel-interrogatif) <AgeNoun, article=absent>
+    pattern: verb -[nsubj]-> subj; verb -[obj]-> age; age -[det]-> quel; verb << quel; quel << age
+    subj: <PRON|NOUN|PROPN>
+    verb: ai/as/a/avons/avez/ont/avoir
+    quel: quel
+    age: âge
+- name: Pouvoir faire une action
+  kind: skill
+  skill:
+    type: construction
+    name: Pouvoir faire une action
+  concepts:
+  - id: fr-pouvoir-action
+    text: pouvoir <action>
+    sense: exprime la possibilité d’accomplir une action ; pouvoir prend la forme correspondant au sujet
+      et se construit directement avec l’action à l’infinitif, sans à ni de ; les deux verbes ont le même
+      sujet
+    decomposition: '[pouvoir](concept:fr-pouvoir-lexical) <action>'
+    pattern: verb -[xcomp]-> action; verb << action
+    verb: peux/peut/pouvons/pouvez/peuvent/pouvoir
+    action: <VERB, VerbForm=Inf>
+- name: Temps qu’il fait
+  kind: skill
+  skill:
+    type: construction
+    name: Temps qu’il fait
+    description: Employer le cadre impersonnel il fait avec un adjectif météorologique ; il ne désigne
+      aucune personne.
+  concepts:
+  - id: il-fait
+    text: il fait <temps>
+    sense: décrit le temps avec le cadre impersonnel il fait suivi d’un adjectif météorologique, comme
+      beau, froid ou chaud ; il ne désigne aucune personne
+    pattern: verb -[expl:subj|nsubj]-> il; verb -[obj|xcomp|advmod]-> weather; il << verb; verb << weather
+    il: il
+    verb: fait
+    weather: <ADJ|NOUN|ADV>
+- name: Aptitude avec savoir
+  kind: skill
+  skill:
+    type: construction
+    name: Aptitude avec savoir
+  concepts:
+  - id: fr-savoir-action
+    text: savoir <action>
+    sense: exprime la capacité acquise d’accomplir une action ; savoir prend la forme correspondant au
+      sujet et se construit directement avec l’action à l’infinitif, sans à ni de ; les deux verbes ont
+      le même sujet
+    decomposition: '[savoir](concept:fr-savoir-lexical) <action>'
+    pattern: verb -[xcomp]-> action; verb << action
+    verb: sais/sait/savons/savez/savent/savoir
+    action: <VERB, VerbForm=Inf>
+- name: Dire une date
+  kind: skill
+  skill:
+    type: construction
+    name: Dire une date
+  concepts:
+  - id: le
+    text: le <nombre> <mois>
+    sense: situe un événement à une date formée du jour puis du mois
+    decomposition: '[le](concept:fr-article-le) <nombre> <mois>'
+    pattern:
+      any_of:
+      - num -[det]-> le; num -[nmod]-> mois; le << num; num << mois
+      - mois -[det]-> le; mois -[nummod|amod]-> num; le << num; num << mois
+      - num -[det]-> le; num -[conj|flat]-> num2; num -[conj|nmod]-> mois; le << num; num << mois
+    le: le
+    num: <NUM|ADJ>
+    num2: <NUM>
+    mois: <NOUN|PROPN>
+- name: Préciser les minutes
+  kind: skill
+  skill:
+    type: construction
+    name: Préciser les minutes
+  concepts:
+  - id: et-demie
+    text: <heure> et demie
+    sense: ajoute trente minutes à une heure exprimée avec heures
+    pattern: heure -[conj|nmod|amod]-> demie; demie -[cc]-> et; heure << et; et << demie
+    heure: <NOUN|NUM>
+    et: et
+    demie: demie
+  - id: et-quart
+    text: <heure> et quart
+    sense: ajoute quinze minutes à l’heure indiquée
+    pattern: heure -[conj|nmod]-> quart; quart -[cc]-> et; heure << et; et << quart
+    heure: <NOUN|NUM>
+    et: et
+    quart: quart
+- name: Intervalle horaire
+  kind: skill
+  skill:
+    type: construction
+    name: Intervalle horaire
+  concepts:
+  - id: de-a
+    text: de <heure> à <heure>
+    sense: indique le début et la fin d’une plage horaire
+    pattern:
+      any_of:
+      - h1 -[case]-> de; h2 -[case]-> a; h1 -[nmod|obl|obl:mod|conj]-> h2; de << h1; h1 << a; a << h2
+      - h1 -[case]-> de; h2 -[case]-> a; verb -[obl|obl:mod|obl:arg|nmod]-> h1; verb -[obl|obl:mod|obl:arg|nmod]->
+        h2; de << h1; h1 << a; a << h2
+      - h1 -[case]-> de; h2 -[case]-> a; de << h1; h1 << a; a << h2
+    verb: <VERB|AUX|ADJ|NOUN>
+    de: de
+    h1: <NOUN|NUM>
+    a: à
+    h2: <NOUN|NUM>
+- name: Localiser une douleur avec avoir mal
+  kind: skill
+  skill:
+    type: construction
+    name: Localiser une douleur avec avoir mal
+  concepts:
+  - id: fr-douleur-avoir
+    text: avoir mal à <partie du corps>
+    sense: 'localise une douleur dans une partie du corps ; avoir prend la forme correspondant à la personne
+      ; le groupe nominal garde l’article défini, et à se contracte avec le en au ; premières réalisations
+      enseignées : à la tête et au dos'
+    decomposition: '[avoir](concept:fr-avoir-etat) mal à <partie du corps>'
+    pattern:
+      any_of:
+      - verb -[obj|obj:lvc|advmod|xcomp]-> mal; verb -[obl:arg|obl:mod|obl]-> part; part -[case]-> prep;
+        verb << mal; mal << prep; prep << part
+      - verb -[obj|obj:lvc|advmod|xcomp]-> mal; mal -[nmod|obl:arg|obl]-> part; part -[case]-> prep; verb
+        << mal; mal << prep; prep << part
+    verb: ai/as/a/avons/avez/ont/avoir
+    mal: mal
+    prep: à/au/aux
+    part: <NOUN>
+- name: Placer un complément après le verbe
+  kind: skill
+  skill:
+    type: construction
+    name: Placer un complément après le verbe
+  concepts:
+  - id: fr-verbe-complement
+    sense: place a direct object or prepositional/adverbial complement after the verb
+    pattern: verb -[obj|obl:arg|obl:mod|obl|xcomp|advmod|advcl|dislocated:subj|dislocated|nmod]-> arg
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+    arg: <NOUN|PROPN|PRON|NUM|ADJ|ADV|VERB|DET|ADP>
+    text: verbe complement
+- name: Vouloir accomplir une action
+  kind: skill
+  skill:
+    type: construction
+    name: Vouloir accomplir une action
+  concepts:
+  - id: fr-vouloir-action
+    text: vouloir <action>
+    sense: exprime le souhait d’accomplir une action ; vouloir est conjugué selon le sujet et suivi directement
+      de l’infinitif, sans à ni de ; les deux verbes ont le même sujet
+    decomposition: '[vouloir](concept:fr-vouloir-lexical) <action>'
+    pattern: verb -[xcomp]-> action; verb << action
+    verb: veux/veut/voulons/voulez/veulent/vouloir
+    action: <VERB, VerbForm=Inf>
+- name: Relier commencer à une action
+  kind: skill
+  skill:
+    type: construction
+    name: Relier commencer à une action
+    description: Employer commencer à suivi d’un infinitif de même sujet ; le lien à appartient à ce cadre
+      lexical, indépendamment de la personne du premier verbe.
+  concepts:
+  - id: fr-commencer-a-action
+    text: commencer à <action>
+    sense: entreprendre l’action exprimée par un infinitif de même sujet, relié au verbe commencer par
+      à ; commencer se conjugue selon la personne
+    decomposition: '[commencer](concept:fr-commencer) à <action>'
+    pattern: verb -[xcomp]-> action; action -[mark|case]-> a; verb << a; a << action
+    verb: commence/commences/commençons/commencez/commencent/commencer/commencé
+    a: à
+    action: <VERB, VerbForm=Inf>
+- name: Indiquer une quantité restante
+  kind: skill
+  skill:
+    type: construction
+    name: Indiquer une quantité restante
+  concepts:
+  - id: fr-il-reste-quantite
+    text: il reste <quantité restante>
+    sense: énonce la quantité de choses encore disponibles ; il est impersonnel et reste demeure au singulier
+      même si le groupe quantifié est pluriel
+    pattern: verb -[expl:subj|nsubj]-> il; verb -[obj|nsubj]-> qty; il << verb; verb << qty
+    il: il
+    verb: reste
+    qty: <NOUN|NUM|PRON|DET>
+- name: Comparer et classer avec un adjectif
+  kind: skill
+  skill:
+    type: construction
+    name: Comparer et classer avec un adjectif
+  concepts:
+  - id: fr-comparatif-plus
+    text: plus <adjectif> que <terme de comparaison>
+    sense: attribue un degré supérieur de la qualité par rapport au terme de comparaison ; l’adjectif
+      s’accorde avec le nom décrit
+    pattern:
+      any_of:
+      - adj -[advmod]-> plus; adj -[obl:arg|obl:mod|advcl|nmod]-> term; term -[case|mark]-> que; plus
+        << adj; adj << que; que << term
+      - adj -[advmod]-> plus; plus -[obj|obl:arg]-> term; term -[case|mark]-> que; plus << adj; adj <<
+        que; que << term
+      - adj -[advmod]-> plus; plus << adj
+    plus: plus
+    adj: <ADJ|ADV>
+    que: que/qu'
+    term: <NOUN|PROPN|PRON|ADJ|VERB>
+  - id: fr-comparatif-moins
+    text: moins <adjectif> que <terme de comparaison>
+    sense: attribue un degré inférieur de la qualité par rapport au terme de comparaison ; l’adjectif
+      s’accorde avec le nom décrit
+    pattern:
+      any_of:
+      - adj -[advmod]-> moins; adj -[obl:arg|obl:mod|advcl|nmod]-> term; term -[case|mark]-> que; moins
+        << adj; adj << que; que << term
+      - adj -[advmod]-> moins; moins -[obj|obl:arg]-> term; term -[case|mark]-> que; moins << adj; adj
+        << que; que << term
+      - adj -[advmod]-> moins; moins << adj
+    moins: moins
+    adj: <ADJ|ADV>
+    que: que/qu'
+    term: <NOUN|PROPN|PRON|ADJ|VERB>
+  - id: fr-comparatif-aussi
+    text: aussi <adjectif> que <terme de comparaison>
+    sense: attribue un degré égal de la qualité par rapport au terme de comparaison ; l’adjectif s’accorde
+      avec le nom décrit
+    pattern:
+      any_of:
+      - adj -[advmod]-> aussi; adj -[obl:arg|obl:mod|advcl|nmod]-> term; term -[case|mark]-> que; aussi
+        << adj; adj << que; que << term
+      - adj -[advmod]-> aussi; aussi -[obj|obl:arg]-> term; term -[case|mark]-> que; aussi << adj; adj
+        << que; que << term
+      - adj -[advmod]-> aussi; aussi << adj
+    aussi: aussi
+    adj: <ADJ|ADV>
+    que: que/qu'
+    term: <NOUN|PROPN|PRON|ADJ|VERB>
+  - id: fr-superlatif-relatif
+    text: le/la/les plus/moins <adjectif>
+    sense: classe un élément au degré maximal ou minimal d’une qualité dans un ensemble contextuel ; l’article
+      et l’adjectif s’accordent avec le nom décrit ; le groupe suit le nom dans les exemples sélectionnés
+    pattern:
+      any_of:
+      - adj -[det]-> art; adj -[advmod]-> deg; art << deg; deg << adj
+      - noun -[amod|nmod]-> adj; adj -[det]-> art; adj -[advmod]-> deg; art << deg; deg << adj
+      - noun -[det]-> art; noun -[amod|nmod]-> adj; adj -[advmod]-> deg; art << deg; deg << adj
+    art: le/la/les
+    deg: plus/moins
+    adj: <ADJ>
+    noun: <NOUN>
+- name: Relier devoir à une action
+  kind: skill
+  skill:
+    type: construction
+    name: Relier devoir à une action
+  concepts:
+  - id: fr-devoir-action
+    text: devoir <action>
+    sense: exprime l’obligation d’accomplir l’action donnée à l’infinitif ; devoir prend la forme du sujet
+      ; sans préposition entre devoir et l’infinitif
+    decomposition: '[devoir](concept:fr-devoir-obligation) <action>'
+    pattern: verb -[xcomp]-> action; verb << action
+    verb: dois/doit/devons/devez/doivent/devoir/devais/devait
+    action: <VERB, VerbForm=Inf>
+- name: Exprimer une nécessité avec il faut
+  kind: skill
+  skill:
+    type: construction
+    name: Exprimer une nécessité avec il faut
+  concepts:
+  - id: fr-il-faut-action
+    text: il faut <action>
+    sense: énonce une nécessité générale ou situationnelle avec une action à l’infinitif ; il est impersonnel
+      et la forme faut ne change pas selon les personnes concernées
+    pattern: verb -[expl:subj|nsubj]-> il; verb -[xcomp|ccomp]-> action; il << verb; verb << action
+    il: il
+    verb: faut
+    action: <VERB, VerbForm=Inf>
+- name: Relier arrêter à une action
+  kind: skill
+  skill:
+    type: construction
+    name: Relier arrêter à une action
+  concepts:
+  - id: fr-arreter-de-action
+    text: arrêter de <action>
+    sense: cesser l’action donnée à l’infinitif ; arrêter se conjugue selon le sujet et l’infinitif est
+      introduit par de, élidé en d’ devant une voyelle
+    decomposition: '[arrêter](concept:fr-arreter) de <action>'
+    pattern: verb -[xcomp]-> action; action -[mark|case]-> de; verb << de; de << action
+    verb: arrête/arrêtes/arrêtons/arrêtez/arrêtent/arrêter/arrêté
+    de: de/d'
+    action: <VERB, VerbForm=Inf>
+- name: Relier penser à son objet
+  kind: skill
+  skill:
+    type: construction
+    name: Relier penser à son objet
+  concepts:
+  - id: fr-penser-a-complement
+    text: penser à <objet de pensée>
+    sense: diriger sa réflexion vers un groupe nominal déterminé ou une action à l’infinitif ; garder
+      à dans les deux cas ; ici sens de réfléchir à, non opinion exprimée par penser que
+    decomposition: '[penser](concept:fr-penser) à <objet de pensée>'
+    pattern:
+      any_of:
+      - verb -[obl:arg|obl]-> comp; comp -[case]-> a; verb << a; a << comp
+      - verb -[xcomp]-> comp; comp -[mark|case]-> a; verb << a; a << comp
+    verb: pense/penses/pensons/pensez/pensent/penser/pensé
+    a: à/au/aux
+    comp: <NOUN|PROPN|PRON|VERB>
+- name: Proposer une action avec on pourrait
+  kind: skill
+  skill:
+    type: construction
+    name: Proposer une action avec on pourrait
+  concepts:
+  - id: fr-on-pourrait-action
+    text: on pourrait <action>
+    sense: propose une possibilité au groupe incluant le locuteur ; l’action reste à l’infinitif ; emploi
+      de suggestion limité à cette forme avec on
+    pattern: verb -[nsubj]-> on; verb -[xcomp]-> action; on << verb; verb << action
+    'on': 'on'
+    verb: pourrait
+    action: <VERB, VerbForm=Inf>
+- name: Remercier pour une chose identifiée
+  kind: skill
+  skill:
+    type: construction
+    name: Remercier pour une chose identifiée
+  concepts:
+  - id: fr-merci-pour
+    text: merci pour <objet de remerciement>
+    sense: remercie explicitement pour une chose, une action nominalisée ou une proposition déjà identifiée
+      ; pour introduit ici un groupe nominal
+    decomposition: '[merci](concept:merci) pour <objet de remerciement>'
+    pattern:
+      any_of:
+      - merci -[nmod|obl:arg|obl]-> obj; obj -[case]-> pour; merci << pour; pour << obj
+      - obj -[case]-> pour; merci << pour; pour << obj
+    merci: merci
+    pour: pour
+    obj: <NOUN|PROPN|PRON>

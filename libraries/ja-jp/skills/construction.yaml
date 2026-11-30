@@ -1,0 +1,430 @@
+concept_sets:
+- name: 願望・依頼・許可・禁止・義務（N5〜N4）
+  kind: skill
+  skill:
+    type: construction
+    name: 願望・依頼・許可・禁止・義務（N5〜N4）
+    description: 話し手の願望、丁寧な依頼、許可・禁止・義務・助言・経験・能力・説明・引用を表す基本構文。
+  concepts:
+  - id: ja-constr-tai
+    text: 〜たい
+    sense: 話し手自身の願望「〜したい」を表す助動詞構文
+    pattern: verb -[aux]-> tai
+    verb: <VERB>
+    tai: たい/たく/たかっ
+  - id: ja-constr-te-kudasai
+    text: 〜てください
+    sense: 相手に動作を丁寧に依頼・指示する構文
+    pattern: verb -[mark]-> te; te -[fixed]-> kuda
+    verb: <VERB>
+    te: て/で
+    kuda: ください/下さい
+  - id: ja-constr-naide-kudasai
+    text: 〜ないでください
+    sense: 相手に動作をしないよう丁寧に依頼する構文
+    pattern: verb -[aux]-> neg; verb -[mark]-> de; de -[fixed]-> kuda
+    verb: <VERB>
+    neg: ない
+    de: で
+    kuda: ください/下さい
+  - id: ja-constr-temo-ii
+    text: 〜てもいい
+    sense: 行為の許可を求めたり与えたりする構文
+    pattern: verb -[mark]-> te; te -[fixed]-> mo; te -[fixed]-> ii
+    verb: <VERB|ADJ>
+    te: て/で
+    mo: も
+    ii: いい/よい/良い
+  - id: ja-constr-tewa-ikenai
+    text: 〜てはいけない
+    sense: 行為の禁止やルール違反を伝える構文
+    pattern: verb -[mark]-> te; te -[fixed]-> wa; te -[fixed]-> ike
+    verb: <VERB|ADJ>
+    te: て/で
+    wa: は
+    ike: いけ/なら/だめ
+  - id: ja-constr-nakereba-naranai
+    text: 〜なければならない
+    sense: 義務や必要性を表す構文
+    pattern: verb -[aux]-> neg; neg -[fixed]-> ba; neg -[fixed]-> naru
+    verb: <VERB|ADJ|AUX>
+    neg: なけれ
+    ba: ば
+    naru: なり/なら/いけ
+  - id: ja-constr-nakutemo-ii
+    text: 〜なくてもいい
+    sense: する必要がないこと（不必要）を表す構文
+    pattern: verb -[aux]-> neg; verb -[mark]-> te; te -[fixed]-> mo; te -[fixed]-> ii
+    verb: <VERB|ADJ|AUX>
+    neg: なく
+    te: て
+    mo: も
+    ii: いい/よい
+  - id: ja-constr-koto-ga-dekiru
+    text: 〜ことができる
+    sense: 能力や状況的な可能を表す構文
+    pattern:
+      any_of:
+      - verb -[compound]-> koto; koto -[fixed|case]-> ga; koto -[fixed]-> deki
+      - deki -[nsubj]-> koto; koto -[acl]-> verb; koto -[case]-> ga
+    verb: <VERB>
+    koto: こと/事
+    ga: が
+    deki: でき/できる
+  - id: ja-constr-koto-ga-aru
+    text: 〜ことがある
+    sense: 過去の経験の有無や時折起きる事柄を表す構文
+    pattern:
+      any_of:
+      - verb -[compound]-> koto; koto -[fixed|case]-> ga; koto -[fixed]-> aru
+      - aru -[nsubj]-> koto; koto -[acl]-> verb; koto -[case]-> ga
+    verb: <VERB>
+    koto: こと/事
+    ga: が
+    aru: あり/ある/あっ/ない/なかっ
+  - id: ja-constr-hou-ga-ii
+    text: 〜ほうがいい
+    sense: 相手への助言・提案を表す構文
+    pattern: hou -[acl]-> cl; ii -[nsubj]-> hou; hou -[case]-> ga
+    cl: <VERB|ADJ>
+    hou: ほう/方
+    ga: が
+    ii: いい/よい/良い
+  - id: ja-constr-tsumori
+    text: 〜つもりだ
+    sense: 話し手の計画・意図を表す構文
+    pattern: tsu -[acl]-> cl
+    cl: <VERB>
+    tsu: つもり
+  - id: ja-constr-ndesu
+    text: 〜んです／〜のです
+    sense: 事情の説明・理由の確認・強調を込めて述べる説明構文
+    pattern: pred -[mark]-> nom; nom -[fixed]-> cop
+    pred: <VERB|ADJ|NOUN>
+    nom: ん/の
+    cop: です/だ/でし/だっ
+  - id: ja-constr-to-omou
+    text: 〜と思う／〜と言う
+    sense: 自分の考え・意見を述べる（と思う）または発言を引用する（と言う）構文
+    pattern: v -[ccomp|advcl]-> cl; cl -[case|mark]-> to
+    v: 思い/思う/思っ/言い/言う/言っ/考え/考える
+    cl: <VERB|ADJ|NOUN|PROPN>
+    to: と
+  - id: ja-constr-sugiru
+    text: 〜すぎる
+    sense: 動作や状態が適正な程度を超えていることを表す構文
+    pattern:
+      any_of:
+      - head -[advcl|aux|compound]-> sugi
+      - sugi -[advcl|compound]-> head
+    head: <VERB|ADJ>
+    sugi: すぎ/すぎる/過ぎ/過ぎる
+  - id: ja-constr-yasui-nikui
+    text: 〜やすい／〜にくい
+    sense: 動作のしやすさ（やすい）やしにくさ（にくい）を表す構文
+    pattern: verb -[aux|advcl]-> suf
+    verb: <VERB>
+    suf: やすい/やすく/やすかっ/にくい/にくく/にくかっ
+- name: 推量・伝聞・変化・決定（N4〜N3）
+  kind: skill
+  skill:
+    type: construction
+    name: 推量・伝聞・変化・決定（N4〜N3）
+    description: 様態・伝聞・推量（そうだ・ようだ・らしい・はずだ・かもしれない・でしょう・に違いない）、変化（ようになる・ようにする）、決定（ことにする・ことになる）、原因（おかげで・せいで）、部分否定を表す構文。
+  concepts:
+  - id: ja-constr-souda
+    text: 〜そうだ（様態・伝聞）
+    sense: 見た目からの推量（様態）または他者からの情報伝達（伝聞）を表す構文
+    pattern: pred -[aux]-> sou
+    pred: <VERB|ADJ|NOUN>
+    sou: そう
+  - id: ja-constr-youda-rashii
+    text: 〜ようだ／〜らしい
+    sense: 感覚や根拠に基づく推量・比況（ようだ）や客観的根拠・伝聞に基づく推定（らしい）を表す構文
+    pattern:
+      any_of:
+      - pred -[aux]-> mod
+      - mod -[acl|nmod]-> pred
+    pred: <VERB|ADJ|NOUN>
+    mod: よう/らしい/らしく/らしかっ
+  - id: ja-constr-hazu-da
+    text: 〜はずだ
+    sense: 根拠から当然そうであると確信する推量を表す構文
+    pattern: hazu -[acl|nmod]-> cl
+    cl: <VERB|ADJ|NOUN>
+    hazu: はず/筈
+  - id: ja-constr-kamoshirenai
+    text: 〜かもしれない
+    sense: 確証はないがそうなる可能性があるという不確実な推量を表す構文
+    pattern: pred -[mark]-> ka; ka -[fixed]-> mo; ka -[fixed]-> shire
+    pred: <VERB|ADJ|NOUN>
+    ka: か
+    mo: も
+    shire: しれ/知れ
+  - id: ja-constr-deshou
+    text: 〜でしょう／〜だろう
+    sense: 話し手の推量や相手への丁寧な確認を表す構文
+    pattern: pred -[aux|cop]-> mod
+    pred: <VERB|ADJ|NOUN>
+    mod: でしょう/だろう
+  - id: ja-constr-you-ni-naru-suru
+    text: 〜ようになる／〜ようにする
+    sense: 能力・習慣の自然な変化（ようになる）または意識的な努力（ようにする）を表す構文
+    pattern: pred -[advcl]-> cl; cl -[aux|mark]-> you
+    pred: なり/なる/なっ/し/する
+    cl: <VERB>
+    you: よう
+  - id: ja-constr-koto-ni-suru-naru
+    text: 〜ことにする／〜ことになる
+    sense: 自分の意志による決定（ことにする）や外部・規則による決定（ことになる）を表す構文
+    pattern:
+      any_of:
+      - verb -[compound|acl]-> koto; koto -[fixed|case]-> ni; koto -[fixed]-> act
+      - act -[obl|advcl]-> koto; koto -[acl]-> verb; koto -[case]-> ni
+    verb: <VERB>
+    koto: こと/事
+    ni: に
+    act: し/する/なり/なる/なっ
+  - id: ja-constr-okage-sei
+    text: 〜おかげで／〜せいで
+    sense: 良い結果の原因への感謝（おかげで）または悪い結果の原因・責任（せいで）を表す構文
+    pattern: cause -[nmod|acl]-> mod; cause -[case]-> de
+    cause: おかげ/せい/所為
+    mod: <NOUN|PROPN|PRON|VERB|ADJ>
+    de: で
+  - id: ja-constr-wake-dewa-nai
+    text: 〜わけではない／〜とは限らない
+    sense: 全面的な肯定・一般化を否定する部分否定構文
+    pattern:
+      any_of:
+      - wake -[acl|nmod]-> cl; wake -[cop|case]-> de; de -[fixed]-> wa; de -[fixed]-> neg
+      - kagi -[obl|advcl]-> cl; cl -[case|mark]-> to; cl -[case|mark]-> wa; kagi -[aux]-> neg
+    wake: わけ/訳
+    cl: <VERB|ADJ|NOUN>
+    de: で
+    to: と
+    wa: は
+    kagi: 限ら/限り
+    neg: ない/ませ/なかっ
+  - id: ja-constr-ni-chigainai
+    text: 〜に違いない
+    sense: 強い確信を持って「きっと〜だ」と断定的に推量する構文
+    pattern:
+      any_of:
+      - nai -[obl]-> chigai; nai -[obl|advcl]-> head; head -[case]-> ni
+      - chigai -[obl|advcl]-> head; head -[case]-> ni; chigai -[compound]-> ari; chigai -[aux]-> mase
+    nai: ない/なかっ
+    ari: あり
+    mase: ませ
+    chigai: 違い
+    head: <NOUN|PROPN|PRON|VERB|ADJ>
+    ni: に
+  - id: ja-constr-ni-yoruto
+    text: 〜によると／〜によれば
+    sense: 情報源・引用元を示して伝聞へつなぐ構文
+    pattern: src -[case]-> ni; ni -[fixed]-> yoru
+    src: <NOUN|PROPN|PRON>
+    ni: に
+    yoru: よる/よれ/依る/依れ
+  - id: ja-constr-koto-wa-nai
+    text: 〜ことはない
+    sense: その行為をする必要がないこと、または決してそうならないことを表す構文
+    pattern:
+      any_of:
+      - cl -[compound]-> koto; koto -[fixed|case]-> wa; koto -[fixed]-> aru
+      - koto -[acl]-> cl; koto -[fixed|case]-> wa; koto -[compound|aux|fixed]-> aru
+      - aru -[nsubj]-> koto; koto -[acl]-> cl; koto -[case]-> wa
+    koto: こと/事
+    cl: <VERB>
+    wa: は
+    aru: あり/ない/なかっ
+  - id: ja-constr-wake-niwa-ikanai
+    text: 〜わけにはいかない
+    sense: 社会的常識・立場・心情からそうするわけにはいかないという心理的・道義的不可能を表す構文
+    pattern: wake -[acl]-> cl; wake -[case]-> ni; wake -[compound]-> ika
+    wake: わけ/訳
+    cl: <VERB>
+    ni: に
+    ika: いか/行か
+- name: 複合助詞・論説表現（N3〜N2）
+  kind: skill
+  skill:
+    type: construction
+    name: 複合助詞・論説表現（N3〜N2）
+    description: 話題・対象・立場・手段・根拠・程度・除外・契機を明確化する中上級の機能語構文。
+  concepts:
+  - id: ja-constr-ni-tsuite
+    text: 〜について／〜に関して
+    sense: 話題・考察・調査の対象を示す複合助詞構文
+    pattern: noun -[case]-> ni; ni -[fixed]-> v
+    noun: <NOUN|PROPN|PRON>
+    ni: に
+    v: つい/つき/関し
+  - id: ja-constr-ni-taishite
+    text: 〜に対して
+    sense: 動作・態度の対象や対比を示す複合助詞構文
+    pattern: noun -[case]-> ni; ni -[fixed]-> tai
+    noun: <NOUN|PROPN|PRON>
+    ni: に
+    tai: 対し
+  - id: ja-constr-ni-totte
+    text: 〜にとって
+    sense: 評価・判断を行う立場や視点を示す複合助詞構文
+    pattern: noun -[case]-> ni; ni -[fixed]-> tot
+    noun: <NOUN|PROPN|PRON>
+    ni: に
+    tot: とっ
+  - id: ja-constr-ni-yotte
+    text: 〜によって
+    sense: 原因・手段・行為者・相違の基準を示す複合助詞構文
+    pattern: noun -[case]-> ni; ni -[fixed]-> yot
+    noun: <NOUN|PROPN|PRON>
+    ni: に
+    yot: よっ/より/よる
+  - id: ja-constr-ni-motozuite
+    text: 〜に基づいて／〜に応じて
+    sense: 基準・根拠に依拠すること（に基づいて）や状況の変化に合わせた対応（に応じて）を表す複合助詞構文
+    pattern: noun -[case]-> ni; ni -[fixed]-> v
+    noun: <NOUN|PROPN|PRON>
+    ni: に
+    v: 基づい/基づき/応じ
+  - id: ja-constr-ni-watatte
+    text: 〜にわたって／〜に沿って／〜に加えて
+    sense: 期間・範囲の広がり（にわたって）、基準への準拠（に沿って）、追加（に加えて）を表す複合助詞構文
+    pattern: noun -[case]-> ni; ni -[fixed]-> v
+    noun: <NOUN|PROPN|PRON|NUM>
+    ni: に
+    v: わたっ/渡っ/沿っ/加え
+  - id: ja-constr-o-kikkake-ni
+    text: 〜をきっかけに／〜を除いて
+    sense: 変化の契機（をきっかけに）や例外の除外（を除いて）を表す構文
+    pattern:
+      any_of:
+      - noun -[case]-> o; o -[fixed]-> v
+      - v -[obj]-> noun; noun -[case]-> o
+    noun: <NOUN|PROPN|PRON>
+    o: を
+    v: きっかけ/契機/除い/除き
+  - id: ja-constr-dokoroka
+    text: 〜どころか／〜ばかりでなく
+    sense: 予想と正反対の強い対比（どころか）や追加強調（ばかりでなく）を表す構文
+    pattern:
+      any_of:
+      - head -[mark|case]-> dokoro; head -[case|mark]-> ka
+      - head -[case|mark]-> bakari; head -[cop|case|aux]-> de; de -[fixed]-> neg
+      - main -[obl|advcl]-> head; head -[case|mark]-> bakari; head -[cop|case|aux]-> de; main -[advcl]-> neg; de < neg
+    main: <VERB|ADJ|NOUN>
+    head: <VERB|ADJ|NOUN>
+    dokoro: どころ
+    ka: か
+    bakari: ばかり
+    de: で
+    neg: なく/ない
+  - id: ja-constr-shidai
+    text: 〜次第／〜次第だ
+    sense: ある動作の直後（〜次第）または条件への依存（〜次第だ）を表す構文
+    pattern: shidai -[acl|nmod|compound]-> head
+    shidai: 次第
+    head: <VERB|NOUN|PROPN>
+  - id: ja-constr-o-hajime
+    text: 〜をはじめ／〜をもとに／〜を通じて
+    sense: 代表例示（をはじめ）、根拠・材料（をもとに）、媒介・全期間（を通じて）を表す書面的構文
+    pattern:
+      any_of:
+      - noun -[case]-> o; o -[fixed]-> v
+      - moto -[obj|nmod]-> noun; noun -[case]-> o; moto -[case]-> ni
+    noun: <NOUN|PROPN|PRON>
+    o: を
+    v: はじめ/始め/通じ/通し
+    moto: もと/基/元
+    ni: に
+  - id: ja-constr-kaneru
+    text: 〜かねる
+    sense: 立場や事情から対応・承諾が難しいことを丁寧に断る構文
+    pattern: verb -[mark|aux]-> kane
+    verb: <VERB>
+    kane: かね/かねる
+  - id: ja-constr-zuni-wa-irarenai
+    text: 〜ずにはいられない
+    sense: 感情や衝動を抑えきれず自然にそうしてしまうことを表す構文
+    pattern: main -[advcl]-> cl; cl -[aux]-> zu; main -[aux]-> rare; main -[aux]-> neg
+    main: い
+    cl: <VERB>
+    zu: ず
+    rare: られ
+    neg: ない/なかっ/ませ
+- name: 上級論説・文語系構文（N1）
+  kind: skill
+  skill:
+    type: construction
+    name: 上級論説・文語系構文（N1）
+    description: 社説・学術論文・公式文書で使われる高度な必然・懸念・断定・前提・評価の構文。
+  concepts:
+  - id: ja-constr-zaru-o-enai
+    text: 〜ざるを得ない
+    sense: 本意ではなくても状況上そうするほかないというやむを得ない必然を表す硬い構文
+    pattern: verb -[aux]-> zaru; zaru -[fixed]-> o; zaru -[fixed]-> e
+    verb: <VERB>
+    zaru: ざる
+    o: を
+    e: 得/え
+  - id: ja-constr-kanenai
+    text: 〜かねない
+    sense: 望ましくない事態が起こる恐れ・危険性があることを表す構文
+    pattern: verb -[mark|aux]-> kane; verb -[aux]-> neg
+    verb: <VERB>
+    kane: かね
+    neg: ない/なかっ
+  - id: ja-constr-ni-hoka-naranai
+    text: 〜にほかならない
+    sense: 他の理由ではなくまさにそれ自身であると強く断定する硬い構文
+    pattern: nara -[obl]-> hoka; nara -[aux]-> neg
+    nara: なら
+    hoka: ほか/他
+    neg: ない/なかっ
+  - id: ja-constr-o-fumaete
+    text: 〜を踏まえて／〜をめぐって
+    sense: 先行する事実・結果を前提とする（を踏まえて）、または議論・対立の中心を示す（をめぐって）論説構文
+    pattern:
+      any_of:
+      - v -[obj]-> noun; noun -[case]-> o; v -[mark]-> te
+      - v_attr -[obj]-> noun; noun -[case]-> o
+    v: 踏まえ/めぐっ/巡っ
+    v_attr: めぐる/巡る/踏まえる
+    noun: <NOUN|PROPN|PRON>
+    o: を
+    te: て
+  - id: ja-constr-o-towazu
+    text: 〜を問わず／〜に至っては
+    sense: 条件に関係なく全てに当てはまること（を問わず）、または極端な事例の取り立て（に至っては）を表す構文
+    pattern:
+      any_of:
+      - v -[obj]-> noun; noun -[case]-> o; v -[aux]-> zu
+      - noun -[case]-> ni; ni -[fixed]-> itat
+    v: 問わ
+    noun: <NOUN|PROPN|PRON>
+    o: を
+    zu: ず
+    ni: に
+    itat: 至っ/いたっ
+  - id: ja-constr-kiwamarinai
+    text: 〜極まりない／〜に堪えない
+    sense: 程度が極限に達していること（極まりない）や強い感情・耐えがたさ（に堪えない）を表す文語的評価構文
+    pattern:
+      any_of:
+      - mari -[obl]-> kiwa; mari -[aux]-> neg
+      - tae -[obl]-> noun; noun -[case]-> ni; tae -[aux]-> neg
+    mari: まり/まる
+    kiwa: 極
+    tae: 堪え/耐え
+    noun: <NOUN|PROPN|VERB>
+    ni: に
+    neg: ない/なかっ
+  - id: ja-constr-o-yogi-naku
+    text: 〜を余儀なくされる
+    sense: 外部のやむを得ない事情によって不本意な決断や変更を強いられることを表す硬い構文
+    pattern: suru -[advcl]-> naku; naku -[compound]-> yogi; suru -[aux]-> rare
+    suru: さ/せ
+    naku: なく
+    yogi: 余儀
+    rare: れ/られ

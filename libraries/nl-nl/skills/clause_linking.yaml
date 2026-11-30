@@ -1,0 +1,197 @@
+concept_sets:
+- name: Eenvoudige hoofdzinnen met en of maar verbinden
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Eenvoudige hoofdzinnen met en of maar verbinden
+    description: Verbind twee zelfstandig begrijpelijke voorbereide mededelende hoofdzinnen.
+      En voegt informatie toe; maar brengt een relevant contrast. Behoud in beide
+      zinnen hun eigen onderwerp en persoonsvorm. Geen samentrekking of bijzinsvolgorde.
+  concepts:
+  - id: clause-en
+    text: <hoofdzin> en <hoofdzin>
+    sense: twee zelfstandige mededelingen met aanvullende informatie verbinden; beide
+      behouden de eigen hoofdzinvolgorde
+    pattern: a -[conj]-> b; b -[cc]-> en; a << en; en << b
+    a: <VERB|AUX|ADJ|NOUN>
+    en: en
+    b: <VERB|AUX|ADJ|NOUN>
+  - id: clause-maar
+    text: <hoofdzin> maar <hoofdzin>
+    sense: twee zelfstandige mededelingen met een relevant contrast verbinden; beide
+      behouden de eigen hoofdzinvolgorde
+    pattern: a -[conj]-> b; b -[cc]-> maar; a << maar; maar << b
+    a: <VERB|AUX|ADJ|NOUN>
+    maar: maar
+    b: <VERB|AUX|ADJ|NOUN>
+- name: Een reden met want of omdat verbinden
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Een reden met want of omdat verbinden
+    description: Verbind een mededeling met haar reden. Want verbindt twee hoofdzinnen
+      met eigen hoofdzinvolgorde; omdat leidt een redengevende bijzin in. De zelfstandige
+      keuze van eenvoudige bijzinvolgorde wordt apart onderwezen. Deze dosis behandelt
+      geen gevolgtrekking met want of complexe werkwoordgroepen.
+  concepts:
+  - id: reason-want
+    text: <hoofdzin> want <hoofdzin met reden>
+    sense: een reden toelichten met een tweede zelfstandige hoofdzin
+    pattern: a -[conj]-> b; b -[cc]-> want; a << want; want << b
+    a: <VERB|AUX|ADJ|NOUN>
+    want: want
+    b: <VERB|AUX|ADJ|NOUN>
+  - id: reason-omdat
+    text: <hoofdzin> omdat <bijzin met reden>
+    sense: de reden van de mededeling als bijzin met omdat geven
+    pattern: a -[advcl]-> b; b -[mark]-> omdat; a << omdat; omdat << b
+    a: <VERB|AUX|ADJ|NOUN>
+    omdat: omdat
+    b: <VERB|AUX|ADJ|NOUN>
+- name: Een voorwaarde of terugkerende situatie met als verbinden
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Een voorwaarde of terugkerende situatie met als verbinden
+    description: 'Verbind met als een mogelijke voorwaarde of een herhaald tijdskader
+      aan een hoofdzin. De context bepaalt de lezing: een mogelijke toekomstige situatie
+      tegenover een gewoonte. De eenvoudige bijzin heeft één persoonsvorm; de volgorde
+      na een vooropgeplaatste bijzin wordt afzonderlijk beoordeeld.'
+  concepts:
+  - id: conditional-als
+    text: als <voorwaarde>
+    sense: mogelijke voorwaarde voor de hoofdzin; eenvoudige bijzin met één persoonsvorm
+    pattern: sub -[mark]-> als; als << sub
+    als: als
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: habitual-als
+    text: als <terugkerende situatie>
+    sense: herhaald tijdskader voor een gewone handeling; eenvoudige bijzin met één
+      persoonsvorm
+    pattern: sub -[mark]-> als; als << sub
+    als: als
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Een doel met om te uitdrukken
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Een doel met om te uitdrukken
+    description: Voeg met om en een te-infinitief een doel toe aan een voorbereide
+      handeling. De actor van de doelhandeling is dezelfde als het hoofdzinonderwerp.
+      Eventuele bekende objecten staan in deze dosis vóór te; geen ander expliciet
+      doelonderwerp of complexe werkwoordgroepen.
+  concepts:
+  - id: purpose-om-te
+    text: om te <infinitief>
+    sense: bedoeld doel van een handeling met dezelfde begrepen actor
+    pattern: head -[advcl]-> inf; inf -[mark]-> om; inf -[mark]-> te; om << te; te
+      << inf
+    head: <VERB|AUX|ADJ|NOUN>
+    om: om
+    te: te
+    inf: <VERB, VerbForm=Inf>
+- name: Betrekkelijke bijzinnen en indirecte vragen
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Betrekkelijke bijzinnen en indirecte vragen
+    description: Specify nouns and places with die, dat, and waar relative clauses,
+      and embed yes/no or wh-questions with verb-final order.
+  concepts:
+  - id: relative-die-clause
+    text: <de-woord> die <bijzin>
+    sense: identify a de-word or plural noun using a relative clause introduced by
+      die with verb-final order
+    pattern: head -[acl:relcl]-> verb; verb -[nsubj|obj]-> rel_die; head << rel_die;
+      rel_die << verb
+    head: <NOUN|PROPN>
+    rel_die: die
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: relative-dat-clause
+    text: <het-woord> dat <bijzin>
+    sense: identify a singular het-word using a relative clause introduced by dat
+      with verb-final order
+    pattern: head -[acl:relcl]-> verb; verb -[nsubj|obj]-> rel_dat; head << rel_dat;
+      rel_dat << verb
+    head: <NOUN|PROPN>
+    rel_dat: dat
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: relative-waar-clause
+    text: <plaats> waar <bijzin>
+    sense: identify a place by describing what happens there using a waar relative
+      clause
+    pattern: place -[acl:relcl]-> verb; verb -[advmod]-> rel_waar; place << rel_waar;
+      rel_waar << verb
+    place: <NOUN|PROPN>
+    rel_waar: waar
+    verb: <VERB|AUX|ADJ|NOUN>
+  - id: indirect-question-of
+    text: weten/vragen of <bijzin>
+    sense: embed a yes/no question using of with subordinate verb-final word order
+    pattern: main -[ccomp]-> sub; sub -[mark]-> of_c; main << of_c; of_c << sub
+    main: <VERB, lemma=weten|vragen|vertellen>
+    of_c: of
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: indirect-question-wh
+    text: weten/vragen wanneer/waar/waarom <bijzin>
+    sense: embed an information question using a question word with subordinate verb-final
+      word order
+    pattern:
+      any_of:
+      - main -[ccomp]-> sub; sub -[mark|advmod]-> wanneer_w; main << wanneer_w; wanneer_w
+        << sub
+      - main -[ccomp]-> sub; sub -[mark|advmod]-> waar_w; main << waar_w; waar_w <<
+        sub
+      - main -[ccomp]-> sub; sub -[mark|advmod]-> waarom_w; main << waarom_w; waarom_w
+        << sub
+      - main -[ccomp]-> sub; sub -[mark|advmod]-> hoe_w; main << hoe_w; hoe_w << sub
+    main: <VERB, lemma=weten|vragen|vertellen>
+    wanneer_w: wanneer
+    waar_w: waar
+    waarom_w: waarom
+    hoe_w: hoe
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Bijzinnen van tegenstelling, tijd en voorwaarde
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Bijzinnen van tegenstelling, tijd en voorwaarde
+    description: Connect clauses with hoewel, terwijl, voordat, nadat, tenzij, and
+      zodra using subordinate word order.
+  concepts:
+  - id: concession-hoewel
+    text: hoewel <bijzin>, <hoofdzin>
+    sense: introduce a surprising or contrasting fact using hoewel
+    pattern: main -[advcl]-> sub; sub -[mark]-> hoewel_c
+    main: <VERB|AUX|ADJ|NOUN>
+    hoewel_c: hoewel
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: time-contrast-terwijl
+    text: terwijl <bijzin>
+    sense: connect two simultaneous or contrasting actions using terwijl
+    pattern: main -[advcl]-> sub; sub -[mark]-> terwijl_c
+    main: <VERB|AUX|ADJ|NOUN>
+    terwijl_c: terwijl
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: time-before-after
+    text: voordat/nadat <bijzin>
+    sense: order two events in time using voordat or nadat
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> voordat_c
+      - main -[advcl]-> sub; sub -[mark]-> nadat_c
+    main: <VERB|AUX|ADJ|NOUN>
+    voordat_c: voordat
+    nadat_c: nadat
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: condition-tenzij-zodra
+    text: tenzij/zodra <bijzin>
+    sense: state an exception with tenzij or immediate sequence with zodra
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> tenzij_c
+      - main -[advcl]-> sub; sub -[mark]-> zodra_c
+    main: <VERB|AUX|ADJ|NOUN>
+    tenzij_c: tenzij
+    zodra_c: zodra
+    sub: <VERB|AUX|ADJ|NOUN>

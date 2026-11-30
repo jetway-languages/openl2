@@ -1,0 +1,347 @@
+course: work-location
+language: en
+concept_sets:
+- name: PlaceNoun
+  kind: lexical
+  concepts:
+  - id: cafe
+    text: cafe
+    sense: a small place serving drinks and light meals
+    pos: noun
+  - id: office
+    text: office
+    sense: a place where people do administrative or professional work
+    pos: noun
+- name: BeForm
+  kind: skill
+  skill:
+    type: morphology
+    name: Using be in the present
+  surface:
+  - subject
+  - be
+  pattern:
+    any_of:
+    - be -[nsubj]-> subject
+    - predicate -[nsubj]-> subject; predicate -[aux]-> be
+  roles:
+    predicate: <ActivityVerb>
+  concepts:
+  - id: i-am
+    subject: I
+    be: am
+  - id: she-is
+    subject: she
+    be: is
+  - id: singular-is
+    subject: <NounPhrase, person=3, number=singular>
+    be: is
+  - id: plural-are
+    subject: <NounPhrase, number=plural>
+    be: are
+- name: Articles
+  kind: skill
+  skill:
+    type: function_words
+    name: Referring to an identifiable place
+  concepts:
+  - id: the-place
+    pattern: noun -[det]-> article; article << noun
+    article: the
+    noun: <PlaceNoun>
+- name: Place
+  concepts:
+  - concept:the-place
+- name: LocationPhrase
+  kind: skill
+  skill:
+    type: function_words
+    name: Locating someone with at
+  concepts:
+  - id: at-place
+    text: at <Place>
+    pattern: governor -[prep]-> preposition; preposition -[pobj]-> place
+    governor: <Location governor>
+    preposition: at
+    place: <Place>
+- name: Questions
+  kind: communicative_expression
+  concepts:
+  - id: where-are-you
+    text: where are you
+    sense: ask the person addressed for their current location
+- name: Context names
+  kind: lexical
+  support_only: true
+  concepts:
+  - id: anna
+    text: Anna
+    sense: the female colleague identified in the task setting
+    pos: proper_noun
+  - id: ben
+    text: Ben
+    sense: the second colleague in the team update
+    pos: proper_noun
+- name: Statement
+  concepts: []
+  templates:
+  - text: <BeForm> <LocationPhrase>
+- name: ActivityVerb
+  kind: lexical
+  concepts:
+  - id: work
+    text: work
+    sense: carry out your job
+    pos: verb
+  - id: meet
+    text: meet
+    sense: come together with another person
+    pos: verb
+- name: FrequencyAdverb
+  kind: lexical
+  concepts:
+  - id: often
+    text: often
+    sense: on many occasions
+    pos: adverb
+- name: Frequency before a main verb
+  kind: skill
+  skill:
+    type: word_order
+    name: Frequency before a main verb
+  concepts:
+  - id: frequency-before
+    pattern: verb -[advmod]-> adverb; adverb < verb
+    adverb: <FrequencyAdverb>
+    verb: <ActivityVerb, VerbForm=Fin>
+- name: Frequency after be
+  kind: skill
+  skill:
+    type: word_order
+    name: Frequency after be
+  concepts:
+  - id: frequency-after
+    text: <BeForm> <FrequencyAdverb>
+    pattern:
+      any_of:
+      - auxiliary -[advmod]-> adverb; auxiliary < adverb
+      - predicate -[advmod]-> adverb; auxiliary < adverb
+    auxiliary: <BeForm>
+    adverb: <FrequencyAdverb>
+    predicate: <ActivityVerb>
+- name: ActivityPredicate
+  concepts: []
+  concept_sets:
+  - name: ActivityVerb
+    features: {}
+    slots: {}
+  - name: Frequency before a main verb
+    features: {}
+    slots: {}
+- name: SubjectBe
+  concepts: []
+  concept_sets:
+  - name: BeForm
+    features: {}
+    slots: {}
+  - name: Frequency after be
+    features: {}
+    slots: {}
+- name: Present with she
+  kind: skill
+  skill:
+    type: morphology
+    name: Present with she
+  concepts:
+  - id: she-present
+    text: she <ActivityPredicate, form=finite, tense=present, person=3, number=singular>
+    pattern: verb -[nsubj]-> subject
+    subject: she
+    verb: <ActivityVerb, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+- name: Present progressive
+  kind: skill
+  skill:
+    type: morphology
+    name: Present progressive
+  concepts:
+  - id: progressive
+    text: <SubjectBe> <ActivityVerb, form=participle, tense=present>
+- name: PersonName
+  concepts: []
+  concept_sets:
+  - name: Context names
+    features: {}
+    slots: {}
+- name: PluralPronoun
+  kind: lexical
+  concepts:
+  - id: they
+    text: they
+    sense: refers to the people being discussed
+    pos: pronoun
+- name: Coordinating people
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Coordinating people
+  concepts:
+  - id: and-people
+    pattern: left -[conj]-> right; left -[cc]-> conjunction; left << conjunction; conjunction << right
+    result:
+      number: plural
+    left: <PersonReference>
+    right: <PersonReference>
+    conjunction: and
+- name: Present with a plural subject
+  kind: skill
+  skill:
+    type: morphology
+    name: Present with a plural subject
+  concepts:
+  - id: plural-present
+    text: <PluralSubject> <ActivityPredicate, form=base, tense=present>
+    pattern: verb -[nsubj]-> subject
+    subject: <PluralSubject>
+    verb: <ActivityVerb, VerbForm=Fin, Tense=Pres>
+- name: PluralSubject
+  concepts: []
+  concept_sets:
+  - name: PluralPronoun
+    features: {}
+    slots: {}
+  - name: Coordinating people
+    features: {}
+    slots: {}
+- name: WorkClause
+  concepts: []
+  concept_sets:
+  - name: Present with she
+    features: {}
+    slots: {}
+  - name: Present progressive
+    features: {}
+    slots: {}
+  - name: Present with a plural subject
+    features: {}
+    slots: {}
+- name: Workplace statement
+  concepts: []
+  templates:
+  - text: <WorkClause> <LocationPhrase>
+  - text: <Frequency after be> <LocationPhrase>
+- name: ThirdPersonPronoun
+  kind: lexical
+  concepts:
+  - id: she
+    text: she
+    sense: the woman being discussed
+    pos: pronoun
+- name: PersonNoun
+  kind: lexical
+  concepts:
+  - id: colleague
+    text: colleague
+    sense: someone you work with
+    pos: noun
+- name: Identifying a person
+  kind: skill
+  skill:
+    type: function_words
+    name: Identifying a person
+  concepts:
+  - id: the-person
+    pattern: nominal -[det]-> article; article << nominal
+    nominal: <PersonNominal>
+    article: the
+- name: ThirdPersonSingularSubject
+  concepts: []
+  concept_sets:
+  - name: ThirdPersonPronoun
+    features: {}
+    slots: {}
+  - name: PersonName
+    features: {}
+    slots: {}
+  - name: Identifying a person
+    features:
+      number: singular
+    slots: {}
+- name: Asking present questions with do
+  kind: skill
+  skill:
+    type: syntax
+    name: Asking present questions with do
+  concepts:
+  - id: does-question
+    pattern: verb -[nsubj]-> subject; verb -[aux]-> auxiliary; auxiliary << subject; subject << verb
+    auxiliary: does
+    subject: <ThirdPersonSingularSubject>
+    verb: <ActivityVerb, form=base, VerbForm=Inf>
+  - id: do-plural-question
+    pattern: verb -[nsubj]-> subject; verb -[aux]-> auxiliary; auxiliary << subject; subject << verb
+    auxiliary: do
+    subject: <PluralSubject>
+    verb: <ActivityVerb, form=base, VerbForm=Inf>
+- name: Workplace question
+  concepts: []
+  templates:
+  - text: <Asking present questions with do> <LocationPhrase>
+- name: Workplace adjectives
+  kind: lexical
+  concepts:
+  - id: new
+    text: new
+    sense: recently arrived at the workplace
+    pos: adjective
+- name: Describing a colleague
+  kind: skill
+  skill:
+    type: word_order
+    name: Describing a colleague
+  concepts:
+  - id: adjective-before-person
+    pattern: noun -[amod]-> adjective; adjective << noun
+    adjective: <Workplace adjectives>
+    noun: <PersonNoun>
+- name: PersonNominal
+  concepts: []
+  concept_sets:
+  - name: PersonNoun
+    features: {}
+    slots: {}
+  - name: Describing a colleague
+    features: {}
+    slots: {}
+- name: PersonReference
+  concepts: []
+  concept_sets:
+  - name: PersonName
+    features: {}
+    slots: {}
+  - name: Identifying a person
+    features: {}
+    slots: {}
+- name: NounPhrase
+  concepts: []
+  concept_sets:
+  - name: PersonReference
+    features: {}
+    slots: {}
+  - name: Coordinating people
+    features: {}
+    slots: {}
+  - name: PluralPronoun
+    features: {}
+    slots: {}
+  - name: ThirdPersonPronoun
+    features: {}
+    slots: {}
+- name: Location governor
+  concepts: []
+  concept_sets:
+  - name: ActivityVerb
+    features: {}
+    slots: {}
+  - name: BeForm
+    features: {}
+    slots: {}

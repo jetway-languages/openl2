@@ -1,0 +1,68 @@
+task: select-a-simple-lunch-dish
+outcome: Use a short menu to request a familiar dish.
+level_outcome_refs:
+- handle-a-simple-transaction
+register: formal
+lessons:
+- type: core
+  title: Una sopa, por favor.
+  concepts:
+  - menu
+  - plato
+  - sopa
+  - ensalada
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - menu
+    - plato
+    - sopa
+    - ensalada
+    id: ex_ce3e73ce
+    explanation: Menú is the list of dishes and options, plato a dish being served, sopa a soup, and ensalada a salad.
+    annotated_text: '[El menú](concept:menu). [El plato](concept:plato). [La sopa](concept:sopa). [La ensalada](concept:ensalada).'
+  - type: utterance
+    id: ex_76526733
+    annotated_text: '[[Una [sopa](concept:sopa)](concept:articulo-ind-una), por favor](concept:pedido-nominal-por-favor).'
+- type: role_play
+  role_play:
+    title: ¿Sopa o ensalada?
+    setting: A server points out the menu choices. Ask for soup or salad and check the choice they repeat back.
+    character_name: Javier
+    character_role: server
+    partner_instructions: Mention two dishes and a simple price. Confirm the order and let the learner correct you if they wanted the other one.
+    register: formal
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    goals:
+    - Choose a dish from the menu.
+    - Confirm which dish was ordered.
+    example_scenario:
+      id: S-RP-SELECT-A-SIMPLE-LUNCH-DISH
+      setting: A server points out the menu choices. Ask for soup or salad and check the choice they repeat back.
+      turns:
+      - role: interlocutor
+        text: Buenos días.
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+      - role: learner
+        expect: Buenos días. El menú, por favor.
+        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [El menú](concept:menu), por favor.'
+      - role: interlocutor
+        text: Hay sopa. Hay ensalada.
+        annotated_text: Hay [sopa](concept:sopa). Hay [ensalada](concept:ensalada).
+      - role: learner
+        expect: Una sopa, por favor.
+        expect_annotated_text: Una [sopa](concept:sopa), por favor.
+        achieved_goals:
+        - Choose a dish from the menu.
+      - role: interlocutor
+        text: Una ensalada. Cincuenta.
+        annotated_text: '[Una](concept:numero-1) [ensalada](concept:ensalada). [Cincuenta](concept:numero-50).'
+      - role: learner
+        expect: No. Una sopa, por favor.
+        expect_annotated_text: '[No](concept:marcar-la-negación-y-la-polaridad-de-una-respuesta-3208f011d8.neg-no). Una [sopa](concept:sopa), por favor.'
+        achieved_goals:
+        - Confirm which dish was ordered.
+      - role: interlocutor
+        text: Perdón. Una sopa.
+        annotated_text: '[Perdón.](concept:perdon) [Una](concept:numero-1) [sopa](concept:sopa).'

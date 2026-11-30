@@ -1,0 +1,96 @@
+object: exercise
+rules:
+- id: course.exercise.annotation_fidelity
+  exercise_types: [presentation, utterance]
+  requirement: >-
+    Concept annotations accurately identify the intended sense, construction, and realized span of every
+    selected Concept. Inspect annotation_review (including any unchecked linguistic facts and validation
+    issues) even when automatic matching returned a single candidate. Do not hide gaps behind an arbitrary
+    encompassing Concept, unsupported surface-match exclusion, or support-only declaration for required
+    learner language.
+  finding:
+    error_when: >-
+      An annotation selects the wrong sense, construction, or span, relies on an implausible unchecked fact,
+      or conceals required learner language via an umbrella Concept, unsupported exclusion, or support-only
+      tag.
+- id: course.exercise.standalone_coherence
+  exercise_types: [presentation, utterance]
+  requirement: >-
+    An exercise contains enough context to be understood and answered without hidden preceding turns.
+  finding:
+    error_when: >-
+      Deictic, referential, or discourse-dependent language lacks required context.
+- id: course.exercise.type_fit
+  exercise_types: [presentation, utterance]
+  requirement: >-
+    Exercise content and learner operation match its declared type.
+  finding:
+    error_when: >-
+      The authored shape and learner operation materially conflict with the declared type.
+- id: course.exercise.target_fit
+  scope: exercise
+  exercise_types: [presentation, utterance]
+  requirement: >-
+    The exercise directly and accurately practices its declared target Concepts in producible learner
+    language.
+  finding:
+    error_when: >-
+      A target is absent, incidental, incorrectly realized, or a different Concept is actually assessed.
+- id: course.exercise.learner_usefulness
+  scope: exercise
+  exercise_types: [presentation, utterance]
+  requirement: >-
+    Learner responses are useful communicative moves rather than inert or pointless fragments. Controlled
+    practice is valid when it still represents meaningful language use.
+  finding:
+    error_when: >-
+      The response is pointless, implausibly constrained, or not useful practice for the outcome.
+- id: course.exercise.naturalness
+  scope: exercise
+  exercise_types: [presentation, utterance]
+  requirement: >-
+    Target-language text is grammatical, idiomatic, and natural for its setting and register. Harmless
+    regional and stylistic variants are valid.
+  finding:
+    error_when: >-
+      Wording, collocation, inflection, or register is materially unnatural or incorrect.
+- id: course.exercise.explanation
+  exercise_types: [presentation]
+  applies_when: The exercise is a presentation.
+  requirement: >-
+    Provide a concise, natural explanation in the instruction language tailored to the learner's L1 that
+    teaches the declared target Concepts in their taught senses. Lead with meaning or communicative use;
+    add form, placement, register, or grammatical terms only when they resolve a real learner difficulty
+    (explaining any term through the example). For productive targets, state the transferable choice at
+    the taught scope; do not invent rules for fixed expressions. Avoid padding, author-facing notes,
+    unnecessary sentence-translation duplication, or explaining incidental words outside the targets.
+  finding:
+    warn_when: >-
+      The explanation is vague, circular, padded, written for authors, inappropriate for the L1, relies on
+      unexplained jargon, needlessly duplicates the full translation, or leaves a declared target without
+      useful teaching. Concise meaning statements are not findings.
+    error_when: >-
+      The explanation is factually incorrect, materially misleading, or explains a different target.
+- id: course.exercise.granularity
+  exercise_types: [presentation, utterance]
+  requirement: >-
+    An exercise is one manageable, coherent practice step rather than a trivial fragment or bundle of
+    unrelated demands, judged by pedagogical burden rather than length alone.
+  finding:
+    warn_when: >-
+      It bundles too much, fragments one move unnaturally, or cannot be practiced coherently.
+- id: course.exercise.decomposition_fit
+  exercise_types: [presentation]
+  applies_when: >-
+    A presentation selects components declared by an enclosing target Concept's course-scoped decomposition.
+  requirement: >-
+    Declared components are independently meaningful, reusable literal parts of the enclosing target.
+    Keep concrete slot fillers independent, and do not force non-compositional expressions into word-by-word
+    decomposition.
+  finding:
+    warn_when: >-
+      The decomposition is exhaustive without pedagogical value, omits a load-bearing reusable part, or
+      treats a slot filler as structural content.
+    error_when: >-
+      A declared component does not occur in the target, has a different meaning, or misanalyzes a
+      non-compositional expression.

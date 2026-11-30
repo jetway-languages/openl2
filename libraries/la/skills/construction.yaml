@@ -1,0 +1,108 @@
+concept_sets:
+- name: Possessorem genitivo exprimere
+  kind: skill
+  skill:
+    type: construction
+    name: Possessorem genitivo exprimere
+    description: Attach a possessive genitive to a noun; liber puellae and villa domini share the frame. This is a relation between nouns, not a direct object.
+  description: Attach a possessive genitive to a noun; liber puellae and villa domini share the frame. This is a relation between nouns, not a direct object.
+  concepts:
+  - id: la-concept-2
+    text: <res possessa> <possessor genitivo>
+    pattern: head -[nmod|nmod:poss|obl]-> poss
+    head: <NOUN|PROPN|PRON|ADJ>
+    poss: <NOUN|PROPN|PRON|ADJ, Case=Gen>
+- name: Possessio dativo cum sum
+  kind: skill
+  skill:
+    type: construction
+    name: Possessio dativo cum sum
+    description: Express possession using the dative of the possessor with a form of sum and the possessed item in the nominative.
+  concepts:
+  - id: la4-dativus-possessionis
+    text: <possessor dativo> est <res possessa nominativo>
+    sense: state who owns something with the dative of possession and sum
+    pattern:
+      any_of:
+      - poss -[cop]-> cop; poss -[nsubj]-> thing
+      - thing -[cop]-> cop; thing -[nmod|obl:arg|iobj]-> poss
+    poss: <NOUN|PROPN|PRON, Case=Dat>
+    cop: <AUX, lemma=sum>
+    thing: <NOUN|PROPN|ADJ, Case=Nom>
+- name: Locativus et locus sine praepositione
+  kind: skill
+  skill:
+    type: construction
+    name: Locativus et locus sine praepositione
+    description: Express location at or motion toward cities and domus without a preposition using the locative or bare accusative.
+  concepts:
+  - id: la4-locativus-locus
+    text: Romae / domi / Romam / domum
+    sense: express location with the locative or destination with bare accusative for cities and domus
+    pattern:
+      any_of:
+      - noun -[nmod]-> loc
+      - verb -[nsubj|obl|obj]-> loc
+    noun: <NOUN|PROPN|ADJ>
+    verb: <VERB>
+    loc: romae/domi/romam/domum
+- name: Coniugatio periphrastica passiva
+  kind: skill
+  skill:
+    type: construction
+    name: Coniugatio periphrastica passiva
+    description: Express necessity or obligation with a gerundive, sum, and the dative of agent.
+  concepts:
+  - id: la6-periphrastica-passiva
+    text: <subiectum> <agens dativo> <gerundivum> est
+    sense: express obligation using the gerundive with sum and a dative of agent
+    pattern: gdv -[aux:pass]-> cop; gdv -[nsubj:pass]-> subj; gdv -[obl:arg|obl]-> ag
+    gdv: <VERB, VerbForm=Part, Voice=Pass>
+    cop: <AUX, lemma=sum>
+    subj: <NOUN|PROPN|ADJ, Case=Nom>
+    ag: <NOUN|PRON, Case=Dat|Abl>
+- name: Finis cum ad et gerundivo
+  kind: skill
+  skill:
+    type: construction
+    name: Finis cum ad et gerundivo
+    description: Express purpose using ad followed by an accusative gerund or gerundive phrase.
+  concepts:
+  - id: la6-ad-gerundivum
+    text: <verbum> ad <gerundium vel gerundivum accusativo>
+    sense: state the purpose of an action with ad and an accusative gerund or gerundive
+    pattern: main -[obl]-> gdv; gdv -[case]-> ad_p
+    main: <VERB>
+    gdv: <VERB, Case=Acc, VerbForm=Part, Voice=Pass>
+    ad_p: ad
+- name: Dativus commodi et finis
+  kind: skill
+  skill:
+    type: construction
+    name: Dativus commodi et finis
+    description: Combine a dative of the person affected with a dative of purpose or result with sum.
+  concepts:
+  - id: la6-dativus-commodi-finis
+    text: <subiectum> <persona dativo> <finis dativo> est
+    sense: express both the beneficiary and the purpose or effect using the double dative with sum
+    pattern:
+      any_of:
+      - purp -[cop]-> cop; purp -[nmod|det]-> dat
+      - main -[obl|nmod]-> purp; purp -[nmod|det]-> dat
+    main: <NOUN|VERB>
+    purp: <NOUN>
+    cop: <AUX, lemma=sum>
+    dat: <NOUN|PRON, Case=Dat>
+- name: Genitivus partitivus
+  kind: skill
+  skill:
+    type: construction
+    name: Genitivus partitivus
+    description: Specify the whole from which a part or quantity is taken using a genitive dependent on pars, multum, or nihil.
+  concepts:
+  - id: la6-genitivus-partitivus
+    text: pars / multum / nihil <genitivus partitivus>
+    sense: attach a partitive genitive to a noun or quantifier of measure
+    pattern: quant -[nmod]-> gen
+    quant: pars/multum/nihil/satis
+    gen: <NOUN|ADJ, Case=Gen>

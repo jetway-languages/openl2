@@ -1,0 +1,62 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Code } from '@astrojs/starlight/components';
+import { libraries } from '../../data/siteData';
+
+const headings = [
+  { depth: 2, slug: 'available-libraries', text: 'Available Libraries' },
+  { depth: 2, slug: 'publish-library-site', text: 'Publish a Library Reference' },
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Language Libraries',
+    description: 'Canonical per-language grammar skills, Universal Dependencies patterns, communicative expressions, and lexicons.',
+  }}
+  headings={headings}
+>
+  <p>
+    Versioned per-language libraries under <code>libraries/</code> ({libraries.length} languages).
+    Courses declare <code>uses_library: &lt;lang&gt;@^1.0</code> so grammar skills, communicative expressions,
+    and lexical Concepts stay consistent across CEFR, HSK, JLPT, Latin, and focused courses.
+  </p>
+
+  <h2 id="available-libraries">Available Libraries</h2>
+  <div class="not-content openl2-card-grid">
+    {libraries.map((lib) => (
+      <div class="openl2-card">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;">
+          <h3><a href={lib.url}>{lib.name}</a></h3>
+          <span class="openl2-card-meta"><code>{lib.code}</code> · v{lib.version}</span>
+        </div>
+        <div class="openl2-card-meta">
+          <span>{lib.counts.skill_groups} skill groups</span>
+          <span>·</span>
+          <span>{lib.counts.skill_concepts} patterns</span>
+          <span>·</span>
+          <span>{lib.counts.expressions} expressions</span>
+          <span>·</span>
+          <span>{lib.counts.lexicon} lexicon</span>
+        </div>
+        {lib.used_by.length > 0 && (
+          <div style="font-size: 0.82rem; color: var(--sl-color-gray-3);">
+            Used by:{' '}
+            {lib.used_by.map((u, idx) => (
+              <>
+                {idx > 0 && ', '}
+                <a href={u.url}>{u.label}</a>
+              </>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <h2 id="publish-library-site">Publish a Library Reference</h2>
+  <p>
+    Generate a static reference site for any OpenL2 language library with one CLI command:
+  </p>
+  <Code code="openl2 site library libraries/de --out dist/" lang="bash" />
+</StarlightPage>

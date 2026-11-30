@@ -1,0 +1,91 @@
+task: cefr.a1.nl.een-werkdag-afstemmen
+outcome: ask who is working and compare the times when you and another person work to coordinate the day
+level_outcome_refs:
+- exchange-concrete-information
+lessons:
+- type: core
+  title: Wie werkt morgen?
+  introduction: Check who is working tomorrow and when. Ask for an unknown person with wie. Start a statement with a time when you want to make that time the starting point of your message.
+  concepts:
+  - relative-tomorrow
+  - question-who
+  - subject-question-order
+  - time-fronted-order
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - relative-tomorrow
+    id: tomorrow-work
+    explanation: '`Morgen` means tomorrow: the day after today. `Ik werk morgen` says that you work on that day. It is a time expression, distinct from the greeting `goedemorgen`. Reuse the already prepared subject ik.'
+    text: Ik werk morgen.
+    annotated_text: '[Ik](concept:subject-ik) [werk](concept:werken) [morgen](concept:relative-tomorrow).'
+    concept_occurrences:
+    - concept_ref: ik <werkwoordstam>
+      segments:
+      - start: 0
+        end: 7
+        text: Ik werk
+  - type: presentation
+    presentation_concepts:
+    - question-who
+    - subject-question-order
+    id: who-works
+    explanation: '`Wie` asks which person. In `Wie werkt morgen?`, `wie` is itself the subject: the answer can replace it, as in `Anna werkt morgen`. Keep the subject before the verb, use the singular form `werkt`, and do not add a second subject such as `Anna` to the question. This differs from `Wanneer werkt Anna?`, where the unknown information is a time and `Anna` remains the subject.'
+    text: Wie werkt morgen?
+    annotated_text: '[[Wie](concept:question-who) [werkt](concept:werken)](concept:subject-question-order) [morgen](concept:relative-tomorrow)?'
+  - type: utterance
+    id: who-departs
+    text: Wie vertrekt om acht uur?
+    annotated_text: '[[Wie](concept:question-who) [vertrekt](concept:vertrekken)](concept:subject-question-order) [om [acht](concept:acht) uur](concept:om <uur> uur)?'
+  - type: presentation
+    presentation_concepts:
+    - time-fronted-order
+    id: tomorrow-anna
+    explanation: 'To start a statement with its time, put that entire time expression first, then the finite verb and then the subject: `Morgen werkt Anna`. Do not say `Morgen Anna werkt`. The verb is in the second constituent position, not necessarily the second word: `Om acht uur werkt Anna` also follows the rule. Moving the time does not change the person form: use `werkt` for Anna and `werk` for `ik`.'
+    text: Morgen werkt Anna.
+    annotated_text: '[[Morgen](concept:relative-tomorrow) [werkt](concept:werken) [Anna](concept:name-anna)](concept:time-fronted-order).'
+  - type: utterance
+    id: clock-front
+    text: Om acht uur werkt Anna.
+    annotated_text: '[[Om [acht](concept:acht) uur](concept:om <uur> uur) [werkt](concept:werken) [Anna](concept:name-anna)](concept:time-fronted-order).'
+  - type: utterance
+    id: tomorrow-first-person
+    text: Morgen werk ik om acht uur.
+    annotated_text: '[[Morgen](concept:relative-tomorrow) [werk](concept:werken) [ik](concept:subject-ik)](concept:time-fronted-order) [om [acht](concept:acht) uur](concept:om <uur> uur).'
+  - type: utterance
+    id: unknown-time
+    text: Wanneer werkt Anna?
+    annotated_text: '[[Wanneer](concept:question-when) [werkt](concept:werken) [Anna](concept:name-anna)](concept:wh-question-order)?'
+  - type: utterance
+    id: clock-first-person
+    text: Om tien uur werk ik.
+    annotated_text: '[[Om [tien](concept:tien) uur](concept:om <uur> uur) [werk](concept:werken) [ik](concept:subject-ik)](concept:time-fronted-order).'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Het werkschema voor morgen
+    setting: Your colleague has tomorrow's schedule. Find out who works, say that you work at eight, then check when Anna works to coordinate with her.
+    turns:
+    - role: colleague
+      text: Hallo.
+      annotated_text: '[Hallo](concept:hallo).'
+    - role: learner
+      expect: Wie werkt morgen?
+      expect_annotated_text: '[[Wie](concept:question-who) [werkt](concept:werken)](concept:subject-question-order) [morgen](concept:relative-tomorrow)?'
+    - role: colleague
+      text: Anna.
+      annotated_text: '[Anna](concept:name-anna).'
+    - role: learner
+      expect: Morgen werk ik om acht uur.
+      expect_annotated_text: '[[Morgen](concept:relative-tomorrow) [werk](concept:werken) [ik](concept:subject-ik)](concept:time-fronted-order) [om [acht](concept:acht) uur](concept:om <uur> uur).'
+    - role: colleague
+      text: Oké.
+      annotated_text: '[Oké](concept:oké).'
+    - role: learner
+      expect: Wanneer werkt Anna?
+      expect_annotated_text: '[[Wanneer](concept:question-when) [werkt](concept:werken) [Anna](concept:name-anna)](concept:wh-question-order)?'
+    - role: colleague
+      text: Om tien uur.
+      annotated_text: '[Om [tien](concept:tien) uur](concept:om <uur> uur).'

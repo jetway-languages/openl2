@@ -1,0 +1,419 @@
+concept_sets:
+- name: Den Inhalt einer Mitteilung oder Ansicht mit dass nennen
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Den Inhalt einer Mitteilung oder Ansicht mit dass nennen
+    description: Ein Hauptsatz mit sagen oder glauben eröffnet den Inhalt einer Mitteilung bzw. Ansicht.
+      Der dass-Satz nennt die Aussage selbst und stellt das finite Verb ans Ende. Beide Satzteile gehören
+      zum Muster; dass ist keine Frage und begründet nicht wie weil. Die aktuelle Einführung übt genau
+      ein finites Verb in der abhängigen Aussage, einschließlich getrennt realisierter vorbereiteter Ich-
+      und Wir-Formen. Perfekt- und Modalverbgruppen im Nebensatz sind noch nicht vorbereitet.
+  concepts:
+  - id: de2-dass
+    sense: den propositionalen Inhalt einer Mitteilung oder Ansicht mit abschließendem finitem Verb nennen
+    pattern: main -[ccomp|advcl|csubj]-> sub; sub -[mark]-> conj; main << conj; conj << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    conj: dass
+    sub: <VERB|AUX|ADJ|NOUN>
+    text: dass <Nebensatz>
+- name: Eine falsche Angabe ausdrücklich ersetzen
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Mit nicht und sondern eine Angabe korrigieren
+    description: 'Eine zurückgewiesene Zeit- oder Ortsangabe wird mit sondern durch eine parallele richtige
+      Angabe ersetzt. Beide Teile beziehen sich auf dieselbe vorbereitete Aussage: Ich wohne nicht hier,
+      sondern dort. Ich arbeite nicht am Montag, sondern am Dienstag. Nicht markiert die falsche Angabe,
+      sondern führt die richtige ein; die geteilten Satzteile werden nicht wiederholt. Additives nicht
+      nur ... sondern auch ist ein anderes System.'
+  concepts:
+  - id: de2-nicht-sondern
+    text: nicht <Satzglied>, sondern <Satzglied>
+    sense: eine zurückgewiesene Zeit- oder Ortsangabe durch eine richtige parallele Angabe ersetzen
+    pattern:
+      any_of:
+      - first -[advmod]-> neg; first -[conj]-> second; second -[cc]-> conj; neg << first; first << conj;
+        conj << second
+      - verb -[advmod]-> neg; first -[conj]-> second; second -[cc]-> conj; neg << first; first << conj;
+        conj << second
+      - second -[cc]-> conj; first << conj; conj << second
+    neg: nicht
+    first: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
+    conj: sondern
+    second: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
+    verb: <VERB|AUX>
+- name: Eine Aussage mit weil begründen
+  skill:
+    type: clause_linking
+    name: Eine Aussage mit weil begründen
+    description: Die zweite Proposition mit weil nennt den Grund der ersten. Im Hauptsatz bleibt die vorbereitete
+      finite Verbposition erhalten; im weil-Satz steht das finite Verb am Ende. Die aktuelle Einführung
+      übt abhängige Aussagen mit genau einem finiten Verb, einschließlich der vorbereiteten Gegenwarts-
+      und Präteritumformen. Der Platzhalter Verbendsatz umfasst hier genau diese Subjekt-Prädikat-Proposition;
+      Perfekt- und Modalverbgruppen im Nebensatz sind noch nicht vorbereitet. Die ersten Modelle stellen
+      den Hauptsatz voran; beide Aussagen und der kausale Zusammenhang müssen sinnvoll sein.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-weil
+    sense: eine Aussage durch einen nachgestellten Grund mit finitem Verb am Ende begründen
+    pattern: main -[advcl]-> sub; sub -[mark]-> conj; conj << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    conj: weil
+    sub: <VERB|AUX|ADJ|NOUN>
+    text: weil <Nebensatz>
+- name: Hauptsätze mit und oder aber verbinden
+  skill:
+    type: clause_linking
+    name: Hauptsätze mit und oder aber verbinden
+    description: Und fügt eine zweite Aussage hinzu; aber verbindet eine kontrastierende zweite Aussage.
+      Beide Teile bleiben selbständige Hauptsätze mit der bereits vorbereiteten finiten Verbposition.
+      Beide Propositionen müssen für Addition oder Kontrast inhaltlich passen. Diese Einführung koordiniert
+      vollständige Aussagen und ist keine allgemeine Nominal- oder Satzteilkoordination.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-und-clauses
+    text: <Hauptsatz> und <Hauptsatz>
+    sense: zwei vollständige Aussagen additiv verbinden
+    pattern: first -[conj]-> second; second -[cc]-> conj; first << conj; conj << second
+    first: <VERB|AUX|ADJ|NOUN|ADV>
+    conj: und
+    second: <VERB|AUX|ADJ|NOUN|ADV>
+  - kind: skill
+    id: de2-aber-clauses
+    text: <Hauptsatz>, aber <Hauptsatz>
+    sense: zwei vollständige Aussagen kontrastierend verbinden
+    pattern: first -[conj]-> second; second -[cc]-> conj; first << conj; conj << second
+    first: <VERB|AUX|ADJ|NOUN|ADV>
+    conj: aber
+    second: <VERB|AUX|ADJ|NOUN|ADV>
+- name: Eine offene Bedingung voranstellen
+  skill:
+    type: clause_linking
+    name: Eine offene Bedingung voranstellen
+    description: Ein vorangestellter wenn-Satz nennt eine reale offene Bedingung mit finitem Verb am Ende.
+      Die folgende Hauptsatzfolge beginnt mit ihrem finiten Verb vor dem Subjekt, weil der ganze wenn-Satz
+      die erste Position einnimmt. Der Platzhalter Hauptsatz umfasst hier genau diese Fortsetzung mit
+      finitem Verb zuerst. Das Muster umfasst beide Propositionen und ihre Bedingungsbeziehung. Keine
+      irreale oder vergangene wiederholte Bedeutung.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-wenn
+    sense: eine offene Bedingung mit Verbendstellung und anschließender finiter Hauptsatzfortsetzung nennen
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> conj; conj << sub
+      - sub -[obj]-> obj; obj -[mark]-> conj; conj << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    conj: wenn
+    sub: <VERB|AUX|ADJ|NOUN>
+    obj: <NOUN|PROPN|PRON>
+    text: wenn <Nebensatz>, <Verb> <Subjekt>
+- name: Eine indirekte Frage einbetten
+  skill:
+    type: clause_linking
+    name: Eine indirekte Frage einbetten
+    description: Eine Matrix mit fragen oder wissen nimmt einen abhängigen Frageinhalt auf. Ob fragt nach
+      einer Ja/Nein-Alternative, ein vorbereitetes W-Fragewort nach der entsprechenden offenen Information.
+      Im abhängigen Teil steht das einzelne finite Verb zuletzt; keine Perfekt- oder Modalverbgruppe wird
+      hier verlangt. Beide Propositionen gehören zum Muster, das W-Wort behält seine separat vorbereitete
+      Fragebedeutung.
+  kind: skill
+  concepts:
+  - kind: skill
+    id: de2-ob
+    sense: eine abhängige Ja/Nein-Frage mit finitem Verb am Ende einbetten
+    pattern: main -[ccomp|advcl]-> sub; sub -[mark]-> conj; main << conj; conj << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    conj: ob
+    sub: <VERB|AUX|ADJ|NOUN>
+    text: ob <Nebensatz>
+  - kind: skill
+    id: de2-embedded-w
+    sense: eine abhängige Informationsfrage mit bekanntem W-Wort und finitem Verb am Ende einbetten
+    pattern: main -[ccomp|advcl]-> sub; sub -[advmod|obj|obl|nsubj]-> wh; main << wh; wh << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    wh: wann/wo/wie/was/wer/wohin/woher/warum/wen/worauf
+    sub: <VERB|AUX|ADJ|NOUN>
+    text: <W-Wort> <Nebensatz>
+- name: Relativsätze im Nominativ, Akkusativ, Dativ und mit Präposition
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relativsätze im Nominativ, Akkusativ, Dativ und mit Präposition
+    description: Identify or describe a noun using verb-final relative clauses in the nominative, accusative,
+      dative, and after prepositions.
+  concepts:
+  - id: de3-relativsatz-nom
+    text: <Nomen>, der oder die oder das <Verb am Ende>
+    sense: describe a noun with a nominative relative pronoun acting as the subject of the relative clause
+    pattern:
+      any_of:
+      - head -[acl:relcl]-> verb; verb -[nsubj]-> rel_der; head << rel_der; rel_der << verb
+      - head -[acl:relcl]-> verb; verb -[nsubj]-> rel_die; head << rel_die; rel_die << verb
+      - head -[acl:relcl]-> verb; verb -[nsubj]-> rel_das; head << rel_das; rel_das << verb
+    head: <NOUN|PROPN>
+    rel_der: der
+    rel_die: die
+    rel_das: das
+    verb: <VERB|AUX, VerbForm=Fin>
+  - id: de3-relativsatz-akk
+    text: <Nomen>, den oder die oder das <Subjekt> <Verb am Ende>
+    sense: describe a noun with an accusative relative pronoun acting as the direct object of the relative
+      clause
+    pattern:
+      any_of:
+      - head -[acl:relcl]-> verb; verb -[obj]-> rel_den; verb -[nsubj]-> subj; head << rel_den; rel_den
+        << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obj]-> rel_die; verb -[nsubj]-> subj; head << rel_die; rel_die
+        << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obj]-> rel_das; verb -[nsubj]-> subj; head << rel_das; rel_das
+        << subj; subj << verb
+    head: <NOUN|PROPN>
+    rel_den: den
+    rel_die: die
+    rel_das: das
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+  - id: de3-relativsatz-dat
+    text: <Nomen>, dem oder der oder denen <Subjekt> <Verb am Ende>
+    sense: describe a noun with a dative relative pronoun acting as the indirect object of the relative
+      clause
+    pattern:
+      any_of:
+      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_dem; verb -[nsubj]-> subj; head << rel_dem;
+        rel_dem << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_der; verb -[nsubj]-> subj; head << rel_der;
+        rel_der << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_denen; verb -[nsubj]-> subj; head <<
+        rel_denen; rel_denen << subj; subj << verb
+    head: <NOUN|PROPN>
+    rel_dem: dem
+    rel_der: der
+    rel_denen: denen
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+  - id: de3-relativsatz-praep
+    text: <Nomen>, <Präposition> <Relativpronomen> <Subjekt> <Verb am Ende>
+    sense: introduce a relative clause with a preposition followed by a case-matched relative pronoun
+    pattern:
+      any_of:
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> in_p; head << in_p;
+        in_p << rel_dem; rel_dem << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> mit_p; head << mit_p;
+        mit_p << rel_dem; rel_dem << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> auf_p; head << auf_p;
+        auf_p << rel_dem; rel_dem << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> von_p; head << von_p;
+        von_p << rel_dem; rel_dem << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_der; rel_der -[case]-> in_p; head << in_p;
+        in_p << rel_der; rel_der << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_der; rel_der -[case]-> mit_p; head << mit_p;
+        mit_p << rel_der; rel_der << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_den; rel_den -[case]-> in_p; head << in_p;
+        in_p << rel_den; rel_den << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_die; rel_die -[case]-> in_p; head << in_p;
+        in_p << rel_die; rel_die << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_das; rel_das -[case]-> in_p; head << in_p;
+        in_p << rel_das; rel_das << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_denen; rel_denen -[case]-> mit_p; head <<
+        mit_p; mit_p << rel_denen; rel_denen << verb
+    head: <NOUN|PROPN>
+    in_p: in
+    mit_p: mit
+    auf_p: auf
+    von_p: von
+    rel_dem: dem
+    rel_der: der
+    rel_den: den
+    rel_die: die
+    rel_das: das
+    rel_denen: denen
+    verb: <VERB|AUX>
+- name: Infinitivsätze mit um zu, ohne zu, statt zu und zu plus Infinitiv
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Infinitivsätze mit um zu, ohne zu, statt zu und zu plus Infinitiv
+    description: Express purpose with um...zu, absence of an action with ohne...zu, replacement with statt/anstatt...zu,
+      and infinitive complements with zu + Infinitiv.
+  concepts:
+  - id: de3-infinitiv-um-zu
+    text: um ... zu <Infinitiv>
+    sense: express a purpose or goal with the same subject using um ... zu plus infinitive
+    pattern:
+      any_of:
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> um_m; inf -[mark]-> zu_p; um_m << zu_p; zu_p <<
+        inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> um_m; um_m << inf
+    main: <VERB|AUX|ADJ|NOUN>
+    um_m: um
+    zu_p: zu
+    inf: <VERB, VerbForm=Inf>
+  - id: de3-infinitiv-ohne-zu
+    text: ohne ... zu <Infinitiv>
+    sense: state that an action happens without another action using ohne ... zu plus infinitive
+    pattern:
+      any_of:
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> ohne_m; inf -[mark]-> zu_p; ohne_m << zu_p; zu_p
+        << inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> ohne_m; ohne_m << inf
+    main: <VERB|AUX|ADJ|NOUN>
+    ohne_m: ohne
+    zu_p: zu
+    inf: <VERB, VerbForm=Inf>
+  - id: de3-infinitiv-statt-zu
+    text: statt oder anstatt ... zu <Infinitiv>
+    sense: express an alternative action not taken using statt or anstatt ... zu plus infinitive
+    pattern:
+      any_of:
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> statt_m; inf -[mark]-> zu_p; statt_m << zu_p; zu_p
+        << inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> anstatt_m; inf -[mark]-> zu_p; anstatt_m << zu_p;
+        zu_p << inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> statt_m; statt_m << inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> anstatt_m; anstatt_m << inf
+    main: <VERB|AUX|ADJ|NOUN>
+    statt_m: statt
+    anstatt_m: anstatt
+    zu_p: zu
+    inf: <VERB, VerbForm=Inf>
+  - id: de3-infinitiv-zu-ergaenzung
+    text: <Hauptsatz>, ... zu <Infinitiv>
+    sense: attach an infinitive complement with zu after an adjective, noun, or control verb
+    pattern: head -[xcomp|ccomp|csubj|acl]-> inf; inf -[mark]-> zu_p; head << zu_p; zu_p << inf
+    head: <ADJ|NOUN|VERB>
+    zu_p: zu
+    inf: <VERB, VerbForm=Inf>
+- name: B1-Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
+  kind: skill
+  skill:
+    type: clause_linking
+    name: B1-Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
+    description: Connect clauses with verb-final B1 subordinating conjunctions obwohl, während, bevor,
+      nachdem, sobald, damit, falls, and sodass.
+  concepts:
+  - id: de3-nebensatz-obwohl
+    text: obwohl <Nebensatz mit Verb am Ende>
+    sense: introduce a contrasting or unexpected fact using obwohl with verb-final word order
+    pattern: main -[advcl]-> sub; sub -[mark]-> obwohl_c; obwohl_c << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    obwohl_c: obwohl
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: de3-nebensatz-waehrend-bevor
+    text: während oder bevor <Nebensatz mit Verb am Ende>
+    sense: link simultaneous or preceding events using während or bevor with verb-final word order
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> waehrend_c; waehrend_c << sub
+      - main -[advcl]-> sub; sub -[mark]-> bevor_c; bevor_c << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    waehrend_c: während
+    bevor_c: bevor
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: de3-nebensatz-nachdem-sobald
+    text: nachdem oder sobald <Nebensatz mit Verb am Ende>
+    sense: link a completed prior action or immediate trigger using nachdem or sobald with verb-final
+      word order
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> nachdem_c; nachdem_c << sub
+      - main -[advcl]-> sub; sub -[mark]-> sobald_c; sobald_c << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    nachdem_c: nachdem
+    sobald_c: sobald
+    sub: <VERB|AUX|ADJ|NOUN>
+  - id: de3-nebensatz-damit-falls-sodass
+    text: damit oder falls oder sodass <Nebensatz mit Verb am Ende>
+    sense: express purpose with damit, an open condition with falls, or a consequence with sodass
+    pattern:
+      any_of:
+      - main -[advcl|ccomp]-> sub; sub -[mark]-> damit_c; damit_c << sub
+      - main -[advcl|ccomp]-> sub; sub -[mark]-> falls_c; falls_c << sub
+      - main -[advcl|ccomp]-> sub; sub -[mark]-> sodass_c; sodass_c << sub
+    main: <VERB|AUX|ADJ|NOUN>
+    damit_c: damit
+    falls_c: falls
+    sodass_c: sodass
+    sub: <VERB|AUX|ADJ|NOUN>
+- name: Relativsätze im Nominativ und Akkusativ
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relativsätze im Nominativ und Akkusativ
+  concepts:
+  - id: staging-concept-56936
+    text: <Nomen>, der <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[nsubj|nsubj:pass]-> rel; head << rel; rel << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Nom, Gender=Masc, Number=Sing>
+    verb: <VERB|AUX|ADJ>
+  - id: staging-concept-56937
+    text: <Nomen>, die <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[nsubj|nsubj:pass]-> rel; head << rel; rel << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Nom>
+    verb: <VERB|AUX|ADJ>
+  - id: staging-concept-56938
+    text: <Nomen>, das <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[nsubj|nsubj:pass]-> rel; head << rel; rel << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Nom, Gender=Neut, Number=Sing>
+    verb: <VERB|AUX|ADJ>
+  - id: staging-concept-56939
+    text: <Nomen>, den <Subjekt> <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[obj]-> rel; verb -[nsubj]-> subj; head << rel; rel <<
+      subj; subj << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Acc, Gender=Masc, Number=Sing>
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+  - id: staging-concept-56940
+    text: <Nomen>, die <Subjekt> <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[obj]-> rel; verb -[nsubj]-> subj; head << rel; rel <<
+      subj; subj << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Acc>
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+  - id: staging-concept-56941
+    text: <Nomen>, das <Subjekt> <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[obj]-> rel; verb -[nsubj]-> subj; head << rel; rel <<
+      subj; subj << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Acc, Gender=Neut, Number=Sing>
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+- name: Relativsätze im Dativ
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relativsätze im Dativ
+  concepts:
+  - id: staging-concept-56942
+    text: <Nomen>, dem <Subjekt> <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[obl:arg|iobj|obl]-> rel; verb -[nsubj]-> subj; head
+      << rel; rel << subj; subj << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Dat, Number=Sing>
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+  - id: staging-concept-56943
+    text: <Nomen>, der <Subjekt> <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[obl:arg|iobj|obl]-> rel; verb -[nsubj]-> subj; head
+      << rel; rel << subj; subj << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Dat, Gender=Fem, Number=Sing>
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+  - id: staging-concept-56944
+    text: <Nomen>, denen <Subjekt> <Verb>
+    pattern: head -[acl:relcl|acl]-> verb; verb -[obl:arg|iobj|obl]-> rel; verb -[nsubj]-> subj; head
+      << rel; rel << subj; subj << verb
+    head: <NOUN|PROPN|PRON>
+    rel: <PRON, PronType=Rel, Case=Dat, Number=Plur>
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>

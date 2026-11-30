@@ -1,0 +1,33 @@
+object: skill_cluster
+rules:
+- id: course.skills.redundancy
+  requirement: >-
+    Distinct Skills in a course represent meaningfully different learner capabilities.
+  finding:
+    warn_when: >-
+      Names and Concepts reveal substantial overlap with no useful teaching distinction.
+    error_when: >-
+      Duplication creates contradictory ownership or unusable course structure.
+- id: course.skills.fragmentation
+  requirement: >-
+    One coherent learner capability is not split into fragments lacking independent teaching value.
+    Independently taught contrasts, useful subsets, and bounded paradigms may remain separate.
+  finding:
+    warn_when: >-
+      The split is administrative rather than pedagogical and the pieces are not useful alone.
+- id: course.skills.type_consistency
+  requirement: >-
+    Related Skills use types that accurately distinguish their learner operations.
+  finding:
+    warn_when: >-
+      Cluster context demonstrates a different operation rather than a merely plausible alternative.
+    error_when: >-
+      The mismatch would make type-driven behavior invalid.
+- id: course.skills.missing_capability
+  requirement: >-
+    The course includes every independently teachable capability that its supplied scope and neighboring
+    Skills make load-bearing. Only supplied course evidence establishes a gap; bounded introductions and
+    later-level deferrals are valid, and theoretical paradigm completeness is not required.
+  finding:
+    warn_when: >-
+      Existing Skills and course scope demonstrate a load-bearing gap.
