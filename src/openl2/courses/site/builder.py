@@ -434,13 +434,17 @@ def _render_level_main(
                     f"{ex_html}</details>"
                 )
 
+            lesson_pills = "".join(
+                f'<span class="lesson-type-pill">{_e(lt)}</span>'
+                for lt in t.get("lesson_types") or []
+            )
             rows.append(
                 f'<tr data-search="{_e(hay)}" data-outcomes="{_e(outcomes_attr)}">'
                 f'<td>{t["index"]}</td>'
                 f'<td><div><a class="task-row-link" href="tasks/{_e(t["slug"])}/"><strong>{_e(t["outcome"] or t["id"])}</strong></a></div>'
                 f'{tags_block}{examples_block}</td>'
                 f'<td><div>{t["lesson_count"]}</div>'
-                f'<div class="lesson-type-row">{"".join(f"<span class=\'lesson-type-pill\'>{_e(lt)}</span>" for lt in t.get("lesson_types") or [])}</div></td>'
+                f'<div class="lesson-type-row">{lesson_pills}</div></td>'
                 f'<td><span class="badge badge-muted">{_e(t["register"])}</span></td>'
                 "</tr>"
             )

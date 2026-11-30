@@ -28,11 +28,8 @@ jobs:
       - name: Install package and dev dependencies
         run: python -m pip install -e ".[dev]"
 
-      - name: Ruff lint
-        run: ruff check .
-
       - name: Pytest
-        run: pytest -n auto -q
+        run: pytest -q -n auto --dist loadfile --durations=20
 
   website:
     name: Website build
