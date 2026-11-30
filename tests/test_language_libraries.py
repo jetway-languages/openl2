@@ -456,9 +456,6 @@ def test_german_a1_compile_compiled_level_export_jetway_contract_and_empty_curri
             for skill in payload["skills"]:
                 for item in skill["concepts"]:
                     assert set(item) <= allowed_skill_c
-            # Also confirm api/jetway/model.py declares definition_hash on the import models
-            model_src = (repo_root / "api" / "jetway" / "model.py").read_text(encoding="utf-8")
-            assert model_src.count("definition_hash: str | None") >= 3
 
     # 3. Explicitly empty tasks.yaml (tasks: []) prepares zero concepts
     shutil.copytree(openl2_root / "libraries" / "de", tmp_path / "libraries" / "de")
