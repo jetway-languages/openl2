@@ -451,7 +451,7 @@ def analyze_passage(
                     )
                 )
                 levels = {graph.definition_levels.get(ref) or "unassigned" for ref in candidates}
-                lexical_by_level[next(iter(levels)) if len(levels) == 1 else "ambiguous"] += len(span_content)
+                lexical_by_level[next(iter(levels)) if len(levels) == 1 else "multi-level"] += len(span_content)
 
     # 2b. Single-token lexical fallback.
     for tok in content_tokens:
@@ -504,7 +504,7 @@ def analyze_passage(
                     )
                 )
                 levels = {graph.definition_levels.get(ref) or "unassigned" for ref in candidates}
-                lexical_by_level[next(iter(levels)) if len(levels) == 1 else "ambiguous"] += 1
+                lexical_by_level[next(iter(levels)) if len(levels) == 1 else "multi-level"] += 1
 
     # 3. Run open-world UD dependency pattern detectors.
     matched_skills: list[DependencyMatch] = []
@@ -614,6 +614,9 @@ def analyze_passage(
 
     total = len(content_tokens)
     covered = total - len(unmatched_tokens)
+    unleveled_covered = max(0, covered - sum(lexical_by_level.values()))
+    if unleveled_covered > 0:
+        lexical_by_level["other"] += unleveled_covered
     return PassageAnalysisReport(
         text=analysis.text,
         language=inventory.language,

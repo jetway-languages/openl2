@@ -131,6 +131,7 @@ _EXTRA_CSS = """
 .comp-seg-3 { background: #f59e0b; }
 .comp-seg-4 { background: #ec4899; }
 .comp-seg-5 { background: #0ea5e9; }
+.comp-seg-other { background: #94a3b8; }
 .comp-seg-out { background: #ef4444; }
 .comp-legend { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.45rem; font-size: 0.8rem; color: var(--text-muted); }
 .comp-dot { display: inline-block; width: 0.58rem; height: 0.58rem; border-radius: 999px; margin-right: 0.3rem; vertical-align: middle; }
@@ -237,6 +238,13 @@ def _inline_css() -> str:
 def _format_level(level_id: str, level_labels: dict[str, str] | None = None) -> str:
     if level_labels and level_id in level_labels:
         return level_labels[level_id]
+    lower = level_id.lower()
+    if lower in {"multi-level", "ambiguous"}:
+        return "Multi-level"
+    if lower == "other":
+        return "Function words & other"
+    if lower == "unassigned":
+        return "Unassigned"
     if level_id.isdigit():
         return f"HSK {level_id}"
     return level_id.upper()
@@ -944,6 +952,9 @@ def render_analysis_report_html(
             if delta > 0:
                 lex_segments.append((_format_level(lv, level_labels), delta, f"comp-seg-{idx % 6}"))
         outside_cnt = len(report.unmatched_tokens)
+        other_cnt = max(0, total_toks - prev_prepared - outside_cnt)
+        if other_cnt > 0:
+            lex_segments.append(("Function words & other", other_cnt, "comp-seg-other"))
         if outside_cnt > 0:
             lex_segments.append(("Outside inventory", outside_cnt, "comp-seg-out"))
 
