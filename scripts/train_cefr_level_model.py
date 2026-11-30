@@ -98,7 +98,7 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
     "de": {"stanza_lang": "de", "n_classes": 4, "max_sents": 25, "files": ["elg-cefr-de.json"]},
     "fr": {"stanza_lang": "fr", "n_classes": 4, "max_sents": 25, "files": ["kwiziq-fr.json"]},
     "nl": {"stanza_lang": "nl-nl", "n_classes": 4, "max_sents": 25, "files": ["elg-cefr-nl.json"]},
-    "it": {"stanza_lang": "it", "n_classes": 4, "max_sents": 25, "files": ["merlin-it.json"]},
+    "it": {"stanza_lang": "it", "n_classes": 4, "max_sents": 25, "files": []},
     "es": {"stanza_lang": "es", "n_classes": 4, "max_sents": None,
            "files": ["kwiziq-es.json", "hablacultura.json"], "track": "es-mx"},
 }
@@ -224,9 +224,11 @@ def _sample_passages(lang: str, data_dir: Path, *, seed: int = 42) -> list[tuple
         sample.extend(("B2+", i, r) for i, r in rng.sample(by_kw["C1"], min(40, len(by_kw["C1"]))))
 
     elif lang == "it":
+        bundled_path = OPENL2_ROOT / "scripts" / "data" / "openl2_cefr_it.json"
         custom_path = data_dir / "openl2-cefr-it.json"
-        if custom_path.exists():
-            rows = json.loads(custom_path.read_text(encoding="utf-8"))
+        it_path = custom_path if custom_path.exists() else bundled_path
+        if it_path.exists():
+            rows = json.loads(it_path.read_text(encoding="utf-8"))
             for i, row in enumerate(rows):
                 lvl = (row.get("cefr_level") or "").upper().strip()
                 band = "B2+" if lvl in ("B2", "C1", "C2") else lvl
