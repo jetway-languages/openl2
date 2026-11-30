@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import pytest
+
 from openl2.courses import level_predictor
 from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.level_predictor import (
     TranscriptCue,
+    _aggregate_window_features,
     _extract_sentence_stats,
+    _mattr,
     _score_features,
     compute_listening_difficulty,
     load_level_weights,
@@ -501,3 +505,42 @@ def test_casual_french_low_syllable_ratio_stays_on_syllable_bands():
     assert res.timing_reliable is True
     assert res.syllables_per_sec is not None and 4.8 <= res.syllables_per_sec < 6.0
     assert res.speech_rate_band == "fast"
+
+
+def test_mattr_length_invariance_and_verb_morphosyntax_features():
+    # Repeating a 50-word vocabulary block keeps MATTR-50 constant regardless of passage length.
+    block = [f"w{i}" for i in range(50)]
+    assert _mattr(block, window=50) == pytest.approx(1.0)
+    assert _mattr(block * 4, window=50) == pytest.approx(1.0)
+    assert _mattr(["a", "b"] * 100, window=50) == pytest.approx(2 / 50)
+
+    # _aggregate_window_features surfaces verb tense/mood ratios and mattr_50.
+    feats = _aggregate_window_features([
+        {
+            "tot_tok": 10,
+            "matched_tok": 8,
+            "non_propn_tok": 10,
+            "non_propn_unm": 2,
+            "oov_mid": 1,
+            "oov_low": 0,
+            "content_zipfs": [5.0, 4.5],
+            "lex_0_20": 5,
+            "lex_20_40": 3,
+            "lex_40_60": 0,
+            "sk_0_20": 2,
+            "sk_20_40": 1,
+            "sk_40_60": 0,
+            "unx": 0,
+            "subord": 1,
+            "char_len": 45,
+            "skill_pos": [10.0, 25.0],
+            "lex_pos": [10.0, 30.0],
+            "n_verbs": 4,
+            "n_non_present_verbs": 3,
+            "n_irrealis_verbs": 1,
+            "word_tokens": ["vorrei", "parlare", "con", "te", "vorrei"],
+        }
+    ])
+    assert feats["non_present_verb_ratio"] == pytest.approx(0.75)
+    assert feats["irrealis_mood_ratio"] == pytest.approx(0.25)
+    assert feats["mattr_50"] == pytest.approx(0.8)

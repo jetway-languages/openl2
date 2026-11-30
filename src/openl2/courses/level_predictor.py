@@ -629,6 +629,8 @@ def _extract_sentence_stats(
         lex_positions: list[float] = []
         unx = len(rep.unexplained_core_edges)
         subord = char_len = 0
+        n_verbs = n_non_present_verbs = n_irrealis_verbs = 0
+        word_tokens: list[str] = []
 
         skill_refs = [
             match.concept_ref
@@ -756,6 +758,15 @@ def _extract_sentence_stats(
                             oov_low += 1
             if tok.dependency in {"advcl", "ccomp", "xcomp", "acl", "acl:relcl"}:
                 subord += 1
+            if any(c.isalpha() for c in tok.text):
+                word_tokens.append(low_txt)
+            if tok.pos in {"VERB", "AUX"}:
+                n_verbs += 1
+                morph = _parse_morphology(tok.morphology)
+                if morph.get("Tense") in {"Past", "Fut", "Imp", "Pqp"} or morph.get("VerbForm") == "Part":
+                    n_non_present_verbs += 1
+                if morph.get("Mood") in {"Sub", "Cnd"}:
+                    n_irrealis_verbs += 1
 
         stats.append({
             "tot_tok": tot_tok,
@@ -776,8 +787,52 @@ def _extract_sentence_stats(
             "char_len": char_len,
             "skill_pos": skill_positions,
             "lex_pos": lex_positions,
+            "n_verbs": n_verbs,
+            "n_non_present_verbs": n_non_present_verbs,
+            "n_irrealis_verbs": n_irrealis_verbs,
+            "word_tokens": word_tokens,
         })
     return stats
+
+
+def _parse_morphology(morph: object) -> dict[str, str]:
+    if not morph:
+        return {}
+    if isinstance(morph, dict):
+        return {str(k): str(v) for k, v in morph.items()}
+    out: dict[str, str] = {}
+    for part in str(morph).split("|"):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            out[k] = v
+    return out
+
+
+def _mattr(tokens: Sequence[str], window: int = 50) -> float:
+    """Moving-Average Type-Token Ratio over a fixed sliding window (length-invariant)."""
+    n = len(tokens)
+    if n == 0:
+        return 0.0
+    if n <= window:
+        return len(set(tokens)) / n
+    counts: dict[str, int] = {}
+    uniq = 0
+    for tok in tokens[:window]:
+        if counts.get(tok, 0) == 0:
+            uniq += 1
+        counts[tok] = counts.get(tok, 0) + 1
+    total = uniq / window
+    for i in range(window, n):
+        out_tok = tokens[i - window]
+        counts[out_tok] -= 1
+        if counts[out_tok] == 0:
+            uniq -= 1
+        in_tok = tokens[i]
+        if counts.get(in_tok, 0) == 0:
+            uniq += 1
+        counts[in_tok] = counts.get(in_tok, 0) + 1
+        total += uniq / window
+    return total / (n - window + 1)
 
 
 def _aggregate_window_features(win_stats: Sequence[dict]) -> dict[str, float]:
@@ -787,6 +842,8 @@ def _aggregate_window_features(win_stats: Sequence[dict]) -> dict[str, float]:
     cz = [z for s in win_stats for z in s["content_zipfs"]] or [5.0]
     sp = [p for s in win_stats for p in s["skill_pos"]] or [0.0]
     lp = [p for s in win_stats for p in s["lex_pos"]] or [0.0]
+    n_verbs = sum(s.get("n_verbs", 0) for s in win_stats)
+    word_tokens = [w for s in win_stats for w in s.get("word_tokens", ())]
 
     sk_0_10 = sum(1 for p in sp if p < 10.0)
     sk_10_20 = sum(1 for p in sp if 10.0 <= p < 20.0)
@@ -814,6 +871,13 @@ def _aggregate_window_features(win_stats: Sequence[dict]) -> dict[str, float]:
         "tok_per_sent": tot_tok / n_sents,
         "subord_per_sent": sum(s["subord"] for s in win_stats) / n_sents,
         "avg_word_len": sum(s["char_len"] for s in win_stats) / tot_tok,
+        "non_present_verb_ratio": (
+            sum(s.get("n_non_present_verbs", 0) for s in win_stats) / n_verbs if n_verbs else 0.0
+        ),
+        "irrealis_mood_ratio": (
+            sum(s.get("n_irrealis_verbs", 0) for s in win_stats) / n_verbs if n_verbs else 0.0
+        ),
+        "mattr_50": _mattr(word_tokens, window=50),
         "skill_pos_mean": sum(sp) / len(sp),
         "skill_pos_p75": _percentile(sp, 75),
         "skill_pos_p90": _percentile(sp, 90),

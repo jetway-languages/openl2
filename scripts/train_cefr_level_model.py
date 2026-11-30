@@ -67,6 +67,9 @@ FEATURES_CORE = [
     "tok_per_sent",
     "subord_per_sent",
     "avg_word_len",
+    "non_present_verb_ratio",
+    "irrealis_mood_ratio",
+    "mattr_50",
 ]
 
 FEATURES_ZIPF = FEATURES_CORE + [
