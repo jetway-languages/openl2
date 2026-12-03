@@ -23,17 +23,17 @@ concept_sets:
     description: Choose a or an before a singular count noun phrase according to its first sound, including
       any adjective; choose the when the intended referent is identifiable.
   concepts:
-  - id: articles-a-an-the-3f75fe0793-a-noun-phrase-beginning-with-a-consonant-sound-4c6e07ee7d
+  - id: a-noun-phrase-beginning-with-a-consonant-sound
     text: a <article complement>
     pattern: noun -[det]-> article; article << noun
     article: a
     noun: <NOUN|PROPN, Number=Sing, initial_sound=consonant>
-  - id: articles-a-an-the-3f75fe0793-an-noun-phrase-beginning-with-a-vowel-sound-18608d09d1
+  - id: an-noun-phrase-beginning-with-a-vowel-sound
     text: an <article complement>
     pattern: noun -[det]-> article; article << noun
     article: an
     noun: <NOUN|PROPN, Number=Sing, initial_sound=vowel>
-  - id: articles-a-an-the-3f75fe0793-the-noun-e3fb023055
+  - id: the-noun
     text: the Nominal
     pattern: noun -[det]-> article; article << noun
     article: the
@@ -46,7 +46,7 @@ concept_sets:
     description: Choose and to add, or to offer alternatives, and but to contrast coordinated words, phrases,
       or clauses.
   concepts:
-  - id: basic-connectors-c0c058b2eb-but-16af5d2958
+  - id: basic-connectors-but
     text: but
     sense: introduces a contrasting coordinated item or statement
     pattern:
@@ -76,14 +76,14 @@ concept_sets:
     description: Use can with a base verb to say what someone is able to do. This includes learned skills
       and actions made possible by the situation.
   concepts:
-  - id: can-for-ability-86ed06c30e-can-verb-832b59b67b
+  - id: can-verb
     text: can <verb phrase>
     pattern: action -[nsubj]-> subject; action -[aux]-> modal; subject << modal; modal << action; ! action
       -[advmod]-> not/n't
     modal: can
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
-  - id: can-for-ability-86ed06c30e-cannot-verb-e064059bb8
+  - id: cannot-verb
     text: cannot <verb phrase>
     pattern: action -[nsubj]-> subject; action -[aux]-> modal; action -[advmod]-> negation; subject <<
       modal; modal << negation; negation << action
@@ -91,7 +91,7 @@ concept_sets:
     negation: not
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
-  - id: can-for-ability-86ed06c30e-can-t-verb-bc51dacb98
+  - id: can-t-verb
     text: can't <verb phrase>
     pattern: action -[nsubj]-> subject; action -[aux]-> modal; action -[advmod]-> negation; subject <<
       modal; modal << negation; negation << action
@@ -106,16 +106,16 @@ concept_sets:
     type: function_words
     name: Demonstratives
   concepts:
-  - id: demonstratives-23c12db940-this-410dea4469
+  - id: this
     text: this
     sense: identifies one nearby person or thing, before a noun or standing alone
-  - id: demonstratives-23c12db940-that-a51b6e8757
+  - id: that
     text: that
     sense: identifies one more distant person or thing, before a noun or standing alone
-  - id: demonstratives-23c12db940-these-99cbc6aaee
+  - id: these
     text: these
     sense: identifies nearby people or things, before a plural noun or standing alone
-  - id: demonstratives-23c12db940-those-f06312ba70
+  - id: those
     text: those
     sense: identifies more distant people or things, before a plural noun or standing alone
 - name: Forming questions with question words
@@ -124,7 +124,7 @@ concept_sets:
     type: function_words
     name: Forming questions with question words
   concepts:
-  - id: forming-questions-with-question-words-485e3f3ce7-what-46ad822da0
+  - id: what
     text: what
     pattern:
       any_of:
@@ -171,7 +171,7 @@ concept_sets:
     type: function_words
     name: How questions
   concepts:
-  - id: how-questions-5db0359361-how-many-2a362f6f83
+  - id: how-many
     text: how many
     decomposition: '[how](concept:how) many'
     pattern:
@@ -244,19 +244,19 @@ concept_sets:
     type: function_words
     name: Object pronouns
   prerequisites:
-  - concept:subject-pronouns-d308578c66-i-ad71141f2f
+  - concept:subject-pronouns-i
   - concept:you-subject-pronouns
   concepts:
-  - id: object-pronouns-af74193380-me-4bdb347a57
+  - id: object-pronouns-me
     text: me
   - id: you-object-pronouns
     text: you
     sense: second-person object pronoun
-  - id: object-pronouns-af74193380-him-703f7a4e19
+  - id: object-pronouns-him
     text: him
-  - id: object-pronouns-af74193380-us-c4c981648f
+  - id: object-pronouns-us
     text: us
-  - id: object-pronouns-af74193380-them-8ef6d64f22
+  - id: them
     text: them
   - id: her-object-pronoun
     text: her
@@ -269,35 +269,35 @@ concept_sets:
     type: function_words
     name: Possessive determiners
   prerequisites:
-  - concept:subject-pronouns-d308578c66-i-ad71141f2f
+  - concept:subject-pronouns-i
   - concept:you-subject-pronouns
   concepts:
-  - id: possessive-determiners-56e9ce2838-my-noun-c6208b5b66
+  - id: my-noun
     text: my Nominal
     pattern: noun -[nmod:poss]-> possessor; possessor << noun
     noun: <NOUN|PROPN>
     possessor: my
-  - id: possessive-determiners-56e9ce2838-your-noun-b429d24edc
+  - id: your-noun
     text: your Nominal
     pattern: noun -[nmod:poss]-> possessor; possessor << noun
     noun: <NOUN|PROPN>
     possessor: your
-  - id: possessive-determiners-56e9ce2838-his-noun-e9515044fd
+  - id: his-noun
     text: his Nominal
     pattern: noun -[nmod:poss]-> possessor; possessor << noun
     noun: <NOUN|PROPN>
     possessor: his
-  - id: possessive-determiners-56e9ce2838-her-noun-deeb192879
+  - id: her-noun
     text: her Nominal
     pattern: noun -[nmod:poss]-> possessor; possessor << noun
     noun: <NOUN|PROPN>
     possessor: her
-  - id: possessive-determiners-56e9ce2838-our-noun-511281e8ae
+  - id: our-noun
     text: our Nominal
     pattern: noun -[nmod:poss]-> possessor; possessor << noun
     noun: <NOUN|PROPN>
     possessor: our
-  - id: possessive-determiners-56e9ce2838-their-noun-b4444ba917
+  - id: their-noun
     text: their Nominal
     pattern: noun -[nmod:poss]-> possessor; possessor << noun
     noun: <NOUN|PROPN>
@@ -317,7 +317,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ>
     preposition: to
     object: <NOUN|PROPN>
-  - id: prepositions-of-movement-36280888af-from-place-8f86645746
+  - id: from-place
     text: from Location
     pattern:
       any_of:
@@ -358,7 +358,7 @@ concept_sets:
     type: function_words
     name: Prepositions of place
   concepts:
-  - id: prepositions-of-place-5f477ff7ae-in-thing-203bced88b
+  - id: in-thing
     text: in <noun phrase>
     pattern:
       any_of:
@@ -367,7 +367,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ>
     preposition: in
     object: <NOUN>
-  - id: prepositions-of-place-5f477ff7ae-under-thing-ae49996daf
+  - id: under-thing
     text: under <noun phrase>
     pattern:
       any_of:
@@ -376,7 +376,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ>
     preposition: under
     object: <NOUN|PROPN>
-  - id: prepositions-of-place-5f477ff7ae-next-to-thing-72048aca45
+  - id: next-to-thing
     text: next to <noun phrase>
     pattern:
       any_of:
@@ -394,7 +394,7 @@ concept_sets:
     preposition: to
     object: <NOUN|PROPN|PRON>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|PRON>
-  - id: prepositions-of-place-5f477ff7ae-at-place-76a30544e8
+  - id: at-a-place
     text: at Place or gathering
     pattern:
       any_of:
@@ -415,7 +415,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
     preposition: in
     object: <NOUN|PROPN>
-  - id: prepositions-of-place-5f477ff7ae-near-thing-76f3386165
+  - id: near-thing
     text: near <noun phrase>
     pattern:
       any_of:
@@ -435,7 +435,7 @@ concept_sets:
     type: function_words
     name: Prepositions of time
   concepts:
-  - id: prepositions-of-time-bb81ac13fe-at-time-18fc4963ec
+  - id: at-time
     text: at <time expression>
     pattern:
       any_of:
@@ -444,7 +444,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
     preposition: at
     object: <NOUN|PROPN|NUM>
-  - id: prepositions-of-time-bb81ac13fe-on-day-6dd23620db
+  - id: on-day
     text: on <day>
     pattern:
       any_of:
@@ -453,7 +453,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
     preposition: 'on'
     object: <NOUN|PROPN|NUM>
-  - id: prepositions-of-time-bb81ac13fe-in-time-period-437f441f0f
+  - id: in-time-period
     text: in <time period>
     pattern:
       any_of:
@@ -462,7 +462,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
     preposition: in
     object: <NOUN|PROPN|NUM>
-  - id: prepositions-of-time-bb81ac13fe-before-time-or-event-721c15b48d
+  - id: before-time-or-event
     text: before <time or event>
     pattern:
       any_of:
@@ -471,7 +471,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ>
     preposition: before
     object: <NOUN|PROPN|NUM>
-  - id: prepositions-of-time-bb81ac13fe-after-time-or-event-6b55561839
+  - id: after-time-or-event
     text: after <time or event>
     pattern:
       any_of:
@@ -480,7 +480,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ>
     preposition: after
     object: <NOUN|PROPN|NUM>
-  - id: prepositions-of-time-bb81ac13fe-from-time-to-time-2778a1fbbc
+  - id: from-time-to-time
     text: from <time expression> to <time expression>
     pattern:
       any_of:
@@ -499,7 +499,7 @@ concept_sets:
     start: <NUM|NOUN|PROPN>
     to: to
     end: <NUM|NOUN|PROPN>
-  - id: prepositions-of-time-bb81ac13fe-until-time-or-event-131c94ebf6
+  - id: until-time-or-event
     text: until <time or event>
     pattern:
       any_of:
@@ -529,19 +529,19 @@ concept_sets:
     type: function_words
     name: Subject pronouns
   concepts:
-  - id: subject-pronouns-d308578c66-i-ad71141f2f
+  - id: subject-pronouns-i
     text: I
-  - id: subject-pronouns-d308578c66-he-ce0d7edb77
+  - id: subject-pronouns-he
     text: he
-  - id: subject-pronouns-d308578c66-she-0babd0ac2a
+  - id: subject-pronouns-she
     text: she
-  - id: subject-pronouns-d308578c66-it-240971a7aa
+  - id: subject-pronouns-it
     text: it
     sense: third-person singular subject referring to a thing, animal, or situation, or serving as an
       impersonal subject
-  - id: subject-pronouns-d308578c66-we-4f61fc59fe
+  - id: subject-pronouns-we
     text: we
-  - id: subject-pronouns-d308578c66-they-bd49dbaee6
+  - id: subject-pronouns-they
     text: they
     sense: third-person subject referring to multiple people or things, or to one person whose gender
       is unknown or not specified
@@ -567,7 +567,7 @@ concept_sets:
     name: Frequency with every
     description: Use every before a singular time-period noun to say that an event recurs each period.
   concepts:
-  - id: frequency-with-every-5393b32609-every-time-period-ae27274056
+  - id: every-time-period
     text: every <time period>
     pattern:
       any_of:
@@ -583,7 +583,7 @@ concept_sets:
     type: function_words
     name: Accompaniment with with
   concepts:
-  - id: accompaniment-with-with-ba8c455426-with-person-or-thing-00fa118b31
+  - id: with-person-or-thing
     text: with <person or thing>
     sense: introduces a person or thing accompanying someone or something
     pattern:
@@ -599,7 +599,7 @@ concept_sets:
     type: function_words
     name: Asking ownership with whose
   concepts:
-  - id: asking-ownership-with-whose-1d48f1d66c-whose-noun-9c45769e35
+  - id: whose-noun
     text: whose Nominal
     sense: asks which person possesses the following noun
     pattern: noun -[nmod:poss|det]-> determiner; determiner << noun
@@ -611,7 +611,7 @@ concept_sets:
     type: function_words
     name: Travel by a mode of transport
   concepts:
-  - id: travel-by-a-mode-of-transport-9d54786154-by-transport-a6c4ac2549
+  - id: by-transport
     text: by <Modes of transport>
     sense: introduces the means of transport used for a journey
     pattern:
@@ -627,7 +627,7 @@ concept_sets:
     type: function_words
     name: Payment method
   concepts:
-  - id: payment-method-3bcab0c5dc-in-payment-form-5beb7c2ae1
+  - id: in-payment-form
     text: in <payment form>
     sense: introduces the form in which payment is made
     pattern:
@@ -643,7 +643,7 @@ concept_sets:
     type: function_words
     name: Time ranges
   concepts:
-  - id: date-ranges-674a060aed-first-day-to-last-day-57ac1d3923
+  - id: first-day-to-last-day
     text: <time point> to <time point>
     sense: identifies the beginning and end of a time interval, using prepared days or clock times
     pattern: start -[obl|nmod]-> end; end -[case]-> link; start << link; link << end
@@ -946,13 +946,13 @@ concept_sets:
     type: function_words
     name: Have to and don't have to
   concepts:
-  - id: have-to-verb-bfebcfd70e
+  - id: have-to-verb
     text: have to <verb phrase>
     pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action
     obligation: have
     to: to
     action: <VERB, VerbForm=Inf>
-  - id: don-t-have-to-verb-d580c9cded
+  - id: don-t-have-to-verb
     text: don't have to <verb phrase>
     pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
       -[aux]-> auxiliary; auxiliary << obligation; obligation -[advmod]-> negative; auxiliary << negative;
@@ -1028,8 +1028,8 @@ concept_sets:
     type: function_words
     name: Independent possessive pronouns
   prerequisites:
-  - concept:possessive-determiners-56e9ce2838-my-noun-c6208b5b66
-  - concept:possessive-determiners-56e9ce2838-your-noun-b429d24edc
+  - concept:my-noun
+  - concept:your-noun
   concepts:
   - id: mine
     text: mine
@@ -1256,12 +1256,12 @@ concept_sets:
     type: function_words
     name: Food preferences and substitutions
   concepts:
-  - id: without-noun-f7ee43a50f
+  - id: without-noun
     text: without <ingredient>
     pattern: ingredient -[case]-> marker; marker << ingredient
     marker: without
     ingredient: <NOUN|PROPN|PRON>
-  - id: instead-of-noun-5246f1f444
+  - id: instead-of-noun
     text: instead of Substituted item or time
     pattern:
       any_of:

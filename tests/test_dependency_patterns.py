@@ -196,8 +196,8 @@ def test_english_a1_transfer_requires_the_modeled_grammar():
     inventory = session.context.target_inventory
     cases = [
         ("say-what-job-you-do", "JOB-EX002", "identify-with-indefinite-noun"),
-        ("say-what-job-you-do", "JOB-EX002", "articles-a-an-the-3f75fe0793-a-noun-phrase-beginning-with-a-consonant-sound-4c6e07ee7d"),
-        ("say-what-job-you-do", "JOB-EX003", "articles-a-an-the-3f75fe0793-an-noun-phrase-beginning-with-a-vowel-sound-18608d09d1"),
+        ("say-what-job-you-do", "JOB-EX002", "a-noun-phrase-beginning-with-a-consonant-sound"),
+        ("say-what-job-you-do", "JOB-EX003", "an-noun-phrase-beginning-with-a-vowel-sound"),
         ("say-what-you-are-doing", "GAP-NOW-P", "affirmative-present-progressive"),
         ("say-what-you-are-doing", "NOW-PERSON-YOU-P", "affirmative-present-progressive"),
         ("say-what-you-are-doing", "NOW-PERSON-WE-U", "affirmative-present-progressive"),
@@ -226,7 +226,7 @@ def test_english_a1_transfer_requires_the_modeled_grammar():
             assert valid.state == "unique"
             only, = valid.candidates
             assert only.composition.state == "connected"
-            assert session.graph.resolve_ref("using-be-in-the-present-30865c5e19-i-am-6eb16226ec") in only.concept_refs
+            assert session.graph.resolve_ref("using-be-in-i-am") in only.concept_refs
         if exercise == "NOW-BRIDGE-1":
             assert valid.state == "ambiguous"
             have_senses = {
@@ -273,8 +273,8 @@ def test_price_question_needs_the_article_for_the_offered_drink():
     address = TextLocation(level="a1", task_id="cefr.a1.en.ask-basic-price", lesson_type="core",
                            exercise_id="ex_5a89b0e5")
     item = text_context(course, address, _session=session)
-    article = session.graph.resolve_ref("articles-a-an-the-3f75fe0793-the-noun-e3fb023055")
-    price = session.graph.resolve_ref("how-much-is-item-988f54ef04")
+    article = session.graph.resolve_ref("the-noun")
+    price = session.graph.resolve_ref("how-much-is-item")
     assert item.text == "How much is the coffee?"
     assert item.presentation_target_refs == {article}
     assert price in item.available_concept_refs
@@ -312,7 +312,7 @@ def test_country_name_closes_without_productive_definite_article():
     resolve = session.graph.resolve_ref
     country = resolve("the-usa")
     origin = resolve("from-geographic-origin")
-    article = resolve("articles-a-an-the-3f75fe0793-the-noun-e3fb023055")
+    article = resolve("the-noun")
     assert item.presentation_target_refs == {country}
     available = item.available_concept_refs | item.presentation_target_refs
     available = available - {article}
@@ -335,8 +335,8 @@ def test_english_introductions_use_the_taught_concept_and_its_attachment():
     course = CourseWorkspace.from_level(COURSE.parent / "cefr/en/a1")
     session = text_context_session(course, "a1")
     inventory = session.context.target_inventory
-    name = "my-name-is-name-d33925bebd"
-    present = "present-simple-conjugation-0f74281df9-i-verb-8dd1511a2a"
+    name = "my-name-is-name"
+    present = "i-verb"
     cases = [
         ("introduce-yourself", "INTRO-EX004", name, {"my": "My", "name": "name", "copula": "is", "person": "Anna"}, "is"),
         ("say-you-speak-english", "SPEAK-EX002", present, {"subject": "I", "verb": "speak"}, "I"),
@@ -406,7 +406,7 @@ def test_request_does_not_teach_the_possession_sense_of_have():
                                  analysis=material.linguistic_analysis.analysis, level="a1",
                                  prepared=material.available_concept_refs | material.presentation_target_refs)
     assert not result.issues
-    assert session.graph.resolve_ref("using-have-for-possession-8cee1f8217-have-noun-phrase-4312c4718d") not in result.concept_refs
+    assert session.graph.resolve_ref("have-noun-phrase") not in result.concept_refs
 
 
 def test_repeated_markers_use_declared_order_in_a_contextual_comparison():

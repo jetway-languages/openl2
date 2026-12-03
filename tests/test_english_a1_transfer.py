@@ -59,7 +59,7 @@ def test_echo_evidence_belongs_to_the_question_being_repeated(course, analyses):
     ])
     annotated_echo = validate_annotation(
         session.context.target_inventory,
-        "[[Water](concept:water-7ba850db29)?](concept:echo-confirmation-question)",
+        "[[Water](concept:water)?](concept:echo-confirmation-question)",
         analysis=water,
         prepared=prepared,
         level=session.graph.level,
@@ -96,7 +96,7 @@ def test_clock_time_requires_its_taught_construction(course, analyses, text):
 
 def test_clock_boundaries_and_whole_hours(course, analyses):
     assert readings(course, analyses["At eight."], withhold="clock-hour-minute")
-    assert not readings(course, analyses["At eight thirty."], withhold="thirty-50835f15e4")
+    assert not readings(course, analyses["At eight thirty."], withhold="thirty")
 
 
 @pytest.mark.parametrize("text", [
@@ -138,8 +138,8 @@ def test_stranded_recipient_needs_both_the_question_and_the_for_relation(course,
     ("A cat is sitting there.", "present-be-singular-nominal"),
     ("The big cat is sitting there.", "present-be-singular-nominal"),
     ("My teacher's sitting here.", "present-be-singular-nominal-contracted"),
-    ("The teachers are working here.", "using-be-in-the-present-30865c5e19-plural-subject-are-f22e2be2bf"),
-    ("The teacher and the doctor are working.", "using-be-in-the-present-30865c5e19-plural-subject-are-f22e2be2bf"),
+    ("The teachers are working here.", "plural-subject-are"),
+    ("The teacher and the doctor are working.", "plural-subject-are"),
 ])
 def test_progressive_with_nominal_subject_requires_agreement(course, analyses, text, agreement):
     facts = analyses[text]
@@ -179,19 +179,19 @@ def test_routines_dialogue_transfers_only_after_a2_introductions(course, a2, ana
 
 def test_work_keeps_verb_and_noun_readings_distinct(course, analyses):
     graph = course[0].graph
-    verb, noun = map(graph.resolve_ref, ("work-e2a245cbcc", "work-activity"))
+    verb, noun = map(graph.resolve_ref, ("work-verb", "work-activity"))
     assert graph.definition(verb).pos == "verb"
     assert graph.definition(noun).pos == "noun"
     for text, intended in [("People are working here.", verb), ("I am at work.", noun)]:
         valid = readings(course, analyses[text])
         assert valid and all(intended in c.concept_refs for c in valid)
-    plural = graph.resolve_ref("regular-plural-nouns-9d2c97467f-noun-s-b5c8d24739")
+    plural = graph.resolve_ref("noun-s")
     assert all(plural not in c.concept_refs for c in readings(course, analyses["People are working here."]))
 
 
 @pytest.mark.parametrize(("text", "form"), [
     ("The teachers don't cook.", "dont-present-negation"),
-    ("The teachers do not cook.", "present-simple-negation-with-do-056a9f0301-do-not-verb-d9dd89e207"),
+    ("The teachers do not cook.", "do-not-verb"),
     ("He doesn't like cats.", "doesnt-present-negation"),
     ("He does not like cats.", "does-not-present-negation"),
 ])
@@ -211,9 +211,9 @@ def test_negative_subject_and_base_form_are_checked(a2, analyses, text):
 
 @pytest.mark.parametrize(("exercise", "expression", "sense", "other", "question"), [
     ("A2-P01", "do you mean detail", "mean-intend", "mean-signify",
-     "forming-questions-with-do-does-ca0b056767-do-non-third-person-singular-subject-verb-1807e3d96b"),
+     "do-non-third-person-singular-subject-verb"),
     ("A2-U03", "what does word mean", "mean-signify", "mean-intend",
-     "forming-questions-with-do-does-ca0b056767-does-third-person-singular-subject-verb-cde8c88d0f"),
+     "does-third-person-singular-subject-verb"),
 ])
 def test_clarification_reading_credits_sense_and_do_support(a2, analyses, exercise, expression, sense, other, question):
     session, prepared = a2
@@ -255,7 +255,7 @@ def test_clarification_reading_credits_sense_and_do_support(a2, analyses, exerci
 def test_age_and_clock_share_compound_numbers_with_different_ranges(course, analyses):
     age = analyses["Anna is sixty-five years old."]
     assert readings(course, age)
-    assert not readings(course, age, withhold="sixty-cad167f701")
+    assert not readings(course, age, withhold="sixty")
 
 
 def test_missing_tense_cannot_make_waits_a_regular_past(course, analyses):
@@ -274,8 +274,8 @@ def test_missing_tense_cannot_make_waits_a_regular_past(course, analyses):
 def test_past_infinitive_complement_uses_its_governing_verb(a2, analyses):
     learned = analyses["I learned to drive."]
     assert readings(a2, learned)
-    assert not readings(a2, learned, withhold="learn-to-verb-edb94c2b88")
+    assert not readings(a2, learned, withhold="learn-to-verb")
     assert not readings(a2, learned, withhold="past-i")
     car = readings(a2, analyses["I started the car."])
-    infinitive = a2[0].graph.resolve_ref("start-to-verb-e2131c38cf")
+    infinitive = a2[0].graph.resolve_ref("start-to-verb")
     assert car and all(infinitive not in candidate.concept_refs for candidate in car)

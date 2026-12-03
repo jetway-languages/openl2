@@ -22,7 +22,7 @@ concept_sets:
     text: <age number> years old
     sense: states a numerical age in years, independently of subject or tense; this plural pattern excludes
       exactly one year old and does not mean aged
-    decomposition: <age number> [[years](concept:year)](concept:regular-plural-nouns-9d2c97467f-noun-s-b5c8d24739)
+    decomposition: <age number> [[years](concept:year)](concept:noun-s)
       old
     pattern: years -[nummod]-> number; old -[obl:unmarked|obl:tmod]-> years; number << years; years <<
       old
@@ -35,7 +35,7 @@ concept_sets:
     type: construction
     name: Name the day with a copular clause
   concepts:
-  - id: name-the-day-with-a-copular-clause-325d1a1049-today-is-day-8add11c883
+  - id: today-is-day
     text: today is <day>
     pattern: day -[cop]-> copula; day -[nsubj]-> subject; subject << copula; copula << day
     subject: today
@@ -48,7 +48,7 @@ concept_sets:
     name: Talking about likes and dislikes
     description: Use a preference verb such as like with its noun-phrase complement.
   concepts:
-  - id: talking-about-likes-and-dislikes-fa129c974d-like-noun-phrase-d2c29ed728
+  - id: like-noun-phrase
     text: like <noun phrase>
     decomposition: '[like](concept:like-enjoyment) <noun phrase>'
     pattern: verb -[obj]-> object; verb << object; ! verb -[aux]-> would/'d
@@ -61,7 +61,7 @@ concept_sets:
     name: Telling the time
     description: Express a clock time directly or using half past, quarter past, and quarter to.
   concepts:
-  - id: telling-the-time-856965ba4c-it-is-hour-o-clock-e15ea40fd0
+  - id: it-is-hour-o-clock
     text: it is Hour o'clock
     decomposition: it is Hour [o'clock](concept:o-clock)
     pattern:
@@ -92,10 +92,10 @@ concept_sets:
     type: construction
     name: Using have for possession
   prerequisites:
-  - concept:subject-pronouns-d308578c66-i-ad71141f2f
+  - concept:subject-pronouns-i
   - concept:you-subject-pronouns
   concepts:
-  - id: using-have-for-possession-8cee1f8217-have-noun-phrase-4312c4718d
+  - id: have-noun-phrase
     text: have <noun phrase>
     decomposition: '[have](concept:have) <noun phrase>'
     pattern: verb -[obj]-> object; verb << object
@@ -107,16 +107,16 @@ concept_sets:
     type: construction
     name: Would like
   concepts:
-  - id: would-like-72ba3f3287-i-would-like-noun-6e6bbc0a2b
+  - id: i-would-like-noun
     text: I would like <noun phrase>
-    decomposition: '[I](concept:subject-pronouns-d308578c66-i-ad71141f2f) would like <noun phrase>'
+    decomposition: '[I](concept:subject-pronouns-i) would like <noun phrase>'
     pattern: verb -[nsubj]-> subject; verb -[aux]-> modal; verb -[obj|xcomp]-> item; subject << modal;
       modal << verb; verb << item
     subject: I
     modal: would/'d
     verb: like
     item: <NOUN|PROPN|PRON|ADJ>
-  - id: would-like-72ba3f3287-i-d-like-to-verb-ebda4a450c
+  - id: i-d-like-to-verb
     text: I'd like to Verb
     pattern: desire -[nsubj]-> subject; desire -[aux]-> modal; desire -[xcomp]-> action; action -[mark]->
       to; subject << modal; modal << desire; desire << to; to << action
@@ -154,7 +154,7 @@ concept_sets:
     type: construction
     name: Placing an object
   concepts:
-  - id: placing-an-object-086ac13aac-put-noun-place-6eac1e87c3
+  - id: put-noun-place
     text: <placement verb> <noun phrase> <locative complement>
     pattern: action -[obj]-> object; action -[obl|nmod]-> place; place -[case]-> preposition; action <<
       object; object << preposition; preposition << place
@@ -184,7 +184,7 @@ concept_sets:
       - main -[obj]-> action; main << action; ! main -[aux]-> would/'d
     main: like/likes
     action: <VERB, VerbForm=Part|Ger>
-  - id: enjoy-verb-ing-c06c5ce43b
+  - id: enjoy-verb-ing
     text: enjoy Verb
     decomposition: '[enjoy](concept:enjoy) Verb'
     pattern:
@@ -212,14 +212,14 @@ concept_sets:
     type: construction
     name: Presenting an item
   concepts:
-  - id: presenting-an-item-5512462640-here-is-item-ffd4cae871
+  - id: here-is-item
     text: here is/'s <request item>
     sense: directs attention to one item being presented
     pattern: here -[cop]-> copula; here -[nsubj]-> item; here << copula; copula << item
     here: here
     copula: is/'s
     item: <NOUN|PROPN, effective_number=Sing>
-  - id: presenting-an-item-5512462640-here-are-items-15b4bf8ea4
+  - id: here-are-items
     text: here are <plural noun phrase>
     sense: directs attention to multiple items being presented
     pattern: here -[cop]-> copula; here -[nsubj]-> item; here << copula; copula << item
@@ -363,7 +363,7 @@ concept_sets:
     type: construction
     name: Equality comparisons
   concepts:
-  - id: not-as-adjective-as-7cab706622
+  - id: not-as-adjective-as
     text: not as <adjective> as <noun phrase>
     pattern: quality -[cop]-> copula; quality -[advmod]-> negative; quality -[advmod]-> degree; quality
       -[obl|nmod]-> standard; standard -[case]-> comparison; negative << degree; degree << quality; quality
@@ -374,7 +374,7 @@ concept_sets:
     standard: <NOUN|PROPN|PRON>
     copula: <AUX>
     negative: not
-  - id: as-adjective-as-646769619b
+  - id: as-adjective-as
     text: as <adjective> as <noun phrase>
     pattern: quality -[advmod]-> degree; quality -[obl|nmod]-> standard; standard -[case]-> comparison;
       degree << quality; quality << comparison; comparison << standard
@@ -391,7 +391,7 @@ concept_sets:
   concepts:
   - id: need-to-verb
     text: need to <verb>
-    decomposition: '[need](concept:need-25adaf027e) to <verb>'
+    decomposition: '[need](concept:need) to <verb>'
     pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head << to
     head: <VERB, lemma=need>
     to: to
@@ -402,7 +402,7 @@ concept_sets:
     type: construction
     name: Learning to do something
   concepts:
-  - id: learn-to-verb-edb94c2b88
+  - id: learn-to-verb
     text: to <verb phrase>
     sense: acquire the ability to perform an action
     pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head << to
@@ -415,7 +415,7 @@ concept_sets:
     type: construction
     name: Beginning an action
   concepts:
-  - id: start-to-verb-e2131c38cf
+  - id: start-to-verb
     text: to <verb phrase>
     sense: begin performing an action
     pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head << to
