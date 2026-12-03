@@ -329,8 +329,11 @@ def placeholder_ranges(
                 rest.strip(),
                 re.IGNORECASE,
             ):
-                head_match = re.fullmatch(pattern, head_word, flags=re.IGNORECASE)
+                head_pat = pattern.replace(boundary, "") if boundary else pattern
+                head_match = re.fullmatch(head_pat, head_word, flags=re.IGNORECASE)
                 if head_match is not None:
+                    if protected_ranges == ((0, len(surface)),):
+                        return ((0, len(surface)),)
                     return (head_match.span("slot_0"),)
         variant = _french_subject_variant(template, surface, language)
         if variant is not None:

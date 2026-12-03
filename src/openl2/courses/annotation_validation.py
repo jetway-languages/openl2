@@ -1822,10 +1822,15 @@ def _validate_annotation(
                 continue
             pat_key = _polysemy_pattern_key(defn)
             for m in matches:
+                if m.bindings and any(
+                    f_start <= min(b.start for b in m.bindings) and max(b.end for b in m.bindings) <= f_end
+                    for f_start, f_end in fixed_lexical_spans
+                ):
+                    continue
                 edges = frozenset(match_covered_edges(m, graph, analysis))
                 span = (min(b.start for b in m.bindings), max(b.end for b in m.bindings)) if m.bindings else None
                 pending_skill_sigs.append((ref, sense, pat_key, edges, span))
-        reported_polysemy: set[tuple[frozenset[str], tuple[int, int] | None]] = set()
+        reported_polysemy: set[tuple[tuple[str, ...], tuple[int, int] | None]] = set()
         for idx, (ref, sense, pat_key, edges, span) in enumerate(pending_skill_sigs):
             if ref in annotated_refs:
                 continue
@@ -1836,10 +1841,12 @@ def _validate_annotation(
                     continue
                 if other_sense.casefold() == sense.casefold() or other_pat_key != pat_key:
                     continue
+                if prepared is not None and ref not in prepared and other_ref not in prepared:
+                    continue
                 same_target = (bool(edges) and edges == other_edges) or (not edges and not other_edges and span is not None and span == other_span)
                 if not same_target:
                     continue
-                key = (frozenset({ref, other_ref}), span)
+                key = (pat_key, span)
                 if key in reported_polysemy:
                     continue
                 reported_polysemy.add(key)
