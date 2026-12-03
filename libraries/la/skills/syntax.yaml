@@ -4,7 +4,7 @@ concept_sets:
   skill:
     type: syntax
     name: Copula et praedicatum
-    description: Attach the copula sum to predicate nouns and adjectives in Classical Latin.
+    description: Copulam sum ad nomina et adiectiva praedicativa in lingua Latina classica coniunge.
   concepts:
   - id: la-copula-sum
     sense: copulam sum ad praedicatum nominale vel adiectivum coniungit
@@ -17,7 +17,7 @@ concept_sets:
   skill:
     type: syntax
     name: Subiectum et clausulae
-    description: Attach overt nominative subjects and linked clauses to Latin predicates.
+    description: Subiecta nominativa expressa et clausulas coniunctas ad praedicata Latina adiunge.
   concepts:
   - id: la-subiectum-verbum
     sense: subiectum nominativum et clausulas coniunctas ad verbum vel praedicatum coniungit
@@ -35,8 +35,8 @@ concept_sets:
   skill:
     type: syntax
     name: Concordia adiectivi et nominis
-    description: Attach attributive adjectives and nominal modifiers to Latin nouns in case, number, and
-      gender.
+    description: Adiectiva attributiva et modificatores nominales ad nomina Latina casu, numero et genere
+      congruentes adiunge.
   concepts:
   - id: la-concordia-adiectivi
     sense: adiectivum attributivum vel nomen modificans ad nomen in casibus obliquis coniungit
@@ -49,16 +49,8 @@ concept_sets:
   skill:
     type: syntax
     name: Obiectum directum accusativo exprimere
-    description: 'Use the accusative for the directly affected object of a transitive verb. The annotated
-      phrase contains object and verb; an explicit nominative subject may stand outside it, or the verb
-      ending may identify an omitted subject. Latin permits other orders; this introductory frame practices
-      object before verb. Lexical verb and object plus noun-case and verb-person forms are annotated inside
-      the frame. Examples: amica aquam portat; aquam porto. Invalid: aqua porto for water as direct object.'
-  description: 'Use the accusative for the directly affected object of a transitive verb. The annotated
-    phrase contains object and verb; an explicit nominative subject may stand outside it, or the verb
-    ending may identify an omitted subject. Latin permits other orders; this introductory frame practices
-    object before verb. Lexical verb and object plus noun-case and verb-person forms are annotated inside
-    the frame. Examples: amica aquam portat; aquam porto. Invalid: aqua porto for water as direct object.'
+    description: Accusativum pro obiecto directo verbi transitivi adhibe; syntagma obiectum et verbum
+      continet, subiecto nominativo expresso vel ex terminatione verbi intellecto.
   concepts:
   - id: la-concept
     text: <obiectum accusativum> <verbum transitivum>
@@ -73,10 +65,8 @@ concept_sets:
   skill:
     type: syntax
     name: Enuntiata negare
-    description: Use non to negate an indicative assertion; keep the scope clear. Prohibition with ne
-      or noli is not ordinary statement negation.
-  description: Use non to negate an indicative assertion; keep the scope clear. Prohibition with ne or
-    noli is not ordinary statement negation.
+    description: Adverbium non ad enuntiatum indicativum negandum adhibe; prohibitio per ne vel noli ab
+      hac negatione differt.
   concepts:
   - id: non
     text: non <verbum indicativum>
@@ -88,19 +78,20 @@ concept_sets:
   skill:
     type: syntax
     name: Interrogationes directae
-    description: Use enclitic -ne for an open yes/no question and interrogatives for the missing constituent.
-      Attach -ne to the first relevant word, not as a free-standing word.
-  description: Use enclitic -ne for an open yes/no question and interrogatives for the missing constituent.
-    Attach -ne to the first relevant word, not as a free-standing word.
+    description: Particulam encliticam -ne primo vocabulo apto ad interrogationem apertam affige et voces
+      interrogativas pro membro quaesito adhibe.
   concepts:
   - id: ne
     text: <verbum indicativum>ne?
     pattern:
       any_of:
       - verb -[discourse|advmod|part|mark]-> ne; verb << ne
-      - verb -[punct]-> q
+      - verb_ne -[punct]-> q
+      - head -[cop|aux|aux:pass|advcl|acl]-> verb_ne; head -[punct]-> q
     verb: <VERB|AUX|NOUN|ADJ|ADV>
     ne: ne
+    verb_ne: <VERB|AUX|NOUN|ADJ|ADV, form_ends=ne>
+    head: <VERB|AUX|NOUN|ADJ|ADV>
     q: '?'
   - id: quis
     text: Quis <verbum indicativum>?
@@ -139,10 +130,8 @@ concept_sets:
   skill:
     type: syntax
     name: Subiectum et praedicatum nominale
-    description: Interpret a nominative subject and a nominative predicate with sum; the verb agrees in
-      number and person. Latin has no article to insert.
-  description: Interpret a nominative subject and a nominative predicate with sum; the verb agrees in
-    number and person. Latin has no article to insert.
+    description: Subiectum nominativum et praedicatum nominativum cum verbo sum in numero et persona congruentia
+      coniunge; lingua Latina articulo caret.
   concepts:
   - id: est-2
     text: <subiectum nominativum> est <praedicatum nominativum>
@@ -173,12 +162,12 @@ concept_sets:
   skill:
     type: syntax
     name: Tempora indicativi activi
-    description: Express ongoing past actions, completed past events, future actions, and past or future
-      states with sum in the active indicative.
+    description: Actiones praeteritas infectas, perfectas, futuras atque status praeteritos vel futuros
+      verbi sum in indicativo activo exprime.
   concepts:
   - id: la-l2-imperfectum-activum
-    text: amicus in horto laborabat
-    sense: express ongoing, repeated, or background past actions using the imperfect active indicative
+    text: <subiectum> <verbum imperfecti activi>
+    sense: actiones praeteritas diuturnas, iteratas vel adiunctas imperfecto indicativi activi exprimere
     pattern:
       any_of:
       - verb -[nsubj|obj|obl|obl:arg|advmod|xcomp|advcl|ccomp]-> arg
@@ -187,8 +176,8 @@ concept_sets:
     arg: <NOUN|PROPN|PRON|ADJ|ADV|VERB>
     head: <VERB|AUX|ADJ|NOUN>
   - id: la-l2-futurum-activum
-    text: amica dona ad templum portabit
-    sense: express future actions using the future active indicative
+    text: <subiectum> <verbum futuri activi>
+    sense: actiones futuras futuro indicativi activi exprimere
     pattern:
       any_of:
       - verb -[nsubj|obj|obl|obl:arg|advmod|xcomp|advcl|ccomp]-> arg
@@ -197,8 +186,8 @@ concept_sets:
     arg: <NOUN|PROPN|PRON|ADJ|ADV|VERB>
     head: <VERB|AUX|ADJ|NOUN>
   - id: la-l2-perfectum-activum
-    text: amicus dona ad villam portavit
-    sense: report completed past actions using the perfect active indicative
+    text: <subiectum> <verbum perfecti activi>
+    sense: actiones praeteritas confectas perfecto indicativi activi referre
     pattern:
       any_of:
       - verb -[nsubj|obj|obl|obl:arg|advmod|xcomp|advcl|ccomp]-> arg
@@ -208,8 +197,7 @@ concept_sets:
     head: <VERB|AUX|ADJ|NOUN>
   - id: la-l2-copula-praeterita-futura
     text: hortus erat magnus et templum erit novum
-    sense: link a subject and predicate in past or future time using imperfect, future, or perfect forms
-      of sum
+    sense: subiectum et praedicatum tempore praeterito vel futuro per formas verbi sum coniungere
     pattern:
       any_of:
       - pred -[cop]-> cop
@@ -217,31 +205,30 @@ concept_sets:
     cop: <AUX|VERB, lemma=sum, Tense=Past|Fut>
     pred: <NOUN|PROPN|ADJ|PRON|ADV>
     arg: <NOUN|PROPN|PRON|ADJ|ADV>
+    display_text: <subiectum> erat/erit <praedicatum>
 - name: Casus obliqui dativus et ablativus
   kind: skill
   skill:
     type: syntax
     name: Casus obliqui dativus et ablativus
-    description: Express recipients with the dative case and instruments, means, and time when with the
-      prepositionless ablative.
+    description: Accipientes dativo atque instrumenta, media et tempus quando ablativo sine praepositione
+      exprime.
   concepts:
   - id: la-l2-dativus-accipientis
-    text: amica amico donum dat
-    sense: mark the recipient or indirect object of a verb using the dative case
+    text: <subiectum> <accipiens dativo> <obiectum> <verbum>
+    sense: accipientem vel obiectum indirectum verbi casu dativo notare
     pattern: verb -[iobj|obl:arg|obl]-> rec; ! rec -[case]-> <ADP>
     verb: <VERB>
     rec: <NOUN|PROPN|PRON, Case=Dat>
   - id: la-l2-ablativus-instrumenti
-    text: amicus gladio hortum parat
-    sense: express the instrument or means by which an action is carried out using the ablative without
-      a preposition
+    text: <subiectum> <instrumentum ablativo> <verbum>
+    sense: instrumentum vel medium actionis ablativo sine praepositione exprimere
     pattern: verb -[obl|obl:arg]-> inst; ! inst -[case]-> <ADP>
     verb: <VERB>
     inst: <NOUN, Case=Abl, lemma!=dies|hora|tempus|nox|annus|mensis>
   - id: la-l2-ablativus-temporis
-    text: bono tempore amicus in villa manebat
-    sense: express the point in time when an event occurs using a time noun in the ablative without a
-      preposition
+    text: <tempus ablativo> <clausula>
+    sense: punctum temporis quo res geritur nomine temporis in ablativo sine praepositione exprimere
     pattern: verb -[obl]-> time_n; ! time_n -[case]-> <ADP>
     verb: <VERB|ADJ|NOUN>
     time_n: <NOUN, Case=Abl, lemma=dies|hora|tempus|nox|annus|mensis|hiems|aestas>
@@ -250,18 +237,18 @@ concept_sets:
   skill:
     type: syntax
     name: Infinitivus imperativus et prohibitio
-    description: Combine modal verbs with complementary infinitives, issue direct commands with imperatives,
-      and form prohibitions with noli or nolite.
+    description: Verba modalia cum infinitivo complementario coniunge, iussa directa imperativo da et
+      prohibitiones per noli vel nolite forma.
   concepts:
   - id: la-l2-infinitivus-complementarius
-    text: amicus aquam portare potest
-    sense: complete a modal or volitional verb such as possum, volo, or nolo with a present active infinitive
+    text: <subiectum> <infinitivus> <verbum modale>
+    sense: verbum modale vel volitivum ut possum, volo aut nolo infinitivo praesentis activi complere
     pattern: modal -[xcomp]-> inf
     modal: <VERB, VerbForm=Fin, lemma=possum|volo|voluo|vo|nolo|debeo|soleo|cupio>
     inf: <VERB, VerbForm=Inf>
   - id: la-l2-prohibitio-noli
-    text: noli festinare
-    sense: issue a negative command using noli or nolite followed by a present infinitive
+    text: <prohibitio noli> <infinitivus>
+    sense: prohibitionem per noli vel nolite cum infinitivo praesentis exprimere
     pattern:
       any_of:
       - neg_imp -[xcomp]-> inf
@@ -269,8 +256,8 @@ concept_sets:
     neg_imp: noli/nolite
     inf: <VERB, VerbForm=Inf>
   - id: la-l2-imperativus-activus
-    text: audi amicum
-    sense: give a direct active command using the imperative mood
+    text: <imperativus activus> <complementum>
+    sense: iussum directum activum modo imperativo pronuntiare
     pattern:
       any_of:
       - imp -[obj|obl|obl:arg|advmod|vocative]-> arg
@@ -283,12 +270,12 @@ concept_sets:
   skill:
     type: syntax
     name: Tempora anteriora activa
-    description: Relate actions completed prior to a past or future reference point using the pluperfect
-      active and future perfect active.
+    description: Actiones ante punctum praeteritum vel futurum confectas plusquamperfecto activo et futuro
+      exacto activo coniunge.
   concepts:
   - id: la-l3-plusquamperfectum-activum
-    text: dux milites vocaverat
-    sense: describe an action already completed before another past point using the pluperfect active
+    text: <subiectum> <verbum plusquamperfecti activi>
+    sense: actionem ante aliud punctum praeteritum iam confectam plusquamperfecto activo describere
     pattern:
       any_of:
       - verb -[nsubj|obj|obl|obl:arg|advmod]-> arg
@@ -298,8 +285,8 @@ concept_sets:
     head: <VERB|ADJ|NOUN>
   - id: la-l3-futurum-exactum-activum
     text: si miles urbem servaverit, rex militem laudabit
-    sense: express a completed anterior condition or time clause with the future perfect active paired
-      with a future main clause
+    sense: condicionem vel clausulam temporalem anteriorem futuro exacto activo cum clausula principali
+      futura coniungere
     pattern:
       any_of:
       - main -[advcl]-> fperf; fperf -[mark]-> conj_w
@@ -307,19 +294,20 @@ concept_sets:
     main: <VERB, Tense=Fut>
     pred: <NOUN|ADJ>
     fut_cop: <AUX, Tense=Fut>
-    fperf: <VERB, Aspect=Perf, Voice=Act>
+    fperf: <VERB, Aspect=Perf, Tense=Fut, Voice=Act>
     conj_w: si/ubi/cum
+    display_text: si <verbum futuri exacti>, <clausula primaria>
 - name: Vox passiva et agens
   kind: skill
   skill:
     type: syntax
     name: Vox passiva et agens
-    description: Form passive clauses across present, imperfect, future, and perfect-system tenses and
-      mark personal agents with a or ab plus the ablative.
+    description: Clausulas passivas in praesenti, imperfecto, futuro et temporibus perfectis forma et
+      agentem personalem per a vel ab cum ablativo nota.
   concepts:
   - id: la-l3-passivum-praesens
-    text: epistula a milite scribitur
-    sense: express an ongoing passive action in the present indicative
+    text: <subiectum passivum> <verbum praesentis passivi>
+    sense: actionem passivam praesentem in indicativo praesenti exprimere
     pattern:
       any_of:
       - verb -[nsubj:pass]-> subj
@@ -328,9 +316,9 @@ concept_sets:
     subj: <NOUN|PROPN|PRON>
     ag: <NOUN|PROPN|PRON>
   - id: la-l3-passivum-imperfectum-futurum
-    text: urbs a militibus defendebatur et servabitur
-    sense: express ongoing past or future passive actions using imperfect and future passive indicative
-      endings
+    text: <verbum imperfecti vel futuri passivi>
+    sense: actiones passivas praeteritas infectas vel futuras terminationibus imperfecti et futuri passivi
+      indicativi exprimere
     pattern:
       any_of:
       - verb -[nsubj:pass|obl:agent|obl]-> arg
@@ -340,43 +328,43 @@ concept_sets:
     head: <VERB>
   - id: la-l3-passivum-perfectum
     text: epistula a rege scripta est
-    sense: form perfect and pluperfect passive predicates by combining a perfect passive participle with
-      sum
+    sense: praedicata perfecti et plusquamperfecti passivi participio perfecti passivi cum verbo sum formare
     pattern: part -[aux:pass]-> aux
     part: <VERB, VerbForm=Part, Voice=Pass>
     aux: <AUX, lemma=sum>
+    display_text: <subiectum> <participium perfectum> est
   - id: la-l3-agens-ab-ablativo
     text: urbs ab hostibus capta erat
-    sense: introduce the personal agent of a passive verb using a or ab with the ablative case
+    sense: agentem personalem verbi passivi per praepositionem a vel ab cum ablativo introducere
     pattern: verb -[obl:agent|obl]-> ag; ag -[case]-> prep
     verb: <VERB, Voice=Pass>
     ag: <NOUN|PROPN|PRON|ADJ, Case=Abl|Dat|Nom>
     prep: a/ab
+    display_text: a/ab <agens ablativo> <verbum passivum>
 - name: Gradus comparationis
   kind: skill
   skill:
     type: syntax
     name: Gradus comparationis
-    description: Compare nouns using comparative adjectives with quam or the ablative of comparison and
-      express highest degree with superlatives.
+    description: Nomina adiectivis comparativis cum quam vel ablativo comparationis compara et gradum
+      summum superlativis exprime.
   concepts:
   - id: la-l3-comparativus-quam
-    text: hic gladius longior est quam ille gladius
-    sense: compare two items using a comparative adjective followed by quam and a matching case
+    text: <nomen> <adiectivum comparativum> quam <nomen comparatum>
+    sense: duas res adiectivo comparativo cum particula quam et casu congruenti comparare
     pattern: cmp -[advcl:cmp|obl]-> term; term -[mark|case]-> quam_w
     cmp: <ADJ, Degree=Cmp>
     term: <NOUN|PROPN|PRON>
     quam_w: quam
   - id: la-l3-ablativus-comparationis
-    text: rex sapientior est milite
-    sense: express the standard of comparison with a bare ablative after a comparative adjective
+    text: <nomen> <adiectivum comparativum> <nomen ablativo>
+    sense: terminum comparationis ablativo nudo post adiectivum comparativum exprimere
     pattern: cmp -[obl]-> term; ! term -[case]-> <ADP>; ! term -[mark]-> <SCONJ>
     cmp: <ADJ, Degree=Cmp>
     term: <NOUN|PROPN|PRON, Case=Abl>
   - id: la-l3-superlativus
-    text: hic miles fortissimus est et ille dux optimus est
-    sense: express the highest or very high degree of a quality using regular or irregular superlative
-      adjectives
+    text: <nomen> <adiectivum superlativum>
+    sense: gradum summum vel elatum qualitatis adiectivis superlativis regularibus aut irregularibus exprimere
     pattern:
       any_of:
       - noun -[amod]-> sup
@@ -389,11 +377,12 @@ concept_sets:
   skill:
     type: syntax
     name: Participium coniunctum
-    description: Attach a participial phrase directly to a subject or object noun in a main clause.
+    description: Syntagma participiale nomini subiecti vel obiecti in clausula principali directe adiunge.
   concepts:
   - id: la4-participium-coniunctum
     text: <nomen in clausula> <participium coniunctum>
-    sense: compress a subordinate circumstance into a participial phrase agreeing with a main-clause argument
+    sense: circumstantiam subordinatam in syntagma participiale cum argumento clausulae principalis congruens
+      contrahere
     pattern: verb -[nsubj|obj]-> noun; noun -[acl]-> part
     verb: <VERB>
     noun: <NOUN|PROPN|PRON|ADJ>
@@ -403,12 +392,12 @@ concept_sets:
   skill:
     type: syntax
     name: Infinitivi passivi et perfecti in oratione obliqua
-    description: Use present passive and perfect passive infinitives in accusative-and-infinitive indirect
-      statements.
+    description: Infinitivos praesentis passivi et perfecti passivi in oratione obliqua per accusativum
+      cum infinitivo adhibe.
   concepts:
   - id: la4-infinitivus-passivus
     text: <verbum dicendi> <subiectum accusativo> <infinitivus passivus>
-    sense: report a passive or completed passive event in indirect statement using a passive infinitive
+    sense: rem passivam vel perfectam passivam in oratione obliqua infinitivo passivo referre
     pattern:
       any_of:
       - main -[ccomp]-> inf; inf -[nsubj:pass]-> subj
@@ -423,12 +412,12 @@ concept_sets:
   skill:
     type: syntax
     name: Pronomina reflexiva et possessiva
-    description: Use reflexive se in indirect statements and reflexive possessive suus to refer back to
-      the subject.
+    description: Pronomen reflexivum se in oratione obliqua et possessivum reflexivum suus ad subiectum
+      referentia adhibe.
   concepts:
   - id: la4-reflexivum-possessivum
     text: se / suus referens ad subiectum
-    sense: refer back to the subject with reflexive se or reflexive possessive suus
+    sense: ad subiectum pronomine reflexivo se vel possessivo reflexivo suus referre
     pattern:
       any_of:
       - verb -[nsubj|obj|obl]-> refl
@@ -437,17 +426,18 @@ concept_sets:
     refl: <PRON, Reflex=Yes>
     noun: <NOUN|PROPN>
     poss: <DET|ADJ, Reflex=Yes>
+    display_text: se/suus <verbum>
 - name: Coniunctivus hortativus et iussivus
   kind: skill
   skill:
     type: syntax
     name: Coniunctivus hortativus et iussivus
-    description: Use an independent present subjunctive in a main clause to exhort a group or issue a
-      third-person command.
+    description: Coniunctivum praesentis independentem in clausula principali ad hortationem vel iussum
+      tertiae personae adhibe.
   concepts:
   - id: la5-coniunctivus-hortativus
     text: <coniunctivus praesentis independentis>!
-    sense: exhort or direct action using an independent present subjunctive without a subordinator
+    sense: hortari vel iubere coniunctivo praesentis independenti sine coniunctione subordinanti
     pattern: sub -[nsubj|obj|obl]-> arg; !sub -[mark]-> <SCONJ>
     sub: <VERB, Mood=Sub, Tense=Pres>
     arg: <NOUN|PROPN|PRON>

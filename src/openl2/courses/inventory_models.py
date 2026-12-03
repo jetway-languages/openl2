@@ -305,6 +305,7 @@ class SkillConceptInput(DependencyPatternInput):
     id: NonEmptyString | None = None
     aliases: SkipJsonSchema[list[NonEmptyString]] = Field(default_factory=list, exclude_if=lambda value: not value)
     text: NonEmptyString = Field(default_factory=str)
+    display_text: SkipJsonSchema[NonEmptyString | None] = Field(default=None, exclude_if=lambda value: value is None)
     sense: NonEmptyString | None = None
     pos: PartOfSpeech | None = None
     realizes_concept: NonEmptyString | None = None
@@ -368,6 +369,7 @@ class SkillConceptInput(DependencyPatternInput):
             authoring_id=self.id,
             aliases=list(self.aliases),
             text=self.text,
+            display_text=self.display_text,
             sense=self.sense,
             pos=self.pos,
             realizes_concept=self.realizes_concept,
@@ -423,6 +425,7 @@ class InheritedConceptInput(DependencyPatternInput):
     id: NonEmptyString | None = None
     aliases: SkipJsonSchema[list[NonEmptyString]] = Field(default_factory=list, exclude_if=lambda value: not value)
     text: NonEmptyString
+    display_text: SkipJsonSchema[NonEmptyString | None] = Field(default=None, exclude_if=lambda value: value is None)
     sense: NonEmptyString | None = None
     pos: PartOfSpeech | None = None
     realizes_concept: NonEmptyString | None = None
@@ -610,6 +613,16 @@ class CourseConceptSetInput(BaseModel):
         return self
 
 
+class ClosureBaselineEdge(BaseModel):
+    """Unmarked structural UD edge licensed by a language library when both endpoints are prepared."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    relation: NonEmptyString
+    head_pos: tuple[str, ...] = ()
+    dep_pos: tuple[str, ...] = ()
+
+
 class CourseInventoryAuthoringSource(BaseModel):
     """Human- and MCP-facing source; internal keys are compiled, not authored."""
 
@@ -618,6 +631,9 @@ class CourseInventoryAuthoringSource(BaseModel):
     course: NonEmptyString
     language: NonEmptyString
     stable_ids: SkipJsonSchema[bool] = Field(default=False, exclude_if=lambda value: not value)
+    closure_baseline_edges: SkipJsonSchema[tuple[ClosureBaselineEdge, ...]] = Field(
+        default=(), exclude_if=lambda value: not value
+    )
     concept_sets: list[CourseConceptSetInput] = Field(default_factory=list)
 
     @field_validator("language")
@@ -626,12 +642,15 @@ class CourseInventoryAuthoringSource(BaseModel):
         return require_canonical_study_language_code(value)
 
     def compile(self) -> "TargetCourseInventory":
-        return normalize_course_concept_sets(
+        inv = normalize_course_concept_sets(
             course=self.course,
             language=self.language,
             concept_sets=self.concept_sets,
             stable_ids=self.stable_ids,
         )
+        if self.closure_baseline_edges:
+            return inv.model_copy(update={"closure_baseline_edges": self.closure_baseline_edges})
+        return inv
 
 
 def course_inventory_authoring_payload(source: CourseInventoryAuthoringSource) -> dict[str, Any]:
@@ -744,6 +763,7 @@ class SkillConcept(BaseModel):
     authoring_id: NonEmptyString | None = None
     aliases: SkipJsonSchema[list[NonEmptyString]] = Field(default_factory=list, exclude_if=lambda value: not value)
     text: NonEmptyString
+    display_text: NonEmptyString | None = Field(default=None, exclude_if=lambda value: value is None)
     sense: NonEmptyString | None = None
     pos: PartOfSpeech | None = None
     realizes_concept: NonEmptyString | None = None
@@ -859,6 +879,7 @@ class TargetCourseInventory(BaseModel):
     concept_sets: list[CourseConceptSet] = Field(default_factory=list)
     skills: list[GenuineSkill] = Field(default_factory=list)
     concept_levels: dict[str, str] | None = Field(default=None, exclude=True)
+    closure_baseline_edges: tuple[ClosureBaselineEdge, ...] = Field(default=(), exclude=True)
 
     @model_validator(mode="after")
     def validate_graph(self) -> "TargetCourseInventory":

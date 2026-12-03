@@ -8,6 +8,23 @@ rules:
     warn_when: >-
       The Skill is a topic, vocabulary grouping, example, or administrative label rather than an assessable
       ability.
+- id: skill.no_parser_scaffolding
+  requirement: >-
+    A Skill represents a learner-facing grammatical capability rather than raw UD-edge compiler
+    scaffolding (such as generic subject-copula or object-of-any-verb catch-alls) or a fixed pragmatic
+    routine that belongs in communicative_expression.
+  finding:
+    warn_when: >-
+      The Skill acts as parser-coverage scaffolding or wraps a fixed social routine that should be a
+      communicative_expression or lexical Concept.
+- id: skill.library_neutrality
+  applies_when: The Skill is defined in a shared language library.
+  requirement: >-
+    Shared library Skill names and descriptions are written in the study language and stay free of
+    proficiency-level tags (A1, B1, N5, HSK) and course-specific pacing or selection notes.
+  finding:
+    warn_when: >-
+      A shared library Skill name or description is in another language or leaks course/level pacing.
 - id: skill.decomposition
   requirement: >-
     One concise teaching instruction, practice design, and correction rubric cover the Skill. Split

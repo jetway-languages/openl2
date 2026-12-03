@@ -64,7 +64,7 @@ concept_sets:
     name: Négation avec ne...pas
   concepts:
   - id: migrated-négation-avec-ne-pas-6d214e3e07-ne-pas-302b8e9114
-    text: ne/n' <VerbeConjugué, form=finite> pas
+    text: ne/n' <verbe conjugué> pas
     sense: encadre un verbe conjugué pour nier la proposition
     pattern:
       any_of:
@@ -81,10 +81,10 @@ concept_sets:
     name: Venir pour donner son origine
   concepts:
   - id: fr-venir-de-origine
-    text: <VenirForm> de <ville>
+    text: <forme de venir> de <ville>
     sense: indique le lieu dont une personne est originaire ; venir prend la forme correspondant à la
       personne ; de introduit le lieu et devient d’ devant une voyelle ; le lieu garde la détermination
-      et les contractions qui lui conviennent ; premières réalisations avec Paris et Lyon, sans article
+      et les contractions qui lui conviennent
     pattern: verb -[obl:arg|obl:mod|obl]-> place; place -[case]-> de; verb << de; de << place
     verb: viens/vient/venons/venez/viennent/venir
     de: de/d'/du
@@ -151,18 +151,18 @@ concept_sets:
     name: Indiquer et demander un âge
   concepts:
   - id: fr-age-avoir
-    text: <AgeAvoirForm> <Number> ans
+    text: <forme d'avoir> <nombre> ans
     sense: indique un âge en années révolues ; avoir prend la forme correspondant à la personne ; le nombre
-      est suivi de ans au pluriel pour les âges ici enseignés, tous supérieurs à un
+      est suivi de ans au pluriel
     pattern: verb -[obj]-> ans; ans -[nummod]-> num; verb << num; num << ans
     verb: ai/as/a/avons/avez/ont/avoir
     num: <NUM>
     ans: ans/an
   - id: fr-age-question
-    text: <AgeAvoirForm> quel <AgeNoun, article=absent>
+    text: <forme d'avoir> quel âge
     sense: demande l’âge dans une question orale courante sans inversion ; avoir prend la forme correspondant
       à la personne et quel âge suit le verbe
-    decomposition: <AgeAvoirForm> [quel](concept:fr-quel-interrogatif) <AgeNoun, article=absent>
+    decomposition: <forme d'avoir> [quel](concept:fr-quel-interrogatif) âge
     pattern: verb -[nsubj]-> subj; verb -[obj]-> age; age -[det]-> quel; verb << quel; quel << age
     subj: <PRON|NOUN|PROPN>
     verb: ai/as/a/avons/avez/ont/avoir
@@ -281,9 +281,8 @@ concept_sets:
   concepts:
   - id: fr-douleur-avoir
     text: avoir mal à <partie du corps>
-    sense: 'localise une douleur dans une partie du corps ; avoir prend la forme correspondant à la personne
-      ; le groupe nominal garde l’article défini, et à se contracte avec le en au ; premières réalisations
-      enseignées : à la tête et au dos'
+    sense: localise une douleur dans une partie du corps ; avoir prend la forme correspondant à la personne
+      ; le groupe nominal garde l’article défini, et à se contracte avec le en au
     decomposition: '[avoir](concept:fr-avoir-etat) mal à <partie du corps>'
     pattern:
       any_of:
@@ -302,11 +301,12 @@ concept_sets:
     name: Placer un complément après le verbe
   concepts:
   - id: fr-verbe-complement
-    sense: place a direct object or prepositional/adverbial complement after the verb
+    sense: placer un complément d'objet direct, prépositionnel ou adverbial après le verbe
     pattern: verb -[obj|obl:arg|obl:mod|obl|xcomp|advmod|advcl|dislocated:subj|dislocated|nmod]-> arg
     verb: <VERB|AUX|ADJ|NOUN|ADV>
     arg: <NOUN|PROPN|PRON|NUM|ADJ|ADV|VERB|DET|ADP>
     text: verbe complement
+    display_text: <verbe> <complément>
 - name: Vouloir accomplir une action
   kind: skill
   skill:
@@ -406,7 +406,7 @@ concept_sets:
   - id: fr-superlatif-relatif
     text: le/la/les plus/moins <adjectif>
     sense: classe un élément au degré maximal ou minimal d’une qualité dans un ensemble contextuel ; l’article
-      et l’adjectif s’accordent avec le nom décrit ; le groupe suit le nom dans les exemples sélectionnés
+      et l’adjectif s’accordent avec le nom décrit
     pattern:
       any_of:
       - adj -[det]-> art; adj -[advmod]-> deg; art << deg; deg << adj
@@ -504,8 +504,8 @@ concept_sets:
     decomposition: '[merci](concept:merci) pour <objet de remerciement>'
     pattern:
       any_of:
-      - merci -[nmod|obl:arg|obl]-> obj; obj -[case]-> pour; merci << pour; pour << obj
-      - obj -[case]-> pour; merci << pour; pour << obj
+      - merci -[nmod|obl:arg|obl|dep]-> obj; obj -[case]-> pour; merci << pour; pour << obj
+      - obj -[discourse|dep|parataxis]-> merci; obj -[case]-> pour; merci << pour; pour << obj
     merci: merci
     pour: pour
     obj: <NOUN|PROPN|PRON>

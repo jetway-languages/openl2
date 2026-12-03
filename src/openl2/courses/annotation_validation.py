@@ -1783,6 +1783,73 @@ def _validate_annotation(
             for s, e, r in occurrences
             if (defn := graph.concepts.get(r)) is not None and defn.kind in {"lexical", "communicative_expression"}
         }
+        # Course-scoped polysemy closure: when an unannotated Skill Concept match
+        # shares its exact covered dependency edges (or binding span) AND its
+        # canonical UD pattern with another Skill Concept in the course's full
+        # inventory that has a distinct sense, require explicit inline annotation
+        # rather than silently auto-crediting.
+        def _polysemy_pattern_key(defn: object) -> tuple[str, ...]:
+            raw_pat = getattr(defn, "pattern", None)
+            roles = getattr(defn, "roles", None) or {}
+            branches = (
+                list(raw_pat.any_of)
+                if hasattr(raw_pat, "any_of")
+                else ([raw_pat] if isinstance(raw_pat, str) else [])
+            )
+            norm_branches: list[str] = []
+            for branch in branches:
+                clauses = [c.strip() for c in str(branch).split(";") if c.strip()]
+                mapped: list[str] = []
+                for clause in clauses:
+                    toks = re.findall(r"[A-Za-z_][A-Za-z0-9_]*|-\[[^\]]+\]->|<<|<|!|_", clause)
+                    mapped.append(" ".join(str(roles.get(t, t)).strip() for t in toks))
+                norm_branches.append("; ".join(sorted(mapped)))
+            return tuple(sorted(norm_branches))
+
+        pending_skill_sigs: list[
+            tuple[
+                str,
+                str,
+                tuple[str, ...],
+                frozenset[tuple[int | None, str, int | None]],
+                tuple[int, int] | None,
+            ]
+        ] = []
+        for ref, matches in pending_matches:
+            defn = graph.definition(ref)
+            sense = (defn.sense or "").strip()
+            if defn.kind != "skill" or not sense or not getattr(defn, "pattern", None):
+                continue
+            pat_key = _polysemy_pattern_key(defn)
+            for m in matches:
+                edges = frozenset(match_covered_edges(m, graph, analysis))
+                span = (min(b.start for b in m.bindings), max(b.end for b in m.bindings)) if m.bindings else None
+                pending_skill_sigs.append((ref, sense, pat_key, edges, span))
+        reported_polysemy: set[tuple[frozenset[str], tuple[int, int] | None]] = set()
+        for idx, (ref, sense, pat_key, edges, span) in enumerate(pending_skill_sigs):
+            if ref in annotated_refs:
+                continue
+            if edges and edges <= annotated_covered_edges:
+                continue
+            for other_ref, other_sense, other_pat_key, other_edges, other_span in pending_skill_sigs[idx + 1 :]:
+                if other_ref == ref or other_ref in annotated_refs:
+                    continue
+                if other_sense.casefold() == sense.casefold() or other_pat_key != pat_key:
+                    continue
+                same_target = (bool(edges) and edges == other_edges) or (not edges and not other_edges and span is not None and span == other_span)
+                if not same_target:
+                    continue
+                key = (frozenset({ref, other_ref}), span)
+                if key in reported_polysemy:
+                    continue
+                reported_polysemy.add(key)
+                issue(
+                    "ambiguous_dependency_sense",
+                    f"Unannotated match is ambiguous between distinct senses: {ref} ({sense}) vs {other_ref} ({other_sense}); annotate the intended concept explicitly",
+                    concept_ref=ref,
+                    start=span[0] if span else None,
+                    end=span[1] if span else None,
+                )
         for ref, matches in pending_matches:
             if ref not in annotated_refs and ref not in targets and (prepared is None or ref not in prepared):
                 matches = [
@@ -1959,6 +2026,7 @@ def _validate_annotation(
                 structural_matches,
                 lexical_spans=lexical_spans,
                 explicit_det_spans=explicit_det_spans,
+                baseline_edges=getattr(inventory, "closure_baseline_edges", ()),
             ):
                 issue(code, message, start=start, end=end)
     for ref in required or set():

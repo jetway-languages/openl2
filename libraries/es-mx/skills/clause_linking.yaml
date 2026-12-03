@@ -105,7 +105,7 @@ concept_sets:
     pregunta: <VERB|AUX|ADJ|NOUN>
     enlace: si
   - id: pregunta-indirecta-interrogativo
-    text: <verbo> interrogativo <oración>
+    text: <verbo> <interrogativo> <oración>
     sense: Integra una pregunta con interrogativo en lo que se pregunta, sabe, recuerda o intenta averiguar
     pattern:
       any_of:
@@ -125,7 +125,7 @@ concept_sets:
     description: Ligar una petición, deseo o recomendación a la acción de otro agente con que y subjuntivo.
   concepts:
   - id: deseo-que-subjuntivo
-    text: querer que Subjuntivo
+    text: querer que <subjuntivo>
     sense: Expresa el deseo de que otra persona haga algo o que algo ocurra
     pattern:
       any_of:
@@ -137,14 +137,14 @@ concept_sets:
     que: que
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
   - id: peticion-que-subjuntivo
-    text: pedir que Subjuntivo
+    text: pedir que <subjuntivo>
     sense: Reporta o formula una petición, instrucción o recomendación dirigida a otra persona
     pattern:
       any_of:
       - peticion -[ccomp]-> accion; accion -[mark]-> que; que << accion
       - peticion -[ccomp]-> predicado; predicado -[cop|aux]-> accion; predicado -[mark]-> que; que <<
         accion
-    peticion: <VERB, lemma=pedir|recomendar|sugerir|exigir>
+    peticion: <VERB, lemma=pedir|recomendar|sugerir|exigir, Tense!=Past|Imp>
     accion: <VERB|AUX, Mood=Sub, VerbForm=Fin>
     que: que
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
@@ -156,7 +156,7 @@ concept_sets:
     description: Precisar qué referente se quiere identificar mediante una oración relativa.
   concepts:
   - id: relativa-que
-    text: Antecedente que <oración>
+    text: <antecedente> que <oración>
     sense: Identifica o describe un referente mediante una oración relativa introducida por que
     pattern:
       any_of:
@@ -202,7 +202,7 @@ concept_sets:
     lo: lo
     que: <PRON, lemma=que>
   - id: relativa-con-preposicion
-    text: Antecedente Preposición artículo que / Preposición quien <oración>
+    text: <antecedente> <preposición> <artículo> que / <preposición> quien <oración>
     sense: Identifica un referente mediante una relativa en la que una preposición expresa la relación
       con ese referente
     pattern:
@@ -241,7 +241,7 @@ concept_sets:
       imperfecto de subjuntivo.
   concepts:
   - id: peticion-pasada-que-subjuntivo
-    text: pedir en pasado que Subjuntivo imperfecto
+    text: <pedir en pasado> que <subjuntivo imperfecto>
     sense: Transmite una petición o sugerencia anterior mediante una subordinada en imperfecto de subjuntivo
     pattern:
       any_of:
@@ -281,7 +281,7 @@ concept_sets:
       con el imperfecto para la actividad de fondo.
   concepts:
   - id: mientras-fondo-imperfecto
-    text: mientras <oración> en imperfecto
+    text: mientras <oración en imperfecto>
     sense: Enmarca un hecho con una actividad o situación simultánea que ya estaba ocurriendo
     pattern:
       any_of:
@@ -300,7 +300,7 @@ concept_sets:
     description: Situar un evento en un día de la semana con ser.
   concepts:
   - id: evento-es-dia
-    text: Evento ser Día de la semana
+    text: <evento> ser <día de la semana>
     sense: Dice en qué día de la semana se celebra, ocurre o se programa un evento ya nombrado
     pattern: dia -[nsubj]-> evento; dia -[cop]-> copula; dia -[det]-> articulo; evento << copula; copula
       << dia
@@ -330,7 +330,7 @@ concept_sets:
     name: Vincular el grado de una cualidad con su consecuencia
   concepts:
   - id: tan-que-consecuencia
-    text: tan Cualidad que <oración>
+    text: tan <cualidad> que <oración>
     sense: Presenta una consecuencia de la intensidad de una cualidad
     pattern: cualidad -[advmod]-> tan; cualidad -[advcl|csubj|ccomp|acl:relcl]-> resultado; resultado
       -[mark]-> que; tan << cualidad; que << resultado

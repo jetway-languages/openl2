@@ -48,13 +48,13 @@ concept_sets:
   skill:
     type: syntax
     name: Passief in heden, verleden en voltooide tijd
-    description: Form passive clauses in the present, past, perfect, and with modal
-      verbs using worden and zijn.
+    description: Vorm passieve zinnen in de tegenwoordige, verleden en voltooide tijd
+      en met modale werkwoorden met worden en zijn.
   concepts:
   - id: passive-present-worden
     text: <onderwerp> wordt/worden <voltooid deelwoord>
-    sense: describe a present or scheduled passive action using wordt or worden plus
-      past participle
+    sense: een tegenwoordige of geplande passieve handeling beschrijven met wordt
+      of worden en een voltooid deelwoord
     pattern:
       any_of:
       - action -[nsubj:pass]-> patient; action -[aux:pass]-> wordt_aux; patient <<
@@ -67,7 +67,8 @@ concept_sets:
     action: <VERB, VerbForm=Part>
   - id: passive-past-werd
     text: <onderwerp> werd/werden <voltooid deelwoord>
-    sense: describe a past passive action using werd or werden plus past participle
+    sense: een passieve handeling in de verleden tijd beschrijven met werd of werden
+      en een voltooid deelwoord
     pattern:
       any_of:
       - action -[nsubj:pass]-> patient; action -[aux:pass]-> werd_aux; patient <<
@@ -80,8 +81,8 @@ concept_sets:
     action: <VERB, VerbForm=Part>
   - id: passive-perfect-zijn
     text: <onderwerp> is/zijn <voltooid deelwoord>
-    sense: describe a completed passive action with present result using is or zijn
-      plus past participle
+    sense: een voltooide passieve handeling met tegenwoordig resultaat beschrijven
+      met is of zijn en een voltooid deelwoord
     pattern:
       any_of:
       - action -[nsubj:pass]-> patient; action -[aux:pass]-> is_aux; patient << is_aux;
@@ -94,8 +95,8 @@ concept_sets:
     action: <VERB, VerbForm=Part>
   - id: passive-modal-worden
     text: <onderwerp> moet/kan worden <voltooid deelwoord>
-    sense: express necessity or possibility in the passive voice using a modal verb
-      with worden and a past participle
+    sense: noodzaak of mogelijkheid in de lijdende vorm uitdrukken met een modaal
+      werkwoord, worden en een voltooid deelwoord
     pattern: action -[nsubj:pass]-> patient; action -[aux]-> modal; action -[aux:pass]->
       worden_aux; patient << modal; modal << worden_aux; worden_aux << action
     patient: <NOUN|PROPN|PRON>
@@ -107,13 +108,13 @@ concept_sets:
   skill:
     type: syntax
     name: Voorwaardelijke en beleefde zinnen met zou en zouden
-    description: Express hypothetical plans, counterfactual conditions, polite requests,
-      and unrealized past actions with zou or zouden.
+    description: Druk hypothetische plannen, niet-werkelijke voorwaarden, beleefde
+      verzoeken en onvervulde handelingen in het verleden uit met zou of zouden.
   concepts:
   - id: conditional-zou-inf
     text: <onderwerp> zou/zouden <infinitief>
-    sense: express a hypothetical plan, wish, or conditional statement using zou or
-      zouden plus infinitive
+    sense: een hypothetisch plan, wens of voorwaardelijke uitspraak uitdrukken met
+      zou of zouden en een infinitief
     pattern:
       any_of:
       - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; subj << zou_aux; zou_aux << verb
@@ -125,8 +126,8 @@ concept_sets:
     verb: <VERB, VerbForm=Inf>
   - id: hypothetical-als-zou
     text: als <verleden tijd>, zou/zouden <onderwerp> <infinitief>
-    sense: state an imaginary or unlikely condition in the past tense followed by
-      a zou or zouden main clause
+    sense: een denkbeeldige of onwaarschijnlijke voorwaarde in de verleden tijd stellen,
+      gevolgd door een hoofdzin met zou of zouden
     pattern:
       any_of:
       - main -[advcl]-> cond; cond -[mark]-> als_c; main -[aux]-> zou_aux; main -[nsubj]->
@@ -134,14 +135,15 @@ concept_sets:
       - main -[advcl]-> cond; cond -[mark]-> als_c; main -[aux]-> zouden_aux; main
         -[nsubj]-> subj; als_c << cond; cond << zouden_aux; zouden_aux << main
     als_c: als
-    cond: <VERB|AUX|ADJ|NOUN, Tense=Past>
+    cond: <VERB|AUX, Tense=Past>
     zou_aux: zou
     zouden_aux: zouden
     subj: <NOUN|PROPN|PRON>
     main: <VERB, VerbForm=Inf>
   - id: polite-request-zou
     text: zou/zouden <onderwerp> kunnen <infinitief>
-    sense: make a polite request using inverted zou or zouden with kunnen and an infinitive
+    sense: een beleefd verzoek doen met geïnverteerd zou of zouden, kunnen en een
+      infinitief
     pattern:
       any_of:
       - verb -[aux]-> zou_aux; verb -[nsubj]-> subj; verb -[aux]-> kunnen_aux; zou_aux
@@ -155,8 +157,8 @@ concept_sets:
     verb: <VERB, VerbForm=Inf>
   - id: past-conditional-zou-hebben
     text: <onderwerp> zou/zouden hebben/zijn <voltooid deelwoord>
-    sense: refer to an unrealized past action using zou or zouden with hebben or zijn
-      and a past participle
+    sense: verwijzen naar een niet-uitgevoerde handeling in het verleden met zou of
+      zouden, hebben of zijn en een voltooid deelwoord
     pattern:
       any_of:
       - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; verb -[aux]-> hebben_aux; subj
@@ -178,13 +180,13 @@ concept_sets:
   skill:
     type: syntax
     name: Beknopte bijzinnen, voltooid verleden tijd en laten
-    description: Use zonder/door te infinitive clauses, verb + te infinitive complements,
-      plusquamperfectum with had/was, and causative laten.
+    description: Gebruik beknopte bijzinnen met zonder/door te, werkwoorden met een
+      te-infinitief, de voltooid verleden tijd met had/was en causatief laten.
   concepts:
   - id: infinitive-zonder-door-te
     text: zonder/door te <infinitief>
-    sense: express absence or means of an action using zonder or door with te and
-      an infinitive
+    sense: het ontbreken of het middel van een handeling uitdrukken met zonder of
+      door, te en een infinitief
     pattern:
       any_of:
       - main -[advcl]-> verb; verb -[mark]-> zonder_m; verb -[mark]-> te_m; zonder_m
@@ -198,15 +200,15 @@ concept_sets:
     verb: <VERB, VerbForm=Inf>
   - id: infinitive-complement-te
     text: vergeten/beginnen te <infinitief>
-    sense: complement verbs such as vergeten and beginnen with te plus an infinitive
+    sense: werkwoorden zoals vergeten en beginnen aanvullen met te en een infinitief
     pattern: main -[xcomp]-> verb; verb -[mark]-> te_m; main << te_m; te_m << verb
     main: <VERB, lemma=vergeten|beginnen|besluiten|beloven>
     te_m: te
     verb: <VERB, VerbForm=Inf>
   - id: plusquamperfectum-had-was
     text: <onderwerp> had/was <voltooid deelwoord>
-    sense: describe an action completed before another past moment using had, hadden,
-      was, or waren with a past participle
+    sense: een handeling beschrijven die al voltooid was vóór een ander moment in
+      het verleden, met had, hadden, was of waren en een voltooid deelwoord
     pattern:
       any_of:
       - verb -[nsubj]-> subj; verb -[aux]-> had_aux; subj << had_aux; had_aux << verb
@@ -223,8 +225,8 @@ concept_sets:
     verb: <VERB, VerbForm=Part>
   - id: causative-laten-inf
     text: laten <object> <infinitief>
-    sense: express having someone do something using laten plus an object and a bare
-      infinitive
+    sense: uitdrukken dat iemand een ander iets laat doen met laten, een object en
+      een kale infinitief
     pattern:
       any_of:
       - laat_v -[xcomp]-> action; action -[obj]-> target; laat_v << target; target

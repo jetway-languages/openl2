@@ -1,14 +1,14 @@
 concept_sets:
-- name: Direct object after a transitive verb
+- name: Lijdend voorwerp na een overgankelijk werkwoord
   kind: skill
   skill:
     type: word_order
-    name: Direct object after a transitive verb
-    description: Place the direct object after the finite transitive verb in main clauses (or before the
-      final verb in infinitive/subordinate clauses).
+    name: Lijdend voorwerp na een overgankelijk werkwoord
+    description: Plaats het lijdend voorwerp na de persoonsvorm van een overgankelijk werkwoord in hoofdzinnen
+      (of vóór het afsluitende werkwoord in infinitief- en bijzinnen).
   concepts:
   - id: nl-direct-object
-    sense: Direct object of a transitive verb
+    sense: lijdend voorwerp van een overgankelijk werkwoord
     pattern:
       any_of:
       - verb -[obj|obl:arg|xcomp]-> object; verb << object
@@ -72,10 +72,10 @@ concept_sets:
   skill:
     type: word_order
     name: Een eenvoudige werkwoordelijke hoofdzin ontkennen
-    description: 'Plaats niet aan het einde van de geselecteerde eenvoudige hoofdzinnen met het onderwerp
-      vooraan: zonder lijdend voorwerp of na een bepaald lijdend voorwerp. Deze dosis bevat geen extra
-      werkwoord, predicatieve eigenschap of plaatsbepaling; zulke zinnen hebben andere plaatsingsregels.
-      Gebruik geen voor een onbepaalde naamwoordgroep.'
+    description: 'Plaats niet aan het einde van eenvoudige hoofdzinnen met het onderwerp vooraan:
+      zonder lijdend voorwerp of na een bepaald lijdend voorwerp. Zinnen met een extra werkwoord,
+      predicatieve eigenschap of plaatsbepaling hebben andere plaatsingsregels. Gebruik geen voor
+      een onbepaalde naamwoordgroep.'
   concepts:
   - id: niet-simple-finite
     text: <onderwerp> <persoonsvorm> niet
@@ -100,7 +100,7 @@ concept_sets:
     description: Plaats één al gekozen attributief bijvoeglijk naamwoord direct voor het zelfstandig naamwoord
       dat het beschrijft. Kies de uitgang afzonderlijk. Het lidwoord blijft voor de beschrijving; een
       predicatieve eigenschap na zijn vormt een andere constructie. Meerdere bijvoeglijke naamwoorden
-      en bijzondere nabepalingen vallen buiten deze dosis.
+      en bijzondere nabepalingen vallen buiten dit patroon.
   concepts:
   - id: adjective-before-noun
     text: <bijvoeglijk naamwoord> <zelfstandig naamwoord>
@@ -130,7 +130,7 @@ concept_sets:
       - pred -[nsubj]-> subj; pred -[aux]-> verb; pred -[advmod|obl|obj]-> wh; wh << verb; verb << subj
       - wh -[cop]-> verb; wh -[nsubj]-> subj; wh << verb; verb << subj
       - wh_head -[advmod]-> wh; wh_head -[cop]-> verb; wh_head -[nsubj]-> subj; wh << verb; verb << subj
-    wh: <PRON|ADV|DET>
+    wh: <PRON|ADV|DET, lemma=wie|wat|waar|wanneer|waarom|hoe|hoeveel|welk|welke>
     wh_head: <ADJ|ADV|NOUN>
     verb: <VERB|AUX, VerbForm=Fin>
     pred: <VERB, VerbForm=Inf>
@@ -138,7 +138,7 @@ concept_sets:
     text: <vraagwoord> <persoonsvorm> <onderwerp>?
   - id: subject-question-order
     sense: gewone open hoofdzinvraag waarin het vraagdeel zelf het onderwerp is; geen tweede onderwerp;
-      in deze eerste toepassing wie met een enkelvoudige persoonsvorm
+      wie met een enkelvoudige persoonsvorm
     pattern: verb -[nsubj]-> wh; wh << verb
     wh: <PRON, PronType=Int>
     verb: <VERB|AUX, VerbForm=Fin>
@@ -259,9 +259,9 @@ concept_sets:
   skill:
     type: word_order
     name: De persoonsvorm achteraan in een eenvoudige bijzin plaatsen
-    description: Plaats in de voorbereide bijzin met één werkwoord het onderwerp vóór de overige zinsdelen
-      en de persoonsvorm achteraan. Kies de persoonsvorm onafhankelijk. De eerste dosis gebruikt een eigenschap
-      of plaatsbepaling vóór de persoonsvorm; geen werkwoordclusters of bijzondere extrapositie.
+    description: Plaats in een bijzin met één werkwoord het onderwerp vóór de overige zinsdelen en
+      de persoonsvorm achteraan. Kies de persoonsvorm onafhankelijk. Een eigenschap of plaatsbepaling
+      staat vóór de persoonsvorm; geen werkwoordclusters of bijzondere extrapositie.
   concepts:
   - id: subordinate-finite-final
     sense: onderwerp en overige zinsdelen vóór de enige persoonsvorm in een eenvoudige bijzin

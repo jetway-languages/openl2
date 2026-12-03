@@ -27,3 +27,38 @@ concept_sets:
 - name: Location sentences
   templates:
   - text: <BeForm (where-are-you)> <LocationPhrase>
+- name: Referring to an identifiable place
+  kind: skill
+  skill:
+    type: function_words
+    name: Referring to an identifiable place
+  concepts:
+  - id: the-place
+    text: the <PlaceNoun>
+    pattern: noun -[det]-> article; article << noun
+    article: the
+    noun: <PlaceNoun>
+- name: Locating someone with at
+  kind: skill
+  skill:
+    type: function_words
+    name: Locating someone with at
+  concepts:
+  - id: at-place
+    text: at <Place>
+    pattern:
+      any_of:
+      - governor -[obl]-> place; place -[case]-> preposition; preposition << place
+      - governor -[prep]-> preposition; preposition -[pobj]-> place
+      - place -[case]-> preposition; preposition << place
+    governor: am/is
+    preposition: at
+    place: <Place>
+- name: Place
+  concepts:
+  - concept:the-place
+- name: PlaceNoun
+  kind: lexical
+  concepts:
+  - concept:cafe
+  - concept:office

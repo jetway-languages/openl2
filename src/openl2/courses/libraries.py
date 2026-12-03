@@ -1,11 +1,11 @@
 """Shared per-language concept library loader, resolver, and validator."""
 from __future__ import annotations
 
-from contextlib import contextmanager
-from contextvars import ContextVar
 import hashlib
 import os
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -14,7 +14,15 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from openl2.languages import require_canonical_study_language_code
 
 from .analyzers import AnalyzerConfig, is_analyzer_registered, registered_analyzers
-from .inventory_models import CourseInventoryAuthoringSource
+from .dependency_patterns import (
+    SLOT,
+    PatternAlternatives,
+    branch_roles,
+    clauses,
+    negative_clauses,
+    ud_pos_constraint,
+)
+from .inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource
 from .io import load_yaml
 from .issues import Severity, ValidationIssue
 
@@ -32,6 +40,7 @@ class LibraryManifest(BaseModel):
     version: str
     analyzer: AnalyzerConfig = Field(default_factory=AnalyzerConfig)
     description: str = ""
+    closure_baseline_edges: tuple[ClosureBaselineEdge, ...] = ()
 
     def model_post_init(self, __context: Any) -> None:
         canonical = require_canonical_study_language_code(self.language)
@@ -251,6 +260,7 @@ def load_library(
             "course": course or f"library:{manifest.language}",
             "language": manifest.language,
             "stable_ids": True,
+            "closure_baseline_edges": [e.model_dump() for e in manifest.closure_baseline_edges],
             "concept_sets": merged_sets,
         }
     )
@@ -258,12 +268,58 @@ def load_library(
 
 
 _DECOMP_SPAN_RE = re.compile(r"\[[^\]]+\]\([^)]+\)")
-_SLOT_RE = re.compile(r"<[^>]+>")
+_SLOT_RE = re.compile(r"<([^>]+)>")
 _CAMEL_SLOT_RE = re.compile(r"\b[A-Z][a-z]+[A-Z][a-zA-Z]*\b")
 _HASH_SLUG_RE = re.compile(r"(?:^migrated-|-[0-9a-f]{8,10}$)")
+_RAW_SUFFIX_SLUG_RE = re.compile(r"(?:^|\s)(?:verb|noun|adjective|adverb|participle)(?:-[a-z]+)+(?:\s|$)")
+
+_ENGLISH_ONLY_WORDS: frozenset[str] = frozenset({
+    "the", "with", "that", "this", "from", "used", "when", "where", "which", "whose",
+    "without", "between", "before", "after", "followed", "preceded", "express", "expresses",
+    "describe", "describes", "indicates", "introduces", "someone", "something", "whether",
+    "instead", "rather", "already", "because", "although", "unless", "until", "while",
+    "through", "across", "toward", "towards", "within", "about", "into", "onto", "upon",
+    "must", "should", "would", "could", "cannot", "doesn't", "don't", "isn't", "aren't",
+    "wasn't", "weren't", "indicating", "referring", "linking", "forming", "using",
+    "refers", "places", "combines", "connects", "requires", "takes", "shows", "marks",
+    "clause", "clauses", "subject", "predicate", "sentence", "sentences", "phrase", "phrases",
+    "noun", "nouns", "verb", "verbs", "adjective", "adjectives", "adverb", "adverbs",
+    "pronoun", "pronouns", "preposition", "prepositions", "conjunction", "conjunctions",
+    "infinitive", "participle", "subjunctive", "indicative", "conditional", "passive",
+    "singular", "plural", "present", "past", "future", "negation", "question", "questions",
+})
+_WORD_TOKEN_RE = re.compile(r"[a-z]+(?:'[a-z]+)?")
+
+_PACING_LEAK_RE = re.compile(
+    r"(?:"
+    r"\b(?:CEFR|A1|A2|B1|B2|C1|C2|HSK\s*[1-6]|JLPT|Level\s+[1-6])\b"
+    r"|（N[1-5]"
+    r"|premi[eè]res?\s+r[eé]alisations?\s+enseign[eé]es?"
+    r"|in\s+deze\s+eerste\s+dosis|\bdeze\s+dosis\b|eerste\s+toepassing"
+    r"|separately\s+(?:prepared|taught|scoped)|independently\s+prepared"
+    r"|selected\s+providers?|explicit\s+lesson\s+ownership|later-level\s+forms"
+    r"|gi[aà]\s+apprese|usata\s+qui"
+    r"|en\s+los\s+(?:contextos|enunciados|verbos)\s+practicados"
+    r"|bounded\s+practice"
+    r"|vorbereiteten?\s+(?:stamm|st[äa]mme|nomen|possessiv|satzglied|adjektiv|verb)"
+    r"|bereits\s+gew[äa]hlten?|separat\s+gew[äa]hlten?"
+    r")",
+    re.IGNORECASE,
+)
 
 
-def _skill_signature_warnings(root: Path) -> list[ValidationIssue]:
+def _looks_english(text: str) -> bool:
+    """Conservatively detect English prose in non-English library metadata."""
+    words = _WORD_TOKEN_RE.findall(text.lower())
+    if len(words) < 3:
+        return False
+    hits = {w for w in words if w in _ENGLISH_ONLY_WORDS}
+    if len(hits) >= 3:
+        return True
+    return len(words) <= 8 and len(hits) >= 2
+
+
+def _skill_signature_warnings(root: Path, *, language: str = "") -> list[ValidationIssue]:
     warnings: list[ValidationIssue] = []
     for shard in library_concept_files(root):
         for cs in _extract_concept_sets(shard):
@@ -273,7 +329,7 @@ def _skill_signature_warnings(root: Path) -> list[ValidationIssue]:
                 if not isinstance(concept, dict):
                     continue
                 cid = str(concept.get("id") or "<unnamed>")
-                text = str(concept.get("text") or "").strip()
+                text = str(concept.get("display_text") or concept.get("text") or "").strip()
                 if not text:
                     warnings.append(
                         ValidationIssue(
@@ -284,21 +340,48 @@ def _skill_signature_warnings(root: Path) -> list[ValidationIssue]:
                         )
                     )
                     continue
+                slot_contents = _SLOT_RE.findall(text)
                 outside_slots = _SLOT_RE.sub(" ", text)
-                camel = _CAMEL_SLOT_RE.search(outside_slots)
-                if camel:
+                camel_out = _CAMEL_SLOT_RE.search(outside_slots)
+                camel_in = next((m.group(0) for s in slot_contents if (m := _CAMEL_SLOT_RE.search(s))), None)
+                internal_slot = next((s for s in slot_contents if "=" in s or "|" in s), None)
+                if internal_slot is not None:
                     warnings.append(
                         ValidationIssue(
                             severity=Severity.WARN,
                             rule="library-skill-signature",
                             location=str(shard),
                             message=(
-                                f"Skill concept {cid!r} uses CamelCase slot {camel.group(0)!r} in text {text!r}; "
+                                f"Skill concept {cid!r} exposes internal UD/attribute syntax <{internal_slot}> "
+                                f"in text {text!r}; use a human-facing study-language slot label."
+                            ),
+                        )
+                    )
+                elif camel_in is not None:
+                    warnings.append(
+                        ValidationIssue(
+                            severity=Severity.WARN,
+                            rule="library-skill-signature",
+                            location=str(shard),
+                            message=(
+                                f"Skill concept {cid!r} uses CamelCase slot name {camel_in!r} inside <...> "
+                                f"in text {text!r}; use a plain study-language slot label."
+                            ),
+                        )
+                    )
+                elif camel_out is not None:
+                    warnings.append(
+                        ValidationIssue(
+                            severity=Severity.WARN,
+                            rule="library-skill-signature",
+                            location=str(shard),
+                            message=(
+                                f"Skill concept {cid!r} uses CamelCase slot {camel_out.group(0)!r} in text {text!r}; "
                                 "wrap open slots in <angle brackets>."
                             ),
                         )
                     )
-                elif _HASH_SLUG_RE.search(text):
+                elif _HASH_SLUG_RE.search(text) or _RAW_SUFFIX_SLUG_RE.search(outside_slots):
                     warnings.append(
                         ValidationIssue(
                             severity=Severity.WARN,
@@ -308,6 +391,241 @@ def _skill_signature_warnings(root: Path) -> list[ValidationIssue]:
                                 f"Skill concept {cid!r} uses an internal slug as text {text!r}; "
                                 "provide a human-facing display signature."
                             ),
+                        )
+                    )
+                elif language.startswith("ja") and "〜" in text and not slot_contents:
+                    warnings.append(
+                        ValidationIssue(
+                            severity=Severity.WARN,
+                            rule="library-skill-signature",
+                            location=str(shard),
+                            message=(
+                                f"Skill concept {cid!r} uses '〜' placeholder in text {text!r}; "
+                                "wrap open grammatical slots in <angle brackets>."
+                            ),
+                        )
+                    )
+    return warnings
+
+
+def _canonical_branch_signature(branch: str, roles: dict[str, str]) -> str:
+    """Return a clause-order- and role-name-independent canonical signature for one UD pattern branch."""
+    parsed = clauses(branch)
+    negs = negative_clauses(branch)
+    norm_specs = {k: re.sub(r"\s+", " ", v.strip()) for k, v in roles.items()}
+
+    # Sort clauses by structural shape before assigning sequential role aliases
+    # so reordered clauses produce the exact same canonical signature.
+    def _clause_sort_key(item: tuple[str, str, str]) -> tuple[str, str, str]:
+        left, label, right = item
+        norm_label = "|".join(sorted(label.split("|"))) if label not in {"<", "<<", "node"} else label
+        return (norm_label, norm_specs.get(left, ""), norm_specs.get(right, ""))
+
+    sorted_parsed = sorted(parsed, key=_clause_sort_key)
+    role_order: dict[str, str] = {}
+
+    def _alias(name: str) -> str:
+        if name not in role_order:
+            role_order[name] = f"R{len(role_order)}[{norm_specs.get(name, '')}]"
+        return role_order[name]
+
+    pos_parts: list[str] = []
+    for left, label, right in sorted_parsed:
+        if label == "node":
+            pos_parts.append(f"node({_alias(left)})")
+        elif label in {"<", "<<"}:
+            pos_parts.append(f"{_alias(left)} {label} {_alias(right)}")
+        else:
+            rels = "|".join(sorted(label.split("|")))
+            pos_parts.append(f"{_alias(left)} -[{rels}]-> {_alias(right)}")
+
+    neg_parts: list[str] = []
+    for role, rels, target in negs:
+        norm_rels = "|".join(sorted(rels.split("|")))
+        norm_target = re.sub(r"\s+", " ", target.strip())
+        neg_parts.append(f"!{_alias(role)} -[{norm_rels}]-> {norm_target}")
+
+    return "; ".join(sorted(pos_parts) + sorted(neg_parts))
+
+
+def _canonical_pattern_signature(pattern: str | PatternAlternatives, roles: dict[str, str]) -> str:
+    branches = pattern.any_of if isinstance(pattern, PatternAlternatives) else (pattern,)
+    sigs = sorted(_canonical_branch_signature(b, branch_roles(b, roles)) for b in branches)
+    return " || ".join(sigs)
+
+
+def _skill_pattern_warnings(root: Path, compiled: Any) -> list[ValidationIssue]:
+    """Audit compiled skill UD patterns for duplicates, disconnected roles, vacuous branches, and provider roles."""
+    warnings: list[ValidationIssue] = []
+    seen_patterns: dict[str, list[str]] = {}
+
+    for skill in compiled.skills:
+        for concept in skill.concepts:
+            cid = concept.authoring_id or concept.key
+            pattern = concept.pattern
+            roles = concept.roles or {}
+            if not pattern or not roles:
+                continue
+
+            # 1. Library UD roles must use UPOS tags or literals, never course-local provider set names.
+            for role_name, spec in roles.items():
+                match = SLOT.fullmatch(spec.strip())
+                if match is not None and ud_pos_constraint(match.group(1)) is None:
+                    warnings.append(
+                        ValidationIssue(
+                            severity=Severity.WARN,
+                            rule="library-pattern-provider-role",
+                            location=str(root),
+                            message=(
+                                f"Skill concept {cid!r} role {role_name!r} uses non-UD provider slot {spec!r}; "
+                                "shared library UD patterns must use UPOS constraints or literal words."
+                            ),
+                        )
+                    )
+
+            branches = pattern.any_of if isinstance(pattern, PatternAlternatives) else (pattern,)
+            for idx, branch in enumerate(branches):
+                parsed = clauses(branch)
+                negs = negative_clauses(branch)
+                local_roles = branch_roles(branch, roles)
+
+                # 2. Disconnected role: branch has dependency edges, but some role only appears in order clauses.
+                dep_nodes = {
+                    n
+                    for left, label, right in parsed
+                    if label not in {"<", "<<", "node"}
+                    for n in (left, right)
+                }
+                if dep_nodes and len(local_roles) >= 2:
+                    disconnected = sorted(set(local_roles) - dep_nodes)
+                    if disconnected:
+                        warnings.append(
+                            ValidationIssue(
+                                severity=Severity.WARN,
+                                rule="library-pattern-disconnected-role",
+                                location=str(root),
+                                message=(
+                                    f"Skill concept {cid!r} pattern branch {idx + 1} leaves role(s) "
+                                    f"{', '.join(disconnected)} disconnected from dependency edges."
+                                ),
+                            )
+                        )
+
+                # 3. Vacuous single-node branch: bare <UPOS> with no features and no negative edges.
+                if len(parsed) == 1 and parsed[0][1] == "node" and not negs:
+                    only_role = parsed[0][0]
+                    spec = local_roles.get(only_role, "").strip()
+                    match = SLOT.fullmatch(spec)
+                    if match is not None and not match.group(2).strip():
+                        warnings.append(
+                            ValidationIssue(
+                                severity=Severity.WARN,
+                                rule="library-pattern-vacuous",
+                                location=str(root),
+                                message=(
+                                    f"Skill concept {cid!r} pattern branch {idx + 1} is an unconstrained "
+                                    f"single-node UPOS match ({only_role}: {spec})."
+                                ),
+                            )
+                        )
+
+            # 4. Duplicate UD pattern across distinct concepts in the same library.
+            # Track (cid, normalized_sense) so distinct polysemous senses sharing a
+            # syntactic frame (e.g. deontic vs. epistemic must) are not force-merged,
+            # while un-disambiguated or same-sense collisions are flagged.
+            sig = _canonical_pattern_signature(pattern, roles)
+            norm_sense = re.sub(r"\s+", " ", (concept.sense or "").strip().casefold())
+            seen_patterns.setdefault(sig, []).append((cid, norm_sense))
+
+    for entries in seen_patterns.values():
+        if len(entries) <= 1:
+            continue
+        senses = [s for _, s in entries]
+        has_missing_sense = any(not s for s in senses)
+        has_duplicate_sense = len(set(senses)) < len(senses)
+        if has_missing_sense or has_duplicate_sense:
+            cids = [cid for cid, _ in entries]
+            warnings.append(
+                ValidationIssue(
+                    severity=Severity.WARN,
+                    rule="library-duplicate-pattern",
+                    location=str(root),
+                    message=(
+                        f"Identical UD pattern shared by {len(cids)} skill concepts without distinct senses: "
+                        f"{', '.join(cids[:6])}{'...' if len(cids) > 6 else ''}."
+                    ),
+                )
+            )
+
+    return warnings
+
+
+def _skill_metadata_warnings(root: Path, *, language: str) -> list[ValidationIssue]:
+    """Audit shared library skill names, descriptions, and senses for target-language and pacing leakage."""
+    warnings: list[ValidationIssue] = []
+    check_non_en = not language.startswith("en")
+
+    for shard in library_concept_files(root):
+        for cs in _extract_concept_sets(shard):
+            if not isinstance(cs, dict) or str(cs.get("kind") or "") != "skill":
+                continue
+            skill = cs.get("skill") if isinstance(cs.get("skill"), dict) else {}
+            sname = str(skill.get("name") or cs.get("name") or "").strip()
+            sdesc = str(skill.get("description") or cs.get("description") or "").strip()
+
+            if check_non_en and _looks_english(sname):
+                warnings.append(
+                    ValidationIssue(
+                        severity=Severity.WARN,
+                        rule="library-target-language",
+                        location=str(shard),
+                        message=f"Skill name {sname!r} appears to be in English rather than {language!r}.",
+                    )
+                )
+            if check_non_en and _looks_english(sdesc):
+                warnings.append(
+                    ValidationIssue(
+                        severity=Severity.WARN,
+                        rule="library-target-language",
+                        location=str(shard),
+                        message=f"Skill {sname!r} description appears to be in English rather than {language!r}.",
+                    )
+                )
+            if _PACING_LEAK_RE.search(sname) or _PACING_LEAK_RE.search(sdesc):
+                warnings.append(
+                    ValidationIssue(
+                        severity=Severity.WARN,
+                        rule="library-pacing-leakage",
+                        location=str(shard),
+                        message=(
+                            f"Skill {sname!r} leaks course/level pacing into shared library metadata."
+                        ),
+                    )
+                )
+
+            for concept in cs.get("concepts") or []:
+                if not isinstance(concept, dict):
+                    continue
+                cid = str(concept.get("id") or "<unnamed>")
+                sense = str(concept.get("sense") or "").strip()
+                if not sense:
+                    continue
+                if check_non_en and _looks_english(sense):
+                    warnings.append(
+                        ValidationIssue(
+                            severity=Severity.WARN,
+                            rule="library-target-language",
+                            location=str(shard),
+                            message=f"Skill concept {cid!r} sense appears to be in English rather than {language!r}.",
+                        )
+                    )
+                if _PACING_LEAK_RE.search(sense):
+                    warnings.append(
+                        ValidationIssue(
+                            severity=Severity.WARN,
+                            rule="library-pacing-leakage",
+                            location=str(shard),
+                            message=f"Skill concept {cid!r} sense leaks course/level pacing into shared library.",
                         )
                     )
     return warnings
@@ -406,7 +724,7 @@ def validate_library(library_dir: Path) -> tuple[LibraryManifest | None, list[Va
 
     try:
         _, source = load_library(root)
-        source.compile()
+        compiled = source.compile()
     except (FileNotFoundError, ValueError, ValidationError) as error:
         issues.append(
             ValidationIssue(
@@ -420,7 +738,9 @@ def validate_library(library_dir: Path) -> tuple[LibraryManifest | None, list[Va
 
     issues.extend(_missing_id_issues(root))
     issues.extend(_expression_decomposability_warnings(root))
-    issues.extend(_skill_signature_warnings(root))
+    issues.extend(_skill_signature_warnings(root, language=manifest.language))
+    issues.extend(_skill_pattern_warnings(root, compiled))
+    issues.extend(_skill_metadata_warnings(root, language=manifest.language))
     return manifest, issues
 
 

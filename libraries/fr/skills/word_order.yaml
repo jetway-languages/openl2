@@ -8,10 +8,10 @@ concept_sets:
       la personne; autres adverbes et temps hors de cette portée.
   concepts:
   - id: fr-ordre-souvent
-    text: <VerbeConjugué, form=finite> souvent
+    text: <verbe conjugué> souvent
     sense: placer souvent immédiatement après le verbe conjugué au présent dans une proposition affirmative;
       le verbe est déjà choisi et accordé avec son sujet
-    decomposition: <VerbeConjugué, form=finite> [souvent](concept:fr-souvent)
+    decomposition: <verbe conjugué> [souvent](concept:fr-souvent)
     pattern: verb -[advmod]-> adv; verb << adv
     verb: <VERB, VerbForm=Fin>
     adv: souvent
@@ -20,22 +20,23 @@ concept_sets:
   skill:
     type: word_order
     name: Place de l'adjectif
-  description: Placement ordinaire des adjectifs explicitement préparés ; le nom et la forme accordée
-    de l’adjectif sont déjà choisis. Portées expressives et poétiques exclues.
+  description: Placement ordinaire des adjectifs ; le nom et la forme accordée de l’adjectif sont déjà
+    choisis. Portées expressives et poétiques exclues.
   concepts:
   - id: fr-adj-apres-nom
-    sense: 'ordre ordinaire du nom suivi d’un adjectif descriptif sélectionné : rouge, calme, bruyant,
-      pratique, confortable, rapide, lent, bon marché ou noir ; accord de l’adjectif choisi séparément'
+    sense: ordre ordinaire du nom suivi d’un adjectif descriptif ; accord de l’adjectif choisi séparément
     pattern: noun -[amod]-> adj; noun << adj
     noun: <NOUN|PROPN>
     adj: <ADJ>
     text: adj apres nom
+    display_text: <nom> <adjectif>
   - id: fr-adj-avant-nom
-    sense: ordre ordinaire de beau ou nouveau, déjà accordé, avant le nom ; sans portée expressive
+    sense: ordre ordinaire d’un adjectif antéposé courant, déjà accordé, avant le nom ; sans portée expressive
     pattern: noun -[amod]-> adj; adj << noun
     noun: <NOUN|PROPN>
     adj: <ADJ>
     text: adj avant nom
+    display_text: <adjectif> <nom>
 - name: Placer un seul pronom complément avant son verbe
   kind: skill
   skill:
@@ -54,6 +55,7 @@ concept_sets:
     verb: <VERB, VerbForm=Fin>
     qty: <NUM|NOUN|PRON>
     text: objet place fini
+    display_text: <pronom objet> <verbe conjugué>
   - id: fr-objet-place-infinitif
     sense: place un seul pronom complément immédiatement avant l’infinitif dont il dépend après une forme
       de aller au futur proche ou de pouvoir ; le pronom ne précède pas ces verbes introducteurs
@@ -62,3 +64,4 @@ concept_sets:
     pron: le/la/l'/les/lui/leur/me/m'/te/t'/nous/vous/y/en
     verb: <VERB, VerbForm=Inf>
     text: objet place infinitif
+    display_text: <pronom objet> <infinitif>

@@ -4,8 +4,8 @@ concept_sets:
   skill:
     type: construction
     name: Possessorem genitivo exprimere
-    description: Attach a possessive genitive to a noun; liber puellae and villa domini share the frame. This is a relation between nouns, not a direct object.
-  description: Attach a possessive genitive to a noun; liber puellae and villa domini share the frame. This is a relation between nouns, not a direct object.
+    description: Genitivum possessivum nomini adiunge, ut liber puellae vel villa domini, ad relationem
+      inter nomina exprimendam.
   concepts:
   - id: la-concept-2
     text: <res possessa> <possessor genitivo>
@@ -17,11 +17,11 @@ concept_sets:
   skill:
     type: construction
     name: Possessio dativo cum sum
-    description: Express possession using the dative of the possessor with a form of sum and the possessed item in the nominative.
+    description: Possessionem dativo possessoris cum verbo sum et re possessa in nominativo exprime.
   concepts:
   - id: la4-dativus-possessionis
     text: <possessor dativo> est <res possessa nominativo>
-    sense: state who owns something with the dative of possession and sum
+    sense: possessionem dativo possessoris cum verbo sum declarare
     pattern:
       any_of:
       - poss -[cop]-> cop; poss -[nsubj]-> thing
@@ -34,11 +34,12 @@ concept_sets:
   skill:
     type: construction
     name: Locativus et locus sine praepositione
-    description: Express location at or motion toward cities and domus without a preposition using the locative or bare accusative.
+    description: Locum ubi per locativum et motum quo per accusativum sine praepositione in nominibus
+      urbium et voce domus exprime.
   concepts:
   - id: la4-locativus-locus
     text: Romae / domi / Romam / domum
-    sense: express location with the locative or destination with bare accusative for cities and domus
+    sense: locum per locativum vel metam per accusativum sine praepositione in urbibus et voce domus exprimere
     pattern:
       any_of:
       - noun -[nmod]-> loc
@@ -46,18 +47,19 @@ concept_sets:
     noun: <NOUN|PROPN|ADJ>
     verb: <VERB>
     loc: romae/domi/romam/domum
+    display_text: <locus locativo vel accusativo>
 - name: Coniugatio periphrastica passiva
   kind: skill
   skill:
     type: construction
     name: Coniugatio periphrastica passiva
-    description: Express necessity or obligation with a gerundive, sum, and the dative of agent.
+    description: Necessitatem vel officium per gerundivum cum verbo sum et dativo auctoris exprime.
   concepts:
   - id: la6-periphrastica-passiva
     text: <subiectum> <agens dativo> <gerundivum> est
-    sense: express obligation using the gerundive with sum and a dative of agent
+    sense: necessitatem per gerundivum cum verbo sum et dativo auctoris exprimere
     pattern: gdv -[aux:pass]-> cop; gdv -[nsubj:pass]-> subj; gdv -[obl:arg|obl]-> ag
-    gdv: <VERB, VerbForm=Part, Voice=Pass>
+    gdv: <VERB, Aspect=Prosp, VerbForm=Part, Voice=Pass>
     cop: <AUX, lemma=sum>
     subj: <NOUN|PROPN|ADJ, Case=Nom>
     ag: <NOUN|PRON, Case=Dat|Abl>
@@ -66,31 +68,31 @@ concept_sets:
   skill:
     type: construction
     name: Finis cum ad et gerundivo
-    description: Express purpose using ad followed by an accusative gerund or gerundive phrase.
+    description: Finem per praepositionem ad cum gerundio vel gerundivo in accusativo exprime.
   concepts:
   - id: la6-ad-gerundivum
     text: <verbum> ad <gerundium vel gerundivum accusativo>
-    sense: state the purpose of an action with ad and an accusative gerund or gerundive
+    sense: finem actionis per ad cum gerundio vel gerundivo in accusativo declarare
     pattern: main -[obl]-> gdv; gdv -[case]-> ad_p
     main: <VERB>
-    gdv: <VERB, Case=Acc, VerbForm=Part, Voice=Pass>
+    gdv: <VERB, Aspect=Prosp, Case=Acc, VerbForm=Part, Voice=Pass>
     ad_p: ad
 - name: Dativus commodi et finis
   kind: skill
   skill:
     type: construction
     name: Dativus commodi et finis
-    description: Combine a dative of the person affected with a dative of purpose or result with sum.
+    description: Dativum personae cuius interest cum dativo finis vel effectus et verbo sum coniunge.
   concepts:
   - id: la6-dativus-commodi-finis
     text: <subiectum> <persona dativo> <finis dativo> est
-    sense: express both the beneficiary and the purpose or effect using the double dative with sum
+    sense: personam et finem vel effectum duplici dativo cum verbo sum exprimere
     pattern:
       any_of:
       - purp -[cop]-> cop; purp -[nmod|det]-> dat
       - main -[obl|nmod]-> purp; purp -[nmod|det]-> dat
     main: <NOUN|VERB>
-    purp: <NOUN>
+    purp: <NOUN, Case=Dat>
     cop: <AUX, lemma=sum>
     dat: <NOUN|PRON, Case=Dat>
 - name: Genitivus partitivus
@@ -98,11 +100,12 @@ concept_sets:
   skill:
     type: construction
     name: Genitivus partitivus
-    description: Specify the whole from which a part or quantity is taken using a genitive dependent on pars, multum, or nihil.
+    description: Totum ex quo pars vel mensura sumitur per genitivum a vocibus pars, multum vel nihil
+      pendentem indica.
   concepts:
   - id: la6-genitivus-partitivus
     text: pars / multum / nihil <genitivus partitivus>
-    sense: attach a partitive genitive to a noun or quantifier of measure
+    sense: genitivum partitivum nomini vel quantificatori mensurae adiungere
     pattern: quant -[nmod]-> gen
     quant: pars/multum/nihil/satis
     gen: <NOUN|ADJ, Case=Gen>

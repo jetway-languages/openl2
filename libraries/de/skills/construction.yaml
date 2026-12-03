@@ -10,9 +10,9 @@ concept_sets:
       Form. Subjekt, Personenform und andere Ergänzungen gehören nicht zur Identität dieser Valenzkonstruktion.
   concepts:
   - id: arbeiten-als-beruf
-    text: <ArbeitenClause> als <Beruf, article=absent>
+    text: arbeiten als <Beruf>
     pattern: verb -[obl|xcomp]-> job; job -[case|mark]-> als; verb << als; als << job
-    verb: <VERB>
+    verb: <VERB, lemma=arbeiten>
     als: als
     job: <NOUN>
 - name: Volle Stunden angeben
@@ -82,9 +82,9 @@ concept_sets:
       zu einem Ziel.'
   concepts:
   - id: kommen-aus-herkunftsort
-    text: <KommenClause> aus <Land>
+    text: kommen aus <Land>
     pattern: verb -[obl]-> place; place -[case]-> aus; verb << aus; aus << place
-    verb: <VERB>
+    verb: <VERB, lemma=kommen>
     aus: aus
     place: <PROPN|NOUN>
 - name: Eine Eigenschaft mit sein nennen
@@ -96,7 +96,7 @@ concept_sets:
       Das Subjekt steht vor ist, die Eigenschaft danach.
   concepts:
   - id: migrated-eine-eigenschaft-mit-sein-nennen-69b1b146f8-subjekt-ist-adjektiv-7031f79287
-    text: <NominalSubject> ist <Adjektiv>
+    text: <Subjekt> ist <Adjektiv>
     pattern:
       any_of:
       - adj -[nsubj]-> subject; adj -[cop]-> ist; subject << ist; ist << adj
@@ -268,7 +268,7 @@ concept_sets:
     name: Ein direktes Objekt nach dem Verb nennen
   concepts:
   - id: verb-akkusativ-objekt
-    sense: combine a transitive verb with its direct object
+    sense: ein transitives Verb mit seinem direkten Objekt im Akkusativ verbinden
     pattern: verb -[obj]-> object
     verb: <VERB|AUX>
     object: <NOUN|PROPN|PRON>
@@ -278,13 +278,9 @@ concept_sets:
   skill:
     type: construction
     name: Bei geben und schicken Empfänger im Dativ und Sache im Akkusativ ausdrücken
-    description: Bei den beiden ausgewählten lexikalischen Verben steht die empfangende Person im Dativ
-      und der übergebene oder gesendete Gegenstand im Akkusativ. Beide Köpfe bleiben als eigene Konzepte
-      sichtbar; die gleiche Rollenauswahl und Korrekturregel verbindet sie. Die neutral vorgegebene Reihenfolge
-      voller Nominalgruppen ist zunächst Empfänger vor Sache. Die Formen dem sowie einen, eine und ein
-      und die ausgewählten regelmäßigen Präsensformen sind aus A1 vorbereitet; feminine dative der wird
-      im selben Core als eigene produktive Artikelauswahl eingeführt. Weitere Verben, Pronomenreihenfolgen
-      und die Stammwechsel du gibst beziehungsweise er gibt werden nicht mitbehauptet.
+    description: Bei geben und schicken steht die empfangende Person im Dativ und der übergebene oder
+      gesendete Gegenstand im Akkusativ. In neutraler Folge voller Nominalgruppen steht der Empfänger
+      vor der Sache. Artikelwahl, Pronomenreihenfolgen und Verbkonjugation bleiben eigenständig.
   concepts:
   - id: de2-geben-dat-acc
     text: geben <Dativ> <Akkusativ>
@@ -505,7 +501,7 @@ concept_sets:
       aux; aux << participle
     subject: <NOUN|PROPN|PRON>
     aux: ist/sind
-    participle: <VERB|ADJ>
+    participle: <VERB, VerbForm=Part>
 - name: Wetter mit Eigenschaften beschreiben
   kind: skill
   skill:

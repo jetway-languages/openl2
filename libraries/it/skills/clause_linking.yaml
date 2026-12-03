@@ -89,50 +89,28 @@ concept_sets:
   skill:
     type: clause_linking
     name: Congiuntivo presente per opinioni, necessità e concessione
-    description: Use the present subjunctive after verbs of opinion, expressions of
-      necessity, concessive linkers, and prima che.
+    description: Usare il congiuntivo presente dopo verbi di opinione, espressioni di
+      necessità, connettori concessivi e prima che.
   concepts:
   - id: congiuntivo-opinione
     text: pensare/credere/sperare che <congiuntivo>
-    sense: express an opinion, belief, or hope with che followed by the present subjunctive
+    sense: esprime un’opinione, una convinzione o una speranza con che seguito dal
+      congiuntivo presente
     pattern:
       any_of:
-      - penso_v -[ccomp]-> sub; sub -[mark]-> che_c; penso_v << che_c; che_c << sub
-      - penso_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; penso_v
+      - opinion_v -[ccomp]-> sub; sub -[mark]-> che_c; opinion_v << che_c; che_c <<
+        sub
+      - opinion_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; opinion_v
         << che_c; che_c << sub_cop
-      - credo_v -[ccomp]-> sub; sub -[mark]-> che_c; credo_v << che_c; che_c << sub
-      - credo_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; credo_v
-        << che_c; che_c << sub_cop
-      - spero_v -[ccomp]-> sub; sub -[mark]-> che_c; spero_v << che_c; che_c << sub
-      - spero_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; spero_v
-        << che_c; che_c << sub_cop
-      - pensi_v -[ccomp]-> sub; sub -[mark]-> che_c; pensi_v << che_c; che_c << sub
-      - pensi_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; pensi_v
-        << che_c; che_c << sub_cop
-      - credi_v -[ccomp]-> sub; sub -[mark]-> che_c; credi_v << che_c; che_c << sub
-      - credi_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; credi_v
-        << che_c; che_c << sub_cop
-      - pensa_v -[ccomp]-> sub; sub -[mark]-> che_c; pensa_v << che_c; che_c << sub
-      - pensa_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; pensa_v
-        << che_c; che_c << sub_cop
-      - spera_v -[ccomp]-> sub; sub -[mark]-> che_c; spera_v << che_c; che_c << sub
-      - spera_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; spera_v
-        << che_c; che_c << sub_cop
-    penso_v: penso
-    credo_v: credo
-    spero_v: spero
-    pensi_v: pensi
-    credi_v: credi
-    pensa_v: pensa
-    spera_v: spera
+    opinion_v: penso/pensi/pensa/pensiamo/pensate/pensano/credo/credi/crede/crediamo/credete/credono/spero/speri/spera/speriamo/sperate/sperano
     che_c: che
     sub: <VERB, Mood=Sub>
     pred: <NOUN|ADJ|ADV|PROPN>
-    sub_cop: sia
+    sub_cop: sia/siamo/siate/siano
   - id: congiuntivo-necessita
     text: bisogna che / è necessario che <congiuntivo>
-    sense: express impersonal necessity with bisogna che or è necessario che followed
-      by the subjunctive
+    sense: esprime necessità impersonale con bisogna che o è necessario che seguito
+      dal congiuntivo
     pattern:
       any_of:
       - bisogna_v -[ccomp]-> sub; sub -[mark]-> che_c; bisogna_v << che_c; che_c <<
@@ -149,27 +127,24 @@ concept_sets:
     che_c: che
     sub: <VERB, Mood=Sub>
     pred: <NOUN|ADJ|ADV|PROPN>
-    sub_cop: sia
+    sub_cop: sia/siamo/siate/siano
   - id: congiuntivo-concessione
     text: benché / sebbene <congiuntivo>
-    sense: introduce a concessive clause with benché or sebbene followed by the subjunctive
+    sense: introduce una proposizione concessiva con benché o sebbene seguito dal
+      congiuntivo
     pattern:
       any_of:
-      - main -[advcl]-> sub; sub -[mark]-> benche_c; benche_c << sub
-      - main -[advcl]-> pred; pred -[mark]-> benche_c; pred -[cop]-> sub_cop; benche_c
-        << sub_cop
-      - main -[advcl]-> sub; sub -[mark]-> sebbene_c; sebbene_c << sub
-      - main -[advcl]-> pred; pred -[mark]-> sebbene_c; pred -[cop]-> sub_cop; sebbene_c
+      - main -[advcl]-> sub; sub -[mark]-> conj_c; conj_c << sub
+      - main -[advcl]-> pred; pred -[mark]-> conj_c; pred -[cop]-> sub_cop; conj_c
         << sub_cop
     main: <VERB|AUX|ADJ|NOUN>
-    benche_c: benché
-    sebbene_c: sebbene
+    conj_c: benché/sebbene
     sub: <VERB, Mood=Sub>
     pred: <NOUN|ADJ|ADV|PROPN>
-    sub_cop: sia
+    sub_cop: sia/siamo/siate/siano
   - id: congiuntivo-prima-che
     text: prima che <congiuntivo>
-    sense: locate one event before another using prima che with the subjunctive
+    sense: colloca un evento prima di un altro usando prima che con il congiuntivo
     pattern:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> prima_w; prima_w -[fixed]-> che_c; prima_w
@@ -181,93 +156,78 @@ concept_sets:
     che_c: che
     sub: <VERB, Mood=Sub>
     pred: <NOUN|ADJ|ADV|PROPN>
-    sub_cop: sia
+    sub_cop: sia/siamo/siate/siano
 - name: Condizionale e periodo ipotetico
   kind: skill
   skill:
     type: clause_linking
     name: Condizionale e periodo ipotetico
-    description: Use modal present conditional, past conditional, and first and second
-      conditional clauses.
+    description: Usare il condizionale presente modale, il condizionale passato e il
+      periodo ipotetico della realtà e della possibilità.
   concepts:
   - id: condizionale-modale
     text: potrei/dovrei <infinito>
-    sense: give polite advice or make tentative suggestions using potere or dovere
-      in the present conditional
+    sense: esprime un consiglio cortese o una proposta prudente usando potere o dovere
+      al condizionale presente
     pattern: inf -[aux]-> modal; modal << inf
     modal: <AUX, lemma=potere|dovere, Mood=Cnd, VerbForm=Fin>
     inf: <VERB, VerbForm=Inf>
   - id: condizionale-passato
     text: avrei/sarei <participio passato>
-    sense: express an unfulfilled past wish or intention with the past conditional
-    pattern:
-      any_of:
-      - part -[aux]-> sarei_a; sarei_a << part
-      - part -[aux]-> avrei_a; avrei_a << part
-      - part -[aux]-> sarebbe_a; sarebbe_a << part
-      - part -[aux]-> avrebbe_a; avrebbe_a << part
-      - part -[aux]-> saremmo_a; saremmo_a << part
-      - part -[aux]-> avremmo_a; avremmo_a << part
-    sarei_a: sarei
-    avrei_a: avrei
-    sarebbe_a: sarebbe
-    avrebbe_a: avrebbe
-    saremmo_a: saremmo
-    avremmo_a: avremmo
+    sense: esprime un desiderio o un’intenzione non realizzata nel passato con il condizionale
+      passato
+    pattern: part -[aux]-> aux_cnd; aux_cnd << part
+    aux_cnd: sarei/saresti/sarebbe/saremmo/sareste/sarebbero/avrei/avresti/avrebbe/avremmo/avreste/avrebbero
     part: <VERB, VerbForm=Part>
   - id: periodo-ipotetico-realta
     text: se <presente>, <futuro>
-    sense: express a real or likely condition with se + present and a future main
-      clause
+    sense: esprime una condizione reale o probabile con se più presente e una principale
+      al futuro
     pattern: main -[advcl]-> cond; cond -[mark]-> se_c
     se_c: se
     cond: <VERB, Tense=Pres>
     main: <VERB, Tense=Fut>
   - id: periodo-ipotetico-possibilita
     text: se <congiuntivo imperfetto>, <condizionale>
-    sense: express a hypothetical condition with se + imperfect subjunctive and a
-      conditional main clause
+    sense: esprime una condizione ipotetica con se più congiuntivo imperfetto e una
+      principale al condizionale
     pattern:
       any_of:
       - main -[advcl]-> cond; cond -[mark]-> se_c
-      - main -[advcl]-> avessi_v; avessi_v -[mark]-> se_c
-      - main -[advcl]-> avesse_v; avesse_v -[mark]-> se_c
-      - main -[advcl]-> pred; pred -[mark]-> se_c; pred -[cop]-> fossi_v
-      - main -[advcl]-> pred; pred -[mark]-> se_c; pred -[cop]-> fosse_v
+      - main -[advcl]-> avere_sub; avere_sub -[mark]-> se_c
+      - main -[advcl]-> pred; pred -[mark]-> se_c; pred -[cop]-> cop_sub
     se_c: se
     cond: <VERB|AUX, Mood=Sub, Tense=Imp>
-    avessi_v: avessi
-    avesse_v: avesse
+    avere_sub: avessi/avesse/avessimo/aveste/avessero
     pred: <NOUN|PROPN|ADJ|ADV>
-    fossi_v: fossi
-    fosse_v: fosse
+    cop_sub: fossi/fosse/fossimo/foste/fossero
     main: <VERB, Mood=Cnd>
 - name: Narrazione al passato e subordinate implicite
   kind: skill
   skill:
     type: clause_linking
     name: Narrazione al passato e subordinate implicite
-    description: Sequence earlier past events with trapassato prossimo, adverbial
-      gerunds, and infinitival linkers prima di, dopo, and senza.
+    description: Ordinare eventi passati anteriori con il trapassato prossimo, il gerundio
+      avverbiale e i connettori infinitivi prima di, dopo e senza.
   concepts:
   - id: trapassato-prossimo
     text: aveva/era <participio passato>
-    sense: describe an action completed before another past reference point using
-      the pluperfect
+    sense: descrive un’azione compiuta prima di un altro momento di riferimento nel
+      passato usando il trapassato prossimo
     pattern: part -[aux]-> imp_aux; imp_aux << part
     imp_aux: <AUX, lemma=avere|essere, Tense=Imp>
     part: <VERB, VerbForm=Part>
   - id: gerundio-avverbiale
     text: <gerundio>, <frase principale>
-    sense: express manner, cause, or simultaneous action with an adverbial gerund
-      clause
+    sense: esprime modo, causa o azione simultanea con una proposizione gerundiva
+      avverbiale
     pattern: main -[advcl]-> ger
     main: <VERB|ADJ|NOUN>
     ger: <VERB, VerbForm=Ger>
   - id: prima-di-infinito
     text: prima di <infinito>
-    sense: express an action done before another with prima di + infinitive for the
-      same subject
+    sense: esprime un’azione compiuta prima di un’altra con prima di più infinito a
+      parità di soggetto
     pattern: main -[advcl]-> inf; inf -[mark]-> prima_w; prima_w -[fixed]-> di_w;
       prima_w << di_w; di_w << inf
     main: <VERB|ADJ|NOUN>
@@ -276,77 +236,59 @@ concept_sets:
     inf: <VERB, VerbForm=Inf>
   - id: dopo-infinito-passato
     text: dopo aver/essere <participio passato>
-    sense: express a completed action followed by another using dopo + past infinitive
-    pattern:
-      any_of:
-      - main -[advcl]-> part; part -[mark]-> dopo_w; part -[aux]-> aver_w; dopo_w
-        << aver_w; aver_w << part
-      - main -[advcl]-> part; part -[mark]-> dopo_w; part -[aux]-> avere_w; dopo_w
-        << avere_w; avere_w << part
-      - main -[advcl]-> part; part -[mark]-> dopo_w; part -[aux]-> essere_w; dopo_w
-        << essere_w; essere_w << part
+    sense: esprime un’azione conclusa seguita da un’altra usando dopo più infinito
+      passato
+    pattern: main -[advcl]-> part; part -[mark]-> dopo_w; part -[aux]-> aux_inf; dopo_w
+      << aux_inf; aux_inf << part
     main: <VERB|ADJ|NOUN>
     dopo_w: dopo
-    aver_w: aver
-    avere_w: avere
-    essere_w: essere
+    aux_inf: aver/avere/essere
     part: <VERB, VerbForm=Part>
   - id: senza-infinito
     text: senza <infinito>
-    sense: state that an action happens without doing another using senza + infinitive
+    sense: indica che un’azione avviene senza compierne un’altra usando senza più
+      infinito
     pattern: main -[advcl]-> inf; inf -[mark]-> senza_w; senza_w << inf
     main: <VERB|ADJ|NOUN>
     senza_w: senza
     inf: <VERB, VerbForm=Inf>
-- name: Discorso indiretto e connettori B1
+- name: Discorso indiretto e connettori
   kind: skill
   skill:
     type: clause_linking
-    name: Discorso indiretto e connettori B1
-    description: Report statements, yes/no questions, and requests, and connect clauses
-      with mentre, appena, finché, and anche se.
+    name: Discorso indiretto e connettori
+    description: Riferire affermazioni, domande chiuse e richieste, e collegare proposizioni
+      con mentre, appena, finché e anche se.
   concepts:
   - id: discorso-indiretto-che
     text: dire che <frase>
-    sense: report what someone said using dire + che + subordinate clause
-    pattern:
-      any_of:
-      - detto_v -[ccomp]-> sub; sub -[mark]-> che_c; detto_v << che_c; che_c << sub
-      - dice_v -[ccomp]-> sub; sub -[mark]-> che_c; dice_v << che_c; che_c << sub
-      - risposto_v -[ccomp]-> sub; sub -[mark]-> che_c; risposto_v << che_c; che_c
-        << sub
-    detto_v: detto
-    dice_v: dice
-    risposto_v: risposto
+    sense: riferisce ciò che qualcuno ha detto usando dire più che e una proposizione
+      subordinata
+    pattern: report_v -[ccomp]-> sub; sub -[mark]-> che_c; report_v << che_c; che_c
+      << sub
+    report_v: detto/dico/dici/dice/diciamo/dite/dicono/risposto/risponde/rispondono
     che_c: che
     sub: <VERB|ADJ|NOUN|ADV>
   - id: discorso-indiretto-se
     text: chiedere se <frase>
-    sense: report a yes/no question using chiedere + se + subordinate clause
-    pattern:
-      any_of:
-      - chiesto_v -[ccomp|advcl]-> sub; sub -[mark]-> se_c; chiesto_v << se_c; se_c
-        << sub
-      - chiede_v -[ccomp|advcl]-> sub; sub -[mark]-> se_c; chiede_v << se_c; se_c
-        << sub
-    chiesto_v: chiesto
-    chiede_v: chiede
+    sense: riferisce una domanda chiusa usando chiedere più se e una proposizione subordinata
+    pattern: ask_v -[ccomp|advcl]-> sub; sub -[mark]-> se_c; ask_v << se_c; se_c <<
+      sub
+    ask_v: chiesto/chiedo/chiedi/chiede/chiediamo/chiedete/chiedono
     se_c: se
     sub: <VERB|ADJ|NOUN|ADV>
   - id: discorso-indiretto-di-infinito
     text: chiedere/dire di <infinito>
-    sense: report a request or instruction using chiedere or dire + di + infinitive
-    pattern:
-      any_of:
-      - chiesto_v -[xcomp]-> inf; inf -[mark]-> di_w; chiesto_v << di_w; di_w << inf
-      - detto_v -[xcomp]-> inf; inf -[mark]-> di_w; detto_v << di_w; di_w << inf
-    chiesto_v: chiesto
-    detto_v: detto
+    sense: riferisce una richiesta o un’istruzione usando chiedere o dire più di e
+      infinito
+    pattern: report_v -[xcomp]-> inf; inf -[mark]-> di_w; report_v << di_w; di_w <<
+      inf
+    report_v: chiesto/chiedo/chiedi/chiede/detto/dico/dici/dice
     di_w: di
     inf: <VERB, VerbForm=Inf>
   - id: connettori-temporali-b1
     text: mentre / appena / finché <frase>
-    sense: link clauses in time with mentre, appena, or finché
+    sense: collega proposizioni nel tempo con mentre, appena o finché
     pattern:
       any_of:
       - main -[advcl|ccomp]-> sub; sub -[mark]-> mentre_c
@@ -359,8 +301,8 @@ concept_sets:
     sub: <VERB|ADJ|NOUN|ADV>
   - id: connettore-anche-se
     text: anche se <frase>
-    sense: introduce an indicative concession meaning even if or even though with
-      anche se
+    sense: introduce una proposizione concessiva all’indicativo con il valore di anche
+      se
     pattern: main -[advcl]-> sub; sub -[mark]-> anche_w; anche_w -[fixed]-> se_w;
       anche_w << se_w; se_w << sub
     main: <VERB|ADJ|NOUN>

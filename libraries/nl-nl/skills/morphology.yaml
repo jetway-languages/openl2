@@ -109,37 +109,37 @@ concept_sets:
   - id: regular-present-jij-final-t
     text: jij/je <werkwoordstam op t>
     sense: tweede persoon enkelvoud met het onderwerp vóór de persoonsvorm in de tegenwoordige tijd; gebruik
-      de voorbereide correct gespelde stam die al op t eindigt; voeg geen tweede t toe
+      de stam die al op t eindigt; voeg geen tweede t toe
     decomposition: '[jij/je](concept:subject-jij-je) <werkwoordstam op t>'
     pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
     subject: jij/je
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends=ten, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden>
   - id: regular-present-u-plus-t
     text: u <werkwoordstam zonder t>t
-    sense: beleefde aanspreekvorm in de tegenwoordige tijd; voeg t toe aan de voorbereide correct gespelde
-      stam zonder slot-t
+    sense: beleefde aanspreekvorm in de tegenwoordige tijd; voeg t toe aan de stam zonder slot-t
     decomposition: '[u](concept:subject-u) <werkwoordstam zonder t>t'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: u
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten,
+      lemma_ends!=ten>
   - id: regular-present-u-final-t
     text: u <werkwoordstam op t>
-    sense: beleefde aanspreekvorm in de tegenwoordige tijd; gebruik de voorbereide correct gespelde stam
-      die al op t eindigt; voeg geen tweede t toe
+    sense: beleefde aanspreekvorm in de tegenwoordige tijd; gebruik de stam die al op t eindigt; voeg
+      geen tweede t toe
     decomposition: '[u](concept:subject-u) <werkwoordstam op t>'
     pattern: &id001
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: u
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends=ten, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden>
   - id: regular-present-derde-plus-t
     text: hij/zij/het <werkwoordstam zonder t>t
     sense: derde persoon enkelvoud; kies een werkwoord dat bij de bedoelde persoon of zaak past in de
-      tegenwoordige tijd; voeg t toe aan de voorbereide correct gespelde stam zonder slot-t
+      tegenwoordige tijd; voeg t toe aan de stam zonder slot-t
     decomposition: '[hij](concept:hij)/[zij](concept:zij)/[het](concept:subject-het) <werkwoordstam zonder
       t>t'
     pattern:
@@ -147,12 +147,11 @@ concept_sets:
       - verb -[nsubj]-> subject; subject << verb
       - verb -[nsubj]-> subject; verb << subject
     subject: hij/zij/het
-    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
+    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten, lemma_ends!=ten>
   - id: regular-present-derde-final-t
     text: hij/zij/het <werkwoordstam op t>
     sense: derde persoon enkelvoud; kies een werkwoord dat bij de bedoelde persoon of zaak past in de
-      tegenwoordige tijd; gebruik de voorbereide correct gespelde stam die al op t eindigt; voeg geen
-      tweede t toe
+      tegenwoordige tijd; gebruik de stam die al op t eindigt; voeg geen tweede t toe
     decomposition: '[hij](concept:hij)/[zij](concept:zij)/[het](concept:subject-het) <werkwoordstam op
       t>'
     pattern:
@@ -160,22 +159,22 @@ concept_sets:
       - verb -[nsubj]-> subject; subject << verb
       - verb -[nsubj]-> subject; verb << subject
     subject: hij/zij/het
-    verb: <VERB, lemma=heten|wachten|ontbijten|rusten|zitten|zetten|eten|praten|vergeten>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends=ten, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden>
   - id: regular-present-jij-inversie
     text: <werkwoordstam> jij/je
     sense: tweede persoon enkelvoud in de tegenwoordige tijd met jij/je na de persoonsvorm; gebruik de
-      voorbereide stam zonder toegevoegde t en behoud een t die al tot de stam behoort
+      stam zonder toegevoegde t en behoud een t die al tot de stam behoort
     decomposition: <werkwoordstam> [jij/je](concept:subject-jij-je)
     pattern: verb -[nsubj]-> subj; verb << subj; ! verb -[aux|aux:pass]-> _
     verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
     subj: jij/je
   - id: regular-noun-third-final-t
     text: <onderwerp derde persoon enkelvoud> <werkwoordstam op t>
-    sense: derde persoon enkelvoud met één genoemd persoon of één genoemde zaak; behoud de voorbereide
-      stam die al op t eindigt, zonder tweede t
+    sense: derde persoon enkelvoud met één genoemd persoon of één genoemde zaak; behoud de stam die al
+      op t eindigt, zonder tweede t
     pattern: *id001
     subject: <NOUN|PROPN, effective_number=Sing>
-    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten>
+    verb: <VERB, VerbForm=Fin, form_ends=t, lemma_ends=ten, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten>
 - name: Samengestelde getallen tot honderd vormen
   kind: skill
   skill:
@@ -205,16 +204,13 @@ concept_sets:
   skill:
     type: morphology
     name: Regelmatige voltooide deelwoorden op t vormen
-    description: 'Vorm een voltooid deelwoord bij de geselecteerde zwakke werkwoorden met een t-uitgang.
-      Gebruik de correct gespelde, voorbereide stam tussen ge- en -t: eerst werk en kook, later expliciet
-      fiets. Dit is geen regel voor alle Nederlandse werkwoorden.'
-  description: Eerste begrensde introductie in laat A1; de voorbereide stammen werk en kook krijgen ge-
-    en -t. Andere spellingklassen, voorvoegsels en onregelmatige deelwoorden worden later afzonderlijk
-    voorbereid.
+    description: Vorm een voltooid deelwoord bij zwakke werkwoorden met een t-uitgang. Plaats de stam
+      tussen ge- en -t. Andere spellingklassen, voorvoegsels en onregelmatige deelwoorden vallen buiten
+      dit patroon.
   concepts:
   - id: get
     text: ge<deelwoordstam>t
-    sense: voltooid deelwoord bij de voorbereide zwakke stammen werk, kook en fiets met ge en slot-t
+    sense: zwak voltooid deelwoord met ge- en slot-t
     pattern:
       any_of:
       - part -[aux]-> aux
@@ -227,14 +223,10 @@ concept_sets:
   skill:
     type: morphology
     name: De voltooide tijd met hebben gebruiken
-    description: Kies de voorbereide persoonsgebonden vorm van hebben met een voorbereid voltooid deelwoord
-      om een voltooide activiteit uit te drukken. A1 introduceert ik heb; A2 breidt dit uit met de overige
-      personen en geselecteerde vormen met het onderwerp na het hulpwerkwoord. Elke persoonsassociatie
+    description: Kies de persoonsgebonden vorm van hebben met een voltooid deelwoord om een voltooide
+      activiteit uit te drukken, zowel met het onderwerp vóór als na het hulpwerkwoord. Elke persoonsassociatie
       blijft een eigen Concept. Hebben is hier een hulpwerkwoord en drukt geen bezit uit. Deelwoordvorming,
-      zinsvolgorde, tijd en objecten worden afzonderlijk voorbereid.
-  description: Eerste persoon enkelvoud als begin van een later uit te breiden persoonsparadigma. Gebruik
-    een reeds voorbereid deelwoord; tijdsbepalingen, aanvullingen en woordvolgorde worden afzonderlijk
-    samengesteld.
+      zinsvolgorde, tijd en objecten worden afzonderlijk gekozen.
   concepts:
   - id: ik-heb-2
     text: ik heb <voltooid deelwoord>
@@ -480,11 +472,10 @@ concept_sets:
   skill:
     type: morphology
     name: Regelmatige meervouden vormen
-    description: Vorm het meervoud van telbare zelfstandige naamwoorden met de voorbereide uitgang. Begin
-      met -en zonder stamspellingverandering en -s bij de geselecteerde woorden op onbeklemtoond -el.
-      Niet elk naamwoord kiest dezelfde uitgang. Dubbele medeklinkers, klinker- en klankwisselingen, apostroffen
-      en onregelmatige meervouden vallen buiten deze eerste dosis; bekende alternatieven worden niet als
-      fout behandeld.
+    description: Vorm het meervoud van telbare zelfstandige naamwoorden met -en zonder stamspellingverandering
+      en met -s bij woorden op onbeklemtoond -el. Niet elk naamwoord kiest dezelfde uitgang. Dubbele medeklinkers,
+      klinker- en klankwisselingen, apostroffen en onregelmatige meervouden vallen buiten dit patroon;
+      bekende alternatieven worden niet als fout behandeld.
   concepts:
   - id: noun-plural-en-simple
     sense: regelmatig meervoud op -en bij voorbereide telbare naamwoorden zonder verandering van de stamspelling
@@ -538,11 +529,10 @@ concept_sets:
   skill:
     type: morphology
     name: Een regelmatige vergrotende trap vormen
-    description: Vorm de vergrotende trap van voorbereide bijvoeglijke naamwoorden met -er. Deze dosis
-      gebruikt klein/kleiner, groot/groter en lang/langer, met expliciete voorbereiding van de enkele
-      o in groter. De vergelijking met dan en gelijkheid met even/als worden afzonderlijk gekozen. Uitgangen
-      op -der, onregelmatige vormen, attributieve vergelijking en de overtreffende trap vallen buiten
-      deze dosis.
+    description: Vorm de regelmatige vergrotende trap van bijvoeglijke naamwoorden met -er (zoals klein/kleiner,
+      groot/groter en lang/langer). De vergelijking met dan en gelijkheid met even/als worden afzonderlijk
+      gekozen. Uitgangen op -der, onregelmatige vormen, attributieve vergelijking en de overtreffende
+      trap vallen buiten dit patroon.
   concepts:
   - id: comparative-er-basic
     sense: regelmatige vergrotende trap op -er bij een voorbereide en correct gespelde bijvoeglijke stam
@@ -559,10 +549,10 @@ concept_sets:
   skill:
     type: morphology
     name: Tegenwoordige persoonsvormen van kunnen gebruiken
-    description: Kies de persoonsgebonden tegenwoordige vorm van kunnen. A1 bereidt ik kan en geïnverteerd
-      kun jij/je voor; kan je is ook correct, vooral informeel in Nederland. A2 voegt de overige zes personen
-      vóór het werkwoord toe; jij/je en u laten kunt en kan toe. Betekenis, infinitiefaanvulling, negatie
-      en zinsvolgorde blijven afzonderlijk.
+    description: Kies de persoonsgebonden tegenwoordige vorm van kunnen, zowel met het onderwerp vóór
+      als na de persoonsvorm (bijvoorbeeld ik kan, kun jij/je; kan je is ook correct, vooral informeel
+      in Nederland). Bij jij/je en u zijn zowel kunt als kan mogelijk. Betekenis, infinitiefaanvulling,
+      negatie en zinsvolgorde blijven afzonderlijk.
   concepts:
   - id: kunnen-ik
     text: ik kan
@@ -683,10 +673,9 @@ concept_sets:
   skill:
     type: morphology
     name: Tegenwoordige persoonsvormen van moeten gebruiken
-    description: Kies de persoonsgebonden tegenwoordige vorm moet of moeten voor noodzaak. A1 bereidt
-      wij/we moeten voor; A2 vult de overige zes personen aan. Een bestaande t in moet krijgt geen tweede
-      t bij jij of u. Handeling, tijd en zinsvolgorde blijven afzonderlijk; geen verleden of epistemisch
-      gebruik in deze Skill.
+    description: Kies de persoonsgebonden tegenwoordige vorm moet of moeten voor noodzaak bij alle personen.
+      Een bestaande t in moet krijgt geen tweede t bij jij of u. Handeling, tijd en zinsvolgorde blijven
+      afzonderlijk; geen verleden of epistemisch gebruik in deze Skill.
   concepts:
   - id: moeten-wij
     text: wij/we moeten
@@ -777,10 +766,9 @@ concept_sets:
   skill:
     type: morphology
     name: Een opdracht met een voorbereide werkwoordstam geven
-    description: Gebruik in een gewone gebiedende wijs zonder uitgesproken onderwerp de voorbereide werkwoordstam,
-      zonder extra t. Deze eerste vormdosis oefent bel en help; het object en alstublieft blijven afzonderlijk.
-      Een dringend verzoek rechtvaardigt hier de directe formulering. Stamspelling, uitzonderingen zoals
-      wees, negatieve bevelen en andere bevelszinnen worden niet stilzwijgend afgeleid.
+    description: Gebruik in een gewone gebiedende wijs zonder uitgesproken onderwerp de werkwoordstam,
+      zonder extra t. Het object en beleefdheidswoorden blijven afzonderlijk. Uitzonderingen zoals wees
+      en negatieve bevelen vallen buiten dit patroon.
   concepts:
   - id: imperative-stem
     sense: gewone gebiedende wijs zonder uitgesproken onderwerp; gebruik de voorbereide stam zonder extra
@@ -798,10 +786,9 @@ concept_sets:
   skill:
     type: morphology
     name: Tegenwoordige persoonsvormen van mogen gebruiken
-    description: Kies de persoonsgebonden tegenwoordige vorm mag of mogen voor toestemming. A1 bereidt
-      de vraagvorm mag ik voor; A2 voegt de zeven persoonsassociaties voor verklarende zinnen toe. Jij
-      en u nemen mag zonder extra t. Infinitiefaanvulling, zinsvolgorde en negatie worden afzonderlijk
-      voorbereid.
+    description: Kies de persoonsgebonden tegenwoordige vorm mag of mogen voor toestemming in vragen en
+      verklarende zinnen. Jij en u nemen mag zonder extra t. Infinitiefaanvulling, zinsvolgorde en negatie
+      worden afzonderlijk gekozen.
   concepts:
   - id: mogen-ik-question
     text: mag ik
@@ -902,12 +889,10 @@ concept_sets:
   skill:
     type: morphology
     name: Tegenwoordige persoonsvormen van zijn gebruiken
-    description: Kies de afzonderlijk voorbereide tegenwoordige persoonsvorm van zijn bij het werkelijk
-      uitgesproken persoonlijke voornaamwoord. Houd informeel enkelvoud, beleefde aanspreking en de drie
-      meervoudige personen apart. Bij inversie krijgen informeel jij/je en beleefd u hun eigen voorbereide
-      vorm. A1 behandelt koppelwerkwoordelijke en plaatsaanduidende toepassingen; A2 kan de bekende vorm
-      hergebruiken als onderdeel van een afzonderlijk voorbereide hulpwerkwoord- of aspectvorm. De persoonsvorm
-      alleen onderwijst dat samengestelde gebruik niet.
+    description: Kies de tegenwoordige persoonsvorm van zijn bij het uitgesproken persoonlijke voornaamwoord.
+      Houd informeel enkelvoud, beleefde aanspreking en de drie meervoudige personen apart. Bij inversie
+      krijgen informeel jij/je en beleefd u hun eigen vorm. De persoonsvorm wordt gebruikt in koppelwerkwoordelijke
+      en plaatsaanduidende zinnen en als onderdeel van hulpwerkwoord- of aspectconstructies.
   concepts:
   - id: zijn-ik
     text: ik ben
@@ -1020,10 +1005,10 @@ concept_sets:
   skill:
     type: morphology
     name: Tegenwoordige persoonsvormen van hebben gebruiken
-    description: Kies de afzonderlijk voorbereide tegenwoordige persoonsvorm van hebben voor bezit of
-      een familieband. Houd de drie enkelvoudige en drie meervoudige personen en beleefde u-vormen apart.
-      Inversie met jij/je en u krijgt eigen voorbereide vormen; naamwoordgroepen en vraagvolgorde worden
-      afzonderlijk samengesteld. Hulpwerkwoordgebruik en klachten vallen buiten deze dosis.
+    description: Kies de tegenwoordige persoonsvorm van hebben voor bezit of een familieband. Houd de
+      drie enkelvoudige en drie meervoudige personen en beleefde u-vormen apart. Inversie met jij/je en
+      u krijgt eigen vormen; naamwoordgroepen en vraagvolgorde worden afzonderlijk samengesteld. Hulpwerkwoordgebruik
+      en klachten vallen buiten dit patroon.
   concepts:
   - id: hebben-ik
     text: ik heb
@@ -1135,13 +1120,12 @@ concept_sets:
   skill:
     type: morphology
     name: Regelmatige voltooide deelwoorden op d vormen
-    description: Vorm ge plus een voorbereide zwakke stam plus d, aanvankelijk bel en woon. Selecteer
-      d op grond van de stamklasse van het hele werkwoord; de uitspraak van een eindklank alleen is geen
-      voldoende regel.
+    description: Vorm ge- plus een zwakke stam plus -d. Selecteer -d op grond van de stamklasse van het
+      hele werkwoord; de uitspraak van een eindklank alleen is geen voldoende regel.
   concepts:
   - id: participle-d
     text: ge<deelwoordstam met d-uitgang>d
-    sense: zwak voltooid deelwoord met ge en slot-d bij de voorbereide stammen bel en woon
+    sense: zwak voltooid deelwoord met ge- en slot-d
     pattern: verb
     verb: <VERB, VerbForm=Part, lemma=bellen|wonen|reserveren>
 - name: Een bestaande slot-t of slot-d in een deelwoord behouden
@@ -1162,9 +1146,9 @@ concept_sets:
   skill:
     type: morphology
     name: Ge achter het scheidbare voorvoegsel op plaatsen
-    description: 'Plaats ge na op bij het geselecteerde scheidbare zwakke werkwoord opbellen: opgebeld.
-      De eerder voorbereide stam bel en slot-d blijven behouden; ge komt niet vóór op. Andere scheidbare
-      voorvoegsels zijn geen nieuwe doelvormen in deze dosis.'
+    description: 'Plaats ge na op bij het scheidbare zwakke werkwoord opbellen: opgebeld. De stam bel
+      en slot-d blijven behouden; ge komt niet vóór op. Andere scheidbare voorvoegsels vallen buiten dit
+      patroon.'
   concepts:
   - id: participle-op-ge
     text: opge<stam van bellen>d
@@ -1176,9 +1160,9 @@ concept_sets:
   skill:
     type: morphology
     name: Ge weglaten na een onbeklemtoond voorvoegsel
-    description: Voeg bij de geselecteerde zwakke stammen betaal en vertel alleen d toe. Het onbeklemtoonde
-      be of ver is al onderdeel van de stam; zet er geen ge voor. Deze dosis omvat betaald en verteld,
-      geen onregelmatige stammen.
+    description: Voeg bij zwakke werkwoorden met een onbeklemtoond voorvoegsel zoals be- of ver- alleen
+      de uitgang -d toe, zonder ge- ervoor (bijvoorbeeld betaald, verteld). Onregelmatige stammen vallen
+      buiten dit patroon.
   concepts:
   - id: participle-no-ge
     text: <deelwoordstam met be of ver>d
@@ -1527,144 +1511,128 @@ concept_sets:
   skill:
     type: morphology
     name: Regelmatige persoonsvormen in de verleden tijd vormen
-    description: 'Vorm de persoonsgebonden onvoltooid verleden tijd bij voorbereide zwakke stammen. Werk,
-      kook, fiets en praat krijgen te of ten; woon, bel en antwoord krijgen de of den. Elke persoon behoudt
-      een eigen Concept. Voeg de hele uitgang toe: de bestaande slot-t of slot-d blijft staan, zodat praatte
+    description: 'Vorm de persoonsgebonden onvoltooid verleden tijd bij zwakke werkwoorden met -te/-ten
+      (na een stemloze stamklank) of -de/-den (na een stemhebbende stamklank). Elke persoon behoudt een
+      eigen Concept. Voeg de hele uitgang toe: de bestaande slot-t of slot-d blijft staan, zodat praatte
       en antwoordde een dubbele medeklinker hebben. Het voltooide deelwoord houdt daarentegen één slot-t
       of slot-d: gepraat en geantwoord. Geen ge of extra hulpwerkwoord in de onvoltooid verleden vorm;
       geen tegenwoordige-tijd-t bij jij of u.'
   concepts:
   - id: past-regular-te-ik
     text: ik <verleden stam met te>te
-    sense: 'onvoltooid verleden tijd met -te: eerste persoon enkelvoud; voorbereide stammen werk, kook,
-      fiets en praat'
+    sense: 'onvoltooid verleden tijd met -te: eerste persoon enkelvoud'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: ik
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, form_from_lemma=-en:+te>
   - id: past-regular-te-jij
     text: jij/je <verleden stam met te>te
-    sense: 'onvoltooid verleden tijd met -te: tweede persoon enkelvoud; voorbereide stammen werk, kook,
-      fiets en praat'
+    sense: 'onvoltooid verleden tijd met -te: tweede persoon enkelvoud'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: jij/je
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, form_from_lemma=-en:+te>
   - id: past-regular-te-u
     text: u <verleden stam met te>te
-    sense: 'onvoltooid verleden tijd met -te: beleefde aanspreekvorm; voorbereide stammen werk, kook,
-      fiets en praat'
+    sense: 'onvoltooid verleden tijd met -te: beleefde aanspreekvorm'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: u
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, form_from_lemma=-en:+te>
   - id: past-regular-te-third
     text: hij/zij/het <verleden stam met te>te
-    sense: 'onvoltooid verleden tijd met -te: derde persoon enkelvoud; voorbereide stammen werk, kook,
-      fiets en praat'
+    sense: 'onvoltooid verleden tijd met -te: derde persoon enkelvoud'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, form_from_lemma=-en:+te>
   - id: past-regular-te-wij
     text: wij/we <verleden stam met te>ten
-    sense: 'onvoltooid verleden tijd met -ten: eerste persoon meervoud; voorbereide stammen werk, kook,
-      fiets en praat'
+    sense: 'onvoltooid verleden tijd met -ten: eerste persoon meervoud'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: wij/we
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, form_from_lemma=-en:+ten>
   - id: past-regular-te-jullie
     text: jullie <verleden stam met te>ten
-    sense: 'onvoltooid verleden tijd met -ten: tweede persoon meervoud; voorbereide stammen werk, kook,
-      fiets en praat'
+    sense: 'onvoltooid verleden tijd met -ten: tweede persoon meervoud'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: jullie
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, form_from_lemma=-en:+ten>
   - id: past-regular-te-zij
     text: zij/ze <verleden stam met te>ten
-    sense: 'onvoltooid verleden tijd met -ten: derde persoon meervoud; voorbereide stammen werk, kook,
-      fiets en praat'
+    sense: 'onvoltooid verleden tijd met -ten: derde persoon meervoud'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, form_from_lemma=-en:+ten>
   - id: past-regular-de-ik
     text: ik <verleden stam met de>de
-    sense: 'onvoltooid verleden tijd met -de: eerste persoon enkelvoud; voorbereide stammen woon, bel
-      en antwoord'
+    sense: 'onvoltooid verleden tijd met -de: eerste persoon enkelvoud'
     pattern: &id002
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
     subject: ik
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, form_from_lemma=-en:+de>
   - id: past-regular-de-jij
     text: jij/je <verleden stam met de>de
-    sense: 'onvoltooid verleden tijd met -de: tweede persoon enkelvoud; voorbereide stammen woon, bel
-      en antwoord'
+    sense: 'onvoltooid verleden tijd met -de: tweede persoon enkelvoud'
     pattern: *id002
     subject: jij/je
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, form_from_lemma=-en:+de>
   - id: past-regular-de-u
     text: u <verleden stam met de>de
-    sense: 'onvoltooid verleden tijd met -de: beleefde aanspreekvorm; voorbereide stammen woon, bel en
-      antwoord'
+    sense: 'onvoltooid verleden tijd met -de: beleefde aanspreekvorm'
     pattern: *id002
     subject: u
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, form_from_lemma=-en:+de>
   - id: past-regular-de-third
     text: hij/zij/het <verleden stam met de>de
-    sense: 'onvoltooid verleden tijd met -de: derde persoon enkelvoud; voorbereide stammen woon, bel en
-      antwoord'
+    sense: 'onvoltooid verleden tijd met -de: derde persoon enkelvoud'
     pattern: *id002
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, form_from_lemma=-en:+de>
   - id: past-regular-de-wij
     text: wij/we <verleden stam met de>den
-    sense: 'onvoltooid verleden tijd met -den: eerste persoon meervoud; voorbereide stammen woon, bel
-      en antwoord'
+    sense: 'onvoltooid verleden tijd met -den: eerste persoon meervoud'
     pattern: *id002
     subject: wij/we
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, form_from_lemma=-en:+den>
   - id: past-regular-de-jullie
     text: jullie <verleden stam met de>den
-    sense: 'onvoltooid verleden tijd met -den: tweede persoon meervoud; voorbereide stammen woon, bel
-      en antwoord'
+    sense: 'onvoltooid verleden tijd met -den: tweede persoon meervoud'
     pattern: *id002
     subject: jullie
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, form_from_lemma=-en:+den>
   - id: past-regular-de-zij
     text: zij/ze <verleden stam met de>den
-    sense: 'onvoltooid verleden tijd met -den: derde persoon meervoud; voorbereide stammen woon, bel en
-      antwoord'
+    sense: 'onvoltooid verleden tijd met -den: derde persoon meervoud'
     pattern: *id002
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
-    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, lemma!=hebben|zijn|komen>
+    verb: <VERB, VerbForm=Fin, Tense=Past, Number=Plur, form_from_lemma=-en:+den>
 - name: Verleden persoonsvormen van komen gebruiken
   kind: skill
   skill:
     type: morphology
     name: Verleden persoonsvormen van komen gebruiken
-    description: Kies de afzonderlijk geleerde verleden persoonsvorm kwam of kwamen voor de aankomstbetekenis
-      van komen. Deze dosis bereidt ik, derde enkelvoud, wij/we en derde meervoud voor; geen overige personen
-      of andere onregelmatige verleden werkwoorden. Tijd, plaats en zinsvolgorde worden onafhankelijk
-      gekozen.
+    description: Kies de verleden persoonsvorm kwam of kwamen voor de aankomstbetekenis van komen (enkelvoud
+      en meervoud). Tijd, plaats en zinsvolgorde worden onafhankelijk gekozen.
   concepts:
   - id: past-komen-ik
     text: ik kwam
@@ -1707,9 +1675,8 @@ concept_sets:
   skill:
     type: morphology
     name: Voorbereide persoonsvormen van willen gebruiken
-    description: Kies ik wil, jij/je wilt of wil, en wij/we willen voor de voorbereide tegenwoordige persoonsassociaties.
-      Beide tweede-persoonsvarianten zijn correct. Andere personen vallen buiten deze dosis; infinitiefaanvulling
-      en intentiebetekenis blijven afzonderlijk.
+    description: Kies ik wil, jij/je wilt of wil, en wij/we willen in de tegenwoordige tijd. Beide tweede-persoonsvarianten
+      zijn correct. Infinitiefaanvulling en intentiebetekenis blijven afzonderlijk.
   concepts:
   - id: willen-ik
     text: ik wil
@@ -1834,10 +1801,9 @@ concept_sets:
   skill:
     type: morphology
     name: Bijvoeglijke vormen met verdubbelde slotmedeklinker maken
-    description: Vorm de geselecteerde attributieve e-vormen dikke en snelle door de laatste medeklinker
-      te verdubbelen, zodat de korte klinker behouden blijft. De bekende A1-regel bepaalt wanneer de e-vorm
-      nodig is; deze Skill bereidt de spelling voor. Exacte vormtargets met onderwijs van de gedeelde
-      regel, geen claim van onbeperkte automatische stamtransformatie.
+    description: Vorm attributieve e-vormen zoals dikke en snelle door de laatste medeklinker te verdubbelen,
+      zodat de korte klinker behouden blijft. De algemene verbuigingsregel bepaalt wanneer de e-vorm nodig
+      is; deze Skill behandelt de spelling.
   concepts:
   - id: adjective-dikke
     text: dikke
@@ -1852,8 +1818,8 @@ concept_sets:
   skill:
     type: morphology
     name: Een bijvoeglijke e-vorm met enkele lange klinker maken
-    description: Vorm grote als de geselecteerde attributieve e-vorm van groot. Eén o in de open lettergreep
-      behoudt de lange klinker. De A1-context bepaalt of een e-vorm nodig is; de predicatieve vorm groot
+    description: Vorm grote als de attributieve e-vorm van groot. Eén o in de open lettergreep behoudt
+      de lange klinker. De syntactische context bepaalt of een e-vorm nodig is; de predicatieve vorm groot
       en de onbepaalde enkelvoudige het-context blijven onveranderd.
   concepts:
   - id: adjective-grote
@@ -1885,12 +1851,12 @@ concept_sets:
   skill:
     type: morphology
     name: Voorbereide overtreffende vormen op st maken
-    description: 'Voeg st toe aan de voorbereide stammen klein en groot: kleinst en grootst. De stam blijft
-      behouden. Deze dosis omvat geen onregelmatig best of meest en geen attributieve e-vormen van de
-      overtreffende trap.'
+    description: Voeg -st toe aan regelmatige bijvoeglijke naamwoorden (zoals klein/kleinst en groot/grootst).
+      De stam blijft behouden. Onregelmatige vormen zoals best of meest en attributieve e-vormen van de
+      overtreffende trap vallen buiten dit patroon.
   concepts:
   - id: superlative-st
-    sense: regelmatige overtreffende vorm van de voorbereide klein/groot met st
+    sense: regelmatige overtreffende trap op -st
     pattern:
       any_of:
       - adj -[det|cop|nsubj]-> h

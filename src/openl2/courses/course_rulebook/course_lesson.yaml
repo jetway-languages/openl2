@@ -25,6 +25,16 @@ rules:
   finding:
     warn_when: >-
       The learner is rushed, stalled, or moved between practice demands without sufficient support.
+- id: course.lesson.no_duplicate_presentation
+  lesson_types: [core, expansion]
+  applies_when: exercise_source is course.
+  requirement: >-
+    Each taught Concept is presented once at its introduction point rather than presented repeatedly
+    within the same lesson or re-presented as a new target after an earlier introduction in the level.
+  finding:
+    warn_when: >-
+      The same Concept appears in multiple presentation exercises in one lesson or is re-presented as a
+      new target after already being introduced earlier in the level.
 - id: course.lesson.learning_unit_progression
   lesson_types: [core, expansion]
   applies_when: >-

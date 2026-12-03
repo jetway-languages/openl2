@@ -39,10 +39,8 @@ concept_sets:
   concepts:
   - id: subject-relative-who
     text: who
-    sense: Identifying relative clause with a human noun phrase as the referent of subject who. The verb
-      slot is a finite lexical verb agreeing with that referent, not an infinitive or a whole predicate.
-      Selected regular present base or s forms and separately prepared past forms; objects and adjuncts
-      remain outside. Who cannot be omitted
+    sense: defining relative clause with a human antecedent as subject of who followed by an agreeing
+      finite verb; who cannot be omitted
     pattern:
       any_of:
       - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
@@ -59,10 +57,8 @@ concept_sets:
     pastform: <VERB, VerbForm=Fin, Tense=Past>
   - id: subject-relative-which
     text: which
-    sense: Identifying relative clause with a thing noun phrase as the referent of subject which. The
-      verb slot is a finite lexical verb agreeing with that referent. Selected regular present base or
-      s forms and separately prepared past forms; excludes human referents, infinitives, objects and adjuncts
-      in the verb slot. Subject which cannot be omitted
+    sense: defining relative clause with a non-human antecedent as subject of which followed by an agreeing
+      finite verb; which cannot be omitted
     pattern:
       any_of:
       - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
@@ -79,10 +75,8 @@ concept_sets:
     pastform: <VERB, VerbForm=Fin, Tense=Past>
   - id: subject-relative-that
     text: that
-    sense: Identifying relative clause with a thing noun phrase as the referent of subject that. The verb
-      slot is a finite lexical verb agreeing with that referent. Selected regular present base or s forms
-      and separately prepared past forms; excludes infinitives, objects and adjuncts in the verb slot.
-      Subject that cannot be omitted
+    sense: defining relative clause with an antecedent as subject of that followed by an agreeing finite
+      verb; that cannot be omitted
     pattern:
       any_of:
       - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
@@ -99,10 +93,8 @@ concept_sets:
     pastform: <VERB, VerbForm=Fin, Tense=Past>
   - id: object-relative-zero
     text: <noun phrase> <subject> <verb>
-    sense: Identifying relative clause with a thing noun phrase as the object of the following clause.
-      An overt subject precedes a finite lexical verb, using independently prepared person and tense forms.
-      The verb slot excludes adjuncts and a repeated object pronoun; the relative object pronoun is omitted;
-      omission does not apply to a relative subject
+    sense: defining relative clause with an omitted relative object pronoun before an overt subject and
+      finite verb
     pattern: head -[acl:relcl]-> predicate; head << predicate; predicate -[nsubj]-> subject; subject <<
       predicate; head << subject
     head: <NOUN|PROPN|PRON>
@@ -110,9 +102,7 @@ concept_sets:
     subject: <NOUN|PROPN|PRON|NUM>
   - id: object-relative-that
     text: <noun phrase> that <subject> <verb>
-    sense: Identifying relative clause with a thing noun phrase as the object of the following clause.
-      An overt subject precedes a finite lexical verb, using independently prepared person and tense forms.
-      The verb slot excludes adjuncts and a repeated object pronoun; that marks the relative object
+    sense: defining relative clause with relative object that before an overt subject and finite verb
     pattern: head -[acl:relcl]-> predicate; head << predicate; predicate -[nsubj]-> subject; subject <<
       predicate; predicate -[obj]-> relative; head << relative; relative << predicate
     head: <NOUN|PROPN|PRON>
@@ -121,9 +111,7 @@ concept_sets:
     relative: that
   - id: object-relative-which
     text: <noun phrase> which <subject> <verb>
-    sense: Identifying relative clause with a thing noun phrase as the object of the following clause.
-      An overt subject precedes a finite lexical verb, using independently prepared person and tense forms.
-      The verb slot excludes adjuncts and a repeated object pronoun; which marks the relative object
+    sense: defining relative clause with relative object which before an overt subject and finite verb
     pattern: head -[acl:relcl]-> predicate; head << predicate; predicate -[nsubj]-> subject; subject <<
       predicate; predicate -[obj]-> relative; head << relative; relative << predicate
     head: <NOUN|PROPN|PRON>
@@ -163,8 +151,8 @@ concept_sets:
     subordinate: <VERB|ADJ|NOUN|PROPN|PRON|NUM>
     main: <VERB|ADJ|NOUN|PROPN|PRON>
   - id: while-clause-clause-52c4937b51
-    text: while clause, <clause>
-    decomposition: '[while](concept:while) <clause>, Statement or instruction'
+    text: while <background clause>, <main clause>
+    decomposition: '[while](concept:while) <background clause>, <main clause>'
     pattern: main -[advcl]-> subordinate; subordinate -[mark]-> marker; marker << subordinate; subordinate
       << main
     marker: while
@@ -191,7 +179,7 @@ concept_sets:
     name: Practical consequences
   concepts:
   - id: clause-so-clause-f9e138c330
-    text: clause, so <consequence>
+    text: <clause>, so <consequence>
     sense: Link a preceding situation to its resulting consequence with so; the second clause states the
       effect, not its cause
     pattern:
@@ -207,22 +195,19 @@ concept_sets:
   skill:
     type: clause_linking
     name: Reported content clauses
-    description: Embed the content of a statement after say or tell, preserving each head's recipient
-      pattern and adjusting reference to the actual speaker. Reporting-verb person and tense forms are
-      independently prepared. A2 relays facts still current, without obligatory backshift.
+    description: Embed the content of a statement after say or tell, preserving each verb's recipient
+      pattern and adjusting reference to the speaker.
   concepts:
   - id: report-say-clause
-    text: that clause
-    sense: introduces the content of a statement with say; the lexical head may take a separately taught
-      finite form. No direct recipient after say
+    text: that <clause>
+    sense: introduces reported speech content after say with no direct recipient
     pattern: verb -[ccomp]-> content; content -[mark]-> marker; verb << marker; marker << content
     verb: <VERB>
     marker: that
     content: <VERB|ADJ|NOUN|PROPN|PRON>
   - id: report-tell-clause
-    text: Recipient that clause
-    sense: introduces the content of a statement with tell and its required recipient; the lexical head
-      may take a separately taught finite form
+    text: <recipient> that <clause>
+    sense: introduces reported speech content after tell with its required recipient
     pattern:
       any_of:
       - verb -[ccomp]-> content; content -[mark]-> marker; verb << marker; marker << content; verb -[obj]->
@@ -515,15 +500,3 @@ concept_sets:
     made_v: made
     person: <PRON|NOUN|PROPN>
     action: <VERB, VerbForm=Inf>
-- name: Coordinating people
-  kind: skill
-  skill:
-    type: clause_linking
-    name: Coordinating people
-  concepts:
-  - id: and-people
-    pattern: left -[conj]-> right; right -[cc]-> conjunction; left << conjunction; conjunction << right
-    left: <PROPN|NOUN>
-    right: <PROPN|NOUN>
-    conjunction: and
-    text: <person> and <person>

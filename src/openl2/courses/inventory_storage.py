@@ -96,6 +96,7 @@ def load_inventory(path: Path) -> CourseInventoryAuthoringSource:
             course=course_id,
             language=manifest.language,
             stable_ids=True,
+            closure_baseline_edges=lib_source.closure_baseline_edges,
             concept_sets=concept_sets,
         )
     paths = inventory_paths(root)

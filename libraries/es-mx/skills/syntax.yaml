@@ -7,7 +7,7 @@ concept_sets:
     description: Situar el hecho en un día relativo al momento de habla mediante un adverbio temporal.
   concepts:
   - id: accion-dia-relativo
-    text: Día relativo <oración>
+    text: <día relativo> <oración>
     sense: Indica que una acción ocurre, ocurrió u ocurrirá en el día relativo indicado
     pattern: accion -[advmod|obl:tmod]-> dia; dia << accion
     accion: <VERB, VerbForm=Fin>
@@ -39,7 +39,7 @@ concept_sets:
     description: Identificar de quién se predica una acción cuando se expresa el sujeto.
   concepts:
   - id: sujeto-expreso-verbo
-    text: Sujeto <verbo> en indicativo
+    text: <sujeto> <verbo en indicativo>
     sense: Relaciona a la persona o cosa nombrada con la acción que se le atribuye
     pattern: verbo -[nsubj]-> sujeto; sujeto << verbo
     verbo: <VERB, Mood=Ind, VerbForm=Fin>
@@ -66,7 +66,7 @@ concept_sets:
     description: Vincular un sujeto explícito con un condicional en una recomendación o hipótesis.
   concepts:
   - id: sujeto-expreso-condicional
-    text: Sujeto <verbo> en condicional
+    text: <sujeto> <verbo en condicional>
     sense: Identifica a la persona que realizaría la acción en la hipótesis o propuesta
     pattern: verbo -[nsubj]-> sujeto; sujeto << verbo
     verbo: <VERB, Mood=Cnd, VerbForm=Fin>
@@ -76,13 +76,11 @@ concept_sets:
   skill:
     type: syntax
     name: Nombrar el objeto de una acción
-    description: Colocar después de un verbo de acción el sustantivo que identifica qué se busca, necesita
-      o revisa.
+    description: Colocar después de un verbo de acción el sustantivo que recibe directamente la acción.
   concepts:
   - id: accion-objeto-directo
-    text: <verbo> Objeto directo
-    sense: Identifica el objeto directo de acciones como recoger una compra, necesitar un recibo o revisar
-      un cable
+    text: <verbo> <objeto directo>
+    sense: Identifica el sustantivo que recibe directamente la acción del verbo
     pattern: verbo -[obj]-> objeto; verbo << objeto
     verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar>
     objeto: <NOUN>
@@ -94,11 +92,11 @@ concept_sets:
     description: Añadir la hora del reloj después de la actividad que se programa o se menciona.
   concepts:
   - id: accion-a-hora
-    text: Actividad a Hora
+    text: <actividad> a <hora>
     sense: Sitúa una acción o acontecimiento en la hora indicada
     pattern: accion -[obl|obj|advmod|nmod]-> hora; hora -[case]-> enlace; hora -[det]-> articulo; accion
       << enlace; enlace << articulo; articulo << hora
     accion: <VERB|AUX>
-    hora: <NUM|PRON, lemma=uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintidós|veintitrés|veinticuatro>
+    hora: <NUM|PRON, lemma=uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintiuna|veintidós|veintitrés|veinticuatro>
     enlace: a
     articulo: la/las

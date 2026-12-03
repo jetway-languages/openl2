@@ -7,23 +7,26 @@ concept_sets:
     description: 主観的・直接的な理由（から）、客観的・丁寧な理由（ので）、硬い書面的な原因（ため）を接続する。
   concepts:
   - id: ja-link-kara
-    text: 〜から
+    text: 節＋から
     sense: 理由や根拠を示して後件へつなぐ接続助詞
     pattern: cl -[mark]-> p
     cl: <VERB|ADJ|NOUN>
     p: から
+    display_text: <節>から
   - id: ja-link-node
-    text: 〜ので
+    text: 節＋ので
     sense: 客観的・自然な因果関係を丁寧に表す接続助詞
     pattern: cl -[mark|case]-> p
     cl: <VERB|ADJ|NOUN>
     p: ので
+    display_text: <節>ので
   - id: ja-link-tame
-    text: 〜ため（に）
+    text: 節＋ため（に）
     sense: 目的やフォーマルな原因・理由を表す接続表現
     pattern: p -[nmod|acl]-> head
     head: <VERB|ADJ|NOUN>
     p: ため/為
+    display_text: <節>ため
 - name: 逆接・譲歩の接続（けど・が・のに・ても）
   kind: skill
   skill:
@@ -32,7 +35,7 @@ concept_sets:
     description: 前置きや対比（けど・が）、予想外の不満（のに）、仮定譲歩（ても）を接続する。
   concepts:
   - id: ja-link-kedo-ga
-    text: 〜けど／が
+    text: 節＋けど／が
     sense: 対比・逆接や話の前置きを表す接続助詞
     pattern:
       any_of:
@@ -42,19 +45,22 @@ concept_sets:
     kedo: けど/けれど/けれども
     pred: <VERB|ADJ>
     ga: が
+    display_text: <節>けど／が
   - id: ja-link-noni
-    text: 〜のに
+    text: 節＋のに
     sense: 前件から予想される結果に反する意外・不満を表す逆接の接続助詞
     pattern: cl -[mark|case]-> p
     cl: <VERB|ADJ|NOUN>
     p: のに
+    display_text: <節>のに
   - id: ja-link-temo
-    text: 〜ても
+    text: 動詞・形容詞て形＋も
     sense: 前件の条件が成り立っても後件が変わらないことを表す譲歩表現
     pattern: cl -[mark|case]-> te; cl -[case|mark]-> mo
     cl: <VERB|ADJ|NOUN>
     te: て/で
     mo: も
+    display_text: <動詞・形容詞て形>も
 - name: 時間・並列の接続（とき・前に・あとで・てから・ながら・し・たり）
   kind: skill
   skill:
@@ -63,34 +69,38 @@ concept_sets:
     description: 動作の同時性・前後関係・期間・付帯状況・複数の理由や行為の例示を接続する。
   concepts:
   - id: ja-link-toki
-    text: 〜とき
+    text: 節＋とき
     sense: 動作や状態が起きる時点を表す接続表現
     pattern: toki -[acl|nmod]-> cl
     toki: とき/時
     cl: <VERB|ADJ|NOUN>
+    display_text: <節>とき
   - id: ja-link-mae-ato
-    text: 〜前に／〜あとで
+    text: 動詞・名詞＋前に／あとで
     sense: 二つの出来事の時間的な前後関係を表す接続表現
     pattern: rel -[acl|nmod]-> cl; rel -[case]-> p
     rel: 前/あと/後
     cl: <VERB|NOUN>
     p: に/で
+    display_text: <動詞・名詞>前に／あとで
   - id: ja-link-te-kara
-    text: 〜てから
+    text: 動詞て形＋から
     sense: 前件の動作を終えた後に後件を行うという時間的順序を表す接続表現
     pattern: cl -[mark]-> te; cl -[case]-> kara
     cl: <VERB>
     te: て/で
     kara: から
+    display_text: <動詞て形>から
   - id: ja-link-aida-uchini
-    text: 〜間に／〜うちに
+    text: 節＋間に／うちに
     sense: ある状態や期間が続いている間に後件が生じること（間に・うちに）を表す接続表現
     pattern: span -[acl|nmod]-> cl; span -[case]-> ni
     span: 間/あいだ/うち/内
     cl: <VERB|ADJ|NOUN>
     ni: に
+    display_text: <節>間に／うちに
   - id: ja-link-mama-zuni
-    text: 〜まま／〜ずに
+    text: 節＋まま／動詞ない形語幹＋ずに
     sense: ある状態を保ったまま後件を行うこと（まま）、または前件をせずに後件を行うこと（ずに）を表す接続表現
     pattern:
       any_of:
@@ -100,69 +110,78 @@ concept_sets:
     cl: <VERB|ADJ|NOUN>
     zu: ず
     ni: に
+    display_text: <節>まま／動詞ない形語幹ずに
   - id: ja-link-nagara
-    text: 〜ながら
+    text: 動詞連用形＋ながら
     sense: 同一主体が二つの動作を同時に行うこと、または逆接（〜つつ）を表す接続助詞
     pattern: cl -[mark|case]-> p
     cl: <VERB|ADJ|NOUN>
     p: ながら
+    display_text: <動詞連用形>ながら
   - id: ja-link-shi
-    text: 〜し
+    text: 節＋し
     sense: 複数の理由や特徴を並べて挙げる接続助詞
     pattern: cl -[mark|case]-> p
     cl: <VERB|ADJ|NOUN>
     p: し
+    display_text: <節>し
   - id: ja-link-tari
-    text: 〜たり〜たりする
+    text: 動詞た形＋り＋動詞た形＋りする
     sense: 複数の動作や状態から代表的な例を挙げて並列する表現
     pattern: cl -[mark|aux|case]-> p
     cl: <VERB|ADJ|NOUN>
     p: たり/だり
+    display_text: <動詞た形>り動詞た形りする
 - name: 中上級の変化・比例・逆接（につれて・にもかかわらず・ものの・つつも）
   kind: skill
   skill:
     type: clause_linking
     name: 中上級の変化・比例・逆接（につれて・にもかかわらず・ものの・つつも）
-    description: N2〜N1で頻出する比例変化・硬い逆接・書面的な譲歩・前提・節目・手段の接続表現。
+    description: 比例変化・硬い逆接・書面的な譲歩・前提・節目・手段を表す書面・論説的な接続表現。
   concepts:
   - id: ja-link-ni-tsurete
-    text: 〜につれて／〜にしたがって／〜に伴って
+    text: 動詞・名詞＋につれて／にしたがって／に伴って
     sense: 一方の変化に伴って他方も段階的に変化することを表す比例接続表現
     pattern: head -[mark|case]-> ni; ni -[fixed]-> v
     head: <VERB|NOUN>
     ni: に
     v: つれ/連れ/したがっ/従っ/伴っ
+    display_text: <動詞・名詞>につれて／にしたがって／に伴って
   - id: ja-link-ni-mo-kakawarazu
-    text: 〜にもかかわらず
+    text: 節・名詞＋にもかかわらず
     sense: 前件の事実や条件に反して後件が成立することを表す硬い逆接表現
     pattern: head -[mark|case]-> ni; ni -[fixed]-> mo; ni -[fixed]-> kaka
     head: <VERB|ADJ|NOUN>
     ni: に
     mo: も
     kaka: かかわら/関わら
+    display_text: <節・名詞>にもかかわらず
   - id: ja-link-ippou-de
-    text: 〜一方で
+    text: 節＋一方で
     sense: 二つの対照的な側面や並行する動きを対比して述べる接続表現
     pattern: ippou -[acl|nmod]-> cl; ippou -[case]-> de
     ippou: 一方
     cl: <VERB|ADJ|NOUN>
     de: で
+    display_text: <節>一方で
   - id: ja-link-mono-no
-    text: 〜ものの
+    text: 節＋ものの
     sense: 前件を一応認めつつ、期待に反する現実や制限を後件で述べる書面的な逆接表現
     pattern: mono -[acl|advcl]-> cl; mono -[mark|fixed]-> no_p
     mono: もの
     cl: <VERB|ADJ>
     no_p: の
+    display_text: <節>ものの
   - id: ja-link-tsutsumo
-    text: 〜つつも
+    text: 動詞連用形＋つつも
     sense: ある事実や気持ちを抱きながらも相反する行動・状態にあることを表す硬い逆接表現
     pattern: cl -[mark]-> tsutsu; cl -[case|mark]-> mo
     cl: <VERB>
     tsutsu: つつ
     mo: も
+    display_text: <動詞連用形>つつも
   - id: ja-link-kara-ni-wa
-    text: 〜からには／〜以上（は）
+    text: 節＋からには／以上（は）
     sense: 既定の前提から当然の義務・決意・推論を導く接続表現
     pattern:
       any_of:
@@ -173,17 +192,20 @@ concept_sets:
     ni: に
     wa: は
     ijou: 以上
+    display_text: <節>からには／以上
   - id: ja-link-ni-atatte
-    text: 〜にあたって／〜に際して
+    text: 名詞・動詞＋にあたって／に際して
     sense: 重要な機会・節目の直前に行う準備や心構えを表す硬い接続表現
     pattern: head -[case|mark]-> ni; ni -[fixed]-> v
     head: <NOUN|VERB>
     ni: に
     v: あたっ/当たっ/際し
+    display_text: <名詞・動詞>にあたって／に際して
   - id: ja-link-o-motte
-    text: 〜をもって
+    text: 名詞＋をもって
     sense: 手段・方法や期限・区切りを改まった文体で示す表現
     pattern: head -[case]-> o; o -[fixed]-> mot
     head: <NOUN|PROPN|PRON>
     o: を
     mot: もっ/持っ
+    display_text: <名詞>をもって

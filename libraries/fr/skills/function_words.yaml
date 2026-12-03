@@ -57,12 +57,6 @@ concept_sets:
   - id: ou
     text: où
     sense: demande le lieu dans une question directe
-  - id: migrated-mots-interrogatifs-6791f7c225-quel-nom-masculin-65713c9de5
-    text: quel <LabelNoun, article=absent>
-    decomposition: '[quel](concept:fr-quel-interrogatif) <LabelNoun, article=absent>'
-    pattern: noun -[det]-> det; det << noun
-    det: quel/quelle/quels/quelles
-    noun: <NOUN|PROPN>
 - name: Pronoms sujets
   kind: skill
   skill:
@@ -120,7 +114,7 @@ concept_sets:
   - id: fr-pres-lieu
     text: près de <lieu>
     sense: situe une personne, une chose ou un lieu à faible distance d'un repère nommé ; le complément
-      conserve son déterminant, avec de la dans les premiers exemples enseignés
+      conserve son déterminant
     pattern:
       any_of:
       - pres -[obl:arg|obl|nmod]-> place; place -[case]-> de; pres << de; de << place
@@ -209,10 +203,10 @@ concept_sets:
     name: Choisir le déterminant interrogatif
   concepts:
   - id: fr-quel-interrogatif
-    text: quel
+    text: quel <nom masculin singulier>
     sense: détermine un nom masculin singulier pour demander lequel est concerné
     pattern: noun -[det]-> det; det << noun
-    det: quel/quelle/quels/quelles
+    det: quel
     noun: <NOUN|PROPN>
   - id: fr-quelle-interrogatif
     text: quelle <nom féminin singulier>
@@ -239,7 +233,7 @@ concept_sets:
     name: Relation entre deux noms
   concepts:
   - id: fr-nom-de-type
-    text: <NumberNounPhrase> de <NumberType, article=absent>
+    text: <nom> de <type>
     sense: précise le type ou la fonction d'un nom par un second nom sans article ; le premier groupe
       nominal garde son déterminant, et les deux noms doivent former une association usuelle ; ce patron
       ne désigne pas un possesseur
@@ -274,7 +268,7 @@ concept_sets:
     du: du
     noun: <NOUN>
   - id: fr-partitif-de-la
-    text: de la <nom féminin non comptable, article=absent>
+    text: de la <nom féminin non comptable>
     sense: détermine une quantité non précisée d’un nom féminin employé comme non comptable, sans son
       article de citation, devant consonne ou h aspiré ; distinct de la référence définie ou générale
       avec la
@@ -336,7 +330,7 @@ concept_sets:
     name: Déterminant de quantité nulle sous négation
   concepts:
   - id: fr-de-negatif
-    text: de/d' <Noun, article=absent>
+    text: de/d' <nom>
     sense: déterminant de quantité nulle devant un nom complément d’objet direct sous négation totale
       ; remplace un, une, des ou un déterminant partitif dans le cas ordinaire ; de s’élide en d’ devant
       voyelle ou h muet ; ne remplace pas un article défini de référence générale et ne s’applique pas
@@ -411,9 +405,10 @@ concept_sets:
       d’être pour classer le sujet ; nom non modifié, accordé au référent ; hors identification avec c’est
       et hors noms accompagnés d’un adjectif évaluatif
     pattern: prof -[cop]-> be; ! prof -[det]-> _
-    prof: <NOUN|ADJ|VERB>
+    prof: <NOUN|ADJ>
     be: <AUX>
     text: profession sans article
+    display_text: être <profession>
 - name: Désigner avec ce cet cette et ces
   kind: skill
   skill:
@@ -651,7 +646,7 @@ concept_sets:
   - id: fr-neg-plus
     text: ne <verbe conjugué> plus
     sense: 'cessation d’une situation antérieure : ne plus, sans ajout de pas ; ne s’élide devant voyelle
-      ou h muet ; présent à un seul verbe dans les réalisations initiales'
+      ou h muet'
     pattern:
       any_of:
       - verb -[advmod]-> ne; verb -[advmod]-> plus; ne << verb; verb << plus
@@ -663,7 +658,7 @@ concept_sets:
   - id: fr-neg-rien
     text: ne <verbe conjugué> rien
     sense: 'absence de tout objet ou contenu de l’action : rien complément d’objet, sans ajout de pas
-      ; ne s’élide devant voyelle ou h muet ; présent à un seul verbe dans les réalisations initiales'
+      ; ne s’élide devant voyelle ou h muet'
     pattern:
       any_of:
       - verb -[advmod]-> ne; verb -[obj|obl:arg|advmod]-> rien; ne << verb; verb << rien
@@ -674,7 +669,7 @@ concept_sets:
   - id: fr-neg-personne
     text: ne <verbe conjugué> personne
     sense: 'absence de toute personne comme objet de l’action : personne complément d’objet, sans ajout
-      de pas ; ne s’élide devant voyelle ou h muet ; présent à un seul verbe dans les réalisations initiales'
+      de pas ; ne s’élide devant voyelle ou h muet'
     pattern: verb -[advmod]-> ne; verb -[obj|obl:arg|iobj]-> personne; ne << verb; verb << personne
     ne: ne/n'
     verb: <VERB|AUX>
@@ -682,7 +677,7 @@ concept_sets:
   - id: fr-neg-jamais
     text: ne <verbe conjugué> jamais
     sense: 'absence de l’action à toute occasion dans le cadre considéré : jamais, sans ajout de pas ;
-      ne s’élide devant voyelle ou h muet ; présent à un seul verbe dans les réalisations initiales'
+      ne s’élide devant voyelle ou h muet'
     pattern:
       any_of:
       - verb -[advmod]-> ne; verb -[advmod]-> jamais; ne << verb; verb << jamais
@@ -716,8 +711,7 @@ concept_sets:
   concepts:
   - id: fr-a-destinataire
     text: à <personne>
-    sense: introduit la personne destinataire après donner quelque chose, téléphoner, écrire quelque chose
-      ou envoyer quelque chose ; ici nom propre de personne ; ne désigne pas un lieu
+    sense: introduit la personne destinataire d’une action ; ne désigne pas un lieu
     pattern: person -[case]-> prep; prep << person
     prep: à/au/aux
     person: <PROPN|NOUN|PRON>
@@ -763,15 +757,14 @@ concept_sets:
   concepts:
   - id: fr-objet-lui
     text: lui
-    sense: pronom complément indirect qui reprend à et une seule personne destinataire, masculine ou féminine,
-      avec les verbes sélectionnés donner, téléphoner, écrire et envoyer
+    sense: pronom complément indirect qui reprend à et une seule personne destinataire, masculine ou féminine
     pattern: verb -[iobj|obl:arg]-> pron; pron << verb
     pron: lui
     verb: <VERB>
   - id: fr-objet-leur
     text: leur
-    sense: pronom complément indirect qui reprend à et plusieurs personnes destinataires avec les verbes
-      sélectionnés donner, téléphoner, écrire et envoyer ; ne prend pas de s
+    sense: pronom complément indirect qui reprend à et plusieurs personnes destinataires ; ne prend pas
+      de s
     pattern: verb -[iobj|obl:arg]-> pron; pron << verb
     pron: leur
     verb: <VERB>
@@ -842,8 +835,7 @@ concept_sets:
   concepts:
   - id: fr-chaque
     text: chaque <nom singulier>
-    sense: désigne séparément tous les éléments ou toutes les occurrences d’une série ; le nom reste singulier,
-      notamment jour, lundi ou semaine dans les contextes préparés
+    sense: désigne séparément tous les éléments ou toutes les occurrences d’une série ; le nom reste singulier
     pattern: noun -[det]-> det; det << noun
     det: chaque
     noun: <NOUN>
@@ -855,22 +847,19 @@ concept_sets:
   concepts:
   - id: fr-temps-depuis
     text: depuis <point de départ ou durée>
-    sense: situe le début ou la durée écoulée d’une situation qui continue au moment présent ; avec le
-      présent dans les exemples sélectionnés
+    sense: situe le début ou la durée écoulée d’une situation qui continue au moment présent
     pattern: t -[case]-> prep; prep << t
     prep: depuis
     t: <NOUN|NUM|PROPN|ADV>
   - id: fr-temps-pendant
     text: pendant <durée>
-    sense: indique la durée bornée pendant laquelle une activité se déroule ; activités terminées au passé
-      composé dans les exemples sélectionnés
+    sense: indique la durée bornée pendant laquelle une activité se déroule
     pattern: t -[case]-> prep; prep << t
     prep: pendant
     t: <NOUN|NUM>
   - id: fr-temps-dans
     text: dans <durée>
-    sense: situe un événement après l’intervalle indiqué à partir de maintenant ; le présent peut exprimer
-      cet événement futur dans les exemples sélectionnés
+    sense: situe un événement après l’intervalle indiqué à partir de maintenant
     pattern: t -[case]-> prep; prep << t
     prep: dans
     t: <NOUN|NUM>
@@ -893,45 +882,47 @@ concept_sets:
     name: Choisir la préposition d’un pays
   concepts:
   - id: fr-pays-en
-    text: en <pays féminin sélectionné>
-    sense: situe une présence ou une destination dans un pays féminin sélectionné ; France, Italie ou
-      Allemagne, sans l’article de citation
+    text: en <pays féminin>
+    sense: situe une présence ou une destination dans un pays féminin ou commençant par une voyelle, sans
+      article
     pattern: place -[case]-> prep; prep << place
     prep: en
     place: <PROPN>
   - id: fr-pays-au
-    text: au <pays masculin à consonne sélectionné>
-    sense: situe une présence ou une destination au Canada ou au Sénégal ; au remplace à et le
-    decomposition: '[au](concept:fr-contraction-au) <pays masculin à consonne sélectionné>'
+    text: au <pays masculin>
+    sense: situe une présence ou une destination dans un pays masculin commençant par une consonne ; au
+      remplace à et le
+    decomposition: '[au](concept:fr-contraction-au) <pays masculin>'
     pattern: place -[case|det]-> prep; prep << place
     prep: au
     place: <PROPN>
   - id: fr-pays-aux
-    text: aux <pays pluriel sélectionné>
-    sense: situe une présence ou une destination aux États-Unis ou aux Pays-Bas ; aux remplace à et les
-    decomposition: '[aux](concept:fr-contraction-aux) <pays pluriel sélectionné>'
+    text: aux <pays pluriel>
+    sense: situe une présence ou une destination dans un pays au nom pluriel ; aux remplace à et les
+    decomposition: '[aux](concept:fr-contraction-aux) <pays pluriel>'
     pattern: place -[case|det]-> prep; prep << place
     prep: aux
     place: <PROPN>
   - id: fr-pays-de
-    text: de <pays féminin sélectionné>
-    sense: indique le pays d’origine ou de départ avec France, Italie ou Allemagne, sans article ; de
-      devient d’ devant la voyelle
+    text: de <pays féminin>
+    sense: indique le pays d’origine ou de départ pour un pays féminin ou commençant par une voyelle,
+      sans article ; de devient d’ devant une voyelle
     pattern: place -[case]-> prep; prep << place
     prep: de/d'
     place: <PROPN>
   - id: fr-pays-du
-    text: du <pays masculin à consonne sélectionné>
-    sense: indique le pays d’origine ou de départ avec Canada ou Sénégal ; du remplace de et le
-    decomposition: '[du](concept:fr-contraction-du) <pays masculin à consonne sélectionné>'
+    text: du <pays masculin>
+    sense: indique le pays d’origine ou de départ pour un pays masculin commençant par une consonne ;
+      du remplace de et le
+    decomposition: '[du](concept:fr-contraction-du) <pays masculin>'
     pattern: place -[case|det]-> prep; prep << place
     prep: du
     place: <PROPN>
   - id: fr-pays-des
-    text: des <pays pluriel sélectionné>
-    sense: indique le pays d’origine ou de départ avec États-Unis ou Pays-Bas ; des remplace de et les,
+    text: des <pays pluriel>
+    sense: indique le pays d’origine ou de départ pour un pays au nom pluriel ; des remplace de et les,
       sans valeur de quantité indéfinie
-    decomposition: '[des](concept:fr-contraction-des) <pays pluriel sélectionné>'
+    decomposition: '[des](concept:fr-contraction-des) <pays pluriel>'
     pattern: place -[case|det]-> prep; prep << place
     prep: des
     place: <PROPN>
@@ -956,8 +947,7 @@ concept_sets:
     cause: <NOUN|PROPN|PRON>
   - id: fr-pour-but
     text: pour <action>
-    sense: introduit le but de l’action principale au moyen d’un infinitif ; même acteur pour l’action
-      principale et l’action visée dans les exemples sélectionnés
+    sense: introduit le but de l’action principale au moyen d’un infinitif de même sujet
     pattern: action -[mark|case]-> pour; pour << action
     pour: pour
     action: <VERB, VerbForm=Inf>

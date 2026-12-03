@@ -295,10 +295,18 @@ def placeholder_ranges(
     cursor = 0
     for index, placeholder in enumerate(placeholders):
         literal = template[cursor : placeholder.start()]
-        pattern_parts.append(_inter_slot_pattern(literal, language) if index else _literal_pattern(literal, language))
+        leading_affix = bool(index and re.match(r"-[^\W\d_]", literal))
+        trailing_affix = bool(re.search(r"[^\W\d_]-$", literal))
+        core = literal[1 if leading_affix else 0 : -1 if trailing_affix else None]
+        core_pat = _inter_slot_pattern(core, language) if index else _literal_pattern(core, language)
+        pattern_parts.append(("-?" if leading_affix else "") + core_pat + ("-?" if trailing_affix else ""))
         pattern_parts.append(f"{boundary}(?P<slot_{index}>.+?){boundary}")
         cursor = placeholder.end()
-    pattern_parts.append(_literal_pattern(template[cursor:], language))
+    tail = template[cursor:]
+    if re.match(r"-[^\W\d_]", tail):
+        pattern_parts.append("-?" + _literal_pattern(tail[1:], language))
+    else:
+        pattern_parts.append(_literal_pattern(tail, language))
     pattern = "".join(pattern_parts)
     match = re.fullmatch(pattern, surface, flags=re.IGNORECASE)
     if match is None and boundary:
@@ -306,6 +314,24 @@ def placeholder_ranges(
         # projection or its closure/provider diagnostics.
         match = re.fullmatch(pattern.replace(boundary, ""), surface, flags=re.IGNORECASE)
     if match is None:
+        # English multiword phrasal verbs inflect internally on their head verb
+        # (e.g. 'picked up' for '<verb>-ed', 'switched off' for '<verb>-ed').
+        if (
+            language.lower().split("-")[0] == "en"
+            and len(placeholders) == 1
+            and placeholders[0].start() == 0
+            and re.fullmatch(r"-[^\W\d_]+", template[placeholders[0].end() :])
+            and " " in surface
+        ):
+            head_word, _, rest = surface.partition(" ")
+            if re.fullmatch(
+                r"(?:up|down|in|out|on|off|away|back|over|through|around|about|along|by|for|to|into|onto|after|with)",
+                rest.strip(),
+                re.IGNORECASE,
+            ):
+                head_match = re.fullmatch(pattern, head_word, flags=re.IGNORECASE)
+                if head_match is not None:
+                    return (head_match.span("slot_0"),)
         variant = _french_subject_variant(template, surface, language)
         if variant is not None:
             return placeholder_ranges(variant[0], surface, protected_ranges=protected_ranges, language=language)

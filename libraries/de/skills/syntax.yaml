@@ -10,7 +10,7 @@ concept_sets:
       Ein/eine und kein/keine werden gesondert gelernt.'
   concepts:
   - id: migrated-eine-anzahl-mit-einem-nomen-ausdrücken-e4f95c5b4b-zahl-nomen-plural-34c5350a82
-    text: <Zahl> <CountNoun, article=absent, number=plural>
+    text: <Zahl> <Nomen im Plural>
     sense: Anzahl ab zwei mit einem zählbaren Nomen im Plural, ohne Artikel
     pattern: noun -[nummod]-> num; num << noun
     num: <NUM>
@@ -38,11 +38,9 @@ concept_sets:
   skill:
     type: syntax
     name: Zwei gleichartige Möglichkeiten zur Wahl stellen
-    description: Entweder und oder verbinden zwei syntaktisch parallele vorbereitete
-      Satzglieder als Alternativen. Geübt werden zwei nominale Objekte oder zwei gleichartige
-      Zeit-/Ortsangaben, deren umgebender Satz gemeinsam bleibt. Die Alternative ersetzt
-      dieselbe Funktion, nicht beliebige ungleiche Satzteile. Keine neue Vollsatzkoordination
-      wird eingeführt.
+    description: Entweder und oder verbinden zwei syntaktisch parallele Satzglieder als Alternativen,
+      etwa zwei nominale Objekte oder zwei gleichartige Zeit- oder Ortsangaben im selben Satzrahmen.
+      Beide Alternativen erfüllen dieselbe syntaktische Funktion.
   kind: skill
   concepts:
   - kind: skill
@@ -65,12 +63,12 @@ concept_sets:
   skill:
     type: syntax
     name: Konjunktiv II für Wünsche, Vorschläge und hypothetische Situationen
-    description: Express polite wishes, suggestions, advice, and hypothetical situations
-      using würde + Infinitiv, hätte/wäre, könnte/sollte, and hypothetical wenn-clauses.
+    description: Höfliche Wünsche, Vorschläge, Ratschläge und hypothetische Situationen mit würde plus
+      Infinitiv, hätte/wäre, könnte/sollte und hypothetischen wenn-Sätzen ausdrücken.
   concepts:
   - id: de3-konj2-wuerde
     text: <Subjekt> würde <Infinitiv>
-    sense: express a hypothetical action or polite wish using würde/würden + infinitive
+    sense: eine hypothetische Handlung oder einen höflichen Wunsch mit würde/würden und Infinitiv ausdrücken
     pattern:
       any_of:
       - action -[nsubj]-> subj; action -[aux]-> wuerde_v; subj << wuerde_v; wuerde_v
@@ -92,8 +90,7 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
   - id: de3-konj2-haette-waere
     text: <Subjekt> hätte oder wäre <Ergänzung>
-    sense: express hypothetical possession or state using the Konjunktiv II forms
-      of haben and sein
+    sense: hypothetischen Besitz oder Zustand mit den Konjunktiv-II-Formen von haben und sein ausdrücken
     pattern:
       any_of:
       - haette_v -[nsubj]-> subj; haette_v -[obj|obl]-> comp
@@ -115,8 +112,7 @@ concept_sets:
     pred: <ADJ|NOUN|PROPN|ADV>
   - id: de3-konj2-koennte-sollte
     text: <Subjekt> könnte oder sollte <Infinitiv>
-    sense: make a polite suggestion or give advice using könnte or sollte with an
-      infinitive
+    sense: einen höflichen Vorschlag oder Ratschlag mit könnte oder sollte und Infinitiv formulieren
     pattern:
       any_of:
       - action -[nsubj|iobj]-> subj; action -[aux]-> koennte_v; koennte_v << action
@@ -135,35 +131,30 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
   - id: de3-konj2-wenn-clause
     text: wenn <Konjunktiv II>, würde oder könnte <Infinitiv>
-    sense: link an imaginary condition introduced by wenn with a hypothetical Konjunktiv
-      II main clause
+    sense: eine gedachte Bedingung mit wenn im Konjunktiv II mit einem hypothetischen Hauptsatz verbinden
     pattern:
       any_of:
-      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> wuerde_v
-      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> wuerden_v
-      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> koennte_v
-      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> koennten_v
+      - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[aux]-> main_aux
       - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[cop]-> waere_v
+      - main -[advcl]-> cond_pred; cond_pred -[mark]-> wenn_c; cond_pred -[cop]-> cond; main -[aux]-> main_aux
+      - main -[advcl]-> cond_pred; cond_pred -[mark]-> wenn_c; cond_pred -[cop]-> cond; main -[cop]-> waere_v
     wenn_c: wenn
-    cond: <VERB|AUX|ADJ|NOUN>
-    wuerde_v: würde
-    wuerden_v: würden
-    koennte_v: könnte
-    koennten_v: könnten
-    waere_v: wäre
+    cond: <VERB|AUX, Mood=Sub>
+    cond_pred: <ADJ|NOUN|PROPN>
+    main_aux: würde/würdest/würden/könnte/könntest/könnten
+    waere_v: wäre/wärst/wären
     main: <VERB|AUX|ADJ|NOUN>
 - name: Passiv im Präteritum, Modalpassiv und Agens mit von
   kind: skill
   skill:
     type: syntax
     name: Passiv im Präteritum, Modalpassiv und Agens mit von
-    description: Form past passive clauses with wurde/wurden, modal passive clauses
-      with muss/kann + Partizip II + werden, and name the agent with von + Dativ.
+    description: Passivsätze im Präteritum mit wurde/wurden, Modalpassivsätze mit muss/kann plus Partizip
+      II und werden sowie die handelnde Person mit von und Dativ bilden.
   concepts:
   - id: de3-passiv-praeteritum
     text: <Subjekt> wurde oder wurden <Partizip II>
-    sense: report a past action in the passive voice using wurde or wurden plus past
-      participle
+    sense: über eine vergangene Handlung im Passiv mit wurde oder wurden und Partizip II berichten
     pattern:
       any_of:
       - action -[nsubj:pass]-> patient; action -[aux:pass]-> wurde_v; wurde_v << action
@@ -175,8 +166,7 @@ concept_sets:
     action: <VERB, VerbForm=Part>
   - id: de3-passiv-modal-muss
     text: <Subjekt> muss oder müssen <Partizip II> werden
-    sense: express a passive obligation using muss or müssen with past participle
-      and werden
+    sense: eine passive Notwendigkeit oder Pflicht mit muss oder müssen, Partizip II und werden ausdrücken
     pattern:
       any_of:
       - action -[nsubj:pass]-> patient; action -[aux]-> muss_v; action -[aux:pass]->
@@ -190,8 +180,8 @@ concept_sets:
     action: <VERB, VerbForm=Part>
   - id: de3-passiv-modal-kann
     text: <Subjekt> kann oder können <Partizip II> werden
-    sense: express passive possibility or permission using kann, können, or darf with
-      past participle and werden
+    sense: eine passive Möglichkeit oder Erlaubnis mit kann, können oder darf, Partizip II und werden
+      ausdrücken
     pattern:
       any_of:
       - action -[nsubj:pass]-> patient; action -[aux]-> kann_v; action -[aux:pass]->
@@ -208,7 +198,7 @@ concept_sets:
     action: <VERB, VerbForm=Part>
   - id: de3-passiv-von-agens
     text: <Passiv> von <Agens im Dativ>
-    sense: name the person or actor performing a passive action using von plus dative
+    sense: die handelnde Person oder Ursache in einem Passivsatz mit von und Dativ nennen
     pattern:
       any_of:
       - action -[aux:pass]-> aux_v; action -[obl:agent|obl]-> agent; agent -[case]->
@@ -222,14 +212,14 @@ concept_sets:
   skill:
     type: syntax
     name: Plusquamperfekt, zweiteilige Konnektoren und Genitivpräpositionen
-    description: Express earlier past events with Plusquamperfekt, link parallel elements
-      with nicht nur...sondern auch and weder...noch / sowohl...als auch, and express
-      cause or concession with wegen and trotz plus genitive.
+    description: Vorzeitige Ereignisse im Plusquamperfekt ausdrücken, parallele Satzteile mit nicht nur
+      … sondern auch, weder … noch oder sowohl … als auch verbinden sowie Grund oder Gegensatz mit wegen
+      und trotz plus Genitiv angeben.
   concepts:
   - id: de3-plusquamperfekt
     text: <Subjekt> hatte oder war <Partizip II>
-    sense: describe an event completed before another point in the past using hatte/war
-      plus past participle
+    sense: ein Ereignis beschreiben, das vor einem anderen Zeitpunkt in der Vergangenheit abgeschlossen
+      war, mit hatte oder war und Partizip II
     pattern:
       any_of:
       - action -[nsubj]-> subj; action -[aux]-> hatte_v; hatte_v << action
@@ -248,8 +238,7 @@ concept_sets:
     action: <VERB, VerbForm=Part>
   - id: de3-konnektor-nicht-nur-sondern-auch
     text: nicht nur <Teil 1>, sondern auch <Teil 2>
-    sense: add a second parallel element for emphasis using nicht nur ... sondern
-      auch
+    sense: einen zweiten parallelen Satzteil mit nicht nur … sondern auch hervorhebend hinzufügen
     pattern:
       any_of:
       - verb -[advmod]-> nicht_p; verb -[advmod]-> nur_a; first -[conj]-> second;
@@ -267,8 +256,8 @@ concept_sets:
     second: <NOUN|PROPN|ADJ|ADV|VERB>
   - id: de3-konnektor-weder-noch-sowohl
     text: weder ... noch oder sowohl ... als auch
-    sense: negate two parallel elements with weder ... noch or combine both with sowohl
-      ... als auch
+    sense: zwei parallele Satzteile mit weder … noch ausschließen oder mit sowohl … als auch gemeinsam
+      verbinden
     pattern:
       any_of:
       - verb -[obl|obj|nsubj]-> first; first -[cc]-> weder_c; verb -[advmod|cc]->
@@ -289,8 +278,8 @@ concept_sets:
     second: <NOUN|PROPN|ADJ|ADV|VERB>
   - id: de3-praep-genitiv-wegen-trotz
     text: wegen oder trotz <Genitiv>
-    sense: express a cause with wegen or a concession with trotz followed by a genitive
-      noun phrase
+    sense: einen Grund mit wegen oder einen Gegengrund mit trotz und nachfolgender Nominalgruppe im Genitiv
+      ausdrücken
     pattern:
       any_of:
       - noun -[case]-> wegen_p; noun -[det]-> det_des; wegen_p << det_des; det_des

@@ -1,14 +1,14 @@
 concept_sets:
-- name: Definite articles and determiners before nouns
+- name: Bepaalde lidwoorden en determinatoren voor naamwoorden
   kind: skill
   skill:
     type: function_words
-    name: Definite articles and determiners before nouns
-    description: Attach Dutch definite articles (de, het) and basic determiners (enkele, veel) before
-      a noun.
+    name: Bepaalde lidwoorden en determinatoren voor naamwoorden
+    description: Plaats Nederlandse bepaalde lidwoorden (de, het) en basisdeterminatoren (enkele, veel)
+      vóór een zelfstandig naamwoord.
   concepts:
   - id: nl-definite-article
-    sense: Definite article or basic determiner before a noun
+    sense: bepaald lidwoord of basisdeterminator vóór een zelfstandig naamwoord
     pattern:
       any_of:
       - noun -[det]-> det; det << noun
@@ -22,11 +22,10 @@ concept_sets:
   skill:
     type: function_words
     name: Een tijdstip met om aangeven
-    description: Kies om om het kloktijdstip van een gebeurtenis te noemen. Gebruik in de eerste hele-uurvorm
-      een voorbereid uurgetal gevolgd door het vaste enkelvoud uur. De tweede toepassing combineert om
-      met een voorbereide halve-uur- of kwartiertijd zoals half drie of kwart voor drie, zonder extra
-      uur. Dit zijn twee gestage vormdoses onder dezelfde tijdstipkeuze, geen verschillende betekenissen
-      van om; op met een kalenderdag en in met een periode zijn andere tijdrelaties.
+    description: Kies om om het kloktijdstip van een gebeurtenis te noemen. Gebruik bij hele uren
+      een uurgetal gevolgd door het vaste enkelvoud uur, en bij halve uren of kwartieren vormen zoals
+      half drie of kwart voor drie zonder extra uur. Op bij een kalenderdag en in bij een periode
+      zijn andere tijdrelaties.
   concepts:
   - id: om-uur
     text: om <uur> uur
@@ -170,6 +169,7 @@ concept_sets:
   concepts:
   - id: in
     text: in <gebied>
+    sense: locatie binnen een genoemd gebied of ruimte, zoals een stad, dorp of buurt
     pattern: obj -[case]-> prep; prep << obj
     prep: in
     obj: <NOUN|PROPN|PRON|NUM|ADV>
@@ -260,7 +260,7 @@ concept_sets:
     sense: bezit of persoonlijke relatie van de informeel aangesproken groep; je is onbeklemtoond bij
       duidelijke meervoudige verwijzing
     pattern: noun -[det|nmod:poss]-> det; det << noun
-    det: jullie
+    det: jullie/je
     noun: <NOUN|PROPN|ADJ>
   - id: possessive-hun
     text: hun <bezit>
@@ -345,11 +345,11 @@ concept_sets:
     type: function_words
     name: Persoonlijke voornaamwoorden volgens hun objectrol kiezen
     description: Kies het persoonlijke voornaamwoord volgens zijn objectrol en de bedoelde persoon, groep
-      of zaak. A1 bereidt persoonlijke lijdende voorwerpen voor; A2 voegt onzijdig het en de volle groepsvormen
-      hen/hun toe, met het traditionele verzorgde onderscheid tussen direct object, voorzetselobject en
-      ontvanger zonder voorzetsel. Gewoon onbeklemtoond ze blijft een aanvaard alternatief; regionaal
-      en informeel gebruik volgt niet altijd de geschreven hen/hun-regel. Wederkerende vormen en complexe
-      plaatsing worden afzonderlijk voorbereid.
+      of zaak, waaronder persoonlijke lijdende voorwerpen, onzijdig het en de volle groepsvormen hen/hun
+      met het traditionele verzorgde onderscheid tussen direct object, voorzetselobject en ontvanger
+      zonder voorzetsel. Gewoon onbeklemtoond ze blijft een aanvaard alternatief; regionaal en informeel
+      gebruik volgt niet altijd de geschreven hen/hun-regel. Wederkerende vormen en complexe plaatsing
+      staan apart.
   concepts:
   - id: object-me-mij
     text: me/mij
@@ -430,17 +430,14 @@ concept_sets:
     type: function_words
     name: Een vergelijkingspunt bij een eigenschap verbinden
     description: Verbind een eigenschap met een genoemde naamwoordgroep als vergelijkingspunt. Kies dan
-      na een voorbereide vergrotende trap en even met als bij een gelijke mate. Dit is de neutrale standaardkeuze;
+      na een vergrotende trap en even met als bij een gelijke mate. Dit is de neutrale standaardkeuze;
       vergelijkend als na een vergrotende trap komt ook in informele gesproken taal voor. Voornaamwoordkeuze,
-      volledige vergelijkingszinnen en kwantiteitsvergelijkingen vallen buiten deze dosis.
+      volledige vergelijkingszinnen en kwantiteitsvergelijkingen vallen buiten dit patroon.
   concepts:
   - id: comparison-dan-noun
     text: dan <vergelijkingspunt>
     sense: genoemde naamwoordgroep als vergelijkingspunt na een vergrotende trap in neutrale standaardtaal
-    pattern:
-      any_of:
-      - adj -[advcl|obl|nmod]-> term; term -[mark|case]-> dan; adj << dan; dan << term
-      - term -[mark|case]-> dan; dan << term
+    pattern: adj -[advcl|obl|nmod]-> term; term -[mark|case]-> dan; adj << dan; dan << term
     dan: dan
     term: <NOUN|PROPN|PRON|ADJ|ADV>
     adj: <ADJ|ADV|VERB>
@@ -511,16 +508,16 @@ concept_sets:
   skill:
     type: function_words
     name: Het als onpersoonlijk weeronderwerp gebruiken
-    description: Kies het als vast niet-verwijzend onderwerp bij het voorbereide weerwerkwoord regenen.
-      Het benoemt geen persoon of zaak en is geen lidwoord. De dosis behandelt geen andere onpersoonlijke
-      of voorlopige onderwerpen.
+    description: Kies het als vast niet-verwijzend onderwerp bij weerwerkwoorden en weersbeschrijvingen
+      zoals regenen of koud zijn. Het benoemt geen persoon of zaak en is geen lidwoord. Andere onpersoonlijke
+      of voorlopige onderwerpen vallen buiten dit patroon.
   concepts:
   - id: weather-impersonal-het
     text: het
-    sense: niet-verwijzend onderwerp bij regenen
+    sense: niet-verwijzend onderwerp bij een weerwerkwoord of weersbeschrijving
     pattern: verb -[expl|nsubj]-> het
     het: het
-    verb: <VERB|ADJ>
+    verb: <VERB|ADJ, lemma=regenen|sneeuwen|waaien|vriezen|hagelen|onweren|dooien|motregenen|stormen|koud|warm|zonnig|bewolkt|mistig|droog|nat|heet|fris|regenachtig|winderig>
 - name: Met er naar een genoemde plaats verwijzen
   kind: skill
   skill:
@@ -542,17 +539,17 @@ concept_sets:
     type: function_words
     name: Een genoemd aantal met kwantitatief er uitdrukken
     description: Verwijs met er en een positief geheel aantal terug naar eerder genoemde telbare zaken.
-      Behoud het passende getal en laat de herhaalde naamwoordgroep weg. Deze dosis gebruikt twee of drie
-      bekende kaartjes en appels; geen hoeveelheden van ongetelde stoffen.
+      Behoud het passende getal en laat de herhaalde naamwoordgroep weg. Hoeveelheden van ongetelde
+      stoffen vallen buiten dit patroon.
   concepts:
   - id: quantitative-er
     text: er <aantal>
     sense: een aantal van eerder genoemde telbare zaken zonder herhaling van het naamwoord
     pattern:
       any_of:
-      - er -[nummod]-> qty; er << qty
+      - verb -[advmod|expl|obj]-> er; er -[nummod]-> qty; er << qty
       - verb -[advmod|expl|obj]-> er; verb -[obj|obl]-> qty
-      - verb -[obj]-> er
+      - er -[nummod]-> qty; er << qty
     er: er
     verb: <VERB|AUX>
     qty: <NUM|DET|NOUN>
@@ -561,8 +558,8 @@ concept_sets:
   skill:
     type: function_words
     name: Een gebruikt middel met met verbinden
-    description: Noem met en een zaak als gebruikt middel. De eerste toepassing gebruikt euro's of centen
-      als betaalmiddel; geen menselijke begeleiding of bankkaartbetekenis voor de bekende wenskaart.
+    description: Noem met en een niet-menselijke zaak als gebruikt middel of betaalmiddel; onderscheid
+      dit van menselijke begeleiding.
   concepts:
   - id: instrumental-met
     text: met <middel>
@@ -661,8 +658,8 @@ concept_sets:
     type: function_words
     name: Een verkeerd tijdstip met niet afwijzen
     description: Plaats contrastief niet vóór een genoemd verkeerd tijdstip nadat het juiste tijdstip
-      is gegeven. De eerste dosis gebruikt om plus een voorbereide kloktijd. Dit is afwijzing van één
-      zinsdeel, geen algemene regel voor alle negatieposities.
+      is gegeven, zoals bij om plus een kloktijd. Dit is afwijzing van één zinsdeel, geen algemene regel
+      voor alle negatieposities.
   concepts:
   - id: contrastive-time-niet
     text: niet <tijdsbepaling>

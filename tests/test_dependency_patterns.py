@@ -1,9 +1,11 @@
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from openl2.courses.analysis_store import AnalysisStore, TextLocation
 from openl2.courses.annotation_validation import propose_annotations, validate_annotation
+from openl2.courses.dependency_patterns import check_declaration, match_dependencies
 from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.inventory_models import CourseConceptSetInput, CourseInventoryAuthoringSource, SkillConceptInput
 from openl2.courses.text_context import text_context, text_context_session
@@ -480,3 +482,56 @@ def test_subject_can_license_a_negative_predicate_outside_its_written_frame(auxi
     rule.pattern = rule.pattern.replace("auxiliary << negative", "auxiliary < negative")
     rule.roles["verb"] = "<OtherAction, form=base>"
     assert not supports_occurrence(rule, proof, start, end)
+
+
+def test_ud_affix_and_regex_slot_constraints() -> None:
+    def make_analysis(form: str, lemma: str, pos: str = "ADJ", morph: dict | None = None) -> LinguisticAnalysis:
+        return LinguisticAnalysis(
+            text=form,
+            tokens=[AnalysisToken(text=form, start=0, end=len(form), lemma=lemma, pos=pos, dependency="root", head_start=0, morphology=morph or {})],
+            provenance="test",
+        )
+
+    default_est = SimpleNamespace(
+        text="the <adjective>-est",
+        pattern="q",
+        roles={"q": "<ADJ, Degree=Sup, lemma!=good|bad|far, form_ends=est, form_ends!=iest, lemma_ends!=e, form_regex!=/.*([bcdfghjklmnpqrstvwxz])\\1est$/>"},
+    )
+    cvc_est = SimpleNamespace(
+        text="the <short adjective>-est",
+        pattern="q",
+        roles={"q": "<ADJ, Degree=Sup, form_regex=/.*([bcdfghjklmnpqrstvwxz])\\1est$/, lemma_regex!=/.*([bcdfghjklmnpqrstvwxz])\\1$/>"},
+    )
+    ge_part = SimpleNamespace(
+        text="ge<Stamm>t",
+        pattern="v",
+        roles={"v": "<VERB, VerbForm=Part, form_starts=ge, form_ends=t>"},
+    )
+
+    assert match_dependencies("default", default_est, None, make_analysis("cheapest", "cheap", morph={"Degree": "Sup"}), None, set())
+    assert not match_dependencies("default", default_est, None, make_analysis("easiest", "easy", morph={"Degree": "Sup"}), None, set())
+    assert not match_dependencies("default", default_est, None, make_analysis("largest", "large", morph={"Degree": "Sup"}), None, set())
+    assert not match_dependencies("default", default_est, None, make_analysis("biggest", "big", morph={"Degree": "Sup"}), None, set())
+    assert not match_dependencies("default", default_est, None, make_analysis("best", "good", morph={"Degree": "Sup"}), None, set())
+
+    assert match_dependencies("cvc", cvc_est, None, make_analysis("biggest", "big", morph={"Degree": "Sup"}), None, set())
+    assert not match_dependencies("cvc", cvc_est, None, make_analysis("tallest", "tall", morph={"Degree": "Sup"}), None, set())
+
+    assert match_dependencies("ge", ge_part, None, make_analysis("gemacht", "machen", pos="VERB", morph={"VerbForm": "Part"}), None, set())
+    assert not match_dependencies("ge", ge_part, None, make_analysis("besucht", "besuchen", pos="VERB", morph={"VerbForm": "Part"}), None, set())
+
+    with pytest.raises(ValueError, match="Invalid regex"):
+        check_declaration("v", {"v": "<VERB, form_regex=/[unclosed/>"})
+
+    # Declarative form_from_lemma stem-transform rules
+    ffl_est = SimpleNamespace(text="the <adjective>-est", pattern="q", roles={"q": "<ADJ, Degree=Sup, form_from_lemma=:+est>"})
+    ffl_cvc = SimpleNamespace(text="the <short adjective>-est", pattern="q", roles={"q": "<ADJ, Degree=Sup, form_from_lemma=:(double)+est>"})
+    ffl_nl_te = SimpleNamespace(text="<stam>+ten", pattern="v", roles={"v": "<VERB, Tense=Past, form_from_lemma=-en:+ten>"})
+    assert match_dependencies("est", ffl_est, None, make_analysis("smallest", "small", morph={"Degree": "Sup"}), None, set())
+    assert not match_dependencies("est", ffl_est, None, make_analysis("biggest", "big", morph={"Degree": "Sup"}), None, set())
+    assert match_dependencies("cvc", ffl_cvc, None, make_analysis("biggest", "big", morph={"Degree": "Sup"}), None, set())
+    assert not match_dependencies("cvc", ffl_cvc, None, make_analysis("tallest", "tall", morph={"Degree": "Sup"}), None, set())
+    assert match_dependencies("nl", ffl_nl_te, None, make_analysis("werkten", "werken", pos="VERB", morph={"Tense": "Past"}), None, set())
+    assert not match_dependencies("nl", ffl_nl_te, None, make_analysis("aten", "eten", pos="VERB", morph={"Tense": "Past"}), None, set())
+    with pytest.raises(ValueError, match="Invalid form_from_lemma"):
+        check_declaration("v", {"v": "<VERB, form_from_lemma=badrule>"})

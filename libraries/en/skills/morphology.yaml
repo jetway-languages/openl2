@@ -85,6 +85,10 @@ concept_sets:
       - predicate -[obj]-> object; object << predicate
     predicate: did
     object: <NOUN|PROPN|PRON>
+  - id: fell
+    text: fell
+    realizes_concept: fall
+    decomposition: '[fell](concept:fall)'
 - name: Past simple regular verbs
   kind: skill
   skill:
@@ -94,9 +98,9 @@ concept_sets:
       changes and irregular forms need separate preparation.
   concepts:
   - id: past-simple-regular-verbs-dbc2a7bd45-verb-ed-16740d6ef6
-    text: verb-ed
+    text: <verb>-ed
     pattern: verb
-    verb: <VERB, Tense=Past, VerbForm=Fin>
+    verb: <VERB, Tense=Past, VerbForm=Fin, form_from_lemma=:+ed>
 - name: Regular plural nouns
   kind: skill
   skill:
@@ -104,18 +108,18 @@ concept_sets:
     name: Regular plural nouns
   concepts:
   - id: regular-plural-nouns-9d2c97467f-noun-s-b5c8d24739
-    text: noun-s
+    text: <noun>-s
     pattern: noun
-    noun: <NOUN, Number=Plur, lemma!=people|person|child|man|woman>
+    noun: <NOUN, Number=Plur, form_from_lemma=:+s>
   - id: noun-es-50e88f5259
-    text: noun-es
+    text: <noun>-es
     pattern: noun
-    noun: boxes/buses/dishes/potatoes/tomatoes
+    noun: <NOUN, Number=Plur, form_from_lemma=:+es>
   - id: plural-consonant-y
-    text: noun-ies
+    text: <noun>-ies
     sense: plural of a count noun whose singular ends in consonant plus y
     pattern: noun
-    noun: cities
+    noun: <NOUN, Number=Plur, form_from_lemma=-y:+ies>
 - name: Possessive 's
   kind: skill
   skill:
@@ -156,13 +160,13 @@ concept_sets:
     subject: I
     verb: <VERB, VerbForm=Fin, Tense=Pres>
   - id: present-simple-conjugation-0f74281df9-he-she-it-verb-s-6f9f364915
-    text: <third person pronoun> Verb
+    text: <third person pronoun> <verb>
     pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]->
       not/n't
     subject: he/she/it
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
   - id: present-simple-singular-noun-s
-    text: <singular noun phrase> Verb
+    text: <singular noun phrase> <verb>
     sense: Use the regular present -s form with a singular noun-phrase subject denoting a person or thing.
       This target excludes verbs requiring -es, -ies or an irregular form
     pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]->
@@ -170,14 +174,14 @@ concept_sets:
     subject: <NOUN|PROPN, effective_person=3, effective_number=Sing>
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
   - id: present-3sg-es
-    text: he/she/it verb-es
-    sense: Third-person singular present with the taught -es spelling class, including finish and the
-      bounded go spelling subcase. Not a rule for every verb ending in o; do is separately taught as does
+    text: he/she/it <verb>-es
+    sense: third-person singular present tense adding -es to verbs ending in sibilants or -o (such as
+      finish or go)
     pattern: verb -[nsubj]-> subject; subject << verb
     subject: <PRON|NOUN|PROPN>
     verb: <VERB, lemma=finish|go|watch|wash|pass|teach, Tense=Pres, VerbForm=Fin>
   - id: present-3sg-ies
-    text: he/she/it verb-ies
+    text: he/she/it <verb>-ies
     sense: 'Third-person singular present for a base verb ending in a consonant followed by y: remove
       the final y before ies. The stem is the remaining part of the base verb; study becomes studies and
       try becomes tries. Vowel plus y keeps y and adds s'
@@ -318,32 +322,6 @@ concept_sets:
     subject: you/we/they
     copula: '''re'
     predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
-  - id: i-am-2
-    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
-    subject: I
-    be: am
-    text: I am <predicate>
-  - id: she-is
-    aliases:
-    - she-is-2
-    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
-    subject: she
-    be: is
-    text: she is <predicate>
-  - id: singular-is
-    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
-    subject: <NOUN|PROPN, effective_person=3, effective_number=Sing>
-    be: is
-    text: <singular subject> is
-  - id: plural-are
-    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
-    subject: <NOUN|PROPN|PRON, effective_number=Plur>
-    be: are
-    text: <plural subject> are <predicate>
 - name: Present be negation
   kind: skill
   skill:
@@ -459,7 +437,7 @@ concept_sets:
     subject: <NOUN|PROPN, effective_number=Sing>
     verb: <VERB, VerbForm=Fin, Tense=Past>
   - id: past-simple-statement
-    text: Subject <past verb>
+    text: <subject> <past verb>
     sense: Affirmative simple past with a lexical verb for any subject; excludes past be and perfect auxiliaries
     pattern:
       any_of:
@@ -541,12 +519,12 @@ concept_sets:
       spelling classes, irregular forms and more comparisons are separate.
   concepts:
   - id: comparative-default-er
-    text: adjective-er
+    text: <adjective>-er
     sense: Comparative degree of an eligible short gradable adjective whose base spelling is unchanged
       before er, such as small or cheap. Excludes final e, consonant plus y, final consonant doubling
       and irregular comparison
     pattern: adj
-    adj: <ADJ, Degree=Cmp>
+    adj: <ADJ, Degree=Cmp, form_from_lemma=:+er>
 - name: Going to for plans
   kind: skill
   skill:
@@ -554,7 +532,7 @@ concept_sets:
     name: Going to for plans
   concepts:
   - id: going-to-for-plans-01f7adb423-i-am-going-to-verb-5582ebd2d6
-    text: First person present be going to <verb phrase>
+    text: <first person present be> going to <verb phrase>
     pattern: going -[nsubj]-> subject; going -[aux]-> be; going -[xcomp]-> action; action -[mark]-> to;
       subject << be; be << going; going << to; to << action
     subject: I
@@ -647,10 +625,10 @@ concept_sets:
     name: Forming adverbs with -ly
   concepts:
   - id: manner-regular-ly
-    text: adjective-ly
+    text: <adjective>-ly
     sense: derive a manner adverb by adding -ly to a prepared adjective whose stem stays unchanged
     pattern: adv
-    adv: quickly/slowly
+    adv: <ADV, form_from_lemma=:+ly>
 - name: Past continuous
   kind: skill
   skill:
@@ -680,7 +658,7 @@ concept_sets:
     name: Present perfect with have/has
   concepts:
   - id: present-perfect-have
-    text: Subject have <perfect participle>
+    text: <subject> have <perfect participle>
     sense: Relate a completed event or experience to the present with a non-third-person-singular subject
       (I, you, we, they, or plural noun), have, and a past participle
     pattern:
@@ -695,8 +673,8 @@ concept_sets:
     copula: been
   - id: he-she-it-has-past-participle-f6172942c3
     text: <subject> has/'s <perfect participle>
-    sense: Relate a completed event to the present with a third-person singular subject, has or contracted
-      has, and a separately prepared past participle
+    sense: relates a completed event to the present with a third-person singular subject, has/'s, and
+      a past participle
     pattern:
       any_of:
       - predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary <<
@@ -720,10 +698,11 @@ concept_sets:
       - quality -[det]-> article; article << quality
       - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
     article: the
-    quality: <ADJ, Degree=Sup>
+    quality: <ADJ, Degree=Sup, form_from_lemma=:+est>
     noun: <NOUN|PROPN>
+    sense: forms the regular superlative by adding -est to an unchanged short adjective stem with the
   - id: the-most-adjective
-    text: the most adjective
+    text: the most <adjective>
     pattern:
       any_of:
       - quality -[det]-> article; article << degree; degree << quality; quality -[advmod]-> degree
@@ -735,36 +714,35 @@ concept_sets:
     degree: most
   - id: superlative-consonant-y
     text: the <adjective>-iest
-    sense: superlative of an adjective ending in consonant plus y
+    sense: forms the regular superlative of an adjective ending in consonant plus -y by changing -y to
+      -iest with the
     pattern:
       any_of:
       - quality -[det]-> article; article << quality
       - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
     article: the
-    quality: <ADJ, Degree=Sup>
+    quality: <ADJ, Degree=Sup, form_from_lemma=-y:+iest>
     noun: <NOUN|PROPN>
   - id: superlative-final-e-st
     text: the <adjective>-st
-    sense: Superlative of a selected adjective ending in e, here large or late; append st without adding
-      another e, and retain the definite article
+    sense: forms the regular superlative of an adjective ending in -e by adding -st with the
     pattern:
       any_of:
       - quality -[det]-> article; article << quality
       - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
     article: the
-    quality: <ADJ, Degree=Sup>
+    quality: <ADJ, Degree=Sup, form_from_lemma=-e:+st>
     noun: <NOUN|PROPN>
   - id: superlative-doubled-consonant-est
     text: the <short adjective>-est
-    sense: Superlative of a selected short stressed consonant-vowel-consonant adjective, here big or hot;
-      the stem has its final consonant doubled before est. Retain the definite article; excludes final
-      w, x, y and other spelling classes
+    sense: forms the regular superlative of a short stressed CVC adjective by doubling the final consonant
+      before -est with the
     pattern:
       any_of:
       - quality -[det]-> article; article << quality
       - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
     article: the
-    quality: <ADJ, Degree=Sup>
+    quality: <ADJ, Degree=Sup, form_from_lemma=:(double)+est>
     noun: <NOUN|PROPN>
 - name: Irregular manner adverbs
   kind: skill
@@ -884,65 +862,51 @@ concept_sets:
     quality: <ADJ>
     degree: more
   - id: comparative-y-ier
-    text: adjective-ier
+    text: <adjective>-ier
     sense: Comparative of a selected adjective ending in consonant plus y, such as easy or happy; replace
       y with ier, with the stem denoting the base without y
     pattern: adj
-    adj: easier/happier
+    adj: <ADJ, Degree=Cmp, form_from_lemma=-y:+ier>
   - id: comparative-final-e-r
-    text: adjective-r
+    text: <adjective>-r
     sense: Comparative of an eligible adjective ending in e, here large or late; append r without adding
       another e
     pattern: adj
-    adj: larger/later
+    adj: <ADJ, Degree=Cmp, form_from_lemma=-e:+r>
   - id: comparative-doubled-consonant-er
-    text: adjective-doubled-er
+    text: <short adjective>-er
     sense: Comparative of a selected short stressed consonant-vowel-consonant adjective, here big or hot;
       the stem is the base with its final consonant doubled before er. Excludes final w, x, y, unstressed
       endings and other spelling classes
     pattern: adj
-    adj: bigger/hotter
+    adj: <ADJ, Degree=Cmp, form_from_lemma=:(double)+er>
 - name: Past spelling after final e
   kind: skill
   skill:
     type: morphology
     name: Past spelling after final e
-    description: Form the regular past of a base ending in e by adding d; selected providers are arrive
-      and invite. This spelling operation does not determine the subject or grammatical function.
+    description: Form the regular past of a verb ending in -e by adding -d.
   concepts:
   - id: past-final-e
-    text: verb-d
+    text: <verb>-d
     sense: regular past spelling after a verb base ending in e, retaining the final e and adding d; selected
       examples arrive and invite
     pattern: verb
-    verb: arrived/decided/invited/liked
+    verb: <VERB, Tense=Past, VerbForm=Fin, form_from_lemma=-e:+d>
 - name: Past spelling with a doubled final consonant
   kind: skill
   skill:
     type: morphology
     name: Past spelling with a doubled final consonant
-    description: Double the final consonant of a selected one-syllable stressed consonant-vowel-consonant
-      verb before ed. Selected providers are drop and stop. Excludes final w, x and y, unstressed or multisyllabic
-      extensions and dialect-sensitive classes.
+    description: Double the final consonant of a stressed CVC verb before adding -ed (excluding final
+      w, x, y).
   concepts:
   - id: past-final-double
-    text: verb-doubled-ed
+    text: <short verb>-ed
     sense: regular past spelling with a doubled final consonant; the stem is the base plus its repeated
       final consonant, as dropp or stopp
     pattern: verb
-    verb: dropped/stopped
-- name: Exact past form of fall
-  kind: skill
-  skill:
-    type: morphology
-    name: Exact past form of fall
-    description: Recall fell as the finite simple-past form of fall, moving down without control; this
-      does not introduce the participle fallen.
-  concepts:
-  - id: fell
-    text: fell
-    realizes_concept: fall
-    decomposition: '[fell](concept:fall)'
+    verb: <VERB, Tense=Past, VerbForm=Fin, form_from_lemma=:(double)+ed>
 - name: Past spelling after consonant y
   kind: skill
   skill:
@@ -952,11 +916,11 @@ concept_sets:
       final y with ied; exclude vowel-y verbs such as play.
   concepts:
   - id: past-consonant-y
-    text: verb-ied
+    text: <verb>-ied
     sense: The stem is a consonant-y base with its final y removed, as stud from study and tr from try;
       add ied for the finite past
     pattern: verb
-    verb: studied/tried
+    verb: <VERB, Tense=Past, VerbForm=Fin, form_from_lemma=-y:+ied>
 - name: Going to negatives
   kind: skill
   skill:
@@ -995,7 +959,7 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     negative: not
   - id: going-negative-are
-    text: Subject are not going to <verb phrase>
+    text: <subject> are not going to <verb phrase>
     sense: Negative future intention with you, we, they, or a plural subject and are not going to + base
       verb
     pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]->
@@ -1012,19 +976,17 @@ concept_sets:
   skill:
     type: morphology
     name: Regular past participles
-    description: Form regular past participles for separately taught perfect or passive constructions;
-      excludes finite simple-past use. Selected classes retain the unchanged base plus ed or retain final
-      e plus d; other spelling classes require separate preparation.
+    description: Form regular past participles with -ed or -d for perfect and passive constructions.
   concepts:
   - id: participle-regular-ed
-    text: participle-ed
+    text: <verb>-ed
     sense: Past participle of a regular verb retaining its base and adding ed, selected work cook finish
       visit wait play walk call. Not a finite simple-past use; final-e, consonant-y and doubled-consonant
       classes require separate preparation
     pattern: part
     part: <VERB, lemma=check|cook|finish|switch|visit|work, Tense=Past, VerbForm=Part>
   - id: participle-final-e
-    text: participle-d
+    text: <verb>-d
     sense: Regular past participle after a verb base ending in e, retaining the e and adding d; selected
       live arrive invite prepare. Excludes finite simple-past use
     pattern: part
@@ -1034,92 +996,75 @@ concept_sets:
   skill:
     type: morphology
     name: Common irregular past participles
-    description: Recall exact past participles with their actual lexical or copular meanings for separately
-      taught compound constructions. Similar spelling to a finite past form does not erase the distinct
-      grammatical function.
+    description: Form irregular past participles for perfect and passive constructions.
   concepts:
   - id: participle-been
     text: been
-    sense: Exact past participle of copular be in a separately taught perfect construction. Here denotes
-      a prior state or location; have or has been to a place expresses a completed visit with return,
-      not current absence as in gone. This copular morphology has no lexical go or possession have realization;
-      excludes passive auxiliary been and finite was or were
+    sense: past participle of be in perfect constructions denoting a prior state, location, or completed
+      visit
   - id: participle-done
     text: done
-    sense: Exact past participle of do when it means perform an action or activity, selected after a separately
-      taught perfect auxiliary; excludes finite simple-past use
+    sense: past participle of do meaning perform an action or activity
     realizes_concept: do
     decomposition: '[done](concept:do)'
   - id: participle-eaten
     text: eaten
-    sense: Exact past participle of eat food, selected after a separately taught perfect auxiliary; excludes
-      finite simple-past use
+    sense: past participle of eat meaning consume food
     realizes_concept: eat
     decomposition: '[eaten](concept:eat)'
   - id: participle-seen
     text: seen
-    sense: Exact past participle of see when it means visually perceive, selected after a separately taught
-      perfect auxiliary; excludes finite simple-past use
+    sense: past participle of see meaning visually perceive
     realizes_concept: see
     decomposition: '[seen](concept:see)'
   - id: participle-taken
     text: taken
-    sense: Exact past participle of take when it means use transport, selected after a separately taught
-      perfect auxiliary; excludes finite simple-past use
+    sense: past participle of take when using transport
     realizes_concept: take-transport
     decomposition: '[taken](concept:take-transport)'
   - id: participle-written
     text: written
-    sense: Exact past participle of write words on paper or a screen, selected after a separately taught
-      perfect auxiliary; excludes finite simple-past use
+    sense: past participle of write meaning produce text
     realizes_concept: write
     decomposition: '[written](concept:write)'
   - id: participle-bought
     text: bought
-    sense: Exact past participle of buy when it means purchase, selected after a separately taught perfect
-      auxiliary; excludes finite simple-past use
+    sense: past participle of buy meaning purchase
     realizes_concept: buy
     decomposition: '[bought](concept:buy)'
   - id: participle-found
     text: found
-    sense: Exact past participle of find when discovering where someone or something is, selected by a
-      separately taught compound construction. Excludes the finite simple-past function
+    sense: past participle of find meaning discover or locate
     realizes_concept: find-discover
     decomposition: '[found](concept:find-discover)'
   - id: participle-lost
     text: lost
-    sense: Exact past participle of lose when unable to find an object previously possessed, selected
-      by a separately taught compound construction. Excludes the finite simple-past function
+    sense: past participle of lose meaning no longer have or be unable to find
     realizes_concept: lose
     decomposition: '[lost](concept:lose)'
   - id: participle-sent
     text: sent
-    sense: Exact past participle of send a message or item, selected by a separately taught compound construction.
-      Excludes the finite simple-past function
+    sense: past participle of send meaning dispatch a message or item
     realizes_concept: send
     decomposition: '[sent](concept:send)'
   - id: participle-left
     text: left
-    sense: Exact past participle of leave when departing from a place; excludes leaving objects behind,
-      selected by a separately taught compound construction. Excludes the finite simple-past function
+    sense: past participle of leave meaning depart from a place
     realizes_concept: leave
     decomposition: '[left](concept:leave)'
   - id: participle-brought
     text: brought
-    sense: Exact past participle of bring someone or something to a place, selected by a separately taught
-      compound construction. Excludes the finite simple-past function
+    sense: past participle of bring meaning carry or accompany to a place
     realizes_concept: bring
     decomposition: '[brought](concept:bring)'
   - id: participle-made
     text: made
-    sense: Exact past participle of make when creating or producing something for separately taught compound
-      or passive constructions; excludes finite simple-past use
+    sense: past participle of make meaning create or produce
     realizes_concept: make
     decomposition: '[made](concept:make)'
   - id: participle-built
     text: built
-    sense: Exact past participle of build when constructing something for separately taught compound or
-      passive constructions; excludes finite simple-past use
+    sense: past participle of build meaning construct
     realizes_concept: build
     decomposition: '[built](concept:build)'
 - name: Future states with will be
@@ -1150,7 +1095,7 @@ concept_sets:
     name: Present simple agreement with plural noun phrases
   concepts:
   - id: present-plural-noun
-    text: <plural noun phrase> Verb
+    text: <plural noun phrase> <verb>
     sense: Use the base present-tense form after a plural noun phrase
     pattern:
       any_of:
@@ -1159,36 +1104,3 @@ concept_sets:
     subject: <NOUN|PROPN, effective_number=Plur>
     verb: <VERB, VerbForm=Fin, Tense=Pres>
     rel: who/which/that
-- name: Present with she
-  kind: skill
-  skill:
-    type: morphology
-    name: Present with she
-  concepts:
-  - id: she-present
-    pattern: verb -[nsubj]-> subject; subject << verb
-    subject: she
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
-    text: she present
-- name: Present progressive
-  kind: skill
-  skill:
-    type: morphology
-    name: Present progressive
-  concepts:
-  - id: progressive
-    pattern: verb -[aux]-> be; be << verb
-    be: am/is/are
-    verb: <VERB, VerbForm=Part, Tense=Pres>
-    text: progressive
-- name: Present with a plural subject
-  kind: skill
-  skill:
-    type: morphology
-    name: Present with a plural subject
-  concepts:
-  - id: plural-present
-    pattern: verb -[nsubj]-> subject; subject << verb
-    subject: <NOUN|PROPN|PRON, effective_number=Plur>
-    verb: <VERB, VerbForm=Fin|Inf>
-    text: plural present

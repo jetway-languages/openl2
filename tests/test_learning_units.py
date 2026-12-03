@@ -435,3 +435,12 @@ def test_teaching_ownership_wins_over_support_membership_for_load_and_preparatio
     rejected = validate_material_derivation(inventory, "[tea](concept:tea)", prepared=set())
     assert "unprepared_concept" in {issue.code for issue in rejected.issues}
     assert not validate_material_derivation(inventory, "[Anna](concept:anna)", prepared=set()).issues
+
+
+def test_placeholder_ranges_optional_affix_hyphens():
+    assert placeholder_ranges("<verb>-ed", "cooked") == ((0, 4),)
+    assert placeholder_ranges("<noun>-ies", "cities") == ((0, 3),)
+    assert placeholder_ranges("he/she/it <verb>-es", "she finishes") == ((4, 10),)
+    assert placeholder_ranges("un-<adjective>", "unhappy") == ((2, 7),)
+    assert placeholder_ranges("re-<verb>", "rewrite") == ((2, 7),)
+    assert placeholder_ranges("re-<verb>", "re-enter") == ((3, 8),)

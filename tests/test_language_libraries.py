@@ -14,8 +14,10 @@ from openl2.courses.analyzers import (
     is_analyzer_registered,
     register_analyzer,
 )
+from openl2.courses.annotation_validation import validate_annotation
 from openl2.courses.cli import app
 from openl2.courses.context import resolve_course_contexts
+from openl2.courses.inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource
 from openl2.courses.inventory_storage import inventory_paths, load_inventory
 from openl2.courses.libraries import (
     LibraryManifest,
@@ -25,6 +27,13 @@ from openl2.courses.libraries import (
     resolve_library_dir,
     validate_library,
     version_satisfies,
+)
+from openl2.courses.library_operations import (
+    LibraryWorkspace,
+    MergeLibraryConceptsOp,
+    MoveLibrarySkillToLocalOp,
+    RenameLibraryConceptOp,
+    UpdateLibraryConceptOp,
 )
 from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 
@@ -77,13 +86,13 @@ def _write_mini_library(root: Path, lang: str = "de", version: str = "1.0.0", pr
     }))
     (lib / "skills" / "syntax.yaml").write_text(yaml.safe_dump({
         "concept_sets": [{
-            "name": "Simple clauses",
+            "name": "Einfache Sätze",
             "kind": "skill",
-            "skill": {"type": "syntax", "name": "Simple clauses"},
+            "skill": {"type": "syntax", "name": "Einfache Sätze"},
             "concepts": [{
                 "id": "verb-obj",
-                "text": "Verb Objekt",
-                "sense": "transitive verb with object",
+                "text": "<Verb> <Objekt>",
+                "sense": "transitives Verb mit direktem Objekt",
                 "pattern": "verb -[obj]-> obj; verb << obj",
                 "verb": "<VERB>",
                 "obj": "<NOUN>",
@@ -509,3 +518,275 @@ def test_english_provider_specificity_shared_office_id_and_jetway_set_prereqs() 
     a1_payload = course_inventory_payload(compile_level_export(openl2_root / "courses" / "cefr" / "en" / "a1"))
     for cs in a1_payload["concept_sets"]:
         assert all(not dep.startswith("concept:") for dep in cs["depends_on_concept_set_keys"])
+
+
+def test_library_skill_audit_rules(tmp_path: Path) -> None:
+    lib = _write_mini_library(tmp_path, lang="fr")
+    (lib / "lexicon" / "p.yaml").write_text(yaml.safe_dump({
+        "concept_sets": [{
+            "name": "PlaceNoun",
+            "kind": "lexical",
+            "concepts": [{"id": "cafe", "text": "le café", "sense": "établissement où l'on boit du café", "pos": "noun"}],
+        }]
+    }, allow_unicode=True))
+    (lib / "skills" / "syntax.yaml").write_text(yaml.safe_dump({
+        "concept_sets": [{
+            "name": "Question frames A1",
+            "kind": "skill",
+            "skill": {"type": "syntax", "name": "Question frames A1"},
+            "concepts": [
+                {
+                    "id": "camel-and-pacing",
+                    "text": "comment <EstForm> <personne>",
+                    "sense": "demande une description ; première réalisation enseignée : est",
+                    "pattern": "verb -[nsubj]-> subj; verb << subj",
+                    "verb": "<VERB>",
+                    "subj": "<PlaceNoun>",
+                },
+                {
+                    "id": "dup-and-english",
+                    "text": "qui <NOUN|PROPN>",
+                    "sense": "express a question about someone with the verb and subject",
+                    "pattern": "v -[nsubj]-> s; v << s",
+                    "v": "<VERB>",
+                    "s": "<PlaceNoun>",
+                },
+                {
+                    "id": "dup-no-sense-a",
+                    "text": "<verbe> <auxiliaire>",
+                    "pattern": "v -[nsubj]-> s; v -[aux]-> a; s << v",
+                    "v": "<VERB>",
+                    "s": "<NOUN>",
+                    "a": "<AUX>",
+                },
+                {
+                    "id": "dup-no-sense-b",
+                    "text": "<auxiliaire> <verbe>",
+                    "pattern": "verb -[aux]-> aux; verb -[nsubj]-> subj; subj << verb",
+                    "verb": "<VERB>",
+                    "subj": "<NOUN>",
+                    "aux": "<AUX>",
+                },
+                {
+                    "id": "disconnected-and-vacuous",
+                    "text": "<nombre>",
+                    "sense": "forme un nombre composé",
+                    "pattern": {"any_of": ["b -[cc]-> c; a << c; c << b", "a"]},
+                    "a": "<NUM>",
+                    "b": "<NUM>",
+                    "c": "et",
+                },
+            ],
+        }]
+    }, allow_unicode=True))
+
+    _, issues = validate_library(lib)
+    rules = {i.rule for i in issues}
+    assert {
+        "library-skill-signature",
+        "library-duplicate-pattern",
+        "library-pattern-disconnected-role",
+        "library-pattern-vacuous",
+        "library-pattern-provider-role",
+        "library-target-language",
+        "library-pacing-leakage",
+    } <= rules
+
+    cli_res = CliRunner().invoke(app, ["library", "validate", str(lib)])
+    assert cli_res.exit_code == 0, cli_res.output
+    assert "[WARN] library-duplicate-pattern:" in cli_res.output
+
+
+def test_library_workspace_cross_course_refactor_ops(tmp_path: Path) -> None:
+    libs_root = tmp_path / "libraries"
+    lib = _write_mini_library(libs_root, lang="de", version="1.0.0")
+    (lib / "skills" / "syntax.yaml").write_text(yaml.safe_dump({
+        "concept_sets": [
+            {
+                "name": "Einfache Sätze",
+                "kind": "skill",
+                "skill": {"type": "syntax", "name": "Einfache Sätze"},
+                "concepts": [
+                    {
+                        "id": "verb-obj",
+                        "text": "<Verb> <Objekt>",
+                        "sense": "transitives Verb mit direktem Objekt",
+                        "pattern": "verb -[obj]-> obj; verb << obj",
+                        "verb": "<VERB>",
+                        "obj": "<NOUN>",
+                    },
+                    {
+                        "id": "verb-obj-dup",
+                        "text": "<Verb> <Objekt>",
+                        "sense": "transitives Verb mit direktem Objekt",
+                        "pattern": "verb -[obj]-> obj; verb << obj",
+                        "verb": "<VERB>",
+                        "obj": "<NOUN>",
+                    },
+                ],
+            },
+            {
+                "name": "Lokale Übung",
+                "kind": "skill",
+                "skill": {"type": "syntax", "name": "Lokale Übung"},
+                "concepts": [
+                    {
+                        "id": "local-only-skill",
+                        "text": "<Subjekt> <Verb>",
+                        "sense": "einfacher Aussagesatz",
+                        "pattern": "verb -[nsubj]-> subj; subj << verb",
+                        "verb": "<VERB>",
+                        "subj": "<NOUN>",
+                    }
+                ],
+            },
+        ]
+    }, allow_unicode=True))
+
+    courses_root = tmp_path / "courses"
+    c1 = courses_root / "demo-de"
+    (c1 / "tasks").mkdir(parents=True)
+    (c1 / "course.yaml").write_text(yaml.safe_dump({
+        "course_id": "demo-de",
+        "name": "Demo DE",
+        "framework_id": "demo",
+        "default_track": "de",
+        "default_level": "main",
+        "instruction_language": "en",
+        "uses_library": "de@^1.0",
+    }))
+    (c1 / "tasks.yaml").write_text("tasks:\n- t1\n")
+    (c1 / "tasks" / "t1.yaml").write_text(yaml.safe_dump({
+        "task": "t1",
+        "lessons": [{
+            "type": "core",
+            "title": "Test",
+            "concepts": ["verb-obj", "verb-obj-dup", "local-only-skill"],
+            "exercises": [
+                {
+                    "type": "presentation",
+                    "id": "EX1",
+                    "presentation_concepts": ["verb-obj"],
+                    "text": "Kaffee trinken",
+                    "annotated_text": "[[Kaffee trinken](concept:verb-obj-dup)](concept:verb-obj)",
+                },
+                {
+                    "type": "presentation",
+                    "id": "EX2",
+                    "presentation_concepts": ["verb-obj-dup"],
+                    "text": "Kaffee",
+                    "annotated_text": "[Kaffee](concept:verb-obj-dup)",
+                },
+            ],
+        }],
+    }, allow_unicode=True))
+
+    ws = LibraryWorkspace(lib, courses_root)
+
+    # 1. Merge collapses self-nested annotations and warns when a presentation loses all targets
+    merge_res = ws.apply(MergeLibraryConceptsOp(source_id="verb-obj-dup", target_id="verb-obj"))
+    assert str(c1) in merge_res.updated_courses
+    assert any("EX2" in w for w in merge_res.warnings)
+    t1_text = (c1 / "tasks" / "t1.yaml").read_text(encoding="utf-8")
+    assert "[[Kaffee trinken](concept:verb-obj)](concept:verb-obj)" not in t1_text
+    assert "[Kaffee trinken](concept:verb-obj)" in t1_text
+
+    # 2. Rename updates library + dependent course
+    ws.apply(RenameLibraryConceptOp(old_id="verb-obj", new_id="verb-akk-obj"))
+    assert "concept:verb-akk-obj" in (c1 / "tasks" / "t1.yaml").read_text(encoding="utf-8")
+
+    # 3. Update concept text/sense in place
+    ws.apply(UpdateLibraryConceptOp(concept_id="verb-akk-obj", sense="transitives Verb mit Akkusativobjekt"))
+    assert "Akkusativobjekt" in (lib / "skills" / "syntax.yaml").read_text(encoding="utf-8")
+
+    # 4. MoveLibrarySkillToLocalOp moves skill to target course local_concepts.yaml
+    ws.apply(MoveLibrarySkillToLocalOp(skill_name="Lokale Übung", target_course_dirs=(str(c1),)))
+    assert "local-only-skill" not in (lib / "skills" / "syntax.yaml").read_text(encoding="utf-8")
+    assert "local-only-skill" in (c1 / "local_concepts.yaml").read_text(encoding="utf-8")
+
+
+def test_closure_baseline_edges_and_display_text_wiring(tmp_path: Path) -> None:
+    lib = tmp_path / "libraries" / "it"
+    (lib / "skills").mkdir(parents=True)
+    (lib / "library.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "language": "it",
+                "version": "1.0.0",
+                "closure_baseline_edges": [
+                    {"head_pos": ["VERB"], "relation": "obj", "dep_pos": ["NOUN"]},
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (lib / "skills" / "syntax.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "concept_sets": [
+                    {
+                        "name": "Infinito",
+                        "kind": "skill",
+                        "skill": {"name": "Verbo con infinito", "type": "syntax"},
+                        "concepts": [
+                            {
+                                "id": "verb-inf",
+                                "text": "verbo + infinito",
+                                "display_text": "<verbo> <infinito>",
+                                "sense": "verb followed by infinitive",
+                                "pattern": "v -[xcomp]-> inf",
+                                "v": "<VERB>",
+                                "inf": "<VERB, VerbForm=Inf>",
+                            }
+                        ],
+                    }
+                ]
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    manifest, loaded = load_library(lib)
+    assert len(manifest.closure_baseline_edges) == 1
+    assert len(loaded.closure_baseline_edges) == 1
+    assert loaded.closure_baseline_edges[0].relation == "obj"
+    assert loaded.concept_sets[0].concepts[0].display_text == "<verbo> <infinito>"
+
+    # Closure baseline edge licenses unmarked VERB -[obj]-> NOUN, while VERB -[xcomp]-> VERB still fails without a Skill
+    inv = CourseInventoryAuthoringSource(
+        course="demo-it",
+        language="it",
+        closure_baseline_edges=[ClosureBaselineEdge(head_pos=("VERB",), relation="obj", dep_pos=("NOUN",))],
+        concept_sets=[
+            {
+                "name": "Lexical",
+                "kind": "lexical",
+                "concepts": [
+                    {"id": "bere", "text": "bere", "pos": "verb", "sense": "to drink"},
+                    {"id": "caffe", "text": "caffè", "pos": "noun", "sense": "coffee"},
+                    {"id": "volere", "text": "volere", "pos": "verb", "sense": "to want"},
+                    {"id": "andare", "text": "andare", "pos": "verb", "sense": "to go"},
+                ],
+            }
+        ],
+    ).compile()
+    obj_analysis = LinguisticAnalysis(
+        text="bevo caffè",
+        tokens=[
+            AnalysisToken(text="bevo", start=0, end=4, pos="VERB", lemma="bere", dependency="root", head_start=0),
+            AnalysisToken(text="caffè", start=5, end=10, pos="NOUN", lemma="caffè", dependency="obj", head_start=0),
+        ],
+    )
+    obj_res = validate_annotation(inv, "[bevo](concept:bere) [caffè](concept:caffe)", level="main", analysis=obj_analysis)
+    assert not any(i.code == "unmatched_dependency" for i in obj_res.issues)
+
+    xcomp_analysis = LinguisticAnalysis(
+        text="voglio andare",
+        tokens=[
+            AnalysisToken(text="voglio", start=0, end=6, pos="VERB", lemma="volere", dependency="root", head_start=0),
+            AnalysisToken(text="andare", start=7, end=13, pos="VERB", lemma="andare", dependency="xcomp", head_start=0),
+        ],
+    )
+    xcomp_res = validate_annotation(inv, "[voglio](concept:volere) [andare](concept:andare)", level="main", analysis=xcomp_analysis)
+    assert any(i.code == "unmatched_dependency" and "xcomp" in i.message for i in xcomp_res.issues)

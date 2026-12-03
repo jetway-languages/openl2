@@ -5,11 +5,8 @@ concept_sets:
     type: word_order
     name: Gern nach dem finiten Verb platzieren
     description: In bejahten Hauptsätzen mit vorangestelltem Subjekt und einem einzelnen finiten Tätigkeitsverb
-      steht gern nach der vorgegebenen passenden Verbform. Das Muster übt diese einfache Reihenfolge mit
-      verschiedenen Personen und Tätigkeiten, zunächst lesen und schwimmen, später essen und trinken.
-      Gern bezeichnet Freude an der Tätigkeit. Ergänzungen folgen getrennt; Personkonjugation, Fragen,
-      Verneinung, Verbklammern und andere mögliche Adverbpositionen sind nicht Teil dieser begrenzten
-      Stellungsübung.
+      steht gern nach der passenden Verbform. Das Muster übt diese einfache Reihenfolge mit verschiedenen
+      Personen und Tätigkeiten. Gern bezeichnet Freude an der Tätigkeit; Ergänzungen folgen getrennt.
   concepts:
   - id: gern-nach-vorgegebener-finiter-aktivitaet
     text: <Subjekt> <finites Verb> gern
@@ -44,7 +41,7 @@ concept_sets:
       dieser beiden Satzteile; die anschließenden Ergänzungen gehören zum jeweiligen vollständigen Frageausdruck.
   concepts:
   - id: migrated-das-finite-verb-in-ja-nein-fragen-vor-das-subjekt-stellen-4462ce3a45-verb-subjekt-4ae75810ac
-    text: <Verb, form=finite> <Subjekt>
+    text: <finites Verb> <Subjekt>
     pattern:
       any_of:
       - verb -[nsubj]-> subject; verb << subject
@@ -75,7 +72,7 @@ concept_sets:
       Verbs bleibt unabhängig davon am Ende.
   concepts:
   - id: subjekt-verb-zeitangabe
-    text: <FiniteSubject> <Zeitangabe>
+    text: <Subjekt und Verb> <Zeitangabe>
     pattern: verb -[obl|advmod]-> time; verb << time
     verb: <VERB, VerbForm=Fin>
     time: Uhr/morgen/gestern/heute/Montag/Dienstag/Mittwoch/Donnerstag/Freitag/Samstag/Sonntag
@@ -95,7 +92,7 @@ concept_sets:
     text: mögen <Akkusativ> nicht
     decomposition: '[mögen](concept:moegen-vorliebe) <Akkusativ> nicht'
     pattern: verb -[obj]-> item; verb -[advmod]-> neg; verb << item; item << neg
-    verb: <VERB>
+    verb: <VERB, lemma=mögen>
     item: <NOUN|PROPN|PRON>
     neg: nicht
 - name: Das Partizip im einfachen Perfektsatz ans Ende stellen
@@ -134,7 +131,7 @@ concept_sets:
       unabhängig von der lexikalischen Fragebedeutung und den Konjugationsformen.
   concepts:
   - id: w-frage-konstituentenfolge
-    text: <Fragewort> <QuestionBody>
+    text: <Fragewort> <Verb und Subjekt>
     pattern:
       any_of:
       - verb -[advmod|obj|obl|nsubj]-> wh; verb -[nsubj]-> subject; wh << verb
@@ -149,19 +146,14 @@ concept_sets:
   skill:
     type: word_order
     name: Nach einem vorangestellten Satzglied das Verb an zweiter Stelle verwenden
-    description: Eine bereits gewählte Zeit- oder Ortsangabe besetzt das erste Satzglied. Darauf folgen
-      das finite Verb und das Subjekt; weitere Ergänzungen stehen danach. Ein mehrwortiges erstes Satzglied
-      wie in Berlin oder am Dienstag zählt als eine Einheit. Die finite Personenform und die Bedeutung
-      der verwendeten Wörter werden getrennt vorbereitet. Zunächst werden einfache Aussagesätze mit einer
-      Zeit- oder Ortsangabe geübt, keine beliebigen eingebetteten Sätze. A2 erweitert die vorbereitete
-      Stellung ausdrücklich auf die Verweisadverbien deshalb und trotzdem als erstes Satzglied; deren
-      Folgerungs- bzw. Gegen-Erwartungsbedeutung gehört zu separat gelehrten function_words-Concepts.
-      Die ursprüngliche Zeit-/Ort-Einführung bleibt unverändert.
+    description: Eine vorangestellte Zeit- oder Ortsangabe oder ein Verweisadverb wie deshalb oder trotzdem
+      besetzt das erste Satzglied. Darauf folgen das finite Verb und das Subjekt; weitere Ergänzungen
+      stehen danach. Ein mehrwortiges erstes Satzglied wie in Berlin oder am Dienstag zählt als eine Einheit.
   concepts:
   - id: de2-v2-time-place
     text: <Satzglied> <Verb> <Subjekt>
-    sense: Ein vorbereitetes Satzglied, zunächst Zeit oder Ort und später deshalb oder trotzdem, steht
-      vor dem finiten Verb; das Subjekt folgt dem Verb
+    sense: ein vorangestelltes Satzglied wie eine Zeit- oder Ortsangabe oder deshalb/trotzdem steht vor
+      dem finiten Verb; das Subjekt folgt dem Verb
     pattern:
       any_of:
       - verb -[obl|advmod|dep|obj]-> front; verb -[nsubj]-> subject; front << verb; verb << subject

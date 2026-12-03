@@ -4,7 +4,7 @@ concept_sets:
   skill:
     type: syntax
     name: Soggetto e copula
-    description: Attach overt subjects and copula or auxiliary verbs to Italian predicates.
+    description: Collegare soggetti espliciti, copule e ausiliari ai predicati della frase italiana.
   concepts:
   - id: it-soggetto-copula
     sense: collega soggetto, copula e ausiliare al predicato nella frase italiana
@@ -21,8 +21,7 @@ concept_sets:
   skill:
     type: syntax
     name: Complementi obliqui e modificatori nominali
-    description: Attach prepositional, temporal, adverbial, and nominal modifiers to Italian clauses and
-      nouns.
+    description: Collegare complementi preposizionali, temporali, avverbiali e modificatori nominali alle proposizioni e ai nomi.
   concepts:
   - id: it-complemento-obliquo
     sense: collega complementi obliqui, di tempo, di luogo, avverbi e apposizioni al verbo o al nome
@@ -35,8 +34,7 @@ concept_sets:
   skill:
     type: syntax
     name: Oggetto e complementi del verbo
-    description: Attach direct objects, indirect clitic pronouns, and infinitival or clausal complements
-      to Italian verbs.
+    description: Collegare oggetti diretti, pronomi clitici indiretti e complementi infinitivi o frasali ai verbi.
   concepts:
   - id: it-oggetto-verbo
     sense: collega oggetto diretto, complemento indiretto e complementi verbali al verbo
@@ -49,8 +47,7 @@ concept_sets:
   skill:
     type: syntax
     name: Determinanti e aggettivi
-    description: Attach articles, possessives, demonstratives, numerals, and attributive adjectives to
-      Italian nouns.
+    description: Collegare articoli, possessivi, dimostrativi, numerali e aggettivi attributivi ai nomi.
   concepts:
   - id: it-determinanti-modificatori
     sense: collega articoli, dimostrativi, possessivi, numerali e aggettivi attributivi al nome
@@ -67,7 +64,7 @@ concept_sets:
   skill:
     type: syntax
     name: Coordinazione di elementi e frasi
-    description: Link coordinated words or clauses in Italian with a conjunction or comma.
+    description: Collegare parole o proposizioni coordinate con una congiunzione o una virgola.
   concepts:
   - id: it-coordinazione
     sense: collega parole o proposizioni coordinate nella frase italiana
@@ -176,20 +173,19 @@ concept_sets:
   - id: it2-negtu
     text: tu non <infinito>
     sense: divieto rivolto a una persona con il tu; non seguito dall’infinito anziché dalla forma affermativa
-    pattern: inf -[advmod]-> non; non << inf
+    pattern: inf -[advmod]-> non; non << inf; ! inf -[aux|aux:pass]-> _; ! inf -[mark|case]-> _
     non: non
     inf: <VERB, VerbForm=Inf>
-- name: Pronomi relativi B1 e forma passiva
+- name: Pronomi relativi indiretti e forma passiva
   kind: skill
   skill:
     type: syntax
-    name: Pronomi relativi B1 e forma passiva
-    description: Link clauses with preposition + cui and dove, and form passive sentences with essere
-      and venire.
+    name: Pronomi relativi indiretti e forma passiva
+    description: Collegare proposizioni con preposizione più cui e dove, e formare frasi passive con essere e venire.
   concepts:
   - id: relativo-preposizione-cui
     text: <nome> in/con/di/a cui <frase>
-    sense: introduce an indirect relative clause using a preposition followed by cui
+    sense: introduce una proposizione relativa indiretta usando una preposizione seguita da cui
     pattern:
       any_of:
       - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> in_p; head << in_p; in_p << cui_p
@@ -209,14 +205,14 @@ concept_sets:
     verb: <VERB|ADJ|NOUN>
   - id: relativo-dove
     text: <luogo> dove <frase>
-    sense: identify a place with a relative clause introduced by dove
+    sense: identifica un luogo mediante una proposizione relativa introdotta da dove
     pattern: place -[acl:relcl]-> verb; verb -[advmod]-> dove_w; place << dove_w; dove_w << verb
     place: <NOUN|PROPN>
     dove_w: dove
     verb: <VERB|ADJ|NOUN>
   - id: passivo-essere
     text: <soggetto> essere <participio passato>
-    sense: form a passive sentence with essere and an agreeing past participle
+    sense: forma una frase passiva con essere e un participio passato concordato
     pattern:
       any_of:
       - part -[nsubj:pass]-> subj; part -[aux:pass]-> stato_p; subj << stato_p; stato_p << part
@@ -233,7 +229,7 @@ concept_sets:
     part: <VERB, VerbForm=Part>
   - id: passivo-venire
     text: <soggetto> venire <participio passato>
-    sense: form a dynamic passive in simple tenses using venire and an agreeing past participle
+    sense: forma una frase passiva dinamica nei tempi semplici usando venire e un participio passato concordato
     pattern:
       any_of:
       - part -[nsubj:pass]-> subj; part -[aux:pass]-> viene_v; subj << viene_v; viene_v << part

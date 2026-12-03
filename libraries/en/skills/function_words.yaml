@@ -99,6 +99,7 @@ concept_sets:
     negation: n't
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
+    sense: states lack of ability with can't and a base verb
 - name: Demonstratives
   kind: skill
   skill:
@@ -682,8 +683,7 @@ concept_sets:
   concepts:
   - id: in-group-membership
     text: in <group noun>
-    sense: Identify membership in a named group such as a class or family, including the group that supplies
-      a comparison domain; not physical containment or working in pairs
+    sense: identifies membership in a named group or class
     pattern:
       any_of:
       - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
@@ -769,7 +769,7 @@ concept_sets:
     preposition: for
     object: <NOUN|PROPN|PRON>
   - id: for-occasion
-    text: for Occasion
+    text: for <occasion>
     sense: identifies the occasion for which something is arranged
     pattern:
       any_of:
@@ -973,7 +973,7 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     auxiliary: do
   - id: no-obligation-third-person
-    text: <subject> doesn't Required action
+    text: <subject> doesn't <required action>
     pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; action -[advmod]-> negative; subject
       << auxiliary; auxiliary << negative; negative << action
     action: <VERB, VerbForm=Inf>
@@ -1537,22 +1537,6 @@ concept_sets:
     pattern: instrument -[case]-> method; method << instrument
     method: by
     instrument: <NOUN|PROPN>
-- name: Locating an image or reflection
-  kind: skill
-  skill:
-    type: function_words
-    name: Locating an image or reflection
-  concepts:
-  - id: in-photo-or-reflection
-    text: in Image or reflecting surface
-    sense: indicates the picture or reflecting surface where someone or something can be seen
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> medium; medium -[case]-> preposition; preposition << medium
-      - medium -[case]-> preposition; preposition << medium
-    preposition: in
-    medium: <NOUN|PROPN>
-    governor: <VERB|NOUN|PROPN|ADJ>
 - name: Naming an additional item
   kind: skill
   skill:
@@ -1606,50 +1590,19 @@ concept_sets:
     action: <VERB>
     marker: to
     recipient: <NOUN|PROPN|PRON>
-- name: Referring to an identifiable place
+- name: Locating an image or reflection
   kind: skill
   skill:
     type: function_words
-    name: Referring to an identifiable place
+    name: Locating an image or reflection
   concepts:
-  - id: the-place
-    text: the <PlaceNoun>
-    pattern: noun -[det]-> article; article << noun
-    article: the
-    noun: <PlaceNoun>
-- name: Locating someone with at
-  kind: skill
-  skill:
-    type: function_words
-    name: Locating someone with at
-  concepts:
-  - id: at-place
-    text: at <Place>
+  - id: in-photo-or-reflection
+    text: in <image or reflecting surface>
+    sense: indicates the picture or reflecting surface where someone or something can be seen
     pattern:
       any_of:
-      - governor -[obl]-> place; place -[case]-> preposition; preposition << place
-      - governor -[prep]-> preposition; preposition -[pobj]-> place
-      - place -[case]-> preposition; preposition << place
-    governor: am/is
-    preposition: at
-    place: <Place>
-  - id: at-place-2
-    pattern:
-      any_of:
-      - governor -[obl]-> place; place -[case]-> preposition; preposition << place
-      - place -[case]-> preposition; preposition << place
-    governor: <VERB>
-    preposition: at
-    place: <PlaceNoun>
-    text: <verb> at <place>
-- name: Identifying a person
-  kind: skill
-  skill:
-    type: function_words
-    name: Identifying a person
-  concepts:
-  - id: the-person
-    pattern: nominal -[det]-> article; article << nominal
-    nominal: <PersonNoun>
-    article: the
-    text: the <person>
+      - governor -[obl|nmod]-> medium; medium -[case]-> preposition; preposition << medium
+      - medium -[case]-> preposition; preposition << medium
+    preposition: in
+    medium: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ>

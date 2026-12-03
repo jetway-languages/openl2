@@ -4,7 +4,7 @@ concept_sets:
   skill:
     type: construction
     name: Presentarse con me llamo y soy
-    description: Introduce yourself by giving your name with me llamo or soy.
+    description: Presentarse diciendo el propio nombre con me llamo o soy.
   concepts:
   - id: me-llamo-nombre
     text: Me llamo <nombre>.
@@ -78,21 +78,21 @@ concept_sets:
     description: Identificar a quien siente el gusto y hacer concordar gusta o gustan con lo que le agrada.
   concepts:
   - id: gustar-singular
-    text: Clítico dativo gusta <sustantivo> singular
+    text: <clítico dativo> gusta <sustantivo singular>
     sense: Indica que a alguien le agrada una cosa singular
     pattern: gusto -[iobj|obj|expl|obl:arg]-> persona; gusto -[nsubj]-> cosa
     gusto: gusta
     persona: me/te/le/nos/les
     cosa: <NOUN|PROPN, Number=Sing>
   - id: gustar-plural
-    text: Clítico dativo gustan <sustantivo> plural
+    text: <clítico dativo> gustan <sustantivo plural>
     sense: Indica que a alguien le agradan varias cosas
     pattern: gusto -[iobj|obj|expl|obl:arg]-> persona; gusto -[nsubj]-> cosa
     gusto: gustan
     persona: me/te/le/nos/les
     cosa: <NOUN, Number=Plur>
   - id: gustar-infinitivo
-    text: Clítico dativo gusta <infinitivo>
+    text: <clítico dativo> gusta <infinitivo>
     sense: Indica que a alguien le agrada una actividad
     pattern: gusto -[iobj|obj|expl|obl:arg]-> persona; gusto -[csubj|xcomp]-> actividad
     gusto: gusta
@@ -106,14 +106,14 @@ concept_sets:
     description: Identificar a quien siente el dolor y concordar duele o duelen con la parte afectada.
   concepts:
   - id: doler-singular
-    text: Clítico dativo duele <sustantivo> singular
+    text: <clítico dativo> duele <sustantivo singular>
     sense: Identifica una sola parte afectada por dolor
     pattern: dolor -[iobj|obj|expl]-> persona; dolor -[nsubj]-> parte
     dolor: duele
     persona: me/te/le/nos/les
     parte: <NOUN, Number=Sing>
   - id: doler-plural
-    text: Clítico dativo duelen <sustantivo> plural
+    text: <clítico dativo> duelen <sustantivo plural>
     sense: Identifica varias partes afectadas por dolor
     pattern: dolor -[iobj|obj|expl]-> persona; dolor -[nsubj]-> parte
     dolor: duelen
@@ -151,11 +151,8 @@ concept_sets:
   - id: tan-adjetivo-como
     text: tan <adjetivo> como <referente>
     sense: Indica un grado igual o comparable de una cualidad
-    pattern:
-      any_of:
-      - calidad -[advmod]-> tan; calidad -[nmod|obl|advcl]-> referencia; referencia -[case|mark]-> como;
-        tan < calidad; calidad << como
-      - calidad -[advmod]-> tan; tan < calidad
+    pattern: calidad -[advmod]-> tan; calidad -[nmod|obl|advcl]-> referencia; referencia -[case|mark]->
+      como; tan < calidad; calidad << como
     tan: tan
     calidad: <ADJ|ADV>
     como: como
@@ -309,10 +306,13 @@ concept_sets:
     sense: Indica cuánto tiempo ha transcurrido desde el comienzo de una situación que todavía continúa
     pattern:
       any_of:
-      - principal -[advcl]-> hacer; hacer -[obj]-> duracion; hacer << duracion
-      - hacer -[obj]-> duracion; hacer << duracion
+      - principal -[advcl]-> hacer; hacer -[obj]-> duracion; principal -[mark]-> que; hacer << duracion;
+        duracion << que; que << principal
+      - hacer -[obj]-> duracion; hacer -[ccomp|advcl]-> principal; principal -[mark]-> que; hacer <<
+        duracion; duracion << que; que << principal
     hacer: <VERB, lemma=hacer>
     duracion: <NOUN|NUM>
+    que: que
     principal: <VERB|ADJ>
   - id: desde-punto-de-partida
     text: desde <momento>
@@ -326,7 +326,7 @@ concept_sets:
     pattern:
       any_of:
       - hacer -[mark|case]-> desde; hacer -[obj]-> duracion; desde < hacer; hacer << duracion
-      - duracion -[case]-> desde; desde << duracion
+      - duracion -[case]-> desde; desde -[fixed]-> hacer; desde < hacer; hacer << duracion
     desde: desde
     hacer: <VERB, lemma=hacer>
     duracion: <NOUN|NUM>
@@ -446,7 +446,7 @@ concept_sets:
       trata de una cosa.
   concepts:
   - id: compra-objeto
-    text: comprar o pagar Objeto
+    text: <comprar o pagar> <objeto>
     sense: Indica qué bien se adquirió o qué cuenta se pagó
     pattern: verbo -[obj]-> objeto; verbo << objeto
     verbo: <VERB, lemma=comprar|pagar, VerbForm=Fin|Inf>
@@ -482,7 +482,7 @@ concept_sets:
       o salió.
   concepts:
   - id: llega-sujeto-final
-    text: llegar o salir Sujeto
+    text: <llegar o salir> <sujeto>
     sense: Presenta la llegada o salida y menciona a quien la realiza después del verbo
     pattern: verbo -[nsubj]-> sujeto; verbo << sujeto
     verbo: <VERB, lemma=llegar|salir|venir, VerbForm=Fin>
@@ -495,9 +495,9 @@ concept_sets:
     description: Relacionar a quien habla con su lugar de origen mediante soy de.
   concepts:
   - id: soy-de-origen
-    text: soy de Origen
+    text: soy de <origen>
     sense: Indica el lugar de procedencia de quien habla
-    decomposition: '[[soy](concept:ser)](concept:soy-presente) de Origen'
+    decomposition: '[[soy](concept:ser)](concept:soy-presente) de <origen>'
     pattern:
       any_of:
       - origen -[cop]-> verbo; origen -[case]-> de; verbo << de; de << origen
@@ -514,7 +514,7 @@ concept_sets:
       de un cardinal mayor que uno.
   concepts:
   - id: cardinal-nombre-plural
-    text: Cardinal mayor que uno <sustantivo> plural
+    text: <cardinal mayor que uno> <sustantivo plural>
     sense: Da el número de elementos de un grupo con un cardinal mayor que uno
     pattern: nombre -[nummod]-> numero; numero << nombre
     nombre: <NOUN, Number=Plur>
@@ -527,19 +527,19 @@ concept_sets:
     description: Vincular el clítico pronominal me, te o se con la persona de una rutina habitual.
   concepts:
   - id: rutina-pronominal-me
-    text: me <verbo> de rutina
+    text: me <verbo de rutina>
     sense: Describe una acción cotidiana que realiza quien habla
     pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
     verbo: <VERB, lemma=levantar|bañar, Person=1, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
     clitico: me
   - id: rutina-pronominal-te
-    text: te <verbo> de rutina
+    text: te <verbo de rutina>
     sense: Describe o pregunta por una acción cotidiana de la persona tratada de tú
     pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
     verbo: <VERB, lemma=levantar|bañar, Person=2, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
     clitico: te
   - id: rutina-pronominal-se
-    text: se <verbo> de rutina
+    text: se <verbo de rutina>
     sense: Describe una acción cotidiana que realiza la tercera persona singular o la persona tratada
       de usted
     pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
@@ -553,7 +553,7 @@ concept_sets:
     description: Nombrar un síntoma propio con tengo y el nombre del síntoma.
   concepts:
   - id: tengo-sintoma
-    text: tengo Síntoma
+    text: tengo <síntoma>
     sense: Informa de un síntoma que experimenta quien habla
     pattern: tengo -[obj]-> sintoma; tengo << sintoma
     tengo: tengo

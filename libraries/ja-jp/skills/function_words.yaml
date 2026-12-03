@@ -93,9 +93,14 @@ concept_sets:
   - id: ja-part-shika
     text: しか
     sense: 否定語と結びついてそれ以外にはないという限定を表す副助詞
-    pattern: head -[case|mark]-> p
+    pattern:
+      any_of:
+      - pred -[nsubj|obj|obl|advcl]-> head; head -[case|mark]-> p; pred -[aux]-> neg
+      - neg -[nsubj|obj|obl]-> head; head -[case|mark]-> p
+    pred: <VERB|ADJ|NOUN|AUX>
     head: <NOUN|PROPN|PRON|NUM>
     p: しか
+    neg: ない/なかっ/なく/なけれ/ぬ/ず/ん
   - id: ja-part-bakari
     text: ばかり
     sense: そればかり繰り返すことや、動作直後であることを表す副助詞

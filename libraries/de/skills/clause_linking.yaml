@@ -37,7 +37,8 @@ concept_sets:
         conj << second
       - verb -[advmod]-> neg; first -[conj]-> second; second -[cc]-> conj; neg << first; first << conj;
         conj << second
-      - second -[cc]-> conj; first << conj; conj << second
+      - verb -[advmod]-> neg; verb -[obl|obj|advmod]-> first; verb -[conj|obl|obj|advmod]-> second; second
+        -[cc]-> conj; neg << first; first << conj; conj << second
     neg: nicht
     first: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
     conj: sondern
@@ -106,7 +107,7 @@ concept_sets:
     pattern:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> conj; conj << sub
-      - sub -[obj]-> obj; obj -[mark]-> conj; conj << sub
+      - main -[advcl]-> sub; sub -[obj]-> obj; obj -[mark]-> conj; conj << sub
     main: <VERB|AUX|ADJ|NOUN>
     conj: wenn
     sub: <VERB|AUX|ADJ|NOUN>
@@ -144,12 +145,12 @@ concept_sets:
   skill:
     type: clause_linking
     name: Relativsätze im Nominativ, Akkusativ, Dativ und mit Präposition
-    description: Identify or describe a noun using verb-final relative clauses in the nominative, accusative,
-      dative, and after prepositions.
+    description: Ein Nomen mit einem Relativsatz mit Verbendstellung im Nominativ, Akkusativ, Dativ oder
+      nach einer Präposition näher bestimmen oder beschreiben.
   concepts:
   - id: de3-relativsatz-nom
     text: <Nomen>, der oder die oder das <Verb am Ende>
-    sense: describe a noun with a nominative relative pronoun acting as the subject of the relative clause
+    sense: ein Nomen mit einem Relativpronomen im Nominativ als Subjekt des Relativsatzes näher beschreiben
     pattern:
       any_of:
       - head -[acl:relcl]-> verb; verb -[nsubj]-> rel_der; head << rel_der; rel_der << verb
@@ -162,8 +163,8 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
   - id: de3-relativsatz-akk
     text: <Nomen>, den oder die oder das <Subjekt> <Verb am Ende>
-    sense: describe a noun with an accusative relative pronoun acting as the direct object of the relative
-      clause
+    sense: ein Nomen mit einem Relativpronomen im Akkusativ als direktem Objekt des Relativsatzes näher
+      beschreiben
     pattern:
       any_of:
       - head -[acl:relcl]-> verb; verb -[obj]-> rel_den; verb -[nsubj]-> subj; head << rel_den; rel_den
@@ -180,8 +181,7 @@ concept_sets:
     verb: <VERB|AUX>
   - id: de3-relativsatz-dat
     text: <Nomen>, dem oder der oder denen <Subjekt> <Verb am Ende>
-    sense: describe a noun with a dative relative pronoun acting as the indirect object of the relative
-      clause
+    sense: ein Nomen mit einem Relativpronomen im Dativ als Dativobjekt des Relativsatzes näher beschreiben
     pattern:
       any_of:
       - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_dem; verb -[nsubj]-> subj; head << rel_dem;
@@ -198,7 +198,8 @@ concept_sets:
     verb: <VERB|AUX>
   - id: de3-relativsatz-praep
     text: <Nomen>, <Präposition> <Relativpronomen> <Subjekt> <Verb am Ende>
-    sense: introduce a relative clause with a preposition followed by a case-matched relative pronoun
+    sense: einen Relativsatz mit einer Präposition und dem passenden Relativpronomen im geforderten Kasus
+      einleiten
     pattern:
       any_of:
       - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> in_p; head << in_p;
@@ -238,12 +239,12 @@ concept_sets:
   skill:
     type: clause_linking
     name: Infinitivsätze mit um zu, ohne zu, statt zu und zu plus Infinitiv
-    description: Express purpose with um...zu, absence of an action with ohne...zu, replacement with statt/anstatt...zu,
-      and infinitive complements with zu + Infinitiv.
+    description: Einen Zweck mit um … zu, das Ausbleiben einer Handlung mit ohne … zu, eine Alternative
+      mit statt/anstatt … zu sowie Infinitivergänzungen mit zu und Infinitiv ausdrücken.
   concepts:
   - id: de3-infinitiv-um-zu
     text: um ... zu <Infinitiv>
-    sense: express a purpose or goal with the same subject using um ... zu plus infinitive
+    sense: einen Zweck oder ein Ziel bei gleichem Subjekt mit um … zu und Infinitiv ausdrücken
     pattern:
       any_of:
       - main -[advcl|xcomp]-> inf; inf -[mark|case]-> um_m; inf -[mark]-> zu_p; um_m << zu_p; zu_p <<
@@ -255,7 +256,7 @@ concept_sets:
     inf: <VERB, VerbForm=Inf>
   - id: de3-infinitiv-ohne-zu
     text: ohne ... zu <Infinitiv>
-    sense: state that an action happens without another action using ohne ... zu plus infinitive
+    sense: ausdrücken, dass eine Handlung ohne eine andere Handlung stattfindet, mit ohne … zu und Infinitiv
     pattern:
       any_of:
       - main -[advcl|xcomp]-> inf; inf -[mark|case]-> ohne_m; inf -[mark]-> zu_p; ohne_m << zu_p; zu_p
@@ -267,7 +268,7 @@ concept_sets:
     inf: <VERB, VerbForm=Inf>
   - id: de3-infinitiv-statt-zu
     text: statt oder anstatt ... zu <Infinitiv>
-    sense: express an alternative action not taken using statt or anstatt ... zu plus infinitive
+    sense: eine nicht ausgeführte Alternative mit statt oder anstatt … zu und Infinitiv ausdrücken
     pattern:
       any_of:
       - main -[advcl|xcomp]-> inf; inf -[mark|case]-> statt_m; inf -[mark]-> zu_p; statt_m << zu_p; zu_p
@@ -283,29 +284,29 @@ concept_sets:
     inf: <VERB, VerbForm=Inf>
   - id: de3-infinitiv-zu-ergaenzung
     text: <Hauptsatz>, ... zu <Infinitiv>
-    sense: attach an infinitive complement with zu after an adjective, noun, or control verb
+    sense: eine Infinitivergänzung mit zu an ein Adjektiv, Nomen oder Verb anschließen
     pattern: head -[xcomp|ccomp|csubj|acl]-> inf; inf -[mark]-> zu_p; head << zu_p; zu_p << inf
     head: <ADJ|NOUN|VERB>
     zu_p: zu
     inf: <VERB, VerbForm=Inf>
-- name: B1-Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
+- name: Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
   kind: skill
   skill:
     type: clause_linking
-    name: B1-Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
-    description: Connect clauses with verb-final B1 subordinating conjunctions obwohl, während, bevor,
-      nachdem, sobald, damit, falls, and sodass.
+    name: Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
+    description: Sätze mit den unterordnenden Konjunktionen obwohl, während, bevor, nachdem, sobald, damit,
+      falls und sodass mit Verbendstellung verbinden.
   concepts:
   - id: de3-nebensatz-obwohl
     text: obwohl <Nebensatz mit Verb am Ende>
-    sense: introduce a contrasting or unexpected fact using obwohl with verb-final word order
+    sense: einen Gegensatz oder eine unerwartete Tatsache mit obwohl und Verbendstellung einleiten
     pattern: main -[advcl]-> sub; sub -[mark]-> obwohl_c; obwohl_c << sub
     main: <VERB|AUX|ADJ|NOUN>
     obwohl_c: obwohl
     sub: <VERB|AUX|ADJ|NOUN>
   - id: de3-nebensatz-waehrend-bevor
     text: während oder bevor <Nebensatz mit Verb am Ende>
-    sense: link simultaneous or preceding events using während or bevor with verb-final word order
+    sense: gleichzeitige oder vorausgehende Ereignisse mit während oder bevor und Verbendstellung verbinden
     pattern:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> waehrend_c; waehrend_c << sub
@@ -316,8 +317,8 @@ concept_sets:
     sub: <VERB|AUX|ADJ|NOUN>
   - id: de3-nebensatz-nachdem-sobald
     text: nachdem oder sobald <Nebensatz mit Verb am Ende>
-    sense: link a completed prior action or immediate trigger using nachdem or sobald with verb-final
-      word order
+    sense: eine abgeschlossene Vorhandlung oder einen unmittelbaren Auslöser mit nachdem oder sobald und
+      Verbendstellung verbinden
     pattern:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> nachdem_c; nachdem_c << sub
@@ -328,7 +329,8 @@ concept_sets:
     sub: <VERB|AUX|ADJ|NOUN>
   - id: de3-nebensatz-damit-falls-sodass
     text: damit oder falls oder sodass <Nebensatz mit Verb am Ende>
-    sense: express purpose with damit, an open condition with falls, or a consequence with sodass
+    sense: einen Zweck mit damit, eine offene Bedingung mit falls oder eine Folge mit sodass und Verbendstellung
+      ausdrücken
     pattern:
       any_of:
       - main -[advcl|ccomp]-> sub; sub -[mark]-> damit_c; damit_c << sub

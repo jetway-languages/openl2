@@ -362,3 +362,81 @@ def test_fixed_modifier_requires_its_declared_governor(check_subject):
     checked = validate_annotation(inventory, wrong, level="main", analysis=analysis)
     assert any(i.code == "dependency_pattern_unresolved" and graph.resolve_ref("here-with-sleep") in i.concept_refs
                for i in checked.issues)
+
+
+def test_polysemous_skill_concepts_require_explicit_annotation():
+    inventory = CourseInventoryAuthoringSource(
+        course="demo-en",
+        language="en",
+        concept_sets=[
+            {
+                "name": "Lexical",
+                "kind": "lexical",
+                "concepts": [
+                    {"id": "it", "text": "it", "pos": "pronoun", "sense": "third-person singular neuter pronoun"},
+                    {"id": "dry", "text": "dry", "pos": "adjective", "sense": "free from moisture"},
+                ],
+            },
+            {
+                "name": "Must Obligation",
+                "kind": "skill",
+                "skill": {"name": "Express obligation with must be", "type": "construction"},
+                "concepts": [
+                    {
+                        "id": "must-be-obligation",
+                        "text": "must be <adjective>",
+                        "sense": "say something is required to have a quality",
+                        "pattern": "adj -[aux]-> must; adj -[cop]-> be; must << be; be << adj",
+                        "must": "must",
+                        "be": "be",
+                        "adj": "<ADJ>",
+                    }
+                ],
+            },
+            {
+                "name": "Must Deduction",
+                "kind": "skill",
+                "skill": {"name": "Express deduction with must be", "type": "construction"},
+                "concepts": [
+                    {
+                        "id": "must-be-deduction",
+                        "text": "must be <adjective>",
+                        "sense": "state a logical deduction about a current state",
+                        "pattern": "adj -[aux]-> must; adj -[cop]-> be; must << be; be << adj",
+                        "must": "must",
+                        "be": "be",
+                        "adj": "<ADJ>",
+                    }
+                ],
+            },
+        ],
+    ).compile()
+    analysis = LinguisticAnalysis(
+        text="it must be dry",
+        tokens=[
+            AnalysisToken(text="it", start=0, end=2, pos="PRON", lemma="it", dependency="nsubj", head_start=11),
+            AnalysisToken(text="must", start=3, end=7, pos="AUX", lemma="must", dependency="aux", head_start=11),
+            AnalysisToken(text="be", start=8, end=10, pos="AUX", lemma="be", dependency="cop", head_start=11),
+            AnalysisToken(text="dry", start=11, end=14, pos="ADJ", lemma="dry", dependency="root", head_start=11),
+        ],
+    )
+    graph = ProviderGraph(inventory, "main")
+    # Unannotated polysemous match is flagged as ambiguous even when both concepts are prepared
+    unannotated = validate_annotation(
+        inventory,
+        "[it](concept:it) must be [dry](concept:dry)",
+        level="main",
+        analysis=analysis,
+        prepared=set(graph.concepts),
+    )
+    assert any(i.code == "ambiguous_dependency_sense" for i in unannotated.issues)
+
+    # Explicit inline annotation disambiguates cleanly and suppresses the unprepared twin too
+    annotated = validate_annotation(
+        inventory,
+        "[it](concept:it) [must be [dry](concept:dry)](concept:must-be-obligation)",
+        level="main",
+        analysis=analysis,
+        prepared={graph.resolve_ref("it"), graph.resolve_ref("dry"), graph.resolve_ref("must-be-obligation")},
+    )
+    assert not any(i.code in {"ambiguous_dependency_sense", "unprepared_concept"} for i in annotated.issues)

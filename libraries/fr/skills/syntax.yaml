@@ -12,8 +12,9 @@ concept_sets:
       any_of:
       - noun -[nummod]-> num; num << noun
       - num
-    num: <NUM>
+    num: <NUM, form_regex=/^(?:vingt|trente|quarante|cinquante|soixante)-(?:deux|trois|quatre|cinq|six|sept|huit|neuf)$/>
     noun: <NOUN|PROPN>
+    display_text: <dizaine>-<unité>
   - id: dizaine-et-un
     text: dizaine et un
     sense: combine une dizaine de vingt à soixante avec l’unité un
@@ -21,6 +22,7 @@ concept_sets:
     tens: <NUM>
     et_c: et
     ones: un
+    display_text: <dizaine> et un
 - name: Demander le nom avec s’appeler
   kind: skill
   skill:
@@ -28,10 +30,9 @@ concept_sets:
     name: Demander le nom avec s’appeler
   concepts:
   - id: fr-comment-sappeler
-    text: comment <AppelerTu>
-    sense: demande le nom dans une question orale courante ; comment précède le sujet
-      et la forme pronominale de s’appeler, sans inversion ; le sujet et le pronom
-      réfléchi correspondent à la personne choisie
+    text: comment <forme de s’appeler>
+    sense: demande le nom dans une question orale courante ; comment précède le sujet et la forme pronominale
+      de s’appeler, sans inversion ; le sujet et le pronom réfléchi correspondent à la personne choisie
     pattern: verb -[nsubj]-> subj; verb -[advmod]-> comment; comment << verb
     subj: <PRON|NOUN|PROPN>
     comment: comment
@@ -46,8 +47,8 @@ concept_sets:
     text: est-ce que/qu' <proposition>
     pattern:
       any_of:
-      - clause -[cop|aux|dep]-> est; clause -[expl:subj|nsubj|fixed]-> ce; clause
-        -[mark|fixed]-> que; est << ce; ce << que
+      - clause -[cop|aux|dep]-> est; clause -[expl:subj|nsubj|fixed]-> ce; clause -[mark|fixed]-> que;
+        est << ce; ce << que
       - est -[fixed|expl:subj]-> ce; est -[fixed|mark]-> que; est << ce; ce << que
     est: est
     ce: -ce/ce
@@ -60,10 +61,9 @@ concept_sets:
     name: Demander une description avec être
   concepts:
   - id: fr-comment-etre
-    text: comment <EstForm> <personne désignée>
-    sense: 'demande une description de la personne désignée ; comment précède être
-      conjugué, puis le sujet nominal ; première réalisation enseignée : est avec
-      un nom propre singulier'
+    text: comment est/sont <sujet>
+    sense: demande une description de la personne ou de la chose désignée ; comment précède être conjugué,
+      puis le sujet nominal
     pattern:
       any_of:
       - comment -[cop]-> est; comment -[nsubj]-> person; comment << est; est << person
@@ -71,7 +71,7 @@ concept_sets:
       - person -[advmod]-> comment; person -[cop]-> est; comment << est; est << person
     comment: comment
     est: est/sont
-    person: <NOUN|PROPN|PRON>
+    person: <NOUN|PROPN>
 - name: Demander une identité avec être
   kind: skill
   skill:
@@ -79,10 +79,9 @@ concept_sets:
     name: Demander une identité avec être
   concepts:
   - id: fr-qui-etre
-    text: qui <EstForm> <personne désignée>
-    sense: 'demande d’identifier la personne désignée, notamment par son rôle ou son
-      lien avec l’interlocuteur ; qui précède être conjugué, puis le sujet nominal
-      ; première réalisation enseignée : est avec un nom propre singulier'
+    text: qui est/sont <sujet>
+    sense: demande d’identifier la personne désignée, notamment par son rôle ou son lien avec l’interlocuteur
+      ; qui précède être conjugué, puis le sujet nominal
     pattern:
       any_of:
       - qui -[cop]-> est; qui -[nsubj]-> person; qui << est; est << person
@@ -99,15 +98,14 @@ concept_sets:
   concepts:
   - id: fr-question-objet-chose
     text: qu’est-ce que <proposition sans objet direct>
-    sense: demande la chose qui remplit l’objet direct manquant ; la proposition garde
-      son sujet et son verbe, sans répéter cet objet ; que devient qu’ devant une
-      voyelle ou un h muet
+    sense: demande la chose qui remplit l’objet direct manquant ; la proposition garde son sujet et son
+      verbe, sans répéter cet objet ; que devient qu’ devant une voyelle ou un h muet
     pattern:
       any_of:
-      - verb -[obj|dep]-> qu; qu -[fixed|cop]-> est; qu -[fixed|expl:subj]-> ce; qu
-        -[fixed|mark]-> que; qu << est; est << ce; ce << que
-      - qu -[cop]-> est; qu -[expl:subj|nsubj]-> ce; qu -[advcl:cleft|acl:relcl|ccomp|advcl]->
-        verb; verb -[dep:comp|mark|obj]-> que; qu << est; est << ce; ce << que
+      - verb -[obj|dep]-> qu; qu -[fixed|cop]-> est; qu -[fixed|expl:subj]-> ce; qu -[fixed|mark]-> que;
+        qu << est; est << ce; ce << que
+      - qu -[cop]-> est; qu -[expl:subj|nsubj]-> ce; qu -[advcl:cleft|acl:relcl|ccomp|advcl]-> verb; verb
+        -[dep:comp|mark|obj]-> que; qu << est; est << ce; ce << que
       - verb -[obj|advmod|mark]-> qu; verb -[dep|cop]-> est; qu << est
     qu: qu'/que
     est: est
@@ -116,15 +114,14 @@ concept_sets:
     verb: <VERB|AUX>
   - id: fr-question-objet-personne
     text: qui est-ce que <proposition sans objet direct>
-    sense: demande la personne qui remplit l’objet direct manquant ; la proposition
-      garde son sujet et son verbe, sans répéter cet objet ; que devient qu’ devant
-      une voyelle ou un h muet
+    sense: demande la personne qui remplit l’objet direct manquant ; la proposition garde son sujet et
+      son verbe, sans répéter cet objet ; que devient qu’ devant une voyelle ou un h muet
     pattern:
       any_of:
-      - verb -[obj|dep]-> qui; qui -[fixed|cop]-> est; qui -[fixed|expl:subj]-> ce;
-        qui -[fixed|mark]-> que; qui << est; est << ce; ce << que
-      - qui -[cop]-> est; qui -[expl:subj|nsubj]-> ce; qui -[advcl:cleft|acl:relcl|ccomp|advcl]->
-        verb; verb -[dep:comp|mark|obj]-> que; qui << est; est << ce; ce << que
+      - verb -[obj|dep]-> qui; qui -[fixed|cop]-> est; qui -[fixed|expl:subj]-> ce; qui -[fixed|mark]->
+        que; qui << est; est << ce; ce << que
+      - qui -[cop]-> est; qui -[expl:subj|nsubj]-> ce; qui -[advcl:cleft|acl:relcl|ccomp|advcl]-> verb;
+        verb -[dep:comp|mark|obj]-> que; qui << est; est << ce; ce << que
     qui: qui
     est: est
     ce: -ce/ce
@@ -138,11 +135,10 @@ concept_sets:
   concepts:
   - id: fr-imperatif-negatif
     text: ne <verbe à l’impératif> pas
-    sense: interdit ou déconseille une action en encadrant la forme impérative par
-      ne et pas ; aucun sujet exprimé ; formes sans pronom complément dans les exemples
-      sélectionnés
-    pattern: verb -[advmod]-> ne; verb -[advmod]-> pas; ne << verb; verb << pas; !
-      verb -[nsubj|nsubj:pass|expl:subj]-> _
+    sense: interdit ou déconseille une action en encadrant la forme impérative par ne et pas ; aucun sujet
+      exprimé ; formes sans pronom complément
+    pattern: verb -[advmod]-> ne; verb -[advmod]-> pas; ne << verb; verb << pas; ! verb -[nsubj|nsubj:pass|expl:subj]->
+      _
     ne: ne/n'
     verb: <VERB, VerbForm=Fin>
     pas: pas
@@ -154,17 +150,16 @@ concept_sets:
   concepts:
   - id: fr-neg-sujet-personne
     text: personne ne <verbe conjugué>
-    sense: personne occupe la fonction sujet et signifie aucun être humain ; ne précède
-      le verbe à la troisième personne du singulier ; ne pas ajouter pas
-    pattern: verb -[nsubj]-> personne; verb -[advmod]-> ne; personne << ne; ne <<
-      verb
+    sense: personne occupe la fonction sujet et signifie aucun être humain ; ne précède le verbe à la
+      troisième personne du singulier ; ne pas ajouter pas
+    pattern: verb -[nsubj]-> personne; verb -[advmod]-> ne; personne << ne; ne << verb
     personne: personne
     ne: ne/n'
     verb: <VERB|AUX>
   - id: fr-neg-sujet-rien
     text: rien ne <verbe conjugué>
-    sense: rien occupe la fonction sujet et signifie aucune chose ; ne précède le
-      verbe à la troisième personne du singulier ; ne pas ajouter pas
+    sense: rien occupe la fonction sujet et signifie aucune chose ; ne précède le verbe à la troisième
+      personne du singulier ; ne pas ajouter pas
     pattern: verb -[nsubj]-> rien; verb -[advmod]-> ne; rien << ne; ne << verb
     rien: rien
     ne: ne/n'
@@ -177,14 +172,13 @@ concept_sets:
   concepts:
   - id: fr-neg-compose-placement
     text: ne <auxiliaire conjugué> rien/jamais <participe passé avec avoir>
-    sense: au passé composé sélectionné, ne précède l’auxiliaire et rien complément
-      ou jamais suivent l’auxiliaire avant le participe ; ne s’élide devant l’auxiliaire
-      à initiale vocalique ; pas d’ajout de pas
-    pattern: part -[aux:tense|aux]-> aux; part -[advmod]-> ne; part -[advmod|obj]->
-      neg; ne << aux; aux << neg; neg << part
+    sense: au passé composé, ne précède l’auxiliaire et rien complément ou jamais suivent l’auxiliaire
+      avant le participe ; ne s’élide devant l’auxiliaire à initiale vocalique ; pas d’ajout de pas
+    pattern: part -[aux:tense|aux]-> aux; part -[advmod]-> ne; part -[advmod|obj]-> neg; ne << aux; aux
+      << neg; neg << part
     ne: ne/n'
     aux: <AUX>
-    neg: rien/jamais/plus/pas
+    neg: rien/jamais
     part: <VERB, VerbForm=Part>
 - name: Placer ne pas devant un infinitif
   kind: skill
@@ -194,8 +188,8 @@ concept_sets:
   concepts:
   - id: fr-neg-infinitif
     text: ne pas <verbe à l'infinitif>
-    sense: les deux éléments ne pas précèdent l’infinitif, notamment dans une consigne
-      écrite ou un rappel ; à distinguer de la négation qui encadre un verbe conjugué
+    sense: les deux éléments ne pas précèdent l’infinitif, notamment dans une consigne écrite ou un rappel
+      ; à distinguer de la négation qui encadre un verbe conjugué
     pattern: verb -[advmod]-> ne; verb -[advmod]-> pas; ne << pas; pas << verb
     ne: ne
     pas: pas
@@ -205,28 +199,27 @@ concept_sets:
   skill:
     type: syntax
     name: Voix passive et gérondif
-    description: Mettre l'accent sur l'objet d'une action avec la voix passive au
-      présent et au passé composé, introduire l'agent avec par, et exprimer la simultanéité
-      avec le gérondif.
+    description: Mettre l'accent sur l'objet d'une action avec la voix passive au présent et au passé
+      composé, introduire l'agent avec par, et exprimer la simultanéité avec le gérondif.
   concepts:
   - id: fr-b1-voix-passive-present
     text: <sujet> est/sont <participe passé>
-    sense: présenter une action au présent en mettant en avant le patient avec être
-      au présent et le participe passé accordé
+    sense: présenter une action au présent en mettant en avant le patient avec être au présent et le participe
+      passé accordé
     pattern:
       any_of:
-      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> est_a; patient << est_a;
-        est_a << verb; ! verb -[aux:tense]-> _
-      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> sont_a; patient << sont_a;
-        sont_a << verb; ! verb -[aux:tense]-> _
-      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> suis_a; patient << suis_a;
-        suis_a << verb; ! verb -[aux:tense]-> _
-      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> es_a; patient << es_a; es_a
-        << verb; ! verb -[aux:tense]-> _
-      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> sommes_a; patient << sommes_a;
-        sommes_a << verb; ! verb -[aux:tense]-> _
-      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> etes_a; patient << etes_a;
-        etes_a << verb; ! verb -[aux:tense]-> _
+      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> est_a; patient << est_a; est_a << verb; ! verb
+        -[aux:tense]-> _
+      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> sont_a; patient << sont_a; sont_a << verb; !
+        verb -[aux:tense]-> _
+      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> suis_a; patient << suis_a; suis_a << verb; !
+        verb -[aux:tense]-> _
+      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> es_a; patient << es_a; es_a << verb; ! verb -[aux:tense]->
+        _
+      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> sommes_a; patient << sommes_a; sommes_a << verb;
+        ! verb -[aux:tense]-> _
+      - verb -[nsubj:pass]-> patient; verb -[aux:pass]-> etes_a; patient << etes_a; etes_a << verb; !
+        verb -[aux:tense]-> _
     patient: <NOUN|PROPN|PRON>
     est_a: est
     sont_a: sont
@@ -237,22 +230,22 @@ concept_sets:
     verb: <VERB, VerbForm=Part>
   - id: fr-b1-voix-passive-passe
     text: <sujet> a été/ont été <participe passé>
-    sense: présenter une action achevée au passé composé à la voix passive avec avoir
-      + été + participe passé accordé
+    sense: présenter une action achevée au passé composé à la voix passive avec avoir + été + participe
+      passé accordé
     pattern:
       any_of:
-      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> a_a; verb -[aux:pass]->
-        ete_a; patient << a_a; a_a << ete_a; ete_a << verb
-      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> ont_a; verb -[aux:pass]->
-        ete_a; patient << ont_a; ont_a << ete_a; ete_a << verb
-      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> ai_a; verb -[aux:pass]->
-        ete_a; patient << ai_a; ai_a << ete_a; ete_a << verb
-      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> as_a; verb -[aux:pass]->
-        ete_a; patient << as_a; as_a << ete_a; ete_a << verb
-      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> avons_a; verb -[aux:pass]->
-        ete_a; patient << avons_a; avons_a << ete_a; ete_a << verb
-      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> avez_a; verb -[aux:pass]->
-        ete_a; patient << avez_a; avez_a << ete_a; ete_a << verb
+      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> a_a; verb -[aux:pass]-> ete_a; patient << a_a;
+        a_a << ete_a; ete_a << verb
+      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> ont_a; verb -[aux:pass]-> ete_a; patient <<
+        ont_a; ont_a << ete_a; ete_a << verb
+      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> ai_a; verb -[aux:pass]-> ete_a; patient << ai_a;
+        ai_a << ete_a; ete_a << verb
+      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> as_a; verb -[aux:pass]-> ete_a; patient << as_a;
+        as_a << ete_a; ete_a << verb
+      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> avons_a; verb -[aux:pass]-> ete_a; patient <<
+        avons_a; avons_a << ete_a; ete_a << verb
+      - verb -[nsubj:pass]-> patient; verb -[aux:tense]-> avez_a; verb -[aux:pass]-> ete_a; patient <<
+        avez_a; avez_a << ete_a; ete_a << verb
     patient: <NOUN|PROPN|PRON>
     a_a: a
     ont_a: ont
@@ -264,18 +257,18 @@ concept_sets:
     verb: <VERB, VerbForm=Part>
   - id: fr-b1-voix-passive-par-agent
     text: <passif> par <agent>
-    sense: préciser qui accomplit l'action dans une phrase passive en introduisant
-      le complément d'agent avec par
-    pattern: verb -[aux:pass]-> aux_v; verb -[obl:agent|obl:mod|obl]-> agent; agent
-      -[case]-> par_p; verb << par_p; par_p << agent
+    sense: préciser qui accomplit l'action dans une phrase passive en introduisant le complément d'agent
+      avec par
+    pattern: verb -[aux:pass]-> aux_v; verb -[obl:agent|obl:mod|obl]-> agent; agent -[case]-> par_p; verb
+      << par_p; par_p << agent
     aux_v: <AUX, lemma=être>
     verb: <VERB, VerbForm=Part>
     par_p: par
     agent: <NOUN|PROPN|PRON>
   - id: fr-b1-gerondif-en
     text: en <participe présent>
-    sense: exprimer deux actions simultanées du même sujet ou la manière à l'aide
-      du gérondif en + participe présent
+    sense: exprimer deux actions simultanées du même sujet ou la manière à l'aide du gérondif en + participe
+      présent
     pattern: main -[advcl]-> part; part -[mark]-> en_p; en_p << part
     main: <VERB|AUX|ADJ|NOUN>
     en_p: en

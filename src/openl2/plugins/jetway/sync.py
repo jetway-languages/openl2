@@ -244,6 +244,9 @@ def _fallback_dependency_phrase(concept: object, *, skill_name: str | None = Non
 
 
 def _export_concept_phrase_and_offset_map(concept: object, *, skill_name: str | None = None) -> tuple[str, list[int]]:
+    display_text = getattr(concept, "display_text", None)
+    if display_text:
+        return _strip_level_prefixes_with_offset_map(str(display_text))
     fallback = _fallback_dependency_phrase(concept, skill_name=skill_name)
     if fallback is not None:
         return fallback, list(range(len(fallback) + 1))

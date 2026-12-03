@@ -16,3 +16,213 @@ concept_sets:
     pos: proper_noun
   concept_sets: []
   templates: []
+- name: Coordinating people
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Coordinating people
+  concepts:
+  - id: and-people
+    pattern: left -[conj]-> right; right -[cc]-> conjunction; left << conjunction; conjunction << right
+    left: <PROPN|NOUN>
+    right: <PROPN|NOUN>
+    conjunction: and
+    text: <person> and <person>
+- name: Referring to an identifiable place
+  kind: skill
+  skill:
+    type: function_words
+    name: Referring to an identifiable place
+  concepts:
+  - id: the-place
+    text: the <PlaceNoun>
+    pattern: noun -[det]-> article; article << noun
+    article: the
+    noun: <PlaceNoun>
+- name: Locating someone with at
+  kind: skill
+  skill:
+    type: function_words
+    name: Locating someone with at
+  concepts:
+  - id: at-place
+    text: at <Place>
+    pattern:
+      any_of:
+      - governor -[obl]-> place; place -[case]-> preposition; preposition << place
+      - governor -[prep]-> preposition; preposition -[pobj]-> place
+      - place -[case]-> preposition; preposition << place
+    governor: am/is
+    preposition: at
+    place: <Place>
+  - id: at-place-2
+    pattern:
+      any_of:
+      - governor -[obl]-> place; place -[case]-> preposition; preposition << place
+      - place -[case]-> preposition; preposition << place
+    governor: <VERB>
+    preposition: at
+    place: <PlaceNoun>
+    text: <verb> at <place>
+- name: Identifying a person
+  kind: skill
+  skill:
+    type: function_words
+    name: Identifying a person
+  concepts:
+  - id: the-person
+    pattern: nominal -[det]-> article; article << nominal
+    nominal: <PersonNoun>
+    article: the
+    text: the <person>
+- name: Using be in the present (work-location)
+  kind: skill
+  skill:
+    type: morphology
+    name: Using be in the present (work-location)
+  concepts:
+  - id: i-am-2
+    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    subject: I
+    be: am
+    text: I am <predicate>
+  - id: she-is
+    aliases:
+    - she-is-2
+    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    subject: she
+    be: is
+    text: she is <predicate>
+  - id: singular-is
+    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    subject: <NOUN|PROPN, effective_person=3, effective_number=Sing>
+    be: is
+    text: <singular subject> is
+  - id: plural-are
+    pattern: predicate -[nsubj]-> subject; predicate -[cop|aux]-> be; subject << be
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    subject: <NOUN|PROPN|PRON, effective_number=Plur>
+    be: are
+    text: <plural subject> are <predicate>
+- name: Present with she
+  kind: skill
+  skill:
+    type: morphology
+    name: Present with she
+  concepts:
+  - id: she-present
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: she
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+    text: she present
+    display_text: she <verb>-s
+- name: Present progressive
+  kind: skill
+  skill:
+    type: morphology
+    name: Present progressive
+  concepts:
+  - id: progressive
+    pattern: verb -[aux]-> be; be << verb
+    be: am/is/are
+    verb: <VERB, VerbForm=Part, Tense=Pres>
+    text: progressive
+    display_text: <be> <verb>-ing
+- name: Present with a plural subject
+  kind: skill
+  skill:
+    type: morphology
+    name: Present with a plural subject
+  concepts:
+  - id: plural-present
+    pattern: verb -[nsubj]-> subject; subject << verb
+    subject: <NOUN|PROPN|PRON, effective_number=Plur>
+    verb: <VERB, VerbForm=Fin|Inf>
+    text: plural present
+    display_text: <plural subject> <verb>
+- name: Asking present questions with do
+  kind: skill
+  skill:
+    type: syntax
+    name: Asking present questions with do
+  concepts:
+  - id: does-question
+    pattern: verb -[nsubj]-> subject; verb -[aux]-> auxiliary; auxiliary << subject; subject << verb
+    auxiliary: does
+    subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
+    verb: <VERB, VerbForm=Inf>
+    text: does question
+    display_text: does <singular subject> <verb>
+  - id: do-plural-question
+    pattern: verb -[nsubj]-> subject; verb -[aux]-> auxiliary; auxiliary << subject; subject << verb
+    auxiliary: do
+    subject: <NOUN|PROPN|PRON, effective_number=Plur>
+    verb: <VERB, VerbForm=Inf>
+    text: do plural question
+    display_text: do <plural subject> <verb>
+- name: Frequency before a main verb
+  kind: skill
+  skill:
+    type: word_order
+    name: Frequency before a main verb
+  concepts:
+  - id: frequency-before
+    pattern: verb -[advmod]-> adverb; adverb < verb
+    adverb: <FrequencyAdverb>
+    verb: <VERB, VerbForm=Fin|Inf>
+    text: frequency before
+    display_text: <adverb> <verb>
+- name: Frequency after be
+  kind: skill
+  skill:
+    type: word_order
+    name: Frequency after be
+  concepts:
+  - id: frequency-after
+    pattern: predicate -[cop|aux]-> be; predicate -[advmod]-> adverb; be < adverb
+    be: am/is/are
+    adverb: <FrequencyAdverb>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    text: frequency after
+    display_text: <be> <adverb>
+- name: Describing a colleague
+  kind: skill
+  skill:
+    type: word_order
+    name: Describing a colleague
+  concepts:
+  - id: adjective-before-person
+    pattern: noun -[amod]-> adjective; adjective << noun
+    adjective: <Workplace adjectives>
+    noun: <PersonNoun>
+    text: adjective before person
+    display_text: <adjective> <person>
+- name: BeForm
+  concepts:
+  - concept:i-am-2
+  - concept:she-is
+  - concept:singular-is
+  - concept:plural-are
+- name: Place
+  concepts:
+  - concept:the-place
+- name: FrequencyAdverb
+  kind: lexical
+  concepts:
+  - concept:often
+- name: PersonNoun
+  kind: lexical
+  concepts:
+  - concept:colleague
+- name: PlaceNoun
+  kind: lexical
+  concepts:
+  - concept:cafe
+  - concept:office
+- name: Workplace adjectives
+  kind: lexical
+  concepts:
+  - concept:new

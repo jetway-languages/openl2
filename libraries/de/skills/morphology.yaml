@@ -174,8 +174,8 @@ concept_sets:
       Endungsanpassung ist von der Grundform mit -t und von Stammwechseln zu unterscheiden.'
   concepts:
   - id: migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-ich-stamm-e-5f6e737f8d
-    text: ich <Verb, form=finite, tense=present, person=1, number=singular>
-    decomposition: '[ich](concept:ich) <Verb, form=finite, tense=present, person=1, number=singular>'
+    text: ich <Stamm>-e
+    decomposition: '[ich](concept:ich) <Stamm>-e'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb
@@ -184,8 +184,8 @@ concept_sets:
     subject: ich
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
   - id: migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-du-stamm-st-799707fa21
-    text: du <RegularVerb, form=finite, tense=present, person=2, number=singular>
-    decomposition: '[du](concept:du) <RegularVerb, form=finite, tense=present, person=2, number=singular>'
+    text: du <Stamm>-st
+    decomposition: '[du](concept:du) <Stamm>-st'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb
@@ -194,9 +194,9 @@ concept_sets:
     subject: du
     verb: <VERB, VerbForm=Fin, Tense=Pres>
   - id: migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-er-sie-es-stamm-t-e61cef32de
-    text: er/sie/es <RegularVerb, form=finite, tense=present, person=3, number=singular>
+    text: er/sie/es <Stamm>-t
     decomposition: '[er](concept:er)/[sie](concept:sie-personalpronomen)/[es](concept:es-personalpronomen)
-      <RegularVerb, form=finite, tense=present, person=3, number=singular>'
+      <Stamm>-t'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb
@@ -205,8 +205,8 @@ concept_sets:
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
   - id: migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-wir-stamm-en-14354bf8ea
-    text: wir <PluralVerb, form=finite, tense=present, person=1, number=plural>
-    decomposition: '[wir](concept:wir) <PluralVerb, form=finite, tense=present, person=1, number=plural>'
+    text: wir <Stamm>-en
+    decomposition: '[wir](concept:wir) <Stamm>-en'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb
@@ -215,9 +215,8 @@ concept_sets:
     subject: wir
     verb: <VERB, VerbForm=Fin|Inf>
   - id: migrated-verbkonjugation-im-präsens-regelmässig-37a7b4610f-ihr-stamm-t-ba19998ee2
-    text: ihr <RegularVerb, form=finite, tense=present, person=2, number=plural>
-    decomposition: '[ihr](concept:ihr-personalpronomen) <RegularVerb, form=finite, tense=present, person=2,
-      number=plural>'
+    text: ihr <Stamm>-t
+    decomposition: '[ihr](concept:ihr-personalpronomen) <Stamm>-t'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb
@@ -226,10 +225,9 @@ concept_sets:
     subject: ihr
     verb: <VERB, VerbForm=Fin, Tense=Pres>
   - id: regelmaessiges-praesens-dritte-person-plural
-    text: sie <PluralVerb, form=finite, tense=present, person=3, number=plural>
+    text: sie <Stamm>-en
     sense: dritte Person Plural; mehrere Personen oder Dinge als Subjekt
-    decomposition: '[sie](concept:sie-personalpronomen-2) <PluralVerb, form=finite, tense=present, person=3,
-      number=plural>'
+    decomposition: '[sie](concept:sie-personalpronomen-2) <Stamm>-en'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb
@@ -238,10 +236,9 @@ concept_sets:
     subject: <NOUN|PROPN|PRON, effective_number=Plur>
     verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Plur>
   - id: regelmaessiges-praesens-formell-sie
-    text: Sie <Verb, form=finite, tense=present, person=3, number=plural>
+    text: Sie <Stamm>-en
     sense: formell angesprochene Person oder Personen als Subjekt
-    decomposition: '[Sie](concept:sie-personalpronomen-3) <Verb, form=finite, tense=present, person=3,
-      number=plural>'
+    decomposition: '[Sie](concept:sie-personalpronomen-3) <Stamm>-en'
     pattern:
       any_of:
       - verb -[nsubj]-> subject; subject << verb
@@ -271,7 +268,7 @@ concept_sets:
       any_of:
       - noun -[nummod]-> n; n << noun
       - n
-    n: dreiundsechzig/einundfünfzig/sechsundvierzig/vierunddreißig/vierundsechzig
+    n: <NUM, form_regex=/.+und(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)$/>
     noun: <NOUN|PROPN>
 - name: Possessivbegleiter im Nominativ bilden
   kind: skill
@@ -284,37 +281,37 @@ concept_sets:
       Andere Kasus, das Neutrum und der Plural werden gesondert vorbereitet.
   concepts:
   - id: migrated-possessivbegleiter-im-nominativ-bilden-a58428de3f-mein-maskulines-nomen-im-nominativ-76af7e7813
-    text: mein <maskulines Nomen im Nominativ, article=absent, case=Nom, gender=Masc>
+    text: mein <maskulines Nomen im Nominativ>
     sense: erste Person Singular als Besitzer; maskulines Bezugswort im Nominativ Singular
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: mein
     noun: <NOUN>
   - id: migrated-possessivbegleiter-im-nominativ-bilden-a58428de3f-ihr-maskulines-nomen-im-nominativ-1cf4d1e05c
-    text: Ihr <maskulines Nomen im Nominativ, article=absent, case=Nom, gender=Masc>
+    text: Ihr <maskulines Nomen im Nominativ>
     sense: formell angesprochene Person als Besitzer; maskulines Bezugswort im Nominativ Singular
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: Ihr
     noun: <NOUN>
   - id: migrated-possessivbegleiter-im-nominativ-bilden-a58428de3f-ihre-feminines-nomen-im-nominativ-b0910c6061
-    text: Ihre <feminines Nomen im Nominativ, article=absent, case=Nom, gender=Fem>
+    text: Ihre <feminines Nomen im Nominativ>
     sense: formell angesprochene Person als Besitzer; feminines Bezugswort im Nominativ Singular
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: Ihre
     noun: <NOUN>
   - id: meine-feminines-nomen-nominativ
-    text: meine <feminines Nomen im Nominativ, article=absent, case=Nom, gender=Fem>
+    text: meine <feminines Nomen im Nominativ>
     sense: erste Person Singular als Besitzer; feminines Bezugswort im Nominativ Singular
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: meine
     noun: <NOUN>
   - id: dein-maskulines-nomen-nominativ
-    text: dein <maskulines Nomen im Nominativ, article=absent, case=Nom>
+    text: dein <maskulines Nomen im Nominativ>
     sense: vertraut angesprochene Person als Besitzer; maskulines Bezugswort im Nominativ Singular
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: dein
     noun: <NOUN>
   - id: deine-feminines-nomen-nominativ
-    text: deine <feminines Nomen im Nominativ, article=absent, case=Nom>
+    text: deine <feminines Nomen im Nominativ>
     sense: vertraut angesprochene Person als Besitzer; feminines Bezugswort im Nominativ Singular
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: deine
@@ -347,7 +344,7 @@ concept_sets:
       oder -e-
     id: schwaches-partizip-ge-t
     pattern: participle -[aux|aux:pass|cop]-> auxiliary
-    participle: <VERB, VerbForm=Part>
+    participle: <VERB, VerbForm=Part, form_from_lemma=-en:ge+t|-n:ge+t, lemma!=haben>
     auxiliary: <AUX, VerbForm=Fin>
     text: ge-<Stamm>-t
 - name: Konjugation von "haben" im Präsens
@@ -454,7 +451,7 @@ concept_sets:
       beigetragen; sie erweitern nicht den Umfang dieser Konjugationsformen.
   concepts:
   - id: perfekt-mit-haben
-    sense: form the Perfekt with a conjugated form of haben and a past participle at the end
+    sense: das Perfekt mit einer konjugierten Form von haben und einem Partizip II am Satzende bilden
     pattern: participle -[aux]-> auxiliary; auxiliary << participle
     auxiliary: habe/hast/hat/haben/habt
     participle: <VERB, VerbForm=Part>
@@ -469,12 +466,12 @@ concept_sets:
       geübt.
   concepts:
   - id: migrated-bestimmter-artikel-im-dativ-3ed4aee5ce-dem-nomen-maskulin-bb168c7a80
-    text: dem <Nomen maskulin, article=absent, case=Dat, gender=Masc>
+    text: dem <Nomen maskulin>
     pattern: noun -[det]-> det; det << noun
     det: dem
     noun: <NOUN, Case=Dat, Gender=Masc>
   - id: migrated-bestimmter-artikel-im-dativ-3ed4aee5ce-dem-nomen-neutrum-66c1eff682
-    text: dem <Nomen neutrum, article=absent, case=Dat, gender=Neut>
+    text: dem <Nomen neutrum>
     pattern: noun -[det]-> det; det << noun
     det: dem
     noun: <NOUN, Case=Dat, Gender=Neut>
@@ -547,8 +544,8 @@ concept_sets:
       andere sein-Verben und transitive Verwendungen von fahren brauchen eigene Vorbereitung.
   concepts:
   - id: perfekt-mit-sein
-    sense: form the Perfekt of motion verbs like fahren with a conjugated form of sein and a past participle
-      at the end
+    sense: das Perfekt von Bewegungsverben wie fahren mit einer konjugierten Form von sein und einem Partizip
+      II am Satzende bilden
     pattern:
       any_of:
       - participle -[aux]-> auxiliary; auxiliary << participle
@@ -567,17 +564,17 @@ concept_sets:
       des Akkusativs durch das Verb, die Bitte oder eine Präposition wird getrennt geübt.'
   concepts:
   - id: migrated-unbestimmter-artikel-im-akkusativ-466cbefd7f-einen-nomen-maskulin-4bfdce59ac
-    text: einen <Nomen maskulin, article=absent, case=Acc, gender=Masc>
+    text: einen <Nomen maskulin>
     pattern: noun -[det]-> det; det << noun
     det: einen
     noun: <NOUN, Case=Acc, Gender=Masc>
   - id: eine-nomen-feminin-unbestimmter-artikel-im-akkusativ
-    text: eine <Nomen feminin, article=absent, case=Acc, gender=Fem>
+    text: eine <Nomen feminin>
     pattern: noun -[det]-> det; det << noun
     det: eine
     noun: <NOUN, Gender=Fem>
   - id: ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ
-    text: ein <Nomen neutrum, article=absent, case=Acc, gender=Neut>
+    text: ein <Nomen neutrum>
     pattern: noun -[det]-> det; det << noun
     det: ein
     noun: <NOUN, Gender=Neut>
@@ -588,7 +585,7 @@ concept_sets:
     name: Nomen im Plural ohne Artikel verwenden
   concepts:
   - id: nomen-plural-ohne-artikel
-    sense: use a plural noun directly as a verb argument (e.g. Sie haben Fragen)
+    sense: ein Nomen im Plural ohne Artikel direkt als Verbergänzung verwenden
     pattern: verb -[obj|nsubj|obl]-> noun
     without: noun -[nummod|det|det:poss]-> _
     verb: <VERB|AUX>
@@ -737,11 +734,9 @@ concept_sets:
     type: morphology
     name: Adjektivdeklination nach bestimmtem Artikel
     description: Die Adjektivendung nach einem bestimmten Artikel entsprechend Genus, Numerus und Kasus
-      auswählen. Die erhaltene Familie enthält -e bei der/die/das im Nominativ Singular sowie die/das
-      im Akkusativ Singular und -en bei den im Akkusativ maskulin, dem im Dativ maskulin sowie die im
-      Plural. Die A2-Einführung übt nur die vorbereiteten Nominativ- und Akkusativformen im Singular;
-      die übrigen gespeicherten Formen sind unzugewiesen. Kasuswahl, Artikelbedeutung und lexikalische
-      Eigenschaft werden getrennt vorbereitet.
+      auswählen. Im Nominativ Singular steht -e nach der, die und das, ebenso im Akkusativ Singular nach
+      die und das; im Akkusativ maskulin nach den steht -en. Kasuswahl und Artikelbedeutung werden getrennt
+      geübt.
   kind: skill
   concepts:
   - kind: skill
@@ -780,10 +775,9 @@ concept_sets:
   skill:
     type: morphology
     name: Den Komparativ mit er ohne Stammwechsel bilden
-    description: Bei ausgewählten vorbereiteten Adjektiven ohne Stammwechsel wird für einen höheren Grad
-      -er angehängt, etwa klein/kleiner, schnell/schneller und billig/billiger. Die Form steht zunächst
-      prädikativ ohne zusätzliche Adjektivdeklination. Stammwechsel, Ausnahmen und der Vergleichsanschluss
-      mit als werden gesondert gelernt.
+    description: Bei Adjektiven ohne Stammwechsel wird für einen höheren Grad -er angehängt, etwa klein/kleiner,
+      schnell/schneller und billig/billiger. Die Form steht prädikativ ohne zusätzliche Adjektivdeklination.
+      Stammwechsel, Ausnahmen und der Vergleichsanschluss mit als werden gesondert gelernt.
   kind: skill
   concepts:
   - kind: skill
@@ -988,18 +982,17 @@ concept_sets:
     month: <NOUN|PROPN>
     mod: <ADP|DET>
     text: <Zahl ab 20>-st-
-- name: Das Dativplural n bei vorbereiteten Nomen ergänzen
+- name: Das Dativplural-n bei Nomen ergänzen
   skill:
     type: morphology
-    name: Das Dativplural n bei vorbereiteten Nomen ergänzen
-    description: 'Bei den vorbereiteten Pluralformen auf -e wird im Dativ ein -n ergänzt: Tage zu Tagen,
-      Monate zu Monaten. Bereits auf -n endende Plurale wie Wochen erhalten kein weiteres n; Plurale auf
-      -s sind nicht Teil dieser produktiven Form.'
+    name: Das Dativplural-n bei Nomen ergänzen
+    description: 'Bei Pluralformen auf -e wird im Dativ ein -n ergänzt: Tage zu Tagen, Monate zu Monaten.
+      Bereits auf -n endende Plurale wie Wochen erhalten kein weiteres n; Plurale auf -s bleiben unverändert.'
   kind: skill
   concepts:
   - kind: skill
     id: de2-dat-plural-n
-    sense: Dativplural eines vorbereiteten auf e endenden Nomens durch zusätzliches n bilden
+    sense: Dativplural eines auf e endenden Nomens durch zusätzliches n bilden
     pattern: noun -[case|det|nummod]-> mod
     noun: <NOUN, Case=Dat, Number=Plur>
     mod: <ADP|DET|NUM>
@@ -1008,19 +1001,19 @@ concept_sets:
   skill:
     type: morphology
     name: Das Partizip schwacher Verben mit be bilden
-    description: 'Bei den vorbereiteten schwachen Verben besuchen und bezahlen bleibt be- erhalten, die
-      Infinitivendung -en entfällt und -t schließt die Form ab: besucht, bezahlt. Es wird kein ge- ergänzt.
-      Starke be-Verben und andere Präfixklassen sind nicht eingeschlossen.'
+    description: 'Bei schwachen Verben mit untrennbarem Präfix wie besuchen und bezahlen bleibt das Präfix
+      erhalten, die Infinitivendung -en entfällt und -t schließt die Form ab: besucht, bezahlt. Es wird
+      kein ge- ergänzt.'
   kind: skill
   concepts:
   - kind: skill
     id: de2-pp-be
-    sense: Partizip eines vorbereiteten schwachen Verbs mit untrennbarem be ohne ge
+    sense: Partizip eines schwachen Verbs mit untrennbarem Präfix wie be- ohne ge-
     pattern:
       any_of:
       - participle -[aux|aux:pass|cop]-> auxiliary
       - participle -[advmod]-> mod
-    participle: <VERB, VerbForm=Part>
+    participle: <VERB, VerbForm=Part, form_starts=be, form_starts!=bei, form_ends=t, lemma!=bringen|denken|kennen|nennen|rennen|brennen|senden|wenden>
     auxiliary: <AUX, VerbForm=Fin>
     mod: <ADV|PART>
     text: be-<Stamm>-t
@@ -1028,19 +1021,19 @@ concept_sets:
   skill:
     type: morphology
     name: Schwache Partizipien trennbarer Verben bilden
-    description: 'Bei den vorbereiteten schwachen trennbaren Verben einkaufen und aufmachen steht ge-
-      zwischen Vorsilbe und Stamm; der Stamm endet auf -t: eingekauft, aufgemacht. Die Teile bilden ein
-      Wort. Starke Partizipien, untrennbare Präfixe und andere Stammklassen brauchen eigene Formen.'
+    description: 'Bei schwachen trennbaren Verben wie einkaufen und aufmachen steht ge- zwischen Vorsilbe
+      und Stamm; der Stamm endet auf -t: eingekauft, aufgemacht. Die Teile bilden ein Wort.'
   kind: skill
   concepts:
   - kind: skill
     id: de2-pp-separable
-    sense: Partizip eines vorbereiteten schwachen trennbaren Verbs mit ge zwischen Vorsilbe und Stamm
+    sense: Partizip eines schwachen trennbaren Verbs mit ge- zwischen Vorsilbe und Stamm
     pattern:
       any_of:
       - participle -[aux|aux:pass|cop]-> auxiliary
       - participle -[advmod]-> mod
-    participle: <VERB, VerbForm=Part>
+    participle: <VERB, VerbForm=Part, form_starts!=ge|be|ver|er|zer|ent|emp|miss, form_regex=/.+ge.+t/,
+      lemma!=bringen|denken|kennen|nennen|rennen|brennen|senden|wenden>
     auxiliary: <AUX, VerbForm=Fin>
     mod: <ADV|PART>
     text: <Präfix>-ge-<Stamm>-t
@@ -1048,18 +1041,18 @@ concept_sets:
   skill:
     type: morphology
     name: Partizipien von Verben auf ieren bilden
-    description: Bei den vorbereiteten Verben reparieren und telefonieren wird -ieren durch -iert ersetzt;
+    description: Bei Verben auf -ieren wie reparieren und telefonieren wird -ieren durch -iert ersetzt;
       ge- entfällt. Die Regel wird getrennt von der Hilfsverb- und Personenwahl geübt.
   kind: skill
   concepts:
   - kind: skill
     id: de2-pp-ieren
-    sense: Partizip eines vorbereiteten Verbs auf ieren ohne ge bilden
+    sense: Partizip eines Verbs auf -ieren ohne ge- bilden
     pattern:
       any_of:
       - participle -[aux|aux:pass|cop]-> auxiliary
       - participle -[advmod]-> mod
-    participle: <VERB, VerbForm=Part>
+    participle: <VERB, VerbForm=Part, lemma_ends=ieren, form_from_lemma=-en:+t>
     auxiliary: <AUX, VerbForm=Fin>
     mod: <ADV|PART>
     text: <Stamm>-iert
@@ -1067,20 +1060,18 @@ concept_sets:
   skill:
     type: morphology
     name: Schwache Partizipien mit zusätzlichem e bilden
-    description: 'Bei den vorbereiteten unpräfigierten schwachen Verben mit Stammende t oder d steht zwischen
-      Stamm und Partizip-t ein e: warten zu gewartet, arbeiten zu gearbeitet. Keine unregelmäßigen Partizipien
-      oder Präfixregeln.'
+    description: 'Bei unpräfigierten schwachen Verben mit Stammende t oder d steht zwischen Stamm und
+      Partizip-t ein e: warten zu gewartet, arbeiten zu gearbeitet.'
   kind: skill
   concepts:
   - kind: skill
     id: de2-pp-et
-    sense: Partizip eines vorbereiteten unpräfigierten schwachen Verbs mit Stammende t oder d und zusätzlichem
-      e
+    sense: Partizip eines unpräfigierten schwachen Verbs mit Stammende t oder d und zusätzlichem e
     pattern:
       any_of:
       - participle -[aux|aux:pass|cop]-> auxiliary
       - participle -[advmod]-> mod
-    participle: <VERB, VerbForm=Part>
+    participle: <VERB, VerbForm=Part, form_from_lemma=-en:ge+et>
     auxiliary: <AUX, VerbForm=Fin>
     mod: <ADV|PART>
     text: ge-<Stamm>-et
@@ -1331,34 +1322,31 @@ concept_sets:
     noun: Studenten/Patienten/Menschen/Herrn
     mod: <DET|ADP>
     text: <schwaches Nomen>-en
-- name: Vorbereitete Possessivstämme nach Genus und Kasus beugen
+- name: Possessivstämme nach Genus und Kasus beugen
   skill:
     type: morphology
-    name: Vorbereitete Possessivstämme im Singular beugen
-    description: Für separat gewählte Besitzerstämme sein, ihr und unser bleibt der Begleiter beim maskulinen
-      Nominativ endungslos, erhält beim femininen Nominativ -e und beim maskulinen Akkusativ -en. Die
-      bekannten owner-spezifischen A1-Nominativbeispiele mein/dein/Ihr liefern die sichtbare Ausgangsanalogie,
-      ersetzen aber nicht die hier explizite produktive Übertragung. Neutrum, Plural und Dativ sind nicht
-      eingeführt.
+    name: Possessivstämme im Singular beugen
+    description: Für Possessivstämme wie sein, ihr und unser bleibt der Begleiter beim maskulinen Nominativ
+      endungslos, erhält beim femininen Nominativ -e und beim maskulinen Akkusativ -en.
   kind: skill
   concepts:
   - kind: skill
     id: de2-poss-nom-masc
-    sense: maskulinen Nominativ Singular eines separat gewählten Possessivbegleiters endungslos bilden
+    sense: maskulinen Nominativ Singular eines Possessivbegleiters endungslos bilden
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: sein/ihr/unser
     noun: <NOUN, Gender=Masc>
     text: <Possessiv> <maskulines Nomen>
   - kind: skill
     id: de2-poss-nom-fem
-    sense: femininen Nominativ Singular eines separat gewählten Possessivbegleiters mit e bilden
+    sense: femininen Nominativ Singular eines Possessivbegleiters mit -e bilden
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: seine/ihre/unsere
     noun: <NOUN, Gender=Fem>
     text: <Possessiv>-e <feminines Nomen>
   - kind: skill
     id: de2-poss-acc-masc
-    sense: maskulinen Akkusativ Singular eines separat gewählten Possessivbegleiters mit en bilden
+    sense: maskulinen Akkusativ Singular eines Possessivbegleiters mit -en bilden
     pattern: noun -[det:poss|det]-> poss; poss << noun
     poss: seinen/ihren/unseren
     noun: <NOUN, Case=Acc, Gender=Masc>

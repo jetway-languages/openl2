@@ -17,6 +17,13 @@ from .ud_enrichment import (
     derived_token_feature,
     is_peripheral_ud_relation,
 )
+from .ud_predicates import (
+    AFFIX_FEATURE_KEYS as _AFFIX_FEATURE_KEYS,
+    SLOT_RE as SLOT,
+    compile_slot_regex as _compile_slot_regex,
+    form_matches_lemma_rules as _form_matches_lemma_rules,
+    parse_slot_features as _parse_slot_features,
+)
 
 UD_POS_TAGS: frozenset[str] = frozenset({
     "ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM",
@@ -73,7 +80,6 @@ NODE = re.compile(rf"({NAME})")
 EDGE = re.compile(rf"({NAME})\s*-\[([a-z]+(?::[a-z]+)?(?:\|[a-z]+(?::[a-z]+)?)*)\]->\s*({NAME})")
 WITHOUT_EDGE = re.compile(rf"!\s*({NAME})\s*-\[(\*|[a-z]+(?::[a-z]+)?(?:\|[a-z]+(?::[a-z]+)?)*)\]->\s*(.+)")
 ORDER = re.compile(rf"({NAME})\s*(<<|<)\s*({NAME})")
-SLOT = re.compile(r"<([^<>,]+)((?:,\s*[\w_]+!?=[\w_|]+)*)>")
 
 
 @lru_cache(maxsize=256)
@@ -152,6 +158,9 @@ def check_declaration(pattern, roles):
             continue
         if not (SLOT.fullmatch(value) or all(re.fullmatch(r"[-'’]?[^\W\d_]+(?:[-'’][^\W\d_]+)*['’]?", word) for word in value.split("/"))):
             raise ValueError(f"Invalid dependency slot or literal: {value}")
+        slot = SLOT.fullmatch(value)
+        if slot is not None:
+            _parse_slot_features(slot[2])
 
 
 def branch_roles(pattern, roles):
@@ -274,18 +283,42 @@ class Filler:
     features: tuple[tuple[str, str], ...] = ()
 
 
-def _feature_matches(observed: str | None, expected: str) -> bool:
-    if expected.startswith("!"):
-        return observed is None or observed not in expected[1:].split("|")
+def _feature_matches(observed: str | None, expected: str, *, key: str = "", negated: bool = False) -> bool:
+    if not negated and expected.startswith("!"):
+        negated = True
+        expected = expected[1:]
+    k = key.casefold()
+    if k in {"form_ends", "lemma_ends"}:
+        matched = observed is not None and any(observed.endswith(opt.casefold()) for opt in expected.split("|"))
+        return (not matched) if negated else matched
+    if k in {"form_starts", "lemma_starts"}:
+        matched = observed is not None and any(observed.startswith(opt.casefold()) for opt in expected.split("|"))
+        return (not matched) if negated else matched
+    if k in {"form_regex", "lemma_regex"}:
+        matched = observed is not None and _compile_slot_regex(expected).fullmatch(observed) is not None
+        return (not matched) if negated else matched
+    if k == "form_from_lemma":
+        if observed is None or "\x00" not in observed:
+            matched = False
+        else:
+            surf, lem = observed.split("\x00", 1)
+            matched = _form_matches_lemma_rules(surf, lem, expected)
+        return (not matched) if negated else matched
+    if negated:
+        return observed is None or observed not in expected.split("|")
     if observed is None:
         return False
     return observed in expected.split("|")
 
 
 def _token_feature(analysis, token_index: int, key: str, children, *, language: str = "en") -> str | None:
-    if key.casefold() == "lemma":
+    k = key.casefold()
+    if k == "form_from_lemma":
+        tok = analysis.tokens[token_index]
+        return f"{tok.text.casefold()}\x00{(tok.lemma or '').casefold()}"
+    if k in {"lemma", "lemma_ends", "lemma_starts", "lemma_regex"}:
         return (analysis.tokens[token_index].lemma or "").casefold()
-    if key.casefold() == "surface":
+    if k in {"surface", "form_ends", "form_starts", "form_regex"}:
         return analysis.tokens[token_index].text.casefold()
     derived = derived_token_feature(analysis, token_index, key, children, language=language)
     if derived is not None or key in {"effective_number", "effective_person", "initial_sound", "overt_subject_person"}:
@@ -374,14 +407,17 @@ def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *
         options = set()
         if slot:
             target = slot[1].strip()
-            features = {k: ("!" + v if op == "!=" else v) for k, op, v in re.findall(r"(\w+)(!?=)([\w_|]+)", slot[2])}
+            constraints = _parse_slot_features(slot[2])
+            features = {k: ("!" + v if neg else v) for k, neg, v in constraints}
             pos_tags = ud_pos_constraint(target)
             if pos_tags is not None:
                 for i, token in enumerate(ts):
                     if token.pos not in pos_tags:
                         continue
-                    observed = {k: _token_feature(analysis, i, k, children, language=language) for k in features}
-                    if check_features and any(not _feature_matches(observed[k], v) for k, v in features.items()):
+                    observed = {k: _token_feature(analysis, i, k, children, language=language) for k, _, _ in constraints}
+                    if check_features and any(
+                        not _feature_matches(observed[k], v, key=k, negated=neg) for k, neg, v in constraints
+                    ):
                         continue
                     facts = tuple(sorted((k, v) for k, v in observed.items() if v is not None))
                     options.add(Filler(i, i, i + 1, None, facts))
@@ -418,16 +454,18 @@ def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *
                             k: (
                                 _token_feature(analysis, h, k, children, language=language)
                                 if h is not None and (
-                                    k[:1].isupper() or k in {"effective_number", "effective_person", "overt_subject_person"}
+                                    k[:1].isupper()
+                                    or k in {"effective_number", "effective_person", "overt_subject_person"}
+                                    or k.casefold() in _AFFIX_FEATURE_KEYS
                                 )
                                 else node.feature(k)
                             )
-                            for k in features
+                            for k, _, _ in constraints
                         }
                         if check_features and any(
-                            not _feature_matches(observed[k], v) and not (
+                            not _feature_matches(observed[k], v, key=k, negated=neg) and not (
                                 k == "initial_sound" and observed[k] is None and node in selected_surface_fillers
-                            ) for k, v in features.items()
+                            ) for k, neg, v in constraints
                         ):
                             continue
                         facts = tuple(sorted((k, v) for k, v in observed.items() if v is not None))
@@ -455,9 +493,11 @@ def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *
                     h = heads[0] if len(heads) == 1 else None
                     observed = {
                         k: (_token_feature(analysis, h, k, children, language=language) if h is not None else None)
-                        for k in features
+                        for k, _, _ in constraints
                     }
-                    if check_features and any(not _feature_matches(observed[k], v) for k, v in features.items()):
+                    if check_features and any(
+                        not _feature_matches(observed[k], v, key=k, negated=neg) for k, neg, v in constraints
+                    ):
                         continue
                     facts = tuple(sorted((k, v) for k, v in observed.items() if v is not None))
                     options.add(Filler(h, a, b, occ_ref, facts))
@@ -525,7 +565,7 @@ def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *
             allowed_rels = None if rels_str == "*" else set(rels_str.split("|"))
             slot = SLOT.fullmatch(target) if target != "_" else None
             pos_tags = ud_pos_constraint(slot[1].strip()) if slot else None
-            features = {k: ("!" + v if op == "!=" else v) for k, op, v in re.findall(r"(\w+)(!?=)([\w_|]+)", slot[2])} if slot else {}
+            neg_constraints = _parse_slot_features(slot[2]) if slot else ()
             literals = None if (target == "_" or slot) else set(target.casefold().replace("’", "'").split("/"))
             for child_idx in children.get(filler.head, ()):
                 child_tok = ts[child_idx]
@@ -537,8 +577,13 @@ def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *
                     if pos_tags is not None and child_tok.pos not in pos_tags:
                         continue
                     if check_features and any(
-                        not _feature_matches(_token_feature(analysis, child_idx, k, children, language=language), v)
-                        for k, v in features.items()
+                        not _feature_matches(
+                            _token_feature(analysis, child_idx, k, children, language=language),
+                            v,
+                            key=k,
+                            negated=neg,
+                        )
+                        for k, neg, v in neg_constraints
                     ):
                         continue
                     return True
@@ -698,11 +743,15 @@ def explain_dependency_failure(ref, definition, matcher, analysis, chart, occurr
             token = tokens.get(binding.head_start)
             if token is None:
                 continue
-            for feature, expected in re.findall(r"(\w+)=(\w+)", definition.roles[binding.role]):
-                if binding.features.get(feature) != expected:
-                    seen = binding.features.get(feature, "missing")
+            slot = SLOT.fullmatch(definition.roles[binding.role])
+            if slot is None:
+                continue
+            for feature, neg, expected in _parse_slot_features(slot[2]):
+                seen = binding.features.get(feature)
+                if not _feature_matches(seen, expected, key=feature, negated=neg):
                     source = token.text if feature[:1].isupper() else binding.text
-                    differences.append(f"{source}: {feature} is {seen}, expected {expected}")
+                    op = "!=" if neg else "="
+                    differences.append(f"{source}: {feature} is {seen or 'missing'}, expected {op}{expected}")
         if differences:
             return f"Check the analysis for {name}. " + ". ".join(differences)
     return f"Check the fillers, dependency labels and order for {name} in ‘{analysis.text[start:end]}’ ({definition.pattern})."
@@ -830,6 +879,7 @@ def dependency_coverage_issues(
     peripheral_relations: frozenset[str] = UD_PERIPHERAL_RELATIONS,
     lexical_spans: frozenset[tuple[int, int]] | set[tuple[int, int]] = frozenset(),
     explicit_det_spans: frozenset[tuple[int, int]] | set[tuple[int, int]] = frozenset(),
+    baseline_edges: tuple = (),
 ):
     """Check core UD edges between teaching units; fixed phrases own internal edges."""
     if not analysis or not analysis.tokens:
@@ -1002,6 +1052,16 @@ def dependency_coverage_issues(
             explicit_det_spans
             and label.lower() in {"det", "amod"}
             and (token.start, token.end) in explicit_det_spans
+        ):
+            continue
+        elif (
+            baseline_edges
+            and any(
+                edge.relation == label
+                and (not edge.head_pos or head.pos in edge.head_pos)
+                and (not edge.dep_pos or token.pos in edge.dep_pos)
+                for edge in baseline_edges
+            )
         ):
             continue
         elif (head.start, label, token.start) not in covered:

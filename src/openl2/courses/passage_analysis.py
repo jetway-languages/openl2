@@ -590,6 +590,7 @@ def analyze_passage(
             graph,
             fixed_spans,
             peripheral_relations=peripheral_relations,
+            baseline_edges=getattr(inventory, "closure_baseline_edges", ()),
         )
     ]
     by_start = {tok.start: tok for tok in analysis.tokens}

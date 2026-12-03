@@ -7,37 +7,42 @@ concept_sets:
     description: 名詞・形容詞・動詞の丁寧体（です・ます）および普通体（だ・辞書形・ない形・た形・い形容詞活用）の現在・過去・否定活用。
   concepts:
   - id: ja-copula-desu
-    text: 〜です
+    text: 名詞・形容詞＋です
     sense: 名詞やな形容詞に付いて丁寧な断定を表す助動詞
     pattern: pred -[cop|aux]-> cop
     pred: <NOUN|PROPN|PRON|ADJ|NUM>
     cop: です/でし
+    display_text: <名詞・形容詞>です
   - id: ja-verb-masu
-    text: 〜ます
+    text: 動詞連用形＋ます
     sense: 動詞に付いて丁寧な現在・未来・過去・否定を表す助動詞
     pattern: verb -[aux]-> aux
     verb: <VERB>
     aux: ます/まし/ませ/ましょ
+    display_text: <動詞連用形>ます
   - id: ja-copula-da
-    text: 〜だ／〜である
+    text: 名詞・な形容詞＋だ／である
     sense: 名詞やな形容詞の普通体および書面体の断定を表す助動詞
     pattern: pred -[cop|aux]-> cop
     pred: <NOUN|PROPN|PRON|ADJ>
     cop: だ/だっ/で/な
+    display_text: <名詞・な形容詞>だ／である
   - id: ja-neg-nai
-    text: 〜ない
+    text: 動詞未然形・形容詞＋ない
     sense: 動詞・形容詞の普通体否定を表す助動詞
     pattern: head -[aux]-> neg
     head: <VERB|ADJ|AUX>
     neg: ない/なかっ/なく/なけれ/ぬ/ず/ん
+    display_text: <動詞未然形・形容詞>ない
   - id: ja-past-ta
-    text: 〜た
+    text: 動詞・形容詞＋た
     sense: 動作の完了や過去を表す助動詞
     pattern: head -[aux]-> past
     head: <VERB|ADJ|AUX>
     past: た/だ
+    display_text: <動詞・形容詞>た
   - id: ja-i-adj-conj
-    text: 〜くない／〜かった（い形容詞活用）
+    text: い形容詞語幹＋くない／かった（い形容詞活用）
     sense: い形容詞の否定形・過去形・過去否定形の活用
     pattern:
       any_of:
@@ -46,6 +51,7 @@ concept_sets:
     adj: <ADJ>
     neg: ない/なかっ
     past: た
+    display_text: <い形容詞語幹>くない／かった
 - name: 動詞て形・可能形・意向形・命令形
   kind: skill
   skill:
@@ -54,23 +60,27 @@ concept_sets:
     description: 動詞のて形（接続・依頼）、可能形（能力・状況可能）、意向形（意志・勧誘）、命令・禁止形の活用。
   concepts:
   - id: ja-verb-te-form
-    text: 〜て／〜で（て形）
+    text: 動詞＋て／で（て形）
     sense: 複数の動作を順に並べたり補助動詞・依頼表現へ接続する動詞活用形
     pattern: verb -[mark|fixed|case]-> te
     verb: <VERB>
     te: て/で
+    display_text: <動詞>て／で
   - id: ja-verb-potential
-    text: 〜られる／〜える（可能形）
+    text: 動詞＋られる／える（可能形）
     sense: 動作を行う能力や状況的な可能性を表す動詞活用形
+    display_text: <動詞>られる／える
   - id: ja-verb-volitional
-    text: 〜よう／〜おう（意向形）
+    text: 動詞＋よう／おう（意向形）
     sense: 話し手の意志や相手への誘いを表す意向形
     pattern: verb -[aux]-> vol
     verb: <VERB|AUX>
     vol: う/よう
+    display_text: <動詞>よう／おう
   - id: ja-verb-imperative
-    text: 〜ろ／〜な（命令・禁止形）
+    text: 動詞＋ろ／な（命令・禁止形）
     sense: 相手に行動を直接命じる命令形と行動を禁じる禁止形
+    display_text: <動詞>ろ／な
 - name: 態（受身・使役・使役受身）
   kind: skill
   skill:
@@ -79,24 +89,27 @@ concept_sets:
     description: 動詞の受身形・使役形・使役受身形を用いて視点や強制・許可を表す。
   concepts:
   - id: ja-passive
-    text: 〜れる／〜られる（受身）
+    text: 動詞未然形＋れる／られる（受身）
     sense: 他者からの動作を受けること、または迷惑・影響を被ることを表す受身形
     pattern: verb -[aux]-> pas
     verb: <VERB>
     pas: れる/れ/られる/られ
+    display_text: <動詞未然形>れる／られる
   - id: ja-causative
-    text: 〜せる／〜させる（使役）
+    text: 動詞未然形＋せる／させる（使役）
     sense: 他者に動作を行わせる（強制）または許す（許可）ことを表す使役形
     pattern: verb -[aux]-> caus
     verb: <VERB>
     caus: せる/せ/させる/させ
+    display_text: <動詞未然形>せる／させる
   - id: ja-causative-passive
-    text: 〜させられる（使役受身）
+    text: 動詞未然形＋させられる（使役受身）
     sense: 他者によって意に反して動作を強いられることを表す使役受身形
     pattern: verb -[aux]-> caus; verb -[aux]-> pas
     verb: <VERB>
     caus: せ/させ
     pas: れる/れ/られる/られ
+    display_text: <動詞未然形>させられる
 - name: 条件形（ば・たら・なら・と）
   kind: skill
   skill:
@@ -105,29 +118,33 @@ concept_sets:
     description: 仮定条件・確定条件・必然条件に応じて「ば・たら・なら・と」を使い分ける。
   concepts:
   - id: ja-cond-tara
-    text: 〜たら
+    text: 動詞・形容詞・名詞＋たら
     sense: ある動作・状態が実現した後の帰結や仮定を表す条件形
     pattern: pred -[aux|mark]-> tara
     pred: <VERB|ADJ|NOUN>
     tara: たら/だら
+    display_text: <動詞・形容詞・名詞>たら
   - id: ja-cond-ba
-    text: 〜ば
+    text: 動詞仮定形・形容詞＋ば
     sense: 一般的な仮定条件や成立要件を表す条件形
     pattern: pred -[mark|case]-> ba
     pred: <VERB|ADJ>
     ba: ば
+    display_text: <動詞仮定形・形容詞>ば
   - id: ja-cond-nara
-    text: 〜なら
+    text: 名詞・普通形＋なら
     sense: 相手の話題や前提を受けて助言・判断を述べる条件形
     pattern: pred -[aux|mark|cop]-> nara
     pred: <NOUN|VERB|ADJ>
     nara: なら
+    display_text: <名詞・普通形>なら
   - id: ja-cond-to
-    text: 〜と（条件）
+    text: 節＋と（条件）
     sense: 前件が起きると必然的・習慣的に後件が生じることを表す条件表現
     pattern: pred -[mark]-> to
     pred: <VERB|ADJ>
     to: と
+    display_text: <節>と
 - name: 敬語（尊敬語・謙譲語）
   kind: skill
   skill:
@@ -136,15 +153,16 @@ concept_sets:
     description: 目上の人の行為を高める尊敬語と、自分側の行為をへりくだる謙譲語の活用パターン。
   concepts:
   - id: ja-keigo-sonkeigo
-    text: お〜になる（尊敬語）
+    text: お＋動詞連用形＋になる（尊敬語）
     sense: 目上の人の動作に敬意を示す尊敬語の基本構文
     pattern: naru -[obl]-> stem; stem -[compound]-> pref; stem -[case]-> ni
     naru: なり/なる/なっ
     stem: <NOUN|VERB>
     pref: お/ご
     ni: に
+    display_text: お<動詞連用形>になる
   - id: ja-keigo-kenjougo
-    text: お〜する／いたす（謙譲語）
+    text: お＋動詞連用形＋する／いたす（謙譲語）
     sense: 自分の動作をへりくだって相手への敬意を示す謙譲語の基本構文
     pattern:
       any_of:
@@ -156,3 +174,4 @@ concept_sets:
     pref: お/ご
     suru: し/する/さ
     o_verb: お送り/お返し
+    display_text: お<動詞連用形>する／いたす

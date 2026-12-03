@@ -46,8 +46,7 @@ concept_sets:
   skill:
     type: construction
     name: Talking about likes and dislikes
-    description: Use a preference verb with its noun-phrase complement. The A1 member is like; other members
-      remain separately scoped. Negation uses the separately taught do-support pattern.
+    description: Use a preference verb such as like with its noun-phrase complement.
   concepts:
   - id: talking-about-likes-and-dislikes-fa129c974d-like-noun-phrase-d2c29ed728
     text: like <noun phrase>
@@ -71,14 +70,14 @@ concept_sets:
         << hour; hour << unit
       - unit -[cop]-> copula; unit -[nsubj]-> subject; unit -[nummod]-> hour; subject << copula; copula
         << hour; hour << unit
-      - head -[advmod]-> unit; hour << unit
+      - head -[nummod|obl:unmarked]-> hour; head -[advmod]-> unit; hour << unit
     subject: it
     copula: is
     hour: <NUM>
     unit: o'clock
     head: <VERB|NUM>
   - id: clock-hour-minute
-    text: Hour <clock minute>
+    text: <hour> <clock minute>
     sense: Give a twelve-hour clock time by saying the hour followed by the minutes
     pattern:
       any_of:
@@ -156,7 +155,7 @@ concept_sets:
     name: Placing an object
   concepts:
   - id: placing-an-object-086ac13aac-put-noun-place-6eac1e87c3
-    text: Placement verb <noun phrase> <locative complement>
+    text: <placement verb> <noun phrase> <locative complement>
     pattern: action -[obj]-> object; action -[obl|nmod]-> place; place -[case]-> preposition; action <<
       object; object << preposition; preposition << place
     action: <VERB, lemma=put|leave|keep|place|set>
@@ -170,10 +169,10 @@ concept_sets:
     name: Everyday verb complements
   concepts:
   - id: like-to-verb
-    text: like to Verb
-    decomposition: '[like](concept:like-enjoyment) to Verb'
+    text: like to <verb>
+    decomposition: '[like](concept:like-enjoyment) to <verb>'
     pattern: main -[xcomp]-> action; action -[mark]-> to; main << to; to << action
-    main: <VERB>
+    main: <VERB, lemma=like>
     to: to
     action: <VERB, VerbForm=Inf>
   - id: like-verb-ing
@@ -197,14 +196,14 @@ concept_sets:
   - id: decide-to-verb
     text: to <verb phrase>
     pattern: main -[xcomp]-> action; action -[mark]-> marker; main << marker; marker << action
-    main: <VERB>
+    main: <VERB, lemma=decide>
     marker: to
     action: <VERB, VerbForm=Inf>
   - id: want-to-verb
-    text: want to verb
-    decomposition: '[want](concept:want) to verb'
+    text: want to <verb>
+    decomposition: '[want](concept:want) to <verb>'
     pattern: main -[xcomp]-> action; action -[mark]-> marker; main << marker; marker << action
-    main: <VERB>
+    main: <VERB, lemma=want>
     marker: to
     action: <VERB, VerbForm=Inf>
 - name: Presenting an item
@@ -319,7 +318,7 @@ concept_sets:
     name: Adding a bare time expression to a verb
   concepts:
   - id: bare-time-adverbial
-    text: Verb <time noun>
+    text: <verb> <time noun>
     sense: specify when an action happens using a bare time noun or day expression
     pattern: verb -[obl:unmarked|obl:tmod]-> time
     verb: <VERB>
@@ -365,7 +364,7 @@ concept_sets:
     name: Equality comparisons
   concepts:
   - id: not-as-adjective-as-7cab706622
-    text: not as adjective as <noun phrase>
+    text: not as <adjective> as <noun phrase>
     pattern: quality -[cop]-> copula; quality -[advmod]-> negative; quality -[advmod]-> degree; quality
       -[obl|nmod]-> standard; standard -[case]-> comparison; negative << degree; degree << quality; quality
       << comparison; comparison << standard
@@ -376,7 +375,7 @@ concept_sets:
     copula: <AUX>
     negative: not
   - id: as-adjective-as-646769619b
-    text: as adjective as <noun phrase>
+    text: as <adjective> as <noun phrase>
     pattern: quality -[advmod]-> degree; quality -[obl|nmod]-> standard; standard -[case]-> comparison;
       degree << quality; quality << comparison; comparison << standard
     degree: as
@@ -391,10 +390,10 @@ concept_sets:
     description: Use need to for a necessary action and modal needn't for an action that is not necessary.
   concepts:
   - id: need-to-verb
-    text: need to verb
-    decomposition: '[need](concept:need-25adaf027e) to verb'
+    text: need to <verb>
+    decomposition: '[need](concept:need-25adaf027e) to <verb>'
     pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head << to
-    head: <VERB>
+    head: <VERB, lemma=need>
     to: to
     action: <VERB, VerbForm=Inf>
 - name: Learning to do something
@@ -407,7 +406,7 @@ concept_sets:
     text: to <verb phrase>
     sense: acquire the ability to perform an action
     pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head << to
-    head: <VERB>
+    head: <VERB, lemma=learn>
     to: to
     action: <VERB, VerbForm=Inf>
 - name: Beginning an action
@@ -420,7 +419,7 @@ concept_sets:
     text: to <verb phrase>
     sense: begin performing an action
     pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head << to
-    head: <VERB>
+    head: <VERB, lemma=start>
     to: to
     action: <VERB, VerbForm=Inf>
 - name: Helping with a task
@@ -475,26 +474,8 @@ concept_sets:
     name: Required states with must
   concepts:
   - id: must-be-description
-    text: must be description
+    text: must be <description>
     sense: requires someone or something to be in a specified state
-    pattern:
-      any_of:
-      - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]->
-        be; subject << modal; modal << be; be << description
-      - description -[aux]-> modal; description -[cop|aux:pass]-> be; modal << be; be << description
-    modal: must
-    subject: <NOUN|PROPN|PRON>
-    description: <ADJ|VERB|NOUN|PROPN>
-    be: be
-- name: Deducing a state with must
-  kind: skill
-  skill:
-    type: construction
-    name: Deducing a state with must
-  concepts:
-  - id: must-be-description-2
-    text: must be description
-    sense: expresses a confident conclusion about a present state
     pattern:
       any_of:
       - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]->
@@ -526,7 +507,7 @@ concept_sets:
     name: Verb + object + to-infinitive
   concepts:
   - id: want-another-to-act
-    text: person to <verb phrase>
+    text: <person> to <verb phrase>
     sense: Express what the subject wants another person to do, with an object-form person and to followed
       by a base verb; the head want takes independently selected finite morphology
     pattern:
@@ -612,11 +593,11 @@ concept_sets:
     description: Use a present progressive statement or question to discuss an arrangement already made.
   concepts:
   - id: progressive-for-an-arranged-future
-    text: be + verb-ing for arranged future
+    text: <progressive clause>
     sense: describe a future arrangement
     pattern: participle -[aux]-> auxiliary; auxiliary << participle
-    auxiliary: <AUX, lemma=be>
-    participle: <VERB, VerbForm=Part>
+    auxiliary: am/is/are/'m/'s/'re
+    participle: <VERB, VerbForm=Part, Tense=Pres>
 - name: Going for an activity
   kind: skill
   skill:
@@ -654,3 +635,21 @@ concept_sets:
     pattern: noun -[appos]-> detail; noun << detail
     noun: <NOUN|PROPN|PRON>
     detail: <NOUN|PROPN|PRON>
+- name: Deducing a state with must
+  kind: skill
+  skill:
+    type: construction
+    name: Deducing a state with must
+  concepts:
+  - id: must-be-description-2
+    text: must be <description>
+    sense: expresses a confident conclusion about a present state
+    pattern:
+      any_of:
+      - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]->
+        be; subject << modal; modal << be; be << description
+      - description -[aux]-> modal; description -[cop|aux:pass]-> be; modal << be; be << description
+    modal: must
+    subject: <NOUN|PROPN|PRON>
+    description: <ADJ|VERB|NOUN|PROPN>
+    be: be

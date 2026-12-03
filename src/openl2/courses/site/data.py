@@ -173,7 +173,7 @@ def extract_library_data(
                 c_dict = _to_concept_dict(c)
                 cid = str(c_dict.get("id") or c_dict.get("text") or "")
                 sense = str(c_dict.get("sense") or "")
-                text = clean_concept_text(str(c_dict.get("text") or cid), sense, skill_name)
+                text = clean_concept_text(str(c_dict.get("display_text") or c_dict.get("text") or cid), sense, skill_name)
                 pat = format_pattern(c_dict.get("pattern"))
                 anchor = concept_anchor_id(cid)
                 concepts_out.append(
