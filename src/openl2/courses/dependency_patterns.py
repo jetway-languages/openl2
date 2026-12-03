@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
 from graphlib import CycleError, TopologicalSorter
@@ -328,7 +329,15 @@ def _token_feature(analysis, token_index: int, key: str, children, *, language: 
     return analysis.tokens[token_index].morphology.get(key.capitalize())
 
 
-def _concept_set_members(matcher, ref: str, group_name: str) -> set[str] | None:
+def _concept_set_members(
+    matcher,
+    ref: str,
+    group_name: str,
+    *,
+    provider_members: Mapping[str, set[str]] | None = None,
+) -> set[str] | None:
+    if provider_members is not None:
+        return provider_members.get(group_name.casefold())
     if matcher is None or getattr(matcher, "graph", None) is None:
         return None
     graph = matcher.graph
@@ -343,7 +352,18 @@ def _concept_set_members(matcher, ref: str, group_name: str) -> set[str] | None:
     return {candidate.ref for candidate in graph.candidates(key)}
 
 
-def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *, check_features=True, language="en"):
+def match_dependencies(
+    ref,
+    definition,
+    matcher,
+    analysis,
+    chart,
+    occurrences,
+    *,
+    check_features=True,
+    language="en",
+    provider_members: Mapping[str, set[str]] | None = None,
+):
     """Return each distinct use supported by the fillers in this reading.
 
     Supports both chart-backed Concept Set roles and chart-free open-world UD v2
@@ -355,7 +375,15 @@ def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *
         for branch in definition.pattern.any_of:
             local = definition.model_copy(update={"pattern": branch, "roles": branch_roles(branch, definition.roles)})
             for match in match_dependencies(
-                ref, local, matcher, analysis, chart, occurrences, check_features=check_features, language=language
+                ref,
+                local,
+                matcher,
+                analysis,
+                chart,
+                occurrences,
+                check_features=check_features,
+                language=language,
+                provider_members=provider_members,
             ):
                 matches.append(match.model_copy(update={"matched_pattern": branch}))
         # Drop any branch match whose bound token spans are a strict subset of a fuller branch match.
@@ -473,7 +501,7 @@ def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *
             elif pos_tags is None:
                 # Open-world / chart-free fallback for lexical & semantic Concept Set roles.
                 # An empty or unresolved provider must admit zero fillers.
-                allowed_refs = _concept_set_members(matcher, ref, target)
+                allowed_refs = _concept_set_members(matcher, ref, target, provider_members=provider_members)
                 if not allowed_refs:
                     return []
                 for occ_start, occ_end, occ_ref in occurrences:
@@ -627,6 +655,54 @@ def match_dependencies(ref, definition, matcher, analysis, chart, occurrences, *
 
     search(0)
     return matches
+
+
+class ExportedMatcherDefinition(BaseModel):
+    """Lightweight pattern record built from an exported ``matcher_definition`` payload."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    text: str = "<slot>"
+    pattern: str | PatternAlternatives
+    roles: dict[str, str] = Field(default_factory=dict)
+
+
+def match_exported_matcher_definition(
+    ref: str,
+    matcher_definition: Mapping[str, object],
+    analysis,
+    *,
+    provider_members: Mapping[str, set[str]] | None = None,
+    occurrences: set[tuple[int, int, str]] | tuple[tuple[int, int, str], ...] = (),
+    language: str = "en",
+) -> list[DependencyMatch]:
+    """Evaluate an exported ``matcher_definition`` dict against a ``LinguisticAnalysis``.
+
+    Reuses ``match_dependencies`` directly so external consumers (such as
+    ``jetway-ai``) share the exact same UD pattern engine as OpenL2.
+    """
+    raw_pattern = matcher_definition.get("pattern")
+    raw_roles = matcher_definition.get("roles")
+    if not raw_pattern or not isinstance(raw_roles, Mapping) or not raw_roles:
+        return []
+    if isinstance(raw_pattern, Mapping) and "any_of" in raw_pattern:
+        pattern: str | PatternAlternatives = PatternAlternatives(any_of=tuple(str(b) for b in raw_pattern["any_of"]))
+    else:
+        pattern = str(raw_pattern)
+    definition = ExportedMatcherDefinition(
+        pattern=pattern,
+        roles={str(k): str(v) for k, v in raw_roles.items()},
+    )
+    return match_dependencies(
+        ref,
+        definition,
+        None,
+        analysis,
+        None,
+        occurrences,
+        language=language,
+        provider_members=provider_members or {},
+    )
 
 
 def requires_external_attachment(definition):
