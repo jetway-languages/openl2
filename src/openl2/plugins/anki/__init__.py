@@ -1,7 +1,10 @@
-"""Anki export plugin."""
+from __future__ import annotations
 
+from .ankiconnect import AnkiConnectClient, AnkiSyncSummary, sync_package_to_ankiconnect
+from .apkg import write_apkg
 from .export import (
-    AnkiConceptEnrichment,
+    ANKI_NOTE_COLUMNS,
+    ANKI_PREVIEW_COLUMNS,
     AnkiConceptNote,
     AnkiPreviewCard,
     AnkiTaskExport,
@@ -9,29 +12,91 @@ from .export import (
     anki_note_type_template_text,
     anki_notes_tsv_text,
     anki_preview_tsv_text,
+    build_level_anki_package,
     build_preview_cards,
     build_task_anki_notes,
+    build_task_anki_package,
     export_task_anki,
     export_task_anki_notes,
     write_anki_json,
     write_anki_notes_tsv,
     write_anki_preview_tsv,
 )
+from .llm import (
+    DEFAULT_ANKI_CACHE_DIR,
+    DEFAULT_ANKI_MODEL,
+    AnkiEnrichmentGenerator,
+    OpenAIAnkiGenerator,
+    TemplateAnkiGenerator,
+)
+from .models import (
+    AnkiAudioAsset,
+    AnkiConceptEnrichment,
+    AnkiDeckNote,
+    AnkiDeckPackage,
+    AnkiOutputFormat,
+    AnkiTTSProviderName,
+    GeneratedAnkiConceptEnrichment,
+    GeneratedAnkiTaskEnrichment,
+)
+from .plugin import PLUGIN
+from .preview import render_anki_preview_html, write_anki_preview_html
+from .templates import (
+    CARD_CSS,
+    OPENL2_CARD_TEMPLATES,
+    OPENL2_NOTE_FIELDS,
+    OPENL2_NOTE_TYPE_NAME,
+    export_template_files,
+)
+from .tts import DEFAULT_TTS_CACHE_DIR, TTSProvider, resolve_tts_provider, synthesize_cached_audio
+
 
 __all__ = [
+    "ANKI_NOTE_COLUMNS",
+    "ANKI_PREVIEW_COLUMNS",
+    "CARD_CSS",
+    "DEFAULT_ANKI_CACHE_DIR",
+    "DEFAULT_ANKI_MODEL",
+    "DEFAULT_TTS_CACHE_DIR",
+    "OPENL2_CARD_TEMPLATES",
+    "OPENL2_NOTE_FIELDS",
+    "OPENL2_NOTE_TYPE_NAME",
+    "PLUGIN",
+    "AnkiAudioAsset",
     "AnkiConceptEnrichment",
     "AnkiConceptNote",
+    "AnkiConnectClient",
+    "AnkiDeckNote",
+    "AnkiDeckPackage",
+    "AnkiEnrichmentGenerator",
+    "AnkiOutputFormat",
     "AnkiPreviewCard",
+    "AnkiSyncSummary",
+    "AnkiTTSProviderName",
     "AnkiTaskExport",
+    "GeneratedAnkiConceptEnrichment",
+    "GeneratedAnkiTaskEnrichment",
+    "OpenAIAnkiGenerator",
+    "TTSProvider",
+    "TemplateAnkiGenerator",
     "anki_json_text",
     "anki_note_type_template_text",
     "anki_notes_tsv_text",
     "anki_preview_tsv_text",
+    "build_level_anki_package",
     "build_preview_cards",
     "build_task_anki_notes",
+    "build_task_anki_package",
     "export_task_anki",
     "export_task_anki_notes",
+    "export_template_files",
+    "render_anki_preview_html",
+    "resolve_tts_provider",
+    "sync_package_to_ankiconnect",
+    "synthesize_cached_audio",
     "write_anki_json",
     "write_anki_notes_tsv",
+    "write_anki_preview_html",
     "write_anki_preview_tsv",
+    "write_apkg",
 ]

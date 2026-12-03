@@ -191,35 +191,89 @@ def list_openl2_plugins_command() -> None:
         typer.echo(f"{plugin.name}\t{plugin.package}\t{commands}\t{plugin.description}")
 
 
-@anki_app.command("export-task", help="Export one task as Anki-importable cards.")
+@anki_app.command("export-task", help="Export one task as an Anki .apkg deck, HTML preview, or TSV/JSON.")
 def anki_export_task_command(
     level_dir: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True, help="Level directory"),
     task_id: str = typer.Argument(..., help="Fully qualified task id from tasks.yaml"),
-    output: Path | None = typer.Option(None, "--out", "-o", help="Output path. Prints to stdout when omitted."),
+    output: Path | None = typer.Option(None, "--out", "-o", help="Output path. Prints to stdout for text formats when omitted."),
     output_format: str = typer.Option(
         "notes-tsv",
         "--format",
-        help="Output format: notes-tsv, preview-tsv, json, or template.",
+        help="Output format: apkg, preview-html, notes-tsv, preview-tsv, json, or template.",
     ),
     native_language: str = typer.Option(
         "en",
         "--native-language",
-        help="Learner/native language for meanings and cues.",
+        "--l1",
+        help="Learner/native language for meanings, translations, and cues.",
+    ),
+    model: str | None = typer.Option(
+        None,
+        "--model",
+        help="OpenAI model name for apkg/preview-html enrichment.",
+    ),
+    no_llm: bool = typer.Option(
+        False,
+        "--no-llm",
+        help="Build cards deterministically from task YAML without calling an LLM.",
+    ),
+    cache_dir: Path | None = typer.Option(
+        Path(".openl2-anki-cache"),
+        "--cache-dir",
+        help="Directory for caching LLM enrichment JSON by content hash.",
+    ),
+    no_cache: bool = typer.Option(
+        False,
+        "--no-cache",
+        help="Bypass the LLM enrichment cache.",
+    ),
+    tts: str = typer.Option(
+        "none",
+        "--tts",
+        help="Optional TTS audio provider: none, openai, macos, or edge.",
+    ),
+    tts_voice: str | None = typer.Option(
+        None,
+        "--tts-voice",
+        help="Optional TTS voice override.",
+    ),
+    tts_cache_dir: Path = typer.Option(
+        Path(".openl2-anki-tts-cache"),
+        "--tts-cache-dir",
+        help="Directory for caching synthesized TTS audio files.",
+    ),
+    cards: str | None = typer.Option(
+        None,
+        "--cards",
+        help="Comma-separated card types to include: recognition,cloze,production,listening (default: all).",
+    ),
+    subdecks: bool = typer.Option(
+        False,
+        "--subdecks",
+        help="Split tasks into Anki subdecks instead of using a single deck with hierarchical tags.",
+    ),
+    include_proper_nouns: bool = typer.Option(
+        False,
+        "--include-proper-nouns",
+        help="Include proper_noun concepts as standalone flashcards (skipped by default).",
     ),
 ) -> None:
+    from openl2.plugins.anki.apkg import write_apkg
     from openl2.plugins.anki.export import (
         anki_json_text,
         anki_note_type_template_text,
         anki_notes_tsv_text,
         anki_preview_tsv_text,
+        build_task_anki_package,
         export_task_anki,
         write_anki_json,
         write_anki_notes_tsv,
         write_anki_preview_tsv,
     )
+    from openl2.plugins.anki.preview import render_anki_preview_html, write_anki_preview_html
 
     normalized_format = output_format.strip().lower()
-    if normalized_format not in {"notes-tsv", "preview-tsv", "json", "template"}:
+    if normalized_format not in {"apkg", "preview-html", "notes-tsv", "preview-tsv", "json", "template"}:
         typer.echo(f"Unsupported Anki export format: {output_format}")
         raise typer.Exit(2)
 
@@ -230,7 +284,44 @@ def anki_export_task_command(
         else:
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(payload, encoding="utf-8")
-            typer.echo(f"Wrote OpenL2 Concept note type template to {output}")
+            typer.echo(f"Wrote OpenL2 Anki note type template info to {output}")
+        return
+
+    if normalized_format in {"apkg", "preview-html"}:
+        if normalized_format == "apkg" and output is None:
+            typer.echo("--out / -o is required when exporting .apkg files.")
+            raise typer.Exit(2)
+        try:
+            package = build_task_anki_package(
+                level_dir,
+                task_id,
+                l1=native_language,
+                model=model,
+                no_llm=no_llm,
+                cache_dir=None if no_cache else cache_dir,
+                use_cache=not no_cache,
+                tts_provider=tts,
+                tts_voice=tts_voice,
+                tts_cache_dir=tts_cache_dir,
+                subdecks=subdecks,
+                include_proper_nouns=include_proper_nouns,
+                card_types=cards,
+            )
+        except (ValueError, RuntimeError) as error:
+            typer.echo(str(error))
+            raise typer.Exit(2)
+        if normalized_format == "apkg":
+            assert output is not None
+            write_apkg(package, output)
+            typer.echo(
+                f"Wrote Anki .apkg ({len(package.notes)} notes, {len(package.media_assets)} audio clips) to {output}"
+            )
+            return
+        if output is None:
+            typer.echo(render_anki_preview_html(package), nl=False)
+        else:
+            write_anki_preview_html(package, output)
+            typer.echo(f"Wrote Anki HTML preview ({len(package.notes)} notes) to {output}")
         return
 
     try:
@@ -256,6 +347,194 @@ def anki_export_task_command(
     else:
         write_anki_notes_tsv(export.notes, output)
     typer.echo(f"Wrote {len(export.notes)} Anki concept notes ({len(export.preview_cards)} preview cards) to {output}")
+
+
+@anki_app.command("export-level", help="Export an entire level (or task subset) as a subdecked Anki .apkg or HTML preview.")
+def anki_export_level_command(
+    level_dir: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True, help="Level directory"),
+    output: Path = typer.Option(..., "--out", "-o", help="Output .apkg or .html file path."),
+    output_format: str = typer.Option(
+        "apkg",
+        "--format",
+        help="Output format: apkg or preview-html.",
+    ),
+    l1: str | None = typer.Option(
+        None,
+        "--l1",
+        "--native-language",
+        help="Learner L1 / instruction language for meanings, translations, and cues.",
+    ),
+    limit: int | None = typer.Option(
+        None,
+        "--limit",
+        min=1,
+        help="Only export the first N tasks from the level.",
+    ),
+    task: list[str] | None = typer.Option(
+        None,
+        "--task",
+        help="Specific task ID(s) to include (repeatable).",
+    ),
+    model: str | None = typer.Option(
+        None,
+        "--model",
+        help="OpenAI model name. Defaults to OPENL2_ANKI_MODEL, OPENL2_OPENAI_MODEL, or gpt-6-luna.",
+    ),
+    no_llm: bool = typer.Option(
+        False,
+        "--no-llm",
+        help="Build cards deterministically from task YAML without calling an LLM.",
+    ),
+    cache_dir: Path | None = typer.Option(
+        Path(".openl2-anki-cache"),
+        "--cache-dir",
+        help="Directory for caching LLM enrichment JSON by content hash.",
+    ),
+    no_cache: bool = typer.Option(
+        False,
+        "--no-cache",
+        help="Bypass the disk cache and regenerate from the LLM.",
+    ),
+    tts: str = typer.Option(
+        "none",
+        "--tts",
+        help="Optional TTS audio provider: none, openai, macos, or edge.",
+    ),
+    tts_voice: str | None = typer.Option(
+        None,
+        "--tts-voice",
+        help="Optional TTS voice override.",
+    ),
+    tts_cache_dir: Path = typer.Option(
+        Path(".openl2-anki-tts-cache"),
+        "--tts-cache-dir",
+        help="Directory for caching synthesized TTS audio files.",
+    ),
+    cards: str | None = typer.Option(
+        None,
+        "--cards",
+        help="Comma-separated card types to include: recognition,cloze,production,listening (default: all).",
+    ),
+    subdecks: bool = typer.Option(
+        False,
+        "--subdecks",
+        help="Split tasks into Anki subdecks instead of using a single deck with hierarchical tags.",
+    ),
+    include_proper_nouns: bool = typer.Option(
+        False,
+        "--include-proper-nouns",
+        help="Include proper_noun concepts as standalone flashcards (skipped by default).",
+    ),
+) -> None:
+    from openl2.plugins.anki.apkg import write_apkg
+    from openl2.plugins.anki.export import build_level_anki_package
+    from openl2.plugins.anki.preview import write_anki_preview_html
+
+    normalized_format = output_format.strip().lower()
+    if normalized_format not in {"apkg", "preview-html"}:
+        typer.echo(f"Unsupported level Anki export format: {output_format}")
+        raise typer.Exit(2)
+
+    try:
+        package = build_level_anki_package(
+            level_dir,
+            l1=l1,
+            limit=limit,
+            task_ids=tuple(task) if task else None,
+            model=model,
+            no_llm=no_llm,
+            cache_dir=None if no_cache else cache_dir,
+            use_cache=not no_cache,
+            tts_provider=tts,
+            tts_voice=tts_voice,
+            tts_cache_dir=tts_cache_dir,
+            subdecks=subdecks,
+            include_proper_nouns=include_proper_nouns,
+            card_types=cards,
+        )
+    except (ValueError, RuntimeError) as error:
+        typer.echo(str(error))
+        raise typer.Exit(2)
+
+    if normalized_format == "preview-html":
+        write_anki_preview_html(package, output)
+        typer.echo(
+            f"Wrote Anki HTML preview ({len(package.notes)} notes across {package.total_tasks} tasks, "
+            f"{len(package.media_assets)} audio clips) to {output}"
+        )
+        return
+
+    write_apkg(package, output)
+    typer.echo(
+        f"Wrote Anki .apkg ({len(package.notes)} notes across {package.total_tasks} tasks, "
+        f"{len(package.media_assets)} audio clips) to {output}"
+    )
+
+
+@anki_app.command("sync", help="Sync a level or task subset directly into Anki Desktop via AnkiConnect.")
+def anki_sync_command(
+    level_dir: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True, help="Level directory"),
+    l1: str | None = typer.Option(None, "--l1", "--native-language", help="Learner L1 language."),
+    limit: int | None = typer.Option(None, "--limit", min=1, help="Only sync the first N tasks."),
+    task: list[str] | None = typer.Option(None, "--task", help="Specific task ID(s) to sync (repeatable)."),
+    model: str | None = typer.Option(None, "--model", help="OpenAI model name for enrichment."),
+    no_llm: bool = typer.Option(False, "--no-llm", help="Build cards deterministically without calling an LLM."),
+    cache_dir: Path | None = typer.Option(Path(".openl2-anki-cache"), "--cache-dir", help="LLM cache directory."),
+    no_cache: bool = typer.Option(False, "--no-cache", help="Bypass the LLM cache."),
+    tts: str = typer.Option("none", "--tts", help="Optional TTS provider: none, openai, macos, or edge."),
+    tts_voice: str | None = typer.Option(None, "--tts-voice", help="Optional TTS voice override."),
+    tts_cache_dir: Path = typer.Option(Path(".openl2-anki-tts-cache"), "--tts-cache-dir", help="TTS cache directory."),
+    cards: str | None = typer.Option(
+        None,
+        "--cards",
+        help="Comma-separated card types to include: recognition,cloze,production,listening (default: all).",
+    ),
+    subdecks: bool = typer.Option(False, "--subdecks", help="Split tasks into Anki subdecks."),
+    include_proper_nouns: bool = typer.Option(False, "--include-proper-nouns", help="Include proper_noun concepts."),
+    url: str = typer.Option("http://127.0.0.1:8765", "--url", help="AnkiConnect endpoint URL."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Preview sync counts without modifying Anki."),
+) -> None:
+    from openl2.plugins.anki.ankiconnect import sync_package_to_ankiconnect
+    from openl2.plugins.anki.export import build_level_anki_package
+
+    try:
+        package = build_level_anki_package(
+            level_dir,
+            l1=l1,
+            limit=limit,
+            task_ids=tuple(task) if task else None,
+            model=model,
+            no_llm=no_llm,
+            cache_dir=None if no_cache else cache_dir,
+            use_cache=not no_cache,
+            tts_provider=tts,
+            tts_voice=tts_voice,
+            tts_cache_dir=tts_cache_dir,
+            subdecks=subdecks,
+            include_proper_nouns=include_proper_nouns,
+            card_types=cards,
+        )
+        summary = sync_package_to_ankiconnect(package, url=url, dry_run=dry_run)
+    except (ValueError, RuntimeError) as error:
+        typer.echo(str(error))
+        raise typer.Exit(2)
+
+    prefix = "[dry-run] " if summary.dry_run else ""
+    typer.echo(
+        f"{prefix}Synced {package.root_deck_name}: "
+        f"{summary.notes_added} added, {summary.notes_updated} updated, "
+        f"{summary.media_uploaded} media, {summary.decks_created} decks."
+    )
+
+
+@anki_app.command("export-templates", help="Export OpenL2 Anki HTML/CSS card templates to a directory.")
+def anki_export_templates_command(
+    output_dir: Path = typer.Argument(..., help="Directory to write style.css and front/back HTML templates."),
+) -> None:
+    from openl2.plugins.anki.templates import export_template_files
+
+    written = export_template_files(output_dir)
+    typer.echo(f"Wrote {len(written)} Anki template files to {output_dir}")
 
 
 @book_app.command("render-task", help="Render one task as a self-study textbook and workbook unit.")
@@ -1497,7 +1776,7 @@ def library_validate_command(
     errors = [i for i in issues if i.severity == Severity.ERROR]
     warnings = [i for i in issues if i.severity == Severity.WARN]
     for issue in issues:
-        typer.echo(f"[{issue.severity.value}] {issue.rule}: {issue.message} ({issue.location})")
+        typer.echo(f"[{issue.severity}] {issue.rule}: {issue.message} ({issue.location})")
     label = f"{manifest.language}@{manifest.version}" if manifest else str(library_dir)
     typer.echo(f"Library {label}: {len(errors)} error(s), {len(warnings)} warning(s)")
     if errors:

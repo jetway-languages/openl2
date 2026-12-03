@@ -7,7 +7,7 @@ PLUGIN = register_plugin(
     OpenL2Plugin(
         name="anki",
         package="openl2.plugins.anki",
-        description="Export compiled OpenL2 tasks as Anki concept notes and preview cards.",
-        commands=("anki export-task",),
+        description="Build enriched Anki .apkg decks, HTML previews, and AnkiConnect syncs from OpenL2 tasks and levels.",
+        commands=("anki export-task", "anki export-level", "anki sync", "anki export-templates"),
     )
 )
