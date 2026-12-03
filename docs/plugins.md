@@ -29,6 +29,7 @@ from openl2.plugins.registry import OpenL2Plugin, register_plugin
 register_plugin(
     OpenL2Plugin(
         name="my-target",
+        package="my_package",
         description="Export OpenL2 courses to My Target",
         commands=("my-target-export",),
     )

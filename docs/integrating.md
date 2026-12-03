@@ -46,65 +46,17 @@ Key learner mastery state on **`(language, concept_key)`** (or `(library, concep
 
 Because `CompiledConcept` preserves `kind`, `sense`, and `realizes_concept`, and `CompiledTask` preserves `prerequisites_by_ref` and `prior_teaching`, your runtime can track recognition vs. production separately and select targeted practice for gaps.
 
-## Built-in exporters
+## Built-in exporters & third-party plugins
 
-List registered exporter plugins:
+List registered exporter plugins in your environment:
 
 ```bash
 openl2 plugins list
 ```
 
-### Anki
+- **Using built-in exporters** (static site, Anki `.apkg`/AnkiConnect, Book, Jetway): see [Export & publish a course](export-and-publish.md).
+- **Building & registering a third-party plugin** (Python entry points, MCP plugins, `openl2-study`): see [Building plugins](plugins.md), and `src/openl2/plugins/anki/`, `src/openl2/plugins/book/`, and `src/openl2/plugins/jetway/` for reference implementations.
 
-Export Concept notes and card previews from authored task material:
+### Jetway prerequisite boundary
 
-```bash
-openl2 anki --help
-```
-
-### Jetway
-
-Publish validated courses to a Jetway instance (runs static validation and publication readiness before any network calls):
-
-```bash
-openl2 jetway login
-openl2 jetway publish courses/cefr/en --visibility private
-```
-
-> **Prerequisite boundary:** Jetway's exported `concept_sets[].depends_on_concept_set_keys` carries **Concept Set–level** dependencies only. Individual Concept prerequisites declared on a set (such as requiring `I` and `you` before a `have` possession set) are enforced by OpenL2 during validation and compilation (`CompiledTask.prerequisites_by_ref`) and are filtered out of `depends_on_concept_set_keys`. If your runtime needs Concept-level prerequisite edges for adaptive sequencing, read `CompiledTask.prerequisites_by_ref` directly from `compile_level_export`.
-
-To preview finished levels locally while later levels are still in progress:
-
-```bash
-openl2 jetway publish courses/cefr/en \
-  --jetway-url http://localhost:3000 \
-  --local-preview-through a1
-```
-
-## Registering a third-party plugin
-
-External packages can advertise themselves to `openl2 plugins list` and `openl2.plugins.registry.list_plugins()` by declaring an entry point in the `openl2.plugins` group:
-
-```toml
-[project.entry-points."openl2.plugins"]
-my_target = "my_package.openl2_plugin"
-```
-
-In `my_package/openl2_plugin.py`:
-
-```python
-from openl2.plugins.registry import OpenL2Plugin, register_plugin
-
-register_plugin(
-    OpenL2Plugin(
-        name="my_target",
-        package="my_package",
-        description="Export OpenL2 courses to My Target.",
-        commands=("my-target-export",),
-    )
-)
-```
-
-> **Note:** `OpenL2Plugin` registers discovery metadata only—it does not automatically mount a subcommand onto `openl2`. Ship your own CLI entry point (for example, `my-target-export`) that calls `compile_level_export(...)`, and list its command names in `commands` for discoverability.
-
-See `src/openl2/plugins/anki/` and `src/openl2/plugins/jetway/` for reference exporter implementations.
+When integrating with Jetway or mirroring its export format, note that Jetway's exported `concept_sets[].depends_on_concept_set_keys` carries **Concept Set–level** dependencies only. Individual Concept prerequisites declared on a set (such as requiring `I` and `you` before a `have` possession set) are enforced by OpenL2 during validation and compilation (`CompiledTask.prerequisites_by_ref`) and are filtered out of `depends_on_concept_set_keys`. If your runtime needs Concept-level prerequisite edges for adaptive sequencing, read `CompiledTask.prerequisites_by_ref` directly from `compile_level_export`.

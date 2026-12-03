@@ -18,11 +18,35 @@ openl2 site library libraries/de --out dist/de
 
 ## Export a course to Anki
 
-OpenL2 includes a built-in Anki exporter that turns compiled tasks into Anki flashcard notes (TSV/JSON) and preview cards:
+The built-in `anki` plugin compiles a single task or an entire level into a self-contained `.apkg` deck (with styled light/dark HTML+CSS note templates, deterministic GUIDs for safe re-imports, syllabus-ordered cards, and optional TTS audio), an interactive HTML card preview, or a live AnkiConnect sync:
 
 ```bash
-openl2 anki --help
+# Export the first 5 tasks of a level as an .apkg deck with LLM enrichment and OpenAI TTS
+openl2 anki export-level courses/cefr/es-mx/a1 --limit 5 --tts openai --out dist/es-mx-a1.apkg
+
+# Preview cards in a browser (light/dark toggle, filters, inline audio) without calling an LLM
+openl2 anki export-level courses/cefr/es-mx/a1 --limit 5 --no-llm --tts macos \
+  --format preview-html --out dist/es-mx-a1-preview.html
+
+# Export a single task (supports apkg, preview-html, notes-tsv, preview-tsv, json, template)
+openl2 anki export-task courses/cefr/es-mx/a1 ask-for-a-drink-to-go \
+  --format apkg --tts openai --out dist/order-drink.apkg
+
+# Sync directly into a running Anki Desktop instance via AnkiConnect (idempotent upsert)
+openl2 anki sync courses/cefr/es-mx/a1 --limit 5 --tts openai --dry-run
+
+# Export the OpenL2 Card HTML/CSS templates as local files for customization
+openl2 anki export-templates dist/anki-templates
 ```
+
+Key options:
+- `--l1` / `--native-language`: Learner L1 for glosses, sentence translations, cloze hints, and production cues (defaults to the course's `instruction_language`).
+- `--model` / `--no-llm`: Enriches cards via OpenAI structured outputs (defaults to `OPENL2_ANKI_MODEL`, `OPENL2_OPENAI_MODEL`, or `gpt-6-luna`; requires `OPENAI_API_KEY`), or use `--no-llm` for deterministic offline export.
+- `--cache-dir` / `--no-cache`: Caches LLM enrichment by content hash in `.openl2-anki-cache/`.
+- `--tts` / `--tts-voice` / `--tts-cache-dir`: Optional audio synthesis (`none`, `openai`, `macos`, or `edge`), cached by `(provider, language, voice, text)` in `.openl2-anki-tts-cache/`.
+- `--cards`: Comma-separated card types to include (`recognition,cloze,production,listening`; defaults to all). Recognition is reading-only on the front; Listening deduplicates audio to at most one card per unique sentence.
+- `--subdecks`: Splits tasks into per-task subdecks instead of the default single level deck with hierarchical `openl2::...` tags.
+- `--include-proper-nouns`: Opts proper nouns (`pos: proper_noun`) back into standalone cards (skipped by default).
 
 ## Render a self-study textbook & workbook
 
