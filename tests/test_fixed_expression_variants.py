@@ -95,7 +95,7 @@ def introduction_source():
              "concepts": [{"id": "this", "text": "this", "sense": "a nearby referent as subject"}]},
             {"name": "Be", "kind": "skill", "skill": {"type": "morphology", "name": "Present be"},
              "concepts": [{"id": "be", "text": "<Subject> is"}]},
-            {"name": "Introductions", "kind": "communicative_expression", "concepts": [{
+            {"name": "Introductions", "kind": "skill", "skill": {"type": "construction", "name": "Introductions"}, "concepts": [{
                 "id": "introduction", "text": "this is <Names>", "sense": "introduce another person",
                 "decomposition": "[this is](concept:be) <Names>",
             }]},
@@ -156,7 +156,7 @@ def request_source():
             {"name": "Item", "kind": "lexical", "concepts": [{"id": "water", "text": "water", "sense": "a drink"}]},
             {"name": "Can questions", "kind": "skill", "skill": {"type": "syntax"},
              "concepts": [{"id": "can", "text": "can <Subject> <Verb, form=base>"}]},
-            {"name": "Requests", "kind": "communicative_expression", "concepts": [{
+            {"name": "Requests", "kind": "skill", "skill": {"type": "construction", "name": "Requests"}, "concepts": [{
                 "id": "request", "text": "can I have <Item>", "sense": "request an item",
                 "decomposition": "[can [I](concept:i) [have](concept:receive)](concept:can) <Item>",
             }]},

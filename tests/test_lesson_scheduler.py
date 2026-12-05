@@ -382,7 +382,7 @@ from openl2.courses.lesson_planning import compile_lesson_schedule
 from openl2.courses.task_files import TaskDocument, TaskSource
 
 
-def _source(index: int, task_id: str, *, expansions: list[str] | None = None, uses: list[str] | None = None) -> TaskSource:
+def _source(index: int, task_id: str, *, uses: list[str] | None = None) -> TaskSource:
     lessons: list[dict] = [
         {"title": "Hello.", "type": "core", "concepts": [], "exercises": []},
         {
@@ -401,16 +401,6 @@ def _source(index: int, task_id: str, *, expansions: list[str] | None = None, us
             },
         },
     ]
-    lessons.extend(
-        {
-            "title": "Hello.",
-            "type": "expansion",
-            "name": name,
-            "concepts": [f"concept:{name}"],
-            "exercises": [],
-        }
-        for name in expansions or []
-    )
     return TaskSource(
         task_id=task_id,
         index=index,
@@ -423,79 +413,12 @@ def _keys(*sources: TaskSource) -> list[str]:
     return [item.address.key for item in compile_lesson_schedule(sources)]
 
 
-def test_schedule_spreads_unrecruited_expansions_across_legal_task_gaps() -> None:
-    first = _source(1, "first", expansions=["alpha", "beta", "gamma"])
+def test_schedule_preserves_task_lesson_order() -> None:
+    first = _source(1, "first")
     second = _source(2, "second")
-    third = _source(3, "third")
-
-    assert _keys(first, second, third) == [
+    assert _keys(first, second) == [
         "first#core",
         "first#perform",
-        "first#expansion:alpha",
         "second#core",
         "second#perform",
-        "first#expansion:beta",
-        "third#core",
-        "third#perform",
-        "first#expansion:gamma",
     ]
-
-
-def test_schedule_places_recruited_expansion_before_first_downstream_use() -> None:
-    first = _source(1, "first", expansions=["needed", "optional"])
-    second = _source(2, "second")
-    third = _source(3, "third", uses=["needed"])
-
-    keys = _keys(first, second, third)
-
-    assert keys.index("first#perform") < keys.index("first#expansion:needed")
-    assert keys.index("first#expansion:needed") < keys.index("third#core")
-    assert keys == [
-        "first#core",
-        "first#perform",
-        "first#expansion:needed",
-        "second#core",
-        "second#perform",
-        "first#expansion:optional",
-        "third#core",
-        "third#perform",
-    ]
-
-
-def _use_in_expansion(source: TaskSource, name: str, ref: str) -> TaskSource:
-    data = source.document.model_dump(mode="json")
-    lesson = next(item for item in data["lessons"] if item.get("name") == name)
-    lesson["exercises"] = [{"type": "utterance", "annotated_text": f"[Okay](concept:{ref})."}]
-    return TaskSource(source.task_id, source.index, source.path, TaskDocument.model_validate(data))
-
-
-def test_schedule_respects_dependencies_between_sibling_expansions() -> None:
-    source = _source(1, "first", expansions=["a-consumer", "z-provider"])
-    source = _use_in_expansion(source, "a-consumer", "z-provider")
-    keys = _keys(source, _source(2, "second"))
-    assert keys.index("first#expansion:z-provider") < keys.index("first#expansion:a-consumer")
-
-
-def test_schedule_respects_transitive_expansion_dependencies_and_fixed_task_order() -> None:
-    source = _source(1, "first", expansions=["a", "b", "c"])
-    source = _use_in_expansion(_use_in_expansion(source, "a", "b"), "b", "c")
-    keys = _keys(source, _source(2, "second", uses=["a"]))
-    assert keys.index("first#perform") < keys.index("first#expansion:c")
-    assert keys.index("first#expansion:c") < keys.index("first#expansion:b") < keys.index("first#expansion:a")
-    assert keys.index("first#expansion:a") < keys.index("second#perform")
-    assert keys.index("first#core") < keys.index("second#core")
-
-
-def test_schedule_rejects_an_expansion_cycle_instead_of_inventing_an_order() -> None:
-    source = _source(1, "first", expansions=["a", "b"])
-    source = _use_in_expansion(_use_in_expansion(source, "a", "b"), "b", "a")
-    with pytest.raises(ValueError, match="cycle"):
-        _keys(source)
-
-
-def test_an_earlier_level_provider_does_not_create_a_false_reteaching_cycle() -> None:
-    source = _source(1, "first", expansions=["a", "b"])
-    source = _use_in_expansion(_use_in_expansion(source, "a", "b"), "b", "a")
-    schedule = compile_lesson_schedule([source], prior_refs={"concept:a"})
-    keys = [item.address.key for item in schedule]
-    assert keys.index("first#expansion:b") < keys.index("first#expansion:a")

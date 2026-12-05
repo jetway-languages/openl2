@@ -293,7 +293,7 @@ _OPEN_WORLD_POS_MAP = {
     "verb": frozenset({"VERB", "AUX"}),
     "auxiliary": frozenset({"AUX", "VERB"}),
     "adjective": frozenset({"ADJ"}),
-    "adverb": frozenset({"ADV"}),
+    "adverb": frozenset({"ADV", "SCONJ"}),
     "pronoun": frozenset({"PRON", "DET"}),
     "determiner": frozenset({"DET"}),
     "preposition": frozenset({"ADP"}),
@@ -339,8 +339,6 @@ def _open_world_ud_candidate_sets(result, matcher, analysis=None, *, max_combina
                 and (defn.kind in {"lexical", "communicative_expression"} or is_bare_word_skill or is_morphology_wrapper)
                 and node.ref not in seen_refs
             ):
-                if defn.kind == "communicative_expression" and SLOTS.search(defn.text):
-                    continue
                 pos_defn = matcher.graph.concepts[node.bindings[0][2].ref] if is_morphology_wrapper else defn
                 c_pos = getattr(pos_defn, "pos", None)
                 allowed = _OPEN_WORLD_POS_MAP.get(str(getattr(c_pos, "value", c_pos)).casefold()) if c_pos else None
@@ -1758,8 +1756,24 @@ def _validate_annotation(
                     )
                 )
             )
+            punctuation_only_construction = (
+                definition.kind == "skill"
+                and str(getattr(skill_types.get(ref), "value", skill_types.get(ref))) == "construction"
+                and bool(definition.roles)
+                and not all_slot_roles
+                and not any(
+                    not str(v).strip().startswith("<") and any(ch.isalnum() for ch in str(v))
+                    for v in definition.roles.values()
+                )
+            )
+            explicit_annotation_required = bool(getattr(definition, "explicit_annotation_required", False))
             has_bracketed_ref = any(r == ref for _, _, r in occurrences)
-            if fixed_expression or definition.kind == "communicative_expression" or (literal_no_slot and has_bracketed_ref):
+            if (
+                fixed_expression
+                or punctuation_only_construction
+                or explicit_annotation_required
+                or (literal_no_slot and has_bracketed_ref)
+            ):
                 # An expression may explain how its own occurrence attaches.
                 # Its token pattern in a different reading cannot teach the chunk.
                 matches = [m for m in matches if any(

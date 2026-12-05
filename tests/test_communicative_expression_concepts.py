@@ -161,3 +161,8 @@ def test_concept_set_identity_includes_pos_and_still_rejects_exact_duplicates(ki
     payload["concepts"].append({**payload["concepts"][0], "text": " bien "})
     with pytest.raises(ValidationError, match="identities must be unique"):
         CourseConceptSetInput.model_validate(payload)
+
+
+def test_communicative_expression_rejects_productive_slots():
+    with pytest.raises(ValidationError, match="productive slots"):
+        CommunicativeExpressionConceptInput(kind="communicative_expression", text="je m'appelle <name>", sense="dire son prénom")

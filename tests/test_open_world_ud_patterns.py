@@ -1296,3 +1296,208 @@ def test_skills_by_level_shadows_redundant_higher_level_and_duplicate_footprints
     )
     rep_of = analyze_passage(inventory, of_coffee, level="a2")
     assert rep_of.skills_by_level == {"a2": 1}
+
+
+def test_german_in_distinguishes_dative_location_from_accusative_destination():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "de")
+    inventory = source.compile()
+    in_slugs = {"in", "in-ort-im-dativ", "de2-in-ziel"}
+
+    cases = [
+        (
+            "Ich bin in der Stadt.",
+            [
+                ("Ich", "ich", "PRON", {"Case": "Nom"}, "nsubj", 4),
+                ("bin", "sein", "AUX", {"VerbForm": "Fin"}, "cop", 4),
+                ("in", "in", "ADP", {}, "case", 4),
+                ("der", "der", "DET", {"Case": "Dat", "Definite": "Def"}, "det", 4),
+                ("Stadt", "Stadt", "NOUN", {"Case": "Dat", "Gender": "Fem", "Number": "Sing"}, "root", 4),
+                (".", ".", "PUNCT", {}, "punct", 4),
+            ],
+            {"in-ort-im-dativ"},
+        ),
+        (
+            "Ich bin im Park.",
+            [
+                ("Ich", "ich", "PRON", {"Case": "Nom"}, "nsubj", 3),
+                ("bin", "sein", "AUX", {"VerbForm": "Fin"}, "cop", 3),
+                ("im", "in", "ADP", {}, "case", 3),
+                ("Park", "Park", "NOUN", {"Case": "Dat", "Gender": "Masc", "Number": "Sing"}, "root", 3),
+                (".", ".", "PUNCT", {}, "punct", 3),
+            ],
+            {"in-ort-im-dativ"},
+        ),
+        (
+            "Ich wohne in Berlin.",
+            [
+                ("Ich", "ich", "PRON", {"Case": "Nom"}, "nsubj", 1),
+                ("wohne", "wohnen", "VERB", {"VerbForm": "Fin"}, "root", 1),
+                ("in", "in", "ADP", {}, "case", 3),
+                ("Berlin", "Berlin", "PROPN", {"Case": "Dat", "Number": "Sing"}, "obl", 1),
+                (".", ".", "PUNCT", {}, "punct", 1),
+            ],
+            {"in"},
+        ),
+        (
+            "Ich gehe in die Stadt.",
+            [
+                ("Ich", "ich", "PRON", {"Case": "Nom"}, "nsubj", 1),
+                ("gehe", "gehen", "VERB", {"VerbForm": "Fin"}, "root", 1),
+                ("in", "in", "ADP", {}, "case", 4),
+                ("die", "der", "DET", {"Case": "Acc", "Definite": "Def"}, "det", 4),
+                ("Stadt", "Stadt", "NOUN", {"Case": "Acc", "Gender": "Fem", "Number": "Sing"}, "obl", 1),
+                (".", ".", "PUNCT", {}, "punct", 1),
+            ],
+            {"de2-in-ziel"},
+        ),
+        (
+            "Ich gehe ins Kino.",
+            [
+                ("Ich", "ich", "PRON", {"Case": "Nom"}, "nsubj", 1),
+                ("gehe", "gehen", "VERB", {"VerbForm": "Fin"}, "root", 1),
+                ("ins", "in", "ADP", {}, "case", 3),
+                ("Kino", "Kino", "NOUN", {"Case": "Acc", "Gender": "Neut", "Number": "Sing"}, "obl", 1),
+                (".", ".", "PUNCT", {}, "punct", 1),
+            ],
+            {"de2-in-ziel"},
+        ),
+    ]
+
+    for text, specs, expected in cases:
+        report = analyze_passage(inventory, _ud_sentence(text, specs))
+        matched = {m.concept_ref.rsplit(".", 1)[-1] for m in report.matched_skills}
+        assert matched & in_slugs == expected, f"{text!r}: got {matched & in_slugs}, expected {expected}"
+
+
+def test_dutch_bare_superlative_st_requires_regular_stem_plus_st():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "nl-nl")
+    inventory = source.compile()
+
+    cases = [
+        (
+            "Deze auto is het grootst.",
+            [
+                ("Deze", "deze", "DET", {"PronType": "Dem"}, "det", 1),
+                ("auto", "auto", "NOUN", {"Number": "Sing"}, "nsubj", 4),
+                ("is", "zijn", "AUX", {"VerbForm": "Fin"}, "cop", 4),
+                ("het", "het", "DET", {"Definite": "Def", "PronType": "Art"}, "det", 4),
+                ("grootst", "groot", "ADJ", {"Degree": "Sup"}, "root", 4),
+                (".", ".", "PUNCT", {}, "punct", 4),
+            ],
+            True,
+        ),
+        (
+            "Deze auto is het grootst.",
+            [
+                ("Deze", "deze", "DET", {"PronType": "Dem"}, "det", 1),
+                ("auto", "auto", "NOUN", {"Number": "Sing"}, "nsubj", 3),
+                ("is", "zijn", "AUX", {"VerbForm": "Fin"}, "cop", 3),
+                ("het", "het", "DET", {"Definite": "Def", "PronType": "Art"}, "root", 3),
+                ("grootst", "groot", "ADJ", {"Degree": "Sup"}, "fixed", 3),
+                (".", ".", "PUNCT", {}, "punct", 3),
+            ],
+            True,
+        ),
+        (
+            "Dit is het best.",
+            [
+                ("Dit", "dit", "PRON", {"PronType": "Dem"}, "nsubj", 3),
+                ("is", "zijn", "AUX", {"VerbForm": "Fin"}, "cop", 3),
+                ("het", "het", "DET", {"Definite": "Def", "PronType": "Art"}, "det", 3),
+                ("best", "goed", "ADJ", {"Degree": "Sup"}, "root", 3),
+                (".", ".", "PUNCT", {}, "punct", 3),
+            ],
+            False,
+        ),
+        (
+            "De grootste auto.",
+            [
+                ("De", "de", "DET", {"Definite": "Def", "PronType": "Art"}, "det", 2),
+                ("grootste", "groot", "ADJ", {"Degree": "Sup"}, "amod", 2),
+                ("auto", "auto", "NOUN", {"Number": "Sing"}, "root", 2),
+                (".", ".", "PUNCT", {}, "punct", 2),
+            ],
+            False,
+        ),
+    ]
+
+    for text, specs, expected in cases:
+        report = analyze_passage(inventory, _ud_sentence(text, specs))
+        matched = any(m.concept_ref.endswith(".superlative-st") for m in report.matched_skills)
+        assert matched is expected, f"{text!r}: superlative-st matched={matched}, expected={expected}"
+
+
+def test_french_comparative_fallback_excludes_overt_superlative():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "fr")
+    inventory = source.compile()
+    degree_slugs = {"fr-comparatif-plus", "fr-comparatif-moins", "fr-superlatif-relatif"}
+
+    cases = [
+        (
+            "Cette chambre est plus grande.",
+            [
+                ("Cette", "ce", "DET", {"Gender": "Fem", "Number": "Sing"}, "det", 1),
+                ("chambre", "chambre", "NOUN", {"Gender": "Fem", "Number": "Sing"}, "nsubj", 4),
+                ("est", "être", "AUX", {"VerbForm": "Fin"}, "cop", 4),
+                ("plus", "plus", "ADV", {}, "advmod", 4),
+                ("grande", "grand", "ADJ", {"Gender": "Fem", "Number": "Sing"}, "root", 4),
+                (".", ".", "PUNCT", {}, "punct", 4),
+            ],
+            {"fr-comparatif-plus"},
+        ),
+        (
+            "Cette chambre est moins chère.",
+            [
+                ("Cette", "ce", "DET", {"Gender": "Fem", "Number": "Sing"}, "det", 1),
+                ("chambre", "chambre", "NOUN", {"Gender": "Fem", "Number": "Sing"}, "nsubj", 4),
+                ("est", "être", "AUX", {"VerbForm": "Fin"}, "cop", 4),
+                ("moins", "moins", "ADV", {}, "advmod", 4),
+                ("chère", "cher", "ADJ", {"Gender": "Fem", "Number": "Sing"}, "root", 4),
+                (".", ".", "PUNCT", {}, "punct", 4),
+            ],
+            {"fr-comparatif-moins"},
+        ),
+        (
+            "C'est la plus grande.",
+            [
+                ("C'", "ce", "PRON", {"PronType": "Dem"}, "nsubj", 4),
+                ("est", "être", "AUX", {"VerbForm": "Fin"}, "cop", 4),
+                ("la", "le", "DET", {"Definite": "Def", "Gender": "Fem", "Number": "Sing"}, "det", 4),
+                ("plus", "plus", "ADV", {}, "advmod", 4),
+                ("grande", "grand", "ADJ", {"Gender": "Fem", "Number": "Sing"}, "root", 4),
+                (".", ".", "PUNCT", {}, "punct", 4),
+            ],
+            {"fr-superlatif-relatif"},
+        ),
+        (
+            "C'est la chambre la plus calme.",
+            [
+                ("C'", "ce", "PRON", {"PronType": "Dem"}, "nsubj", 3),
+                ("est", "être", "AUX", {"VerbForm": "Fin"}, "cop", 3),
+                ("la", "le", "DET", {"Definite": "Def", "Gender": "Fem", "Number": "Sing"}, "det", 3),
+                ("chambre", "chambre", "NOUN", {"Gender": "Fem", "Number": "Sing"}, "root", 3),
+                ("la", "le", "DET", {"Definite": "Def", "Gender": "Fem", "Number": "Sing"}, "det", 6),
+                ("plus", "plus", "ADV", {}, "advmod", 6),
+                ("calme", "calme", "ADJ", {"Gender": "Fem", "Number": "Sing"}, "nmod", 3),
+                (".", ".", "PUNCT", {}, "punct", 3),
+            ],
+            {"fr-superlatif-relatif"},
+        ),
+        (
+            "C'est le moins cher.",
+            [
+                ("C'", "ce", "PRON", {"PronType": "Dem"}, "nsubj", 4),
+                ("est", "être", "AUX", {"VerbForm": "Fin"}, "cop", 4),
+                ("le", "le", "DET", {"Definite": "Def", "Gender": "Masc", "Number": "Sing"}, "det", 4),
+                ("moins", "moins", "ADV", {}, "advmod", 4),
+                ("cher", "cher", "ADJ", {"Gender": "Masc", "Number": "Sing"}, "root", 4),
+                (".", ".", "PUNCT", {}, "punct", 4),
+            ],
+            {"fr-superlatif-relatif"},
+        ),
+    ]
+
+    for text, specs, expected in cases:
+        report = analyze_passage(inventory, _ud_sentence(text, specs))
+        matched = {m.concept_ref.rsplit(".", 1)[-1] for m in report.matched_skills}
+        assert matched & degree_slugs == expected, f"{text!r}: got {matched & degree_slugs}, expected {expected}"

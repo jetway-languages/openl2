@@ -158,6 +158,7 @@ class LexicalConceptInput(BaseModel):
     sense: NonEmptyString
     pos: PartOfSpeech | None = None
     decomposition: NonEmptyString | None = None
+    idiomatic: SkipJsonSchema[bool] = Field(default=False, exclude_if=lambda value: not value)
 
     @field_validator("text")
     @classmethod
@@ -197,6 +198,7 @@ class LexicalConceptInput(BaseModel):
             sense=self.sense,
             pos=self.pos,
             decomposition=self.decomposition,
+            idiomatic=self.idiomatic,
         )
 
 
@@ -233,11 +235,20 @@ class DependencyPatternInput(BaseModel):
         return self
 
 
-class CommunicativeExpressionConceptInput(LexicalConceptInput, DependencyPatternInput):
+class CommunicativeExpressionConceptInput(LexicalConceptInput):
     kind: Literal["communicative_expression"]
 
-    roles: dict[str, str] | None = None
-    pattern: NonEmptyString | PatternAlternatives | None = None
+    graduated_by_skill: SkipJsonSchema[NonEmptyString | None] = None
+
+    @field_validator("text")
+    @classmethod
+    def reject_expression_slots(cls, value: str) -> str:
+        if re.search(r"<[^>]+>", value):
+            raise ValueError(
+                "Communicative expressions cannot declare productive slots; "
+                "model slot-bearing frames as a construction Skill."
+            )
+        return value
 
     def identity(self, language: str) -> tuple[str, ...]:
         return ("communicative_expression", *super().identity(language))
@@ -251,9 +262,9 @@ class CommunicativeExpressionConceptInput(LexicalConceptInput, DependencyPattern
             text=self.text,
             sense=self.sense,
             pos=self.pos,
-            roles=self.roles,
-            pattern=self.pattern,
             decomposition=self.decomposition,
+            idiomatic=self.idiomatic,
+            graduated_by_skill=self.graduated_by_skill,
         )
 
 
@@ -316,6 +327,7 @@ class SkillConceptInput(DependencyPatternInput):
     roles: dict[str, str] | None = None
     pattern: NonEmptyString | PatternAlternatives | None = None
     coverage_anchors: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
+    explicit_annotation_required: bool = Field(default=False, exclude_if=lambda value: not value)
 
     @model_validator(mode="after")
     def infer_pattern_text(self):
@@ -377,6 +389,7 @@ class SkillConceptInput(DependencyPatternInput):
             roles=self.roles,
             pattern=self.pattern,
             coverage_anchors=self.coverage_anchors,
+            explicit_annotation_required=self.explicit_annotation_required,
             dependency_only="text" not in self.model_fields_set and self.text == self.id,
             decomposition=self.decomposition,
         )
@@ -430,6 +443,8 @@ class InheritedConceptInput(DependencyPatternInput):
     pos: PartOfSpeech | None = None
     realizes_concept: NonEmptyString | None = None
     decomposition: NonEmptyString | None = None
+    idiomatic: SkipJsonSchema[bool] = Field(default=False, exclude_if=lambda value: not value)
+    graduated_by_skill: SkipJsonSchema[NonEmptyString | None] = None
     roles: dict[str, str] | None = None
     pattern: NonEmptyString | PatternAlternatives | None = None
 
@@ -692,6 +707,7 @@ class LexicalConcept(BaseModel):
     sense: NonEmptyString
     pos: PartOfSpeech | None = None
     decomposition: NonEmptyString | None = None
+    idiomatic: SkipJsonSchema[bool] = Field(default=False, exclude_if=lambda value: not value)
 
     @field_validator("text")
     @classmethod
@@ -726,13 +742,17 @@ class LexicalConcept(BaseModel):
 class CommunicativeExpressionConcept(LexicalConcept):
     kind: Literal["communicative_expression"] = "communicative_expression"
 
-    roles: dict[str, str] | None = Field(default=None, exclude_if=lambda value: value is None)
-    pattern: NonEmptyString | PatternAlternatives | None = Field(default=None, exclude_if=lambda value: value is None)
+    graduated_by_skill: NonEmptyString | None = Field(default=None, exclude_if=lambda value: value is None)
 
-    @model_validator(mode="after")
-    def check_dependency_pattern(self):
-        check_declaration(self.pattern, self.roles)
-        return self
+    @field_validator("text")
+    @classmethod
+    def reject_expression_slots(cls, value: str) -> str:
+        if re.search(r"<[^>]+>", value):
+            raise ValueError(
+                "Communicative expressions cannot declare productive slots; "
+                "model slot-bearing frames as a construction Skill."
+            )
+        return value
 
 
 class OrthographyConcept(BaseModel):
@@ -772,6 +792,7 @@ class SkillConcept(BaseModel):
     roles: dict[str, str] | None = None
     pattern: NonEmptyString | PatternAlternatives | None = None
     coverage_anchors: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
+    explicit_annotation_required: bool = Field(default=False, exclude_if=lambda value: not value)
     result: PhraseResult | None = None
 
     @model_validator(mode="after")
@@ -1088,11 +1109,6 @@ def normalize_course_concept_sets(
                 raise ValueError(f"Conflicting ids for Concept {concept_input.text!r}")
             if existing.authoring_id is None and concept_input.id is not None:
                 existing = existing.model_copy(update={"authoring_id": concept_input.id})
-                concepts_by_identity[identity] = existing
-            if isinstance(concept_input, CommunicativeExpressionConceptInput) and concept_input.pattern:
-                if existing.pattern and (existing.pattern, existing.roles) != (concept_input.pattern, concept_input.roles):
-                    raise ValueError(f"Conflicting dependency patterns for expression {concept_input.text!r}")
-                existing = existing.model_copy(update={"pattern": concept_input.pattern, "roles": concept_input.roles})
                 concepts_by_identity[identity] = existing
             if existing.decomposition is None and concept_input.decomposition is not None:
                 existing = existing.model_copy(update={"decomposition": concept_input.decomposition})

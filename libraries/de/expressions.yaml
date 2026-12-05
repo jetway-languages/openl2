@@ -14,16 +14,6 @@ concept_sets:
 - name: Einen einfachen Termin vereinbaren
   kind: communicative_expression
   concepts:
-  - id: passt-es-um-uhr
-    text: passt es um <Zahl> Uhr
-    sense: Frage, ob eine vorgeschlagene Uhrzeit geeignet ist
-    pattern: verb -[nsubj|expl]-> es; verb -[obl]-> uhr; uhr -[case]-> um; uhr -[nummod]->
-      num; verb << es; es << um; um << num; num << uhr
-    verb: passt
-    es: es
-    um: um
-    num: <NUM>
-    uhr: Uhr
   - id: ja-das-passt
     text: ja, das passt
     sense: Zustimmung zu einem vorgeschlagenen Termin
@@ -61,6 +51,7 @@ concept_sets:
     text: wie geht es Ihnen
     sense: höfliche Frage nach dem Befinden einer Person
     decomposition: wie geht es [Ihnen](concept:ihnen-personalpronomen-im-dativ-formell)
+    idiomatic: true
   - id: gut-danke
     text: gut, danke
     sense: positive Antwort mit Dank auf eine Frage nach dem Befinden
@@ -125,33 +116,13 @@ concept_sets:
   - id: das-stimmt
     text: das stimmt
     sense: Bestätigung, dass eine Angabe richtig ist
-- name: Nach dem Weg zu einem Ziel fragen
-  kind: communicative_expression
-  description: Wie komme ich zu fragt nach dem Weg zu einem erreichbaren Ziel. Kommen
-    zu bedeutet in dieser festen Ich-Frage das Ziel erreichen, nicht aus einem Ort
-    stammen. Zu verlangt Dativ; zu dem und zu der können als zum und zur erscheinen.
-    Das Ziel muss zu als Richtungspräposition zulassen, zunächst Bahnhof oder Wohnung;
-    artikellose Länder- und Städtenamen sind keine beliebigen Ersatzfüller. Die feste
-    Frage führt keine vollständige Konjugation oder allgemeine Bewegungsregel ein.
-  concepts:
-  - id: wie-komme-ich-zu-ziel-dativ
-    text: wie komme ich zum/zur <DestinationNoun, article=absent, case=Dat>
-    sense: jemanden nach dem Weg zu einem mit zu bezeichneten Ziel fragen, das man
-      erreichen möchte
-    pattern: verb -[advmod]-> wie; verb -[nsubj]-> ich; verb -[obl]-> dest; dest -[case]->
-      prep; wie << verb; verb << ich; ich << prep; prep << dest
-    wie: wie
-    verb: komme
-    ich: ich
-    prep: zum/zur
-    dest: <NOUN|PROPN>
 - name: Eine Terminmöglichkeit ablehnen
   kind: communicative_expression
   concepts:
   - id: de2-geht-leider-nicht
     text: Das geht leider nicht.
-    sense: höfliche Zurückweisung eines vorgeschlagenen Zeitpunkts oder einer nicht
-      möglichen gemeinsamen Handlung
+    sense: höfliche Zurückweisung eines vorgeschlagenen Zeitpunkts oder einer nicht möglichen gemeinsamen
+      Handlung
 - name: Für eine Hilfe danken
   kind: communicative_expression
   concepts:
@@ -161,61 +132,47 @@ concept_sets:
 - name: Alltagsausdrücke
   kind: communicative_expression
   concepts:
-  - kind: communicative_expression
-    id: bitte-schoen-uebergabe
+  - id: bitte-schoen-uebergabe
     text: bitte schön
     sense: freundliche Formel beim Überreichen einer gewünschten Sache
-  - kind: communicative_expression
-    id: de2-einverstanden
+  - id: de2-einverstanden
     text: Einverstanden.
     sense: einem vorgeschlagenen gemeinsamen Vorhaben ausdrücklich zustimmen
-  - kind: communicative_expression
-    id: erzaehl-mal
+  - id: erzaehl-mal
     text: Erzähl mal.
     sense: Jemanden freundlich einladen, mehr über etwas zu erzählen
-  - kind: communicative_expression
-    id: nicht-mein-ding
+  - id: nicht-mein-ding
     text: Das ist nicht so mein Ding.
     sense: Eine persönliche Abneigung locker und etwas abgeschwächt ausdrücken
-  - kind: communicative_expression
-    id: de2-bescheid
+    idiomatic: true
+  - id: de2-bescheid
     text: Ich gebe Bescheid.
     sense: zusagen, eine andere Person über die besprochene Sache zu informieren
-  - kind: communicative_expression
-    id: de2-kein-problem
+  - id: de2-kein-problem
     text: Kein Problem.
     sense: versichern, dass eine Bitte oder Einschränkung keine Schwierigkeit bereitet
-  - kind: communicative_expression
-    id: kein-stress
+  - id: kein-stress
     text: Kein Stress.
     sense: In einer informellen Situation Druck oder Sorge nehmen
-  - kind: communicative_expression
-    id: de2-moment
+  - id: de2-moment
     text: Einen Moment, bitte.
     sense: höflich um eine kurze Wartezeit bitten
-  - kind: communicative_expression
-    id: und-sonst
+  - id: und-sonst
     text: Und sonst so?
     sense: In einem lockeren Gespräch nach weiteren Neuigkeiten fragen
-  - kind: communicative_expression
-    id: de2-was-haeltst
+  - id: de2-was-haeltst
     text: Was hältst du davon?
-    sense: einen vertrauten Gesprächspartner nach seiner Meinung zu einem gerade genannten
-      Vorschlag fragen
-  - kind: communicative_expression
-    id: wie-kommts
+    sense: einen vertrauten Gesprächspartner nach seiner Meinung zu einem gerade genannten Vorschlag fragen
+  - id: wie-kommts
     text: Wie kommt's?
     sense: Nach dem Grund für eine gerade genannte Situation fragen
-  - kind: communicative_expression
-    id: de2-wie-meinen
+    idiomatic: true
+  - id: de2-wie-meinen
     text: Wie meinen Sie das?
     sense: höflich um Klärung einer unklaren Aussage bitten
-  - kind: communicative_expression
-    id: wie-siehts
+  - id: wie-siehts
     text: Wie sieht's bei dir aus?
-    sense: Nach der Situation oder Verfügbarkeit des Gegenübers im aktuellen Zusammenhang
-      fragen
-  - kind: communicative_expression
-    id: wie-waers
+    sense: Nach der Situation oder Verfügbarkeit des Gegenübers im aktuellen Zusammenhang fragen
+  - id: wie-waers
     text: Wie wär's?
     sense: Nach der Zustimmung zu einem gerade vorgeschlagenen Plan fragen

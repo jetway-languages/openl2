@@ -107,7 +107,7 @@ def render_presentation_progression(
         schedule = compile_lesson_schedule(task.task_source for task in compiled.tasks)
         for scheduled in schedule:
             lesson = scheduled.lesson
-            if lesson.type not in {"core", "expansion"}:
+            if lesson.type != "core":
                 continue
             source = scheduled.source
             lesson_refs = {concept.ref for concept in lesson.concepts}

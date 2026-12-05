@@ -70,7 +70,7 @@ def test_nested_structural_filler_keeps_its_declared_closing_comma():
                 {"id": "opposite", "text": "opposite", "sense": "on the other side"},
             ]},
             {"name": "Location aside", "templates": [{"text": "<Place>, <Place>,"}]},
-            {"name": "Directions", "kind": "communicative_expression", "concepts": [
+            {"name": "Directions", "kind": "skill", "skill": {"type": "construction", "name": "Directions"}, "concepts": [
                 {"id": "point", "text": "<Location aside> is the exit", "sense": "point out the exit"},
             ]},
         ],

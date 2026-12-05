@@ -72,6 +72,24 @@ lessons:
     explanation: Use this to introduce yourself.
 """,
     )
+    _write(level / "vocab_packs.yaml", "vocab_packs:\n- extra-words\n")
+    _write(
+        level / "vocab_packs" / "extra-words.yaml",
+        """pack: extra-words
+title: Extra words.
+topic: Everyday words
+category: topical
+after_task: cefr.a1.en.greet
+concepts: [hello]
+exercises:
+- id: pack-presentation
+  type: presentation
+  presentation_concepts: [hello]
+  text: I am.
+  annotated_text: '[I am](concept:hello).'
+  explanation: Practice the phrase.
+""",
+    )
     return CourseWorkspace(track, focus="a1")
 
 

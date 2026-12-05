@@ -4,9 +4,8 @@ from pathlib import Path
 
 from .course_project import EXPLICIT_AXIS, explicit_levels, find_course_root, load_course_metadata
 from .inventory_models import CourseInventoryAuthoringSource, course_inventory_authoring_payload
-from .io import load_yaml
+from .io import load_yaml, write_yaml_atomic
 from .libraries import library_concept_files, load_library, resolve_library_dir
-from .repository import write_yaml_atomic
 
 
 def _resolve_track_library(track_root: Path) -> tuple[str, Path, Path] | None:

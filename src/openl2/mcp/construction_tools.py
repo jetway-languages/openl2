@@ -352,7 +352,7 @@ def get_material_annotation_candidates(
         reject_stale_analysis(result.proposals)
     if material:
         result.material_address = address
-        if address.lesson_type in {"core", "expansion"}:
+        if address.lesson_type == "core":
             result.exercise = TypeAdapter(TaskExercise).validate_python(material.content)
         result.task_outcome = material.task_outcome
         result.lesson_title = material.lesson_title
@@ -457,7 +457,7 @@ def apply_choose_material_annotation(
     course: str,
     level: str,
     task_id: str,
-    lesson_type: Literal["core", "expansion"],
+    lesson_type: Literal["core"],
     exercise_id: str,
     annotated_text: str | None,
     expected_content_hash: str,

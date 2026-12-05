@@ -32,6 +32,7 @@ from .repository import LevelRepository
 from .target_authoring import load_course_inventory
 from .task_files import TaskDocument, TaskExercise, TaskLesson, TaskSource
 from .text_context import TextContextSession, text_context_session, text_review_context
+from .vocab_packs import VocabPackDocument
 from .workspace import CourseWorkspace
 
 CHECK_CONTRACT_VERSION = 1
@@ -54,6 +55,7 @@ DEFAULT_AUDIT_SCOPES: tuple[RuleScope, ...] = (
     "lesson",
     "task",
     "task_material",
+    "vocab_pack",
     "level",
     "course",
 )
@@ -67,6 +69,7 @@ OBJECT_REQUIRED_KEYS: dict[RuleObject, frozenset[str]] = {
     "lesson": frozenset({"type"}),
     "exercise": frozenset({"type"}),
     "task_material": frozenset({"task", "outcome", "lesson_refs", "lesson_sequence", "exercise_refs"}),
+    "vocab_pack": frozenset({"pack", "topic", "category", "after_task", "targets"}),
     "course": frozenset({"course", "language", "levels"}),
 }
 
@@ -193,6 +196,10 @@ def task_material_check_id(level: str, task_id: str) -> str:
     return f"task_material:{_encode(level)}:{_encode(task_id)}"
 
 
+def vocab_pack_check_id(level: str, pack_id: str) -> str:
+    return f"vocab_pack:{_encode(level)}:{_encode(pack_id)}"
+
+
 def level_check_id(level: str) -> str:
     return f"level:{_encode(level)}"
 
@@ -241,6 +248,32 @@ def _task_document(course: CourseWorkspace, level: str, task_id: str) -> TaskDoc
         raise KeyError(f"Unknown task {task_id!r} in {level!r}") from exc
 
 
+def _vocab_pack_documents(course: CourseWorkspace, level: str) -> list[VocabPackDocument]:
+    view = course.levels.get(level)
+    if view is None:
+        raise KeyError(f"Unknown course level {level!r}")
+    return [source.document for source in LevelRepository(view.level_dir).load_level_vocab_packs(required=False).packs]
+
+
+def _vocab_pack_object(level: str, pack: VocabPackDocument, inventory: TargetCourseInventory) -> AuditObject:
+    target_catalog = _target_catalog(inventory)
+    targets = [target_catalog.get(item.ref, {"ref": item.ref, "kind": "unknown"}) for item in pack.concepts]
+    return AuditObject(
+        object_ref=_object_ref("vocab_pack", level, pack.pack),
+        object="vocab_pack",
+        value={
+            "pack": pack.pack,
+            "title": pack.title,
+            "topic": pack.topic,
+            "category": pack.category,
+            "after_task": pack.after_task,
+            "slot_refs": list(pack.slot_refs),
+            "targets": targets,
+            "exercises": [ex.model_dump(mode="json", exclude_none=True) for ex in pack.exercises],
+        },
+    )
+
+
 def _concept_objects(inventory: TargetCourseInventory) -> list[AuditObject]:
     objects = [
         AuditObject(
@@ -275,7 +308,7 @@ def _skill_object(skill: GenuineSkill) -> AuditObject:
 
 
 def lesson_audit_key(lesson: TaskLesson) -> str:
-    return f"{lesson.type}:{lesson.name}" if lesson.type in {"expansion", "listening", "video", "writing", "reading"} else lesson.type
+    return f"{lesson.type}:{lesson.name}" if lesson.type in {"listening", "video", "writing", "reading"} else lesson.type
 
 
 def exercise_audit_key(lesson: TaskLesson, exercise_index: int, exercise: TaskExercise) -> str:
@@ -322,7 +355,7 @@ def _task_exercise_refs(level: str, document: TaskDocument) -> list[str]:
     return [
         _object_ref("exercise", level, document.task, exercise_audit_key(lesson, exercise_index, exercise))
         for lesson in document.lessons
-        if lesson.type in {"core", "expansion"}
+        if lesson.type == "core"
         for exercise_index, exercise in enumerate(lesson.exercises)
     ]
 
@@ -409,16 +442,14 @@ def _course_content(
         course_lesson_offset += len(schedule)
         for level_position, document in enumerate(level_documents, start=1):
             core_targets = [concept.ref for lesson in document.lessons if lesson.type == "core" for concept in lesson.concepts]
-            expansion_targets = [concept.ref for lesson in document.lessons if lesson.type == "expansion" for concept in lesson.concepts]
-            target_refs = list(dict.fromkeys([*core_targets, *expansion_targets]))
+            target_refs = list(dict.fromkeys(core_targets))
             ordered.append(
                 {
                     "document": document,
                     "level": level,
                     "level_position": level_position,
                     "course_position": len(ordered) + 1,
-                    "core_target_refs": list(dict.fromkeys(core_targets)),
-                    "expansion_target_refs": list(dict.fromkeys(expansion_targets)),
+                    "core_target_refs": target_refs,
                     "target_refs": target_refs,
                     "concept_set_refs": sorted({key for ref in target_refs for key in target_sets.get(ref, set())}),
                 }
@@ -480,40 +511,6 @@ def _course_content(
             }
         )
 
-    expansion_objects: list[AuditObject] = []
-    for task in ordered:
-        document = task["document"]
-        for authored_position, lesson in enumerate(document.lessons, start=1):
-            if lesson.type != "expansion":
-                continue
-            target_refs = list(dict.fromkeys(concept.ref for concept in lesson.concepts))
-            downstream_uses = [
-                {
-                    "task_id": candidate["document"].task,
-                    "target_ids": [target_ids[ref] for ref in sorted(set(target_refs) & set(candidate["core_target_refs"]))],
-                }
-                for candidate in ordered
-                if candidate["course_position"] > task["course_position"] and set(target_refs) & set(candidate["core_target_refs"])
-            ]
-            address_key = f"{document.task}#expansion:{lesson.name}"
-            expansion_objects.append(
-                AuditObject(
-                    object_ref=_object_ref("lesson", task["level"], document.task, lesson_audit_key(lesson)),
-                    object="lesson",
-                    value={
-                        "type": "expansion",
-                        "name": lesson.name,
-                        "task_id": document.task,
-                        "level": task["level"],
-                        "task_position": task["level_position"],
-                        "authored_position": authored_position,
-                        "compiled_position": compiled_positions[(task["level"], document.task, address_key)],
-                        "target_ids": [target_ids[ref] for ref in target_refs],
-                        "downstream_core_uses": downstream_uses,
-                    },
-                )
-            )
-
     return AuditCheckContent(
         language=inventory.language,
         objects=[
@@ -530,7 +527,6 @@ def _course_content(
                     "level_axis": metadata.level_axis,
                 },
             ),
-            *expansion_objects,
         ],
         context={
             "level_criteria": level_criteria,
@@ -678,9 +674,9 @@ def _task_material_objects(
                         "ref": lesson_ref,
                         "type": lesson.type,
                         **({"concept_dose_override": lesson.concept_dose_override.model_dump()}
-                           if lesson.type in {"core", "expansion"} and lesson.concept_dose_override is not None else {}),
+                           if lesson.type == "core" and lesson.concept_dose_override is not None else {}),
                         **({"modalities": list(lesson.modalities)} if lesson.type in {"perform", "role_play"} else {}),
-                        **({"name": lesson.name} if lesson.type in {"expansion", "listening", "video", "writing", "reading"} else {}),
+                        **({"name": lesson.name} if lesson.type in {"listening", "video", "writing", "reading"} else {}),
                     }
                     for position, (lesson_ref, lesson) in enumerate(zip(lesson_refs, document.lessons, strict=True), start=1)
                 ],
@@ -692,7 +688,7 @@ def _task_material_objects(
     for lesson in document.lessons:
         lesson_key = lesson_audit_key(lesson)
         objects.append(_lesson_object(level, document.task, lesson_key, lesson))
-        if lesson.type not in {"core", "expansion"}:
+        if lesson.type != "core":
             continue
         objects.extend(
             _exercise_object(level, document.task, exercise_audit_key(lesson, exercise_index, exercise), exercise)
@@ -707,7 +703,7 @@ def _annotation_reviews(course, level, task, lessons, *, session=None):
         exercise_audit_key(lesson, index, exercise): text_review_context(course, TextLocation(
             level=level, task_id=task.task, lesson_type=lesson.type,
             lesson_name=getattr(lesson, "name", ""), exercise_id=exercise.id or exercise_audit_key(lesson, index, exercise)), _session=session)
-        for lesson in lessons if lesson.type in {"core", "expansion"}
+        for lesson in lessons if lesson.type == "core"
         for index, exercise in enumerate(lesson.exercises)
     }
     for lesson in lessons:
@@ -848,6 +844,19 @@ def _content_for_check(
             },
         )
 
+    if kind == "vocab_pack" and len(parts) == 3:
+        level, pack_id = _decode(parts[1]), _decode(parts[2])
+        packs = _vocab_pack_documents(course, level)
+        try:
+            pack_doc = next(item for item in packs if item.pack == pack_id)
+        except StopIteration as exc:
+            raise KeyError(f"Unknown Vocab Pack {pack_id!r} in {level!r}") from exc
+        return "vocab_pack", AuditCheckContent(
+            language=language,
+            objects=[_vocab_pack_object(level, pack_doc, inventory)],
+            context={"level": level},
+        )
+
     if kind == "lesson" and len(parts) == 4:
         level, task_id, lesson_key = _decode(parts[1]), _decode(parts[2]), _decode(parts[3])
         task = document(level, task_id)
@@ -855,10 +864,10 @@ def _content_for_check(
             lesson = next(item for item in task.lessons if lesson_audit_key(item) == lesson_key)
         except StopIteration as exc:
             raise KeyError(f"Unknown Lesson check {check_id!r}") from exc
-        if lesson.type not in {"core", "expansion"}:
+        if lesson.type != "core":
             raise KeyError(f"{lesson.type.title()} lessons are reviewed by the task-material check")
         objects = [_lesson_object(level, task_id, lesson_key, lesson)]
-        if lesson.type in {"core", "expansion"}:
+        if lesson.type == "core":
             objects.extend(
                 _exercise_object(level, task_id, exercise_audit_key(lesson, exercise_index, exercise), exercise)
                 for exercise_index, exercise in enumerate(lesson.exercises)
@@ -875,7 +884,7 @@ def _content_for_check(
         matches = [
             exercise
             for lesson in task.lessons
-            if lesson.type in {"core", "expansion"}
+            if lesson.type == "core"
             for exercise_index, exercise in enumerate(lesson.exercises)
             if exercise_audit_key(lesson, exercise_index, exercise) == exercise_key
         ]
@@ -943,13 +952,15 @@ def check_ids_for_scope(
         return [task_check_id(level, document.task) for level in level_names for document in _task_documents(course, level)]
     if scope == "task_material":
         return [task_material_check_id(level, document.task) for level in level_names for document in _task_documents(course, level)]
+    if scope == "vocab_pack":
+        return [vocab_pack_check_id(level, pack.pack) for level in level_names for pack in _vocab_pack_documents(course, level)]
     if scope == "lesson":
         return [
             lesson_check_id(level, document.task, lesson_audit_key(lesson))
             for level in level_names
             for document in _task_documents(course, level)
             for lesson in document.lessons
-            if lesson.type in {"core", "expansion"}
+            if lesson.type == "core"
         ]
     if scope == "exercise":
         return [
@@ -957,7 +968,7 @@ def check_ids_for_scope(
             for level in level_names
             for document in _task_documents(course, level)
             for lesson in document.lessons
-            if lesson.type in {"core", "expansion"}
+            if lesson.type == "core"
             for exercise_index, exercise in enumerate(lesson.exercises)
         ]
     if scope == "course":
@@ -983,12 +994,12 @@ def check_ids_for_task(course: CourseWorkspace, level: str, task_id: str) -> dic
         "task": [task_check_id(level, task_id)],
         "task_material": [task_material_check_id(level, task_id)],
         "lesson": [
-            lesson_check_id(level, task_id, lesson_audit_key(lesson)) for lesson in document.lessons if lesson.type in {"core", "expansion"}
+            lesson_check_id(level, task_id, lesson_audit_key(lesson)) for lesson in document.lessons if lesson.type == "core"
         ],
         "exercise": [
             exercise_check_id(level, task_id, exercise_audit_key(lesson, exercise_index, exercise))
             for lesson in document.lessons
-            if lesson.type in {"core", "expansion"}
+            if lesson.type == "core"
             for exercise_index, exercise in enumerate(lesson.exercises)
         ],
         "skill": [skill_check_id(key) for key in sorted(skill_keys)],
@@ -1238,50 +1249,6 @@ def prepare_audit_checks(
             if not allow_missing:
                 raise
     return prepared
-
-
-def expression_expansion_publication_issues(course: CourseWorkspace) -> list[ValidationIssue]:
-    """Require current semantic evidence for the expression-expansion exception."""
-    inventory = _inventory(course)
-    expression_refs = {
-        f"concept:{concept.key}" for concept in inventory.concepts if concept.kind == "communicative_expression"
-    }
-    required = [
-        task_material_check_id(level, document.task)
-        for level in course.level_names
-        for document in _task_documents(course, level)
-        if any(
-            target.ref in expression_refs
-            for lesson in document.expansion_lessons
-            for target in lesson.concepts
-        )
-    ]
-    if not required:
-        return []
-
-    findings_by_check: dict[str, list[dict[str, Any]]] = {}
-    for finding in load_findings(course.course_dir):
-        findings_by_check.setdefault(str(finding.get("check_id") or ""), []).append(finding)
-    issues: list[ValidationIssue] = []
-    for check in prepare_audit_checks(course, required):
-        level = str(check.content.context["level"])
-        if check.status in {"not_checked", "stale"}:
-            issues.append(ValidationIssue(
-                severity=Severity.ERROR,
-                rule="course.expression_expansion_review_required",
-                location=check.check_id,
-                message="Expression expansions require a current passing task-material semantic review before publication.",
-                level=level,
-                details={"authority": "publication_readiness", "check_id": check.check_id, "status": check.status},
-            ))
-        # An override cannot substitute for a passing review of this exception.
-        # Only this check's current findings apply; stale results require re-review above.
-        issues.extend(
-            _finding_to_issue(finding, stale_reason=None)
-            for finding in findings_by_check.get(check.check_id, [])
-            if finding.get("revision") == check.revision
-        )
-    return issues
 
 
 def _allowed_severity(rule: CourseRule, severity: FindingSeverity) -> bool:

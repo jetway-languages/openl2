@@ -112,6 +112,7 @@ class LibrarySkillConceptInput(BaseModel):
     pattern: str | PatternAlternatives | None = None
     roles: dict[str, str] | None = None
     coverage_anchors: tuple[str, ...] = ()
+    explicit_annotation_required: bool = False
 
 
 class UpsertLibraryConceptOp(BaseModel):
@@ -131,6 +132,7 @@ class UpsertLibraryConceptOp(BaseModel):
     pattern: str | PatternAlternatives | None = None
     roles: dict[str, str] | None = None
     coverage_anchors: tuple[str, ...] = ()
+    explicit_annotation_required: bool = False
     concept_set: str | None = None
     shard: str | None = None
     skill_type: SkillType | None = None
@@ -301,6 +303,7 @@ def _load_shard_doc(path: Path) -> dict[str, Any]:
 
 _KNOWN_CONCEPT_KEYS = {
     "coverage_anchors",
+    "explicit_annotation_required",
     "id",
     "text",
     "kind",
@@ -409,6 +412,8 @@ def _concept_dict_from_upsert(op: UpsertLibraryConceptOp, *, omit_kind: bool) ->
         )
     if op.coverage_anchors:
         entry["coverage_anchors"] = list(op.coverage_anchors)
+    if op.explicit_annotation_required:
+        entry["explicit_annotation_required"] = True
     _apply_roles(entry, op.roles)
     return entry
 
@@ -431,6 +436,8 @@ def _skill_concept_dict(item: LibrarySkillConceptInput) -> dict[str, Any]:
         )
     if item.coverage_anchors:
         entry["coverage_anchors"] = list(item.coverage_anchors)
+    if item.explicit_annotation_required:
+        entry["explicit_annotation_required"] = True
     _apply_roles(entry, item.roles)
     return entry
 

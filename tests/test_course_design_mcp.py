@@ -37,15 +37,12 @@ from openl2.mcp.course_design import (
     _logged_tool,
     _structured_tool,
     _audit_scope,
-    apply_add_expansion_lesson,
     apply_add_lesson_exercise,
     apply_audit_override,
     abandon_task_refactor,
     check_course_health,
     apply_create_task,
     apply_delete_task,
-    apply_edit_expansion_lesson,
-    apply_remove_expansion_lesson,
     apply_reorder_lesson_exercise,
     apply_replace_lesson_exercise,
     apply_replace_task_lessons,
@@ -57,13 +54,11 @@ from openl2.mcp.course_design import (
     apply_set_task_level_outcomes,
     apply_set_task_outcome,
     apply_move_lesson_targets,
-    apply_move_expansion_lesson,
     apply_rehome_targets,
     apply_rename_task,
     apply_update_exercise_targets,
     apply_update_lesson_targets,
     begin_task_refactor,
-    find_available_concepts,
     find_missing_concepts,
     finalize_task_refactor,
     get_audit_summary,
@@ -1423,7 +1418,6 @@ def test_mcp_start_authoring_session_supports_task_material_focus(tmp_path: Path
     assert "apply_add_lesson_exercise" in payload["tool_map"]["edit"]
     assert "apply_replace_lesson_exercise" in payload["tool_map"]["edit"]
     assert "apply_reorder_lesson_exercise" in payload["tool_map"]["edit"]
-    assert "apply_add_expansion_lesson" in payload["tool_map"]["edit"]
     material_checks = payload["guidelines"]["task_material"]["related_checks"]
     assert "course.exercise.target_fit" in material_checks
     assert "course.task_material.dialogue_coherence" in material_checks
@@ -1888,50 +1882,6 @@ def test_small_target_load_is_review_advice_but_audit_is_still_required(tmp_path
 
 
 
-def test_expansion_utterance_explanation_is_rejected_by_advertised_input_contract(mcp_server: FastMCP, tmp_path: Path) -> None:
-    level_dir = make_level(tmp_path)
-    manager = mcp_server._tool_manager
-    started = begin_task_refactor(course=COURSE, track=TRACK, level=LEVEL)
-    refactor_id = started["refactor_id"]
-
-    with pytest.raises(ToolError, match=r"explanation[\s\S]*Extra inputs are not permitted"):
-        asyncio.run(
-            manager.call_tool(
-                "apply_add_expansion_lesson",
-                {
-                    "course": COURSE,
-                    "track": TRACK,
-                    "level": LEVEL,
-                    "task_id": "cefr.a1.en.greet",
-                    "lesson": {
-                        "title": "Hello.",
-                        "type": "expansion",
-                        "name": "contact channels",
-                        "concepts": ["phone"],
-                        "exercises": [
-                            {
-                                "type": "utterance",
-                                "text": "My phone.",
-                                "annotated_text": "My [phone](concept:phone).",
-                                "explanation": "Use this to name a contact channel.",
-                            }
-                        ],
-                    },
-                    "refactor_id": refactor_id,
-                },
-                context=None,
-                convert_result=True,
-            )
-        )
-
-    status = get_task_refactor_status(course=COURSE, track=TRACK, level=LEVEL, refactor_id=refactor_id)
-    assert status["refactor"]["operation_count"] == 0
-    assert all(lesson["type"] != "expansion" for lesson in _task_document("cefr.a1.en.greet")["lessons"])
-    assert (level_dir / "tasks" / "greet.yaml").is_file()
-
-
-
-
 def test_mcp_core_without_perform_still_rejects_atomically_outside_refactor(tmp_path: Path) -> None:
     level_dir = make_valid_level(tmp_path)
     inventory_path = level_dir.parent / "concepts.yaml"
@@ -2136,68 +2086,6 @@ def test_mcp_task_refactor_keeps_affected_arc_findings_as_blockers(
     assert finalized["audits"]["task_arc"]["unrelated_debt_count"] == 0
 
 
-def test_mcp_task_refactor_attributes_course_lesson_findings_without_repeated_task_evidence(
-    tmp_path: Path,
-) -> None:
-    level_dir = make_level(tmp_path)
-    task_path = level_dir / "tasks" / "greet.yaml"
-    document = yaml.safe_load(task_path.read_text(encoding="utf-8"))
-    document["lessons"].append(
-        {
-            "title": "Hello.",
-            "type": "expansion",
-            "name": "contact channels",
-            "concepts": ["phone"],
-            "exercises": [],
-        }
-    )
-    task_path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
-    started = begin_task_refactor(course=COURSE, track=TRACK, level=LEVEL)
-    refactor_id = started["refactor_id"]
-    apply_set_task_outcome(
-        course=COURSE,
-        track=TRACK,
-        level=LEVEL,
-        task_id="cefr.a1.en.greet",
-        outcome="greet someone and exchange contact details",
-        refactor_id=refactor_id,
-    )
-    workspace = CourseWorkspace.from_level(level_dir)
-    session = course_design.task_refactors.load(workspace.course_dir, refactor_id)
-    mark_audit_checks_clean(
-        workspace,
-        audit_changes.task_audit_checks(workspace, session.level, set(session.affected_task_ids)),
-    )
-    course_check = audit_checks.prepare_audit_check(workspace, audit_checks.course_check_id())
-    lesson_ref = next(item.object_ref for item in course_check.content.objects if item.object == "lesson")
-    audit_checks.submit_audit_result(
-        workspace,
-        audit_checks.AuditCheckResult(
-            check_id=course_check.check_id,
-            expected_revision=course_check.revision,
-            findings=[
-                audit_checks.AuditFindingSubmission(
-                    rule_id="course.lesson.expansion_timing",
-                    object_ref=lesson_ref,
-                    severity="warn",
-                    message="This expansion belongs later in the course.",
-                )
-            ],
-        ),
-    )
-
-    finalized = finalize_task_refactor(
-        course=COURSE,
-        track=TRACK,
-        level=LEVEL,
-        refactor_id=refactor_id,
-    )
-
-    assert finalized["ok"] is False
-    assert finalized["status"] == "needs_changes"
-    assert finalized["audits"]["task_arc"]["attributable_finding_count"] == 1
-
-
 @pytest.mark.parametrize("title", ["Hello.", "Hello there."])
 def test_mcp_inspected_lessons_round_trip_into_task_creation(tmp_path: Path, title: str) -> None:
     make_level(tmp_path)
@@ -2279,81 +2167,6 @@ def test_mcp_task_creation_bounds_repetitive_schema_errors(tmp_path: Path) -> No
     ]
     assert len(json.dumps(result)) < 5_000
     assert not (level_dir / "tasks" / "invalid-bulk.yaml").exists()
-
-
-def test_mcp_concept_availability_uses_the_compiled_lesson_schedule(tmp_path: Path) -> None:
-    level_dir = make_level(tmp_path)
-    greet_path = level_dir / "tasks" / "greet.yaml"
-    greet = yaml.safe_load(greet_path.read_text(encoding="utf-8"))
-    greet["lessons"].append(
-        {
-            "title": "Hello.",
-            "type": "expansion",
-            "name": "alternate channels",
-            "concepts": ["email", "mobile", "fax", "hello"],
-            "exercises": [],
-        }
-    )
-    greet["lessons"].append(
-        {
-            "title": "Hello.",
-            "type": "expansion",
-            "name": "contact channels",
-            "concepts": ["phone", "email", "mobile", "fax"],
-            "exercises": [],
-        }
-    )
-    greet_path.write_text(yaml.safe_dump(greet, sort_keys=False), encoding="utf-8")
-    write_yaml(
-        level_dir / "tasks.yaml",
-        """tasks:
-  - cefr.a1.en.greet
-  - cefr.a1.en.follow-up
-""",
-    )
-    write_yaml(
-        level_dir / "tasks" / "follow-up.yaml",
-        """task: cefr.a1.en.follow-up
-outcome: respond to a follow-up
-lessons:
-- type: core
-  title: Hello.
-  concepts: []
-  exercises: []
-""",
-    )
-
-    schedulable = find_available_concepts(
-        course=COURSE,
-        level=LEVEL,
-        before_lesson={"task_id": "cefr.a1.en.follow-up", "type": "core"},
-        query="phone",
-    )
-    follow_up_path = level_dir / "tasks" / "follow-up.yaml"
-    follow_up = yaml.safe_load(follow_up_path.read_text(encoding="utf-8"))
-    follow_up["lessons"][0]["exercises"] = [
-        {
-            "type": "utterance",
-            "text": "Phone.",
-            "annotated_text": "[Phone](concept:phone).",
-        }
-    ]
-    follow_up_path.write_text(yaml.safe_dump(follow_up, sort_keys=False), encoding="utf-8")
-    available = find_available_concepts(
-        course=COURSE,
-        level=LEVEL,
-        before_lesson={"task_id": "cefr.a1.en.follow-up", "type": "core"},
-        query="phone",
-    )
-    schedulable_phone = next(item for item in schedulable["concepts"] if item["concept"] == "phone")
-    available_phone = next(item for item in available["concepts"] if item["concept"] == "phone")
-    assert schedulable_phone["availability"] == "schedulable_before"
-    assert schedulable_phone["owner_lesson"] == {
-        "task_id": "cefr.a1.en.greet",
-        "type": "expansion",
-        "name": "contact channels",
-    }
-    assert available_phone["availability"] == "available_before"
 
 
 def test_mcp_lists_scheduled_level_concepts_and_compares_explicit_requirements(tmp_path: Path) -> None:
@@ -2676,16 +2489,6 @@ def test_mcp_course_audit_uses_a_compact_progression_projection(tmp_path: Path) 
         document = json.loads(json.dumps(original))
         document["task"] = task_id
         document["outcome"] = f"complete communicative outcome {index}"
-        if index == 1:
-            document["lessons"].append(
-                {
-                    "title": "Hello.",
-                    "type": "expansion",
-                    "name": "contact channels",
-                    "concepts": ["phone"],
-                    "exercises": [],
-                }
-            )
         if index == 2:
             document["lessons"][0]["concepts"] = ["phone"]
         (level_dir / "tasks" / f"task-{index:02d}.yaml").write_text(
@@ -2707,30 +2510,13 @@ def test_mcp_course_audit_uses_a_compact_progression_projection(tmp_path: Path) 
     serialized = json.dumps(content)
     assert len(serialized) < 30_000
     assert all(forbidden not in serialized for forbidden in ('"scenario"', '"turns"', '"exercises"'))
-    assert [item["object"] for item in content["objects"]] == ["course", "lesson"]
+    assert [item["object"] for item in content["objects"]] == ["course"]
     ids_by_text = {target["text"]: target["id"] for target in content["context"]["targets"]}
     hello_id = ids_by_text["hello"]
     phone_id = ids_by_text["phone"]
-    expansion = content["objects"][1]
-    assert expansion["value"] == {
-        "type": "expansion",
-        "name": "contact channels",
-        "task_id": "cefr.a1.en.task-01",
-        "level": "a1",
-        "task_position": 1,
-        "authored_position": 3,
-        "compiled_position": 3,
-        "target_ids": [phone_id],
-        "downstream_core_uses": [
-            {
-                "task_id": "cefr.a1.en.task-02",
-                "target_ids": [phone_id],
-            }
-        ],
-    }
     assert len(content["context"]["tasks"]) == 20
-    assert content["context"]["tasks"][0]["new_target_ids"] == [hello_id, phone_id]
-    assert content["context"]["tasks"][1]["new_target_ids"] == []
+    assert content["context"]["tasks"][0]["new_target_ids"] == [hello_id]
+    assert content["context"]["tasks"][1]["new_target_ids"] == [phone_id]
     assert {target["id"] for target in content["context"]["targets"]} == {
         hello_id,
         phone_id,
@@ -3243,7 +3029,6 @@ def test_task_authoring_context_uses_canonical_validation_and_defaults_to_summar
         include_document=True,
         include_lesson_readiness=True,
         include_design=True,
-        include_expansion_recruitment=True,
         include_validation_issues=True,
         include_audit_details=True,
     )
@@ -3260,7 +3045,6 @@ def test_task_authoring_context_uses_canonical_validation_and_defaults_to_summar
     assert "document" not in context["task"]
     assert "lesson_readiness" not in context
     assert "design" not in context
-    assert "expansion_recruitment" not in context
     assert "issues" not in context["validation"]
     assert "statuses" not in context["audit"]
     assert "findings" not in context["audit"]
@@ -3269,7 +3053,6 @@ def test_task_authoring_context_uses_canonical_validation_and_defaults_to_summar
     assert detailed_context["task"]["document"]["lessons"]
     assert detailed_context["lesson_readiness"]
     assert detailed_context["design"]
-    assert "expansion_recruitment" in detailed_context
     assert any(issue["rule"] == "task-concept-load" for issue in detailed_context["validation"]["issues"])
     assert "statuses" in detailed_context["audit"]
     assert "findings" in detailed_context["audit"]
@@ -3640,123 +3423,6 @@ def test_mcp_replace_task_lessons_auto_audit_includes_exercise_audit(tmp_path: P
     assert payload["audit"]["ran"] == [
         f"{scope}:{check_id}" for scope, check_ids in sorted(checks.items()) for check_id in sorted(check_ids)
     ]
-
-
-def test_mcp_add_expansion_lesson_appends_to_existing_capability(tmp_path: Path) -> None:
-    make_valid_level(tmp_path)
-
-    payload = apply_add_expansion_lesson(
-        course=COURSE,
-        level=LEVEL,
-        task_id="greet",
-        lesson={
-            "title": "Hello.",
-            "type": "expansion",
-            "name": "channels",
-            "concepts": [
-                "phone",
-                "email",
-                "mobile",
-                "fax",
-            ],
-            "exercises": [
-                {
-                    "type": "utterance",
-                    "text": "Phone.",
-                    "annotated_text": "[Phone](concept:phone).",
-                },
-                {
-                    "type": "utterance",
-                    "text": "Email.",
-                    "annotated_text": "[Email](concept:email).",
-                },
-                {
-                    "type": "utterance",
-                    "text": "Mobile.",
-                    "annotated_text": "[Mobile](concept:mobile).",
-                },
-                {
-                    "type": "utterance",
-                    "text": "Fax.",
-                    "annotated_text": "[Fax](concept:fax).",
-                },
-
-            ],
-        },
-        auto_annotate=False,
-        skip_audit=True,
-    )
-    context = get_task_authoring_context(course=COURSE, level=LEVEL, task_id="cefr.a1.en.greet", include_document=True)
-
-    assert payload["ok"] is True, payload
-    expansion = context["task"]["document"]["lessons"][2]
-    assert expansion["type"] == "expansion"
-    assert expansion["name"] == "channels"
-
-
-def test_mcp_add_expansion_lesson_preserves_exact_ambiguous_concept_refs(tmp_path: Path) -> None:
-    level_dir = make_valid_level(tmp_path)
-    concepts_path = level_dir.parent / "concepts.yaml"
-    concepts_path.write_text(
-        concepts_path.read_text(encoding="utf-8")
-        + """- name: Banks
-  concepts:
-  - kind: lexical
-    text: bank
-    sense: a financial institution
-    pos: noun
-  - kind: lexical
-    text: bank
-    sense: the land beside a river
-    pos: noun
-""",
-        encoding="utf-8",
-    )
-    resolver = CourseConceptReferenceResolver(resolve_level_context(level_dir).target_inventory)
-    institution = resolver.resolve({"kind": "lexical", "text": "bank", "sense": "a financial institution"})
-
-    payload = apply_add_expansion_lesson(
-        course=COURSE,
-        level=LEVEL,
-        task_id="greet",
-        lesson={
-            "title": "Hello.",
-            "type": "expansion",
-            "name": "contact locations",
-            "concepts": [institution, "email", "mobile", "fax"],
-            "exercises": [
-                {
-                    "type": "utterance",
-                    "text": "Bank.",
-                    "annotated_text": f"[Bank]({institution}).",
-                },
-                {
-                    "type": "utterance",
-                    "text": "Email.",
-                    "annotated_text": "[Email](concept:email).",
-                },
-                {
-                    "type": "utterance",
-                    "text": "Mobile.",
-                    "annotated_text": "[Mobile](concept:mobile).",
-                },
-                {
-                    "type": "utterance",
-                    "text": "Fax.",
-                    "annotated_text": "[Fax](concept:fax).",
-                },
-
-            ],
-        },
-        auto_annotate=False,
-        skip_audit=True,
-    )
-
-    assert payload["ok"] is True, payload
-    authored = yaml.safe_load((level_dir / "tasks" / "greet.yaml").read_text(encoding="utf-8"))
-    expansion = authored["lessons"][2]
-    assert expansion["concepts"][0] == institution
-    assert expansion["exercises"][0]["annotated_text"] == f"[Bank]({institution})."
 
 
 def test_mcp_lesson_tools_replace_only_the_addressed_lesson(tmp_path: Path) -> None:
@@ -4212,70 +3878,6 @@ def test_mcp_whole_lesson_writes_assign_missing_task_local_exercise_ids(tmp_path
     assert result["ok"] is True
     assert len(set(exercise_ids)) == 4
     assert all(exercise_id.startswith("ex_") and len(exercise_id) == 11 for exercise_id in exercise_ids)
-
-
-def test_mcp_can_edit_and_remove_one_expansion_by_stable_address(tmp_path: Path) -> None:
-    make_valid_level(tmp_path)
-    concept_refs = ["phone", "email", "mobile", "fax"]
-    exercises = [
-        {
-            "type": "utterance",
-            "text": concept.title(),
-            "annotated_text": f"[{concept.title()}](concept:{concept})",
-        }
-        for concept in ("phone", "email", "mobile", "fax")
-    ]
-    exercises.append(
-        {"type": "utterance", 'text': 'Email.', 'annotated_text': '[Email](concept:email).'}
-    )
-    add = apply_add_expansion_lesson(
-        course=COURSE,
-        level=LEVEL,
-        task_id="cefr.a1.en.greet",
-        lesson={
-            "title": "Hello.",
-            "type": "expansion",
-            "name": "channels",
-            "concepts": concept_refs,
-            "exercises": exercises,
-        },
-        auto_annotate=False,
-        skip_audit=True,
-    )
-    assert add["ok"] is True, add
-    edit = apply_edit_expansion_lesson(
-        course=COURSE,
-        level=LEVEL,
-        task_id="cefr.a1.en.greet",
-        expansion_name="channels",
-        lesson={
-            "title": "Hello.",
-            "type": "expansion",
-            "name": "contact channels",
-            "concepts": concept_refs,
-            "exercises": exercises,
-        },
-        auto_annotate=False,
-        skip_audit=True,
-    )
-    assert edit["ok"] is True, edit
-    inspected = inspect_lesson(
-        course=COURSE,
-        level=LEVEL,
-        lesson={"task_id": "cefr.a1.en.greet", "type": "expansion", "name": "contact channels"},
-    )
-    remove = apply_remove_expansion_lesson(
-        course=COURSE,
-        level=LEVEL,
-        task_id="cefr.a1.en.greet",
-        expansion_name="contact channels",
-        skip_audit=True,
-    )
-
-    assert add["ok"] is True
-    assert inspected["key"] == "cefr.a1.en.greet#expansion:contact channels"
-    assert remove["ok"] is True
-    assert len(_task_document("cefr.a1.en.greet")["lessons"]) == 2
 
 
 def test_mcp_validate_task_material_task_id_reports_requested_scope(tmp_path: Path) -> None:
@@ -4846,100 +4448,6 @@ def test_atomic_rehome_targets_moves_ownership_and_presentations(tmp_path: Path)
     )
 
 
-def test_atomic_move_expansion_and_level_design_schedule(tmp_path: Path) -> None:
-    make_valid_level(tmp_path)
-    concept_refs = ["phone", "email", "mobile", "fax"]
-    exercises = [
-        {
-            "type": "utterance",
-            "text": concept.title(),
-            "annotated_text": f"[{concept.title()}](concept:{concept})",
-        }
-        for concept in concept_refs
-    ]
-    exercises.append(
-        {"type": "utterance", 'text': 'Email.', 'annotated_text': '[Email](concept:email).'}
-    )
-    added = apply_add_expansion_lesson(
-        course=COURSE,
-        level=LEVEL,
-        task_id="cefr.a1.en.greet",
-        lesson={"title": "Hello.", "type": "expansion", "name": "contact channels", "concepts": concept_refs, "exercises": exercises},
-        auto_annotate=False,
-        skip_audit=True,
-    )
-    assert added["ok"] is True, added.get("validation_errors")
-    created = apply_create_task(
-        course=COURSE,
-        level=LEVEL,
-        task={
-            "id": "cefr.a1.en.contact",
-            "outcome": "name a contact channel",
-            "lessons": [
-                greeting_core({
-                    "title": "Hello.",
-                    "type": "core",
-                    "concepts": ["hello"],
-                    "exercises": [
-                        {
-                            "type": "presentation",
-                            "presentation_concepts": ["hello"],
-                            "text": "Hello.",
-                            "annotated_text": "[Hello](concept:hello).",
-                            "explanation": "Use this to open the exchange.",
-                        }
-                    ],
-                }),
-                {
-                    "type": "perform",
-                    "scenario": {
-                        "title": "Open a contact exchange",
-                        "turns": [
-                            {"role": "classmate", "text": "Hello."},
-                            {"role": "learner", "expect": "Hello."},
-                            {"role": "classmate", "text": "Hello again."},
-                            {"role": "learner", "expect": "Hello."},
-                            {"role": "classmate", "text": "One more time."},
-                            {"role": "learner", "expect": "Hello."},
-                        ],
-                    },
-                },
-            ],
-        },
-        skip_audit=True,
-    )
-    assert created["ok"] is True, created.get("validation_errors")
-    refactor_id = begin_task_refactor(course=COURSE, level=LEVEL)["refactor_id"]
-
-    moved = apply_move_expansion_lesson(
-        course=COURSE,
-        level=LEVEL,
-        from_task_id="cefr.a1.en.greet",
-        expansion_name="contact channels",
-        to_task_id="cefr.a1.en.contact",
-        new_name="communication channels",
-        skip_audit=True,
-        refactor_id=refactor_id,
-    )
-    design = inspect_level_design(course=COURSE, level=LEVEL)
-    status = get_task_refactor_status(course=COURSE, level=LEVEL, refactor_id=refactor_id)
-
-    assert moved["ok"] is True
-    assert not any(lesson["type"] == "expansion" for lesson in _task_document("cefr.a1.en.greet")["lessons"])
-    assert _task_document("cefr.a1.en.contact")["lessons"][-1]["name"] == "communication channels"
-    assert design["design"]["summary"]["task_count"] == 2
-    assert design["design"]["summary"]["expansion_lesson_count"] == 1
-    assert design["design"]["summary"]["maximum_consecutive_expansions"] == 1
-    assert status["refactor"]["audit_check_counts"] == {
-        "course": 1,
-        "exercise": 5,
-        "lesson": 1,
-        "level": 1,
-        "task": 2,
-        "task_material": 2,
-    }
-
-
 def test_inspect_level_design_includes_task_concept_load_errors(tmp_path: Path) -> None:
     level_dir = make_level(tmp_path)
     concepts_path = level_dir.parent / "concepts.yaml"
@@ -5316,7 +4824,7 @@ def test_concept_dose_override_transport_persistence_and_clear(mcp_server: FastM
     assert yaml.safe_load(path.read_text()) == before
 
 
-@pytest.mark.parametrize("lesson_type,lesson_name", [("core", "unexpected"), ("task", "unexpected"), ("expansion", "missing")])
+@pytest.mark.parametrize("lesson_type,lesson_name", [("core", "unexpected"), ("task", "unexpected")])
 def test_concept_dose_override_invalid_address_does_not_mutate(tmp_path: Path, lesson_type: str, lesson_name: str) -> None:
     level_dir = make_level(tmp_path)
     before = {p: p.read_bytes() for p in level_dir.rglob("*.yaml")}
@@ -5489,7 +4997,6 @@ def test_detailed_authoring_responses_match_advertised_json_schema(mcp_server: F
                 "include_document": True,
                 "include_lesson_readiness": True,
                 "include_design": True,
-                "include_expansion_recruitment": True,
                 "include_validation_issues": True,
                 "include_audit_details": True,
             },
@@ -5924,18 +5431,6 @@ def test_failed_refactor_report_is_bounded_addressable_and_immutable(mcp_server:
             }
         )
     lessons[1]["scenario"]["turns"][0]["annotated_text"] = "Hello."
-    for name, target in [("phones", "phone"), ("messages", "email")]:
-        lessons.append(
-            {
-                "title": "Hello.",
-                "type": "expansion",
-                "name": name,
-                "concepts": ["phone", "email", "mobile", "fax"],
-                "exercises": [
-                    {"type": "utterance", "id": f'ex_{name}', 'text': target, 'annotated_text': target}
-                ],
-            }
-        )
     result = apply_refactor_batch(
         course=COURSE,
         level=LEVEL,
@@ -5971,12 +5466,9 @@ def test_failed_refactor_report_is_bounded_addressable_and_immutable(mcp_server:
         offset = page["next_offset"]
     assert len(rows) == material["issue_count"]
     missing = [row for row in rows if row["rule"] == "task-sentence-unannotated"]
-    assert len(missing) == 19
+    assert len(missing) == 17
     by_exercise = {row["exercise_id"]: row for row in missing if "exercise_id" in row}
     assert by_exercise["ex_missing_0"]["source_pointer"] == "/lessons/0/exercises/2"
-    assert by_exercise["ex_phones"]["lesson"] == {"task_id": "cefr.a1.en.greet", "type": "expansion", "name": "phones"}
-    assert by_exercise["ex_messages"]["lesson"]["name"] == "messages"
-    assert by_exercise["ex_messages"]["exercise_index"] == by_exercise["ex_phones"]["exercise_index"] == 1
     scenario = next(row for row in missing if "scenario_id" in row)
     assert scenario["source_pointer"] == "/lessons/1/scenario/turns/0"
     assert scenario["lesson"]["type"] == "perform"

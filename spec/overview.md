@@ -7,7 +7,7 @@ OpenL2 separates **language knowledge**, **curriculum sequencing**, and **learne
 - **Concepts & Skills** ([concepts-and-skills.md](concepts-and-skills.md)) — The atomic units of language knowledge (`lexical`, `communicative_expression`, `skill`, and `orthography`), typed Skill categories, and inline span annotations.
 - **Language Libraries** ([library-format.md](library-format.md)) — Shared, SemVer-versioned, L1-independent inventories (`libraries/<lang>/`) of canonical Concepts, Universal Dependencies Skill patterns, and provider sets.
 - **Courses** ([course-format.md](course-format.md)) — Named single-language progressions (`Course → Level`) defining *what* to teach, *in what order*, exit criteria (`level.yaml`), and optional course-local Concepts (`local_concepts.yaml`).
-- **Tasks, Lessons, and Exercises** ([tasks-and-lessons.md](tasks-and-lessons.md)) — Communicative Tasks, lesson arcs (`core`, `perform`, `role_play`, `listening`, `reading`, `writing`, `video`, `expansion`), and authored exercise schemas.
+- **Tasks, Lessons, and Vocab Packs** ([tasks-and-lessons.md](tasks-and-lessons.md)) — Communicative Spine Tasks, lesson arcs (`core`, `perform`, `role_play`, `listening`, `reading`, `writing`, `video`), optional off-spine `vocab_packs` (`topical` and `exam`), and authored exercise schemas.
 - **Study Interchange** ([study-interchange-format.md](study-interchange-format.md)) — Portable JSON format (`openl2-study`, draft `0.1.0`) for exchanging spaced-repetition memory state and optional review history between learning applications.
 
 ## How they fit together

@@ -20,6 +20,6 @@ def import_all_validators() -> None:
     if _IMPORTED:
         return
     # Module-level imports here run their @register_validator decorators.
-    from .validators import task_concept_load  # noqa: F401
+    from .validators import task_concept_load, vocab_packs  # noqa: F401
 
     _IMPORTED = True

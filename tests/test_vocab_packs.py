@@ -1,0 +1,298 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from openl2.courses.context import resolve_level_context
+from openl2.courses.exports.compiler import compile_level_export
+from openl2.courses.operations import (
+    MoveTaskOp,
+    RecomputeVocabPackAnchorsOp,
+    RemoveVocabPackOp,
+    RenameTaskOp,
+    ReorderVocabPacksOp,
+    UpsertVocabPackOp,
+)
+from openl2.courses.repository import LevelRepository
+from openl2.courses.target_authoring import course_authoring_content_hash
+from openl2.courses.vocab_packs import (
+    earliest_valid_after_task,
+    load_level_vocab_packs,
+    spine_taught_refs_by_task,
+)
+from openl2.courses.workspace import CourseWorkspace
+from openl2.mcp import course_design
+from openl2.plugins.jetway.sync import collect_level_vocab_packs, course_inventory_payload
+
+
+def _write_yaml(path: Path, body: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(body, encoding="utf-8")
+
+
+def _make_course_with_packs(tmp_path: Path) -> Path:
+    course_dir = tmp_path / "courses" / "demo-en"
+    level_dir = course_dir / "a1"
+    _write_yaml(
+        course_dir / "course.yaml",
+        """course: demo-en
+title: Demo English
+language: en
+instruction_language: es-mx
+exercise_source: course
+levels:
+  - a1
+""",
+    )
+    _write_yaml(
+        level_dir / "level.yaml",
+        """level: A1
+title: Beginner
+""",
+    )
+    _write_yaml(
+        course_dir / "concepts.yaml",
+        """course: demo-en
+language: en
+concept_sets:
+- name: Ordering
+  kind: skill
+  skill:
+    type: construction
+    name: Polite request with I want
+  concepts:
+  - id: i-want-item
+    text: I want <item>
+    sense: state a desired item
+    pattern: verb -[obj]-> item; verb << item
+    verb: want
+    item: <NOUN>
+- name: Greetings
+  kind: communicative_expression
+  concepts:
+  - {id: hello, text: hello, sense: greet someone}
+  - {id: hi-there, text: hi there, sense: greet someone casually}
+  - {id: i-want-water-scaffold, text: I want water, sense: early pre-grammatical request, graduated_by_skill: polite-request-with-i-want}
+- name: Drinks
+  kind: lexical
+  concepts:
+  - {id: water, text: water, sense: clear drinking liquid, pos: noun}
+  - {id: coffee, text: coffee, sense: brewed coffee drink, pos: noun}
+  - {id: tea, text: tea, sense: brewed tea drink, pos: noun}
+  - {id: a-little-bit, text: a little, sense: a small quantity, pos: adverb, idiomatic: true}
+- name: Bakery extras
+  kind: lexical
+  concepts:
+  - {id: bread, text: bread, sense: baked loaf, pos: noun}
+  - {id: butter, text: butter, sense: churned dairy spread, pos: noun}
+  - {id: cheese, text: cheese, sense: aged dairy food, pos: noun}
+  - {id: milk, text: milk, sense: liquid dairy drink, pos: noun}
+""",
+    )
+    _write_yaml(
+        level_dir / "tasks.yaml",
+        """tasks:
+  - greet
+  - order-drink
+""",
+    )
+    _write_yaml(
+        level_dir / "tasks" / "greet.yaml",
+        """task: greet
+outcome: Greet another person politely.
+lessons:
+  - type: core
+    title: Hello!
+    concepts:
+      - hello
+      - hi-there
+      - water
+      - coffee
+    exercises:
+      - id: ex-hello
+        type: presentation
+        presentation_concepts: [hello, hi-there]
+        text: Hello! Hi there.
+        annotated_text: "[Hello](concept:hello)! [Hi there](concept:hi-there)."
+        explanation: Use hello or hi there to greet someone.
+      - id: ex-water
+        type: presentation
+        presentation_concepts: [water, coffee]
+        text: Water, coffee.
+        annotated_text: "[Water](concept:water), [coffee](concept:coffee)."
+        explanation: Common drinks.
+  - type: perform
+    scenario:
+      title: Say hello
+      setting: Meeting a neighbor.
+      turns:
+        - role: neighbor
+          text: Hello!
+          annotated_text: "[Hello](concept:hello)!"
+        - role: learner
+          expect: Hi there!
+          expect_annotated_text: "[Hi there](concept:hi-there)!"
+""",
+    )
+    _write_yaml(
+        level_dir / "tasks" / "order-drink.yaml",
+        """task: order-drink
+outcome: Order a drink at a counter.
+lessons:
+  - type: core
+    title: I want tea.
+    concepts:
+      - i-want-item
+      - tea
+      - i-want-water-scaffold
+      - a-little-bit
+    exercises:
+      - id: ex-want
+        type: presentation
+        presentation_concepts: [i-want-item, tea]
+        text: I want tea.
+        annotated_text: "[I want [tea](concept:tea)](concept:i-want-item)."
+        explanation: Use I want before the item.
+      - id: ex-scaffold
+        type: presentation
+        presentation_concepts: [i-want-water-scaffold, a-little-bit]
+        text: I want water, a little.
+        annotated_text: "[I want water](concept:i-want-water-scaffold), [a little](concept:a-little-bit)."
+        explanation: Use a little for small amounts.
+  - type: perform
+    scenario:
+      title: At the cafe
+      setting: Ordering at a cafe counter.
+      turns:
+        - role: server
+          text: Hello!
+          annotated_text: "[Hello](concept:hello)!"
+        - role: learner
+          expect: I want coffee.
+          expect_annotated_text: "[I want [coffee](concept:coffee)](concept:i-want-item)."
+""",
+    )
+    return level_dir
+
+
+def test_vocab_pack_operations_anchors_validation_mcp_and_sync(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("OPENL2_COURSES_DIR", str(tmp_path / "courses"))
+    level_dir = _make_course_with_packs(tmp_path)
+    ws = CourseWorkspace(level_dir.parent)
+
+    exercises = (
+        {
+            "id": "vp-1",
+            "type": "presentation",
+            "presentation_concepts": ["bread", "butter"],
+            "text": "I want bread, butter.",
+            "annotated_text": "[I want [bread](concept:bread)](concept:i-want-item), [butter](concept:butter).",
+            "explanation": "Bread and butter.",
+        },
+        {
+            "id": "vp-2",
+            "type": "presentation",
+            "presentation_concepts": ["cheese", "milk"],
+            "text": "I want cheese, milk.",
+            "annotated_text": "[I want [cheese](concept:cheese)](concept:i-want-item), [milk](concept:milk).",
+            "explanation": "Cheese and milk.",
+        },
+    )
+    ws.apply(
+        UpsertVocabPackOp(
+            pack_id="bakery-and-dairy",
+            title="I want bread.",
+            topic="Everyday bakery and dairy items",
+            category="topical",
+            after_task="order-drink",
+            concepts=("bread", "butter", "cheese", "milk"),
+            exercises=exercises,
+            level="a1",
+        )
+    )
+
+    loaded = load_level_vocab_packs(level_dir)
+    assert loaded.pack_ids == ["bakery-and-dairy"]
+    task_sources = LevelRepository(level_dir).load_level_tasks(required=False).tasks
+    assert earliest_valid_after_task(
+        loaded.packs[0].document,
+        task_sources,
+        inventory=ws.level("a1").context().target_inventory,
+        level="a1",
+    ) == "order-drink"
+
+    codes = {issue.rule for issue in ws.issues(scope="all")}
+    assert "vocab-pack-unintroduced-prerequisite" not in codes
+    assert "task-uses-vocab-pack-target" not in codes
+
+    # Anchoring before order-drink flags unintroduced prerequisite (concept:i-want-item) with autofix
+    ws.apply(
+        UpsertVocabPackOp(
+            pack_id="bakery-and-dairy",
+            title="I want bread.",
+            topic="Everyday bakery and dairy items",
+            category="topical",
+            after_task="greet",
+            concepts=("bread", "butter", "cheese", "milk"),
+            exercises=exercises,
+            level="a1",
+        )
+    )
+    prereq_issues = [i for i in ws.issues(scope="all") if i.rule == "vocab-pack-unintroduced-prerequisite"]
+    assert prereq_issues and prereq_issues[0].recommendations[0].args["after_task"] == "order-drink"
+
+    # RecomputeVocabPackAnchorsOp repairs after_task automatically to order-drink
+    ws.apply(RecomputeVocabPackAnchorsOp(level="a1"))
+    assert load_level_vocab_packs(level_dir).packs[0].document.after_task == "order-drink"
+    assert not [i for i in ws.issues(scope="all") if i.rule == "vocab-pack-unintroduced-prerequisite"]
+
+    # Renaming and reordering Spine tasks automatically maintains after_task
+    ws.apply(RenameTaskOp(old_task_id="order-drink", new_task_id="request-drink", level="a1"))
+    assert load_level_vocab_packs(level_dir).packs[0].document.after_task == "request-drink"
+    ws.apply(MoveTaskOp(task_id="request-drink", before="greet", level="a1"))
+    assert load_level_vocab_packs(level_dir).packs[0].document.after_task == "request-drink"
+    ws.apply(MoveTaskOp(task_id="greet", before="request-drink", level="a1"))
+    assert load_level_vocab_packs(level_dir).packs[0].document.after_task == "request-drink"
+
+    # MCP read/upsert and duplicate/skill target validation
+    mcp_packs = course_design.get_vocab_packs("demo-en", level="a1")
+    assert len(mcp_packs["vocab_packs"]) == 1
+    assert mcp_packs["vocab_packs"][0]["pack"] == "bakery-and-dairy"
+
+    content_hash = course_authoring_content_hash(level_dir.parent)
+    course_design.apply_upsert_vocab_pack(
+        course="demo-en",
+        level="a1",
+        expected_content_hash=content_hash,
+        pack_id="exam-drinks",
+        title="I want milk.",
+        topic="Exam drink review",
+        category="exam",
+        after_task="greet",
+        concepts=["bread", "butter", "cheese", "i-want-item"],
+        exercises=[],
+        skip_audit=True,
+    )
+    ws = CourseWorkspace(level_dir.parent)
+    pack_codes = {i.rule for i in ws.issues(scope="all")}
+    assert "vocab-pack-duplicate-target" in pack_codes
+    assert "vocab-pack-target-kind" in pack_codes
+
+    ws.apply(ReorderVocabPacksOp(pack_ids=("exam-drinks", "bakery-and-dairy"), level="a1"))
+    assert load_level_vocab_packs(level_dir).pack_ids == ["exam-drinks", "bakery-and-dairy"]
+    ws.apply(RemoveVocabPackOp(pack_id="exam-drinks", level="a1"))
+    assert load_level_vocab_packs(level_dir).pack_ids == ["bakery-and-dairy"]
+
+    compiled = compile_level_export(resolve_level_context(level_dir))
+    exported_packs = collect_level_vocab_packs(compiled)
+    assert len(exported_packs) == 1
+    assert exported_packs[0]["source_key"] == "bakery-and-dairy"
+    assert exported_packs[0]["category"] == "topical"
+    assert exported_packs[0]["after_task_source_key"] == "request-drink"
+    inv = course_inventory_payload(compiled)
+    exprs = inv["communicative_expression_concepts"]
+    scaffold = next(item for item in exprs if item["phrase"] == "I want water")
+    assert scaffold["graduated_by_skill_key"] == "polite-request-with-i-want"

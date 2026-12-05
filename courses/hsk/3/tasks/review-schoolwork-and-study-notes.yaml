@@ -1,0 +1,56 @@
+task: hsk.3.zh-cn.review-schoolwork-and-study-notes
+outcome: check homework, practice from a textbook, and review class notes
+level_outcome_refs:
+- study-information
+register: informal
+lessons:
+- type: core
+  title: 房间里有空调。
+  concepts:
+  - 空调
+  - 检查
+  - 练习
+  - 讲
+  - 作业
+  - 笔记
+  - 课本
+  exercises:
+  - type: utterance
+    id: ex_hsk3_kongtiao_c
+    text: 房间里有空调。
+    annotated_text: '[房间](concept:房间)[里](concept:里)[有](concept:有)[空调](concept:空调)。'
+  - type: utterance
+    id: ex_hsk3_jiancha_c
+    text: 我今天检查作业。
+    annotated_text: '[我](concept:我)[今天](concept:今天)[检查](concept:检查)[作业](concept:作业)。'
+  - type: utterance
+    id: ex_2c0909a6_part3
+    text: 我们晚上一起练习说中文。
+    annotated_text: '[我们](concept:我们)[晚上](concept:晚上)[一起](concept:一起)[练习](concept:练习)[说](concept:说)[中文](concept:中文)。'
+  - type: utterance
+    id: ex_hsk3_jiang_c
+    text: 老师今天讲新课本。
+    annotated_text: '[老师](concept:老师)[今天](concept:今天)[讲](concept:讲)[新](concept:新)[课本](concept:课本)。'
+  - type: utterance
+    id: ex_hsk3_biji_c
+    text: 我今天看笔记。
+    annotated_text: '[我](concept:我)[今天](concept:今天)[看](concept:看)[笔记](concept:笔记)。'
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 检查作业
+    setting: Ask a classmate about checking homework and reviewing textbook notes.
+    turns:
+    - role: classmate
+      text: 你今天检查作业了吗？
+      annotated_text: '[[你](concept:你)[今天](concept:今天)[检查](concept:检查)[作业](concept:作业)了](concept:zh-concept-5)[吗](concept:吗)？'
+    - role: learner
+      expect: 检查了，我也看了课本。
+      expect_annotated_text: '[[检查](concept:检查)了](concept:zh-concept-53)，[我](concept:我)[也](concept:也)[[看](concept:看)了](concept:zh-concept-53)[课本](concept:课本)。'
+    - role: classmate
+      text: 你看笔记了吗？
+      annotated_text: '[[你](concept:你)[看](concept:看)[笔记](concept:笔记)了](concept:zh-concept-5)[吗](concept:吗)？'
+    - role: learner
+      expect: 看了笔记，也做了练习。
+      expect_annotated_text: '[[看](concept:看)了](concept:zh-concept-53)[笔记](concept:笔记)，[也](concept:也)[[做](concept:做)了](concept:zh-concept-53)[练习](concept:练习)。'

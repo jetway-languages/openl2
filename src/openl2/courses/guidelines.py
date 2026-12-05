@@ -155,8 +155,8 @@ GUIDELINE_TOPICS: dict[str, GuidelineTopic] = {
         summary="How to design tasks and select declared Concept targets.",
         rules=(
             "Each task states one observable communicative act in chronological order of introduction.",
-            "Keep Core targets load-bearing for the outcome; count distinct newly taught Concepts per Core/Expansion lesson (default max 7; fewer than 4 warrants review, never filler).",
-            "Never invent a task or expansion just to house orphan inventory; prefer downstream Core recruitment when an expansion home is weak.",
+            "Keep Core targets either outcome-driving or woven concrete scenario fillers actively exercised in the integrative lesson (default max 7; fewer than 4 warrants review, never filler).",
+            "Do not over-stuff under-tasked levels to 7/7 just to avoid adding real communicative Spine tasks; put optional topical or exam breadth in level vocab_packs instead.",
             "Set register only when it shapes the produced language; omit it for neutral default.",
         ),
         related_checks=(
@@ -188,17 +188,17 @@ GUIDELINE_TOPICS: dict[str, GuidelineTopic] = {
     "task_material": GuidelineTopic(
         name="task_material",
         title="Task Material",
-        summary="How to author Core/Expansion exercises and integrative Perform, Role Play, Listening, Reading, and Writing lessons.",
+        summary="How to author Core exercises and integrative Perform, Role Play, Listening, Reading, and Writing lessons.",
         rules=(
             "Inspect task state first so material only uses prior-task, current-task, or support-only Concepts.",
-            "Give every Core and Expansion lesson a short, natural target-language example sentence title from its exercises (course.lesson.title).",
-            "Pair Core instruction with the integrative activity that establishes the outcome (Perform or Role Play for production; Listening/Reading/Writing for receptive or written outcomes). Optional Expansion follows.",
+            "Give every Core lesson a short, natural target-language example sentence title from its exercises (course.lesson.title).",
+            "Pair Core instruction with the integrative activity that establishes the outcome (Perform or Role Play for production; Listening/Reading/Writing for receptive or written outcomes).",
             "Use presentation to introduce targets needing explanation (listing all co-introduced targets in presentation_concepts) and utterance for additional producible practice; do not duplicate the same sentence as both.",
             "Declare reusable literal components once on the Concept's decomposition; in lesson annotations, annotate the enclosing construction and its concrete slot fillers rather than repeating fixed components.",
             "In Perform learner turns, author only the expected L2 response and ensure the immediately preceding turn makes its translated 'Try to say' cue clear.",
             "Keep Perform/Role Play turns purposeful: learner turns should change what the partner knows or does; avoid unmotivated echo replies (course.task_material.echo_purpose).",
             "For comprehension questions (Listening, Video, Reading), ask one independently answerable question per item in its declared language with a minimal source-grounded reference answer.",
-            "Expansions extend an already-integrated task capability (lexical fillers for task frames, or communicative_expression variants linked via extends to a Core expression).",
+            "Use level Vocab Packs to teach additional lexical vocabulary and communicative expressions outside Core lessons.",
             "Verify annotations via get_text_annotation_candidates / apply_select_text_annotation and inspect annotation_review before marking semantic audits clean.",
         ),
         related_checks=(

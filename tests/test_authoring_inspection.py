@@ -55,7 +55,7 @@ def test_use_edges_never_claim_incidental_background_was_introduced():
 
 def test_findings_explain_unverified_targets_without_inventing_missing_markup():
     issue = ValidationIssue(Severity.ERROR, "task-derivation-focus-missing", "task.yaml", "concept:double",
-        level="a2", details={"task_id": "clarify", "lesson_type": "expansion", "exercise_id": "DOUBLE", "concept_refs": ["concept:double"]})
+        level="a2", details={"task_id": "clarify", "lesson_type": "core", "exercise_id": "DOUBLE", "concept_refs": ["concept:double"]})
     finding = describe_finding(issue, concept_labels={"concept:double": "double"}, task_title="Clarify a detail",
         lesson_title="Numbers", excerpt="Do you mean double five?")
     assert finding.title == "Could not verify the exercise target: double"

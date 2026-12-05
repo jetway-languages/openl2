@@ -8,7 +8,7 @@ import yaml
 
 from .build_session import build_read
 from .course_project import infer_target_from_path
-from .io import invalidate_yaml_cache, load_yaml
+from .io import invalidate_yaml_cache, load_yaml, write_yaml_atomic
 from .level_files import LevelCriteriaPatch, LevelExitCriteria, LevelOutcome, level_exit_criteria_payload
 from .proficiency_scale import validate_proficiency_range
 from .support import (
@@ -16,6 +16,11 @@ from .support import (
     PROGRESSION_SUPPORT_STAGES,
     SOURCE_SUPPORT_SURFACES,
     TRANSLATION_SUPPORT_VALUES,
+)
+from .target_authoring import (
+    load_course_inventory,
+    render_task_authoring_payload,
+    resolve_task_authoring_payload,
 )
 from .task_files import (
     LevelTasks,
@@ -27,16 +32,16 @@ from .task_files import (
     task_document_payload,
     task_file_path,
 )
-
-
-def write_yaml_atomic(path: Path, document: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    serialized = yaml.safe_dump(document, allow_unicode=True, sort_keys=False, width=1000)
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
-        handle.write(serialized)
-        temp_path = Path(handle.name)
-    temp_path.replace(path)
-    invalidate_yaml_cache(path)
+from .vocab_packs import (
+    LevelVocabPacks,
+    VocabPackDocument,
+    VocabPackOrderFile,
+    load_level_vocab_packs,
+    load_vocab_pack_file,
+    load_vocab_pack_order,
+    vocab_pack_document_payload,
+    vocab_pack_file_path,
+)
 
 
 class LevelRepository:
@@ -93,6 +98,53 @@ class LevelRepository:
 
     def delete_task_file(self, task_id: str) -> Path | None:
         path = self.task_file_path(task_id)
+        if not path.is_file():
+            return None
+        path.unlink()
+        invalidate_yaml_cache(path)
+        return path
+
+    @property
+    def vocab_packs_path(self) -> Path:
+        return self.level_dir / "vocab_packs.yaml"
+
+    def load_vocab_pack_order(self, *, required: bool = False) -> VocabPackOrderFile:
+        return load_vocab_pack_order(self.level_dir, required=required)
+
+    def load_level_vocab_packs(self, *, required: bool = False) -> LevelVocabPacks:
+        return build_read(
+            "level_vocab_packs",
+            (self.level_dir, required),
+            lambda: load_level_vocab_packs(self.level_dir, required=required),
+        )
+
+    def save_vocab_pack_order(self, pack_ids: list[str]) -> None:
+        if not pack_ids:
+            if self.vocab_packs_path.is_file():
+                self.vocab_packs_path.unlink()
+                invalidate_yaml_cache(self.vocab_packs_path)
+            return
+        order = VocabPackOrderFile.model_validate({"vocab_packs": pack_ids})
+        write_yaml_atomic(self.vocab_packs_path, order.model_dump(exclude_none=True))
+
+    def vocab_pack_file_path(self, pack_id: str) -> Path:
+        return vocab_pack_file_path(self.level_dir, pack_id)
+
+    def load_vocab_pack_file_document(self, pack_id: str) -> VocabPackDocument:
+        return load_vocab_pack_file(self.vocab_pack_file_path(pack_id))
+
+    def save_vocab_pack_file_document(self, document: VocabPackDocument | dict[str, Any]) -> Path:
+        pack_document = VocabPackDocument.model_validate(document) if isinstance(document, dict) else document
+        path = self.vocab_pack_file_path(pack_document.pack)
+        payload = vocab_pack_document_payload(pack_document)
+        target = infer_target_from_path(self.level_dir)
+        source = load_course_inventory(target.track_root / "concepts.yaml")
+        payload = render_task_authoring_payload(resolve_task_authoring_payload(payload, source), source)
+        write_yaml_atomic(path, payload)
+        return path
+
+    def delete_vocab_pack_file(self, pack_id: str) -> Path | None:
+        path = self.vocab_pack_file_path(pack_id)
         if not path.is_file():
             return None
         path.unlink()

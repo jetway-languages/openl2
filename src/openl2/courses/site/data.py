@@ -22,6 +22,7 @@ from ..libraries import (
 )
 from ..repository import LevelRepository
 from ..task_files import task_document_payload
+from ..vocab_packs import vocab_pack_document_payload, vocab_pack_slug
 
 LANGUAGE_NAMES: dict[str, str] = {
     "de": "German",
@@ -474,6 +475,35 @@ def _extract_question_text(q: Any) -> str:
     return str(q or "").strip()
 
 
+def _extract_exercise_views(
+    raw_exercises: Any,
+    level_ctx: Any | None,
+    skill_meta_index: dict[str, dict[str, str]],
+    lang_index: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    exercises_out: list[dict[str, Any]] = []
+    for ex in raw_exercises or []:
+        if not isinstance(ex, dict):
+            continue
+        segs, plain = _extract_segments_or_text(ex, level_ctx, skill_meta_index, lang_index)
+        pres_concepts = []
+        for ref in ex.get("presentation_concepts") or []:
+            if isinstance(ref, str) and ref.strip():
+                r = _resolve_concept(ref.strip(), level_ctx, skill_meta_index, lang_index)
+                pres_concepts.append(r["text"])
+        exercises_out.append(
+            {
+                "type": str(ex.get("type") or "utterance"),
+                "explanation": str(ex.get("explanation") or "").strip(),
+                "presentation_concepts": pres_concepts,
+                "annotated_text": str(ex.get("annotated_text") or "").strip(),
+                "segments": segs,
+                "text": plain,
+            }
+        )
+    return exercises_out
+
+
 def _extract_lesson_view(
     lesson: dict[str, Any],
     idx: int,
@@ -490,27 +520,18 @@ def _extract_lesson_view(
     for ref in lesson.get("concepts") or []:
         if isinstance(ref, str) and ref.strip():
             r = _resolve_concept(ref.strip(), level_ctx, skill_meta_index, lang_index)
-            concepts_resolved.append({"text": r["text"], "sense": r["sense"], "kind": r["kind"]})
+            concepts_resolved.append(
+                {
+                    "id": r["id"],
+                    "anchor": concept_anchor_id(r["id"]),
+                    "text": r["text"],
+                    "sense": r["sense"],
+                    "kind": r["kind"],
+                    "skill_name": r["skill_name"],
+                }
+            )
 
-    exercises_out: list[dict[str, Any]] = []
-    for ex in lesson.get("exercises") or []:
-        if not isinstance(ex, dict):
-            continue
-        segs, plain = _extract_segments_or_text(ex, level_ctx, skill_meta_index, lang_index)
-        pres_concepts = []
-        for ref in ex.get("presentation_concepts") or []:
-            if isinstance(ref, str) and ref.strip():
-                r = _resolve_concept(ref.strip(), level_ctx, skill_meta_index, lang_index)
-                pres_concepts.append(r["text"])
-        exercises_out.append(
-            {
-                "type": str(ex.get("type") or "utterance"),
-                "explanation": str(ex.get("explanation") or "").strip(),
-                "presentation_concepts": pres_concepts,
-                "segments": segs,
-                "text": plain,
-            }
-        )
+    exercises_out = _extract_exercise_views(lesson.get("exercises"), level_ctx, skill_meta_index, lang_index)
 
     scenario_out = None
     if isinstance(lesson.get("scenario"), dict):
@@ -716,11 +737,12 @@ def extract_course_data(
             lv_dir = track_dir if meta.level_axis == "implicit" else track_dir / lv_id
             repo = LevelRepository(lv_dir)
             level_tasks = repo.load_level_tasks()
+            level_vocab_packs = repo.load_level_vocab_packs(required=False)
             exit_criteria = repo.load_exit_criteria()
 
             level_ctx = None
             skill_meta_index: dict[str, dict[str, str]] = {}
-            if len(level_tasks.tasks) > 0:
+            if len(level_tasks.tasks) > 0 or len(level_vocab_packs.packs) > 0:
                 try:
                     level_ctx = resolve_level_context(lv_dir)
                     skill_meta_index = _build_skill_meta_index(level_ctx)
@@ -755,6 +777,8 @@ def extract_course_data(
                     is_new = canonical_key not in seen_concepts_in_track
                     task_concepts_resolved.append(
                         {
+                            "id": resolved["id"],
+                            "anchor": concept_anchor_id(resolved["id"]),
                             "text": resolved["text"],
                             "sense": resolved["sense"],
                             "kind": resolved["kind"],
@@ -850,6 +874,56 @@ def extract_course_data(
             track_tasks += len(tasks_out)
             track_lessons += level_lessons
 
+            tasks_by_id = {t["id"]: t for t in tasks_out}
+            vocab_packs_out: list[dict[str, Any]] = []
+            for vp_src in level_vocab_packs.packs:
+                vp_doc = vp_src.document
+                vp_payload = vocab_pack_document_payload(vp_doc)
+                anchor_task = tasks_by_id.get(vp_doc.after_task) if vp_doc.after_task else None
+                vp_concepts: list[dict[str, Any]] = []
+                for c in vp_doc.concepts:
+                    r = _resolve_concept(c.ref, level_ctx, skill_meta_index, lang_index)
+                    anchor = concept_anchor_id(r["id"])
+                    in_lib = bool(
+                        lib_code
+                        and (
+                            r["id"] in lang_index
+                            or r["canonical_key"] in lang_index
+                            or r["text"] in lang_index
+                        )
+                    )
+                    vp_concepts.append(
+                        {
+                            "id": r["id"],
+                            "anchor": anchor,
+                            "text": r["text"],
+                            "sense": r["sense"],
+                            "kind": r["kind"],
+                            "skill": r["skill_name"],
+                            "lib_url": f"{lib_code}/#{anchor}" if in_lib else None,
+                        }
+                    )
+                vp_exercises = _extract_exercise_views(
+                    vp_payload.get("exercises"), level_ctx, skill_meta_index, lang_index
+                )
+                vocab_packs_out.append(
+                    {
+                        "pack": vp_doc.pack,
+                        "slug": vocab_pack_slug(vp_doc.pack),
+                        "title": vp_doc.title,
+                        "topic": vp_doc.topic,
+                        "category": vp_doc.category,
+                        "priority": str(getattr(vp_doc, "priority", None) or ""),
+                        "intro": str(vp_doc.introduction or "").strip(),
+                        "after_task": vp_doc.after_task,
+                        "after_task_slug": anchor_task["slug"] if anchor_task else None,
+                        "after_task_index": anchor_task["index"] if anchor_task else None,
+                        "after_task_outcome": anchor_task["outcome"] if anchor_task else "",
+                        "concepts": vp_concepts,
+                        "exercises": vp_exercises,
+                    }
+                )
+
             levels_out.append(
                 {
                     "id": lv_id,
@@ -864,6 +938,7 @@ def extract_course_data(
                     "stats": {
                         "tasks": len(tasks_out),
                         "lessons": level_lessons,
+                        "vocab_packs": len(vocab_packs_out),
                         "outcomes": len(outcomes_out),
                         "skill_groups": len(skills_list),
                         "skill_concepts": sum(len(s["concepts"]) for s in skills_list),
@@ -871,6 +946,7 @@ def extract_course_data(
                         "expressions": len(level_new_expressions),
                     },
                     "tasks": tasks_out,
+                    "vocab_packs": vocab_packs_out,
                     "skills_introduced": skills_list,
                     "vocab_introduced": level_new_vocab,
                     "expressions_introduced": level_new_expressions,

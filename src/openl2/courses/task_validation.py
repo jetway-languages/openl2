@@ -37,10 +37,8 @@ from .preparation import PreparationSession
 from .repository import LevelRepository
 from .target_load import lesson_target_loads
 from .task_annotation_matches import load_annotation_exclusions, task_review_units
-from .task_design import MIN_SCENARIO_LEARNER_TURNS, communicative_expression_practice_gaps, expression_recall_examples
+from .task_design import MIN_SCENARIO_LEARNER_TURNS, communicative_expression_practice_gaps
 from .task_files import (
-    ExpansionTaskLesson,
-    TaskConceptDeclaration,
     TaskDocument,
     TaskExercise,
     TaskScriptTurn,
@@ -294,7 +292,7 @@ def validate_task_files(
     loads = lesson_target_loads(ordered_sources, inventory=context.target_inventory, prior_refs=prior_level_target_refs(context.level_dir))
     for source in ordered_sources:
         for lesson in source.document.lessons:
-            if lesson.type not in {"core", "expansion"}:
+            if lesson.type != "core":
                 continue
             load = loads[lesson_address(source, lesson).key]
             override = lesson.concept_dose_override or source.document.concept_dose_override
@@ -302,11 +300,11 @@ def validate_task_files(
             below_explicit_minimum = override is not None and load.new_target_count < override.minimum
             if load.new_target_count > maximum or load.new_target_count < 4 or below_explicit_minimum:
                 issues.append(_issue(context, Severity.ERROR if load.new_target_count > maximum or below_explicit_minimum else Severity.WARN,
-                    f"task-{lesson.type}-concept-dose", f"{source.path}#{lesson.type}" + (f":{lesson.name}" if lesson.type == "expansion" else ""),
+                    f"task-{lesson.type}-concept-dose", f"{source.path}#{lesson.type}",
                     f"Lesson introduces {load.new_target_count} new targets and reviews {load.review_target_count}; "
                     + (f"maximum is {maximum}." if load.new_target_count > maximum else "review the small teaching load; do not add filler targets.")
                     + (f" Authored bounds {override.minimum}-{override.maximum}: {override.reason}" if override else ""),
-                    details={"task_id": source.task_id, "lesson_name": getattr(lesson, "name", "core"),
+                    details={"task_id": source.task_id, "lesson_name": "core",
                              "new_target_count": load.new_target_count, "review_target_count": load.review_target_count,
                              "target_load": load.model_dump(mode="json")}))
 
@@ -450,7 +448,7 @@ def _validate_task_document(
                                    "lesson_name": lesson.name, "cue_id": cue.id},
                 ))
             continue
-        if lesson.type not in {"core", "expansion"}:
+        if lesson.type != "core":
             continue
         (
             exercise_issues,
@@ -487,28 +485,6 @@ def _validate_task_document(
         core_production_refs,
     )
     issues.extend(scenario_issues)
-    expansion_refs = {concept.ref for lesson in document.expansion_lessons for concept in lesson.concepts}
-    reading_refs = set().union(*(lesson_annotation_refs(lesson) for lesson in document.lessons if lesson.type == "reading"))
-    for ref in sorted(reading_refs & expansion_refs):
-        issues.append(_issue(context, Severity.ERROR, "task-reading-uses-expansion-target", str(source.path),
-            f"Reading uses expansion target '{ref}' before that expansion is scheduled.",
-            details={"task_id": source.task_id, "concept_ref": ref}))
-    writing_refs = set().union(*(lesson_annotation_refs(lesson) for lesson in document.lessons if lesson.type == "writing"))
-    for ref in sorted(writing_refs & expansion_refs):
-        issues.append(_issue(context, Severity.ERROR, "task-writing-uses-expansion-target", str(source.path),
-            f"Writing support uses expansion target '{ref}' before that expansion is scheduled.",
-            details={"task_id": source.task_id, "concept_ref": ref}))
-    for ref in sorted(scenario_annotation_refs & expansion_refs):
-        issues.append(
-            _issue(
-                context,
-                Severity.ERROR,
-                "task-perform-uses-expansion-target",
-                str(source.path),
-                f"Perform lesson uses expansion target '{ref}' before that expansion is available.",
-                details={"task_id": source.task_id, "concept_ref": ref},
-            )
-        )
     annotation_refs.update(scenario_annotation_refs)
     producible_refs.update(scenario_producible_refs)
 
@@ -586,48 +562,21 @@ def _validate_task_lesson_contract(
     for lesson in document.lessons:
         if lesson.type == "role_play" and lesson.role_play.example_scenario is not None:
             issues.extend(_validate_role_play_example_scenario(context, source, lesson.role_play))
-    seen_refs: dict[str, str] = {}
-    for lesson in [core, *document.expansion_lessons]:
-        lesson_name = "core" if lesson.type == "core" else f"expansion:{lesson.name}"
-        for concept in lesson.concepts:
-            if concept.extends and (lesson.type != "expansion" or catalog.get(concept.ref, {}).get("kind") != "communicative_expression"):
-                issues.append(_issue(
-                    context, Severity.ERROR, "task-expansion-invalid-extension", str(source.path),
-                    "Only expansion expression targets may declare extends.",
+    seen_refs: set[str] = set()
+    for concept in core.concepts:
+        if concept.ref in seen_refs:
+            issues.append(
+                _issue(
+                    context,
+                    Severity.ERROR,
+                    "task-lesson-concept-duplicate-owner",
+                    str(source.path),
+                    f"Concept '{concept.ref}' is targeted multiple times in the core lesson.",
                     details={"task_id": source.task_id, "concept_ref": concept.ref},
-                ))
-            previous = seen_refs.get(concept.ref)
-            if previous is not None:
-                issues.append(
-                    _issue(
-                        context,
-                        Severity.ERROR,
-                        "task-lesson-concept-duplicate-owner",
-                        str(source.path),
-                        f"Concept '{concept.ref}' is targeted by both {previous} and {lesson_name} lessons.",
-                        details={"task_id": source.task_id, "concept_ref": concept.ref},
-                    )
                 )
-            else:
-                seen_refs[concept.ref] = lesson_name
-
-    for expansion in document.expansion_lessons:
-        location = f"{source.path}#expansion:{expansion.name}"
-        for concept in expansion.concepts:
-            entry = catalog.get(concept.ref)
-            if entry is not None and entry.get("kind") not in {"lexical", "communicative_expression"}:
-                issues.append(
-                    _issue(
-                        context,
-                        Severity.ERROR,
-                        "task-expansion-nonlexical-target",
-                        location,
-                        f"Expansion target '{concept.ref}' is neither lexical nor an expression variant and belongs in a core lesson.",
-                        details={"task_id": source.task_id, "lesson_name": expansion.name, "concept_ref": concept.ref},
-                    )
-                )
-            if entry is not None and entry.get("kind") == "communicative_expression":
-                issues.extend(_validate_expression_extension(context, source, expansion, concept, catalog))
+            )
+        else:
+            seen_refs.add(concept.ref)
     return issues
 
 
@@ -749,49 +698,6 @@ def _validate_role_play_example_scenario(
     return issues
 
 
-def _validate_expression_extension(
-    context: LevelContext,
-    source: TaskSource,
-    expansion: ExpansionTaskLesson,
-    concept: TaskConceptDeclaration,
-    catalog: ConceptCatalog,
-) -> list[ValidationIssue]:
-    """Check evidence exists; semantic audits judge equivalence and useful contrast."""
-    issues: list[ValidationIssue] = []
-    core = source.document.core_lesson
-    core_refs = {item.ref for item in core.concepts} if core else set()
-    base = concept.extends
-    details = {"task_id": source.task_id, "lesson_name": expansion.name, "concept_ref": concept.ref}
-    location = f"{source.path}#expansion:{expansion.name}"
-    if base not in core_refs or catalog.get(base, {}).get("kind") != "communicative_expression":
-        issues.append(_issue(
-            context, Severity.ERROR, "task-expansion-extension-base", location,
-            f"Expression '{concept.ref}' must extend a communicative expression taught in this task's core.", details=details,
-        ))
-    elif context.exercise_source == "course" and not expression_recall_examples(core.exercises, base):
-        issues.append(_issue(
-            context, Severity.ERROR, "task-expansion-extension-base-unpracticed", location,
-            f"Core expression '{base}' needs focused recall material before its variants.", details=details,
-        ))
-    if context.exercise_source == "runtime":
-        return issues
-    if not any(
-        exercise.type == "presentation" and concept.ref in exercise.presentation_concepts and (exercise.explanation or "").strip()
-        for exercise in expansion.exercises
-    ):
-        issues.append(_issue(
-            context, Severity.ERROR, "task-expansion-expression-presentation", location,
-            f"Expression '{concept.ref}' needs its own lesson's presentation explaining use and register.", details=details,
-        ))
-    if not expression_recall_examples(expansion.exercises, concept.ref):
-        issues.append(_issue(
-            context, Severity.ERROR, "task-expansion-expression-contrast", location,
-            f"Expression '{concept.ref}' needs an annotated recall example in this expansion.",
-            details=details,
-        ))
-    return issues
-
-
 def _add_nonlexical_presentation_errors(
     context: LevelContext,
     source: TaskSource,
@@ -898,7 +804,7 @@ def _validate_task_exercises(
     presentation_locations: dict[str, list[dict[str, int]]] = {}
     target_locations: dict[str, int] = {}
     lesson = source.document.lessons[lesson_index - 1]
-    lesson_refs = {concept.ref for concept in lesson.concepts} if lesson.type in {"core", "expansion"} else set()
+    lesson_refs = {concept.ref for concept in lesson.concepts} if lesson.type == "core" else set()
     for exercise_index, exercise in enumerate(exercises, start=1):
         exercise_location = f"{source.path}#lessons[{lesson_index}].exercises[{exercise_index}]"
         text_refs = _annotation_refs_from_text_fields(
@@ -1065,7 +971,7 @@ def _validate_task_exercise_ids(context: LevelContext, source: TaskSource) -> li
     issues: list[ValidationIssue] = []
     seen: dict[str, tuple[int, int]] = {}
     for lesson_index, lesson in enumerate(source.document.lessons, start=1):
-        if lesson.type not in {"core", "expansion"}:
+        if lesson.type != "core":
             continue
         for exercise_index, exercise in enumerate(lesson.exercises, start=1):
             if not exercise.id:

@@ -8,6 +8,7 @@ from openl2.courses.annotation_validation import propose_annotations, validate_a
 from openl2.courses.dependency_patterns import check_declaration, match_dependencies
 from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.inventory_models import CourseConceptSetInput, CourseInventoryAuthoringSource, SkillConceptInput
+from openl2.courses.libraries import load_library
 from openl2.courses.text_context import text_context, text_context_session
 from openl2.courses.workspace import CourseWorkspace
 
@@ -361,9 +362,9 @@ def test_english_introductions_use_the_taught_concept_and_its_attachment():
         next(t for t in different.tokens if t.text == dependent).dependency = "dep"
         assert any(i.code == "unmatched_dependency" for i in check(different, prepared).issues)
         if concept == name:
-            # The same copula and name cannot credit an unselected expression.
+            # As a construction Skill, the copula + name pattern matches structurally without whole-expression brackets.
             other = validate_annotation(inventory, "My name is [Anna](concept:Anna).", level="a1", analysis=analysis)
-            assert ref not in {m.concept_ref for m in other.dependency_matches}
+            assert ref in {m.concept_ref for m in other.dependency_matches}
         if concept == present:
             infinitive = analysis.model_copy(deep=True)
             next(t for t in infinitive.tokens if t.text == "speak").morphology = {"VerbForm": "Inf"}
@@ -535,3 +536,196 @@ def test_ud_affix_and_regex_slot_constraints() -> None:
     assert not match_dependencies("nl", ffl_nl_te, None, make_analysis("aten", "eten", pos="VERB", morph={"Tense": "Past"}), None, set())
     with pytest.raises(ValueError, match="Invalid form_from_lemma"):
         check_declaration("v", {"v": "<VERB, form_from_lemma=badrule>"})
+
+
+@pytest.fixture(scope="module")
+def en_library_inventory():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries/en")
+    return source.compile()
+
+
+def test_english_final_e_morphology_rules_and_contrasts(en_library_inventory) -> None:
+    skills = {c.key: c for s in en_library_inventory.skills for c in s.concepts}
+
+    def sup_analysis(form: str, lemma: str) -> LinguisticAnalysis:
+        text = f"the {form}"
+        return LinguisticAnalysis(
+            text=text,
+            tokens=[
+                AnalysisToken(text="the", start=0, end=3, lemma="the", pos="DET", dependency="det", head_start=4),
+                AnalysisToken(
+                    text=form,
+                    start=4,
+                    end=4 + len(form),
+                    lemma=lemma,
+                    pos="ADJ",
+                    dependency="root",
+                    head_start=4,
+                    morphology={"Degree": "Sup"},
+                ),
+            ],
+            provenance="test",
+        )
+
+    def single_token(form: str, lemma: str, pos: str, morph: dict[str, str]) -> LinguisticAnalysis:
+        return LinguisticAnalysis(
+            text=form,
+            tokens=[
+                AnalysisToken(
+                    text=form,
+                    start=0,
+                    end=len(form),
+                    lemma=lemma,
+                    pos=pos,
+                    dependency="root",
+                    head_start=0,
+                    morphology=morph,
+                )
+            ],
+            provenance="test",
+        )
+
+    sup_rules = [
+        "the-adjective-est",
+        "superlative-consonant-y",
+        "superlative-final-e-st",
+        "superlative-doubled-consonant-est",
+    ]
+    for form, lemma, expected in [
+        ("largest", "large", "superlative-final-e-st"),
+        ("cheapest", "cheap", "the-adjective-est"),
+        ("easiest", "easy", "superlative-consonant-y"),
+        ("biggest", "big", "superlative-doubled-consonant-est"),
+    ]:
+        analysis = sup_analysis(form, lemma)
+        matched = [rid for rid in sup_rules if match_dependencies(rid, skills[rid], None, analysis, None, set())]
+        assert matched == [expected], f"{form} ({lemma}) matched {matched}, expected [{expected}]"
+
+    cmp_rules = [
+        "comparative-default-er",
+        "comparative-y-ier",
+        "comparative-final-e-r",
+        "comparative-doubled-consonant-er",
+    ]
+    for form, lemma, expected in [
+        ("larger", "large", "comparative-final-e-r"),
+        ("cheaper", "cheap", "comparative-default-er"),
+        ("easier", "easy", "comparative-y-ier"),
+        ("bigger", "big", "comparative-doubled-consonant-er"),
+    ]:
+        analysis = single_token(form, lemma, "ADJ", {"Degree": "Cmp"})
+        matched = [rid for rid in cmp_rules if match_dependencies(rid, skills[rid], None, analysis, None, set())]
+        assert matched == [expected], f"{form} ({lemma}) matched {matched}, expected [{expected}]"
+
+    past_rules = ["verb-ed", "past-final-e", "past-final-double", "past-consonant-y"]
+    for form, lemma, expected in [
+        ("arrived", "arrive", "past-final-e"),
+        ("stopped", "stop", "past-final-double"),
+        ("walked", "walk", "verb-ed"),
+        ("studied", "study", "past-consonant-y"),
+    ]:
+        analysis = single_token(form, lemma, "VERB", {"Tense": "Past", "VerbForm": "Fin"})
+        matched = [rid for rid in past_rules if match_dependencies(rid, skills[rid], None, analysis, None, set())]
+        assert matched == [expected], f"{form} ({lemma}) matched {matched}, expected [{expected}]"
+
+
+def test_pragmatically_ambiguous_english_constructions_require_explicit_annotation(en_library_inventory) -> None:
+    inventory = en_library_inventory
+    skills = {c.key: c for s in inventory.skills for c in s.concepts}
+
+    def must_be_analysis(adj: str) -> LinguisticAnalysis:
+        text = f"You must be {adj}."
+        adj_start = len("You must be ")
+        return LinguisticAnalysis(
+            text=text,
+            tokens=[
+                AnalysisToken(text="You", start=0, end=3, lemma="you", pos="PRON", dependency="nsubj", head_start=adj_start),
+                AnalysisToken(text="must", start=4, end=8, lemma="must", pos="AUX", dependency="aux", head_start=adj_start),
+                AnalysisToken(text="be", start=9, end=11, lemma="be", pos="AUX", dependency="cop", head_start=adj_start),
+                AnalysisToken(text=adj, start=adj_start, end=adj_start + len(adj), lemma=adj, pos="ADJ", dependency="root", head_start=adj_start),
+                AnalysisToken(text=".", start=adj_start + len(adj), end=adj_start + len(adj) + 1, lemma=".", pos="PUNCT", dependency="punct", head_start=adj_start),
+            ],
+            provenance="test",
+        )
+
+    def can_you_analysis(verb: str) -> LinguisticAnalysis:
+        text = f"Can you {verb}?"
+        v_start = len("Can you ")
+        return LinguisticAnalysis(
+            text=text,
+            tokens=[
+                AnalysisToken(text="Can", start=0, end=3, lemma="can", pos="AUX", dependency="aux", head_start=v_start),
+                AnalysisToken(text="you", start=4, end=7, lemma="you", pos="PRON", dependency="nsubj", head_start=v_start),
+                AnalysisToken(text=verb, start=v_start, end=v_start + len(verb), lemma=verb, pos="VERB", dependency="root", head_start=v_start, morphology={"VerbForm": "Inf"}),
+                AnalysisToken(text="?", start=v_start + len(verb), end=v_start + len(verb) + 1, lemma="?", pos="PUNCT", dependency="punct", head_start=v_start),
+            ],
+            provenance="test",
+        )
+
+    def has_concept(refs: list[str], cid: str) -> bool:
+        return any(r == f"concept:{cid}" or r.endswith(f".{cid}") for r in refs)
+
+    # Unannotated "You must be quiet." / "You must be tired." must not auto-credit either sense.
+    unannotated_quiet = validate_annotation(inventory, "You must be quiet.", analysis=must_be_analysis("quiet"))
+    assert not has_concept(unannotated_quiet.concept_refs, "must-be-description")
+    assert not has_concept(unannotated_quiet.concept_refs, "must-be-description-2")
+
+    unannotated_tired = validate_annotation(inventory, "You must be tired.", analysis=must_be_analysis("tired"))
+    assert not has_concept(unannotated_tired.concept_refs, "must-be-description")
+    assert not has_concept(unannotated_tired.concept_refs, "must-be-description-2")
+
+    # Explicit annotation credits only the annotated sense.
+    annotated_req = validate_annotation(
+        inventory,
+        "You [must be quiet](concept:must-be-description).",
+        analysis=must_be_analysis("quiet"),
+    )
+    assert has_concept(annotated_req.concept_refs, "must-be-description")
+    assert not has_concept(annotated_req.concept_refs, "must-be-description-2")
+    assert not any(i.code in {"dependency_pattern_unresolved", "ambiguous_dependency_sense"} for i in annotated_req.issues)
+
+    annotated_ded = validate_annotation(
+        inventory,
+        "You [must be tired](concept:must-be-description-2).",
+        analysis=must_be_analysis("tired"),
+    )
+    assert has_concept(annotated_ded.concept_refs, "must-be-description-2")
+    assert not has_concept(annotated_ded.concept_refs, "must-be-description")
+    assert not any(i.code in {"dependency_pattern_unresolved", "ambiguous_dependency_sense"} for i in annotated_ded.issues)
+
+    # Unannotated "Can you swim?" must not auto-credit the request sense; annotated request does.
+    unannotated_ability = validate_annotation(inventory, "Can you swim?", analysis=can_you_analysis("swim"))
+    assert not has_concept(unannotated_ability.concept_refs, "can-you-verb-form-base")
+
+    annotated_request = validate_annotation(
+        inventory,
+        "[Can you help?](concept:can-you-verb-form-base)",
+        analysis=can_you_analysis("help"),
+    )
+    assert has_concept(annotated_request.concept_refs, "can-you-verb-form-base")
+    assert not any(i.code == "dependency_pattern_unresolved" for i in annotated_request.issues)
+
+    # polite-item-request rejects bare INTJ ("No, please.") and accepts nominal request ("Coffee, please.").
+    polite = skills["polite-item-request"]
+    no_please = LinguisticAnalysis(
+        text="No, please.",
+        tokens=[
+            AnalysisToken(text="No", start=0, end=2, lemma="no", pos="INTJ", dependency="root", head_start=0),
+            AnalysisToken(text=",", start=2, end=3, lemma=",", pos="PUNCT", dependency="punct", head_start=0),
+            AnalysisToken(text="please", start=4, end=10, lemma="please", pos="INTJ", dependency="discourse", head_start=0),
+            AnalysisToken(text=".", start=10, end=11, lemma=".", pos="PUNCT", dependency="punct", head_start=0),
+        ],
+        provenance="test",
+    )
+    coffee_please = LinguisticAnalysis(
+        text="Coffee, please.",
+        tokens=[
+            AnalysisToken(text="Coffee", start=0, end=6, lemma="coffee", pos="NOUN", dependency="root", head_start=0),
+            AnalysisToken(text=",", start=6, end=7, lemma=",", pos="PUNCT", dependency="punct", head_start=0),
+            AnalysisToken(text="please", start=8, end=14, lemma="please", pos="INTJ", dependency="discourse", head_start=0),
+            AnalysisToken(text=".", start=14, end=15, lemma=".", pos="PUNCT", dependency="punct", head_start=0),
+        ],
+        provenance="test",
+    )
+    assert not match_dependencies("polite-item-request", polite, None, no_please, None, set())
+    assert match_dependencies("polite-item-request", polite, None, coffee_please, None, set())

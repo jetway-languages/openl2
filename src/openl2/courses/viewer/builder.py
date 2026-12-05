@@ -58,6 +58,7 @@ from .models import (
     SkillViewNode,
     TaskViewNode,
     TextEvidenceView,
+    VocabPackViewNode,
 )
 
 SNAPSHOT_FILENAME = "snapshot.json"
@@ -374,7 +375,7 @@ def _lesson_text_locations(level, task_id, lesson):
     for item in lesson.get("exercises", [lesson]):
         for field, _, container in material_fields(item, include_unannotated_opening=True):
             address = address_for_material(level, task_id, lesson, field, container, item.get("id") or "")
-            if lesson["type"] in {"core", "expansion"}:
+            if lesson["type"] == "core":
                 if not address.exercise_id:
                     continue  # Legacy ID-less examples remain viewable, without a fabricated stable location.
                 key = "exercises:" + address.exercise_id
@@ -418,14 +419,14 @@ def _load_material_records(level_dir: Path, task_sources: tuple[TaskSource, ...]
     records: list[dict[str, Any]] = []
     for source in task_sources:
         for lesson in source.document.lessons:
-            lesson_name = lesson.name if lesson.type == "expansion" else lesson.type
-            concept_refs = [concept.ref for concept in lesson.concepts] if lesson.type in {"core", "expansion"} else []
-            if lesson.type in {"core", "expansion"}:
+            lesson_name = lesson.type
+            concept_refs = [concept.ref for concept in lesson.concepts] if lesson.type == "core" else []
+            if lesson.type == "core":
                 records.append(
                     {
                         "material": {
                             "type": lesson.type,
-                            "title": lesson.title or ("Core lesson" if lesson.type == "core" else f"Expansion: {lesson.name}"),
+                            "title": lesson.title or "Core lesson",
                             "intro": lesson.introduction or "",
                             "exercise_source": exercise_source,
                             "exercises": [
@@ -739,7 +740,7 @@ def build_snapshot(path: Path | str, *, include_validation=True, include_evidenc
             material_path = Path(record["path"])
             material_id = str(record["material_id"])
             material_kind = str(material.get("type") or "exercises").strip() or "exercises"
-            lesson_key = material_id.replace("#", "#expansion:", 1) if material_kind == "expansion" else material_id
+            lesson_key = material_id
             task_id = str(record["task_id"]).strip()
             secondary_task_ids: list[str] = []
             declared_concepts = [str(item) for item in (record.get("concept_refs") or []) if isinstance(item, str)]
@@ -843,11 +844,39 @@ def build_snapshot(path: Path | str, *, include_validation=True, include_evidenc
                     )
                 )
 
+        loaded_vocab_packs = repository.load_level_vocab_packs(required=False)
+        vocab_pack_nodes: list[VocabPackViewNode] = []
+        for vp_src in loaded_vocab_packs.packs:
+            vp_doc = vp_src.document
+            vp_exercises = _material_exercise_nodes(
+                {
+                    "exercises": [
+                        {**ex.model_dump(exclude_none=True), "review": preview_exercise(ex)}
+                        for ex in vp_doc.exercises
+                    ]
+                },
+                catalog,
+            )
+            vocab_pack_nodes.append(
+                VocabPackViewNode(
+                    pack=vp_doc.pack,
+                    title=vp_doc.title,
+                    topic=vp_doc.topic,
+                    category=vp_doc.category,
+                    priority=str(getattr(vp_doc, "priority", None) or ""),
+                    after_task=vp_doc.after_task,
+                    concepts=[c.ref for c in vp_doc.concepts],
+                    exercises_count=len(vp_exercises),
+                    exercises=vp_exercises,
+                )
+            )
+
         level_rows[level_name] = {
             "path": _relative(course, level_view.level_dir),
             "criteria": criteria,
             "task_count": len(task_summaries),
             "material_count": len(material_records),
+            "vocab_packs": vocab_pack_nodes,
         }
 
     level_order = {level_name: index for index, level_name in enumerate(level_views)}
@@ -1015,6 +1044,7 @@ def build_snapshot(path: Path | str, *, include_validation=True, include_evidenc
             issue_count=issue_counts_by_level.get(level_name, 0),
             stale_issue_count=stale_issue_counts_by_level.get(level_name, 0),
             unreachable_skill_count=sum(level_name in skill.levels and skill.reachability == "unreachable" for skill in skills),
+            vocab_packs=row["vocab_packs"],
         )
         for level_name, row in level_rows.items()
     ]
@@ -1140,7 +1170,7 @@ def _enrich_concepts_and_findings(concepts, issues, tasks, lessons, progress, ed
         if introduction.status == "verified":
             lesson = next((item for item in lessons if item.level == introduction.level and
                 item.task_id == introduction.task_id and item.kind == introduction.lesson_type and
-                item.lesson_id == introduction.lesson_key.replace("#expansion:", "#")), None)
+                item.lesson_id == introduction.lesson_key), None)
             if lesson:
                 edges.append(CourseViewEdge(source=lesson.id, target=_concept_node_id(introduction.concept_ref), kind="introduces", level=lesson.level))
     for issue in issues:

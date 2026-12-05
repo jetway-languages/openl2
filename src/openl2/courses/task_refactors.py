@@ -37,7 +37,6 @@ TASK_OPERATION_NAMES = frozenset(
         "set_exercise_occurrences",
         "set_turn_occurrences",
         "set_refactor_text_analysis",
-        "move_expansion_lesson",
         "rehome_lesson_targets",
     }
 )
@@ -60,10 +59,6 @@ ARC_OPERATION_NAMES = frozenset(
         "set_core_lesson",
         "set_perform_lesson",
         "set_role_play_lesson",
-        "add_expansion_lesson",
-        "edit_expansion_lesson",
-        "remove_expansion_lesson",
-        "move_expansion_lesson",
         "rehome_lesson_targets",
     }
 )

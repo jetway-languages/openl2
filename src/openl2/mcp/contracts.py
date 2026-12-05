@@ -622,14 +622,13 @@ class TaskArcResponse(ContractModel):
     outcome: str
     document: wire.TaskDocument
     compiled_lessons: list[wire.LessonSummary]
-    expansion_recruitment: list[wire.ExpansionRecruitment]
 
 
 class LessonInspectResponse(ContractModel):
     course: str
     track: str
     level: str
-    lesson: wire.CoreLesson | wire.ExpansionLesson | wire.PerformLesson | wire.RolePlayLesson | wire.ListeningTaskLesson | wire.VideoTaskLesson | wire.WritingTaskLesson | wire.ReadingTaskLesson
+    lesson: wire.CoreLesson | wire.PerformLesson | wire.RolePlayLesson | wire.ListeningTaskLesson | wire.VideoTaskLesson | wire.WritingTaskLesson | wire.ReadingTaskLesson
     address: wire.LessonAddress
     key: str
     schedule: wire.LessonSummary | None
@@ -672,7 +671,6 @@ class TaskAuthoringContextResponse(ContractModel):
     detail_tools: dict[str, str]
     lesson_readiness: list[wire.LessonReadiness] | None = None
     design: wire.TaskDesign | None = None
-    expansion_recruitment: list[wire.ExpansionRecruitment] | None = None
 
 
 class AvailableConceptsResponse(ContractModel):
@@ -697,7 +695,6 @@ class ConceptPlacementResponse(ContractModel):
     all_lexical: bool | None = None
     candidates: list[wire.Placement] | None = None
     new_task_option: wire.NewTaskOption | None = None
-    expansion_audit_question: str | None = None
 
 
 class ClearAuditResultsResponse(AuditClearSummary, ContractModel):
@@ -824,3 +821,12 @@ class LevelInventoryResponse(ContractModel):
     total: int
     offset: int
     next_offset: int | None
+
+
+class VocabPacksResponse(ContractModel):
+    course: str
+    track: str
+    level: str
+    content_hash: str
+    pack_count: int
+    vocab_packs: list[wire.VocabPackSummary]

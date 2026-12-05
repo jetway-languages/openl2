@@ -29,7 +29,7 @@ from .inventory_models import (
 )
 from .inventory_storage import course_owned_inventory_paths, inventory_documents, inventory_paths, load_inventory, save_inventory
 from .course_project import find_course_root
-from .repository import write_yaml_atomic
+from .io import write_yaml_atomic
 from .task_files import InstructionalLessonTitle, TaskOrderFile, task_file_path
 
 
@@ -201,7 +201,12 @@ def course_authoring_content_hash(
     course_dir = Path(course_dir).resolve()
     inventory = source or load_course_inventory(course_dir / "concepts.yaml")
     documents: dict[str, Any] = {}
-    paths = [*course_dir.rglob("tasks.yaml"), *course_dir.rglob("tasks/*.yaml")]
+    paths = [
+        *course_dir.rglob("tasks.yaml"),
+        *course_dir.rglob("tasks/*.yaml"),
+        *course_dir.rglob("vocab_packs.yaml"),
+        *course_dir.rglob("vocab_packs/*.yaml"),
+    ]
     for path in sorted(set(paths)):
         documents[str(path.relative_to(course_dir))] = yaml.safe_load(path.read_text(encoding="utf-8"))
     policy_paths = [*course_dir.rglob("level.yaml")]
@@ -287,7 +292,6 @@ def resolve_task_authoring_payload(
                 {
                     **item,
                     "ref": resolver.resolve(item["ref"]),
-                    **({"extends": resolver.resolve(item["extends"])} if item.get("extends") else {}),
                 }
                 if key == "concepts" and isinstance(item, dict) and "ref" in item
                 else resolver.resolve(item["ref"] if isinstance(item, dict) and set(item) == {"ref"} else item)
@@ -320,11 +324,9 @@ def render_task_authoring_payload(
             for item in value:
                 if isinstance(item, dict) and "ref" in item:
                     ref = resolver.authoring_value(item["ref"])
-                    base = resolver.authoring_value(item["extends"]) if item.get("extends") else None
                     rendered.append({
                         **item,
                         "ref": ref if isinstance(ref, str) else item["ref"],
-                        **({"extends": base if isinstance(base, str) else item["extends"]} if base is not None else {}),
                     })
                 else:
                     rendered.append(resolver.authoring_value(str(item)))

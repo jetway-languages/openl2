@@ -31,17 +31,16 @@ An empty `lessons: []` list is valid while drafting; publication readiness check
 
 ## Lesson arc
 
-A populated Task follows this sequence:
+A populated Spine Task follows this sequence:
 
-1. **`core`** (required first): Introduces and practices the Concepts needed for the task outcome.
+1. **`core`** (required first): Introduces and practices the Concepts needed for the task outcome (including woven closed-system members such as numbers, days, months, clock times, or prices used in the scenario).
 2. **Main integrative activity**: `perform`, `role_play`, or (for receptive outcomes) `listening` with comprehension questions.
-3. **`expansion`** (optional, named): Additional lessons building on the task with new targets or stylistic variants.
 
-Named `listening` and `video` lessons may also supplement an interaction task before or after `perform` / `role_play`.
+Named `listening`, `reading`, `writing`, and `video` lessons may also supplement an interaction task before or after `perform` / `role_play`.
 
 ### Modalities
 - `perform` and `role_play` declare `modalities` (`listening_speaking`, `reading_writing`, or both).
-- `core` and `expansion` omit `modalities`—the learning runtime chooses how to deliver practice.
+- `core` lessons omit `modalities`—the learning runtime chooses how to deliver practice.
 
 ---
 
@@ -151,32 +150,51 @@ Video lessons link to a YouTube URL with optional comprehension questions (no Co
   comprehension_questions: []
 ```
 
-### `expansion`
+## Optional off-spine Vocab Packs (`vocab_packs.yaml` & `vocab_packs/<slug>.yaml`)
 
-Expansion lessons require a `name` and may link new targets back to earlier ones with `extends`:
+Genuinely optional vocabulary breadth lives off the communicative Spine in level-scoped **Vocab Packs** rather than inside Tasks. Essential vocabulary and closed compositional systems (numbers, days, months, clock times) belong on the Spine (`core` lessons).
+
+A level with Vocab Packs lists ordered pack slugs in `vocab_packs.yaml` and defines each pack in `vocab_packs/<slug>.yaml`:
 
 ```yaml
-- type: expansion
-  name: Apology styles
-  title: I'm so sorry.
-  concepts:
-    - ref: I'm so sorry
-      extends: I'm sorry
-    - ref: my bad
-      extends: I'm sorry
-  exercises:
-    - type: utterance
-      id: E03
-      text: I'm so sorry.
-      annotated_text: "[I'm so sorry](concept:I'm so sorry)."
+# vocab_packs.yaml
+vocab_packs:
+  - bakery-and-dairy
 ```
+
+```yaml
+# vocab_packs/bakery-and-dairy.yaml
+pack: bakery-and-dairy
+title: More bread and dairy items.
+topic: Everyday bakery and dairy items
+category: topical        # topical | exam
+after_task: order-drink
+concepts:
+  - bread
+  - butter
+  - cheese
+  - milk
+exercises:
+  - type: presentation
+    id: VP01
+    presentation_concepts: [bread, butter]
+    explanation: "`Bread` y `butter` amplían tus opciones en la cafetería."
+    text: I would like bread and butter.
+    annotated_text: "[I would like [bread](concept:bread) [and](concept:and) [butter](concept:butter)](concept:requesting-an-item-1)."
+```
+
+Vocab Pack invariants:
+- **One-way dependency (`Tasks → Packs`, never `Packs → Tasks`):** A pack unlocks after `after_task` and may reuse any Spine Concepts taught up to `after_task`, but Spine Tasks must never depend on Concepts owned by a Vocab Pack.
+- **Target kinds and load:** Packs teach **4–8** `lexical` or slot-free `communicative_expression` Concepts (`skill` Concepts must be taught on the Spine).
+- **Categories:** `topical` packs provide optional situational domain breadth; `exam` packs cover official test-wordlist vocabulary (e.g., HSK, JLPT) without bloating the communicative Spine.
 
 ## New-target dose bounds
 
-`core` and `expansion` lessons count distinct **new** explicit Concept targets (excluding previously taught Concepts and `support_only` items):
+`core` lessons count distinct **new** explicit Concept targets 1:1 (excluding previously taught Concepts and `support_only` items):
 
-- Default bounds: **4–7 new targets** (more than 7 blocks publication; fewer than 4 raises a design warning).
-- Override explicitly with `concept_dose_override` on a Lesson or Task when a coherent unit requires different bounds:
+- Default Spine `core` bounds: **4–7 new targets** (more than 7 blocks publication; fewer than 4 raises a design warning).
+- Default `vocab_pack` bounds: **4–8 new targets**.
+- Override explicitly with `concept_dose_override` on a Lesson, Task, or Vocab Pack when a coherent unit requires different bounds:
 
 ```yaml
 concept_dose_override:

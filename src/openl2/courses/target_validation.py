@@ -6,7 +6,6 @@ import yaml
 
 from .course_project import infer_target_from_path
 from .inventory_storage import _local_concept_paths, _resolve_track_library
-from .audit_checks import expression_expansion_publication_issues
 from .issues import Severity, ValidationIssue, sort_issues
 from .inventory_lifecycle import (
     CourseTargetCoverage,
@@ -120,7 +119,7 @@ def validate_target_course(
             found_ids.add(task_id)
         refs = {
             concept["ref"] if isinstance(concept, dict) else concept
-            for lesson in canonical_payload.get("lessons") or [] if lesson.get("type") in {"core", "expansion"}
+            for lesson in canonical_payload.get("lessons") or [] if lesson.get("type") == "core"
             for concept in lesson.get("concepts") or []
         }
         task_refs.update(refs & inventory_refs)
@@ -176,7 +175,7 @@ def validate_target_course(
             continue
         payload = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         for index, lesson in enumerate(payload.get("lessons") or []):
-            if lesson.get("type") in {"core", "expansion"} and not lesson.get("exercises"):
+            if lesson.get("type") == "core" and not lesson.get("exercises"):
                 readiness_issues.append(InventoryLifecycleIssue(
                     code="course.lesson_exercises_required", authority="publication_readiness", severity="error",
                     path=f"{path.relative_to(course_dir)}#lessons[{index}]",
@@ -226,6 +225,4 @@ def publication_readiness_issues(
             )
             for issue in result.readiness_issues
         ]
-        + [issue for issue in expression_expansion_publication_issues(CourseWorkspace(course_dir))
-           if levels is None or not issue.level or issue.level in levels]
     )

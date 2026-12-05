@@ -368,7 +368,7 @@ concept_sets:
         << adj; adj << que; que << term
       - adj -[advmod]-> plus; plus -[obj|obl:arg]-> term; term -[case|mark]-> que; plus << adj; adj <<
         que; que << term
-      - adj -[advmod]-> plus; plus << adj
+      - adj -[advmod]-> plus; plus << adj; ! adj -[det]-> le/la/les; ! adj -[det]-> <DET, Definite=Def>
     plus: plus
     adj: <ADJ|ADV>
     que: que/qu'
@@ -383,7 +383,7 @@ concept_sets:
         << adj; adj << que; que << term
       - adj -[advmod]-> moins; moins -[obj|obl:arg]-> term; term -[case|mark]-> que; moins << adj; adj
         << que; que << term
-      - adj -[advmod]-> moins; moins << adj
+      - adj -[advmod]-> moins; moins << adj; ! adj -[det]-> le/la/les; ! adj -[det]-> <DET, Definite=Def>
     moins: moins
     adj: <ADJ|ADV>
     que: que/qu'
@@ -509,3 +509,18 @@ concept_sets:
     merci: merci
     pour: pour
     obj: <NOUN|PROPN|PRON>
+- name: Demander confirmation avec c'est bien
+  kind: skill
+  skill:
+    type: construction
+    name: Demander confirmation avec c'est bien
+  concepts:
+  - id: c-est-bien
+    text: c'est bien <information>
+    sense: demande confirmation de l’exactitude de l’information qui suit
+    pattern: item -[nsubj|expl:subj]-> ce; item -[cop]-> est; item -[advmod]-> bien; ce << est; est <<
+      bien; bien << item
+    ce: c'
+    est: est
+    bien: bien
+    item: <NOUN|PROPN|NUM|PRON>

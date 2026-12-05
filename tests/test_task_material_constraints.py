@@ -13,7 +13,7 @@ from openl2.courses.design_search import find_dependents
 from openl2.courses.inventory_models import CourseConceptReferenceResolver
 from openl2.courses.issues import Severity
 from openl2.courses.task_design import communicative_expression_practice_gaps
-from openl2.courses.task_files import CoreTaskLesson, ExpansionTaskLesson, TaskDocument, load_level_tasks, task_document_payload
+from openl2.courses.task_files import CoreTaskLesson, TaskDocument, load_level_tasks, task_document_payload
 from openl2.courses.task_files import ConceptDoseOverride
 from openl2.courses.task_material_text import build_context_concept_catalog, parse_annotated_text
 from openl2.courses.task_validation import _add_partial_annotation_issues, _add_pattern_slot_annotation_issues, _annotation_refs_from_text_fields, validate_task_files
@@ -21,15 +21,14 @@ from openl2.mcp.course_design import _task_material_issue_payload
 from openl2.mcp.payloads import TaskValidationIssue
 
 
-@pytest.mark.parametrize("lesson", [{"type": "core"}, {"type": "expansion", "name": "more"}])
-def test_instructional_titles_are_required_and_reject_blank_labels(lesson: dict) -> None:
-    model = CoreTaskLesson if lesson["type"] == "core" else ExpansionTaskLesson
+def test_instructional_titles_are_required_and_reject_blank_labels() -> None:
+    lesson = {"type": "core"}
     with pytest.raises(ValueError, match="Field required"):
-        model.model_validate(lesson)
-    assert model.model_validate({**lesson, "title": "  Hello.  "}).title == "Hello."
+        CoreTaskLesson.model_validate(lesson)
+    assert CoreTaskLesson.model_validate({**lesson, "title": "  Hello.  "}).title == "Hello."
     for invalid in (None, "", " \n ", "x" * 256):
         with pytest.raises(ValueError):
-            model.model_validate({**lesson, "title": invalid})
+            CoreTaskLesson.model_validate({**lesson, "title": invalid})
 
 
 def test_instructional_titles_survive_compact_task_serialization() -> None:
@@ -38,13 +37,11 @@ def test_instructional_titles_survive_compact_task_serialization() -> None:
         "lessons": [
             {"type": "core", "title": "Hello."},
             {"type": "perform", "scenario": {"title": "Meet a neighbor"}},
-            {"type": "expansion", "name": "more", "title": "Good morning."},
         ],
     })
     payload = task_document_payload(document)
     assert "title" not in payload
     assert payload["lessons"][0]["title"] == "Hello."
-    assert payload["lessons"][2]["title"] == "Good morning."
     assert TaskDocument.model_validate(payload) == document
 
 
@@ -307,27 +304,6 @@ lessons:
 def test_concept_dose_override_rejects_invalid_bounds_and_reasons(override: dict) -> None:
     with pytest.raises(ValueError):
         ConceptDoseOverride.model_validate(override)
-
-
-def test_expansion_inherits_task_bounds_with_its_own_precedence(tmp_path: Path) -> None:
-    level_dir = make_course(tmp_path, {"cefr.a1.en.greet": """task: cefr.a1.en.greet
-concept_dose_override: {minimum: 1, maximum: 8, reason: Task default.}
-lessons:
-- type: core
-  title: Hello.
-  concepts: [hello]
-- type: perform
-  scenario: {title: Greet someone.}
-- type: expansion
-  name: drinks
-  title: Tea or water?
-  concept_dose_override: {minimum: 2, maximum: 3, reason: Two useful drinks.}
-  concepts: [tea, water]
-"""})
-    dose = [i for i in issues_for(level_dir) if i.rule.endswith("concept-dose")]
-    assert len(dose) == 2
-    assert all(i.severity == Severity.WARN for i in dose)
-    assert "Two useful drinks." in next(i.message for i in dose if i.rule == "task-expansion-concept-dose")
 
 
 @pytest.mark.parametrize("ref", ["tea", "you"])
@@ -980,20 +956,14 @@ lessons:
     - order-tea
     text: I would like tea.
     annotated_text: '[I would like tea](concept:order-tea).'
-- type: perform
-  scenario:
-    title: Order tea
-    turns: []
-- type: expansion
-  title: Hello.
-  name: more-tea
-  concepts:
-  - tea
-  exercises:
   - type: utterance
     id: EX001
     text: tea
     annotated_text: '[tea](concept:tea)'
+- type: perform
+  scenario:
+    title: Order tea
+    turns: []
 """,
         },
     )

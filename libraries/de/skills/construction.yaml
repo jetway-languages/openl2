@@ -588,3 +588,42 @@ concept_sets:
     pattern: item -[appos|advmod|discourse|dep]-> bitte; item << bitte
     item: <NOUN|PROPN>
     bitte: bitte
+- name: Einen Termin mit passt es um ... Uhr vorschlagen
+  kind: skill
+  skill:
+    type: construction
+    name: Einen Termin mit passt es um ... Uhr vorschlagen
+    description: Mit passt es um ... Uhr wird eine konkrete Uhrzeit für einen Termin vorgeschlagen und
+      nach deren Eignung gefragt.
+  concepts:
+  - id: passt-es-um-uhr
+    text: passt es um <Zahl> Uhr
+    sense: Frage, ob eine vorgeschlagene Uhrzeit geeignet ist
+    pattern: verb -[nsubj|expl]-> es; verb -[obl]-> uhr; uhr -[case]-> um; uhr -[nummod]-> num; verb <<
+      es; es << um; um << num; num << uhr
+    verb: passt
+    es: es
+    um: um
+    num: <NUM>
+    uhr: Uhr
+- name: Nach dem Weg mit wie komme ich zu fragen
+  kind: skill
+  skill:
+    type: construction
+    name: Nach dem Weg mit wie komme ich zu fragen
+    description: Wie komme ich zu fragt nach dem Weg zu einem erreichbaren Ziel. Kommen zu bedeutet in
+      dieser festen Ich-Frage das Ziel erreichen, nicht aus einem Ort stammen. Zu verlangt Dativ; zu dem
+      und zu der können als zum und zur erscheinen. Das Ziel muss zu als Richtungspräposition zulassen,
+      zunächst Bahnhof oder Wohnung; artikellose Länder- und Städtenamen sind keine beliebigen Ersatzfüller.
+      Die feste Frage führt keine vollständige Konjugation oder allgemeine Bewegungsregel ein.
+  concepts:
+  - id: wie-komme-ich-zu-ziel-dativ
+    text: wie komme ich zum/zur <Ziel>
+    sense: jemanden nach dem Weg zu einem mit zu bezeichneten Ziel fragen, das man erreichen möchte
+    pattern: verb -[advmod]-> wie; verb -[nsubj]-> ich; verb -[obl]-> dest; dest -[case]-> prep; wie <<
+      verb; verb << ich; ich << prep; prep << dest
+    wie: wie
+    verb: komme
+    ich: ich
+    prep: zum/zur
+    dest: <NOUN|PROPN>

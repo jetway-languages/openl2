@@ -170,7 +170,7 @@ def verified_prior_level_teaching_refs(context: LevelContext) -> frozenset[str]:
             def after_level():
                 earlier = resolve_level_context(earlier_path, shared_inventories=shared_inventories)
                 sources = LevelRepository(earlier.level_dir).load_level_tasks(required=False).tasks
-                if not any(lesson.type in {"core", "expansion"} for source in sources for lesson in source.document.lessons):
+                if not any(lesson.type == "core" for source in sources for lesson in source.document.lessons):
                     return known
                 try:
                     tasks = compile_task_teaching_plans(earlier, sources, prior_refs=known)

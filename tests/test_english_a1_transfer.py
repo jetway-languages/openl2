@@ -159,15 +159,16 @@ def test_progressive_rejects_number_mismatch(course, analyses, text):
 
 def test_routines_dialogue_transfers_only_after_a2_introductions(course, a2, analyses):
     session, prepared = a2
-    for text, target in [
-        ("Twice a week.", "twice a time period"),
-        ("Do you go to the gym, too?", "gym"),
-        ("No, I do yoga at home.", "yoga"),
+    for text, target, pack_only in [
+        ("Twice a week.", "twice a time period", False),
+        ("Do you go to the gym, too?", "gym", False),
+        ("No, I do yoga at home.", "yoga", True),
     ]:
         facts = analyses[text]
         assert not readings(course, facts)
         ref = session.graph.resolve_ref(target)
-        for available, should_close in [(prepared, True), (prepared - {ref}, False)]:
+        available_with_target = (prepared | {ref}) if pack_only else prepared
+        for available, should_close in [(available_with_target, True), (prepared - {ref}, False)]:
             result = propose_annotations(session.context.target_inventory, text, analysis=facts,
                                          level="a2", prepared=available)
             assert not result.search_truncated
@@ -210,9 +211,9 @@ def test_negative_subject_and_base_form_are_checked(a2, analyses, text):
 
 
 @pytest.mark.parametrize(("exercise", "expression", "sense", "other", "question"), [
-    ("A2-P01", "do you mean detail", "mean-intend", "mean-signify",
+    ("A2-P01", "do you mean <detail>", "mean-intend", "mean-signify",
      "do-non-third-person-singular-subject-verb"),
-    ("A2-U03", "what does word mean", "mean-signify", "mean-intend",
+    ("A2-U03", "what does <word> mean", "mean-signify", "mean-intend",
      "does-third-person-singular-subject-verb"),
 ])
 def test_clarification_reading_credits_sense_and_do_support(a2, analyses, exercise, expression, sense, other, question):

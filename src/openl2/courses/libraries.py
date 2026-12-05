@@ -248,7 +248,7 @@ def load_library(
                         seen_ids[alias] = shard
                     # Strip library-only metadata keys before passing to CourseInventoryAuthoringSource
                     # (aliases are preserved on the compiled concept for resolver & ProviderGraph lookup)
-                    c_copy = {k: v for k, v in concept.items() if k not in {"idiomatic", "frequency_rank"}}
+                    c_copy = {k: v for k, v in concept.items() if k not in {"frequency_rank"}}
                     cleaned_concepts.append(c_copy)
                 else:
                     cleaned_concepts.append(concept)

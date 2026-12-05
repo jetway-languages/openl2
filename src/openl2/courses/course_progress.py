@@ -121,7 +121,7 @@ def course_progress(course, *, verify_introductions: bool = True, through_level:
         sources = LevelRepository(level_view.level_dir).load_level_tasks(required=False).tasks
         loads = lesson_target_loads(sources, inventory=inventory, prior_refs=cumulative)
         refs = {canonical(c.ref) for source in sources for lesson in source.document.lessons
-                if lesson.type in {"core", "expansion"} for c in lesson.concepts} - support
+                if lesson.type == "core" for c in lesson.concepts} - support
         new = refs - cumulative
         cumulative.update(refs)
         targeted.update(refs)
@@ -129,7 +129,7 @@ def course_progress(course, *, verify_introductions: bool = True, through_level:
         if verify_introductions:
             try:
                 compiled = (compile_task_teaching_plans(level_view.context(), sources, prior_refs=frozenset(known))
-                    if any(lesson.type in {"core", "expansion"} for source in sources for lesson in source.document.lessons) else ())
+                    if any(lesson.type == "core" for source in sources for lesson in source.document.lessons) else ())
                 for task in compiled:
                     for lesson in task.task_source.document.lessons:
                         key = lesson_address(task.task_source, lesson).key

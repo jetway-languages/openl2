@@ -285,11 +285,11 @@ def inspect_concept(
         for task in compiled.tasks:
             source = task.task_source
             for lesson in source.document.lessons:
-                address = LessonAddress(task_id=task.task_id, type=lesson.type, name=lesson.name if lesson.type == "expansion" else None)
-                lesson_key = f"{task.task_id}#expansion:{lesson.name}" if lesson.type == "expansion" else f"{task.task_id}#{lesson.type}"
+                address = LessonAddress(task_id=task.task_id, type=lesson.type, name=None)
+                lesson_key = f"{task.task_id}#{lesson.type}"
                 lesson_addresses[lesson_key] = address
                 base = dict(level=name, task_id=task.task_id, task_index=task.index, task_outcome=task.outcome, lesson=address)
-                if lesson.type in {"core", "expansion"}:
+                if lesson.type == "core":
                     if ref in {item.ref for item in lesson.concepts}:
                         evidence.append(ConceptEvidence(**base, kind="teaching_target", address=lesson_key))
                     for index, exercise in enumerate(lesson.exercises, 1):
@@ -298,8 +298,7 @@ def inspect_concept(
                         focus = exercise.type == "presentation" and ref in exercise.presentation_concepts
                         if ref not in annotations and not realized_parents and not focus:
                             continue
-                        prefix = lesson_key if lesson.type == "expansion" else task.task_id
-                        key = f"{prefix}:exercises:{exercise.id or f'EX{index:03d}'}"
+                        key = f"{task.task_id}:exercises:{exercise.id or f'EX{index:03d}'}"
                         matched_sources.add(key)
                         evidence.append(ConceptEvidence(
                             **base, kind=exercise.type, address=key, exercise=exercise,

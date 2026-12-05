@@ -36,6 +36,112 @@ def _e_inline(value: Any) -> str:
     return _INLINE_CODE_RE.sub(r"<code>\1</code>", escaped)
 
 
+_FRAMEWORK_ACRONYMS = frozenset({"cefr", "hsk", "jlpt", "actfl", "topik", "dele", "delf", "dalf", "tcf", "goethe"})
+
+
+def _format_framework_badge(framework_id: str) -> str:
+    raw = str(framework_id or "").strip()
+    if not raw:
+        return ""
+    lower = raw.lower()
+    if lower in _FRAMEWORK_ACRONYMS or ("-" not in raw and "_" not in raw and len(raw) <= 5):
+        return raw.upper()
+    if raw == lower and ("-" in raw or "_" in raw):
+        return re.sub(r"[-_]+", " ", raw).title()
+    if raw == lower:
+        return raw.title()
+    return raw
+
+
+def _sentence_case_outcome(text: str) -> str:
+    cleaned = str(text or "").strip()
+    if not cleaned:
+        return ""
+    if cleaned[0].islower() and (len(cleaned) == 1 or not cleaned[1].isupper()):
+        return cleaned[0].upper() + cleaned[1:]
+    return cleaned
+
+
+def _truncate_words(text: str, limit: int = 64) -> str:
+    cleaned = " ".join(str(text or "").split())
+    if len(cleaned) <= limit:
+        return cleaned
+    clipped = cleaned[:limit]
+    if limit < len(cleaned) and not cleaned[limit].isspace() and " " in clipped:
+        clipped = clipped.rsplit(" ", 1)[0]
+    clipped = clipped.rstrip(" ,;:-–—/(")
+    return f"{clipped}…"
+
+
+def _render_concept_chip(concept: dict[str, Any], *, library_url: str = "") -> str:
+    text = str(concept.get("text") or "")
+    kind = str(concept.get("kind") or "lexical")
+    sense = str(concept.get("sense") or "")
+    skill = str(concept.get("skill") or concept.get("skill_name") or "")
+    anchor = str(concept.get("anchor") or "")
+    lib_href = f"{library_url}#{anchor}" if library_url and anchor else ""
+    tooltip_parts = [text]
+    if skill:
+        tooltip_parts.append(f"Skill: {skill}")
+    if sense:
+        tooltip_parts.append(sense)
+    tooltip = " · ".join(p for p in tooltip_parts if p)
+    return (
+        f'<span class="xray-span" tabindex="0" role="button" '
+        f'data-kind="{_e(kind)}" '
+        f'data-concept="{_e(text)}" '
+        f'data-sense="{_e(sense)}" '
+        f'data-skill="{_e(skill)}" '
+        f'data-lib-url="{_e(lib_href)}" '
+        f'title="{_e(tooltip)}">{_e(text)}</span>'
+    )
+
+
+def _render_exercise_list(
+    exercises: list[dict[str, Any]],
+    *,
+    study_lang: str = "",
+    instr_lang: str = "",
+    library_url: str = "",
+) -> str:
+    expl_lang_attr = f' lang="{_e(instr_lang)}"' if instr_lang else ""
+    study_lang_attr = f' lang="{_e(study_lang)}"' if study_lang else ""
+    ex_items = []
+    for ex in exercises:
+        etype = (ex.get("type") or "utterance").replace("_", " ").title()
+        sent_html = (
+            _render_xray_sentence({"segments": ex["segments"]}, lang=study_lang, library_url=library_url)
+            if ex.get("segments")
+            else (f'<div class="xray-sentence"{study_lang_attr}>{_e(ex["text"])}</div>' if ex.get("text") else "")
+        )
+        expl_html = (
+            f'<p class="exercise-expl"{expl_lang_attr}>{_e_inline(ex["explanation"])}</p>'
+            if ex.get("explanation")
+            else ""
+        )
+        ex_items.append(
+            '<div class="exercise-item">'
+            f'<div class="exercise-kind">{_e(etype)}</div>'
+            f"{sent_html}{expl_html}"
+            "</div>"
+        )
+    return f'<div class="exercise-list">{"".join(ex_items)}</div>'
+
+
+def _render_vocab_pack_badges(vp: dict[str, Any]) -> str:
+    category = str(vp.get("category") or "topical").lower()
+    if category == "exam":
+        cat_badge = '<span class="badge badge-exam">Exam</span>'
+    else:
+        cat_badge = '<span class="badge badge-muted">Topical</span>'
+    prio_badge = (
+        '<span class="badge badge-recommended">Recommended</span>'
+        if str(vp.get("priority") or "").lower() == "high"
+        else ""
+    )
+    return f"{cat_badge}{prio_badge}"
+
+
 def _join_rel(prefix: str, target: str) -> str:
     if not target or target == "./":
         return prefix or "./"
@@ -305,6 +411,8 @@ def _render_level_main(
         jump_links.append('<a class="jump-link" href="#exit-criteria">Exit Criteria</a>')
     if level["tasks"]:
         jump_links.append(f'<a class="jump-link" href="#syllabus">Syllabus ({len(level["tasks"])} tasks)</a>')
+    if level.get("vocab_packs"):
+        jump_links.append(f'<a class="jump-link" href="#vocab-packs">Vocab Packs ({len(level["vocab_packs"])})</a>')
     if level["skills_introduced"]:
         jump_links.append(f'<a class="jump-link" href="#grammar-skills">Grammar ({len(level["skills_introduced"])})</a>')
     if level["expressions_introduced"] or level["vocab_introduced"]:
@@ -334,10 +442,16 @@ def _render_level_main(
 
     # Stats
     st = level["stats"]
+    vocab_packs_stat = (
+        f'<div class="stat-card"><div class="stat-value">{len(level["vocab_packs"])}</div><div class="stat-label">Vocab Packs</div></div>'
+        if level.get("vocab_packs")
+        else ""
+    )
     stats_html = (
         '<div class="stat-grid">'
         f'<div class="stat-card"><div class="stat-value">{st["tasks"]}</div><div class="stat-label">Authored Tasks</div></div>'
         f'<div class="stat-card"><div class="stat-value">{st["lessons"]}</div><div class="stat-label">Lessons</div></div>'
+        f"{vocab_packs_stat}"
         f'<div class="stat-card"><div class="stat-value">{st["outcomes"]}</div><div class="stat-label">Exit Outcomes</div></div>'
         f'<div class="stat-card"><div class="stat-value">{st["skill_groups"]}</div><div class="stat-label">Grammar Skills</div></div>'
         f'<div class="stat-card"><div class="stat-value">{st["vocab"] + st["expressions"]}</div><div class="stat-label">Vocab &amp; Expressions</div></div>'
@@ -461,6 +575,64 @@ def _render_level_main(
             "</table></div>"
         )
 
+    # Optional Vocabulary Packs
+    vocab_packs_html = ""
+    if level.get("vocab_packs"):
+        vp_cards = []
+        for vp in level["vocab_packs"]:
+            badges_html = _render_vocab_pack_badges(vp)
+            topic_html = f'<p class="vocab-pack-topic">{_e(vp["topic"])}</p>' if vp.get("topic") else ""
+            intro_html = f'<p class="lesson-intro">{_e(vp["intro"])}</p>' if vp.get("intro") else ""
+            anchor_html = ""
+            if vp.get("after_task_slug"):
+                anchor_outcome = _sentence_case_outcome(vp.get("after_task_outcome") or vp.get("after_task") or "")
+                anchor_label = (
+                    f'Task {vp["after_task_index"]}: {anchor_outcome}'
+                    if vp.get("after_task_index") is not None
+                    else anchor_outcome
+                )
+                anchor_html = (
+                    '<div class="vocab-pack-anchor">'
+                    f'After <a href="tasks/{_e(vp["after_task_slug"])}/">{_e(anchor_label)}</a>'
+                    "</div>"
+                )
+            chips_html = ""
+            if vp.get("concepts"):
+                chips = "".join(
+                    _render_concept_chip(c, library_url=lib_url)
+                    for c in vp["concepts"]
+                    if isinstance(c, dict)
+                )
+                if chips:
+                    chips_html = f'<div class="chip-list vocab-pack-concepts">{chips}</div>'
+            exercises_html = ""
+            if vp.get("exercises"):
+                ex_list_html = _render_exercise_list(
+                    vp["exercises"],
+                    study_lang=track["language"],
+                    instr_lang=track["instruction_language"],
+                    library_url=lib_url,
+                )
+                exercises_html = (
+                    '<details class="vocab-pack-exercises">'
+                    f'<summary>Exercises ({len(vp["exercises"])})</summary>'
+                    f"{ex_list_html}</details>"
+                )
+            vp_cards.append(
+                f'<article class="vocab-pack-card" id="pack-{_e(vp["pack"])}">'
+                '<div class="vocab-pack-header">'
+                f'<h3 class="vocab-pack-title">{_e(vp["title"])}</h3>'
+                f'<div class="vocab-pack-badges">{badges_html}</div>'
+                "</div>"
+                f"{topic_html}{intro_html}{anchor_html}{chips_html}{exercises_html}"
+                "</article>"
+            )
+        vocab_packs_html = (
+            f'<h2 id="vocab-packs">Optional Vocabulary Packs ({len(level["vocab_packs"])})</h2>'
+            '<p class="filter-status" style="margin-top:0;">Optional off-spine vocabulary breadth anchored to tasks in this level. Tap or click any concept chip or annotated span for details.</p>'
+            f'<div class="vocab-pack-grid">{"".join(vp_cards)}</div>'
+        )
+
     # Vocabulary & Expressions
     vocab_html = ""
     if level["expressions_introduced"] or level["vocab_introduced"]:
@@ -529,7 +701,7 @@ def _render_level_main(
         f"{breadcrumbs_html}"
         f"<h1>{_e(title)}</h1>"
         f"{meta_bar}{switcher_html}{jump_bar}{stats_html}{planned_banner}"
-        f"{exit_html}{skills_html}{tasks_html}{vocab_html}{footer_html}"
+        f"{exit_html}{skills_html}{tasks_html}{vocab_packs_html}{vocab_html}{footer_html}"
     )
 
 
@@ -562,35 +734,21 @@ def _render_lesson_card(
 
     if lesson.get("concepts"):
         chips = "".join(
-            f'<span class="xray-span" tabindex="0" role="button" data-kind="{_e(c.get("kind") or "lexical")}" '
-            f'data-concept="{_e(c["text"])}" data-sense="{_e(c.get("sense") or "")}" '
-            f'title="{_e(c.get("sense") or c["text"])}">{_e(c["text"])}</span>'
+            _render_concept_chip(c, library_url=library_url)
             for c in lesson["concepts"]
         )
         body_parts.append(f'<div class="concept-tags" style="margin-bottom:0.75rem;">{chips}</div>')
 
-    # Core / expansion exercises
+    # Core exercises
     if lesson.get("exercises"):
-        ex_items = []
-        for ex in lesson["exercises"]:
-            etype = (ex.get("type") or "utterance").replace("_", " ").title()
-            sent_html = (
-                _render_xray_sentence({"segments": ex["segments"]}, lang=study_lang, library_url=library_url)
-                if ex.get("segments")
-                else (f'<div class="xray-sentence"{study_lang_attr}>{_e(ex["text"])}</div>' if ex.get("text") else "")
+        body_parts.append(
+            _render_exercise_list(
+                lesson["exercises"],
+                study_lang=study_lang,
+                instr_lang=instr_lang,
+                library_url=library_url,
             )
-            expl_html = (
-                f'<p class="exercise-expl"{expl_lang_attr}>{_e_inline(ex["explanation"])}</p>'
-                if ex.get("explanation")
-                else ""
-            )
-            ex_items.append(
-                '<div class="exercise-item">'
-                f'<div class="exercise-kind">{_e(etype)}</div>'
-                f"{sent_html}{expl_html}"
-                "</div>"
-            )
-        body_parts.append(f'<div class="exercise-list">{"".join(ex_items)}</div>')
+        )
 
     # Perform scenario
     if lesson.get("scenario"):
@@ -749,10 +907,7 @@ def _render_task_main(
         cparts = ['<h2>Target Concepts</h2>']
         if new_c:
             chips = "".join(
-                f'<span class="xray-span" tabindex="0" role="button" data-kind="{_e(c.get("kind") or "lexical")}" '
-                f'data-concept="{_e(c["text"])}" data-sense="{_e(c.get("sense") or "")}" '
-                f'data-skill="{_e(c.get("skill_name") or "")}" '
-                f'title="{_e(c.get("sense") or c["text"])}">{_e(c["text"])}</span>'
+                _render_concept_chip(c, library_url=lib_url)
                 for c in new_c
             )
             cparts.append(f'<h3>Newly Introduced ({len(new_c)})</h3><div class="chip-list">{chips}</div>')
@@ -781,29 +936,65 @@ def _render_task_main(
             f"{cards}"
         )
 
+    # Anchored optional vocabulary packs
+    anchored_packs = [
+        vp for vp in (level.get("vocab_packs") or []) if vp.get("after_task") == task["id"]
+    ]
+    anchored_packs_html = ""
+    if anchored_packs:
+        pack_items = []
+        for vp in anchored_packs:
+            badges_html = _render_vocab_pack_badges(vp)
+            topic_html = f'<p class="vocab-pack-topic">{_e(vp["topic"])}</p>' if vp.get("topic") else ""
+            chips = "".join(
+                _render_concept_chip(c, library_url=lib_url)
+                for c in (vp.get("concepts") or [])
+                if isinstance(c, dict)
+            )
+            chips_html = f'<div class="chip-list vocab-pack-concepts">{chips}</div>' if chips else ""
+            pack_href = f'{lv_href}#pack-{vp["pack"]}'
+            pack_items.append(
+                '<div class="vocab-pack-callout-item">'
+                '<div class="vocab-pack-header">'
+                f'<a class="vocab-pack-callout-title" href="{_e(pack_href)}"><strong>{_e(vp["title"])}</strong></a>'
+                f'<div class="vocab-pack-badges">{badges_html}</div>'
+                "</div>"
+                f"{topic_html}{chips_html}"
+                "</div>"
+            )
+        anchored_packs_html = (
+            '<section class="vocab-pack-callout" aria-label="Optional vocabulary packs after this task">'
+            f'<h2>Optional Vocabulary Packs After This Task ({len(anchored_packs)})</h2>'
+            f'<div class="vocab-pack-callout-list">{"".join(pack_items)}</div>'
+            "</section>"
+        )
+
     # Prev / Next task footer
     tasks = level["tasks"]
     idx = task["index"] - 1
+    prev_label = _truncate_words(_sentence_case_outcome(tasks[idx - 1]["outcome"] or tasks[idx - 1]["id"])) if idx > 0 else ""
+    next_label = _truncate_words(_sentence_case_outcome(tasks[idx + 1]["outcome"] or tasks[idx + 1]["id"])) if idx + 1 < len(tasks) else ""
     prev_html = (
         f'<a class="footer-nav-link" href="../{_e(tasks[idx - 1]["slug"])}/">'
         f'<span class="footer-nav-dir">← Task {tasks[idx - 1]["index"]}</span>'
-        f'<strong>{_e((tasks[idx - 1]["outcome"] or tasks[idx - 1]["id"])[:64])}</strong></a>'
+        f"<strong>{_e(prev_label)}</strong></a>"
         if idx > 0
         else f'<a class="footer-nav-link" href="{_e(lv_href)}"><span class="footer-nav-dir">← Back</span><strong>{_e(level["label"])} Syllabus</strong></a>'
     )
     next_html = (
         f'<a class="footer-nav-link" style="text-align:right;" href="../{_e(tasks[idx + 1]["slug"])}/">'
         f'<span class="footer-nav-dir">Task {tasks[idx + 1]["index"]} →</span>'
-        f'<strong>{_e((tasks[idx + 1]["outcome"] or tasks[idx + 1]["id"])[:64])}</strong></a>'
+        f"<strong>{_e(next_label)}</strong></a>"
         if idx + 1 < len(tasks)
         else ""
     )
     footer_html = f'<footer class="page-footer">{prev_html}{next_html}</footer>'
 
+    heading_text = _sentence_case_outcome(task["outcome"] or task["id"])
     return (
         f"{breadcrumbs_html}"
-        f'<h1>{_e(task["outcome"] or task["id"])}</h1>'
-        f"{meta_bar}{outcomes_html}{concepts_html}{lessons_html}{footer_html}"
+        f"<h1>{_e(heading_text)}</h1>"
+        f"{meta_bar}{outcomes_html}{concepts_html}{lessons_html}{anchored_packs_html}{footer_html}"
     )
 
 
@@ -820,15 +1011,16 @@ def _write_task_pages(
 ) -> None:
     if not level.get("tasks"):
         return
-    badge = course["framework_id"].upper()
+    badge = _format_framework_badge(course["framework_id"])
     lv_rel = _level_rel_path(course, track, level)
     task_depth = level_depth + 2  # .../tasks/<slug>/
     tasks_root = level_out / "tasks"
     for task in level["tasks"]:
         t_out = tasks_root / task["slug"]
         t_out.mkdir(parents=True, exist_ok=True)
+        task_title = _sentence_case_outcome(task["outcome"] or task["id"])
         html = _render_shell(
-            title=f"{task['outcome'] or task['id']} — {_level_title(course, track, level)}",
+            title=f"{task_title} — {_level_title(course, track, level)}",
             description=task["outcome"] or f"Task {task['index']} in {course['name']}",
             brand_title=course["name"],
             brand_badge=badge,
@@ -1025,7 +1217,7 @@ def build_course_site(
     (out / "data.json").write_text(json.dumps(course, ensure_ascii=False, indent=2), encoding="utf-8")
 
     is_single_level = course["track_axis"] == "implicit" and course["level_axis"] == "implicit"
-    badge = course["framework_id"].upper()
+    badge = _format_framework_badge(course["framework_id"])
 
     if is_single_level and course["tracks"] and course["tracks"][0]["levels"]:
         tr = course["tracks"][0]

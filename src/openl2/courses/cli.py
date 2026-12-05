@@ -1230,7 +1230,7 @@ def inventory_show(path: Path, inbox: bool = False) -> None:
 
 @inventory_app.command("inbox")
 def inventory_inbox(path: Path) -> None:
-    """Show Concepts without an explicit Core/Expansion teaching placement."""
+    """Show Concepts without an explicit Core teaching placement."""
     inventory_show(path, inbox=True)
 
 

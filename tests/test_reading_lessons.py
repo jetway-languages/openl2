@@ -14,8 +14,6 @@ from openl2.courses.exports.compiler import compile_level_export
 from openl2.courses.inventory_models import CourseConceptSetInput
 from openl2.courses.lesson_planning import compile_lesson_schedule, lesson_annotation_refs
 from openl2.courses.task_annotation_matches import task_review_units
-from openl2.courses.task_validation import _validate_task_document
-from openl2.courses.task_material_text import build_context_concept_catalog
 from openl2.courses.task_files import ReadingTaskLesson, TaskDocument, TaskSource, preserve_exercise_occurrences, task_document_payload
 from openl2.courses.viewer.builder import _load_material_records
 from openl2.mcp import course_design
@@ -35,19 +33,18 @@ def reading():
 def test_reading_roundtrip_schedule_review_export_and_offsets(tmp_path):
     document = TaskDocument.model_validate({'task': 'meeting', 'lessons': [
         {'type': 'core', 'title': 'Monday.'}, reading(), {'type': 'perform', 'scenario': {'turns': []}},
-        {'type': 'expansion', 'name': 'later', 'title': 'Tuesday.'},
     ]})
     source = TaskSource(task_id='meeting', index=1, path=tmp_path/'meeting.yaml', document=document)
     assert TaskDocument.model_validate(task_document_payload(document)).model_dump() == document.model_dump()
     assert [item.address.key for item in compile_lesson_schedule([source])] == [
-        'meeting#core', 'meeting#reading:notice', 'meeting#perform', 'meeting#expansion:later']
+        'meeting#core', 'meeting#reading:notice', 'meeting#perform']
     lesson = document.lessons[1]
     assert lesson_annotation_refs(lesson) == {'concept:monday'}
     units = list(task_review_units(source))
     assert [unit.unit.source.block_id for unit in units] == ['passage', 'answer:day']
     export = _compile_task_lesson_payload(SimpleNamespace(language="en"), source, lesson, {}, {}, course_order=2)
     assert export["title_language"] == "en"
-    assert export['source_key'] == 'meeting#reading:notice' and export['is_expansion'] is False
+    assert export['source_key'] == 'meeting#reading:notice' and 'is_expansion' not in export
     assert export['reading']['passage'] == '\nMonday.\n'
     assert export['reading']['questions'][0] == {
         'id': 'day', 'question': 'Which day?', 'question_language': 'instruction',
@@ -192,15 +189,6 @@ def test_reading_mcp_validation_preparation_audit_and_compiled_export(mcp_server
     assert set(exported['concept_keys']) == {ref.removeprefix('concept:') for ref in lesson_annotation_refs(ReadingTaskLesson.model_validate(saved))}
     assert len(exported['concept_keys']) == 1
     assert 'concept:' not in json.dumps(exported['reading'])
-
-    # Expansion providers remain later even if a source author tries to use them now.
-    source_doc = TaskDocument.model_validate({'task':'meeting','lessons':[
-        arc[0], arc[1], {'type':'expansion','name':'later','title':'Monday.',
-            'concepts':[arc[0]['concepts'][0]]}]})
-    source = TaskSource(task_id='meeting',index=1,path=tmp_path/'meeting.yaml',document=source_doc)
-    level_context = workspace.focus_view.context()
-    issues,_ = _validate_task_document(level_context,source,build_context_concept_catalog(level_context))
-    assert any(issue.rule == 'task-reading-uses-expansion-target' for issue in issues)
 
 
 def test_reading_multiple_choice_annotations_and_export():

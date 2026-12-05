@@ -20,6 +20,7 @@ concept_sets:
   - id: hoe-gaat-het
     text: hoe gaat het
     sense: vraag naar hoe iemand zich voelt
+    idiomatic: true
   - id: goed
     text: goed
     sense: positief antwoord op een vraag naar iemands welzijn
@@ -102,7 +103,7 @@ concept_sets:
   - id: langzamer-alstublieft
     text: langzamer alstublieft
     sense: beleefd verzoek om minder snel te spreken
-- name: Talking about jobs (expressions)
+- name: Talking about jobs
   kind: communicative_expression
   concepts:
   - id: ask-job
@@ -126,253 +127,57 @@ concept_sets:
   - id: tot-straks
     text: tot straks
     sense: afscheidsgroet wanneer men elkaar later op dezelfde dag verwacht
-- name: Een aankomstbericht doorgeven (expressions)
+- name: Een aankomstbericht doorgeven
   kind: communicative_expression
   concepts:
   - id: kun-je-dat-doorgeven
     text: kun je dat doorgeven
-    sense: informeel verzoek om de zojuist gegeven informatie aan iemand anders over
-      te brengen
+    sense: informeel verzoek om de zojuist gegeven informatie aan iemand anders over te brengen
     decomposition: kun je dat [doorgeven](concept:relay-doorgeven)
-- name: Een kalenderdatum uitwisselen (expressions)
+- name: Een kalenderdatum uitwisselen
   kind: communicative_expression
   concepts:
   - id: wanneer-ben-je-jarig
     text: Wanneer ben je jarig?
     sense: vragen op welke dag en in welke maand iemand zijn verjaardag heeft
-- name: Een uitnodiging beantwoorden (expressions)
+  - id: welke-datum-is-het
+    text: Welke datum is het?
+    sense: vragen naar de datum van vandaag
+- name: Een uitnodiging beantwoorden
   kind: communicative_expression
   concepts:
   - id: timing-convenient
     text: Dat komt goed uit.
     sense: aangeven dat een voorstel of tijdstip past
+    idiomatic: true
   - id: timing-inconvenient
     text: Dat komt niet goed uit.
     sense: vriendelijk aangeven dat een voorstel of tijdstip niet past
+    idiomatic: true
+  - id: thanks-invitation
+    text: Bedankt voor de uitnodiging.
+    sense: vriendelijk reageren op een uitnodiging
 - name: Een aankoop ruilen of terugbetalen
   kind: communicative_expression
   concepts:
   - id: request-refund
     text: Mag ik mijn geld terug?
     sense: beleefd verzoek om terugbetaling van een aankoopbedrag
-- name: Asking for and giving directions
-  kind: communicative_expression
-  concepts:
-  - id: waar-is
-    text: waar is <plaats>
-    sense: vraag naar de ligging van een plaats
-    pattern:
-      any_of:
-      - waar -[cop]-> is; waar -[nsubj]-> plaats; waar << is; is << plaats
-      - is -[advmod]-> waar; is -[nsubj]-> plaats; waar << is; is << plaats
-    waar: waar
-    is: is/zijn
-    plaats: <NOUN|PROPN|PRON>
-- name: Giving your name
-  kind: communicative_expression
-  concepts:
-  - id: ik-heet
-    text: ik heet <naam>
-    sense: formule waarmee iemand zichzelf bij naam voorstelt
-    pattern:
-      any_of:
-      - heet -[nsubj]-> ik; heet -[xcomp|obj|obl]-> naam; ik << heet; heet << naam
-      - heet -[nsubj]-> subj; heet -[xcomp|obj|obl]-> naam
-    ik: ik
-    heet: heet
-    naam: <PROPN|NOUN>
-    subj: <PRON|NOUN|PROPN>
-- name: Introducing another person
-  kind: communicative_expression
-  concepts:
-  - id: dit-is
-    text: dit is <persoon>
-    sense: formule waarmee iemand een andere persoon voorstelt
-    pattern:
-      any_of:
-      - pers -[nsubj]-> dit; pers -[cop]-> is; dit << is; is << pers
-      - is -[nsubj]-> dit; is -[obj|xcomp]-> pers; dit << is; is << pers
-    dit: dit
-    is: is
-    pers: <PROPN|NOUN|PRON>
-- name: Talking about jobs
-  kind: communicative_expression
-  concepts:
-  - id: wat-doet
-    text: wat doet <persoon>
-    sense: vraag naar het beroep van een andere persoon
-    pattern: doet -[obj]-> wat; doet -[nsubj]-> pers; wat << doet; doet << pers
-    wat: wat
-    doet: doet
-    pers: <PROPN|NOUN|PRON>
-- name: Talking about language ability
-  kind: communicative_expression
-  concepts:
-  - id: spreek-je
-    text: spreek je <taal>
-    sense: informele vraag of de ander een genoemde taal beheerst
-    pattern: verb -[nsubj]-> subj; verb -[obj]-> taal; verb << subj; subj << taal
-    verb: spreek/spreekt
-    subj: je/jij/u
-    taal: <PROPN|NOUN>
-- name: Een eenvoudige winkelbestelling doen
-  kind: communicative_expression
-  description: In een winkel om een product of hoeveelheid vragen en de bestelling
-    afronden.
-  concepts:
-  - id: polite-availability
-    text: Hebt u <gevraagde zaak>?
-    sense: beleefde servicevraag naar de beschikbaarheid van iets gewensts
-    pattern: verb -[nsubj]-> u; verb -[obj]-> item; verb << u; u << item
-    verb: hebt/heeft
-    u: u
-    item: <NOUN|PRON>
 - name: Een eenvoudige afspraak maken
   kind: communicative_expression
   concepts:
-  - id: heb-je-tijd
-    text: Heb je <dag> tijd?
-    sense: informele vraag of de ander op een dag beschikbaar is
-    pattern:
-      any_of:
-      - verb -[nsubj]-> je; verb -[obj]-> tijd; verb -[obl|advmod]-> dag; verb <<
-        je; je << dag; dag << tijd
-      - verb -[nsubj]-> je; verb -[obl|advmod]-> dag; dag -[nmod]-> tijd; verb <<
-        je; je << dag; dag << tijd
-    verb: heb
-    je: je/jij
-    dag: <NOUN|PROPN|ADV>
-    tijd: tijd
   - id: ja-dat-kan
     text: Ja, dat kan.
     sense: bevestiging dat een voorgesteld tijdstip mogelijk is
-    pattern: verb -[nsubj]-> subj
-    subj: dat
-    verb: kan
-- name: Bij de apotheek om hulp vragen
-  kind: communicative_expression
-  concepts:
-  - id: hebt-u-iets-tegen
-    text: Hebt u iets tegen <klacht>?
-    sense: beleefde vraag naar een middel tegen een klacht
-    pattern: verb -[nsubj]-> u; verb -[obj]-> iets; iets -[nmod]-> klacht; klacht
-      -[case]-> tegen; verb << u; u << iets; iets << tegen; tegen << klacht
-    verb: hebt/heeft
-    u: u
-    iets: iets
-    tegen: tegen
-    klacht: <NOUN>
-- name: Een aankomstbericht doorgeven
-  kind: communicative_expression
-  concepts:
-  - id: met
-    text: met <naam>
-    sense: formule waarmee de spreker zich telefonisch bij naam bekendmaakt
-    pattern: obj -[case]-> prep; prep << obj
-    prep: met
-    obj: <PROPN>
-- name: Naar een beschrijving vragen
-  kind: communicative_expression
-  concepts:
-  - id: hoe-is
-    text: hoe is <onderwerp>
-    sense: vraag naar de eigenschappen of toestand van iets
-    pattern:
-      any_of:
-      - hoe -[cop]-> is; hoe -[nsubj]-> subj; hoe << is; is << subj
-      - is -[advmod]-> hoe; is -[nsubj]-> subj; hoe << is; is << subj
-    hoe: hoe
-    is: is/zijn
-    subj: <NOUN|PROPN|PRON>
-- name: Over vrije tijd praten
-  kind: communicative_expression
-  concepts:
-  - id: zullen-we
-    text: zullen we <handeling>
-    sense: informeel voorstel om een activiteit samen te doen
-    pattern:
-      any_of:
-      - inf -[aux]-> zullen; inf -[nsubj]-> we; zullen << we; we << inf
-      - zullen -[nsubj]-> we; zullen -[xcomp]-> inf; zullen << we; we << inf
-    zullen: zullen
-    we: we/wij
-    inf: <VERB, VerbForm=Inf>
 - name: Namen en adres uitwisselen
   kind: communicative_expression
   concepts:
   - id: dat-klopt-niet
     text: Dat klopt niet.
     sense: aangeven dat een herhaald gegeven onjuist is
-    pattern: verb -[nsubj]-> subj; verb -[advmod]-> niet
-    subj: dat
-    verb: klopt
-    niet: niet
-- name: Een kalenderdatum uitwisselen
-  kind: communicative_expression
-  concepts:
-  - id: welke-datum-is-het
-    text: Welke datum is het?
-    sense: vragen naar de datum van vandaag
-    pattern: datum -[det]-> welke; welke << datum
-    welke: welke
-    datum: datum
-  - id: ik-ben-jarig-op
-    text: Ik ben jarig op <datum>.
-    sense: de dag en maand van de eigen verjaardag geven
-    pattern: jarig -[nsubj]-> ik; jarig -[cop]-> ben; jarig -[obl]-> datum; datum
-      -[case]-> op; ik << ben; ben << jarig; jarig << op; op << datum
-    ik: ik
-    ben: ben
-    jarig: jarig
-    op: op
-    datum: <NOUN|PROPN|NUM>
-- name: De leeftijd van iemand anders uitwisselen
-  kind: communicative_expression
-  concepts:
-  - id: hoe-oud-is
-    text: Hoe oud is <persoon>?
-    sense: vragen naar de leeftijd van een genoemde persoon
-    pattern: oud -[advmod]-> hoe; oud -[cop]-> is; oud -[nsubj]-> pers; hoe << oud;
-      oud << is; is << pers
-    hoe: hoe
-    oud: oud
-    is: is/zijn
-    pers: <NOUN|PROPN|PRON>
-- name: Beleefd om een voorwerp vragen
-  kind: communicative_expression
-  concepts:
-  - id: mag-ik
-    text: Mag ik <gevraagd voorwerp>?
-    sense: beleefd verzoek om een genoemd voorwerp te krijgen
-    pattern: mag -[nsubj]-> ik; mag -[obj]-> item; mag << ik; ik << item
-    mag: mag
-    ik: ik
-    item: <NOUN|PRON>
-  - id: graag-2
-    text: <gevraagd voorwerp> graag
-    sense: kort beleefd verzoek om een genoemd voorwerp te krijgen
-    pattern: item -[advmod|parataxis]-> graag; item << graag
-    item: <NOUN|PROPN|PRON>
-    graag: graag
 - name: Een aankomstbericht bijwerken
   kind: communicative_expression
   concepts:
   - id: message-acknowledged
     text: Bedankt voor het bericht.
     sense: een ontvangen mededeling vriendelijk erkennen
-    pattern: bedankt -[obl:arg|obl]-> noun; noun -[case]-> voor; noun -[det]-> det
-    bedankt: bedankt
-    voor: voor
-    det: het/de
-    noun: bericht/uitnodiging
-- name: Een uitnodiging beantwoorden
-  kind: communicative_expression
-  concepts:
-  - id: thanks-invitation
-    text: Bedankt voor de uitnodiging.
-    sense: vriendelijk reageren op een uitnodiging
-    pattern: bedankt -[obl:arg|obl]-> noun; noun -[case]-> voor; noun -[det]-> det
-    bedankt: bedankt
-    voor: voor
-    det: het/de
-    noun: bericht/uitnodiging

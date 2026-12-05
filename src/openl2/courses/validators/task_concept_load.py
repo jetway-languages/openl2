@@ -46,7 +46,7 @@ def task_concept_load_issues(level_name: str, sources: Iterable["TaskSource"], *
     issues: list[ValidationIssue] = []
     for source in sources:
         for lesson in source.document.lessons:
-            if lesson.type not in {"core", "expansion"}:
+            if lesson.type != "core":
                 continue
             load = loads[lesson_address(source, lesson).key]
             override = lesson.concept_dose_override or source.document.concept_dose_override
@@ -69,7 +69,7 @@ def _target_lesson_load_issues(
     units = {("concept", ref): [ref] for ref in dict.fromkeys(new_refs)}
     if len(units) <= maximum:
         return []
-    lesson_id = lesson_name if lesson_type == "expansion" else lesson_type
+    lesson_id = lesson_type
     return [
         ValidationIssue(
             severity=Severity.ERROR,

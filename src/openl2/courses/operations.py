@@ -47,7 +47,7 @@ from .inventory_models import (
 from .inventory_storage import inventory_paths, save_inventory
 from .io import load_yaml
 from .issues import ValidationIssue
-from .lesson_planning import annotation_refs_in_payload
+from .lesson_planning import annotation_refs_in_payload, prior_level_target_refs
 from .level_files import LevelCriteriaPatch, LevelOutcome
 from .linguistic_analysis import LinguisticAnalysis
 from .repository import LevelRepository, write_yaml_atomic
@@ -70,13 +70,11 @@ from .task_annotation_matches import (
 from .task_files import (
     ConceptDoseOverride,
     CoreTaskLesson,
-    ExpansionTaskLesson,
     IntegrativeLessonModality,
     PresentationExercise,
     TaskConceptDeclaration,
     TaskDocument,
     TaskExercise,
-    TaskExpansionExercise,
     TaskLesson,
     TaskRegister,
     preserve_exercise_occurrences,
@@ -85,6 +83,11 @@ from .task_files import (
 )
 from .task_material_text import normalize_course_concept_ref, resolve_task_material_text_fields
 from .text_context import text_context, text_context_session
+from .vocab_packs import (
+    VocabPackCategory,
+    VocabPackDocument,
+    earliest_valid_after_task,
+)
 
 if TYPE_CHECKING:
     from .workspace import CourseWorkspace
@@ -96,7 +99,6 @@ VALID_FEATURE_VALUES = {"formula", "non_compositional", "irregular_morphology"}
 VALID_SKILL_TYPE_VALUES = {"function_words", "morphology", "syntax", "clause_linking", "word_order", "construction"}
 
 _TASK_EXERCISE_ADAPTER = TypeAdapter(TaskExercise)
-_EXPANSION_EXERCISE_ADAPTER = TypeAdapter(TaskExpansionExercise)
 _INTEGRATIVE_MODALITY_ADAPTER = TypeAdapter(list[IntegrativeLessonModality])
 
 
@@ -514,31 +516,27 @@ def _course_level_dirs(course: "CourseWorkspace") -> list[Path]:
 def _normalize_lesson_address(lesson_type: str, lesson_name: str) -> tuple[str, str]:
     normalized_type = lesson_type.strip()
     normalized_name = lesson_name.strip()
-    if normalized_type not in {"core", "expansion"}:
-        raise OperationError("lesson target operations require type 'core' or 'expansion'")
-    if normalized_type == "expansion" and not normalized_name:
-        raise OperationError("expansion lesson addresses require a name")
-    if normalized_type != "expansion" and normalized_name:
-        raise OperationError("only expansion lesson addresses may include a name")
+    if normalized_type != "core":
+        raise OperationError("lesson target operations require type 'core'")
+    if normalized_name:
+        raise OperationError("core lesson addresses may not include a name")
     return normalized_type, normalized_name
 
 
-def _resolve_target_lesson(document: TaskDocument, lesson_type: str, lesson_name: str) -> tuple[int, CoreTaskLesson | ExpansionTaskLesson]:
+def _resolve_target_lesson(document: TaskDocument, lesson_type: str, lesson_name: str) -> tuple[int, CoreTaskLesson]:
     normalized_type, normalized_name = _normalize_lesson_address(lesson_type, lesson_name)
     matches = [
         (index, lesson)
         for index, lesson in enumerate(document.lessons)
-        if lesson.type == normalized_type and (normalized_type != "expansion" or lesson.name == normalized_name)
+        if lesson.type == normalized_type
     ]
     if not matches:
-        suffix = f":{normalized_name}" if normalized_name else ""
-        raise OperationError(f"Lesson '{document.task}#{normalized_type}{suffix}' not found")
+        raise OperationError(f"Lesson '{document.task}#{normalized_type}' not found")
     if len(matches) != 1:
-        suffix = f":{normalized_name}" if normalized_name else ""
-        raise OperationError(f"Lesson address '{document.task}#{normalized_type}{suffix}' is ambiguous")
+        raise OperationError(f"Lesson address '{document.task}#{normalized_type}' is ambiguous")
     index, lesson = matches[0]
-    if not isinstance(lesson, (CoreTaskLesson, ExpansionTaskLesson)):
-        raise OperationError("lesson target operations require a core or expansion lesson")
+    if not isinstance(lesson, CoreTaskLesson):
+        raise OperationError("lesson target operations require a core lesson")
     return index, lesson
 
 
@@ -551,12 +549,12 @@ def _normalized_ref_block(refs: tuple[str, ...], label: str) -> tuple[str, ...]:
 
 
 def _update_lesson_target_block(
-    lesson: CoreTaskLesson | ExpansionTaskLesson,
+    lesson: CoreTaskLesson,
     *,
     add_target_refs: tuple[str, ...],
     remove_target_refs: tuple[str, ...],
     insert_after_ref: str,
-) -> CoreTaskLesson | ExpansionTaskLesson:
+) -> CoreTaskLesson:
     additions = _normalized_ref_block(add_target_refs, "add_target_refs")
     removals = _normalized_ref_block(remove_target_refs, "remove_target_refs")
     conflicts = sorted(set(additions) & set(removals))
@@ -599,15 +597,14 @@ def _task_exercise_locations(document: TaskDocument, exercise_id: str) -> list[t
     return [
         (lesson_index, exercise_index)
         for lesson_index, lesson in enumerate(document.lessons)
-        if lesson.type in {"core", "expansion"}
+        if lesson.type == "core"
         for exercise_index, exercise in enumerate(lesson.exercises)
         if exercise.id == exercise_id
     ]
 
 
-def _parse_lesson_exercise(lesson: CoreTaskLesson | ExpansionTaskLesson, payload: dict[str, Any]):
-    adapter = _EXPANSION_EXERCISE_ADAPTER if isinstance(lesson, ExpansionTaskLesson) else _TASK_EXERCISE_ADAPTER
-    return adapter.validate_python(payload)
+def _parse_lesson_exercise(lesson: CoreTaskLesson, payload: dict[str, Any]):
+    return _TASK_EXERCISE_ADAPTER.validate_python(payload)
 
 
 def _strings_from_args(values: list[Any], field: str) -> tuple[str, ...]:
@@ -636,7 +633,7 @@ def _coerce_course(target):
 
 @dataclass(frozen=True)
 class UpdateLessonTargetsOp(Operation):
-    """Apply an ordered target delta to one addressed core or expansion lesson."""
+    """Apply an ordered target delta to one addressed core lesson."""
 
     op: ClassVar[str] = "update_lesson_targets"
 
@@ -932,7 +929,7 @@ class RehomeLessonTargetsOp(Operation):
         known_ids = {
             exercise.id
             for lesson in destination_document.lessons
-            if lesson.type in {"core", "expansion"}
+            if lesson.type == "core"
             for exercise in lesson.exercises
             if exercise.id
         }
@@ -971,93 +968,6 @@ class RehomeLessonTargetsOp(Operation):
         if updated_destination is not None:
             changed.append(repository.save_task_file_document(updated_destination))
         return changed
-
-
-@dataclass(frozen=True)
-class MoveExpansionLessonOp(Operation):
-    """Move one complete expansion lesson between tasks without rewriting it."""
-
-    op: ClassVar[str] = "move_expansion_lesson"
-
-    from_task_id: str
-    expansion_name: str
-    to_task_id: str
-    new_name: str = ""
-    level: str = ""
-
-    @property
-    def task_ids(self) -> tuple[str, ...]:
-        return tuple(dict.fromkeys((self.from_task_id, self.to_task_id)))
-
-    def to_args(self) -> dict[str, Any]:
-        return {
-            "from_task_id": self.from_task_id,
-            "expansion_name": self.expansion_name,
-            "to_task_id": self.to_task_id,
-            "new_name": self.new_name,
-            **({"level": self.level} if self.level else {}),
-        }
-
-    @classmethod
-    def from_args(cls, args: dict[str, Any]) -> "MoveExpansionLessonOp":
-        return cls(
-            from_task_id=str(args.get("from_task_id", "")).strip(),
-            expansion_name=str(args.get("expansion_name", "")).strip(),
-            to_task_id=str(args.get("to_task_id", "")).strip(),
-            new_name=str(args.get("new_name", "")).strip(),
-            level=str(args.get("level", "")).strip(),
-        )
-
-    def describe(self) -> str:
-        destination_name = self.new_name or self.expansion_name
-        return (
-            f"move_expansion_lesson: {self.from_task_id}#expansion:{self.expansion_name} → {self.to_task_id}#expansion:{destination_name}"
-        )
-
-    def _updated_documents(self, course: "CourseWorkspace") -> tuple[LevelRepository, TaskDocument, TaskDocument]:
-        if not self.from_task_id or not self.to_task_id or not self.expansion_name:
-            raise OperationError("move_expansion_lesson requires source task, destination task, and expansion name")
-        if self.from_task_id == self.to_task_id:
-            raise OperationError("move_expansion_lesson requires different source and destination tasks")
-        repository = LevelRepository(_resolve_level(course, self.level))
-        source = repository.load_task_file_document(self.from_task_id)
-        destination = repository.load_task_file_document(self.to_task_id)
-        matches = [
-            (index, lesson)
-            for index, lesson in enumerate(source.lessons)
-            if lesson.type == "expansion" and lesson.name == self.expansion_name
-        ]
-        if len(matches) != 1:
-            raise OperationError(f"Expansion lesson '{self.expansion_name}' is missing or ambiguous in source task")
-        source_index, expansion = matches[0]
-        destination_name = self.new_name or expansion.name
-        if any(lesson.type == "expansion" and lesson.name == destination_name for lesson in destination.lessons):
-            raise OperationError(f"Destination task already has expansion lesson '{destination_name}'")
-        moved = expansion.model_copy(update={"name": destination_name}, deep=True)
-        updated_source = source.model_copy(
-            update={"lessons": [lesson for index, lesson in enumerate(source.lessons) if index != source_index]},
-            deep=True,
-        )
-        updated_destination = destination.model_copy(update={"lessons": [*destination.lessons, moved]}, deep=True)
-        return (
-            repository,
-            TaskDocument.model_validate(task_document_payload(updated_source)),
-            TaskDocument.model_validate(task_document_payload(updated_destination)),
-        )
-
-    def validate(self, course: "CourseWorkspace") -> list[str]:
-        try:
-            self._updated_documents(course)
-        except (FileNotFoundError, ValueError, OperationError) as error:
-            return [str(error)]
-        return []
-
-    def apply(self, course: "CourseWorkspace") -> list[Path]:
-        repository, updated_source, updated_destination = self._updated_documents(course)
-        return [
-            repository.save_task_file_document(updated_source),
-            repository.save_task_file_document(updated_destination),
-        ]
 
 
 @dataclass(frozen=True)
@@ -2255,6 +2165,14 @@ class RenameTaskOp(Operation):
             if deleted is not None:
                 touched.append(deleted)
         repository.save_task_order([self.new_task_id if task_id == self.old_task_id else task_id for task_id in order.tasks])
+        touched.extend(
+            _reconcile_level_vocab_pack_anchors(
+                course,
+                level_dir,
+                repository,
+                renamed_from_to=(self.old_task_id, self.new_task_id),
+            )
+        )
         return touched
 
 
@@ -2696,7 +2614,8 @@ class DeleteTaskOp(Operation):
         order = repository.load_task_order(required=True)
         repository.save_task_order([task_id for task_id in order.tasks if task_id != self.task_id])
         deleted = repository.delete_task_file(self.task_id)
-        return [repository.tasks_path, *([deleted] if deleted is not None else [])]
+        reconciled = _reconcile_level_vocab_pack_anchors(course, level_dir, repository)
+        return [repository.tasks_path, *([deleted] if deleted is not None else []), *reconciled]
 
 
 @dataclass(frozen=True)
@@ -2778,7 +2697,8 @@ class MoveTaskOp(Operation):
         insert_at = anchor_index if self.before else anchor_index + 1
         remaining.insert(insert_at, moving)
         repository.save_task_order(remaining)
-        return [repository.tasks_path]
+        reconciled = _reconcile_level_vocab_pack_anchors(course, level_dir, repository)
+        return [repository.tasks_path, *reconciled]
 
 
 @dataclass(frozen=True)
@@ -3013,3 +2933,321 @@ class SetExerciseSourceOp(Operation):
             data["exercise_source"] = self.exercise_source
         write_course_metadata(root, CourseMetadata.from_dict(data, course_id=metadata.course_id))
         return [root / "course.yaml"]
+
+
+def _reconcile_level_vocab_pack_anchors(
+    course: "CourseWorkspace",
+    level_dir: Path,
+    repository: LevelRepository,
+    *,
+    renamed_from_to: tuple[str, str] | None = None,
+) -> list[Path]:
+    """Update vocab_packs after_task anchors when tasks are renamed, moved, or deleted."""
+    order = repository.load_vocab_pack_order(required=False)
+    if not order.vocab_packs:
+        return []
+    tasks = repository.load_level_tasks(required=False).tasks
+    if not tasks:
+        return []
+    level_slug = next((name for name, view in course.levels.items() if view.level_dir == level_dir), level_dir.name.lower())
+    inventory = course.level(level_slug).context().target_inventory
+    prior_refs = prior_level_target_refs(level_dir)
+    touched: list[Path] = []
+    for pack_id in order.vocab_packs:
+        pack_path = repository.vocab_pack_file_path(pack_id)
+        if not pack_path.is_file():
+            continue
+        doc = repository.load_vocab_pack_file_document(pack_id)
+        candidate_doc = doc
+        if renamed_from_to and doc.after_task == renamed_from_to[0]:
+            candidate_doc = doc.model_copy(update={"after_task": renamed_from_to[1]})
+        recomputed = earliest_valid_after_task(
+            candidate_doc,
+            tasks,
+            inventory=inventory,
+            level=level_slug,
+            prior_refs=prior_refs,
+            preserve_current_anchor=True,
+        )
+        new_anchor = recomputed or candidate_doc.after_task
+        if new_anchor != doc.after_task:
+            updated = candidate_doc.model_copy(update={"after_task": new_anchor})
+            touched.append(repository.save_vocab_pack_file_document(updated))
+    return touched
+
+
+@dataclass(frozen=True)
+class UpsertVocabPackOp(Operation):
+    """Create or replace a level-scoped optional Vocab Pack."""
+
+    op: ClassVar[str] = "upsert_vocab_pack"
+
+    pack_id: str
+    title: str
+    topic: str
+    category: VocabPackCategory
+    after_task: str
+    concepts: tuple[str, ...]
+    priority: Literal["high", "normal"] = "normal"
+    exercises: tuple[dict[str, Any], ...] = ()
+    introduction: str | None = None
+    slot_refs: tuple[str, ...] = ()
+    concept_dose_override: dict[str, Any] | None = None
+    expected_content_hash: str | None = None
+    level: str = ""
+
+    def to_args(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "pack_id": self.pack_id,
+            "title": self.title,
+            "topic": self.topic,
+            "category": self.category,
+            "after_task": self.after_task,
+            "concepts": list(self.concepts),
+            "exercises": [dict(item) for item in self.exercises],
+        }
+        if self.priority != "normal":
+            payload["priority"] = self.priority
+        if self.introduction:
+            payload["introduction"] = self.introduction
+        if self.slot_refs:
+            payload["slot_refs"] = list(self.slot_refs)
+        if self.concept_dose_override is not None:
+            payload["concept_dose_override"] = dict(self.concept_dose_override)
+        if self.expected_content_hash is not None:
+            payload["expected_content_hash"] = self.expected_content_hash
+        if self.level:
+            payload["level"] = self.level
+        return payload
+
+    @classmethod
+    def from_args(cls, args: dict[str, Any]) -> "UpsertVocabPackOp":
+        raw_category = str(args.get("category", "topical")).strip()
+        if raw_category not in {"topical", "exam"}:
+            raise OperationError("category must be 'topical' or 'exam'")
+        raw_priority = str(args.get("priority", "normal")).strip()
+        if raw_priority not in {"high", "normal"}:
+            raise OperationError("priority must be 'high' or 'normal'")
+        return cls(
+            pack_id=str(args.get("pack_id", "")).strip(),
+            title=str(args.get("title", "")).strip(),
+            topic=str(args.get("topic", "")).strip(),
+            category=cast(VocabPackCategory, raw_category),
+            priority=cast(Literal["high", "normal"], raw_priority),
+            after_task=str(args.get("after_task", "")).strip(),
+            concepts=tuple(str(c).strip() for c in (args.get("concepts") or ())),
+            exercises=tuple(dict(ex) for ex in (args.get("exercises") or ())),
+            introduction=str(args["introduction"]).strip() if args.get("introduction") else None,
+            slot_refs=tuple(str(s).strip() for s in (args.get("slot_refs") or ())),
+            concept_dose_override=dict(args["concept_dose_override"]) if args.get("concept_dose_override") else None,
+            expected_content_hash=str(args["expected_content_hash"]).strip() if args.get("expected_content_hash") is not None else None,
+            level=str(args.get("level", "")).strip(),
+        )
+
+    def describe(self) -> str:
+        return f"upsert_vocab_pack: {self.pack_id} ({self.category}, after {self.after_task})"
+
+    def _build_document(self) -> VocabPackDocument:
+        return VocabPackDocument.model_validate(
+            {
+                "pack": self.pack_id,
+                "title": self.title,
+                "topic": self.topic,
+                "category": self.category,
+                "priority": self.priority,
+                "after_task": self.after_task,
+                "introduction": self.introduction,
+                "slot_refs": list(self.slot_refs),
+                "concept_dose_override": self.concept_dose_override,
+                "concepts": list(self.concepts),
+                "exercises": [dict(item) for item in self.exercises],
+            }
+        )
+
+    def validate(self, course: "CourseWorkspace") -> list[str]:
+        if self.expected_content_hash is not None:
+            actual = course_authoring_content_hash(course.course_dir)
+            if actual != self.expected_content_hash:
+                return [f"Course content hash changed: expected {self.expected_content_hash}, found {actual}"]
+        try:
+            level_dir = _resolve_level(course, self.level)
+            doc = self._build_document()
+        except ValueError as error:
+            return [str(error)]
+        repository = LevelRepository(level_dir)
+        task_order = repository.load_task_order(required=False)
+        if doc.after_task not in task_order.tasks:
+            return [f"after_task '{doc.after_task}' not found in {level_dir.name}/tasks.yaml"]
+        return []
+
+    def apply(self, course: "CourseWorkspace") -> list[Path]:
+        errors = self.validate(course)
+        if errors:
+            raise OperationError("; ".join(errors))
+        level_dir = _resolve_level(course, self.level)
+        repository = LevelRepository(level_dir)
+        doc = self._build_document()
+        pack_path = repository.save_vocab_pack_file_document(doc)
+        order = repository.load_vocab_pack_order(required=False)
+        touched = [pack_path]
+        if doc.pack not in order.vocab_packs:
+            repository.save_vocab_pack_order([*order.vocab_packs, doc.pack])
+            touched.insert(0, repository.vocab_packs_path)
+        return touched
+
+
+@dataclass(frozen=True)
+class RemoveVocabPackOp(Operation):
+    """Delete one Vocab Pack from a level."""
+
+    op: ClassVar[str] = "remove_vocab_pack"
+
+    pack_id: str
+    expected_content_hash: str | None = None
+    level: str = ""
+
+    def to_args(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {"pack_id": self.pack_id}
+        if self.expected_content_hash is not None:
+            payload["expected_content_hash"] = self.expected_content_hash
+        if self.level:
+            payload["level"] = self.level
+        return payload
+
+    @classmethod
+    def from_args(cls, args: dict[str, Any]) -> "RemoveVocabPackOp":
+        return cls(
+            pack_id=str(args.get("pack_id", "")).strip(),
+            expected_content_hash=str(args["expected_content_hash"]).strip() if args.get("expected_content_hash") is not None else None,
+            level=str(args.get("level", "")).strip(),
+        )
+
+    def describe(self) -> str:
+        return f"remove_vocab_pack: {self.pack_id}"
+
+    def validate(self, course: "CourseWorkspace") -> list[str]:
+        if self.expected_content_hash is not None:
+            actual = course_authoring_content_hash(course.course_dir)
+            if actual != self.expected_content_hash:
+                return [f"Course content hash changed: expected {self.expected_content_hash}, found {actual}"]
+        try:
+            level_dir = _resolve_level(course, self.level)
+        except ValueError as error:
+            return [str(error)]
+        repository = LevelRepository(level_dir)
+        order = repository.load_vocab_pack_order(required=False)
+        if self.pack_id not in order.vocab_packs:
+            return [f"Vocab pack '{self.pack_id}' not found in {level_dir.name}/vocab_packs.yaml"]
+        return []
+
+    def apply(self, course: "CourseWorkspace") -> list[Path]:
+        errors = self.validate(course)
+        if errors:
+            raise OperationError("; ".join(errors))
+        level_dir = _resolve_level(course, self.level)
+        repository = LevelRepository(level_dir)
+        order = repository.load_vocab_pack_order(required=False)
+        repository.save_vocab_pack_order([pid for pid in order.vocab_packs if pid != self.pack_id])
+        deleted = repository.delete_vocab_pack_file(self.pack_id)
+        return [repository.vocab_packs_path, *([deleted] if deleted is not None else [])]
+
+
+@dataclass(frozen=True)
+class ReorderVocabPacksOp(Operation):
+    """Replace the ordered pack list in ``vocab_packs.yaml``."""
+
+    op: ClassVar[str] = "reorder_vocab_packs"
+
+    pack_ids: tuple[str, ...]
+    expected_content_hash: str | None = None
+    level: str = ""
+
+    def to_args(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {"pack_ids": list(self.pack_ids)}
+        if self.expected_content_hash is not None:
+            payload["expected_content_hash"] = self.expected_content_hash
+        if self.level:
+            payload["level"] = self.level
+        return payload
+
+    @classmethod
+    def from_args(cls, args: dict[str, Any]) -> "ReorderVocabPacksOp":
+        return cls(
+            pack_ids=tuple(str(pid).strip() for pid in (args.get("pack_ids") or ())),
+            expected_content_hash=str(args["expected_content_hash"]).strip() if args.get("expected_content_hash") is not None else None,
+            level=str(args.get("level", "")).strip(),
+        )
+
+    def describe(self) -> str:
+        return f"reorder_vocab_packs ({len(self.pack_ids)} packs)"
+
+    def validate(self, course: "CourseWorkspace") -> list[str]:
+        if self.expected_content_hash is not None:
+            actual = course_authoring_content_hash(course.course_dir)
+            if actual != self.expected_content_hash:
+                return [f"Course content hash changed: expected {self.expected_content_hash}, found {actual}"]
+        try:
+            level_dir = _resolve_level(course, self.level)
+        except ValueError as error:
+            return [str(error)]
+        repository = LevelRepository(level_dir)
+        current = repository.load_vocab_pack_order(required=False).vocab_packs
+        if sorted(current) != sorted(self.pack_ids) or len(self.pack_ids) != len(set(self.pack_ids)):
+            return ["pack_ids must be a permutation of existing vocab_packs.yaml entries"]
+        return []
+
+    def apply(self, course: "CourseWorkspace") -> list[Path]:
+        errors = self.validate(course)
+        if errors:
+            raise OperationError("; ".join(errors))
+        level_dir = _resolve_level(course, self.level)
+        repository = LevelRepository(level_dir)
+        repository.save_vocab_pack_order(list(self.pack_ids))
+        return [repository.vocab_packs_path]
+
+
+@dataclass(frozen=True)
+class RecomputeVocabPackAnchorsOp(Operation):
+    """Advance invalidated ``after_task`` anchors on a level's Vocab Packs."""
+
+    op: ClassVar[str] = "recompute_vocab_pack_anchors"
+
+    expected_content_hash: str | None = None
+    level: str = ""
+
+    def to_args(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {}
+        if self.expected_content_hash is not None:
+            payload["expected_content_hash"] = self.expected_content_hash
+        if self.level:
+            payload["level"] = self.level
+        return payload
+
+    @classmethod
+    def from_args(cls, args: dict[str, Any]) -> "RecomputeVocabPackAnchorsOp":
+        return cls(
+            expected_content_hash=str(args["expected_content_hash"]).strip() if args.get("expected_content_hash") is not None else None,
+            level=str(args.get("level", "")).strip(),
+        )
+
+    def describe(self) -> str:
+        return f"recompute_vocab_pack_anchors @{self.level or 'focus'}"
+
+    def validate(self, course: "CourseWorkspace") -> list[str]:
+        if self.expected_content_hash is not None:
+            actual = course_authoring_content_hash(course.course_dir)
+            if actual != self.expected_content_hash:
+                return [f"Course content hash changed: expected {self.expected_content_hash}, found {actual}"]
+        try:
+            _resolve_level(course, self.level)
+        except ValueError as error:
+            return [str(error)]
+        return []
+
+    def apply(self, course: "CourseWorkspace") -> list[Path]:
+        errors = self.validate(course)
+        if errors:
+            raise OperationError("; ".join(errors))
+        level_dir = _resolve_level(course, self.level)
+        repository = LevelRepository(level_dir)
+        return _reconcile_level_vocab_pack_anchors(course, level_dir, repository)

@@ -20,7 +20,7 @@ def teaching_placements(track_root: Path, source: CourseInventoryAuthoringSource
             if path is None:
                 continue
             for lesson in load_yaml(path).get("lessons", []):
-                if lesson.get("type") not in {"core", "expansion"}:
+                if lesson.get("type") != "core":
                     continue
                 for concept in lesson.get("concepts", []):
                     ref = resolver.resolve(concept.get("ref", concept) if isinstance(concept, dict) else concept)

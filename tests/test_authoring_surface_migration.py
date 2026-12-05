@@ -213,43 +213,6 @@ def test_move_definition_preserves_reference_members_and_provider_grammar(worksp
     assert len(destination.concepts) == 1
 
 
-def test_viewer_expansion_load_and_evidence_use_the_authored_stable_material_id(workspace):
-    graph = ProviderGraph(workspace.focus_view.context().target_inventory)
-    tea, water = graph.resolve_ref("tea"), graph.resolve_ref("water")
-    workspace.apply(
-        CreateTaskOp(
-            task_id="sample.drinks",
-            outcome="choose a drink",
-            level="main",
-            lessons=(
-                {
-                    "type": "core",
-                    "title": "Tea.",
-                    "concepts": [tea],
-                    "exercises": [
-                        {"type": "presentation", "id": "TEA", "presentation_concepts": [tea], "annotated_text": f"[Tea]({tea})."}
-                    ],
-                },
-                {
-                    "type": "perform",
-                    "scenario": {"title": "Choose tea", "turns": [{"role": "learner", "expect_annotated_text": f"[Tea]({tea})."}]},
-                },
-                {
-                    "type": "expansion",
-                    "name": "water",
-                    "title": "Water.",
-                    "concepts": [water],
-                    "exercises": [{"type": "utterance", "id": "WATER", "annotated_text": f"[Water]({water})."}],
-                },
-            ),
-        )
-    )
-    expansion = next(m for m in build_snapshot(workspace.focus_level_dir).materials if m.kind == "expansion")
-    assert expansion.material_id == "sample.drinks#water"
-    assert expansion.target_load.new_target_refs == [water]
-    assert len(expansion.annotation_evidence) == 1
-
-
 def test_scoped_derivation_checks_keep_prior_teaching_without_analyzing_other_tasks(workspace, monkeypatch):
     graph = ProviderGraph(workspace.focus_view.context().target_inventory)
     tea = graph.resolve_ref("tea")

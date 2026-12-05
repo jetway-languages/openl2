@@ -64,7 +64,7 @@ def communicative_expression_practice_gaps(source: TaskSource, *, catalog: Conce
     """
     gaps: list[CommunicativeExpressionPracticeGap] = []
     for lesson in source.document.lessons:
-        if lesson.type not in {"core", "expansion"}:
+        if lesson.type != "core":
             continue
         targets = {
             concept.ref for concept in lesson.concepts

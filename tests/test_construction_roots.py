@@ -125,7 +125,7 @@ def test_truncated_search_keeps_alternative_fillers_inside_a_whole_reading(monke
                 {"text": "buy", "sense": "purchase"},
                 *[{"text": "fish", "sense": f"other sense {i}"} for i in range(6)],
             ]},
-            {"name": "Buying", "kind": "communicative_expression", "concepts": [
+            {"name": "Buying", "kind": "skill", "skill": {"type": "construction", "name": "Buying"}, "concepts": [
                 {"text": "buy <Permitted objects>", "sense": "purchase an item"},
             ]},
         ],

@@ -118,20 +118,6 @@ class TaskConceptDeclaration(BaseModel):
 
     ref: str
 
-    extends: str | None = Field(
-        default=None,
-        description="For an expansion expression, the core expression whose already-practiced communicative move it varies.",
-    )
-
-    @field_validator("extends")
-    @classmethod
-    def _normalize_extends(cls, value: str | None) -> str | None:
-        if value is None:
-            return None
-        if not value.strip():
-            raise ValueError("extends must name a core expression")
-        return normalize_course_concept_ref(value.strip())
-
     @field_validator("ref")
     @classmethod
     def _normalize_ref(cls, value: str) -> str:
@@ -229,7 +215,6 @@ class UtteranceExercise(_TextTargetExercise):
 
 
 TaskExercise = Annotated[PresentationExercise | UtteranceExercise, Field(discriminator="type")]
-TaskExpansionExercise = TaskExercise
 
 
 class TaskScenario(BaseModel):
@@ -376,32 +361,6 @@ class RolePlayTaskLesson(BaseModel):
         if len(value) != len(set(value)):
             raise ValueError("modalities must not contain duplicates")
         return value
-
-
-class ExpansionTaskLesson(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    type: Literal["expansion"]
-    name: str
-    title: InstructionalLessonTitle
-    introduction: str | None = None
-    concept_dose_override: ConceptDoseOverride | None = None
-    concepts: list[TaskConceptDeclaration] = Field(default_factory=list)
-    exercises: list[TaskExpansionExercise] = Field(default_factory=list)
-    media: list[TaskMedia] = Field(default_factory=list)
-
-    @field_validator("name")
-    @classmethod
-    def _normalize_name(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("expansion lesson name must be non-empty")
-        return value
-
-    @field_validator("concepts", mode="before")
-    @classmethod
-    def _normalize_concepts(cls, value: object) -> object:
-        return _normalize_concept_declarations(value)
 
 
 class ListeningSpeaker(BaseModel):
@@ -631,7 +590,7 @@ class ListeningTaskLesson(BaseModel):
 
 
 TaskLesson = Annotated[
-    CoreTaskLesson | PerformTaskLesson | RolePlayTaskLesson | ExpansionTaskLesson | ListeningTaskLesson | VideoTaskLesson | WritingTaskLesson | ReadingTaskLesson,
+    CoreTaskLesson | PerformTaskLesson | RolePlayTaskLesson | ListeningTaskLesson | VideoTaskLesson | WritingTaskLesson | ReadingTaskLesson,
     Field(discriminator="type"),
 ]
 
@@ -675,16 +634,6 @@ class TaskDocument(BaseModel):
         reading_names = [lesson.name for lesson in self.lessons if lesson.type == "reading"]
         if len(set(reading_names)) != len(reading_names):
             raise ValueError("Reading lesson names must be unique within a task")
-        expansion_practice_indexes = [i for i, lesson in enumerate(self.lessons) if lesson.type in {"perform", "role_play", "writing", "reading"}]
-        expansion_names: set[str] = set()
-        for index, lesson in enumerate(self.lessons):
-            if lesson.type != "expansion":
-                continue
-            if not expansion_practice_indexes or index <= expansion_practice_indexes[0]:
-                raise ValueError("expansion lessons must appear after a Perform, Role Play, Writing or Reading lesson")
-            if lesson.name in expansion_names:
-                raise ValueError(f"duplicate expansion lesson name: {lesson.name}")
-            expansion_names.add(lesson.name)
         return self
 
     @model_validator(mode="after")
@@ -733,16 +682,12 @@ class TaskDocument(BaseModel):
         return next((lesson for lesson in self.lessons if lesson.type in {"perform", "role_play"}), None)
 
     @property
-    def expansion_lessons(self) -> list[ExpansionTaskLesson]:
-        return [lesson for lesson in self.lessons if lesson.type == "expansion"]
-
-    @property
     def concepts(self) -> list[TaskConceptDeclaration]:
-        return [concept for lesson in self.lessons if lesson.type in {"core", "expansion"} for concept in lesson.concepts]
+        return [concept for lesson in self.lessons if lesson.type == "core" for concept in lesson.concepts]
 
     @property
     def exercises(self) -> list[TaskExercise]:
-        return [exercise for lesson in self.lessons if lesson.type in {"core", "expansion"} for exercise in lesson.exercises]
+        return [exercise for lesson in self.lessons if lesson.type == "core" for exercise in lesson.exercises]
 
     @property
     def scenarios(self) -> list[TaskScenario]:
@@ -843,7 +788,7 @@ def preserve_lesson_overrides(document: TaskDocument, lessons: list[dict[str, An
     """Keep separately authored bounds when material-edit inputs omit them."""
     existing = {
         (lesson.type, getattr(lesson, "name", "")): lesson.concept_dose_override
-        for lesson in document.lessons if isinstance(lesson, (CoreTaskLesson, ExpansionTaskLesson))
+        for lesson in document.lessons if isinstance(lesson, CoreTaskLesson)
     }
     for lesson in lessons:
         override = existing.get((lesson.get("type"), lesson.get("name", "")))
@@ -1001,16 +946,10 @@ def _lesson_payload(lesson: TaskLesson) -> dict[str, Any]:
         payload["title"] = lesson.title
     if lesson.introduction:
         payload["introduction"] = lesson.introduction
-    if lesson.type == "expansion":
-        payload["name"] = lesson.name
     if lesson.concepts:
-        payload["concepts"] = [
-            concept.model_dump(exclude_none=True) if concept.extends else concept.ref for concept in lesson.concepts
-        ]
+        payload["concepts"] = [concept.ref for concept in lesson.concepts]
     if lesson.exercises:
         payload["exercises"] = [_exercise_payload(exercise) for exercise in lesson.exercises]
-    if lesson.type == "expansion" and lesson.media:
-        payload["media"] = [item.model_dump(exclude_none=True) for item in lesson.media]
     return payload
 
 
@@ -1124,7 +1063,7 @@ def summarize_task(source: TaskSource) -> TaskSummary:
         lesson_concept_skill_names=tuple(
             tuple(dict.fromkeys(skill for concept in lesson.concepts if (skill := skill_identity_for_ref(concept.ref)) is not None))
             for lesson in source.document.lessons
-            if lesson.type in {"core", "expansion"}
+            if lesson.type == "core"
         ),
         source_path=source.path,
     )

@@ -1,0 +1,65 @@
+task: hsk.1.zh-cn.describe-positions-and-nearby-places
+outcome: describe where objects and places are located relative to each other
+level_outcome_refs:
+- places-and-surroundings
+register: informal
+lessons:
+- type: core
+  title: 商店在饭店后边。
+  concepts:
+  - 边
+  - 后
+  - 里
+  - 前
+  - 外边
+  - 下
+  exercises:
+  - type: utterance
+    id: ex_c5f72f48
+    text: 商店在饭店后边。
+    annotated_text: '[商店](concept:商店)[在[饭店](concept:饭店)[后](concept:后)[边](concept:边)](concept:zh-concept-7)。'
+  - type: presentation
+    id: ex_ea2a51dd
+    text: 手机在房间里。
+    annotated_text: '[手机](concept:手机)[在[房间](concept:房间)[里](concept:里)](concept:zh-concept-7)。'
+    presentation_concepts:
+    - 里
+    explanation: '`里` means "inside" and `下` means "under". Place them right after
+      the noun: `房间里` (in the room), `桌子下` (under the table).'
+  - type: presentation
+    id: ex_32f608f3
+    text: 我在饭店前边。
+    annotated_text: '[我](concept:我)[在[饭店](concept:饭店)[前](concept:前)[边](concept:边)](concept:zh-concept-7)。'
+    presentation_concepts:
+    - 边
+    - 前
+    explanation: '`前边` (in front), `后边` (behind), and `外边` (outside) follow the reference
+      place after `在`.'
+  - type: utterance
+    id: ex_b892cf88
+    text: 手机在外边。
+    annotated_text: '[手机](concept:手机)[在[外边](concept:外边)](concept:zh-concept-7)。'
+  - type: utterance
+    id: ex_7d03bdd4
+    text: 在桌子下。
+    annotated_text: '[在[桌子](concept:桌子)[下](concept:下)](concept:zh-concept-7)。'
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 在里边还是外边
+    setting: Ask and say whether an item or person is inside, outside, in front, or
+      behind.
+    turns:
+    - role: friend
+      text: 房间里有我杯子吗？
+      annotated_text: '[房间](concept:房间)[里](concept:里)[有](concept:有)[我](concept:我)[杯子](concept:杯子)[吗](concept:吗)？'
+    - role: learner
+      expect: 房间里有，外边没有。
+      expect_annotated_text: '[房间](concept:房间)[里](concept:里)[有](concept:有)，[外边](concept:外边)[没有](concept:没有)。'
+    - role: friend
+      text: 你在房间里吗？
+      annotated_text: '[你](concept:你)[在](concept:在-在场)[房间](concept:房间)[里](concept:里)[吗](concept:吗)？'
+    - role: learner
+      expect: 不在，我在外边。
+      expect_annotated_text: '[不](concept:不)[在](concept:在-在场)，[我](concept:我)[在](concept:在-在场)[外边](concept:外边)。'

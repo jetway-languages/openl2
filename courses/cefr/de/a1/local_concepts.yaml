@@ -50,7 +50,20 @@ concept_sets:
 - name: Den Beruf angeben
   kind: communicative_expression
   concepts:
-  - text: was macht <Person> beruflich
+  - text: was machen Sie beruflich
+    sense: höfliche Frage nach der beruflichen Tätigkeit der angesprochenen Person
+    decomposition: '[was](concept:was) machen [Sie](concept:sie-personalpronomen-3) beruflich'
+- name: Nach dem Beruf einer dritten Person fragen
+  kind: skill
+  skill:
+    type: construction
+    name: Nach dem Beruf einer dritten Person fragen
+    description: Frage nach der beruflichen Tätigkeit einer anderen Person
+  concepts:
+  - id: was-macht-person-beruflich-d3ab954b42
+    aliases:
+    - was-macht-person-beruflich-d3ab954b42
+    text: was macht <Person> beruflich
     sense: Frage nach der beruflichen Tätigkeit einer anderen Person
     decomposition: '[was](concept:was) macht <Person> beruflich'
     pattern: verb -[obj]-> was; verb -[nsubj]-> person; verb -[advmod|xcomp]-> beruflich; was << verb; verb << person; person << beruflich
@@ -58,9 +71,6 @@ concept_sets:
     verb: macht
     person: <NOUN|PROPN|PRON>
     beruflich: beruflich
-  - text: was machen Sie beruflich
-    sense: höfliche Frage nach der beruflichen Tätigkeit der angesprochenen Person
-    decomposition: '[was](concept:was) machen [Sie](concept:sie-personalpronomen-3) beruflich'
 - name: Nach einem Bedarf oder Wunsch fragen
   kind: communicative_expression
   concepts:
@@ -81,7 +91,17 @@ concept_sets:
   concepts:
   - text: wer ist das
     sense: Frage nach der Identität einer Person
-  - text: das ist <Name>
+- name: Eine Person mit das ist vorstellen
+  kind: skill
+  skill:
+    type: construction
+    name: Eine Person mit das ist vorstellen
+    description: Formel, mit der man eine andere Person vorstellt
+  concepts:
+  - id: das-ist-name-0ab6e7a517
+    aliases:
+    - das-ist-name-0ab6e7a517
+    text: das ist <Name>
     sense: Formel, mit der man eine andere Person vorstellt
     pattern: name -[nsubj]-> das; name -[cop]-> ist; das << ist; ist << name
     das: das
@@ -92,7 +112,19 @@ concept_sets:
   concepts:
   - text: wann können Sie
     sense: höfliche Frage nach einem möglichen Termin
-  - text: haben Sie am <Wochentag> Zeit
+  - text: nein, da kann ich nicht
+    sense: Absage wegen fehlender Verfügbarkeit zum vorgeschlagenen Zeitpunkt
+- name: Nach freier Zeit an einem Wochentag fragen
+  kind: skill
+  skill:
+    type: construction
+    name: Nach freier Zeit an einem Wochentag fragen
+    description: höfliche Frage nach der Verfügbarkeit an einem bestimmten Tag
+  concepts:
+  - id: haben-sie-am-wochentag-zeit-a95a2f345a
+    aliases:
+    - haben-sie-am-wochentag-zeit-a95a2f345a
+    text: haben Sie am <Wochentag> Zeit
     sense: höfliche Frage nach der Verfügbarkeit an einem bestimmten Tag
     pattern: verb -[nsubj]-> sie; verb -[obl]-> day; day -[case]-> am; verb -[obj]-> zeit; verb << sie; sie << am; am << day; day << zeit
     verb: haben
@@ -100,8 +132,6 @@ concept_sets:
     am: am
     day: <NOUN|PROPN>
     zeit: Zeit
-  - text: nein, da kann ich nicht
-    sense: Absage wegen fehlender Verfügbarkeit zum vorgeschlagenen Zeitpunkt
 - name: Ein Hotelzimmer buchen
   kind: communicative_expression
   concepts:
@@ -150,9 +180,16 @@ concept_sets:
     sense: Frage nach dem Wohnort einer Person
     decomposition: '[wo](concept:wo) [wohnen](concept:wohnen) [Sie](concept:sie-personalpronomen-3)'
 - name: Nach einem Preis fragen
-  kind: communicative_expression
+  kind: skill
+  skill:
+    type: construction
+    name: Nach einem Preis fragen
+    description: konventionelle Frage nach dem Preis eines Gegenstands
   concepts:
-  - text: wie viel kostet <Gegenstand>
+  - id: wie-viel-kostet-gegenstand-8ad6d49fef
+    aliases:
+    - wie-viel-kostet-gegenstand-8ad6d49fef
+    text: wie viel kostet <Gegenstand>
     sense: konventionelle Frage nach dem Preis eines Gegenstands
     decomposition: '[wie viel](concept:wie-viel) kostet <Gegenstand>'
     pattern:
@@ -164,8 +201,12 @@ concept_sets:
     verb: kostet
     item: <NOUN|PROPN|PRON>
 - name: Einen Preis mit kosten angeben
-  kind: communicative_expression
+  kind: skill
   description: Eine feste Preisangabe für einen bereits genannten oder gezeigten Gegenstand; der Betrag wird als Zahl eingesetzt.
+  skill:
+    type: construction
+    name: Einen Preis mit kosten angeben
+    description: Eine feste Preisangabe für einen bereits genannten oder gezeigten Gegenstand; der Betrag wird als Zahl eingesetzt.
   concepts:
   - id: migrated-das-kostet-zahl-euro-2237954bcc
     text: das kostet <Zahl> Euro
@@ -177,9 +218,16 @@ concept_sets:
     num: <NUM>
     euro: Euro
 - name: Sich vorstellen
-  kind: communicative_expression
+  kind: skill
+  skill:
+    type: construction
+    name: Sich vorstellen
+    description: Formel, mit der man sich mit seinem Namen vorstellt
   concepts:
-  - text: ich heiße <Name>
+  - id: ich-heisse-name-1692d38803
+    aliases:
+    - ich-heisse-name-1692d38803
+    text: ich heiße <Name>
     sense: Formel, mit der man sich mit seinem Namen vorstellt
     decomposition: '[ich](concept:ich) [heiße](concept:heißen) <Name>'
     pattern: verb -[nsubj]-> ich; verb -[obj|xcomp|appos|obl]-> name; ich << verb; verb << name
@@ -202,9 +250,16 @@ concept_sets:
   - text: wie sind die Öffnungszeiten
     sense: höfliche Frage nach den Zeiten, zu denen ein Betrieb geöffnet ist
 - name: Nach Hoteleinrichtungen fragen
-  kind: communicative_expression
+  kind: skill
+  skill:
+    type: construction
+    name: Nach Hoteleinrichtungen fragen
+    description: Frage nach dem Vorhandensein einer Einrichtung am aktuellen Ort
   concepts:
-  - text: gibt es hier <Einrichtung>
+  - id: gibt-es-hier-einrichtung-6f55f7b6dc
+    aliases:
+    - gibt-es-hier-einrichtung-6f55f7b6dc
+    text: gibt es hier <Einrichtung>
     sense: Frage nach dem Vorhandensein einer Einrichtung am aktuellen Ort
     pattern: verb -[expl|nsubj]-> es; verb -[advmod]-> hier; verb -[obj]-> item; verb << es; es << hier; hier << item
     verb: gibt
@@ -234,9 +289,16 @@ concept_sets:
     sense: höfliche Frage nach der gewählten Art der Fortbewegung
     decomposition: '[wie](concept:wie) [fahren](concept:fahren) [Sie](concept:sie-personalpronomen-3)'
 - name: Nach einer Eigenschaft fragen
-  kind: communicative_expression
+  kind: skill
+  skill:
+    type: construction
+    name: Nach einer Eigenschaft fragen
+    description: Frage danach, wie ein bereits benannter Ort oder Raum beschaffen ist
   concepts:
-  - text: wie ist <Ort>
+  - id: wie-ist-ort-e1bc2b5f2a
+    aliases:
+    - wie-ist-ort-e1bc2b5f2a
+    text: wie ist <Ort>
     sense: Frage danach, wie ein bereits benannter Ort oder Raum beschaffen ist
     pattern:
       any_of:
@@ -247,9 +309,16 @@ concept_sets:
     ist: ist
     place: <NOUN|PROPN>
 - name: Eine gemeinsame Aktivität vorschlagen
-  kind: communicative_expression
+  kind: skill
+  skill:
+    type: construction
+    name: Eine gemeinsame Aktivität vorschlagen
+    description: Vorschlag, gemeinsam zu einer Aktivität wie Schwimmen zu gehen
   concepts:
-  - text: gehen wir <Infinitiv>
+  - id: gehen-wir-infinitiv-316b82dff4
+    aliases:
+    - gehen-wir-infinitiv-316b82dff4
+    text: gehen wir <Infinitiv>
     sense: Vorschlag, gemeinsam zu einer Aktivität wie Schwimmen zu gehen
     pattern: verb -[nsubj]-> wir; verb -[xcomp]-> action; verb << wir; wir << action
     verb: gehen
@@ -270,9 +339,16 @@ concept_sets:
   - text: ich verstehe nicht
     sense: Mitteilung, dass man das Gesagte nicht versteht
 - name: Das Alter angeben
-  kind: communicative_expression
+  kind: skill
+  skill:
+    type: construction
+    name: Das Alter angeben
+    description: Formel, mit der man sein Alter nennt
   concepts:
-  - text: ich bin <Alter> Jahre alt
+  - id: ich-bin-alter-jahre-alt-273bafbe8e
+    aliases:
+    - ich-bin-alter-jahre-alt-273bafbe8e
+    text: ich bin <Alter> Jahre alt
     sense: Formel, mit der man sein Alter nennt
     decomposition: ich bin <Alter> [Jahre](concept:das-jahr) [alt](concept:alt)
     pattern: alt -[nsubj]-> ich; alt -[cop]-> bin; alt -[obl|nmod|advmod]-> jahre; jahre -[nummod]-> age; ich << bin; bin << age; age << jahre; jahre << alt
@@ -288,6 +364,13 @@ concept_sets:
     text: können Sie mir helfen
     sense: höfliche Bitte an eine formell angesprochene Person, einem bei einer aktuellen Schwierigkeit zu helfen
     decomposition: können Sie mir [helfen](concept:helfen-unterstuetzen)
+- name: Höflich mit kann ich bitte haben um etwas bitten
+  kind: skill
+  skill:
+    type: construction
+    name: Höflich mit kann ich bitte haben um etwas bitten
+    description: höfliche Bitte, einen bezeichneten Gegenstand ausgehändigt zu bekommen
+  concepts:
   - id: gegenstand-erbitten-formell
     text: kann ich bitte <Gegenstand> haben
     sense: höfliche Bitte, einen bezeichneten Gegenstand ausgehändigt zu bekommen
@@ -297,10 +380,17 @@ concept_sets:
     bitte: bitte
     item: <NOUN>
     haben: haben
-- name: Alltagsausdrücke
-  kind: communicative_expression
+- name: Mit ich möchte höflich bestellen
+  kind: skill
+  skill:
+    type: construction
+    name: Mit ich möchte höflich bestellen
+    description: höfliche Bestellung einer Speise oder eines Getränks im Restaurant
   concepts:
-  - text: ich möchte <Speise oder Getränk> bitte
+  - id: ich-möchte-speise-oder-getränk-bitte-0dfab475de
+    aliases:
+    - ich-möchte-speise-oder-getränk-bitte-0dfab475de
+    text: ich möchte <Speise oder Getränk> bitte
     sense: höfliche Bestellung einer Speise oder eines Getränks im Restaurant
     decomposition: '[ich möchte](concept:ich-möchte) <Speise oder Getränk> [bitte](concept:bitte-hoeflich)'
     pattern:
@@ -311,7 +401,17 @@ concept_sets:
     verb: möchte
     item: <NOUN|PROPN>
     bitte: bitte
-  - text: wann fährt <Verkehrsmittel>
+- name: Nach der Abfahrt eines Verkehrsmittels fragen
+  kind: skill
+  skill:
+    type: construction
+    name: Nach der Abfahrt eines Verkehrsmittels fragen
+    description: Frage nach der Abfahrtszeit eines Verkehrsmittels
+  concepts:
+  - id: wann-fährt-verkehrsmittel-8f5f08c46d
+    aliases:
+    - wann-fährt-verkehrsmittel-8f5f08c46d
+    text: wann fährt <Verkehrsmittel>
     sense: Frage nach der Abfahrtszeit eines Verkehrsmittels
     pattern: verb -[advmod]-> wann; verb -[nsubj]-> transport; wann << verb; verb << transport
     wann: wann

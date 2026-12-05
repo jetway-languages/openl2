@@ -3,6 +3,8 @@ from __future__ import annotations
 from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
+import tempfile
+from typing import Any
 
 import yaml
 
@@ -24,6 +26,16 @@ def load_yaml(path: Path) -> dict:
 
 def invalidate_yaml_cache(_path: Path | None = None) -> None:
     _load_yaml_cached.cache_clear()
+
+
+def write_yaml_atomic(path: Path, document: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    serialized = yaml.safe_dump(document, allow_unicode=True, sort_keys=False, width=1000)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        handle.write(serialized)
+        temp_path = Path(handle.name)
+    temp_path.replace(path)
+    invalidate_yaml_cache(path)
 
 
 @lru_cache(maxsize=512)

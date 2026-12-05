@@ -84,7 +84,6 @@ from openl2.courses.lesson_planning import (
     LessonAddress,
     LessonScheduleError,
     compile_lesson_schedule,
-    expansion_recruitment_context,
     lesson_address,
     lesson_annotation_refs,
     prior_level_target_refs,
@@ -99,15 +98,17 @@ from openl2.courses.operations import (
     CreateTaskOp,
     DeleteTaskOp,
     MigrateLevelInventoryOp,
-    MoveExpansionLessonOp,
     MoveInventoryConceptsOp,
     MoveLessonTargetsOp,
     MoveTaskOp,
     Operation,
     OperationError,
+    RecomputeVocabPackAnchorsOp,
     RehomeLessonTargetsOp,
+    RemoveVocabPackOp,
     RenameTaskOp,
     ReorderLessonExerciseOp,
+    ReorderVocabPacksOp,
     ReplaceCourseInventoryOp,
     ReplaceLessonExerciseOp,
     ReplaceMediaLessonOp,
@@ -126,6 +127,7 @@ from openl2.courses.operations import (
     UpdateExerciseTargetsOp,
     UpdateLessonTargetsOp,
     UpdateLevelCriteriaOp,
+    UpsertVocabPackOp,
 )
 from openl2.courses.repository import LevelRepository, write_yaml_atomic
 from openl2.courses.target_authoring import (
@@ -181,6 +183,7 @@ from openl2.courses.task_planning import minimum_new_concepts_for_open_tasks, op
 from openl2.courses.task_state import compute_level_state
 from openl2.courses.task_validation import validate_task_files
 from openl2.courses.validators.task_concept_load import task_concept_load_issues
+from openl2.courses.vocab_packs import VocabPackCategory, vocab_pack_document_payload
 from openl2.courses.workspace import CourseWorkspace, LevelView
 from openl2.languages import resolve_study_language_code
 from openl2.mcp import payloads as wire
@@ -241,6 +244,7 @@ from openl2.mcp.contracts import (
     TaskValidationResponse,
     ValidationGroupResponse,
     ValidationGroupsResponse,
+    VocabPacksResponse,
     WorkspaceContextResponse,
 )
 from openl2.mcp.library_tools import (
@@ -284,7 +288,6 @@ TaskRegister = Literal["informal", "neutral", "formal"]
 
 class TaskConceptInput(ToolInput):
     ref: str
-    extends: str | None = Field(default=None, description="Expansion only: core expression whose already-practiced move this expression varies.")
 
 
 
@@ -322,7 +325,7 @@ class ConceptSelectorInput(ToolInput):
 
 class LessonRefInput(ToolInput):
     task_id: str
-    type: Literal["core", "perform", "role_play", "expansion", "listening", "video", "writing", "reading"]
+    type: Literal["core", "perform", "role_play", "listening", "video", "writing", "reading"]
     name: str | None = None
 
     @model_validator(mode="after")
@@ -331,10 +334,10 @@ class LessonRefInput(ToolInput):
         self.name = self.name.strip() if self.name else None
         if not self.task_id:
             raise ValueError("task_id must be non-empty")
-        if self.type in {"expansion", "listening", "video", "writing", "reading"} and not self.name:
-            raise ValueError("expansion, listening, video, writing and reading lesson references require name")
-        if self.type not in {"expansion", "listening", "video", "writing", "reading"} and self.name:
-            raise ValueError("only expansion, listening, video, writing and reading lesson references may include name")
+        if self.type in {"listening", "video", "writing", "reading"} and not self.name:
+            raise ValueError("listening, video, writing and reading lesson references require name")
+        if self.type not in {"listening", "video", "writing", "reading"} and self.name:
+            raise ValueError("only listening, video, writing and reading lesson references may include name")
         return self
 
     def address(self) -> LessonAddress:
@@ -378,17 +381,9 @@ _TaskExerciseValue = Annotated[
     PresentationTaskExerciseInput | UtteranceTaskExerciseInput,
     Field(discriminator="type"),
 ]
-_ExpansionTaskExerciseValue = Annotated[
-    PresentationTaskExerciseInput | UtteranceTaskExerciseInput,
-    Field(discriminator="type"),
-]
 
 
 class TaskExerciseInput(RootModel[_TaskExerciseValue]):
-    pass
-
-
-class ExpansionTaskExerciseInput(RootModel[_ExpansionTaskExerciseValue]):
     pass
 
 
@@ -446,24 +441,8 @@ class RolePlayTaskLessonInput(ToolInput):
     role_play: TaskRolePlayInput
 
 
-class ExpansionTaskLessonInput(ToolInput):
-    type: Literal["expansion"]
-    introduction: str | None = None
-    name: str
-    title: InstructionalLessonTitle = Field(description="A natural target-language example sentence from this lesson.")
-    concepts: list[str | TaskConceptInput] = Field(
-        default_factory=list,
-        description="Normally 4-7 lexical Concepts or expression variants with extends links to core expressions. No new Skills or communicative capabilities.",
-    )
-    exercises: list[ExpansionTaskExerciseInput] = Field(
-        default_factory=list,
-        description="Lexical practice or expression presentations and annotated focused-recall examples.",
-    )
-    media: list[TaskMediaInput] = Field(default_factory=list)
-
-
 TaskLessonInput = Annotated[
-    CoreTaskLessonInput | PerformTaskLessonInput | RolePlayTaskLessonInput | ExpansionTaskLessonInput,
+    CoreTaskLessonInput | PerformTaskLessonInput | RolePlayTaskLessonInput,
     Field(discriminator="type"),
 ]
 
@@ -574,7 +553,7 @@ class BatchReplaceTaskLessonsInput(ToolInput):
     op: Literal["replace_task_lessons"]
     task_id: str
     lessons: list[Annotated[
-        CoreTaskLessonInput | PerformTaskLessonInput | RolePlayTaskLessonInput | ExpansionTaskLessonInput | ExistingTaskLessonInput,
+        CoreTaskLessonInput | PerformTaskLessonInput | RolePlayTaskLessonInput | ExistingTaskLessonInput,
         Field(discriminator="type"),
     ]]
 
@@ -610,14 +589,6 @@ class BatchSetTextAnalysisInput(ToolInput):
     reason: str = Field(min_length=1)
 
 
-class BatchMoveExpansionLessonInput(ToolInput):
-    op: Literal["move_expansion_lesson"]
-    from_task_id: str
-    expansion_name: str
-    to_task_id: str
-    new_name: str | None = None
-
-
 class BatchRehomeTargetsInput(ToolInput):
     op: Literal["rehome_lesson_targets"]
     from_lesson: LessonRefInput
@@ -644,7 +615,6 @@ RefactorBatchOperationInput = Annotated[
     | BatchSetExerciseOccurrencesInput
     | BatchSetTurnOccurrencesInput
     | BatchSetTextAnalysisInput
-    | BatchMoveExpansionLessonInput
     | BatchRehomeTargetsInput,
     Field(discriminator="op"),
 ]
@@ -656,8 +626,7 @@ RefactorStructuralOperationInput = Annotated[
     | BatchUpdateLessonTargetsInput
     | BatchMoveLessonTargetsInput
     | BatchUpdateExerciseTargetsInput
-    | BatchReorderLessonExerciseInput
-    | BatchMoveExpansionLessonInput,
+    | BatchReorderLessonExerciseInput,
     Field(discriminator="op"),
 ]
 RefactorExerciseOperationInput = Annotated[
@@ -1436,7 +1405,7 @@ def _lesson_payload(source: TaskSource, address: LessonAddress) -> JSON:
     for lesson in document.get("lessons") or []:
         if not isinstance(lesson, dict) or lesson.get("type") != address.type:
             continue
-        if address.type in {"expansion", "listening", "video", "writing", "reading"} and lesson.get("name") != address.name:
+        if address.type in {"listening", "video", "writing", "reading"} and lesson.get("name") != address.name:
             continue
         return lesson
     raise KeyError(f"Lesson not found: {address.key}")
@@ -1448,7 +1417,7 @@ def _schedule_for_level(level_dir: Path):
 
 def _scheduled_lesson_payload(scheduled, loads=None) -> JSON:
     lesson = scheduled.lesson
-    target_refs = [concept.ref for concept in lesson.concepts] if lesson.type in {"core", "expansion"} else []
+    target_refs = [concept.ref for concept in lesson.concepts] if lesson.type == "core" else []
     load = (loads if loads is not None else _source_target_loads(scheduled.source))[scheduled.address.key]
     return {
         "lesson": {
@@ -1462,7 +1431,7 @@ def _scheduled_lesson_payload(scheduled, loads=None) -> JSON:
         "target_refs": target_refs,
         "target_count": load.new_target_count,
         "target_load": load.model_dump(mode="json"),
-        "exercise_count": len(lesson.exercises) if lesson.type in {"core", "expansion"} else 0,
+        "exercise_count": len(lesson.exercises) if lesson.type == "core" else 0,
         "has_scenario": lesson.type == "perform",
         **({"modalities": list(lesson.modalities)} if lesson.type in {"perform", "role_play"} else {}),
     }
@@ -1476,8 +1445,8 @@ def _source_target_loads(source: TaskSource):
 
 
 def _authored_lesson_summary(source: TaskSource, lesson, loads=None) -> JSON:
-    name = lesson.name if lesson.type in {"expansion", "listening", "video", "writing", "reading"} else ""
-    target_refs = [concept.ref for concept in lesson.concepts] if lesson.type in {"core", "expansion"} else []
+    name = lesson.name if lesson.type in {"listening", "video", "writing", "reading"} else ""
+    target_refs = [concept.ref for concept in lesson.concepts] if lesson.type == "core" else []
     load = (loads if loads is not None else _source_target_loads(source))[lesson_address(source, lesson).key]
     return {
         "lesson": {
@@ -1488,7 +1457,7 @@ def _authored_lesson_summary(source: TaskSource, lesson, loads=None) -> JSON:
         "target_refs": target_refs,
         "target_count": load.new_target_count,
         "target_load": load.model_dump(mode="json"),
-        "exercise_count": len(lesson.exercises) if lesson.type in {"core", "expansion"} else 0,
+        "exercise_count": len(lesson.exercises) if lesson.type == "core" else 0,
         "has_scenario": lesson.type == "perform",
         **({"modalities": list(lesson.modalities)} if lesson.type in {"perform", "role_play"} else {}),
     }
@@ -1504,7 +1473,7 @@ def _lesson_availability(level_dir: Path, before: LessonAddress) -> tuple[list[J
 
     owners: dict[str, Any] = {}
     for item in schedule:
-        if item.lesson.type not in {"core", "expansion"}:
+        if item.lesson.type != "core":
             continue
         for concept in item.lesson.concepts:
             owners.setdefault(normalize_course_concept_ref(concept.ref), item)
@@ -1522,8 +1491,6 @@ def _lesson_availability(level_dir: Path, before: LessonAddress) -> tuple[list[J
         owner = owners.get(ref)
         if ref in prior_refs:
             availability = "available_before"
-        elif owner is not None and owner.lesson.type == "expansion" and owner.source.index < target_source.index:
-            availability = "schedulable_before"
         else:
             availability = "unavailable"
         payload: JSON = {
@@ -1547,7 +1514,7 @@ def _lesson_readiness_payload(level_dir: Path, address: LessonAddress) -> JSON:
     _, availability = _lesson_availability(level_dir, address)
     target_refs = (
         {normalize_course_concept_ref(concept.ref) for concept in lesson_document.concepts}
-        if lesson_document.type in {"core", "expansion"}
+        if lesson_document.type == "core"
         else set()
     )
     used_refs = lesson_annotation_refs(lesson_document)
@@ -1630,7 +1597,7 @@ def _task_summary_payload(
     exercise_count, scenario_count = _task_material_counts(source)
     target_concepts = [concept.ref for concept in source.document.concepts]
     loads = loads if loads is not None else _source_target_loads(source)
-    target_loads = [loads[lesson_address(source, lesson).key] for lesson in source.document.lessons if lesson.type in {"core", "expansion"}]
+    target_loads = [loads[lesson_address(source, lesson).key] for lesson in source.document.lessons if lesson.type == "core"]
     new_count = sum(load.new_target_count for load in target_loads)
     review_count = sum(load.review_target_count for load in target_loads)
     payload: JSON = {
@@ -1706,10 +1673,13 @@ def _inspect_task_design_payload(level_dir: Path, source: TaskSource) -> JSON:
     communicative_expression_targets_missing_practice = communicative_expression_practice_gaps(source, catalog=_target_concept_catalog(level_dir))
     loads = _source_target_loads(source)
     lesson_targets = [
-        _authored_lesson_summary(source, lesson, loads) for lesson in source.document.lessons if lesson.type in {"core", "expansion"}
+        _authored_lesson_summary(source, lesson, loads) for lesson in source.document.lessons if lesson.type == "core"
     ]
     practice_lessons = [lesson for lesson in source.document.lessons if lesson.type in {"perform", "role_play"}]
     perform_lesson_count = sum(lesson.type == "perform" for lesson in practice_lessons)
+    core_new_count = sum(
+        int(item.get("new_target_count", 0)) for item in lesson_targets if item.get("lesson_type") == "core"
+    )
     return {
         "task_id": source.task_id,
         "outcome": source.document.outcome,
@@ -1717,6 +1687,7 @@ def _inspect_task_design_payload(level_dir: Path, source: TaskSource) -> JSON:
             "lifetime_target_count": sum(item["target_count"] for item in lesson_targets),
             "targets_by_lesson": lesson_targets,
         },
+        "spare_target_capacity": max(0, 7 - core_new_count),
         "material_counts": {
             "exercise_count": len(exercises),
             "scenario_count": len(scenarios),
@@ -2002,7 +1973,7 @@ def _task_state_payload(level_dir: Path, before_task: str = "") -> JSON:
         normalize_course_concept_ref(concept.ref)
         for source in _task_sources(level_dir)
         for lesson in source.document.lessons
-        if lesson.type in {"core", "expansion"}
+        if lesson.type == "core"
         for concept in lesson.concepts
     }
     covered_refs = expand_same_identity_refs(set(state.introduced_concepts), known_concepts)
@@ -2264,7 +2235,7 @@ def _task_validation_snapshots(workspace: CourseWorkspace, task_ids: list[str] |
 
 def _lesson_target_stats(level_dir: Path, address: LessonAddress) -> JSON:
     _source, lesson = resolve_lesson(_task_sources(level_dir), address)
-    refs = [concept.ref for concept in lesson.concepts] if lesson.type in {"core", "expansion"} else []
+    refs = [concept.ref for concept in lesson.concepts] if lesson.type == "core" else []
     owning_skills: list[str] = []
     catalog = _target_concept_catalog(level_dir)
     for ref in refs:
@@ -2282,7 +2253,7 @@ def _lesson_target_stats(level_dir: Path, address: LessonAddress) -> JSON:
 
 def _exercise_target_stats(level_dir: Path, address: LessonAddress, exercise_id: str) -> JSON:
     _source, lesson = resolve_lesson(_task_sources(level_dir), address)
-    if lesson.type not in {"core", "expansion"}:
+    if lesson.type != "core":
         raise KeyError(f"{lesson.type.title()} lessons have no exercises: {address.key}")
     matches = [exercise for exercise in lesson.exercises if exercise.id == exercise_id]
     if len(matches) != 1:
@@ -2297,7 +2268,7 @@ def _task_exercise_summary(level_dir: Path, task_id: str, exercise_id: str) -> J
         raise KeyError(f"BackgroundJob not found: {task_id}")
     matches: list[JSON] = []
     for lesson in source.document.lessons:
-        if lesson.type not in {"core", "expansion"}:
+        if lesson.type != "core":
             continue
         for position, exercise in enumerate(lesson.exercises, start=1):
             if exercise.id != exercise_id:
@@ -2310,7 +2281,7 @@ def _task_exercise_summary(level_dir: Path, task_id: str, exercise_id: str) -> J
                     "lesson": {
                         "task_id": task_id,
                         "type": lesson.type,
-                        **({"name": lesson.name} if lesson.type in {"expansion", "listening", "video", "writing", "reading"} else {}),
+                        **({"name": lesson.name} if lesson.type in {"listening", "video", "writing", "reading"} else {}),
                     },
                 }
             )
@@ -2326,7 +2297,7 @@ def _generate_task_exercise_id(level_dir: Path, task_id: str) -> str:
     existing = {
         exercise.id
         for lesson in source.document.lessons
-        if lesson.type in {"core", "expansion"}
+        if lesson.type == "core"
         for exercise in lesson.exercises
         if exercise.id
     }
@@ -3918,12 +3889,12 @@ def list_level_concepts(
     occurrence_count = 0
     for source in _task_sources(resolved):
         for lesson in source.document.lessons:
-            if lesson.type not in {"core", "expansion"}:
+            if lesson.type != "core":
                 continue
             lesson_payload = {
                 "task_id": source.task_id,
                 "type": lesson.type,
-                **({"name": lesson.name} if lesson.type in {"expansion", "listening", "video", "writing", "reading"} else {}),
+                **({"name": lesson.name} if lesson.type in {"listening", "video", "writing", "reading"} else {}),
             }
             for declaration in lesson.concepts:
                 ref = normalize_course_concept_ref(declaration.ref)
@@ -4030,13 +4001,12 @@ def list_tasks(
 
 
 def inspect_task_arc(course: str, level: str, task_id: str, track: str = "") -> TaskArcResponse:
-    """Return one capability's authored lessons, compiled positions, and expansion reuse."""
+    """Return one capability's authored lessons and compiled positions."""
     workspace, resolved = _resolve_focus(course, level, track=track)
     sources = _task_sources(resolved)
     source = next((candidate for candidate in sources if candidate.task_id == task_id), None)
     if source is None:
         raise KeyError(f"BackgroundJob not found: {task_id}")
-    source_index = sources.index(source)
     schedule = compile_lesson_schedule(sources)
     return {
         **_context_payload(course, workspace),
@@ -4044,7 +4014,6 @@ def inspect_task_arc(course: str, level: str, task_id: str, track: str = "") -> 
         "outcome": source.document.outcome,
         "document": task_document_payload(source.document),
         "compiled_lessons": [_scheduled_lesson_payload(item) for item in schedule if item.source.task_id == task_id],
-        "expansion_recruitment": expansion_recruitment_context(source, sources[source_index + 1 :]),
     }
 
 
@@ -4098,31 +4067,6 @@ def inspect_task_design(course: str, level: str, task_id: str, track: str = "") 
     }
 
 
-def _maximum_expansion_run(schedule: list[Any]) -> tuple[int, list[JSON]]:
-    maximum = 0
-    runs: list[JSON] = []
-    start = 0
-    while start < len(schedule):
-        if schedule[start].lesson.type != "expansion":
-            start += 1
-            continue
-        end = start
-        while end < len(schedule) and schedule[end].lesson.type == "expansion":
-            end += 1
-        run = schedule[start:end]
-        maximum = max(maximum, len(run))
-        runs.append(
-            {
-                "start_order": run[0].course_order,
-                "end_order": run[-1].course_order,
-                "count": len(run),
-                "lesson_keys": [item.address.key for item in run],
-            }
-        )
-        start = end
-    return maximum, runs
-
-
 def _level_design_payload(
     level_dir: Path,
     *,
@@ -4134,7 +4078,6 @@ def _level_design_payload(
     context = resolve_level_context(level_dir)
     schedule = compile_lesson_schedule(sources, inventory=context.target_inventory)
     loads = lesson_target_loads(sources, inventory=context.target_inventory, prior_refs=prior_level_target_refs(level_dir))
-    maximum_expansion_run, expansion_runs = _maximum_expansion_run(schedule)
     validation = validation or _validate_task_material_payload(level_dir)
     concept_catalog = concept_catalog or _target_concept_catalog(level_dir)
     issues_by_task: dict[str, list[JSON]] = {}
@@ -4148,12 +4091,8 @@ def _level_design_payload(
         rule = str(issue.get("rule") or "unknown")
         validation_rule_counts[rule] = validation_rule_counts.get(rule, 0) + 1
     tasks: list[JSON] = []
-    unrecruited: list[JSON] = []
-    for source_index, source in enumerate(sources):
+    for source in sources:
         core = source.document.core_lesson
-        expansions = list(source.document.expansion_lessons)
-        recruitment = expansion_recruitment_context(source, sources[source_index + 1 :])
-        unrecruited.extend({"task_id": source.task_id, **item} for item in recruitment if not item["has_downstream_recruitment"])
         scenarios = source.document.scenarios
         tasks.append(
             {
@@ -4162,8 +4101,6 @@ def _level_design_payload(
                 "outcome": source.document.outcome,
                 "core_target_count": loads[lesson_address(source, core).key].new_target_count if core is not None else 0,
                 "core_target_load": loads[lesson_address(source, core).key].model_dump(mode="json") if core is not None else LessonTargetLoad().model_dump(mode="json"),
-                "expansion_count": len(expansions),
-                "expansion_target_count": sum(loads[lesson_address(source, lesson).key].new_target_count for lesson in expansions),
                 "practice_lesson_types": [lesson.type for lesson in source.document.lessons if lesson.type in {"perform", "role_play"}],
                 "scenario_learner_turn_counts": [
                     sum(turn.role.strip().casefold() == "learner" for turn in scenario.turns) for scenario in scenarios
@@ -4179,10 +4116,7 @@ def _level_design_payload(
             "core_lesson_count": sum(lesson.lesson.type == "core" for lesson in schedule),
             "perform_lesson_count": sum(lesson.lesson.type == "perform" for lesson in schedule),
             "role_play_lesson_count": sum(lesson.lesson.type == "role_play" for lesson in schedule),
-            "expansion_lesson_count": sum(lesson.lesson.type == "expansion" for lesson in schedule),
-            "maximum_consecutive_expansions": maximum_expansion_run,
             "core_target_outlier_count": sum(task["core_target_count"] > 7 for task in tasks),
-            "unrecruited_expansion_count": len(unrecruited),
             "validation_status": validation["validation_status"],
             "validation_issue_count": validation["issue_count"],
             "validation_error_count": validation["error_count"],
@@ -4191,15 +4125,13 @@ def _level_design_payload(
             "validation_scope": validation_scope,
         },
         "core_target_outliers": [task for task in tasks if task["core_target_count"] > 7],
-        "unrecruited_expansions": unrecruited,
-        "expansion_runs": expansion_runs,
         "tasks": tasks,
         "schedule": [_scheduled_lesson_payload(item, loads) for item in schedule],
     }
 
 
 def inspect_level_design(course: str, level: str, track: str = "") -> LevelDesignResponse:
-    """Inspect level-wide load, Perform support, expansion recruitment, and compiled schedule."""
+    """Inspect level-wide load, Perform support, and compiled schedule."""
     workspace, resolved = _resolve_focus(course, level, track=track)
     context = resolve_level_context(resolved)
     sources = list(_task_sources(resolved))
@@ -4224,7 +4156,6 @@ def get_task_authoring_context(
     include_document: bool = False,
     include_lesson_readiness: bool = False,
     include_design: bool = False,
-    include_expansion_recruitment: bool = False,
     include_validation_issues: bool = False,
     include_audit_details: bool = False,
 ) -> TaskAuthoringContextResponse:
@@ -4235,12 +4166,11 @@ def get_task_authoring_context(
     if source is None:
         raise KeyError(f"BackgroundJob not found: {task_id}")
     sources = _task_sources(resolved)
-    source_index = next(index for index, candidate in enumerate(sources) if candidate.task_id == source.task_id)
     lesson_addresses = [
         LessonAddress(
             task_id=source.task_id,
             type=lesson.type,
-            name=lesson.name if lesson.type in {"expansion", "listening", "video", "writing", "reading"} else "",
+            name=lesson.name if lesson.type in {"listening", "video", "writing", "reading"} else "",
         )
         for lesson in source.document.lessons
     ]
@@ -4285,8 +4215,6 @@ def get_task_authoring_context(
         payload["lesson_readiness"] = [_lesson_readiness_payload(resolved, address) for address in lesson_addresses]
     if include_design:
         payload["design"] = _inspect_task_design_payload(resolved, source)
-    if include_expansion_recruitment:
-        payload["expansion_recruitment"] = expansion_recruitment_context(source, sources[source_index + 1 :])
     if include_audit_details:
         payload["audit"]["statuses"] = audit_status_records
         payload["audit"]["findings"] = _findings_for_task_checks(resolved, source.task_id, related_check_ids)
@@ -4354,7 +4282,7 @@ def propose_concept_placement(
     limit: int = 5,
     track: str = "",
 ) -> ConceptPlacementResponse:
-    """Propose transparent core, expansion, downstream, or new-task placements without writing."""
+    """Propose transparent core, vocab-pack, downstream, or new-task placements without writing."""
     workspace, resolved = _resolve_focus(course, level, track=track)
     normalized = list(dict.fromkeys(normalize_course_concept_ref(ref) for ref in concept_refs))
     if not normalized:
@@ -4390,7 +4318,7 @@ def propose_concept_placement(
                         "lesson": {
                             "task_id": source.task_id,
                             "type": lesson.type,
-                            **({"name": lesson.name} if lesson.type in {"expansion", "listening", "video", "writing", "reading"} else {}),
+                            **({"name": lesson.name} if lesson.type in {"listening", "video", "writing", "reading"} else {}),
                         },
                         "concept_refs": sorted(used_refs),
                     }
@@ -4407,10 +4335,10 @@ def propose_concept_placement(
             recommended_tool = "apply_set_core_lesson"
             suggested_lesson = {"task_id": source.task_id, "type": "core"}
         elif all_lexical and source.document.practice_lesson is not None:
-            placement = "expansion"
-            reason = "Lexical range could widen this achieved capability, subject to the honest-home audit."
-            recommended_tool = "apply_add_expansion_lesson"
-            suggested_lesson = {"task_id": source.task_id, "type": "expansion", "name": "<choose-a-stable-name>"}
+            placement = "vocab_pack"
+            reason = "Lexical range can be placed in a level Vocab Pack unlocked after this task."
+            recommended_tool = "apply_upsert_vocab_pack"
+            suggested_lesson = None
         else:
             placement = "core_or_new_task"
             reason = "Structural concepts must be load-bearing in a capability core; otherwise create a new task."
@@ -4426,7 +4354,7 @@ def propose_concept_placement(
                 "suggested_lesson": suggested_lesson,
                 "recommended_tool": recommended_tool,
                 "recruited_by": recruited_by,
-                "requires_judgment": placement in {"expansion", "core_or_new_task"},
+                "requires_judgment": placement in {"vocab_pack", "core_or_new_task"},
             }
         )
     candidates.sort(key=lambda item: (-float(item["score"]), str(item["task_id"])))
@@ -4440,10 +4368,6 @@ def propose_concept_placement(
             "placement": "new_task",
             "recommended_when": "The concepts imply a recognizable performance outcome not owned by an existing task.",
         },
-        "expansion_audit_question": (
-            "Would a learner reasonably revisit this capability specifically to gain range in these concepts, "
-            "or is this merely the first generic frame capable of containing them?"
-        ),
     }
 
 
@@ -5089,7 +5013,7 @@ def apply_set_concept_dose_override(
     level: str,
     task_id: str,
     override: ConceptDoseOverride | None,
-    lesson_type: Literal["task", "core", "expansion"] = "task",
+    lesson_type: Literal["task", "core"] = "task",
     lesson_name: str = "",
     track: str = "",
 ) -> TaskMutationResponse:
@@ -5287,7 +5211,7 @@ def _new_dialogue_errors(
             # The introduction planner also reports per-exercise failures. These
             # units are unchanged when the edit only replaces dialogue material.
             details = issue.details or {}
-            if not details.get("exercise_id") or details.get("lesson_type") not in {"core", "expansion"}:
+            if not details.get("exercise_id") or details.get("lesson_type") != "core":
                 return None
         elif changed_listening is None:
             if address["lesson_type"] == "perform" and address.get("turn_index") not in unchanged_turns:
@@ -5390,7 +5314,6 @@ def _apply_edit_task_patch(
                     "task-practice-missing",
                     "task-communicative-expression-practice-missing",
                     "task-core-concept-dose",
-                    "task-expansion-concept-dose",
                 }
             ]
             if refactor is not None
@@ -5712,7 +5635,7 @@ def _stable_task_lesson_payloads(
     for lesson in payloads:
         for exercise in lesson.get("exercises", []):
             if not str(exercise.get("id") or "").strip():
-                raise ValueError("replace_task_lessons requires stable IDs on every Core and Expansion exercise")
+                raise ValueError("replace_task_lessons requires stable IDs on every Core exercise")
     task_payload = task_document_payload(source.document)
     task_payload["lessons"] = payloads
     resolver = _resolver or CourseConceptReferenceResolver(workspace.focus_view.context().target_inventory)
@@ -5891,16 +5814,6 @@ def _compile_refactor_batch_operations(
                 level=workspace.focus,
                 insert=item.insert,
             ))
-        elif isinstance(item, BatchMoveExpansionLessonInput):
-            operations.append(
-                MoveExpansionLessonOp(
-                    from_task_id=canonical(item.from_task_id),
-                    expansion_name=item.expansion_name.strip(),
-                    to_task_id=canonical(item.to_task_id),
-                    new_name=(item.new_name or "").strip(),
-                    level=workspace.focus,
-                )
-            )
         elif isinstance(item, BatchRehomeTargetsInput):
             source = batch_address(item.from_lesson)
             destination = batch_address(item.to_lesson)
@@ -5964,8 +5877,6 @@ def _level_authoring_content_hash(workspace: CourseWorkspace) -> str:
 def _schedule_diff(before: list[Any], after: list[Any]) -> JSON:
     before_positions = {item.address.key: item.course_order for item in before}
     after_positions = {item.address.key: item.course_order for item in after}
-    before_run, _ = _maximum_expansion_run(before)
-    after_run, _ = _maximum_expansion_run(after)
     keys = sorted(set(before_positions) | set(after_positions))
     changes = [
         {
@@ -5979,8 +5890,6 @@ def _schedule_diff(before: list[Any], after: list[Any]) -> JSON:
     return {
         "before_lesson_count": len(before),
         "after_lesson_count": len(after),
-        "before_maximum_consecutive_expansions": before_run,
-        "after_maximum_consecutive_expansions": after_run,
         "changed_position_count": len(changes),
         "changed_positions": changes,
     }
@@ -6014,7 +5923,6 @@ def _dependent_validation_task_ids(
         "move_task",
         "update_lesson_targets",
         "move_lesson_targets",
-        "move_expansion_lesson",
         "rehome_lesson_targets",
         "replace_task_lessons",
         "set_refactor_text_analysis",
@@ -6152,7 +6060,7 @@ def prepare_refactor_lessons(
 
     Use {type: existing, index: N} to retain any current lesson's full content,
     including Listening/Video, then combine with prepare_refactor_media_lessons
-    to replace media in the same atomic batch. Each Core/Expansion exercise
+    to replace media in the same atomic batch. Each Core exercise
     needs a stable ID. Pass batch_id to
     apply_refactor_batch. Handles expire after an hour or a server restart.
     """
@@ -6430,10 +6338,8 @@ def _address_refactor_issues(issues: list[ValidationIssue], sources: list[TaskSo
                 lesson = source.document.lessons[lesson_index - 1]
                 payload["lesson_index"] = lesson_index
                 payload["lesson"] = {"task_id": source.task_id, "type": lesson.type}
-                if lesson.type == "expansion":
-                    payload["lesson"]["name"] = lesson.name
                 exercise_match = re.search(r"exercises\[(\d+)\]", fragment)
-                if exercise_match and lesson.type in {"core", "expansion"}:
+                if exercise_match and lesson.type == "core":
                     index = int(exercise_match[1])
                     if 1 <= index <= len(lesson.exercises):
                         payload["exercise_id"] = lesson.exercises[index - 1].id
@@ -6709,34 +6615,6 @@ def _apply_refactor_batch(
     }
 
 
-def apply_move_expansion_lesson(
-    course: str,
-    level: str,
-    from_task_id: str,
-    expansion_name: str,
-    to_task_id: str,
-    new_name: str = "",
-    skip_audit: bool = False,
-    refactor_id: str = "",
-    track: str = "",
-) -> TaskMutationResponse:
-    """Atomically move a complete expansion lesson, including exercises and media."""
-    workspace = _resolve_course(course, level, track=track)
-    operation = MoveExpansionLessonOp(
-        from_task_id=_canonical_batch_task_id(workspace, from_task_id),
-        expansion_name=expansion_name.strip(),
-        to_task_id=_canonical_batch_task_id(workspace, to_task_id),
-        new_name=new_name.strip(),
-        level=workspace.focus,
-    )
-    return _apply_validated_task_operation(
-        workspace,
-        operation,
-        skip_audit=skip_audit,
-        refactor_id=refactor_id,
-    )
-
-
 def apply_rehome_targets(
     course: str,
     level: str,
@@ -6760,7 +6638,7 @@ def apply_rehome_targets(
     reserved_ids = {
         exercise.id
         for lesson in destination_document.document.lessons
-        if lesson.type in {"core", "expansion"}
+        if lesson.type == "core"
         for exercise in lesson.exercises
         if exercise.id
     }
@@ -7007,9 +6885,6 @@ def apply_replace_task_lessons(
     With auto_annotate enabled, OpenL2 fills unambiguous literal target spans.
     Ambiguous or unmatched learner-facing text still requires explicit
     annotated_text from the client.
-
-    Expansion lessons require 4-7 lexical targets or expression variants of core moves.
-    Expression targets require extends, a presentation explaining use/register, and focused recall material.
     """
     raw_patch: dict[str, Any] = {"lessons": lessons}
     try:
@@ -7068,7 +6943,7 @@ def _replace_addressed_lesson(
                 candidate.get("type") == address.type
                 or (address.type in {"perform", "role_play"} and candidate.get("type") in {"perform", "role_play"})
             )
-            and (address.type not in {"expansion", "listening", "video", "writing", "reading"} or candidate.get("name") == address.name)
+            and (address.type not in {"listening", "video", "writing", "reading"} or candidate.get("name") == address.name)
         ),
         None,
     )
@@ -7090,16 +6965,13 @@ def _replace_addressed_lesson(
     elif address.type == "core":
         lessons.insert(0, lesson_payload)
     elif address.type in {"listening", "video"}:
-        position = next((i for i, candidate in enumerate(lessons) if candidate.get("type") in {"perform", "role_play", "expansion"}), len(lessons))
+        position = next((i for i, candidate in enumerate(lessons) if candidate.get("type") in {"perform", "role_play"}), len(lessons))
         lessons.insert(position, lesson_payload)
     elif address.type in {"perform", "role_play"}:
         core_index = next((index for index, candidate in enumerate(lessons) if candidate.get("type") == "core"), -1)
         position = core_index + 1
         while position < len(lessons) and lessons[position].get("type") in {"listening", "video"}:
             position += 1
-        lessons.insert(position, lesson_payload)
-    elif address.type in {"writing", "reading"}:
-        position = next((i for i, candidate in enumerate(lessons) if candidate.get("type") == "expansion"), len(lessons))
         lessons.insert(position, lesson_payload)
     else:
         lessons.append(lesson_payload)
@@ -7129,7 +7001,7 @@ def apply_set_reading_lesson(
     Annotate passage and target-language question/answer fields. Reference answers
     must be grounded in the passage; evidence offsets are not required. Instruction-language fields
     have no Concept spans. Assess meaning, not copying or grammatical production.
-    Preserve other lessons and omitted introduction; insert before Expansion.
+    Preserve other lessons and omitted introduction.
     """
     try:
         payload = _coerce_tool_input(ReadingTaskLesson, lesson).model_dump(exclude_unset=True, by_alias=True)
@@ -7155,7 +7027,7 @@ def apply_set_writing_lesson(
     """Set a named Writing assignment using prepared language; preserve other lessons.
 
     Use instruction-language prompt and annotated target-language support_blocks.
-    New Writing lessons precede the first Expansion. Omitted existing introduction
+    Omitted existing introduction
     and support_blocks are preserved; send explicit empty values to clear them.
     """
     try:
@@ -7315,107 +7187,151 @@ def apply_set_role_play_lesson(
     )
 
 
-def apply_edit_expansion_lesson(
+def get_vocab_packs(
     course: str,
-    level: str,
-    task_id: str,
-    expansion_name: str,
-    lesson: ExpansionTaskLessonInput,
-    auto_annotate: bool = True,
-    skip_audit: bool = False,
-    refactor_id: str = "",
+    level: str = "",
+    include_exercises: bool = False,
     track: str = "",
-) -> TaskMutationResponse:
-    """Replace an expansion with lexical targets or evidenced expression variants."""
-    try:
-        payload = _input_payload(ExpansionTaskLessonInput, lesson)
-    except ValidationError as exc:
-        return _validation_error_response(exc)
-    return _replace_addressed_lesson(
-        course,
-        level,
-        task_id,
-        address=LessonAddress(task_id=task_id, type="expansion", name=expansion_name.strip()),
-        lesson_payload=payload,
-        insert_if_missing=False,
-        auto_annotate=auto_annotate,
-        skip_audit=skip_audit,
-        track=track,
-        refactor_id=refactor_id,
-        refactor_operation="edit_expansion_lesson",
-    )
-
-
-def apply_remove_expansion_lesson(
-    course: str,
-    level: str,
-    task_id: str,
-    expansion_name: str,
-    skip_audit: bool = False,
-    refactor_id: str = "",
-    track: str = "",
-) -> TaskMutationResponse:
-    """Remove one expansion lesson without changing the task's core or perform lessons."""
-    return _replace_addressed_lesson(
-        course,
-        level,
-        task_id,
-        address=LessonAddress(task_id=task_id, type="expansion", name=expansion_name.strip()),
-        lesson_payload=None,
-        insert_if_missing=False,
-        auto_annotate=False,
-        skip_audit=skip_audit,
-        track=track,
-        refactor_id=refactor_id,
-        refactor_operation="remove_expansion_lesson",
-    )
-
-
-def apply_add_expansion_lesson(
-    course: str,
-    level: str,
-    task_id: str,
-    lesson: ExpansionTaskLessonInput,
-    auto_annotate: bool = True,
-    skip_audit: bool = False,
-    refactor_id: str = "",
-    track: str = "",
-) -> TaskMutationResponse:
-    """Append an expansion with lexical targets or evidenced expression variants."""
-    try:
-        lesson_input = cast(ExpansionTaskLessonInput, _coerce_tool_input(ExpansionTaskLessonInput, lesson))
-    except ValidationError as exc:
-        return _validation_error_response(exc)
-    logger.info(
-        "tool apply_add_expansion_lesson course=%s track=%s level=%s task_id=%s name=%s",
-        course,
-        track,
-        level,
-        task_id,
-        lesson_input.name,
-    )
+) -> VocabPacksResponse:
+    """List optional off-spine Vocab Packs (topical and exam) for a course level."""
     workspace, resolved = _resolve_focus(course, level, track=track)
-    source = _task_source_lookup(resolved, task_id)
-    if source is None:
-        return {**_context_payload(course, workspace), "ok": False, "validation_errors": [f"BackgroundJob '{task_id}' not found"]}
-    if any(candidate.type == "expansion" and candidate.name == lesson_input.name for candidate in source.document.lessons):
-        return {
-            **_context_payload(course, workspace),
-            "ok": False,
-            "validation_errors": [f"Expansion lesson '{lesson_input.name}' already exists on task '{task_id}'"],
+    repository = LevelRepository(resolved)
+    loaded = repository.load_level_vocab_packs(required=False)
+    items: list[JSON] = []
+    for pack_source in loaded.packs:
+        doc = pack_source.document
+        rendered = vocab_pack_document_payload(doc)
+        entry: JSON = {
+            "pack": doc.pack,
+            "title": doc.title,
+            "topic": doc.topic,
+            "category": doc.category,
+            "after_task": doc.after_task,
+            "slot_refs": list(doc.slot_refs),
+            "concept_count": len(doc.concepts),
+            "concepts": list(rendered["concepts"]),
+            "exercise_count": len(doc.exercises),
         }
-    return _replace_addressed_lesson(
-        course,
-        level,
-        task_id,
-        address=LessonAddress(task_id=task_id, type="expansion", name=lesson_input.name),
-        lesson_payload=lesson_input.model_dump(mode="json", by_alias=True, exclude_none=True, exclude_unset=True),
-        insert_if_missing=True,
-        auto_annotate=auto_annotate,
+        if include_exercises:
+            entry["exercises"] = list(rendered.get("exercises") or [])
+        items.append(entry)
+    return {
+        **_context_payload(course, workspace),
+        "content_hash": course_authoring_content_hash(workspace.course_dir),
+        "pack_count": len(items),
+        "vocab_packs": items,
+    }
+
+
+def apply_upsert_vocab_pack(
+    course: str,
+    level: str,
+    expected_content_hash: str,
+    pack_id: str,
+    title: InstructionalLessonTitle,
+    topic: str,
+    category: VocabPackCategory,
+    after_task: str,
+    concepts: list[str],
+    exercises: list[PresentationTaskExerciseInput | UtteranceTaskExerciseInput] | None = None,
+    slot_refs: list[str] | None = None,
+    skip_audit: bool = False,
+    refactor_id: str = "",
+    track: str = "",
+) -> TaskMutationResponse:
+    """Create or replace an optional off-spine Vocab Pack (topical or exam)."""
+    workspace = _resolve_course(course, level, track=track)
+    exercise_payloads = tuple(
+        item.model_dump(mode="json", exclude_none=True, exclude_unset=True)
+        for item in (exercises or ())
+    )
+    operation = UpsertVocabPackOp(
+        pack_id=pack_id.strip(),
+        title=str(title).strip(),
+        topic=topic.strip(),
+        category=category,
+        after_task=_canonical_batch_task_id(workspace, after_task),
+        concepts=tuple(c.strip() for c in concepts if c.strip()),
+        exercises=exercise_payloads,
+        slot_refs=tuple(s.strip() for s in (slot_refs or ()) if s.strip()),
+        expected_content_hash=expected_content_hash.strip(),
+        level=workspace.focus,
+    )
+    return _apply_validated_task_operation(
+        workspace,
+        operation,
         skip_audit=skip_audit,
-        track=track,
         refactor_id=refactor_id,
-        refactor_operation="add_expansion_lesson",
+    )
+
+
+def apply_remove_vocab_pack(
+    course: str,
+    level: str,
+    expected_content_hash: str,
+    pack_id: str,
+    skip_audit: bool = False,
+    refactor_id: str = "",
+    track: str = "",
+) -> TaskMutationResponse:
+    """Delete an optional off-spine Vocab Pack from a level."""
+    workspace = _resolve_course(course, level, track=track)
+    operation = RemoveVocabPackOp(
+        pack_id=pack_id.strip(),
+        expected_content_hash=expected_content_hash.strip(),
+        level=workspace.focus,
+    )
+    return _apply_validated_task_operation(
+        workspace,
+        operation,
+        skip_audit=skip_audit,
+        refactor_id=refactor_id,
+    )
+
+
+def apply_reorder_vocab_packs(
+    course: str,
+    level: str,
+    expected_content_hash: str,
+    pack_ids: list[str],
+    skip_audit: bool = False,
+    refactor_id: str = "",
+    track: str = "",
+) -> TaskMutationResponse:
+    """Reorder optional Vocab Packs in vocab_packs.yaml."""
+    workspace = _resolve_course(course, level, track=track)
+    operation = ReorderVocabPacksOp(
+        pack_ids=tuple(pid.strip() for pid in pack_ids if pid.strip()),
+        expected_content_hash=expected_content_hash.strip(),
+        level=workspace.focus,
+    )
+    return _apply_validated_task_operation(
+        workspace,
+        operation,
+        skip_audit=skip_audit,
+        refactor_id=refactor_id,
+    )
+
+
+def apply_recompute_vocab_pack_anchors(
+    course: str,
+    level: str,
+    expected_content_hash: str,
+    skip_audit: bool = False,
+    refactor_id: str = "",
+    track: str = "",
+) -> TaskMutationResponse:
+    """Recompute and advance invalidated after_task anchors across a level's Vocab Packs."""
+    workspace = _resolve_course(course, level, track=track)
+    operation = RecomputeVocabPackAnchorsOp(
+        expected_content_hash=expected_content_hash.strip(),
+        level=workspace.focus,
+    )
+    return _apply_validated_task_operation(
+        workspace,
+        operation,
+        skip_audit=skip_audit,
+        refactor_id=refactor_id,
     )
 
 
@@ -8564,7 +8480,6 @@ def create_server() -> FastMCP:
     register_tool(apply_delete_task, category="edit")
     register_tool(apply_update_lesson_targets, category="edit")
     register_tool(apply_move_lesson_targets, category="edit")
-    register_tool(apply_move_expansion_lesson, category="edit")
     register_tool(apply_rehome_targets, category="edit")
     register_tool(prepare_refactor_operations, category="edit")
     register_tool(prepare_refactor_exercises, category="edit")
@@ -8587,9 +8502,11 @@ def create_server() -> FastMCP:
     register_tool(apply_set_core_lesson, category="edit")
     register_tool(apply_set_perform_lesson, category="edit")
     register_tool(apply_set_role_play_lesson, category="edit")
-    register_tool(apply_add_expansion_lesson, category="edit")
-    register_tool(apply_edit_expansion_lesson, category="edit")
-    register_tool(apply_remove_expansion_lesson, category="edit")
+    register_tool(get_vocab_packs, category="inspect")
+    register_tool(apply_upsert_vocab_pack, category="edit")
+    register_tool(apply_remove_vocab_pack, category="edit")
+    register_tool(apply_reorder_vocab_packs, category="edit")
+    register_tool(apply_recompute_vocab_pack_anchors, category="edit")
     register_tool(apply_replace_task_lessons, category="edit")
     register_tool(apply_move_task, category="edit")
     register_tool(check_course_health, category="check")

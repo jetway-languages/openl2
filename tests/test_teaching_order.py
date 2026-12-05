@@ -19,7 +19,7 @@ def _presentation(ref: str, uses: tuple[str, ...] = (), *, jointly: tuple[str, .
             "presentation_concepts": [ref, *jointly], "explanation": f"Teach {ref}."}
 
 
-def _course(tmp_path: Path, exercises: list[dict], *, expansions: list[dict] | None = None) -> Path:
+def _course(tmp_path: Path, exercises: list[dict]) -> Path:
     root = tmp_path / "courses" / "closure"
     root.mkdir(parents=True)
     documents = {
@@ -30,9 +30,7 @@ def _course(tmp_path: Path, exercises: list[dict], *, expansions: list[dict] | N
                 {"id": ref, "text": ref.upper(), "sense": f"expression {ref}"} for ref in "abcdefgh"]}]},
         "tasks.yaml": {"tasks": ["test"]},
         "tasks/test.yaml": {"task": "test", "outcome": "Use the expressions.", "lessons": [
-            {"type": "core", "title": "A", "concepts": list("abcd"), "exercises": exercises},
-            * ([{"type": "perform", "scenario": {"title": "Use the expressions."}}] if expansions else []),
-            * (expansions or [])]},
+            {"type": "core", "title": "A", "concepts": list("abcd"), "exercises": exercises}]},
     }
     for name, value in documents.items():
         path = root / name
@@ -96,16 +94,6 @@ def test_open_background_does_not_waive_dependencies_between_owned_targets(tmp_p
     data["validation_closure"] = closure
     path.write_text(yaml.safe_dump(data))
     assert len(_issues(root)) == 1
-
-
-def test_core_cannot_consume_a_later_expansion_target(tmp_path: Path) -> None:
-    expansion = {"type": "expansion", "name": "extra", "title": "E", "concepts": list("efgh"),
-                 "exercises": [_presentation(ref) for ref in "efgh"]}
-    root = _course(tmp_path, [_presentation("a", ("e",)), *[_presentation(ref) for ref in "bcd"]], expansions=[expansion])
-    issues = _issues(root)
-    assert any(issue.rule == "task-lesson-order-cycle" for issue in issues)
-    for issue in issues:
-        TaskValidationIssue.model_validate(_task_material_issue_payload(issue))
 
 
 def test_reteaching_does_not_forget_an_earlier_introduction(tmp_path: Path) -> None:

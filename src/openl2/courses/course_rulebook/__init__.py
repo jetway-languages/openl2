@@ -20,6 +20,7 @@ RuleObject = Literal[
     "lesson",
     "exercise",
     "task_material",
+    "vocab_pack",
     "course",
 ]
 RULE_OBJECTS = {
@@ -32,6 +33,7 @@ RULE_OBJECTS = {
     "lesson",
     "exercise",
     "task_material",
+    "vocab_pack",
     "course",
 }
 RuleScope = Literal[
@@ -43,6 +45,7 @@ RuleScope = Literal[
     "lesson",
     "task",
     "task_material",
+    "vocab_pack",
     "level",
     "course",
 ]
@@ -67,7 +70,7 @@ class CourseRule(BaseModel):
     id: str = Field(min_length=1)
     scope: RuleScope | None = None
     exercise_types: list[Literal["presentation", "utterance"]] | None = None
-    lesson_types: list[Literal["core", "perform", "role_play", "expansion", "listening", "video", "writing", "reading"]] | None = None
+    lesson_types: list[Literal["core", "perform", "role_play", "listening", "video", "writing", "reading"]] | None = None
     applies_when: str | None = Field(default=None, min_length=1)
     requirement: str = Field(min_length=1)
     finding: RuleFinding

@@ -105,7 +105,7 @@ class Criteria(WireModel):
 
 class LessonAddress(WireModel):
     task_id: str
-    type: Literal["core", "perform", "role_play", "expansion", "listening", "video", "writing", "reading"]
+    type: Literal["core", "perform", "role_play", "listening", "video", "writing", "reading"]
     name: str | None = None
 
 
@@ -254,7 +254,7 @@ class TaskDiagnosticDetails(WireModel):
     first_attached_task: str | None = None
     lesson_name: str | None = None
     lesson_index: int | None = None
-    lesson_type: Literal["core", "perform", "role_play", "expansion", "listening", "video", "writing", "reading"] | None = None
+    lesson_type: Literal["core", "perform", "role_play", "listening", "video", "writing", "reading"] | None = None
     exercise_id: str | None = None
     exercise_index: int | None = None
     exercise_type: Literal["presentation", "utterance"] | None = None
@@ -369,34 +369,8 @@ class PositionChange(WireModel):
 class ScheduleDiff(WireModel):
     before_lesson_count: int
     after_lesson_count: int
-    before_maximum_consecutive_expansions: int
-    after_maximum_consecutive_expansions: int
     changed_position_count: int
     changed_positions: list[PositionChange]
-
-
-class DownstreamUse(WireModel):
-    task_id: str
-    lesson_index: int
-    lesson_type: Literal["core", "perform", "role_play", "expansion", "listening", "video", "writing", "reading"]
-    concept_refs: list[str]
-
-
-class ExpansionRecruitment(WireModel):
-    task_id: str | None = None
-    lesson_index: int
-    name: str
-    concept_refs: list[str]
-    has_downstream_recruitment: bool
-    concepts_without_downstream_recruitment: list[str]
-    downstream_uses: list[DownstreamUse]
-
-
-class ExpansionRun(WireModel):
-    start_order: int
-    end_order: int
-    count: int
-    lesson_keys: list[str]
 
 
 class TaskLoad(WireModel):
@@ -405,8 +379,6 @@ class TaskLoad(WireModel):
     task_id: str
     outcome: str
     core_target_count: int
-    expansion_count: int
-    expansion_target_count: int
     practice_lesson_types: list[Literal["perform", "role_play"]]
     scenario_learner_turn_counts: list[int]
     communicative_expression_practice_gap_count: int
@@ -419,10 +391,7 @@ class LevelDesignSummary(WireModel):
     core_lesson_count: int
     perform_lesson_count: int
     role_play_lesson_count: int
-    expansion_lesson_count: int
-    maximum_consecutive_expansions: int
     core_target_outlier_count: int
-    unrecruited_expansion_count: int
     validation_status: str
     validation_issue_count: int
     validation_error_count: int
@@ -434,8 +403,6 @@ class LevelDesignSummary(WireModel):
 class LevelDesign(WireModel):
     summary: LevelDesignSummary
     core_target_outliers: list[TaskLoad]
-    unrecruited_expansions: list[ExpansionRecruitment]
-    expansion_runs: list[ExpansionRun]
     tasks: list[TaskLoad]
     schedule: list[LessonSummary]
 
@@ -712,7 +679,6 @@ class RolePlay(WireModel):
 
 class LessonConcept(WireModel):
     ref: str
-    extends: str | None = None
 
 
 class CoreLesson(WireModel):
@@ -722,17 +688,6 @@ class CoreLesson(WireModel):
     introduction: str | None = None
     concepts: list[str | LessonConcept] | None = None
     exercises: list[Presentation | Utterance] | None = None
-
-
-class ExpansionLesson(WireModel):
-    type: Literal["expansion"]
-    concept_dose_override: ConceptDoseOverride | None = None
-    title: InstructionalLessonTitle
-    name: str
-    introduction: str | None = None
-    concepts: list[str | LessonConcept] | None = None
-    exercises: list[Presentation | Utterance] | None = None
-    media: list[Media] | None = None
 
 
 class PerformLesson(WireModel):
@@ -756,7 +711,7 @@ class TaskDocument(WireModel):
     level_outcome_refs: list[str] | None = None
     register: Literal["informal", "neutral", "formal"] | None = None
     media: list[Media] | None = None
-    lessons: list[CoreLesson | ExpansionLesson | PerformLesson | RolePlayLesson | ListeningTaskLesson | VideoTaskLesson | WritingTaskLesson | ReadingTaskLesson]
+    lessons: list[CoreLesson | PerformLesson | RolePlayLesson | ListeningTaskLesson | VideoTaskLesson | WritingTaskLesson | ReadingTaskLesson]
 
 
 class TaskSummary(WireModel):
@@ -812,6 +767,7 @@ class TaskDesign(WireModel):
     task_id: str
     outcome: str
     concepts: LessonTargets
+    spare_target_capacity: int | None = None
     material_counts: dict[str, int]
     exercise_type_counts: dict[str, int]
     scenario_metrics: list[ScenarioMetric]
@@ -819,6 +775,19 @@ class TaskDesign(WireModel):
     unpracticed_scenario_concepts: list[ScenarioConceptGap]
     communicative_expression_targets_missing_practice: list[CommunicativeExpressionPracticeGap]
     validation_summary: ValidationCounts
+
+
+class VocabPackSummary(WireModel):
+    pack: str
+    title: str
+    topic: str
+    category: Literal["topical", "exam"]
+    after_task: str
+    slot_refs: list[str]
+    concept_count: int
+    concepts: list[str]
+    exercise_count: int
+    exercises: list[Presentation | Utterance] | None = None
 
 
 class TaskAudit(WireModel):
@@ -846,7 +815,7 @@ class RecruitedLesson(WireModel):
 
 
 class Placement(WireModel):
-    placement: Literal["downstream_reuse", "core", "expansion", "core_or_new_task"]
+    placement: Literal["downstream_reuse", "core", "vocab_pack", "core_or_new_task"]
     task_id: str
     outcome: str
     score: float
@@ -1095,7 +1064,7 @@ class AuditLessonPosition(WireModel):
     concept_dose_override: ConceptDoseOverride | None = None
     position: int
     ref: str
-    type: Literal["core", "perform", "role_play", "expansion", "listening", "video", "writing", "reading"]
+    type: Literal["core", "perform", "role_play", "listening", "video", "writing", "reading"]
     name: str | None = None
     modalities: list[Literal["listening_speaking", "reading_writing"]] | None = None
 
@@ -1125,23 +1094,6 @@ class AuditCourseValue(WireModel):
 class AuditSkillClusterValue(WireModel):
     course: str
     skill_keys: list[str]
-
-
-class AuditExpansionUse(WireModel):
-    task_id: str
-    target_ids: list[int]
-
-
-class AuditExpansionPlacement(WireModel):
-    type: Literal["expansion"]
-    name: str
-    task_id: str
-    level: str
-    task_position: int
-    authored_position: int
-    compiled_position: int
-    target_ids: list[int]
-    downstream_core_uses: list[AuditExpansionUse]
 
 
 class AuditLevelCriteria(WireModel):
@@ -1240,7 +1192,7 @@ class SequenceAuditObject(WireModel):
 class LessonAuditObject(WireModel):
     object_ref: str
     object: Literal["lesson"]
-    value: AuditExpansionPlacement | TaskLesson
+    value: TaskLesson
     review_markdown: str | None = None
 
 
@@ -1307,7 +1259,6 @@ class PreparedBatchResponse(WireModel):
             "set_exercise_occurrences",
             "set_turn_occurrences",
             "set_text_analysis",
-            "move_expansion_lesson",
             "rehome_lesson_targets",
         ]
     ]

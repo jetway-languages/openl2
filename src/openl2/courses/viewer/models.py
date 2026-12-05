@@ -53,6 +53,7 @@ class LevelViewNode(BaseModel):
     issue_count: int = 0
     stale_issue_count: int = 0
     unreachable_skill_count: int = 0
+    vocab_packs: list[VocabPackViewNode] = Field(default_factory=list)
 
 
 class TaskViewNode(BaseModel):
@@ -99,6 +100,21 @@ class DialogueTurnView(BaseModel):
     text: str = ""
     annotated_text: str = ""
     annotations: list[AnnotationSpanView] = Field(default_factory=list)
+
+
+class VocabPackViewNode(BaseModel):
+    pack: str
+    title: str
+    topic: str = ""
+    category: str = "topical"
+    priority: str = ""
+    after_task: str = ""
+    concepts: list[str] = Field(default_factory=list)
+    exercises_count: int = 0
+    exercises: list[ExerciseView] = Field(default_factory=list)
+
+
+LevelViewNode.model_rebuild()
 
 
 class LessonAnchorView(BaseModel):

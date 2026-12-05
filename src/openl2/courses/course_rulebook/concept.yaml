@@ -125,10 +125,13 @@ rules:
 - id: concept.communicative_expression
   applies_when: The Concept kind is communicative_expression.
   requirement: >-
-    The Concept is a conventional communicative expression or interaction frame with no owning Skill. Its
-    target-language sense identifies one communicative use (including register when distinctive). Preserve
-    fixed wording and expose only productive slots.
+    The Concept is a fixed, slot-free conventional pragmatic routine or Situation-Bound Utterance with no
+    owning Skill. Its target-language sense identifies one communicative act and register when distinctive.
+    Productive slot-bearing frames belong in construction Skills, clause-internal multiword lexemes belong
+    in lexical Concepts, and ordinary literal compositional sentences are not Concepts.
   finding:
     warn_when: >-
       The target lacks a clear communicative sense, conflates distinct uses, contains incidental content, or
-      belongs to lexical vocabulary or productive grammar instead.
+      is a clause-internal lexical expression or ordinary compositional sentence rather than a pragmatic routine.
+    error_when: >-
+      The Concept declares productive slots or a general grammatical pattern that belongs in a Skill.

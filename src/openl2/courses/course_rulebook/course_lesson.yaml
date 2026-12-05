@@ -2,22 +2,22 @@ object: lesson
 rules:
 - id: course.lesson.title
   scope: task_material
-  applies_when: The lesson has a learner-facing title, or is Core or Expansion material.
+  applies_when: The lesson has a learner-facing title, or is Core material.
   requirement: >-
-    Every Core and Expansion lesson has an authored title: a short, natural, standalone target-language
+    Every Core lesson has an authored title: a short, natural, standalone target-language
     example sentence drawn from its exercises that exemplifies a salient taught target (not a topic label,
     task outcome, or background-only sentence). Other lesson types briefly name the situation or activity
     in the target language without internal IDs, long objectives, or comprehension answers.
   finding:
     error_when: >-
-      A Core or Expansion title is missing, not in the target language, not drawn from the lesson's
+      A Core title is missing, not in the target language, not drawn from the lesson's
       exercises, unnatural, or does not exemplify a salient taught target; or any other lesson title is
       not in the target language.
     warn_when: >-
-      A non-Core/Expansion title is an objective, internal ID, misleading label, or reveals a comprehension
+      A non-Core title is an objective, internal ID, misleading label, or reveals a comprehension
       answer.
 - id: course.lesson.pacing
-  lesson_types: [core, expansion]
+  lesson_types: [core]
   applies_when: exercise_source is course.
   requirement: >-
     An instructional lesson introduces, practices, and integrates its targets at a plausible pace without
@@ -26,7 +26,7 @@ rules:
     warn_when: >-
       The learner is rushed, stalled, or moved between practice demands without sufficient support.
 - id: course.lesson.no_duplicate_presentation
-  lesson_types: [core, expansion]
+  lesson_types: [core]
   applies_when: exercise_source is course.
   requirement: >-
     Each taught Concept is presented once at its introduction point rather than presented repeatedly
@@ -36,7 +36,7 @@ rules:
       The same Concept appears in multiple presentation exercises in one lesson or is re-presented as a
       new target after already being introduced earlier in the level.
 - id: course.lesson.learning_unit_progression
-  lesson_types: [core, expansion]
+  lesson_types: [core]
   applies_when: >-
     A presentation teaches an anchor Concept together with selected reusable component Concepts and
     exercise_source is course.
@@ -60,57 +60,3 @@ rules:
     warn_when: >-
       The performance requires a load-bearing target or interaction move that preceding instructional
       material does not adequately prepare.
-- id: course.lesson.expansion_home
-  scope: task_material
-  lesson_types: [expansion]
-  applies_when: The lesson contains Expansion Concepts.
-  requirement: >-
-    Each Expansion Concept naturally extends its containing task's outcome with a clear semantic or
-    interaction link.
-  finding:
-    warn_when: >-
-      The Concept is unrelated or clearly belongs under another task's outcome.
-- id: course.lesson.expansion_timing
-  scope: course
-  lesson_types: [expansion]
-  applies_when: The lesson contains Expansion Concepts.
-  requirement: >-
-    Expansion does not pull forward Concepts whose natural teaching home is a later task. Reusing
-    previously introduced Concepts is valid.
-  finding:
-    warn_when: >-
-      A later task owns or clearly depends on the Concept and early recruitment blurs progression.
-- id: course.lesson.expansion_slot_fit
-  scope: task_material
-  lesson_types: [expansion]
-  applies_when: The lesson contains Expansion vocabulary intended to fill a task pattern.
-  requirement: >-
-    Expansion vocabulary naturally fills the structural slots exercised by its task; topical similarity
-    without structural fit is insufficient.
-  finding:
-    warn_when: >-
-      The vocabulary cannot use the task's frames or requires an unintroduced structure.
-- id: course.lesson.expression_extension
-  scope: task_material
-  lesson_types: [expansion]
-  applies_when: An Expansion teaches communicative_expression Concepts.
-  requirement: >-
-    Each expression's extends reference identifies a core expression for the same communicative move,
-    verified against both senses, core instruction, and the parent task's Perform or Role Play. Expansions
-    may add wording, register, or intensity, but must not hide a new communicative capability as a variant.
-  finding:
-    error_when: >-
-      The base move is not taught and elicited by the parent task's integrated activity, or the expansion
-      introduces a new capability rather than extending that move.
-- id: course.lesson.expression_contrast
-  scope: task_material
-  lesson_types: [expansion]
-  applies_when: An Expansion teaches communicative_expression Concepts and exercise_source is course.
-  requirement: >-
-    Each expression has an annotated recall model and a learner-facing explanation of its use and register.
-    Where use conditions differ from its core expression, clarify the contrast; for interchangeable variants,
-    give useful examples without inventing distinctions.
-  finding:
-    error_when: >-
-      The explanation omits a material use restriction, treats incompatible expressions as interchangeable,
-      or the example does not support the taught meaning and use.

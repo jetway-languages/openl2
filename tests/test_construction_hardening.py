@@ -80,7 +80,7 @@ def test_attached_template_clitic_uses_sentence_tokenization(source, apostrophe)
 @pytest.mark.parametrize("wording", ["Where is", "Where's", "Where’s"])
 def test_contracted_alternative_joins_host_while_full_form_keeps_space(source, wording):
     source.concept_sets.append(CourseConceptSetInput.model_validate({
-        "name": "Location question", "kind": "communicative_expression",
+        "name": "Location question", "kind": "skill", "skill": {"type": "construction", "name": "Location question"},
         "concepts": [{"id": "locate", "sense": "ask for a location", "text": "where is/'s <Noun>"}],
     }))
     inventory = source.compile()
@@ -328,11 +328,13 @@ def test_expression_can_precede_its_fixed_component_analysis(source):
     assert choice.preparation_refs == [target]
     assert material_preparation_refs(inventory, "[hello ticket](concept:hello)") == {target}
     # A variable slot is different: its selected filler must be prepared.
-    expression.text = "hello <Noun>"
-    expression.decomposition = None
+    source.concept_sets.append(CourseConceptSetInput.model_validate({
+        "name": "Greeting frame", "kind": "skill", "skill": {"type": "construction", "name": "Greeting frame"},
+        "concepts": [{"id": "hello-frame", "text": "hello <Noun>"}],
+    }))
     inventory = source.compile()
-    target = ProviderGraph(inventory).resolve_ref("hello")
-    choice = validate_material_derivation(inventory, "[hello [ticket](concept:ticket)](concept:hello)", prepared={target})
+    target = ProviderGraph(inventory).resolve_ref("hello-frame")
+    choice = validate_material_derivation(inventory, "[hello [ticket](concept:ticket)](concept:hello-frame)", prepared={target})
     assert "unprepared_concept" in {i.code for i in choice.issues}
 
 
@@ -523,7 +525,7 @@ def test_attachment_literal_requires_preparation_even_inside_a_concept(source):
             "decomposition": "[hello](concept:hello), <Noun>",
         }]),
         CourseConceptSetInput.model_validate({
-            "name": "Quotations", "kind": "communicative_expression",
+            "name": "Quotations", "kind": "skill", "skill": {"type": "construction", "name": "Quotations"},
             "concepts": [{"id": "quote", "text": "say <Response>", "sense": "request repetition"}],
         }),
     ])
@@ -566,7 +568,7 @@ def test_template_identity_change_cascades_task_refs_with_revision_check(source,
     create_course("test", "Test", "en", "en", level="main")
     workspace = CourseWorkspace(tmp_path / "test")
     source.concept_sets.append(CourseConceptSetInput.model_validate({
-        "name": "Requests", "kind": "communicative_expression",
+        "name": "Requests", "kind": "skill", "skill": {"type": "construction", "name": "Requests"},
         "concepts": [{"id": "request", "text": "<Noun>, hello", "sense": "request an item"}],
     }))
     apply_replace_construction_inventory("test", "main", source, course_authoring_content_hash(workspace.course_dir))
@@ -893,6 +895,8 @@ def test_decomposed_clock_expression_preserves_the_source_apostrophe(source, apo
         {"name": "Hour", "kind": "lexical", "concepts": [{"id": "seven", "text": "seven", "sense": "the number seven"}]},
         {"name": "Clock", "kind": "communicative_expression", "concepts": [
             {"id": "oclock", "text": "o'clock", "sense": "on the hour"},
+        ]},
+        {"name": "Clock hour", "kind": "skill", "skill": {"type": "construction", "name": "Clock hour"}, "concepts": [
             {"id": "time", "text": "<Hour> o'clock", "sense": "a clock hour",
              "decomposition": "<Hour> [o'clock](concept:oclock)",
              "hour": "<Hour>", "clock": "o'clock", "pattern": "clock -[nummod]-> hour"},

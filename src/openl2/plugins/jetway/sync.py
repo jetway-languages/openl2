@@ -37,6 +37,7 @@ from openl2.courses.task_files import (
     TaskScriptTurn,
     TaskSource,
 )
+from openl2.courses.vocab_packs import VocabPackSource, vocab_pack_annotation_refs
 from openl2.courses.task_material_text import (
     AnnotationNode,
     ConceptCatalog,
@@ -482,6 +483,7 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
         phrase, offset_map = _export_concept_phrase_and_offset_map(concept)
         sense = _export_concept_sense(concept)
         matcher_def = _matcher_definition(concept, concept_ref=f"concept:{concept.key}", phrase=phrase)
+        graduated_by = getattr(concept, "graduated_by_skill", None)
         return {
             "key": concept.key,
             "phrase": phrase,
@@ -489,6 +491,7 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
             **({"definition_hash": concept_definition_hash(concept)} if is_library_backed else {}),
             **({"pos": concept.pos} if concept.pos else {}),
             **({"matcher_definition": matcher_def} if matcher_def else {}),
+            **({"graduated_by_skill_key": graduated_by} if graduated_by else {}),
             **component_payload(concept.key, offset_map),
         }
 
@@ -543,7 +546,7 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
             track_root = infer_target_from_path(context.level_dir).track_root
         except ValueError:
             track_root = context.level_dir
-        for task_path in sorted(track_root.rglob("tasks/*.yaml")):
+        for task_path in sorted([*track_root.rglob("tasks/*.yaml"), *track_root.rglob("vocab_packs/*.yaml")]):
             if "audits" in task_path.relative_to(track_root).parts:
                 continue
             raw_text = task_path.read_text(encoding="utf-8")
@@ -552,6 +555,10 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
                     seed_keys.add(resolver.resolve(match.group(1)).removeprefix("concept:"))
                 except ValueError:
                     continue
+        for vp_order_dir in sorted({p.parent for p in track_root.rglob("vocab_packs.yaml")}):
+            for vp in LevelRepository(vp_order_dir).load_level_vocab_packs(required=False).packs:
+                for c in vp.document.concepts:
+                    seed_keys.add(normalize_course_concept_ref(c.ref).removeprefix("concept:"))
         realizes_by_key = {
             f"{skill.key}.{concept.key}": concept.realizes_concept
             for skill in inventory.skills
@@ -715,7 +722,7 @@ def _task_scenarios_source_key(source: TaskSource) -> str:
 
 
 def _task_lesson_source_key(source: TaskSource, lesson: TaskLesson) -> str:
-    if lesson.type in {"expansion", "listening", "video", "writing", "reading"}:
+    if lesson.type in {"listening", "video", "writing", "reading"}:
         return f"{source.task_id}#{lesson.type}:{lesson.name}"
     return f"{source.task_id}#{lesson.type}"
 
@@ -744,7 +751,7 @@ def _task_scenarios_title(source: TaskSource, scenarios: list[TaskScenario]) -> 
 
 
 def _task_lesson_title(source: TaskSource, lesson: TaskLesson) -> str:
-    if lesson.type in {"core", "expansion"}:
+    if lesson.type == "core":
         return lesson.title
     if lesson.type == "perform":
         return lesson.scenario.title.strip() or source.document.outcome.strip() or f"BackgroundJob {source.index} performance"
@@ -779,9 +786,10 @@ def _task_exercise_template_source_key(source_key_prefix: str, exercise: TaskExe
     return f"{source_key_prefix}:exercises:{exercise_id}"
 
 
-def _task_exercise_context(source: TaskSource, exercise: TaskExercise, exercise_index: int) -> str:
+def _task_exercise_context(source: TaskSource | VocabPackSource, exercise: TaskExercise, exercise_index: int) -> str:
     exercise_id = exercise.id or f"EX{exercise_index:03d}"
-    return f"BackgroundJob {source.task_id} exercise {exercise_id}"
+    label = getattr(source, "task_id", None) or getattr(source, "pack_id", "")
+    return f"BackgroundJob {label} exercise {exercise_id}"
 
 
 def _is_learner_turn(turn: TaskScriptTurn) -> bool:
@@ -921,25 +929,26 @@ def compile_task_semantic_exercise_templates(
             template["translation_support"] = translation_support
         templates.append(template)
 
-    compiled_task = _compiled_task_for_source(context, source, concept_catalog)
-    for index, unit in enumerate(resolve_task_introduction_units(compiled_task).units, start=1):
-        if unit.origin == IntroductionOrigin.PRESENTATION:
-            continue
-        introduced_refs = [ref for ref in unit.introduced_refs if lesson_concept_refs is None or ref in lesson_concept_refs]
-        if not introduced_refs:
-            continue
-        templates.append(
-            {
-                "source_key": f"{source_key_prefix}:introduction:{index:03d}",
-                "text": unit.text,
-                **({"annotated_text": unit.annotated_text} if unit.annotated_text else {}),
-                **({"concept_occurrences": [item.model_dump(mode="json") for item in unit.concept_occurrences]} if unit.concept_occurrences else {}),
-                "presentation_concept_keys": [ref.removeprefix("concept:") for ref in introduced_refs],
-                "type": "introduction",
-                "translation_support": "full_sentence",
-                **({"explanation": unit.explanation} if unit.explanation else {}),
-            }
-        )
+    if isinstance(source, TaskSource):
+        compiled_task = _compiled_task_for_source(context, source, concept_catalog)
+        for index, unit in enumerate(resolve_task_introduction_units(compiled_task).units, start=1):
+            if unit.origin == IntroductionOrigin.PRESENTATION:
+                continue
+            introduced_refs = [ref for ref in unit.introduced_refs if lesson_concept_refs is None or ref in lesson_concept_refs]
+            if not introduced_refs:
+                continue
+            templates.append(
+                {
+                    "source_key": f"{source_key_prefix}:introduction:{index:03d}",
+                    "text": unit.text,
+                    **({"annotated_text": unit.annotated_text} if unit.annotated_text else {}),
+                    **({"concept_occurrences": [item.model_dump(mode="json") for item in unit.concept_occurrences]} if unit.concept_occurrences else {}),
+                    "presentation_concept_keys": [ref.removeprefix("concept:") for ref in introduced_refs],
+                    "type": "introduction",
+                    "translation_support": "full_sentence",
+                    **({"explanation": unit.explanation} if unit.explanation else {}),
+                }
+            )
     return templates
 
 
@@ -1084,7 +1093,7 @@ def _compile_task_lesson_payload(
         return {
             "title_language": context.language,
             "title": lesson.title, "source_key": _task_lesson_source_key(source, lesson),
-            "learning_task_source_key": source.task_id, "is_expansion": False, "course_order": course_order,
+            "learning_task_source_key": source.task_id, "course_order": course_order,
             "introduction": lesson.introduction,
             "concept_keys": [ref.removeprefix("concept:") for ref in sorted(lesson_annotation_refs(lesson))
                 if not concept_catalog.get(ref, {}).get("support_only", False)],
@@ -1096,7 +1105,7 @@ def _compile_task_lesson_payload(
             "title": lesson.title,
             "source_key": _task_lesson_source_key(source, lesson),
             "learning_task_source_key": source.task_id,
-            "is_expansion": False, "course_order": course_order,
+            "course_order": course_order,
             "introduction": lesson.introduction,
             "concept_keys": [ref.removeprefix("concept:") for ref in sorted(lesson_annotation_refs(lesson))
                 if not concept_catalog.get(ref, {}).get("support_only", False)],
@@ -1109,7 +1118,6 @@ def _compile_task_lesson_payload(
             "title": lesson.title,
             "source_key": _task_lesson_source_key(source, lesson),
             "learning_task_source_key": source.task_id,
-            "is_expansion": False,
             "course_order": course_order,
             "introduction": lesson.introduction,
             "concept_keys": [],
@@ -1124,7 +1132,6 @@ def _compile_task_lesson_payload(
             "title": lesson.title,
             "source_key": _task_lesson_source_key(source, lesson),
             "learning_task_source_key": source.task_id,
-            "is_expansion": False,
             "course_order": course_order,
             "introduction": lesson.introduction,
             "concept_keys": [
@@ -1140,16 +1147,15 @@ def _compile_task_lesson_payload(
                 "comprehension_questions": [question.model_dump() for question in lesson.comprehension_questions],
             },
         }
-    if lesson.type in {"core", "expansion"}:
+    if lesson.type == "core":
         exercises = list(lesson.exercises)
         target_refs = [normalize_course_concept_ref(concept.ref) for concept in lesson.concepts]
         _task_exercise_concept_refs(source, exercises, concept_catalog)
         payload: dict = {
             "title_language": context.language,
-        "title": _task_lesson_title(source, lesson),
+            "title": _task_lesson_title(source, lesson),
             "source_key": _task_lesson_source_key(source, lesson),
             "learning_task_source_key": source.task_id,
-            "is_expansion": lesson.type == "expansion",
             "course_order": course_order,
             "concept_keys": [ref.removeprefix("concept:") for ref in target_refs],
         }
@@ -1163,7 +1169,6 @@ def _compile_task_lesson_payload(
             concept_catalog,
             support_policy=support_policy,
             lesson_concept_refs=set(target_refs),
-            source_key_prefix=_task_lesson_source_key(source, lesson) if lesson.type == "expansion" else None,
         )
         return payload
 
@@ -1171,11 +1176,10 @@ def _compile_task_lesson_payload(
         target_refs = list(dict.fromkeys(concept.ref for concept in source.document.concepts))
         payload = {
             "title_language": context.language,
-        "title": _task_lesson_title(source, lesson),
+            "title": _task_lesson_title(source, lesson),
             "source_key": _task_lesson_source_key(source, lesson),
             "learning_task_source_key": source.task_id,
             "role_play_source_key": _task_role_play_source_key(source),
-            "is_expansion": False,
             "course_order": course_order,
             "concept_keys": [normalize_course_concept_ref(ref).removeprefix("concept:") for ref in target_refs],
         }
@@ -1194,7 +1198,6 @@ def _compile_task_lesson_payload(
         "source_key": _task_lesson_source_key(source, lesson),
         "learning_task_source_key": source.task_id,
         "scenario_source_key": scenario_source_key,
-        "is_expansion": False,
         "course_order": course_order,
         "concept_keys": [normalize_course_concept_ref(ref).removeprefix("concept:") for ref in target_refs],
     }
@@ -1307,21 +1310,62 @@ def collect_level_learning_tasks(
     return learning_tasks
 
 
+def collect_level_vocab_packs(
+    context: LevelContext | CompiledLevel,
+) -> list[dict]:
+    repository = LevelRepository(context.level_dir)
+    loaded = repository.load_level_vocab_packs(required=False)
+    if not loaded.packs:
+        return []
+    base_concept_catalog = _target_concept_catalog(context)
+    support_policy = (
+        context.support_policy if isinstance(context, CompiledLevel) else repository.load_support_policy()
+    )
+    packs: list[dict] = []
+    for pack_order, pack_source in enumerate(loaded.packs, start=1):
+        doc = pack_source.document
+        target_refs = [normalize_course_concept_ref(c.ref) for c in doc.concepts]
+        templates = compile_task_semantic_exercise_templates(
+            context,
+            pack_source,
+            list(doc.exercises),
+            base_concept_catalog,
+            support_policy=support_policy,
+            lesson_concept_refs=set(target_refs),
+            source_key_prefix=doc.pack,
+        )
+        pack_payload: dict = {
+            "source_key": doc.pack,
+            "title": doc.title,
+            "title_language": context.language,
+            "topic": doc.topic,
+            "category": doc.category,
+            "priority": doc.priority,
+            "after_task_source_key": doc.after_task,
+            "pack_order": pack_order,
+            "concept_keys": [ref.removeprefix("concept:") for ref in target_refs],
+            "exercise_source": context.exercise_source,
+            "exercise_templates": templates,
+        }
+        if doc.introduction:
+            pack_payload["introduction"] = doc.introduction
+        if doc.slot_refs:
+            pack_payload["slot_refs"] = list(doc.slot_refs)
+        packs.append(pack_payload)
+    return packs
+
+
 def lesson_upload_summary(lessons: list[dict]) -> str:
     if not lessons:
         return "0 lessons"
 
-    placement_counts: dict[str, int] = {}
     exercise_template_count = 0
     script_turn_count = 0
     for lesson in lessons:
-        placement = "expansion" if lesson.get("is_expansion") else "standard"
-        placement_counts[placement] = placement_counts.get(placement, 0) + 1
         exercise_template_count += len(lesson.get("exercise_templates") or [])
         script_turn_count += len(lesson.get("turns") or [])
 
-    placement_summary = ", ".join(_count_label(count, f"{placement} lesson") for placement, count in sorted(placement_counts.items()))
-    detail = f"{_count_label(len(lessons), 'lesson')} ({placement_summary})"
+    detail = _count_label(len(lessons), "lesson")
     extras: list[str] = []
     if exercise_template_count:
         extras.append(_count_label(exercise_template_count, "exercise template"))
@@ -1654,6 +1698,7 @@ def _publish_contexts_to_jetway(
         if not learning_tasks:
             _emit_progress(progress, f"Skipping {context.level.upper()}: no authored learning tasks yet.")
             continue
+        vocab_packs = collect_level_vocab_packs(compiled_level)
         lessons = [lesson for task in learning_tasks for lesson in task.get("lessons") or []]
         exit_criteria = LevelRepository(context.level_dir).load_exit_criteria()
         level_label = catalog_level_label(context)
@@ -1664,6 +1709,7 @@ def _publish_contexts_to_jetway(
                 "level": level_label,
                 "description": str(exit_criteria.get("summary") or "").strip() or None,
                 "learning_tasks": learning_tasks,
+                **({"vocab_packs": vocab_packs} if vocab_packs else {}),
             }
         )
         metrics.append((context, learning_tasks, lessons))

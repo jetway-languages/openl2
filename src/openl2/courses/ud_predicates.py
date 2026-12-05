@@ -7,7 +7,7 @@ Supports:
 - Regex predicates: ``form_regex=/.../``, ``lemma_regex=/.../`` (case-insensitive)
 - Declarative stem-transform predicate: ``form_from_lemma=RULE1|RULE2`` where each rule
   has the form ``[-strip_suffix]:[prefix]+[suffix]`` or ``[-strip_suffix]:(double)+[suffix]``
-  (e.g., ``:+est``, ``-y:+iest``, ``-e:+st``, ``:(double)+est``, ``-en:+te|-en:+ten``,
+  (e.g., ``:+est``, ``-y:+iest``, ``-e:+est``, ``:(double)+est``, ``-en:+te|-en:+ten``,
   ``-en:ge+t|-n:ge+t``, ``-ar:+o``).
 """
 

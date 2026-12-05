@@ -65,7 +65,7 @@ def lesson_target_loads(sources, *, inventory=None, prior_refs: Iterable[str] = 
     result = {}
     for source, lesson in ordered:
         load = LessonTargetLoad()
-        if lesson.type in {"core", "expansion"}:
+        if lesson.type == "core":
             refs = list(dict.fromkeys(canonical(concept.ref) for concept in lesson.concepts))
             load.support_target_refs = [ref for ref in refs if ref in support]
             load.review_target_refs = [ref for ref in refs if ref not in support and ref in learned]

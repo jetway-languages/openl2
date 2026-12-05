@@ -1,0 +1,57 @@
+task: jlpt.n5.ja-jp.state-country-name-and-occupation
+outcome: state your name, home country, and occupation politely in a first meeting
+level_outcome_refs:
+- greetings-and-introductions
+register: formal
+lessons:
+- type: core
+  title: 名前は山田です。国は日本です。
+  concepts:
+  - lex-namae
+  - lex-kuni
+  - lex-nihon
+  - lex-kaishain
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-namae
+    - lex-kuni
+    - lex-nihon
+    id: ex_n5_nt1_p1
+    explanation: '`名前` means ''name'', `国` means ''country'', and `日本` means ''Japan''.'
+    text: 名前は山田です。国は日本です。
+    annotated_text: '[名前](concept:lex-namae)[は](concept:ja-part-wa)[山田](concept:name-yamada)[です](concept:ja-copula-desu)。[国](concept:lex-kuni)[は](concept:ja-part-wa)[日本](concept:lex-nihon)[です](concept:ja-copula-desu)。'
+  - type: presentation
+    presentation_concepts:
+    - lex-kaishain
+    id: ex_n5_nt1_p2
+    explanation: '`会社員` means ''company employee''.'
+    text: 田中さんは会社員です。
+    annotated_text: '[田中](concept:name-tanaka)さん[は](concept:ja-part-wa)[会社員](concept:lex-kaishain)[です](concept:ja-copula-desu)。'
+  - type: utterance
+    id: ex_n5_nt1_u1
+    text: はじめまして。名前は佐藤です。会社員です。
+    annotated_text: '[はじめまして](concept:expr-hajimemashite)。[名前](concept:lex-namae)[は](concept:ja-part-wa)[佐藤](concept:name-sato)[です](concept:ja-copula-desu)。[会社員](concept:lex-kaishain)[です](concept:ja-copula-desu)。'
+  - type: utterance
+    id: ex_n5_nt1_u2
+    text: 鈴木さんは学生です。国は日本です。
+    annotated_text: '[鈴木](concept:name-suzuki)さん[は](concept:ja-part-wa)[学生](concept:lex-gakusei)[です](concept:ja-copula-desu)。[国](concept:lex-kuni)[は](concept:ja-part-wa)[日本](concept:lex-nihon)[です](concept:ja-copula-desu)。'
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 名前と仕事の紹介
+    setting: Introduce your name, country, and occupation to Suzuki-san.
+    turns:
+    - role: colleague
+      text: はじめまして。名前は鈴木です。
+      annotated_text: '[はじめまして](concept:expr-hajimemashite)。[名前](concept:lex-namae)[は](concept:ja-part-wa)[鈴木](concept:name-suzuki)[です](concept:ja-copula-desu)。'
+    - role: learner
+      expect: はじめまして。名前は田中です。会社員です。
+      expect_annotated_text: '[はじめまして](concept:expr-hajimemashite)。[名前](concept:lex-namae)[は](concept:ja-part-wa)[田中](concept:name-tanaka)[です](concept:ja-copula-desu)。[会社員](concept:lex-kaishain)[です](concept:ja-copula-desu)。'
+    - role: colleague
+      text: 国は日本です。よろしくお願いします。
+      annotated_text: '[国](concept:lex-kuni)[は](concept:ja-part-wa)[日本](concept:lex-nihon)[です](concept:ja-copula-desu)。[よろしくお願いします](concept:expr-yoroshiku-onegaishimasu)。'
+    - role: learner
+      expect: よろしくお願いします。
+      expect_annotated_text: '[よろしくお願いします](concept:expr-yoroshiku-onegaishimasu)。'

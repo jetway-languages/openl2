@@ -22,8 +22,7 @@ concept_sets:
     text: <age number> years old
     sense: states a numerical age in years, independently of subject or tense; this plural pattern excludes
       exactly one year old and does not mean aged
-    decomposition: <age number> [[years](concept:year)](concept:noun-s)
-      old
+    decomposition: <age number> [[years](concept:year)](concept:noun-s) old
     pattern: years -[nummod]-> number; old -[obl:unmarked|obl:tmod]-> years; number << years; years <<
       old
     number: <NUM>
@@ -476,6 +475,7 @@ concept_sets:
   - id: must-be-description
     text: must be <description>
     sense: requires someone or something to be in a specified state
+    explicit_annotation_required: true
     pattern:
       any_of:
       - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]->
@@ -644,6 +644,7 @@ concept_sets:
   - id: must-be-description-2
     text: must be <description>
     sense: expresses a confident conclusion about a present state
+    explicit_annotation_required: true
     pattern:
       any_of:
       - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]->
@@ -653,3 +654,515 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     description: <ADJ|VERB|NOUN|PROPN>
     be: be
+- name: Asking prices with how much is
+  kind: skill
+  skill:
+    type: construction
+    name: Asking prices with how much is
+  concepts:
+  - id: how-much-is-item
+    text: how much is <item>
+    sense: asking the price of a particular item
+    pattern: much -[advmod]-> how; much -[cop]-> copula; much -[nsubj]-> item; how << much; much << copula;
+      copula << item
+    copula: is
+    item: <NOUN|PROPN|PRON, effective_number=Sing>
+    much: much
+    how: how
+- name: Asking location with where is and where are
+  kind: skill
+  skill:
+    type: construction
+    name: Asking location with where is and where are
+  concepts:
+  - id: where-is-place
+    text: where is/'s <place>
+    sense: asking the location of a place
+    pattern: question -[cop]-> copula; question -[nsubj]-> place; question << copula; copula << place
+    place: <NOUN|PROPN>
+    copula: is/'s
+    question: where
+  - id: where-are-places
+    text: where are <places>
+    sense: asking where a set of places or facilities is located
+    pattern: question -[cop]-> copula; question -[nsubj]-> place; question << copula; copula << place
+    copula: are
+    question: where
+    place: <NOUN|PROPN, effective_number=Plur>
+- name: Requests and permission with can
+  kind: skill
+  skill:
+    type: construction
+    name: Requests and permission with can
+  concepts:
+  - id: can-you-verb-form-base
+    text: can you <verb phrase>
+    sense: asking someone to carry out an action
+    explicit_annotation_required: true
+    pattern: action -[aux]-> modal; action -[nsubj]-> subject; modal << subject; subject << action
+    modal: can
+    subject: you
+    action: <VERB, VerbForm=Inf>
+  - id: can-i-verb
+    text: can I <verb phrase>
+    sense: asking permission to carry out an action
+    pattern: action -[aux]-> modal; action -[nsubj]-> subject; modal << subject; subject << action
+    modal: can
+    subject: I
+    action: <VERB, VerbForm=Inf>
+  - id: requesting-an-item-2
+    text: can I have <item>
+    sense: asking to receive a particular item
+    decomposition: '[can [I](concept:subject-pronouns-i) [have](concept:have-receive)](concept:can-question-order)
+      <item>'
+    pattern: verb -[aux]-> modal; verb -[nsubj]-> subject; verb -[obj]-> item; modal << subject; subject
+      << verb; verb << item
+    modal: can
+    subject: I
+    verb: have
+    item: <NOUN|PROPN>
+- name: Greeting someone by name with hi
+  kind: skill
+  skill:
+    type: construction
+    name: Greeting someone by name with hi
+  concepts:
+  - id: hi-person
+    text: hi <person>
+    sense: informally greeting someone by name
+    pattern:
+      any_of:
+      - person -[discourse]-> greeting; greeting << person
+      - greeting -[vocative]-> person; greeting << person
+    greeting: hi
+    person: <PROPN|NOUN>
+- name: Introducing names with my name is and this is
+  kind: skill
+  skill:
+    type: construction
+    name: Introducing names with my name is and this is
+  concepts:
+  - id: my-name-is-name
+    text: my name is <name>
+    sense: introducing oneself by stating one's name
+    pattern: person -[cop]-> copula; person -[nsubj]-> name; name -[nmod:poss]-> my; my << name; name
+      << copula; copula << person
+    copula: is
+    person: <NOUN|PROPN|PRON>
+    name: name
+    my: my
+  - id: this-is-person
+    text: this is <name>
+    sense: introducing another person to someone
+    decomposition: '[[this](concept:this) is](concept:present-be-singular-nominal) <name>'
+    pattern: name -[cop]-> copula; name -[nsubj]-> subject; subject << copula; copula << name
+    subject: this
+    copula: is
+    name: <NOUN|PROPN|PRON>
+- name: Inviting someone with do you want to and would you like to
+  kind: skill
+  skill:
+    type: construction
+    name: Inviting someone with do you want to and would you like to
+  concepts:
+  - id: do-you-want-to-verb
+    text: do you want to <verb phrase>
+    sense: informally inviting someone to take part in an activity
+    pattern: want -[aux]-> aux_do; want -[nsubj]-> subject; want -[xcomp]-> action; action -[mark]-> to;
+      aux_do << subject; subject << want; want << to; to << action
+    subject: you
+    to: to
+    action: <VERB, VerbForm=Inf>
+    aux_do: do
+    want: want
+  - id: would-you-like-to-verb
+    text: would you like to <verb phrase>
+    sense: politely inviting someone to take part in an activity
+    pattern: preference -[nsubj]-> subject; preference -[aux]-> modal; preference -[xcomp]-> action; action
+      -[mark]-> to; modal << subject; subject << preference; preference << to; to << action
+    modal: would
+    subject: you
+    preference: like
+    to: to
+    action: <VERB, VerbForm=Inf>
+- name: Polite requests with please
+  kind: skill
+  skill:
+    type: construction
+    name: Polite requests with please
+  concepts:
+  - id: polite-item-request
+    text: <request>, please
+    sense: politely requesting an item, information or an action
+    decomposition: <request>, [please](concept:please)
+    pattern:
+      any_of:
+      - request -[discourse]-> marker; request << marker
+      - request -[advmod]-> marker; request << marker
+    request: <VERB|NOUN|PROPN|ADJ|ADV|PRON>
+    marker: please
+- name: Asking about availability with do you have
+  kind: skill
+  skill:
+    type: construction
+    name: Asking about availability with do you have
+  concepts:
+  - id: do-you-have-item
+    text: do you have <item>
+    sense: asking whether a requested item is available
+    pattern: verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; auxiliary << subject;
+      subject << verb; verb << item
+    auxiliary: do
+    subject: you
+    verb: have
+    item: <NOUN|PROPN|PRON>
+  - id: do-you-have-this-in-color
+    text: do you have <item> in <color>
+    sense: asking whether an item is available in a particular color
+    pattern:
+      any_of:
+      - verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; verb -[obl|nmod]-> color;
+        color -[case]-> preposition; auxiliary << subject; subject << verb; verb << item; item << preposition;
+        preposition << color
+      - verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; item -[obl|nmod]-> color;
+        color -[case]-> preposition; auxiliary << subject; subject << verb; verb << item; item << preposition;
+        preposition << color
+    auxiliary: do
+    subject: you
+    verb: have
+    item: <NOUN|PROPN|PRON>
+    preposition: in
+    color: <ADJ|NOUN>
+- name: Telephone greetings and call requests
+  kind: skill
+  skill:
+    type: construction
+    name: Telephone greetings and call requests
+  concepts:
+  - id: hello-this-is-name
+    text: hello, this is <name>
+    sense: open a phone conversation by identifying yourself or the organization you represent
+    pattern: person -[discourse]-> greeting; person -[cop]-> copula; person -[nsubj]-> subject; subject
+      << copula; copula << person
+    greeting: hello
+    subject: this
+    copula: is
+    person: <PROPN|NOUN>
+  - id: can-i-speak-to-name
+    text: can I speak to <name>
+    sense: asking to speak to a named person on the telephone
+    pattern: action -[aux]-> modal; action -[nsubj]-> subject; action -[obl]-> person; person -[case]->
+      to; modal << subject; subject << action; action << to; to << person
+    modal: can
+    subject: I
+    to: to
+    person: <NOUN|PROPN|PRON>
+    action: speak
+  - id: i-am-calling-to-verb
+    text: I am calling to <verb phrase>
+    sense: introducing the purpose of a telephone call
+    decomposition: I am [calling](concept:call) to <verb phrase>
+    pattern:
+      any_of:
+      - call -[nsubj]-> speaker; call -[aux]-> auxiliary; call -[xcomp]-> action; action -[mark]-> marker;
+        speaker << auxiliary; auxiliary << call; call << marker; marker << action
+      - call -[nsubj]-> speaker; call -[aux]-> auxiliary; call -[advcl]-> action; action -[mark]-> marker;
+        speaker << auxiliary; auxiliary << call; call << marker; marker << action
+    speaker: I
+    auxiliary: am
+    call: calling
+    marker: to
+    action: <VERB>
+  - id: phone-name-speaking
+    text: <name> speaking
+    sense: a person answering the telephone identifies themself to the caller
+    pattern:
+      any_of:
+      - name -[acl|acl:relcl|parataxis]-> speaking; name << speaking
+      - speaking -[nsubj]-> name; name << speaking
+    speaking: speaking
+    name: <PROPN|NOUN>
+- name: Checking understanding with an echo question
+  kind: skill
+  skill:
+    type: construction
+    name: Checking understanding with an echo question
+  concepts:
+  - id: echo-confirmation-question
+    text: <echo content>?
+    sense: repeat what was just said to check that it was understood correctly
+    pattern: content -[punct]-> mark; content << mark
+    content: <NOUN|PROPN|PRON|NUM|ADJ|ADV|VERB|INTJ>
+    mark: '?'
+- name: Asking someone's occupation with what does ... do
+  kind: skill
+  skill:
+    type: construction
+    name: Asking someone's occupation with what does ... do
+  concepts:
+  - id: what-does-person-do
+    text: what does <person> do
+    sense: asking about another person's job
+    pattern: verb -[obj]-> what; verb -[aux]-> auxiliary; verb -[nsubj]-> subject; what << auxiliary;
+      auxiliary << subject; subject << verb
+    what: what
+    auxiliary: does
+    subject: <NOUN|PROPN|PRON>
+    verb: do
+- name: Leave-taking with see you on and see you at
+  kind: skill
+  skill:
+    type: construction
+    name: Leave-taking with see you on and see you at
+  concepts:
+  - id: see-you-on-day
+    text: see you on <day>
+    sense: saying goodbye while referring to an arranged meeting day
+    pattern: verb -[obj]-> you; verb -[obl|obl:unmarked]-> day; day -[case]-> prep; verb << prep; prep
+      << day
+    verb: see
+    you: you
+    prep: 'on'
+    day: <PROPN|NOUN>
+  - id: see-you-at-time
+    text: see you at <time>
+    sense: saying goodbye while referring to an arranged meeting time
+    pattern: verb -[obl]-> time; time -[case]-> prep; verb << prep; prep << time
+    verb: see
+    prep: at
+    time: <NUM|NOUN|PROPN>
+- name: Asking event times with what time is
+  kind: skill
+  skill:
+    type: construction
+    name: Asking event times with what time is
+  concepts:
+  - id: what-time-is-event
+    text: what time is <event>
+    sense: asking when an event takes place
+    pattern: time -[det]-> what; time -[cop]-> copula; time -[nsubj]-> event; what << time; time << copula;
+      copula << event
+    what: what
+    time: time
+    copula: is
+    event: <NOUN|PROPN>
+- name: Making suggestions with why don't
+  kind: skill
+  skill:
+    type: construction
+    name: Making suggestions with why don't
+  concepts:
+  - id: why-don-t-we-verb
+    text: why don't we <verb phrase>
+    sense: suggesting an action to carry out together
+    decomposition: '[why](concept:why) don''t [we](concept:we) <verb phrase>'
+    pattern: action -[advmod]-> reason; action -[aux]-> auxiliary; action -[advmod]-> negative; action
+      -[nsubj]-> subject; reason << auxiliary; negative << subject; subject << action
+    reason: why
+    auxiliary: do
+    negative: n't
+    subject: we
+    action: <VERB, VerbForm=Inf>
+    aliases:
+    - why-don-t-we-verb-2
+  - id: suggest-why-dont-you
+    text: why don't you <verb phrase>
+    sense: suggesting an action for the other person to take
+    decomposition: '[why](concept:why) don''t [you](concept:you-subject-pronouns) <verb phrase>'
+    pattern: action -[advmod]-> reason; action -[aux]-> auxiliary; action -[advmod]-> negative; action
+      -[nsubj]-> subject; reason << auxiliary; negative << subject; subject << action
+    reason: why
+    auxiliary: do
+    negative: n't
+    subject: you
+    action: <VERB, VerbForm=Inf>
+- name: Joint suggestions with let's
+  kind: skill
+  skill:
+    type: construction
+    name: Joint suggestions with let's
+  concepts:
+  - id: let-s-verb
+    text: let's <verb phrase>
+    sense: informally proposing an action to carry out together
+    pattern:
+      any_of:
+      - invite -[xcomp]-> action; invite -[obj]-> joint; invite << joint; joint << action
+      - invite -[ccomp]-> action; action -[nsubj]-> joint; invite << joint; joint << action
+    invite: let
+    joint: '''s'
+    action: <VERB, VerbForm=Inf>
+- name: Introducing opinions with I think
+  kind: skill
+  skill:
+    type: construction
+    name: Introducing opinions with I think
+  concepts:
+  - id: i-think-clause
+    text: I think <clause>
+    sense: introducing a personal opinion without claiming certainty
+    pattern: opinion -[nsubj]-> subject; opinion -[ccomp]-> clause; subject << opinion; opinion << clause
+    subject: I
+    opinion: think
+    clause: <VERB|ADJ|NOUN|PROPN|PRON>
+    aliases:
+    - i-think-clause-2
+- name: Polite requests and permission with could
+  kind: skill
+  skill:
+    type: construction
+    name: Polite requests and permission with could
+  concepts:
+  - id: could-you-verb
+    text: could you <verb phrase>
+    sense: politely asking someone to carry out an action
+    pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; auxiliary << subject; subject << action
+    auxiliary: could
+    subject: you
+    action: <VERB, VerbForm=Inf>
+    aliases:
+    - could-you-verb-2
+  - id: could-i-verb
+    text: could I <verb phrase>
+    sense: politely asking permission to carry out an action
+    pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; auxiliary << subject; subject << action
+    auxiliary: could
+    subject: I
+    action: <VERB, VerbForm=Inf>
+- name: Proposing options with how about
+  kind: skill
+  skill:
+    type: construction
+    name: Proposing options with how about
+  concepts:
+  - id: how-about-suggestion
+    text: how about <suggestion>
+    sense: proposing an activity, time, or arrangement for consideration
+    pattern:
+      any_of:
+      - how -[obl|nmod]-> proposal; proposal -[case]-> about; how << about; about << proposal
+      - about -[advmod]-> how; proposal -[case]-> about; how << about; about << proposal
+    how: how
+    about: about
+    proposal: <NOUN|PROPN|PRON|VERB|NUM>
+- name: Clarifying details with do you mean
+  kind: skill
+  skill:
+    type: construction
+    name: Clarifying details with do you mean
+  concepts:
+  - id: do-you-mean-detail
+    text: do you mean <detail>
+    sense: checking whether one has correctly understood a detail
+    decomposition: '[do [you](concept:you-subject-pronouns) [mean](concept:mean-intend)](concept:do-non-third-person-singular-subject-verb)
+      <detail>'
+    pattern: action -[aux]-> auxiliary; action -[nsubj]-> subject; action -[obj|obl:unmarked]-> detail;
+      auxiliary << subject; subject << action; action << detail
+    auxiliary: do
+    subject: you
+    action: mean
+    detail: <NOUN|PROPN|PRON|NUM|ADJ>
+- name: Asking word meaning with what does ... mean
+  kind: skill
+  skill:
+    type: construction
+    name: Asking word meaning with what does ... mean
+  concepts:
+  - id: what-does-word-mean
+    text: what does <word> mean
+    sense: asking someone to explain the meaning of a word
+    decomposition: '[what](concept:what) does <word> [mean](concept:mean-signify)'
+    pattern: action -[obj]-> question; action -[aux]-> auxiliary; action -[nsubj|ccomp|xcomp]-> word;
+      question << auxiliary; auxiliary << word; word << action
+    question: what
+    auxiliary: does
+    word: <VERB|ADJ|NOUN|PROPN|ADV|INTJ|PRON>
+    action: mean
+- name: Expressing gratitude with thanks for
+  kind: skill
+  skill:
+    type: construction
+    name: Expressing gratitude with thanks for
+  concepts:
+  - id: thank-for-something
+    text: thanks for <something>
+    sense: informally expressing gratitude for a particular thing
+    decomposition: '[thanks](concept:thanks) for <something>'
+    pattern: thanks -[obl|nmod]-> item; item -[case]-> marker; thanks << marker; marker << item
+    thanks: thanks
+    marker: for
+    item: <NOUN|PROPN|PRON>
+- name: Apologizing with sorry
+  kind: skill
+  skill:
+    type: construction
+    name: Apologizing with sorry
+  concepts:
+  - id: sorry-clause
+    text: sorry <clause>
+    sense: briefly introducing an apology for a stated situation
+    decomposition: '[sorry](concept:sorry) <clause>'
+    pattern:
+      any_of:
+      - reason -[discourse]-> apology; apology << reason
+      - apology -[ccomp]-> reason; apology << reason
+    apology: sorry
+    reason: <VERB|ADJ|NOUN|PROPN|PRON>
+- name: Polite item requests with I would like
+  kind: skill
+  skill:
+    type: construction
+    name: Polite item requests with I would like
+  concepts:
+  - id: requesting-an-item-1
+    text: I would like <item>
+    sense: politely requesting a particular item
+    pattern: preference -[nsubj]-> subject; preference -[aux]-> modal; preference -[obj]-> item; subject
+      << modal; modal << preference; preference << item
+    subject: I
+    modal: would
+    preference: like
+    item: <NOUN|PROPN|PRON>
+- name: Short present-tense answers with do and don't
+  kind: skill
+  skill:
+    type: construction
+    name: Short present-tense answers with do and don't
+  concepts:
+  - id: affirmative-short-do
+    text: yes, <subject> do
+    sense: affirm a present-tense do-question without repeating the action
+    decomposition: '[yes](concept:yes-reply), <subject> do'
+    pattern: auxiliary -[nsubj]-> subject; auxiliary -[discourse]-> marker; marker << subject; subject
+      << auxiliary
+    marker: 'yes'
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: do
+  - id: negative-short-do
+    text: no, <subject> don't
+    sense: deny a present-tense do-question without repeating the action
+    decomposition: '[no](concept:no-reply), <subject> don''t'
+    pattern: auxiliary -[nsubj]-> subject; auxiliary -[discourse]-> marker; marker << subject; subject
+      << auxiliary; auxiliary -[advmod]-> negative; auxiliary << negative
+    marker: 'no'
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: do
+    negative: n't
+- name: Polite action desires with I would like to
+  kind: skill
+  skill:
+    type: construction
+    name: Polite action desires with I would like to
+  concepts:
+  - id: i-would-like-to-verb
+    text: I would like to <verb phrase>
+    sense: politely introducing a desired action
+    pattern: desire -[nsubj]-> speaker; desire -[aux]-> modal; desire -[xcomp]-> action; action -[mark]->
+      to; speaker << modal; modal << desire; desire << to; to << action
+    speaker: I
+    modal: would
+    desire: like
+    to: to
+    action: <VERB, VerbForm=Inf>
+    aliases:
+    - i-would-like-to-verb-2

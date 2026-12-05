@@ -83,8 +83,8 @@ def render_course_material(
                 continue
             matched_tasks += 1
             for lesson in source.document.lessons:
-                lesson_key = f"{lesson.type}:{lesson.name}" if lesson.type in {"expansion", "listening", "video", "writing"} else lesson.type
-                if lesson.type in {"core", "expansion"}:
+                lesson_key = f"{lesson.type}:{lesson.name}" if lesson.type in {"listening", "video", "writing", "reading"} else lesson.type
+                if lesson.type == "core":
                     for index, exercise in enumerate(lesson.exercises):
                         key = exercise.id or f"legacy:{lesson_key}:{index}"
                         if exercise_id and key != exercise_id:

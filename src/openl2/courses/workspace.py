@@ -154,7 +154,13 @@ def _discover_levels(course_dir: Path) -> dict[str, Path]:
 
 
 def _has_level_assets(path: Path) -> bool:
-    return (path / "tasks.yaml").is_file() or (path / "tasks").is_dir() or (path / "level.yaml").is_file()
+    return (
+        (path / "tasks.yaml").is_file()
+        or (path / "tasks").is_dir()
+        or (path / "vocab_packs.yaml").is_file()
+        or (path / "vocab_packs").is_dir()
+        or (path / "level.yaml").is_file()
+    )
 
 
 class CourseWorkspace:

@@ -6,7 +6,6 @@ from openl2.courses.annotation_syntax import AnnotationNode
 from openl2.courses.exports.models import CompiledConcept, CompiledLevel, CompiledTask
 from openl2.courses.task_files import (
     CoreTaskLesson,
-    ExpansionTaskLesson,
     PerformTaskLesson,
     PresentationExercise,
     ReadingTaskLesson,
@@ -256,31 +255,6 @@ def extract_task_book_context(
                 if cloze is not None:
                     cloze_exercises.append(cloze)
                 _record_recycled(ex.text, ex.annotated_text, ctx)
-        elif isinstance(lesson, ExpansionTaskLesson):
-            if lesson.introduction:
-                extra_notes.append(lesson.introduction)
-            for ex_idx, ex in enumerate(lesson.exercises, start=1):
-                ctx = f"expansion[{lesson_idx}].ex[{ex_idx}]"
-                ex_id = getattr(ex, "id", None) or f"EXP-{lesson_idx}-{ex_idx}"
-                preferred = (
-                    {normalize_course_concept_ref(r) for r in ex.presentation_concepts}
-                    if isinstance(ex, PresentationExercise)
-                    else set()
-                )
-                cloze = _build_cloze_exercise(
-                    exercise_id=ex_id,
-                    lesson_kind="expansion",
-                    text=getattr(ex, "text", None),
-                    annotated_text=getattr(ex, "annotated_text", None),
-                    preferred_refs=preferred,
-                    new_concept_refs=new_concept_refs,
-                    compiled_level=compiled_level,
-                    compiled_task=compiled_task,
-                    ctx_label=ctx,
-                )
-                if cloze is not None:
-                    cloze_exercises.append(cloze)
-                _record_recycled(getattr(ex, "text", None), getattr(ex, "annotated_text", None), ctx)
         elif isinstance(lesson, PerformTaskLesson):
             if not dialogue_turns:
                 dialogue_title = lesson.scenario.title

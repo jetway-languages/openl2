@@ -31,7 +31,7 @@ class ReviewModel(BaseModel):
 
 class AnnotationSource(ReviewModel):
     task_id: str
-    lesson_type: Literal["core", "expansion", "perform", "listening", "writing", "reading"]
+    lesson_type: Literal["core", "perform", "listening", "writing", "reading"]
     lesson_name: str | None = None
     exercise_id: str | None = None
     scenario_id: str | None = None

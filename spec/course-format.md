@@ -27,9 +27,12 @@ course-root/
 ├── <level>/
 │   ├── level.yaml              # Exit criteria (summary, outcomes, conditions, boundaries)
 │   ├── local_concepts.yaml     # Optional course- or level-local Concept Sets
-│   ├── tasks.yaml              # Ordered task IDs
-│   └── tasks/
-│       └── <slug>.yaml         # Task definition, lessons, and exercises
+│   ├── tasks.yaml              # Ordered Spine task IDs
+│   ├── tasks/
+│   │   └── <slug>.yaml         # Task definition, lessons, and exercises
+│   ├── vocab_packs.yaml        # Optional ordered off-spine Vocab Pack IDs
+│   └── vocab_packs/
+│       └── <slug>.yaml         # Optional topical or exam Vocab Pack definition
 ├── analysis/                   # Optional cached linguistic analysis
 └── audits/                     # Persisted audit results
 ```

@@ -249,7 +249,7 @@ def test_cross_level_provider_reference_is_checked_for_preparation_without_crash
                 {"id": "pear", "text": "pear", "sense": "a fruit"},
             ]},
             {"name": "Item", "level": "a1", "concepts": ["concept:pear"]},
-            {"name": "Requests", "level": "a1", "kind": "communicative_expression", "concepts": [
+            {"name": "Requests", "level": "a1", "kind": "skill", "skill": {"type": "construction", "name": "Requests"}, "concepts": [
                 {"id": "request", "text": "<Item>, please", "sense": "request an item"},
             ]},
         ],
@@ -720,7 +720,8 @@ def test_lower_scoring_request_retained_for_lesson_context():
                 },
                 {
                     "name": "Requests",
-                    "kind": "communicative_expression",
+                    "kind": "skill",
+                    "skill": {"type": "construction", "name": "Requests"},
                     "concepts": [
                         {
                             "id": "request",
@@ -1179,7 +1180,7 @@ def test_audit_material_keeps_direct_provider_contract_without_expanding_all_alt
     choose(sample)
     source.concept_sets.extend(CourseConceptSetInput.model_validate(group) for group in [
         {"name": "Choice", "concept_sets": [{"name": "Drinks"}]},
-        {"name": "Requests", "kind": "communicative_expression", "concepts": [
+        {"name": "Requests", "kind": "skill", "skill": {"type": "construction", "name": "Requests"}, "concepts": [
             {"id": "request", "text": "<Choice>, please", "sense": "politely request a drink"},
         ]},
     ])

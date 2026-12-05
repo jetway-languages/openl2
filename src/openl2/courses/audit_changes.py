@@ -125,12 +125,12 @@ def task_audit_checks(course: "CourseWorkspace", level: str, task_ids: set[str])
         checks.setdefault("lesson", set()).update(
             audit_checks.lesson_check_id(level, task_id, audit_checks.lesson_audit_key(lesson))
             for lesson in document.lessons
-            if lesson.type in {"core", "expansion"}
+            if lesson.type == "core"
         )
         checks.setdefault("exercise", set()).update(
             audit_checks.exercise_check_id(level, task_id, audit_checks.exercise_audit_key(lesson, exercise_index, exercise))
             for lesson in document.lessons
-            if lesson.type in {"core", "expansion"}
+            if lesson.type == "core"
             for exercise_index, exercise in enumerate(lesson.exercises)
         )
     return checks
@@ -149,7 +149,7 @@ def _lesson_boundary_check(
     lesson_type: str,
     lesson_name: str = "",
 ) -> str:
-    lesson_key = f"expansion:{lesson_name}" if lesson_type == "expansion" else lesson_type
+    lesson_key = lesson_type
     return audit_checks.lesson_check_id(level, task_id, lesson_key)
 
 
@@ -181,7 +181,7 @@ def _lesson_exercise_ids(
     except (FileNotFoundError, KeyError, ValueError):
         return set()
     for lesson in document.lessons:
-        if lesson.type != lesson_type or (lesson_type == "expansion" and lesson.name != lesson_name):
+        if lesson.type != lesson_type:
             continue
         return {(task_id, exercise.id) for exercise in lesson.exercises if exercise.id}
     return set()
@@ -207,7 +207,7 @@ def current_audit_checks(
             if "task_material" in task_scopes:
                 available_by_scope["task_material"].add(audit_checks.task_material_check_id(course.focus, document.task))
             for lesson in document.lessons:
-                if lesson.type not in {"core", "expansion"}:
+                if lesson.type != "core":
                     continue
                 if "lesson" in task_scopes:
                     available_by_scope["lesson"].add(audit_checks.lesson_check_id(course.focus, document.task, audit_checks.lesson_audit_key(lesson)))
@@ -265,7 +265,7 @@ def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") ->
     }:
         values = getattr(operation, "task_ids", ()) if op == "revise_course_inventory" else (getattr(operation, "task_id", ""),)
         task_ids.update(str(task_id).strip() for task_id in values if str(task_id).strip())
-    if op in {"move_lesson_targets", "rehome_lesson_targets", "move_expansion_lesson"}:
+    if op in {"move_lesson_targets", "rehome_lesson_targets"}:
         task_ids.update(str(task_id).strip() for task_id in getattr(operation, "task_ids", ()) if str(task_id).strip())
 
     checks: audit_checks.AuditCheckIds = {}
@@ -384,27 +384,6 @@ def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") ->
                 "course": {audit_checks.course_check_id()},
             },
         )
-    elif op == "move_expansion_lesson" and task_ids:
-        source_name = str(getattr(operation, "expansion_name", ""))
-        destination_name = str(getattr(operation, "new_name", "") or source_name)
-        addresses = {
-            (str(getattr(operation, "from_task_id", "")), "expansion", source_name),
-            (str(getattr(operation, "to_task_id", "")), "expansion", destination_name),
-        }
-        exercise_ids = {
-            exercise_id
-            for task_id, lesson_type, lesson_name in addresses
-            for exercise_id in _lesson_exercise_ids(course, level, task_id, lesson_type, lesson_name)
-        }
-        checks = merge_audit_checks(
-            checks,
-            {
-                **_task_boundary_checks(level, task_ids),
-                **_material_boundary_checks(level, addresses, exercise_ids=exercise_ids),
-                "level": {audit_checks.level_check_id(level)},
-                "course": {audit_checks.course_check_id()},
-            },
-        )
     elif op in {
         "update_exercise_targets",
         "add_lesson_exercise",
@@ -423,6 +402,23 @@ def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") ->
         checks = merge_audit_checks(
             checks,
             _material_boundary_checks(level, address, exercise_ids=exercise_ids),
+        )
+    elif op in {"upsert_vocab_pack", "remove_vocab_pack", "reorder_vocab_packs", "recompute_vocab_pack_anchors"}:
+        pack_ids: set[str] = set()
+        single_pack = str(getattr(operation, "pack_id", "")).strip()
+        if single_pack:
+            pack_ids.add(single_pack)
+        for pid in getattr(operation, "pack_ids", ()):
+            if str(pid).strip():
+                pack_ids.add(str(pid).strip())
+        pack_checks = {audit_checks.vocab_pack_check_id(level, pid) for pid in pack_ids}
+        checks = merge_audit_checks(
+            checks,
+            {
+                **({"vocab_pack": pack_checks} if pack_checks else {}),
+                "level": {audit_checks.level_check_id(level)},
+                "course": {audit_checks.course_check_id()},
+            },
         )
     elif task_ids:
         checks = merge_audit_checks(checks, task_audit_checks(course, level, task_ids))

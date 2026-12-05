@@ -130,6 +130,22 @@ def ordered_curriculum_placements(
                 refs.add(resolved)
                 if file_level is not None:
                     concept_levels.setdefault(resolved, file_level)
+    for path in sorted(track_root.rglob("vocab_packs/*.yaml")):
+        rel = path.relative_to(track_root)
+        if "audits" in rel.parts:
+            continue
+        raw = load_yaml(path)
+        if not isinstance(raw, dict):
+            continue
+        pack_level = rel.parts[0] if len(rel.parts) >= 3 else default_level
+        for selector in raw.get("concepts") or []:
+            try:
+                resolved = resolver.resolve(selector.get("ref", selector) if isinstance(selector, dict) else selector)
+            except (TypeError, ValueError):
+                continue
+            refs.add(resolved)
+            if pack_level is not None:
+                concept_levels.setdefault(resolved, pack_level)
     return frozenset(refs), concept_levels
 
 

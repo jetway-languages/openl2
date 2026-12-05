@@ -67,8 +67,7 @@ concept_sets:
     sense: 提出人或事物为话题，承接已有问题或询问其相关情况
     pattern:
       any_of:
-      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part;
-        head << part
+      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part; head << part
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 呢
@@ -84,10 +83,9 @@ concept_sets:
     sense: 表示事物的拥有者或人与人之间的关联
     pattern:
       any_of:
-      - item -[det|nmod|nmod:poss|amod]-> owner; owner -[case|mark|mark:rel]-> de;
-        owner << de; de << item
-      - item -[det|nmod|nmod:poss|amod]-> owner; item -[case|mark]-> de; owner <<
-        de; de << item
+      - item -[det|nmod|nmod:poss|amod]-> owner; owner -[case|mark|mark:rel]-> de; owner << de; de <<
+        item
+      - item -[det|nmod|nmod:poss|amod]-> owner; item -[case|mark]-> de; owner << de; de << item
     owner: <PRON|NOUN|PROPN>
     de: 的
     item: <NOUN|PROPN|PRON|ADJ|PART>
@@ -97,8 +95,7 @@ concept_sets:
     pattern:
       any_of:
       - owner -[case|mark|discourse]-> de; owner << de
-      - head -[xcomp|obj|ccomp|nmod]-> owner; head -[discourse|case|mark]-> de; owner
-        << de
+      - head -[xcomp|obj|ccomp|nmod]-> owner; head -[discourse|case|mark]-> de; owner << de
     owner: <PRON|NOUN|PROPN>
     de: 的
     head: <VERB|AUX|NOUN|ADJ>
@@ -129,8 +126,8 @@ concept_sets:
     sense: 引出对动作表现或完成质量的评价
     pattern:
       any_of:
-      - verb -[compound:ext|mark|advmod|aux]-> de; verb -[xcomp|ccomp|advcl|advmod|obj]->
-        eval; verb << de; de << eval
+      - verb -[compound:ext|mark|advmod|aux]-> de; verb -[xcomp|ccomp|advcl|advmod|obj]-> eval; verb <<
+        de; de << eval
       - eval -[mark|case]-> de; verb -[xcomp|advcl]-> eval; verb << de; de << eval
     verb: <VERB|ADJ>
     de: 得
@@ -164,8 +161,7 @@ concept_sets:
     sense: 允许或请某人做某事
     pattern:
       any_of:
-      - rang -[ccomp|xcomp]-> verb; verb -[nsubj]-> actor; rang << actor; actor <<
-        verb
+      - rang -[ccomp|xcomp]-> verb; verb -[nsubj]-> actor; rang << actor; actor << verb
       - rang -[obj]-> actor; rang -[xcomp|ccomp]-> verb; rang << actor; actor << verb
     rang: 让
     actor: <NOUN|PROPN|PRON>
@@ -195,12 +191,10 @@ concept_sets:
     sense: 用带的的形容词短语限定后面的名词
     pattern:
       any_of:
-      - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[mark|mark:rel|case]-> de; adj
+      - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[mark|mark:rel|case]-> de; adj << de; de << noun
+      - noun -[amod|acl|acl:relcl|nmod]-> adj; noun -[case|mark]-> de; adj << de; de << noun
+      - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[advmod]-> mod; mod -[mark|mark:rel|case]-> de; adj
         << de; de << noun
-      - noun -[amod|acl|acl:relcl|nmod]-> adj; noun -[case|mark]-> de; adj << de;
-        de << noun
-      - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[advmod]-> mod; mod -[mark|mark:rel|case]->
-        de; adj << de; de << noun
     adj: <ADJ|VERB|NOUN>
     mod: <ADV>
     de: 的
@@ -247,8 +241,8 @@ concept_sets:
   - id: zh-concept-73
     text: <受事>被<动作>
     sense: 以受影响的人或事物为主语，不说明动作发出者
-    pattern: verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux|case|mark]-> bei;
-      pat << bei; bei << verb
+    pattern: verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux|case|mark]-> bei; pat << bei; bei <<
+      verb
     pat: <NOUN|PROPN|PRON|PART>
     bei: 被
     verb: <VERB>
@@ -257,11 +251,27 @@ concept_sets:
     sense: 以受影响的人或事物为主语，并说明动作发出者
     pattern:
       any_of:
-      - verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux]-> bei; verb -[obl:agent|obl]->
-        ag; pat << bei; bei << ag; ag << verb
-      - verb -[nsubj:pass|nsubj]-> pat; ag -[case]-> bei; verb -[obl:agent|obl]->
-        ag; pat << bei; bei << ag; ag << verb
+      - verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux]-> bei; verb -[obl:agent|obl]-> ag; pat <<
+        bei; bei << ag; ag << verb
+      - verb -[nsubj:pass|nsubj]-> pat; ag -[case]-> bei; verb -[obl:agent|obl]-> ag; pat << bei; bei
+        << ag; ag << verb
     pat: <NOUN|PROPN|PRON|PART>
     bei: 被
     ag: <NOUN|PROPN|PRON|PART>
     verb: <VERB>
+- name: 称呼加好问候
+  kind: skill
+  skill:
+    type: construction
+    name: 称呼加好问候
+    description: 用称呼加“好”在见面时向对方表示问候，例如“你好”“老师好”。
+  concepts:
+  - id: hsk-greeting
+    text: <问候对象>好
+    sense: 见面时向对方表示问候的常用表达
+    pattern:
+      any_of:
+      - hao -[nsubj|nmod|det|compound]-> subj; subj << hao
+      - subj -[amod|advmod|compound]-> hao; subj << hao
+    subj: <PRON|NOUN|PROPN>
+    hao: 好

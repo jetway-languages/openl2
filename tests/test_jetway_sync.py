@@ -459,7 +459,6 @@ def test_collect_level_learning_tasks_builds_target_payload(tmp_path: Path) -> N
             "title_language": "en",
             "source_key": "cefr.a1.en.first-greetings#core",
             "learning_task_source_key": "cefr.a1.en.first-greetings",
-            "is_expansion": False,
             "course_order": 1,
             "introduction": "Notice the greeting before you practice it.",
             "concept_keys": [greeting_key],
@@ -481,15 +480,11 @@ def test_collect_level_learning_tasks_builds_target_payload(tmp_path: Path) -> N
 
 def test_instructional_titles_export_without_changing_task_outcome(tmp_path: Path) -> None:
     level_dir = make_publishable_level(tmp_path)
-    path = level_dir / "tasks" / "first-greetings.yaml"
-    with path.open("a") as stream:
-        stream.write("- type: expansion\n  title: One, please.\n  name: more-numbers\n  concepts: [one]\n  exercises:\n  - type: utterance\n    text: One, please.\n    annotated_text: '[One](concept:one), please.'\n")
     context = resolve_level_context(level_dir)
     task = collect_level_learning_tasks(context)[0]
     assert task["title"] == "greet someone"
     lessons = collect_level_lessons(context)
     assert lessons[0]["title"] == "Hello."
-    assert lessons[-1]["title"] == "One, please."
     assert [lesson["title"] for lesson in task["lessons"]] == [lesson["title"] for lesson in lessons]
     assert lessons[0]["source_key"] == "cefr.a1.en.first-greetings#core"
 
@@ -531,60 +526,6 @@ def test_collect_level_lessons_associates_practice_with_its_presentation(tmp_pat
     assert "concept_links" not in templates[1]
 
 
-
-
-@pytest.mark.parametrize("collection", ["lessons", "tasks"])
-def test_compiled_expansion_export_preserves_ownership_and_source_keys(tmp_path: Path, collection: str) -> None:
-    level_dir = make_publishable_level(tmp_path)
-    with (level_dir.parent / "concepts.yaml").open("a", encoding="utf-8") as stream:
-        stream.write("  - text: two\n    sense: the cardinal number two\n    pos: numeral\n")
-    task_id = "cefr.a1.en.first-greetings"
-    with (level_dir / "tasks" / "first-greetings.yaml").open("a", encoding="utf-8") as stream:
-        for word in ("one", "two"):
-            noun = "ticket" if word == "one" else "tickets"
-            stream.write(
-                f"""- type: expansion
-  title: {word.title()} {noun}, please.
-  name: {word} ticket
-  concepts:
-  - {word}
-  exercises:
-  - type: utterance
-    id: ex_{word}
-    annotated_text: '[{word.title()}](concept:{word}) {noun}, please.'
-  - type: utterance
-    id: ex_{word}_exchange
-    annotated_text: '[{word.title()}](concept:{word}), please.'
-"""
-            )
-    context = resolve_level_context(level_dir)
-    compiled = compile_level_export(context, required_tasks=True)
-    collect = collect_level_lessons if collection == "lessons" else collect_level_learning_tasks
-
-    expected = collect(context)
-    actual = collect(compiled)
-
-    assert actual == expected
-    lessons = actual if collection == "lessons" else actual[0]["lessons"]
-    assert [lesson["is_expansion"] for lesson in lessons] == [False, False, True, True]
-    assert all(lesson["learning_task_source_key"] == task_id for lesson in lessons)
-    assert lessons[0]["exercise_templates"][0]["source_key"] == f"{task_id}:exercises:EX001"
-    template_keys = []
-    for lesson, word in zip(lessons[2:], ("one", "two"), strict=True):
-        noun = "ticket" if word == "one" else "tickets"
-        prefix = f"{task_id}#expansion:{word} ticket"
-        assert lesson["source_key"] == prefix
-        templates = lesson["exercise_templates"]
-        assert templates[0]["source_key"] == f"{prefix}:exercises:ex_{word}"
-        assert "cue_text" not in templates[1]
-        assert templates[1]["text"] == f"{word.title()}, please."
-        introductions = [template for template in templates if template.get("type") == "introduction"]
-        assert len(introductions) == 1
-        assert introductions[0]["presentation_concept_keys"] == lesson["concept_keys"]
-        assert introductions[0]["text"] == f"{word.title()}, please."
-        assert introductions[0]["source_key"].startswith(f"{prefix}:introduction:")
-        template_keys.extend(template["source_key"] for template in templates)
-    assert len(template_keys) == len(set(template_keys))
 
 
 @pytest.mark.parametrize("level_title", [None, "Showing Appreciation"])
@@ -814,7 +755,7 @@ def test_role_play_exports_as_jetway_practice_with_matching_definition(tmp_path:
     lesson = collect_level_lessons(compiled)[1]
 
     # Jetway's perform role requires a scripted scenario; open chats use practice.
-    assert lesson["is_expansion"] is False
+    assert "is_expansion" not in lesson
     assert "scenario_source_key" not in lesson
     assert lesson["role_play_source_key"] == tasks[0]["role_plays"][0]["source_key"]
     assert tasks[0]["lessons"][1] == lesson

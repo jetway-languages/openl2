@@ -46,7 +46,7 @@ def teaching_order_issues(
         resolution = resolve_task_introduction_units(task)
         unresolved = set(resolution.unresolved_refs)
         for lesson in source.document.lessons:
-            if lesson.type not in {"core", "expansion"}:
+            if lesson.type != "core":
                 continue
             blocked = [concept.ref for concept in lesson.concepts if concept.ref in unresolved]
             if not blocked:

@@ -13,6 +13,12 @@ from openl2.courses.site import (
     render_analysis_report_html,
     render_corpus_report_html,
 )
+from openl2.courses.site.builder import (
+    _format_framework_badge,
+    _render_vocab_pack_badges,
+    _sentence_case_outcome,
+    _truncate_words,
+)
 from openl2.courses.site.data import _parse_annotated_sentence
 
 OPENL2_ROOT = Path(__file__).resolve().parents[1]
@@ -127,3 +133,69 @@ def test_render_analysis_and_corpus_html_reports() -> None:
     corpus_html = render_corpus_report_html(corpus)
     assert "OpenL2 Passage Corpus Report" in corpus_html
     assert "80.0%" in corpus_html
+
+
+def test_site_typography_and_badge_helpers() -> None:
+    assert _format_framework_badge("cefr") == "CEFR"
+    assert _format_framework_badge("hsk") == "HSK"
+    assert _format_framework_badge("jlpt") == "JLPT"
+    assert _format_framework_badge("classical-latin-grammar") == "Classical Latin Grammar"
+    assert _format_framework_badge("workplace-english") == "Workplace English"
+
+    assert _sentence_case_outcome("ask and answer a question") == "Ask and answer a question"
+    assert _sentence_case_outcome("CEFR A1 greeting") == "CEFR A1 greeting"
+    assert _sentence_case_outcome("问候朋友") == "问候朋友"
+
+    short = "Ask about nationality"
+    assert _truncate_words(short, 64) == short
+    long_text = "Give simple instructions to put belongings on furniture, and open the door for a visitor"
+    truncated = _truncate_words(long_text, 58)
+    assert truncated == "Give simple instructions to put belongings on furniture…"
+
+    assert "Exam" in _render_vocab_pack_badges({"category": "exam", "priority": "high"})
+    assert "Recommended" in _render_vocab_pack_badges({"category": "exam", "priority": "high"})
+    assert "Topical" in _render_vocab_pack_badges({"category": "topical", "priority": ""})
+    assert "Recommended" not in _render_vocab_pack_badges({"category": "topical", "priority": ""})
+
+
+def test_course_site_renders_vocab_packs_and_xray_metadata(tmp_path: Path) -> None:
+    out = tmp_path / "cefr-en"
+    course = build_course_site(
+        OPENL2_ROOT / "courses" / "cefr" / "en",
+        out,
+        library_base_url="/sites/libraries",
+    )
+    a1 = next(lv for lv in course["tracks"][0]["levels"] if lv["id"] == "a1")
+    assert a1["vocab_packs"], "Expected CEFR EN A1 to have vocab packs"
+
+    vp = a1["vocab_packs"][0]
+    assert vp["pack"]
+    assert vp["title"]
+    assert vp["topic"]
+    assert vp["category"] in {"topical", "exam"}
+    assert vp["after_task"]
+    assert vp["after_task_slug"]
+    assert isinstance(vp["after_task_index"], int)
+    assert vp["after_task_outcome"]
+    assert vp["concepts"] and isinstance(vp["concepts"][0], dict)
+    assert {"id", "text", "sense", "kind", "skill", "lib_url"} <= set(vp["concepts"][0].keys())
+    assert vp["exercises"] and vp["exercises"][0]["segments"]
+
+    level_html = (out / "a1" / "index.html").read_text(encoding="utf-8")
+    assert 'href="#vocab-packs"' in level_html
+    assert ">Vocab Packs<" in level_html
+    assert f'id="pack-{vp["pack"]}"' in level_html
+    assert f'href="tasks/{vp["after_task_slug"]}/"' in level_html
+    assert "vocab-pack-exercises" in level_html
+    assert "data-lib-url=" in level_html
+    assert "data-skill=" in level_html
+    assert "](concept:" not in level_html
+
+    task_html = (out / "a1" / "tasks" / vp["after_task_slug"] / "index.html").read_text(encoding="utf-8")
+    assert "Optional Vocabulary Packs After This Task" in task_html
+    assert f'#pack-{vp["pack"]}' in task_html
+    assert "data-lib-url=" in task_html
+    assert "data-skill=" in task_html
+    expected_h1 = _sentence_case_outcome(vp["after_task_outcome"])
+    assert f"<h1>{expected_h1}</h1>" in task_html
+    assert "](concept:" not in task_html

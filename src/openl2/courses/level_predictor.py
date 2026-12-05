@@ -194,7 +194,7 @@ def build_curriculum_position_map(
     Each task's position is interpolated inside its level's ``[min_score, max_score)``
     range on ``scale`` (falling back to ``scale_for_course`` when omitted).
     Each concept receives the earliest position at which it is introduced in a
-    ``core`` or ``expansion`` lesson.
+    ``core`` lesson.
     """
     if not contexts:
         return {}
@@ -213,7 +213,7 @@ def build_curriculum_position_map(
         for t_idx, src in enumerate(lt.tasks):
             pos = lo + ((t_idx + 0.5) / n_tasks) * (hi - lo)
             for lesson in src.document.lessons:
-                if lesson.type in ("core", "expansion"):
+                if lesson.type == "core":
                     for decl in lesson.concepts:
                         ref = (
                             decl

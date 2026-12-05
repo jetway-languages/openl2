@@ -22,7 +22,7 @@ from .repository import LevelRepository
 from .task_files import TaskLesson, TaskSource
 from .task_material_text import collect_annotations, normalize_course_concept_ref, parse_annotated_text
 
-LessonType = Literal["core", "perform", "role_play", "expansion", "listening", "video", "writing", "reading"]
+LessonType = Literal["core", "perform", "role_play", "listening", "video", "writing", "reading"]
 
 
 def prior_level_target_refs(level_dir: Path) -> set[str]:
@@ -47,7 +47,7 @@ class LessonAddress:
     def key(self) -> str:
         return (
             f"{self.task_id}#{self.type}:{self.name}"
-            if self.type in {"expansion", "listening", "video", "writing", "reading"}
+            if self.type in {"listening", "video", "writing", "reading"}
             else f"{self.task_id}#{self.type}"
         )
 
@@ -64,7 +64,7 @@ def lesson_address(source: TaskSource, lesson: TaskLesson) -> LessonAddress:
     return LessonAddress(
         task_id=source.task_id,
         type=lesson.type,
-        name=lesson.name if lesson.type in {"expansion", "listening", "video", "writing", "reading"} else "",
+        name=lesson.name if lesson.type in {"listening", "video", "writing", "reading"} else "",
     )
 
 
@@ -122,42 +122,6 @@ def task_annotation_refs(source: TaskSource, inventory=None, *, level=None, _pre
     return set().union(*(lesson_annotation_refs(lesson, inventory, level=level, _preparation=_preparation) for lesson in source.document.lessons))
 
 
-def expansion_recruitment_context(source: TaskSource, downstream_sources: Iterable[TaskSource]) -> list[dict]:
-    downstream = list(downstream_sources)
-    context: list[dict] = []
-    for lesson_index, expansion in enumerate(source.document.lessons, start=1):
-        if expansion.type != "expansion":
-            continue
-        target_refs = {normalize_course_concept_ref(concept.ref) for concept in expansion.concepts}
-        downstream_uses: list[dict] = []
-        recruited_refs: set[str] = set()
-        for candidate in downstream:
-            for downstream_lesson_index, lesson in enumerate(candidate.document.lessons, start=1):
-                used_refs = target_refs & lesson_annotation_refs(lesson)
-                if not used_refs:
-                    continue
-                recruited_refs.update(used_refs)
-                downstream_uses.append(
-                    {
-                        "task_id": candidate.task_id,
-                        "lesson_index": downstream_lesson_index,
-                        "lesson_type": lesson.type,
-                        "concept_refs": sorted(used_refs),
-                    }
-                )
-        context.append(
-            {
-                "lesson_index": lesson_index,
-                "name": expansion.name,
-                "concept_refs": sorted(target_refs),
-                "has_downstream_recruitment": bool(downstream_uses),
-                "concepts_without_downstream_recruitment": sorted(target_refs - recruited_refs),
-                "downstream_uses": downstream_uses,
-            }
-        )
-    return context
-
-
 def compile_lesson_schedule(
     sources: Iterable[TaskSource],
     *,
@@ -174,54 +138,11 @@ def compile_lesson_schedule(
     if prior_refs is None:
         prior_refs = _earlier_level_refs(ordered_sources)
     preparation = PreparationSession(inventory, level) if inventory is not None else None
-    annotation_refs_by_task = {source.task_id: task_annotation_refs(source, inventory, level=level, _preparation=preparation) for source in ordered_sources}
-    task_positions = {source.task_id: position for position, source in enumerate(ordered_sources)}
-    gap_loads = [0] * len(ordered_sources)
-    placements: list[tuple[int, int, TaskSource, TaskLesson]] = []
-    expansions: list[tuple[int, int, TaskSource, TaskLesson]] = []
-    for source in ordered_sources:
-        release_position = task_positions[source.task_id]
-        for expansion in source.document.expansion_lessons:
-            target_refs = {normalize_course_concept_ref(concept.ref) for concept in expansion.concepts}
-            deadline_position = next(
-                (
-                    position
-                    for position, candidate in enumerate(ordered_sources)
-                    if position > release_position and target_refs & annotation_refs_by_task[candidate.task_id]
-                ),
-                len(ordered_sources),
-            )
-            expansions.append((deadline_position, release_position, source, expansion))
-
-    # Assign each expansion to the least-loaded legal gap. Processing the
-    # earliest downstream-use deadlines first preserves hard prerequisites;
-    # balancing the remaining legal gaps prevents unrecruited expansions from
-    # collapsing into a level-end tail when earlier positions are available.
-    for deadline_position, release_position, source, expansion in sorted(
-        expansions,
-        key=lambda item: (item[0], item[2].index, item[3].name),
-    ):
-        gap_position = min(
-            range(release_position, deadline_position),
-            key=lambda position: (gap_loads[position], position),
-        )
-        gap_loads[gap_position] += 1
-        placements.append((gap_position, deadline_position, source, expansion))
-
-    expansions_by_gap: dict[int, list[tuple[int, TaskSource, TaskLesson]]] = {}
-    for gap_position, deadline_position, source, expansion in placements:
-        expansions_by_gap.setdefault(gap_position, []).append((deadline_position, source, expansion))
-
-    scheduled_pairs: list[tuple[TaskSource, TaskLesson]] = []
-    for task_position, source in enumerate(ordered_sources):
-        scheduled_pairs.extend((source, lesson) for lesson in source.document.lessons if lesson.type != "expansion")
-        scheduled_pairs.extend(
-            (expansion_source, expansion)
-            for _deadline, expansion_source, expansion in sorted(
-                expansions_by_gap.get(task_position, []),
-                key=lambda item: (item[0], item[1].index, item[2].name),
-            )
-        )
+    scheduled_pairs: list[tuple[TaskSource, TaskLesson]] = [
+        (source, lesson)
+        for source in ordered_sources
+        for lesson in source.document.lessons
+    ]
     scheduled_pairs = _order_by_lesson_dependencies(scheduled_pairs, set(prior_refs), inventory=inventory, level=level, _preparation=preparation)
     return [
         ScheduledLesson(
@@ -243,31 +164,22 @@ class LessonScheduleError(ValueError):
 def _order_by_lesson_dependencies(
     pairs: list[tuple[TaskSource, TaskLesson]], prior_refs: set[str], *, inventory=None, level=None, _preparation=None,
 ) -> list[tuple[TaskSource, TaskLesson]]:
-    """Preserve the preferred spacing wherever prerequisite edges permit it.
-
-    Core/practice order is fixed. Expansions may move, but stay after their own
-    task's main lessons and before every lesson which consumes their targets.
-    """
+    """Preserve authored lesson order and verify prerequisite edges have no cycles."""
     keys = [lesson_address(source, lesson).key for source, lesson in pairs]
     predecessors: dict[str, set[str]] = {key: set() for key in keys}
     providers: dict[str, str] = {}
     graph = ProviderGraph(inventory, level) if inventory is not None else None
-    last_main: dict[str, str] = {}
     previous_main: str | None = None
-    for key, (source, lesson) in zip(keys, pairs, strict=True):
-        if lesson.type != "expansion":
-            if previous_main is not None:
-                predecessors[key].add(previous_main)
-            previous_main = key
-            last_main[source.task_id] = key
-        if lesson.type in {"core", "expansion"}:
+    for key, (_source, lesson) in zip(keys, pairs, strict=True):
+        if previous_main is not None:
+            predecessors[key].add(previous_main)
+        previous_main = key
+        if lesson.type == "core":
             for concept in lesson.concepts:
                 providers.setdefault(normalize_course_concept_ref(concept.ref), key)
-    for key, (source, lesson) in zip(keys, pairs, strict=True):
-        if lesson.type == "expansion" and source.task_id in last_main:
-            predecessors[key].add(last_main[source.task_id])
+    for key, (_source, lesson) in zip(keys, pairs, strict=True):
         required = lesson_annotation_refs(lesson, inventory, level=level, _preparation=_preparation)
-        if graph and lesson.type in {"core", "expansion"}:
+        if graph and lesson.type == "core":
             for concept in lesson.concepts:
                 required.update(graph.prerequisite_refs(normalize_course_concept_ref(concept.ref)))
         for ref in required:
@@ -326,6 +238,6 @@ def prior_teaching_by_lesson(
     result: dict[str, frozenset[str]] = {}
     for scheduled in compile_lesson_schedule(sources, prior_refs=learned, inventory=inventory):
         result[scheduled.address.key] = frozenset(learned)
-        if scheduled.lesson.type in {"core", "expansion"}:
+        if scheduled.lesson.type == "core":
             learned.update(concept.ref for concept in scheduled.lesson.concepts)
     return result

@@ -7,7 +7,7 @@ If you haven't seen a minimal course yet, start with [Build your first course](f
 1. **Define Level Outcomes** (`level.yaml`): observable capabilities expected by the end of a level.
 2. **Sequence Tasks** (`tasks.yaml`): concrete, bounded scenarios serving those outcomes.
 3. **Select or add Concepts and Skills**: reuse entries from the shared language library (`uses_library`), and add any course-specific items in `local_concepts.yaml`.
-4. **Author Lessons and Exercises** (`tasks/<slug>.yaml`): Core presentations and utterances leading into `perform`, `role_play`, or `listening`, plus optional `expansion` lessons.
+4. **Author Lessons, Weaving, and Optional Vocab Packs** (`tasks/<slug>.yaml`, `vocab_packs/<slug>.yaml`): Core presentations and utterances (weaving closed compositional sets like numbers, days, and clock times across Spine tasks within the 4–7 target budget) leading into `perform`, `role_play`, or `listening`, plus optional off-spine `vocab_packs` (`topical` or `exam`) for non-essential domain or exam-wordlist breadth.
 
 ## 2. Author with an AI agent (MCP)
 

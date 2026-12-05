@@ -343,7 +343,8 @@ def test_fixed_modifier_requires_its_declared_governor(check_subject):
     locations["concept_sets"].append({"name": "Activity-specific locations"})
     source["concept_sets"].append({
         "name": "Activity-specific locations",
-        "kind": "communicative_expression",
+        "kind": "skill",
+        "skill": {"type": "construction", "name": "Activity-specific locations"},
         "concepts": [
             {"id": f"here-with-{verb}", "text": "here", "sense": f"location of {verb}",
              "place": "here", "activity": verb, "pattern": "activity -[advmod]-> place",

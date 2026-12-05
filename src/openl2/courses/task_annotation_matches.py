@@ -110,7 +110,7 @@ def task_review_units(source: TaskSource) -> Iterator[TaskReviewUnit]:
                     {"material_kind": "listening", "lesson_name": lesson.name, "cue_id": cue.id},
                 )
             continue
-        name = lesson.name if lesson.type == "expansion" else None
+        name = None
         if lesson.type == "perform":
             scenario = lesson.scenario
             dialogue = [_turn_content(turn) for turn in scenario.turns]

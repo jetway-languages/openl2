@@ -5,11 +5,12 @@
 Every Concept (in a shared `libraries/<lang>/` file or a course's `local_concepts.yaml`) declares a `kind` directly or inherits it from its enclosing Concept Set.
 
 ### 1. Lexical (`kind: lexical`)
-An independently meaningful word or lexicalized expression.
+An independently meaningful word, compound, phrasal verb, or clause-internal lexicalized multi-word expression (such as `a little`, `one more`, `by the way`, or idioms).
 
 - **Identity:** `language + normalized text + target-language sense + optional pos`
 - `sense` is required and written in the **study language** (not an L1 translation).
 - `pos` is optional; include it when grammatical behavior differs or to disambiguate homographs.
+- `idiomatic: true` may be set alongside `decomposition` when a multi-word lexical item is non-compositional.
 - **`id`:** **Required** on every Concept inside a shared language library (`libraries/<lang>/`) so cross-course references and learner state remain stable. Optional in course-local `local_concepts.yaml` (where an ID is scoped to that course track and used to disambiguate Concepts that share surface text).
 
 ```yaml
@@ -27,7 +28,7 @@ An independently meaningful word or lexicalized expression.
 ```
 
 ### 2. Communicative expression (`kind: communicative_expression`)
-A conventional expression or pragmatic frame (greetings, apologies, repairs). Has a required target-language `sense` and no owning Skill.
+A fixed, **slot-free** Situation-Bound Utterance or pragmatic routine (greetings, apologies, repairs, transactional formulas such as `bonjour`, `my bad`, `mit Karte, bitte`). Has a required target-language pragmatic/situational `sense` and no owning Skill, `<slot>` placeholders, or UD `pattern`. Any semi-fixed frame with an open slot (`how much is <item>`, `where is <place>`) belongs in `kind: skill` (`type: construction`). Free literal compositional sentences must be annotated through their component words and grammar rather than coined as standalone expressions, unless explicitly marked with `graduated_by_skill` as an early pre-grammatical scaffold retired once the learner acquires that Skill.
 
 ```yaml
 - name: Polite responsibility

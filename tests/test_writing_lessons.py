@@ -13,8 +13,6 @@ from openl2.courses.inventory_models import CourseConceptSetInput
 from openl2.courses.lesson_planning import compile_lesson_schedule, lesson_annotation_refs
 from openl2.courses.task_annotation_matches import task_review_units
 from openl2.courses.task_files import TaskDocument, TaskSource, WritingTaskLesson, preserve_exercise_occurrences, task_document_payload
-from openl2.courses.task_validation import _validate_task_document
-from openl2.courses.task_material_text import build_context_concept_catalog
 from openl2.courses.viewer.builder import _load_material_records
 from openl2.mcp import course_design
 from openl2.plugins.jetway.sync import _compile_task_lesson_payload, collect_level_learning_tasks
@@ -32,12 +30,11 @@ def writing():
 def test_writing_roundtrip_schedule_export_review_and_annotation_identity(tmp_path):
     document = TaskDocument.model_validate({"task": "meeting", "lessons": [
         {"type": "core", "title": "Monday."}, writing(),
-        {"type": "expansion", "name": "later", "title": "Tuesday."},
     ]})
     source = TaskSource(task_id="meeting", index=1, path=tmp_path / "meeting.yaml", document=document)
     assert TaskDocument.model_validate(task_document_payload(document)) == document
     assert [item.address.key for item in compile_lesson_schedule([source])] == [
-        "meeting#core", "meeting#writing:reply", "meeting#expansion:later",
+        "meeting#core", "meeting#writing:reply",
     ]
     lesson = document.lessons[1]
     assert lesson_annotation_refs(lesson) == {"concept:monday"}
@@ -52,7 +49,7 @@ def test_writing_roundtrip_schedule_export_review_and_annotation_identity(tmp_pa
     }
     assert export["source_key"] == "meeting#writing:reply"
     assert export["concept_keys"] == ["monday"]
-    assert export["is_expansion"] is False
+    assert "is_expansion" not in export
     assert export["course_order"] == 2
     assert [f.text for f in review_integrative_lesson(lesson).fields][-1] == "Monday."
     (tmp_path / "tasks.yaml").write_text("tasks: [meeting]\n")
@@ -185,16 +182,6 @@ def test_focused_writing_mcp_transport_preservation_validation_and_audit(mcp_ser
     assert cleared.get("introduction") is None
     assert cleared.get("estimated_minutes") is None
     assert cleared["support_blocks"] == []
-    # Source order alone cannot make a same-task Expansion available: the
-    # scheduler places that Expansion after the task's non-expansion lessons.
-    document = TaskDocument.model_validate({"task": "meeting", "lessons": [
-        arc[0], arc[1], {"type": "expansion", "name": "late", "title": "Monday.",
-            "concepts": [arc[0]["concepts"][0]]},
-    ]})
-    source = TaskSource(task_id="meeting", index=1, path=tmp_path / "meeting.yaml", document=document)
-    level_context = workspace.focus_view.context()
-    issues, _ = _validate_task_document(level_context, source, build_context_concept_catalog(level_context))
-    assert any(issue.rule == "task-writing-uses-expansion-target" for issue in issues)
     inventory = course_design.get_course_inventory("writing-test")
     later_days = ("Friday", "Saturday", "Sunday", "weekend")
     assert course_design.apply_add_course_concept_sets("writing-test", [CourseConceptSetInput.model_validate({

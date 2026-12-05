@@ -95,7 +95,7 @@ def _resolve_task_introduction_units(task: CompiledTask) -> IntroductionResoluti
     unresolved: list[str] = []
     owned: set[str] = set()
     for lesson in task.task_source.document.lessons:
-        if lesson.type not in {"core", "expansion"}:
+        if lesson.type != "core":
             continue
         refs = {concept.ref for concept in lesson.concepts}
         concepts = tuple(concept for concept in task.concepts if concept.ref in refs)
@@ -516,7 +516,7 @@ def build_teaching_plans(context, tasks, *, prior_refs=(), matcher=None) -> dict
         before = frozenset(known)
         steps = []
         unresolved = ()
-        if lesson.type in {'core', 'expansion'}:
+        if lesson.type == 'core':
             refs = {concept.ref for concept in lesson.concepts}
             keys = {exercise_source_key(source, exercise) for exercise in lesson.exercises}
             scoped = replace(task, concepts=tuple(replace(concept, sources=tuple(

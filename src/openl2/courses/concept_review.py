@@ -53,9 +53,9 @@ def select_review_inventory(
     for level, document in documents:
         for lesson in document.lessons:
             address = f"{document.task}/{lesson.type}"
-            if lesson.type in {"expansion", "listening", "video", "writing", "reading"}:
+            if lesson.type in {"listening", "video", "writing", "reading"}:
                 address += f"/{lesson.name}"
-            if lesson.type in {"core", "expansion"}:
+            if lesson.type == "core":
                 for concept in lesson.concepts:
                     add(resolver.resolve(concept.ref), "teaching_target", address, level)
                 for index, exercise in enumerate(lesson.exercises, 1):
