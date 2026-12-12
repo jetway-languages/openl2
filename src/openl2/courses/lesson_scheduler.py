@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Iterable
 
+from .exercise_preview import snap_segments_to_word_boundaries
 from .teaching_plan import IntroductionUnit, resolve_introduction_units
 from .exports.models import CompiledLevel, CompiledTask
 from .task_files import PresentationExercise, TaskScriptTurn, UtteranceExercise
@@ -392,23 +393,38 @@ def production_units(text: str, language: str) -> int:
 
 def _blank_segments(material: Material, span: Span, declared: set[str]) -> tuple[str, str]:
     """Blank a span in the material text, keeping non-declared child spans (slot
-    fillers such as names) visible. Returns (sentence_with_blank, answer)."""
+    fillers such as names) visible when separated by word boundaries. Returns (sentence_with_blank, answer)."""
     visible_children = [child for child in span.children if child.ref not in declared]
     visible_children.sort(key=lambda child: child.start)
-    pieces: list[str] = []
-    answer_pieces: list[str] = []
+    raw_segments: list[tuple[int, int]] = []
     cursor = span.start
+    def _trim(s: int, e: int) -> tuple[int, int] | None:
+        while s < e and material.text[s].isspace():
+            s += 1
+        while e > s and material.text[e - 1].isspace():
+            e -= 1
+        return (s, e) if s < e else None
+
     for child in visible_children:
-        if child.start > cursor:
-            pieces.append("____")
-            answer_pieces.append(material.text[cursor : child.start].strip())
-        pieces.append(child.surface)
-        cursor = child.end
-    if cursor < span.end:
-        pieces.append("____")
-        answer_pieces.append(material.text[cursor : span.end].strip())
-    blanked_region = " ".join(pieces).strip()
-    sentence = material.text[: span.start] + blanked_region + material.text[span.end :]
+        if child.start > cursor and (trimmed := _trim(cursor, child.start)):
+            raw_segments.append(trimmed)
+        cursor = max(cursor, child.end)
+    if cursor < span.end and (trimmed := _trim(cursor, span.end)):
+        raw_segments.append(trimmed)
+    if not raw_segments:
+        raw_segments = [trimmed] if (trimmed := _trim(span.start, span.end)) else [(span.start, span.end)]
+
+    snapped = snap_segments_to_word_boundaries(material.text, raw_segments)
+    out_parts: list[str] = []
+    answer_pieces: list[str] = []
+    pos = 0
+    for seg_start, seg_end in snapped:
+        out_parts.append(material.text[pos:seg_start])
+        out_parts.append("____")
+        answer_pieces.append(material.text[seg_start:seg_end].strip())
+        pos = seg_end
+    out_parts.append(material.text[pos:])
+    sentence = "".join(out_parts)
     answer = " ".join(piece for piece in answer_pieces if piece)
     return re.sub(r"\s+", " ", sentence).strip(), answer
 
@@ -577,6 +593,8 @@ class LessonScheduler:
         self.materials = [*authored_materials, *self.introduction_materials]
         self.states = {ref: ConceptState(ref=ref) for ref in task.concept_refs}
         self.concept_labels = {concept.ref: concept.concept for concept in task.concepts}
+        self.concept_kinds = {concept.ref: concept.kind for concept in task.concepts}
+        self.concept_skill_types = {concept.ref: concept.skill_type for concept in task.concepts}
         self.steps: list[PlannedStep] = []
         self.warnings: list[str] = []
         self.recent_material_keys: list[str] = []
@@ -931,6 +949,16 @@ class LessonScheduler:
             label = self._label(ref)
             if label.lower() in seen or "<" in label:
                 continue
+            if self.concept_kinds.get(ref) == "skill" or self.concept_skill_types.get(ref) is not None:
+                # Only allow a Skill Concept's label as a learner-facing choice when it is an actual
+                # surface realization (e.g. 'tu aies'), never an abstract pattern description like 'Einer-und-Zehner'.
+                label_cf = label.casefold()
+                if not any(
+                    span.surface.casefold() == label_cf
+                    for material in self.materials
+                    for span in material.spans_for(ref)
+                ):
+                    continue
             seen.add(label.lower())
             candidates.append((abs(production_units(label, self.language) - answer_units), label))
         candidates.sort(key=lambda item: (item[0], item[1].lower()))

@@ -554,7 +554,8 @@ def _extract_lesson_view(
                     text_key="expect",
                 )
             prompt = str(turn.get("prompt") or turn.get("instruction") or "").strip()
-            turns_out.append({"role": role, "prompt": prompt, "segments": segs, "text": plain})
+            is_learner = role.casefold() == "learner" or bool(turn.get("expect") or turn.get("expect_annotated_text"))
+            turns_out.append({"role": role, "is_learner": is_learner, "prompt": prompt, "segments": segs, "text": plain})
         scenario_out = {
             "title": str(sc.get("title") or "").strip(),
             "setting": str(sc.get("setting") or "").strip(),
@@ -572,6 +573,7 @@ def _extract_lesson_view(
             "character_name": str(rp.get("character_name") or "").strip(),
             "character_role": str(rp.get("character_role") or "").strip(),
             "opening_question": str(rp.get("opening_question") or "").strip(),
+            "goals": [str(g).strip() for g in (rp.get("goals") or []) if str(g).strip()],
         }
 
     cues_out: list[dict[str, Any]] = []

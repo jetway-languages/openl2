@@ -765,10 +765,15 @@ def _render_lesson_card(
                     if turn.get("segments")
                     else (f'<div class="xray-sentence"{study_lang_attr}>{_e(turn["text"])}</div>' if turn.get("text") else "")
                 )
+                is_learner = bool(turn.get("is_learner")) or (turn.get("role") or "").casefold() == "learner"
+                if is_learner and sent_html:
+                    turn_body = f'{prompt_html}<details class="qa-answer"><summary>Expected reply</summary>{sent_html}</details>'
+                else:
+                    turn_body = f"{prompt_html}{sent_html}"
                 turns_html.append(
                     f'<div class="turn-row" data-role="{_e(turn.get("role") or "")}">'
                     f'<span class="turn-role">{_e(role_lbl)}</span>'
-                    f'<div class="turn-body">{prompt_html}{sent_html}</div>'
+                    f'<div class="turn-body">{turn_body}</div>'
                     "</div>"
                 )
             body_parts.append(f'<div class="turn-list">{"".join(turns_html)}</div>')
@@ -784,6 +789,9 @@ def _render_lesson_card(
             rp_lines.append(f'<p{expl_lang_attr}><strong>Setting:</strong> {_e(rp["setting"])}</p>')
         if rp.get("opening_question"):
             rp_lines.append(f'<p{study_lang_attr}><strong>Opening:</strong> “{_e(rp["opening_question"])}”</p>')
+        if rp.get("goals"):
+            goals_html = "".join(f"<li{expl_lang_attr}>{_e(g)}</li>" for g in rp["goals"])
+            rp_lines.append(f'<div><strong>Goals:</strong><ul class="rp-goals">{goals_html}</ul></div>')
         if rp_lines:
             body_parts.append(f'<div class="exercise-item">{"".join(rp_lines)}</div>')
 

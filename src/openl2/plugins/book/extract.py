@@ -10,6 +10,7 @@ from openl2.courses.exercise_preview import (
     build_exercise_preview_context,
     is_full_utterance_blank,
     resolve_practice_segments_for_ref,
+    snap_segments_to_word_boundaries,
 )
 from openl2.courses.exports.models import CompiledConcept, CompiledLevel, CompiledTask
 from openl2.courses.task_files import (
@@ -142,13 +143,24 @@ def _refine_cloze_choice(
     preview_ctx: ExercisePreviewContext | None,
 ) -> tuple[str, str, bool]:
     """Return (cloze_prompt, answer, is_partial) preferring Skill practice: roles over full-clause spans."""
+    analysis = None
+    if preview_ctx is not None and preview_ctx.analysis_store is not None and full_text:
+        analysis = preview_ctx.analysis_store.resolve(preview_ctx.language, full_text).analysis
     if preview_ctx is not None:
         resolved = preview_ctx.resolve_ref(ref)
         segs = resolve_practice_segments_for_ref(full_text, resolved, preview_ctx)
+        if segs:
+            segs = snap_segments_to_word_boundaries(full_text, segs, analysis=analysis)
         if segs and not is_full_utterance_blank(full_text, segs):
             prompt, ans = _blank_segments(full_text, segs)
             return prompt, ans, True
     if not _is_full_utterance_surface(full_text, surface):
+        idx = full_text.find(surface)
+        if idx >= 0:
+            snapped = snap_segments_to_word_boundaries(full_text, [(idx, idx + len(surface))], analysis=analysis)
+            if snapped and not is_full_utterance_blank(full_text, snapped):
+                prompt, ans = _blank_segments(full_text, snapped)
+                return prompt, ans, True
         prompt = _blank_surface(full_text, surface) or "_____"
         return prompt, surface, True
     return "_____", surface, False

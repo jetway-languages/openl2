@@ -41,6 +41,7 @@ REALIZATION_WALKTHROUGH_NOTE = (
 
 _WRITTEN_INPUT_ROLE_MARKERS = ("notice", "sign", "board", "schedule", "menu", "announcement")
 _WORD_CHAR_RE = re.compile(r"\w", re.UNICODE)
+_SPACE_DELIMITED_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ\u0100-\u024F\u0370-\u03FF\u0400-\u04FF0-9]")
 
 
 @dataclass(frozen=True)
@@ -269,6 +270,35 @@ def _merge_adjacent_segments(plain_text: str, segments: Sequence[tuple[int, int]
     return merged
 
 
+def snap_segments_to_word_boundaries(
+    plain_text: str,
+    segments: Sequence[tuple[int, int]],
+    *,
+    analysis: Any = None,
+) -> list[tuple[int, int]]:
+    """Expand partial-word segments to whole word tokens, matching Jetway's word-level cloze blanking."""
+    tokens = getattr(analysis, "tokens", None) if analysis is not None else None
+    snapped: list[tuple[int, int]] = []
+    text_len = len(plain_text)
+    for raw_start, raw_end in segments:
+        start = max(0, min(raw_start, text_len))
+        end = max(0, min(raw_end, text_len))
+        if start >= end:
+            continue
+        if tokens:
+            overlapping = [tok for tok in tokens if tok.end > start and tok.start < end]
+            if overlapping:
+                start = min(start, min(tok.start for tok in overlapping))
+                end = max(end, max(tok.end for tok in overlapping))
+        else:
+            while start > 0 and _SPACE_DELIMITED_WORD_RE.fullmatch(plain_text[start - 1]) and _SPACE_DELIMITED_WORD_RE.fullmatch(plain_text[start]):
+                start -= 1
+            while end < text_len and _SPACE_DELIMITED_WORD_RE.fullmatch(plain_text[end - 1]) and _SPACE_DELIMITED_WORD_RE.fullmatch(plain_text[end]):
+                end += 1
+        snapped.append((start, end))
+    return _merge_adjacent_segments(plain_text, snapped)
+
+
 def is_full_utterance_blank(plain_text: str, segments: Sequence[tuple[int, int]]) -> bool:
     """Return True if blanking segments leaves zero word characters (punctuation alone is not context)."""
     if not segments:
@@ -436,15 +466,23 @@ def _derive_utterance_realization_fields(
     if not candidates:
         return []
 
+    analysis = None
+    if context is not None and context.analysis_store is not None and plain_text:
+        analysis = context.analysis_store.resolve(context.language, plain_text).analysis
+
     deduped: list[tuple[list[tuple[int, int]], str, str]] = []
     seen_keys: set[tuple[tuple[tuple[int, int], ...], str]] = set()
     for segs, raw_ref, resolved_ref in candidates:
-        key = (tuple(segs), resolved_ref)
+        snapped_segs = snap_segments_to_word_boundaries(plain_text, segs, analysis=analysis)
+        if not snapped_segs:
+            continue
+        key = (tuple(snapped_segs), resolved_ref)
         if key not in seen_keys:
             seen_keys.add(key)
-            deduped.append((segs, raw_ref, resolved_ref))
+            deduped.append((snapped_segs, raw_ref, resolved_ref))
 
     cloze_parts: list[str] = []
+    seen_clozes: set[tuple[str, str]] = set()
     hint_parts: list[str] = []
     for segs, raw_ref, resolved_ref in deduped:
         target_info = focus_targets.get(resolved_ref) or catalog.get(resolved_ref) or {}
@@ -454,12 +492,15 @@ def _derive_utterance_realization_fields(
         skill_name = str(skill_info.get("name") or "") if isinstance(skill_info, dict) else ""
         cloze_sentence, answer_text = _render_segmented_cloze(plain_text, segs)
 
-        if is_full_utterance_blank(plain_text, segs):
-            cloze_parts.append(
-                f"Full-utterance production (`{answer_text}` covers all word tokens; cued by generated L1 prompt rather than partial cloze)"
-            )
-        else:
-            cloze_parts.append(f"`{cloze_sentence}` (blanked target: `{answer_text}`)")
+        cloze_key = (cloze_sentence, answer_text)
+        if cloze_key not in seen_clozes:
+            seen_clozes.add(cloze_key)
+            if is_full_utterance_blank(plain_text, segs):
+                cloze_parts.append(
+                    f"Full-utterance production (`{answer_text}` covers all word tokens; cued by generated L1 prompt rather than partial cloze)"
+                )
+            else:
+                cloze_parts.append(f"`{cloze_sentence}` (blanked target: `{answer_text}`)")
 
         concept_desc = f"Concept `{concept_label}`"
         if sense:
@@ -503,25 +544,35 @@ def _derive_utterance_realization_fields(
 
 def _turn_fields(turns: list[TaskScriptTurn], prefix: str = "", *, is_perform: bool = False) -> list[PreviewField]:
     fields: list[PreviewField] = []
-    learner_label = (
-        "Learner turn (cued by generated L1 'Try to say' translation)"
-        if is_perform
-        else "Expected answer"
-    )
     for index, turn in enumerate(turns):
         path = f"{prefix}turns.{index}"
         learner = turn.role.casefold() == "learner" or turn.expect is not None or turn.expect_annotated_text is not None
         if learner:
             has_expect = turn.expect is not None or turn.expect_annotated_text is not None
-            fields.append(PreviewField(
-                label=learner_label, audience="reviewer",
-                text=_plain(turn.expect, turn.expect_annotated_text) if has_expect else _plain(turn.text, turn.annotated_text),
-                source_path=f"{path}.expect",
-            ))
+            reply_text = _plain(turn.expect, turn.expect_annotated_text) if has_expect else _plain(turn.text, turn.annotated_text)
+            if is_perform:
+                fields.append(PreviewField(
+                    label="Learner cue (generated L1 'Try to say' from target reply)",
+                    text=f'Cued to produce target reply: "{reply_text}"',
+                    source_path=f"{path}.expect",
+                ))
+                fields.append(PreviewField(
+                    label="Expected target reply",
+                    audience="reviewer",
+                    text=reply_text,
+                    source_path=f"{path}.expect",
+                ))
+            else:
+                fields.append(PreviewField(
+                    label="Illustrative learner turn (not exported to Jetway)",
+                    audience="reviewer",
+                    text=reply_text,
+                    source_path=f"{path}.expect",
+                ))
             learner_annotated = turn.expect_annotated_text if has_expect else turn.annotated_text
             if learner_annotated:
                 fields.append(PreviewField(
-                    label="Learner turn spans",
+                    label="Learner turn spans" if is_perform else "Illustrative learner turn spans",
                     text=learner_annotated,
                     audience="reviewer",
                     source_path=f"{path}.{'expect_annotated_text' if has_expect else 'annotated_text'}",
@@ -532,11 +583,19 @@ def _turn_fields(turns: list[TaskScriptTurn], prefix: str = "", *, is_perform: b
             if is_written:
                 speaker_label = f"Written input ({turn.role})"
                 spans_label = "Written input spans"
-            else:
+            elif is_perform:
                 speaker_label = "Partner" if role_lower == "partner" else f"Partner ({turn.role})"
                 spans_label = "Partner spans"
+            else:
+                speaker_label = (
+                    "Illustrative partner turn (not exported)"
+                    if role_lower in {"partner", "interlocutor"}
+                    else f"Illustrative partner turn ({turn.role}, not exported)"
+                )
+                spans_label = "Illustrative partner spans"
             fields.append(PreviewField(
                 label=speaker_label,
+                audience="learner" if is_perform else "reviewer",
                 text=_plain(turn.text, turn.annotated_text), source_path=f"{path}.text",
             ))
             if turn.annotated_text:
@@ -662,7 +721,13 @@ def preview_integrative_lesson(lesson: TaskLesson) -> ExercisePreview | None:
             audience="reviewer", source_path="role_play.partner_instructions",
         ))
     if role_play.example_scenario:
-        fields.extend(_turn_fields(role_play.example_scenario.turns, "role_play.example_scenario."))
+        fields.append(PreviewField(
+            label="Example dialogue note",
+            text="Illustrative author reference only — Jetway generates this conversation dynamically from the situation, character, partner instructions, opening question, and goals; example turns are not exported.",
+            audience="reviewer",
+            source_path="role_play.example_scenario",
+        ))
+        fields.extend(_turn_fields(role_play.example_scenario.turns, "role_play.example_scenario.", is_perform=False))
     return ExercisePreview(title="Role play", fields=fields)
 
 
@@ -679,13 +744,24 @@ def _format_target_line(target: dict[str, Any]) -> str:
     return "- " + " — ".join(parts[:2]) + (f" {parts[2]}" if len(parts) > 2 else "")
 
 
-def _count_integrative_uses(
+@dataclass
+class _IntegrativeCoverage:
+    input_counts: dict[str, int]
+    scripted_production_counts: dict[str, int]
+    role_play_example_counts: dict[str, int]
+    has_role_play: bool
+
+
+def _collect_integrative_coverage(
     lessons: Sequence[TaskLesson],
     context: ExercisePreviewContext,
-) -> dict[str, int]:
+) -> _IntegrativeCoverage:
     resolve_ref = context.resolve_ref
     decomp = context.decomposition_children
-    counts: dict[str, int] = {}
+    input_counts: dict[str, int] = {}
+    scripted_production_counts: dict[str, int] = {}
+    role_play_example_counts: dict[str, int] = {}
+    has_role_play = False
 
     def _collect_text_refs(annotated: str | None, plain: str | None, occurrences: Any = None) -> set[str]:
         refs = _resolved_refs_in_annotated(annotated, resolve_ref) | _resolved_refs_in_occurrences(occurrences, resolve_ref)
@@ -694,40 +770,81 @@ def _count_integrative_uses(
             refs |= _matched_focus_ud_refs(resolved_plain, context)
         return _expand_decompositions(refs, decomp)
 
-    def _bump(refs: set[str]) -> None:
+    def _bump(bucket: dict[str, int], refs: set[str]) -> None:
         for ref in refs:
-            counts[ref] = counts.get(ref, 0) + 1
+            bucket[ref] = bucket.get(ref, 0) + 1
 
     for lesson in lessons:
         if lesson.type == "perform":
             for turn in lesson.scenario.turns:
-                refs = _collect_text_refs(turn.annotated_text, turn.text, getattr(turn, "concept_occurrences", None))
-                refs |= _collect_text_refs(turn.expect_annotated_text, turn.expect, getattr(turn, "concept_occurrences", None))
-                _bump(refs)
+                is_learner = (
+                    turn.role.casefold() == "learner"
+                    or turn.expect is not None
+                    or turn.expect_annotated_text is not None
+                )
+                if is_learner:
+                    refs = _collect_text_refs(
+                        turn.expect_annotated_text or turn.annotated_text,
+                        turn.expect or turn.text,
+                        getattr(turn, "concept_occurrences", None),
+                    )
+                    _bump(scripted_production_counts, refs)
+                else:
+                    refs = _collect_text_refs(turn.annotated_text, turn.text, getattr(turn, "concept_occurrences", None))
+                    _bump(input_counts, refs)
         elif lesson.type == "role_play":
+            has_role_play = True
             rp = lesson.role_play
-            _bump(_collect_text_refs(getattr(rp, "opening_question_annotated_text", None), getattr(rp, "opening_question", None)))
+            _bump(
+                input_counts,
+                _collect_text_refs(
+                    getattr(rp, "annotated_text", None) or getattr(rp, "opening_question_annotated_text", None),
+                    getattr(rp, "opening_question", None),
+                ),
+            )
             if rp.example_scenario:
                 for turn in rp.example_scenario.turns:
-                    refs = _collect_text_refs(turn.annotated_text, turn.text, getattr(turn, "concept_occurrences", None))
-                    refs |= _collect_text_refs(turn.expect_annotated_text, turn.expect, getattr(turn, "concept_occurrences", None))
-                    _bump(refs)
+                    is_learner = (
+                        turn.role.casefold() == "learner"
+                        or turn.expect is not None
+                        or turn.expect_annotated_text is not None
+                    )
+                    if is_learner:
+                        refs = _collect_text_refs(
+                            turn.expect_annotated_text or turn.annotated_text,
+                            turn.expect or turn.text,
+                            getattr(turn, "concept_occurrences", None),
+                        )
+                        _bump(role_play_example_counts, refs)
+                    else:
+                        refs = _collect_text_refs(turn.annotated_text, turn.text, getattr(turn, "concept_occurrences", None))
+                        _bump(input_counts, refs)
         elif lesson.type == "listening":
             for cue in lesson.cues:
-                _bump(_collect_text_refs(cue.annotated_text, cue.text, getattr(cue, "concept_occurrences", None)))
+                _bump(input_counts, _collect_text_refs(cue.annotated_text, cue.text, getattr(cue, "concept_occurrences", None)))
         elif lesson.type == "reading":
-            _bump(_collect_text_refs(lesson.passage.annotated_text, lesson.passage.text))
+            _bump(input_counts, _collect_text_refs(lesson.passage.annotated_text, lesson.passage.text))
             for q in lesson.questions:
-                q_refs = _collect_text_refs(q.question.annotated_text, q.question.text) | _collect_text_refs(
-                    q.reference_answer.annotated_text, q.reference_answer.text
-                )
+                q_refs = _collect_text_refs(q.question.annotated_text, q.question.text)
                 for choice in q.choices:
                     q_refs |= _collect_text_refs(choice.annotated_text, choice.text)
-                _bump(q_refs)
+                _bump(input_counts, q_refs)
+                _bump(
+                    scripted_production_counts,
+                    _collect_text_refs(q.reference_answer.annotated_text, q.reference_answer.text),
+                )
         elif lesson.type == "writing":
             for block in lesson.support_blocks:
-                _bump(_collect_text_refs(block.annotated_text, block.text, getattr(block, "concept_occurrences", None)))
-    return counts
+                _bump(
+                    scripted_production_counts,
+                    _collect_text_refs(block.annotated_text, block.text, getattr(block, "concept_occurrences", None)),
+                )
+    return _IntegrativeCoverage(
+        input_counts=input_counts,
+        scripted_production_counts=scripted_production_counts,
+        role_play_example_counts=role_play_example_counts,
+        has_role_play=has_role_play,
+    )
 
 
 def _format_surface_coverage_section(
@@ -735,7 +852,7 @@ def _format_surface_coverage_section(
     exercises: Sequence[TaskExercise],
     context: ExercisePreviewContext,
     *,
-    integrative_counts: dict[str, int] | None = None,
+    integrative: _IntegrativeCoverage | None = None,
 ) -> str:
     resolve_ref = context.resolve_ref
     decomp = context.decomposition_children
@@ -773,23 +890,40 @@ def _format_surface_coverage_section(
         label = str(target.get("text") or raw_ref)
         intros = intro_counts.get(resolved, 0)
         utterances = utterance_counts.get(resolved, 0)
+        transfer_count = len(distinct_utterance_texts.get(resolved, set()) - intro_texts.get(resolved, set()))
         is_ud = resolved in context.ud_pattern_refs
-        parts = [f"{intros} intro", f"{utterances} practice utterance{'s' if utterances != 1 else ''}"]
+
+        if utterances == 0:
+            practice_part = "0 authored practice utterances (presentation-only)"
+        elif transfer_count == 0:
+            practice_part = f"{utterances} practice utterance{'s' if utterances != 1 else ''} (0 transfer)"
+        else:
+            practice_part = f"{utterances} practice ({transfer_count} transfer)"
+
+        parts = [f"{intros} intro", practice_part]
         flags: list[str] = []
-        if integrative_counts is not None:
-            integ = integrative_counts.get(resolved, 0)
-            parts.append(f"{integ} integrative use{'s' if integ != 1 else ''}")
-            if not is_ud and integ == 0:
-                flags.append("0 integrative uses")
-        has_distinct_utterance = bool(distinct_utterance_texts.get(resolved, set()) - intro_texts.get(resolved, set()))
+        if integrative is not None:
+            inp = integrative.input_counts.get(resolved, 0)
+            prod = integrative.scripted_production_counts.get(resolved, 0)
+            parts.append(f"input: {inp}")
+            if integrative.has_role_play:
+                rp_ex = integrative.role_play_example_counts.get(resolved, 0)
+                parts.append(f"role play: open ({rp_ex} in illustrative example)" if rp_ex else "role play: open")
+            else:
+                parts.append(f"learner prod: {prod}")
+                if not is_ud and prod == 0 and inp > 0:
+                    flags.append("integrative input only (0 learner production)")
+                elif not is_ud and prod == 0 and inp == 0:
+                    flags.append("0 integrative uses")
+
         if is_ud:
             note = " (UD-pattern Concept; unbracketed realizations also resolve via dependency parse)" if context.analysis_store is None else ""
         else:
-            if utterances == 0 or not has_distinct_utterance:
-                flags.append("0 distinct practice utterances — intro repeats verbatim downstream")
+            if utterances > 0 and transfer_count == 0:
+                flags.append("practice repeats intro verbatim (0 transfer utterances)")
             note = f" — ⚠️ {'; '.join(flags)}" if flags else ""
         lines.append(f"- `{label}`: {' · '.join(parts)}{note}")
-    return "**Target practice & surface coverage (reviewer only):**\n" + "\n".join(lines)
+    return "**Target progression & surface coverage (reviewer only):**\n" + "\n".join(lines)
 
 
 def preview_task_walkthrough(
@@ -817,12 +951,12 @@ def preview_task_walkthrough(
     if targets:
         target_lines = "\n".join(_format_target_line(t) for t in targets)
         sections.append(f"**Targets ({len(targets)}):**\n{target_lines}")
-        integrative_counts = _count_integrative_uses(
+        integrative = _collect_integrative_coverage(
             [lesson for lesson in document.lessons if lesson.type != "core"],
             context,
         )
         sections.append(
-            _format_surface_coverage_section(targets, core_exercises, context, integrative_counts=integrative_counts)
+            _format_surface_coverage_section(targets, core_exercises, context, integrative=integrative)
         )
     for lesson in document.lessons:
         if lesson.type == "core":

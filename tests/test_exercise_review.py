@@ -251,9 +251,11 @@ def test_task_and_pack_walkthroughs_report_surface_coverage_and_perform_cues() -
     ]
     walkthrough = preview_task_walkthrough(doc, targets)
     assert "Downstream realization note:" in walkthrough
-    assert "- `ticket`: 1 intro · 1 practice utterance · 1 integrative use" in walkthrough
-    assert "- `platform`: 1 intro · 0 practice utterances · 0 integrative uses — ⚠️ 0 integrative uses; 0 distinct practice utterances — intro repeats verbatim downstream" in walkthrough
-    assert "Learner turn \\(cued by generated L1 'Try to say' translation\\) — reviewer only" in walkthrough or "Learner turn (cued by generated L1 'Try to say' translation) — reviewer only" in walkthrough
+    assert "- `ticket`: 1 intro · 1 practice (1 transfer) · input: 0 · learner prod: 1" in walkthrough
+    assert "- `platform`: 1 intro · 0 authored practice utterances (presentation-only) · input: 0 · learner prod: 0 — ⚠️ 0 integrative uses" in walkthrough
+    assert "intro repeats verbatim" not in walkthrough
+    assert "Learner cue (generated L1 'Try to say' from target reply)" in walkthrough
+    assert "**Expected target reply — reviewer only:** One ticket, please." in walkthrough
     assert "**Learner turn spans — reviewer only:**" in walkthrough
 
     pack = VocabPackDocument.model_validate({
@@ -275,4 +277,71 @@ def test_task_and_pack_walkthroughs_report_surface_coverage_and_perform_cues() -
         ],
     })
     pack_md = preview_vocab_pack_walkthrough(pack, [{"ref": "concept:exit", "kind": "lexical", "text": "exit", "sense": "way out"}])
-    assert "- `exit`: 1 intro · 0 practice utterances — ⚠️ 0 distinct practice utterances — intro repeats verbatim downstream" in pack_md
+    assert "- `exit`: 1 intro · 0 authored practice utterances (presentation-only)" in pack_md
+    assert "intro repeats verbatim" not in pack_md
+
+
+def test_word_boundary_cloze_snapping_and_role_play_illustrative_labels() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "correct-a-price",
+        "outcome": "Correct a quoted price.",
+        "lessons": [
+            {
+                "type": "core",
+                "title": "Numbers",
+                "concepts": [{"ref": "concept:vierzig"}, {"ref": "concept:bitte-weiter"}],
+                "exercises": [
+                    {
+                        "type": "presentation",
+                        "id": "P1",
+                        "presentation_concepts": ["concept:vierzig"],
+                        "annotated_text": "Das kostet [vierzig](concept:vierzig) Euro.",
+                        "explanation": "Use `vierzig` for forty.",
+                    },
+                    {
+                        "type": "utterance",
+                        "id": "U1",
+                        "annotated_text": "Das kostet sechsund[vierzig](concept:vierzig) Euro.",
+                    },
+                    {
+                        "type": "utterance",
+                        "id": "U2",
+                        "annotated_text": "Das kostet [vierzig](concept:vierzig) Euro.",
+                    },
+                ],
+            },
+            {
+                "type": "role_play",
+                "role_play": {
+                    "title": "Confirm a price",
+                    "setting": "At the counter.",
+                    "character_name": "Clerk",
+                    "character_role": "shop clerk",
+                    "opening_question": "Bitte weiter.",
+                    "annotated_text": "[Bitte weiter](concept:bitte-weiter).",
+                    "goals": ["Correct the price to 46 euros.", "Confirm the final total politely."],
+                    "example_scenario": {
+                        "id": "ex",
+                        "title": "Confirm a price",
+                        "turns": [
+                            {"role": "interlocutor", "annotated_text": "[Bitte weiter](concept:bitte-weiter)."},
+                            {"role": "learner", "expect_annotated_text": "Das kostet sechsund[vierzig](concept:vierzig) Euro.", "achieved_goals": ["Correct the price to 46 euros.", "Confirm the final total politely."]},
+                        ],
+                    },
+                },
+            },
+        ],
+    })
+    targets = [
+        {"ref": "concept:vierzig", "kind": "lexical", "text": "vierzig", "sense": "forty"},
+        {"ref": "concept:bitte-weiter", "kind": "communicative_expression", "text": "Bitte weiter", "sense": "go ahead"},
+    ]
+    md = preview_task_walkthrough(doc, targets)
+    # Word-boundary snapping: never emits sub-word 'sechsund_____'
+    assert "sechsund_____" not in md
+    assert "`Das kostet _____ Euro.` (blanked target: `sechsundvierzig`)" in md
+    # Role Play separates open production and illustrative example turns from scripted Expected answer
+    assert "Expected answer" not in md
+    assert "Illustrative author reference only" in md
+    assert "Illustrative learner turn (not exported to Jetway)" in md
+    assert "role play: open (1 in illustrative example)" in md
