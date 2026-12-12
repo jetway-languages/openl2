@@ -13,11 +13,13 @@ concept_sets:
     cl: <VERB|ADJ|NOUN>
     p: から
     display_text: <節>から
+    practice: [p]
+    slots:
+      節: cl
   - id: ja-link-node
     text: 節＋ので
     sense: 客観的・自然な因果関係を丁寧に表す接続助詞
-    pattern: cl -[mark|case]-> p
-    cl: <VERB|ADJ|NOUN>
+    construction: ja-jp.clause-particle
     p: ので
     display_text: <節>ので
   - id: ja-link-tame
@@ -27,6 +29,9 @@ concept_sets:
     head: <VERB|ADJ|NOUN>
     p: ため/為
     display_text: <節>ため
+    practice: [p]
+    slots:
+      節: head
 - name: 逆接・譲歩の接続（けど・が・のに・ても）
   kind: skill
   skill:
@@ -46,11 +51,13 @@ concept_sets:
     pred: <VERB|ADJ>
     ga: が
     display_text: <節>けど／が
+    practice: [kedo, ga]
+    slots:
+      節: cl
   - id: ja-link-noni
     text: 節＋のに
     sense: 前件から予想される結果に反する意外・不満を表す逆接の接続助詞
-    pattern: cl -[mark|case]-> p
-    cl: <VERB|ADJ|NOUN>
+    construction: ja-jp.clause-particle
     p: のに
     display_text: <節>のに
   - id: ja-link-temo
@@ -61,6 +68,9 @@ concept_sets:
     te: て/で
     mo: も
     display_text: <動詞・形容詞て形>も
+    practice: [te, mo]
+    slots:
+      動詞・形容詞て形: cl
 - name: 時間・並列の接続（とき・前に・あとで・てから・ながら・し・たり）
   kind: skill
   skill:
@@ -75,6 +85,9 @@ concept_sets:
     toki: とき/時
     cl: <VERB|ADJ|NOUN>
     display_text: <節>とき
+    practice: [toki]
+    slots:
+      節: cl
   - id: ja-link-mae-ato
     text: 動詞・名詞＋前に／あとで
     sense: 二つの出来事の時間的な前後関係を表す接続表現
@@ -83,6 +96,9 @@ concept_sets:
     cl: <VERB|NOUN>
     p: に/で
     display_text: <動詞・名詞>前に／あとで
+    practice: [rel, p]
+    slots:
+      動詞・名詞: cl
   - id: ja-link-te-kara
     text: 動詞て形＋から
     sense: 前件の動作を終えた後に後件を行うという時間的順序を表す接続表現
@@ -91,6 +107,9 @@ concept_sets:
     te: て/で
     kara: から
     display_text: <動詞て形>から
+    practice: [te, kara]
+    slots:
+      動詞て形: cl
   - id: ja-link-aida-uchini
     text: 節＋間に／うちに
     sense: ある状態や期間が続いている間に後件が生じること（間に・うちに）を表す接続表現
@@ -99,6 +118,9 @@ concept_sets:
     cl: <VERB|ADJ|NOUN>
     ni: に
     display_text: <節>間に／うちに
+    practice: [span, ni]
+    slots:
+      節: cl
   - id: ja-link-mama-zuni
     text: 節＋まま／動詞ない形語幹＋ずに
     sense: ある状態を保ったまま後件を行うこと（まま）、または前件をせずに後件を行うこと（ずに）を表す接続表現
@@ -111,18 +133,19 @@ concept_sets:
     zu: ず
     ni: に
     display_text: <節>まま／動詞ない形語幹ずに
+    practice: [mama, zu, ni]
+    slots:
+      節: cl
   - id: ja-link-nagara
     text: 動詞連用形＋ながら
     sense: 同一主体が二つの動作を同時に行うこと、または逆接（〜つつ）を表す接続助詞
-    pattern: cl -[mark|case]-> p
-    cl: <VERB|ADJ|NOUN>
+    construction: ja-jp.clause-particle
     p: ながら
     display_text: <動詞連用形>ながら
   - id: ja-link-shi
     text: 節＋し
     sense: 複数の理由や特徴を並べて挙げる接続助詞
-    pattern: cl -[mark|case]-> p
-    cl: <VERB|ADJ|NOUN>
+    construction: ja-jp.clause-particle
     p: し
     display_text: <節>し
   - id: ja-link-tari
@@ -132,6 +155,9 @@ concept_sets:
     cl: <VERB|ADJ|NOUN>
     p: たり/だり
     display_text: <動詞た形>り動詞た形りする
+    practice: [p]
+    slots:
+      動詞た形: cl
 - name: 中上級の変化・比例・逆接（につれて・にもかかわらず・ものの・つつも）
   kind: skill
   skill:
@@ -147,6 +173,9 @@ concept_sets:
     ni: に
     v: つれ/連れ/したがっ/従っ/伴っ
     display_text: <動詞・名詞>につれて／にしたがって／に伴って
+    practice: [ni, v]
+    slots:
+      動詞・名詞: head
   - id: ja-link-ni-mo-kakawarazu
     text: 節・名詞＋にもかかわらず
     sense: 前件の事実や条件に反して後件が成立することを表す硬い逆接表現
@@ -156,6 +185,9 @@ concept_sets:
     mo: も
     kaka: かかわら/関わら
     display_text: <節・名詞>にもかかわらず
+    practice: [ni, mo, kaka]
+    slots:
+      節・名詞: head
   - id: ja-link-ippou-de
     text: 節＋一方で
     sense: 二つの対照的な側面や並行する動きを対比して述べる接続表現
@@ -164,6 +196,9 @@ concept_sets:
     cl: <VERB|ADJ|NOUN>
     de: で
     display_text: <節>一方で
+    practice: [ippou, de]
+    slots:
+      節: cl
   - id: ja-link-mono-no
     text: 節＋ものの
     sense: 前件を一応認めつつ、期待に反する現実や制限を後件で述べる書面的な逆接表現
@@ -172,6 +207,9 @@ concept_sets:
     cl: <VERB|ADJ>
     no_p: の
     display_text: <節>ものの
+    practice: [mono, no_p]
+    slots:
+      節: cl
   - id: ja-link-tsutsumo
     text: 動詞連用形＋つつも
     sense: ある事実や気持ちを抱きながらも相反する行動・状態にあることを表す硬い逆接表現
@@ -180,6 +218,9 @@ concept_sets:
     tsutsu: つつ
     mo: も
     display_text: <動詞連用形>つつも
+    practice: [tsutsu, mo]
+    slots:
+      動詞連用形: cl
   - id: ja-link-kara-ni-wa
     text: 節＋からには／以上（は）
     sense: 既定の前提から当然の義務・決意・推論を導く接続表現
@@ -193,6 +234,9 @@ concept_sets:
     wa: は
     ijou: 以上
     display_text: <節>からには／以上
+    practice: [kara, ni, wa, ijou]
+    slots:
+      節: cl
   - id: ja-link-ni-atatte
     text: 名詞・動詞＋にあたって／に際して
     sense: 重要な機会・節目の直前に行う準備や心構えを表す硬い接続表現
@@ -201,6 +245,9 @@ concept_sets:
     ni: に
     v: あたっ/当たっ/際し
     display_text: <名詞・動詞>にあたって／に際して
+    practice: [ni, v]
+    slots:
+      名詞・動詞: head
   - id: ja-link-o-motte
     text: 名詞＋をもって
     sense: 手段・方法や期限・区切りを改まった文体で示す表現
@@ -209,3 +256,6 @@ concept_sets:
     o: を
     mot: もっ/持っ
     display_text: <名詞>をもって
+    practice: [o, mot]
+    slots:
+      名詞: head

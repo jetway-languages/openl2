@@ -17,9 +17,13 @@ rules:
   exercise_types: [presentation, utterance]
   requirement: >-
     An exercise contains enough context to be understood and answered without hidden preceding turns.
+    When an utterance realizes a partial-span cloze blank, the surrounding sentence together with the
+    downstream generated L1 hint (driven by the target Concept sense/gloss, presentation explanation, and
+    sentence translation) must meaningfully elicit the target rather than an empty or interchangeable stub.
   finding:
     error_when: >-
-      Deictic, referential, or discourse-dependent language lacks required context.
+      Deictic, referential, or discourse-dependent language lacks required context, or a partial-span
+      utterance provides too little context to elicit its target coherently.
 - id: course.exercise.type_fit
   exercise_types: [presentation, utterance]
   requirement: >-
@@ -28,7 +32,6 @@ rules:
     error_when: >-
       The authored shape and learner operation materially conflict with the declared type.
 - id: course.exercise.target_fit
-  scope: exercise
   exercise_types: [presentation, utterance]
   requirement: >-
     The exercise directly and accurately practices its declared target Concepts in producible learner
@@ -37,7 +40,6 @@ rules:
     error_when: >-
       A target is absent, incidental, incorrectly realized, or a different Concept is actually assessed.
 - id: course.exercise.learner_usefulness
-  scope: exercise
   exercise_types: [presentation, utterance]
   requirement: >-
     Learner responses are useful communicative moves rather than inert or pointless fragments. Controlled
@@ -46,7 +48,6 @@ rules:
     error_when: >-
       The response is pointless, implausibly constrained, or not useful practice for the outcome.
 - id: course.exercise.naturalness
-  scope: exercise
   exercise_types: [presentation, utterance]
   requirement: >-
     Target-language text is grammatical, idiomatic, and natural for its setting and register. Harmless

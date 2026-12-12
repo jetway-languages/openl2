@@ -159,6 +159,7 @@ class LexicalConceptInput(BaseModel):
     pos: PartOfSpeech | None = None
     decomposition: NonEmptyString | None = None
     idiomatic: SkipJsonSchema[bool] = Field(default=False, exclude_if=lambda value: not value)
+    features: SkipJsonSchema[dict[str, NonEmptyString]] = Field(default_factory=dict, exclude_if=lambda value: not value)
 
     @field_validator("text")
     @classmethod
@@ -199,6 +200,7 @@ class LexicalConceptInput(BaseModel):
             pos=self.pos,
             decomposition=self.decomposition,
             idiomatic=self.idiomatic,
+            features=dict(self.features),
         )
 
 
@@ -308,6 +310,13 @@ class PhraseResult(BaseModel):
     number: Literal["singular", "plural"]
 
 
+class SkillExamples(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    matches: list[NonEmptyString] = Field(default_factory=list, exclude_if=lambda value: not value)
+    near_misses: list[NonEmptyString] = Field(default_factory=list, exclude_if=lambda value: not value)
+
+
 class SkillConceptInput(DependencyPatternInput):
     model_config = ConfigDict(extra="forbid")
 
@@ -326,12 +335,27 @@ class SkillConceptInput(DependencyPatternInput):
 
     roles: dict[str, str] | None = None
     pattern: NonEmptyString | PatternAlternatives | None = None
+    practice: SkipJsonSchema[tuple[NonEmptyString, ...]] = Field(default=(), exclude_if=lambda value: not value)
+    slots: SkipJsonSchema[dict[NonEmptyString, NonEmptyString]] = Field(default_factory=dict, exclude_if=lambda value: not value)
+    examples: SkipJsonSchema[SkillExamples | None] = Field(default=None, exclude_if=lambda value: value is None)
     coverage_anchors: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
     explicit_annotation_required: bool = Field(default=False, exclude_if=lambda value: not value)
 
     @model_validator(mode="after")
     def infer_pattern_text(self):
         check_coverage_anchors(self.roles, self.coverage_anchors)
+        if self.practice:
+            if not self.roles:
+                raise ValueError("Explicit practice roles require a dependency pattern and roles")
+            unknown_practice = [r for r in self.practice if r not in self.roles]
+            if unknown_practice:
+                raise ValueError(f"Unknown practice role(s): {', '.join(unknown_practice)}")
+        if self.slots:
+            if not self.roles:
+                raise ValueError("Explicit slot bindings require a dependency pattern and roles")
+            unknown_slots = [r for r in self.slots.values() if r not in self.roles]
+            if unknown_slots:
+                raise ValueError(f"Unknown slot target role(s): {', '.join(unknown_slots)}")
         surface = ordered_role_template(self.pattern, self.roles) if self.pattern else None
         if "text" not in self.model_fields_set:
             if not self.pattern or not self.id:
@@ -388,6 +412,9 @@ class SkillConceptInput(DependencyPatternInput):
             result=self.result,
             roles=self.roles,
             pattern=self.pattern,
+            practice=self.practice,
+            slots=dict(self.slots),
+            examples=self.examples,
             coverage_anchors=self.coverage_anchors,
             explicit_annotation_required=self.explicit_annotation_required,
             dependency_only="text" not in self.model_fields_set and self.text == self.id,
@@ -708,6 +735,7 @@ class LexicalConcept(BaseModel):
     pos: PartOfSpeech | None = None
     decomposition: NonEmptyString | None = None
     idiomatic: SkipJsonSchema[bool] = Field(default=False, exclude_if=lambda value: not value)
+    features: SkipJsonSchema[dict[str, NonEmptyString]] = Field(default_factory=dict, exclude_if=lambda value: not value)
 
     @field_validator("text")
     @classmethod
@@ -791,6 +819,9 @@ class SkillConcept(BaseModel):
 
     roles: dict[str, str] | None = None
     pattern: NonEmptyString | PatternAlternatives | None = None
+    practice: tuple[NonEmptyString, ...] = Field(default=(), exclude_if=lambda value: not value)
+    slots: dict[NonEmptyString, NonEmptyString] = Field(default_factory=dict, exclude_if=lambda value: not value)
+    examples: SkillExamples | None = Field(default=None, exclude_if=lambda value: value is None)
     coverage_anchors: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
     explicit_annotation_required: bool = Field(default=False, exclude_if=lambda value: not value)
     result: PhraseResult | None = None
@@ -799,6 +830,18 @@ class SkillConcept(BaseModel):
     def check_dependency_pattern(self):
         check_declaration(self.pattern, self.roles)
         check_coverage_anchors(self.roles, self.coverage_anchors)
+        if self.practice:
+            if not self.roles:
+                raise ValueError("Explicit practice roles require a dependency pattern and roles")
+            unknown_practice = [r for r in self.practice if r not in self.roles]
+            if unknown_practice:
+                raise ValueError(f"Unknown practice role(s): {', '.join(unknown_practice)}")
+        if self.slots:
+            if not self.roles:
+                raise ValueError("Explicit slot bindings require a dependency pattern and roles")
+            unknown_slots = [r for r in self.slots.values() if r not in self.roles]
+            if unknown_slots:
+                raise ValueError(f"Unknown slot target role(s): {', '.join(unknown_slots)}")
         return self
 
     @field_validator("text")
@@ -1084,6 +1127,15 @@ def concept_definition_hash(concept: object) -> str:
         "decomposition": getattr(concept, "decomposition", None),
         "realizes_concept": getattr(concept, "realizes_concept", None),
     }
+    features = getattr(concept, "features", None)
+    if features:
+        payload["features"] = dict(features)
+    practice = getattr(concept, "practice", None)
+    if practice:
+        payload["practice"] = list(practice)
+    slots = getattr(concept, "slots", None)
+    if slots:
+        payload["slots"] = dict(slots)
     return sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
 
 

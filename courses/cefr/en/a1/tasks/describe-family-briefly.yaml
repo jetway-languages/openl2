@@ -6,13 +6,15 @@ level_outcome_refs:
 register: informal
 lessons:
 - type: core
-  title: This is my family.
+  title: This young woman is my sister.
   concepts:
   - his-noun
   - her-noun
   - children
   - man
   - present-has-possession
+  - en-lex-woman
+  - en-lex-young
   exercises:
   - type: presentation
     presentation_concepts:
@@ -49,26 +51,20 @@ lessons:
     explanation: 'Avec `he`, `she` ou `it`, `have` devient `has` : `she has one child`. C’est une forme exacte à retenir, pas `haves`. Comparez `I have`, `you have`, `we have` et `they have` : ces personnes gardent la forme de base `have`. Ici, `have` exprime un lien familial ou la possession.'
     text: She has one child.
     annotated_text: '[She has](concept:present-has-possession) [[one](concept:one) [child](concept:child)](concept:counted-singular).'
-  - type: utterance
-    id: ex_fad02954
-    text: This is my family.
-    annotated_text: '[[This](concept:this) is](concept:present-be-singular-nominal) [my [family](concept:family)](concept:my-noun).'
-  - type: utterance
-    id: ex_4c514ee6
-    text: This is my sister.
-    annotated_text: '[[This](concept:this) is](concept:present-be-singular-nominal) [my [sister](concept:sister)](concept:my-noun).'
-  - type: utterance
-    id: ex_5aed686e
-    text: This is my brother.
-    annotated_text: '[[This](concept:this) is](concept:present-be-singular-nominal) [my [brother](concept:brother)](concept:my-noun).'
-  - type: utterance
-    id: ex_5139a1e7
-    text: I have one child.
-    annotated_text: '[I](concept:subject-pronouns-i) [have [[one](concept:one) [child](concept:child)](concept:counted-singular)](concept:have-noun-phrase).'
-  - type: utterance
-    id: ex_0426fb05
-    text: This is my family. This is my brother.
-    annotated_text: '[[This](concept:this) is](concept:present-be-singular-nominal) [my [family](concept:family)](concept:my-noun). [[This](concept:this) is](concept:present-be-singular-nominal) [my [brother](concept:brother)](concept:my-noun).'
+  - type: presentation
+    presentation_concepts:
+    - en-lex-woman
+    id: FAMILY-WOMAN-P1
+    explanation: '`woman` signifie « femme » (une adulte). Utilisez `this woman` pour identifier une personne sur une photo.'
+    text: This woman is my mother.
+    annotated_text: '[[This](concept:this) [woman](concept:en-lex-woman) is](concept:present-be-singular-nominal) [my [mother](concept:en-lex-mother)](concept:my-noun).'
+  - type: presentation
+    presentation_concepts:
+    - en-lex-young
+    id: FAMILY-YOUNG-P1
+    explanation: '`young` signifie « jeune ». Placez l’adjectif devant le nom (`this young woman`) ou après `be` (`he is young`).'
+    text: This young woman is my sister.
+    annotated_text: '[[This](concept:this) [[young](concept:en-lex-young) [woman](concept:en-lex-woman)](concept:adjective-before-noun) is](concept:present-be-singular-nominal) [my [sister](concept:sister)](concept:my-noun).'
   - type: utterance
     id: GAP-HIS-HER-U1
     text: My brother is a teacher. His name is Sam.
@@ -81,20 +77,34 @@ lessons:
     id: PRESENT-HAS-U
     text: He has a ticket.
     annotated_text: '[He has](concept:present-has-possession) [a [ticket](concept:ticket)](concept:a-noun-phrase-beginning-with-a-consonant-sound).'
+  - type: utterance
+    id: FAMILY-WOMAN-U1
+    text: That woman is a doctor.
+    annotated_text: '[[That](concept:that) [woman](concept:en-lex-woman) is](concept:present-be-singular-nominal) [a [doctor](concept:doctor)](concept:a-noun-phrase-beginning-with-a-consonant-sound).'
+  - type: utterance
+    id: FAMILY-YOUNG-U1
+    text: Her child is very young.
+    annotated_text: '[[Her [child](concept:child)](concept:her-noun) is](concept:present-be-singular-nominal) [[very](concept:very) [young](concept:en-lex-young)](concept:adverb-before-adjective).'
+  - type: utterance
+    id: FAMILY-CHILDREN-U1
+    annotated_text: '[She has](concept:present-has-possession) [[two](concept:two) [[children](concept:child)](concept:children)](concept:counted-plural).'
+  - type: utterance
+    id: FAMILY-MAN-U1
+    annotated_text: '[[This](concept:this) [man](concept:man) is](concept:present-be-singular-nominal) [my [father](concept:en-lex-father)](concept:my-noun).'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Explain who is in a family photo
-    setting: You show a friend a photo of your sister and her child. Correct your friend's assumption that the child is yours. You also have one child, a boy named Thomas.
+    setting: Vous montrez à un ami la photo d’une jeune femme — votre sœur — et de son enfant. Corrigez votre ami qui pense que l’enfant est le vôtre. Vous avez vous aussi un enfant, un garçon appelé Thomas.
     turns:
     - role: partner
-      text: Who is this?
-      annotated_text: '[Who is this](concept:who-is-this)?'
+      text: Who is this? Is this young woman your mother?
+      annotated_text: '[Who is this](concept:who-is-this)? [Is [this](concept:this) [[young](concept:en-lex-young) [woman](concept:en-lex-woman)](concept:adjective-before-noun) [your [mother](concept:en-lex-mother)](concept:your-noun)](concept:is-third-person-singular-subject-adjective-or-noun)?'
     - role: learner
-      expect: This is my sister.
-      expect_annotated_text: '[[This](concept:this) is](concept:present-be-singular-nominal) [my [sister](concept:sister)](concept:my-noun).'
+      expect: No. This young woman is my sister.
+      expect_annotated_text: '[No](concept:no-reply). [[This](concept:this) [[young](concept:en-lex-young) [woman](concept:en-lex-woman)](concept:adjective-before-noun) is](concept:present-be-singular-nominal) [my [sister](concept:sister)](concept:my-noun).'
     - role: partner
       text: Is this your child?
       annotated_text: '[Is [this](concept:this) [your [child](concept:child)](concept:your-noun)](concept:is-third-person-singular-subject-adjective-or-noun)?'

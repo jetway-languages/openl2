@@ -7,15 +7,18 @@ Valid YAML does not guarantee good language teaching. OpenL2 separates quality i
 | Layer | What it checks | How it runs |
 | --- | --- | --- |
 | **Authoring validation** | Valid fields, identities, references, and ownership. | Automatically before MCP edits are saved. |
-| **Source validation** | File layout, prerequisite/introduction order, annotations, and cross-level consistency. | **CLI:** `openl2 validate <path>` · **MCP:** `check_course_health` |
-| **Publication readiness** | Completeness checks (every Task target has a teaching Lesson; exercises are present when `exercise_source: course`). | **CLI:** `openl2 jetway publish` · **MCP:** `check_course_health` |
-| **Semantic audit** | Pedagogical quality: dialogue naturalness, explanation clarity, level fit, and transfer readiness. | **CLI:** prepare packets (`openl2 audit`) · **MCP:** `prepare_audit_checks` + `submit_audit_results` |
+| **Source validation** | File layout, prerequisite/introduction order, closed-class dose caps, annotations, cross-level consistency, persisted audit findings, and audit freshness (`WARN` by default; `ERROR` with `--require-audit`). | **CLI:** `openl2 validate <path> [--require-audit]` · **MCP:** `check_course_health` |
+| **Publication readiness** | Completeness and audit freshness gates (every Task target has a teaching Lesson; exercises are present when `exercise_source: course`; all `task` and `vocab_pack` semantic walkthrough audits are fresh with no unresolved `error` findings). | **CLI:** `openl2 jetway publish` · **MCP:** `check_course_health` |
+| **Semantic audit** | Holistic pedagogical quality: rendered task walkthroughs, dialogue naturalness and conversational entry/closure, explanation clarity, level fit, and transfer readiness. | **CLI:** prepare packets (`openl2 audit`) · **MCP:** `prepare_audit_checks` + `submit_audit_results` |
 
 ## CLI validation
 
 ```bash
-# Validate an entire course
+# Validate an entire course (warns on unchecked/stale task or vocab_pack audits)
 openl2 validate courses/cefr/en
+
+# Enforce fresh semantic walkthrough audits as a CI gate
+openl2 validate courses/cefr/en --require-audit
 
 # Validate only task files in one level
 openl2 validate courses/cefr/en/a1 --only tasks
@@ -23,7 +26,7 @@ openl2 validate courses/cefr/en/a1 --only tasks
 
 ## Semantic audits (CLI vs. MCP)
 
-Canonical audit rules live in `src/openl2/courses/course_rulebook/`, with language-specific conventions in `src/openl2/courses/concept_authoring_rules/`. Audits are versioned independently per scope (`concept`, `skill`, `concept_set`, `skill_cluster`, `exercise`, `lesson`, `task`, `task_material`, `level`, `course`).
+Canonical audit rules live in `src/openl2/courses/course_rulebook/`, with language-specific conventions in `src/openl2/courses/concept_authoring_rules/`. Audits are versioned independently per scope (`concept`, `skill`, `concept_set`, `skill_cluster`, `task`, `vocab_pack`, `level`, `course`). Each `task` check (`task:<level>:<task_id>`) reviews one holistic learner-ordered **Rendered Task Walkthrough** covering the task outcome, targets, Core exercises, annotations, and integrative `perform` / `role_play` / `listening` / `reading` / `writing` lessons together while still attaching findings to exact `task`, `task_material`, `lesson`, or `exercise` `object_ref`s.
 
 - **From the CLI (read-only preview):** Prepare audit packets without running a model or saving judgments:
   ```bash

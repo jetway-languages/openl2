@@ -6,7 +6,13 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from openl2.courses.exercise_preview import REVIEW_BOUNDARY, preview_exercise, preview_integrative_lesson
+from openl2.courses.analysis_store import AnalysisStore
+from openl2.courses.exercise_preview import (
+    REVIEW_BOUNDARY,
+    build_exercise_preview_context,
+    preview_exercise,
+    preview_integrative_lesson,
+)
 from openl2.courses.inventory_models import ConceptKind
 from openl2.courses.repository import LevelRepository
 from openl2.courses.task_material_text import build_context_concept_catalog
@@ -72,7 +78,10 @@ def render_course_material(
         raise ValueError("exercise_id requires task_id")
     workspace = _workspace(course, level, track)
     context = _context(course, workspace, level)
-    catalog = build_context_concept_catalog(workspace.level(workspace.focus).context())
+    focus_context = workspace.level(workspace.focus).context()
+    inventory = focus_context.target_inventory
+    analysis_store = AnalysisStore(workspace.course_dir)
+    catalog = build_context_concept_catalog(focus_context)
     levels = list(workspace.level_names) if level.strip().lower() in {"all", "course"} else [workspace.focus]
     items: list[MaterialReviewItem] = []
     matched_tasks = 0
@@ -82,6 +91,13 @@ def render_course_material(
             if task_id and task_id not in {source.task_id, source.task_id.rsplit(".", 1)[-1]}:
                 continue
             matched_tasks += 1
+            core_exercises = [ex for ls in source.document.lessons if ls.type == "core" for ex in ls.exercises]
+            preview_ctx = build_exercise_preview_context(
+                [{"ref": c.ref} for c in source.document.concepts],
+                core_exercises,
+                inventory=inventory,
+                analysis_store=analysis_store,
+            )
             for lesson in source.document.lessons:
                 lesson_key = f"{lesson.type}:{lesson.name}" if lesson.type in {"listening", "video", "writing", "reading"} else lesson.type
                 if lesson.type == "core":
@@ -92,7 +108,7 @@ def render_course_material(
                         items.append(MaterialReviewItem(
                             level=level_name, task_id=source.task_id, lesson=lesson_key,
                             exercise_id=key, lesson_introduction=lesson.introduction,
-                            markdown=preview_exercise(exercise).markdown(key),
+                            markdown=preview_exercise(exercise, context=preview_ctx).markdown(key),
                             reviewer_metadata=MaterialReviewerMetadata(declared_teaching_targets=[
                                 DeclaredTeachingTarget(
                                     ref=ref,

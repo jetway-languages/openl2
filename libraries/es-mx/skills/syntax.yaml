@@ -12,6 +12,10 @@ concept_sets:
     pattern: accion -[advmod|obl:tmod]-> dia; dia << accion
     accion: <VERB, VerbForm=Fin>
     dia: ayer/hoy/mañana
+    practice: [dia]
+    slots:
+      día relativo: dia
+      oración: accion
 - name: Marcar la secuencia en un relato
   kind: skill
   skill:
@@ -20,17 +24,25 @@ concept_sets:
     description: Usar primero y después para orientar sobre el orden de acciones narradas o indicadas.
   concepts:
   - id: primero-accion
-    text: primero <oración>
+    text: Secuencia · primero + oración
+    display_text: primero <oración>
     sense: Presenta la primera acción de la secuencia que se relata
     pattern: accion -[advmod]-> orden
     accion: <VERB, VerbForm=Fin|Inf>
     orden: primero
+    practice: [orden]
+    slots:
+      oración: accion
   - id: despues-accion
-    text: después <oración>
+    text: Secuencia · después + oración
+    display_text: después <oración>
     sense: Presenta una acción posterior a otra en una secuencia
     pattern: accion -[advmod]-> orden
     accion: <VERB, VerbForm=Fin|Inf>
     orden: después/luego
+    practice: [orden]
+    slots:
+      oración: accion
 - name: Vincular el sujeto explícito con su acción
   kind: skill
   skill:
@@ -44,6 +56,10 @@ concept_sets:
     pattern: verbo -[nsubj]-> sujeto; sujeto << verbo
     verbo: <VERB, Mood=Ind, VerbForm=Fin>
     sujeto: <NOUN|PROPN|PRON>
+    practice: [sujeto, verbo]
+    slots:
+      sujeto: sujeto
+      verbo en indicativo: verbo
 - name: Indicar una actividad que ocurre en un lugar
   kind: skill
   skill:
@@ -58,6 +74,10 @@ concept_sets:
     verbo: <VERB, lemma=trabajar|vivir|estudiar|comer|cenar|desayunar|comprar|reunirse>
     lugar: <NOUN|PROPN>
     prep: en
+    practice: [verbo, prep, lugar]
+    slots:
+      verbo: verbo
+      lugar: lugar
 - name: Contrastar lo que haría otra persona o quien habla
   kind: skill
   skill:
@@ -71,6 +91,10 @@ concept_sets:
     pattern: verbo -[nsubj]-> sujeto; sujeto << verbo
     verbo: <VERB, Mood=Cnd, VerbForm=Fin>
     sujeto: <PRON|NOUN|PROPN>
+    practice: [sujeto, verbo]
+    slots:
+      sujeto: sujeto
+      verbo en condicional: verbo
 - name: Nombrar el objeto de una acción
   kind: skill
   skill:
@@ -84,6 +108,10 @@ concept_sets:
     pattern: verbo -[obj]-> objeto; verbo << objeto
     verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar>
     objeto: <NOUN>
+    practice: [verbo, objeto]
+    slots:
+      verbo: verbo
+      objeto directo: objeto
 - name: Relacionar una actividad con su hora
   kind: skill
   skill:
@@ -100,3 +128,7 @@ concept_sets:
     hora: <NUM|PRON, lemma=uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintiuna|veintidós|veintitrés|veinticuatro>
     enlace: a
     articulo: la/las
+    practice: [accion, enlace, articulo, hora]
+    slots:
+      actividad: accion
+      hora: hora

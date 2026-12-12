@@ -13,6 +13,7 @@ concept_sets:
     sense: domanda le caratteristiche di una persona o di una cosa
     pattern: w
     w: <ADV|SCONJ, lemma=come>
+    practice: [w]
 - name: Origine con di
   kind: skill
   skill:
@@ -22,7 +23,7 @@ concept_sets:
   - id: di-origine
     text: di <città>
     sense: introduce la città di origine di una persona
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: di
     obj: <PROPN>
   - id: di-dove-origine
@@ -32,6 +33,7 @@ concept_sets:
     pattern: wh -[case]-> prep; prep < wh
     prep: di
     wh: dove
+    practice: [prep, wh]
 - name: Domande di luogo
   kind: skill
   skill:
@@ -43,6 +45,7 @@ concept_sets:
     sense: domanda il luogo
     pattern: w
     w: dove/dov'/dov’
+    practice: [w]
 - name: Luogo con a
   kind: skill
   skill:
@@ -52,13 +55,13 @@ concept_sets:
   - id: a-citta
     text: a <città>
     sense: introduce una città come luogo in cui ci si trova o destinazione
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: a
     obj: <PROPN>
   - id: a-luogo-abituale
     text: a <luogo abituale>
     sense: indica casa o scuola come luogo o meta abituale senza articolo
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: a
     obj: casa/scuola/letto/piedi/destra/sinistra
 - name: Coordinazione con e
@@ -122,7 +125,7 @@ concept_sets:
     text: con <strumento>
     sense: indica lo strumento usato per compiere un’azione, non il compagno o un
       ingrediente
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: con
     obj: <NOUN>
 - name: Esclusione con senza
@@ -134,7 +137,7 @@ concept_sets:
   - id: senza
     text: senza <ingrediente>
     sense: indica un ingrediente da escludere da un cibo o una bevanda
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: senza
     obj: <NOUN|PROPN|PRON>
 - name: Ingredienti con con
@@ -146,7 +149,7 @@ concept_sets:
   - id: con-ingrediente
     text: con <ingrediente>
     sense: indica un ingrediente incluso o aggiunto a un cibo o una bevanda
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: con
     obj: <NOUN>
 - name: Alternative con o
@@ -277,22 +280,22 @@ concept_sets:
   concepts:
   - id: in-luogo
     text: in <luogo senza articolo>
-    sense: indica il luogo negli usi convenzionali senza articolo, come
-      in centro, in ufficio e in piazza
-    pattern: obj -[case]-> prep; prep << obj
+    sense: indica il luogo negli usi convenzionali senza articolo, come in centro,
+      in ufficio e in piazza
+    construction: it.prep-object
     prep: in
     obj: <NOUN>
   - id: in-paese
     text: in <paese>
     sense: introduce un paese come luogo senza articolo
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: in
     obj: <PROPN>
   - id: in-strada
     text: in <nome di strada>
     sense: indica la via in cui si trova o si abita, con il nome proprio completo
       della strada senza articolo
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: in
     obj: <PROPN|NOUN>
 - name: Articoli determinativi
@@ -335,7 +338,7 @@ concept_sets:
     text: alle <ora plurale>
     sense: indica l’ora in cui avviene un evento, con a più le e un numero plurale
       dell’ora
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: alle
     obj: <NUM|NOUN>
   - id: all-una
@@ -359,7 +362,7 @@ concept_sets:
   - id: per-destinazione
     text: per <città>
     sense: introduce la città di destinazione di un viaggio o servizio
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: per
     obj: <PROPN>
 - name: Partenza con da
@@ -371,7 +374,7 @@ concept_sets:
   - id: da-citta
     text: da <città>
     sense: introduce la città da cui inizia un viaggio
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: da
     obj: <PROPN>
 - name: Durata con per
@@ -383,7 +386,7 @@ concept_sets:
   - id: per-durata
     text: per <durata>
     sense: introduce quanto dura un’attività, una situazione o un soggiorno
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: per
     obj: <NOUN|NUM>
 - name: Intervalli di tempo
@@ -402,6 +405,9 @@ concept_sets:
     t1: <NUM|NOUN>
     alle: alle
     t2: <NUM|NOUN>
+    practice: [dalle, t1, alle, t2]
+    slots:
+      ora plurale: t1
   - id: dall-una-alle
     text: dall’una alle <ora plurale>
     sense: indica un intervallo che inizia all’una e termina a un orario plurale
@@ -411,6 +417,9 @@ concept_sets:
     una: una
     alle: alle
     t2: <NUM|NOUN>
+    practice: [dall, una, alle, t2]
+    slots:
+      ora plurale: t2
   - id: dalle-all-una
     text: dalle <ora plurale> all’una
     sense: indica un intervallo che inizia a un orario plurale e termina all’una
@@ -420,6 +429,9 @@ concept_sets:
     t1: <NUM|NOUN>
     all: all'/all’
     una: una
+    practice: [dalle, t1, all, una]
+    slots:
+      ora plurale: t1
 - name: Domande di identità
   kind: skill
   skill:
@@ -443,6 +455,10 @@ concept_sets:
     mis: <NOUN|NUM, lemma!=mal|male|bisogno>
     di: di/d'/d’
     item: <NOUN|PROPN>
+    practice: [mis, di, item]
+    slots:
+      misura: mis
+      gruppo nominale: item
 - name: Mezzo di trasporto con in
   kind: skill
   skill:
@@ -453,7 +469,7 @@ concept_sets:
     text: in <mezzo di trasporto>
     sense: indica il mezzo con cui ci si sposta, con il nome del veicolo senza articolo
       nell’uso generale di modalità di viaggio
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: in
     obj: treno/autobus/aereo/macchina/bici/bicicletta/metro/taxi/barca/nave
 - name: Domande con che
@@ -514,6 +530,9 @@ concept_sets:
     davanti: davanti
     a: a/al/allo/alla/all'/all’/ai/agli/alle
     obj: <NOUN|PROPN|PRON>
+    practice: [davanti, a]
+    slots:
+      gruppo nominale: obj
 - name: Articoli indeterminativi
   kind: skill
   skill:
@@ -611,7 +630,7 @@ concept_sets:
   - id: it2-daperson
     text: da <persona>
     sense: indica il luogo dove abita o lavora una persona, come posizione o destinazione
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: da
     obj: <PROPN|NOUN|PRON>
 - name: Posizione su una superficie
@@ -623,7 +642,7 @@ concept_sets:
   - id: it2-suplace
     text: su <gruppo nominale>
     sense: indica la superficie che sostiene una persona o una cosa
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: su
     obj: <NOUN|PROPN|PRON>
 - name: Possesso con di
@@ -635,7 +654,7 @@ concept_sets:
   - id: it2-diown
     text: di <persona>
     sense: indica la persona a cui appartiene una cosa
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: di
     obj: <PROPN|NOUN|PRON>
 - name: Compagnia con con
@@ -647,7 +666,7 @@ concept_sets:
   - id: it2-concomp
     text: con <persona>
     sense: indica la persona insieme alla quale si svolge un’azione
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: con
     obj: <PROPN|NOUN|PRON>
 - name: Posizione in un interno
@@ -660,7 +679,7 @@ concept_sets:
     text: in <gruppo nominale>
     sense: colloca una persona o attività dentro un luogo specificato, distinto dagli
       usi convenzionali senza articolo
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: in
     obj: <NOUN|PROPN>
 - name: Ripresa di un luogo con ci
@@ -725,7 +744,7 @@ concept_sets:
     text: per <persona>
     sense: indica la persona a cui è destinato un oggetto o a favore della quale è
       pensato
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: per
     obj: <PROPN|NOUN|PRON>
 - name: Durata iniziata nel passato con da
@@ -737,7 +756,7 @@ concept_sets:
   - id: it2-daduration
     text: da <durata>
     sense: indica da quanto tempo continua una situazione espressa al presente
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: da
     obj: <NOUN|NUM>
 - name: Distanza temporale con tra o fra
@@ -749,7 +768,7 @@ concept_sets:
   - id: it2-fradelay
     text: tra/fra <durata>
     sense: indica l’intervallo dopo il quale avverrà un evento futuro
-    pattern: obj -[case]-> prep; prep << obj
+    construction: it.prep-object
     prep: tra/fra
     obj: <NOUN|NUM>
 - name: Aggiunta con anche

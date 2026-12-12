@@ -15,6 +15,10 @@ concept_sets:
     num: <NUM, form_regex=/^(?:vingt|trente|quarante|cinquante|soixante)-(?:deux|trois|quatre|cinq|six|sept|huit|neuf)$/>
     noun: <NOUN|PROPN>
     display_text: <dizaine>-<unité>
+    practice: [num]
+    slots:
+      dizaine: num
+      unité: num
   - id: dizaine-et-un
     text: dizaine et un
     sense: combine une dizaine de vingt à soixante avec l’unité un
@@ -23,6 +27,9 @@ concept_sets:
     et_c: et
     ones: un
     display_text: <dizaine> et un
+    practice: [tens, et_c, ones]
+    slots:
+      dizaine: tens
 - name: Demander le nom avec s’appeler
   kind: skill
   skill:
@@ -37,6 +44,9 @@ concept_sets:
     subj: <PRON|NOUN|PROPN>
     comment: comment
     verb: appelle/appelles/appelez/appellent
+    practice: [comment, subj, verb]
+    slots:
+      forme de s’appeler: verb
 - name: Questions avec est-ce que
   kind: skill
   skill:
@@ -54,6 +64,9 @@ concept_sets:
     ce: -ce/ce
     que: que/qu'
     clause: <VERB|AUX|NOUN|PROPN|ADJ>
+    practice: [est, ce, que]
+    slots:
+      proposition: clause
 - name: Demander une description avec être
   kind: skill
   skill:
@@ -72,6 +85,9 @@ concept_sets:
     comment: comment
     est: est/sont
     person: <NOUN|PROPN>
+    practice: [comment, est, person]
+    slots:
+      sujet: person
 - name: Demander une identité avec être
   kind: skill
   skill:
@@ -90,6 +106,9 @@ concept_sets:
     qui: qui
     est: est/sont
     person: <NOUN|PROPN|PRON>
+    practice: [qui, est, person]
+    slots:
+      sujet: person
 - name: Interroger sur l’objet avec est-ce que
   kind: skill
   skill:
@@ -112,6 +131,9 @@ concept_sets:
     ce: -ce/ce
     que: que/qu'
     verb: <VERB|AUX>
+    practice: [qu, est, ce, que]
+    slots:
+      proposition sans objet direct: verb
   - id: fr-question-objet-personne
     text: qui est-ce que <proposition sans objet direct>
     sense: demande la personne qui remplit l’objet direct manquant ; la proposition garde son sujet et
@@ -127,6 +149,9 @@ concept_sets:
     ce: -ce/ce
     que: que/qu'
     verb: <VERB|AUX>
+    practice: [qui, est, ce, que]
+    slots:
+      proposition sans objet direct: verb
 - name: Former une consigne négative avec ne pas
   kind: skill
   skill:
@@ -142,6 +167,9 @@ concept_sets:
     ne: ne/n'
     verb: <VERB, VerbForm=Fin>
     pas: pas
+    practice: [ne, verb, pas]
+    slots:
+      verbe à l’impératif: verb
 - name: Former une phrase à sujet négatif
   kind: skill
   skill:
@@ -156,6 +184,9 @@ concept_sets:
     personne: personne
     ne: ne/n'
     verb: <VERB|AUX>
+    practice: [personne, ne, verb]
+    slots:
+      verbe conjugué: verb
   - id: fr-neg-sujet-rien
     text: rien ne <verbe conjugué>
     sense: rien occupe la fonction sujet et signifie aucune chose ; ne précède le verbe à la troisième
@@ -164,6 +195,9 @@ concept_sets:
     rien: rien
     ne: ne/n'
     verb: <VERB|AUX>
+    practice: [rien, ne, verb]
+    slots:
+      verbe conjugué: verb
 - name: Placer rien ou jamais dans un temps composé
   kind: skill
   skill:
@@ -180,6 +214,10 @@ concept_sets:
     aux: <AUX>
     neg: rien/jamais
     part: <VERB, VerbForm=Part>
+    practice: [ne, aux, neg, part]
+    slots:
+      auxiliaire conjugué: aux
+      participe passé avec avoir: part
 - name: Placer ne pas devant un infinitif
   kind: skill
   skill:
@@ -194,6 +232,9 @@ concept_sets:
     ne: ne
     pas: pas
     verb: <VERB, VerbForm=Inf>
+    practice: [ne, pas, verb]
+    slots:
+      "verbe à l'infinitif": verb
 - name: Voix passive et gérondif
   kind: skill
   skill:
@@ -228,6 +269,10 @@ concept_sets:
     sommes_a: sommes
     etes_a: êtes
     verb: <VERB, VerbForm=Part>
+    practice: [patient, est_a, sont_a, suis_a, es_a, sommes_a, etes_a, verb]
+    slots:
+      sujet: patient
+      participe passé: verb
   - id: fr-b1-voix-passive-passe
     text: <sujet> a été/ont été <participe passé>
     sense: présenter une action achevée au passé composé à la voix passive avec avoir + été + participe
@@ -255,6 +300,10 @@ concept_sets:
     avez_a: avez
     ete_a: été
     verb: <VERB, VerbForm=Part>
+    practice: [patient, a_a, ont_a, ai_a, as_a, avons_a, avez_a, ete_a, verb]
+    slots:
+      sujet: patient
+      participe passé: verb
   - id: fr-b1-voix-passive-par-agent
     text: <passif> par <agent>
     sense: préciser qui accomplit l'action dans une phrase passive en introduisant le complément d'agent
@@ -265,6 +314,10 @@ concept_sets:
     verb: <VERB, VerbForm=Part>
     par_p: par
     agent: <NOUN|PROPN|PRON>
+    practice: [aux_v, verb, par_p, agent]
+    slots:
+      passif: verb
+      agent: agent
   - id: fr-b1-gerondif-en
     text: en <participe présent>
     sense: exprimer deux actions simultanées du même sujet ou la manière à l'aide du gérondif en + participe
@@ -273,3 +326,6 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     en_p: en
     part: <VERB, VerbForm=Part>
+    practice: [en_p, part]
+    slots:
+      participe présent: part

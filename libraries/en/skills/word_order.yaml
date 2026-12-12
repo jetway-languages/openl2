@@ -15,12 +15,18 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     adverb: always/usually/often/sometimes/never/also
     predicate: <VERB>
+    practice: [adverb, predicate]
   - id: frequency-after-be
     text: <be> <adverb of frequency> <be complement>
     pattern: predicate -[cop|aux]-> copula; predicate -[advmod]-> adverb; copula << adverb
     copula: am/is/are/'m/'s/'re
     adverb: always/usually/often/sometimes/never/also
     predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    practice: [copula, adverb]
+    slots:
+      be: copula
+      adverb of frequency: adverb
+      be complement: predicate
 - name: Positioning an adjective before a noun
   kind: skill
   skill:
@@ -34,6 +40,10 @@ concept_sets:
     pattern: noun -[amod]-> adjective; adjective << noun
     noun: <NOUN|PROPN>
     adjective: <ADJ>
+    practice: [adjective, noun]
+    slots:
+      adjective: adjective
+      modifiable noun: noun
 - name: Placing a direct object after its verb
   kind: skill
   skill:
@@ -45,6 +55,7 @@ concept_sets:
     verb: <VERB>
     object: <NOUN|PROPN|PRON|DET|ADJ|NUM>
     text: direct object after verb
+    practice: [verb, object]
 - name: Noun-noun compounds
   kind: skill
   skill:
@@ -59,6 +70,7 @@ concept_sets:
     pattern: head -[compound]-> modifier; modifier << head
     modifier: <NOUN>
     head: <NOUN>
+    practice: [modifier, head]
 - name: Adverb after an auxiliary
   kind: skill
   skill:
@@ -73,6 +85,7 @@ concept_sets:
     adverb: always/usually/often/sometimes/never/also/still/already/just/probably/definitely
     action: <VERB>
     auxiliary: <AUX>
+    practice: [auxiliary, adverb, action]
 - name: Introducing a place after its location
   kind: skill
   skill:
@@ -92,6 +105,10 @@ concept_sets:
     location: <NOUN|PROPN|ADV|ADJ>
     copula: is/are/was/were
     subject: <NOUN|PROPN|PRON>
+    practice: [location, copula, subject]
+    slots:
+      place phrase: location
+      subject: subject
 - name: Saying a number digit by digit
   kind: skill
   skill:
@@ -108,6 +125,7 @@ concept_sets:
       - later -[compound]-> earlier; earlier << later
     earlier: <NUM>
     later: <NUM>
+    practice: [earlier, later]
 - name: Placing the object before a verb particle
   kind: skill
   skill:
@@ -122,3 +140,8 @@ concept_sets:
     verb: <VERB>
     object: <NOUN|PROPN|PRON>
     particle: <ADP|ADV>
+    practice: [verb, object, particle]
+    slots:
+      verb: verb
+      object phrase: object
+      particle: particle

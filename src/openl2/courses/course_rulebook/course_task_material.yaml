@@ -1,7 +1,6 @@
 object: task_material
 rules:
 - id: course.task_material.annotation_fidelity
-  scope: task_material
   lesson_types: [perform, listening, reading, writing]
   applies_when: The material contains scripted Perform turns, Listening cues, Reading text, or Writing support.
   requirement: >-
@@ -14,7 +13,6 @@ rules:
       An annotation selects the wrong sense, construction, or span, relies on an implausible unchecked fact,
       or conceals required language via an umbrella Concept, unsupported exclusion, or support-only tag.
 - id: course.task_material.role_play_fit
-  scope: task_material
   lesson_types: [role_play]
   applies_when: The task contains a Role Play lesson.
   requirement: >-
@@ -35,7 +33,6 @@ rules:
       genuine interaction, instructions contradict the opening or goals, or example_scenario fails to
       genuinely achieve a marked goal, swaps partner/learner roles, or stitches unrelated drill sentences.
 - id: course.task_material.perform_cue_context
-  scope: task_material
   lesson_types: [perform]
   applies_when: The task material contains a Perform learner turn.
   requirement: >-
@@ -49,7 +46,6 @@ rules:
       The expected response contradicts the dialogue, has no recoverable referent, or cannot work as the
       next conversational move.
 - id: course.task_material.naturalness
-  scope: task_material
   lesson_types: [perform, role_play]
   applies_when: Evaluate Perform or Role Play material only.
   requirement: >-
@@ -60,30 +56,33 @@ rules:
     error_when: >-
       The target language is incorrect or unusable.
 - id: course.task_material.pragmatic_sense
-  scope: task_material
   lesson_types: [perform, role_play]
   applies_when: Evaluate Perform or Role Play material only.
   requirement: >-
-    Each utterance makes sense as an action for that speaker at that moment in the supplied situation.
+    Each utterance makes sense as an action for that speaker at that moment in the supplied situation,
+    with a natural conversational entry and closure. Do not start an interaction with an unprompted
+    cold-start declarative statement out of thin air unless the setting makes the immediate trigger
+    explicit, and do not continue polling sibling options (such as extra months, days, colors, or numbers)
+    after an offer, choice, or question has already been resolved.
   finding:
     warn_when: >-
-      The move is socially, logically, or situationally implausible even if grammatical.
+      The move is socially, logically, or situationally implausible (including an abrupt cold-start
+      opening or post-resolution checklist polling of sibling vocabulary items) even if grammatical.
     error_when: >-
       The interaction cannot work as authored.
 - id: course.task_material.dialogue_coherence
-  scope: task_material
   lesson_types: [perform, role_play]
   applies_when: Evaluate Perform or Role Play material only.
   requirement: >-
     Turns form a connected, internally consistent exchange where each move responds to and advances the
-    conversation.
+    conversation toward resolution rather than reciting a vocabulary list.
   finding:
     warn_when: >-
-      Referents, facts, intentions, or adjacent turns connect weakly enough to impair the exchange.
+      Referents, facts, intentions, or adjacent turns connect weakly enough to impair the exchange, or
+      extra turns pad an already resolved exchange to hit additional vocabulary items.
     error_when: >-
       The exchange contradicts itself or adjacent turns do not form a workable conversation.
 - id: course.task_material.echo_purpose
-  scope: task_material
   lesson_types: [perform, role_play, listening]
   applies_when: The material contains scripted dialogue, including Perform turns, Role Play examples, or Listening cues.
   requirement: >-
@@ -100,7 +99,6 @@ rules:
       taught, prepared, and contextually motivated confirmation or clarification purpose, or routine echoes
       pad the dialogue.
 - id: course.task_material.outcome_fidelity
-  scope: task_material
   requirement: >-
     Task material teaches and assesses the task's declared learner outcome rather than drifting to side
     content. Declare the capability actually practiced: a spoken exchange does not establish written form
@@ -111,7 +109,6 @@ rules:
     error_when: >-
       The task material cannot establish the declared outcome.
 - id: course.task_material.modality_fidelity
-  scope: task_material
   lesson_types: [perform, role_play]
   applies_when: The task contains a Perform or Role Play lesson.
   requirement: >-
@@ -123,7 +120,6 @@ rules:
       A modality contradicts the practice purpose or imposes unsupported demands, or the outcome claims
       independent comprehension or writing not established by the activity.
 - id: course.task_material.register
-  scope: task_material
   lesson_types: [perform, role_play]
   applies_when: Evaluate Perform or Role Play material only.
   requirement: >-
@@ -134,7 +130,6 @@ rules:
     error_when: >-
       The mismatch teaches socially inappropriate language.
 - id: course.task_material.setting
-  scope: task_material
   lesson_types: [perform, role_play]
   applies_when: Evaluate Perform or Role Play material only.
   requirement: >-
@@ -144,7 +139,6 @@ rules:
     warn_when: >-
       Essential context is missing, framing contradicts the material, or it distracts or reveals the answer.
 - id: course.task_material.learner_agency
-  scope: task_material
   lesson_types: [perform, role_play]
   applies_when: Evaluate Perform or Role Play material only.
   requirement: >-
@@ -155,7 +149,6 @@ rules:
     warn_when: >-
       The learner is passive or has no meaningful communicative effect on the interaction.
 - id: course.task_material.listening_format_fit
-  scope: task_material
   lesson_types: [listening]
   applies_when: The task contains a Listening lesson.
   requirement: >-
@@ -168,7 +161,6 @@ rules:
     error_when: >-
       The recording cannot support the declared listening outcome.
 - id: course.task_material.listening_coherence
-  scope: task_material
   lesson_types: [listening]
   applies_when: The task contains a Listening lesson.
   requirement: >-
@@ -181,7 +173,6 @@ rules:
     error_when: >-
       Speaker identities or facts contradict each other, or framing reveals scored answers.
 - id: course.task_material.video_fit
-  scope: task_material
   lesson_types: [video]
   applies_when: The task contains a Video lesson.
   requirement: >-
@@ -194,7 +185,6 @@ rules:
     error_when: >-
       The material claims assessed comprehension or production from watching alone.
 - id: course.task_material.comprehension_questions
-  scope: task_material
   lesson_types: [listening, video, reading]
   applies_when: The Listening, Video, or Reading lesson has authored comprehension questions.
   requirement: >-
@@ -213,7 +203,6 @@ rules:
       Text contradicts its declared language, an item bundles independently answerable requests, or the
       required answer exceeds the question or contradicts the source.
 - id: course.task_material.capability_integration
-  scope: task_material
   lesson_types: [perform, role_play]
   applies_when: The task contains Core instruction and a Perform or Role Play lesson.
   requirement: >-
@@ -227,7 +216,6 @@ rules:
       A load-bearing communicative capability is practiced only in isolated exercises, or the integrated
       activity substitutes recitation or padded turns for accomplishing the claimed outcome.
 - id: course.task_material.writing_fit
-  scope: task_material
   lesson_types: [writing]
   applies_when: The task contains a Writing lesson.
   requirement: >-
@@ -242,7 +230,6 @@ rules:
       The assignment cannot establish its outcome, requires unprepared language, or claims independent
       writing while only requiring copying a supplied answer.
 - id: course.task_material.writing_support
-  scope: task_material
   lesson_types: [writing]
   applies_when: The task contains a Writing lesson.
   requirement: >-
@@ -253,7 +240,6 @@ rules:
       Target-language content bypasses support_blocks, required language is unprepared, or support
       contradicts the assignment.
 - id: course.task_material.reading_fit
-  scope: task_material
   lesson_types: [reading]
   applies_when: The task contains a Reading lesson.
   requirement: >-

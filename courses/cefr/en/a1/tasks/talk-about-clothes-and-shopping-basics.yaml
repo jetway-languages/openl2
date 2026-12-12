@@ -1,5 +1,5 @@
 task: cefr.a1.en.talk-about-clothes-and-shopping-basics
-outcome: describe a clothing item by color and ask to try a suitable item
+outcome: ask for a clothing item in another color, check the price of items and ask to try one on
 level_outcome_refs:
 - handle-basic-service-transaction
 - exchange-concrete-information
@@ -58,43 +58,32 @@ lessons:
     text: Can I try this on, please?
     annotated_text: '[[Can I try this on](concept:can-i-try-this-on), please](concept:polite-item-request)?'
   - type: utterance
-    id: A1G-E03
-    text: The red shirt, please.
-    annotated_text: '[[The [[red](concept:red) [shirt](concept:shirt)](concept:adjective-before-noun)](concept:the-noun), please](concept:polite-item-request).'
-  - type: utterance
-    id: A1G-E03-recall-2
-    text: I like red.
-    annotated_text: '[I [like](concept:like-enjoyment)](concept:i-verb) [red](concept:red).'
-  - type: utterance
     id: GAP-THESE-THOSE-U1
-    text: I like these blue shirts.
-    annotated_text: '[I [like](concept:like-enjoyment)](concept:i-verb) [these](concept:these) [[blue](concept:blue) [[shirts](concept:shirt)](concept:noun-s)](concept:adjective-before-noun).'
+    annotated_text: '[I [like](concept:like-enjoyment)](concept:i-verb) [those](concept:those) [[blue](concept:blue) [[shirts](concept:shirt)](concept:noun-s)](concept:adjective-before-noun).'
   - type: utterance
     id: SHOP-ASK-PRICE-U
-    annotated_text: '[[How much](concept:how-much) are [these](concept:these) [[shirts](concept:shirt)](concept:noun-s)](concept:question-phrase-are-you-or-plural-subject)?'
+    annotated_text: '[[How much](concept:how-much) are [those](concept:those) [[blue](concept:blue) [[shirts](concept:shirt)](concept:noun-s)](concept:adjective-before-noun)](concept:question-phrase-are-you-or-plural-subject)?'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Choose a shirt
-    setting: You want a blue shirt and would like to try it on.
+    setting: Vous voulez une chemise bleue. Demandez s’ils ont la chemise en bleu, vérifiez le prix des chemises bleues sur le portant et demandez à en essayer une.
     turns:
     - role: partner
-      text: Do you like this red shirt?
       annotated_text: '[Do [you](concept:you-subject-pronouns) [like](concept:like-enjoyment)](concept:do-non-third-person-singular-subject-verb) [this](concept:this) [[red](concept:red) [shirt](concept:shirt)](concept:adjective-before-noun)?'
     - role: learner
-      expect: I want a blue shirt, please.
-      expect_annotated_text: '[[I [want](concept:want)](concept:i-verb) [a [[blue](concept:blue) [shirt](concept:shirt)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound), please](concept:polite-item-request).'
+      expect_annotated_text: '[No](concept:no-reply). [Do you have [this](concept:this) [shirt](concept:shirt) in [blue](concept:blue)](concept:do-you-have-this-in-color)?'
     - role: partner
-      text: Here is a blue shirt.
-      annotated_text: '[Here is [a [[blue](concept:blue) [shirt](concept:shirt)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:here-is-item).'
+      annotated_text: '[Yes](concept:yes-reply). [[Those](concept:those) [[shirts](concept:shirt)](concept:noun-s) are](concept:plural-subject-are) [blue](concept:blue).'
     - role: learner
-      expect: Can I try this on?
+      expect_annotated_text: '[[How much](concept:how-much) are [those](concept:those) [[blue](concept:blue) [[shirts](concept:shirt)](concept:noun-s)](concept:adjective-before-noun)](concept:question-phrase-are-you-or-plural-subject)?'
+    - role: partner
+      annotated_text: '[[Twenty](concept:twenty) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural). [Here is [a [[blue](concept:blue) [shirt](concept:shirt)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:here-is-item).'
+    - role: learner
       expect_annotated_text: '[Can I try this on](concept:can-i-try-this-on)?'
     - role: partner
-      text: Yes. Is it OK?
       annotated_text: '[Yes](concept:yes-reply). [Is [it](concept:subject-pronouns-it) [OK](concept:ok)](concept:is-third-person-singular-subject-adjective-or-noun)?'
     - role: learner
-      expect: Yes. Thank you.
       expect_annotated_text: '[Yes](concept:yes-reply). [Thank you](concept:thank-you).'

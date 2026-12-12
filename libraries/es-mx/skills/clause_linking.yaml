@@ -7,12 +7,15 @@ concept_sets:
     description: Unir hechos dando un motivo, una consecuencia o una salvedad.
   concepts:
   - id: porque-causa
-    text: porque <oración>
+    text: <oración> porque <oración>
     sense: Introduce una causa o justificación
     pattern: principal -[advcl]-> causa; causa -[mark]-> enlace; enlace << causa
     principal: <VERB|ADJ|NOUN>
     causa: <VERB|AUX|ADJ|NOUN|ADV>
     enlace: porque
+    practice: [enlace]
+    slots:
+      oración: causa
   - id: aunque-obstaculo
     text: aunque <oración en indicativo>
     sense: Reconoce un hecho desfavorable que no impide lo dicho en la oración principal
@@ -25,12 +28,16 @@ concept_sets:
     obstaculo: <VERB|AUX, Mood=Ind, VerbForm=Fin>
     enlace: aunque
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+    practice: [enlace, obstaculo]
+    slots:
+      oración en indicativo: obstaculo
   - id: por-eso-resultado
     text: por eso
     sense: Presenta un resultado de la situación mencionada antes
     pattern: pron -[case]-> prep; prep < pron
     prep: por
     pron: eso
+    practice: [prep, pron]
   - id: asi-que-resultado
     text: así que
     sense: Introduce una consecuencia de lo anterior
@@ -41,15 +48,19 @@ concept_sets:
     first: así
     second: que
     clause: <VERB|ADJ|NOUN>
+    practice: [first, second]
   - id: sin-embargo-contraste
     text: sin embargo
     sense: Introduce una objeción, salvedad o contraste con lo expresado antes
     pattern:
       any_of:
+      - head -[cc|advmod]-> prep; prep -[fixed]-> noun; prep < noun
       - noun -[case]-> prep; prep < noun
       - prep -[fixed]-> noun; prep < noun
+    head: <VERB|AUX|ADJ|NOUN|ADV>
     prep: sin
     noun: embargo
+    practice: [prep, noun]
 - name: Enmarcar un hecho con cuando
   kind: skill
   skill:
@@ -64,6 +75,9 @@ concept_sets:
     principal: <VERB|ADJ>
     tiempo: <VERB|ADJ>
     enlace: cuando
+    practice: [enlace]
+    slots:
+      oración: tiempo
 - name: Introducir condiciones abiertas con si
   kind: skill
   skill:
@@ -83,6 +97,9 @@ concept_sets:
     condicion: <VERB|AUX, Mood=Ind, VerbForm=Fin>
     enlace: si
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+    practice: [enlace, condicion]
+    slots:
+      oración en indicativo: condicion
 - name: Citar indirectamente un enunciado o pregunta
   kind: skill
   skill:
@@ -92,20 +109,29 @@ concept_sets:
   concepts:
   - id: decir-que-reporte
     text: decir que <oración>
+    decomposition: '[decir](concept:decir) que <oración>'
     sense: Refiere lo que alguien dijo, explicó o señaló
     pattern: verbo -[ccomp]-> dicho; dicho -[mark]-> enlace; enlace << dicho
     verbo: <VERB, lemma=decir|explicar|comentar|contar|avisar>
     dicho: <VERB|AUX|ADJ|NOUN>
     enlace: que
+    practice: [verbo, enlace]
+    slots:
+      oración: dicho
   - id: preguntar-si-reporte
-    text: preguntar si <oración>
+    text: Pregunta indirecta · preguntar si + oración
+    display_text: preguntar si <oración>
     sense: Refiere una pregunta que podía contestarse afirmando o negando
     pattern: verbo -[ccomp]-> pregunta; pregunta -[mark]-> enlace; enlace << pregunta
     verbo: <VERB, lemma=preguntar|saber|averiguar>
     pregunta: <VERB|AUX|ADJ|NOUN>
     enlace: si
+    practice: [verbo, enlace]
+    slots:
+      oración: pregunta
   - id: pregunta-indirecta-interrogativo
-    text: <verbo> <interrogativo> <oración>
+    text: Pregunta indirecta · interrogativo + oración
+    display_text: <verbo> <interrogativo> <oración>
     sense: Integra una pregunta con interrogativo en lo que se pregunta, sabe, recuerda o intenta averiguar
     pattern:
       any_of:
@@ -117,6 +143,11 @@ concept_sets:
     pregunta: <VERB|AUX|ADJ|NOUN|PROPN|ADV>
     referente: <NOUN|PRON>
     interrogativo: qué/quién/quiénes/cuál/cuáles/cómo/cuándo/dónde/cuánto/cuánta/cuántos/cuántas
+    practice: [introductor, interrogativo]
+    slots:
+      verbo: introductor
+      interrogativo: interrogativo
+      oración: pregunta
 - name: Expresar una petición o deseo con una segunda persona gramatical
   kind: skill
   skill:
@@ -126,6 +157,7 @@ concept_sets:
   concepts:
   - id: deseo-que-subjuntivo
     text: querer que <subjuntivo>
+    decomposition: '[querer](concept:querer) que <subjuntivo>'
     sense: Expresa el deseo de que otra persona haga algo o que algo ocurra
     pattern:
       any_of:
@@ -136,8 +168,12 @@ concept_sets:
     accion: <VERB|AUX, Mood=Sub, VerbForm=Fin>
     que: que
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+    practice: [voluntad, que, accion]
+    slots:
+      subjuntivo: accion
   - id: peticion-que-subjuntivo
     text: pedir que <subjuntivo>
+    decomposition: '[pedir](concept:pedir) que <subjuntivo>'
     sense: Reporta o formula una petición, instrucción o recomendación dirigida a otra persona
     pattern:
       any_of:
@@ -148,6 +184,9 @@ concept_sets:
     accion: <VERB|AUX, Mood=Sub, VerbForm=Fin>
     que: que
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+    practice: [peticion, que, accion]
+    slots:
+      subjuntivo: accion
 - name: Relacionar una cosa o persona con una descripción relativa
   kind: skill
   skill:
@@ -174,8 +213,13 @@ concept_sets:
     que: <PRON, lemma=que>
     primera: <VERB|AUX|ADJ|NOUN>
     relativo: <PRON, lemma=que, PronType=Rel>
+    practice: [que, relativo]
+    slots:
+      antecedente: nombre
+      oración: descripcion
   - id: relativa-donde
-    text: <lugar> donde <oración>
+    text: Oración relativa de lugar · donde
+    display_text: <lugar> donde <oración>
     sense: Vincula una acción o estado con el lugar al que se refiere el antecedente
     pattern:
       any_of:
@@ -186,6 +230,10 @@ concept_sets:
     descripcion: <VERB|AUX|ADJ|NOUN>
     donde: donde
     primera: <VERB|AUX|ADJ|NOUN>
+    practice: [donde]
+    slots:
+      lugar: lugar
+      oración: descripcion
   - id: relativa-lo-que
     text: lo que <oración>
     sense: Presenta un hecho, idea o cosa sin mencionar antes un sustantivo que le sirva de antecedente
@@ -201,8 +249,12 @@ concept_sets:
     descripcion: <VERB|AUX|ADJ|NOUN>
     lo: lo
     que: <PRON, lemma=que>
+    practice: [lo, que]
+    slots:
+      oración: descripcion
   - id: relativa-con-preposicion
-    text: <antecedente> <preposición> <artículo> que / <preposición> quien <oración>
+    text: Oración relativa con preposición
+    display_text: <antecedente> <preposición> <artículo> que / <preposición> quien <oración>
     sense: Identifica un referente mediante una relativa en la que una preposición expresa la relación
       con ese referente
     pattern:
@@ -232,6 +284,12 @@ concept_sets:
     contraccion: al/del
     quien: <PRON, lemma=quien>
     primera: <VERB|AUX|ADJ|NOUN>
+    practice: [preposicion, articulo, relativo, contraccion, quien]
+    slots:
+      antecedente: nombre
+      preposición: preposicion
+      artículo: articulo
+      oración: descripcion
 - name: Informar de una petición anterior con subjuntivo
   kind: skill
   skill:
@@ -252,6 +310,10 @@ concept_sets:
     accion: <VERB|AUX, Mood=Sub, Tense=Imp, VerbForm=Fin>
     que: que
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+    practice: [peticion, que, accion]
+    slots:
+      pedir en pasado: peticion
+      subjuntivo imperfecto: accion
 - name: Plantear un obstáculo posible con aunque
   kind: skill
   skill:
@@ -272,6 +334,9 @@ concept_sets:
     obstaculo: <VERB|AUX, Mood=Sub, VerbForm=Fin>
     enlace: aunque
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+    practice: [enlace, obstaculo]
+    slots:
+      oración en subjuntivo: obstaculo
 - name: Vincular un hecho con una actividad de fondo
   kind: skill
   skill:
@@ -292,6 +357,9 @@ concept_sets:
     fondo: <VERB|AUX, Mood=Ind, Tense=Imp, VerbForm=Fin>
     mientras: mientras
     predicado: <VERB|ADJ|NOUN|PROPN|ADV>
+    practice: [mientras, fondo]
+    slots:
+      oración en imperfecto: fondo
 - name: Dar el día de un evento
   kind: skill
   skill:
@@ -300,7 +368,8 @@ concept_sets:
     description: Situar un evento en un día de la semana con ser.
   concepts:
   - id: evento-es-dia
-    text: <evento> ser <día de la semana>
+    text: Fecha de evento · ser + día de la semana
+    display_text: <evento> ser <día de la semana>
     sense: Dice en qué día de la semana se celebra, ocurre o se programa un evento ya nombrado
     pattern: dia -[nsubj]-> evento; dia -[cop]-> copula; dia -[det]-> articulo; evento << copula; copula
       << dia
@@ -308,6 +377,10 @@ concept_sets:
     dia: <NOUN|PROPN, lemma=lunes|martes|miércoles|jueves|viernes|sábado|domingo>
     copula: <VERB|AUX, lemma=ser, VerbForm=Fin>
     articulo: el
+    practice: [evento, copula, articulo, dia]
+    slots:
+      evento: evento
+      día de la semana: dia
 - name: Introducir el contenido de un verbo con que
   kind: skill
   skill:
@@ -323,6 +396,10 @@ concept_sets:
     principal: <VERB>
     subordinada: <VERB|ADJ|NOUN|ADV>
     que: <SCONJ, lemma=que>
+    practice: [que]
+    slots:
+      verbo: principal
+      oración: subordinada
 - name: Vincular el grado de una cualidad con su consecuencia
   kind: skill
   skill:
@@ -330,7 +407,8 @@ concept_sets:
     name: Vincular el grado de una cualidad con su consecuencia
   concepts:
   - id: tan-que-consecuencia
-    text: tan <cualidad> que <oración>
+    text: Consecuencia · tan + cualidad + que + oración
+    display_text: tan <cualidad> que <oración>
     sense: Presenta una consecuencia de la intensidad de una cualidad
     pattern: cualidad -[advmod]-> tan; cualidad -[advcl|csubj|ccomp|acl:relcl]-> resultado; resultado
       -[mark]-> que; tan << cualidad; que << resultado
@@ -338,3 +416,7 @@ concept_sets:
     tan: tan
     que: <SCONJ|PRON, lemma=que>
     resultado: <VERB|AUX|ADJ|NOUN|PROPN|ADV>
+    practice: [tan, cualidad, que]
+    slots:
+      cualidad: cualidad
+      oración: resultado

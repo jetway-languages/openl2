@@ -12,6 +12,10 @@ concept_sets:
     pattern: head -[nmod|nmod:poss|obl]-> poss
     head: <NOUN|PROPN|PRON|ADJ>
     poss: <NOUN|PROPN|PRON|ADJ, Case=Gen>
+    practice: [poss]
+    slots:
+      res possessa: head
+      possessor genitivo: poss
 - name: Possessio dativo cum sum
   kind: skill
   skill:
@@ -29,6 +33,10 @@ concept_sets:
     poss: <NOUN|PROPN|PRON, Case=Dat>
     cop: <AUX, lemma=sum>
     thing: <NOUN|PROPN|ADJ, Case=Nom>
+    practice: [poss, cop, thing]
+    slots:
+      possessor dativo: poss
+      res possessa nominativo: thing
 - name: Locativus et locus sine praepositione
   kind: skill
   skill:
@@ -48,6 +56,9 @@ concept_sets:
     verb: <VERB>
     loc: romae/domi/romam/domum
     display_text: <locus locativo vel accusativo>
+    practice: [loc]
+    slots:
+      locus locativo vel accusativo: loc
 - name: Coniugatio periphrastica passiva
   kind: skill
   skill:
@@ -63,6 +74,11 @@ concept_sets:
     cop: <AUX, lemma=sum>
     subj: <NOUN|PROPN|ADJ, Case=Nom>
     ag: <NOUN|PRON, Case=Dat|Abl>
+    practice: [ag, gdv, cop]
+    slots:
+      subiectum: subj
+      agens dativo: ag
+      gerundivum: gdv
 - name: Finis cum ad et gerundivo
   kind: skill
   skill:
@@ -77,6 +93,10 @@ concept_sets:
     main: <VERB>
     gdv: <VERB, Aspect=Prosp, Case=Acc, VerbForm=Part, Voice=Pass>
     ad_p: ad
+    practice: [ad_p, gdv]
+    slots:
+      verbum: main
+      gerundium vel gerundivum accusativo: gdv
 - name: Dativus commodi et finis
   kind: skill
   skill:
@@ -95,6 +115,11 @@ concept_sets:
     purp: <NOUN, Case=Dat>
     cop: <AUX, lemma=sum>
     dat: <NOUN|PRON, Case=Dat>
+    practice: [dat, purp, cop]
+    slots:
+      subiectum: main
+      persona dativo: dat
+      finis dativo: purp
 - name: Genitivus partitivus
   kind: skill
   skill:
@@ -109,3 +134,6 @@ concept_sets:
     pattern: quant -[nmod]-> gen
     quant: pars/multum/nihil/satis
     gen: <NOUN|ADJ, Case=Gen>
+    practice: [quant, gen]
+    slots:
+      genitivus partitivus: gen

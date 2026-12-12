@@ -1,0 +1,150 @@
+constructions:
+- id: de.subject-modal
+  params: [subject, modal]
+  pattern:
+    any_of:
+    - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
+    - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
+    - modal -[nsubj]-> subject; subject << modal
+    - modal -[nsubj]-> subject; modal << subject
+  fixed_roles:
+    action: <VERB|AUX>
+  practice: [subject, modal]
+- id: de.det-noun
+  params: [det, noun]
+  pattern: noun -[det]-> det; det << noun
+  practice: [det]
+  slots:
+    noun: noun
+- id: de.subject-finite-verb-no-aux
+  params: [subject, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+    - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+  practice: [subject, verb]
+- id: de.det-adj-noun
+  params: [det, noun]
+  pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+  fixed_roles:
+    adj: <ADJ>
+  practice: [det, adj]
+  slots:
+    adj: adj
+    noun: noun
+- id: de.poss-noun
+  params: [poss, noun]
+  pattern: noun -[det:poss|det]-> poss; poss << noun
+  practice: [poss]
+  slots:
+    noun: noun
+- id: de.subject-haben
+  params: [subject, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subject; subject << verb
+    - verb -[nsubj]-> subject; verb << subject
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+  fixed_roles:
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  practice: [subject, verb]
+- id: de.subject-sein-present
+  params: [subject, be]
+  pattern:
+    any_of:
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
+    - be -[nsubj]-> subject; subject << be
+    - be -[nsubj]-> subject; be << subject
+    - be -[nsubj]-> subject; be -[xcomp]-> predicate; subject << be
+  fixed_roles:
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  practice: [subject, be]
+- id: de.subject-sein-past
+  params: [subject, be]
+  pattern:
+    any_of:
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
+    - be -[nsubj]-> subject; subject << be
+    - be -[nsubj]-> subject; be << subject
+  fixed_roles:
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  practice: [subject, be]
+- id: de.prep-place
+  params: [prep, place]
+  pattern: place -[case]-> prep; prep << place
+  practice: [prep]
+  slots:
+    place: place
+- id: de.prep-noun
+  params: [prep]
+  pattern: noun -[case]-> prep; prep << noun
+  fixed_roles:
+    noun: <NOUN|PROPN|PRON>
+  practice: [prep]
+  slots:
+    noun: noun
+- id: de.modal-infinitive
+  params: [modal]
+  pattern: action -[aux]-> modal
+  fixed_roles:
+    action: <VERB, VerbForm=Inf>
+  practice: [modal, action]
+  slots:
+    infinitive: action
+- id: de.past-participle
+  params: [participle]
+  pattern:
+    any_of:
+    - participle -[aux|aux:pass|cop]-> auxiliary
+    - participle -[advmod]-> mod
+  fixed_roles:
+    auxiliary: <AUX, VerbForm=Fin>
+    mod: <ADV|PART>
+  practice: [participle]
+- id: de.relcl-nom
+  params: [rel]
+  pattern: head -[acl:relcl|acl]-> verb; verb -[nsubj|nsubj:pass]-> rel; head << rel; rel << verb
+  fixed_roles:
+    head: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX|ADJ>
+  practice: [rel, verb]
+  slots:
+    head: head
+    verb: verb
+- id: de.relcl-acc
+  params: [rel]
+  pattern: head -[acl:relcl|acl]-> verb; verb -[obj]-> rel; verb -[nsubj]-> subj; head << rel; rel << subj; subj << verb
+  fixed_roles:
+    head: <NOUN|PROPN|PRON>
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+  practice: [rel, verb]
+  slots:
+    head: head
+    subject: subj
+    verb: verb
+- id: de.relcl-dat
+  params: [rel]
+  pattern: head -[acl:relcl|acl]-> verb; verb -[obl:arg|iobj|obl]-> rel; verb -[nsubj]-> subj; head << rel; rel << subj; subj << verb
+  fixed_roles:
+    head: <NOUN|PROPN|PRON>
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX>
+  practice: [rel, verb]
+  slots:
+    head: head
+    subject: subj
+    verb: verb
+- id: de.ditransitive-dat-acc
+  params: [verb]
+  pattern: verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+  fixed_roles:
+    dat: <NOUN|PROPN|PRON>
+    acc: <NOUN|PROPN|PRON>
+  practice: [verb, dat, acc]
+  slots:
+    dative: dat
+    accusative: acc

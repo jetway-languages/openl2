@@ -83,6 +83,10 @@ class LibraryConceptRecord(WireModel):
     realizes_concept: str | None = None
     idiomatic: bool | None = None
     frequency_rank: int | None = None
+    features: dict[str, str] = Field(default_factory=dict)
+    construction: str | None = None
+    practice: list[str] = Field(default_factory=list)
+    slots: dict[str, str] = Field(default_factory=dict)
     has_pattern: bool = False
     roles: dict[str, str] = Field(default_factory=dict)
 
@@ -109,8 +113,12 @@ class LibrarySkillConceptInput(BaseModel):
     aliases: list[str] | None = None
     decomposition: str | None = None
     realizes_concept: str | None = None
+    construction: str | None = None
     pattern: str | PatternAlternatives | None = None
     roles: dict[str, str] | None = None
+    practice: list[str] | None = None
+    slots: dict[str, str] | None = None
+    examples: dict[str, list[str]] | None = None
     coverage_anchors: tuple[str, ...] = ()
     explicit_annotation_required: bool = False
 
@@ -129,8 +137,13 @@ class UpsertLibraryConceptOp(BaseModel):
     realizes_concept: str | None = None
     idiomatic: bool | None = None
     frequency_rank: int | None = None
+    features: dict[str, str] | None = None
+    construction: str | None = None
     pattern: str | PatternAlternatives | None = None
     roles: dict[str, str] | None = None
+    practice: list[str] | None = None
+    slots: dict[str, str] | None = None
+    examples: dict[str, list[str]] | None = None
     coverage_anchors: tuple[str, ...] = ()
     explicit_annotation_required: bool = False
     concept_set: str | None = None
@@ -315,6 +328,11 @@ _KNOWN_CONCEPT_KEYS = {
     "idiomatic",
     "frequency_rank",
     "pattern",
+    "construction",
+    "features",
+    "practice",
+    "slots",
+    "examples",
     "prerequisites",
     "without",
     "support_only",
@@ -346,7 +364,7 @@ def _iter_library_records(library_dir: Path) -> list[LibraryConceptRecord]:
                         for k, v in raw_concept.items()
                         if k not in _KNOWN_CONCEPT_KEYS and isinstance(v, str)
                     }
-                    if raw_concept.get("pattern")
+                    if raw_concept.get("pattern") or raw_concept.get("construction")
                     else {}
                 )
                 records.append(
@@ -366,7 +384,11 @@ def _iter_library_records(library_dir: Path) -> list[LibraryConceptRecord]:
                         realizes_concept=raw_concept.get("realizes_concept"),
                         idiomatic=raw_concept.get("idiomatic"),
                         frequency_rank=raw_concept.get("frequency_rank"),
-                        has_pattern=bool(raw_concept.get("pattern")),
+                        features=dict(raw_concept.get("features") or {}),
+                        construction=raw_concept.get("construction"),
+                        practice=list(raw_concept.get("practice") or []),
+                        slots=dict(raw_concept.get("slots") or {}),
+                        has_pattern=bool(raw_concept.get("pattern") or raw_concept.get("construction")),
                         roles=roles,
                     )
                 )
@@ -404,12 +426,22 @@ def _concept_dict_from_upsert(op: UpsertLibraryConceptOp, *, omit_kind: bool) ->
         entry["idiomatic"] = op.idiomatic
     if op.frequency_rank is not None:
         entry["frequency_rank"] = op.frequency_rank
+    if op.features:
+        entry["features"] = dict(op.features)
+    if op.construction is not None:
+        entry["construction"] = op.construction
     if op.pattern is not None:
         entry["pattern"] = (
             op.pattern.model_dump(mode="json", exclude_none=True)
             if isinstance(op.pattern, BaseModel)
             else op.pattern
         )
+    if op.practice:
+        entry["practice"] = list(op.practice)
+    if op.slots:
+        entry["slots"] = dict(op.slots)
+    if op.examples:
+        entry["examples"] = dict(op.examples)
     if op.coverage_anchors:
         entry["coverage_anchors"] = list(op.coverage_anchors)
     if op.explicit_annotation_required:
@@ -428,12 +460,20 @@ def _skill_concept_dict(item: LibrarySkillConceptInput) -> dict[str, Any]:
         entry["decomposition"] = item.decomposition
     if item.realizes_concept is not None:
         entry["realizes_concept"] = item.realizes_concept
+    if item.construction is not None:
+        entry["construction"] = item.construction
     if item.pattern is not None:
         entry["pattern"] = (
             item.pattern.model_dump(mode="json", exclude_none=True)
             if isinstance(item.pattern, BaseModel)
             else item.pattern
         )
+    if item.practice:
+        entry["practice"] = list(item.practice)
+    if item.slots:
+        entry["slots"] = dict(item.slots)
+    if item.examples:
+        entry["examples"] = dict(item.examples)
     if item.coverage_anchors:
         entry["coverage_anchors"] = list(item.coverage_anchors)
     if item.explicit_annotation_required:

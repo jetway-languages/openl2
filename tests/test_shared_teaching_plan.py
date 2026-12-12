@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from openl2.courses.analysis_store import MaterialAddress
-from openl2.courses.audit_checks import exercise_check_id, prepare_audit_check
+from openl2.courses.audit_checks import prepare_audit_check, task_check_id
 from openl2.courses.context import resolve_level_context
 from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.derivation_validation import derivation_issues
@@ -125,8 +125,8 @@ def test_lexical_fallback_and_source_introduction_are_shared_with_mcp_and_audit(
     assert water.teaching.phase == 'practice'
     assert water.teaching.source_introductions[0].origin == IntroductionOrigin.UTTERANCE
     assert set(water.teaching.source_introductions[0].introduced_refs) <= water.available
-    review = prepare_audit_check(course, exercise_check_id('main', 'learn', 'WATER'))
-    evidence = review.content.context['annotation_review']
+    review = prepare_audit_check(course, task_check_id('main', 'learn'))
+    evidence = review.content.context['annotation_reviews']['WATER']
     assert not evidence['validation_issues']
     assert evidence['teaching']['declared_refs'] == []
     assert evidence['teaching']['source_introductions'][0]['introduced_refs'] == water.teaching.source_introductions[0].introduced_refs

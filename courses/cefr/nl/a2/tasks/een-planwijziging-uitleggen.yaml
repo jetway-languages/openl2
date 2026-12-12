@@ -12,6 +12,7 @@ lessons:
   - reason-want
   - reason-omdat
   - subordinate-finite-final
+  - nl-lex-uitleggen
   exercises:
   - type: presentation
     presentation_concepts:
@@ -59,9 +60,9 @@ lessons:
         text: Ik werk niet omdat ik ziek ben
     - concept_ref: subordinate-finite-final
       segments:
-      - start: 19
+      - start: 13
         end: 30
-        text: ik ziek ben
+        text: omdat ik ziek ben
   - type: utterance
     id: subordinate-other-person
     text: Zij werkt niet omdat zij ziek is.
@@ -82,9 +83,9 @@ lessons:
         text: Zij werkt niet omdat zij ziek is
     - concept_ref: subordinate-finite-final
       segments:
-      - start: 21
+      - start: 15
         end: 32
-        text: zij ziek is
+        text: omdat zij ziek is
   - type: presentation
     presentation_concepts:
     - subordinate-finite-final
@@ -108,9 +109,9 @@ lessons:
         text: Ik ga met de trein omdat ik in Utrecht werk
     - concept_ref: subordinate-finite-final
       segments:
-      - start: 25
+      - start: 19
         end: 43
-        text: ik in Utrecht werk
+        text: omdat ik in Utrecht werk
   - type: utterance
     id: subordinate-group-location
     text: Wij gaan met de trein omdat wij in Utrecht werken.
@@ -131,9 +132,20 @@ lessons:
         text: Wij gaan met de trein omdat wij in Utrecht werken
     - concept_ref: subordinate-finite-final
       segments:
-      - start: 28
+      - start: 22
         end: 49
-        text: wij in Utrecht werken
+        text: omdat wij in Utrecht werken
+  - type: presentation
+    presentation_concepts:
+    - nl-lex-uitleggen
+    id: explain-address-pres
+    explanation: '`Uitleggen` means “to explain” (to make something clear).'
+    text: Ik kan het adres uitleggen.
+    annotated_text: '[Ik kan](concept:kunnen-ik) [het adres](concept:het-adres) [uitleggen](concept:nl-lex-uitleggen).'
+  - type: utterance
+    id: explain-plan-utt
+    text: De docent kan het adres uitleggen.
+    annotated_text: '[De docent](concept:role-docent) [kan](concept:kunnen-ability) [het adres](concept:het-adres) [uitleggen](concept:nl-lex-uitleggen).'
 - type: role_play
   modalities:
   - listening_speaking
@@ -147,37 +159,45 @@ lessons:
     character_gender: male
     register: informal
     opening_question: Wij gaan vandaag fietsen. Klopt dat?
+    annotated_text: '[Wij](concept:subject-wij-we) [gaan](concept:gaan) [vandaag](concept:relative-today) [fietsen](concept:fietsen). [Klopt dat](concept:klopt-dat)?'
     goals:
     - Tell Thomas that today's cycling plan cannot go ahead.
     - Give illness as the reason.
     - Propose a telephone call at eight instead.
     - Confirm the agreed plan.
-    annotated_text: '[Wij](concept:subject-wij-we) [gaan](concept:gaan) [vandaag](concept:relative-today) [fietsen](concept:fietsen). [Klopt dat](concept:klopt-dat)?'
     example_scenario:
       id: example_dialogue
       title: Een ander plan voor vandaag
       turns:
       - role: interlocutor
         annotated_text: '[Wij](concept:subject-wij-we) [gaan](concept:gaan) [vandaag](concept:relative-today) [fietsen](concept:fietsen). [Klopt dat](concept:klopt-dat)?'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Sorry](concept:sorry), [ik](concept:subject-ik) [kan](concept:kunnen-ability) [vandaag](concept:relative-today) niet [fietsen](concept:fietsen).'
+        concept_occurrences: []
         achieved_goals:
         - Tell Thomas that today's cycling plan cannot go ahead.
       - role: interlocutor
         annotated_text: '[Heb](concept:hebben-possession) [je](concept:subject-jij-je) geen [tijd](concept:available-time)?'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Ik](concept:subject-ik) [kan](concept:kunnen-possibility) niet [fietsen](concept:fietsen), omdat [ik](concept:subject-ik) [ziek](concept:ill-unwell) [ben](concept:zijn-event).'
+        concept_occurrences: []
         achieved_goals:
         - Give illness as the reason.
       - role: interlocutor
         annotated_text: Dat [is](concept:zijn-location) [niet zo goed](concept:niet-zo-goed). [Kun](concept:kunnen-possibility) [jij](concept:subject-jij-je) [vandaag](concept:relative-today) [bellen](concept:bellen)?
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Ja](concept:ja), [ik](concept:subject-ik) [kan](concept:kunnen-ability) [jou](concept:object-je-jou) om [acht](concept:acht) uur [bellen](concept:bellen).'
+        concept_occurrences: []
         achieved_goals:
         - Propose a telephone call at eight instead.
       - role: interlocutor
         annotated_text: '[Prima](concept:prima), [jij](concept:subject-jij-je) [kunt](concept:kunnen-ability) [mij](concept:object-me-mij) om [acht](concept:acht) uur [bellen](concept:bellen).'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Ja](concept:ja), [ik](concept:subject-ik) [bel](concept:bellen) [jou](concept:object-je-jou) om [acht](concept:acht) uur. [Tot straks](concept:tot-straks)!'
+        concept_occurrences: []
         achieved_goals:
         - Confirm the agreed plan.

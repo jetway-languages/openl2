@@ -90,6 +90,13 @@ class ProviderGraph:
                 self.group_names.setdefault(alias, []).append(group)
         self.concepts = {f"concept:{c.key}": c for c in inventory.concepts}
         self.concepts.update({f"concept:{s.key}.{c.key}": c for s in inventory.skills for c in s.concepts})
+        self.lexical_features: dict[str, dict[str, str]] = {}
+        for c in inventory.concepts:
+            feats = getattr(c, "features", None)
+            if feats:
+                self.lexical_features[f"concept:{c.key}"] = dict(feats)
+                if c.authoring_id:
+                    self.lexical_features[f"concept:{c.authoring_id}"] = dict(feats)
         self.morphology_refs = frozenset(
             f"concept:{skill.key}.{concept.key}"
             for skill in inventory.skills if skill.type == "morphology"

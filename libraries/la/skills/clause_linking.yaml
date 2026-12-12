@@ -13,18 +13,27 @@ concept_sets:
     a: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
     c: et
     b: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+    practice: [c]
+    slots:
+      propositio: a
   - id: sed
     text: <propositio> sed <propositio>
     pattern: a -[conj|parataxis|advcl]-> b; b -[cc|mark|advmod]-> c; a << c; c << b
     a: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
     c: sed
     b: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+    practice: [c]
+    slots:
+      propositio: a
   - id: aut
     text: <propositio> aut <propositio>
     pattern: a -[conj]-> b; b -[cc]-> c; a << c; c << b
     a: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
     c: aut
     b: <VERB|NOUN|PROPN|ADJ|PRON|ADV>
+    practice: [c]
+    slots:
+      propositio: a
 - name: Propositiones relativae indicativae
   kind: skill
   skill:
@@ -41,6 +50,10 @@ concept_sets:
     relv: <VERB|ADJ|NOUN>
     relp: <PRON, PronType=Rel, Case=Nom>
     display_text: <nomen> qui <clausula relativa>
+    practice: [relp]
+    slots:
+      nomen: head
+      clausula relativa: relv
   - id: la-l3-clausula-relativa-obliquo
     text: epistula quam rex misit nova est
     sense: propositionem relativam indicativam introducere pronomine relativo in casu obliquo ut quem,
@@ -50,6 +63,10 @@ concept_sets:
     relv: <VERB|ADJ|NOUN>
     relp: <PRON, PronType=Rel, Case=Acc|Dat|Abl|Gen>
     display_text: <nomen> quem/quam/quod <clausula relativa>
+    practice: [relp]
+    slots:
+      nomen: head
+      clausula relativa: relv
 - name: Ablativus absolutus
   kind: skill
   skill:
@@ -65,6 +82,11 @@ concept_sets:
     main: <VERB>
     part: <VERB, Case=Abl, VerbForm=Part>
     subj: <NOUN|PROPN|PRON, Case=Abl>
+    practice: [subj, part]
+    slots:
+      nomen ablativo: subj
+      participium ablativo: part
+      clausula principalis: main
 - name: Accusativus cum infinitivo
   kind: skill
   skill:
@@ -80,6 +102,11 @@ concept_sets:
     main: <VERB>
     inf: <VERB, VerbForm=Inf>
     subj: <NOUN|PROPN|PRON, Case=Acc>
+    practice: [subj, inf]
+    slots:
+      verbum dicendi: main
+      subiectum accusativo: subj
+      infinitivus: inf
 - name: Propositiones finales
   kind: skill
   skill:
@@ -94,6 +121,10 @@ concept_sets:
     main: <VERB>
     sub: <VERB, Mood=Sub>
     conj: ut/ne
+    practice: [conj, sub]
+    slots:
+      clausula principalis: main
+      coniunctivus: sub
 - name: Propositiones consecutivae
   kind: skill
   skill:
@@ -116,6 +147,9 @@ concept_sets:
     deg: tam/ita
     tant: tantus/tanta/tantum
     cop: <AUX, lemma=sum>
+    practice: [deg, tant, ut_c, sub]
+    slots:
+      coniunctivus: sub
 - name: Interrogationes obliquae
   kind: skill
   skill:
@@ -135,6 +169,10 @@ concept_sets:
     sub: <VERB, Mood=Sub>
     q_conj: ubi/cur
     q_pron: <PRON, PronType=Int>
+    practice: [q_conj, q_pron, sub]
+    slots:
+      verbum rogandi: main
+      coniunctivus: sub
 - name: Propositiones cum
   kind: skill
   skill:
@@ -150,6 +188,10 @@ concept_sets:
     main: <VERB>
     sub: <VERB, Mood=Sub>
     cum_c: cum
+    practice: [cum_c, sub]
+    slots:
+      coniunctivus: sub
+      clausula principalis: main
 - name: Condiciones indicativae
   kind: skill
   skill:
@@ -164,6 +206,9 @@ concept_sets:
     main: <VERB, Mood=Ind>
     cond: <VERB, Mood=Ind>
     si_c: si/nisi
+    practice: [si_c, cond, main]
+    slots:
+      indicativus: cond
 - name: Condiciones coniunctivae
   kind: skill
   skill:
@@ -184,6 +229,9 @@ concept_sets:
     sub_aux: <AUX, Mood=Sub>
     cond: <VERB, Mood=Sub>
     si_c: si/nisi
+    practice: [si_c, cond, main, sub_aux]
+    slots:
+      coniunctivus: cond
 - name: Iussa obliqua
   kind: skill
   skill:
@@ -200,6 +248,9 @@ concept_sets:
     cmd: rogo/impero/moneo/hortor
     sub: <VERB, Mood=Sub>
     conj: ut/ne
+    practice: [cmd, conj, sub]
+    slots:
+      coniunctivus: sub
 - name: Propositiones timoris
   kind: skill
   skill:
@@ -215,6 +266,9 @@ concept_sets:
     fear: timeo/metuo
     sub: <VERB, Mood=Sub>
     conj: ne/ut
+    practice: [fear, conj, sub]
+    slots:
+      coniunctivus: sub
 - name: Propositiones cum quin et quominus
   kind: skill
   skill:
@@ -230,6 +284,9 @@ concept_sets:
     main: <VERB>
     sub: <VERB, Mood=Sub>
     conj: quin/quominus
+    practice: [conj, sub]
+    slots:
+      coniunctivus: sub
 - name: Propositiones relativae coniunctivae
   kind: skill
   skill:
@@ -248,6 +305,10 @@ concept_sets:
     sub: <VERB, Mood=Sub>
     rel: <PRON, PronType=Rel>
     cop: <AUX, lemma=sum>
+    practice: [rel, sub]
+    slots:
+      antecedens: noun
+      coniunctivus: sub
 - name: Propositiones causales et concessivae
   kind: skill
   skill:
@@ -266,3 +327,6 @@ concept_sets:
     sub: <VERB|ADJ>
     conj: quod/quia
     conc: quamquam/quamvis
+    practice: [conj, conc]
+    slots:
+      clausula: sub

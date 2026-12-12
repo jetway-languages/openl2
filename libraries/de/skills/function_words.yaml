@@ -26,11 +26,21 @@ concept_sets:
     um: um
     num: <NUM>
     uhr: Uhr
+    practice:
+    - um
+    - num
+    - uhr
+    slots:
+      Zahl: num
   - id: am
     text: am <Wochentag>
     pattern: day -[case]-> am; am << day
     am: am
     day: <NOUN|PROPN>
+    practice:
+    - am
+    slots:
+      Wochentag: day
   - id: von-bis-uhr
     text: von <Zahl> bis <Zahl> Uhr
     pattern:
@@ -46,6 +56,14 @@ concept_sets:
     bis: bis
     end_num: <NUM>
     uhr: Uhr
+    practice:
+    - von
+    - start_num
+    - bis
+    - end_num
+    - uhr
+    slots:
+      Zahl: start_num
 - name: Fragewörter
   kind: skill
   skill:
@@ -69,6 +87,9 @@ concept_sets:
     how: wie
     much: viel
     noun: <NOUN|PROPN>
+    practice:
+    - how
+    - much
   - id: zeitpunkt-wann
     text: wann
   - id: wer
@@ -143,6 +164,10 @@ concept_sets:
     pattern: place -[case]-> prep; prep << place; ! place -[det]-> _
     prep: in
     place: <PROPN|NOUN, Case=Dat>
+    practice:
+    - prep
+    slots:
+      Stadt: place
   - id: in-ort-im-dativ
     sense: einen bestehenden Ort oder den Ort eines Geschehens mit Dativ angeben, einschließlich des Wohnorts;
       kein Bewegungsziel
@@ -158,21 +183,26 @@ concept_sets:
     street: <NOUN|PROPN, Case=Dat>
     num: <NUM>
     text: in <Ort im Dativ>
+    practice:
+    - prep
+    - im
+    - det
+    slots:
+      Ort im Dativ: street
 - name: Präpositionen mit Dativ
   kind: skill
   skill:
     type: function_words
     name: Präpositionen mit Dativ
-    description: 'Die jeweilige Präposition verlangt eine Ergänzung im Dativ; Artikel-, Pronomen- und
-      Nomenformen werden gesondert gelernt. Die Bedeutung der Präposition und der Ergänzung muss zum gemeinten
-      Verhältnis passen. Mit kann unter anderem ein Mittel (mit dem Bus) oder eine Begleitung (mit dem
-      Lehrer) nennen; seit gibt einen vergangenen Beginn oder eine bis jetzt andauernde Zeitspanne an.'
+    description: Die jeweilige Präposition verlangt eine Ergänzung im Dativ; Artikel-, Pronomen- und Nomenformen
+      werden gesondert gelernt. Die Bedeutung der Präposition und der Ergänzung muss zum gemeinten Verhältnis
+      passen. Mit kann unter anderem ein Mittel (mit dem Bus) oder eine Begleitung (mit dem Lehrer) nennen;
+      seit gibt einen vergangenen Beginn oder eine bis jetzt andauernde Zeitspanne an.
   concepts:
   - id: mit
     text: mit <Dativ>
-    pattern: noun -[case]-> prep; prep << noun
+    construction: de.prep-noun
     prep: mit
-    noun: <NOUN|PROPN|PRON>
   - kind: skill
     id: de2-seit
     text: seit <Dativ>
@@ -180,6 +210,10 @@ concept_sets:
     pattern: time -[case]-> prep; prep << time
     prep: seit
     time: <NOUN|PROPN|NUM>
+    practice:
+    - prep
+    slots:
+      Dativ: time
 - name: Städte als Reiseziele nennen
   kind: skill
   description: Nach mit einem artikellosen Städtenamen bezeichnet das Reiseziel. Keine Aussage über Herkunft,
@@ -190,7 +224,7 @@ concept_sets:
   concepts:
   - id: nach
     text: nach <Stadt>
-    pattern: place -[case]-> prep; prep << place
+    construction: de.prep-place
     prep: nach
     place: <PROPN|NOUN>
 - name: Eine Fähigkeit mit nicht verneinen
@@ -207,31 +241,33 @@ concept_sets:
     pattern: action -[advmod]-> neg; neg << action
     neg: nicht
     action: <VERB, VerbForm=Inf>
+    practice:
+    - neg
+    - action
+    slots:
+      Infinitiv: action
 - name: Präpositionen mit Akkusativ
   kind: skill
   skill:
     type: function_words
     name: Präpositionen mit Akkusativ
     description: Die Präposition regiert eine Ergänzung im Akkusativ; deren Nomen-, Artikel- und Pronomenformen
-      werden gesondert gelernt. Für bezeichnet unter anderem eine geplante Dauer oder Bestimmung (für zwei
-      Nächte), gegen unter anderem die angestrebte Wirkung eines Mittels (gegen Kopfschmerzen) und ohne
-      das Fehlen einer Person oder Sache.
+      werden gesondert gelernt. Für bezeichnet unter anderem eine geplante Dauer oder Bestimmung (für
+      zwei Nächte), gegen unter anderem die angestrebte Wirkung eines Mittels (gegen Kopfschmerzen) und
+      ohne das Fehlen einer Person oder Sache.
   concepts:
   - id: für
     text: für <Akkusativ>
-    pattern: noun -[case]-> prep; prep << noun
+    construction: de.prep-noun
     prep: für
-    noun: <NOUN|PROPN|PRON>
   - id: gegen
     text: gegen <Akkusativ>
-    pattern: noun -[case]-> prep; prep << noun
+    construction: de.prep-noun
     prep: gegen
-    noun: <NOUN|PROPN|PRON>
   - id: ohne
     text: ohne <Akkusativ>
-    pattern: noun -[case]-> prep; prep << noun
+    construction: de.prep-noun
     prep: ohne
-    noun: <NOUN|PROPN|PRON>
 - name: Indefinitpronomen
   kind: skill
   skill:
@@ -262,6 +298,11 @@ concept_sets:
     neg: nicht
     item: <NOUN|PROPN|ADV|ADJ|NUM>
     verb: <VERB|AUX>
+    practice:
+    - neg
+    - item
+    slots:
+      Satzglied: item
 - name: Personalpronomen im Akkusativ
   kind: skill
   skill:
@@ -297,7 +338,7 @@ concept_sets:
   - id: de2-in-ziel
     text: in <Ziel im Akkusativ>
     sense: einen Raum oder Bereich als Ziel einer Bewegung hinein angeben
-    pattern: place -[case]-> prep; prep << place
+    construction: de.prep-place
     prep: in/ins
     place: <NOUN|PROPN, Case=Acc>
 - name: Auf einer Fläche oder auf eine Fläche
@@ -312,13 +353,13 @@ concept_sets:
   - id: de2-auf-ort
     text: auf <Ort im Dativ>
     sense: eine Fläche als bestehenden Ort einer Person oder Sache angeben
-    pattern: place -[case]-> prep; prep << place
+    construction: de.prep-place
     prep: auf
     place: <NOUN|PROPN, Case=Dat>
   - id: de2-auf-ziel
     text: auf <Ziel im Akkusativ>
     sense: eine Fläche als Ziel einer Bewegung oder Platzierung angeben
-    pattern: place -[case]-> prep; prep << place
+    construction: de.prep-place
     prep: auf
     place: <NOUN|PROPN, Case=Acc>
 - name: Mit als den Bezug einer Steigerung angeben
@@ -342,6 +383,13 @@ concept_sets:
     als: als
     target: <NOUN|PROPN|PRON>
     verb: <VERB|AUX>
+    practice:
+    - adj
+    - als
+    - target
+    slots:
+      Adjektiv: adj
+      Nomen: target
 - name: Auf einen Sachverhalt mit das verweisen
   skill:
     type: function_words
@@ -370,6 +418,10 @@ concept_sets:
     pattern: time -[case]-> prep; prep << time
     prep: bis
     time: <NOUN|PROPN|NUM|ADV>
+    practice:
+    - prep
+    slots:
+      Zeitangabe: time
 - name: Ein erwartetes Ereignis als noch nicht geschehen markieren
   skill:
     type: function_words
@@ -390,6 +442,12 @@ concept_sets:
     noch: noch
     neg: nicht
     participle: <VERB, VerbForm=Part>
+    practice:
+    - noch
+    - neg
+    - participle
+    slots:
+      Partizip II: participle
 - name: Den eigenen Wohnort mit zu Hause nennen
   skill:
     type: function_words
@@ -406,6 +464,9 @@ concept_sets:
     pattern: house -[case]-> prep; prep < house
     prep: zu
     house: Hause
+    practice:
+    - prep
+    - house
 - name: Eine Folge oder einen Gegengrund aufnehmen
   skill:
     type: function_words
@@ -499,6 +560,6 @@ concept_sets:
   - id: de2-an-location
     text: an <Ort im Dativ>
     sense: eine bestehende Position unmittelbar bei einem räumlichen Bezugspunkt angeben
-    pattern: place -[case]-> prep; prep << place
+    construction: de.prep-place
     prep: an/am
     place: <NOUN|PROPN>

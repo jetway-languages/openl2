@@ -16,6 +16,10 @@ concept_sets:
     verb: <VERB|AUX|ADJ>
     object: <NOUN|PROPN|PRON|NUM|ADJ>
     text: <werkwoord> <lijdend voorwerp>
+    practice: [verb, object]
+    slots:
+      werkwoord: verb
+      lijdend voorwerp: object
 - name: Liever na het vervoegde werkwoord plaatsen
   kind: skill
   skill:
@@ -31,6 +35,9 @@ concept_sets:
     pattern: verb -[advmod]-> liever; verb << liever
     verb: <VERB|AUX, VerbForm=Fin>
     liever: liever
+    practice: [verb, liever]
+    slots:
+      persoonsvorm: verb
 - name: Graag na het werkwoord plaatsen
   kind: skill
   skill:
@@ -46,6 +53,9 @@ concept_sets:
     pattern: verb -[advmod]-> graag; verb << graag
     verb: <VERB|AUX, VerbForm=Fin>
     graag: graag
+    practice: [verb, graag]
+    slots:
+      persoonsvorm: verb
 - name: Een ja-neevraag met de persoonsvorm vooraan vormen
   kind: skill
   skill:
@@ -67,6 +77,10 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     subj: <NOUN|PROPN|PRON>
     pred: <NOUN|PROPN|ADJ|ADV|VERB>
+    practice: [verb, subj]
+    slots:
+      persoonsvorm: verb
+      onderwerp: subj
 - name: Een eenvoudige werkwoordelijke hoofdzin ontkennen
   kind: skill
   skill:
@@ -84,6 +98,9 @@ concept_sets:
     pattern: verb -[advmod]-> niet; verb << niet
     verb: <VERB|AUX, VerbForm=Fin, lemma!=kloppen>
     niet: niet
+    practice: [verb, niet]
+    slots:
+      persoonsvorm: verb
   - id: niet-definite-object
     text: <onderwerp> <persoonsvorm> <bepaald lijdend voorwerp> niet
     sense: ontkenning na een bepaald lijdend voorwerp in een eenvoudige hoofdzin zonder ander werkwoord,
@@ -92,6 +109,10 @@ concept_sets:
     verb: <VERB, VerbForm=Fin>
     obj: <NOUN|PROPN|PRON>
     niet: niet
+    practice: [verb, obj, niet]
+    slots:
+      persoonsvorm: verb
+      bepaald lijdend voorwerp: obj
 - name: Een bijvoeglijk naamwoord voor het zelfstandig naamwoord plaatsen
   kind: skill
   skill:
@@ -108,6 +129,10 @@ concept_sets:
     pattern: noun -[amod]-> adj; adj << noun
     adj: <ADJ, lemma!=laat|laatst>
     noun: <NOUN|PROPN>
+    practice: [adj, noun]
+    slots:
+      bijvoeglijk naamwoord: adj
+      zelfstandig naamwoord: noun
 - name: De woordvolgorde in open hoofdzinvragen kiezen
   kind: skill
   skill:
@@ -136,6 +161,11 @@ concept_sets:
     pred: <VERB, VerbForm=Inf>
     subj: <NOUN|PROPN|PRON>
     text: <vraagwoord> <persoonsvorm> <onderwerp>?
+    practice: [wh, verb, subj]
+    slots:
+      vraagwoord: wh
+      persoonsvorm: verb
+      onderwerp: subj
   - id: subject-question-order
     sense: gewone open hoofdzinvraag waarin het vraagdeel zelf het onderwerp is; geen tweede onderwerp;
       wie met een enkelvoudige persoonsvorm
@@ -143,6 +173,10 @@ concept_sets:
     wh: <PRON, PronType=Int>
     verb: <VERB|AUX, VerbForm=Fin>
     text: <vraagwoord> <persoonsvorm>?
+    practice: [wh, verb]
+    slots:
+      vraagwoord: wh
+      persoonsvorm: verb
 - name: Een tijdsbepaling vooraan in een hoofdzin plaatsen
   kind: skill
   skill:
@@ -166,6 +200,11 @@ concept_sets:
     subj: <NOUN|PROPN|PRON>
     pred: <VERB|ADJ|NOUN>
     text: <tijdsbepaling> <persoonsvorm> <onderwerp>
+    practice: [time, verb, subj]
+    slots:
+      tijdsbepaling: time
+      persoonsvorm: verb
+      onderwerp: subj
 - name: Een eenvoudige kunnen-zin met niet ontkennen
   kind: skill
   skill:
@@ -183,6 +222,10 @@ concept_sets:
     verb: kan/kunt/kun/kunnen
     niet: niet
     inf: <VERB, VerbForm=Inf>
+    practice: [verb, niet, inf]
+    slots:
+      persoonsvorm van kunnen: verb
+      infinitief: inf
 - name: Een aantal vóór het getelde naamwoord plaatsen
   kind: skill
   skill:
@@ -204,6 +247,10 @@ concept_sets:
     noun: <NOUN, lemma!=euro|cent>
     euro_pl: <NOUN, lemma=euro, Number=Plur>
     text: <aantal> <naamwoord>
+    practice: [num, noun, euro_pl]
+    slots:
+      aantal: num
+      naamwoord: noun
 - name: Een kalenderdatum als dag en maand vormen
   kind: skill
   skill:
@@ -221,6 +268,10 @@ concept_sets:
       - dag -[flat|nmod]-> maand; dag << maand
     dag: <NUM>
     maand: januari/februari/maart/april/mei/juni/juli/augustus/september/oktober/november/december
+    practice: [dag, maand]
+    slots:
+      dagnummer: dag
+      maand: maand
 - name: Een scheidbaar werkwoord in een hoofdzin plaatsen
   kind: skill
   skill:
@@ -238,6 +289,10 @@ concept_sets:
     pattern: verb -[compound:prt]-> prt; verb << prt
     verb: <VERB, VerbForm=Fin>
     prt: <ADP|ADV|ADJ|NOUN|PART>
+    practice: [verb, prt]
+    slots:
+      persoonsvorm: verb
+      scheidbaar werkwoorddeel: prt
 - name: Niet vóór het laatste deelwoord plaatsen
   kind: skill
   skill:
@@ -254,6 +309,9 @@ concept_sets:
     pattern: part -[advmod]-> niet; niet << part
     niet: niet
     part: <VERB, VerbForm=Part>
+    practice: [niet, part]
+    slots:
+      voltooid deelwoord: part
 - name: De persoonsvorm achteraan in een eenvoudige bijzin plaatsen
   kind: skill
   skill:
@@ -265,11 +323,20 @@ concept_sets:
   concepts:
   - id: subordinate-finite-final
     sense: onderwerp en overige zinsdelen vóór de enige persoonsvorm in een eenvoudige bijzin
-    pattern: verb -[mark]-> conj; verb -[nsubj]-> subj; conj << subj; subj << verb
+    pattern:
+      any_of:
+      - verb -[mark]-> conj; verb -[nsubj]-> subj; conj << subj; subj << verb
+      - pred -[cop]-> verb; pred -[mark]-> conj; pred -[nsubj]-> subj; conj << subj; subj << verb
     conj: <SCONJ>
     subj: <NOUN|PROPN|PRON>
     verb: <VERB|AUX, VerbForm=Fin>
-    text: <voegwoord> <onderwerp> ... <persoonsvorm>
+    pred: <ADJ|NOUN|PROPN|PRON|ADV>
+    text: <voegwoord> <onderwerp> <persoonsvorm>
+    practice: [conj, subj, verb]
+    slots:
+      voegwoord: conj
+      onderwerp: subj
+      persoonsvorm: verb
 - name: De hoofdzin na een vooropgeplaatste bijzin ordenen
   kind: skill
   skill:
@@ -286,6 +353,11 @@ concept_sets:
     main: <VERB|AUX, VerbForm=Fin>
     subj: <NOUN|PROPN|PRON>
     text: <bijzin>, <persoonsvorm> <onderwerp>
+    practice: [sub, main, subj]
+    slots:
+      bijzin: sub
+      persoonsvorm: main
+      onderwerp: subj
 - name: Een voorzetselbijwoord rond een tijdsbepaling splitsen
   kind: skill
   skill:
@@ -306,6 +378,7 @@ concept_sets:
     verb: <VERB>
     er: er
     prep: op/over/mee
+    practice: [er, prep]
 - name: Een volle ontvanger vóór de gegeven naamwoordgroep plaatsen
   kind: skill
   skill:
@@ -322,6 +395,11 @@ concept_sets:
     rec: <NOUN|PROPN|PRON>
     item: <NOUN|PROPN|PRON>
     text: <persoonsvorm> <ontvanger> <zaak>
+    practice: [verb, rec, item]
+    slots:
+      persoonsvorm: verb
+      ontvanger: rec
+      zaak: item
 - name: Te binnen een scheidbare infinitief plaatsen
   kind: skill
   skill:
@@ -338,6 +416,7 @@ concept_sets:
     prt: op
     te: te
     verb: bellen
+    practice: [prt, te, verb]
   - id: separable-te-doorgeven
     text: door te geven
     sense: te tussen door en de infinitiefbasis geven in de geselecteerde scheidbare infinitief
@@ -345,3 +424,4 @@ concept_sets:
     prt: door
     te: te
     verb: geven
+    practice: [prt, te, verb]

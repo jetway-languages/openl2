@@ -12,12 +12,12 @@ lessons:
   title: Please write your address on the form.
   introduction: Suivez les consignes d’inscription, vérifiez les champs déjà remplis et corrigez une adresse. Apprenez aussi comment dire une adresse électronique avec at et dot, sans épeler ses lettres.
   concepts:
-  - please-verb
   - write
   - personal-details-form
   - check
   - email-at
   - email-dot
+  - zero
   exercises:
   - type: presentation
     presentation_concepts:
@@ -29,7 +29,6 @@ lessons:
   - type: presentation
     presentation_concepts:
     - write
-    - please-verb
     id: REGISTER-WRITE-P
     explanation: Write signifie écrire. Please suivi du verbe de base donne une consigne polie. Ici, inscrivez votre prénom.
     text: Please write your first name.
@@ -49,6 +48,13 @@ lessons:
     explanation: Dans une adresse électronique, @ se dit at et le point se dit dot. Si vous entendez mal quel signe employer, demandez At or dot? Vous pouvez ainsi vérifier ce seul détail sans faire répéter toute l’adresse.
     text: At. Dot.
     annotated_text: '[At](concept:email-at). [Dot](concept:email-dot).'
+  - type: presentation
+    presentation_concepts:
+    - zero
+    id: REGISTER-ZERO-P1
+    explanation: '`zero` signifie « zéro ». Vérifiez clairement le chiffre `zero` dans un code postal ou sur un formulaire.'
+    text: Please check your ZIP code. Is this zero?
+    annotated_text: '[Please [check](concept:check) [your [ZIP code](concept:zip-code)](concept:your-noun)](concept:please-verb). [Is [this](concept:this) [zero](concept:zero)](concept:is-third-person-singular-subject-adjective-or-noun)?'
   - type: utterance
     id: REGISTER-EMAIL-SAY-U
     text: At or dot?
@@ -63,12 +69,10 @@ lessons:
     annotated_text: '[Please [write](concept:write) [your [email address](concept:email-address)](concept:your-noun)](concept:please-verb).'
   - type: utterance
     id: REGISTER-FIELD-date-of-birth-191f276021
-    text: Please write your date of birth.
-    annotated_text: '[Please [write](concept:write) [your [date of birth](concept:date-of-birth)](concept:your-noun)](concept:please-verb).'
+    annotated_text: '[Please [check](concept:check) [your [date of birth](concept:date-of-birth)](concept:your-noun)](concept:please-verb).'
   - type: utterance
     id: REGISTER-FIELD-address-6ba393985a
-    text: Please write your address.
-    annotated_text: '[Please [write](concept:write) [your [address](concept:address)](concept:your-noun)](concept:please-verb).'
+    annotated_text: '[Please [check](concept:check) [your [address](concept:address)](concept:your-noun) [on](concept:on) [the [form](concept:personal-details-form)](concept:the-noun)](concept:please-verb).'
   - type: utterance
     id: A1G-U04
     text: Please write your address on the form.
@@ -77,44 +81,42 @@ lessons:
     id: DETAILS-BRIDGE-1-recall-2
     text: My address is twelve Park Road.
     annotated_text: '[[My [address](concept:address)](concept:my-noun) is](concept:present-be-singular-nominal) [twelve](concept:twelve) [Park Road](concept:Park Road).'
+  - type: utterance
+    id: REGISTER-ZERO-U1
+    text: Please write zero on the form.
+    annotated_text: '[Please [write](concept:write) [zero](concept:zero)](concept:please-verb) [on](concept:on) [the [form](concept:personal-details-form)](concept:the-noun).'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Register and correct an address
-    setting: At reception, you are Thomas Smith. Hand over your completed form when asked for your email. Check your date of birth and correct the house number. You live at four Park Road.
+    setting: À la réception, vous êtes Thomas Smith. Donnez votre nom de famille, précisez quel symbole sur votre formulaire est le point et lequel est l’arobase, confirmez votre date de naissance, corrigez votre numéro de rue en 4 Park Road, puis écrivez et confirmez votre code postal avec le chiffre zéro.
     turns:
     - role: receptionist
-      text: Please write your last name.
-      annotated_text: '[Please [write](concept:write) [your [last name](concept:last-name)](concept:your-noun)](concept:please-verb).'
+      annotated_text: '[Please [write](concept:write) [your [last name](concept:last-name)](concept:your-noun) [on](concept:on) [the [form](concept:personal-details-form)](concept:the-noun)](concept:please-verb).'
     - role: learner
-      expect: My last name is Smith.
-      expect_annotated_text: '[[My [last name](concept:last-name)](concept:my-noun) is](concept:present-be-singular-nominal) [Smith](concept:Smith).'
+      expect_annotated_text: '[[My [last name](concept:last-name)](concept:my-noun) is](concept:present-be-singular-nominal) [Smith](concept:Smith). [Here you are](concept:handing-over-an-item-1).'
     - role: receptionist
-      text: And your email address?
-      annotated_text: '[And](concept:and) [your [email address](concept:email-address)](concept:your-noun)?'
+      annotated_text: '[Please [check](concept:check) [your [email address](concept:email-address)](concept:your-noun)](concept:please-verb). [Is [this](concept:this) [[at](concept:email-at) or [dot](concept:email-dot)](concept:coordinate-noun-phrases-or)](concept:is-third-person-singular-subject-adjective-or-noun)?'
     - role: learner
-      expect: Here you are.
-      expect_annotated_text: '[Here you are](concept:handing-over-an-item-1).'
+      expect_annotated_text: '[Yes](concept:yes-reply), [it is](concept:present-be-third-person) [dot](concept:email-dot).'
     - role: receptionist
-      text: Please check your date of birth.
       annotated_text: '[Please [check](concept:check) [your [date of birth](concept:date-of-birth)](concept:your-noun)](concept:please-verb).'
     - role: learner
-      expect: Yes.
-      expect_annotated_text: '[Yes](concept:yes-reply).'
+      expect_annotated_text: '[Yes](concept:yes-reply), [it is](concept:present-be-third-person) [OK](concept:ok).'
     - role: receptionist
-      text: And your address is fourteen Park Road?
       annotated_text: '[And](concept:and) [[your [address](concept:address)](concept:your-noun) is](concept:present-be-singular-nominal) [fourteen](concept:fourteen) [Park Road](concept:Park Road)?'
     - role: learner
-      expect: No. Four Park Road, please.
       expect_annotated_text: '[No](concept:no-reply). [[Four](concept:four) [Park Road](concept:Park Road), please](concept:polite-item-request).'
     - role: receptionist
-      text: Please write your ZIP code.
       annotated_text: '[Please [write](concept:write) [your [ZIP code](concept:zip-code)](concept:your-noun)](concept:please-verb).'
     - role: learner
-      expect: Here you are.
       expect_annotated_text: '[Here you are](concept:handing-over-an-item-1).'
+    - role: receptionist
+      annotated_text: '[Thank you](concept:thank-you). [Is [this](concept:this) [zero](concept:zero)](concept:is-third-person-singular-subject-adjective-or-noun)?'
+    - role: learner
+      expect_annotated_text: '[Yes](concept:yes-reply), [it is](concept:present-be-third-person) [zero](concept:zero).'
 - type: writing
   name: complete-registration
   title: Complete a registration form

@@ -42,6 +42,9 @@ concept_sets:
     num: <NUM>
     dian: 点
     sense: 用数词加点表示钟表上的整点时间
+    practice: [dian]
+    slots:
+      数字: num
   - id: 几点
     text: 几点
     sense: 询问具体钟点时刻的疑问表达
@@ -71,6 +74,9 @@ concept_sets:
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 呢
+    practice: [part]
+    slots:
+      话题: head
 - name: 表达领属关系
   kind: skill
   skill:
@@ -89,6 +95,10 @@ concept_sets:
     owner: <PRON|NOUN|PROPN>
     de: 的
     item: <NOUN|PROPN|PRON|ADJ|PART>
+    practice: [de]
+    slots:
+      所属者: owner
+      事物或关系: item
   - id: zh-concept-11
     text: <所属者>的
     sense: 省略已知事物，单独指某人所有的东西
@@ -99,12 +109,19 @@ concept_sets:
     owner: <PRON|NOUN|PROPN>
     de: 的
     head: <VERB|AUX|NOUN|ADJ>
+    practice: [de]
+    slots:
+      所属者: owner
   - id: hsk1-pronoun-kinship
     text: <人称代词><亲属称谓>
     sense: 亲属称谓前省略的，表达亲属关系
     pattern: noun -[det|nmod|nmod:poss|compound]-> pron; pron << noun
     pron: <PRON>
     noun: 爸爸/妈妈/哥哥/姐姐/弟弟/妹妹/家/儿子/女儿/丈夫/妻子/爷爷/奶奶/家人
+    practice: [pron, noun]
+    slots:
+      人称代词: pron
+      亲属称谓: noun
 - name: 地字结构
   kind: skill
   skill:
@@ -132,6 +149,10 @@ concept_sets:
     verb: <VERB|ADJ>
     de: 得
     eval: <ADJ|VERB|ADV>
+    practice: [de]
+    slots:
+      动作: verb
+      评价: eval
 - name: 用比作比较
   kind: skill
   skill:
@@ -149,6 +170,10 @@ concept_sets:
     bi: 比
     std: <NOUN|PROPN|PRON|NUM|VERB>
     res: <ADJ|VERB>
+    practice: [bi]
+    slots:
+      比较标准: std
+      比较结果: res
 - name: 允许他人行动
   kind: skill
   skill:
@@ -166,6 +191,10 @@ concept_sets:
     rang: 让
     actor: <NOUN|PROPN|PRON>
     verb: <VERB|ADJ>
+    practice: [rang]
+    slots:
+      行动者: actor
+      动作: verb
 - name: 按性质指代已知事物
   kind: skill
   skill:
@@ -179,6 +208,9 @@ concept_sets:
     pattern: adj -[mark|mark:rel|case|discourse]-> de; adj << de
     adj: <ADJ|VERB|NOUN>
     de: 的
+    practice: [de]
+    slots:
+      形容词: adj
 - name: 用形容词修饰名词
   kind: skill
   skill:
@@ -199,6 +231,10 @@ concept_sets:
     mod: <ADV>
     de: 的
     noun: <NOUN|PROPN|PART>
+    practice: [de]
+    slots:
+      形容词: adj
+      名词: noun
 - name: 随变化递增的程度
   kind: skill
   skill:
@@ -214,6 +250,10 @@ concept_sets:
     a: <VERB|ADJ>
     y2: 越
     b: <VERB|ADJ>
+    practice: [y1, y2]
+    slots:
+      变化: a
+      程度: b
 - name: 把字句
   kind: skill
   skill:
@@ -231,6 +271,10 @@ concept_sets:
     ba: 把
     obj: <NOUN|PROPN|PRON|PART>
     verb: <VERB>
+    practice: [ba]
+    slots:
+      对象: obj
+      处置动作: verb
 - name: 被字句
   kind: skill
   skill:
@@ -246,6 +290,10 @@ concept_sets:
     pat: <NOUN|PROPN|PRON|PART>
     bei: 被
     verb: <VERB>
+    practice: [bei]
+    slots:
+      受事: pat
+      动作: verb
   - id: zh-concept-74
     text: <受事>被<施事><动作>
     sense: 以受影响的人或事物为主语，并说明动作发出者
@@ -259,6 +307,11 @@ concept_sets:
     bei: 被
     ag: <NOUN|PROPN|PRON|PART>
     verb: <VERB>
+    practice: [bei]
+    slots:
+      受事: pat
+      施事: ag
+      动作: verb
 - name: 称呼加好问候
   kind: skill
   skill:
@@ -275,3 +328,6 @@ concept_sets:
       - subj -[amod|advmod|compound]-> hao; subj << hao
     subj: <PRON|NOUN|PROPN>
     hao: 好
+    practice: [hao]
+    slots:
+      问候对象: subj

@@ -343,116 +343,6 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
         for candidate in provider_graph.candidates(group_key):
             provider_names_by_ref.setdefault(candidate.ref, set()).add(group.name)
 
-    def _compute_role_metadata(
-        phrase: str,
-        pattern: object,
-        roles: dict[str, str],
-    ) -> tuple[list[str], dict[str, str], dict[str, str]]:
-        from openl2.courses.dependency_patterns import (
-            PatternAlternatives,
-            branch_roles,
-            clauses,
-            contextual_roles,
-            surface_element,
-        )
-
-        branches = list(pattern.any_of) if isinstance(pattern, PatternAlternatives) else [str(pattern)]
-        branch_role_maps = [branch_roles(branch, roles) for branch in branches]
-        parts = re.findall(r"<[^<>]+>|[^\s<>]+", phrase)
-
-        # 1. If OpenL2's contextual_roles() identifies exact surface roles on the primary branch, use them.
-        local_roles: list[str] | None = None
-        for branch, b_roles in zip(branches, branch_role_maps, strict=True):
-            ctx = contextual_roles(phrase, branch, tuple(b_roles.items()))
-            if ctx is not None:
-                local_roles = list(ctx[0])
-                break
-
-        # 2. Compute role ordering from `<` / `<<` clauses across branches.
-        def _ordered_roles(candidate_roles: list[str]) -> list[str]:
-            if len(candidate_roles) <= 1:
-                return list(candidate_roles)
-            before: dict[str, set[str]] = {r: set() for r in candidate_roles}
-            for branch in branches:
-                for left, label, right in clauses(branch):
-                    if label in {"<", "<<"} and left in before and right in before:
-                        before[right].add(left)
-            ordered: list[str] = []
-            remaining = list(candidate_roles)
-            while remaining:
-                ready = [r for r in remaining if not (before[r] - set(ordered))]
-                pick = ready[0] if ready else remaining[0]
-                ordered.append(pick)
-                remaining.remove(pick)
-            return ordered
-
-        # Roles present in every branch are core practiced roles; roles only in auxiliary branches
-        # (like `predicate` in French avoir passé composé branches) are contextual proving roles.
-        common_roles = set(branch_role_maps[0]) if branch_role_maps else set(roles)
-        for b_roles in branch_role_maps[1:]:
-            common_roles &= set(b_roles)
-        candidate_pool = local_roles if local_roles is not None else [r for r in roles if r in common_roles]
-        if not candidate_pool:
-            candidate_pool = list(roles)
-
-        # 3. Align surface parts in `phrase` to roles to produce explicit slot_roles & surface_roles.
-        slot_roles: dict[str, str] = {}
-        slot_providers: dict[str, str] = {}
-        matched_surface_roles: list[str] = []
-        used_roles: set[str] = set()
-
-        def _literal_alts(spec: str) -> set[str]:
-            return {alt.strip().casefold().replace("’", "'") for alt in spec.split("/") if alt.strip()}
-
-        # First pass: exact literal / surface_element / role-name matches
-        part_role_match: list[str | None] = [None] * len(parts)
-        for idx, part in enumerate(parts):
-            is_slot = part.startswith("<") and part.endswith(">")
-            slot_base = part[1:-1].split(",", 1)[0].strip() if is_slot else None
-            chosen: str | None = None
-            for r in candidate_pool:
-                if r in used_roles:
-                    continue
-                spec = roles[r]
-                if not is_slot:
-                    if not spec.startswith("<") and _literal_alts(part) & _literal_alts(spec):
-                        chosen = r
-                        break
-                else:
-                    if surface_element(spec) == part or (spec.startswith("<") and spec[1:-1].split(",", 1)[0].strip() == slot_base):
-                        chosen = r
-                        break
-                    if r.casefold() == (slot_base or "").casefold():
-                        chosen = r
-                        break
-            if chosen is not None:
-                part_role_match[idx] = chosen
-                used_roles.add(chosen)
-
-        # Second pass: assign remaining placeholder parts to remaining candidate roles in pattern order.
-        unmatched_roles = _ordered_roles([r for r in candidate_pool if r not in used_roles])
-        for idx, part in enumerate(parts):
-            if part_role_match[idx] is not None:
-                continue
-            if part.startswith("<") and part.endswith(">") and unmatched_roles:
-                chosen = unmatched_roles.pop(0)
-                part_role_match[idx] = chosen
-                used_roles.add(chosen)
-
-        for part, role_name in zip(parts, part_role_match, strict=True):
-            if role_name is None:
-                continue
-            if role_name not in matched_surface_roles:
-                matched_surface_roles.append(role_name)
-            if part.startswith("<") and part.endswith(">"):
-                slot_base = part[1:-1].split(",", 1)[0].strip()
-                slot_roles[slot_base] = role_name
-                if slot_base in known_provider_names:
-                    slot_providers[slot_base] = slot_base
-
-        surface_roles = local_roles if local_roles is not None else (matched_surface_roles or list(candidate_pool))
-        return surface_roles, slot_roles, slot_providers
-
     def _matcher_definition(concept: object, *, concept_ref: str, phrase: str) -> dict[str, object] | None:
         pattern = getattr(concept, "pattern", None)
         roles = getattr(concept, "roles", None)
@@ -470,7 +360,15 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
         if provides:
             payload["provides"] = provides
         if pattern is not None and roles:
-            surface_roles, slot_roles, slot_providers = _compute_role_metadata(phrase, pattern, dict(roles))
+            explicit_practice = tuple(getattr(concept, "practice", ()) or ())
+            explicit_slots = dict(getattr(concept, "slots", None) or {})
+            surface_roles = list(explicit_practice) if explicit_practice else list(roles)
+            slot_roles = explicit_slots
+            slot_providers = {
+                slot_name: slot_name
+                for slot_name in slot_roles
+                if slot_name in known_provider_names
+            }
             if surface_roles:
                 payload["surface_roles"] = surface_roles
             if slot_roles:
@@ -484,12 +382,14 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
         sense = _export_concept_sense(concept)
         matcher_def = _matcher_definition(concept, concept_ref=f"concept:{concept.key}", phrase=phrase)
         graduated_by = getattr(concept, "graduated_by_skill", None)
+        features = dict(getattr(concept, "features", None) or {})
         return {
             "key": concept.key,
             "phrase": phrase,
             "sense": sense,
             **({"definition_hash": concept_definition_hash(concept)} if is_library_backed else {}),
             **({"pos": concept.pos} if concept.pos else {}),
+            **({"features": features} if features else {}),
             **({"matcher_definition": matcher_def} if matcher_def else {}),
             **({"graduated_by_skill_key": graduated_by} if graduated_by else {}),
             **component_payload(concept.key, offset_map),
@@ -609,12 +509,26 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
     exported_sets_raw = [(cs, keys) for cs, keys in exported_sets_raw if keys or exported_keys is None]
     exported_set_keys = {cs.key for cs, _ in exported_sets_raw}
 
+    recognition_lexical_concepts = [
+        {
+            "key": concept.key,
+            "phrase": concept.text,
+            **({"pos": concept.pos} if concept.pos else {}),
+            "features": dict(concept.features),
+        }
+        for concept in inventory.concepts
+        if concept.kind == "lexical"
+        and not _keep_key(concept.key)
+        and getattr(concept, "features", None)
+    ]
+
     return {
         "lexical_concepts": [
             lexical_item(concept)
             for concept in inventory.concepts
             if concept.kind == "lexical" and _keep_key(concept.key)
         ],
+        **({"recognition_lexical_concepts": recognition_lexical_concepts} if recognition_lexical_concepts else {}),
         "communicative_expression_concepts": [
             lexical_item(concept)
             for concept in inventory.concepts
@@ -1597,13 +1511,17 @@ def _validate_course_publish_path(course_dir: Path) -> None:
 
 
 def _validate_publication_readiness(
-    workspace: CourseWorkspace, *, progress: ProgressCallback | None = None, levels: set[str] | None = None,
+    workspace: CourseWorkspace,
+    *,
+    progress: ProgressCallback | None = None,
+    levels: set[str] | None = None,
+    require_audit: bool = True,
 ) -> None:
     issues: list[ValidationIssue] = sort_issues(
         [
             *(issue for issue in workspace.issues(scope="all", include_persisted_audits=False)
               if levels is None or not issue.level or issue.level in levels),
-            *publication_readiness_issues(workspace.course_dir, levels=levels),
+            *publication_readiness_issues(workspace.course_dir, levels=levels, require_audit=require_audit),
         ]
     )
     warnings = [issue for issue in issues if issue.severity == Severity.WARN]
@@ -1615,7 +1533,10 @@ def _validate_publication_readiness(
     for rule, count in warning_counts.items():
         if count > 3:
             _emit_progress(progress, f"Publication warning: {rule}: {count} findings total; showing 3. Run course validation for details.")
-    blockers = [issue for issue in issues if issue.severity == Severity.ERROR]
+    blockers = sorted(
+        [issue for issue in issues if issue.severity == Severity.ERROR],
+        key=lambda issue: (issue.rule.startswith("course.audit_check_"), issue.rule, issue.location),
+    )
     if not blockers:
         return
     sample = "; ".join(f"{issue.rule}: {issue.message} ({issue.location})" for issue in blockers[:5])
@@ -1825,7 +1746,10 @@ def register_course_to_jetway(
         selected_levels = {context.level for context in contexts}
         visibility = "private"
     _validate_publication_readiness(
-        CourseWorkspace(Path(course_dir).resolve()), progress=progress, levels=selected_levels,
+        CourseWorkspace(Path(course_dir).resolve()),
+        progress=progress,
+        levels=selected_levels,
+        require_audit=local_preview_through is None,
     )
     token, token_prefix = _resolve_jetway_auth(api_base_url, token=token, progress=progress)
     _emit_progress(progress, f"Preparing Jetway course registration for {course_dir} with {_count_label(len(contexts), 'level')}.")

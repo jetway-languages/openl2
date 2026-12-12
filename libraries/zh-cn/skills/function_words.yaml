@@ -204,6 +204,10 @@ concept_sets:
     b: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART>
     h: <VERB|ADJ|ADV|NOUN>
     n: <NOUN|PROPN>
+    practice: [c]
+    slots:
+      名词项一: a
+      名词项二: b
 - name: 指代整体中的一部分
   kind: skill
   skill:
@@ -234,6 +238,9 @@ concept_sets:
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 了
+    practice: [part]
+    slots:
+      情况: head
 - name: 用吧提出建议
   kind: skill
   skill:
@@ -251,6 +258,9 @@ concept_sets:
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 吧
+    practice: [part]
+    slots:
+      建议: head
 - name: 标明地点和方向
   kind: skill
   skill:
@@ -269,6 +279,9 @@ concept_sets:
     prep: 在
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      地点: obj
   - id: zh-concept-35
     text: 从<起点>
     sense: 引出移动路线的出发点
@@ -280,6 +293,9 @@ concept_sets:
     prep: 从
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      起点: obj
   - id: zh-concept-36
     text: 从<起点>到<终点>
     sense: 依次说明移动路线的出发点和到达点
@@ -293,6 +309,10 @@ concept_sets:
     a: <NOUN|PROPN|PRON|NUM|ADV|PART>
     dao: 到
     b: <NOUN|PROPN|PRON|NUM|ADV|PART>
+    practice: [cong, dao]
+    slots:
+      起点: a
+      终点: b
   - id: zh-concept-37
     text: 往<方向><移动动作>
     sense: 在移动动作前标明所朝的方向
@@ -307,6 +327,10 @@ concept_sets:
     dir: <NOUN|PROPN|ADV|ADJ>
     wangdir: 往前/往左/往右/往东/往西/往南/往北/往里/往外/往上/往下
     verb: <VERB>
+    practice: [wang, wangdir]
+    slots:
+      方向: dir
+      移动动作: verb
   - id: zh-concept-75
     text: 向<方向><移动动作>
     sense: 在移动动作前标明所朝的方向
@@ -314,6 +338,10 @@ concept_sets:
     xiang: 向
     dir: <NOUN|PROPN|PRON|ADV>
     verb: <VERB>
+    practice: [xiang]
+    slots:
+      方向: dir
+      移动动作: verb
 - name: 指明动作对象和参与关系
   kind: skill
   skill:
@@ -332,12 +360,18 @@ concept_sets:
     prep: 对
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      对象: obj
   - id: zh-concept-9
     text: 给<对象>
     sense: 在动作前引出接受者或受益者
     pattern: obj -[case|mark]-> prep; prep << obj
     prep: 给
     obj: <NOUN|PROPN|PRON|NUM|PART>
+    practice: [prep]
+    slots:
+      对象: obj
   - id: zh-concept-38
     text: 跟<参与者>
     sense: 引出共同参与动作的人或相互交流的对象
@@ -349,6 +383,9 @@ concept_sets:
     prep: 跟
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      参与者: obj
   - id: zh-concept-76
     text: 为<受益者>
     sense: 在动作前引出该动作所帮助或服务的对象
@@ -360,6 +397,9 @@ concept_sets:
     prep: 为
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      受益者: obj
 - name: 表达行为意愿
   kind: skill
   skill:
@@ -376,6 +416,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 想
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-13
     text: 要<所求>
     sense: 表示想得到的事物或打算做的动作
@@ -385,6 +428,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 要
     verb: <VERB|NOUN|PROPN|PRON|NUM|ADJ>
+    practice: [adv]
+    slots:
+      所求: verb
 - name: 表达能力和行动条件
   kind: skill
   skill:
@@ -401,6 +447,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 会
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-15
     text: 能<动作>
     sense: 表示能力或客观条件允许做某事
@@ -410,6 +459,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 能
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
 - name: 表达行动许可与可行性
   kind: skill
   skill:
@@ -426,6 +478,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 可以
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
 - name: 禁止或劝阻行动
   kind: skill
   skill:
@@ -442,6 +497,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 不要
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-42
     text: 别<动作>
     sense: 要求或劝告对方不做某事
@@ -451,6 +509,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 别
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
 - name: 进行体
   kind: skill
   skill:
@@ -468,6 +529,9 @@ concept_sets:
     zheng: 正
     zai: 在
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [adv, zheng, zai]
+    slots:
+      动作: verb
   - id: zh-concept-43
     text: 正<动作>
     sense: 表示动作正在进行
@@ -477,6 +541,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 正
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
 - name: 表达动作的重复
   kind: skill
   skill:
@@ -492,6 +559,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 再
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-88
     text: 又<情况>
     sense: 表示某种情况再一次出现或成为已确定的安排
@@ -501,6 +571,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 又
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      情况: verb
 - name: 程度副词
   kind: skill
   skill:
@@ -516,6 +589,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 太
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-21
     text: 很<性质或感受>
     sense: 在性质或感受前表示一般肯定或较高程度
@@ -525,6 +601,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 很
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-22
     text: 非常<性质或感受>
     sense: 表示程度很高
@@ -534,6 +613,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 非常
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-23
     text: 真<性质或感受>
     sense: 强调说话人感受到的程度
@@ -543,6 +625,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 真
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-46
     text: 最<性质或感受>
     sense: 表示在比较范围内程度最高
@@ -552,6 +637,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 最
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-93
     text: 挺<性质或感受>
     sense: 口语中表示程度相当高
@@ -561,6 +649,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 挺
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-94
     text: 更<性质或感受>
     sense: 表示与另一情况相比程度更高
@@ -570,6 +661,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 更
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-95
     text: 特别<性质或感受>
     sense: 表示程度突出或很高
@@ -579,6 +673,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 特别
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-96
     text: 比较<性质或感受>
     sense: 表示相对较高但不极端的程度
@@ -588,6 +685,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 比较
     verb: <ADJ|VERB|ADV>
+    practice: [adv]
+    slots:
+      性质或感受: verb
   - id: zh-concept-97
     text: <性质或感受>极了
     sense: 在性质或感受后表示程度极高
@@ -601,6 +701,9 @@ concept_sets:
     jile: 极了
     ji: 极
     le: 了
+    practice: [jile, ji, le]
+    slots:
+      性质或感受: adj
 - name: 询问情况或评价
   kind: skill
   skill:
@@ -619,6 +722,9 @@ concept_sets:
     zenme: 怎么样
     z: 怎么
     yang: 样
+    practice: [zenme, z, yang]
+    slots:
+      对象或情况: subj
 - name: 趋向补语词
   kind: skill
   skill:
@@ -661,6 +767,10 @@ concept_sets:
     c: 还是
     b: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     v: <VERB|AUX|ADJ>
+    practice: [c]
+    slots:
+      选项一: a
+      选项二: b
 - name: 亲自做事
   kind: skill
   skill:
@@ -679,6 +789,9 @@ concept_sets:
     adv: 自己
     subj: <PRON|NOUN|PROPN>
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [adv]
+    slots:
+      动作: verb
 - name: 句末啊的亲近语气
   kind: skill
   skill:
@@ -696,6 +809,9 @@ concept_sets:
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 啊
+    practice: [part]
+    slots:
+      话语: head
 - name: 表达推测的确定程度
   kind: skill
   skill:
@@ -712,6 +828,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 可能
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      情况: verb
 - name: 已经发生的情况
   kind: skill
   skill:
@@ -727,6 +846,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 已经
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      情况: verb
 - name: 强调行动发生的时间
   kind: skill
   skill:
@@ -742,6 +864,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 就
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-89
     text: 才<动作>
     sense: 表示某动作直到较晚的时候才发生
@@ -751,6 +876,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 才
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
 - name: 限定所指范围
   kind: skill
   skill:
@@ -766,6 +894,9 @@ concept_sets:
       - mei -[clf|mark:clf]-> unit; mei << unit
     mei: 每
     unit: <NOUN|NUM|VERB>
+    practice: [mei]
+    slots:
+      单位: unit
 - name: 指示做事方式
   kind: skill
   skill:
@@ -781,6 +912,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 这么
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-49
     text: 那么<动作>
     sense: 按照之前所说或较远所示的方式做某事
@@ -790,6 +924,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 那么
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-50
     text: 这样<动作>
     sense: 按照当前所说或所示的方式做某事
@@ -799,6 +936,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 这样
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-51
     text: 那样<动作>
     sense: 按照之前所说或较远所示的方式做某事
@@ -808,6 +948,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 那样
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
 - name: 频率副词
   kind: skill
   skill:
@@ -841,12 +984,18 @@ concept_sets:
     b: 别
     de: 的
     item: <NOUN|PROPN|PRON>
+    practice: [bie, b, de]
+    slots:
+      人或事物: item
   - id: zh-concept-63
     text: 其他<人或事物>
     sense: 已提到的对象以外的其余人或事物
     pattern: item -[det|amod]-> qi; qi << item
     qi: 其他
     item: <NOUN|PROPN|PRON>
+    practice: [qi]
+    slots:
+      人或事物: item
 - name: 列举备选项
   kind: skill
   skill:
@@ -871,6 +1020,10 @@ concept_sets:
     c: 或
     b: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     v: <VERB|AUX|ADJ>
+    practice: [c]
+    slots:
+      选项一: a
+      选项二: b
   - id: zh-concept-69
     text: <选项一>或者<选项二>
     sense: 在陈述中连接可替代的选项
@@ -888,6 +1041,10 @@ concept_sets:
     c: 或者
     b: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     v: <VERB|AUX|ADJ>
+    practice: [c]
+    slots:
+      选项一: a
+      选项二: b
 - name: 限定范围
   kind: skill
   skill:
@@ -906,6 +1063,9 @@ concept_sets:
     zhi: 只
     shi: 是
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [adv, zhi, shi]
+    slots:
+      限定内容: verb
   - id: zh-concept-71
     text: 只<限定内容>
     sense: 表示仅限于后面的行动或数量
@@ -915,6 +1075,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 只
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      限定内容: verb
 - name: 标明行动目的
   kind: skill
   skill:
@@ -933,6 +1096,9 @@ concept_sets:
     prep: 为了
     obj: <VERB|NOUN|PROPN|PRON|ADJ>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      目的: obj
 - name: 界定话题和针对对象
   kind: skill
   skill:
@@ -951,6 +1117,9 @@ concept_sets:
     prep: 关于
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      话题: obj
 - name: 标明判断和行动的依据
   kind: skill
   skill:
@@ -969,6 +1138,9 @@ concept_sets:
     prep: 根据
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      依据: obj
 - name: 表达行动的必要性
   kind: skill
   skill:
@@ -985,6 +1157,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 必须
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-81
     text: 需要<动作>
     sense: 表示实现目的所必需的行动
@@ -994,6 +1169,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 需要
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-82
     text: 得<动作>
     sense: 表示必须做某事，读děi
@@ -1005,6 +1183,9 @@ concept_sets:
     adv: 得
     subj: <PRON|NOUN|PROPN>
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-83
     text: 一定要<动作>
     sense: 强调某动作务必要完成
@@ -1016,6 +1197,9 @@ concept_sets:
     yiding: 一定
     yao: 要
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [adv, yiding, yao]
+    slots:
+      动作: verb
 - name: 表达应当采取的行动
   kind: skill
   skill:
@@ -1032,6 +1216,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 应该
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-85
     text: 该<动作>
     sense: 表示按情理应当做某事
@@ -1041,6 +1228,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 该
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
   - id: zh-concept-86
     text: 最好<动作>
     sense: 提出认为最合适的建议
@@ -1052,6 +1242,9 @@ concept_sets:
     zui: 最
     hao: 好
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [adv, zui, hao]
+    slots:
+      动作: verb
 - name: 表达受限的选择
   kind: skill
   skill:
@@ -1070,6 +1263,9 @@ concept_sets:
     zhi: 只
     neng: 能
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [adv, zhi, neng]
+    slots:
+      动作: verb
 - name: 界定时间终点
   kind: skill
   skill:
@@ -1087,6 +1283,9 @@ concept_sets:
     prep: 直到
     obj: <NOUN|PROPN|NUM|VERB|ADJ>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [prep]
+    slots:
+      时间或事件: obj
   - id: zh-concept-92
     text: 直到<时间>才<动作>
     sense: 强调某动作直到所说时间才发生
@@ -1096,6 +1295,10 @@ concept_sets:
     t: <NOUN|PROPN|NUM|VERB>
     cai: 才
     verb: <VERB|ADJ>
+    practice: [zhidao, cai]
+    slots:
+      时间: t
+      动作: verb
 - name: 询问行动方法
   kind: skill
   skill:
@@ -1111,6 +1314,9 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 怎样
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [adv]
+    slots:
+      动作: verb
 - name: 补充已知范围之外的内容
   kind: skill
   skill:
@@ -1129,3 +1335,6 @@ concept_sets:
     chu: 除
     le: 了
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART>
+    practice: [prep, chu, le]
+    slots:
+      已知项: obj

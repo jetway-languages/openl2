@@ -63,7 +63,7 @@ def test_demo_distinguishes_known_providers_from_taught_material_and_wrong_forms
 
 def test_mixed_audit_boundaries_share_one_ordered_source_scan(monkeypatch):
     course = CourseWorkspace.from_level(COURSE)
-    scopes = ("task", "task_material", "lesson", "exercise")
+    scopes = ("task",)
     expected = {scope: set(audit_checks.check_ids_for_scope(course, scope, levels=(course.focus,))) for scope in scopes}
     selected = {scope: values | {"missing-check"} for scope, values in expected.items()}
     calls = []

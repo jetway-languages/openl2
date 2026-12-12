@@ -13,13 +13,35 @@ concept_sets:
     pred: <NOUN|PROPN|PRON|ADJ|NUM>
     cop: です/でし
     display_text: <名詞・形容詞>です
+    practice: [cop]
+    slots:
+      名詞・形容詞: pred
   - id: ja-verb-masu
     text: 動詞連用形＋ます
     sense: 動詞に付いて丁寧な現在・未来・過去・否定を表す助動詞
-    pattern: verb -[aux]-> aux
+    construction: ja-jp.verb-masu
     verb: <VERB>
-    aux: ます/まし/ませ/ましょ
     display_text: <動詞連用形>ます
+  - id: ja-ichidan-masu
+    text: <一段動詞>ます
+    sense: 一段動詞の語幹に「ます」を付けて丁寧形を作る活用
+    construction: ja-jp.verb-masu
+    verb: <VERB, verb_class=ichidan>
+    examples:
+      matches:
+      - 食べます
+      near_misses:
+      - 飲みます
+  - id: ja-godan-masu
+    text: <五段動詞>ます
+    sense: 五段動詞の連用形に「ます」を付けて丁寧形を作る活用
+    construction: ja-jp.verb-masu
+    verb: <VERB, verb_class=godan>
+    examples:
+      matches:
+      - 飲みます
+      near_misses:
+      - 食べます
   - id: ja-copula-da
     text: 名詞・な形容詞＋だ／である
     sense: 名詞やな形容詞の普通体および書面体の断定を表す助動詞
@@ -27,6 +49,9 @@ concept_sets:
     pred: <NOUN|PROPN|PRON|ADJ>
     cop: だ/だっ/で/な
     display_text: <名詞・な形容詞>だ／である
+    practice: [cop]
+    slots:
+      名詞・な形容詞: pred
   - id: ja-neg-nai
     text: 動詞未然形・形容詞＋ない
     sense: 動詞・形容詞の普通体否定を表す助動詞
@@ -34,6 +59,9 @@ concept_sets:
     head: <VERB|ADJ|AUX>
     neg: ない/なかっ/なく/なけれ/ぬ/ず/ん
     display_text: <動詞未然形・形容詞>ない
+    practice: [head, neg]
+    slots:
+      動詞未然形・形容詞: head
   - id: ja-past-ta
     text: 動詞・形容詞＋た
     sense: 動作の完了や過去を表す助動詞
@@ -41,6 +69,9 @@ concept_sets:
     head: <VERB|ADJ|AUX>
     past: た/だ
     display_text: <動詞・形容詞>た
+    practice: [head, past]
+    slots:
+      動詞・形容詞: head
   - id: ja-i-adj-conj
     text: い形容詞語幹＋くない／かった（い形容詞活用）
     sense: い形容詞の否定形・過去形・過去否定形の活用
@@ -52,6 +83,24 @@ concept_sets:
     neg: ない/なかっ
     past: た
     display_text: <い形容詞語幹>くない／かった
+    practice: [adj, neg, past]
+    slots:
+      い形容詞語幹: adj
+  - id: ja-na-adj-mod
+    text: <な形容詞>な<名詞>
+    sense: な形容詞が「な」を伴って名詞を修飾する形
+    pattern: noun -[acl]-> adj; adj -[aux]-> na; adj << na; na << noun
+    adj: <ADJ, adj_class=na_adj>
+    na: な/だ
+    noun: <NOUN|PROPN>
+    practice: [adj, na]
+    slots:
+      名詞: noun
+    examples:
+      matches:
+      - 静かな部屋
+      near_misses:
+      - 大きい部屋
 - name: 動詞て形・可能形・意向形・命令形
   kind: skill
   skill:
@@ -66,6 +115,9 @@ concept_sets:
     verb: <VERB>
     te: て/で
     display_text: <動詞>て／で
+    practice: [verb, te]
+    slots:
+      動詞: verb
   - id: ja-verb-potential
     text: 動詞＋られる／える（可能形）
     sense: 動作を行う能力や状況的な可能性を表す動詞活用形
@@ -77,6 +129,9 @@ concept_sets:
     verb: <VERB|AUX>
     vol: う/よう
     display_text: <動詞>よう／おう
+    practice: [verb, vol]
+    slots:
+      動詞: verb
   - id: ja-verb-imperative
     text: 動詞＋ろ／な（命令・禁止形）
     sense: 相手に行動を直接命じる命令形と行動を禁じる禁止形
@@ -95,6 +150,9 @@ concept_sets:
     verb: <VERB>
     pas: れる/れ/られる/られ
     display_text: <動詞未然形>れる／られる
+    practice: [verb, pas]
+    slots:
+      動詞未然形: verb
   - id: ja-causative
     text: 動詞未然形＋せる／させる（使役）
     sense: 他者に動作を行わせる（強制）または許す（許可）ことを表す使役形
@@ -102,6 +160,9 @@ concept_sets:
     verb: <VERB>
     caus: せる/せ/させる/させ
     display_text: <動詞未然形>せる／させる
+    practice: [verb, caus]
+    slots:
+      動詞未然形: verb
   - id: ja-causative-passive
     text: 動詞未然形＋させられる（使役受身）
     sense: 他者によって意に反して動作を強いられることを表す使役受身形
@@ -110,6 +171,9 @@ concept_sets:
     caus: せ/させ
     pas: れる/れ/られる/られ
     display_text: <動詞未然形>させられる
+    practice: [verb, caus, pas]
+    slots:
+      動詞未然形: verb
 - name: 条件形（ば・たら・なら・と）
   kind: skill
   skill:
@@ -124,6 +188,9 @@ concept_sets:
     pred: <VERB|ADJ|NOUN>
     tara: たら/だら
     display_text: <動詞・形容詞・名詞>たら
+    practice: [pred, tara]
+    slots:
+      動詞・形容詞・名詞: pred
   - id: ja-cond-ba
     text: 動詞仮定形・形容詞＋ば
     sense: 一般的な仮定条件や成立要件を表す条件形
@@ -131,6 +198,9 @@ concept_sets:
     pred: <VERB|ADJ>
     ba: ば
     display_text: <動詞仮定形・形容詞>ば
+    practice: [pred, ba]
+    slots:
+      動詞仮定形・形容詞: pred
   - id: ja-cond-nara
     text: 名詞・普通形＋なら
     sense: 相手の話題や前提を受けて助言・判断を述べる条件形
@@ -138,6 +208,9 @@ concept_sets:
     pred: <NOUN|VERB|ADJ>
     nara: なら
     display_text: <名詞・普通形>なら
+    practice: [nara]
+    slots:
+      名詞・普通形: pred
   - id: ja-cond-to
     text: 節＋と（条件）
     sense: 前件が起きると必然的・習慣的に後件が生じることを表す条件表現
@@ -145,6 +218,9 @@ concept_sets:
     pred: <VERB|ADJ>
     to: と
     display_text: <節>と
+    practice: [to]
+    slots:
+      節: pred
 - name: 敬語（尊敬語・謙譲語）
   kind: skill
   skill:
@@ -161,6 +237,9 @@ concept_sets:
     pref: お/ご
     ni: に
     display_text: お<動詞連用形>になる
+    practice: [pref, stem, ni, naru]
+    slots:
+      動詞連用形: stem
   - id: ja-keigo-kenjougo
     text: お＋動詞連用形＋する／いたす（謙譲語）
     sense: 自分の動作をへりくだって相手への敬意を示す謙譲語の基本構文
@@ -175,3 +254,6 @@ concept_sets:
     suru: し/する/さ
     o_verb: お送り/お返し
     display_text: お<動詞連用形>する／いたす
+    practice: [pref, verb, suru, itasu, o_verb]
+    slots:
+      動詞連用形: verb

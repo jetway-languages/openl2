@@ -15,6 +15,9 @@ concept_sets:
     pattern: verb -[advmod]-> adv; verb << adv
     verb: <VERB, VerbForm=Fin>
     adv: souvent
+    practice: [verb, adv]
+    slots:
+      verbe conjugué: verb
 - name: Place de l'adjectif
   kind: skill
   skill:
@@ -30,6 +33,10 @@ concept_sets:
     adj: <ADJ>
     text: adj apres nom
     display_text: <nom> <adjectif>
+    practice: [noun, adj]
+    slots:
+      nom: noun
+      adjectif: adj
   - id: fr-adj-avant-nom
     sense: ordre ordinaire d’un adjectif antéposé courant, déjà accordé, avant le nom ; sans portée expressive
     pattern: noun -[amod]-> adj; adj << noun
@@ -37,6 +44,10 @@ concept_sets:
     adj: <ADJ>
     text: adj avant nom
     display_text: <adjectif> <nom>
+    practice: [adj, noun]
+    slots:
+      adjectif: adj
+      nom: noun
 - name: Placer un seul pronom complément avant son verbe
   kind: skill
   skill:
@@ -56,6 +67,10 @@ concept_sets:
     qty: <NUM|NOUN|PRON>
     text: objet place fini
     display_text: <pronom objet> <verbe conjugué>
+    practice: [pron, verb]
+    slots:
+      pronom objet: pron
+      verbe conjugué: verb
   - id: fr-objet-place-infinitif
     sense: place un seul pronom complément immédiatement avant l’infinitif dont il dépend après une forme
       de aller au futur proche ou de pouvoir ; le pronom ne précède pas ces verbes introducteurs
@@ -65,3 +80,7 @@ concept_sets:
     verb: <VERB, VerbForm=Inf>
     text: objet place infinitif
     display_text: <pronom objet> <infinitif>
+    practice: [pron, verb]
+    slots:
+      pronom objet: pron
+      infinitif: verb

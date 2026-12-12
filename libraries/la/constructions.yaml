@@ -1,0 +1,19 @@
+constructions:
+- id: la.prep-location
+  params: [prep, loc]
+  pattern: loc -[case]-> prep; prep << loc
+  practice: [prep, loc]
+  slots:
+    locus: loc
+- id: la.finite-verb-clause
+  params: [verb]
+  pattern:
+    any_of:
+    - verb -[nsubj|obj|obl|obl:arg|advmod|xcomp|advcl|ccomp]-> arg
+    - head -[conj|advcl|ccomp]-> verb
+  fixed_roles:
+    arg: <NOUN|PROPN|PRON|ADJ|ADV|VERB>
+    head: <VERB|AUX|ADJ|NOUN>
+  practice: [verb]
+  slots:
+    verbum: verb

@@ -1157,8 +1157,6 @@ def test_target_inventory_mcp_revision_can_create_task_and_lesson(tmp_path: Path
     }
     assert {item["scope"] for item in result["audit_checks_to_prepare"]} == {
         "task",
-        "task_material",
-        "lesson",
         "concept_set",
         "level",
         "course",
@@ -1541,6 +1539,16 @@ def test_mcp_task_refactor_tracks_live_operations_and_finalizes_cleanly(
     )
     assert status_wire.structuredContent is not None
     status = status_wire.structuredContent
+    prepared_level = course_design.prepare_audit_checks(
+        course=COURSE,
+        track=TRACK,
+        level=LEVEL,
+        scope="level",
+        refactor_id=refactor_id,
+        only_needing_review=False,
+    )
+    assert prepared_level["refactor_id"] == refactor_id
+    assert prepared_level["checks"] == []
     prepared = course_design.prepare_audit_checks(
         course=COURSE,
         track=TRACK,
@@ -1550,7 +1558,7 @@ def test_mcp_task_refactor_tracks_live_operations_and_finalizes_cleanly(
         only_needing_review=False,
     )
     assert prepared["refactor_id"] == refactor_id
-    assert prepared["checks"] == []
+    assert [c["check_id"] for c in prepared["checks"]] == ["task:a1:cefr.a1.en.greet"]
     with pytest.raises(ValueError, match="Pass only one audit selector"):
         course_design.prepare_audit_checks(
             course=COURSE,
@@ -1602,12 +1610,10 @@ def test_mcp_task_refactor_tracks_live_operations_and_finalizes_cleanly(
     assert status["refactor"]["affected_task_ids"] == ["cefr.a1.en.greet"]
     assert status["refactor"]["requires_arc_audit"] is False
     required_scopes = status["required_audits"]["scopes"]
-    assert "task" not in required_scopes
     assert "level" not in required_scopes
     assert "course" not in required_scopes
-    assert required_scopes["task_material"]["check_count"] == 1
-    assert required_scopes["lesson"]["required"] is True
-    assert required_scopes["exercise"]["required"] is True
+    assert required_scopes["task"]["check_count"] == 1
+    assert required_scopes["task"]["required"] is True
     assert pending_finalize["ok"] is False
     assert pending_finalize["status"] == "needs_audit"
     assert pending_finalize["audits"]["execution"] == "not_run"
@@ -1625,13 +1631,12 @@ def test_mcp_task_refactor_tracks_live_operations_and_finalizes_cleanly(
         )
 
 
-def test_mcp_task_refactor_derives_current_exercise_checks_after_lesson_replacement(
+def test_mcp_task_refactor_derives_current_task_walkthrough_after_lesson_replacement(
     tmp_path: Path,
 ) -> None:
     level_dir = make_valid_level(tmp_path)
     workspace = CourseWorkspace.from_level(level_dir)
-    old_check_ids = set(audit_checks.check_ids_for_scope(workspace, "exercise", levels=(LEVEL,)))
-    assert len(old_check_ids) == 3
+    old_check = audit_checks.prepare_audit_check(workspace, audit_checks.task_check_id(LEVEL, "cefr.a1.en.greet"))
     started = begin_task_refactor(course=COURSE, track=TRACK, level=LEVEL)
     refactor_id = started["refactor_id"]
 
@@ -1659,20 +1664,16 @@ def test_mcp_task_refactor_derives_current_exercise_checks_after_lesson_replacem
     )
 
     assert replaced["ok"] is True
-    current_workspace = CourseWorkspace.from_level(level_dir)
-    current_check_ids = set(audit_checks.check_ids_for_scope(current_workspace, "exercise", levels=(LEVEL,)))
-    assert len(current_check_ids) == 2
-    assert old_check_ids.isdisjoint(current_check_ids)
     prepared = course_design.prepare_audit_checks(
         course=COURSE,
         track=TRACK,
         level=LEVEL,
-        scope="exercise",
+        scope="task",
         refactor_id=refactor_id,
         only_needing_review=False,
     )
-    assert {check["check_id"] for check in prepared["checks"]} == current_check_ids
-    assert old_check_ids.isdisjoint({check["check_id"] for check in prepared["checks"]})
+    assert [check["check_id"] for check in prepared["checks"]] == [old_check.check_id]
+    assert prepared["checks"][0]["revision"] != old_check.revision
 
 
 def test_mcp_task_refactor_blocks_new_validation_errors_and_remains_active(tmp_path: Path) -> None:
@@ -2299,23 +2300,14 @@ def test_mcp_task_audit_discovery_and_preparation_are_bounded(tmp_path: Path) ->
     related_ids = {check_id for check_ids in related.values() for check_id in check_ids}
     listed = list_audit_checks(course=COURSE, level=LEVEL, task_id=task_id)
 
-    assert set(related) == {"task", "task_material", "lesson", "exercise", "skill", "concept_set"}
+    assert set(related) == {"task", "skill", "concept_set"}
     assert {record["check_id"] for record in listed["checks"]} == related_ids
     assert listed["count"] == len(related_ids)
     assert health["audit"]["needs_review_count"] == len(related_ids)
 
     task_checks = course_design.prepare_audit_checks(course=COURSE, level=LEVEL, task_id=task_id, scope="task")
     assert task_checks["count"] == 1
-    assert [item["object"] for item in task_checks["checks"][0]["content"]["objects"]] == ["task"]
-
-    material_checks = course_design.prepare_audit_checks(
-        course=COURSE,
-        level=LEVEL,
-        task_id=task_id,
-        scope="task_material",
-    )
-    assert material_checks["count"] == 1
-    assert {item["object"] for item in material_checks["checks"][0]["content"]["objects"]} == {
+    assert {item["object"] for item in task_checks["checks"][0]["content"]["objects"]} == {
         "task_material",
         "task",
         "lesson",
@@ -2603,7 +2595,7 @@ def test_mcp_audit_preparation_uses_scope_aware_page_sizes(tmp_path: Path) -> No
     materials = course_design.prepare_audit_checks(
         course=COURSE,
         level=LEVEL,
-        scope="task_material",
+        scope="task",
         only_needing_review=False,
     )
 
@@ -2636,38 +2628,37 @@ def test_mcp_concept_audit_includes_dependency_evidence(tmp_path: Path) -> None:
 
 def test_mcp_batch_preparation_deduplicates_rules_and_empty_context(tmp_path: Path) -> None:
     level_dir = make_level(tmp_path)
-    task_path = level_dir / "tasks" / "greet.yaml"
-    document = yaml.safe_load(task_path.read_text(encoding="utf-8"))
-    document["lessons"][0]["exercises"] = [
+    inventory_path = level_dir.parent / "concepts.yaml"
+    inventory = yaml.safe_load(inventory_path.read_text(encoding="utf-8"))
+    inventory["concept_sets"].append(
         {
-            "id": f"greeting-{index}",
-            "type": "presentation",
-            "presentation_concepts": ["hello"],
-            "text": "Hello.",
-            "annotated_text": "[Hello](concept:hello).",
-            "explanation": f"Greeting example {index}.",
+            "name": "Extra words",
+            "kind": "lexical",
+            "concepts": [
+                {"id": f"word-{index}", "text": f"word-{index}", "sense": f"word sense {index}"}
+                for index in range(1, 5)
+            ],
         }
-        for index in range(1, 8)
-    ]
-    task_path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
+    )
+    inventory_path.write_text(yaml.safe_dump(inventory, sort_keys=False), encoding="utf-8")
 
     payload = course_design.prepare_audit_checks(
         course=COURSE,
-        level=LEVEL,
-        task_id="cefr.a1.en.greet",
-        scope="exercise",
+        level="all",
+        track=TRACK,
+        scope="concept",
     )
 
-    assert payload["count"] == payload["returned"] == 7
-    assert list(payload["rulesets"]) == ["exercise"]
+    assert payload["count"] == payload["returned"] >= 5
+    assert list(payload["rulesets"]) == ["concept"]
     assert payload["evaluation"]
     for check in payload["checks"]:
-        assert check["ruleset"] == "exercise"
+        assert check["ruleset"] == "concept"
         assert "rules" not in check
         assert "evaluation" not in check
-        assert check["content"]["context"]["annotation_review"] is not None
+        assert "context" not in check["content"]
     serialized = payload.model_dump_json(exclude_none=True)
-    assert serialized.count('"course.exercise.target_fit"') == 1
+    assert serialized.count('"concept.sense"') == 1
     assert serialized.count(json.dumps(payload.evaluation[0])) == 1
 
 
@@ -3412,14 +3403,10 @@ def test_mcp_replace_task_lessons_auto_audit_includes_exercise_audit(tmp_path: P
     assert calls["skip_audit"] is False
     checks = calls["checks"]
     assert isinstance(checks, dict)
-    assert set(checks) == {"course", "exercise", "lesson", "level", "task", "task_material"}
+    assert set(checks) == {"course", "level", "task"}
     assert checks["course"] == {"course"}
-    assert len(checks["exercise"]) == 3
-    assert next(iter(checks["exercise"])).startswith("exercise:a1:cefr.a1.en.greet:ex_")
-    assert checks["lesson"] == {"lesson:a1:cefr.a1.en.greet:core"}
     assert checks["level"] == {"level:a1"}
     assert checks["task"] == {"task:a1:cefr.a1.en.greet"}
-    assert checks["task_material"] == {"task_material:a1:cefr.a1.en.greet"}
     assert payload["audit"]["ran"] == [
         f"{scope}:{check_id}" for scope, check_ids in sorted(checks.items()) for check_id in sorted(check_ids)
     ]
@@ -4030,11 +4017,8 @@ def test_staged_refactor_batch_previews_once_and_applies_with_exact_audit_impact
     assert _task_document("cefr.a1.en.greet")["outcome"] == "greet someone"
     assert preview["audit_impact"]["counts_by_scope"] == {
         "course": 1,
-        "exercise": 1,
-        "lesson": 1,
         "level": 1,
         "task": 1,
-        "task_material": 1,
     }
 
     missing_token = apply_refactor_batch(
@@ -4221,11 +4205,8 @@ def test_refactor_batch_replaces_complete_task_lessons(tmp_path: Path) -> None:
     assert preview["ok"] is True
     assert preview["audit_impact"]["counts_by_scope"] == {
         "course": 1,
-        "exercise": 3,
-        "lesson": 1,
         "level": 1,
         "task": 1,
-        "task_material": 1,
     }
     assert applied["ok"] is True
     assert _task_document("cefr.a1.en.greet")["lessons"][0]["exercises"][0]["explanation"] == ("Use this greeting when you meet someone.")
@@ -4294,7 +4275,7 @@ def test_prepared_full_task_and_media_replacement_is_atomic_and_preserves_fields
     preview = call("apply_refactor_batch", batch_ids=[core_batch, media_batch])
     assert preview["ok"] is True, preview
     assert path.read_bytes() == before
-    assert preview["audit_impact"]["counts_by_scope"]["task_material"] == 1
+    assert preview["audit_impact"]["counts_by_scope"]["task"] == 1
     applied = call("apply_refactor_batch", batch_ids=[core_batch, media_batch], mode="apply", preview_token=preview["preview_token"])
     assert applied["ok"] is True, applied
     assert applied["changed_count"] == 1
@@ -4743,7 +4724,7 @@ def test_task_register_preserves_material_and_tracks_audit_boundaries(tmp_path: 
     operation = course_design.SetTaskRegisterOp.from_args({"task_id": "cefr.a1.en.greet", "register": "formal"})
     assert operation.to_args() == {"task_id": "cefr.a1.en.greet", "register": "formal"}
     checks = audit_changes.operation_audit_checks(workspace, operation)
-    assert set(checks) == {"task", "task_material", "level", "course"}
+    assert set(checks) == {"task", "level", "course"}
     assert all(len(ids) == 1 for ids in checks.values())
     if use_refactor:
         session = course_design.task_refactors.load(workspace.course_dir, refactor_id)
@@ -4809,7 +4790,7 @@ def test_concept_dose_override_transport_persistence_and_clear(mcp_server: FastM
     operation = course_design.SetConceptDoseOverrideOp.from_args({**arguments, "override": override})
     assert course_design.SetConceptDoseOverrideOp.from_args(operation.to_args()) == operation
     checks = audit_changes.operation_audit_checks(workspace, operation)
-    assert {"task", "task_material", "level", "course"} <= set(checks)
+    assert {"task", "level", "course"} <= set(checks)
     if scope == "core":
         # Older material-edit inputs cannot erase a separately authored override.
         edited = course_design.apply_set_core_lesson(
@@ -5194,7 +5175,7 @@ def test_prepared_audit_objects_have_typed_bodies_for_every_scope(mcp_server: Fa
     make_level(tmp_path)
     manager = mcp_server._tool_manager
     tool = manager._tools["prepare_audit_checks"]
-    for scope in ("concept", "skill", "concept_set", "skill_cluster", "exercise", "lesson", "task", "task_material", "level", "course"):
+    for scope in ("concept", "skill", "concept_set", "skill_cluster", "task", "vocab_pack", "level", "course"):
         result = asyncio.run(
             manager.call_tool(
                 "prepare_audit_checks",
@@ -5210,7 +5191,7 @@ def test_prepared_audit_objects_have_typed_bodies_for_every_scope(mcp_server: Fa
             )
         )
         Draft202012Validator(tool.output_schema).validate(result.structuredContent)
-        if scope in {"skill", "exercise", "lesson", "task_material", "level", "course"}:
+        if scope in {"skill", "task", "level", "course"}:
             assert result.structuredContent["checks"]
 
 
@@ -5764,15 +5745,16 @@ def test_material_review_transport_and_audit_use_same_markdown(mcp_server: FastM
     assert payload["returned"] > 0
     first = next(item for item in payload["items"] if item.get("exercise_id"))
     prepared = asyncio.run(manager.call_tool(
-        "prepare_audit_checks", {**arguments, "scope": "exercise"}, context=None, convert_result=True,
+        "prepare_audit_checks", {**arguments, "scope": "task"}, context=None, convert_result=True,
     ))
     Draft202012Validator(manager._tools["prepare_audit_checks"].output_schema).validate(prepared.structuredContent)
-    review = prepared.structuredContent["checks"][0]["content"]["objects"][0]["review_markdown"]
+    exercise_obj = next(obj for obj in prepared.structuredContent["checks"][0]["content"]["objects"] if obj["object"] == "exercise")
+    review = exercise_obj["review_markdown"]
     assert review == first["markdown"]
     assert "**Example:**" in review
     assert "**Instruction:**" not in review
     targets = first["reviewer_metadata"]["declared_teaching_targets"]
-    declarations = prepared.structuredContent["checks"][0]["content"]["objects"][0]["value"]["presentation_concepts"]
+    declarations = exercise_obj["value"]["presentation_concepts"]
     assert [target["ref"] for target in targets] == declarations
     assert targets[0]["text"].lower() == "hello"
     assert targets[0]["kind"] == "skill"

@@ -5,7 +5,12 @@ from pathlib import Path
 from .course_project import EXPLICIT_AXIS, explicit_levels, find_course_root, load_course_metadata
 from .inventory_models import CourseInventoryAuthoringSource, course_inventory_authoring_payload
 from .io import load_yaml, write_yaml_atomic
-from .libraries import library_concept_files, load_library, resolve_library_dir
+from .libraries import (
+    library_concept_files,
+    load_library,
+    resolve_library_dir,
+    validate_authoring_lexical_features,
+)
 
 
 def _resolve_track_library(track_root: Path) -> tuple[str, Path, Path] | None:
@@ -84,6 +89,9 @@ def load_inventory(path: Path) -> CourseInventoryAuthoringSource:
                     "concept_sets": local_raw.get("concept_sets") or [],
                 }
             )
+            feature_issues = validate_authoring_lexical_features(local_path, manifest, local_source)
+            if feature_issues:
+                raise ValueError("; ".join(issue.message for issue in feature_issues))
             level = local_path.parent.name if local_path.parent != root else None
             if level:
                 for group in local_source.concept_sets:

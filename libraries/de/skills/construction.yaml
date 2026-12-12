@@ -16,6 +16,12 @@ concept_sets:
     verb: <VERB, lemma=arbeiten>
     als: als
     job: <NOUN>
+    practice:
+    - verb
+    - als
+    - job
+    slots:
+      Beruf: job
 - name: Volle Stunden angeben
   kind: skill
   skill:
@@ -32,11 +38,23 @@ concept_sets:
     ist: ist
     num: <NUM>
     uhr: Uhr
+    practice:
+    - es
+    - ist
+    - num
+    - uhr
+    slots:
+      Zahl: num
   - id: uhr
     text: <Zahl> Uhr
     pattern: uhr -[nummod]-> num; num << uhr
     num: <NUM>
     uhr: Uhr
+    practice:
+    - num
+    - uhr
+    slots:
+      Zahl: num
 - name: Beschwerden mit haben ausdrücken
   kind: skill
   skill:
@@ -51,7 +69,13 @@ concept_sets:
     pattern: verb -[obj]-> symptom; verb << symptom
     verb: habe/hast/hat/haben/habt
     symptom: Kopfschmerzen/Bauchschmerzen/Schmerzen/Fieber/Husten/Schnupfen
-    text: <Beschwerde> haben
+    text: haben <Beschwerde>
+    decomposition: '[haben](concept:haben) <Beschwerde>'
+    practice:
+    - verb
+    - symptom
+    slots:
+      Beschwerde: symptom
 - name: Eine Vorliebe mit mögen ausdrücken
   kind: skill
   skill:
@@ -69,6 +93,11 @@ concept_sets:
     pattern: verb -[obj]-> item; verb << item
     verb: mag/magst/mögen/mögt
     item: <NOUN|PROPN|PRON>
+    practice:
+    - verb
+    - item
+    slots:
+      Akkusativ: item
 - name: Die Herkunft mit kommen aus angeben
   kind: skill
   skill:
@@ -89,6 +118,12 @@ concept_sets:
     verb: <VERB, lemma=kommen>
     aus: aus
     place: <PROPN|NOUN>
+    practice:
+    - verb
+    - aus
+    - place
+    slots:
+      Land: place
 - name: Eine Eigenschaft mit sein nennen
   kind: skill
   skill:
@@ -106,6 +141,13 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     ist: ist
     adj: <ADJ|ADV>
+    practice:
+    - subject
+    - ist
+    - adj
+    slots:
+      Subjekt: subject
+      Adjektiv: adj
 - name: Uhrzeiten mit Stunden und Minuten angeben
   kind: skill
   skill:
@@ -121,6 +163,12 @@ concept_sets:
     hour: <NUM>
     uhr: Uhr
     minute: <NUM>
+    practice:
+    - hour
+    - uhr
+    - minute
+    slots:
+      Zahl: hour
 - name: Relative Uhrzeiten mit halb und Viertel angeben
   kind: skill
   skill:
@@ -138,6 +186,11 @@ concept_sets:
       - halb -[nmod|nummod|dep]-> num; halb << num
     halb: halb
     num: <NUM>
+    practice:
+    - halb
+    - num
+    slots:
+      Zahl: num
   - id: viertel-vor
     text: Viertel vor <Zahl>
     sense: fünfzehn Minuten vor der genannten vollen Stunde
@@ -145,6 +198,12 @@ concept_sets:
     viertel: Viertel
     vor: vor
     num: <NUM>
+    practice:
+    - viertel
+    - vor
+    - num
+    slots:
+      Zahl: num
   - id: viertel-nach
     text: Viertel nach <Zahl>
     sense: fünfzehn Minuten nach der genannten vollen Stunde
@@ -152,6 +211,12 @@ concept_sets:
     viertel: Viertel
     nach: nach
     num: <NUM>
+    practice:
+    - viertel
+    - nach
+    - num
+    slots:
+      Zahl: num
 - name: Persönliche Angaben erfragen
   kind: skill
   skill:
@@ -170,6 +235,12 @@ concept_sets:
     wie: wie
     ist: ist
     item: <NOUN|PROPN>
+    practice:
+    - wie
+    - ist
+    - item
+    slots:
+      Angabe im Nominativ: item
 - name: Namen und Nummern zuordnen
   kind: skill
   skill:
@@ -185,12 +256,26 @@ concept_sets:
     label: <NOUN>
     ist: ist
     name: <PROPN|NOUN>
+    practice:
+    - label
+    - ist
+    - name
+    slots:
+      Namensangabe im Nominativ: label
+      Name: name
   - id: ist-2
     text: <Nummernangabe im Nominativ> ist <Ziffernfolge>
     pattern: value -[nsubj]-> label; value -[cop]-> ist; label << ist; ist << value
     label: <NOUN>
     ist: ist
     value: <NUM|NOUN|PROPN>
+    practice:
+    - label
+    - ist
+    - value
+    slots:
+      Nummernangabe im Nominativ: label
+      Ziffernfolge: value
 - name: Einem relativen Tag einen Wochentag zuordnen
   kind: skill
   skill:
@@ -210,6 +295,13 @@ concept_sets:
     ref: <ADV|NOUN>
     ist: ist
     weekday: <NOUN|PROPN>
+    practice:
+    - ref
+    - ist
+    - weekday
+    slots:
+      Tagesbezug: ref
+      Wochentag ohne Artikel: weekday
 - name: Eine andere Person mit heißen benennen
   kind: skill
   skill:
@@ -227,6 +319,13 @@ concept_sets:
     person: <NOUN|PROPN|PRON>
     verb: heißt
     name: <PROPN|NOUN>
+    practice:
+    - person
+    - verb
+    - name
+    slots:
+      Personenbezeichnung im Nominativ Singular: person
+      Name: name
 - name: Den Namen einer anderen Person erfragen
   kind: skill
   skill:
@@ -244,6 +343,12 @@ concept_sets:
     wie: wie
     verb: heißt
     person: <NOUN|PROPN|PRON>
+    practice:
+    - wie
+    - verb
+    - person
+    slots:
+      Personenbezeichnung im Nominativ Singular: person
 - name: Einen Ort mit wo ist lokalisieren
   kind: skill
   skill:
@@ -263,6 +368,12 @@ concept_sets:
     wo: wo
     ist: ist
     place: <NOUN|PROPN>
+    practice:
+    - wo
+    - ist
+    - place
+    slots:
+      Gesuchter Ort im Nominativ Singular: place
 - name: Verb mit Akkusativobjekt
   kind: skill
   skill:
@@ -274,7 +385,13 @@ concept_sets:
     pattern: verb -[obj]-> object
     verb: <VERB|AUX>
     object: <NOUN|PROPN|PRON>
-    text: <Verb> + <Akkusativobjekt>
+    text: <Verb> <Akkusativobjekt>
+    practice:
+    - verb
+    - object
+    slots:
+      Verb: verb
+      Akkusativobjekt: object
 - name: Empfänger und Sache bei geben und schicken
   kind: skill
   skill:
@@ -288,18 +405,14 @@ concept_sets:
     text: geben <Dativ> <Akkusativ>
     sense: eine empfangende Person im Dativ und die übergebene Sache im Akkusativ verbinden
     decomposition: '[geben](concept:de2-geben) <Dativ> <Akkusativ>'
-    pattern: verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    construction: de.ditransitive-dat-acc
     verb: gebe/gibst/gibt/geben/gebt/gegeben/gab
-    dat: <NOUN|PROPN|PRON>
-    acc: <NOUN|PROPN|PRON>
   - id: de2-schicken-dat-acc
     text: schicken <Dativ> <Akkusativ>
     sense: eine empfangende Person im Dativ und die gesendete Sache im Akkusativ verbinden
     decomposition: '[schicken](concept:de2-schicken) <Dativ> <Akkusativ>'
-    pattern: verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    construction: de.ditransitive-dat-acc
     verb: schicke/schickst/schickt/schicken/geschickt
-    dat: <NOUN|PROPN|PRON>
-    acc: <NOUN|PROPN|PRON>
 - name: Helfen mit Dativ
   kind: skill
   skill:
@@ -317,6 +430,11 @@ concept_sets:
     pattern: verb -[obl:arg|iobj]-> dat
     verb: helfe/hilfst/hilft/helfen/helft/geholfen
     dat: <NOUN|PROPN|PRON>
+    practice:
+    - verb
+    - dat
+    slots:
+      Dativ: dat
 - name: Person und Gegenstand bei zeigen
   kind: skill
   skill:
@@ -330,10 +448,8 @@ concept_sets:
     text: zeigen <Dativ> <Akkusativ>
     sense: eine betrachtende Person im Dativ mit dem gezeigten Gegenstand im Akkusativ verbinden
     decomposition: '[zeigen](concept:de2-zeigen) <Dativ> <Akkusativ>'
-    pattern: verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    construction: de.ditransitive-dat-acc
     verb: zeige/zeigst/zeigt/zeigen/gezeigt
-    dat: <NOUN|PROPN|PRON>
-    acc: <NOUN|PROPN|PRON>
 - name: Eine notwendige Handlung mit müssen ausdrücken
   skill:
     type: construction
@@ -347,9 +463,8 @@ concept_sets:
     id: de2-muessen-inf
     text: <Form von müssen> <Infinitiv>
     sense: eine praktische notwendige Handlung ausdrücken
-    pattern: action -[aux]-> modal
+    construction: de.modal-infinitive
     modal: muss/musst/müssen/müsst/musste/mussten
-    action: <VERB, VerbForm=Inf>
 - name: Eine Erlaubnis mit dürfen ausdrücken
   skill:
     type: construction
@@ -363,9 +478,8 @@ concept_sets:
     id: de2-duerfen-inf
     text: <Form von dürfen> <Infinitiv>
     sense: eine erlaubte Handlung ausdrücken oder nach Erlaubnis fragen
-    pattern: action -[aux]-> modal
+    construction: de.modal-infinitive
     modal: darf/darfst/dürfen/dürft
-    action: <VERB, VerbForm=Inf>
 - name: Verbot und fehlende Pflicht unterscheiden
   skill:
     type: construction
@@ -383,6 +497,13 @@ concept_sets:
     modal: darf/darfst/dürfen/dürft
     neg: nicht
     action: <VERB, VerbForm=Inf>
+    practice:
+    - modal
+    - neg
+    - action
+    slots:
+      Form von dürfen: modal
+      Infinitiv: action
   - kind: skill
     id: de2-nicht-muessen
     text: <Form von müssen> nicht <Infinitiv>
@@ -391,6 +512,13 @@ concept_sets:
     modal: muss/musst/müssen/müsst
     neg: nicht
     action: <VERB, VerbForm=Inf>
+    practice:
+    - modal
+    - neg
+    - action
+    slots:
+      Form von müssen: modal
+      Infinitiv: action
 - name: Eine feste Absicht mit wollen ausdrücken
   skill:
     type: construction
@@ -404,9 +532,8 @@ concept_sets:
     id: de2-wollen-inf
     text: <Form von wollen> <Infinitiv>
     sense: eine beabsichtigte Handlung ausdrücken
-    pattern: action -[aux]-> modal
+    construction: de.modal-infinitive
     modal: will/willst/wollen/wollt
-    action: <VERB, VerbForm=Inf>
 - name: Den erwarteten Gegenstand bei warten angeben
   skill:
     type: construction
@@ -425,6 +552,12 @@ concept_sets:
     verb: warte/wartest/wartet/warten/gewartet
     auf: auf
     target: <NOUN|PROPN|PRON>
+    practice:
+    - verb
+    - auf
+    - target
+    slots:
+      Akkusativ: target
 - name: Ein Interessengebiet mit für anschließen
   skill:
     type: construction
@@ -445,6 +578,14 @@ concept_sets:
     refl: mich/uns/dich/sich
     fuer: für
     topic: <NOUN|PROPN|PRON>
+    practice:
+    - verb
+    - refl
+    - fuer
+    - topic
+    slots:
+      Reflexivpronomen: refl
+      Akkusativ: topic
 - name: Eine spätere Handlung zusagen oder vorhersagen
   skill:
     type: construction
@@ -459,9 +600,8 @@ concept_sets:
     id: de2-werden-inf
     text: <Form von werden> <Infinitiv>
     sense: eine zukünftige Zusage oder Vorhersage mit werden und finalem Infinitiv ausdrücken
-    pattern: action -[aux]-> modal
+    construction: de.modal-infinitive
     modal: werde/wirst/wird/werden/werdet
-    action: <VERB, VerbForm=Inf>
 - name: Die betroffene Sache als Subjekt darstellen
   skill:
     type: construction
@@ -483,6 +623,13 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     aux: wird/werden
     participle: <VERB, VerbForm=Part>
+    practice:
+    - subject
+    - aux
+    - participle
+    slots:
+      Subjekt: subject
+      Partizip II: participle
 - name: Den erreichten Zustand einer Sache beschreiben
   skill:
     type: construction
@@ -503,7 +650,14 @@ concept_sets:
       aux; aux << participle
     subject: <NOUN|PROPN|PRON>
     aux: ist/sind
-    participle: <VERB, VerbForm=Part>
+    participle: <VERB|ADJ, VerbForm=Part>
+    practice:
+    - subject
+    - aux
+    - participle
+    slots:
+      Subjekt: subject
+      Partizip II: participle
 - name: Wetter mit Eigenschaften beschreiben
   kind: skill
   skill:
@@ -521,6 +675,12 @@ concept_sets:
     es: es
     ist: ist
     adj: <ADJ>
+    practice:
+    - es
+    - ist
+    - adj
+    slots:
+      Wetteradjektiv: adj
 - name: Kurze Anweisungen im Infinitiv
   kind: skill
   skill:
@@ -538,6 +698,13 @@ concept_sets:
     bitte: bitte
     item: <NOUN|PROPN>
     verb: <VERB, VerbForm=Inf>
+    practice:
+    - bitte
+    - item
+    - verb
+    slots:
+      Akkusativ: item
+      Infinitiv: verb
 - name: Menge und Wareninhalt verbinden
   kind: skill
   skill:
@@ -558,6 +725,12 @@ concept_sets:
       - measure -[nmod|appos|dep|conj]-> item; measure << item
     measure: Kilo/Liter/Packung/Packungen/Flasche/Flaschen/Glas/Gläser/Tasse/Tassen/Stück/Gramm/Pfund/Dose/Dosen
     item: <NOUN>
+    practice:
+    - measure
+    - item
+    slots:
+      Mengenangabe: measure
+      Wareninhalt: item
 - name: Höflich bestellen
   kind: skill
   skill:
@@ -573,6 +746,13 @@ concept_sets:
     gern: gern/gerne
     item: <NOUN|PROPN>
     id: ich-haette-gern
+    practice:
+    - ich
+    - verb
+    - gern
+    - item
+    slots:
+      Speise oder Getränk: item
 - name: Höflich um etwas bitten
   kind: skill
   skill:
@@ -588,6 +768,11 @@ concept_sets:
     pattern: item -[appos|advmod|discourse|dep]-> bitte; item << bitte
     item: <NOUN|PROPN>
     bitte: bitte
+    practice:
+    - item
+    - bitte
+    slots:
+      Sache: item
 - name: Einen Termin mit passt es um ... Uhr vorschlagen
   kind: skill
   skill:
@@ -606,6 +791,14 @@ concept_sets:
     um: um
     num: <NUM>
     uhr: Uhr
+    practice:
+    - verb
+    - es
+    - um
+    - num
+    - uhr
+    slots:
+      Zahl: num
 - name: Nach dem Weg mit wie komme ich zu fragen
   kind: skill
   skill:
@@ -627,3 +820,11 @@ concept_sets:
     ich: ich
     prep: zum/zur
     dest: <NOUN|PROPN>
+    practice:
+    - wie
+    - verb
+    - ich
+    - prep
+    - dest
+    slots:
+      Ziel: dest

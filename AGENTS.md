@@ -38,9 +38,11 @@ tooling gap rather than editing course YAML directly. See
   in `refactor.py` behind an operation wrapper.
 - Inventory operations must report affected audit checks so their saved results
   become stale when relevant content changes.
-- Keep task, task-material, lesson, and exercise audit checks independently
-  versioned. Task checks must not embed lesson or exercise payloads; use the
-  task-related check index for bounded vertical discovery.
+- Consolidate task, task-material, lesson, and exercise semantic audit into one
+  holistic walkthrough check per task (`task:<level>:<task_id>`) and one per
+  Vocab Pack (`vocab_pack:<level>:<pack_id>`), while keeping object-level
+  finding `object_ref`s (`task:...`, `task_material:...`, `lesson:...`,
+  `exercise:...`, `vocab_pack:...`).
 - Audit trail is git. Operations do not snapshot or roll back; if an apply
   fails mid-stream, recover with git.
 
@@ -87,11 +89,12 @@ Skill types are `function_words`, `morphology`, `syntax`, `clause_linking`,
 Sets, not lexical Skills. Orthography is a Concept kind, not a Skill type;
 phonology is not yet supported.
 
-**Tasks** describe one observable learner outcome. A task may own one `core`,
-one `perform` or `role_play`, and optional `expansion` lessons in that order.
+**Tasks** describe one observable learner outcome. A task may own one `core`
+and one `perform` or `role_play` lesson in that order; optional off-spine
+topical and exam vocabulary lives in level `vocab_packs`.
 Named Listening and Video lessons may precede Perform/Role Play or occur later.
 Video requires a YouTube URL; comprehension questions are optional and no Concepts are required.
-Core and Expansion lessons own Concept targets and exercises; Perform is
+Core lessons and optional Vocab Packs own Concept targets and exercises; Perform is
 scripted while Role Play is open.
 A listening-focused task may use Listening with comprehension questions instead
 of Perform or Role Play; its outcome must describe receptive understanding.
@@ -107,9 +110,11 @@ semantic audit, and filesystem source validation. Canonical semantic rules live
 in the machine-readable `src/openl2/courses/course_rulebook/` package. The author
 guide is `docs/authoring-a-course.md`.
 
-Jetway publication must run static validation and publication readiness before
-authentication or network writes. Readiness findings are also exposed through
-MCP validation groups and the course viewer.
+Jetway publication must run static validation and publication readiness
+(including fresh `task` and `vocab_pack` semantic walkthrough audits with no
+unresolved `error` findings) before authentication or network writes. CLI
+`openl2-course validate` warns on unchecked/stale `task` and `vocab_pack`
+audits by default and fails when `--require-audit` is passed.
 
 **Authoring quality rules** use the same course rulebook as semantic audit.
 Concept proposal guidance and dictionary evidence are returned by
@@ -127,13 +132,15 @@ the bounded model, transfer examples and teaching evidence. This guide maps to
 the canonical audit rules rather than defining a competing rule set.
 
 **Audit runtime invariants** keep one independently versioned result per
-semantic boundary. Address tasks by task ID, lessons by lesson type or
-Expansion name, and exercises by authored exercise ID; positional indexes are
-only a legacy fallback for unsaved or older ID-less input. Skill-cluster review
-is one track-wide check. Resolve finding freshness in batches when returning a
-list or building validation issues, and keep finding identity independent of
-human-readable message wording. MCP preparation uses scope-aware page defaults
-and caps; `limit=0` selects the default for the requested scope.
+semantic boundary (`concept`, `concept_set`, `skill`, `skill_cluster`, `task`,
+`vocab_pack`, `level`, `course`). Within a consolidated `task` walkthrough
+check, address lessons by lesson type or media lesson name and exercises by
+authored exercise ID; positional indexes are only a legacy fallback for unsaved
+or older ID-less input. Skill-cluster review is one track-wide check. Resolve
+finding freshness in batches when returning a list or building validation
+issues, and keep finding identity independent of human-readable message wording.
+MCP preparation uses scope-aware page defaults and caps; `limit=0` selects the
+default for the requested scope.
 
 Keep function procedures, cross-package enforcement coverage, security
 contracts, and unresolved implementation questions with their implementation

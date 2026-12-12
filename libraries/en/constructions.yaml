@@ -1,0 +1,263 @@
+constructions:
+- id: en.quantified-noun-phrase
+  params: [art, quant, noun]
+  pattern: noun -[det]-> art; noun -[amod]-> quant; art < quant; quant << noun
+  practice: [art, quant]
+  slots:
+    noun: noun
+- id: en.degree-quantified-noun-phrase
+  params: [deg, quant, noun]
+  pattern: noun -[amod|det]-> quant; quant -[advmod]-> deg; deg < quant; quant << noun
+  practice: [deg, quant]
+  slots:
+    noun: noun
+- id: en.prepositional-phrase
+  params: [preposition, object, governor]
+  pattern:
+    any_of:
+    - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+    - object -[case]-> preposition; preposition << object
+  practice: [preposition]
+  slots:
+    object: object
+- id: en.copula-declarative
+  params: [subject, copula]
+  pattern: predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject << copula
+  fixed_roles:
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  practice: [copula]
+  slots:
+    subject: subject
+    predicate: predicate
+- id: en.copula-declarative-alt
+  params: [subject, copula, predicate]
+  pattern:
+    any_of:
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; subject << copula
+    - copula -[nsubj|nsubj:pass]-> subject; subject << copula
+  practice: [copula]
+  slots:
+    subject: subject
+    predicate: predicate
+- id: en.copula-negation
+  params: [subject, copula]
+  pattern:
+    any_of:
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> copula; predicate -[advmod]-> neg; subject << copula; copula << neg
+    - copula -[nsubj]-> subject; copula -[advmod]-> neg; subject << copula; copula << neg
+  fixed_roles:
+    neg: not
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  practice: [copula, neg]
+  slots:
+    subject: subject
+    predicate: predicate
+- id: en.copula-inversion-question
+  params: [copula, subject, complement]
+  pattern:
+    any_of:
+    - complement -[cop|aux|aux:pass]-> copula; complement -[nsubj|nsubj:pass]-> subject; copula << subject; subject << complement
+    - copula -[nsubj|nsubj:pass]-> subject; copula << subject
+  practice: [copula]
+  slots:
+    subject: subject
+    complement: complement
+- id: en.wh-copula-inversion
+  params: [copula, subject]
+  pattern: question -[cop|aux|aux:pass]-> copula; question -[nsubj|nsubj:pass]-> subject; question << copula; copula << subject
+  fixed_roles:
+    question: <PRON|ADV|DET|ADJ>
+  practice: [question, copula]
+  slots:
+    subject: subject
+- id: en.auxiliary-negation
+  params: [subject, auxiliary, predicate]
+  pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+  fixed_roles:
+    negative: not
+  practice: [auxiliary, negative]
+  slots:
+    subject: subject
+    predicate: predicate
+- id: en.auxiliary-inversion-question
+  params: [auxiliary, subject]
+  pattern: verb -[aux]-> auxiliary; verb -[nsubj]-> subject; auxiliary << subject; subject << verb
+  fixed_roles:
+    verb: <VERB, VerbForm=Inf>
+  practice: [auxiliary]
+  slots:
+    subject: subject
+    verb: verb
+- id: en.possessive-determiner-phrase
+  params: [possessor]
+  pattern: noun -[nmod:poss]-> possessor; possessor << noun
+  fixed_roles:
+    noun: <NOUN|PROPN>
+  practice: [possessor]
+  slots:
+    noun: noun
+- id: en.article-noun-phrase
+  params: [article, noun]
+  pattern: noun -[det]-> article; article << noun
+  practice: [article]
+  slots:
+    noun: noun
+- id: en.present-simple-affirmative
+  params: [subject, verb]
+  pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _; ! verb -[advmod]-> not/n't
+  practice: [verb]
+  slots:
+    subject: subject
+    verb: verb
+- id: en.subject-verb-agreement
+  params: [subject, verb]
+  pattern: verb -[nsubj]-> subject; subject << verb
+  practice: [verb]
+  slots:
+    subject: subject
+    verb: verb
+- id: en.superlative-phrase
+  params: [quality]
+  pattern:
+    any_of:
+    - quality -[det]-> article; article << quality
+    - noun -[det]-> article; noun -[amod]-> quality; article << quality; quality << noun
+  fixed_roles:
+    article: the
+    noun: <NOUN|PROPN>
+  practice: [article, quality]
+  slots:
+    noun: noun
+- id: en.modal-affirmative
+  params: [auxiliary]
+  pattern:
+    any_of:
+    - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
+    - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
+  fixed_roles:
+    subject: <NOUN|PROPN|PRON>
+    action: <VERB, VerbForm=Inf>
+  practice: [auxiliary]
+  slots:
+    action: action
+- id: en.modal-question
+  params: [modal, subject]
+  pattern: action -[aux]-> modal; action -[nsubj]-> subject; modal << subject; subject << action
+  fixed_roles:
+    action: <VERB, VerbForm=Inf>
+  practice: [modal]
+  slots:
+    subject: subject
+    action: action
+- id: en.headed-prepositional-complement
+  params: [marker, head, object]
+  pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+  practice: [marker]
+  slots:
+    object: object
+- id: en.going-to-plan
+  params: [subject, auxiliary]
+  pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]-> to; subject << auxiliary; auxiliary << going; going << to; to << action; ! going -[advmod]-> not/n't
+  fixed_roles:
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+  practice: [auxiliary, going, to]
+  slots:
+    action: action
+- id: en.going-to-negation
+  params: [subject, auxiliary]
+  pattern: going -[nsubj]-> subject; going -[aux]-> auxiliary; going -[xcomp]-> action; action -[mark]-> to; subject << auxiliary; auxiliary << going; going << to; to << action; going -[advmod]-> negative; auxiliary << negative; negative << going
+  fixed_roles:
+    negative: not
+    going: going
+    to: to
+    action: <VERB, VerbForm=Inf>
+  practice: [auxiliary, negative, going, to]
+  slots:
+    action: action
+- id: en.will-future
+  params: [subject, auxiliary]
+  pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary << action
+  fixed_roles:
+    action: <VERB, VerbForm=Inf>
+  practice: [auxiliary]
+  slots:
+    action: action
+- id: en.simple-passive
+  params: [subject, auxiliary]
+  pattern: predicate -[nsubj:pass]-> subject; predicate -[aux:pass]-> auxiliary; subject << auxiliary; auxiliary << predicate
+  fixed_roles:
+    predicate: <VERB, VerbForm=Part, Tense=Past>
+  practice: [auxiliary, predicate]
+  slots:
+    subject: subject
+    predicate: predicate
+- id: en.defining-relative-clause
+  params: [relative]
+  pattern:
+    any_of:
+    - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative; relative << singularform
+    - plural -[acl:relcl]-> pluralform; pluralform -[nsubj]-> relative; plural << relative; relative << pluralform
+    - head -[acl:relcl]-> pastform; pastform -[nsubj]-> relative; head << relative; relative << pastform
+  fixed_roles:
+    head: <NOUN|PROPN|PRON>
+    pastform: <VERB, VerbForm=Fin, Tense=Past>
+    plural: <NOUN|PROPN|PRON, effective_number=Plur>
+    pluralform: <VERB, VerbForm=Fin, Tense=Pres>
+    singular: <NOUN|PROPN|PRON, effective_number=Sing>
+    singularform: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+  practice: [relative]
+  slots:
+    antecedent: head
+- id: en.verb-to-infinitive
+  params: [head]
+  pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head << to
+  fixed_roles:
+    to: to
+    action: <VERB, VerbForm=Inf>
+  practice: [head, to]
+  slots:
+    action: action
+- id: en.wh-adverb-question
+  params: [wh]
+  pattern:
+    any_of:
+    - head -[advmod]-> wh; wh << head
+    - wh -[cop]-> copula; wh << copula
+  fixed_roles:
+    head: <VERB|ADJ|ADV|NOUN|PRON|NUM>
+    copula: <AUX>
+  practice: [wh]
+  slots:
+    head: head
+- id: en.time-preposition-phrase
+  params: [marker, period]
+  pattern: period -[case]-> marker; marker << period
+  practice: [marker]
+  slots:
+    period: period
+- id: en.part-of-day-phrase
+  params: [period]
+  pattern: period -[case]-> prep; period -[det]-> det; prep < det; det < period
+  fixed_roles:
+    prep: in
+    det: the
+  practice: [prep, det, period]
+- id: en.quantifier-of-group
+  params: [quantifier]
+  pattern: quantifier -[obl|nmod]-> group; group -[case]-> of; quantifier << of; of << group
+  fixed_roles:
+    of: of
+    group: <NOUN|PROPN|PRON>
+  practice: [quantifier, of]
+  slots:
+    group: group
+- id: en.existential-there
+  params: [copula, noun]
+  pattern: copula -[expl]-> there; copula -[nsubj]-> noun; there << copula; copula << noun
+  fixed_roles:
+    there: there
+  practice: [there, copula]
+  slots:
+    noun: noun

@@ -16,6 +16,9 @@ concept_sets:
     sono: sono
     le: le
     ora: <NUM|NOUN>
+    practice: [sono, le]
+    slots:
+      ora plurale: ora
   - id: e-luna
     text: è l’una
     sense: indica l’ora una
@@ -23,6 +26,7 @@ concept_sets:
     e: <AUX|VERB, lemma=essere>
     l: l'/l’
     una: una
+    practice: [e, l, una]
   - id: mezza
     text: <numero ora> e mezza
     sense: indica trenta minuti dopo l’ora nominata; anche e mezzo è una variante
@@ -31,6 +35,9 @@ concept_sets:
     ora: <NUM|NOUN>
     e: e
     mezza: mezza/mezzo
+    practice: [e, mezza]
+    slots:
+      numero ora: ora
 - name: Necessità con avere bisogno
   kind: skill
   skill:
@@ -48,6 +55,9 @@ concept_sets:
     bisogno: bisogno
     di: di/del/della/dell'/dei/degli/delle
     item: <NOUN|PROPN|PRON>
+    practice: [verb, bisogno, di]
+    slots:
+      gruppo nominale: item
   - id: bisogno-infinito
     text: avere bisogno di <infinito>
     sense: esprimere la necessità di compiere un’azione, con lo stesso soggetto per
@@ -59,6 +69,9 @@ concept_sets:
     bisogno: bisogno
     di: di
     inf: <VERB, VerbForm=Inf>
+    practice: [verb, bisogno, di, inf]
+    slots:
+      infinito: inf
 - name: Divieto con vietato
   kind: skill
   skill:
@@ -75,6 +88,9 @@ concept_sets:
       - inf -[amod|advmod]-> vietato; vietato << inf
     vietato: vietato
     inf: <VERB, VerbForm=Inf>
+    practice: [vietato, inf]
+    slots:
+      infinito: inf
 - name: Tempo atmosferico con fare
   kind: skill
   skill:
@@ -90,6 +106,7 @@ concept_sets:
       - temp -[cop]-> verb; verb < temp
     verb: fa
     temp: caldo
+    practice: [verb, temp]
   - id: fa-freddo
     text: fa freddo
     sense: esprime temperatura bassa nell’ambiente
@@ -99,6 +116,7 @@ concept_sets:
       - temp -[cop]-> verb; verb < temp
     verb: fa
     temp: freddo
+    practice: [verb, temp]
 - name: Capacità con sapere
   kind: skill
   skill:
@@ -110,12 +128,8 @@ concept_sets:
     sense: collega sapere a un’azione all’infinito, senza preposizione, per esprimere
       un’abilità dello stesso soggetto
     decomposition: '[sapere](concept:sapere-capacita) <infinito>'
-    pattern:
-      any_of:
-      - inf -[aux]-> modal; modal << inf
-      - modal -[xcomp|ccomp]-> inf; modal << inf
+    construction: it.modal-infinitive
     modal: <AUX|VERB, lemma=sapere>
-    inf: <VERB, VerbForm=Inf>
 - name: Volere con infinito
   kind: skill
   skill:
@@ -127,12 +141,8 @@ concept_sets:
     sense: esprimere il desiderio di compiere un’azione con lo stesso soggetto e l’infinito
       diretto senza preposizione
     decomposition: '[volere](concept:volere) <infinito>'
-    pattern:
-      any_of:
-      - inf -[aux]-> modal; modal << inf
-      - modal -[xcomp|ccomp]-> inf; modal << inf
+    construction: it.modal-infinitive
     modal: <AUX|VERB, lemma=volere>
-    inf: <VERB, VerbForm=Inf>
 - name: Potere con infinito
   kind: skill
   skill:
@@ -144,12 +154,8 @@ concept_sets:
     sense: regge direttamente l’infinito senza preposizione; lo stesso soggetto ha
       la possibilità o il permesso di compiere l’azione
     decomposition: '[potere](concept:it2-potere) <infinito>'
-    pattern:
-      any_of:
-      - inf -[aux]-> modal; modal << inf
-      - modal -[xcomp|ccomp]-> inf; modal << inf
+    construction: it.modal-infinitive
     modal: <AUX|VERB, lemma=potere>
-    inf: <VERB, VerbForm=Inf>
 - name: Dovere con infinito
   kind: skill
   skill:
@@ -161,12 +167,8 @@ concept_sets:
     sense: regge direttamente l’infinito senza preposizione; lo stesso soggetto ha
       l’obbligo o la necessità di compiere l’azione
     decomposition: '[dovere](concept:it2-dovere) <infinito>'
-    pattern:
-      any_of:
-      - inf -[aux]-> modal; modal << inf
-      - modal -[xcomp|ccomp]-> inf; modal << inf
+    construction: it.modal-infinitive
     modal: <AUX|VERB, lemma=dovere>
-    inf: <VERB, VerbForm=Inf>
 - name: Mandare qualcosa a un destinatario
   kind: skill
   skill:
@@ -183,6 +185,10 @@ concept_sets:
     msg: <NOUN|PRON>
     a: a/al/alla/all'/all’/ai/agli/alle
     rec: <PROPN|NOUN|PRON>
+    practice: [verb, a]
+    slots:
+      messaggio: msg
+      persona: rec
 - name: Telefonare a una persona
   kind: skill
   skill:
@@ -198,6 +204,9 @@ concept_sets:
     verb: <VERB, lemma=telefonare>
     a: a/al/alla/all'/all’/ai/agli/alle
     rec: <PROPN|NOUN|PRON>
+    practice: [verb, a]
+    slots:
+      persona: rec
 - name: Confrontare qualità
   kind: skill
   skill:
@@ -213,6 +222,10 @@ concept_sets:
     adj: <ADJ|ADV>
     di: di/del/dello/della/dell'/dell’/dei/degli/delle
     term: <NOUN|PROPN|PRON|ADJ>
+    practice: [piu, adj, di]
+    slots:
+      aggettivo: adj
+      termine di paragone: term
   - id: it2-compless
     text: meno <aggettivo> di <termine di paragone>
     sense: confronto di minoranza relativo alla qualità espressa dall’aggettivo
@@ -222,6 +235,10 @@ concept_sets:
     adj: <ADJ|ADV>
     di: di/del/dello/della/dell'/dell’/dei/degli/delle
     term: <NOUN|PROPN|PRON|ADJ>
+    practice: [meno, adj, di]
+    slots:
+      aggettivo: adj
+      termine di paragone: term
 - name: Andare a svolgere un’attività
   kind: skill
   skill:
@@ -233,6 +250,10 @@ concept_sets:
     sense: esprime uno spostamento per svolgere l’attività indicata
     pattern: verb -[xcomp|ccomp|advcl]-> inf; inf -[mark|case]-> a; verb << a; a <<
       inf
-    verb: vado/vai/va/andiamo/andate/vanno/andare/andato/andata/andati
+    verb: <VERB, lemma=andare>
     a: a
     inf: <VERB, VerbForm=Inf>
+    practice: [verb, a, inf]
+    slots:
+      forma di andare: verb
+      infinito: inf

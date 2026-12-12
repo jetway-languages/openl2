@@ -11,7 +11,7 @@ import pytest
 import yaml
 from openl2.courses.analysis_store import AnalysisResolution, AnalysisStore, TextLocation
 from openl2.courses.annotation_validation import validate_annotation
-from openl2.courses.audit_checks import AuditCheckResult, exercise_check_id, prepare_audit_check, submit_audit_result
+from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result, task_check_id
 from openl2.courses.check_findings import describe_finding
 from openl2.courses.course_progress import ConceptCounts, course_progress
 from openl2.courses.exports.compiler import compile_level_export
@@ -53,7 +53,7 @@ def office_location(root):
 def test_real_transport_validates_canonical_legacy_and_nested_computed_fields(demo_copy, tmp_path):
     workspace = _workspace_from_path(demo_copy)
     address = office_location(demo_copy)
-    check = prepare_audit_check(workspace, exercise_check_id('main', address.task_id, 'OFFICE'))
+    check = prepare_audit_check(workspace, task_check_id('main', address.task_id))
     submit_audit_result(workspace, AuditCheckResult(check_id=check.check_id, expected_revision=check.revision))
     material = text_context(_workspace_from_path(demo_copy), address)
     original = material.linguistic_analysis.analysis
@@ -117,7 +117,8 @@ def test_real_transport_validates_canonical_legacy_and_nested_computed_fields(de
             await call('apply_text_analysis_correction', location=address.model_dump(mode='json'), analysis=None,
                 reason='Transport regression: discard correction',
                 expected_content_hash=state['content_hash'], expected_analysis_revision=state['linguistic_analysis']['analysis_revision'])
-            # Selecting an unreviewed example must not approve it.
+            # Selecting an unreviewed example must not approve the task walkthrough.
+            await call('clear_audit_results', results=[{'check_id': check.check_id, 'expected_revision': check.revision}])
             unreviewed = address.model_copy(update={'exercise_id':'OWN-LOCATION'})
             preview = await call('get_text_annotation_candidates', text='I am at the cafe.',
                 location=unreviewed.model_dump(mode='json'), analyzer='exact')

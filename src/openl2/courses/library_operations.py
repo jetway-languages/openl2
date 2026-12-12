@@ -56,7 +56,7 @@ class MoveLibrarySkillToLocalOp(BaseModel):
 
 
 class UpdateLibraryConceptOp(BaseModel):
-    """Update display text, sense, or UD pattern fields on a shared library concept."""
+    """Update display text, sense, lexical features, practice/slots, examples, or UD pattern fields on a shared library concept."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -66,6 +66,10 @@ class UpdateLibraryConceptOp(BaseModel):
     sense: str | None = None
     pattern: str | dict[str, list[str]] | None = None
     roles: dict[str, str] | None = None
+    features: dict[str, str] | None = None
+    practice: list[str] | None = None
+    slots: dict[str, str] | None = None
+    examples: dict[str, list[str]] | None = None
 
 
 LibraryOperation = Annotated[
@@ -443,6 +447,30 @@ class LibraryWorkspace:
                         if op.roles is not None:
                             for role_name, role_spec in op.roles.items():
                                 c[role_name] = role_spec
+                            modified = True
+                        if op.features is not None:
+                            if op.features:
+                                c["features"] = dict(op.features)
+                            else:
+                                c.pop("features", None)
+                            modified = True
+                        if op.practice is not None:
+                            if op.practice:
+                                c["practice"] = list(op.practice)
+                            else:
+                                c.pop("practice", None)
+                            modified = True
+                        if op.slots is not None:
+                            if op.slots:
+                                c["slots"] = dict(op.slots)
+                            else:
+                                c.pop("slots", None)
+                            modified = True
+                        if op.examples is not None:
+                            if op.examples:
+                                c["examples"] = dict(op.examples)
+                            else:
+                                c.pop("examples", None)
                             modified = True
             if modified:
                 _dump_yaml(shard, data)

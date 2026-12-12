@@ -18,13 +18,20 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from openl2.courses.json_types import JsonValue
 
-from .analysis_store import TextLocation, address_for_material, digest
+from .analysis_store import AnalysisStore, TextLocation, address_for_material
 from .concept_authoring_rules import ResolvedConceptAuthoringRules, load_concept_authoring_rules
 from .concept_review import InclusionReason, select_review_inventory
 from .course_project import find_course_root, load_course_metadata
 from .course_rulebook import CourseRule, RuleObject, RuleScope, load_course_rulebook
 from .derivation_validation import material_fields
-from .exercise_preview import preview_exercise, preview_integrative_lesson
+from .exercise_preview import (
+    ExercisePreviewContext,
+    build_exercise_preview_context,
+    preview_exercise,
+    preview_integrative_lesson,
+    preview_task_walkthrough,
+    preview_vocab_pack_walkthrough,
+)
 from .inventory_models import GenuineSkill, TargetCourseInventory
 from .issues import Severity, ValidationIssue
 from .lesson_planning import compile_lesson_schedule
@@ -51,14 +58,12 @@ DEFAULT_AUDIT_SCOPES: tuple[RuleScope, ...] = (
     "concept_set",
     "skill",
     "skill_cluster",
-    "exercise",
-    "lesson",
     "task",
-    "task_material",
     "vocab_pack",
     "level",
     "course",
 )
+RETIRED_AUDIT_SCOPES: frozenset[str] = frozenset({"exercise", "lesson", "task_material"})
 OBJECT_REQUIRED_KEYS: dict[RuleObject, frozenset[str]] = {
     "concept": frozenset({"kind", "key", "text"}),
     "skill": frozenset({"key", "name", "type", "concepts"}),
@@ -192,10 +197,6 @@ def task_check_id(level: str, task_id: str) -> str:
     return f"task:{_encode(level)}:{_encode(task_id)}"
 
 
-def task_material_check_id(level: str, task_id: str) -> str:
-    return f"task_material:{_encode(level)}:{_encode(task_id)}"
-
-
 def vocab_pack_check_id(level: str, pack_id: str) -> str:
     return f"vocab_pack:{_encode(level)}:{_encode(pack_id)}"
 
@@ -204,16 +205,12 @@ def level_check_id(level: str) -> str:
     return f"level:{_encode(level)}"
 
 
-def lesson_check_id(level: str, task_id: str, lesson_key: str) -> str:
-    return f"lesson:{_encode(level)}:{_encode(task_id)}:{_encode(lesson_key)}"
-
-
-def exercise_check_id(level: str, task_id: str, exercise_key: str) -> str:
-    return f"exercise:{_encode(level)}:{_encode(task_id)}:{_encode(exercise_key)}"
-
-
 def course_check_id() -> str:
     return "course"
+
+
+def _is_retired_check_id(check_id: str) -> bool:
+    return check_id.split(":", 1)[0] in RETIRED_AUDIT_SCOPES
 
 
 def _object_ref(object_type: RuleObject, *parts: str | int) -> str:
@@ -255,7 +252,13 @@ def _vocab_pack_documents(course: CourseWorkspace, level: str) -> list[VocabPack
     return [source.document for source in LevelRepository(view.level_dir).load_level_vocab_packs(required=False).packs]
 
 
-def _vocab_pack_object(level: str, pack: VocabPackDocument, inventory: TargetCourseInventory) -> AuditObject:
+def _vocab_pack_object(
+    level: str,
+    pack: VocabPackDocument,
+    inventory: TargetCourseInventory,
+    *,
+    analysis_store: AnalysisStore | None = None,
+) -> AuditObject:
     target_catalog = _target_catalog(inventory)
     targets = [target_catalog.get(item.ref, {"ref": item.ref, "kind": "unknown"}) for item in pack.concepts]
     return AuditObject(
@@ -266,11 +269,13 @@ def _vocab_pack_object(level: str, pack: VocabPackDocument, inventory: TargetCou
             "title": pack.title,
             "topic": pack.topic,
             "category": pack.category,
+            "priority": pack.priority,
             "after_task": pack.after_task,
             "slot_refs": list(pack.slot_refs),
             "targets": targets,
             "exercises": [ex.model_dump(mode="json", exclude_none=True) for ex in pack.exercises],
         },
+        review_markdown=preview_vocab_pack_walkthrough(pack, targets, inventory=inventory, analysis_store=analysis_store),
     )
 
 
@@ -334,12 +339,14 @@ def _exercise_object(
     task_id: str,
     exercise_key: str,
     exercise: TaskExercise,
+    *,
+    context: ExercisePreviewContext | None = None,
 ) -> AuditObject:
     return AuditObject(
         object_ref=_object_ref("exercise", level, task_id, exercise_key),
         object="exercise",
         value=exercise.model_dump(mode="json", by_alias=True, exclude_none=True),
-        review_markdown=preview_exercise(exercise).markdown(exercise_key),
+        review_markdown=preview_exercise(exercise, context=context).markdown(exercise_key),
     )
 
 
@@ -635,7 +642,14 @@ def _level_content(
     )
 
 
-def _task_object(level: str, document: TaskDocument, inventory: TargetCourseInventory) -> AuditObject:
+def _task_object(
+    level: str,
+    document: TaskDocument,
+    inventory: TargetCourseInventory,
+    *,
+    analysis_store: AnalysisStore | None = None,
+) -> AuditObject:
+    targets = _task_targets(document, inventory)
     return AuditObject(
         object_ref=_object_ref("task", level, document.task),
         object="task",
@@ -645,18 +659,22 @@ def _task_object(level: str, document: TaskDocument, inventory: TargetCourseInve
             "level_outcome_refs": list(document.level_outcome_refs),
             "register": document.register_,
             **({"concept_dose_override": document.concept_dose_override.model_dump()} if document.concept_dose_override is not None else {}),
-            "targets": _task_targets(document, inventory),
+            "targets": targets,
         },
+        review_markdown=preview_task_walkthrough(document, targets, inventory=inventory, analysis_store=analysis_store),
     )
 
 
-def _task_material_objects(
+def _task_walkthrough_objects(
     level: str,
     document: TaskDocument,
     inventory: TargetCourseInventory,
+    *,
+    analysis_store: AnalysisStore | None = None,
 ) -> list[AuditObject]:
     lesson_refs = _task_lesson_refs(level, document)
     objects: list[AuditObject] = [
+        _task_object(level, document, inventory, analysis_store=analysis_store),
         AuditObject(
             object_ref=_object_ref("task_material", level, document.task),
             object="task_material",
@@ -683,15 +701,17 @@ def _task_material_objects(
                 "exercise_refs": _task_exercise_refs(level, document),
             },
         ),
-        _task_object(level, document, inventory),
     ]
+    targets = _task_targets(document, inventory)
+    core_exercises = [ex for lesson in document.lessons if lesson.type == "core" for ex in lesson.exercises]
+    preview_ctx = build_exercise_preview_context(targets, core_exercises, inventory=inventory)
     for lesson in document.lessons:
         lesson_key = lesson_audit_key(lesson)
         objects.append(_lesson_object(level, document.task, lesson_key, lesson))
         if lesson.type != "core":
             continue
         objects.extend(
-            _exercise_object(level, document.task, exercise_audit_key(lesson, exercise_index, exercise), exercise)
+            _exercise_object(level, document.task, exercise_audit_key(lesson, exercise_index, exercise), exercise, context=preview_ctx)
             for exercise_index, exercise in enumerate(lesson.exercises)
         )
     return objects
@@ -822,21 +842,10 @@ def _content_for_check(
     if kind == "task" and len(parts) == 3:
         level, task_id = _decode(parts[1]), _decode(parts[2])
         task = document(level, task_id)
+        analysis_store = AnalysisStore(course.course_dir)
         return "task", AuditCheckContent(
             language=language,
-            objects=[_task_object(level, task, inventory)],
-            context={
-                "level": level,
-                "level_criteria": LevelRepository(course.levels[level].level_dir).load_exit_criteria(),
-            },
-        )
-
-    if kind == "task_material" and len(parts) == 3:
-        level, task_id = _decode(parts[1]), _decode(parts[2])
-        task = document(level, task_id)
-        return "task_material", AuditCheckContent(
-            language=language,
-            objects=_task_material_objects(level, task, inventory),
+            objects=_task_walkthrough_objects(level, task, inventory, analysis_store=analysis_store),
             context={
                 "level": level,
                 "level_criteria": LevelRepository(course.levels[level].level_dir).load_exit_criteria(),
@@ -851,56 +860,11 @@ def _content_for_check(
             pack_doc = next(item for item in packs if item.pack == pack_id)
         except StopIteration as exc:
             raise KeyError(f"Unknown Vocab Pack {pack_id!r} in {level!r}") from exc
+        analysis_store = AnalysisStore(course.course_dir)
         return "vocab_pack", AuditCheckContent(
             language=language,
-            objects=[_vocab_pack_object(level, pack_doc, inventory)],
+            objects=[_vocab_pack_object(level, pack_doc, inventory, analysis_store=analysis_store)],
             context={"level": level},
-        )
-
-    if kind == "lesson" and len(parts) == 4:
-        level, task_id, lesson_key = _decode(parts[1]), _decode(parts[2]), _decode(parts[3])
-        task = document(level, task_id)
-        try:
-            lesson = next(item for item in task.lessons if lesson_audit_key(item) == lesson_key)
-        except StopIteration as exc:
-            raise KeyError(f"Unknown Lesson check {check_id!r}") from exc
-        if lesson.type != "core":
-            raise KeyError(f"{lesson.type.title()} lessons are reviewed by the task-material check")
-        objects = [_lesson_object(level, task_id, lesson_key, lesson)]
-        if lesson.type == "core":
-            objects.extend(
-                _exercise_object(level, task_id, exercise_audit_key(lesson, exercise_index, exercise), exercise)
-                for exercise_index, exercise in enumerate(lesson.exercises)
-            )
-        return "lesson", AuditCheckContent(
-            language=language,
-            objects=objects,
-            context={"annotation_reviews": _annotation_reviews(course, level, task, [lesson], session=material_session(level))},
-        )
-
-    if kind == "exercise" and len(parts) == 4:
-        level, task_id, exercise_key = _decode(parts[1]), _decode(parts[2]), _decode(parts[3])
-        task = document(level, task_id)
-        matches = [
-            exercise
-            for lesson in task.lessons
-            if lesson.type == "core"
-            for exercise_index, exercise in enumerate(lesson.exercises)
-            if exercise_audit_key(lesson, exercise_index, exercise) == exercise_key
-        ]
-        if len(matches) != 1:
-            raise KeyError(f"Unknown or ambiguous Exercise check {check_id!r}")
-        exercise = matches[0]
-        context: dict[str, JsonValue] = {}
-        if exercise.type in {"presentation", "utterance"}:
-            lesson = next(lesson for lesson in task.lessons if exercise in getattr(lesson, "exercises", []))
-            address = TextLocation(level=level, task_id=task_id, lesson_type=lesson.type,
-                lesson_name=getattr(lesson, "name", ""), exercise_id=exercise.id or exercise_key)
-            context["annotation_review"] = text_review_context(course, address, _session=material_session(level))
-        return "exercise", AuditCheckContent(
-            language=language,
-            objects=[_exercise_object(level, task_id, exercise_key, exercise)],
-            context=context,
         )
 
     raise KeyError(f"Unknown audit check {check_id!r}")
@@ -950,27 +914,8 @@ def check_ids_for_scope(
         return [level_check_id(level) for level in level_names]
     if scope == "task":
         return [task_check_id(level, document.task) for level in level_names for document in _task_documents(course, level)]
-    if scope == "task_material":
-        return [task_material_check_id(level, document.task) for level in level_names for document in _task_documents(course, level)]
     if scope == "vocab_pack":
         return [vocab_pack_check_id(level, pack.pack) for level in level_names for pack in _vocab_pack_documents(course, level)]
-    if scope == "lesson":
-        return [
-            lesson_check_id(level, document.task, lesson_audit_key(lesson))
-            for level in level_names
-            for document in _task_documents(course, level)
-            for lesson in document.lessons
-            if lesson.type == "core"
-        ]
-    if scope == "exercise":
-        return [
-            exercise_check_id(level, document.task, exercise_audit_key(lesson, exercise_index, exercise))
-            for level in level_names
-            for document in _task_documents(course, level)
-            for lesson in document.lessons
-            if lesson.type == "core"
-            for exercise_index, exercise in enumerate(lesson.exercises)
-        ]
     if scope == "course":
         return [course_check_id()]
     return []
@@ -992,16 +937,6 @@ def check_ids_for_task(course: CourseWorkspace, level: str, task_id: str) -> dic
     }
     return {
         "task": [task_check_id(level, task_id)],
-        "task_material": [task_material_check_id(level, task_id)],
-        "lesson": [
-            lesson_check_id(level, task_id, lesson_audit_key(lesson)) for lesson in document.lessons if lesson.type == "core"
-        ],
-        "exercise": [
-            exercise_check_id(level, task_id, exercise_audit_key(lesson, exercise_index, exercise))
-            for lesson in document.lessons
-            if lesson.type == "core"
-            for exercise_index, exercise in enumerate(lesson.exercises)
-        ],
         "skill": [skill_check_id(key) for key in sorted(skill_keys)],
         "concept_set": [concept_set_check_id(key) for key in sorted(concept_set_keys)],
     }
@@ -1084,7 +1019,10 @@ def _overrides_path(course_dir: Path) -> Path:
 
 
 def load_findings(course_dir: Path) -> list[dict[str, Any]]:
-    return _yaml_list(_findings_path(course_dir))
+    return [
+        item for item in _yaml_list(_findings_path(course_dir))
+        if not _is_retired_check_id(str(item.get("check_id") or ""))
+    ]
 
 
 def _results_path(course_dir: Path) -> Path:
@@ -1093,7 +1031,11 @@ def _results_path(course_dir: Path) -> Path:
 
 def load_check_records(course_dir: Path) -> list[dict[str, Any]]:
     # Legacy local results remain readable until the next explicit audit write.
-    records = {str(row["check_id"]): row for row in _yaml_list(_checks_path(course_dir))}
+    records = {
+        str(row["check_id"]): row
+        for row in _yaml_list(_checks_path(course_dir))
+        if not _is_retired_check_id(str(row.get("check_id") or ""))
+    }
     results_path = _results_path(course_dir)
     if results_path.is_file():
         for line in results_path.read_text(encoding="utf-8").splitlines():
@@ -1101,7 +1043,9 @@ def load_check_records(course_dir: Path) -> list[dict[str, Any]]:
             if not stripped:
                 continue
             row = json.loads(stripped)
-            records[str(row["check_id"])] = row
+            check_id = str(row["check_id"])
+            if not _is_retired_check_id(check_id):
+                records[check_id] = row
     return [records[key] for key in sorted(records)]
 
 
@@ -1173,19 +1117,24 @@ def prepare_audit_check(
     )
     instruction_language = course.instruction_language if _instruction_language is None else _instruction_language
     content = content.model_copy(update={"instruction_language": instruction_language})
-    if scope in {"course", "task_material", "lesson"}:
+    if scope in {"course", "task"}:
         content = content.model_copy(update={"context": {**content.context,
             "exercise_source": course.focus_view.context().exercise_source}})
     present_objects = {item.object for item in content.objects}
     rulebook = load_course_rulebook()
     exercise_types = {item.value.get("type") for item in content.objects if item.object == "exercise"}
     lesson_types = {item.value.get("type") for item in content.objects if item.object == "lesson"}
+    vocab_pack_has_exercises = any(
+        item.object == "vocab_pack" and bool(item.value.get("exercises"))
+        for item in content.objects
+    )
     rules = [
         rule
         for rule in _prepared_rules(scope)
         if rule.object in present_objects
         and (rulebook.rule(rule.id).exercise_types is None or exercise_types.intersection(rulebook.rule(rule.id).exercise_types))
         and (rulebook.rule(rule.id).lesson_types is None or lesson_types.intersection(rulebook.rule(rule.id).lesson_types))
+        and (rule.id != "course.vocab_pack.exercise_quality" or vocab_pack_has_exercises)
     ]
     if not rules:
         raise ValueError(f"No course rules use audit scope {scope!r}")
@@ -1528,7 +1477,7 @@ def _finding_to_issue(finding: dict[str, Any], *, stale_reason: str | None) -> V
         message = f"{message} (stale)"
     check_id = str(finding.get("check_id") or "")
     parts = check_id.split(":")
-    level = _decode(parts[1]) if parts[0] in {"task", "task_material", "lesson", "exercise", "level"} and len(parts) > 1 else ""
+    level = _decode(parts[1]) if parts[0] in {"task", "vocab_pack", "level"} and len(parts) > 1 else ""
     details = {
         "finding_id": finding_id(finding),
         "check_id": check_id,
@@ -1571,6 +1520,54 @@ def load_issues(
         if override and override.get("revision") == finding.get("revision") and not include_overridden:
             continue
         issues.append(_finding_to_issue(finding, stale_reason=staleness[_finding_revision_key(finding)]))
+    return issues
+
+
+def audit_freshness_issues(
+    course: CourseWorkspace,
+    *,
+    levels: Iterable[str] | None = None,
+    pending_severity: Severity = Severity.WARN,
+    rule_prefix: str = "audit-check-",
+    authority: str | None = None,
+) -> list[ValidationIssue]:
+    """Return freshness issues for unchecked or stale task and vocab_pack walkthrough audits."""
+    selected_levels = None if levels is None else tuple(levels)
+    records = check_records(course, scopes=("task", "vocab_pack"), levels=selected_levels)
+    issues: list[ValidationIssue] = []
+    for record in records:
+        status = str(record.get("status") or "")
+        if status not in {"not_checked", "stale"}:
+            continue
+        check_id = str(record.get("check_id") or "")
+        parts = check_id.split(":")
+        kind = parts[0]
+        level_slug = _decode(parts[1]) if len(parts) > 1 else ""
+        subject_id = _decode(parts[2]) if len(parts) > 2 else check_id
+        rule = f"{rule_prefix}pending" if status == "not_checked" else f"{rule_prefix}stale"
+        label = "Vocab Pack" if kind == "vocab_pack" else "Task"
+        message = (
+            f"Semantic walkthrough audit has not been run for {label} '{subject_id}' ({check_id})."
+            if status == "not_checked"
+            else f"Semantic walkthrough audit is stale for {label} '{subject_id}' ({check_id}); re-audit after recent changes."
+        )
+        details: dict[str, Any] = {
+            "check_id": check_id,
+            "scope": kind,
+            "status": status,
+            **({"task_id": subject_id} if kind == "task" else {"pack_id": subject_id}),
+            **({"authority": authority} if authority else {}),
+        }
+        issues.append(
+            ValidationIssue(
+                severity=pending_severity,
+                rule=rule,
+                location=check_id,
+                message=message,
+                details=details,
+                level=level_slug,
+            )
+        )
     return issues
 
 
@@ -1618,18 +1615,21 @@ __all__ = [
     "AuditResultRevision",
     "DEFAULT_AUDIT_SCOPES",
     "PreparedAuditCheck",
+    "audit_freshness_issues",
     "check_ids_for_task",
     "check_ids_for_scope",
     "check_records",
     "clear_override",
     "clear_audit_results",
     "clear_audit_state",
+    "course_check_id",
     "exercise_audit_key",
     "finding_id",
     "finding_is_overridden",
     "finding_staleness_reason",
     "finding_staleness_reasons",
     "finding_to_issue",
+    "level_check_id",
     "load_findings",
     "load_check_records",
     "load_issues",
@@ -1639,6 +1639,7 @@ __all__ = [
     "prepare_audit_checks",
     "submit_audit_result",
     "submit_audit_results",
-    "task_material_check_id",
+    "task_check_id",
     "upsert_override",
+    "vocab_pack_check_id",
 ]

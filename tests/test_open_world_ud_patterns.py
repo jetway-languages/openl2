@@ -14,8 +14,9 @@ from openl2.courses.analysis_store import TextLocation
 from openl2.courses.annotation_validation import propose_annotations, validate_annotation
 from openl2.courses.construction_matching import lexical_citation_head
 from openl2.courses.construction_providers import ProviderGraph
+from openl2.courses.dependency_patterns import match_dependencies
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
-from openl2.courses.libraries import load_library
+from openl2.courses.libraries import load_library, validate_skill_examples
 from openl2.courses.linguistic_analysis import AnalysisToken, AnalyzerIdentity, LinguisticAnalysis, udpipe_analyses
 from openl2.courses.passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
 from openl2.courses.spanish_analysis import spanish_interpretation
@@ -1501,3 +1502,331 @@ def test_french_comparative_fallback_excludes_overt_superlative():
         report = analyze_passage(inventory, _ud_sentence(text, specs))
         matched = {m.concept_ref.rsplit(".", 1)[-1] for m in report.matched_skills}
         assert matched & degree_slugs == expected, f"{text!r}: got {matched & degree_slugs}, expected {expected}"
+
+
+def test_lexical_features_fail_closed_and_disambiguate_quantifiers_and_polysemy():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "en")
+    inventory = source.compile()
+    graph = ProviderGraph(inventory)
+
+    def _quant_analysis(text: str, art: str, quant: str, noun: str, lemma: str, num: str = "Sing") -> LinguisticAnalysis:
+        return _ud_sentence(
+            text,
+            [
+                (art, art.lower(), "DET", {}, "det", 2),
+                (quant, quant.lower(), "ADJ", {}, "amod", 2),
+                (noun, lemma, "NOUN", {"Number": num}, "root", 2),
+            ],
+        )
+
+    # 1. Pilot English quantifiers distinguish uncountable vs countable via countability feature.
+    little_rice = analyze_passage(inventory, _quant_analysis("a little rice", "a", "little", "rice", "rice"), graph=graph)
+    assert "a-little-more-quantifiers" in {m.concept_ref.rsplit(".", 1)[-1] for m in little_rice.matched_skills}
+
+    little_dog = analyze_passage(inventory, _quant_analysis("a little dog", "a", "little", "dog", "dog"), graph=graph)
+    assert "a-little-more-quantifiers" not in {m.concept_ref.rsplit(".", 1)[-1] for m in little_dog.matched_skills}
+
+    few_apples = analyze_passage(inventory, _quant_analysis("a few apples", "a", "few", "apples", "apple", "Plur"), graph=graph)
+    assert "a-few" in {m.concept_ref.rsplit(".", 1)[-1] for m in few_apples.matched_skills}
+
+    few_rice = analyze_passage(inventory, _quant_analysis("a few rice", "a", "few", "rice", "rice"), graph=graph)
+    assert "a-few" not in {m.concept_ref.rsplit(".", 1)[-1] for m in few_rice.matched_skills}
+
+    def _too_quant(text: str, quant: str, noun: str, lemma: str, num: str = "Sing") -> LinguisticAnalysis:
+        return _ud_sentence(
+            text,
+            [
+                ("too", "too", "ADV", {}, "advmod", 1),
+                (quant, quant, "ADJ", {}, "amod", 2),
+                (noun, lemma, "NOUN", {"Number": num}, "root", 2),
+            ],
+        )
+
+    for text, noun, lemma in (
+        ("too many tickets", "tickets", "ticket"),
+        ("too many bags", "bags", "bag"),
+        ("too many coffees", "coffees", "coffee"),
+    ):
+        slugs = {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, _too_quant(text, "many", noun, lemma, "Plur"), graph=graph).matched_skills}
+        assert "too-many" in slugs, text
+        assert "too-much" not in slugs, text
+
+    much_coffee = {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, _too_quant("too much coffee", "much", "coffee", "coffee", "Sing"), graph=graph).matched_skills}
+    assert "too-much" in much_coffee
+    assert "too-many" not in much_coffee
+
+    many_rice = {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, _too_quant("too many rice", "many", "rice", "rice", "Sing"), graph=graph).matched_skills}
+    assert "too-many" not in many_rice
+    assert "too-much" not in many_rice
+
+    # Multi-sense lexical agreement: both 'time' (both) and 'time-duration' (uncountable) satisfy uncountable|both.
+    much_time = _ud_sentence(
+        "Do we have much time?",
+        [
+            ("Do", "do", "AUX", {"Tense": "Pres"}, "aux", 2),
+            ("we", "we", "PRON", {"Number": "Plur"}, "nsubj", 2),
+            ("have", "have", "VERB", {"VerbForm": "Inf"}, "root", 2),
+            ("much", "much", "ADJ", {}, "amod", 4),
+            ("time", "time", "NOUN", {"Number": "Sing"}, "obj", 2),
+            ("?", "?", "PUNCT", {}, "punct", 2),
+        ],
+    )
+    much_time_slugs = {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, much_time, graph=graph).matched_skills}
+    assert "much" in much_time_slugs
+    assert "zero-article-uncountable" not in much_time_slugs
+
+    bare_time = _ud_sentence(
+        "We need time.",
+        [
+            ("We", "we", "PRON", {"Number": "Plur"}, "nsubj", 1),
+            ("need", "need", "VERB", {"Tense": "Pres"}, "root", 1),
+            ("time", "time", "NOUN", {"Number": "Sing"}, "obj", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    assert "zero-article-uncountable" in {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, bare_time, graph=graph).matched_skills}
+
+    # Present perfect markers: yet-perfect requires negation; duration-for-perfect requires Tense=Pres on have/has.
+    yet_q = _ud_sentence(
+        "Have you finished yet?",
+        [
+            ("Have", "have", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 2),
+            ("you", "you", "PRON", {}, "nsubj", 2),
+            ("finished", "finish", "VERB", {"Tense": "Past", "VerbForm": "Part"}, "root", 2),
+            ("yet", "yet", "ADV", {}, "advmod", 2),
+            ("?", "?", "PUNCT", {}, "punct", 2),
+        ],
+    )
+    assert "yet-perfect" not in {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, yet_q, graph=graph).matched_skills}
+
+    had_for = _ud_sentence(
+        "I had worked for years.",
+        [
+            ("I", "I", "PRON", {}, "nsubj", 2),
+            ("had", "have", "AUX", {"Tense": "Past", "VerbForm": "Fin"}, "aux", 2),
+            ("worked", "work", "VERB", {"Tense": "Past", "VerbForm": "Part"}, "root", 2),
+            ("for", "for", "ADP", {}, "case", 4),
+            ("years", "year", "NOUN", {"Number": "Plur"}, "obl", 2),
+            (".", ".", "PUNCT", {}, "punct", 2),
+        ],
+    )
+    assert "duration-for-perfect" not in {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, had_for, graph=graph).matched_skills}
+
+    worked_for_hotel = _ud_sentence(
+        "She has worked for a hotel.",
+        [
+            ("She", "she", "PRON", {}, "nsubj", 2),
+            ("has", "have", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 2),
+            ("worked", "work", "VERB", {"Tense": "Past", "VerbForm": "Part"}, "root", 2),
+            ("for", "for", "ADP", {}, "case", 5),
+            ("a", "a", "DET", {}, "det", 5),
+            ("hotel", "hotel", "NOUN", {"Number": "Sing"}, "obl", 2),
+            (".", ".", "PUNCT", {}, "punct", 2),
+        ],
+    )
+    assert "duration-for-perfect" not in {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, worked_for_hotel, graph=graph).matched_skills}
+
+    more_time = _ud_sentence(
+        "We need more time.",
+        [
+            ("We", "we", "PRON", {"Number": "Plur"}, "nsubj", 1),
+            ("need", "need", "VERB", {"Tense": "Pres"}, "root", 1),
+            ("more", "more", "ADJ", {"Degree": "Cmp"}, "amod", 3),
+            ("time", "time", "NOUN", {"Number": "Sing"}, "obj", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    assert "zero-article-uncountable" not in {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, more_time, graph=graph).matched_skills}
+
+    fewer_apples = _ud_sentence(
+        "We need fewer apples.",
+        [
+            ("We", "we", "PRON", {"Number": "Plur"}, "nsubj", 1),
+            ("need", "need", "VERB", {"Tense": "Pres"}, "root", 1),
+            ("fewer", "few", "ADJ", {"Degree": "Cmp"}, "amod", 3),
+            ("apples", "apple", "NOUN", {"Number": "Plur"}, "obj", 1),
+            (".", ".", "PUNCT", {}, "punct", 1),
+        ],
+    )
+    assert "zero-article-bare-plural" not in {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(inventory, fewer_apples, graph=graph).matched_skills}
+
+    # 2. Fail-closed on both = and != when untagged / unresolved, and on multi-sense disagreement.
+    neg_skill = CourseInventoryAuthoringSource.model_validate({
+        "course": "test",
+        "language": "en",
+        "concept_sets": [{
+            "name": "Not uncountable",
+            "kind": "skill",
+            "skill": {"name": "Not uncountable", "type": "function_words"},
+            "concepts": [{
+                "id": "not-mass",
+                "text": "a few <noun>",
+                "pattern": "noun -[det]-> art; noun -[amod]-> quant; art < quant; quant << noun",
+                "art": "a",
+                "quant": "few",
+                "noun": "<NOUN, countability!=uncountable>",
+            }],
+        }],
+    }).compile().skills[0].concepts[0]
+
+    paper_analysis = _quant_analysis("a few paper", "a", "few", "paper", "paper")
+    paper_tok = paper_analysis.tokens[2]
+    # Unresolved token (empty occurrences): fails closed even for !=
+    assert match_dependencies("concept:test.not-mass", neg_skill, None, paper_analysis, None, set(), lexical_features={}) == []
+    # Disagreement across two candidate senses on the same span: fails closed
+    disagree_occs = {(paper_tok.start, paper_tok.end, "concept:paper-mass"), (paper_tok.start, paper_tok.end, "concept:paper-count")}
+    disagree_feats = {"concept:paper-mass": {"countability": "uncountable"}, "concept:paper-count": {"countability": "countable"}}
+    assert match_dependencies("concept:test.not-mass", neg_skill, None, paper_analysis, None, disagree_occs, lexical_features=disagree_feats) == []
+    # Single selected countable sense satisfies !=uncountable
+    count_only = {(paper_tok.start, paper_tok.end, "concept:paper-count")}
+    assert len(match_dependencies("concept:test.not-mass", neg_skill, None, paper_analysis, None, count_only, lexical_features=disagree_feats)) == 1
+
+
+def test_italian_che_complement_construction_and_inline_examples():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "it")
+    compiled = source.compile()
+
+    parses = {
+        "Penso che lui venga domani.": _ud_sentence(
+            "Penso che lui venga domani.",
+            [
+                ("Penso", "pensare", "VERB", {"Mood": "Ind", "Tense": "Pres"}, "root", 0),
+                ("che", "che", "SCONJ", {}, "mark", 3),
+                ("lui", "lui", "PRON", {}, "nsubj", 3),
+                ("venga", "venire", "VERB", {"Mood": "Sub", "Tense": "Pres"}, "ccomp", 0),
+                ("domani", "domani", "ADV", {}, "advmod", 3),
+                (".", ".", "PUNCT", {}, "punct", 0),
+            ],
+        ),
+        "Pensavo che venisse domani.": _ud_sentence(
+            "Pensavo che venisse domani.",
+            [
+                ("Pensavo", "pensare", "VERB", {"Mood": "Ind", "Tense": "Imp"}, "root", 0),
+                ("che", "che", "SCONJ", {}, "mark", 2),
+                ("venisse", "venire", "VERB", {"Mood": "Sub", "Tense": "Imp"}, "ccomp", 0),
+                ("domani", "domani", "ADV", {}, "advmod", 2),
+                (".", ".", "PUNCT", {}, "punct", 0),
+            ],
+        ),
+    }
+    issues = validate_skill_examples(compiled, language="it", analyze_fn=lambda s: parses[s])
+    assert issues == []
+
+
+def test_cross_role_feature_equality_for_case_agreement():
+    skill = CourseInventoryAuthoringSource.model_validate({
+        "course": "ru-test",
+        "language": "ru",
+        "concept_sets": [{
+            "name": "Numeral case agreement",
+            "kind": "skill",
+            "skill": {"name": "Numeral case agreement", "type": "morphology"},
+            "concepts": [{
+                "id": "ru-num-case-agree",
+                "text": "<num> <noun>",
+                "pattern": "noun -[nummod]-> num; num << noun; num.Case == noun.Case",
+                "num": "<NUM>",
+                "noun": "<NOUN>",
+            }],
+        }],
+    }).compile().skills[0].concepts[0]
+
+    agree = _ud_sentence(
+        "на двух столах",
+        [
+            ("на", "на", "ADP", {}, "case", 2),
+            ("двух", "два", "NUM", {"Case": "Loc"}, "nummod", 2),
+            ("столах", "стол", "NOUN", {"Case": "Loc", "Number": "Plur"}, "root", 2),
+        ],
+    )
+    disagree = _ud_sentence(
+        "два стола",
+        [
+            ("два", "два", "NUM", {"Case": "Nom"}, "nummod", 1),
+            ("стола", "стол", "NOUN", {"Case": "Gen", "Number": "Sing"}, "root", 1),
+        ],
+    )
+    missing_case = _ud_sentence(
+        "два стола",
+        [
+            ("два", "два", "NUM", {}, "nummod", 1),
+            ("стола", "стол", "NOUN", {"Case": "Gen"}, "root", 1),
+        ],
+    )
+    assert len(match_dependencies("concept:ru.agree", skill, None, agree, None, set(), language="ru")) == 1
+    assert match_dependencies("concept:ru.agree", skill, None, disagree, None, set(), language="ru") == []
+    assert match_dependencies("concept:ru.agree", skill, None, missing_case, None, set(), language="ru") == []
+
+
+def test_zero_article_and_japanese_verb_class_pilots():
+    # 1. English Zero article: excludes nummod ("I saw two apples") and matches bare plural/uncountable/institutional
+    _, en_source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "en")
+    en_inv = en_source.compile()
+    en_graph = ProviderGraph(en_inv)
+
+    coffee_bare = _ud_sentence("I drink coffee.", [
+        ("I", "I", "PRON", {}, "nsubj", 1),
+        ("drink", "drink", "VERB", {}, "root", 1),
+        ("coffee", "coffee", "NOUN", {"Number": "Sing"}, "obj", 1),
+        (".", ".", "PUNCT", {}, "punct", 1),
+    ])
+    coffee_det = _ud_sentence("I drink the coffee.", [
+        ("I", "I", "PRON", {}, "nsubj", 1),
+        ("drink", "drink", "VERB", {}, "root", 1),
+        ("the", "the", "DET", {}, "det", 3),
+        ("coffee", "coffee", "NOUN", {"Number": "Sing"}, "obj", 1),
+        (".", ".", "PUNCT", {}, "punct", 1),
+    ])
+    two_apples = _ud_sentence("I saw two apples.", [
+        ("I", "I", "PRON", {}, "nsubj", 1),
+        ("saw", "see", "VERB", {}, "root", 1),
+        ("two", "two", "NUM", {}, "nummod", 3),
+        ("apples", "apple", "NOUN", {"Number": "Plur"}, "obj", 1),
+        (".", ".", "PUNCT", {}, "punct", 1),
+    ])
+    bare_apples = _ud_sentence("I like apples.", [
+        ("I", "I", "PRON", {}, "nsubj", 1),
+        ("like", "like", "VERB", {}, "root", 1),
+        ("apples", "apple", "NOUN", {"Number": "Plur"}, "obj", 1),
+        (".", ".", "PUNCT", {}, "punct", 1),
+    ])
+    at_school = _ud_sentence("She is at school.", [
+        ("She", "she", "PRON", {}, "nsubj", 3),
+        ("is", "be", "AUX", {}, "cop", 3),
+        ("at", "at", "ADP", {}, "case", 3),
+        ("school", "school", "NOUN", {"Number": "Sing"}, "root", 3),
+        (".", ".", "PUNCT", {}, "punct", 3),
+    ])
+
+    def _en_slugs(a: LinguisticAnalysis) -> set[str]:
+        return {m.concept_ref.rsplit(".", 1)[-1] for m in analyze_passage(en_inv, a, graph=en_graph).matched_skills}
+
+    assert "zero-article-uncountable" in _en_slugs(coffee_bare)
+    assert "zero-article-uncountable" not in _en_slugs(coffee_det)
+    assert "zero-article-bare-plural" in _en_slugs(bare_apples)
+    assert "zero-article-bare-plural" not in _en_slugs(two_apples)
+    assert "zero-article-institutional-pairing" in _en_slugs(at_school)
+
+    # 2. Japanese ichidan vs godan verb_class pilot (食べます vs 飲みます)
+    _, ja_source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ja-jp")
+    ja_compiled = ja_source.compile()
+    ja_parses = {
+        "食べます": _ud_sentence("食べます", [
+            ("食べ", "食べる", "VERB", {}, "root", 0),
+            ("ます", "ます", "AUX", {}, "aux", 0),
+        ]),
+        "飲みます": _ud_sentence("飲みます", [
+            ("飲み", "飲む", "VERB", {}, "root", 0),
+            ("ます", "ます", "AUX", {}, "aux", 0),
+        ]),
+        "静かな部屋": _ud_sentence("静かな部屋", [
+            ("静か", "静か", "ADJ", {}, "acl", 2),
+            ("な", "だ", "AUX", {}, "aux", 0),
+            ("部屋", "部屋", "NOUN", {}, "root", 2),
+        ]),
+        "大きい部屋": _ud_sentence("大きい部屋", [
+            ("大きい", "大きい", "ADJ", {}, "acl", 1),
+            ("部屋", "部屋", "NOUN", {}, "root", 1),
+        ]),
+    }
+    assert validate_skill_examples(ja_compiled, language="ja-jp", analyze_fn=lambda s: ja_parses[s]) == []

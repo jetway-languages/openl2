@@ -4,6 +4,7 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
 import yaml
 
+from . import audit_checks
 from .course_project import infer_target_from_path
 from .inventory_storage import _local_concept_paths, _resolve_track_library
 from .issues import Severity, ValidationIssue, sort_issues
@@ -209,20 +210,46 @@ def publication_readiness_issues(
     inventory: TargetCourseInventory | None = None,
     resolver: CourseConceptReferenceResolver | None = None,
     levels: set[str] | None = None,
+    require_audit: bool = False,
 ) -> list[ValidationIssue]:
     """Return publication-only gaps in the shared validation issue shape."""
 
     result = validate_target_course(course_dir, source=source, inventory=inventory, resolver=resolver, levels=levels)
     severity = {"error": Severity.ERROR, "warn": Severity.WARN, "info": Severity.INFO}
-    return sort_issues(
-        [
-            ValidationIssue(
-                severity=severity[issue.severity],
-                rule=issue.code,
-                location=issue.path,
-                message=issue.message,
-                details={"authority": issue.authority},
+    issues = [
+        ValidationIssue(
+            severity=severity[issue.severity],
+            rule=issue.code,
+            location=issue.path,
+            message=issue.message,
+            details={"authority": issue.authority},
+        )
+        for issue in result.readiness_issues
+    ]
+    if require_audit:
+        workspace = CourseWorkspace(Path(course_dir).resolve())
+        issues.extend(
+            audit_checks.audit_freshness_issues(
+                workspace,
+                levels=levels,
+                pending_severity=Severity.ERROR,
+                rule_prefix="course.audit_check_",
+                authority="publication_readiness",
             )
-            for issue in result.readiness_issues
-        ]
-    )
+        )
+        for finding_issue in audit_checks.load_issues(workspace, include_overridden=False):
+            if finding_issue.severity != Severity.ERROR:
+                continue
+            if levels is not None and finding_issue.level and finding_issue.level not in levels:
+                continue
+            issues.append(
+                ValidationIssue(
+                    severity=finding_issue.severity,
+                    rule=finding_issue.rule,
+                    location=finding_issue.location,
+                    message=finding_issue.message,
+                    details={**(finding_issue.details or {}), "authority": "publication_readiness"},
+                    level=finding_issue.level,
+                )
+            )
+    return sort_issues(issues)

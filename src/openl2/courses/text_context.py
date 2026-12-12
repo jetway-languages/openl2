@@ -80,15 +80,31 @@ class TextContextSession:
                         concepts[resolved_ref] = self.graph.definition(resolved_ref).model_dump(mode="json", exclude_none=True)
                     else:
                         visit(prerequisite, group.level)
-                texts = [template.text for template in group.templates]
+                template_texts = [template.text for template in group.templates]
+                concept_texts: list[str] = []
                 for ref in (*group.concepts, *group.references):
                     resolved_ref = self.graph.resolve_ref(ref)
                     concept = self.graph.definition(resolved_ref)
                     concepts[resolved_ref] = concept.model_dump(mode="json", exclude_none=True)
-                    texts.append(concept.text)
-                for text in texts:
+                    for role_provider in (getattr(concept, "roles", None) or {}).values():
+                        try:
+                            self.graph.group_key(role_provider, group.level)
+                        except ValueError:
+                            continue
+                        visit(role_provider, group.level)
+                    if not getattr(concept, "pattern", None):
+                        concept_texts.append(concept.text)
+                for text in template_texts:
                     for slot in SLOTS.findall(text):
                         visit(slot.split(",")[0].strip(), group.level)
+                for text in concept_texts:
+                    for slot in SLOTS.findall(text):
+                        slot_name = slot.split(",")[0].strip()
+                        try:
+                            self.graph.group_key(slot_name, group.level)
+                        except ValueError:
+                            continue
+                        visit(slot_name, group.level)
 
             visit(key)
             self.provider_revisions[key] = digest({"groups": groups, "concepts": concepts})
@@ -137,6 +153,7 @@ def text_context(course, address: TextLocation, *, _session=None, _include_prepa
     selectors = [bool(address.exercise_id), address.cue_id is not None, address.turn_index is not None, address.block_id is not None]
     if sum(selectors) != 1 or address.field not in {"annotated_text", "expect_annotated_text"}:
         raise ValueError("Supply exactly one material selector and an annotation field")
+    legacy_index: int | None = None
     if address.block_id is not None:
         if address.lesson_type not in {"reading", "writing", "role_play"} or (
             address.field != "annotated_text" and address.lesson_type != "role_play"
@@ -154,6 +171,14 @@ def text_context(course, address: TextLocation, *, _session=None, _include_prepa
         matches = turns[address.turn_index:address.turn_index + 1]
     else:
         matches = [e for e in payload.get("exercises", []) if e.get("id") == address.exercise_id]
+        if not matches and address.exercise_id.startswith("legacy:"):
+            parts = address.exercise_id.rsplit(":", 1)
+            if len(parts) == 2 and parts[1].isdigit():
+                exercises = payload.get("exercises", [])
+                idx = int(parts[1])
+                if idx < len(exercises):
+                    matches = [exercises[idx]]
+                    legacy_index = idx
     if len(matches) != 1:
         raise ValueError("Material is missing or ambiguous")
     exercise = matches[0]
@@ -165,10 +190,13 @@ def text_context(course, address: TextLocation, *, _session=None, _include_prepa
     if text is None:
         text = render_nodes(parse_annotated_text(exercise.get(address.field) or ""))
     legacy = None
-    for previous in getattr(lesson, "exercises", []):
-        if previous.id == address.exercise_id:
-            legacy = previous.analysis
-            break
+    if legacy_index is not None and legacy_index < len(getattr(lesson, "exercises", [])):
+        legacy = lesson.exercises[legacy_index].analysis
+    else:
+        for previous in getattr(lesson, "exercises", []):
+            if previous.id == address.exercise_id:
+                legacy = previous.analysis
+                break
     declared_focus = (
         set(exercise.get("presentation_concepts", []))
         if exercise.get("type") == "presentation"
@@ -176,7 +204,11 @@ def text_context(course, address: TextLocation, *, _session=None, _include_prepa
     )
     source_key = ""
     if address.exercise_id:
-        source_exercise = next(item for item in lesson.exercises if item.id == address.exercise_id)
+        source_exercise = (
+            lesson.exercises[legacy_index]
+            if legacy_index is not None
+            else next(item for item in lesson.exercises if item.id == address.exercise_id)
+        )
         source_key = exercise_source_key(source, source_exercise)
     if session.include_preparation:
         plan = session.teaching_plans[source.task_id].lesson(lesson_address(source, lesson).key)

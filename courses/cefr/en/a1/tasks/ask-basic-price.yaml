@@ -55,15 +55,20 @@ lessons:
     annotated_text: '[How much is [that](concept:that)](concept:how-much-is-item)?'
   - type: utterance
     id: PRICE-EX002
-    text: Here you are.
-    annotated_text: '[Here you are](concept:handing-over-an-item-1).'
+    annotated_text: '[How much is [this](concept:this)](concept:how-much-is-item)? [It is](concept:present-be-third-person) [[one](concept:one) [dollar](concept:dollar)](concept:counted-singular).'
+  - type: utterance
+    id: PRICE-U2
+    annotated_text: '[How much is [that](concept:that)](concept:how-much-is-item)? [How much is [the [water](concept:water)](concept:the-noun)](concept:how-much-is-item)?'
+  - type: utterance
+    id: PRICE-U3
+    annotated_text: '[[The [total](concept:total)](concept:the-noun) is](concept:present-be-singular-nominal) [[one](concept:one) [dollar](concept:dollar)](concept:counted-singular). [[[One](concept:one) [dollar](concept:dollar)](concept:counted-singular)?](concept:echo-confirmation-question)'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
-    title: Ask the price of a drink
-    setting: At a noisy café counter, the seller offers you two drinks. Ask the price of the coffee. You have trouble hearing the amount, so check it once before paying.
+    title: At a noisy cafe counter
+    setting: Au comptoir d’un café bruyant, le vendeur vous propose deux boissons. Demandez le prix du café. Vous avez du mal à entendre le montant, alors vérifiez-le une fois avant de payer.
     turns:
     - role: seller
       text: Coffee or water?
@@ -72,8 +77,7 @@ lessons:
       expect: How much is the coffee?
       expect_annotated_text: '[How much is [the [coffee](concept:coffee)](concept:the-noun)](concept:how-much-is-item)?'
     - role: seller
-      text: Two dollars.
-      annotated_text: '[[Two](concept:two) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
+      annotated_text: '[[The [total](concept:total)](concept:the-noun) is](concept:present-be-singular-nominal) [[two](concept:two) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
     - role: learner
       expect: Two dollars?
       expect_annotated_text: '[[[Two](concept:two) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural)?](concept:echo-confirmation-question)'

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from openl2.courses.viewer.builder import build_snapshot
+from openl2.courses.viewer.builder import _material_turn_nodes, build_snapshot
 from openl2.courses.viewer.models import VocabPackViewNode
 
 OPENL2_ROOT = Path(__file__).resolve().parents[1]
@@ -27,3 +27,28 @@ def test_viewer_snapshot_includes_level_vocab_packs() -> None:
     assert first.exercises_count == len(first.exercises)
     assert first.exercises_count > 0
     assert any(ex.annotations for ex in first.exercises)
+
+
+def test_viewer_learner_turn_prefers_expect_over_text() -> None:
+    turns = _material_turn_nodes(
+        [
+            {
+                "role": "learner",
+                "annotated_text": "Stale [partner](concept:friend) line.",
+                "expect_annotated_text": "Expected [learner](concept:student) reply.",
+            },
+            {
+                "role": "learner",
+                "annotated_text": "Stale [partner](concept:friend) line.",
+                "expect": "Plain expected learner reply.",
+            },
+            {
+                "role": "interlocutor",
+                "annotated_text": "Partner [question](concept:question)?",
+                "expect_annotated_text": "Ignored expect.",
+            },
+        ]
+    )
+    assert turns[0].text == "Expected learner reply."
+    assert turns[1].text == "Plain expected learner reply."
+    assert turns[2].text == "Partner question?"

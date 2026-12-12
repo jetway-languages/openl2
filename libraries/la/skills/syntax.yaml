@@ -12,6 +12,9 @@ concept_sets:
     pred: <NOUN|PROPN|ADJ|PRON|ADV|VERB|DET|NUM>
     be: <AUX|VERB>
     text: <subiectum> <praedicatum> sum
+    practice: [pred, be]
+    slots:
+      praedicatum: pred
 - name: Subiectum et clausulae
   kind: skill
   skill:
@@ -30,6 +33,10 @@ concept_sets:
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV>
     dep: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV>
     text: <subiectum> <verbum>
+    practice: [subj, pred, head, dep]
+    slots:
+      subiectum: subj
+      verbum: pred
 - name: Concordia adiectivi et nominis
   kind: skill
   skill:
@@ -44,6 +51,10 @@ concept_sets:
     noun: <NOUN|PROPN|PRON|ADJ, Case!=Nom>
     mod: <ADJ|NOUN|PROPN|VERB|ADV>
     text: <nomen> <adiectivum>
+    practice: [noun, mod]
+    slots:
+      nomen: noun
+      adiectivum: mod
 - name: Obiectum directum accusativo exprimere
   kind: skill
   skill:
@@ -60,6 +71,10 @@ concept_sets:
       - obj -[advcl|xcomp|ccomp]-> verb
     obj: <NOUN|PROPN|PRON|ADJ, Case=Acc>
     verb: <VERB|ADV>
+    practice: [obj, verb]
+    slots:
+      obiectum accusativum: obj
+      verbum transitivum: verb
 - name: Enuntiata negare
   kind: skill
   skill:
@@ -73,6 +88,9 @@ concept_sets:
     pattern: verb -[advmod|advmod:neg]-> neg
     neg: non
     verb: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [neg]
+    slots:
+      verbum indicativum: verb
 - name: Interrogationes directae
   kind: skill
   skill:
@@ -93,6 +111,9 @@ concept_sets:
     verb_ne: <VERB|AUX|NOUN|ADJ|ADV, form_ends=ne>
     head: <VERB|AUX|NOUN|ADJ|ADV>
     q: '?'
+    practice: [verb, ne, verb_ne]
+    slots:
+      verbum indicativum: verb
   - id: quis
     text: Quis <verbum indicativum>?
     pattern:
@@ -101,6 +122,9 @@ concept_sets:
       - q -[cop|aux|acl|advcl|ccomp|xcomp]-> verb
     q: quis/qui
     verb: <VERB|AUX|NOUN|ADJ>
+    practice: [q]
+    slots:
+      verbum indicativum: verb
   - id: quid
     text: Quid <verbum indicativum>?
     pattern:
@@ -109,6 +133,9 @@ concept_sets:
       - q -[cop|aux|acl|advcl|advcl:abs|ccomp|xcomp]-> verb
     q: quid/quis
     verb: <VERB|AUX|NOUN|ADJ>
+    practice: [q]
+    slots:
+      verbum indicativum: verb
   - id: ubi
     text: Ubi <verbum indicativum>?
     pattern:
@@ -117,6 +144,9 @@ concept_sets:
       - q -[cop|aux|nsubj|ccomp|advcl|acl]-> verb
     q: ubi
     verb: <VERB|AUX|NOUN|ADJ>
+    practice: [q]
+    slots:
+      verbum indicativum: verb
   - id: cur
     text: Cur <verbum indicativum>?
     pattern:
@@ -125,6 +155,9 @@ concept_sets:
       - q -[cop|aux|ccomp|advcl]-> verb
     q: cur
     verb: <VERB|AUX|NOUN|ADJ>
+    practice: [q]
+    slots:
+      verbum indicativum: verb
 - name: Subiectum et praedicatum nominale
   kind: skill
   skill:
@@ -145,6 +178,10 @@ concept_sets:
     subj: <NOUN|PROPN|PRON|ADJ>
     cop: <AUX|VERB, lemma=sum, Number=Sing>
     pred: <NOUN|PROPN|ADJ|PRON|ADV>
+    practice: [subj, cop, pred]
+    slots:
+      subiectum nominativum: subj
+      praedicatum nominativum: pred
   - id: sunt-2
     text: <subiectum nominativum plurale> sunt <praedicatum nominativum plurale>
     decomposition: <subiectum nominativum plurale> [sunt](concept:sunt) <praedicatum nominativum plurale>
@@ -157,6 +194,10 @@ concept_sets:
     subj: <NOUN|PROPN|PRON|ADJ>
     cop: <AUX|VERB, lemma=sum|sunto, Number=Plur>
     pred: <NOUN|PROPN|ADJ|PRON|ADV>
+    practice: [subj, cop, pred]
+    slots:
+      subiectum nominativum plurale: subj
+      praedicatum nominativum plurale: pred
 - name: Tempora indicativi activi
   kind: skill
   skill:
@@ -168,33 +209,18 @@ concept_sets:
   - id: la-l2-imperfectum-activum
     text: <subiectum> <verbum imperfecti activi>
     sense: actiones praeteritas diuturnas, iteratas vel adiunctas imperfecto indicativi activi exprimere
-    pattern:
-      any_of:
-      - verb -[nsubj|obj|obl|obl:arg|advmod|xcomp|advcl|ccomp]-> arg
-      - head -[conj|advcl|ccomp]-> verb
+    construction: la.finite-verb-clause
     verb: <VERB, Aspect=Imp, Tense=Past, Mood=Ind, VerbForm=Fin, Voice=Act>
-    arg: <NOUN|PROPN|PRON|ADJ|ADV|VERB>
-    head: <VERB|AUX|ADJ|NOUN>
   - id: la-l2-futurum-activum
     text: <subiectum> <verbum futuri activi>
     sense: actiones futuras futuro indicativi activi exprimere
-    pattern:
-      any_of:
-      - verb -[nsubj|obj|obl|obl:arg|advmod|xcomp|advcl|ccomp]-> arg
-      - head -[conj|advcl|ccomp]-> verb
+    construction: la.finite-verb-clause
     verb: <VERB, Tense=Fut, Mood=Ind, VerbForm=Fin, Voice=Act>
-    arg: <NOUN|PROPN|PRON|ADJ|ADV|VERB>
-    head: <VERB|AUX|ADJ|NOUN>
   - id: la-l2-perfectum-activum
     text: <subiectum> <verbum perfecti activi>
     sense: actiones praeteritas confectas perfecto indicativi activi referre
-    pattern:
-      any_of:
-      - verb -[nsubj|obj|obl|obl:arg|advmod|xcomp|advcl|ccomp]-> arg
-      - head -[conj|advcl|ccomp]-> verb
+    construction: la.finite-verb-clause
     verb: <VERB, Aspect=Perf, Tense=Past, Mood=Ind, VerbForm=Fin, Voice=Act>
-    arg: <NOUN|PROPN|PRON|ADJ|ADV|VERB>
-    head: <VERB|AUX|ADJ|NOUN>
   - id: la-l2-copula-praeterita-futura
     text: hortus erat magnus et templum erit novum
     sense: subiectum et praedicatum tempore praeterito vel futuro per formas verbi sum coniungere
@@ -206,6 +232,10 @@ concept_sets:
     pred: <NOUN|PROPN|ADJ|PRON|ADV>
     arg: <NOUN|PROPN|PRON|ADJ|ADV>
     display_text: <subiectum> erat/erit <praedicatum>
+    practice: [cop]
+    slots:
+      subiectum: arg
+      praedicatum: pred
 - name: Casus obliqui dativus et ablativus
   kind: skill
   skill:
@@ -220,18 +250,30 @@ concept_sets:
     pattern: verb -[iobj|obl:arg|obl]-> rec; ! rec -[case]-> <ADP>
     verb: <VERB>
     rec: <NOUN|PROPN|PRON, Case=Dat>
+    practice: [rec]
+    slots:
+      accipiens dativo: rec
+      verbum: verb
   - id: la-l2-ablativus-instrumenti
     text: <subiectum> <instrumentum ablativo> <verbum>
     sense: instrumentum vel medium actionis ablativo sine praepositione exprimere
     pattern: verb -[obl|obl:arg]-> inst; ! inst -[case]-> <ADP>
     verb: <VERB>
     inst: <NOUN, Case=Abl, lemma!=dies|hora|tempus|nox|annus|mensis>
+    practice: [inst]
+    slots:
+      instrumentum ablativo: inst
+      verbum: verb
   - id: la-l2-ablativus-temporis
     text: <tempus ablativo> <clausula>
     sense: punctum temporis quo res geritur nomine temporis in ablativo sine praepositione exprimere
     pattern: verb -[obl]-> time_n; ! time_n -[case]-> <ADP>
     verb: <VERB|ADJ|NOUN>
     time_n: <NOUN, Case=Abl, lemma=dies|hora|tempus|nox|annus|mensis|hiems|aestas>
+    practice: [time_n]
+    slots:
+      tempus ablativo: time_n
+      clausula: verb
 - name: Infinitivus imperativus et prohibitio
   kind: skill
   skill:
@@ -246,6 +288,10 @@ concept_sets:
     pattern: modal -[xcomp]-> inf
     modal: <VERB, VerbForm=Fin, lemma=possum|volo|voluo|vo|nolo|debeo|soleo|cupio>
     inf: <VERB, VerbForm=Inf>
+    practice: [modal, inf]
+    slots:
+      infinitivus: inf
+      verbum modale: modal
   - id: la-l2-prohibitio-noli
     text: <prohibitio noli> <infinitivus>
     sense: prohibitionem per noli vel nolite cum infinitivo praesentis exprimere
@@ -255,6 +301,10 @@ concept_sets:
       - inf -[conj]-> neg_imp
     neg_imp: noli/nolite
     inf: <VERB, VerbForm=Inf>
+    practice: [neg_imp, inf]
+    slots:
+      prohibitio noli: neg_imp
+      infinitivus: inf
   - id: la-l2-imperativus-activus
     text: <imperativus activus> <complementum>
     sense: iussum directum activum modo imperativo pronuntiare
@@ -265,6 +315,10 @@ concept_sets:
     imp: <VERB, VerbForm=Fin, Mood=Imp, lemma!=nolo>
     arg: <NOUN|PROPN|PRON|ADJ|ADV>
     head: <VERB>
+    practice: [imp]
+    slots:
+      imperativus activus: imp
+      complementum: arg
 - name: Tempora anteriora activa
   kind: skill
   skill:
@@ -283,6 +337,10 @@ concept_sets:
     verb: <VERB, Tense=Pqp, Voice=Act>
     arg: <NOUN|PROPN|PRON|ADJ|ADV>
     head: <VERB|ADJ|NOUN>
+    practice: [verb]
+    slots:
+      subiectum: arg
+      verbum plusquamperfecti activi: verb
   - id: la-l3-futurum-exactum-activum
     text: si miles urbem servaverit, rex militem laudabit
     sense: condicionem vel clausulam temporalem anteriorem futuro exacto activo cum clausula principali
@@ -297,6 +355,10 @@ concept_sets:
     fperf: <VERB, Aspect=Perf, Tense=Fut, Voice=Act>
     conj_w: si/ubi/cum
     display_text: si <verbum futuri exacti>, <clausula primaria>
+    practice: [conj_w, fperf, main, fut_cop]
+    slots:
+      verbum futuri exacti: fperf
+      clausula primaria: main
 - name: Vox passiva et agens
   kind: skill
   skill:
@@ -315,6 +377,10 @@ concept_sets:
     verb: <VERB, Tense=Pres, Mood=Ind, VerbForm=Fin, Voice=Pass, lemma!=sequor|loquor|hortor|horto|proficiscor|utor|vereor|vero|conor|miror>
     subj: <NOUN|PROPN|PRON>
     ag: <NOUN|PROPN|PRON>
+    practice: [verb]
+    slots:
+      subiectum passivum: subj
+      verbum praesentis passivi: verb
   - id: la-l3-passivum-imperfectum-futurum
     text: <verbum imperfecti vel futuri passivi>
     sense: actiones passivas praeteritas infectas vel futuras terminationibus imperfecti et futuri passivi
@@ -326,6 +392,9 @@ concept_sets:
     verb: <VERB, Aspect=Imp, Tense=Past|Fut, Mood=Ind, VerbForm=Fin, Voice=Pass, lemma!=sequor|loquor|hortor|horto|proficiscor|utor|vereor|vero|conor|miror>
     arg: <NOUN|PROPN|PRON|ADV>
     head: <VERB>
+    practice: [verb]
+    slots:
+      verbum imperfecti vel futuri passivi: verb
   - id: la-l3-passivum-perfectum
     text: epistula a rege scripta est
     sense: praedicata perfecti et plusquamperfecti passivi participio perfecti passivi cum verbo sum formare
@@ -333,6 +402,9 @@ concept_sets:
     part: <VERB, VerbForm=Part, Voice=Pass>
     aux: <AUX, lemma=sum>
     display_text: <subiectum> <participium perfectum> est
+    practice: [part, aux]
+    slots:
+      participium perfectum: part
   - id: la-l3-agens-ab-ablativo
     text: urbs ab hostibus capta erat
     sense: agentem personalem verbi passivi per praepositionem a vel ab cum ablativo introducere
@@ -341,6 +413,10 @@ concept_sets:
     ag: <NOUN|PROPN|PRON|ADJ, Case=Abl|Dat|Nom>
     prep: a/ab
     display_text: a/ab <agens ablativo> <verbum passivum>
+    practice: [prep, ag]
+    slots:
+      agens ablativo: ag
+      verbum passivum: verb
 - name: Gradus comparationis
   kind: skill
   skill:
@@ -356,12 +432,20 @@ concept_sets:
     cmp: <ADJ, Degree=Cmp>
     term: <NOUN|PROPN|PRON>
     quam_w: quam
+    practice: [cmp, quam_w, term]
+    slots:
+      adiectivum comparativum: cmp
+      nomen comparatum: term
   - id: la-l3-ablativus-comparationis
     text: <nomen> <adiectivum comparativum> <nomen ablativo>
     sense: terminum comparationis ablativo nudo post adiectivum comparativum exprimere
     pattern: cmp -[obl]-> term; ! term -[case]-> <ADP>; ! term -[mark]-> <SCONJ>
     cmp: <ADJ, Degree=Cmp>
     term: <NOUN|PROPN|PRON, Case=Abl>
+    practice: [cmp, term]
+    slots:
+      adiectivum comparativum: cmp
+      nomen ablativo: term
   - id: la-l3-superlativus
     text: <nomen> <adiectivum superlativum>
     sense: gradum summum vel elatum qualitatis adiectivis superlativis regularibus aut irregularibus exprimere
@@ -372,6 +456,10 @@ concept_sets:
     noun: <NOUN|PROPN>
     sup: <ADJ, Degree=Abs|Sup>
     arg: <NOUN|PROPN|PRON|AUX>
+    practice: [sup]
+    slots:
+      nomen: noun
+      adiectivum superlativum: sup
 - name: Participium coniunctum
   kind: skill
   skill:
@@ -387,6 +475,10 @@ concept_sets:
     verb: <VERB>
     noun: <NOUN|PROPN|PRON|ADJ>
     part: <VERB, VerbForm=Part>
+    practice: [noun, part]
+    slots:
+      nomen in clausula: noun
+      participium coniunctum: part
 - name: Infinitivi passivi et perfecti in oratione obliqua
   kind: skill
   skill:
@@ -407,6 +499,11 @@ concept_sets:
     part: <VERB, VerbForm=Part, Voice=Pass>
     esse: esse
     subj: <NOUN|PROPN|PRON, Case=Acc>
+    practice: [subj, inf, part, esse]
+    slots:
+      verbum dicendi: main
+      subiectum accusativo: subj
+      infinitivus passivus: inf
 - name: Pronomina reflexiva et possessiva
   kind: skill
   skill:
@@ -427,6 +524,9 @@ concept_sets:
     noun: <NOUN|PROPN>
     poss: <DET|ADJ, Reflex=Yes>
     display_text: se/suus <verbum>
+    practice: [refl, poss]
+    slots:
+      verbum: verb
 - name: Coniunctivus hortativus et iussivus
   kind: skill
   skill:
@@ -441,3 +541,6 @@ concept_sets:
     pattern: sub -[nsubj|obj|obl]-> arg; !sub -[mark]-> <SCONJ>
     sub: <VERB, Mood=Sub, Tense=Pres>
     arg: <NOUN|PROPN|PRON>
+    practice: [sub]
+    slots:
+      coniunctivus praesentis independentis: sub

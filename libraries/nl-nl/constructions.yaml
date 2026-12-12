@@ -1,0 +1,114 @@
+constructions:
+- id: nl.subject-aux-or-verb
+  params: [subject, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subject; subject << verb
+    - verb -[nsubj]-> subject; verb << subject
+    - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; subject << verb
+    - pred -[nsubj|nsubj:pass]-> subject; pred -[aux|aux:pass]-> verb; verb << subject
+  fixed_roles:
+    pred: <VERB|NOUN|PROPN|ADJ|ADV>
+  practice: [subject, verb]
+- id: nl.subject-finite-verb-no-aux
+  params: [subject, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
+    - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
+  practice: [subject, verb]
+- id: nl.det-noun
+  params: [det]
+  pattern: noun -[det|nmod:poss]-> det; det << noun
+  fixed_roles:
+    noun: <NOUN|PROPN|ADJ>
+  practice: [det]
+  slots:
+    noun: noun
+- id: nl.perfect-clause
+  params: [subject, aux]
+  pattern:
+    any_of:
+    - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << aux; aux << part
+    - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+    - part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; subject << part
+  fixed_roles:
+    part: <VERB|AUX, VerbForm=Part>
+  practice: [subject, aux]
+  slots:
+    participle: part
+- id: nl.subject-zijn
+  params: [subject, be]
+  pattern:
+    any_of:
+    - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; subject << be
+    - pred -[nsubj|nsubj:pass]-> subject; pred -[cop|aux|aux:pass]-> be; be << subject
+    - be -[nsubj]-> subject; subject << be
+    - be -[nsubj]-> subject; be << subject
+  fixed_roles:
+    pred: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  practice: [subject, be]
+- id: nl.prep-obj
+  params: [prep, obj]
+  pattern: obj -[case]-> prep; prep << obj
+  practice: [prep]
+  slots:
+    object: obj
+- id: nl.subject-finite-verb
+  params: [subject, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subject; subject << verb
+    - verb -[nsubj]-> subject; verb << subject
+  practice: [subject, verb]
+- id: nl.modal-infinitive
+  params: [verb]
+  pattern:
+    any_of:
+    - verb -[xcomp]-> inf; verb << inf
+    - inf -[aux]-> verb; verb << inf
+    - verb -[xcomp]-> inf; inf << verb
+    - inf -[aux]-> verb; inf << verb
+  fixed_roles:
+    inf: <VERB, VerbForm=Inf>
+  practice: [verb, inf]
+  slots:
+    infinitive: inf
+- id: nl.perfect-inverted
+  params: [subject, aux]
+  pattern: part -[nsubj|nsubj:pass]-> subject; part -[aux|aux:pass]-> aux; aux << subject; subject << part
+  fixed_roles:
+    part: <VERB|AUX, VerbForm=Part>
+  practice: [aux, subject]
+  slots:
+    participle: part
+- id: nl.participle-form
+  params: [verb]
+  pattern: verb
+  practice: [verb]
+- id: nl.aan-het-progressive
+  params: [subject, be]
+  pattern:
+    any_of:
+    - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; aan -[fixed]-> het
+    - inf -[nsubj]-> subject; inf -[aux|cop]-> be; inf -[mark|case]-> aan; inf -[det|fixed]-> het
+    - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; aan -[fixed]-> het
+    - be -[nsubj]-> subject; be -[obl:arg|xcomp|ccomp]-> inf; inf -[case|mark]-> aan; inf -[det|fixed]-> het
+    - inf -[aux|cop]-> be; be -[nsubj]-> subject; inf -[mark|case]-> aan; aan -[fixed]-> het
+  fixed_roles:
+    aan: aan
+    het: het
+    inf: <VERB>
+  practice: [subject, be, aan, het]
+  slots:
+    infinitive: inf
+- id: nl.pronominal-adverb
+  params: [prep, word]
+  pattern:
+    any_of:
+    - verb -[obl:arg|obl|advmod]-> er; er -[case]-> prep
+    - verb -[advmod|obl:arg|obl]-> word
+  fixed_roles:
+    verb: <VERB|ADJ>
+    er: er
+  practice: [er, prep, word]

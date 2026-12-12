@@ -1,0 +1,67 @@
+constructions:
+- id: it.che-complement
+  params: [governor, sub, sub_cop]
+  pattern:
+    any_of:
+    - governor -[ccomp]-> sub; sub -[mark]-> che_c; governor << che_c; che_c << sub
+    - governor -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; governor << che_c; che_c << sub_cop
+  fixed_roles:
+    che_c: che
+    pred: <NOUN|ADJ|ADV|PROPN>
+  practice: [governor, che_c, sub, sub_cop]
+  slots:
+    congiuntivo: sub
+- id: it.prep-object
+  params: [prep, obj]
+  pattern: obj -[case]-> prep; prep << obj
+  practice: [prep]
+  slots:
+    oggetto: obj
+- id: it.aux-participle
+  params: [aux]
+  pattern:
+    any_of:
+    - part -[aux]-> aux; aux << part
+    - part -[aux]-> aux; part -[nsubj]-> subj
+  fixed_roles:
+    part: <VERB|AUX, VerbForm=Part, lemma!=chiudere|aprire>
+    subj: <NOUN|PROPN|PRON>
+  practice: [aux, part]
+  slots:
+    participio: part
+- id: it.clitic-verb
+  params: [clitic, verb]
+  pattern: verb -[expl|expl:impers|iobj|obj]-> clitic; clitic << verb
+  practice: [clitic, verb]
+  slots:
+    verbo: verb
+- id: it.reflexive-past
+  params: [refl, aux]
+  pattern: part -[expl|expl:impers|iobj|obj]-> refl; part -[aux|aux:pass]-> aux; refl << aux; aux << part
+  fixed_roles:
+    part: <VERB, VerbForm=Part>
+  practice: [refl, aux, part]
+  slots:
+    participio: part
+- id: it.stare-gerund
+  params: [stare]
+  pattern:
+    any_of:
+    - ger -[aux]-> stare; stare << ger
+    - stare -[xcomp|advcl]-> ger; stare << ger
+  fixed_roles:
+    ger: <VERB, VerbForm=Ger>
+  practice: [stare, ger]
+  slots:
+    gerundio: ger
+- id: it.modal-infinitive
+  params: [modal]
+  pattern:
+    any_of:
+    - inf -[aux]-> modal; modal << inf
+    - modal -[xcomp|ccomp]-> inf; modal << inf
+  fixed_roles:
+    inf: <VERB, VerbForm=Inf>
+  practice: [modal, inf]
+  slots:
+    infinito: inf

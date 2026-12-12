@@ -12,7 +12,6 @@ from openl2.courses.analyzers import (
     analyze_texts,
     get_analyzer,
     is_analyzer_registered,
-    register_analyzer,
 )
 from openl2.courses.annotation_validation import validate_annotation
 from openl2.courses.cli import app
@@ -20,7 +19,6 @@ from openl2.courses.context import resolve_course_contexts
 from openl2.courses.inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource
 from openl2.courses.inventory_storage import inventory_paths, load_inventory
 from openl2.courses.libraries import (
-    LibraryManifest,
     library_concept_files,
     load_library,
     parse_library_spec,
@@ -93,6 +91,7 @@ def _write_mini_library(root: Path, lang: str = "de", version: str = "1.0.0", pr
                 "id": "verb-obj",
                 "text": "<Verb> <Objekt>",
                 "sense": "transitives Verb mit direktem Objekt",
+                "practice": ["verb", "obj"],
                 "pattern": "verb -[obj]-> obj; verb << obj",
                 "verb": "<VERB>",
                 "obj": "<NOUN>",
@@ -257,6 +256,7 @@ def test_library_course_level_scoping_in_provider_graph() -> None:
 
 def test_p0_save_inventory_never_deletes_or_mutates_library(tmp_path: Path) -> None:
     import shutil
+
     from openl2.courses.inventory_storage import save_inventory
 
     openl2_root = Path(__file__).resolve().parents[1]
@@ -411,6 +411,7 @@ def test_p2_default_stanza_analyzer_factory_and_library_analyze_passages(tmp_pat
 def test_german_a1_compile_compiled_level_export_jetway_contract_and_empty_curriculum(tmp_path: Path) -> None:
     import shutil
     import sys
+
     from openl2.courses.exports.compiler import compile_level_export
     from openl2.plugins.jetway.sync import course_inventory_payload
 
@@ -446,7 +447,7 @@ def test_german_a1_compile_compiled_level_export_jetway_contract_and_empty_curri
         if CourseImportInventoryRequest is not None:
             CourseImportInventoryRequest.model_validate(payload)
         else:
-            allowed_lex = {"key", "phrase", "sense", "definition_hash", "pos", "components", "matcher_definition"}
+            allowed_lex = {"key", "phrase", "sense", "definition_hash", "pos", "features", "components", "matcher_definition"}
             allowed_ortho = {"key", "phrase", "definition_hash"}
             allowed_skill_c = {
                 "key",

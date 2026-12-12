@@ -1,0 +1,61 @@
+constructions:
+- id: es-mx.article-noun
+  params: [articulo, nombre]
+  pattern: nombre -[det]-> articulo; articulo << nombre
+  practice: [articulo]
+  slots:
+    sustantivo: nombre
+- id: es-mx.determiner-noun
+  params: [determinante, referente]
+  pattern: referente -[det]-> determinante; determinante << referente
+  practice: [determinante]
+  slots:
+    referente: referente
+- id: es-mx.prep-object
+  params: [prep, obj]
+  pattern: obj -[case]-> prep; prep << obj
+  practice: [prep]
+  slots:
+    objeto: obj
+- id: es-mx.modal-infinitive
+  params: [modal]
+  pattern:
+    any_of:
+    - modal -[xcomp]-> accion; modal << accion
+    - accion -[aux]-> modal; modal << accion
+  fixed_roles:
+    accion: <VERB, VerbForm=Inf>
+  practice: [modal, accion]
+  slots:
+    infinitivo: accion
+- id: es-mx.phase-verb-infinitive
+  params: [fase, enlace]
+  pattern:
+    any_of:
+    - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+  fixed_roles:
+    accion: <VERB, VerbForm=Inf>
+  practice: [fase, enlace, accion]
+  slots:
+    infinitivo: accion
+- id: es-mx.adjective-agreement
+  params: [nombre, variable, invariable]
+  pattern:
+    any_of:
+    - nombre -[amod]-> variable
+    - nombre -[amod]-> invariable
+    - variable -[nsubj]-> nombre; variable -[cop]-> copula
+    - invariable -[nsubj]-> nombre; invariable -[cop]-> copula
+  fixed_roles:
+    copula: <VERB|AUX, lemma=ser|estar|parecer>
+  practice: [variable, invariable]
+  slots:
+    sustantivo: nombre
+    adjetivo: variable
+- id: es-mx.pronominal-verb
+  params: [clitico, verbo]
+  pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
+  practice: [clitico, verbo]
+  slots:
+    verbo: verbo

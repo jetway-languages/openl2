@@ -118,13 +118,13 @@ def test_reading_mcp_validation_preparation_audit_and_compiled_export(mcp_server
         return result.structuredContent
     context = {'course':'reading-test','level':'main','task_id':'meeting'}
     workspace, _ = course_design._resolve_focus('reading-test','main')
-    plain = call('prepare_audit_checks', {'course':'reading-test','level':'main','scope':'task_material'})['checks'][0]
+    plain = call('prepare_audit_checks', {'course':'reading-test','level':'main','scope':'task'})['checks'][0]
     original = audit_checks._prepared_rules
     with monkeypatch.context() as scoped:
         scoped.setattr(audit_checks,'_prepared_rules',lambda scope:[r for r in original(scope) if r.id != 'course.task_material.reading_fit'])
         assert audit_checks.prepare_audit_check(workspace,plain['check_id']).revision == plain['revision']
     assert call('apply_set_reading_lesson',context|{'lesson':reading()})['ok']
-    prepared = call('prepare_audit_checks', {'course':'reading-test','level':'main','scope':'task_material'})
+    prepared = call('prepare_audit_checks', {'course':'reading-test','level':'main','scope':'task'})
     assert 'course.task_material.reading_fit' in {r['id'] for r in prepared['rulesets'][prepared['checks'][0]['ruleset']]}
     revised = reading()
     revised.pop('introduction')

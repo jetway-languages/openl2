@@ -102,7 +102,7 @@ def test_focused_mcp_upsert_preserves_other_material_and_audits(mcp_server, tmp_
     arc = call("inspect_task_arc", context)
     assert [item["type"] for item in arc["document"]["lessons"]] == ["core", "video", "perform"]
     assert arc["document"]["lessons"][1]["title"] == "A revised title"
-    prepared = call("prepare_audit_checks", {"course": "video-test", "scope": "task_material", "level": "main"})
+    prepared = call("prepare_audit_checks", {"course": "video-test", "scope": "task", "level": "main"})
     assert any(o["value"].get("type") == "video" for o in prepared["checks"][0]["content"]["objects"])
     # Adding performance after authoring receptive input must keep that input before performance.
     second_created = course_design.apply_create_task("video-test", "main", {

@@ -41,10 +41,7 @@ RuleScope = Literal[
     "skill",
     "concept_set",
     "skill_cluster",
-    "exercise",
-    "lesson",
     "task",
-    "task_material",
     "vocab_pack",
     "level",
     "course",
@@ -149,7 +146,14 @@ class CourseRulebook(BaseModel):
 
     def scope_for_rule(self, rule_id: str) -> RuleScope:
         rule = self.rule(rule_id)
-        return rule.scope or self.object_for_rule(rule_id)
+        if rule.scope is not None:
+            return rule.scope
+        obj = self.object_for_rule(rule_id)
+        if obj in {"task", "task_material", "lesson", "exercise"}:
+            return "task"
+        if obj == "task_sequence":
+            return "level"
+        return obj
 
 
 def _load_yaml(resource) -> dict:  # noqa: ANN001

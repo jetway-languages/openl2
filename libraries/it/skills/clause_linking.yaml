@@ -16,6 +16,9 @@ concept_sets:
     head: <VERB|AUX|ADJ|NOUN|PROPN>
     perche: perché
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [perche]
+    slots:
+      proposizione finita: sub
 - name: Esprimere uno scopo
   kind: skill
   skill:
@@ -33,6 +36,9 @@ concept_sets:
     head: <VERB|AUX|ADJ|NOUN|PROPN|INTJ>
     per: per
     inf: <VERB, VerbForm=Inf>
+    practice: [per, inf]
+    slots:
+      infinito: inf
 - name: Relative con che
   kind: skill
   skill:
@@ -47,6 +53,10 @@ concept_sets:
     ant: <NOUN|PROPN|PRON>
     che: che
     rel: <VERB|AUX|ADJ|NOUN>
+    practice: [che]
+    slots:
+      antecedente nominale: ant
+      predicato relativo: rel
   - id: it2-relobject
     text: <antecedente nominale> che <proposizione relativa>
     sense: che riprende l’antecedente come oggetto diretto del verbo della relativa
@@ -54,6 +64,10 @@ concept_sets:
     ant: <NOUN|PROPN|PRON>
     che: che
     rel: <VERB|AUX>
+    practice: [che]
+    slots:
+      antecedente nominale: ant
+      proposizione relativa: rel
 - name: Contrasto con ma
   kind: skill
   skill:
@@ -67,6 +81,9 @@ concept_sets:
     a: <VERB|AUX|ADJ|NOUN>
     ma: ma
     b: <VERB|AUX|ADJ|NOUN>
+    practice: [ma]
+    slots:
+      proposizione finita: b
 - name: Tempo con quando
   kind: skill
   skill:
@@ -84,6 +101,9 @@ concept_sets:
     head: <VERB|AUX|ADJ|NOUN>
     quando: quando
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [quando]
+    slots:
+      proposizione finita: sub
 - name: Congiuntivo presente per opinioni, necessità e concessione
   kind: skill
   skill:
@@ -96,17 +116,15 @@ concept_sets:
     text: pensare/credere/sperare che <congiuntivo>
     sense: esprime un’opinione, una convinzione o una speranza con che seguito dal
       congiuntivo presente
-    pattern:
-      any_of:
-      - opinion_v -[ccomp]-> sub; sub -[mark]-> che_c; opinion_v << che_c; che_c <<
-        sub
-      - opinion_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; opinion_v
-        << che_c; che_c << sub_cop
-    opinion_v: penso/pensi/pensa/pensiamo/pensate/pensano/credo/credi/crede/crediamo/credete/credono/spero/speri/spera/speriamo/sperate/sperano
-    che_c: che
-    sub: <VERB, Mood=Sub>
-    pred: <NOUN|ADJ|ADV|PROPN>
+    construction: it.che-complement
+    governor: <VERB, lemma=pensare|credere|sperare>
+    sub: <VERB, Mood=Sub, Tense=Pres>
     sub_cop: sia/siamo/siate/siano
+    examples:
+      matches:
+      - Penso che lui venga domani.
+      near_misses:
+      - Pensavo che venisse domani.
   - id: congiuntivo-necessita
     text: bisogna che / è necessario che <congiuntivo>
     sense: esprime necessità impersonale con bisogna che o è necessario che seguito
@@ -125,9 +143,12 @@ concept_sets:
     necessario_a: necessario
     cop: è
     che_c: che
-    sub: <VERB, Mood=Sub>
+    sub: <VERB, Mood=Sub, Tense=Pres>
     pred: <NOUN|ADJ|ADV|PROPN>
     sub_cop: sia/siamo/siate/siano
+    practice: [bisogna_v, cop, necessario_a, che_c, sub, sub_cop]
+    slots:
+      congiuntivo: sub
   - id: congiuntivo-concessione
     text: benché / sebbene <congiuntivo>
     sense: introduce una proposizione concessiva con benché o sebbene seguito dal
@@ -142,6 +163,9 @@ concept_sets:
     sub: <VERB, Mood=Sub>
     pred: <NOUN|ADJ|ADV|PROPN>
     sub_cop: sia/siamo/siate/siano
+    practice: [conj_c, sub, sub_cop]
+    slots:
+      congiuntivo: sub
   - id: congiuntivo-prima-che
     text: prima che <congiuntivo>
     sense: colloca un evento prima di un altro usando prima che con il congiuntivo
@@ -157,6 +181,9 @@ concept_sets:
     sub: <VERB, Mood=Sub>
     pred: <NOUN|ADJ|ADV|PROPN>
     sub_cop: sia/siamo/siate/siano
+    practice: [prima_w, che_c, sub, sub_cop]
+    slots:
+      congiuntivo: sub
 - name: Condizionale e periodo ipotetico
   kind: skill
   skill:
@@ -172,6 +199,9 @@ concept_sets:
     pattern: inf -[aux]-> modal; modal << inf
     modal: <AUX, lemma=potere|dovere, Mood=Cnd, VerbForm=Fin>
     inf: <VERB, VerbForm=Inf>
+    practice: [modal, inf]
+    slots:
+      infinito: inf
   - id: condizionale-passato
     text: avrei/sarei <participio passato>
     sense: esprime un desiderio o un’intenzione non realizzata nel passato con il condizionale
@@ -179,6 +209,9 @@ concept_sets:
     pattern: part -[aux]-> aux_cnd; aux_cnd << part
     aux_cnd: sarei/saresti/sarebbe/saremmo/sareste/sarebbero/avrei/avresti/avrebbe/avremmo/avreste/avrebbero
     part: <VERB, VerbForm=Part>
+    practice: [aux_cnd, part]
+    slots:
+      participio passato: part
   - id: periodo-ipotetico-realta
     text: se <presente>, <futuro>
     sense: esprime una condizione reale o probabile con se più presente e una principale
@@ -187,6 +220,10 @@ concept_sets:
     se_c: se
     cond: <VERB, Tense=Pres>
     main: <VERB, Tense=Fut>
+    practice: [se_c, cond, main]
+    slots:
+      presente: cond
+      futuro: main
   - id: periodo-ipotetico-possibilita
     text: se <congiuntivo imperfetto>, <condizionale>
     sense: esprime una condizione ipotetica con se più congiuntivo imperfetto e una
@@ -202,6 +239,10 @@ concept_sets:
     pred: <NOUN|PROPN|ADJ|ADV>
     cop_sub: fossi/fosse/fossimo/foste/fossero
     main: <VERB, Mood=Cnd>
+    practice: [se_c, cond, avere_sub, cop_sub, main]
+    slots:
+      congiuntivo imperfetto: cond
+      condizionale: main
 - name: Narrazione al passato e subordinate implicite
   kind: skill
   skill:
@@ -217,6 +258,9 @@ concept_sets:
     pattern: part -[aux]-> imp_aux; imp_aux << part
     imp_aux: <AUX, lemma=avere|essere, Tense=Imp>
     part: <VERB, VerbForm=Part>
+    practice: [imp_aux, part]
+    slots:
+      participio passato: part
   - id: gerundio-avverbiale
     text: <gerundio>, <frase principale>
     sense: esprime modo, causa o azione simultanea con una proposizione gerundiva
@@ -224,6 +268,10 @@ concept_sets:
     pattern: main -[advcl]-> ger
     main: <VERB|ADJ|NOUN>
     ger: <VERB, VerbForm=Ger>
+    practice: [ger]
+    slots:
+      gerundio: ger
+      frase principale: main
   - id: prima-di-infinito
     text: prima di <infinito>
     sense: esprime un’azione compiuta prima di un’altra con prima di più infinito a
@@ -234,6 +282,9 @@ concept_sets:
     prima_w: prima
     di_w: di
     inf: <VERB, VerbForm=Inf>
+    practice: [prima_w, di_w, inf]
+    slots:
+      infinito: inf
   - id: dopo-infinito-passato
     text: dopo aver/essere <participio passato>
     sense: esprime un’azione conclusa seguita da un’altra usando dopo più infinito
@@ -244,6 +295,9 @@ concept_sets:
     dopo_w: dopo
     aux_inf: aver/avere/essere
     part: <VERB, VerbForm=Part>
+    practice: [dopo_w, aux_inf, part]
+    slots:
+      participio passato: part
   - id: senza-infinito
     text: senza <infinito>
     sense: indica che un’azione avviene senza compierne un’altra usando senza più
@@ -252,6 +306,9 @@ concept_sets:
     main: <VERB|ADJ|NOUN>
     senza_w: senza
     inf: <VERB, VerbForm=Inf>
+    practice: [senza_w, inf]
+    slots:
+      infinito: inf
 - name: Discorso indiretto e connettori
   kind: skill
   skill:
@@ -266,26 +323,35 @@ concept_sets:
       subordinata
     pattern: report_v -[ccomp]-> sub; sub -[mark]-> che_c; report_v << che_c; che_c
       << sub
-    report_v: detto/dico/dici/dice/diciamo/dite/dicono/risposto/risponde/rispondono
+    report_v: <VERB, lemma=dire|rispondere>
     che_c: che
     sub: <VERB|ADJ|NOUN|ADV>
+    practice: [report_v, che_c]
+    slots:
+      frase: sub
   - id: discorso-indiretto-se
     text: chiedere se <frase>
     sense: riferisce una domanda chiusa usando chiedere più se e una proposizione subordinata
     pattern: ask_v -[ccomp|advcl]-> sub; sub -[mark]-> se_c; ask_v << se_c; se_c <<
       sub
-    ask_v: chiesto/chiedo/chiedi/chiede/chiediamo/chiedete/chiedono
+    ask_v: <VERB, lemma=chiedere>
     se_c: se
     sub: <VERB|ADJ|NOUN|ADV>
+    practice: [ask_v, se_c]
+    slots:
+      frase: sub
   - id: discorso-indiretto-di-infinito
     text: chiedere/dire di <infinito>
     sense: riferisce una richiesta o un’istruzione usando chiedere o dire più di e
       infinito
     pattern: report_v -[xcomp]-> inf; inf -[mark]-> di_w; report_v << di_w; di_w <<
       inf
-    report_v: chiesto/chiedo/chiedi/chiede/detto/dico/dici/dice
+    report_v: <VERB, lemma=chiedere|dire>
     di_w: di
     inf: <VERB, VerbForm=Inf>
+    practice: [report_v, di_w, inf]
+    slots:
+      infinito: inf
   - id: connettori-temporali-b1
     text: mentre / appena / finché <frase>
     sense: collega proposizioni nel tempo con mentre, appena o finché
@@ -299,6 +365,9 @@ concept_sets:
     appena_c: appena
     finche_c: finché
     sub: <VERB|ADJ|NOUN|ADV>
+    practice: [mentre_c, appena_c, finche_c]
+    slots:
+      frase: sub
   - id: connettore-anche-se
     text: anche se <frase>
     sense: introduce una proposizione concessiva all’indicativo con il valore di anche
@@ -309,3 +378,6 @@ concept_sets:
     anche_w: anche
     se_w: se
     sub: <VERB|ADJ|NOUN|ADV>
+    practice: [anche_w, se_w]
+    slots:
+      frase: sub

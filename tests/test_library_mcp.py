@@ -488,7 +488,7 @@ def test_level_criteria_metadata_validation_track_rollback_and_audit_null_facts(
     )
     checks = _run(
         "prepare_audit_checks",
-        {"course": "mx-crit", "track": "es-mx", "level": "a1", "scope": "exercise", "only_needing_review": False},
+        {"course": "mx-crit", "track": "es-mx", "level": "a1", "scope": "task", "only_needing_review": False},
     )
     assert checks["ok"] is True
     assert checks["returned"] >= 1
@@ -578,9 +578,9 @@ def test_role_play_example_scenario_roundtrip_preview_and_addressing(
     rp_md = preview["items"][-1]["markdown"]
     assert "Mucho gusto." in rp_md
 
-    audit = _run("prepare_audit_checks", {"course": "mx-rp", "scope": "task_material", "check_ids": ["task_material:a1:greet-rp"]})
+    audit = _run("prepare_audit_checks", {"course": "mx-rp", "scope": "task", "check_ids": ["task:a1:greet-rp"]})
     assert len(audit["checks"]) == 1
-    assert audit["checks"][0]["check_id"] == "task_material:a1:greet-rp"
+    assert audit["checks"][0]["check_id"] == "task:a1:greet-rp"
 
     # Verify structural validation catches uncovered goals, unknown goals, interlocutor achieved_goals, and 3+ sentence dense turns.
     from openl2.courses.context import resolve_level_context

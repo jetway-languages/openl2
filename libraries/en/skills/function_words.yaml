@@ -25,17 +25,29 @@ concept_sets:
   concepts:
   - id: a-noun-phrase-beginning-with-a-consonant-sound
     text: a <article complement>
-    pattern: noun -[det]-> article; article << noun
+    construction: en.article-noun-phrase
     article: a
     noun: <NOUN|PROPN, Number=Sing, initial_sound=consonant>
+    examples:
+      matches:
+      - I saw a dog.
+      near_misses:
+      - I saw an apple.
+      - I saw the dog.
   - id: an-noun-phrase-beginning-with-a-vowel-sound
     text: an <article complement>
-    pattern: noun -[det]-> article; article << noun
+    construction: en.article-noun-phrase
     article: an
     noun: <NOUN|PROPN, Number=Sing, initial_sound=vowel>
+    examples:
+      matches:
+      - She ate an apple.
+      near_misses:
+      - She ate a banana.
+      - She ate the apple.
   - id: the-noun
     text: the Nominal
-    pattern: noun -[det]-> article; article << noun
+    construction: en.article-noun-phrase
     article: the
     noun: <NOUN|PROPN|ADJ|NUM>
 - name: Basic connectors
@@ -57,6 +69,7 @@ concept_sets:
     first: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
     second: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
     head: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
+    practice: [connector]
   - id: and
     text: and
     sense: adds another coordinated item or statement
@@ -68,6 +81,7 @@ concept_sets:
     first: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
     second: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
     head: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM>
+    practice: [connector]
 - name: Can for ability
   kind: skill
   skill:
@@ -83,6 +97,9 @@ concept_sets:
     modal: can
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
+    practice: [modal]
+    slots:
+      verb phrase: action
   - id: cannot-verb
     text: cannot <verb phrase>
     pattern: action -[nsubj]-> subject; action -[aux]-> modal; action -[advmod]-> negation; subject <<
@@ -91,6 +108,9 @@ concept_sets:
     negation: not
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
+    practice: [modal, negation]
+    slots:
+      verb phrase: action
   - id: can-t-verb
     text: can't <verb phrase>
     pattern: action -[nsubj]-> subject; action -[aux]-> modal; action -[advmod]-> negation; subject <<
@@ -100,6 +120,9 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
     sense: states lack of ability with can't and a base verb
+    practice: [modal, negation]
+    slots:
+      verb phrase: action
 - name: Demonstratives
   kind: skill
   skill:
@@ -136,33 +159,19 @@ concept_sets:
     noun: <NOUN|PROPN>
     verb: <VERB|ADJ|NOUN|PRON>
     copula: <AUX>
+    practice: [wh]
   - id: how
     text: how
-    pattern:
-      any_of:
-      - head -[advmod]-> wh; wh << head
-      - wh -[cop]-> copula; wh << copula
+    construction: en.wh-adverb-question
     wh: how
-    head: <VERB|ADJ|ADV|NOUN|PRON|NUM>
-    copula: <AUX>
   - id: where
     text: where
-    pattern:
-      any_of:
-      - head -[advmod]-> wh; wh << head
-      - wh -[cop]-> copula; wh << copula
+    construction: en.wh-adverb-question
     wh: where
-    head: <VERB|ADJ|ADV|NOUN|PRON|NUM>
-    copula: <AUX>
   - id: when
     text: when
-    pattern:
-      any_of:
-      - head -[advmod]-> wh; wh << head
-      - wh -[cop]-> copula; wh << copula
+    construction: en.wh-adverb-question
     wh: when
-    head: <VERB|ADJ|ADV|NOUN|PRON|NUM>
-    copula: <AUX>
   - id: why
     text: why
 - name: How questions
@@ -184,12 +193,14 @@ concept_sets:
     many: many
     noun: <NOUN|PROPN>
     verb: <VERB>
+    practice: [how, many]
   - id: how-old-how-questions
     text: how old
     decomposition: '[how](concept:how) old'
     pattern: adj -[advmod]-> how; how < adj
     how: how
     adj: old
+    practice: [how, adj]
   - id: how-much
     text: how much
     decomposition: '[how](concept:how) much'
@@ -204,18 +215,21 @@ concept_sets:
     much: much
     noun: <NOUN|PROPN>
     verb: <VERB>
+    practice: [how, much]
   - id: how-often
     text: how often
     decomposition: '[how](concept:how) often'
     pattern: adv -[advmod]-> how; how < adv
     how: how
     adv: often
+    practice: [how, adv]
   - id: how-long
     text: how long
     decomposition: '[how](concept:how) long'
     pattern: adv -[advmod]-> how; how < adv
     how: how
     adv: long
+    practice: [how, adv]
 - name: Intensifiers
   kind: skill
   skill:
@@ -231,6 +245,7 @@ concept_sets:
     pattern: head -[advmod]-> intensifier; intensifier << head
     intensifier: very
     head: <ADJ|ADV|VERB>
+    practice: [intensifier]
   - id: really
     text: really
     sense: to a high degree, emphasizing an adjective or adverb
@@ -238,6 +253,7 @@ concept_sets:
     pattern: head -[advmod]-> intensifier; intensifier << head
     intensifier: really
     head: <ADJ|ADV|VERB>
+    practice: [intensifier]
 - name: Object pronouns
   kind: skill
   skill:
@@ -274,33 +290,32 @@ concept_sets:
   concepts:
   - id: my-noun
     text: my Nominal
-    pattern: noun -[nmod:poss]-> possessor; possessor << noun
-    noun: <NOUN|PROPN>
+    construction: en.possessive-determiner-phrase
     possessor: my
+    examples:
+      matches:
+      - This is my book.
+      near_misses:
+      - This is your book.
   - id: your-noun
     text: your Nominal
-    pattern: noun -[nmod:poss]-> possessor; possessor << noun
-    noun: <NOUN|PROPN>
+    construction: en.possessive-determiner-phrase
     possessor: your
   - id: his-noun
     text: his Nominal
-    pattern: noun -[nmod:poss]-> possessor; possessor << noun
-    noun: <NOUN|PROPN>
+    construction: en.possessive-determiner-phrase
     possessor: his
   - id: her-noun
     text: her Nominal
-    pattern: noun -[nmod:poss]-> possessor; possessor << noun
-    noun: <NOUN|PROPN>
+    construction: en.possessive-determiner-phrase
     possessor: her
   - id: our-noun
     text: our Nominal
-    pattern: noun -[nmod:poss]-> possessor; possessor << noun
-    noun: <NOUN|PROPN>
+    construction: en.possessive-determiner-phrase
     possessor: our
   - id: their-noun
     text: their Nominal
-    pattern: noun -[nmod:poss]-> possessor; possessor << noun
-    noun: <NOUN|PROPN>
+    construction: en.possessive-determiner-phrase
     possessor: their
 - name: Prepositions of movement
   kind: skill
@@ -310,28 +325,28 @@ concept_sets:
   concepts:
   - id: to-place-prepositions-of-movement
     text: to Location
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: to
     object: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ>
+    examples:
+      matches:
+      - We walk to school.
+      near_misses:
+      - We walk from school.
   - id: from-place
     text: from Location
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: from
     object: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: across-prepositions-of-movement
     text: across place
     sense: introduces an area crossed from one side to the other
     pattern: landmark -[case]-> path; path << landmark
     path: across
     landmark: <NOUN|PROPN|PRON>
+    practice: [path]
   - id: along-prepositions-of-movement
     text: along place
     sense: introduces the line or route followed during movement
@@ -342,6 +357,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ>
     path: along
     landmark: <NOUN|PROPN|PRON>
+    practice: [path]
   - id: past-thing
     text: past thing
     sense: introduces a landmark that movement passes beyond
@@ -352,6 +368,7 @@ concept_sets:
     governor: <VERB|NOUN|PROPN|ADJ>
     path: past
     landmark: <NOUN|PROPN|PRON>
+    practice: [path]
 - name: Prepositions of place
   kind: skill
   skill:
@@ -360,22 +377,16 @@ concept_sets:
   concepts:
   - id: in-thing
     text: in <noun phrase>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: in
     object: <NOUN>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: under-thing
     text: under <noun phrase>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: under
     object: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: next-to-thing
     text: next to <noun phrase>
     pattern:
@@ -394,41 +405,38 @@ concept_sets:
     preposition: to
     object: <NOUN|PROPN|PRON>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|PRON>
+    practice: [position, preposition]
+    slots:
+      noun phrase: object
   - id: at-a-place
     text: at Place or gathering
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    construction: en.prepositional-phrase
     preposition: at
     object: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: in-spatial-location
     text: in Location
     sense: Locate a person, object, substance or event within a geographical area, enclosed space or physical
       container; after put, the resulting contained location. Excludes membership in a social group and
       organisation into groups
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    construction: en.prepositional-phrase
     preposition: in
     object: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: near-thing
     text: near <noun phrase>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: near
     object: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: behind-landmark
     text: behind <object phrase>
     pattern: landmark -[case]-> position; position << landmark
     position: behind
     landmark: <NOUN|PROPN|PRON>
+    practice: [position]
+    slots:
+      object phrase: landmark
 - name: Prepositions of time
   kind: skill
   skill:
@@ -437,49 +445,34 @@ concept_sets:
   concepts:
   - id: at-time
     text: at <time expression>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    construction: en.prepositional-phrase
     preposition: at
     object: <NOUN|PROPN|NUM>
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: on-day
     text: on <day>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    construction: en.prepositional-phrase
     preposition: 'on'
     object: <NOUN|PROPN|NUM>
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: in-time-period
     text: in <time period>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
+    construction: en.prepositional-phrase
     preposition: in
     object: <NOUN|PROPN|NUM>
+    governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: before-time-or-event
     text: before <time or event>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: before
     object: <NOUN|PROPN|NUM>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: after-time-or-event
     text: after <time or event>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: after
     object: <NOUN|PROPN|NUM>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: from-time-to-time
     text: from <time expression> to <time expression>
     pattern:
@@ -499,20 +492,18 @@ concept_sets:
     start: <NUM|NOUN|PROPN>
     to: to
     end: <NUM|NOUN|PROPN>
+    practice: [preposition, to]
   - id: until-time-or-event
     text: until <time or event>
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ|ADV>
+    construction: en.prepositional-phrase
     preposition: until
     object: <NOUN|PROPN|NUM>
+    governor: <VERB|NOUN|PROPN|ADJ|ADV>
   - id: during-event
     text: during time or event
     sense: locates an action within the period occupied by a named event or period; takes a noun phrase,
       not a finite clause
-    pattern: period -[case]-> marker; marker << period
+    construction: en.time-preposition-phrase
     marker: during
     period: <NOUN|PROPN|NUM>
   - id: before
@@ -577,6 +568,9 @@ concept_sets:
     period: <NOUN|PROPN|PRON>
     determiner: every
     head: <VERB|ADJ|NOUN|PROPN>
+    practice: [determiner]
+    slots:
+      time period: period
 - name: Accompaniment with with
   kind: skill
   skill:
@@ -586,13 +580,10 @@ concept_sets:
   - id: with-person-or-thing
     text: with <person or thing>
     sense: introduces a person or thing accompanying someone or something
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: with
     object: <NOUN|PROPN|PRON>
+    governor: <VERB|NOUN|PROPN|ADJ>
 - name: Asking ownership with whose
   kind: skill
   skill:
@@ -605,6 +596,7 @@ concept_sets:
     pattern: noun -[nmod:poss|det]-> determiner; determiner << noun
     noun: <NOUN|PROPN>
     determiner: whose
+    practice: [determiner]
 - name: Travel by a mode of transport
   kind: skill
   skill:
@@ -614,13 +606,10 @@ concept_sets:
   - id: by-transport
     text: by <Modes of transport>
     sense: introduces the means of transport used for a journey
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: by
     object: <NOUN>
+    governor: <VERB|NOUN|PROPN|ADJ>
 - name: Payment method
   kind: skill
   skill:
@@ -630,13 +619,10 @@ concept_sets:
   - id: in-payment-form
     text: in <payment form>
     sense: introduces the form in which payment is made
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: in
     object: <NOUN|PROPN|PRON>
+    governor: <VERB|NOUN|PROPN|ADJ>
 - name: Time ranges
   kind: skill
   skill:
@@ -650,6 +636,7 @@ concept_sets:
     start: <NOUN|PROPN|NUM>
     link: to
     end: <NOUN|PROPN|NUM>
+    practice: [link]
 - name: Can for permission
   kind: skill
   skill:
@@ -664,6 +651,9 @@ concept_sets:
     modal: can
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
+    practice: [modal]
+    slots:
+      verb phrase: action
   - id: negative-can-permission
     text: can't <verb phrase>
     sense: states that the action is prohibited
@@ -673,6 +663,9 @@ concept_sets:
     negative: n't
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
+    practice: [modal, negative]
+    slots:
+      verb phrase: action
 - name: Group membership
   kind: skill
   skill:
@@ -684,13 +677,10 @@ concept_sets:
   - id: in-group-membership
     text: in <group noun>
     sense: identifies membership in a named group or class
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: in
     object: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ>
 - name: Geographic origin
   kind: skill
   skill:
@@ -710,6 +700,9 @@ concept_sets:
     governor: <VERB|NOUN|PROPN>
     preposition: from
     place: <PROPN|NOUN>
+    practice: [preposition]
+    slots:
+      geographic place: place
 - name: Introduce a comparison standard with than
   kind: skill
   skill:
@@ -730,6 +723,9 @@ concept_sets:
     preposition: than
     standard: <NOUN|PROPN|PRON>
     comparative: <ADJ|ADV|VERB>
+    practice: [preposition]
+    slots:
+      noun phrase: standard
 - name: Using for with a noun phrase
   kind: skill
   skill:
@@ -741,13 +737,10 @@ concept_sets:
   - id: for-recipient
     text: for Recipient
     sense: identifies who is intended to receive or benefit from something
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: for
     object: <NOUN|PROPN|PRON>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: for-price-basis
     text: for <purchased item>
     sense: identifies what a stated price or payment covers
@@ -758,26 +751,23 @@ concept_sets:
     preposition: for
     object: <NOUN|PROPN|PRON|NUM>
     payment: <NOUN|PROPN|NUM|VERB>
+    practice: [preposition]
+    slots:
+      purchased item: object
   - id: for-intended-use
     text: for <intended use>
     sense: identifies the purpose for which something is needed or suitable
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: for
     object: <NOUN|PROPN|PRON>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: for-occasion
     text: for <occasion>
     sense: identifies the occasion for which something is arranged
-    pattern:
-      any_of:
-      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
-      - object -[case]-> preposition; preposition << object
-    governor: <VERB|NOUN|PROPN|ADJ>
+    construction: en.prepositional-phrase
     preposition: for
     object: <NOUN|PROPN|PRON>
+    governor: <VERB|NOUN|PROPN|ADJ>
 - name: Sequencing events
   kind: skill
   skill:
@@ -804,6 +794,7 @@ concept_sets:
     pattern: pron -[case]-> prep; prep < pron
     prep: after
     pron: that
+    practice: [prep, pron]
 - name: Indefinite quantifiers
   kind: skill
   skill:
@@ -821,8 +812,16 @@ concept_sets:
       - noun -[det|amod]-> quantifier; quantifier << noun
       - head -[advmod]-> quantifier
     quantifier: much
-    noun: <NOUN|PROPN>
+    noun: <NOUN|PROPN, Number=Sing, countability=uncountable|both>
     head: <VERB|ADJ|ADV|NOUN|PRON>
+    practice: [quantifier]
+    slots:
+      noun: noun
+    examples:
+      matches:
+      - We do not have much rice.
+      near_misses:
+      - We do not have much apples.
   - id: some
     text: some
     sense: an unspecified quantity or number, with mass or plural count nouns
@@ -834,6 +833,7 @@ concept_sets:
     quantifier: some
     noun: <NOUN|PROPN>
     verb: <VERB|ADJ|NOUN>
+    practice: [quantifier]
   - id: any
     text: any
     sense: an unspecified quantity or number, usually in questions or negatives
@@ -842,6 +842,21 @@ concept_sets:
     text: many
     sense: a large number, with a plural count noun or an understood countable group
     pos: determiner
+    pattern:
+      any_of:
+      - noun -[det|amod]-> quantifier; quantifier << noun
+      - verb -[obj|nsubj|obl]-> quantifier
+    quantifier: many
+    noun: <NOUN|PROPN, Number=Plur>
+    verb: <VERB|ADJ|NOUN>
+    practice: [quantifier]
+    slots:
+      noun: noun
+    examples:
+      matches:
+      - We do not need many vegetables.
+      near_misses:
+      - We do not need many rice.
   - id: a-lot-of
     text: a lot of
     sense: a large quantity or number before a mass or plural count noun
@@ -852,6 +867,7 @@ concept_sets:
     amount: lot
     of: of
     noun: <NOUN|PROPN>
+    practice: [article, amount, of]
 - name: Time expressions
   kind: skill
   skill:
@@ -862,26 +878,25 @@ concept_sets:
   concepts:
   - id: in-the-morning
     text: in the morning
-    pattern: period -[case]-> prep; period -[det]-> det; prep < det; det < period
-    prep: in
-    det: the
+    construction: en.part-of-day-phrase
     period: morning
+    examples:
+      matches:
+      - I drink coffee in the morning.
+      near_misses:
+      - I drink coffee in the evening.
   - id: in-the-afternoon
     text: in the afternoon
-    pattern: period -[case]-> prep; period -[det]-> det; prep < det; det < period
-    prep: in
-    det: the
+    construction: en.part-of-day-phrase
     period: afternoon
   - id: in-the-evening
     text: in the evening
     decomposition: in the [evening](concept:evening)
-    pattern: period -[case]-> prep; period -[det]-> det; prep < det; det < period
-    prep: in
-    det: the
+    construction: en.part-of-day-phrase
     period: evening
   - id: at-night
     text: at night
-    pattern: period -[case]-> marker; marker << period
+    construction: en.time-preposition-phrase
     marker: at
     period: night
 - name: Whole and partial groups
@@ -905,6 +920,7 @@ concept_sets:
     quantifier: all
     noun: <NOUN>
     head: <VERB|ADJ|NOUN|PROPN>
+    practice: [quantifier]
   - id: both-group
     text: both plural noun
     pattern:
@@ -913,6 +929,7 @@ concept_sets:
       - noun -[det:predet|det]-> quantifier; quantifier << noun
     quantifier: both
     noun: <NOUN, Number=Plur>
+    practice: [quantifier]
   - id: each-member
     text: each singular noun
     pattern:
@@ -921,25 +938,25 @@ concept_sets:
       - noun -[det:predet|det]-> quantifier; quantifier << noun
     quantifier: each
     noun: <NOUN, Number=Sing>
+    practice: [quantifier]
   - id: some-of-group
     text: some of defined group
     decomposition: '[some](concept:some) of defined group'
-    pattern: quantifier -[obl|nmod]-> group; group -[case]-> of; quantifier << of; of << group
+    construction: en.quantifier-of-group
     quantifier: some
-    of: of
-    group: <NOUN|PROPN|PRON>
+    examples:
+      matches:
+      - Some of the students arrived early.
+      near_misses:
+      - All of the students arrived early.
   - id: all-of-group
     text: all of defined group
-    pattern: quantifier -[obl|nmod]-> group; group -[case]-> of; quantifier << of; of << group
+    construction: en.quantifier-of-group
     quantifier: all
-    of: of
-    group: <NOUN|PROPN|PRON>
   - id: both-of-group
     text: both of defined group
-    pattern: quantifier -[obl|nmod]-> group; group -[case]-> of; quantifier << of; of << group
+    construction: en.quantifier-of-group
     quantifier: both
-    of: of
-    group: <NOUN|PROPN|PRON>
 - name: Have to and don't have to
   kind: skill
   skill:
@@ -952,6 +969,9 @@ concept_sets:
     obligation: have
     to: to
     action: <VERB, VerbForm=Inf>
+    practice: [obligation, to]
+    slots:
+      verb phrase: action
   - id: don-t-have-to-verb
     text: don't have to <verb phrase>
     pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
@@ -962,6 +982,9 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     auxiliary: do
     negative: n't
+    practice: [auxiliary, negative, obligation, to]
+    slots:
+      verb phrase: action
   - id: do-have-to-question
     text: do non-third-person-singular subject have to verb
     pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
@@ -972,6 +995,7 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
     auxiliary: do
+    practice: [auxiliary, obligation, to]
   - id: no-obligation-third-person
     text: <subject> doesn't <required action>
     pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; action -[advmod]-> negative; subject
@@ -980,6 +1004,10 @@ concept_sets:
     subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
     auxiliary: does
     negative: n't
+    practice: [auxiliary, negative]
+    slots:
+      subject: subject
+      required action: action
   - id: personal-has-to
     text: <subject> has to <verb phrase>
     pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
@@ -988,6 +1016,10 @@ concept_sets:
     to: to
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    practice: [obligation, to]
+    slots:
+      subject: subject
+      verb phrase: action
   - id: does-have-to-question
     text: does third-person singular subject have to verb
     pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation
@@ -998,6 +1030,7 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     auxiliary: does
+    practice: [auxiliary, obligation, to]
 - name: Indefinite pronouns with any-, no-, every-
   kind: skill
   skill:
@@ -1043,24 +1076,17 @@ concept_sets:
   concepts:
   - id: might-verb
     text: might verb
-    pattern:
-      any_of:
-      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
-        << action; ! action -[advmod]-> not/n't
-      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
-    subject: <NOUN|PROPN|PRON>
+    construction: en.modal-affirmative
     auxiliary: might
-    action: <VERB, VerbForm=Inf>
+    examples:
+      matches:
+      - It might rain tomorrow.
+      near_misses:
+      - It must rain tomorrow.
   - id: may-verb
     text: may verb
-    pattern:
-      any_of:
-      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
-        << action; ! action -[advmod]-> not/n't
-      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
-    subject: <NOUN|PROPN|PRON>
+    construction: en.modal-affirmative
     auxiliary: may
-    action: <VERB, VerbForm=Inf>
 - name: More quantifiers
   kind: skill
   skill:
@@ -1074,18 +1100,28 @@ concept_sets:
     text: a few
     sense: a small number, with plural count nouns or an understood countable group
     pos: determiner
-    pattern: noun -[det]-> art; noun -[amod]-> quant; art < quant; quant << noun
+    construction: en.quantified-noun-phrase
     art: a
     quant: few
-    noun: <NOUN|PROPN>
+    noun: <NOUN|PROPN, Number=Plur>
+    examples:
+      matches:
+      - We need a few apples.
+      near_misses:
+      - We need a few rice.
   - id: a-little-more-quantifiers
     text: a little
     sense: a small amount, with mass nouns or an understood mass quantity
     pos: determiner
-    pattern: noun -[det]-> art; noun -[amod]-> quant; art < quant; quant << noun
+    construction: en.quantified-noun-phrase
     art: a
     quant: little
-    noun: <NOUN|PROPN>
+    noun: <NOUN|PROPN, Number=Sing, countability=uncountable|both>
+    examples:
+      matches:
+      - Add a little rice.
+      near_misses:
+      - I saw a little dog.
   - id: enough-more-quantifiers
     text: enough
     sense: as much or as many as needed, before a noun or with its noun understood
@@ -1095,25 +1131,30 @@ concept_sets:
     sense: more than is wanted or suitable, with plural count nouns
     pos: determiner
     decomposition: too [many](concept:many)
-    pattern:
-      any_of:
-      - noun -[amod|det]-> quant; quant -[advmod]-> deg; deg < quant; quant << noun
-      - quant -[advmod]-> deg; deg < quant
+    construction: en.degree-quantified-noun-phrase
     deg: too
     quant: many
-    noun: <NOUN|PROPN>
+    noun: <NOUN|PROPN, Number=Plur>
+    examples:
+      matches:
+      - We have too many apples.
+      - There are too many tickets.
+      near_misses:
+      - There is too many rice.
   - id: too-much
     text: too much
     sense: more than is wanted or suitable, with mass nouns
     pos: determiner
     decomposition: too [much](concept:much)
-    pattern:
-      any_of:
-      - noun -[amod|det]-> quant; quant -[advmod]-> deg; deg < quant; quant << noun
-      - quant -[advmod]-> deg; deg < quant
+    construction: en.degree-quantified-noun-phrase
     deg: too
     quant: much
-    noun: <NOUN|PROPN>
+    noun: <NOUN|PROPN, Number=Sing, countability=uncountable|both>
+    examples:
+      matches:
+      - There is too much rice.
+      near_misses:
+      - There are too much apples.
 - name: Must and mustn't
   kind: skill
   skill:
@@ -1122,14 +1163,8 @@ concept_sets:
   concepts:
   - id: must-verb
     text: must verb
-    pattern:
-      any_of:
-      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
-        << action; ! action -[advmod]-> not/n't
-      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
-    subject: <NOUN|PROPN|PRON>
+    construction: en.modal-affirmative
     auxiliary: must
-    action: <VERB, VerbForm=Inf>
   - id: mustn-t-verb
     text: mustn't verb
     pattern:
@@ -1142,6 +1177,7 @@ concept_sets:
     auxiliary: must
     action: <VERB, VerbForm=Inf>
     negative: n't
+    practice: [auxiliary, negative]
 - name: Reflexive pronouns
   kind: skill
   skill:
@@ -1161,6 +1197,7 @@ concept_sets:
     actor: <PRON>
     action: <VERB>
     self: myself
+    practice: [self]
   - id: yourself
     text: yourself
     sense: second-person singular reflexive or emphatic reference to the listener
@@ -1172,6 +1209,7 @@ concept_sets:
     actor: <PRON>
     action: <VERB>
     self: yourself
+    practice: [self]
 - name: Should and shouldn't
   kind: skill
   skill:
@@ -1180,14 +1218,8 @@ concept_sets:
   concepts:
   - id: should-verb
     text: should verb
-    pattern:
-      any_of:
-      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
-        << action; ! action -[advmod]-> not/n't
-      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
-    subject: <NOUN|PROPN|PRON>
+    construction: en.modal-affirmative
     auxiliary: should
-    action: <VERB, VerbForm=Inf>
   - id: shouldn-t-verb
     text: shouldn't verb
     pattern:
@@ -1200,12 +1232,12 @@ concept_sets:
     auxiliary: should
     action: <VERB, VerbForm=Inf>
     negative: n't
+    practice: [auxiliary, negative]
   - id: should-subject-verb
     text: should subject verb
-    pattern: action -[aux]-> modal; action -[nsubj]-> subject; modal << subject; subject << action
+    construction: en.modal-question
     modal: should
     subject: <NOUN|PROPN|PRON|NUM>
-    action: <VERB, VerbForm=Inf>
 - name: Frequency expressions
   kind: skill
   skill:
@@ -1226,6 +1258,7 @@ concept_sets:
     article: a
     period: <NOUN|PROPN|NUM>
     action: <VERB>
+    practice: [rate, article]
   - id: twice-a-time-period
     text: twice a time period
     pattern:
@@ -1240,6 +1273,7 @@ concept_sets:
     article: a
     period: <NOUN|PROPN|NUM>
     action: <VERB>
+    practice: [rate, article]
 - name: Noun substitution
   kind: skill
   skill:
@@ -1261,6 +1295,9 @@ concept_sets:
     pattern: ingredient -[case]-> marker; marker << ingredient
     marker: without
     ingredient: <NOUN|PROPN|PRON>
+    practice: [marker]
+    slots:
+      ingredient: ingredient
   - id: instead-of-noun
     text: instead of Substituted item or time
     pattern:
@@ -1274,6 +1311,7 @@ concept_sets:
     instead: instead
     of: of
     alternative: <NOUN|PROPN|PRON|NUM>
+    practice: [instead, of]
 - name: Past ability
   kind: skill
   skill:
@@ -1282,14 +1320,8 @@ concept_sets:
   concepts:
   - id: could-past-ability
     text: could verb
-    pattern:
-      any_of:
-      - action -[nsubj|nsubj:pass]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary
-        << action; ! action -[advmod]-> not/n't
-      - action -[aux]-> auxiliary; auxiliary << action; ! action -[advmod]-> not/n't
+    construction: en.modal-affirmative
     auxiliary: could
-    action: <VERB, VerbForm=Inf>
-    subject: <NOUN|PROPN|PRON>
   - id: could-not-past-ability
     text: couldn't verb
     pattern:
@@ -1301,6 +1333,7 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     negative: n't
     subject: <NOUN|PROPN|PRON>
+    practice: [auxiliary, negative]
 - name: Locating a past event with ago
   kind: skill
   skill:
@@ -1319,6 +1352,7 @@ concept_sets:
     time: <NOUN|PROPN|NUM>
     ago: ago
     verb: <VERB|ADJ>
+    practice: [ago]
 - name: Duration and starting points
   kind: skill
   skill:
@@ -1336,9 +1370,10 @@ concept_sets:
     marker: for
     period: <NOUN|PROPN>
     governor: <VERB|ADJ|NOUN|PROPN>
+    practice: [marker]
   - id: since-starting-point
     text: since starting point
-    pattern: period -[case]-> marker; marker << period
+    construction: en.time-preposition-phrase
     marker: since
     period: <NOUN|PROPN|NUM>
 - name: Degree with adjectives
@@ -1352,11 +1387,13 @@ concept_sets:
     pattern: quality -[advmod]-> degree; degree << quality
     quality: <ADJ>
     degree: too
+    practice: [degree]
   - id: adjective-enough
     text: adjective enough
     pattern: quality -[advmod]-> degree; quality << degree
     quality: <ADJ>
     degree: enough
+    practice: [degree]
 - name: Completion status adverbs
   kind: skill
   skill:
@@ -1390,6 +1427,7 @@ concept_sets:
     head: <VERB|NOUN|PROPN|ADJ|ADV>
     subject: <NOUN|PROPN|PRON|NUM>
     auxiliary: <AUX>
+    practice: [experience]
 - name: Relating a part or attribute to a whole
   kind: skill
   skill:
@@ -1399,10 +1437,10 @@ concept_sets:
   - id: of-whole
     text: of whole
     sense: introduces the whole to which a part or attribute belongs
-    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    construction: en.headed-prepositional-complement
     marker: of
-    object: <NOUN|PROPN|PRON>
     head: <NOUN|PROPN|PRON|NUM>
+    object: <NOUN|PROPN|PRON>
 - name: Quantity containers with of
   kind: skill
   skill:
@@ -1416,6 +1454,7 @@ concept_sets:
     container: <NOUN>
     of: of
     contents: <NOUN|PROPN>
+    practice: [of]
 - name: Distance from a reference point
   kind: skill
   skill:
@@ -1435,6 +1474,7 @@ concept_sets:
     distance: <ADV|ADJ|NOUN|VERB>
     marker: from
     reference: <NOUN|PROPN|PRON|ADV>
+    practice: [marker]
 - name: Introducing a topic with about
   kind: skill
   skill:
@@ -1448,6 +1488,7 @@ concept_sets:
     about: about
     topic: <NOUN|PROPN|PRON>
     head: <VERB|NOUN|PROPN|PRON|DET|ADJ>
+    practice: [about]
 - name: Source with from
   kind: skill
   skill:
@@ -1460,6 +1501,7 @@ concept_sets:
     pattern: source -[case]-> marker; marker << source
     marker: from
     source: <NOUN|PROPN|PRON>
+    practice: [marker]
 - name: Perception from a viewpoint
   kind: skill
   skill:
@@ -1469,10 +1511,10 @@ concept_sets:
   - id: from-viewpoint
     text: from viewpoint
     sense: introduces the place from which something is viewed
-    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    construction: en.headed-prepositional-complement
     marker: from
-    object: <NOUN|PROPN|PRON|ADV>
     head: <VERB|NOUN|ADJ>
+    object: <NOUN|PROPN|PRON|ADV>
 - name: Telephone contact at a number
   kind: skill
   skill:
@@ -1482,10 +1524,10 @@ concept_sets:
   - id: at-telephone-number
     text: at telephone number
     sense: introduces the number used to reach someone by telephone
-    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    construction: en.headed-prepositional-complement
     marker: at
-    object: <NOUN|PROPN|NUM>
     head: <VERB|NOUN|ADJ>
+    object: <NOUN|PROPN|NUM>
 - name: Material indicated with of
   kind: skill
   skill:
@@ -1495,10 +1537,10 @@ concept_sets:
   - id: of-material
     text: of material
     sense: introduces the substance from which something is made
-    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    construction: en.headed-prepositional-complement
     marker: of
-    object: <NOUN|PROPN>
     head: <VERB|NOUN|ADJ>
+    object: <NOUN|PROPN>
 - name: Object of a view
   kind: skill
   skill:
@@ -1508,10 +1550,10 @@ concept_sets:
   - id: of-visible-place
     text: of visible place
     sense: introduces what can be seen in a view
-    pattern: head -[obl|nmod]-> object; object -[case]-> marker; marker << object
+    construction: en.headed-prepositional-complement
     marker: of
-    object: <NOUN|PROPN>
     head: <NOUN|VERB>
+    object: <NOUN|PROPN>
 - name: Agent of a passive action
   kind: skill
   skill:
@@ -1525,6 +1567,7 @@ concept_sets:
     action: <VERB, VerbForm=Part, Tense=Past>
     by: by
     agent: <NOUN|PROPN|PRON>
+    practice: [by]
 - name: Paying by card
   kind: skill
   skill:
@@ -1537,6 +1580,7 @@ concept_sets:
     pattern: instrument -[case]-> method; method << instrument
     method: by
     instrument: <NOUN|PROPN>
+    practice: [method]
 - name: Naming an additional item
   kind: skill
   skill:
@@ -1550,6 +1594,9 @@ concept_sets:
     pattern: item -[det]-> determiner; determiner << item
     item: <NOUN|PROPN, effective_number=Sing>
     determiner: another
+    practice: [determiner]
+    slots:
+      article complement: item
 - name: Being on a break
   kind: skill
   skill:
@@ -1562,6 +1609,9 @@ concept_sets:
     pattern: break -[case]-> on; on << break
     'on': 'on'
     break: break/holiday/vacation/lunch
+    practice: ["on"]
+    slots:
+      break: break
 - name: Prohibiting items in a place
   kind: skill
   skill:
@@ -1574,6 +1624,7 @@ concept_sets:
     pattern: item -[det]-> exclusion; exclusion << item
     item: <NOUN|PROPN>
     exclusion: 'no'
+    practice: [exclusion]
 - name: Identifying a recipient with to
   kind: skill
   skill:
@@ -1590,6 +1641,7 @@ concept_sets:
     action: <VERB>
     marker: to
     recipient: <NOUN|PROPN|PRON>
+    practice: [marker]
 - name: Locating an image or reflection
   kind: skill
   skill:
@@ -1606,3 +1658,57 @@ concept_sets:
     preposition: in
     medium: <NOUN|PROPN>
     governor: <VERB|NOUN|PROPN|ADJ>
+    practice: [preposition]
+    slots:
+      image or reflecting surface: medium
+- name: Zero article
+  kind: skill
+  skill:
+    type: function_words
+    name: Zero article
+    description: Omit articles before bare uncountable nouns, bare plural generalizations, and fixed
+      institutional or meal pairings such as at school or by bus.
+  concepts:
+  - id: zero-article-uncountable
+    text: <bare uncountable noun>
+    sense: uses an uncountable noun without an article, possessive, or numeral determiner
+    pattern: head -[nsubj|obj|obl]-> noun; ! noun -[det|nmod:poss|nummod]-> _; ! noun -[amod]-> much/many/few/little/several/enough/more/less/fewer
+    head: <VERB|ADJ|NOUN>
+    noun: <NOUN, Number=Sing, countability=uncountable|both>
+    practice: [noun]
+    slots:
+      noun: noun
+    examples:
+      matches:
+      - I drink coffee.
+      near_misses:
+      - I drink the coffee.
+      - I saw a dog.
+  - id: zero-article-bare-plural
+    text: <bare plural noun>
+    sense: uses a bare plural countable noun without an article, possessive, or numeral determiner
+    pattern: head -[nsubj|obj|obl]-> noun; ! noun -[det|nmod:poss|nummod]-> _; ! noun -[amod]-> much/many/few/little/several/enough/more/less/fewer
+    head: <VERB|ADJ|NOUN>
+    noun: <NOUN, Number=Plur>
+    practice: [noun]
+    slots:
+      noun: noun
+    examples:
+      matches:
+      - Apples are fresh.
+      near_misses:
+      - I saw two apples.
+      - The apples are fresh.
+  - id: zero-article-institutional-pairing
+    text: <preposition> <bare institution or meal>
+    sense: omits the article in fixed prepositional pairings with institutions, meals, or transport modes
+    pattern: noun -[case]-> prep; ! noun -[det|nmod:poss|nummod]-> _; prep << noun
+    prep: at/in/to/for/by
+    noun: school/home/work/bed/bus/train/lunch/dinner/breakfast
+    practice: [prep, noun]
+    examples:
+      matches:
+      - She is at school.
+      - He goes by bus.
+      near_misses:
+      - She is at the school.

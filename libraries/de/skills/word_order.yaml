@@ -14,6 +14,9 @@ concept_sets:
     pattern: verb -[advmod]-> gern; verb << gern
     verb: <VERB, VerbForm=Fin>
     gern: gern/gerne
+    practice: [verb, gern]
+    slots:
+      finites Verb: verb
 - name: Den Infinitiv nach können und möchten ans Satzende stellen
   kind: skill
   skill:
@@ -32,6 +35,10 @@ concept_sets:
     pattern: action -[aux]-> modal; modal << action
     modal: <AUX, VerbForm=Fin>
     action: <VERB, VerbForm=Inf>
+    practice: [modal, action]
+    slots:
+      Subjekt und finites Modalverb: modal
+      Infinitiv: action
 - name: Das finite Verb in Ja/Nein-Fragen vor das Subjekt stellen
   kind: skill
   skill:
@@ -49,6 +56,10 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON>
     predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+    practice: [verb, subject]
+    slots:
+      finites Verb: verb
+      Subjekt: subject
 - name: Trennbare Verben im Hauptsatz
   kind: skill
   skill:
@@ -63,6 +74,10 @@ concept_sets:
     verb: <VERB, VerbForm=Fin>
     particle: <ADP|ADV|PART>
     text: <Verb> <Satzglied> <Präfix>
+    practice: [verb, particle]
+    slots:
+      Verb: verb
+      Präfix: particle
 - name: Eine Uhrzeit hinter die Tätigkeit stellen
   kind: skill
   skill:
@@ -76,6 +91,10 @@ concept_sets:
     pattern: verb -[obl|advmod]-> time; verb << time
     verb: <VERB, VerbForm=Fin>
     time: Uhr/morgen/gestern/heute/Montag/Dienstag/Mittwoch/Donnerstag/Freitag/Samstag/Sonntag
+    practice: [verb, time]
+    slots:
+      Subjekt und Verb: verb
+      Zeitangabe: time
 - name: Nicht nach dem nominalen Objekt von mögen stellen
   kind: skill
   skill:
@@ -95,6 +114,9 @@ concept_sets:
     verb: <VERB, lemma=mögen>
     item: <NOUN|PROPN|PRON>
     neg: nicht
+    practice: [verb, item, neg]
+    slots:
+      Akkusativ: item
 - name: Das Partizip im einfachen Perfektsatz ans Ende stellen
   kind: skill
   skill:
@@ -122,6 +144,12 @@ concept_sets:
     middle: <NOUN|PROPN|PRON|ADV|ADJ|NUM>
     participle: <VERB, VerbForm=Part>
     adj_part: angekommen/gefahren/gegangen/geblieben
+    practice: [auxiliary, middle, participle, adj_part]
+    slots:
+      Subjekt: subject
+      Verb: auxiliary
+      Ergänzung oder Angabe: middle
+      Partizip II: participle
 - name: W-Fragen bilden
   kind: skill
   skill:
@@ -141,6 +169,10 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON>
     predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+    practice: [wh, verb, subject]
+    slots:
+      Fragewort: wh
+      Verb und Subjekt: verb
 - name: Zeit oder Ort voranstellen
   kind: skill
   skill:
@@ -163,6 +195,11 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON>
     predicate: <NOUN|PROPN|ADJ|ADV|VERB>
+    practice: [front, verb, subject]
+    slots:
+      Satzglied: front
+      Verb: verb
+      Subjekt: subject
 - name: Eine einfache Tätigkeit verneinen
   kind: skill
   skill:
@@ -183,6 +220,11 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     time: <ADV|NOUN|PROPN>
     neg: nicht
+    practice: [subject, verb, time, neg]
+    slots:
+      Subjekt: subject
+      Verb: verb
+      Zeitangabe: time
 - name: Empfängerpronomen vor einer Sache
   kind: skill
   skill:
@@ -200,6 +242,10 @@ concept_sets:
     verb: <VERB|AUX>
     dat: <PRON, Case=Dat>
     acc: <NOUN|PROPN>
+    practice: [dat, acc]
+    slots:
+      Dativpronomen: dat
+      Akkusativ: acc
 - name: Zwei Objektpronomen neutral anordnen
   kind: skill
   skill:
@@ -217,6 +263,10 @@ concept_sets:
     verb: <VERB|AUX>
     acc: <PRON, Case=Acc>
     dat: <PRON, Case=Dat>
+    practice: [acc, dat]
+    slots:
+      Pronomen Akkusativ: acc
+      Dativpronomen: dat
 - name: Ein abgeschlossenes Ereignis vor dem Partizip verneinen
   skill:
     type: word_order
@@ -233,3 +283,6 @@ concept_sets:
     pattern: participle -[advmod]-> neg; neg << participle
     neg: nicht
     participle: <VERB, VerbForm=Part>
+    practice: [neg, participle]
+    slots:
+      Partizip II: participle

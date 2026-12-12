@@ -2,6 +2,12 @@ from __future__ import annotations
 
 import pytest
 
+from openl2.courses.exercise_preview import (
+    build_exercise_preview_context,
+    preview_exercise,
+    preview_task_walkthrough,
+    preview_vocab_pack_walkthrough,
+)
 from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
 from openl2.courses.task_files import (
     ListeningTaskLesson,
@@ -9,9 +15,11 @@ from openl2.courses.task_files import (
     PresentationExercise,
     ReadingTaskLesson,
     RolePlayTaskLesson,
+    TaskDocument,
     UtteranceExercise,
     VideoTaskLesson,
 )
+from openl2.courses.vocab_packs import VocabPackDocument
 
 
 def test_presentation_preserves_prose_without_instruction_boilerplate() -> None:
@@ -151,3 +159,120 @@ def test_media_review_exposes_choice_languages_and_keeps_answer_private(kind: st
     assert "**Response format — reviewer only:** Multiple choice" in review.markdown()
     assert review.fields[-1].audience == "reviewer"
     assert review.fields[-1].text == "Tuesday"
+
+
+def test_utterance_realization_preview_shows_cloze_and_generated_hint_inputs() -> None:
+    intro = PresentationExercise(
+        type="presentation",
+        id="P1",
+        presentation_concepts=["concept:ticket"],
+        annotated_text="I have two [tickets](concept:ticket).",
+        explanation="Use `ticket` for a travel or entry pass.",
+    )
+    utterance = UtteranceExercise(
+        type="utterance",
+        id="U1",
+        annotated_text="[I](concept:i) need a [ticket](concept:ticket) to London.",
+    )
+    full_span = UtteranceExercise(
+        type="utterance",
+        id="U2",
+        annotated_text="[Excuse me](concept:excuse-me)!",
+    )
+    targets = [
+        {"ref": "concept:ticket", "kind": "lexical", "text": "ticket", "sense": "a printed or digital travel pass"},
+        {"ref": "concept:excuse-me", "kind": "communicative_expression", "text": "Excuse me", "sense": "polite attention-getter"},
+    ]
+    ctx = build_exercise_preview_context(targets, [intro, utterance, full_span])
+
+    u1_md = preview_exercise(utterance, context=ctx).markdown("U1")
+    assert "**Annotated spans — reviewer only:**" in u1_md
+    assert "`I need a _____ to London.`" in u1_md
+    assert "blanked target: `ticket`" in u1_md
+    assert "**Generated hint inputs — reviewer only:** Downstream generated L1 hint inputs:" in u1_md
+    assert "Concept `ticket`" in u1_md
+    assert "a printed or digital travel pass" in u1_md
+    assert "presentation P1:" in u1_md
+    assert "generated sentence L1 translation" in u1_md
+
+    # Punctuation-only remainder ("!") must still be classified as full-utterance production, not "_____!"
+    u2_md = preview_exercise(full_span, context=ctx).markdown("U2")
+    assert "Full-utterance production" in u2_md
+    assert "_____!" not in u2_md
+    assert "presentation explanation (none in this lesson)" in u2_md
+
+
+def test_task_and_pack_walkthroughs_report_surface_coverage_and_perform_cues() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "buy-a-ticket",
+        "outcome": "Buy a single train ticket.",
+        "lessons": [
+            {
+                "type": "core",
+                "title": "Buying a ticket",
+                "concepts": [{"ref": "concept:ticket"}, {"ref": "concept:platform"}],
+                "exercises": [
+                    {
+                        "type": "presentation",
+                        "id": "P1",
+                        "presentation_concepts": ["concept:ticket"],
+                        "annotated_text": "One [ticket](concept:ticket), please.",
+                        "explanation": "Use `ticket` when buying travel.",
+                    },
+                    {
+                        "type": "utterance",
+                        "id": "U1",
+                        "annotated_text": "Here is your [ticket](concept:ticket).",
+                    },
+                    {
+                        "type": "presentation",
+                        "id": "P2",
+                        "presentation_concepts": ["concept:platform"],
+                        "annotated_text": "[Platform](concept:platform) four is over there.",
+                        "explanation": "Use `platform` for the boarding area.",
+                    },
+                ],
+            },
+            {
+                "type": "perform",
+                "scenario": {
+                    "setting": "At the station counter.",
+                    "turns": [
+                        {"role": "clerk", "annotated_text": "Can I help you?"},
+                        {"role": "learner", "expect_annotated_text": "One [ticket](concept:ticket), please."},
+                    ],
+                },
+            },
+        ],
+    })
+    targets = [
+        {"ref": "concept:ticket", "kind": "lexical", "text": "ticket", "sense": "a travel pass"},
+        {"ref": "concept:platform", "kind": "lexical", "text": "platform", "sense": "station boarding area"},
+    ]
+    walkthrough = preview_task_walkthrough(doc, targets)
+    assert "Downstream realization note:" in walkthrough
+    assert "- `ticket`: 1 intro · 1 practice utterance · 1 integrative use" in walkthrough
+    assert "- `platform`: 1 intro · 0 practice utterances · 0 integrative uses — ⚠️ 0 integrative uses; 0 distinct practice utterances — intro repeats verbatim downstream" in walkthrough
+    assert "Learner turn \\(cued by generated L1 'Try to say' translation\\) — reviewer only" in walkthrough or "Learner turn (cued by generated L1 'Try to say' translation) — reviewer only" in walkthrough
+    assert "**Learner turn spans — reviewer only:**" in walkthrough
+
+    pack = VocabPackDocument.model_validate({
+        "pack": "station-signs",
+        "title": "Station signs",
+        "topic": "Extra rail station signs",
+        "category": "topical",
+        "priority": "normal",
+        "after_task": "buy-a-ticket",
+        "concepts": [{"ref": "concept:exit"}],
+        "exercises": [
+            {
+                "type": "presentation",
+                "id": "VP1",
+                "presentation_concepts": ["concept:exit"],
+                "annotated_text": "The [exit](concept:exit) is on the left.",
+                "explanation": "Use `exit` for the way out.",
+            }
+        ],
+    })
+    pack_md = preview_vocab_pack_walkthrough(pack, [{"ref": "concept:exit", "kind": "lexical", "text": "exit", "sense": "way out"}])
+    assert "- `exit`: 1 intro · 0 practice utterances — ⚠️ 0 distinct practice utterances — intro repeats verbatim downstream" in pack_md

@@ -12,6 +12,8 @@ lessons:
   - taco-comida
   - jicama
   - queso
+  - numero-80
+  - numero-90
   exercises:
   - type: presentation
     presentation_concepts:
@@ -39,9 +41,19 @@ lessons:
   - type: utterance
     id: ex_77e17053
     annotated_text: '[[Una [jícama](concept:jicama)](concept:articulo-ind-una), por favor](concept:pedido-nominal-por-favor).'
+  - type: presentation
+    presentation_concepts:
+    - numero-80
+    - numero-90
+    id: ex_num80_90_pres
+    explanation: Ochenta is 80 and noventa is 90, common round prices for a market lunch.
+    annotated_text: '[ochenta](concept:numero-80), [noventa](concept:numero-90).'
+  - type: utterance
+    id: ex_num80_90_utt
+    annotated_text: '[¿Cuánto es?](concept:cuanto-es) [Ochenta](concept:numero-80).'
 - type: perform
   scenario:
-    setting: A friend asks you to buy lunch at a market stall. Order a taco or another simple option and say whether it is for here or to go.
+    setting: A friend asks you to buy lunch at a market stall. Order a taco, check whether the price is eighty or ninety, and say it is for here.
     turns:
     - role: interlocutor
       annotated_text: '[Buenos días.](concept:buenos-dias)'
@@ -50,4 +62,12 @@ lessons:
     - role: interlocutor
       annotated_text: '[¿Para aquí o para llevar?](concept:para-aqui-o-llevar)'
     - role: learner
-      expect_annotated_text: '[Para aquí.](concept:para-aqui) [Gracias.](concept:gracias)'
+      expect_annotated_text: '[Para aquí.](concept:para-aqui) [¿Cuánto es?](concept:cuanto-es)'
+    - role: interlocutor
+      annotated_text: '[Ochenta](concept:numero-80).'
+    - role: learner
+      expect_annotated_text: ¿[Noventa](concept:numero-90)?
+    - role: interlocutor
+      annotated_text: '[No](concept:neg-no). [Ochenta](concept:numero-80).'
+    - role: learner
+      expect_annotated_text: '[Gracias.](concept:gracias)'

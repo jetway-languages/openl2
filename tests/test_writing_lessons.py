@@ -121,7 +121,7 @@ def test_focused_writing_mcp_transport_preservation_validation_and_audit(mcp_ser
         return result.structuredContent
     context = {"course": "writing-test", "level": "main", "task_id": "meeting"}
     workspace, _ = course_design._resolve_focus("writing-test", "main")
-    prepared_plain = call("prepare_audit_checks", {"course": "writing-test", "scope": "task_material", "level": "main"})
+    prepared_plain = call("prepare_audit_checks", {"course": "writing-test", "scope": "task", "level": "main"})
     plain = prepared_plain["checks"][0]
     assert not any(r["id"].startswith("course.task_material.writing_") for r in prepared_plain["rulesets"][plain["ruleset"]])
     original_preparer = audit_checks._prepared_rules
@@ -132,7 +132,7 @@ def test_focused_writing_mcp_transport_preservation_validation_and_audit(mcp_ser
     assert result["ok"], str(result)
     result = call("apply_set_core_lesson", {**context, "lesson": core})
     assert result["ok"], str(result)
-    prepared = call("prepare_audit_checks", {"course": "writing-test", "scope": "task_material", "level": "main"})
+    prepared = call("prepare_audit_checks", {"course": "writing-test", "scope": "task", "level": "main"})
     before = prepared["checks"][0]
     assert {"course.task_material.writing_fit", "course.task_material.writing_support"} <= {r["id"] for r in prepared["rulesets"][before["ruleset"]]}
     revised = {"type": "writing", "name": "reply", "title": "Reply to Anna", "prompt": "Confirm the meeting day to Anna."}
@@ -157,7 +157,7 @@ def test_focused_writing_mcp_transport_preservation_validation_and_audit(mcp_ser
     assert arc[1]["introduction"] == writing()["introduction"]
     assert "Monday" in arc[1]["support_blocks"][0]["annotated_text"]
     assert arc[1]["estimated_minutes"] == 3
-    after = call("prepare_audit_checks", {"course": "writing-test", "scope": "task_material", "level": "main"})["checks"][0]
+    after = call("prepare_audit_checks", {"course": "writing-test", "scope": "task", "level": "main"})["checks"][0]
     assert after["revision"] != before["revision"]
     bad = revised | {"support_blocks": [{"id": "day", "annotated_text": "[Friday](concept:unknown)"}]}
     rejected = call("apply_set_writing_lesson", {**context, "lesson": bad})

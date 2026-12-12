@@ -1,5 +1,5 @@
 task: cefr.a1.en.understand-short-voicemail
-outcome: identify who called, the proposed meeting time and the requested action in a short voicemail
+outcome: identify who called, the proposed meeting time and the requested action in a short voicemail, then return the call to arrange a meeting
 level_outcome_refs:
 - understand-short-recorded-information
 - relay-predictable-information
@@ -52,6 +52,9 @@ lessons:
     id: PHONE-REQUEST-ANNA-U
     text: Can I speak to Anna?
     annotated_text: '[Can I speak to [Anna](concept:Anna)](concept:can-i-speak-to-name)?'
+  - type: utterance
+    id: PHONE-WHO-CALLING-U
+    annotated_text: '[Hello](concept:hello). [Who is calling](concept:who-is-calling)?'
 - type: listening
   name: message-from-thomas
   title: A short voicemail
@@ -64,8 +67,7 @@ lessons:
   - id: message-from-thomas-1
     speaker: voice
     text: Hello, this is Thomas. I am at the station. My train is late. Meet me at six. I am in the cafe next to the station. Please call me later.
-    annotated_text: '[Hello, this is [Thomas](concept:Thomas)](concept:hello-this-is-name). [I am](concept:using-be-in-i-am) [at [the [station](concept:station)](concept:the-noun)](concept:at-a-place). [[My [train](concept:train)](concept:my-noun) is](concept:present-be-singular-nominal) [late](concept:late). [Meet](concept:meet) [me](concept:object-pronouns-me) [at [six](concept:six)](concept:at-time). [I am](concept:using-be-in-i-am) [in [the [cafe](concept:cafe-2)](concept:the-noun)](concept:in-spatial-location) [next to [the [station](concept:station)](concept:the-noun)](concept:next-to-thing).
-      [Please [call](concept:call) [me](concept:object-pronouns-me) [later](concept:later)](concept:please-verb).'
+    annotated_text: '[Hello, this is [Thomas](concept:Thomas)](concept:hello-this-is-name). [I am](concept:using-be-in-i-am) [at [the [station](concept:station)](concept:the-noun)](concept:at-a-place). [[My [train](concept:train)](concept:my-noun) is](concept:present-be-singular-nominal) [late](concept:late). [Meet](concept:meet) [me](concept:object-pronouns-me) [at [six](concept:six)](concept:at-time). [I am](concept:using-be-in-i-am) [in [the [cafe](concept:cafe-2)](concept:the-noun)](concept:in-spatial-location) [next to [the [station](concept:station)](concept:the-noun)](concept:next-to-thing). [Please [call](concept:call) [me](concept:object-pronouns-me) [later](concept:later)](concept:please-verb).'
   comprehension_questions:
   - question_language: instruction
     response_language: instruction
@@ -84,14 +86,13 @@ lessons:
   - listening_speaking
   scenario:
     title: Return a call
-    setting: You are Anna returning a friend’s call to arrange a meeting.
+    setting: Vous êtes Anna et vous rappelez un ami pour fixer un rendez-vous.
     turns:
     - role: partner
       text: Hello. Who is calling?
       annotated_text: '[Hello](concept:hello). [Who is calling](concept:who-is-calling)?'
     - role: learner
-      expect: This is Anna.
-      expect_annotated_text: '[This is [Anna](concept:Anna)](concept:this-is-person).'
+      expect_annotated_text: '[Hello, this is [Anna](concept:Anna)](concept:hello-this-is-name).'
     - role: partner
       text: Do you want to meet at the cafe or the park?
       annotated_text: '[Do you want to [meet](concept:meet) [at [[the [cafe](concept:cafe-2)](concept:the-noun) or [the [park](concept:park)](concept:the-noun)](concept:coordinate-noun-phrases-or)](concept:at-a-place)](concept:do-you-want-to-verb)?'

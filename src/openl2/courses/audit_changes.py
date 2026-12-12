@@ -117,40 +117,17 @@ def task_audit_checks(course: "CourseWorkspace", level: str, task_ids: set[str])
     ordered_ids = set(repository.load_task_order(required=False).tasks)
     for task_id in task_ids & ordered_ids:
         try:
-            document = repository.load_task_file_document(task_id)
+            repository.load_task_file_document(task_id)
         except (FileNotFoundError, KeyError):
             continue
         checks.setdefault("task", set()).add(audit_checks.task_check_id(level, task_id))
-        checks.setdefault("task_material", set()).add(audit_checks.task_material_check_id(level, task_id))
-        checks.setdefault("lesson", set()).update(
-            audit_checks.lesson_check_id(level, task_id, audit_checks.lesson_audit_key(lesson))
-            for lesson in document.lessons
-            if lesson.type == "core"
-        )
-        checks.setdefault("exercise", set()).update(
-            audit_checks.exercise_check_id(level, task_id, audit_checks.exercise_audit_key(lesson, exercise_index, exercise))
-            for lesson in document.lessons
-            if lesson.type == "core"
-            for exercise_index, exercise in enumerate(lesson.exercises)
-        )
     return checks
 
 
 def _task_boundary_checks(level: str, task_ids: set[str]) -> audit_checks.AuditCheckIds:
     return {
-        "task": {audit_checks.task_check_id(level, task_id) for task_id in task_ids},
-        "task_material": {audit_checks.task_material_check_id(level, task_id) for task_id in task_ids},
+        "task": {audit_checks.task_check_id(level, task_id) for task_id in task_ids if task_id},
     }
-
-
-def _lesson_boundary_check(
-    level: str,
-    task_id: str,
-    lesson_type: str,
-    lesson_name: str = "",
-) -> str:
-    lesson_key = lesson_type
-    return audit_checks.lesson_check_id(level, task_id, lesson_key)
 
 
 def _material_boundary_checks(
@@ -159,14 +136,9 @@ def _material_boundary_checks(
     *,
     exercise_ids: set[tuple[str, str]] = frozenset(),
 ) -> audit_checks.AuditCheckIds:
-    task_ids = {task_id for task_id, _lesson_type, _lesson_name in addresses}
-    checks: audit_checks.AuditCheckIds = {
-        "task_material": {audit_checks.task_material_check_id(level, task_id) for task_id in task_ids},
-        "lesson": {_lesson_boundary_check(level, task_id, lesson_type, lesson_name) for task_id, lesson_type, lesson_name in addresses},
-    }
-    if exercise_ids:
-        checks["exercise"] = {audit_checks.exercise_check_id(level, task_id, exercise_id) for task_id, exercise_id in exercise_ids}
-    return checks
+    del exercise_ids
+    task_ids = {task_id for task_id, _lesson_type, _lesson_name in addresses if task_id}
+    return _task_boundary_checks(level, task_ids)
 
 
 def _lesson_exercise_ids(
@@ -194,27 +166,16 @@ def current_audit_checks(
     """Drop affected check IDs that no longer exist in the current course."""
 
     current: audit_checks.AuditCheckIds = {}
-    task_scopes = {"task", "task_material", "lesson", "exercise"} & checks.keys()
-    available_by_scope = {scope: set() for scope in task_scopes}
-    if task_scopes:
-        # A mixed batch asks about these boundaries repeatedly. Resolve the
-        # ordered source once, preserving the exact same stable check IDs.
+    available_by_scope: dict[str, set[str]] = {}
+    if "task" in checks:
         documents = course.focus_view.repository().load_level_tasks(required=False).tasks
-        for source in documents:
-            document = source.document
-            if "task" in task_scopes:
-                available_by_scope["task"].add(audit_checks.task_check_id(course.focus, document.task))
-            if "task_material" in task_scopes:
-                available_by_scope["task_material"].add(audit_checks.task_material_check_id(course.focus, document.task))
-            for lesson in document.lessons:
-                if lesson.type != "core":
-                    continue
-                if "lesson" in task_scopes:
-                    available_by_scope["lesson"].add(audit_checks.lesson_check_id(course.focus, document.task, audit_checks.lesson_audit_key(lesson)))
-                if "exercise" in task_scopes:
-                    available_by_scope["exercise"].update(audit_checks.exercise_check_id(course.focus, document.task,
-                        audit_checks.exercise_audit_key(lesson, i, exercise)) for i, exercise in enumerate(lesson.exercises))
+        available_by_scope["task"] = {
+            audit_checks.task_check_id(course.focus, source.document.task)
+            for source in documents
+        }
     for scope, selected_ids in checks.items():
+        if scope in audit_checks.RETIRED_AUDIT_SCOPES:
+            continue
         available_ids = available_by_scope[scope] if scope in available_by_scope else set(audit_checks.check_ids_for_scope(course, scope, levels=(course.focus,)))
         retained = selected_ids & available_ids
         if retained:
@@ -272,27 +233,18 @@ def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") ->
     if op in {"save_material_analysis", "set_refactor_text_analysis"}:
         address = operation.address
         if operation.prediction:
-            # One shared text snapshot can affect multiple exercise boundaries.
-            for scope in ("exercise", "lesson", "task_material"):
-                checks[scope] = set(audit_checks.check_ids_for_scope(course, scope))
+            checks["task"] = set(audit_checks.check_ids_for_scope(course, "task"))
         else:
-            checks = {
-                "exercise": {audit_checks.exercise_check_id(address.level, address.task_id, address.exercise_id)},
-                "lesson": {audit_checks.lesson_check_id(address.level, address.task_id,
-                    address.lesson_type + (":" + address.lesson_name if address.lesson_name else ""))},
-                "task_material": {audit_checks.task_material_check_id(address.level, address.task_id)},
-            }
+            checks = {"task": {audit_checks.task_check_id(address.level, address.task_id)}}
         return checks
     if op == "migrate_material_analysis":
-        return {scope: set(audit_checks.check_ids_for_scope(course, scope))
-                for scope in ("exercise", "lesson", "task_material")}
+        return {"task": set(audit_checks.check_ids_for_scope(course, "task"))}
     if inventory_changed:
         for scope in ("skill", "concept_set", "skill_cluster"):
             checks[scope] = set(audit_checks.check_ids_for_scope(course, scope))
         checks["course"] = {audit_checks.course_check_id()}
     if op == "set_exercise_source":
-        for scope in ("task_material", "lesson", "exercise"):
-            checks[scope] = set(audit_checks.check_ids_for_scope(course, scope))
+        checks["task"] = set(audit_checks.check_ids_for_scope(course, "task"))
     if skills:
         checks["skill"] = _skill_check_ids(course, skills)
         checks["skill_cluster"] = {audit_checks.skill_cluster_check_id()}
@@ -337,16 +289,10 @@ def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") ->
             },
         )
     elif op == "update_lesson_targets" and task_ids:
-        address = (
-            str(getattr(operation, "task_id", "")),
-            str(getattr(operation, "lesson_type", "")),
-            str(getattr(operation, "lesson_name", "")),
-        )
         checks = merge_audit_checks(
             checks,
             {
                 **_task_boundary_checks(level, task_ids),
-                "lesson": {_lesson_boundary_check(level, *address)},
                 "level": {audit_checks.level_check_id(level)},
                 "course": {audit_checks.course_check_id()},
             },
@@ -422,11 +368,6 @@ def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") ->
         )
     elif task_ids:
         checks = merge_audit_checks(checks, task_audit_checks(course, level, task_ids))
-    if op == "set_concept_dose_override" and getattr(operation, "lesson_type", "task") != "task":
-        checks = merge_audit_checks(checks, {"lesson": {
-            _lesson_boundary_check(level, str(getattr(operation, "task_id", "")),
-                                   str(getattr(operation, "lesson_type", "")), str(getattr(operation, "lesson_name", "")))
-        }})
     return checks
 
 

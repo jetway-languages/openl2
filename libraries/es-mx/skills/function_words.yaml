@@ -9,49 +9,49 @@ concept_sets:
   - id: articulo-def-el
     text: el <sustantivo>
     sense: Identifica un sustantivo masculino singular ya reconocible en la situación
-    pattern: nombre -[det]-> articulo; articulo << nombre
+    construction: es-mx.article-noun
     nombre: <NOUN, Gender=Masc, Number=Sing>
     articulo: el
   - id: articulo-def-la
     text: la <sustantivo>
     sense: Identifica un sustantivo femenino singular ya reconocible en la situación
-    pattern: nombre -[det]-> articulo; articulo << nombre
+    construction: es-mx.article-noun
     nombre: <NOUN, Gender=Fem, Number=Sing>
     articulo: la
   - id: articulo-def-los
     text: los <sustantivo>
     sense: Identifica referentes masculinos o de género mixto en plural
-    pattern: nombre -[det]-> articulo; articulo << nombre
+    construction: es-mx.article-noun
     nombre: <NOUN, Gender=Masc, Number=Plur>
     articulo: los
   - id: articulo-def-las
     text: las <sustantivo>
     sense: Identifica referentes femeninos en plural
-    pattern: nombre -[det]-> articulo; articulo << nombre
+    construction: es-mx.article-noun
     nombre: <NOUN, Gender=Fem, Number=Plur>
     articulo: las
   - id: articulo-ind-un
     text: un <sustantivo>
     sense: Introduce un referente masculino singular sin identificarlo de antemano
-    pattern: nombre -[det]-> articulo; articulo << nombre
+    construction: es-mx.article-noun
     nombre: <NOUN, Gender=Masc, Number=Sing>
     articulo: un
   - id: articulo-ind-una
     text: una <sustantivo>
     sense: Introduce un referente femenino singular sin identificarlo de antemano
-    pattern: nombre -[det]-> articulo; articulo << nombre
+    construction: es-mx.article-noun
     nombre: <NOUN, Gender=Fem, Number=Sing>
     articulo: una
   - id: articulo-ind-unos
     text: unos <sustantivo>
     sense: Introduce referentes masculinos o mixtos de cantidad no especificada
-    pattern: nombre -[det]-> articulo; articulo << nombre
+    construction: es-mx.article-noun
     nombre: <NOUN, Gender=Masc, Number=Plur>
     articulo: unos
   - id: articulo-ind-unas
     text: unas <sustantivo>
     sense: Introduce referentes femeninos de cantidad no especificada
-    pattern: nombre -[det]-> articulo; articulo << nombre
+    construction: es-mx.article-noun
     nombre: <NOUN, Gender=Fem, Number=Plur>
     articulo: unas
 - name: Elegir pronombres de sujeto
@@ -129,6 +129,7 @@ concept_sets:
     pattern: wh -[case]-> prep; prep < wh
     prep: por
     wh: qué
+    practice: [prep, wh]
 - name: Vincular elementos y enunciados breves
   kind: skill
   skill:
@@ -156,9 +157,13 @@ concept_sets:
   - id: neg-no
     text: 'no'
     sense: Niega lo dicho o la predicación que sigue
-    pattern: pred -[advmod]-> neg; neg << pred
+    pattern:
+      any_of:
+      - pred -[advmod]-> neg
+      - neg
     neg: 'no'
     pred: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [neg]
   - id: afirm-si
     text: sí
     sense: Confirma lo preguntado o afirma frente a una negación
@@ -174,28 +179,29 @@ concept_sets:
     pattern: referente -[det]-> posesivo; posesivo << referente
     referente: <NOUN, Number=Sing>
     posesivo: mi
+    practice: [posesivo]
   - id: pos-mis
     text: mis <referente>
     sense: Relaciona referentes plurales con quien habla
-    pattern: referente -[det]-> determinante; determinante << referente
+    construction: es-mx.determiner-noun
     referente: <NOUN, Number=Plur>
     determinante: mis
   - id: pos-tu
     text: tu <referente>
     sense: Relaciona un referente singular con la persona tratada de tú
-    pattern: referente -[det]-> determinante; determinante << referente
+    construction: es-mx.determiner-noun
     referente: <NOUN, Number=Sing>
     determinante: tu
   - id: pos-tus
     text: tus <referente>
     sense: Relaciona referentes plurales con la persona tratada de tú
-    pattern: referente -[det]-> determinante; determinante << referente
+    construction: es-mx.determiner-noun
     referente: <NOUN, Number=Plur>
     determinante: tus
   - id: pos-su
     text: su <referente>
     sense: Relaciona un referente singular con usted, ustedes o una tercera persona
-    pattern: referente -[det]-> determinante; determinante << referente
+    construction: es-mx.determiner-noun
     referente: <NOUN, Number=Sing>
     determinante: su
   - id: pos-sus
@@ -222,13 +228,13 @@ concept_sets:
   - id: dem-este
     text: este <referente>
     sense: Señala un referente masculino singular cercano a quien habla
-    pattern: referente -[det]-> determinante; determinante << referente
+    construction: es-mx.determiner-noun
     referente: <NOUN, Gender=Masc, Number=Sing>
     determinante: este
   - id: dem-esta
     text: esta <referente>
     sense: Señala un referente femenino singular cercano a quien habla
-    pattern: referente -[det]-> determinante; determinante << referente
+    construction: es-mx.determiner-noun
     referente: <NOUN, Gender=Fem, Number=Sing>
     determinante: esta
   - id: dem-estos
@@ -240,13 +246,13 @@ concept_sets:
   - id: dem-ese
     text: ese <referente>
     sense: Señala un referente masculino singular cercano a quien escucha o más distante de quien habla
-    pattern: referente -[det]-> determinante; determinante << referente
+    construction: es-mx.determiner-noun
     referente: <NOUN, Gender=Masc, Number=Sing>
     determinante: ese
   - id: dem-esa
     text: esa <referente>
     sense: Señala un referente femenino singular cercano a quien escucha o más distante de quien habla
-    pattern: referente -[det]-> determinante; determinante << referente
+    construction: es-mx.determiner-noun
     referente: <NOUN, Gender=Fem, Number=Sing>
     determinante: esa
   - id: dem-esos
@@ -276,6 +282,9 @@ concept_sets:
     prep: en
     lugar: <NOUN|PROPN, lemma!=efectivo|mañana|tarde|noche|resumen|español|inglés|pasado|futuro|peligro|paz|silencio>
     situacion: <VERB|AUX, lemma=estar|vivir|trabajar|estudiar|residir|permanecer|quedar|dormir|esperar|sentar>
+    practice: [prep]
+    slots:
+      lugar: lugar
   - id: a-destino
     text: a <destino>
     sense: Señala el destino de un desplazamiento
@@ -283,6 +292,9 @@ concept_sets:
     movimiento: <VERB, lemma=ir|llegar|viajar|regresar|volver|subir|bajar|caminar>
     prep: a
     lugar: <NOUN|PROPN>
+    practice: [prep]
+    slots:
+      destino: lugar
   - id: de-origen
     text: de <origen>
     sense: Señala el lugar del que procede alguien o algo
@@ -290,6 +302,9 @@ concept_sets:
     prep: de
     lugar: <NOUN|PROPN, lemma!=mañana|tarde|noche|semana|mes|día|año|viaje>
     procedencia: <VERB|AUX, lemma=ser|venir|salir|regresar|volver|llegar|bajar|proceder>
+    practice: [prep]
+    slots:
+      origen: lugar
 - name: Distinguir clíticos de objeto directo
   kind: skill
   skill:
@@ -373,40 +388,43 @@ concept_sets:
       o destinatario.
   concepts:
   - id: para-finalidad
-    text: para <infinitivo>
+    text: <acción> para <infinitivo>
     sense: Presenta la finalidad de la acción principal
     pattern: principal -[advcl]-> fin; fin -[mark|case]-> prep; prep << fin
     principal: <VERB|ADJ>
     fin: <VERB, VerbForm=Inf>
     prep: para
+    practice: [prep]
+    slots:
+      infinitivo: fin
   - id: para-destinatario
     text: para <destinatario>
     sense: Indica la persona o institución que debe recibir algo
-    pattern: obj -[case]-> prep; prep << obj
+    construction: es-mx.prep-object
     prep: para
     obj: <NOUN|PROPN|PRON>
   - id: para-plazo
     text: para <plazo>
     sense: Señala la fecha para la cual algo tiene que hacerse o estar listo
-    pattern: obj -[case]-> prep; prep << obj
+    construction: es-mx.prep-object
     prep: para
     obj: <NOUN|PROPN|NUM|ADV>
   - id: por-motivo
     text: por <motivo>
     sense: Indica la causa o motivo de algo
-    pattern: obj -[case]-> prep; prep << obj
+    construction: es-mx.prep-object
     prep: por
     obj: <NOUN|PROPN|PRON>
   - id: por-trayecto
     text: por <lugar>
     sense: Indica por dónde pasa un recorrido sin señalar el destino
-    pattern: obj -[case]-> prep; prep << obj
+    construction: es-mx.prep-object
     prep: por
     obj: <NOUN|PROPN>
   - id: por-intercambio
     text: por <contrapartida>
     sense: Indica el precio o la contrapartida de un intercambio
-    pattern: obj -[case]-> prep; prep << obj
+    construction: es-mx.prep-object
     prep: por
     obj: <NOUN|PROPN|NUM>
 - name: Cuantificar sin dar una cifra exacta
@@ -524,6 +542,9 @@ concept_sets:
     el: el
     al: al
     lugar: <NOUN|PROPN>
+    practice: [a, el, al]
+    slots:
+      lugar: lugar
 - name: Relacionar un sustantivo con su origen o pertenencia
   kind: skill
   skill:
@@ -538,6 +559,10 @@ concept_sets:
     head: <NOUN|PROPN|PRON>
     de: de
     mod: <NOUN|PROPN|PRON>
+    practice: [de]
+    slots:
+      sustantivo: head
+      referente: mod
   - id: del-pertenencia
     text: <sustantivo> del <referente>
     sense: Relaciona algo con un referente masculino mediante la contracción de de y el
@@ -550,6 +575,10 @@ concept_sets:
     el: el
     del: del
     mod: <NOUN|PROPN|PRON>
+    practice: [de, el, del]
+    slots:
+      sustantivo: head
+      referente: mod
   - id: de-material
     text: <sustantivo> de <material>
     sense: Indica con qué material está hecho un objeto
@@ -557,6 +586,10 @@ concept_sets:
     head: <NOUN|PROPN|PRON>
     de: de
     mod: <NOUN|PROPN>
+    practice: [de]
+    slots:
+      sustantivo: head
+      material: mod
 - name: Añadir una alternativa con otro
   kind: skill
   skill:
@@ -588,12 +621,18 @@ concept_sets:
     pattern: referente -[case]-> enlace; enlace << referente
     enlace: sin
     referente: <NOUN|PRON|PROPN>
+    practice: [enlace]
+    slots:
+      referente: referente
   - id: con-compania
     text: con <persona>
     sense: Indica con quién se hace algo
     pattern: referente -[case]-> enlace; enlace << referente
     enlace: con
     referente: <NOUN|PRON|PROPN>
+    practice: [enlace]
+    slots:
+      persona: referente
 - name: Relacionar un sustantivo con un complemento introducido por de
   kind: skill
   skill:
@@ -607,3 +646,7 @@ concept_sets:
     nombre: <NOUN>
     complemento: <NOUN|PROPN|PRON|NUM>
     de: de
+    practice: [de]
+    slots:
+      sustantivo: nombre
+      complemento: complemento

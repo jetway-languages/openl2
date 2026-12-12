@@ -2,7 +2,15 @@ from __future__ import annotations
 
 import re
 
+from openl2.courses.analysis_store import AnalysisStore
 from openl2.courses.annotation_syntax import AnnotationNode
+from openl2.courses.course_project import find_course_root
+from openl2.courses.exercise_preview import (
+    ExercisePreviewContext,
+    build_exercise_preview_context,
+    is_full_utterance_blank,
+    resolve_practice_segments_for_ref,
+)
 from openl2.courses.exports.models import CompiledConcept, CompiledLevel, CompiledTask
 from openl2.courses.task_files import (
     CoreTaskLesson,
@@ -109,6 +117,43 @@ def _blank_surface(full_text: str, surface: str) -> str | None:
     return None
 
 
+def _is_full_utterance_surface(full_text: str, surface: str) -> bool:
+    """Return True if blanking surface leaves zero word characters (ignoring punctuation)."""
+    return re.sub(r"[^\w]+", "", surface).casefold() == re.sub(r"[^\w]+", "", full_text).casefold()
+
+
+def _blank_segments(full_text: str, segments: list[tuple[int, int]]) -> tuple[str, str]:
+    cursor = 0
+    prompt_parts: list[str] = []
+    answer_parts: list[str] = []
+    for start, end in segments:
+        prompt_parts.append(full_text[cursor:start])
+        prompt_parts.append("_____")
+        answer_parts.append(full_text[start:end])
+        cursor = end
+    prompt_parts.append(full_text[cursor:])
+    return "".join(prompt_parts), " / ".join(answer_parts)
+
+
+def _refine_cloze_choice(
+    full_text: str,
+    ref: str,
+    surface: str,
+    preview_ctx: ExercisePreviewContext | None,
+) -> tuple[str, str, bool]:
+    """Return (cloze_prompt, answer, is_partial) preferring Skill practice: roles over full-clause spans."""
+    if preview_ctx is not None:
+        resolved = preview_ctx.resolve_ref(ref)
+        segs = resolve_practice_segments_for_ref(full_text, resolved, preview_ctx)
+        if segs and not is_full_utterance_blank(full_text, segs):
+            prompt, ans = _blank_segments(full_text, segs)
+            return prompt, ans, True
+    if not _is_full_utterance_surface(full_text, surface):
+        prompt = _blank_surface(full_text, surface) or "_____"
+        return prompt, surface, True
+    return "_____", surface, False
+
+
 def _build_cloze_exercise(
     *,
     exercise_id: str,
@@ -120,6 +165,7 @@ def _build_cloze_exercise(
     compiled_level: CompiledLevel,
     compiled_task: CompiledTask,
     ctx_label: str,
+    preview_ctx: ExercisePreviewContext | None = None,
 ) -> BookClozeExercise | None:
     full_text = _plain_text(text, annotated_text, context=ctx_label)
     if not full_text:
@@ -128,38 +174,43 @@ def _build_cloze_exercise(
     if not spans:
         return None
 
-    chosen: tuple[str, str] | None = None
-    # 1. Explicit presentation_concepts
+    chosen: tuple[str, str, str] | None = None  # (ref, cloze_prompt, answer)
+    # 1. Explicit presentation_concepts (prefer partial / practice-role spans)
     for ref, surface in spans:
-        if ref in preferred_refs and surface.lower() != full_text.lower():
-            chosen = (ref, surface)
-            break
-    # 2. Any new concept introduced by this task
+        if ref in preferred_refs:
+            prompt, ans, is_partial = _refine_cloze_choice(full_text, ref, surface, preview_ctx)
+            if is_partial:
+                chosen = (ref, prompt, ans)
+                break
+    # 2. Any new concept introduced by this task (prefer partial / practice-role spans)
     if chosen is None:
         for ref, surface in spans:
-            if ref in new_concept_refs and surface.lower() != full_text.lower():
-                chosen = (ref, surface)
-                break
-    # 3. Fallback: most specific non-support-only annotated span that is shorter than the whole sentence
+            if ref in new_concept_refs:
+                prompt, ans, is_partial = _refine_cloze_choice(full_text, ref, surface, preview_ctx)
+                if is_partial:
+                    chosen = (ref, prompt, ans)
+                    break
+    # 3. Fallback: most specific non-support-only annotated span that leaves word context
     if chosen is None:
-        candidates: list[tuple[str, str]] = []
+        candidates: list[tuple[str, str, str]] = []
         for ref, surface in spans:
             entry = compiled_level.concept_catalog.get(ref, {})
             if isinstance(entry, dict) and entry.get("support_only"):
                 continue
-            if surface.lower() == full_text.lower():
+            prompt, ans, is_partial = _refine_cloze_choice(full_text, ref, surface, preview_ctx)
+            if not is_partial:
                 continue
-            candidates.append((ref, surface))
+            candidates.append((ref, prompt, ans))
         if candidates:
-            # Prefer lexical / communicative spans over tiny function words when falling back
-            candidates.sort(key=lambda item: (len(item[1].split()) > 3, -len(item[1])))
+            candidates.sort(key=lambda item: (len(item[2].split()) > 3, -len(item[2])))
             chosen = candidates[0]
-    # 4. Last resort: first span even if it equals full_text
+    # 4. Last resort: first span even if it covers all word tokens
     if chosen is None:
-        chosen = spans[0]
+        ref, surface = spans[0]
+        prompt, ans, _ = _refine_cloze_choice(full_text, ref, surface, preview_ctx)
+        chosen = (ref, prompt, ans)
 
-    ref, surface = chosen
-    cloze_prompt = _blank_surface(full_text, surface) or "_____"
+    ref, cloze_prompt, surface = chosen
     display = _display_for_catalog_ref(compiled_level, ref)
     sense = _sense_for_ref(compiled_level, compiled_task, ref)
     return BookClozeExercise(
@@ -227,12 +278,26 @@ def extract_task_book_context(
                 continue
             recycled_refs.append(ref)
 
+    level_ctx = getattr(compiled_level, "context", None)
+    level_inventory = getattr(level_ctx, "target_inventory", None) if level_ctx is not None else None
+    level_dir = getattr(level_ctx, "level_dir", None) if level_ctx is not None else None
+    book_analysis_store = AnalysisStore(find_course_root(level_dir)) if level_dir is not None else None
     for lesson_idx, lesson in enumerate(doc.lessons, start=1):
         if isinstance(lesson, CoreTaskLesson):
             if not lesson_title:
                 lesson_title = lesson.title
             if lesson.introduction:
                 extra_notes.append(lesson.introduction)
+            lesson_preview_ctx = (
+                build_exercise_preview_context(
+                    [{"ref": r} for r in new_concept_refs],
+                    lesson.exercises,
+                    inventory=level_inventory,
+                    analysis_store=book_analysis_store,
+                )
+                if level_inventory is not None
+                else None
+            )
             for ex_idx, ex in enumerate(lesson.exercises, start=1):
                 ctx = f"core[{lesson_idx}].ex[{ex_idx}]"
                 ex_id = ex.id or f"CORE-{lesson_idx}-{ex_idx}"
@@ -251,6 +316,7 @@ def extract_task_book_context(
                     compiled_level=compiled_level,
                     compiled_task=compiled_task,
                     ctx_label=ctx,
+                    preview_ctx=lesson_preview_ctx,
                 )
                 if cloze is not None:
                     cloze_exercises.append(cloze)

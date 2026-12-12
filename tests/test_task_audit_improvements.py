@@ -148,3 +148,182 @@ def test_lesson_dose_override_takes_precedence_over_task_override_for_load(tmp_p
     path.write_text(yaml.safe_dump(payload))
     issues = run_validators(CourseWorkspace.from_level(level_dir), only_rules=["task-concept-load"])
     assert issues[0].details["maximum"] == 7
+
+
+@pytest.mark.parametrize("closed_count, should_warn", [(2, False), (3, True)])
+def test_task_closed_class_overload_warns_above_two_and_respects_dose_override(
+    tmp_path: Path, closed_count: int, should_warn: bool,
+) -> None:
+    level_dir = tmp_path / "courses" / "cefr" / "en" / "a1"
+    write_yaml(
+        level_dir.parent.parent / "course.yaml",
+        "course_id: cefr\nname: CEFR\nframework_id: cefr\ndefault_track: en\ndefault_level: a1\ntracks:\n  en:\n    language: en\n",
+    )
+    concepts = [
+        {"id": f"m-{i}", "text": f"Month{i}", "sense": f"month {i}", "features": {"closed_class": "month"}}
+        for i in range(closed_count)
+    ]
+    write_yaml(
+        level_dir.parent / "concepts.yaml",
+        yaml.safe_dump(
+            {
+                "course": "cefr",
+                "language": "en",
+                "concept_sets": [{"name": "Months", "kind": "lexical", "concepts": concepts}],
+            },
+            sort_keys=False,
+        ),
+    )
+    write_yaml(level_dir / "tasks.yaml", "tasks:\n  - cefr.a1.en.plan\n")
+    write_yaml(
+        level_dir / "tasks" / "plan.yaml",
+        yaml.safe_dump(
+            {
+                "task": "cefr.a1.en.plan",
+                "outcome": "schedule a date",
+                "lessons": [{"title": "Month0.", "type": "core", "concepts": [c["id"] for c in concepts], "exercises": []}],
+            },
+            sort_keys=False,
+        ),
+    )
+
+    ws = CourseWorkspace.from_level(level_dir)
+    issues = run_validators(ws, only_rules=["task-closed-class-overload"])
+    assert bool(issues) is should_warn
+    if not should_warn:
+        return
+    assert issues[0].severity == "WARN"
+    assert issues[0].details["closed_class"] == "month"
+    assert issues[0].details["new_closed_class_count"] == closed_count
+
+    # An explicit concept_dose_override suppresses the closed-class warning.
+    payload = yaml.safe_load((level_dir / "tasks" / "plan.yaml").read_text())
+    payload["concept_dose_override"] = {"minimum": 1, "maximum": 7, "reason": "Dedicated calendar reference lesson"}
+    write_yaml(level_dir / "tasks" / "plan.yaml", yaml.safe_dump(payload, sort_keys=False))
+    assert run_validators(CourseWorkspace.from_level(level_dir), only_rules=["task-closed-class-overload"]) == []
+
+
+@pytest.mark.parametrize("mode, should_warn", [("tacked_on", True), ("host_frame", False), ("integrative", False)])
+def test_task_closed_class_unwoven_detects_tacked_on_drills_without_false_positives(
+    tmp_path: Path, mode: str, should_warn: bool,
+) -> None:
+    level_dir = tmp_path / "courses" / "cefr" / "en" / "a1"
+    write_yaml(
+        level_dir.parent.parent / "course.yaml",
+        "course_id: cefr\nname: CEFR\nframework_id: cefr\ndefault_track: en\ndefault_level: a1\ntracks:\n  en:\n    language: en\n",
+    )
+    write_yaml(
+        level_dir.parent / "concepts.yaml",
+        yaml.safe_dump(
+            {
+                "course": "cefr",
+                "language": "en",
+                "concept_sets": [
+                    {
+                        "name": "Hotel",
+                        "kind": "lexical",
+                        "concepts": [
+                            {"id": "room", "text": "room", "sense": "a hotel room"},
+                            {"id": "dollar", "text": "dollar", "sense": "currency unit"},
+                            {
+                                "id": "seventeen",
+                                "text": "seventeen",
+                                "sense": "the number 17",
+                                "features": {"closed_class": "cardinal_number"},
+                            },
+                        ],
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+    )
+    write_yaml(level_dir / "tasks.yaml", "tasks:\n  - cefr.a1.en.prices\n  - cefr.a1.en.checkin\n")
+    write_yaml(
+        level_dir / "tasks" / "prices.yaml",
+        yaml.safe_dump(
+            {
+                "task": "cefr.a1.en.prices",
+                "outcome": "state a price",
+                "lessons": [
+                    {
+                        "title": "Dollar.",
+                        "type": "core",
+                        "concepts": ["dollar"],
+                        "exercises": [
+                            {
+                                "id": "P1",
+                                "type": "presentation",
+                                "presentation_concepts": ["dollar"],
+                                "annotated_text": "[Dollar](concept:dollar).",
+                                "explanation": "Currency.",
+                            }
+                        ],
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+    )
+    seventeen_text = (
+        "[Room](concept:room) [seventeen](concept:seventeen)."
+        if mode == "host_frame"
+        else "[Seventeen](concept:seventeen) [dollars](concept:dollar)."
+    )
+    perform_turn = (
+        "[Room](concept:room) [seventeen](concept:seventeen)."
+        if mode == "integrative"
+        else "[Room](concept:room)."
+    )
+    write_yaml(
+        level_dir / "tasks" / "checkin.yaml",
+        yaml.safe_dump(
+            {
+                "task": "cefr.a1.en.checkin",
+                "outcome": "check into a hotel room",
+                "lessons": [
+                    {
+                        "title": "Room.",
+                        "type": "core",
+                        "concepts": ["room", "seventeen"],
+                        "exercises": [
+                            {
+                                "id": "C1",
+                                "type": "presentation",
+                                "presentation_concepts": ["room"],
+                                "annotated_text": "[Room](concept:room).",
+                                "explanation": "Hotel room.",
+                            },
+                            {
+                                "id": "C2",
+                                "type": "presentation",
+                                "presentation_concepts": ["seventeen"],
+                                "annotated_text": seventeen_text,
+                                "explanation": "Seventeen.",
+                            },
+                        ],
+                    },
+                    {
+                        "type": "perform",
+                        "scenario": {
+                            "title": "Check in",
+                            "turns": [
+                                {"role": "clerk", "annotated_text": perform_turn},
+                                {"role": "learner", "expect_annotated_text": "[Room](concept:room)."},
+                            ],
+                        },
+                    },
+                ],
+            },
+            sort_keys=False,
+        ),
+    )
+
+    ws = CourseWorkspace.from_level(level_dir)
+    issues = run_validators(ws, only_rules=["task-closed-class-unwoven"])
+    assert bool(issues) is should_warn
+    if should_warn:
+        assert len(issues) == 1
+        assert issues[0].severity == "WARN"
+        assert issues[0].details["task_id"] == "cefr.a1.en.checkin"
+        assert issues[0].details["closed_class"] == "cardinal_number"

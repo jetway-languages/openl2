@@ -11,12 +11,29 @@ rules:
 - id: course.vocab_pack.no_power_leak
   scope: vocab_pack
   requirement: >-
-    Vocab Packs hold optional topical or exam breadth, never essential communicative power. High-leverage
-    verbs, modals, discourse connectors, primary speech-act moves, and core everyday modifiers belong on
-    the Task Spine rather than in optional packs.
+    Vocab Packs hold optional open-taxonomy topical or exam breadth, never essential communicative power or
+    foundational closed-class reference sets. High-leverage verbs, modals, discourse connectors, primary
+    speech-act moves, core everyday modifiers, and foundational closed sets (everyday cardinal numbers,
+    months, weekdays) belong on the Task Spine—taught in anchor tasks or woven via carrier slots—rather
+    than parked in optional topical packs.
   finding:
     warn_when: >-
-      The pack hides high-leverage verbs, connectors, modals, core everyday modifiers, or primary social moves
-      that belong in Spine Tasks.
+      The pack hides high-leverage verbs, connectors, modals, core everyday modifiers, primary social moves,
+      or foundational closed-class items (numbers, months, weekdays in a topical pack) that belong on the
+      Task Spine.
     error_when: >-
       The pack introduces an unanchored communicative capability or productive grammatical construction.
+- id: course.vocab_pack.exercise_quality
+  scope: vocab_pack
+  applies_when: The pack contains authored exercises.
+  requirement: >-
+    Authored pack exercises use natural, standalone, grammatical target-language sentences built only from
+    frames prepared at or before after_task, and presentation explanations state concise meaning and any
+    register or situational restrictions clearly in the instruction language.
+  finding:
+    warn_when: >-
+      An authored pack exercise is stilted, lacks standalone context, or has a vague, padded, or
+      register-blind presentation explanation.
+    error_when: >-
+      An authored pack exercise is ungrammatical, misuses a target sense, or gives a factually misleading
+      explanation.

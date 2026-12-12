@@ -35,58 +35,51 @@ lessons:
     - have-noun-phrase
     id: AVAILABLE-P1
     explanation: I have a room indique que vous avez une chambre à votre disposition. Après have, dites ce que vous avez. Si la réception vous cherche une clé que vous avez déjà, dites I have the key.
-    text: I have a room.
-    annotated_text: '[I](concept:subject-pronouns-i) [have [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:have-noun-phrase).'
-  - type: utterance
-    id: ex_28521ae3
-    text: I have the key.
-    annotated_text: '[I](concept:subject-pronouns-i) [have [the [key](concept:key)](concept:the-noun)](concept:have-noun-phrase).'
-  - type: utterance
-    id: ROOM-EX005
-    text: The key, please.
-    annotated_text: '[[The [key](concept:key)](concept:the-noun), please](concept:polite-item-request).'
+    annotated_text: '[I](concept:subject-pronouns-i) [[have](concept:have) [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:have-noun-phrase).'
   - type: presentation
     presentation_concepts:
     - saturday
     id: DAYS-U04-1
-    explanation: '`Saturday` signifie « samedi ».'
-    text: The meeting is on Saturday.
-    annotated_text: '[[The [meeting](concept:meeting)](concept:the-noun) is](concept:present-be-singular-nominal) [on [Saturday](concept:saturday)](concept:on-day).'
+    explanation: '`Saturday` signifie « samedi ». Utilisez `on Saturday` pour vérifier si une chambre est disponible samedi.'
+    text: Do you have a room on Saturday?
+    annotated_text: '[Do you have [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:do-you-have-item) [on [Saturday](concept:saturday)](concept:on-day)?'
   - type: presentation
     presentation_concepts:
     - sunday
     id: DAYS-U05-1
-    explanation: '`Sunday` signifie « dimanche ».'
-    text: The meeting is on Sunday.
-    annotated_text: '[[The [meeting](concept:meeting)](concept:the-noun) is](concept:present-be-singular-nominal) [on [Sunday](concept:sunday)](concept:on-day).'
+    explanation: '`Sunday` signifie « dimanche ». Utilisez `on Sunday` pour préciser le jour de votre séjour.'
+    annotated_text: '[I](concept:subject-pronouns-i) [[have](concept:have) [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:have-noun-phrase) [on [Sunday](concept:sunday)](concept:on-day).'
+  - type: utterance
+    id: ex_28521ae3
+    annotated_text: '[I](concept:subject-pronouns-i) [[have](concept:have) [the [key](concept:key)](concept:the-noun)](concept:have-noun-phrase).'
+  - type: utterance
+    id: ROOM-EX005
+    text: The key, please.
+    annotated_text: '[[The [key](concept:key)](concept:the-noun), please](concept:polite-item-request).'
   - type: utterance
     id: DAYS-U04-2
-    text: See you on Saturday.
-    annotated_text: '[See you on [Saturday](concept:saturday)](concept:see-you-on-day).'
+    annotated_text: '[I](concept:subject-pronouns-i) [[have](concept:have) [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:have-noun-phrase) [on [Saturday](concept:saturday)](concept:on-day).'
   - type: utterance
     id: DAYS-U05-2
-    text: See you on Sunday.
-    annotated_text: '[See you on [Sunday](concept:sunday)](concept:see-you-on-day).'
+    text: Do you have a room on Sunday?
+    annotated_text: '[Do you have [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:do-you-have-item) [on [Sunday](concept:sunday)](concept:on-day)?'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
-    title: Do you have a room?
-    setting: At a hotel, check whether a room is available and ask for the key once the receptionist confirms it.
+    title: Saturday evening hotel check-in
+    setting: Nous sommes samedi soir à la réception d’un hôtel. Dites au réceptionniste que vous avez une chambre pour samedi, vérifiez s’ils ont aussi une chambre disponible pour dimanche et demandez la clé.
     turns:
-    - role: learner
-      expect: Do you have a room?
-      expect_annotated_text: '[Do you have [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:do-you-have-item)?'
     - role: receptionist
-      text: Yes.
-      annotated_text: '[Yes](concept:yes-reply).'
+      annotated_text: '[Hello](concept:hello). [[How](concept:how) can I [help](concept:help) you](concept:offer-help-how-can-i-you)?'
     - role: learner
-      expect: Can I have the key, please?
-      expect_annotated_text: '[[Can I have [the [key](concept:key)](concept:the-noun)](concept:requesting-an-item-2), please](concept:polite-item-request)?'
+      expect_annotated_text: '[Hello](concept:hello). [I](concept:subject-pronouns-i) [[have](concept:have) [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:have-noun-phrase) [on [Saturday](concept:saturday)](concept:on-day). [Do you have [a [room](concept:room)](concept:a-noun-phrase-beginning-with-a-consonant-sound)](concept:do-you-have-item) [on [Sunday](concept:sunday)](concept:on-day) [too](concept:too-addition)?'
     - role: receptionist
-      text: Here you are.
+      annotated_text: '[Yes](concept:yes-reply), [no problem](concept:no-problem).'
+    - role: learner
+      expect_annotated_text: '[Great](concept:great). [[Can I [have](concept:have-receive) [the [key](concept:key)](concept:the-noun)](concept:requesting-an-item-2), [please](concept:please)](concept:polite-item-request)?'
+    - role: receptionist
       annotated_text: '[Here you are](concept:handing-over-an-item-1).'
     - role: learner
-      expect: Thank you.
       expect_annotated_text: '[Thank you](concept:thank-you).'

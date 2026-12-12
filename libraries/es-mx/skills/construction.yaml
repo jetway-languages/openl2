@@ -13,12 +13,18 @@ concept_sets:
     me: me
     verb: llamo
     name: <PROPN|NOUN>
+    practice: [me, verb, name]
+    slots:
+      nombre: name
   - id: soy-nombre
     text: Soy <nombre>.
     sense: Presentarse diciendo el propio nombre con ser
     pattern: name -[cop]-> copula; copula << name
     copula: soy
     name: <PROPN>
+    practice: [copula, name]
+    slots:
+      nombre: name
 - name: Usar hay para indicar existencia
   kind: skill
   skill:
@@ -31,6 +37,7 @@ concept_sets:
     sense: Presenta como existente o disponible lo que se menciona
     pattern: verbo; ! verbo -[xcomp]-> <VERB, VerbForm=Inf>
     verbo: hay
+    practice: [verbo]
 - name: Expresar planes con ir a
   kind: skill
   skill:
@@ -40,7 +47,8 @@ concept_sets:
       cercana.
   concepts:
   - id: ir-a-plan
-    text: ir a <infinitivo>
+    text: Perífrasis · ir a + infinitivo
+    display_text: ir a <infinitivo>
     sense: Presenta una acción prevista o próxima
     pattern:
       any_of:
@@ -49,6 +57,9 @@ concept_sets:
     ir: <VERB|AUX, lemma=ir, Tense=Pres, Mood=Ind, VerbForm=Fin>
     accion: <VERB, VerbForm=Inf>
     a: a
+    practice: [ir, a, accion]
+    slots:
+      infinitivo: accion
 - name: Describir una acción en curso con estar y gerundio
   kind: skill
   skill:
@@ -57,7 +68,8 @@ concept_sets:
     description: Presentar una actividad que está en desarrollo en el tiempo indicado por estar.
   concepts:
   - id: estar-gerundio
-    text: estar <gerundio>
+    text: Perífrasis · estar + gerundio
+    display_text: estar <gerundio>
     sense: Presenta una acción en progreso
     pattern:
       any_of:
@@ -70,6 +82,9 @@ concept_sets:
     estar: <VERB|AUX, lemma=estar, VerbForm=Fin>
     accion: <VERB, VerbForm=Ger>
     primera: <VERB, VerbForm=Ger>
+    practice: [estar, accion]
+    slots:
+      gerundio: accion
 - name: Indicar gustos con gustar
   kind: skill
   skill:
@@ -78,12 +93,17 @@ concept_sets:
     description: Identificar a quien siente el gusto y hacer concordar gusta o gustan con lo que le agrada.
   concepts:
   - id: gustar-singular
-    text: <clítico dativo> gusta <sustantivo singular>
+    text: Gustar singular · me/te/le/nos/les gusta
+    display_text: <clítico dativo> gusta <sustantivo singular>
     sense: Indica que a alguien le agrada una cosa singular
     pattern: gusto -[iobj|obj|expl|obl:arg]-> persona; gusto -[nsubj]-> cosa
     gusto: gusta
     persona: me/te/le/nos/les
     cosa: <NOUN|PROPN, Number=Sing>
+    practice: [persona, gusto, cosa]
+    slots:
+      clítico dativo: persona
+      sustantivo singular: cosa
   - id: gustar-plural
     text: <clítico dativo> gustan <sustantivo plural>
     sense: Indica que a alguien le agradan varias cosas
@@ -91,6 +111,10 @@ concept_sets:
     gusto: gustan
     persona: me/te/le/nos/les
     cosa: <NOUN, Number=Plur>
+    practice: [persona, gusto, cosa]
+    slots:
+      clítico dativo: persona
+      sustantivo plural: cosa
   - id: gustar-infinitivo
     text: <clítico dativo> gusta <infinitivo>
     sense: Indica que a alguien le agrada una actividad
@@ -98,6 +122,10 @@ concept_sets:
     gusto: gusta
     persona: me/te/le/nos/les
     actividad: <VERB, VerbForm=Inf>
+    practice: [persona, gusto, actividad]
+    slots:
+      clítico dativo: persona
+      infinitivo: actividad
 - name: Describir dolor con doler
   kind: skill
   skill:
@@ -112,6 +140,10 @@ concept_sets:
     dolor: duele
     persona: me/te/le/nos/les
     parte: <NOUN, Number=Sing>
+    practice: [persona, dolor, parte]
+    slots:
+      clítico dativo: persona
+      sustantivo singular: parte
   - id: doler-plural
     text: <clítico dativo> duelen <sustantivo plural>
     sense: Identifica varias partes afectadas por dolor
@@ -119,6 +151,10 @@ concept_sets:
     dolor: duelen
     persona: me/te/le/nos/les
     parte: <NOUN, Number=Plur>
+    practice: [persona, dolor, parte]
+    slots:
+      clítico dativo: persona
+      sustantivo plural: parte
 - name: Comparar dos referentes
   kind: skill
   skill:
@@ -128,6 +164,7 @@ concept_sets:
   concepts:
   - id: mas-adjetivo-que
     text: <referente> ser más <adjetivo> que <referente>
+    decomposition: <referente> [ser](concept:ser) más <adjetivo> que <referente>
     sense: Compara dos referentes indicando que el primero tiene una cualidad en mayor grado
     pattern: calidad -[nsubj]-> primero; calidad -[cop]-> ser; calidad -[advmod]-> grado; calidad -[nmod|obl]->
       referencia; referencia -[case|mark]-> que
@@ -137,8 +174,13 @@ concept_sets:
     grado: más
     referencia: <NOUN|PROPN|PRON>
     que: que
+    practice: [grado, calidad, que]
+    slots:
+      referente: primero
+      adjetivo: calidad
   - id: menos-adjetivo-que
     text: <referente> ser menos <adjetivo> que <referente>
+    decomposition: <referente> [ser](concept:ser) menos <adjetivo> que <referente>
     sense: Compara dos referentes indicando que el primero tiene una cualidad en menor grado
     pattern: calidad -[nsubj]-> primero; calidad -[cop]-> ser; calidad -[advmod]-> grado; calidad -[nmod|obl]->
       referencia; referencia -[case|mark]-> que
@@ -148,6 +190,10 @@ concept_sets:
     grado: menos
     referencia: <NOUN|PROPN|PRON>
     que: que
+    practice: [grado, calidad, que]
+    slots:
+      referente: primero
+      adjetivo: calidad
   - id: tan-adjetivo-como
     text: tan <adjetivo> como <referente>
     sense: Indica un grado igual o comparable de una cualidad
@@ -157,6 +203,10 @@ concept_sets:
     calidad: <ADJ|ADV>
     como: como
     referencia: <NOUN|PROPN|PRON|VERB>
+    practice: [tan, calidad, como]
+    slots:
+      adjetivo: calidad
+      referente: referencia
   - id: mejor-que
     text: mejor que <referente>
     sense: Valora un referente de manera más favorable que otro
@@ -167,6 +217,9 @@ concept_sets:
     comp: mejor
     que: que
     referencia: <NOUN|PROPN|PRON|VERB|ADJ>
+    practice: [comp, que]
+    slots:
+      referente: referencia
   - id: peor-que
     text: peor que <referente>
     sense: Valora un referente de manera menos favorable que otro
@@ -177,6 +230,9 @@ concept_sets:
     comp: peor
     que: que
     referencia: <NOUN|PROPN|PRON|VERB|ADJ>
+    practice: [comp, que]
+    slots:
+      referente: referencia
 - name: Expresar intención, posibilidad y obligación con infinitivo
   kind: skill
   skill:
@@ -187,40 +243,27 @@ concept_sets:
   concepts:
   - id: querer-infinitivo
     text: querer <infinitivo>
+    decomposition: '[querer](concept:querer) <infinitivo>'
     sense: Presenta una acción que el sujeto desea realizar
-    pattern:
-      any_of:
-      - modal -[xcomp]-> accion; modal << accion
-      - accion -[aux]-> modal; modal << accion
+    construction: es-mx.modal-infinitive
     modal: <VERB|AUX, lemma=querer, VerbForm=Fin>
-    accion: <VERB, VerbForm=Inf>
   - id: poder-infinitivo
     text: poder <infinitivo>
+    decomposition: '[poder](concept:poder) <infinitivo>'
     sense: Presenta una acción como posible, permitida o al alcance del sujeto
-    pattern:
-      any_of:
-      - modal -[xcomp]-> accion; modal << accion
-      - accion -[aux]-> modal; modal << accion
+    construction: es-mx.modal-infinitive
     modal: <VERB|AUX, lemma=poder, VerbForm=Fin>
-    accion: <VERB, VerbForm=Inf>
   - id: deber-infinitivo
     text: deber <infinitivo>
     sense: Indica que una acción es aconsejable u obligatoria
-    pattern:
-      any_of:
-      - modal -[xcomp]-> accion; modal << accion
-      - accion -[aux]-> modal; modal << accion
+    construction: es-mx.modal-infinitive
     modal: <VERB|AUX, lemma=deber, VerbForm=Fin>
-    accion: <VERB, VerbForm=Inf>
   - id: necesitar-infinitivo
     text: necesitar <infinitivo>
+    decomposition: '[necesitar](concept:necesitar) <infinitivo>'
     sense: Presenta una acción que el sujeto necesita llevar a cabo
-    pattern:
-      any_of:
-      - modal -[xcomp]-> accion; modal << accion
-      - accion -[aux]-> modal; modal << accion
+    construction: es-mx.modal-infinitive
     modal: <VERB|AUX, lemma=necesitar, VerbForm=Fin>
-    accion: <VERB, VerbForm=Inf>
   - id: tener-que
     text: tener que <infinitivo>
     sense: Presenta una acción como necesaria para el sujeto
@@ -231,6 +274,9 @@ concept_sets:
     modal: <VERB|AUX, lemma=tener, VerbForm=Fin>
     que: que
     accion: <VERB, VerbForm=Inf>
+    practice: [modal, que, accion]
+    slots:
+      infinitivo: accion
   - id: hay-que
     text: hay que <infinitivo>
     sense: Expresa una necesidad u obligación sin identificar a la persona responsable
@@ -238,6 +284,9 @@ concept_sets:
     modal: hay
     que: que
     accion: <VERB, VerbForm=Inf>
+    practice: [modal, que, accion]
+    slots:
+      infinitivo: accion
 - name: Informar sobre una actividad recién iniciada, concluida o retomada
   kind: skill
   skill:
@@ -248,45 +297,32 @@ concept_sets:
   - id: acabar-de
     text: acabar de <infinitivo>
     sense: Presenta una acción como ocurrida muy poco antes del momento de referencia
-    pattern:
-      any_of:
-      - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
-      - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    construction: es-mx.phase-verb-infinitive
     fase: <VERB|AUX, lemma=acabar>
-    accion: <VERB, VerbForm=Inf>
     enlace: de
   - id: empezar-a
-    text: empezar a <infinitivo>
+    text: Perífrasis · empezar a + infinitivo
+    display_text: empezar a <infinitivo>
     sense: Marca el comienzo de una actividad
-    pattern:
-      any_of:
-      - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
-      - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    construction: es-mx.phase-verb-infinitive
     fase: <VERB|AUX, lemma=empezar>
-    accion: <VERB, VerbForm=Inf>
     enlace: a
   - id: dejar-de
-    text: dejar de <infinitivo>
+    text: Perífrasis · dejar de + infinitivo
+    display_text: dejar de <infinitivo>
     sense: Marca que una actividad se interrumpe o termina
-    pattern:
-      any_of:
-      - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
-      - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    construction: es-mx.phase-verb-infinitive
     fase: <VERB|AUX, lemma=dejar>
-    accion: <VERB, VerbForm=Inf>
     enlace: de
   - id: volver-a
     text: volver a <infinitivo>
     sense: Marca que una acción se realiza otra vez
-    pattern:
-      any_of:
-      - fase -[xcomp]-> accion; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
-      - accion -[aux]-> fase; accion -[mark|case]-> enlace; fase << enlace; enlace << accion
+    construction: es-mx.phase-verb-infinitive
     fase: <VERB|AUX, lemma=volver>
-    accion: <VERB, VerbForm=Inf>
     enlace: a
   - id: seguir-gerundio
-    text: seguir <gerundio>
+    text: Perífrasis · seguir + gerundio
+    display_text: seguir <gerundio>
     sense: Marca que una actividad continúa en el momento de referencia
     pattern:
       any_of:
@@ -294,6 +330,9 @@ concept_sets:
       - accion -[aux]-> fase; fase << accion
     fase: <VERB|AUX, lemma=seguir>
     accion: <VERB, VerbForm=Ger>
+    practice: [fase, accion]
+    slots:
+      gerundio: accion
 - name: Situar una situación con respecto a su duración
   kind: skill
   skill:
@@ -314,12 +353,19 @@ concept_sets:
     duracion: <NOUN|NUM>
     que: que
     principal: <VERB|ADJ>
+    practice: [hacer, duracion, que]
+    slots:
+      duración: duracion
+      oración: principal
   - id: desde-punto-de-partida
     text: desde <momento>
     sense: Indica el momento en que comenzó una situación que se considera hasta otro momento
     pattern: momento -[case]-> prep; prep << momento
     prep: desde
     momento: <NOUN|PROPN|NUM|ADV>
+    practice: [prep, momento]
+    slots:
+      momento: momento
   - id: desde-hace-duracion
     text: desde hace <duración>
     sense: Indica cuánto tiempo lleva ocurriendo o existiendo una situación
@@ -330,14 +376,22 @@ concept_sets:
     desde: desde
     hacer: <VERB, lemma=hacer>
     duracion: <NOUN|NUM>
+    practice: [desde, hacer, duracion]
+    slots:
+      duración: duracion
   - id: hace-tiempo-pasado
-    text: hace <duración>
+    text: Tiempo pasado · hace + duración
+    display_text: hace <duración>
     sense: Sitúa un hecho pasado a la distancia temporal indicada
     pattern: hace -[obj|obl]-> tiempo; hace << tiempo; ! hace -[nsubj]-> _; ! hace -[ccomp|advcl]-> _
     hace: hace
     tiempo: <NOUN, lemma=segundo|minuto|hora|día|semana|mes|año|rato|tiempo>
+    practice: [hace, tiempo]
+    slots:
+      duración: tiempo
   - id: llevar-duracion-gerundio
-    text: llevar <duración> <gerundio>
+    text: Perífrasis · llevar + duración + gerundio
+    display_text: llevar <duración> <gerundio>
     sense: Indica cuánto tiempo lleva alguien realizando una actividad
     pattern:
       any_of:
@@ -348,6 +402,10 @@ concept_sets:
     fase: <VERB|AUX, lemma=llevar, VerbForm=Fin>
     accion: <VERB, VerbForm=Ger>
     tiempo: <NOUN, lemma=segundo|minuto|hora|día|semana|mes|año|rato|tiempo>
+    practice: [fase, tiempo, accion]
+    slots:
+      duración: tiempo
+      gerundio: accion
 - name: Relacionar una experiencia anterior con el presente
   kind: skill
   skill:
@@ -357,13 +415,17 @@ concept_sets:
       vigencia en el periodo pertinente.
   concepts:
   - id: perfecto-vigencia
-    text: haber en presente <participio>
+    text: Pretérito perfecto · haber + participio
+    display_text: haber en presente <participio>
     sense: Presenta un hecho anterior como relevante para el periodo o la situación actual
     pattern: accion -[aux]-> haber; haber << accion
     coverage_anchors:
     - haber
     accion: <VERB, VerbForm=Part>
     haber: <AUX, lemma=haber, Tense=Pres, Mood=Ind, VerbForm=Fin>
+    practice: [haber, accion]
+    slots:
+      participio: accion
 - name: Indicar una acción anterior a otra en pasado
   kind: skill
   skill:
@@ -373,13 +435,17 @@ concept_sets:
       antes del momento pasado de referencia.
   concepts:
   - id: pluscuamperfecto-anterior
-    text: haber en imperfecto <participio>
+    text: Pluscuamperfecto · haber + participio
+    display_text: haber en imperfecto <participio>
     sense: Sitúa un hecho antes de otro momento pasado
     pattern: accion -[aux]-> haber; haber << accion
     coverage_anchors:
     - haber
     accion: <VERB, VerbForm=Part>
     haber: <AUX, lemma=haber, Tense=Imp, Mood=Ind, VerbForm=Fin>
+    practice: [haber, accion]
+    slots:
+      participio: accion
 - name: Pedir algo con por favor
   kind: skill
   skill:
@@ -394,6 +460,9 @@ concept_sets:
     pedido: <NOUN>
     favor: favor
     por: por
+    practice: [pedido, por, favor]
+    slots:
+      pedido: pedido
 - name: Preguntar dónde está algo
   kind: skill
   skill:
@@ -408,6 +477,9 @@ concept_sets:
     estar: está
     donde: dónde
     referente: <NOUN|PROPN>
+    practice: [donde, estar, referente]
+    slots:
+      referente: referente
 - name: Dar la ubicación de un referente con estar
   kind: skill
   skill:
@@ -424,6 +496,9 @@ concept_sets:
       - lugar -[cop]-> estar; estar << lugar
     estar: está
     lugar: aquí/ahí/allá/cerca/lejos
+    practice: [estar, lugar]
+    slots:
+      adverbio de lugar: lugar
 - name: Preguntar o decir qué hay
   kind: skill
   skill:
@@ -437,6 +512,9 @@ concept_sets:
     pattern: hay -[obj|nsubj]-> referente; hay << referente
     hay: hay
     referente: <NOUN>
+    practice: [hay, referente]
+    slots:
+      referente: referente
 - name: Identificar qué se compra o se paga
   kind: skill
   skill:
@@ -451,6 +529,10 @@ concept_sets:
     pattern: verbo -[obj]-> objeto; verbo << objeto
     verbo: <VERB, lemma=comprar|pagar, VerbForm=Fin|Inf>
     objeto: <NOUN>
+    practice: [verbo, objeto]
+    slots:
+      comprar o pagar: verbo
+      objeto: objeto
 - name: Expresar la hora en que ocurre una actividad
   kind: skill
   skill:
@@ -465,6 +547,7 @@ concept_sets:
     hora: <NUM|PRON|NOUN, lemma=uno|una|1>
     a: a
     la: la
+    practice: [a, la, hora]
   - id: a-las-hora
     text: a las <número>
     sense: Indica la hora señalada por un número distinto de uno
@@ -473,6 +556,9 @@ concept_sets:
       NumType=Card>
     a: a
     las: las
+    practice: [a, las, hora]
+    slots:
+      número: hora
 - name: Anunciar una llegada o salida
   kind: skill
   skill:
@@ -487,6 +573,10 @@ concept_sets:
     pattern: verbo -[nsubj]-> sujeto; verbo << sujeto
     verbo: <VERB, lemma=llegar|salir|venir, VerbForm=Fin>
     sujeto: <NOUN|PROPN>
+    practice: [verbo, sujeto]
+    slots:
+      llegar o salir: verbo
+      sujeto: sujeto
 - name: Decir de dónde es una persona
   kind: skill
   skill:
@@ -505,6 +595,9 @@ concept_sets:
     verbo: soy
     de: de
     origen: <PROPN>
+    practice: [verbo, de, origen]
+    slots:
+      origen: origen
 - name: Contar referentes plurales con un cardinal
   kind: skill
   skill:
@@ -519,6 +612,10 @@ concept_sets:
     pattern: nombre -[nummod]-> numero; numero << nombre
     nombre: <NOUN, Number=Plur>
     numero: <NUM, lemma!=uno|un|una|cero>
+    practice: [numero, nombre]
+    slots:
+      cardinal mayor que uno: numero
+      sustantivo plural: nombre
 - name: Describir rutinas con verbos pronominales
   kind: skill
   skill:
@@ -529,20 +626,20 @@ concept_sets:
   - id: rutina-pronominal-me
     text: me <verbo de rutina>
     sense: Describe una acción cotidiana que realiza quien habla
-    pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
+    construction: es-mx.pronominal-verb
     verbo: <VERB, lemma=levantar|bañar, Person=1, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
     clitico: me
   - id: rutina-pronominal-te
     text: te <verbo de rutina>
     sense: Describe o pregunta por una acción cotidiana de la persona tratada de tú
-    pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
+    construction: es-mx.pronominal-verb
     verbo: <VERB, lemma=levantar|bañar, Person=2, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
     clitico: te
   - id: rutina-pronominal-se
     text: se <verbo de rutina>
     sense: Describe una acción cotidiana que realiza la tercera persona singular o la persona tratada
       de usted
-    pattern: verbo -[obj|expl|expl:pv|iobj]-> clitico; clitico << verbo
+    construction: es-mx.pronominal-verb
     verbo: <VERB, lemma=levantar|bañar, Person=3, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
     clitico: se
 - name: Describir un síntoma con tener
@@ -558,6 +655,9 @@ concept_sets:
     pattern: tengo -[obj]-> sintoma; tengo << sintoma
     tengo: tengo
     sintoma: <NOUN, lemma=tos|fiebre|dolor|mareo|náusea|alergia|gripa>
+    practice: [tengo, sintoma]
+    slots:
+      síntoma: sintoma
 - name: Indicar existencia en el pasado
   kind: skill
   skill:
@@ -570,12 +670,18 @@ concept_sets:
     pattern: existencia -[obj]-> referente; ! existencia -[xcomp]-> _
     existencia: había
     referente: <NOUN|PROPN|PRON|NUM>
+    practice: [existencia, referente]
+    slots:
+      referente: referente
   - id: hubo-existencia-pasada
     text: hubo <referente>
     sense: Presenta algo que ocurrió o existió en un periodo pasado delimitado
     pattern: existencia -[obj]-> referente; ! existencia -[xcomp]-> _
     existencia: hubo
     referente: <NOUN|PROPN|PRON|NUM>
+    practice: [existencia, referente]
+    slots:
+      referente: referente
 - name: Informar qué le ocurrió a una persona o cosa
   kind: skill
   skill:
@@ -583,7 +689,8 @@ concept_sets:
     name: Informar qué le ocurrió a una persona o cosa
   concepts:
   - id: pasiva-ser-participio
-    text: ser <participio>
+    text: Pasiva perifrástica · ser + participio
+    display_text: ser <participio>
     sense: Presenta al referente como receptor de la acción, con ser y participio
     pattern:
       any_of:
@@ -595,3 +702,6 @@ concept_sets:
     participio: <VERB|ADJ, VerbForm=Part>
     auxiliar: <AUX, lemma=ser, VerbForm=Fin>
     paciente: <NOUN|PROPN|PRON>
+    practice: [auxiliar, participio]
+    slots:
+      participio: participio

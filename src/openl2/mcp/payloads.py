@@ -1181,6 +1181,26 @@ class TaskAuditObject(WireModel):
     object_ref: str
     object: Literal["task"]
     value: AuditTaskValue
+    review_markdown: str | None = None
+
+
+class AuditVocabPackValue(WireModel):
+    pack: str
+    title: str
+    topic: str
+    category: Literal["topical", "exam"]
+    priority: Literal["normal", "high"] = "normal"
+    after_task: str
+    slot_refs: list[str] = Field(default_factory=list)
+    targets: list[AuditTarget]
+    exercises: list[Presentation | Utterance] = Field(default_factory=list)
+
+
+class VocabPackAuditObject(WireModel):
+    object_ref: str
+    object: Literal["vocab_pack"]
+    value: AuditVocabPackValue
+    review_markdown: str | None = None
 
 
 class SequenceAuditObject(WireModel):
@@ -1225,6 +1245,7 @@ class AuditContent(WireModel):
             | ConceptSetAuditObject
             | SkillClusterAuditObject
             | TaskAuditObject
+            | VocabPackAuditObject
             | SequenceAuditObject
             | LessonAuditObject
             | ExerciseAuditObject

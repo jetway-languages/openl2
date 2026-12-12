@@ -1,0 +1,247 @@
+constructions:
+- id: fr.subject-simple-verb
+  params: [subject, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+    - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass]-> _
+  practice: [subject, verb]
+- id: fr.subject-verb-preposed
+  params: [subj, verb]
+  pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+  practice: [subj, verb]
+- id: fr.subject-modal
+  params: [subject, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subject; subject << verb
+    - verb -[nsubj]-> subject; verb << subject
+    - action -[nsubj]-> subject; action -[aux]-> verb; subject << verb
+    - action -[nsubj]-> subject; action -[aux]-> verb; verb << subject
+  fixed_roles:
+    action: <VERB|AUX>
+  practice: [subject, verb]
+- id: fr.det-noun
+  params: [det, noun]
+  pattern: noun -[det]-> det; det << noun
+  practice: [det]
+  slots:
+    nom: noun
+- id: fr.subject-etre
+  params: [subject, be]
+  pattern:
+    any_of:
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject << be
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
+    - be -[nsubj]-> subject; subject << be
+    - be -[nsubj]-> subject; be << subject
+  fixed_roles:
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
+  practice: [subject, be]
+- id: fr.subject-avoir
+  params: [subject, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subject; subject << verb
+    - verb -[nsubj]-> subject; verb << subject
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; subject << verb
+    - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux|aux:tense]-> verb; verb << subject
+  fixed_roles:
+    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
+  practice: [subject, verb]
+- id: fr.subject-aux-participle
+  params: [subj, aux]
+  pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[aux:tense|aux|aux:pass]-> aux; subj << aux; aux << participle
+  fixed_roles:
+    participle: <VERB|AUX, VerbForm=Part>
+  practice: [subj, aux, participle]
+  slots:
+    participe: participle
+- id: fr.aux-participle
+  params: [aux, part]
+  pattern: part -[aux:tense|aux|aux:pass]-> aux
+  practice: [part]
+- id: fr.det-pronoun
+  params: [art, pro]
+  pattern: pro -[det]-> art; art << pro
+  practice: [art, pro]
+- id: fr.adjective-agreement
+  params: [adj]
+  pattern:
+    any_of:
+    - noun -[amod|nmod]-> adj
+    - adj -[nsubj]-> noun
+    - adj -[cop]-> be
+  fixed_roles:
+    be: <AUX>
+    noun: <NOUN|PROPN|PRON>
+  practice: [adj]
+  slots:
+    nom: noun
+- id: fr.reflexive-simple-verb
+  params: [subj, refl, verb]
+  pattern: verb -[nsubj]-> subj; verb -[expl:pv|expl:pass|obj|iobj]-> refl; subj << refl; refl << verb; ! verb -[aux|aux:tense|aux:pass]-> _
+  practice: [subj, refl, verb]
+- id: fr.imperative-verb
+  params: [verb]
+  pattern:
+    any_of:
+    - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+    - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _
+  fixed_roles:
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
+  practice: [verb]
+- id: fr.prep-place
+  params: [prep, place]
+  pattern: place -[case]-> prep; prep << place
+  practice: [prep]
+  slots:
+    lieu: place
+- id: fr.futur-proche
+  params: [subj, verb]
+  pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; subj << verb; verb << action
+  fixed_roles:
+    action: <VERB, VerbForm=Inf>
+  practice: [subj, verb, action]
+  slots:
+    infinitif: action
+- id: fr.en-train-de
+  params: [subj, be]
+  pattern:
+    any_of:
+    - train -[nsubj]-> subj; train -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; en -[acl|xcomp]-> action; action -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    - en -[nsubj]-> subj; en -[cop]-> be; en -[fixed]-> train; train -[acl|xcomp]-> action; action -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+    - train -[nsubj]-> subj; train -[cop]-> be; train -[case]-> en; train -[acl|xcomp]-> action; action -[mark|case]-> de; subj << be; be << en; en << train; train << de; de << action
+  fixed_roles:
+    action: <VERB, VerbForm=Inf>
+    de: de/d'
+    en: en
+    train: train
+  practice: [subj, be, en, train, de, action]
+  slots:
+    infinitif: action
+- id: fr.venir-de
+  params: [subj, verb]
+  pattern: verb -[nsubj]-> subj; verb -[xcomp]-> action; action -[mark|case]-> de; subj << verb; verb << de; de << action
+  fixed_roles:
+    action: <VERB, VerbForm=Inf>
+    de: de/d'
+  practice: [subj, verb, de, action]
+  slots:
+    infinitif: action
+- id: fr.reflexive-passe-compose
+  params: [subj, refl, aux]
+  pattern: participle -[nsubj|nsubj:pass]-> subj; participle -[expl:pv|expl:pass|obj|iobj]-> refl; participle -[aux:tense|aux|aux:pass]-> aux; subj << refl; refl << aux; aux << participle
+  fixed_roles:
+    participle: <VERB, VerbForm=Part>
+  practice: [subj, refl, aux, participle]
+  slots:
+    participe: participle
+- id: fr.que-subjunctive-ccomp
+  params: [main]
+  pattern:
+    any_of:
+    - main -[ccomp]-> sub; sub -[mark]-> que; main << que; que << sub
+    - main -[ccomp]-> sub_pred; sub_pred -[mark]-> que; sub_pred -[cop]-> sub_cop; main << que; que << sub_pred
+  fixed_roles:
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX, Mood=Sub>
+    sub_cop: <AUX, Mood=Sub>
+    sub_pred: <ADJ|NOUN>
+  practice: [main, que, sub, sub_cop]
+  slots:
+    subjonctif: sub
+- id: fr.que-subjunctive-clause
+  params: [main]
+  pattern:
+    any_of:
+    - main -[ccomp|csubj]-> sub; sub -[mark]-> que; main << que; que << sub
+    - main -[ccomp|csubj]-> sub_pred; sub_pred -[mark]-> que; sub_pred -[cop]-> sub_cop; main << que; que << sub_pred
+  fixed_roles:
+    que: <SCONJ, lemma=que>
+    sub: <VERB|AUX, Mood=Sub>
+    sub_cop: <AUX, Mood=Sub>
+    sub_pred: <ADJ|NOUN>
+  practice: [main, que, sub, sub_cop]
+  slots:
+    subjonctif: sub
+- id: fr.modal-infinitive
+  params: [verb]
+  pattern: verb -[xcomp]-> action; verb << action
+  fixed_roles:
+    action: <VERB, VerbForm=Inf>
+  practice: [verb, action]
+  slots:
+    infinitif: action
+- id: fr.contracted-prep-noun
+  params: [prep]
+  pattern: noun -[case|det]-> prep; prep << noun
+  fixed_roles:
+    noun: <NOUN|PROPN>
+  practice: [prep]
+  slots:
+    nom: noun
+- id: fr.direct-object-clitic
+  params: [pron]
+  pattern: verb -[obj]-> pron; pron << verb
+  fixed_roles:
+    verb: <VERB>
+  practice: [pron]
+  slots:
+    verbe: verb
+- id: fr.object-clitic
+  params: [pron]
+  pattern: verb -[obj|iobj|expl:pv]-> pron; pron << verb
+  fixed_roles:
+    verb: <VERB>
+  practice: [pron]
+  slots:
+    verbe: verb
+- id: fr.contracted-prep-place
+  params: [prep]
+  pattern: place -[case|det]-> prep; prep << place
+  fixed_roles:
+    place: <PROPN>
+  practice: [prep]
+  slots:
+    lieu: place
+- id: fr.prep-person
+  params: [prep]
+  pattern: person -[case]-> prep; prep << person
+  fixed_roles:
+    person: <PROPN|NOUN|PRON>
+  practice: [prep]
+  slots:
+    personne: person
+- id: fr.quantifier-de-noun
+  params: [quant]
+  pattern:
+    any_of:
+    - quant -[obl:arg|nmod|obj]-> noun; noun -[case]-> de; quant << de; de << noun
+    - noun -[advmod|det]-> quant; noun -[case|det]-> de; quant << de; de << noun
+    - quant -[fixed]-> de; noun -[det]-> quant; quant << de; de << noun
+  fixed_roles:
+    de: de/d'
+    noun: <NOUN>
+  practice: [quant, de]
+  slots:
+    nom: noun
+- id: fr.prep-time
+  params: [prep, t]
+  pattern: t -[case]-> prep; prep << t
+  practice: [prep]
+  slots:
+    temps: t
+- id: fr.reflexive-s-appeler
+  params: [subj, refl, verb]
+  pattern:
+    any_of:
+    - verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; verb -[xcomp|obj]-> name; subj << refl; refl << verb
+    - verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl; refl << verb
+  fixed_roles:
+    name: <PROPN|NOUN|PRON>
+  practice: [subj, refl, verb]
+  slots:
+    nom: name

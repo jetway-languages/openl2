@@ -10,20 +10,19 @@ from openl2.courses.audit_checks import (
     AuditCheckResult,
     AuditFindingSubmission,
     AuditResultRevision,
+    audit_freshness_issues,
     check_ids_for_scope,
     check_ids_for_task,
     clear_audit_results,
-    exercise_check_id,
     finding_id,
     finding_staleness_reasons,
-    lesson_check_id,
     load_check_records,
     load_findings,
     prepare_audit_check,
     submit_audit_result,
     submit_audit_results,
     task_check_id,
-    task_material_check_id,
+    vocab_pack_check_id,
 )
 from openl2.courses.lesson_planning import LessonScheduleError
 from openl2.courses.workspace import CourseWorkspace
@@ -100,8 +99,8 @@ def test_catalog_copy_is_audited_and_invalidates_only_course_evidence(
     course = _course(tmp_path)
     course_id = audit_checks_module.course_check_id()
     task_id = task_check_id("a1", "cefr.a1.en.greet")
-    exercise_id = exercise_check_id("a1", "cefr.a1.en.greet", "hello-presentation")
-    before = {check_id: prepare_audit_check(course, check_id) for check_id in (course_id, task_id, exercise_id)}
+    pack_id = vocab_pack_check_id("a1", "extra-words")
+    before = {check_id: prepare_audit_check(course, check_id) for check_id in (course_id, task_id, pack_id)}
     evidence = before[course_id].content.objects[0].value
     assert evidence["title"] == "CEFR"
     assert evidence["description"] == ""
@@ -118,7 +117,7 @@ def test_catalog_copy_is_audited_and_invalidates_only_course_evidence(
     assert after.revision != before[course_id].revision
     assert after.status == "stale"
     assert prepare_audit_check(course, task_id).revision == before[task_id].revision
-    assert prepare_audit_check(course, exercise_id).revision == before[exercise_id].revision
+    assert prepare_audit_check(course, pack_id).revision == before[pack_id].revision
 
 
 def test_batch_shares_instruction_language_and_saved_status_snapshot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -154,13 +153,11 @@ def test_lesson_title_review_has_the_named_lesson_material_as_evidence(tmp_path:
     with path.open("a") as file:
         file.write("- type: video\n  name: greetings\n  title: Meeting someone new\n  url: https://www.youtube.com/watch?v=abcdefghijk\n")
 
-    prepared = prepare_audit_check(course, task_material_check_id("a1", "cefr.a1.en.greet"))
+    prepared = prepare_audit_check(course, task_check_id("a1", "cefr.a1.en.greet"))
 
     assert "course.lesson.title" in {rule.id for rule in prepared.rules}
     lesson = next(item for item in prepared.content.objects if item.object == "lesson" and item.value["type"] == "video")
     assert lesson.value["title"] == "Meeting someone new"
-    core = prepare_audit_check(course, lesson_check_id("a1", "cefr.a1.en.greet", "core"))
-    assert "course.lesson.title" not in {rule.id for rule in core.rules}
 
 
 def test_new_echo_rule_reaches_material_audit_and_invalidates_older_approval(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -183,7 +180,7 @@ def test_new_echo_rule_reaches_material_audit_and_invalidates_older_approval(tmp
     previous_rulebook = current_rulebook.model_copy(deep=True)
     previous_rulebook.rules = [rule for rule in previous_rulebook.rules if rule.id != "course.task_material.echo_purpose"]
     monkeypatch.setattr(audit_checks_module, "load_course_rulebook", lambda: previous_rulebook)
-    check_id = task_material_check_id("a1", "cefr.a1.en.greet")
+    check_id = task_check_id("a1", "cefr.a1.en.greet")
     before = prepare_audit_check(course, check_id)
     submit_audit_result(course, AuditCheckResult(check_id=check_id, expected_revision=before.revision))
     assert prepare_audit_check(course, check_id).status == "clean"
@@ -195,23 +192,19 @@ def test_new_echo_rule_reaches_material_audit_and_invalidates_older_approval(tmp
     assert after.revision != before.revision
 
 
-def test_core_title_is_audit_evidence_without_invalidating_task_or_exercise(tmp_path: Path) -> None:
+def test_core_title_is_audit_evidence_on_holistic_task_walkthrough(tmp_path: Path) -> None:
     course = _course(tmp_path)
     task_id = "cefr.a1.en.greet"
     related = check_ids_for_task(course, "a1", task_id)
-    scopes = ("task", "task_material", "lesson", "exercise")
-    before = {scope: prepare_audit_check(course, related[scope][0]).revision for scope in scopes}
+    before = prepare_audit_check(course, related["task"][0]).revision
     path = course.focus_level_dir / "tasks" / "greet.yaml"
     path.write_text(path.read_text().replace("  title: Hello.\n", "  title: I am.\n"))
-    after = {scope: prepare_audit_check(course, related[scope][0]).revision for scope in scopes}
-    assert after["task"] == before["task"]
-    assert after["exercise"] == before["exercise"]
-    assert after["lesson"] != before["lesson"]
-    assert after["task_material"] != before["task_material"]
-    prepared = prepare_audit_check(course, related["task_material"][0])
+    prepared = prepare_audit_check(course, related["task"][0])
+    assert prepared.revision != before
     assert "course.lesson.title" in {rule.id for rule in prepared.rules}
     lesson = next(item for item in prepared.content.objects if item.object == "lesson")
     assert lesson.value["title"] == "I am."
+    assert "## Core · I am." in (prepared.content.objects[0].review_markdown or "")
 
 
 def test_default_health_keeps_individual_concept_review_debt(tmp_path: Path) -> None:
@@ -234,28 +227,22 @@ def test_prepare_and_submit_clean_check(tmp_path: Path) -> None:
 
     assert prepared.status == "not_checked"
     assert prepared.scope == "task"
-    assert [item.object for item in prepared.content.objects] == ["task"]
-    assert "lessons" not in prepared.content.objects[0].value
-    assert "exercises" not in prepared.content.objects[0].value
-    assert prepared.content.objects[0].value["targets"][0]["text"] == "I am"
-    assert prepared.content.objects[0].value["targets"][0]["skill"]["name"] == "Using be in the first person"
-    assert {rule.object for rule in prepared.rules} == {"task"}
-
-    material = prepare_audit_check(course, task_material_check_id("a1", "cefr.a1.en.greet"))
-    assert material.scope == "task_material"
-    assert {item.object for item in material.content.objects} == {"task_material", "task", "lesson", "exercise"}
-    task = next(item for item in material.content.objects if item.object == "task")
+    assert {item.object for item in prepared.content.objects} == {"task", "task_material", "lesson", "exercise"}
+    task = prepared.content.objects[0]
+    assert task.object == "task"
+    assert "# Task · cefr.a1.en.greet" in (task.review_markdown or "")
+    assert "lessons" not in task.value
+    assert "exercises" not in task.value
     assert task.value["targets"][0]["text"] == "I am"
-    lesson = next(item for item in material.content.objects if item.object == "lesson")
+    assert task.value["targets"][0]["skill"]["name"] == "Using be in the first person"
+    lesson = next(item for item in prepared.content.objects if item.object == "lesson")
     assert "exercises" not in lesson.value
-    task_material = next(item for item in material.content.objects if item.object == "task_material")
+    task_material = next(item for item in prepared.content.objects if item.object == "task_material")
     assert "lessons" not in task_material.value
     assert task_material.value["lesson_refs"] == [lesson.object_ref]
     assert task_material.value["lesson_sequence"] == [{"position": 1, "ref": lesson.object_ref, "type": "core"}]
-    assert {rule.object for rule in material.rules} == {"task_material", "lesson"}
-
-    exercise = prepare_audit_check(course, exercise_check_id("a1", "cefr.a1.en.greet", "hello-presentation"))
-    assert any(rule.id == "course.exercise.target_fit" for rule in exercise.rules)
+    assert {rule.object for rule in prepared.rules} == {"task", "task_material", "lesson", "exercise"}
+    assert any(rule.id == "course.exercise.target_fit" for rule in prepared.rules)
 
     result = submit_audit_result(
         course,
@@ -304,7 +291,7 @@ def test_explanation_rule_change_only_stales_checks_that_include_it(tmp_path: Pa
 
     changed = {check_id: prepare_audit_check(course, check_id) for check_id in check_ids}
     affected = {
-        exercise_check_id("a1", "cefr.a1.en.greet", "hello-presentation"),
+        task_check_id("a1", "cefr.a1.en.greet"),
     }
     assert {check_id for check_id, check in changed.items() if check.status == "stale"} == affected
     for check_id, check in changed.items():
@@ -316,7 +303,7 @@ def test_explanation_rule_change_only_stales_checks_that_include_it(tmp_path: Pa
 
 def test_findings_use_canonical_rule_and_object_refs(tmp_path: Path) -> None:
     course = _course(tmp_path)
-    check_id = exercise_check_id("a1", "cefr.a1.en.greet", "hello-presentation")
+    check_id = task_check_id("a1", "cefr.a1.en.greet")
     prepared = prepare_audit_check(course, check_id)
     exercise_ref = next(item.object_ref for item in prepared.content.objects if item.object == "exercise")
 
@@ -346,7 +333,7 @@ def test_findings_use_canonical_rule_and_object_refs(tmp_path: Path) -> None:
 
 def test_submission_rejects_invalid_severity_and_stale_revision(tmp_path: Path) -> None:
     course = _course(tmp_path)
-    check_id = exercise_check_id("a1", "cefr.a1.en.greet", "hello-presentation")
+    check_id = task_check_id("a1", "cefr.a1.en.greet")
     prepared = prepare_audit_check(course, check_id)
     exercise_ref = next(item.object_ref for item in prepared.content.objects if item.object == "exercise")
     warning_for_error_only_rule = AuditCheckResult(
@@ -381,33 +368,22 @@ def test_task_related_checks_are_bounded_and_independently_versioned(tmp_path: P
     task_id = "cefr.a1.en.greet"
     related = check_ids_for_task(course, "a1", task_id)
 
+    assert set(related) == {"task", "skill", "concept_set"}
     assert related["task"] == [task_check_id("a1", task_id)]
-    assert related["task_material"] == [task_material_check_id("a1", task_id)]
-    assert related["lesson"] == [lesson_check_id("a1", task_id, "core")]
-    assert related["exercise"] == [exercise_check_id("a1", task_id, "hello-presentation")]
     assert len(related["skill"]) == 1
     assert len(related["concept_set"]) == 1
 
-    before = {
-        scope: prepare_audit_check(course, check_ids[0]).revision
-        for scope, check_ids in related.items()
-        if scope in {"task", "task_material", "lesson", "exercise"}
-    }
+    before = {scope: prepare_audit_check(course, check_ids[0]).revision for scope, check_ids in related.items()}
     task_path = course.focus_level_dir / "tasks" / "greet.yaml"
     task_path.write_text(
         task_path.read_text(encoding="utf-8").replace("Use this to introduce yourself.", "Use this to greet someone."),
         encoding="utf-8",
     )
-    after = {
-        scope: prepare_audit_check(course, check_ids[0]).revision
-        for scope, check_ids in related.items()
-        if scope in {"task", "task_material", "lesson", "exercise"}
-    }
+    after = {scope: prepare_audit_check(course, check_ids[0]).revision for scope, check_ids in related.items()}
 
-    assert after["task"] == before["task"]
-    assert after["task_material"] != before["task_material"]
-    assert after["lesson"] != before["lesson"]
-    assert after["exercise"] != before["exercise"]
+    assert after["task"] != before["task"]
+    assert after["skill"] == before["skill"]
+    assert after["concept_set"] == before["concept_set"]
 
 
 def test_perform_readiness_is_reviewed_with_preceding_task_material(tmp_path: Path) -> None:
@@ -430,10 +406,7 @@ def test_perform_readiness_is_reviewed_with_preceding_task_material(tmp_path: Pa
         encoding="utf-8",
     )
 
-    related = check_ids_for_task(course, "a1", task_id)
-    assert related["lesson"] == [lesson_check_id("a1", task_id, "core")]
-
-    material = prepare_audit_check(course, task_material_check_id("a1", task_id))
+    material = prepare_audit_check(course, task_check_id("a1", task_id))
     lessons = [item for item in material.content.objects if item.object == "lesson"]
     perform = next(item for item in lessons if item.value["type"] == "perform")
     task_material = next(item for item in material.content.objects if item.object == "task_material")
@@ -443,11 +416,8 @@ def test_perform_readiness_is_reviewed_with_preceding_task_material(tmp_path: Pa
     ]
     assert any(rule.id == "course.lesson.performance_readiness" for rule in material.rules)
 
-    with pytest.raises(KeyError, match="reviewed by the task-material check"):
-        prepare_audit_check(course, lesson_check_id("a1", task_id, "perform"))
 
-
-def test_lesson_and_exercise_check_ids_survive_unrelated_insertions(tmp_path: Path) -> None:
+def test_exercise_object_refs_remain_stable_across_insertions(tmp_path: Path) -> None:
     course = _course(tmp_path)
     concepts_path = course.course_dir / "concepts.yaml"
     concepts_path.write_text(
@@ -455,9 +425,8 @@ def test_lesson_and_exercise_check_ids_survive_unrelated_insertions(tmp_path: Pa
         encoding="utf-8",
     )
     task_id = "cefr.a1.en.greet"
-    lesson_id = lesson_check_id("a1", task_id, "core")
-    exercise_id = exercise_check_id("a1", task_id, "hello-presentation")
-    exercise_revision = prepare_audit_check(course, exercise_id).revision
+    check_id = task_check_id("a1", task_id)
+    before_refs = [item.object_ref for item in prepare_audit_check(course, check_id).content.objects if item.object == "exercise"]
     task_path = course.focus_level_dir / "tasks" / "greet.yaml"
     task_path.write_text(
         task_path.read_text(encoding="utf-8").replace(
@@ -473,14 +442,12 @@ def test_lesson_and_exercise_check_ids_survive_unrelated_insertions(tmp_path: Pa
         encoding="utf-8",
     )
 
-    related = check_ids_for_task(course, "a1", task_id)
-
-    assert related["lesson"] == [lesson_id]
-    assert related["exercise"] == [
-        exercise_check_id("a1", task_id, "warm-up"),
-        exercise_id,
+    after_refs = [item.object_ref for item in prepare_audit_check(course, check_id).content.objects if item.object == "exercise"]
+    assert before_refs == ["exercise:a1:cefr.a1.en.greet:hello-presentation"]
+    assert after_refs == [
+        "exercise:a1:cefr.a1.en.greet:warm-up",
+        "exercise:a1:cefr.a1.en.greet:hello-presentation",
     ]
-    assert prepare_audit_check(course, exercise_id).revision == exercise_revision
 
 
 def test_finding_identity_uses_structured_evidence_not_message_wording() -> None:
@@ -498,9 +465,9 @@ def test_finding_identity_uses_structured_evidence_not_message_wording() -> None
 
 def test_submission_rejects_only_exact_duplicate_finding_targets(tmp_path: Path) -> None:
     course = _course(tmp_path)
-    check_id = exercise_check_id("a1", "cefr.a1.en.greet", "hello-presentation")
+    check_id = task_check_id("a1", "cefr.a1.en.greet")
     prepared = prepare_audit_check(course, check_id)
-    exercise_ref = prepared.content.objects[0].object_ref
+    exercise_ref = next(item.object_ref for item in prepared.content.objects if item.object == "exercise")
 
     duplicate = AuditFindingSubmission(
         rule_id="course.exercise.naturalness",
@@ -539,7 +506,7 @@ def test_finding_freshness_prepares_distinct_checks_in_one_batch(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     course = _course(tmp_path)
-    check_id = exercise_check_id("a1", "cefr.a1.en.greet", "hello-presentation")
+    check_id = task_check_id("a1", "cefr.a1.en.greet")
     prepared = prepare_audit_check(course, check_id)
     calls: list[list[str]] = []
     original = audit_checks_module.prepare_audit_checks
@@ -566,7 +533,7 @@ def test_missing_findings_keep_one_shared_evidence_snapshot(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, missing_first: bool,
 ) -> None:
     course = _course(tmp_path)
-    check_id = exercise_check_id("a1", "cefr.a1.en.greet", "hello-presentation")
+    check_id = task_check_id("a1", "cefr.a1.en.greet")
     prepared = prepare_audit_check(course, check_id)
     missing_ids = [f"concept:removed-{index}" for index in range(20)]
     findings = [
@@ -653,7 +620,7 @@ def test_skill_cluster_is_one_course_wide_check(tmp_path: Path) -> None:
 def test_batch_submission_validates_all_results_before_persisting(tmp_path: Path) -> None:
     course = _course(tmp_path)
     task_id = task_check_id("a1", "cefr.a1.en.greet")
-    lesson_id = lesson_check_id("a1", "cefr.a1.en.greet", "core")
+    pack_id = vocab_pack_check_id("a1", "extra-words")
     task = prepare_audit_check(course, task_id)
 
     with pytest.raises(ValueError, match="stale"):
@@ -661,7 +628,7 @@ def test_batch_submission_validates_all_results_before_persisting(tmp_path: Path
             course,
             [
                 AuditCheckResult(check_id=task_id, expected_revision=task.revision),
-                AuditCheckResult(check_id=lesson_id, expected_revision="rev_stale"),
+                AuditCheckResult(check_id=pack_id, expected_revision="rev_stale"),
             ],
         )
 
@@ -672,14 +639,14 @@ def test_batch_submission_validates_all_results_before_persisting(tmp_path: Path
 def test_selected_result_clear_is_revision_checked_and_batch_atomic(tmp_path: Path) -> None:
     course = _course(tmp_path)
     task_id = task_check_id("a1", "cefr.a1.en.greet")
-    lesson_id = lesson_check_id("a1", "cefr.a1.en.greet", "core")
+    pack_id = vocab_pack_check_id("a1", "extra-words")
     task = prepare_audit_check(course, task_id)
-    lesson = prepare_audit_check(course, lesson_id)
+    pack = prepare_audit_check(course, pack_id)
     submit_audit_results(
         course,
         [
             AuditCheckResult(check_id=task_id, expected_revision=task.revision),
-            AuditCheckResult(check_id=lesson_id, expected_revision=lesson.revision),
+            AuditCheckResult(check_id=pack_id, expected_revision=pack.revision),
         ],
     )
 
@@ -688,11 +655,11 @@ def test_selected_result_clear_is_revision_checked_and_batch_atomic(tmp_path: Pa
             course.course_dir,
             [
                 AuditResultRevision(check_id=task_id, expected_revision=task.revision),
-                AuditResultRevision(check_id=lesson_id, expected_revision="rev_stale"),
+                AuditResultRevision(check_id=pack_id, expected_revision="rev_stale"),
             ],
         )
 
-    assert {record["check_id"] for record in load_check_records(course.course_dir)} == {task_id, lesson_id}
+    assert {record["check_id"] for record in load_check_records(course.course_dir)} == {task_id, pack_id}
 
     cleared = clear_audit_results(
         course.course_dir,
@@ -704,27 +671,70 @@ def test_selected_result_clear_is_revision_checked_and_batch_atomic(tmp_path: Pa
         "cleared_finding_count": 0,
         "cleared_override_count": 0,
     }
-    assert [record["check_id"] for record in load_check_records(course.course_dir)] == [lesson_id]
+    assert [record["check_id"] for record in load_check_records(course.course_dir)] == [pack_id]
 
 
-
-
-def test_review_rendering_versions_material_checks_without_changing_task_boundary(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_review_rendering_versions_task_walkthrough_without_changing_concept_boundary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
     course = _course(tmp_path)
-    ids = {scope: check_ids_for_scope(course, scope)[0] for scope in ("task", "exercise", "lesson", "task_material", "concept")}
+    ids = {scope: check_ids_for_scope(course, scope)[0] for scope in ("task", "vocab_pack", "concept")}
     before = {scope: prepare_audit_check(course, key) for scope, key in ids.items()}
     render = audit_checks_module.preview_exercise
 
-    def changed_review(exercise):
-        return render(exercise).model_copy(update={"title": "Updated presentation view"})
+    def changed_review(exercise, **kwargs):
+        return render(exercise, **kwargs).model_copy(update={"title": "Updated presentation view"})
 
     monkeypatch.setattr(audit_checks_module, "preview_exercise", changed_review)
     after = {scope: prepare_audit_check(course, key) for scope, key in ids.items()}
-    for scope in ("task", "concept"):
-        assert before[scope].revision == after[scope].revision
-        assert all("review_markdown" not in obj.model_dump() for obj in after[scope].content.objects)
-    for scope in ("exercise", "lesson", "task_material"):
-        assert before[scope].revision != after[scope].revision
+    assert before["concept"].revision == after["concept"].revision
+    assert all("review_markdown" not in obj.model_dump() for obj in after["concept"].content.objects)
+    assert before["task"].revision != after["task"].revision
+    assert "# Vocab Pack" in (after["vocab_pack"].content.objects[0].review_markdown or "")
+
+
+def test_audit_freshness_issues_and_retired_scope_filtering(tmp_path: Path) -> None:
+    course = _course(tmp_path)
+    initial = audit_freshness_issues(course)
+    assert {issue.rule for issue in initial} == {"audit-check-pending"}
+    assert {issue.location for issue in initial} == {
+        task_check_id("a1", "cefr.a1.en.greet"),
+        vocab_pack_check_id("a1", "extra-words"),
+    }
+
+    t_check = prepare_audit_check(course, task_check_id("a1", "cefr.a1.en.greet"))
+    p_check = prepare_audit_check(course, vocab_pack_check_id("a1", "extra-words"))
+    submit_audit_results(
+        course,
+        [
+            AuditCheckResult(check_id=t_check.check_id, expected_revision=t_check.revision),
+            AuditCheckResult(check_id=p_check.check_id, expected_revision=p_check.revision),
+        ],
+    )
+    assert audit_freshness_issues(course) == []
+
+    # Legacy retired check scopes in persisted files are ignored cleanly.
+    results_path = course.course_dir / "audits" / "results.jsonl"
+    results_path.write_text(
+        results_path.read_text(encoding="utf-8")
+        + '{"check_id":"exercise:a1:cefr.a1.en.greet:hello-presentation","revision":"rev_old","scope":"exercise"}\n',
+        encoding="utf-8",
+    )
+    findings_path = course.course_dir / "audits" / "findings.yaml"
+    findings_path.write_text(
+        "- check_id: exercise:a1:cefr.a1.en.greet:hello-presentation\n  rule_id: course.exercise.naturalness\n  severity: error\n  message: Old retired finding.\n",
+        encoding="utf-8",
+    )
+    assert all(not r["check_id"].startswith("exercise:") for r in load_check_records(course.course_dir))
+    assert load_findings(course.course_dir) == []
+
+    # Editing task prose turns the consolidated task walkthrough stale.
+    task_path = course.focus_level_dir / "tasks" / "greet.yaml"
+    task_path.write_text(task_path.read_text().replace("introduce yourself", "greet a neighbor"))
+    stale = audit_freshness_issues(course)
+    assert len(stale) == 1
+    assert stale[0].rule == "audit-check-stale"
+    assert stale[0].location == t_check.check_id
 
 
 @pytest.mark.parametrize("taught_earlier", [True, False])

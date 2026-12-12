@@ -9,79 +9,79 @@ concept_sets:
   - id: ja-part-wa
     text: は
     sense: 文の主題や対比を示す係助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM|ADV>
     p: は
   - id: ja-part-ga
     text: が
     sense: 動作の主体・状態の対象・新情報の主語を示す格助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM>
     p: が
   - id: ja-part-o
     text: を
     sense: 他動詞の直接目的語や移動の通過点・出発点を示す格助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM>
     p: を
   - id: ja-part-ni
     text: に
     sense: 存在場所・到着点・時間・相手・対象を示す格助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM>
     p: に
   - id: ja-part-de
     text: で
     sense: 動作の場所・手段・道具・材料・原因を示す格助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM>
     p: で
   - id: ja-part-e
     text: へ
     sense: 移動の方向や宛先を示す格助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON>
     p: へ
   - id: ja-part-no
     text: の
     sense: 所有・所属・同格など名詞同士を結びつける格助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM>
     p: の
   - id: ja-part-mo
     text: も
     sense: 同様の事柄を追加・並列する係助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM|ADV>
     p: も
   - id: ja-part-to
     text: と
     sense: 並列・共同動作の相手・引用内容を示す格助詞
-    pattern: noun -[case]-> p
-    noun: <NOUN|PROPN|PRON|VERB|ADJ>
+    construction: ja-jp.case-particle
+    noun: <NOUN|PROPN|PRON|NUM|VERB|ADJ>
     p: と
   - id: ja-part-kara
     text: から
     sense: 時間や空間の起点を示す格助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM>
     p: から
   - id: ja-part-made
     text: まで
     sense: 時間・空間・程度の終点や限界を示す助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM>
     p: まで
   - id: ja-part-yori
     text: より
     sense: 比較の基準点を示す格助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON|NUM>
     p: より
   - id: ja-part-ya
     text: や
     sense: 複数の例を挙げて並列する助詞
-    pattern: noun -[case]-> p
+    construction: ja-jp.case-particle
     noun: <NOUN|PROPN|PRON>
     p: や
   - id: ja-part-dake
@@ -90,6 +90,7 @@ concept_sets:
     pattern: head -[case|mark|advmod]-> p
     head: <NOUN|PROPN|PRON|NUM|VERB|ADJ>
     p: だけ
+    practice: [p]
   - id: ja-part-shika
     text: しか
     sense: 否定語と結びついてそれ以外にはないという限定を表す副助詞
@@ -101,28 +102,30 @@ concept_sets:
     head: <NOUN|PROPN|PRON|NUM>
     p: しか
     neg: ない/なかっ/なく/なけれ/ぬ/ず/ん
+    practice: [p]
   - id: ja-part-bakari
     text: ばかり
     sense: そればかり繰り返すことや、動作直後であることを表す副助詞
     pattern: head -[case|mark|aux]-> p
     head: <NOUN|PROPN|PRON|VERB|NUM>
     p: ばかり
+    practice: [p]
   - id: ja-part-hodo
     text: ほど
     sense: おおよその程度や比較の基準を示す副助詞
-    pattern: head -[case|mark]-> p
+    construction: ja-jp.focus-particle
     head: <NOUN|PROPN|PRON|NUM|VERB|ADJ>
     p: ほど
   - id: ja-part-koso
     text: こそ
     sense: 前の語句を強く取り立てて強調する係助詞
-    pattern: head -[case|mark]-> p
+    construction: ja-jp.focus-particle
     head: <NOUN|PROPN|PRON|VERB|ADV>
     p: こそ
   - id: ja-part-sae
     text: さえ
     sense: 極端な例を挙げて他の場合も当然そうであることを示す副助詞
-    pattern: head -[case|mark]-> p
+    construction: ja-jp.focus-particle
     head: <NOUN|PROPN|PRON|VERB>
     p: さえ
 - name: 終助詞
@@ -135,20 +138,17 @@ concept_sets:
   - id: ja-part-ka
     text: か
     sense: 文末に付いて疑問文を作る終助詞
-    pattern: pred -[mark|discourse]-> p
-    pred: <VERB|ADJ|NOUN|AUX>
+    construction: ja-jp.sentence-final-particle
     p: か
   - id: ja-part-ne
     text: ね
     sense: 相手に同意や確認を求める終助詞
-    pattern: pred -[mark|discourse]-> p
-    pred: <VERB|ADJ|NOUN|AUX>
+    construction: ja-jp.sentence-final-particle
     p: ね
   - id: ja-part-yo
     text: よ
     sense: 相手が知らない情報や自分の判断を強調して伝える終助詞
-    pattern: pred -[mark|discourse]-> p
-    pred: <VERB|ADJ|NOUN|AUX>
+    construction: ja-jp.sentence-final-particle
     p: よ
 - name: 代名詞と指示語（こそあど）
   kind: skill

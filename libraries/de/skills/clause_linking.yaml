@@ -17,6 +17,11 @@ concept_sets:
     conj: dass
     sub: <VERB|AUX|ADJ|NOUN>
     text: dass <Nebensatz>
+    practice:
+    - conj
+    - sub
+    slots:
+      Nebensatz: sub
 - name: Eine falsche Angabe ausdrücklich ersetzen
   kind: skill
   skill:
@@ -44,6 +49,13 @@ concept_sets:
     conj: sondern
     second: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
     verb: <VERB|AUX>
+    practice:
+    - neg
+    - first
+    - conj
+    - second
+    slots:
+      Satzglied: first
 - name: Eine Aussage mit weil begründen
   skill:
     type: clause_linking
@@ -64,6 +76,11 @@ concept_sets:
     conj: weil
     sub: <VERB|AUX|ADJ|NOUN>
     text: weil <Nebensatz>
+    practice:
+    - conj
+    - sub
+    slots:
+      Nebensatz: sub
 - name: Hauptsätze mit und oder aber verbinden
   skill:
     type: clause_linking
@@ -82,6 +99,12 @@ concept_sets:
     first: <VERB|AUX|ADJ|NOUN|ADV>
     conj: und
     second: <VERB|AUX|ADJ|NOUN|ADV>
+    practice:
+    - first
+    - conj
+    - second
+    slots:
+      Hauptsatz: first
   - kind: skill
     id: de2-aber-clauses
     text: <Hauptsatz>, aber <Hauptsatz>
@@ -90,6 +113,12 @@ concept_sets:
     first: <VERB|AUX|ADJ|NOUN|ADV>
     conj: aber
     second: <VERB|AUX|ADJ|NOUN|ADV>
+    practice:
+    - first
+    - conj
+    - second
+    slots:
+      Hauptsatz: first
 - name: Eine offene Bedingung voranstellen
   skill:
     type: clause_linking
@@ -113,6 +142,13 @@ concept_sets:
     sub: <VERB|AUX|ADJ|NOUN>
     obj: <NOUN|PROPN|PRON>
     text: wenn <Nebensatz>, <Verb> <Subjekt>
+    practice:
+    - conj
+    - sub
+    - main
+    slots:
+      Nebensatz: sub
+      Verb: main
 - name: Eine indirekte Frage einbetten
   skill:
     type: clause_linking
@@ -132,6 +168,11 @@ concept_sets:
     conj: ob
     sub: <VERB|AUX|ADJ|NOUN>
     text: ob <Nebensatz>
+    practice:
+    - conj
+    - sub
+    slots:
+      Nebensatz: sub
   - kind: skill
     id: de2-embedded-w
     sense: eine abhängige Informationsfrage mit bekanntem W-Wort und finitem Verb am Ende einbetten
@@ -140,6 +181,12 @@ concept_sets:
     wh: wann/wo/wie/was/wer/wohin/woher/warum/wen/worauf
     sub: <VERB|AUX|ADJ|NOUN>
     text: <W-Wort> <Nebensatz>
+    practice:
+    - wh
+    - sub
+    slots:
+      W-Wort: wh
+      Nebensatz: sub
 - name: Relativsätze im Nominativ, Akkusativ, Dativ und mit Präposition
   kind: skill
   skill:
@@ -161,6 +208,14 @@ concept_sets:
     rel_die: die
     rel_das: das
     verb: <VERB|AUX, VerbForm=Fin>
+    practice:
+    - rel_der
+    - rel_die
+    - rel_das
+    - verb
+    slots:
+      Nomen: head
+      Verb am Ende: verb
   - id: de3-relativsatz-akk
     text: <Nomen>, den oder die oder das <Subjekt> <Verb am Ende>
     sense: ein Nomen mit einem Relativpronomen im Akkusativ als direktem Objekt des Relativsatzes näher
@@ -179,6 +234,15 @@ concept_sets:
     rel_das: das
     subj: <NOUN|PROPN|PRON>
     verb: <VERB|AUX>
+    practice:
+    - rel_den
+    - rel_die
+    - rel_das
+    - verb
+    slots:
+      Nomen: head
+      Subjekt: subj
+      Verb am Ende: verb
   - id: de3-relativsatz-dat
     text: <Nomen>, dem oder der oder denen <Subjekt> <Verb am Ende>
     sense: ein Nomen mit einem Relativpronomen im Dativ als Dativobjekt des Relativsatzes näher beschreiben
@@ -196,6 +260,15 @@ concept_sets:
     rel_denen: denen
     subj: <NOUN|PROPN|PRON>
     verb: <VERB|AUX>
+    practice:
+    - rel_dem
+    - rel_der
+    - rel_denen
+    - verb
+    slots:
+      Nomen: head
+      Subjekt: subj
+      Verb am Ende: verb
   - id: de3-relativsatz-praep
     text: <Nomen>, <Präposition> <Relativpronomen> <Subjekt> <Verb am Ende>
     sense: einen Relativsatz mit einer Präposition und dem passenden Relativpronomen im geforderten Kasus
@@ -234,6 +307,21 @@ concept_sets:
     rel_das: das
     rel_denen: denen
     verb: <VERB|AUX>
+    practice:
+    - in_p
+    - mit_p
+    - auf_p
+    - von_p
+    - rel_dem
+    - rel_der
+    - rel_den
+    - rel_die
+    - rel_das
+    - rel_denen
+    - verb
+    slots:
+      Nomen: head
+      Verb am Ende: verb
 - name: Infinitivsätze mit um zu, ohne zu, statt zu und zu plus Infinitiv
   kind: skill
   skill:
@@ -254,6 +342,12 @@ concept_sets:
     um_m: um
     zu_p: zu
     inf: <VERB, VerbForm=Inf>
+    practice:
+    - um_m
+    - zu_p
+    - inf
+    slots:
+      Infinitiv: inf
   - id: de3-infinitiv-ohne-zu
     text: ohne ... zu <Infinitiv>
     sense: ausdrücken, dass eine Handlung ohne eine andere Handlung stattfindet, mit ohne … zu und Infinitiv
@@ -266,6 +360,12 @@ concept_sets:
     ohne_m: ohne
     zu_p: zu
     inf: <VERB, VerbForm=Inf>
+    practice:
+    - ohne_m
+    - zu_p
+    - inf
+    slots:
+      Infinitiv: inf
   - id: de3-infinitiv-statt-zu
     text: statt oder anstatt ... zu <Infinitiv>
     sense: eine nicht ausgeführte Alternative mit statt oder anstatt … zu und Infinitiv ausdrücken
@@ -282,6 +382,13 @@ concept_sets:
     anstatt_m: anstatt
     zu_p: zu
     inf: <VERB, VerbForm=Inf>
+    practice:
+    - statt_m
+    - anstatt_m
+    - zu_p
+    - inf
+    slots:
+      Infinitiv: inf
   - id: de3-infinitiv-zu-ergaenzung
     text: <Hauptsatz>, ... zu <Infinitiv>
     sense: eine Infinitivergänzung mit zu an ein Adjektiv, Nomen oder Verb anschließen
@@ -289,6 +396,12 @@ concept_sets:
     head: <ADJ|NOUN|VERB>
     zu_p: zu
     inf: <VERB, VerbForm=Inf>
+    practice:
+    - zu_p
+    - inf
+    slots:
+      Hauptsatz: head
+      Infinitiv: inf
 - name: Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
   kind: skill
   skill:
@@ -304,6 +417,11 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     obwohl_c: obwohl
     sub: <VERB|AUX|ADJ|NOUN>
+    practice:
+    - obwohl_c
+    - sub
+    slots:
+      Nebensatz mit Verb am Ende: sub
   - id: de3-nebensatz-waehrend-bevor
     text: während oder bevor <Nebensatz mit Verb am Ende>
     sense: gleichzeitige oder vorausgehende Ereignisse mit während oder bevor und Verbendstellung verbinden
@@ -315,6 +433,12 @@ concept_sets:
     waehrend_c: während
     bevor_c: bevor
     sub: <VERB|AUX|ADJ|NOUN>
+    practice:
+    - waehrend_c
+    - bevor_c
+    - sub
+    slots:
+      Nebensatz mit Verb am Ende: sub
   - id: de3-nebensatz-nachdem-sobald
     text: nachdem oder sobald <Nebensatz mit Verb am Ende>
     sense: eine abgeschlossene Vorhandlung oder einen unmittelbaren Auslöser mit nachdem oder sobald und
@@ -327,6 +451,12 @@ concept_sets:
     nachdem_c: nachdem
     sobald_c: sobald
     sub: <VERB|AUX|ADJ|NOUN>
+    practice:
+    - nachdem_c
+    - sobald_c
+    - sub
+    slots:
+      Nebensatz mit Verb am Ende: sub
   - id: de3-nebensatz-damit-falls-sodass
     text: damit oder falls oder sodass <Nebensatz mit Verb am Ende>
     sense: einen Zweck mit damit, eine offene Bedingung mit falls oder eine Folge mit sodass und Verbendstellung
@@ -341,6 +471,13 @@ concept_sets:
     falls_c: falls
     sodass_c: sodass
     sub: <VERB|AUX|ADJ|NOUN>
+    practice:
+    - damit_c
+    - falls_c
+    - sodass_c
+    - sub
+    slots:
+      Nebensatz mit Verb am Ende: sub
 - name: Relativsätze im Nominativ und Akkusativ
   kind: skill
   skill:
@@ -349,46 +486,28 @@ concept_sets:
   concepts:
   - id: staging-concept-56936
     text: <Nomen>, der <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[nsubj|nsubj:pass]-> rel; head << rel; rel << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-nom
     rel: <PRON, PronType=Rel, Case=Nom, Gender=Masc, Number=Sing>
-    verb: <VERB|AUX|ADJ>
   - id: staging-concept-56937
     text: <Nomen>, die <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[nsubj|nsubj:pass]-> rel; head << rel; rel << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-nom
     rel: <PRON, PronType=Rel, Case=Nom>
-    verb: <VERB|AUX|ADJ>
   - id: staging-concept-56938
     text: <Nomen>, das <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[nsubj|nsubj:pass]-> rel; head << rel; rel << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-nom
     rel: <PRON, PronType=Rel, Case=Nom, Gender=Neut, Number=Sing>
-    verb: <VERB|AUX|ADJ>
   - id: staging-concept-56939
     text: <Nomen>, den <Subjekt> <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[obj]-> rel; verb -[nsubj]-> subj; head << rel; rel <<
-      subj; subj << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-acc
     rel: <PRON, PronType=Rel, Case=Acc, Gender=Masc, Number=Sing>
-    subj: <NOUN|PROPN|PRON>
-    verb: <VERB|AUX>
   - id: staging-concept-56940
     text: <Nomen>, die <Subjekt> <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[obj]-> rel; verb -[nsubj]-> subj; head << rel; rel <<
-      subj; subj << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-acc
     rel: <PRON, PronType=Rel, Case=Acc>
-    subj: <NOUN|PROPN|PRON>
-    verb: <VERB|AUX>
   - id: staging-concept-56941
     text: <Nomen>, das <Subjekt> <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[obj]-> rel; verb -[nsubj]-> subj; head << rel; rel <<
-      subj; subj << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-acc
     rel: <PRON, PronType=Rel, Case=Acc, Gender=Neut, Number=Sing>
-    subj: <NOUN|PROPN|PRON>
-    verb: <VERB|AUX>
 - name: Relativsätze im Dativ
   kind: skill
   skill:
@@ -397,25 +516,13 @@ concept_sets:
   concepts:
   - id: staging-concept-56942
     text: <Nomen>, dem <Subjekt> <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[obl:arg|iobj|obl]-> rel; verb -[nsubj]-> subj; head
-      << rel; rel << subj; subj << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-dat
     rel: <PRON, PronType=Rel, Case=Dat, Number=Sing>
-    subj: <NOUN|PROPN|PRON>
-    verb: <VERB|AUX>
   - id: staging-concept-56943
     text: <Nomen>, der <Subjekt> <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[obl:arg|iobj|obl]-> rel; verb -[nsubj]-> subj; head
-      << rel; rel << subj; subj << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-dat
     rel: <PRON, PronType=Rel, Case=Dat, Gender=Fem, Number=Sing>
-    subj: <NOUN|PROPN|PRON>
-    verb: <VERB|AUX>
   - id: staging-concept-56944
     text: <Nomen>, denen <Subjekt> <Verb>
-    pattern: head -[acl:relcl|acl]-> verb; verb -[obl:arg|iobj|obl]-> rel; verb -[nsubj]-> subj; head
-      << rel; rel << subj; subj << verb
-    head: <NOUN|PROPN|PRON>
+    construction: de.relcl-dat
     rel: <PRON, PronType=Rel, Case=Dat, Number=Plur>
-    subj: <NOUN|PROPN|PRON>
-    verb: <VERB|AUX>

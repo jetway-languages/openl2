@@ -12,19 +12,22 @@ concept_sets:
     sense: Forms a question by placing do before I, you, we, they or a plural noun phrase; excludes he,
       she, it and singular noun phrases. The following lexical verb stays in its base form; objects and
       adjuncts remain outside the verb slot
-    pattern: verb -[aux]-> auxiliary; verb -[nsubj]-> subject; auxiliary << subject; subject << verb
+    construction: en.auxiliary-inversion-question
     auxiliary: do
     subject: <NOUN|PROPN|PRON>
-    verb: <VERB, VerbForm=Inf>
   - id: does-third-person-singular-subject-verb
     text: does <subject> <verb>
-    sense: Forms a question by placing does before he, she, it or a singular noun phrase; excludes I,
-      you, we, they and plural noun phrases. The following lexical verb stays in its base form; objects
-      and adjuncts remain outside the verb slot
-    pattern: verb -[aux]-> auxiliary; verb -[nsubj]-> subject; auxiliary << subject; subject << verb
+    sense: Forms a question by placing does before he, she, it or a singular noun phrase; excludes I, you,
+      we, they and plural noun phrases. The following lexical verb stays in its base form; objects and adjuncts
+      remain outside the verb slot
+    construction: en.auxiliary-inversion-question
     auxiliary: does
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
-    verb: <VERB, VerbForm=Inf>
+    examples:
+      matches:
+      - Does she speak French?
+      near_misses:
+      - Do you speak French?
 - name: Forming questions with subject-verb inversion
   kind: skill
   skill:
@@ -35,14 +38,15 @@ concept_sets:
     text: is <subject> <be complement>
     sense: Forms a question by placing is before he, she, it or a singular noun phrase; excludes I, you,
       we, they and plural noun phrases. The question phrase or complement is separate from subject agreement
-    pattern:
-      any_of:
-      - complement -[cop|aux|aux:pass]-> copula; complement -[nsubj|nsubj:pass]-> subject; copula << subject;
-        subject << complement
-      - copula -[nsubj|nsubj:pass]-> subject; copula << subject
+    construction: en.copula-inversion-question
     copula: is
     subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
     complement: <NOUN|PROPN|ADJ|ADV|NUM|VERB|ADP>
+    examples:
+      matches:
+      - Is the museum open?
+      near_misses:
+      - The museum is open.
   - id: are-you-or-plural-subject-adjective-or-noun
     text: are <subject> <be complement>
     sense: Forms a question by placing are before you, we, they or a plural noun phrase; excludes I, he,
@@ -55,6 +59,10 @@ concept_sets:
     copula: are
     subject: <NOUN|PROPN|PRON|DET>
     complement: <NOUN|PROPN|ADJ|ADV|NUM|ADP>
+    practice: [copula]
+    slots:
+      subject: subject
+      be complement: complement
   - id: question-phrase-is-third-person-singular-subject
     text: <question phrase> is/'s <subject>
     sense: Forms a question by placing is before he, she, it or a singular noun phrase; excludes I, you,
@@ -68,43 +76,36 @@ concept_sets:
     question: <PRON|ADV|DET|ADJ|NOUN>
     copula: is/'s
     subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    practice: [question, copula]
+    slots:
+      question phrase: question
+      subject: subject
   - id: question-phrase-are-you-or-plural-subject
     text: <question phrase> are <subject>
     sense: Forms a question by placing are before you, we, they or a plural noun phrase; excludes I, he,
       she, it and singular noun phrases. The question phrase or complement is separate from subject agreement
-    pattern: question -[cop|aux|aux:pass]-> copula; question -[nsubj|nsubj:pass]-> subject; question <<
-      copula; copula << subject
-    question: <PRON|ADV|DET|ADJ>
+    construction: en.wh-copula-inversion
     copula: are
     subject: <NOUN|PROPN|PRON>
   - id: question-phrase-was-i-or-third-person-singular-subject
     text: <question phrase> was <subject>
     sense: Forms a question by placing was before I, he, she, it or a singular noun phrase; excludes you,
       we, they and plural noun phrases. The question phrase or complement is separate from subject agreement
-    pattern: question -[cop|aux|aux:pass]-> copula; question -[nsubj|nsubj:pass]-> subject; question <<
-      copula; copula << subject
-    question: <PRON|ADV|DET|ADJ>
+    construction: en.wh-copula-inversion
     copula: was
     subject: <NOUN|PROPN|PRON, effective_number=Sing>
   - id: question-phrase-were-you-or-plural-subject
     text: <question phrase> were <subject>
-    sense: Forms a question by placing were before you, we, they or a plural noun phrase; excludes I,
-      he, she, it and singular noun phrases. The question phrase or complement is separate from subject
-      agreement
-    pattern: question -[cop|aux|aux:pass]-> copula; question -[nsubj|nsubj:pass]-> subject; question <<
-      copula; copula << subject
-    question: <PRON|ADV|DET|ADJ>
+    sense: Forms a question by placing were before you, we, they or a plural noun phrase; excludes I, he,
+      she, it and singular noun phrases. The question phrase or complement is separate from subject agreement
+    construction: en.wh-copula-inversion
     copula: were
     subject: <NOUN|PROPN|PRON>
   - id: is-third-person-singular-subject-place
     text: is <subject> <locative complement>
     sense: Forms a question by placing is before he, she, it or a singular noun phrase; excludes I, you,
       we, they and plural noun phrases. The question phrase or complement is separate from subject agreement
-    pattern:
-      any_of:
-      - complement -[cop|aux|aux:pass]-> copula; complement -[nsubj|nsubj:pass]-> subject; copula << subject;
-        subject << complement
-      - copula -[nsubj|nsubj:pass]-> subject; copula << subject
+    construction: en.copula-inversion-question
     copula: is
     subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
     complement: <NOUN|PROPN|ADV>
@@ -112,11 +113,7 @@ concept_sets:
     text: was <subject> <be complement>
     sense: Forms a question by placing was before I, he, she, it or a singular noun phrase; excludes you,
       we, they and plural noun phrases. The question phrase or complement is separate from subject agreement
-    pattern:
-      any_of:
-      - complement -[cop|aux|aux:pass]-> copula; complement -[nsubj|nsubj:pass]-> subject; copula << subject;
-        subject << complement
-      - copula -[nsubj|nsubj:pass]-> subject; copula << subject
+    construction: en.copula-inversion-question
     copula: was
     subject: <NOUN|PROPN|PRON, effective_number=Sing>
     complement: <NOUN|PROPN|ADJ|ADV|NUM|VERB|ADP>
@@ -133,6 +130,10 @@ concept_sets:
     copula: were
     subject: <NOUN|PROPN|PRON|DET>
     complement: <NOUN|PROPN|ADJ|ADV|NUM|VERB|ADP>
+    practice: [copula]
+    slots:
+      subject: subject
+      be complement: complement
   - id: is-there-singular-noun-phrase
     text: is there <singular noun phrase>
     sense: Asks whether one countable entity or an uncountable quantity exists or is available; the following
@@ -141,6 +142,9 @@ concept_sets:
     copula: is
     there: there
     noun: <NOUN|PROPN, Number=Sing>
+    practice: [copula, there]
+    slots:
+      singular noun phrase: noun
   - id: present-progressive-question-order
     text: am/is/are <subject> <verb>
     sense: Ask about an action in progress by moving the agreeing form of be before its subject
@@ -149,6 +153,10 @@ concept_sets:
     aux_be: am/is/are
     subject: <NOUN|PROPN|PRON>
     participle: <VERB, VerbForm=Part|Ger>
+    practice: [aux_be, subject, participle]
+    slots:
+      subject: subject
+      verb: participle
   - id: stranded-for-recipient
     text: <count question> is <subject> for
     sense: Ask how many people something is for. The subject follows is and for stays at the end
@@ -162,6 +170,10 @@ concept_sets:
     copula: is
     subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
     preposition: for
+    practice: [copula, preposition]
+    slots:
+      count question: recipient
+      subject: subject
 - name: Imperatives
   kind: skill
   skill:
@@ -175,12 +187,18 @@ concept_sets:
     auxiliary: do
     negation: n't
     action: <VERB, VerbForm=Inf>
+    practice: [auxiliary, negation]
+    slots:
+      verb phrase: action
   - id: please-verb
     text: please <verb phrase>
     decomposition: '[please](concept:please) <verb phrase>'
     pattern: action -[discourse|advmod]-> marker; marker << action
     marker: please
     action: <VERB>
+    practice: [marker]
+    slots:
+      verb phrase: action
 - name: Present simple negation with do
   kind: skill
   skill:
@@ -200,6 +218,9 @@ concept_sets:
     auxiliary: do
     negation: not
     action: <VERB, VerbForm=Inf>
+    practice: [auxiliary, negation]
+    slots:
+      verb phrase: action
   - id: dont-present-negation
     text: don't <verb phrase>
     pattern:
@@ -213,6 +234,9 @@ concept_sets:
     auxiliary: do
     negation: n't
     action: <VERB, VerbForm=Inf>
+    practice: [auxiliary, negation]
+    slots:
+      verb phrase: action
   - id: doesnt-present-negation
     text: doesn't <verb phrase>
     pattern:
@@ -226,6 +250,9 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
     first: <VERB>
+    practice: [auxiliary, negation]
+    slots:
+      verb phrase: action
   - id: does-not-present-negation
     text: does not <verb phrase>
     pattern:
@@ -239,6 +266,9 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
     first: <VERB>
+    practice: [auxiliary, negation]
+    slots:
+      verb phrase: action
 - name: Use impersonal it for weather and seasons
   kind: skill
   skill:
@@ -253,6 +283,9 @@ concept_sets:
     subject: it
     copula: is
     description: <ADJ|NOUN>
+    practice: [subject, copula]
+    slots:
+      Temperature descriptions: description
   - id: it-is-weather-condition
     text: it is <weather condition>
     decomposition: '[it](concept:weather-subject-it) is <weather condition>'
@@ -261,6 +294,9 @@ concept_sets:
     subject: it
     copula: is
     description: <ADJ|NOUN|VERB>
+    practice: [subject, copula]
+    slots:
+      weather condition: description
   - id: weather-subject-it
     text: it
     sense: the impersonal subject used to describe the weather
@@ -273,16 +309,24 @@ concept_sets:
   concepts:
   - id: there-is
     text: there is
-    pattern: copula -[expl]-> there; copula -[nsubj]-> noun; there << copula; copula << noun
-    there: there
+    construction: en.existential-there
     copula: is/'s
     noun: <NOUN|PROPN|PRON, effective_number=Sing>
+    examples:
+      matches:
+      - There is a park nearby.
+      near_misses:
+      - There are parks nearby.
   - id: there-are
     text: there are
-    pattern: copula -[expl]-> there; copula -[nsubj]-> noun; there << copula; copula << noun
-    there: there
+    construction: en.existential-there
     copula: are
     noun: <NOUN|PROPN|PRON, effective_number=Plur>
+    examples:
+      matches:
+      - There are two cafes on this street.
+      near_misses:
+      - There is a cafe on this street.
   - id: there-is-not
     text: there is not
     sense: states the absence or insufficient amount of something
@@ -299,6 +343,7 @@ concept_sets:
     neg: not
     noun: <NOUN|PROPN|PRON>
     quant: <ADJ|DET|ADV>
+    practice: [there, copula, neg]
   - id: there-are-not
     text: there are not
     sense: states the absence or insufficient number of things
@@ -315,6 +360,7 @@ concept_sets:
     neg: not
     noun: <NOUN|PROPN|PRON>
     quant: <ADJ|DET|ADV>
+    practice: [there, copula, neg]
 - name: Future statements with will
   kind: skill
   skill:
@@ -324,32 +370,31 @@ concept_sets:
   concepts:
   - id: will-we
     text: we will <verb phrase>
-    sense: affirmative first-person plural statement of a future action using will and a base lexical
-      verb; objects and time/place phrases are outside the verb slot
+    sense: affirmative first-person plural statement of a future action using will and a base lexical verb;
+      objects and time/place phrases are outside the verb slot
     decomposition: '[we](concept:subject-pronouns-we) will <verb phrase>'
-    pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary <<
-      action
+    construction: en.will-future
     subject: we
     auxiliary: will/'ll
-    action: <VERB, VerbForm=Inf>
   - id: i-will-verb
     text: I will <verb phrase>
     decomposition: '[I](concept:subject-pronouns-i) will <verb phrase>'
-    pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary <<
-      action
+    construction: en.will-future
     subject: I
     auxiliary: will/'ll
-    action: <VERB, VerbForm=Inf>
+    examples:
+      matches:
+      - I will call you tonight.
+      near_misses:
+      - We will call you tonight.
   - id: will-singular-noun
     text: <singular noun phrase> will <verb phrase>
     sense: affirmative future statement with will and a singular noun phrase, including a named person,
-      event, or place; excludes pronoun subjects; the verb is a base lexical form with its objects and
-      adjuncts outside the slot
-    pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary <<
-      action
+      event, or place; excludes pronoun subjects; the verb is a base lexical form with its objects and adjuncts
+      outside the slot
+    construction: en.will-future
     subject: <NOUN|PROPN, effective_number=Sing>
     auxiliary: will/'ll
-    action: <VERB, VerbForm=Inf>
   - id: i-won-t-verb
     text: I won't <verb phrase>
     decomposition: '[I](concept:subject-pronouns-i) won''t <verb phrase>'
@@ -359,14 +404,15 @@ concept_sets:
     auxiliary: wo
     action: <VERB, VerbForm=Inf>
     negative: n't
+    practice: [auxiliary, negative]
+    slots:
+      verb phrase: action
   - id: i-ll-verb
     text: I'll verb
     sense: contracted first-person statement of a future action
-    pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; subject << auxiliary; auxiliary <<
-      action
+    construction: en.will-future
     subject: I
     auxiliary: '''ll'
-    action: <VERB, VerbForm=Inf>
   - id: will-future-statement
     text: <subject> will <verb phrase>
     sense: Affirmative future action or prediction with any subject and will followed by a base verb;
@@ -376,6 +422,10 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     subject: <NOUN|PROPN|PRON>
     will: will
+    practice: [will, action]
+    slots:
+      subject: subject
+      verb phrase: action
 - name: Forming questions with can
   kind: skill
   skill:
@@ -386,10 +436,9 @@ concept_sets:
   concepts:
   - id: can-question-order
     text: can <subject> <verb>
-    pattern: verb -[aux]-> auxiliary; verb -[nsubj]-> subject; auxiliary << subject; subject << verb
+    construction: en.auxiliary-inversion-question
     auxiliary: can
     subject: <NOUN|PROPN|PRON>
-    verb: <VERB, VerbForm=Inf>
 - name: Identifying with a noun phrase
   kind: skill
   skill:
@@ -404,6 +453,10 @@ concept_sets:
     copula: am/is/are/'m/'s/'re
     article: a/an
     complement: <NOUN, effective_number=Sing>
+    practice: [copula, article]
+    slots:
+      subject: subject
+      singular noun: complement
 - name: Past simple negation with did
   kind: skill
   skill:
@@ -424,6 +477,7 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     negative: n't
     subject: <NOUN|PROPN|PRON>
+    practice: [auxiliary, negative]
 - name: Past simple passive
   kind: skill
   skill:
@@ -433,18 +487,19 @@ concept_sets:
   concepts:
   - id: passive-past-singular
     text: <singular noun phrase> was <perfect participle>
-    pattern: predicate -[nsubj:pass]-> subject; predicate -[aux:pass]-> auxiliary; subject << auxiliary;
-      auxiliary << predicate
+    construction: en.simple-passive
     subject: <NOUN|PROPN|PRON, effective_number=Sing>
     auxiliary: was
-    predicate: <VERB, VerbForm=Part, Tense=Past>
+    examples:
+      matches:
+      - The bridge was built in 1990.
+      near_misses:
+      - The bridges were built in 1990.
   - id: passive-past-plural
     text: <plural noun phrase> were <perfect participle>
-    pattern: predicate -[nsubj:pass]-> subject; predicate -[aux:pass]-> auxiliary; subject << auxiliary;
-      auxiliary << predicate
+    construction: en.simple-passive
     subject: <NOUN|PROPN|PRON, effective_number=Plur>
     auxiliary: were
-    predicate: <VERB, VerbForm=Part, Tense=Past>
 - name: Present continuous negation
   kind: skill
   skill:
@@ -456,33 +511,32 @@ concept_sets:
   - id: i-am-not-verb-ing
     text: I am not Verb
     decomposition: '[I](concept:subject-pronouns-i) am not Verb'
-    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
-      << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    construction: en.auxiliary-negation
     subject: I
     auxiliary: am
     predicate: <VERB, VerbForm=Part|Ger>
-    negative: not
+    examples:
+      matches:
+      - I am not working today.
+      near_misses:
+      - I am working today.
   - id: progressive-negative-third-person
     text: he/she/it is not Verb
     sense: Negate a current dynamic activity with he, she or it; put not after is and keep the prepared
       ing form; it includes weather rain
     decomposition: '[he](concept:subject-pronouns-he)/[she](concept:subject-pronouns-she)/[it](concept:subject-pronouns-it)
       is not Verb'
-    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
-      << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    construction: en.auxiliary-negation
     subject: he/she/it
     auxiliary: is
     predicate: <VERB, VerbForm=Part|Ger>
-    negative: not
   - id: progressive-negative-are
     text: Subject are not Verb
     sense: Negative present continuous with you, we, they, or a plural subject and are not + -ing
-    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
-      << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    construction: en.auxiliary-negation
     subject: <NOUN|PROPN|PRON>
     auxiliary: are
     predicate: <VERB, VerbForm=Part|Ger>
-    negative: not
 - name: Present simple passive
   kind: skill
   skill:
@@ -492,18 +546,14 @@ concept_sets:
   concepts:
   - id: singular-noun-phrase-is-past-participle
     text: <singular noun phrase> is <perfect participle>
-    pattern: predicate -[nsubj:pass]-> subject; predicate -[aux:pass]-> auxiliary; subject << auxiliary;
-      auxiliary << predicate
+    construction: en.simple-passive
     subject: <NOUN|PROPN|PRON, effective_number=Sing>
     auxiliary: is
-    predicate: <VERB, VerbForm=Part, Tense=Past>
   - id: plural-noun-phrase-are-past-participle
     text: <plural noun phrase> are <perfect participle>
-    pattern: predicate -[nsubj:pass]-> subject; predicate -[aux:pass]-> auxiliary; subject << auxiliary;
-      auxiliary << predicate
+    construction: en.simple-passive
     subject: <NOUN|PROPN|PRON, effective_number=Plur>
     auxiliary: are
-    predicate: <VERB, VerbForm=Part, Tense=Past>
 - name: Past simple questions with did
   kind: skill
   skill:
@@ -518,6 +568,10 @@ concept_sets:
     auxiliary: did
     subject: <NOUN|PROPN|PRON|NUM>
     action: <VERB, VerbForm=Inf>
+    practice: [auxiliary]
+    slots:
+      subject: subject
+      verb: action
   - id: past-wh-question
     text: <question phrase> did <subject> <verb>
     sense: simple-past question about an object, place, time or reason, with the question phrase before
@@ -535,6 +589,11 @@ concept_sets:
     subject: <NOUN|PROPN|PRON|NUM>
     action: <VERB, VerbForm=Inf>
     wh: <PRON|ADV|DET|ADJ>
+    practice: [wh, auxiliary]
+    slots:
+      question phrase: wh
+      subject: subject
+      verb: action
 - name: Present perfect questions
   kind: skill
   skill:
@@ -557,6 +616,10 @@ concept_sets:
     predicate: <VERB, VerbForm=Part, Tense=Past>
     cop_predicate: <NOUN|PROPN|ADJ|ADV|VERB>
     copula: been
+    practice: [auxiliary, predicate, copula]
+    slots:
+      subject: subject
+      past participle: predicate
   - id: perfect-has-question
     text: has <subject> <past participle>
     sense: present-perfect question with a third-person singular subject where has precedes the subject
@@ -570,6 +633,10 @@ concept_sets:
     auxiliary: has
     predicate: <VERB, VerbForm=Part, Tense=Past>
     copula: been
+    practice: [auxiliary, predicate, copula]
+    slots:
+      subject: subject
+      past participle: predicate
 - name: Verb forms after prepositions
   kind: skill
   skill:
@@ -586,6 +653,7 @@ concept_sets:
       - action -[case]-> marker; marker << action
     marker: before/after
     action: <VERB, VerbForm=Part|Ger>
+    practice: [marker, action]
 - name: Reflexive object reference
   kind: skill
   skill:
@@ -602,6 +670,7 @@ concept_sets:
     subject: I
     object: myself
     action: <VERB>
+    practice: [object]
   - id: reflexive-object-yourself
     text: you verb yourself
     decomposition: '[you](concept:you-subject-pronouns) verb [yourself](concept:yourself)'
@@ -610,6 +679,7 @@ concept_sets:
     subject: you
     object: yourself
     action: <VERB>
+    practice: [object]
 - name: Specifying indefinite things
   kind: skill
   skill:
@@ -623,12 +693,14 @@ concept_sets:
     pattern: pronoun -[amod]-> quality; pronoun << quality
     pronoun: <PRON>
     quality: <ADJ>
+    practice: [pronoun, quality]
   - id: indefinite-infinitive
     text: indefinite pronoun to verb
     pattern: head -[acl|acl:relcl]-> action; action -[mark]-> marker; head << marker; marker << action
     head: <PRON|NOUN|PROPN>
     marker: to
     action: <VERB, VerbForm=Inf>
+    practice: [head, marker, action]
 - name: Postmodifying nouns with an infinitive
   kind: skill
   skill:
@@ -648,6 +720,10 @@ concept_sets:
     marker: to
     action: <VERB, VerbForm=Inf>
     pred: <VERB>
+    practice: [marker, action]
+    slots:
+      noun phrase: head
+      verb phrase: action
 - name: Past continuous negatives and questions
   kind: skill
   skill:
@@ -664,6 +740,10 @@ concept_sets:
     subject: <NOUN|PROPN|PRON|NUM, effective_number=Sing>
     auxiliary: was
     predicate: <VERB, VerbForm=Part|Ger>
+    practice: [auxiliary, predicate]
+    slots:
+      subject: subject
+      verb: predicate
   - id: past-progressive-were-question
     text: were <subject> <verb>
     sense: Ask about an ongoing past activity with were before you, we, they or a plural noun phrase and
@@ -674,28 +754,28 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     auxiliary: were
     predicate: <VERB, VerbForm=Part|Ger>
+    practice: [auxiliary, predicate]
+    slots:
+      subject: subject
+      verb: predicate
   - id: past-progressive-negative-i
     text: I was not Verb
     sense: Deny an ongoing past activity with personal I; not follows was and the prepared ing form remains;
       excludes other subjects
     decomposition: '[I](concept:subject-pronouns-i) was not Verb'
-    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
-      << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    construction: en.auxiliary-negation
     subject: I
     auxiliary: was
     predicate: <VERB, VerbForm=Part|Ger>
-    negative: not
   - id: past-progressive-negative-we
     text: we were not Verb
-    sense: Deny an ongoing past activity with personal we; not follows were and the prepared ing form
-      remains; excludes other subjects
+    sense: Deny an ongoing past activity with personal we; not follows were and the prepared ing form remains;
+      excludes other subjects
     decomposition: '[we](concept:subject-pronouns-we) were not Verb'
-    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
-      << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    construction: en.auxiliary-negation
     subject: we
     auxiliary: were
     predicate: <VERB, VerbForm=Part|Ger>
-    negative: not
 - name: Going to questions
   kind: skill
   skill:
@@ -715,6 +795,10 @@ concept_sets:
     going: going
     to: to
     action: <VERB, VerbForm=Inf>
+    practice: [auxiliary, going, to]
+    slots:
+      subject: subject
+      verb phrase: action
   - id: going-are-question
     text: are <subject> going to <verb phrase>
     sense: Ask about a plan using are before you, we, they or a plural noun phrase; excludes I and third-person
@@ -726,6 +810,10 @@ concept_sets:
     going: going
     to: to
     action: <VERB, VerbForm=Inf>
+    practice: [auxiliary, going, to]
+    slots:
+      subject: subject
+      verb phrase: action
 - name: Present perfect negation
   kind: skill
   skill:
@@ -735,24 +823,20 @@ concept_sets:
   - id: perfect-negative-have
     text: <subject> have not <perfect participle>
     sense: Negative present perfect with I, you, we, they, or a plural subject, have not, and a past participle
-    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
-      << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    construction: en.auxiliary-negation
     subject: <NOUN|PROPN|PRON>
     auxiliary: have
     predicate: <VERB, VerbForm=Part, Tense=Past>
-    negative: not
   - id: perfect-negative-third
     text: he/she/it has not <perfect participle>
     sense: present-perfect negative with a third-person singular subject where has not precedes the past
       participle
     decomposition: '[he](concept:subject-pronouns-he)/[she](concept:subject-pronouns-she)/[it](concept:subject-pronouns-it)
       has not <perfect participle>'
-    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary
-      << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    construction: en.auxiliary-negation
     subject: he/she/it
     auxiliary: has
     predicate: <VERB, VerbForm=Part, Tense=Past>
-    negative: not
 - name: Ditransitive indirect objects
   kind: skill
   skill:
@@ -767,6 +851,7 @@ concept_sets:
     pattern: verb -[iobj]-> recipient; verb << recipient
     verb: <VERB>
     recipient: <NOUN|PROPN|PRON>
+    practice: [verb, recipient]
 - name: Phrasal verb particles
   kind: skill
   skill:
@@ -781,6 +866,7 @@ concept_sets:
     pattern: verb -[compound:prt]-> particle; verb << particle
     verb: <VERB>
     particle: <ADP|ADV>
+    practice: [verb, particle]
 - name: Past existential statements
   kind: skill
   skill:
@@ -791,8 +877,7 @@ concept_sets:
   concepts:
   - id: there-were
     text: there were
-    pattern: copula -[expl]-> there; copula -[nsubj]-> noun; there << copula; copula << noun
-    there: there
+    construction: en.existential-there
     copula: were
     noun: <NOUN|PROPN|PRON, effective_number=Plur>
 - name: Passive voice with modals, future, and present perfect
@@ -811,6 +896,10 @@ concept_sets:
     modal: must
     auxiliary: be
     action: <VERB, VerbForm=Part>
+    practice: [modal, auxiliary, action]
+    slots:
+      subject: patient
+      past participle: action
   - id: modal-passive-possibility
     text: <subject> can/could/should/might be <past participle>
     sense: express possibility, ability, or advice in the passive voice
@@ -834,6 +923,10 @@ concept_sets:
     may_m: may
     auxiliary: be
     action: <VERB, VerbForm=Part>
+    practice: [can_m, could_m, should_m, might_m, may_m, auxiliary, action]
+    slots:
+      subject: patient
+      past participle: action
   - id: future-passive
     text: <subject> will be <past participle>
     sense: describe a future action in the passive voice
@@ -843,6 +936,10 @@ concept_sets:
     modal: will
     auxiliary: be
     action: <VERB, VerbForm=Part>
+    practice: [modal, auxiliary, action]
+    slots:
+      subject: patient
+      past participle: action
   - id: present-perfect-passive
     text: <subject> has/have been <past participle>
     sense: describe a completed action with present relevance in the passive voice
@@ -857,6 +954,10 @@ concept_sets:
     have_aux: have
     been_aux: been
     action: <VERB, VerbForm=Part>
+    practice: [has_aux, have_aux, been_aux, action]
+    slots:
+      subject: patient
+      past participle: action
 - name: Past habits and complex past aspect
   kind: skill
   skill:
@@ -874,6 +975,10 @@ concept_sets:
     used: used
     to_part: to
     verb: <VERB, VerbForm=Inf>
+    practice: [used, to_part]
+    slots:
+      subject: subj
+      verb: verb
   - id: didnt-use-to
     text: <subject> didn't use to <verb>
     sense: deny a past habit or state using didn't use to
@@ -885,6 +990,10 @@ concept_sets:
     use: use
     to_part: to
     verb: <VERB, VerbForm=Inf>
+    practice: [did, neg, use, to_part]
+    slots:
+      subject: subj
+      verb: verb
   - id: present-perfect-continuous
     text: <subject> have/has been <verb-ing>
     sense: describe an activity that started in the past and is still continuing
@@ -894,6 +1003,10 @@ concept_sets:
     have_aux: <AUX, lemma=have>
     been_aux: been
     verb: <VERB, VerbForm=Part, Tense=Pres>
+    practice: [have_aux, been_aux, verb]
+    slots:
+      subject: subj
+      verb-ing: verb
   - id: past-perfect-narrative
     text: <subject> had <past participle>
     sense: refer to an event completed before another point in the past
@@ -901,6 +1014,10 @@ concept_sets:
     subj: <NOUN|PROPN|PRON>
     had_aux: had
     verb: <VERB, VerbForm=Part>
+    practice: [had_aux, verb]
+    slots:
+      subject: subj
+      past participle: verb
 - name: Duration and perfect time markers
   kind: skill
   skill:
@@ -912,25 +1029,36 @@ concept_sets:
     text: have/has <past participle> for <duration>
     sense: state how long an action or state has lasted up to now
     pattern: verb -[aux]-> have_aux; verb -[obl]-> dur; dur -[case]-> for_prep; for_prep << dur
-    have_aux: <AUX, lemma=have>
+    have_aux: <AUX, lemma=have, Tense=Pres>
     verb: <VERB, VerbForm=Part>
     for_prep: for
-    dur: <NOUN|NUM>
+    dur: <NOUN, lemma=second|minute|hour|day|week|month|year|decade|century|time|while|age|night|morning|afternoon|evening|summer|winter|spring|autumn|fall|semester|term>
+    practice: [have_aux, verb, for_prep]
+    slots:
+      past participle: verb
+      duration: dur
   - id: starting-point-since
     text: have/has <past participle> since <point in time>
     sense: state the starting point of an action or state continuing up to now
     pattern: verb -[aux]-> have_aux; verb -[obl]-> point; point -[case]-> since_prep; since_prep << point
-    have_aux: <AUX, lemma=have>
+    have_aux: <AUX, lemma=have, Tense=Pres>
     verb: <VERB, VerbForm=Part>
     since_prep: since
     point: <NOUN|PROPN|NUM>
+    practice: [have_aux, verb, since_prep]
+    slots:
+      past participle: verb
+      point in time: point
   - id: already-perfect
     text: have/has already <past participle>
     sense: emphasize that an action has happened sooner than expected
     pattern: verb -[aux]-> have_aux; verb -[advmod]-> already_adv; have_aux << already_adv
-    have_aux: <AUX, lemma=have>
+    have_aux: <AUX, lemma=have, Tense=Pres>
     already_adv: already
     verb: <VERB, VerbForm=Part>
+    practice: [have_aux, already_adv, verb]
+    slots:
+      past participle: verb
   - id: yet-perfect
     text: haven't/hasn't <past participle> yet
     sense: indicate that an expected action has not happened up to now
@@ -940,14 +1068,15 @@ concept_sets:
       - verb -[aux]-> has_aux; verb -[advmod]-> nt_neg; verb -[advmod]-> yet_adv; verb << yet_adv
       - verb -[aux]-> have_aux; verb -[advmod]-> not_neg; verb -[advmod]-> yet_adv; verb << yet_adv
       - verb -[aux]-> has_aux; verb -[advmod]-> not_neg; verb -[advmod]-> yet_adv; verb << yet_adv
-      - verb -[aux]-> have_aux; verb -[advmod]-> yet_adv; verb << yet_adv
-      - verb -[aux]-> has_aux; verb -[advmod]-> yet_adv; verb << yet_adv
     have_aux: have
     has_aux: has
     nt_neg: n't
     not_neg: not
     verb: <VERB, VerbForm=Part>
     yet_adv: yet
+    practice: [have_aux, has_aux, nt_neg, not_neg, verb, yet_adv]
+    slots:
+      past participle: verb
 - name: Gerunds and extended relative clauses
   kind: skill
   skill:
@@ -963,12 +1092,18 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     prep: <SCONJ|ADP, lemma=before|after|without|by|for|about>
     gerund: <VERB, VerbForm=Part|Ger>
+    practice: [prep, gerund]
+    slots:
+      verb-ing: gerund
   - id: verb-plus-gerund
     text: enjoy/keep/finish <verb-ing>
     sense: follow gerund-taking verbs with an -ing verb complement
     pattern: verb -[xcomp]-> gerund; verb << gerund
     verb: <VERB, lemma=enjoy|keep|finish|avoid|suggest|mind|stop>
     gerund: <VERB, VerbForm=Part|Ger>
+    practice: [verb, gerund]
+    slots:
+      verb-ing: gerund
   - id: relative-where-place
     text: <place> where <clause>
     sense: identify a place by describing what happens there using where
@@ -976,6 +1111,10 @@ concept_sets:
     place: <NOUN|PROPN>
     where_adv: where
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [where_adv]
+    slots:
+      place: place
+      clause: verb
   - id: relative-whose-possession
     text: <noun> whose <noun> <verb>
     sense: link a person or thing to something belonging to them using whose
@@ -985,3 +1124,6 @@ concept_sets:
     whose_pron: whose
     owned: <NOUN>
     verb: <VERB|AUX|ADJ|ADV>
+    practice: [whose_pron]
+    slots:
+      verb: verb

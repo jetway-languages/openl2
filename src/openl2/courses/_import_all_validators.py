@@ -11,7 +11,6 @@ The validators package contains only deterministic structural rules.
 
 from __future__ import annotations
 
-
 _IMPORTED = False
 
 

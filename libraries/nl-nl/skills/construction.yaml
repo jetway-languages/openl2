@@ -18,6 +18,9 @@ concept_sets:
       - be -[xcomp|obj|obl]-> role
     be: ben/bent/is/zijn/was/waren
     role: <NOUN>
+    practice: [be, role]
+    slots:
+      beroep of rol: role
 - name: Iets bestellen met 'ik wil graag'
   kind: skill
   skill:
@@ -35,6 +38,9 @@ concept_sets:
     wil: wil
     graag: graag
     item: <NOUN|PROPN|VERB|PRON>
+    practice: [ik, wil, graag, item]
+    slots:
+      bestelling: item
 - name: Een kalenderdag of datum met het is noemen
   kind: skill
   skill:
@@ -51,6 +57,9 @@ concept_sets:
     het: het
     is: is
     day: <NOUN|PROPN|NUM>
+    practice: [het, is, day]
+    slots:
+      weekdag of kalenderdatum: day
 - name: Een beroep met werken als noemen
   kind: skill
   skill:
@@ -67,6 +76,9 @@ concept_sets:
     verb: werk/werkt/werken/gewerkt
     als: als
     role: <NOUN>
+    practice: [verb, als, role]
+    slots:
+      beroep: role
 - name: Smaak met iets lekker vinden uitdrukken
   kind: skill
   skill:
@@ -84,6 +96,9 @@ concept_sets:
     verb: vind/vindt/vinden
     item: <NOUN|PROPN|PRON>
     lekker: lekker
+    practice: [verb, item, lekker]
+    slots:
+      eten of drinken: item
 - name: Een voorkeur met houden van uitdrukken
   kind: skill
   skill:
@@ -100,6 +115,9 @@ concept_sets:
     verb: houd/hou/houdt/houden
     van: van
     item: <NOUN|PROPN|PRON|VERB>
+    practice: [verb, van, item]
+    slots:
+      naamwoordgroep: item
 - name: Een uur op de klok noemen
   kind: skill
   skill:
@@ -113,6 +131,9 @@ concept_sets:
     is: is
     num: <NUM>
     uur: uur
+    practice: [het, is, num, uur]
+    slots:
+      uur: num
 - name: Een klacht met hebben noemen
   kind: skill
   skill:
@@ -125,6 +146,9 @@ concept_sets:
     ik: ik
     verb: heb
     klacht: hoofdpijn/keelpijn/koorts/buikpijn/pijn/hoest/verkouden/griep/rugpijn/tandpijn/allergie
+    practice: [ik, verb, klacht]
+    slots:
+      klacht: klacht
 - name: Een eigenschap met zijn verbinden
   kind: skill
   skill:
@@ -144,6 +168,9 @@ concept_sets:
       - be -[xcomp|advmod]-> adj
     be: ben/bent/is/zijn/was/waren
     adj: <ADJ|ADV|VERB>
+    practice: [be, adj]
+    slots:
+      eigenschap: adj
 - name: Aanwezigheid met er is aangeven
   kind: skill
   skill:
@@ -163,6 +190,9 @@ concept_sets:
     er: er
     verb: is
     item: <NOUN|PROPN|PRON>
+    practice: [er, verb, item]
+    slots:
+      onbepaalde enkelvoudige naamwoordgroep: item
   - id: existential-singular-question
     text: is er <onbepaalde enkelvoudige naamwoordgroep>
     sense: vragen naar de aanwezigheid van een nog niet geïdentificeerde persoon of zaak met een onbepaald
@@ -174,6 +204,9 @@ concept_sets:
     verb: is
     er: er
     item: <NOUN|PROPN|PRON>
+    practice: [verb, er, item]
+    slots:
+      onbepaalde enkelvoudige naamwoordgroep: item
 - name: Leeftijd met zijn en jaar noemen
   kind: skill
   skill:
@@ -194,6 +227,9 @@ concept_sets:
     be: ben/bent/is/zijn/was/waren
     num: <NUM>
     jaar: jaar
+    practice: [be, num, jaar]
+    slots:
+      leeftijd: num
 - name: Delen van een uur aangeven
   kind: skill
   skill:
@@ -208,6 +244,9 @@ concept_sets:
       - uur -[amod|advmod|nummod]-> half; half << uur
     half: half
     uur: <NUM|NOUN>
+    practice: [half, uur]
+    slots:
+      uur: uur
   - id: kwart-over
     text: kwart over <uur>
     pattern:
@@ -218,6 +257,9 @@ concept_sets:
     kwart: kwart
     over: over
     uur: <NUM|NOUN>
+    practice: [kwart, over, uur]
+    slots:
+      uur: uur
   - id: kwart-voor
     text: kwart voor <uur>
     pattern:
@@ -228,6 +270,9 @@ concept_sets:
     kwart: kwart
     voor: voor
     uur: <NUM|NOUN>
+    practice: [kwart, voor, uur]
+    slots:
+      uur: uur
 - name: Herkomst met komen uit aangeven
   kind: skill
   skill:
@@ -242,6 +287,9 @@ concept_sets:
     verb: kom/komt/komen/kwam/kwamen/gekomen
     uit: uit
     place: <PROPN|NOUN>
+    practice: [verb, uit, place]
+    slots:
+      plaats van herkomst: place
 - name: Een handeling als infinitief bij kunnen aanvullen
   kind: skill
   skill:
@@ -257,14 +305,8 @@ concept_sets:
     text: kan/kunt/kun/kunnen <infinitief>
     sense: kunnen met een handeling in de infinitief zonder te; de hoofdzin realiseert kunnen als persoonsvorm
       en zet de infinitief achter de overige voorbereide zinsdelen
-    pattern:
-      any_of:
-      - verb -[xcomp]-> inf; verb << inf
-      - inf -[aux]-> verb; verb << inf
-      - verb -[xcomp]-> inf; inf << verb
-      - inf -[aux]-> verb; inf << verb
+    construction: nl.modal-infinitive
     verb: kan/kunt/kun/kunnen
-    inf: <VERB, VerbForm=Inf>
 - name: Een fles met de inhoud benoemen
   kind: skill
   skill:
@@ -282,6 +324,9 @@ concept_sets:
     pattern: fles -[nmod|appos]-> inhoud; fles << inhoud
     fles: fles/flessen
     inhoud: <NOUN>
+    practice: [fles, inhoud]
+    slots:
+      inhoud als stofnaam: inhoud
 - name: Een aangewezen zaak met dit is identificeren
   kind: skill
   skill:
@@ -304,6 +349,9 @@ concept_sets:
     dit: dit
     is: is
     item: <NOUN|PROPN|PRON>
+    practice: [dit, is, item]
+    slots:
+      identificerende naamwoordgroep: item
 - name: Een noodzakelijke handeling met moeten aanvullen
   kind: skill
   skill:
@@ -319,14 +367,8 @@ concept_sets:
     sense: de noodzakelijke handeling als infinitief zonder te bij moeten; in een eenvoudige hoofdzin
       staat die na de voorbereide tijdsbepaling
     decomposition: '[moeten](concept:necessity-must) <infinitief>'
-    pattern:
-      any_of:
-      - verb -[xcomp]-> inf; verb << inf
-      - inf -[aux]-> verb; verb << inf
-      - verb -[xcomp]-> inf; inf << verb
-      - inf -[aux]-> verb; inf << verb
+    construction: nl.modal-infinitive
     verb: moet/moeten
-    inf: <VERB, VerbForm=Inf>
 - name: Een toegestane handeling bij mogen aanvullen
   kind: skill
   skill:
@@ -342,14 +384,8 @@ concept_sets:
     sense: een toegestane handeling als infinitief zonder te bij mogen; de infinitief volgt de eventuele
       voorbereide plaatsbepaling
     decomposition: '[mogen](concept:permission-may) <infinitief>'
-    pattern:
-      any_of:
-      - verb -[xcomp]-> inf; verb << inf
-      - inf -[aux]-> verb; verb << inf
-      - verb -[xcomp]-> inf; inf << verb
-      - inf -[aux]-> verb; inf << verb
+    construction: nl.modal-infinitive
     verb: mag/mogen
-    inf: <VERB, VerbForm=Inf>
 - name: Een gewenste handeling met willen aanvullen
   kind: skill
   skill:
@@ -363,14 +399,8 @@ concept_sets:
     text: willen <infinitief>
     sense: de gewenste handeling als infinitief zonder te bij willen
     decomposition: '[willen](concept:want-intend) <infinitief>'
-    pattern:
-      any_of:
-      - verb -[xcomp]-> inf; verb << inf
-      - inf -[aux]-> verb; verb << inf
-      - verb -[xcomp]-> inf; inf << verb
-      - inf -[aux]-> verb; inf << verb
+    construction: nl.modal-infinitive
     verb: wil/wilt/willen
-    inf: <VERB, VerbForm=Inf>
 - name: Een voorgenomen handeling met gaan aankondigen
   kind: skill
   skill:
@@ -384,14 +414,8 @@ concept_sets:
     text: ga/gaat/gaan <infinitief>
     sense: een voorgenomen handeling met de reeds gekozen tegenwoordige gaan-vorm en een infinitief zonder
       te; geen fysieke bestemming
-    pattern:
-      any_of:
-      - verb -[xcomp]-> inf; verb << inf
-      - inf -[aux]-> verb; verb << inf
-      - verb -[xcomp]-> inf; inf << verb
-      - inf -[aux]-> verb; inf << verb
+    construction: nl.modal-infinitive
     verb: ga/gaat/gaan
-    inf: <VERB, VerbForm=Inf>
 - name: Afwezigheid van noodzaak met hoeven uitdrukken
   kind: skill
   skill:
@@ -415,6 +439,9 @@ concept_sets:
     niet: niet
     te: te
     inf: <VERB, VerbForm=Inf>
+    practice: [verb, niet, te, inf]
+    slots:
+      infinitief: inf
 - name: Een verbod met mogen uitdrukken
   kind: skill
   skill:
@@ -435,6 +462,9 @@ concept_sets:
     verb: mag/mogen
     niet: niet
     inf: <VERB, VerbForm=Inf>
+    practice: [verb, niet, inf]
+    slots:
+      infinitief: inf
 - name: Een predicatieve overtreffende trap met het gebruiken
   kind: skill
   skill:
@@ -454,6 +484,9 @@ concept_sets:
       - adj -[det]-> het; het << adj
     het: het
     adj: <ADJ, Degree=Sup>
+    practice: [het, adj]
+    slots:
+      overtreffende trap: adj
 - name: Het bestaan van meerdere zaken met er zijn noemen
   kind: skill
   skill:
@@ -473,6 +506,9 @@ concept_sets:
     er: er
     verb: zijn
     item: <NOUN|PROPN|PRON>
+    practice: [er, verb, item]
+    slots:
+      onbepaalde meervoudige naamwoordgroep: item
 - name: Met wachten op de verwachte persoon of zaak noemen
   kind: skill
   skill:
@@ -489,6 +525,9 @@ concept_sets:
     verb: wacht/wachten/wachtte/wachtten/gewacht
     op: op
     obj: <NOUN|PROPN|PRON>
+    practice: [verb, op, obj]
+    slots:
+      verwachte persoon of zaak: obj
 - name: Met praten over het gespreksonderwerp noemen
   kind: skill
   skill:
@@ -505,6 +544,9 @@ concept_sets:
     verb: praat/praten/praatte/praatten/gepraat
     over: over
     obj: <NOUN|PROPN|PRON>
+    practice: [verb, over, obj]
+    slots:
+      gespreksonderwerp: obj
 - name: Een verplicht wederkerend werkwoord gebruiken
   kind: skill
   skill:
@@ -521,6 +563,9 @@ concept_sets:
     pattern: verb -[expl:pv|obj|iobj]-> refl
     verb: vergis/vergist/vergissen/vergiste/vergisten/vergist
     refl: me/mij/je/zich/ons/u
+    practice: [verb, refl]
+    slots:
+      wederkerend voornaamwoord: refl
   - id: reflexive-melden
     text: melden <wederkerend voornaamwoord>
     sense: zich melden; de handelende persoon meldt de eigen aanwezigheid
@@ -528,6 +573,9 @@ concept_sets:
     pattern: verb -[expl:pv|obj|iobj]-> refl
     verb: meld/meldt/melden/meldde/meldden/gemeld
     refl: me/mij/je/zich/ons/u
+    practice: [verb, refl]
+    slots:
+      wederkerend voornaamwoord: refl
 - name: Een poging met een te-infinitief uitdrukken
   kind: skill
   skill:
@@ -545,6 +593,9 @@ concept_sets:
     verb: probeer/probeert/proberen/probeerde/probeerden/geprobeerd
     te: te
     inf: <VERB, VerbForm=Inf>
+    practice: [verb, te, inf]
+    slots:
+      infinitief: inf
   - id: attempt-om-te
     text: proberen om te <infinitief>
     sense: dezelfde gepoogde handeling met facultatief om en verplicht te
@@ -554,6 +605,9 @@ concept_sets:
     om: om
     te: te
     inf: <VERB, VerbForm=Inf>
+    practice: [verb, om, te, inf]
+    slots:
+      infinitief: inf
 - name: Plaatsvragen met waar is
   kind: skill
   skill:
@@ -571,6 +625,9 @@ concept_sets:
     waar: waar
     is: is/zijn
     plaats: <NOUN|PROPN|PRON>
+    practice: [waar, is, plaats]
+    slots:
+      plaats: plaats
 - name: Jezelf voorstellen met ik heet
   kind: skill
   skill:
@@ -589,6 +646,9 @@ concept_sets:
     heet: heet
     naam: <PROPN|NOUN>
     subj: <PRON|NOUN|PROPN>
+    practice: [ik, subj, heet, naam]
+    slots:
+      naam: naam
 - name: Iemand voorstellen met dit is
   kind: skill
   skill:
@@ -606,6 +666,9 @@ concept_sets:
     dit: dit
     is: is
     pers: <PROPN|NOUN|PRON>
+    practice: [dit, is, pers]
+    slots:
+      persoon: pers
 - name: Beroepsvragen met wat doet
   kind: skill
   skill:
@@ -620,6 +683,9 @@ concept_sets:
     wat: wat
     doet: doet
     pers: <PROPN|NOUN|PRON>
+    practice: [wat, doet, pers]
+    slots:
+      persoon: pers
 - name: Taalvaardigheid vragen met spreek je
   kind: skill
   skill:
@@ -634,6 +700,9 @@ concept_sets:
     verb: spreek/spreekt
     subj: je/jij/u
     taal: <PROPN|NOUN>
+    practice: [verb, subj, taal]
+    slots:
+      taal: taal
 - name: Beschikbaarheid vragen met hebt u
   kind: skill
   skill:
@@ -647,7 +716,10 @@ concept_sets:
     pattern: verb -[nsubj]-> u; verb -[obj]-> item; verb << u; u << item
     verb: hebt/heeft
     u: u
-    item: <NOUN|PRON>
+    item: <NOUN|PRON, lemma!=zoon|dochter|broer|zus|vader|moeder|kind|familie>
+    practice: [verb, u, item]
+    slots:
+      gevraagde zaak: item
 - name: Beschikbaarheid vragen met heb je ... tijd
   kind: skill
   skill:
@@ -668,6 +740,9 @@ concept_sets:
     je: je/jij
     dag: <NOUN|PROPN|ADV>
     tijd: tijd
+    practice: [verb, je, dag, tijd]
+    slots:
+      dag: dag
 - name: Om een middel vragen met hebt u iets tegen
   kind: skill
   skill:
@@ -685,6 +760,9 @@ concept_sets:
     iets: iets
     tegen: tegen
     klacht: <NOUN>
+    practice: [verb, u, iets, tegen, klacht]
+    slots:
+      klacht: klacht
 - name: Telefonisch opnemen met 'met'
   kind: skill
   skill:
@@ -695,7 +773,7 @@ concept_sets:
   - id: met
     text: met <naam>
     sense: formule waarmee de spreker zich telefonisch bij naam bekendmaakt
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: met
     obj: <PROPN>
 - name: Beschrijvingsvragen met hoe is
@@ -715,6 +793,9 @@ concept_sets:
     hoe: hoe
     is: is/zijn
     subj: <NOUN|PROPN|PRON>
+    practice: [hoe, is, subj]
+    slots:
+      onderwerp: subj
 - name: Voorstellen doen met zullen we
   kind: skill
   skill:
@@ -732,6 +813,9 @@ concept_sets:
     zullen: zullen
     we: we/wij
     inf: <VERB, VerbForm=Inf>
+    practice: [zullen, we, inf]
+    slots:
+      handeling: inf
 - name: Verjaardagsdatum noemen met ik ben jarig op
   kind: skill
   skill:
@@ -749,6 +833,9 @@ concept_sets:
     jarig: jarig
     op: op
     datum: <NOUN|PROPN|NUM>
+    practice: [ik, ben, jarig, op, datum]
+    slots:
+      datum: datum
 - name: Leeftijdsvragen met hoe oud is
   kind: skill
   skill:
@@ -764,6 +851,9 @@ concept_sets:
     oud: oud
     is: is/zijn
     pers: <NOUN|PROPN|PRON>
+    practice: [hoe, oud, is, pers]
+    slots:
+      persoon: pers
 - name: Beleefde verzoeken met mag ik en graag
   kind: skill
   skill:
@@ -778,9 +868,15 @@ concept_sets:
     mag: mag
     ik: ik
     item: <NOUN|PRON>
+    practice: [mag, ik, item]
+    slots:
+      gevraagd voorwerp: item
   - id: graag-2
     text: <gevraagd voorwerp> graag
     sense: kort beleefd verzoek om een genoemd voorwerp te krijgen
     pattern: item -[advmod|parataxis]-> graag; item << graag
     item: <NOUN|PROPN|PRON>
     graag: graag
+    practice: [item, graag]
+    slots:
+      gevraagd voorwerp: item

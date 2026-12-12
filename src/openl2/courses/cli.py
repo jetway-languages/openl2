@@ -40,7 +40,7 @@ from .target_load import lesson_target_loads
 from .targets import list_courses as discover_course_targets
 from .task_validation import validate_task_files
 from .text_context import text_context
-from .validators import REGISTRY
+from .validators import REGISTRY, run_validators
 from .workspace import CourseWorkspace
 
 app = typer.Typer(help="OpenL2 CLI for language libraries, courses, validation, and publishing.")
@@ -723,6 +723,11 @@ def validate_command(
         "--list-rules",
         help="Print the validator registry and exit.",
     ),
+    require_audit: bool = typer.Option(
+        False,
+        "--require-audit",
+        help="Treat unchecked or stale task and vocab_pack semantic walkthrough audits as ERRORs.",
+    ),
     verbose: bool = typer.Option(
         False,
         "--verbose",
@@ -784,7 +789,17 @@ def validate_command(
                 focus_level = ctx.level
                 break
 
-    issues = sort_issues(list(structural_issues))
+    issues = list(structural_issues)
+    if only == "all" or require_audit:
+        course_ws = CourseWorkspace(course_root, focus=focus_level) if focus_level else CourseWorkspace(course_root)
+        issues.extend(audit_checks.load_issues(course_ws, include_overridden=False))
+        issues.extend(
+            audit_checks.audit_freshness_issues(
+                course_ws,
+                pending_severity=Severity.ERROR if require_audit else Severity.WARN,
+            )
+        )
+    issues = sort_issues(issues)
 
     # ── Output filtering: --rule / --exclude-rule applied to merged ──
     if rule:
@@ -1098,6 +1113,8 @@ def collect_course_validation_issues(
         issues.extend(level_issues)
     if only in ("all", "consistency"):
         issues.extend(validate_level_duplicates_across_course(contexts))
+    if only in ("all", "tasks"):
+        issues.extend(run_validators(CourseWorkspace(course_dir)))
 
     return contexts, sort_issues(issues)
 
@@ -1323,8 +1340,7 @@ def level_annotation_candidates(path: Path, address_file: Path, offset: int = 0,
     proposals.candidates = proposals.candidates[offset:offset + limit]
     store = AnalysisStore(course.course_dir)
     selected = store.selection(address)
-    check = audit_checks.prepare_audit_check(course, audit_checks.exercise_check_id(address.level, address.task_id, address.exercise_id)
-        if address.exercise_id else audit_checks.task_material_check_id(address.level, address.task_id))
+    check = audit_checks.prepare_audit_check(course, audit_checks.task_check_id(address.level, address.task_id))
     typer.echo(json.dumps({"linguistic_analysis": material.linguistic_analysis.model_dump(mode="json"),
         "text_location": address.model_dump(mode="json"),
         "available_concept_refs": sorted(material.available_concept_refs),
@@ -1769,10 +1785,17 @@ def library_list_command(
 @library_app.command("validate", help="Validate a language library manifest, shards, IDs, and UD patterns.")
 def library_validate_command(
     library_dir: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True, help="Language library directory containing library.yaml"),
+    run_examples: bool = typer.Option(False, "--run-examples", help="Run inline skill examples (matches/near_misses) using the library's analyzer"),
 ) -> None:
-    from .libraries import validate_library
+    from .analyzers import get_analyzer
+    from .libraries import load_library_manifest, validate_library
 
-    manifest, issues = validate_library(library_dir)
+    analyze_fn = None
+    if run_examples:
+        manifest_for_analyzer = load_library_manifest(library_dir)
+        batch_analyzer = get_analyzer(manifest_for_analyzer.language, manifest_for_analyzer.analyzer)
+        analyze_fn = lambda sentence: batch_analyzer([sentence])[0]
+    manifest, issues = validate_library(library_dir, analyze_fn=analyze_fn)
     errors = [i for i in issues if i.severity == Severity.ERROR]
     warnings = [i for i in issues if i.severity == Severity.WARN]
     for issue in issues:

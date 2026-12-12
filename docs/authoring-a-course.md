@@ -6,8 +6,19 @@ If you haven't seen a minimal course yet, start with [Build your first course](f
 
 1. **Define Level Outcomes** (`level.yaml`): observable capabilities expected by the end of a level.
 2. **Sequence Tasks** (`tasks.yaml`): concrete, bounded scenarios serving those outcomes.
-3. **Select or add Concepts and Skills**: reuse entries from the shared language library (`uses_library`), and add any course-specific items in `local_concepts.yaml`.
-4. **Author Lessons, Weaving, and Optional Vocab Packs** (`tasks/<slug>.yaml`, `vocab_packs/<slug>.yaml`): Core presentations and utterances (weaving closed compositional sets like numbers, days, and clock times across Spine tasks within the 4–7 target budget) leading into `perform`, `role_play`, or `listening`, plus optional off-spine `vocab_packs` (`topical` or `exam`) for non-essential domain or exam-wordlist breadth.
+3. **Select or add Concepts and Skills**: reuse entries from the shared language library (`uses_library`), and add any course-specific items in `local_concepts.yaml`. Prefer shared `constructions.yaml` templates, explicit `practice`/`slots`, typed lexical `features:` (declared in `library.yaml`), and inline `examples` (`matches` / `near_misses`) for repeatable grammar families (verified via `openl2-course library validate <lib> --run-examples`).
+4. **Author Lessons, Weaving, and Optional Vocab Packs** (`tasks/<slug>.yaml`, `vocab_packs/<slug>.yaml`): Core presentations and utterances leading into `perform`, `role_play`, or `listening`, plus optional off-spine `vocab_packs` (`topical` or `exam`) for non-essential open-taxonomy breadth.
+
+### Placement & class-weaving decision tree
+
+Use one four-step decision tree when deciding where every Concept belongs:
+
+1. **Outcome-driving capability → Primary Spine Task target:** Genuine `Skill`s, high-leverage verbs/modals/connectors, primary speech-act `communicative_expression`s, and anchor scenario nouns/adjectives belong in the `core` lesson of the Spine task whose communicative outcome depends on them.
+2. **Closed-class reference set (cardinal numbers, months, weekdays, ordinals, core colors) → Anchor + Carrier-Slot Weaving:**
+   - **Anchor task (1–2 exemplars):** Introduce the communicative frame (`in <month>`, `on <weekday>`, `How much is ...?`) with only **1–2** representative members of the closed class, never a 5–7 item checklist dump.
+   - **Downstream carrier-slot weaving (1–2 per host task):** Piggyback the remaining closed-class items into later Spine tasks that already have a natural slot for them (`Room 17`, `Platform 14`, `March 12`, `a black jacket`). Practice the woven target inside the host task's own frame and integrative scenario—never hijack a hotel or transit task with an off-topic `"Seventeen dollars, please"` sub-drill, and never pad a resolved dialogue by polling extra siblings (`"And in March? And in June or July?"`).
+3. **Open-taxonomy breadth → Optional `VocabPack` (`vocab_packs/<slug>.yaml`):** Non-essential domain nouns/adjectives (extra foods, tableware, furniture, animals, exam-only wordlists) that plug cleanly into `<= after_task` frames go into `topical` (`priority: high | normal`) or `exam` Vocab Packs. Never hide high-leverage verbs, connectors, or foundational numbers/months/weekdays in a topical pack.
+4. **Incidental proper names & background labels → `support_only: true`:** Given names, place names, and untaught scene props go into `support_only` Concept Sets rather than taught targets.
 
 ## 2. Author with an AI agent (MCP)
 

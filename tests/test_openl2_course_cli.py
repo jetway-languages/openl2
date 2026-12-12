@@ -4,7 +4,11 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
+from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result, task_check_id
 from openl2.courses.cli import app
+from openl2.courses.course_project import init_course, load_course_metadata
+from openl2.courses.libraries import init_library, library_summary, validate_library
+from openl2.courses.workspace import CourseWorkspace
 from openl2.plugins.jetway.sync import JetwayCoursePublishResult, JetwayCourseRegistrationResult
 
 runner = CliRunner()
@@ -141,25 +145,28 @@ lessons:
     return root
 
 
-def test_validate_accepts_target_course(tmp_path: Path) -> None:
+def test_validate_accepts_target_course_and_enforces_require_audit(tmp_path: Path) -> None:
     course = _target_course(tmp_path)
 
-    result = runner.invoke(app, ["validate", str(course / "en")])
+    # Unchecked task walkthrough emits a WARN by default (exit code 0) and ERROR with --require-audit (exit code 1).
+    warn_result = runner.invoke(app, ["validate", str(course / "en")])
+    assert warn_result.exit_code == 0, warn_result.output
+    assert "audit-check-pending" in warn_result.output
 
-    assert result.exit_code == 0, result.output
-    assert "No issues found" in result.output
+    strict_fail = runner.invoke(app, ["validate", str(course / "en"), "--require-audit"])
+    assert strict_fail.exit_code == 1
+    assert "audit-check-pending" in strict_fail.output
+
+    ws = CourseWorkspace(course / "en", focus="a1")
+    check = prepare_audit_check(ws, task_check_id("a1", "sample.a1.en.greet"))
+    submit_audit_result(ws, AuditCheckResult(check_id=check.check_id, expected_revision=check.revision))
+
+    clean_result = runner.invoke(app, ["validate", str(course / "en"), "--require-audit"])
+    assert clean_result.exit_code == 0, clean_result.output
+    assert "No issues found" in clean_result.output
 
 
 # --- Merged from test_cli_scaffold_and_library.py ---
-
-import json
-from pathlib import Path
-
-from typer.testing import CliRunner
-
-from openl2.courses.cli import app
-from openl2.courses.course_project import init_course, load_course_metadata
-from openl2.courses.libraries import init_library, library_summary, validate_library
 
 OPENL2_ROOT = Path(__file__).resolve().parents[1]
 

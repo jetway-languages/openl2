@@ -6,17 +6,29 @@ from pathlib import Path
 import pytest
 import yaml
 
-from openl2.courses.context import resolve_level_context
+from openl2.courses.analysis_store import AnalysisStore
 from openl2.courses.annotation_matches import unannotated_content_spans
 from openl2.courses.concept_occurrences import ConceptOccurrence
-from openl2.courses.design_search import find_dependents
+from openl2.courses.context import resolve_level_context
 from openl2.courses.inventory_models import CourseConceptReferenceResolver
 from openl2.courses.issues import Severity
+from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.task_design import communicative_expression_practice_gaps
-from openl2.courses.task_files import CoreTaskLesson, TaskDocument, load_level_tasks, task_document_payload
-from openl2.courses.task_files import ConceptDoseOverride
+from openl2.courses.task_files import ConceptDoseOverride, CoreTaskLesson, TaskDocument, load_level_tasks, task_document_payload
 from openl2.courses.task_material_text import build_context_concept_catalog, parse_annotated_text
-from openl2.courses.task_validation import _add_partial_annotation_issues, _add_pattern_slot_annotation_issues, _annotation_refs_from_text_fields, validate_task_files
+from openl2.courses.task_validation import (
+    _add_partial_annotation_issues,
+    _add_pattern_slot_annotation_issues,
+    _annotation_refs_from_text_fields,
+    validate_task_files,
+)
+from openl2.courses.validators import REGISTRY, run_validators
+from openl2.courses.validators.task_weaving import (
+    analyze_task_weaving,
+    course_weaving_report,
+    level_weaving_summary,
+)
+from openl2.courses.workspace import CourseWorkspace
 from openl2.mcp.course_design import _task_material_issue_payload
 from openl2.mcp.payloads import TaskValidationIssue
 
@@ -538,7 +550,7 @@ lessons:
     material_rules = {
         rule
         for rule in rules(level_dir)
-        if rule.startswith("task-exercise") or rule.startswith("task-exchange") or rule.startswith("task-scenario")
+        if rule.startswith(("task-exercise", "task-exchange", "task-scenario"))
     }
     assert material_rules == set()
 
@@ -1497,3 +1509,242 @@ lessons:
     )
 
     assert "task-annotation-nesting-non-slot" not in rules(level_dir)
+
+
+def _i_want_noun_analysis(noun: str) -> LinguisticAnalysis:
+    text = f"I want {noun}."
+    noun_start = len("I want ")
+    noun_end = noun_start + len(noun)
+    return LinguisticAnalysis(
+        text=text,
+        tokens=[
+            AnalysisToken(text="I", start=0, end=1, lemma="I", pos="PRON", dependency="nsubj", head_start=2),
+            AnalysisToken(text="want", start=2, end=6, lemma="want", pos="VERB", dependency="root"),
+            AnalysisToken(text=noun, start=noun_start, end=noun_end, lemma=noun, pos="NOUN", dependency="obj", head_start=2),
+            AnalysisToken(text=".", start=noun_end, end=noun_end + 1, lemma=".", pos="PUNCT", dependency="punct", head_start=2),
+        ],
+    )
+
+
+def _single_word_analysis(word: str, pos: str, punct: str = ".") -> LinguisticAnalysis:
+    text = f"{word}{punct}"
+    end = len(word)
+    return LinguisticAnalysis(
+        text=text,
+        tokens=[
+            AnalysisToken(text=word, start=0, end=end, lemma=word.lower(), pos=pos, dependency="root"),
+            AnalysisToken(text=punct, start=end, end=end + 1, lemma=punct, pos="PUNCT", dependency="punct", head_start=0),
+        ],
+    )
+
+
+def test_task_weaving_triage_inspector_uses_analysis_store_roles_and_is_not_registered_validator(
+    tmp_path: Path,
+) -> None:
+    level_dir = make_course(
+        tmp_path,
+        {
+            "cefr.a1.en.t1-intro": """task: cefr.a1.en.t1-intro
+outcome: request a drink
+lessons:
+- type: core
+  title: I want tea.
+  concepts:
+  - i-want-item
+  - hello
+  - tea
+  - water
+  - milk
+  exercises:
+  - id: ex-tea
+    type: presentation
+    presentation_concepts: [i-want-item, tea]
+    text: I want tea.
+    annotated_text: 'I want [tea](concept:tea).'
+    explanation: Use I want before a drink to request it.
+  - id: ex-hello
+    type: presentation
+    presentation_concepts: [hello]
+    text: Hello.
+    annotated_text: '[Hello](concept:hello).'
+    explanation: Use hello to greet someone.
+  - id: ex-water
+    type: utterance
+    text: I want water.
+    annotated_text: 'I want [water](concept:water).'
+  - id: ex-milk
+    type: presentation
+    presentation_concepts: [milk]
+    text: Milk.
+    annotated_text: '[Milk](concept:milk).'
+    explanation: Milk is a dairy drink.
+- type: perform
+  scenario:
+    title: Cafe counter
+    turns:
+    - role: server
+      text: Hello.
+      annotated_text: '[Hello](concept:hello).'
+    - role: learner
+      expect: I want tea.
+      expect_annotated_text: 'I want [tea](concept:tea).'
+""",
+            "cefr.a1.en.t2-followup": """task: cefr.a1.en.t2-followup
+outcome: respond to a follow-up offer
+lessons:
+- type: core
+  title: Anything else?
+  concepts:
+  - anything-else
+  exercises:
+  - id: ex-followup
+    type: presentation
+    presentation_concepts: [anything-else]
+    text: Anything else? Water.
+    annotated_text: '[Anything else](concept:anything-else)? [Water](concept:water).'
+    explanation: Ask whether someone wants something more.
+- type: perform
+  scenario:
+    title: Follow-up drink
+    turns:
+    - role: server
+      text: Anything else?
+      annotated_text: '[Anything else](concept:anything-else)?'
+    - role: learner
+      expect: Milk.
+      expect_annotated_text: '[Milk](concept:milk).'
+""",
+        },
+        order=["cefr.a1.en.t1-intro", "cefr.a1.en.t2-followup"],
+    )
+    concepts_path = level_dir.parent / "concepts.yaml"
+    concepts_path.write_text(
+        concepts_path.read_text(encoding="utf-8")
+        + """- name: Requests
+  kind: skill
+  skill:
+    type: construction
+    name: Request with I want
+  concepts:
+  - id: i-want-item
+    text: I want <item>
+    sense: state a desired item
+    pattern: verb -[obj]-> item; verb << item
+    verb: want
+    item: <NOUN>
+- name: Dairy
+  kind: lexical
+  concepts:
+  - {id: milk, text: milk, sense: white dairy drink, pos: noun}
+""",
+        encoding="utf-8",
+    )
+
+    ws = CourseWorkspace.from_level(level_dir)
+    ctx = resolve_level_context(level_dir)
+    resolver = CourseConceptReferenceResolver(ctx.target_inventory)
+    i_want_ref = resolver.resolve("i-want-item")
+    hello_ref = resolver.resolve("hello")
+    tea_ref = resolver.resolve("tea")
+    water_ref = resolver.resolve("water")
+    milk_ref = resolver.resolve("milk")
+
+    # 1. task-weaving is NOT a default registered validator (avoid Goodharting).
+    assert REGISTRY.get("task-weaving") is None
+    assert "task-weaving" not in {issue.rule for issue in run_validators(ws)}
+    assert "task-weaving" not in {issue.rule for issue in ws.issues(scope="all")}
+
+    # 2. Before saving LinguisticAnalysis predictions, missing_analysis_count > 0
+    # and the unbracketed UD-backed skill in perform is not resolved.
+    report_before = course_weaving_report(ws)
+    t1_before = report_before.all_tasks[0]
+    assert t1_before.missing_analysis_count == 6
+    assert report_before.missing_analysis_count > 0
+    assert i_want_ref not in t1_before.learner_production_refs
+    assert i_want_ref not in t1_before.skill_in_current_integrative
+
+    # Save LinguisticAnalysis predictions into AnalysisStore.
+    store = AnalysisStore(ws.course_dir)
+    store.save_predictions(
+        "en",
+        [
+            _i_want_noun_analysis("tea"),
+            _i_want_noun_analysis("water"),
+            _single_word_analysis("Hello", "INTJ"),
+            _single_word_analysis("Milk", "NOUN"),
+            LinguisticAnalysis(
+                text="Anything else?",
+                tokens=[
+                    AnalysisToken(text="Anything", start=0, end=8, lemma="anything", pos="PRON", dependency="root"),
+                    AnalysisToken(text="else", start=9, end=13, lemma="else", pos="ADV", dependency="advmod", head_start=0),
+                    AnalysisToken(text="?", start=13, end=14, lemma="?", pos="PUNCT", dependency="punct", head_start=0),
+                ],
+            ),
+            LinguisticAnalysis(
+                text="Anything else? Water.",
+                tokens=[
+                    AnalysisToken(text="Anything", start=0, end=8, lemma="anything", pos="PRON", dependency="root"),
+                    AnalysisToken(text="else", start=9, end=13, lemma="else", pos="ADV", dependency="advmod", head_start=0),
+                    AnalysisToken(text="?", start=13, end=14, lemma="?", pos="PUNCT", dependency="punct", head_start=0),
+                    AnalysisToken(text="Water", start=15, end=20, lemma="water", pos="NOUN", dependency="parataxis", head_start=0),
+                    AnalysisToken(text=".", start=20, end=21, lemma=".", pos="PUNCT", dependency="punct", head_start=15),
+                ],
+            ),
+        ],
+    )
+
+    report = course_weaving_report(ws)
+    assert report.missing_analysis_count == 0
+    t1, t2 = report.all_tasks
+    assert t1.missing_analysis_count == 0
+    assert t2.missing_analysis_count == 0
+
+    # Unbracketed UD-matched Skill in perform learner turn is now detected.
+    assert i_want_ref in t1.learner_production_refs
+    assert i_want_ref in t1.integrative_used_targets
+    assert i_want_ref in t1.skill_in_current_integrative
+    assert i_want_ref in t1.skill_in_learner_production
+
+    # 3. Learner production vs partner input roles are distinguished.
+    assert hello_ref in t1.partner_or_input_refs
+    assert hello_ref not in t1.learner_production_refs
+    assert hello_ref in t1.skill_in_current_integrative
+    assert hello_ref not in t1.skill_in_learner_production
+    assert tea_ref in t1.learner_production_refs
+    assert tea_ref not in t1.partner_or_input_refs
+
+    # Lexical triage candidates distinguish skill co-occurrence in core and downstream Spine uses.
+    cands = {c.concept_ref: c for c in t1.lexical_triage_candidates}
+    assert set(cands) == {water_ref, milk_ref}
+
+    water_cand = cands[water_ref]
+    assert water_cand.shares_task_skill_in_core is True
+    assert water_cand.shares_integrative_target_in_core is True
+    assert water_cand.downstream_exercise_uses == 1
+    assert water_cand.downstream_integrative_uses == 0
+    assert water_cand.sample_core_texts == ("I want water.",)
+    assert water_cand.reason == "absent_from_integrative"
+
+    milk_cand = cands[milk_ref]
+    assert milk_cand.shares_task_skill_in_core is False
+    assert milk_cand.shares_integrative_target_in_core is False
+    assert milk_cand.downstream_exercise_uses == 0
+    assert milk_cand.downstream_integrative_uses == 1
+    assert milk_cand.sample_core_texts == ("Milk.",)
+    assert milk_cand.reason == "isolated_in_core_and_absent_from_integrative"
+
+    assert t1.isolated_lexical_candidates == (milk_cand,)
+
+    # Single-task and level entrypoints honor explicit analysis_store.
+    sources = load_level_tasks(level_dir).tasks
+    lvl_summary = level_weaving_summary("a1", sources, inventory=ctx.target_inventory, analysis_store=store)
+    assert lvl_summary.missing_analysis_count == 0
+    assert lvl_summary.isolated_lexical_candidate_count == 1
+    single = analyze_task_weaving(
+        "a1",
+        sources[0],
+        inventory=ctx.target_inventory,
+        analysis_store=store,
+        downstream_sources=sources[1:],
+    )
+    assert single == t1

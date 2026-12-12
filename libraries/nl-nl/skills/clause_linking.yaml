@@ -16,6 +16,9 @@ concept_sets:
     a: <VERB|AUX|ADJ|NOUN>
     en: en
     b: <VERB|AUX|ADJ|NOUN>
+    practice: [a, en, b]
+    slots:
+      hoofdzin: a
   - id: clause-maar
     text: <hoofdzin> maar <hoofdzin>
     sense: twee zelfstandige mededelingen met een relevant contrast verbinden; beide
@@ -24,6 +27,9 @@ concept_sets:
     a: <VERB|AUX|ADJ|NOUN>
     maar: maar
     b: <VERB|AUX|ADJ|NOUN>
+    practice: [a, maar, b]
+    slots:
+      hoofdzin: a
 - name: Een reden met want of omdat verbinden
   kind: skill
   skill:
@@ -41,6 +47,10 @@ concept_sets:
     a: <VERB|AUX|ADJ|NOUN>
     want: want
     b: <VERB|AUX|ADJ|NOUN>
+    practice: [a, want, b]
+    slots:
+      hoofdzin: a
+      hoofdzin met reden: b
   - id: reason-omdat
     text: <hoofdzin> omdat <bijzin met reden>
     sense: de reden van de mededeling als bijzin met omdat geven
@@ -48,6 +58,10 @@ concept_sets:
     a: <VERB|AUX|ADJ|NOUN>
     omdat: omdat
     b: <VERB|AUX|ADJ|NOUN>
+    practice: [omdat, b]
+    slots:
+      hoofdzin: a
+      bijzin met reden: b
 - name: Een voorwaarde of terugkerende situatie met als verbinden
   kind: skill
   skill:
@@ -64,6 +78,9 @@ concept_sets:
     pattern: sub -[mark]-> als; als << sub
     als: als
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [als, sub]
+    slots:
+      voorwaarde: sub
   - id: habitual-als
     text: als <terugkerende situatie>
     sense: herhaald tijdskader voor een gewone handeling; eenvoudige bijzin met één
@@ -71,6 +88,9 @@ concept_sets:
     pattern: sub -[mark]-> als; als << sub
     als: als
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [als, sub]
+    slots:
+      terugkerende situatie: sub
 - name: Een doel met om te uitdrukken
   kind: skill
   skill:
@@ -89,6 +109,9 @@ concept_sets:
     om: om
     te: te
     inf: <VERB, VerbForm=Inf>
+    practice: [om, te, inf]
+    slots:
+      infinitief: inf
 - name: Betrekkelijke bijzinnen en indirecte vragen
   kind: skill
   skill:
@@ -107,6 +130,10 @@ concept_sets:
     head: <NOUN|PROPN>
     rel_die: die
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [rel_die, verb]
+    slots:
+      'de-woord': head
+      bijzin: verb
   - id: relative-dat-clause
     text: <het-woord> dat <bijzin>
     sense: een enkelvoudig het-woord nader bepalen met een betrekkelijke bijzin met
@@ -116,6 +143,10 @@ concept_sets:
     head: <NOUN|PROPN>
     rel_dat: dat
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [rel_dat, verb]
+    slots:
+      'het-woord': head
+      bijzin: verb
   - id: relative-waar-clause
     text: <plaats> waar <bijzin>
     sense: een plaats nader bepalen door te beschrijven wat daar gebeurt in een betrekkelijke
@@ -125,6 +156,10 @@ concept_sets:
     place: <NOUN|PROPN>
     rel_waar: waar
     verb: <VERB|AUX|ADJ|NOUN>
+    practice: [rel_waar, verb]
+    slots:
+      plaats: place
+      bijzin: verb
   - id: indirect-question-of
     text: weten/vragen of <bijzin>
     sense: een ja-neevraag inbedden met of en bijzinsvolgorde met de persoonsvorm
@@ -133,6 +168,9 @@ concept_sets:
     main: <VERB, lemma=weten|vragen|vertellen>
     of_c: of
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [main, of_c, sub]
+    slots:
+      bijzin: sub
   - id: indirect-question-wh
     text: weten/vragen wanneer/waar/waarom <bijzin>
     sense: een open vraag inbedden met een vraagwoord en bijzinsvolgorde met de persoonsvorm
@@ -152,6 +190,9 @@ concept_sets:
     waarom_w: waarom
     hoe_w: hoe
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [main, wanneer_w, waar_w, waarom_w, hoe_w, sub]
+    slots:
+      bijzin: sub
 - name: Bijzinnen van tegenstelling, tijd en voorwaarde
   kind: skill
   skill:
@@ -167,6 +208,10 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     hoewel_c: hoewel
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [hoewel_c, sub]
+    slots:
+      bijzin: sub
+      hoofdzin: main
   - id: time-contrast-terwijl
     text: terwijl <bijzin>
     sense: twee gelijktijdige of contrasterende handelingen verbinden met terwijl
@@ -174,6 +219,9 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     terwijl_c: terwijl
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [terwijl_c, sub]
+    slots:
+      bijzin: sub
   - id: time-before-after
     text: voordat/nadat <bijzin>
     sense: twee gebeurtenissen in de tijd ordenen met voordat of nadat
@@ -185,6 +233,9 @@ concept_sets:
     voordat_c: voordat
     nadat_c: nadat
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [voordat_c, nadat_c, sub]
+    slots:
+      bijzin: sub
   - id: condition-tenzij-zodra
     text: tenzij/zodra <bijzin>
     sense: een uitzondering uitdrukken met tenzij of een onmiddellijke opeenvolging
@@ -197,3 +248,6 @@ concept_sets:
     tenzij_c: tenzij
     zodra_c: zodra
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [tenzij_c, zodra_c, sub]
+    slots:
+      bijzin: sub

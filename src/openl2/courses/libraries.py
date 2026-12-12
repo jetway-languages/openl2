@@ -19,16 +19,70 @@ from .dependency_patterns import (
     PatternAlternatives,
     branch_roles,
     clauses,
+    is_lexical_feature_key,
+    match_dependencies,
     negative_clauses,
     ud_pos_constraint,
 )
-from .inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource
+from .inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource, PartOfSpeech
 from .io import load_yaml
 from .issues import Severity, ValidationIssue
+from .ud_predicates import parse_slot_features
 
 LIBRARY_MANIFEST_FILENAME = "library.yaml"
+LIBRARY_CONSTRUCTIONS_FILENAME = "constructions.yaml"
 _SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 _CONSTRAINT_RE = re.compile(r"^(\^|>=|==)?(\d+)(?:\.(\d+))?(?:\.(\d+))?$")
+
+
+class LexicalFeatureSpec(BaseModel):
+    """Closed-enum declaration for one intrinsic lexical feature in ``library.yaml``."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    values: tuple[str, ...] = Field(min_length=1)
+    pos: tuple[PartOfSpeech, ...] = ()
+
+    def model_post_init(self, __context: Any) -> None:
+        cleaned = tuple(v.strip() for v in self.values if v and v.strip())
+        if len(cleaned) != len(self.values) or len(set(cleaned)) != len(cleaned):
+            raise ValueError("LexicalFeatureSpec values must be non-empty and unique")
+        object.__setattr__(self, "values", cleaned)
+
+
+class ConstructionTemplate(BaseModel):
+    """Reusable declarative UD construction template declared in ``constructions.yaml``."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    id: str
+    params: tuple[str, ...] = Field(min_length=1)
+    pattern: str | PatternAlternatives
+    fixed_roles: dict[str, str] = Field(default_factory=dict)
+    practice: tuple[str, ...] = ()
+    slots: dict[str, str] = Field(default_factory=dict)
+
+    def model_post_init(self, __context: Any) -> None:
+        if not self.id or not self.id.strip():
+            raise ValueError("ConstructionTemplate id must be non-empty")
+        if len(set(self.params)) != len(self.params):
+            raise ValueError(f"ConstructionTemplate {self.id!r} has duplicate params")
+        overlap = set(self.params) & set(self.fixed_roles)
+        if overlap:
+            raise ValueError(
+                f"ConstructionTemplate {self.id!r} params overlap fixed_roles: {', '.join(sorted(overlap))}"
+            )
+        all_roles = set(self.params) | set(self.fixed_roles)
+        unknown_practice = [r for r in self.practice if r not in all_roles]
+        if unknown_practice:
+            raise ValueError(
+                f"ConstructionTemplate {self.id!r} has unknown practice role(s): {', '.join(unknown_practice)}"
+            )
+        unknown_slots = [r for r in self.slots.values() if r not in all_roles]
+        if unknown_slots:
+            raise ValueError(
+                f"ConstructionTemplate {self.id!r} has unknown slot target role(s): {', '.join(unknown_slots)}"
+            )
 
 
 class LibraryManifest(BaseModel):
@@ -41,6 +95,7 @@ class LibraryManifest(BaseModel):
     analyzer: AnalyzerConfig = Field(default_factory=AnalyzerConfig)
     description: str = ""
     closure_baseline_edges: tuple[ClosureBaselineEdge, ...] = ()
+    lexical_features: dict[str, LexicalFeatureSpec] = Field(default_factory=dict)
 
     def model_post_init(self, __context: Any) -> None:
         canonical = require_canonical_study_language_code(self.language)
@@ -205,6 +260,81 @@ def _extract_concept_sets(path: Path) -> list[dict[str, Any]]:
     return list(sets)
 
 
+def load_library_constructions(library_dir: Path) -> dict[str, ConstructionTemplate]:
+    """Load optional reusable construction templates from ``constructions.yaml``."""
+    path = Path(library_dir) / LIBRARY_CONSTRUCTIONS_FILENAME
+    if not path.is_file():
+        return {}
+    raw = load_yaml(path)
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: expected a YAML mapping with 'constructions'")
+    items = raw.get("constructions")
+    if items is None:
+        return {}
+    if not isinstance(items, list):
+        raise ValueError(f"{path}: 'constructions' must be a list")
+    registry: dict[str, ConstructionTemplate] = {}
+    for item in items:
+        template = ConstructionTemplate.model_validate(item)
+        if template.id in registry:
+            raise ValueError(f"{path}: duplicate construction id {template.id!r}")
+        registry[template.id] = template
+    return registry
+
+
+def _expand_construction(
+    concept: dict[str, Any],
+    constructions: dict[str, ConstructionTemplate],
+    shard: Path,
+) -> dict[str, Any]:
+    """Expand a ``construction: <id>`` reference into standard pattern/roles/practice/slots."""
+    cid = concept.get("construction")
+    if not cid:
+        return concept
+    if cid not in constructions:
+        raise ValueError(f"{shard}: concept {concept.get('id')!r} references unknown construction {cid!r}")
+    if concept.get("pattern"):
+        raise ValueError(
+            f"{shard}: concept {concept.get('id')!r} cannot specify both 'construction' and 'pattern'"
+        )
+    template = constructions[cid]
+    expanded = dict(concept)
+    expanded.pop("construction")
+    explicit_roles = expanded.pop("roles", None)
+    if explicit_roles is not None and not isinstance(explicit_roles, dict):
+        raise ValueError(f"{shard}: 'roles' on {concept.get('id')!r} must be a mapping")
+    supplied: dict[str, str] = {}
+    for param in template.params:
+        if param in expanded:
+            supplied[param] = str(expanded.pop(param))
+        elif explicit_roles and param in explicit_roles:
+            supplied[param] = str(explicit_roles[param])
+    missing = [p for p in template.params if p not in supplied]
+    if missing:
+        raise ValueError(
+            f"{shard}: concept {concept.get('id')!r} using construction {cid!r} is missing param(s): {', '.join(missing)}"
+        )
+    if explicit_roles:
+        extra_roles = set(explicit_roles) - set(template.params)
+        if extra_roles:
+            raise ValueError(
+                f"{shard}: concept {concept.get('id')!r} supplies unknown role(s) for construction {cid!r}: {', '.join(sorted(extra_roles))}"
+            )
+    merged_roles = {**template.fixed_roles, **supplied}
+    expanded["pattern"] = (
+        template.pattern.model_dump() if isinstance(template.pattern, PatternAlternatives) else template.pattern
+    )
+    expanded["roles"] = merged_roles
+    if "practice" not in expanded and template.practice:
+        expanded["practice"] = list(template.practice)
+    if template.slots:
+        user_slots = expanded.get("slots") or {}
+        expanded["slots"] = {**template.slots, **user_slots}
+    return expanded
+
+
 def load_library(
     library_dir: Path,
     *,
@@ -213,6 +343,7 @@ def load_library(
     """Load a language concept library into a validated authoring inventory source."""
     root = Path(library_dir).resolve()
     manifest = load_library_manifest(root)
+    constructions = load_library_constructions(root)
     if not is_analyzer_registered(manifest.analyzer.provider):
         known = ", ".join(registered_analyzers()) or "(none)"
         raise ValueError(
@@ -249,6 +380,7 @@ def load_library(
                     # Strip library-only metadata keys before passing to CourseInventoryAuthoringSource
                     # (aliases are preserved on the compiled concept for resolver & ProviderGraph lookup)
                     c_copy = {k: v for k, v in concept.items() if k not in {"frequency_rank"}}
+                    c_copy = _expand_construction(c_copy, constructions, shard)
                     cleaned_concepts.append(c_copy)
                 else:
                     cleaned_concepts.append(concept)
@@ -466,6 +598,18 @@ def _skill_pattern_warnings(root: Path, compiled: Any) -> list[ValidationIssue]:
             roles = concept.roles or {}
             if not pattern or not roles:
                 continue
+
+            if not getattr(concept, "practice", ()):
+                warnings.append(
+                    ValidationIssue(
+                        severity=Severity.WARN,
+                        rule="library-skill-missing-practice",
+                        location=str(root),
+                        message=(
+                            f"Skill concept {cid!r} declares a UD pattern without explicit 'practice:' roles."
+                        ),
+                    )
+                )
 
             # 1. Library UD roles must use UPOS tags or literals, never course-local provider set names.
             for role_name, spec in roles.items():
@@ -692,7 +836,267 @@ def _expression_decomposability_warnings(root: Path) -> list[ValidationIssue]:
     return warnings
 
 
-def validate_library(library_dir: Path) -> tuple[LibraryManifest | None, list[ValidationIssue]]:
+def validate_lexical_features(location: Path, manifest: LibraryManifest, compiled: Any) -> list[ValidationIssue]:
+    """Validate lexical Concept features and Skill pattern lexical feature constraints against ``library.yaml``."""
+    return _lexical_feature_issues(location, manifest, compiled)
+
+
+def validate_authoring_lexical_features(
+    location: Path,
+    manifest: LibraryManifest,
+    source: CourseInventoryAuthoringSource,
+) -> list[ValidationIssue]:
+    """Validate lexical ``features:`` on an authoring source (e.g., ``local_concepts.yaml``) without compiling."""
+    issues: list[ValidationIssue] = []
+    declared = manifest.lexical_features
+    for cs in source.concept_sets:
+        for concept in cs.concepts:
+            if isinstance(concept, str):
+                continue
+            feats = getattr(concept, "features", None) or {}
+            cid = getattr(concept, "id", None) or getattr(concept, "text", "<unnamed>")
+            for key, value in feats.items():
+                spec = declared.get(key)
+                if spec is None:
+                    issues.append(
+                        ValidationIssue(
+                            severity=Severity.ERROR,
+                            rule="library-lexical-feature-undeclared",
+                            location=str(location),
+                            message=(
+                                f"Lexical concept {cid!r} sets undeclared feature {key!r}; "
+                                "declare it under 'lexical_features' in library.yaml."
+                            ),
+                        )
+                    )
+                    continue
+                if value not in spec.values:
+                    issues.append(
+                        ValidationIssue(
+                            severity=Severity.ERROR,
+                            rule="library-lexical-feature-invalid-value",
+                            location=str(location),
+                            message=(
+                                f"Lexical concept {cid!r} sets {key}={value!r}, "
+                                f"expected one of: {', '.join(spec.values)}."
+                            ),
+                        )
+                    )
+                cpos = getattr(concept, "pos", None)
+                if spec.pos and cpos and cpos not in spec.pos:
+                    issues.append(
+                        ValidationIssue(
+                            severity=Severity.ERROR,
+                            rule="library-lexical-feature-pos-mismatch",
+                            location=str(location),
+                            message=(
+                                f"Lexical concept {cid!r} (pos={cpos!r}) uses feature {key!r} "
+                                f"restricted to pos: {', '.join(spec.pos)}."
+                            ),
+                        )
+                    )
+    return issues
+
+
+def _lexical_feature_issues(root: Path, manifest: LibraryManifest, compiled: Any) -> list[ValidationIssue]:
+    """Validate lexical Concept features and Skill pattern lexical feature constraints against ``library.yaml``."""
+    issues: list[ValidationIssue] = []
+    declared = manifest.lexical_features
+
+    for concept in compiled.concepts:
+        feats = getattr(concept, "features", None) or {}
+        cid = concept.authoring_id or concept.key
+        for key, value in feats.items():
+            spec = declared.get(key)
+            if spec is None:
+                issues.append(
+                    ValidationIssue(
+                        severity=Severity.ERROR,
+                        rule="library-lexical-feature-undeclared",
+                        location=str(root),
+                        message=(
+                            f"Lexical concept {cid!r} sets undeclared feature {key!r}; "
+                            "declare it under 'lexical_features' in library.yaml."
+                        ),
+                    )
+                )
+                continue
+            if value not in spec.values:
+                issues.append(
+                    ValidationIssue(
+                        severity=Severity.ERROR,
+                        rule="library-lexical-feature-invalid-value",
+                        location=str(root),
+                        message=(
+                            f"Lexical concept {cid!r} sets {key}={value!r}, "
+                            f"expected one of: {', '.join(spec.values)}."
+                        ),
+                    )
+                )
+            if spec.pos and concept.pos and concept.pos not in spec.pos:
+                issues.append(
+                    ValidationIssue(
+                        severity=Severity.ERROR,
+                        rule="library-lexical-feature-pos-mismatch",
+                        location=str(root),
+                        message=(
+                            f"Lexical concept {cid!r} (pos={concept.pos!r}) uses feature {key!r} "
+                            f"restricted to pos: {', '.join(spec.pos)}."
+                        ),
+                    )
+                )
+
+    for skill in compiled.skills:
+        for concept in skill.concepts:
+            cid = concept.authoring_id or concept.key
+            roles = concept.roles or {}
+            for role_name, role_spec in roles.items():
+                slot = SLOT.fullmatch(role_spec.strip())
+                if slot is None:
+                    continue
+                for key, _neg, expected in parse_slot_features(slot[2]):
+                    if not is_lexical_feature_key(key):
+                        continue
+                    spec = declared.get(key)
+                    if spec is None:
+                        issues.append(
+                            ValidationIssue(
+                                severity=Severity.ERROR,
+                                rule="library-lexical-feature-undeclared",
+                                location=str(root),
+                                message=(
+                                    f"Skill concept {cid!r} role {role_name!r} references undeclared "
+                                    f"lexical feature {key!r}."
+                                ),
+                            )
+                        )
+                        continue
+                    invalid_opts = [opt for opt in expected.split("|") if opt not in spec.values]
+                    if invalid_opts:
+                        issues.append(
+                            ValidationIssue(
+                                severity=Severity.ERROR,
+                                rule="library-lexical-feature-invalid-value",
+                                location=str(root),
+                                message=(
+                                    f"Skill concept {cid!r} role {role_name!r} checks invalid value(s) "
+                                    f"{', '.join(invalid_opts)} for {key!r} (allowed: {', '.join(spec.values)})."
+                                ),
+                            )
+                        )
+    return issues
+
+
+def validate_skill_examples(
+    compiled: Any,
+    *,
+    language: str,
+    analyze_fn: Any,
+    location: str = "",
+) -> list[ValidationIssue]:
+    """Run inline ``examples.matches`` / ``examples.near_misses`` checks against ``analyze_fn``."""
+    issues: list[ValidationIssue] = []
+    pos_compat = {
+        "noun": {"NOUN", "PROPN"},
+        "verb": {"VERB", "AUX"},
+        "adjective": {"ADJ"},
+        "adverb": {"ADV"},
+        "pronoun": {"PRON"},
+        "determiner": {"DET"},
+        "preposition": {"ADP"},
+        "conjunction": {"CCONJ", "SCONJ"},
+    }
+    lexical_by_text: dict[str, list[tuple[str, str | None, dict[str, str]]]] = {}
+    lexical_features: dict[str, dict[str, str]] = {}
+    for concept in compiled.concepts:
+        ref = f"concept:{concept.key}"
+        feats = dict(getattr(concept, "features", None) or {})
+        if feats:
+            lexical_features[ref] = feats
+        cpos = getattr(concept, "pos", None)
+        cpos_str = cpos.value if hasattr(cpos, "value") else cpos
+        lexical_by_text.setdefault(concept.text.casefold(), []).append((ref, cpos_str, feats))
+
+    def _occurrences_for(analysis: Any) -> set[tuple[int, int, str]]:
+        occs: set[tuple[int, int, str]] = set()
+        for tok in analysis.tokens:
+            for probe in (tok.text.casefold(), (tok.lemma or "").casefold()):
+                if not probe:
+                    continue
+                hits = [
+                    ref
+                    for ref, cpos_str, _ in lexical_by_text.get(probe, ())
+                    if not cpos_str or tok.pos in pos_compat.get(cpos_str, {tok.pos})
+                ]
+                if hits:
+                    for ref in hits:
+                        occs.add((tok.start, tok.end, ref))
+                    break
+        return occs
+
+    for skill in compiled.skills:
+        for concept in skill.concepts:
+            examples = getattr(concept, "examples", None)
+            if examples is None or not concept.pattern or not concept.roles:
+                continue
+            cid = concept.authoring_id or concept.key
+            ref = f"concept:{skill.key}.{concept.key}"
+            for sentence in examples.matches:
+                analysis = analyze_fn(sentence)
+                if hasattr(analysis, "analysis"):
+                    analysis = analysis.analysis
+                occs = _occurrences_for(analysis)
+                found = match_dependencies(
+                    ref,
+                    concept,
+                    None,
+                    analysis,
+                    None,
+                    occs,
+                    language=language,
+                    lexical_features=lexical_features,
+                )
+                if not found:
+                    issues.append(
+                        ValidationIssue(
+                            severity=Severity.ERROR,
+                            rule="library-skill-example-missed",
+                            location=location,
+                            message=f"Skill concept {cid!r} did not match required example: {sentence!r}",
+                        )
+                    )
+            for sentence in examples.near_misses:
+                analysis = analyze_fn(sentence)
+                if hasattr(analysis, "analysis"):
+                    analysis = analysis.analysis
+                occs = _occurrences_for(analysis)
+                found = match_dependencies(
+                    ref,
+                    concept,
+                    None,
+                    analysis,
+                    None,
+                    occs,
+                    language=language,
+                    lexical_features=lexical_features,
+                )
+                if found:
+                    issues.append(
+                        ValidationIssue(
+                            severity=Severity.ERROR,
+                            rule="library-skill-example-near-miss-matched",
+                            location=location,
+                            message=f"Skill concept {cid!r} unexpectedly matched near-miss example: {sentence!r}",
+                        )
+                    )
+    return issues
+
+
+def validate_library(
+    library_dir: Path,
+    *,
+    analyze_fn: Any | None = None,
+) -> tuple[LibraryManifest | None, list[ValidationIssue]]:
     """Run Tier-1 library validation: manifest, analyzer, schema, UD patterns, unique IDs, graph closure."""
     root = Path(library_dir).resolve()
     issues: list[ValidationIssue] = []
@@ -737,10 +1141,13 @@ def validate_library(library_dir: Path) -> tuple[LibraryManifest | None, list[Va
         return manifest, issues
 
     issues.extend(_missing_id_issues(root))
+    issues.extend(_lexical_feature_issues(root, manifest, compiled))
     issues.extend(_expression_decomposability_warnings(root))
     issues.extend(_skill_signature_warnings(root, language=manifest.language))
     issues.extend(_skill_pattern_warnings(root, compiled))
     issues.extend(_skill_metadata_warnings(root, language=manifest.language))
+    if analyze_fn is not None:
+        issues.extend(validate_skill_examples(compiled, language=manifest.language, analyze_fn=analyze_fn, location=str(root)))
     return manifest, issues
 
 
@@ -760,7 +1167,7 @@ def library_revision(library_dir: Path) -> str:
     """Compute a deterministic content revision hash over a library manifest and all concept shards."""
     root = Path(library_dir).resolve()
     digest = hashlib.sha256()
-    paths = [root / LIBRARY_MANIFEST_FILENAME, *library_concept_files(root)]
+    paths = [root / LIBRARY_MANIFEST_FILENAME, root / LIBRARY_CONSTRUCTIONS_FILENAME, *library_concept_files(root)]
     for path in paths:
         if not path.is_file():
             continue

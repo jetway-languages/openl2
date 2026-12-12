@@ -2112,7 +2112,7 @@ def _issue_subject(issue: ValidationIssue) -> tuple[str, str]:
     object_ref = str(details.get("object_ref") or issue.location or "").strip()
     if ":" in object_ref:
         object_type, object_id = object_ref.split(":", 1)
-        if object_type in {"concept", "skill", "concept_set", "skill_cluster", "task", "lesson", "exercise", "task_material"}:
+        if object_type in {"concept", "skill", "concept_set", "skill_cluster", "task", "vocab_pack", "lesson", "exercise", "task_material"}:
             return object_type, unquote(object_id)
     for key in ("task_id", "first_task", "second_task", "owner_task", "expected", "actual"):
         value = details.get(key)
@@ -3603,7 +3603,7 @@ def _canonical_audit_finding_payload(
 
 def _finding_in_level(finding: dict[str, Any], level: str) -> bool:
     parts = str(finding.get("check_id") or "").split(":")
-    if parts[0] not in {"task", "task_material", "lesson", "exercise", "level"}:
+    if parts[0] not in {"task", "vocab_pack", "level"}:
         return True
     return len(parts) > 1 and unquote(parts[1]).casefold() == level.casefold()
 
@@ -5381,19 +5381,8 @@ def _apply_edit_task_patch(
     fresh_workspace = CourseWorkspace(workspace.course_dir, focus=workspace.focus, language=workspace.language)
     affected_checks = {
         "task": {audit_checks.task_check_id(fresh_workspace.focus, canonical_task_id)},
-        "task_material": {audit_checks.task_material_check_id(fresh_workspace.focus, canonical_task_id)},
         "level": {audit_checks.level_check_id(fresh_workspace.focus)},
         "course": {audit_checks.course_check_id()},
-        "lesson": {
-            check_id
-            for check_id in audit_checks.check_ids_for_scope(fresh_workspace, "lesson", levels=(fresh_workspace.focus,))
-            if f":{canonical_task_id}:" in unquote(check_id)
-        },
-        "exercise": {
-            check_id
-            for check_id in audit_checks.check_ids_for_scope(fresh_workspace, "exercise", levels=(fresh_workspace.focus,))
-            if f":{canonical_task_id}:" in unquote(check_id)
-        },
     }
     if refactor is not None:
         refactor = task_refactors.record_operation(

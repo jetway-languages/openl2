@@ -12,12 +12,14 @@ concept_sets:
     left: <NOUN|PROPN|PRON|VERB|ADJ|ADV>
     link: and
     right: <NOUN|PROPN|PRON|VERB|ADJ|ADV>
+    practice: [link]
   - id: coordinate-noun-phrases-or
     text: <phrase> or <phrase>
     pattern: left -[conj]-> right; right -[cc]-> coordinator; left << coordinator; coordinator << right
     left: <NOUN|PROPN|PRON|VERB|ADJ|ADV|ADP>
     coordinator: or
     right: <NOUN|PROPN|PRON|VERB|ADJ|ADV|ADP>
+    practice: [coordinator]
 - name: Giving a reason with because
   kind: skill
   skill:
@@ -31,6 +33,7 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     because_c: because
     reason: <VERB|AUX|ADJ|NOUN>
+    practice: [because_c]
 - name: Defining relative clauses
   kind: skill
   skill:
@@ -39,58 +42,27 @@ concept_sets:
   concepts:
   - id: subject-relative-who
     text: who
-    sense: defining relative clause with a human antecedent as subject of who followed by an agreeing
-      finite verb; who cannot be omitted
-    pattern:
-      any_of:
-      - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
-        relative << singularform
-      - plural -[acl:relcl]-> pluralform; pluralform -[nsubj]-> relative; plural << relative; relative
-        << pluralform
-      - head -[acl:relcl]-> pastform; pastform -[nsubj]-> relative; head << relative; relative << pastform
-    head: <NOUN|PROPN|PRON>
+    sense: defining relative clause with a human antecedent as subject of who followed by an agreeing finite
+      verb; who cannot be omitted
+    construction: en.defining-relative-clause
     relative: who
-    singular: <NOUN|PROPN|PRON, effective_number=Sing>
-    singularform: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
-    plural: <NOUN|PROPN|PRON, effective_number=Plur>
-    pluralform: <VERB, VerbForm=Fin, Tense=Pres>
-    pastform: <VERB, VerbForm=Fin, Tense=Past>
+    examples:
+      matches:
+      - The teacher who lives nearby arrived early.
+      near_misses:
+      - The book which sits on the desk is mine.
   - id: subject-relative-which
     text: which
     sense: defining relative clause with a non-human antecedent as subject of which followed by an agreeing
       finite verb; which cannot be omitted
-    pattern:
-      any_of:
-      - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
-        relative << singularform
-      - plural -[acl:relcl]-> pluralform; pluralform -[nsubj]-> relative; plural << relative; relative
-        << pluralform
-      - head -[acl:relcl]-> pastform; pastform -[nsubj]-> relative; head << relative; relative << pastform
-    head: <NOUN|PROPN|PRON>
+    construction: en.defining-relative-clause
     relative: which
-    singular: <NOUN|PROPN|PRON, effective_number=Sing>
-    singularform: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
-    plural: <NOUN|PROPN|PRON, effective_number=Plur>
-    pluralform: <VERB, VerbForm=Fin, Tense=Pres>
-    pastform: <VERB, VerbForm=Fin, Tense=Past>
   - id: subject-relative-that
     text: that
     sense: defining relative clause with an antecedent as subject of that followed by an agreeing finite
       verb; that cannot be omitted
-    pattern:
-      any_of:
-      - singular -[acl:relcl]-> singularform; singularform -[nsubj]-> relative; singular << relative;
-        relative << singularform
-      - plural -[acl:relcl]-> pluralform; pluralform -[nsubj]-> relative; plural << relative; relative
-        << pluralform
-      - head -[acl:relcl]-> pastform; pastform -[nsubj]-> relative; head << relative; relative << pastform
-    head: <NOUN|PROPN|PRON>
+    construction: en.defining-relative-clause
     relative: that
-    singular: <NOUN|PROPN|PRON, effective_number=Sing>
-    singularform: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
-    plural: <NOUN|PROPN|PRON, effective_number=Plur>
-    pluralform: <VERB, VerbForm=Fin, Tense=Pres>
-    pastform: <VERB, VerbForm=Fin, Tense=Past>
   - id: object-relative-zero
     text: <noun phrase> <subject> <verb>
     sense: defining relative clause with an omitted relative object pronoun before an overt subject and
@@ -100,6 +72,11 @@ concept_sets:
     head: <NOUN|PROPN|PRON>
     predicate: <VERB, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON|NUM>
+    practice: [head, subject, predicate]
+    slots:
+      noun phrase: head
+      subject: subject
+      verb: predicate
   - id: object-relative-that
     text: <noun phrase> that <subject> <verb>
     sense: defining relative clause with relative object that before an overt subject and finite verb
@@ -109,6 +86,11 @@ concept_sets:
     predicate: <VERB, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON|NUM>
     relative: that
+    practice: [relative]
+    slots:
+      noun phrase: head
+      subject: subject
+      verb: predicate
   - id: object-relative-which
     text: <noun phrase> which <subject> <verb>
     sense: defining relative clause with relative object which before an overt subject and finite verb
@@ -118,6 +100,11 @@ concept_sets:
     predicate: <VERB, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON|NUM>
     relative: which
+    practice: [relative]
+    slots:
+      noun phrase: head
+      subject: subject
+      verb: predicate
 - name: First conditional
   kind: skill
   skill:
@@ -132,6 +119,7 @@ concept_sets:
     subject: <NOUN|PROPN|PRON|NUM>
     will: will
     consequence: <VERB, VerbForm=Inf>
+    practice: [will, consequence]
 - name: Time clauses
   kind: skill
   skill:
@@ -150,6 +138,7 @@ concept_sets:
     marker: when
     subordinate: <VERB|ADJ|NOUN|PROPN|PRON|NUM>
     main: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [marker]
   - id: while-clause-clause
     text: while <background clause>, <main clause>
     decomposition: '[while](concept:while) <background clause>, <main clause>'
@@ -158,6 +147,10 @@ concept_sets:
     marker: while
     subordinate: <VERB|ADJ|NOUN|PROPN|PRON|ADV|ADP>
     main: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [marker]
+    slots:
+      background clause: subordinate
+      main clause: main
   - id: before-time-clause
     text: before clause
     sense: places the main event earlier than the event described in the following clause
@@ -165,6 +158,7 @@ concept_sets:
     marker: before
     subordinate: <VERB|ADJ|NOUN|PROPN|PRON|ADV|ADP>
     main: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [marker]
   - id: after-time-clause
     text: after clause
     sense: places the main event later than the event described in the following clause
@@ -172,6 +166,7 @@ concept_sets:
     marker: after
     subordinate: <VERB|ADJ|NOUN|PROPN|PRON>
     main: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [marker]
 - name: Practical consequences
   kind: skill
   skill:
@@ -190,6 +185,10 @@ concept_sets:
     cause: <VERB|ADJ|NOUN|PROPN|PRON>
     connector: so
     effect: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [connector]
+    slots:
+      clause: cause
+      consequence: effect
 - name: Reported content clauses
   kind: skill
   skill:
@@ -205,6 +204,9 @@ concept_sets:
     verb: <VERB>
     marker: that
     content: <VERB|ADJ|NOUN|PROPN|PRON>
+    practice: [verb, marker]
+    slots:
+      clause: content
   - id: report-tell-clause
     text: <recipient> that <clause>
     sense: introduces reported speech content after tell with its required recipient
@@ -218,6 +220,10 @@ concept_sets:
     marker: that
     content: <VERB|ADJ|NOUN|PROPN|PRON>
     recipient: <NOUN|PROPN|PRON>
+    practice: [verb, recipient, marker]
+    slots:
+      recipient: recipient
+      clause: content
   - id: report-tell-without-that
     text: Recipient clause
     sense: Tell a listener what someone said using a complete reported clause after the recipient. In
@@ -229,6 +235,7 @@ concept_sets:
     verb: <VERB>
     content: <VERB|ADJ|NOUN|PROPN|PRON>
     recipient: <NOUN|PROPN|PRON>
+    practice: [verb, recipient]
 - name: Attributing direct speech
   kind: skill
   skill:
@@ -245,6 +252,7 @@ concept_sets:
     report: say/says/said/ask/asks/asked/tell/tells/told
     quotation: <VERB|ADJ|NOUN|PROPN|PRON|INTJ>
     speaker: <NOUN|PROPN|PRON>
+    practice: [report]
 - name: Stating a possible condition
   kind: skill
   skill:
@@ -262,6 +270,7 @@ concept_sets:
     condition: <VERB|ADJ|NOUN|PROPN|PRON>
     consequence: <VERB|ADJ|NOUN|PROPN|PRON>
     question: '?'
+    practice: [marker]
 - name: Embedded wh- and if/whether questions
   kind: skill
   skill:
@@ -282,6 +291,9 @@ concept_sets:
     recipient: <PRON|NOUN|PROPN>
     reason: why
     pred: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [reason, pred]
+    slots:
+      statement: pred
   - id: embedded-if-whether-question
     text: ask/know if/whether <statement>
     sense: embed a yes/no question using if or whether with statement word order
@@ -293,6 +305,9 @@ concept_sets:
     if_m: if
     whether_m: whether
     pred: <VERB|AUX|ADJ|NOUN|ADV>
+    practice: [if_m, whether_m]
+    slots:
+      statement: pred
   - id: embedded-wh-question
     text: know/tell where/when/what/how <statement>
     sense: embed an information question using statement word order after the question word
@@ -305,6 +320,9 @@ concept_sets:
     subj: <NOUN|PROPN|PRON>
     cop: <AUX, lemma=be>
     pred: <VERB|AUX|ADJ|NOUN>
+    practice: [wh, subj, cop, pred]
+    slots:
+      statement: pred
 - name: Second conditional and condition linkers
   kind: skill
   skill:
@@ -326,6 +344,11 @@ concept_sets:
     would_m: would
     could_m: could
     main: <VERB|AUX|ADJ|NOUN>
+    practice: [if_word, cond, would_m, could_m, main]
+    slots:
+      subject: subj
+      past: cond
+      verb: main
   - id: second-conditional-would-could
     text: <subject> would/could <verb> if <clause>
     sense: state a hypothetical result followed by its if-condition
@@ -341,6 +364,11 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     if_word: if
     cond: <VERB|AUX|ADJ|NOUN>
+    practice: [would_m, could_m, main, if_word]
+    slots:
+      subject: subj
+      verb: main
+      clause: cond
   - id: condition-unless
     text: <clause> unless <clause>
     sense: state an exception meaning if not
@@ -348,6 +376,7 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     unless_word: unless
     cond: <VERB|AUX|ADJ|NOUN>
+    practice: [unless_word]
   - id: time-as-soon-as
     text: as soon as <clause>
     sense: link two actions where the second happens immediately after the first
@@ -357,6 +386,9 @@ concept_sets:
     soon: soon
     as2: as
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [as1, soon, as2]
+    slots:
+      clause: sub
   - id: time-until-once
     text: <clause> until/once <clause>
     sense: connect an action to its endpoint or trigger using until or once
@@ -368,6 +400,7 @@ concept_sets:
     until_c: until
     once_c: once
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [until_c, once_c]
 - name: Concession, contrast, and degree results
   kind: skill
   skill:
@@ -387,6 +420,7 @@ concept_sets:
     although_c: although
     though_c: though
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [although_c, though_c]
   - id: concession-even-though
     text: even though <clause>, <clause>
     sense: introduce an emphatic concession contrasting with the main clause
@@ -395,6 +429,7 @@ concept_sets:
     even_adv: even
     though_conj: though
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [even_adv, though_conj]
   - id: contrast-while
     text: <clause> while <clause>
     sense: contrast two facts or simultaneous situations using while
@@ -402,6 +437,7 @@ concept_sets:
     main: <VERB|AUX|ADJ|NOUN>
     while_conj: while
     sub: <VERB|AUX|ADJ|NOUN>
+    practice: [while_conj]
   - id: too-adj-to-verb
     text: too <adjective> to <verb>
     sense: express that an excessive degree prevents an action
@@ -411,6 +447,10 @@ concept_sets:
     adj: <ADJ|ADV>
     to_part: to
     verb: <VERB, VerbForm=Inf>
+    practice: [too_adv, adj, to_part, verb]
+    slots:
+      adjective: adj
+      verb: verb
   - id: adj-enough-to-verb
     text: <adjective> enough to <verb>
     sense: express that a degree is sufficient for an action
@@ -420,6 +460,10 @@ concept_sets:
     enough_adv: enough
     to_part: to
     verb: <VERB, VerbForm=Inf>
+    practice: [adj, enough_adv, to_part, verb]
+    slots:
+      adjective: adj
+      verb: verb
   - id: so-adj-that-clause
     text: so <adjective> that <clause>
     sense: link a high degree of a quality to its result clause
@@ -429,6 +473,10 @@ concept_sets:
     adj: <ADJ|ADV>
     that_conj: that
     res_clause: <VERB|AUX|ADJ|NOUN>
+    practice: [so_adv, adj, that_conj]
+    slots:
+      adjective: adj
+      clause: res_clause
 - name: Past modals and reported speech
   kind: skill
   skill:
@@ -446,6 +494,10 @@ concept_sets:
     should_aux: should
     have_aux: have
     verb: <VERB, VerbForm=Part>
+    practice: [should_aux, have_aux, verb]
+    slots:
+      subject: subj
+      past participle: verb
   - id: modal-have-past-deduction
     text: <subject> must/might/could have <past participle>
     sense: make a logical deduction or guess about a past event
@@ -466,6 +518,10 @@ concept_sets:
     may_m: may
     have_aux: have
     verb: <VERB, VerbForm=Part>
+    practice: [must_m, might_m, could_m, may_m, have_aux, verb]
+    slots:
+      subject: subj
+      past participle: verb
   - id: reported-speech-said-told
     text: <subject> said that <past clause>
     sense: report what someone stated using said/told with a content clause
@@ -473,6 +529,10 @@ concept_sets:
     speaker: <NOUN|PROPN|PRON>
     say: <VERB, lemma=say|tell, Tense=Past>
     reported: <VERB|AUX|ADJ|NOUN>
+    practice: [say, reported]
+    slots:
+      subject: speaker
+      past clause: reported
   - id: reported-request-told-asked-to
     text: <subject> asked/told <person> to <verb>
     sense: report a request or instruction using asked/told + object + to-infinitive
@@ -483,6 +543,11 @@ concept_sets:
     recipient: <PRON|NOUN|PROPN>
     to_part: to
     action: <VERB, VerbForm=Inf>
+    practice: [report, recipient, to_part, action]
+    slots:
+      subject: speaker
+      person: recipient
+      verb: action
   - id: causative-let-make
     text: let/make <person> <verb>
     sense: express permission or causation using let or make + object + bare infinitive
@@ -500,3 +565,7 @@ concept_sets:
     made_v: made
     person: <PRON|NOUN|PROPN>
     action: <VERB, VerbForm=Inf>
+    practice: [let_v, lets_v, make_v, makes_v, made_v, person, action]
+    slots:
+      person: person
+      verb: action

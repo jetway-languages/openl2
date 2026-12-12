@@ -7,10 +7,18 @@ import httpx
 import pytest
 
 from openl2.courses.analysis_store import AnalysisStore
+from openl2.courses.audit_checks import (
+    AuditCheckResult,
+    check_ids_for_scope,
+    clear_audit_state,
+    prepare_audit_check,
+    submit_audit_result,
+)
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
 from openl2.courses.task_material_text import collect_annotations, parse_annotated_text, render_nodes
+from openl2.courses.workspace import CourseWorkspace
 from openl2.plugins.jetway.sync import (
     JetwayCourseRegistrationResult,
     SKILL_TYPE_MAP,
@@ -194,7 +202,16 @@ def make_publishable_level(tmp_path: Path) -> Path:
         AnalysisStore(level_dir.parent).save_prediction("en", LinguisticAnalysis(text=surface, tokens=tokens))
     inventory_path.write_text(yaml.safe_dump(inventory, sort_keys=False))
     task_path.write_text(yaml.safe_dump(task, sort_keys=False))
+    _attest_task_audits(level_dir.parent)
     return level_dir
+
+
+def _attest_task_audits(course_dir: Path) -> None:
+    ws = CourseWorkspace(course_dir)
+    for scope in ("task", "vocab_pack"):
+        for cid in check_ids_for_scope(ws, scope):
+            prepared = prepare_audit_check(ws, cid)
+            submit_audit_result(ws, AuditCheckResult(check_id=cid, expected_revision=prepared.revision))
 
 
 @pytest.mark.parametrize("target_count", [8])
@@ -236,6 +253,7 @@ def test_publication_accepts_reasoned_concept_dose_override(monkeypatch, tmp_pat
     owner = task if scope == "task" else core
     owner["concept_dose_override"] = {"minimum": 3, "reason": "A complete focused greeting set."}
     path.write_text(yaml.safe_dump(task, sort_keys=False))
+    _attest_task_audits(level_dir.parent)
 
     def stop_at_auth(*args, **kwargs):
         raise RuntimeError("publication-ready")
@@ -533,6 +551,7 @@ def test_register_course_to_jetway_uploads_complete_semantic_source(monkeypatch,
     level_dir = make_publishable_level(tmp_path)
     if level_title:
         write_yaml(level_dir / "level.yaml", f"exit_criteria:\n  title: {level_title}\n")
+        _attest_task_audits(level_dir.parent)
     source_imports: list[dict] = []
     monkeypatch.setenv("JETWAY_API_TOKEN", "token")
 
@@ -589,6 +608,7 @@ def test_implicit_level_is_not_published_as_a_learner_level(monkeypatch, tmp_pat
     level_dir.rmdir()
     if level_title:
         write_yaml(track_root / "level.yaml", f"exit_criteria:\n  title: {level_title}\n")
+    _attest_task_audits(track_root)
     payloads: list[dict] = []
 
     def capture(*args, **kwargs) -> dict:
@@ -884,6 +904,21 @@ def test_course_publish_omits_future_levels_without_tasks(monkeypatch, tmp_path:
     assert [level["key"] for level in payloads[0]["levels"]] == ["a1"]
 
 
+def test_publication_rejects_unaudited_or_stale_task_before_authentication(monkeypatch, tmp_path: Path) -> None:
+    level_dir = make_publishable_level(tmp_path)
+    clear_audit_state(level_dir.parent)
+    monkeypatch.setattr("openl2.plugins.jetway.sync._resolve_jetway_auth", lambda *a, **k: pytest.fail("must not authenticate"))
+    monkeypatch.setattr("openl2.plugins.jetway.sync.publish_course_source", lambda *a, **k: pytest.fail("must not publish"))
+    with pytest.raises(ValueError, match="course.audit_check_pending"):
+        register_course_to_jetway(level_dir.parent, api_base_url="http://api.test")
+
+    _attest_task_audits(level_dir.parent)
+    task_path = level_dir / "tasks" / "first-greetings.yaml"
+    task_path.write_text(task_path.read_text().replace("greet someone", "greet a neighbor"))
+    with pytest.raises(ValueError, match="course.audit_check_stale"):
+        register_course_to_jetway(level_dir.parent, api_base_url="http://api.test")
+
+
 @pytest.mark.parametrize("options", [
     {"visibility": "private"},
     {"local_preview_through": "a1", "visibility": "public"},
@@ -1043,3 +1078,30 @@ concept_sets:
     payload = course_inventory_payload(resolve_level_context(level_dir))
     exported = payload["skills"][0]["concepts"][0]
     assert exported["phrase"] == "Causal clauses with weil"
+
+
+def test_jetway_export_carries_lexical_features_explicit_practice_and_recognition_evidence() -> None:
+    openl2_root = Path(__file__).resolve().parents[1]
+    ctx = resolve_level_context(openl2_root / "courses" / "cefr" / "en" / "a2")
+    payload = course_inventory_payload(ctx)
+
+    lexical_by_key = {item["key"]: item for item in payload["lexical_concepts"]}
+    assert lexical_by_key["rice"]["features"] == {"countability": "uncountable"}
+    assert lexical_by_key["apple"]["features"] == {"countability": "countable"}
+
+    # Explicit practice & slots on a-little-more-quantifiers bypass display_text alignment
+    a_little = next(
+        c
+        for s in payload["skills"]
+        for c in s["concepts"]
+        if c["key"].endswith(".a-little-more-quantifiers")
+    )
+    assert a_little["matcher_definition"]["surface_roles"] == ["art", "quant"]
+    assert a_little["matcher_definition"]["slot_roles"] == {"noun": "noun"}
+
+    # Recognition lexical evidence is exported for untaught featured nouns (e.g., if any are untaught)
+    if "recognition_lexical_concepts" in payload:
+        taught_keys = set(lexical_by_key)
+        for rec in payload["recognition_lexical_concepts"]:
+            assert rec["key"] not in taught_keys
+            assert rec["features"]

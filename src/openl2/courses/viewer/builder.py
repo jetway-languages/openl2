@@ -11,7 +11,7 @@ from typing import Any
 
 from ..analysis_store import AnalysisStore, address_for_material, material_blocks
 from ..annotation_validation import AnnotationIssue, selected_composition, validate_annotation
-from ..audit_checks import exercise_check_id, prepare_audit_checks, task_material_check_id
+from ..audit_checks import prepare_audit_checks, task_check_id
 from ..build_session import build_read, build_session
 from ..check_findings import describe_finding
 from ..composition_diagnostics import CompositionEvidence, CompositionNode
@@ -19,7 +19,7 @@ from ..concept_occurrences import ConceptOccurrence, resolve_occurrence
 from ..construction_providers import ProviderGraph
 from ..course_progress import course_progress
 from ..derivation_validation import material_fields
-from ..exercise_preview import preview_exercise, preview_integrative_lesson
+from ..exercise_preview import build_exercise_preview_context, preview_exercise, preview_integrative_lesson
 from ..inventory_models import normalize_identity_part
 from ..issues import sort_issues
 from ..learning_units import lexical_literal_realizations, project_literal_range
@@ -352,15 +352,22 @@ def _material_turn_nodes(
     for turn in raw_turns:
         if not isinstance(turn, dict):
             continue
+        speaker = str(turn.get("speaker") or turn.get("role") or "")
+        if speaker == "learner" and (turn.get("expect") or turn.get("expect_annotated_text")):
+            raw_plain = turn.get("expect")
+            raw_annotated = turn.get("expect_annotated_text")
+        else:
+            raw_plain = turn.get("text") or turn.get("expect")
+            raw_annotated = turn.get("annotated_text") or turn.get("expect_annotated_text")
         plain_text, annotated_text, annotations = _material_text_payload(
-            turn.get("text") or turn.get("expect"),
-            turn.get("annotated_text") or turn.get("expect_annotated_text"),
+            raw_plain,
+            raw_annotated,
             catalog,
             [ConceptOccurrence.model_validate(item) for item in turn.get("concept_occurrences") or []],
         )
         turns.append(
             DialogueTurnView(
-                speaker=str(turn.get("speaker") or turn.get("role") or ""),
+                speaker=speaker,
                 text=plain_text,
                 annotated_text=annotated_text,
                 annotations=annotations,
@@ -416,12 +423,25 @@ def _load_material_records(level_dir: Path, task_sources: tuple[TaskSource, ...]
             task_sources = repository.load_level_tasks(required=False).tasks
         except ValueError:
             return []
+    try:
+        course_ws = CourseWorkspace.from_level(level_dir)
+        inventory = course_ws.level(course_ws.focus).context().target_inventory
+        analysis_store = AnalysisStore(course_ws.course_dir)
+    except Exception:
+        inventory = None
+        analysis_store = None
     records: list[dict[str, Any]] = []
     for source in task_sources:
         for lesson in source.document.lessons:
             lesson_name = lesson.type
             concept_refs = [concept.ref for concept in lesson.concepts] if lesson.type == "core" else []
             if lesson.type == "core":
+                preview_ctx = build_exercise_preview_context(
+                    [{"ref": ref} for ref in concept_refs],
+                    lesson.exercises,
+                    inventory=inventory,
+                    analysis_store=analysis_store,
+                )
                 records.append(
                     {
                         "material": {
@@ -430,7 +450,7 @@ def _load_material_records(level_dir: Path, task_sources: tuple[TaskSource, ...]
                             "intro": lesson.introduction or "",
                             "exercise_source": exercise_source,
                             "exercises": [
-                                {**exercise.model_dump(exclude_none=True), "review": preview_exercise(exercise)}
+                                {**exercise.model_dump(exclude_none=True), "review": preview_exercise(exercise, context=preview_ctx)}
                                 for exercise in lesson.exercises
                             ],
                         },
@@ -633,7 +653,7 @@ def _level_annotation_evidence(course, level, sources, *, compiler_cache=None):
                         required=material.presentation_target_refs, previously_taught=material.available_concept_refs,
                         concept_occurrences=material.occurrences, _matcher=session.matcher(material.linguistic_analysis))
                     selected = store.selection(address)
-                    check_id = exercise_check_id(level, source.task_id, address.exercise_id) if address.exercise_id else task_material_check_id(level, source.task_id)
+                    check_id = task_check_id(level, source.task_id)
                     row = TextEvidenceView(address=address, text=material.text, facts=material.linguistic_analysis,
                         selected=selected, selection_receipt_current=bool(selected and selected.text == material.text
                             and selected.annotated_text == annotation and selected.analysis_revision == material.linguistic_analysis.revision),

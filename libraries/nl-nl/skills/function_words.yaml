@@ -17,15 +17,18 @@ concept_sets:
     noun: <NOUN|PROPN>
     ord: laatste
     text: de/het <naamwoord>
+    practice: [det, ord]
+    slots:
+      naamwoord: noun
 - name: Een tijdstip met om aangeven
   kind: skill
   skill:
     type: function_words
     name: Een tijdstip met om aangeven
-    description: Kies om om het kloktijdstip van een gebeurtenis te noemen. Gebruik bij hele uren
-      een uurgetal gevolgd door het vaste enkelvoud uur, en bij halve uren of kwartieren vormen zoals
-      half drie of kwart voor drie zonder extra uur. Op bij een kalenderdag en in bij een periode
-      zijn andere tijdrelaties.
+    description: Kies om om het kloktijdstip van een gebeurtenis te noemen. Gebruik bij hele uren een
+      uurgetal gevolgd door het vaste enkelvoud uur, en bij halve uren of kwartieren vormen zoals half
+      drie of kwart voor drie zonder extra uur. Op bij een kalenderdag en in bij een periode zijn andere
+      tijdrelaties.
   concepts:
   - id: om-uur
     text: om <uur> uur
@@ -36,9 +39,12 @@ concept_sets:
     om: om
     num: <NUM>
     uur: uur
+    practice: [om, num, uur]
+    slots:
+      uur: num
   - id: om
     text: om <tijdstip>
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: om
     obj: <NOUN|PROPN|PRON|ADV|ADJ, lemma!=uur>
 - name: Het bedoelde aantal personen met voor aangeven
@@ -53,6 +59,9 @@ concept_sets:
     voor: voor
     num: <NUM>
     pers: personen/persoon
+    practice: [voor, num, pers]
+    slots:
+      aantal: num
 - name: Alternatieven verbinden met 'of'
   kind: skill
   skill:
@@ -65,6 +74,9 @@ concept_sets:
     a: <NOUN|PROPN|ADJ|VERB|ADV|NUM|PRON>
     of: of
     b: <NOUN|PROPN|ADJ|VERB|ADV|NUM|PRON>
+    practice: [a, of, b]
+    slots:
+      optie: a
 - name: De bedoelde nacht met voor aangeven
   kind: skill
   skill:
@@ -73,7 +85,7 @@ concept_sets:
   concepts:
   - id: voor
     text: voor <nacht>
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: voor
     obj: nacht/nachten/vannacht
 - name: Dagelijkse frequentie met keer per dag aangeven
@@ -90,6 +102,9 @@ concept_sets:
     keer: keer
     per: per
     dag: dag
+    practice: [num, keer, per, dag]
+    slots:
+      aantal: num
 - name: Een kalenderdag met op aangeven
   kind: skill
   skill:
@@ -102,14 +117,14 @@ concept_sets:
   concepts:
   - id: op
     text: op <dag>
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: op
     obj: maandag/dinsdag/woensdag/donderdag/vrijdag/zaterdag/zondag
   - id: on-calendar-date
     text: op <datum>
     sense: een gebeurtenis op de genoemde kalenderdatum situeren; gebruik de voorbereide combinatie van
       dagnummer en maand
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: op
     obj: <NUM|NOUN|PROPN>
 - name: Een ingrediënt met zonder weglaten
@@ -120,7 +135,7 @@ concept_sets:
   concepts:
   - id: zonder
     text: zonder <ingrediënt>
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: zonder
     obj: <NOUN|PROPN|PRON|NUM|ADV>
 - name: Een locatie met bij aangeven
@@ -135,7 +150,7 @@ concept_sets:
   - id: location-bij
     text: bij <plaats>
     sense: op of vlak bij de genoemde plaats; geen garantie dat iemand binnen is
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: bij
     obj: <NOUN|PROPN|PRON|NUM|ADV>
 - name: Een onbepaalde naamwoordgroep vormen
@@ -150,14 +165,12 @@ concept_sets:
   concepts:
   - id: een-2
     text: een <zelfstandig naamwoord>
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: een
-    noun: <NOUN|PROPN|ADJ>
   - id: geen
     text: geen <zelfstandig naamwoord>
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: geen
-    noun: <NOUN|PROPN|ADJ>
 - name: Een locatie binnen een gebied aangeven
   kind: skill
   skill:
@@ -170,7 +183,7 @@ concept_sets:
   - id: in
     text: in <gebied>
     sense: locatie binnen een genoemd gebied of ruimte, zoals een stad, dorp of buurt
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: in
     obj: <NOUN|PROPN|PRON|NUM|ADV>
 - name: Begin en einde van een tijdsbereik
@@ -190,6 +203,10 @@ concept_sets:
     t1: <NOUN|NUM|PROPN|ADV|ADJ>
     tot: tot
     t2: <NOUN|NUM|PROPN|ADV|ADJ>
+    practice: [van, t1, tot, t2]
+    slots:
+      begintijd: t1
+      eindtijd: t2
   - id: vanaf-uur
     text: vanaf <uur> uur
     pattern:
@@ -199,6 +216,9 @@ concept_sets:
     vanaf: vanaf
     num: <NUM>
     uur: uur
+    practice: [vanaf, num, uur]
+    slots:
+      uur: num
 - name: Een bezittelijk voornaamwoord voor een naamwoord kiezen
   kind: skill
   skill:
@@ -214,61 +234,52 @@ concept_sets:
   concepts:
   - id: mijn
     text: mijn <bezit>
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: mijn
-    noun: <NOUN|PROPN|ADJ>
   - id: possessive-je-jouw
     text: je/jouw <bezit>
     sense: bezit of persoonlijke relatie van één informeel aangesproken persoon; je is onbeklemtoond en
       jouw kan beklemtoond zijn
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: je/jouw
-    noun: <NOUN|PROPN|ADJ>
   - id: possessive-uw
     text: uw <bezit>
     sense: bezit of persoonlijke relatie van een beleefd aangesproken persoon of groep
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: uw
-    noun: <NOUN|PROPN|ADJ>
   - id: possessive-zijn
     text: zijn <bezit>
     sense: bezit of persoonlijke relatie van een eerder genoemde mannelijke persoon
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: zijn
-    noun: <NOUN|PROPN|ADJ>
   - id: possessive-haar
     text: haar <bezit>
     sense: bezit of persoonlijke relatie van een eerder genoemde vrouwelijke persoon
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: haar
-    noun: <NOUN|PROPN|ADJ>
   - id: possessive-ons
     text: ons <bezit>
     sense: bezit of persoonlijke relatie van een groep met de spreker vóór een enkelvoudig het-woord
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: ons
-    noun: <NOUN|PROPN|ADJ>
   - id: possessive-onze
     text: onze <bezit>
     sense: bezit of persoonlijke relatie van een groep met de spreker vóór een enkelvoudig de-woord of
       meervoudig naamwoord
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: onze
-    noun: <NOUN|PROPN|ADJ>
   - id: possessive-jullie-je
     text: jullie/je <bezit>
     sense: bezit of persoonlijke relatie van de informeel aangesproken groep; je is onbeklemtoond bij
       duidelijke meervoudige verwijzing
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: jullie/je
-    noun: <NOUN|PROPN|ADJ>
   - id: possessive-hun
     text: hun <bezit>
     sense: bezit of persoonlijke relatie van een eerder geïdentificeerde groep personen buiten spreker
       en aangesproken groep
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: hun
-    noun: <NOUN|PROPN|ADJ>
 - name: Persoonlijke onderwerpen kiezen
   kind: skill
   skill:
@@ -320,7 +331,7 @@ concept_sets:
   - id: met-2
     text: met <vervoermiddel>
     sense: middel van vervoer bij een verplaatsing; een passende naamwoordgroep, geen bestemming of activiteit
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: met
     obj: trein/bus/fiets/auto/tram/metro/vliegtuig/boot
 - name: Een bestemming met naar aangeven
@@ -336,7 +347,7 @@ concept_sets:
     text: naar <bestemming>
     sense: richting naar een concrete bestemming, zoals naar het station of naar Amsterdam; geen stilstaande
       locatie of vervoermiddel
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: naar
     obj: <NOUN|PROPN|PRON|NUM|ADV>
 - name: Persoonlijke voornaamwoorden volgens hun objectrol kiezen
@@ -346,10 +357,9 @@ concept_sets:
     name: Persoonlijke voornaamwoorden volgens hun objectrol kiezen
     description: Kies het persoonlijke voornaamwoord volgens zijn objectrol en de bedoelde persoon, groep
       of zaak, waaronder persoonlijke lijdende voorwerpen, onzijdig het en de volle groepsvormen hen/hun
-      met het traditionele verzorgde onderscheid tussen direct object, voorzetselobject en ontvanger
-      zonder voorzetsel. Gewoon onbeklemtoond ze blijft een aanvaard alternatief; regionaal en informeel
-      gebruik volgt niet altijd de geschreven hen/hun-regel. Wederkerende vormen en complexe plaatsing
-      staan apart.
+      met het traditionele verzorgde onderscheid tussen direct object, voorzetselobject en ontvanger zonder
+      voorzetsel. Gewoon onbeklemtoond ze blijft een aanvaard alternatief; regionaal en informeel gebruik
+      volgt niet altijd de geschreven hen/hun-regel. Wederkerende vormen en complexe plaatsing staan apart.
   concepts:
   - id: object-me-mij
     text: me/mij
@@ -409,6 +419,9 @@ concept_sets:
     pattern: pred -[advmod]-> niet; niet << pred
     niet: niet
     pred: <ADJ|ADV|NOUN>
+    practice: [niet, pred]
+    slots:
+      predicatieve eigenschap: pred
 - name: Het bepaalde lidwoord in het meervoud kiezen
   kind: skill
   skill:
@@ -424,6 +437,9 @@ concept_sets:
     pattern: noun -[det]-> det; det << noun
     det: de
     noun: <NOUN|PROPN, Number=Plur>
+    practice: [det]
+    slots:
+      meervoudig zelfstandig naamwoord: noun
 - name: Een vergelijkingspunt bij een eigenschap verbinden
   kind: skill
   skill:
@@ -441,6 +457,9 @@ concept_sets:
     dan: dan
     term: <NOUN|PROPN|PRON|ADJ|ADV>
     adj: <ADJ|ADV|VERB>
+    practice: [dan, term]
+    slots:
+      vergelijkingspunt: term
   - id: comparison-even-als
     text: even <eigenschap> als <vergelijkingspunt>
     sense: gelijkheid in een eigenschap uitdrukken tegenover een genoemde naamwoordgroep
@@ -452,6 +471,10 @@ concept_sets:
     adj: <ADJ>
     als: als
     term: <NOUN|PROPN|PRON>
+    practice: [even, adj, als, term]
+    slots:
+      eigenschap: adj
+      vergelijkingspunt: term
 - name: Een naamwoord aanwijzen met deze dit die of dat
   kind: skill
   skill:
@@ -466,27 +489,23 @@ concept_sets:
   - id: demonstrative-deze-noun
     text: deze <zelfstandig naamwoord>
     sense: aanwijzen dichtbij de spreker vóór een enkelvoudig de-woord of een meervoudig naamwoord
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: deze
-    noun: <NOUN|PROPN|ADJ>
   - id: demonstrative-dit-noun
     text: dit <zelfstandig naamwoord>
     sense: aanwijzen dichtbij de spreker vóór een enkelvoudig het-woord
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: dit
-    noun: <NOUN|PROPN|ADJ>
   - id: demonstrative-die-noun
     text: die <zelfstandig naamwoord>
     sense: aanwijzen verder van de spreker vóór een enkelvoudig de-woord of een meervoudig naamwoord
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: die
-    noun: <NOUN|PROPN|ADJ>
   - id: demonstrative-dat-noun
     text: dat <zelfstandig naamwoord>
     sense: aanwijzen verder van de spreker vóór een enkelvoudig het-woord
-    pattern: noun -[det|nmod:poss]-> det; det << noun
+    construction: nl.det-noun
     det: dat
-    noun: <NOUN|PROPN|ADJ>
 - name: Een periode met in aangeven
   kind: skill
   skill:
@@ -500,7 +519,7 @@ concept_sets:
     text: in <periode>
     sense: binnen een genoemde tijdsruimte, zoals een maand of vrije tijd, zonder een precies moment vast
       te leggen
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: in
     obj: <NOUN|PROPN|PRON|NUM|ADV>
 - name: Het als onpersoonlijk weeronderwerp gebruiken
@@ -518,6 +537,7 @@ concept_sets:
     pattern: verb -[expl|nsubj]-> het
     het: het
     verb: <VERB|ADJ, lemma=regenen|sneeuwen|waaien|vriezen|hagelen|onweren|dooien|motregenen|stormen|koud|warm|zonnig|bewolkt|mistig|droog|nat|heet|fris|regenachtig|winderig>
+    practice: [het]
 - name: Met er naar een genoemde plaats verwijzen
   kind: skill
   skill:
@@ -533,14 +553,15 @@ concept_sets:
     pattern: verb -[advmod|obl]-> er
     verb: <VERB|AUX|ADJ>
     er: er
+    practice: [er]
 - name: Een genoemd aantal met kwantitatief er uitdrukken
   kind: skill
   skill:
     type: function_words
     name: Een genoemd aantal met kwantitatief er uitdrukken
     description: Verwijs met er en een positief geheel aantal terug naar eerder genoemde telbare zaken.
-      Behoud het passende getal en laat de herhaalde naamwoordgroep weg. Hoeveelheden van ongetelde
-      stoffen vallen buiten dit patroon.
+      Behoud het passende getal en laat de herhaalde naamwoordgroep weg. Hoeveelheden van ongetelde stoffen
+      vallen buiten dit patroon.
   concepts:
   - id: quantitative-er
     text: er <aantal>
@@ -553,6 +574,9 @@ concept_sets:
     er: er
     verb: <VERB|AUX>
     qty: <NUM|DET|NOUN>
+    practice: [er, qty]
+    slots:
+      aantal: qty
 - name: Een gebruikt middel met met verbinden
   kind: skill
   skill:
@@ -564,7 +588,7 @@ concept_sets:
   - id: instrumental-met
     text: met <middel>
     sense: een niet-menselijk middel waarmee een handeling wordt uitgevoerd
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: met
     obj: <NOUN|PROPN|PRON|NUM|ADV>
 - name: Met er en een voorzetsel naar een genoemde zaak verwijzen
@@ -580,34 +604,19 @@ concept_sets:
   - id: pronominal-erop
     text: erop
     sense: op die eerder genoemde niet-menselijke zaak; bij wachten op
-    pattern:
-      any_of:
-      - verb -[obl:arg|obl|advmod]-> er; er -[case]-> prep
-      - verb -[advmod|obl:arg|obl]-> word
-    verb: <VERB|ADJ>
-    er: er
+    construction: nl.pronominal-adverb
     prep: op
     word: erop
   - id: pronominal-erover
     text: erover
     sense: over die eerder genoemde zaak of dat onderwerp; bij praten over
-    pattern:
-      any_of:
-      - verb -[obl:arg|obl|advmod]-> er; er -[case]-> prep
-      - verb -[advmod|obl:arg|obl]-> word
-    verb: <VERB|ADJ>
-    er: er
+    construction: nl.pronominal-adverb
     prep: over
     word: erover
   - id: pronominal-ermee
     text: ermee
     sense: met dat eerder genoemde niet-menselijke middel
-    pattern:
-      any_of:
-      - verb -[obl:arg|obl|advmod]-> er; er -[case]-> prep
-      - verb -[advmod|obl:arg|obl]-> word
-    verb: <VERB|ADJ>
-    er: er
+    construction: nl.pronominal-adverb
     prep: mee
     word: ermee
 - name: Een ontvanger met aan noemen
@@ -621,7 +630,7 @@ concept_sets:
   - id: recipient-aan
     text: aan <ontvanger>
     sense: de ontvanger van een overdracht aangeven
-    pattern: obj -[case]-> prep; prep << obj
+    construction: nl.prep-obj
     prep: aan
     obj: <NOUN|PROPN|PRON|NUM|ADV>
 - name: Een wederkerend voornaamwoord bij het onderwerp kiezen
@@ -667,3 +676,6 @@ concept_sets:
     pattern: t -[advmod|amod]-> niet; niet << t
     niet: niet
     t: <NOUN|PROPN|ADV|NUM>
+    practice: [niet, t]
+    slots:
+      tijdsbepaling: t

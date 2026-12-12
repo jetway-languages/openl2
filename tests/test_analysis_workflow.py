@@ -9,12 +9,9 @@ import pytest
 from openl2.courses.analysis_store import AnalysisStore, MaterialAddress
 from openl2.courses.audit_checks import (
     AuditCheckResult,
-    exercise_check_id,
-    lesson_check_id,
     prepare_audit_check,
     submit_audit_result,
     task_check_id,
-    task_material_check_id,
 )
 from openl2.courses.construction_matching import Resolver
 from openl2.courses.construction_providers import ProviderGraph
@@ -274,7 +271,7 @@ def test_cue_correction_and_turn_selection_use_the_same_validation_and_audit_bou
         ]}},
     ])))
     cue = MaterialAddress(level="main", task_id="sample.coffee", lesson_type="listening", lesson_name="order", cue_id="C1")
-    before = prepare_audit_check(workspace, task_material_check_id("main", "sample.coffee"))
+    before = prepare_audit_check(workspace, task_check_id("main", "sample.coffee"))
     submit_audit_result(workspace, AuditCheckResult(check_id=before.check_id, expected_revision=before.revision))
     response = get_material_annotation_candidates("sample", "main", "Coffee.", address=cue, analyzer="exact")
     assert response.exercise is None
@@ -452,7 +449,7 @@ def test_reviews_stale_on_effective_facts_but_not_identical_refresh(sample):
     raw = facts("Coffee.", "spacy:model:1", Coffee={"pos": "NOUN"})
     save_facts(sample, raw, prediction=True)
     choose(sample, review=True)
-    check_id = exercise_check_id(address.level, address.task_id, address.exercise_id)
+    check_id = task_check_id(address.level, address.task_id)
     reviewed = prepare_audit_check(workspace, check_id)
     before = snapshot(workspace.course_dir)
     save_facts(sample, raw, prediction=True)
@@ -491,7 +488,7 @@ def test_changed_text_makes_correction_stale_without_erasing_it(sample):
         choose(sample, response)
     check = prepare_audit_check(
         workspace,
-        exercise_check_id(address.level, address.task_id, address.exercise_id),
+        task_check_id(address.level, address.task_id),
     )
     with pytest.raises(ValueError, match="stale fact"):
         submit_audit_result(
@@ -518,7 +515,7 @@ def test_clean_clone_is_offline_equivalent_and_validation_is_read_only(
     monkeypatch.setenv("OPENL2_SPACY_PYTHON", "/must-not-run")
     assert [(i.rule, i.message) for i in clone.issues()] == original_issues
     assert material_context(clone, address).facts == response.facts
-    check_id = exercise_check_id(address.level, address.task_id, address.exercise_id)
+    check_id = task_check_id(address.level, address.task_id)
     assert prepare_audit_check(clone, check_id).status == "clean"
     assert snapshot(workspace.course_dir) == before
 
@@ -777,39 +774,28 @@ def test_search_limit_never_certifies_uniqueness():
     assert result.state == "ambiguous" and result.diagnostics
 
 
-def test_effective_facts_version_all_material_boundaries_but_not_task_structure(sample):
+def test_effective_facts_version_holistic_task_walkthrough(sample):
     workspace, address, _ = sample
     save_facts(sample, facts("Coffee.", Coffee={"pos": "NOUN"}))
     choose(sample)
-    ids = [
-        exercise_check_id(address.level, address.task_id, address.exercise_id),
-        lesson_check_id(address.level, address.task_id, "core"),
-        task_material_check_id(address.level, address.task_id),
-        task_check_id(address.level, address.task_id),
-    ]
-    for check_id in ids:
-        prepared = prepare_audit_check(workspace, check_id)
-        submit_audit_result(
-            workspace,
-            AuditCheckResult(check_id=check_id, expected_revision=prepared.revision),
-        )
+    check_id = task_check_id(address.level, address.task_id)
+    prepared = prepare_audit_check(workspace, check_id)
+    submit_audit_result(
+        workspace,
+        AuditCheckResult(check_id=check_id, expected_revision=prepared.revision),
+    )
     save_facts(
         sample,
         facts("Coffee.", Coffee={"pos": "NOUN", "lemma": "coffee"}),
         reason="Supply lemma",
     )
-    assert [prepare_audit_check(workspace, check_id).status for check_id in ids] == [
-        "stale",
-        "stale",
-        "stale",
-        "clean",
-    ]
+    assert prepare_audit_check(workspace, check_id).status == "stale"
 
 
 def test_review_depends_on_used_metadata_not_unrelated_inventory(sample):
     workspace, address, source = sample
     choose(sample, review=True)
-    check_id = exercise_check_id(address.level, address.task_id, address.exercise_id)
+    check_id = task_check_id(address.level, address.task_id)
     source.concept_sets[0].concepts.append(
         source.concept_sets[0]
         .concepts[0]
@@ -1154,18 +1140,17 @@ def test_authoring_autofill_uses_sole_valid_candidate_below_rejected_literal(sam
     )
 
 
-@pytest.mark.parametrize("scope", ["exercise", "lesson", "task_material"])
-def test_annotation_review_evidence_survives_registered_mcp_response_contract(sample, mcp_server, scope):
+def test_annotation_review_evidence_survives_registered_mcp_response_contract(sample, mcp_server):
     workspace, address, _ = sample
     save_facts(sample, facts("Coffee.", Coffee={"pos": "NOUN"}))
     choose(sample)
     result = asyncio.run(mcp_server._tool_manager.call_tool("prepare_audit_checks", {
-        "course": "sample", "level": "main", "scope": scope, "task_id": "sample.coffee",
+        "course": "sample", "level": "main", "scope": "task", "task_id": "sample.coffee",
         "only_needing_review": False,
     }, context=None, convert_result=True))
     assert not result.isError
     context = result.structuredContent["checks"][0]["content"]["context"]
-    reviews = [context["annotation_review"]] if scope == "exercise" else list(context["annotation_reviews"].values())
+    reviews = list(context["annotation_reviews"].values())
     assert reviews
     assert reviews[0]["facts_status"] == "available"
     assert reviews[0]["facts"][0]["pos"] == "NOUN"
@@ -1192,7 +1177,7 @@ def test_audit_material_keeps_direct_provider_contract_without_expanding_all_alt
         }],
     },)))
     result = asyncio.run(mcp_server._tool_manager.call_tool("prepare_audit_checks", {
-        "course": "sample", "level": "main", "scope": "task_material", "task_id": "sample.request",
+        "course": "sample", "level": "main", "scope": "task", "task_id": "sample.request",
     }, context=None, convert_result=True))
     review = result.structuredContent["checks"][0]["content"]["context"]["annotation_reviews"]["REQUEST"]
     graph = ProviderGraph(source.compile())
@@ -1204,7 +1189,7 @@ def test_audit_material_keeps_direct_provider_contract_without_expanding_all_alt
     source.concept_sets[0].description = "A revised inner provider contract"
     apply_replace_construction_inventory("sample", "main", source, course_authoring_content_hash(workspace.course_dir))
     after = asyncio.run(mcp_server._tool_manager.call_tool("prepare_audit_checks", {
-        "course": "sample", "level": "main", "scope": "task_material", "task_id": "sample.request",
+        "course": "sample", "level": "main", "scope": "task", "task_id": "sample.request",
     }, context=None, convert_result=True))
     revised = after.structuredContent["checks"][0]["content"]["context"]["annotation_reviews"]["REQUEST"]
     assert revised["provider_sets"] == review["provider_sets"]
@@ -1215,7 +1200,7 @@ def test_audit_material_keeps_direct_provider_contract_without_expanding_all_alt
 def test_missing_facts_are_coverage_independent_of_validation_and_review(sample, mcp_server):
     workspace, address, _ = sample
     choose(sample, review=True)
-    review = prepare_audit_check(workspace, exercise_check_id("main", address.task_id, "EX"))
+    review = prepare_audit_check(workspace, task_check_id("main", address.task_id))
     assert review.status == "clean"
     validated = asyncio.run(mcp_server._tool_manager.call_tool("validate_task_material", {
         "course": "sample", "level": "main", "task_id": address.task_id,

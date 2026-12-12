@@ -20,10 +20,9 @@ from openl2.courses.annotation_validation import (
 )
 from openl2.courses.audit_checks import (
     AuditCheckResult,
-    exercise_check_id,
     prepare_audit_check,
     submit_audit_result,
-    task_material_check_id,
+    task_check_id,
 )
 from openl2.courses.build_session import build_session
 from openl2.courses.compatibility import check_derived_count, merge_aliases
@@ -369,8 +368,7 @@ def get_material_annotation_candidates(
         )
         check = prepare_audit_check(
             workspace,
-            exercise_check_id(address.level, address.task_id, address.exercise_id)
-            if address.exercise_id else task_material_check_id(address.level, address.task_id),
+            task_check_id(address.level, address.task_id),
         )
         # Review belongs to the saved evidence, not to an unsaved interpretation.
         if analysis == interpreted_analysis(inventory.language, facts.analysis):
@@ -502,7 +500,7 @@ def apply_choose_material_annotation(
     )
     facts = text_context(workspace, address, _include_preparation=False).facts
     check = prepare_audit_check(
-        workspace, exercise_check_id(workspace.focus, task_id, exercise_id)
+        workspace, task_check_id(workspace.focus, task_id)
     )
     if review:
         # Explicitly requested attestation; choosing alone never approves a match.
@@ -536,9 +534,7 @@ def apply_choose_addressed_material_annotation(
         address=address,
     ))
     facts = text_context(workspace, address, _include_preparation=False).facts
-    check = prepare_audit_check(workspace,
-        exercise_check_id(address.level, address.task_id, address.exercise_id)
-        if address.exercise_id else task_material_check_id(address.level, address.task_id))
+    check = prepare_audit_check(workspace, task_check_id(address.level, address.task_id))
     return SavedChoiceResponse(changed=bool(changed), content_hash=course_authoring_content_hash(workspace.course_dir),
         analysis_revision=facts.analysis_revision, review_status=check.status)
 

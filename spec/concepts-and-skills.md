@@ -168,3 +168,63 @@ Consider a simple location sentence: **`I am at the cafe.`**
 3. **Why `I am at the book.` fails the restriction:** The `<place>` slot is constrained to a **provider set** of place nouns (such as `cafe`, `office`, `station`). Because `book` is not in the place provider set, the dependency rule rejects `the book`—preventing invalid substitutions from earning grammar credit.
 4. **What happens if the construction is withheld:** Even when the analyzer recognizes `be at <place>` in a sentence, the compiler checks the course's teaching plan. If the learner has **not yet been taught** `be at <place>` in an earlier or current lesson, strict closure flags it as an unprepared target—separating *"this sentence contains the grammar"* from *"the learner is prepared to produce it."*
 
+## Intrinsic lexical features
+
+Lexical Concepts (in `libraries/<lang>/lexicon/` or `local_concepts.yaml`) may declare intrinsic grammatical properties via `features:` when those facts govern a distinction learners practice (for example, English `countability`, German `perfect_aux` / `gov_case`, or Japanese `verb_class`).
+
+1. **Declare closed enums in `library.yaml`:** Each language library declares its allowed feature keys, enum values, and optional `pos` restrictions under `lexical_features:` in `libraries/<lang>/library.yaml`.
+2. **Attach features to senses:** Add `features:` directly on the lexical Concept sense (e.g., `countability: uncountable` on `rice`).
+3. **Fail-closed matching:** Missing or ambiguous lexical evidence is treated as unknown. An untagged Concept, an unresolved token, or a span whose candidate senses disagree on a feature satisfies **neither** `feat=X` **nor** `feat!=X`.
+
+```yaml
+# libraries/en/library.yaml
+lexical_features:
+  countability:
+    values: [countable, uncountable, both]
+    pos: [noun]
+
+# libraries/en/lexicon/r.yaml
+- id: rice
+  text: rice
+  sense: small grains cooked and eaten as food
+  features:
+    countability: uncountable
+```
+
+## Reusable construction templates, `practice`, `slots`, and `examples`
+
+Language libraries may define reusable UD construction templates in `libraries/<lang>/constructions.yaml` so course authors specify the teaching choice without repeating dependency graphs:
+
+```yaml
+# libraries/en/constructions.yaml
+constructions:
+- id: en.quantified-noun-phrase
+  params: [art, quant, noun]
+  pattern: noun -[det]-> art; noun -[amod]-> quant; art < quant; quant << noun
+  practice: [art, quant]
+  slots:
+    noun: noun
+```
+
+A Skill Concept references `construction: <id>` and supplies its parameter roles, plus optional inline `examples` (`matches` and `near_misses`) verified by `openl2-course library validate --run-examples`:
+
+```yaml
+- id: a-little-more-quantifiers
+  text: a little
+  sense: a small amount, with mass nouns or an understood mass quantity
+  construction: en.quantified-noun-phrase
+  art: a
+  quant: little
+  noun: <NOUN|PROPN, countability=uncountable|both>
+  examples:
+    matches:
+    - Add a little rice.
+    near_misses:
+    - I saw a little dog.
+```
+
+- **`practice:`** explicitly lists the matcher roles forming the practiced/highlighted span, decoupling human labels (`text` / `display_text`) from highlighting and credit.
+- **`slots:`** explicitly maps slot names to matcher roles.
+- **Cross-role feature agreement:** Patterns may include `role1.Feature == role2.Feature` (or `!=`) clauses (for example, `num.Case == noun.Case`); both sides fail closed if either feature is absent.
+
+

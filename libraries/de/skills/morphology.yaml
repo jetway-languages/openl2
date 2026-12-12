@@ -12,97 +12,48 @@ concept_sets:
   - id: ich-bin
     text: ich bin
     decomposition: '[ich](concept:ich) bin'
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
-      - be -[nsubj]-> subject; be -[xcomp]-> predicate; subject << be
+    construction: de.subject-sein-present
     subject: ich
     be: bin
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
   - id: du-bist
     text: du bist
     decomposition: '[du](concept:du) bist'
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
-      - be -[nsubj]-> subject; be -[xcomp]-> predicate; subject << be
+    construction: de.subject-sein-present
     subject: du
     be: bist
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
   - id: er-sie-es-ist
     text: er/sie/es ist
     decomposition: '[er](concept:er)/[sie](concept:sie-personalpronomen)/[es](concept:es-personalpronomen)
       ist'
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
-      - be -[nsubj]-> subject; be -[xcomp]-> predicate; subject << be
+    construction: de.subject-sein-present
     subject: er/sie/es
     be: ist
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
   - id: wir-sind
     text: wir sind
     decomposition: '[wir](concept:wir) sind'
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
-      - be -[nsubj]-> subject; be -[xcomp]-> predicate; subject << be
+    construction: de.subject-sein-present
     subject: wir
     be: sind
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
   - id: ihr-seid
     text: ihr seid
     decomposition: '[ihr](concept:ihr-personalpronomen) seid'
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
-      - be -[nsubj]-> subject; be -[xcomp]-> predicate; subject << be
+    construction: de.subject-sein-present
     subject: ihr
     be: seid
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
   - id: sein-praesens-dritte-person-plural
     text: sie sind
     sense: dritte Person Plural; mehrere Personen oder Dinge als Subjekt
     decomposition: '[sie](concept:sie-personalpronomen-2) sind'
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
-      - be -[nsubj]-> subject; be -[xcomp]-> predicate; subject << be
+    construction: de.subject-sein-present
     subject: sie
     be: sind
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
   - id: sein-praesens-formell-sie
     text: Sie sind
     sense: formell angesprochene Person oder Personen als Subjekt
     decomposition: '[Sie](concept:sie-personalpronomen-3) sind'
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
-      - be -[nsubj]-> subject; be -[xcomp]-> predicate; subject << be
+    construction: de.subject-sein-present
     subject: Sie
     be: sind
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
 - name: Konjugation von "können"
   kind: skill
   skill:
@@ -111,38 +62,20 @@ concept_sets:
   concepts:
   - id: ich-kann
     text: ich kann
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: ich
     modal: kann
-    action: <VERB|AUX>
   - id: sie-können
     text: Sie können
     sense: formell
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: Sie
     modal: können
-    action: <VERB|AUX>
   - id: du-kannst
     text: du kannst
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: du
     modal: kannst
-    action: <VERB|AUX>
 - name: Konjugation von "möchten"
   kind: skill
   skill:
@@ -151,15 +84,9 @@ concept_sets:
   concepts:
   - id: ich-möchte
     text: ich möchte
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: ich
     modal: möchte
-    action: <VERB|AUX>
 - name: Verbkonjugation im Präsens (regelmäßig)
   kind: skill
   skill:
@@ -176,20 +103,14 @@ concept_sets:
   - id: ich-stamm-e
     text: ich <Stamm>-e
     decomposition: '[ich](concept:ich) <Stamm>-e'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: ich
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
   - id: du-stamm-st
     text: du <Stamm>-st
     decomposition: '[du](concept:du) <Stamm>-st'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: du
     verb: <VERB, VerbForm=Fin, Tense=Pres>
@@ -197,30 +118,21 @@ concept_sets:
     text: er/sie/es <Stamm>-t
     decomposition: '[er](concept:er)/[sie](concept:sie-personalpronomen)/[es](concept:es-personalpronomen)
       <Stamm>-t'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
   - id: wir-stamm-en
     text: wir <Stamm>-en
     decomposition: '[wir](concept:wir) <Stamm>-en'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: wir
     verb: <VERB, VerbForm=Fin|Inf>
   - id: ihr-stamm-t
     text: ihr <Stamm>-t
     decomposition: '[ihr](concept:ihr-personalpronomen) <Stamm>-t'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: ihr
     verb: <VERB, VerbForm=Fin, Tense=Pres>
@@ -228,10 +140,7 @@ concept_sets:
     text: sie <Stamm>-en
     sense: dritte Person Plural; mehrere Personen oder Dinge als Subjekt
     decomposition: '[sie](concept:sie-personalpronomen-2) <Stamm>-en'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: <NOUN|PROPN|PRON, effective_number=Plur>
     verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Plur>
@@ -239,10 +148,7 @@ concept_sets:
     text: Sie <Stamm>-en
     sense: formell angesprochene Person oder Personen als Subjekt
     decomposition: '[Sie](concept:sie-personalpronomen-3) <Stamm>-en'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: Sie
     verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Plur>
@@ -256,6 +162,10 @@ concept_sets:
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: arbeitet/wartet/kostet/findet/antwortet/öffnet/beendet/bedeutet/sendet/verbindet/meldet/regnet
     text: <Stamm auf -t/-d>-et
+    practice:
+    - verb
+    slots:
+      Stamm auf -t/-d: verb
 - name: Zusammengesetzte Zahlen
   kind: skill
   skill:
@@ -270,6 +180,8 @@ concept_sets:
       - n
     n: <NUM, form_regex=/.+und(?:zwanzig|dreissig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)$/>
     noun: <NOUN|PROPN>
+    practice:
+    - n
 - name: Possessivbegleiter im Nominativ bilden
   kind: skill
   skill:
@@ -283,37 +195,37 @@ concept_sets:
   - id: mein-maskulines-nomen-im-nominativ
     text: mein <maskulines Nomen im Nominativ>
     sense: erste Person Singular als Besitzer; maskulines Bezugswort im Nominativ Singular
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: mein
     noun: <NOUN>
   - id: ihr-maskulines-nomen-im-nominativ
     text: Ihr <maskulines Nomen im Nominativ>
     sense: formell angesprochene Person als Besitzer; maskulines Bezugswort im Nominativ Singular
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: Ihr
     noun: <NOUN>
   - id: ihre-feminines-nomen-im-nominativ
     text: Ihre <feminines Nomen im Nominativ>
     sense: formell angesprochene Person als Besitzer; feminines Bezugswort im Nominativ Singular
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: Ihre
     noun: <NOUN>
   - id: meine-feminines-nomen-nominativ
     text: meine <feminines Nomen im Nominativ>
     sense: erste Person Singular als Besitzer; feminines Bezugswort im Nominativ Singular
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: meine
     noun: <NOUN>
   - id: dein-maskulines-nomen-nominativ
     text: dein <maskulines Nomen im Nominativ>
     sense: vertraut angesprochene Person als Besitzer; maskulines Bezugswort im Nominativ Singular
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: dein
     noun: <NOUN>
   - id: deine-feminines-nomen-nominativ
     text: deine <feminines Nomen im Nominativ>
     sense: vertraut angesprochene Person als Besitzer; feminines Bezugswort im Nominativ Singular
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: deine
     noun: <NOUN>
 - name: Partizipien für erste Berichte über Vergangenes
@@ -347,6 +259,10 @@ concept_sets:
     participle: <VERB, VerbForm=Part, form_from_lemma=-en:ge+t|-n:ge+t, lemma!=haben>
     auxiliary: <AUX, VerbForm=Fin>
     text: ge-<Stamm>-t
+    practice:
+    - participle
+    slots:
+      Stamm: participle
 - name: Konjugation von "haben" im Präsens
   kind: skill
   skill:
@@ -356,90 +272,48 @@ concept_sets:
   - id: ich-habe
     text: ich habe
     decomposition: '[ich](concept:ich) [habe](concept:haben)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: ich
     verb: habe
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
   - id: du-hast
     text: du hast
     decomposition: '[du](concept:du) [hast](concept:haben)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: du
     verb: hast
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
   - id: er-sie-es-hat
     text: er/sie/es hat
     decomposition: '[er](concept:er)/[sie](concept:sie-personalpronomen)/[es](concept:es-personalpronomen)
       [hat](concept:haben)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: er/sie/es
     verb: hat
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
   - id: wir-haben
     text: wir haben
     decomposition: '[wir](concept:wir) [haben](concept:haben)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: wir
     verb: haben
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
   - id: ihr-habt
     text: ihr habt
     decomposition: '[ihr](concept:ihr-personalpronomen) [habt](concept:haben)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: ihr
     verb: habt
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
   - id: haben-praesens-dritte-person-plural
     text: sie haben
     sense: dritte Person Plural
     decomposition: '[sie](concept:sie-personalpronomen-2) [haben](concept:haben)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: sie
     verb: haben
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
   - id: haben-praesens-formell-sie
     text: Sie haben
     sense: formell angesprochene Person oder Personen
     decomposition: '[Sie](concept:sie-personalpronomen-3) haben'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: Sie
     verb: haben
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
 - name: Das Perfekt mit haben bilden
   kind: skill
   skill:
@@ -455,7 +329,13 @@ concept_sets:
     pattern: participle -[aux]-> auxiliary; auxiliary << participle
     auxiliary: habe/hast/hat/haben/habt
     participle: <VERB, VerbForm=Part>
-    text: haben + <Partizip II>
+    text: <Subjekt und haben> <Partizip II>
+    practice:
+    - auxiliary
+    - participle
+    slots:
+      Subjekt und haben: auxiliary
+      Partizip II: participle
 - name: Bestimmter Artikel im Dativ
   kind: skill
   skill:
@@ -467,17 +347,17 @@ concept_sets:
   concepts:
   - id: dem-nomen-maskulin
     text: dem <Nomen maskulin>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: dem
     noun: <NOUN, Case=Dat, Gender=Masc>
   - id: dem-nomen-neutrum
     text: dem <Nomen neutrum>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: dem
     noun: <NOUN, Case=Dat, Gender=Neut>
   - id: der-nomen-feminin-bestimmter-artikel-im-dativ
     text: der <Nomen feminin>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: der
     noun: <NOUN, Case=Dat, Gender=Fem>
 - name: Konjugation von "fahren" im Präsens
@@ -493,10 +373,7 @@ concept_sets:
   - id: du-fährst
     text: du fährst
     decomposition: '[du](concept:du) [fährst](concept:fahren)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: du
     verb: fährst
@@ -504,10 +381,7 @@ concept_sets:
     text: er/sie/es fährt
     decomposition: '[er](concept:er)/[sie](concept:sie-personalpronomen)/[es](concept:es-personalpronomen)
       [fährt](concept:fahren)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: fährt
@@ -524,10 +398,7 @@ concept_sets:
   - id: moegen-praesens-ich
     text: ich mag
     decomposition: '[ich](concept:ich) [mag](concept:moegen-vorliebe)'
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
+    construction: de.subject-finite-verb-no-aux
     without: verb -[aux|aux:pass]-> _
     subject: ich
     verb: mag
@@ -553,7 +424,14 @@ concept_sets:
     auxiliary: bin/bist/ist/sind/seid
     participle: <VERB, VerbForm=Part>
     adj_part: angekommen/gefahren/gegangen/geblieben
-    text: sein + <Partizip II>
+    text: <Subjekt und sein> <Partizip II>
+    practice:
+    - auxiliary
+    - participle
+    - adj_part
+    slots:
+      Subjekt und sein: auxiliary
+      Partizip II: participle
 - name: Unbestimmter Artikel im Akkusativ
   kind: skill
   skill:
@@ -565,17 +443,17 @@ concept_sets:
   concepts:
   - id: einen-nomen-maskulin
     text: einen <Nomen maskulin>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: einen
     noun: <NOUN, Case=Acc, Gender=Masc>
   - id: eine-nomen-feminin-unbestimmter-artikel-im-akkusativ
     text: eine <Nomen feminin>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: eine
     noun: <NOUN, Gender=Fem>
   - id: ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ
     text: ein <Nomen neutrum>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: ein
     noun: <NOUN, Gender=Neut>
 - name: Pluralformen der Nomen
@@ -591,6 +469,10 @@ concept_sets:
     verb: <VERB|AUX>
     noun: <NOUN, Number=Plur>
     text: <Pluralnomen>
+    practice:
+    - noun
+    slots:
+      Pluralnomen: noun
 - name: Kein im Akkusativ Singular
   kind: skill
   skill:
@@ -606,19 +488,19 @@ concept_sets:
   - id: de2-keinen-acc
     text: keinen <Nomen maskulin>
     sense: unbestimmtes maskulines Nomen im Akkusativ Singular verneinen
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: keinen
     noun: <NOUN, Gender=Masc>
   - id: de2-keine-acc
     text: keine <Nomen feminin>
     sense: unbestimmtes feminines Nomen im Akkusativ Singular verneinen
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: keine
     noun: <NOUN>
   - id: de2-kein-acc
     text: kein <Nomen neutrum>
     sense: unbestimmtes neutrales Nomen im Akkusativ Singular verneinen
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: kein
     noun: <NOUN>
 - name: Bestimmte Gegenstände im Akkusativ
@@ -631,12 +513,12 @@ concept_sets:
   concepts:
   - id: de2-den-acc
     text: den <Nomen maskulin>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: den
     noun: <NOUN, Gender=Masc>
   - id: die-nomen-feminin-bestimmter-artikel-im-akkusativ
     text: die <Nomen feminin>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: die
     noun: <NOUN, Gender=Fem>
 - name: Unbestimmter Artikel im Dativ
@@ -650,17 +532,17 @@ concept_sets:
   concepts:
   - id: de2-einem-masc
     text: einem <Nomen maskulin>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: einem
     noun: <NOUN, Case=Dat, Gender=Masc>
   - id: de2-einem-neut
     text: einem <Nomen neutrum>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: einem
     noun: <NOUN, Case=Dat, Gender=Neut>
   - id: de2-einer-fem
     text: einer <Nomen feminin>
-    pattern: noun -[det]-> det; det << noun
+    construction: de.det-noun
     det: einer
     noun: <NOUN, Case=Dat, Gender=Fem>
 - name: Adjektivdeklination nach unbestimmtem Artikel
@@ -677,57 +559,50 @@ concept_sets:
     id: de2-adj-ein-masc-nom
     text: ein <Adjektiv>er <Nomen maskulin>
     sense: Adjektiv nach ein vor einem maskulinen Nomen im Nominativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: ein
-    adj: <ADJ>
     noun: <NOUN, Case=Nom, Gender=Masc>
   - kind: skill
     id: de2-adj-eine-fem
     text: eine <Adjektiv>e <Nomen feminin>
     sense: Adjektiv nach eine vor einem femininen Nomen im Nominativ oder Akkusativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: eine
-    adj: <ADJ>
     noun: <NOUN, Gender=Fem>
   - kind: skill
     id: de2-adj-ein-neut
     text: ein <Adjektiv>es <Nomen neutrum>
     sense: Adjektiv nach ein vor einem neutralen Nomen im Nominativ oder Akkusativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: ein
-    adj: <ADJ>
     noun: <NOUN, Gender=Neut>
   - kind: skill
     id: de2-adj-einen-masc
     text: einen <Adjektiv>en <Nomen maskulin>
     sense: Adjektiv nach einen vor einem maskulinen Nomen im Akkusativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: einen
-    adj: <ADJ>
     noun: <NOUN, Case=Acc, Gender=Masc>
   - kind: skill
     id: de2-adj-einem-masc
     text: einem <Adjektiv>en <Nomen maskulin>
     sense: Adjektiv nach einem vor einem maskulinen Nomen im Dativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: einem
-    adj: <ADJ>
     noun: <NOUN, Case=Dat, Gender=Masc>
   - kind: skill
     id: de2-adj-einem-neut
     text: einem <Adjektiv>en <Nomen neutrum>
     sense: Adjektiv nach einem vor einem neutralen Nomen im Dativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: einem
-    adj: <ADJ>
     noun: <NOUN, Case=Dat, Gender=Neut>
   - kind: skill
     id: de2-adj-einer-fem
     text: einer <Adjektiv>en <Nomen feminin>
     sense: Adjektiv nach einer vor einem femininen Nomen im Dativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: einer
-    adj: <ADJ>
     noun: <NOUN, Case=Dat, Gender=Fem>
 - name: Adjektivdeklination nach bestimmtem Artikel
   skill:
@@ -743,33 +618,29 @@ concept_sets:
     id: de2-adj-der
     text: der <Adjektiv>e <Nomen maskulin>
     sense: Adjektiv nach der vor einem maskulinen Nomen im Nominativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: der
-    adj: <ADJ>
     noun: <NOUN, Case=Nom, Gender=Masc>
   - kind: skill
     id: de2-adj-die
     text: die <Adjektiv>e <Nomen feminin>
     sense: Adjektiv nach die vor einem femininen Nomen im Nominativ oder Akkusativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: die
-    adj: <ADJ>
     noun: <NOUN, Gender=Fem>
   - kind: skill
     id: de2-adj-das
     text: das <Adjektiv>e <Nomen neutrum>
     sense: Adjektiv nach das vor einem neutralen Nomen im Nominativ oder Akkusativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: das
-    adj: <ADJ>
     noun: <NOUN, Gender=Neut>
   - kind: skill
     id: de2-adj-den
     text: den <Adjektiv>en <Nomen maskulin>
     sense: Adjektiv nach den vor einem maskulinen Nomen im Akkusativ Singular
-    pattern: noun -[det]-> det; noun -[amod]-> adj; det << adj; adj << noun
+    construction: de.det-adj-noun
     det: den
-    adj: <ADJ>
     noun: <NOUN, Case=Acc, Gender=Masc>
 - name: Den Komparativ mit er ohne Stammwechsel bilden
   skill:
@@ -787,6 +658,10 @@ concept_sets:
     adj: <ADJ, Degree=Cmp>
     target: <NOUN|PROPN|PRON|AUX|ADV>
     text: <Adjektiv>-er
+    practice:
+    - adj
+    slots:
+      Adjektiv: adj
 - name: Unregelmäßige Komparative von groß und gut verwenden
   skill:
     type: morphology
@@ -815,27 +690,15 @@ concept_sets:
   - kind: skill
     id: de2-ich-muss
     text: ich muss
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: ich
     modal: muss
-    action: <VERB|AUX>
   - kind: skill
     id: de2-wir-muessen
     text: wir müssen
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: wir
     modal: müssen
-    action: <VERB|AUX>
 - name: Konjugation von "dürfen"
   skill:
     type: morphology
@@ -845,28 +708,16 @@ concept_sets:
   - kind: skill
     id: de2-ich-darf
     text: ich darf
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: ich
     modal: darf
-    action: <VERB|AUX>
   - kind: skill
     id: de2-sie-duerfen
     text: Sie dürfen
     sense: Höflichkeitsform für eine oder mehrere angesprochene Personen
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: Sie
     modal: dürfen
-    action: <VERB|AUX>
 - name: Konjugation von "wollen"
   skill:
     type: morphology
@@ -876,27 +727,15 @@ concept_sets:
   - kind: skill
     id: de2-ich-will
     text: ich will
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: ich
     modal: will
-    action: <VERB|AUX>
   - kind: skill
     id: de2-wir-wollen
     text: wir wollen
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: wir
     modal: wollen
-    action: <VERB|AUX>
 - name: Regelmäßige Ordinalstämme bis neunzehn bilden
   skill:
     type: morphology
@@ -916,7 +755,11 @@ concept_sets:
     ord: zweiten/vierten/fünften/sechsten/neunten/zehnten/elften/zwölften/dreizehnten/vierzehnten/fünfzehnten/sechzehnten/siebzehnten/achtzehnten/neunzehnten/zweit/viert/fünft/sechst/neunt/zehnt/elft/zwölft/dreizehnt/vierzehnt/fünfzehnt/sechzehnt/siebzehnt/achtzehnt/neunzehnt
     month: <NOUN|PROPN>
     mod: <ADP|DET>
-    text: <Zahl 2–19>-t-
+    text: <Zahl 2–19>-ten
+    practice:
+    - ord
+    slots:
+      Zahl 2–19: ord
 - name: Ausgewählte unregelmäßige Ordinalstämme abrufen
   skill:
     type: morphology
@@ -962,6 +805,11 @@ concept_sets:
     am: am
     ord: <ADJ|NOUN|NUM>
     month: <NOUN|PROPN>
+    practice:
+    - am
+    - ord
+    slots:
+      Ordinalstamm: ord
 - name: Regelmäßige Ordinalstämme ab zwanzig bilden
   skill:
     type: morphology
@@ -981,7 +829,11 @@ concept_sets:
     ord: zwanzigsten/einundzwanzigsten/zweiundzwanzigsten/dreißigsten/einunddreißigsten/zwanzigst/dreißigst
     month: <NOUN|PROPN>
     mod: <ADP|DET>
-    text: <Zahl ab 20>-st-
+    text: <Zahl ab 20>-sten
+    practice:
+    - ord
+    slots:
+      Zahl ab 20: ord
 - name: Das Dativplural-n bei Nomen ergänzen
   skill:
     type: morphology
@@ -997,6 +849,10 @@ concept_sets:
     noun: <NOUN, Case=Dat, Number=Plur>
     mod: <ADP|DET|NUM>
     text: <Dativplural>-n
+    practice:
+    - noun
+    slots:
+      Dativplural: noun
 - name: Das Partizip schwacher Verben mit be bilden
   skill:
     type: morphology
@@ -1009,13 +865,8 @@ concept_sets:
   - kind: skill
     id: de2-pp-be
     sense: Partizip eines schwachen Verbs mit untrennbarem Präfix wie be- ohne ge-
-    pattern:
-      any_of:
-      - participle -[aux|aux:pass|cop]-> auxiliary
-      - participle -[advmod]-> mod
+    construction: de.past-participle
     participle: <VERB, VerbForm=Part, form_starts=be, form_starts!=bei, form_ends=t, lemma!=bringen|denken|kennen|nennen|rennen|brennen|senden|wenden>
-    auxiliary: <AUX, VerbForm=Fin>
-    mod: <ADV|PART>
     text: be-<Stamm>-t
 - name: Schwache Partizipien trennbarer Verben bilden
   skill:
@@ -1028,14 +879,9 @@ concept_sets:
   - kind: skill
     id: de2-pp-separable
     sense: Partizip eines schwachen trennbaren Verbs mit ge- zwischen Vorsilbe und Stamm
-    pattern:
-      any_of:
-      - participle -[aux|aux:pass|cop]-> auxiliary
-      - participle -[advmod]-> mod
+    construction: de.past-participle
     participle: <VERB, VerbForm=Part, form_starts!=ge|be|ver|er|zer|ent|emp|miss, form_regex=/.+ge.+t/,
       lemma!=bringen|denken|kennen|nennen|rennen|brennen|senden|wenden>
-    auxiliary: <AUX, VerbForm=Fin>
-    mod: <ADV|PART>
     text: <Präfix>-ge-<Stamm>-t
 - name: Partizipien von Verben auf ieren bilden
   skill:
@@ -1048,13 +894,8 @@ concept_sets:
   - kind: skill
     id: de2-pp-ieren
     sense: Partizip eines Verbs auf -ieren ohne ge- bilden
-    pattern:
-      any_of:
-      - participle -[aux|aux:pass|cop]-> auxiliary
-      - participle -[advmod]-> mod
+    construction: de.past-participle
     participle: <VERB, VerbForm=Part, lemma_ends=ieren, form_from_lemma=-en:+t>
-    auxiliary: <AUX, VerbForm=Fin>
-    mod: <ADV|PART>
     text: <Stamm>-iert
 - name: Schwache Partizipien mit zusätzlichem e bilden
   skill:
@@ -1067,13 +908,8 @@ concept_sets:
   - kind: skill
     id: de2-pp-et
     sense: Partizip eines unpräfigierten schwachen Verbs mit Stammende t oder d und zusätzlichem e
-    pattern:
-      any_of:
-      - participle -[aux|aux:pass|cop]-> auxiliary
-      - participle -[advmod]-> mod
+    construction: de.past-participle
     participle: <VERB, VerbForm=Part, form_from_lemma=-en:ge+et>
-    auxiliary: <AUX, VerbForm=Fin>
-    mod: <ADV|PART>
     text: ge-<Stamm>-et
 - name: Das Partizip von schreiben verwenden
   skill:
@@ -1111,39 +947,21 @@ concept_sets:
   - kind: skill
     id: de2-ich-war
     text: ich war
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
+    construction: de.subject-sein-past
     subject: ich
     be: war
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
   - kind: skill
     id: de2-wir-waren
     text: wir waren
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
+    construction: de.subject-sein-past
     subject: wir
     be: waren
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
   - kind: skill
     id: de2-3sg-war
     text: er/sie/es war
-    pattern:
-      any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:pass]-> be; be << subject
-      - be -[nsubj]-> subject; subject << be
-      - be -[nsubj]-> subject; be << subject
+    construction: de.subject-sein-past
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     be: war
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
 - name: Präteritum von "haben"
   skill:
     type: morphology
@@ -1153,27 +971,15 @@ concept_sets:
   - kind: skill
     id: de2-ich-hatte
     text: ich hatte
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: ich
     verb: hatte
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
   - kind: skill
     id: de2-wir-hatten
     text: wir hatten
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subject; subject << verb
-      - verb -[nsubj]-> subject; verb << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; subject << verb
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[aux]-> verb; verb << subject
+    construction: de.subject-haben
     subject: wir
     verb: hatten
-    predicate: <VERB|NOUN|PROPN|ADJ|ADV>
 - name: Vergangene Formen von können
   skill:
     type: morphology
@@ -1183,27 +989,15 @@ concept_sets:
   - kind: skill
     id: de2-ich-konnte
     text: ich konnte
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: ich
     modal: konnte
-    action: <VERB|AUX>
   - kind: skill
     id: de2-wir-konnten
     text: wir konnten
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: wir
     modal: konnten
-    action: <VERB|AUX>
 - name: Vergangene Form von müssen
   skill:
     type: morphology
@@ -1213,15 +1007,9 @@ concept_sets:
   - kind: skill
     id: de2-ich-musste
     text: ich musste
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: ich
     modal: musste
-    action: <VERB|AUX>
 - name: Eine bekannte Tatsache mit ich weiß ausdrücken
   skill:
     type: morphology
@@ -1241,6 +1029,9 @@ concept_sets:
       - verb -[nsubj]-> subject; verb << subject
     subject: ich
     verb: weiß
+    practice:
+    - subject
+    - verb
 - name: Die du-Form bei unveränderten t- und d-Stämmen bilden
   skill:
     type: morphology
@@ -1259,6 +1050,11 @@ concept_sets:
     subject: du
     verb: <VERB, VerbForm=Fin, Tense=Pres>
     text: du <Stamm>-est
+    practice:
+    - subject
+    - verb
+    slots:
+      Stamm: verb
 - name: Ich- und Wir-Form des Futurhilfsverbs
   skill:
     type: morphology
@@ -1273,29 +1069,17 @@ concept_sets:
     text: ich werde
     sense: erste Person Singular des Futurhilfsverbs werden
     decomposition: '[ich](concept:ich) werde'
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: ich
     modal: werde
-    action: <VERB|AUX>
   - kind: skill
     id: de2-wir-werden
     text: wir werden
     sense: erste Person Plural des Futurhilfsverbs werden
     decomposition: '[wir](concept:wir) werden'
-    pattern:
-      any_of:
-      - action -[nsubj]-> subject; action -[aux]-> modal; subject << modal
-      - action -[nsubj]-> subject; action -[aux]-> modal; modal << subject
-      - modal -[nsubj]-> subject; subject << modal
-      - modal -[nsubj]-> subject; modal << subject
+    construction: de.subject-modal
     subject: wir
     modal: werden
-    action: <VERB|AUX>
 - name: Ausgewählte schwache maskuline Nomen beugen
   skill:
     type: morphology
@@ -1314,6 +1098,10 @@ concept_sets:
     noun: Kollegen/Kunden/Nachbarn/Namen
     mod: <DET|ADP>
     text: <schwaches Nomen>-n
+    practice:
+    - noun
+    slots:
+      schwaches Nomen: noun
   - kind: skill
     id: de2-weak-en
     sense: Akkusativ- oder Dativform eines vorbereiteten schwachen maskulinen Konsonant-Nomens mit zusätzlichem
@@ -1322,6 +1110,10 @@ concept_sets:
     noun: Studenten/Patienten/Menschen/Herrn
     mod: <DET|ADP>
     text: <schwaches Nomen>-en
+    practice:
+    - noun
+    slots:
+      schwaches Nomen: noun
 - name: Possessivstämme nach Genus und Kasus beugen
   skill:
     type: morphology
@@ -1333,21 +1125,21 @@ concept_sets:
   - kind: skill
     id: de2-poss-nom-masc
     sense: maskulinen Nominativ Singular eines Possessivbegleiters endungslos bilden
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: sein/ihr/unser
     noun: <NOUN, Gender=Masc>
     text: <Possessiv> <maskulines Nomen>
   - kind: skill
     id: de2-poss-nom-fem
     sense: femininen Nominativ Singular eines Possessivbegleiters mit -e bilden
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: seine/ihre/unsere
     noun: <NOUN, Gender=Fem>
     text: <Possessiv>-e <feminines Nomen>
   - kind: skill
     id: de2-poss-acc-masc
     sense: maskulinen Akkusativ Singular eines Possessivbegleiters mit -en bilden
-    pattern: noun -[det:poss|det]-> poss; poss << noun
+    construction: de.poss-noun
     poss: seinen/ihren/unseren
     noun: <NOUN, Case=Acc, Gender=Masc>
     text: <Possessiv>-en <maskulines Nomen>
@@ -1372,6 +1164,12 @@ concept_sets:
     subject: <PRON, effective_person=3, effective_number=Sing>
     aux: wird
     participle: <VERB, VerbForm=Part>
+    practice:
+    - subject
+    - aux
+    - participle
+    slots:
+      Partizip II: participle
 - name: Die Partizipien von öffnen und schließen abrufen
   skill:
     type: morphology

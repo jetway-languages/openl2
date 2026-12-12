@@ -17,6 +17,9 @@ concept_sets:
     wat: wat
     is: is
     item: <NOUN|PROPN>
+    practice: [wat, is, item]
+    slots:
+      registratiegegeven: item
   - id: mijn-is
     text: Mijn <registratieveld> is <gegevenwaarde>.
     sense: eigen waarde bij één enkelvoudig registratieveld; mijn vervangt het lidwoord
@@ -32,6 +35,10 @@ concept_sets:
     veld: <NOUN|PROPN>
     is: is
     val: <NOUN|PROPN|NUM|SYM|X|PRON>
+    practice: [mijn, veld, is, val]
+    slots:
+      registratieveld: veld
+      gegevenwaarde: val
   - id: is-dit
     text: Is dit <registratiegegeven>?
     sense: controle of een getoonde waarde bij één enkelvoudig genoemd registratiegegeven
@@ -43,6 +50,9 @@ concept_sets:
     is: is
     dit: dit
     item: <NOUN|PROPN>
+    practice: [is, dit, item]
+    slots:
+      registratiegegeven: item
 - name: Passief in heden, verleden en voltooide tijd
   kind: skill
   skill:
@@ -65,6 +75,10 @@ concept_sets:
     wordt_aux: wordt
     worden_aux: worden
     action: <VERB, VerbForm=Part>
+    practice: [wordt_aux, worden_aux, action]
+    slots:
+      onderwerp: patient
+      voltooid deelwoord: action
   - id: passive-past-werd
     text: <onderwerp> werd/werden <voltooid deelwoord>
     sense: een passieve handeling in de verleden tijd beschrijven met werd of werden
@@ -79,6 +93,10 @@ concept_sets:
     werd_aux: werd
     werden_aux: werden
     action: <VERB, VerbForm=Part>
+    practice: [werd_aux, werden_aux, action]
+    slots:
+      onderwerp: patient
+      voltooid deelwoord: action
   - id: passive-perfect-zijn
     text: <onderwerp> is/zijn <voltooid deelwoord>
     sense: een voltooide passieve handeling met tegenwoordig resultaat beschrijven
@@ -93,6 +111,10 @@ concept_sets:
     is_aux: is
     zijn_aux: zijn
     action: <VERB, VerbForm=Part>
+    practice: [is_aux, zijn_aux, action]
+    slots:
+      onderwerp: patient
+      voltooid deelwoord: action
   - id: passive-modal-worden
     text: <onderwerp> moet/kan worden <voltooid deelwoord>
     sense: noodzaak of mogelijkheid in de lijdende vorm uitdrukken met een modaal
@@ -103,6 +125,10 @@ concept_sets:
     modal: <AUX, lemma=moeten|kunnen|mogen|willen|zullen>
     worden_aux: worden
     action: <VERB, VerbForm=Part>
+    practice: [modal, worden_aux, action]
+    slots:
+      onderwerp: patient
+      voltooid deelwoord: action
 - name: Voorwaardelijke en beleefde zinnen met zou en zouden
   kind: skill
   skill:
@@ -124,6 +150,10 @@ concept_sets:
     zou_aux: zou
     zouden_aux: zouden
     verb: <VERB, VerbForm=Inf>
+    practice: [zou_aux, zouden_aux, verb]
+    slots:
+      onderwerp: subj
+      infinitief: verb
   - id: hypothetical-als-zou
     text: als <verleden tijd>, zou/zouden <onderwerp> <infinitief>
     sense: een denkbeeldige of onwaarschijnlijke voorwaarde in de verleden tijd stellen,
@@ -140,6 +170,11 @@ concept_sets:
     zouden_aux: zouden
     subj: <NOUN|PROPN|PRON>
     main: <VERB, VerbForm=Inf>
+    practice: [als_c, cond, zou_aux, zouden_aux, main]
+    slots:
+      verleden tijd: cond
+      onderwerp: subj
+      infinitief: main
   - id: polite-request-zou
     text: zou/zouden <onderwerp> kunnen <infinitief>
     sense: een beleefd verzoek doen met geïnverteerd zou of zouden, kunnen en een
@@ -155,6 +190,10 @@ concept_sets:
     subj: <NOUN|PROPN|PRON>
     kunnen_aux: kunnen
     verb: <VERB, VerbForm=Inf>
+    practice: [zou_aux, zouden_aux, subj, kunnen_aux, verb]
+    slots:
+      onderwerp: subj
+      infinitief: verb
   - id: past-conditional-zou-hebben
     text: <onderwerp> zou/zouden hebben/zijn <voltooid deelwoord>
     sense: verwijzen naar een niet-uitgevoerde handeling in het verleden met zou of
@@ -175,6 +214,10 @@ concept_sets:
     hebben_aux: hebben
     zijn_aux: zijn
     verb: <VERB, VerbForm=Part>
+    practice: [zou_aux, zouden_aux, hebben_aux, zijn_aux, verb]
+    slots:
+      onderwerp: subj
+      voltooid deelwoord: verb
 - name: Beknopte bijzinnen, voltooid verleden tijd en laten
   kind: skill
   skill:
@@ -198,6 +241,9 @@ concept_sets:
     door_m: door
     te_m: te
     verb: <VERB, VerbForm=Inf>
+    practice: [zonder_m, door_m, te_m, verb]
+    slots:
+      infinitief: verb
   - id: infinitive-complement-te
     text: vergeten/beginnen te <infinitief>
     sense: werkwoorden zoals vergeten en beginnen aanvullen met te en een infinitief
@@ -205,6 +251,9 @@ concept_sets:
     main: <VERB, lemma=vergeten|beginnen|besluiten|beloven>
     te_m: te
     verb: <VERB, VerbForm=Inf>
+    practice: [main, te_m, verb]
+    slots:
+      infinitief: verb
   - id: plusquamperfectum-had-was
     text: <onderwerp> had/was <voltooid deelwoord>
     sense: een handeling beschrijven die al voltooid was vóór een ander moment in
@@ -223,6 +272,10 @@ concept_sets:
     was_aux: was
     waren_aux: waren
     verb: <VERB, VerbForm=Part>
+    practice: [had_aux, hadden_aux, was_aux, waren_aux, verb]
+    slots:
+      onderwerp: subj
+      voltooid deelwoord: verb
   - id: causative-laten-inf
     text: laten <object> <infinitief>
     sense: uitdrukken dat iemand een ander iets laat doen met laten, een object en
@@ -243,3 +296,7 @@ concept_sets:
     lieten_v: lieten
     target: <NOUN|PROPN|PRON>
     action: <VERB, VerbForm=Inf>
+    practice: [laat_v, laten_v, liet_v, lieten_v, target, action]
+    slots:
+      object: target
+      infinitief: action

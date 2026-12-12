@@ -17,7 +17,7 @@ from ..annotation_validation import (
     reject_stale_analysis,
     validate_annotation,
 )
-from ..audit_checks import exercise_check_id, prepare_audit_check, task_material_check_id
+from ..audit_checks import prepare_audit_check, task_check_id
 from ..build_session import build_session
 from ..construction_providers import SLOTS
 from ..context import resolve_course_root
@@ -213,11 +213,7 @@ def explore_sentence(path: Path, request: ExplorerRequest, *, compiler_cache=Non
         authored_annotation = AnnotationNormalizer(inventory).normalize(authored_annotation)
     review_status, review_revision = "not_checked", None
     if request.address:
-        check_id = (
-            exercise_check_id(request.level, request.address.task_id, request.address.exercise_id)
-            if request.address.exercise_id
-            else task_material_check_id(request.level, request.address.task_id)
-        )
+        check_id = task_check_id(request.level, request.address.task_id)
         check = prepare_audit_check(course, check_id)
         review_status, review_revision = check.status, check.revision
         # An alternative analysis or annotation has not received the saved audit.

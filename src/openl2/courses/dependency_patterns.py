@@ -81,6 +81,28 @@ NODE = re.compile(rf"({NAME})")
 EDGE = re.compile(rf"({NAME})\s*-\[([a-z]+(?::[a-z]+)?(?:\|[a-z]+(?::[a-z]+)?)*)\]->\s*({NAME})")
 WITHOUT_EDGE = re.compile(rf"!\s*({NAME})\s*-\[(\*|[a-z]+(?::[a-z]+)?(?:\|[a-z]+(?::[a-z]+)?)*)\]->\s*(.+)")
 ORDER = re.compile(rf"({NAME})\s*(<<|<)\s*({NAME})")
+FEATURE_CMP = re.compile(rf"({NAME})\.({NAME})\s*(==|!=)\s*({NAME})\.({NAME})")
+
+BUILTIN_LOWERCASE_FEATURE_KEYS: frozenset[str] = (
+    frozenset({
+        "lemma",
+        "surface",
+        "effective_number",
+        "effective_person",
+        "initial_sound",
+        "overt_subject_person",
+        "form",
+        "alignment_part",
+    })
+    | _AFFIX_FEATURE_KEYS
+)
+
+
+def is_lexical_feature_key(key: str, lexical_feature_keys: frozenset[str] | set[str] | None = None) -> bool:
+    """Return True if ``key`` is a Concept-level lexical feature rather than a UD/derived/affix key."""
+    if lexical_feature_keys is not None and key in lexical_feature_keys:
+        return True
+    return not key[:1].isupper() and key.casefold() not in BUILTIN_LOWERCASE_FEATURE_KEYS
 
 
 @lru_cache(maxsize=256)
@@ -94,6 +116,8 @@ def clauses(pattern):
             if not WITHOUT_EDGE.fullmatch(text):
                 raise ValueError(f"Invalid negative dependency pattern clause: {text}")
             continue
+        if FEATURE_CMP.fullmatch(text):
+            continue
         match = EDGE.fullmatch(text) or ORDER.fullmatch(text)
         if match:
             result.append(match.groups())
@@ -103,6 +127,20 @@ def clauses(pattern):
             raise ValueError(f"Invalid dependency pattern clause: {text}")
     if not result:
         raise ValueError("A dependency pattern needs at least one clause")
+    return tuple(result)
+
+
+@lru_cache(maxsize=256)
+def feature_comparisons(pattern: str) -> tuple[tuple[str, str, str, str, str], ...]:
+    """Extract cross-role feature comparison clauses like ``num.Case == noun.Case``."""
+    result = []
+    for clause in re.split(r"[;\n]+", pattern.strip()):
+        text = clause.strip()
+        if not text or text.startswith("!"):
+            continue
+        match = FEATURE_CMP.fullmatch(text)
+        if match:
+            result.append(match.groups())
     return tuple(result)
 
 
@@ -143,6 +181,11 @@ def check_declaration(pattern, roles):
             or all(re.fullmatch(r"['’]?[^\W\d_]+(?:['’][^\W\d_]+)*", word) for word in target.split("/"))
         ):
             raise ValueError(f"Invalid negative without target: {target}")
+    for left_role, _lf, _op, right_role, _rf in feature_comparisons(pattern):
+        if left_role not in roles:
+            raise ValueError(f"Feature comparison references unknown role: {left_role}")
+        if right_role not in roles:
+            raise ValueError(f"Feature comparison references unknown role: {right_role}")
     names = {name for left, _, right in clauses(pattern) for name in (left, right)}
     if names != set(roles):
         raise ValueError("Dependency pattern variables must match the named slots")
@@ -165,6 +208,11 @@ def check_declaration(pattern, roles):
 
 
 def branch_roles(pattern, roles):
+    for left_role, _lf, _op, right_role, _rf in feature_comparisons(pattern):
+        if left_role not in roles:
+            raise ValueError(f"Feature comparison references unknown role: {left_role}")
+        if right_role not in roles:
+            raise ValueError(f"Feature comparison references unknown role: {right_role}")
     names = {name for left, _, right in clauses(pattern) for name in (left, right)}
     return {name: value for name, value in roles.items() if name in names}
 
@@ -284,7 +332,14 @@ class Filler:
     features: tuple[tuple[str, str], ...] = ()
 
 
-def _feature_matches(observed: str | None, expected: str, *, key: str = "", negated: bool = False) -> bool:
+def _feature_matches(
+    observed: str | None,
+    expected: str,
+    *,
+    key: str = "",
+    negated: bool = False,
+    fail_closed_on_none: bool = False,
+) -> bool:
     if not negated and expected.startswith("!"):
         negated = True
         expected = expected[1:]
@@ -305,11 +360,52 @@ def _feature_matches(observed: str | None, expected: str, *, key: str = "", nega
             surf, lem = observed.split("\x00", 1)
             matched = _form_matches_lemma_rules(surf, lem, expected)
         return (not matched) if negated else matched
-    if negated:
-        return observed is None or observed not in expected.split("|")
     if observed is None:
-        return False
+        if fail_closed_on_none:
+            return False
+        return negated
+    if fail_closed_on_none and "&" in observed:
+        return all(
+            _feature_matches(part, expected, key=key, negated=negated, fail_closed_on_none=True)
+            for part in observed.split("&")
+        )
+    if negated:
+        return observed not in expected.split("|")
     return observed in expected.split("|")
+
+
+def _resolve_lexical_feature(
+    span_start: int,
+    span_end: int,
+    key: str,
+    occurrences,
+    lexical_features: Mapping[str, Mapping[str, str]] | None,
+    *,
+    concept_ref: str | None = None,
+) -> str | None:
+    """Resolve a lexical feature on a span, failing closed on missing or disagreeing senses."""
+    if not lexical_features:
+        return None
+    if concept_ref is not None:
+        return lexical_features.get(concept_ref, {}).get(key)
+    matching_refs = [
+        occ_ref
+        for occ_start, occ_end, occ_ref in occurrences
+        if occ_start == span_start and occ_end == span_end
+    ]
+    if not matching_refs:
+        matching_refs = [
+            occ_ref
+            for occ_start, occ_end, occ_ref in occurrences
+            if occ_start <= span_start and span_end <= occ_end
+        ]
+    if not matching_refs:
+        return None
+    values = [lexical_features.get(occ_ref, {}).get(key) for occ_ref in matching_refs]
+    if any(v is None for v in values):
+        return None
+    unique = sorted(set(values))
+    return unique[0] if len(unique) == 1 else "&".join(unique)
 
 
 def _token_feature(analysis, token_index: int, key: str, children, *, language: str = "en") -> str | None:
@@ -363,6 +459,7 @@ def match_dependencies(
     check_features=True,
     language="en",
     provider_members: Mapping[str, set[str]] | None = None,
+    lexical_features: Mapping[str, Mapping[str, str]] | None = None,
 ):
     """Return each distinct use supported by the fillers in this reading.
 
@@ -370,6 +467,8 @@ def match_dependencies(
     roles (UPOS constraints like '<NOUN|PROPN|PRON, effective_number=Sing>' or
     lexical/semantic Concept Set filters over matched occurrences).
     """
+    if lexical_features is None and matcher is not None and getattr(matcher, "graph", None) is not None:
+        lexical_features = getattr(matcher.graph, "lexical_features", None)
     if isinstance(definition.pattern, PatternAlternatives):
         matches = []
         for branch in definition.pattern.any_of:
@@ -384,6 +483,7 @@ def match_dependencies(
                 check_features=check_features,
                 language=language,
                 provider_members=provider_members,
+                lexical_features=lexical_features,
             ):
                 matches.append(match.model_copy(update={"matched_pattern": branch}))
         # Drop any branch match whose bound token spans are a strict subset of a fuller branch match.
@@ -442,9 +542,27 @@ def match_dependencies(
                 for i, token in enumerate(ts):
                     if token.pos not in pos_tags:
                         continue
-                    observed = {k: _token_feature(analysis, i, k, children, language=language) for k, _, _ in constraints}
+                    observed = {}
+                    for k, _, _ in constraints:
+                        if is_lexical_feature_key(k):
+                            observed[k] = _resolve_lexical_feature(
+                                token.start,
+                                token.end,
+                                k,
+                                occurrences,
+                                lexical_features,
+                            )
+                        else:
+                            observed[k] = _token_feature(analysis, i, k, children, language=language)
                     if check_features and any(
-                        not _feature_matches(observed[k], v, key=k, negated=neg) for k, neg, v in constraints
+                        not _feature_matches(
+                            observed[k],
+                            v,
+                            key=k,
+                            negated=neg,
+                            fail_closed_on_none=is_lexical_feature_key(k),
+                        )
+                        for k, neg, v in constraints
                     ):
                         continue
                     facts = tuple(sorted((k, v) for k, v in observed.items() if v is not None))
@@ -480,18 +598,35 @@ def match_dependencies(
                             continue
                         observed = {
                             k: (
-                                _token_feature(analysis, h, k, children, language=language)
-                                if h is not None and (
-                                    k[:1].isupper()
-                                    or k in {"effective_number", "effective_person", "overt_subject_person"}
-                                    or k.casefold() in _AFFIX_FEATURE_KEYS
+                                _resolve_lexical_feature(
+                                    ts[a].start,
+                                    ts[b - 1].end,
+                                    k,
+                                    occurrences,
+                                    lexical_features,
+                                    concept_ref=node.ref,
                                 )
-                                else node.feature(k)
+                                if is_lexical_feature_key(k) and node.feature(k) is None
+                                else (
+                                    _token_feature(analysis, h, k, children, language=language)
+                                    if h is not None and (
+                                        k[:1].isupper()
+                                        or k in {"effective_number", "effective_person", "overt_subject_person"}
+                                        or k.casefold() in _AFFIX_FEATURE_KEYS
+                                    )
+                                    else node.feature(k)
+                                )
                             )
                             for k, _, _ in constraints
                         }
                         if check_features and any(
-                            not _feature_matches(observed[k], v, key=k, negated=neg) and not (
+                            not _feature_matches(
+                                observed[k],
+                                v,
+                                key=k,
+                                negated=neg,
+                                fail_closed_on_none=is_lexical_feature_key(k),
+                            ) and not (
                                 k == "initial_sound" and observed[k] is None and node in selected_surface_fillers
                             ) for k, neg, v in constraints
                         ):
@@ -520,11 +655,29 @@ def match_dependencies(
                         continue
                     h = heads[0] if len(heads) == 1 else None
                     observed = {
-                        k: (_token_feature(analysis, h, k, children, language=language) if h is not None else None)
+                        k: (
+                            _resolve_lexical_feature(
+                                occ_start,
+                                occ_end,
+                                k,
+                                occurrences,
+                                lexical_features,
+                                concept_ref=occ_ref,
+                            )
+                            if is_lexical_feature_key(k)
+                            else (_token_feature(analysis, h, k, children, language=language) if h is not None else None)
+                        )
                         for k, _, _ in constraints
                     }
                     if check_features and any(
-                        not _feature_matches(observed[k], v, key=k, negated=neg) for k, neg, v in constraints
+                        not _feature_matches(
+                            observed[k],
+                            v,
+                            key=k,
+                            negated=neg,
+                            fail_closed_on_none=is_lexical_feature_key(k),
+                        )
+                        for k, neg, v in constraints
                     ):
                         continue
                     facts = tuple(sorted((k, v) for k, v in observed.items() if v is not None))
@@ -584,6 +737,33 @@ def match_dependencies(
         return len(roots) == 1 and parent is not None and first <= parent < last
 
     negatives = negative_clauses(definition.pattern)
+    comparisons = feature_comparisons(definition.pattern)
+
+    def _filler_feature_value(filler: Filler, key: str) -> str | None:
+        if is_lexical_feature_key(key):
+            return _resolve_lexical_feature(
+                ts[filler.start].start,
+                ts[filler.end - 1].end,
+                key,
+                occurrences,
+                lexical_features,
+                concept_ref=filler.ref,
+            )
+        if filler.head is None:
+            return None
+        return _token_feature(analysis, filler.head, key, children, language=language)
+
+    def satisfies_comparisons(bindings: dict[str, Filler]) -> bool:
+        for left_role, left_feat, op, right_role, right_feat in comparisons:
+            left_val = _filler_feature_value(bindings[left_role], left_feat)
+            right_val = _filler_feature_value(bindings[right_role], right_feat)
+            if left_val is None or right_val is None:
+                return False
+            if op == "==" and left_val != right_val:
+                return False
+            if op == "!=" and left_val == right_val:
+                return False
+        return True
 
     def violates_without(bindings):
         for role, rels_str, target in negatives:
@@ -628,6 +808,8 @@ def match_dependencies(
             if context and not fits_surface(bindings):
                 return
             if negatives and violates_without(bindings):
+                return
+            if check_features and comparisons and not satisfies_comparisons(bindings):
                 return
             evidence = []
             for role in roles:
@@ -675,6 +857,7 @@ def match_exported_matcher_definition(
     provider_members: Mapping[str, set[str]] | None = None,
     occurrences: set[tuple[int, int, str]] | tuple[tuple[int, int, str], ...] = (),
     language: str = "en",
+    lexical_features: Mapping[str, Mapping[str, str]] | None = None,
 ) -> list[DependencyMatch]:
     """Evaluate an exported ``matcher_definition`` dict against a ``LinguisticAnalysis``.
 
@@ -702,6 +885,7 @@ def match_exported_matcher_definition(
         occurrences,
         language=language,
         provider_members=provider_members or {},
+        lexical_features=lexical_features,
     )
 
 
