@@ -750,6 +750,7 @@ class _IntegrativeCoverage:
     scripted_production_counts: dict[str, int]
     role_play_example_counts: dict[str, int]
     has_role_play: bool
+    has_productive_integrative: bool
 
 
 def _collect_integrative_coverage(
@@ -762,6 +763,7 @@ def _collect_integrative_coverage(
     scripted_production_counts: dict[str, int] = {}
     role_play_example_counts: dict[str, int] = {}
     has_role_play = False
+    has_productive_integrative = False
 
     def _collect_text_refs(annotated: str | None, plain: str | None, occurrences: Any = None) -> set[str]:
         refs = _resolved_refs_in_annotated(annotated, resolve_ref) | _resolved_refs_in_occurrences(occurrences, resolve_ref)
@@ -776,6 +778,7 @@ def _collect_integrative_coverage(
 
     for lesson in lessons:
         if lesson.type == "perform":
+            has_productive_integrative = True
             for turn in lesson.scenario.turns:
                 is_learner = (
                     turn.role.casefold() == "learner"
@@ -834,6 +837,7 @@ def _collect_integrative_coverage(
                     _collect_text_refs(q.reference_answer.annotated_text, q.reference_answer.text),
                 )
         elif lesson.type == "writing":
+            has_productive_integrative = True
             for block in lesson.support_blocks:
                 _bump(
                     scripted_production_counts,
@@ -844,6 +848,7 @@ def _collect_integrative_coverage(
         scripted_production_counts=scripted_production_counts,
         role_play_example_counts=role_play_example_counts,
         has_role_play=has_role_play,
+        has_productive_integrative=has_productive_integrative,
     )
 
 
@@ -909,6 +914,9 @@ def _format_surface_coverage_section(
             if integrative.has_role_play:
                 rp_ex = integrative.role_play_example_counts.get(resolved, 0)
                 parts.append(f"role play: open ({rp_ex} in illustrative example)" if rp_ex else "role play: open")
+            elif not integrative.has_productive_integrative:
+                if not is_ud and inp == 0:
+                    flags.append("0 integrative uses")
             else:
                 parts.append(f"learner prod: {prod}")
                 if not is_ud and prod == 0 and inp > 0:
