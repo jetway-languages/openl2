@@ -297,3 +297,14 @@ comparison. Its own extended reading and writing still need B1 evidence.
   packs we found that typed pack edits rejected a segmented occurrence
   even if the author left it unchanged. 7058c74 adds support for both
   exercise types. All 14 focused tests passed. Full suite in progress.
+- Independent final A1 review covered the fresh 88 task and two pack
+  renders. All nine latest changes and the earlier five placement
+  changes passed. The current 893 exercises include 811 partial
+  clozes and four prompts that ask for the whole expression. All 13
+  outcomes have practice, with no unmet task prerequisites in the
+  level check. Of 87 scripted or open interactions, 83 allow either
+  mode, two specify speech and two specify writing. There are 12
+  listening lessons, three readings and four writing assignments.
+  Rehearsal included offline synthesis of 84 Perform scripts. This
+  checks the scripted sequence and text supplied to synthesis. Voice
+  quality and live response handling remain application concerns.
