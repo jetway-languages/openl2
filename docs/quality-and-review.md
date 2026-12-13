@@ -28,6 +28,8 @@ openl2 validate courses/cefr/en/a1 --only tasks
 
 Canonical audit rules live in `src/openl2/courses/course_rulebook/`, with language-specific conventions in `src/openl2/courses/concept_authoring_rules/`. Audits are versioned independently per scope (`concept`, `skill`, `concept_set`, `skill_cluster`, `task`, `vocab_pack`, `level`, `course`). Each `task` check (`task:<level>:<task_id>`) reviews one holistic learner-ordered **Rendered Task Walkthrough** covering the task outcome, targets, Core exercises, annotations, and integrative `perform` / `role_play` / `listening` / `reading` / `writing` lessons together while still attaching findings to exact `task`, `task_material`, `lesson`, or `exercise` `object_ref`s.
 
+For Perform and Role Play, the walkthrough lists any modes the author specified. A written exchange might end with a signature that would sound odd out loud. When both modes are available, try the exchange both ways. If the lesson leaves the mode unspecified, the walkthrough makes no assumption based on a character’s name or role.
+
 In a task walkthrough, distinguish what the learner has to work out from what the instructions and cues supply. A translated reply can help someone rehearse a request while giving away the answer to a listening question.
 
 When [reviewing the whole level](choosing-integrative-lessons.md#reviewing-the-whole-level), follow each outcome across its mapped tasks. If you find a gap, name the ability learners have no chance to practice. Check both voice and text choices against the given level conditions. Use the lesson evidence to distinguish a missing opportunity from an application choice that the course leaves open.

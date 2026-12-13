@@ -47,6 +47,7 @@ def test_presentation_preserves_prose_without_instruction_boilerplate() -> None:
 def test_role_play_keeps_goals_opening_and_private_directions_separate() -> None:
     lesson = RolePlayTaskLesson.model_validate({
         "type": "role_play", "introduction": "Use familiar language.",
+        "modalities": ["listening_speaking", "reading_writing"],
         "role_play": {
             "title": "Meet a neighbor", "setting": "You meet outside.",
             "character_name": "Alex", "character_role": "neighbor",
@@ -68,6 +69,7 @@ def test_role_play_keeps_goals_opening_and_private_directions_separate() -> None
     assert all("42" not in f.text for f in review.fields if f.audience == "learner")
     assert review.fields[-1].audience == "reviewer"
     assert "Private partner instructions — reviewer only" in review.markdown()
+    assert "Listening and speaking or Reading and writing" in review.markdown()
 
 
 def test_perform_keeps_introduction_and_each_learner_move() -> None:
@@ -88,6 +90,20 @@ def test_perform_keeps_introduction_and_each_learner_move() -> None:
     assert "**Instruction:**" not in review.markdown()
     assert [f.text for f in review.fields if f.audience == "reviewer"] == ["Hi.", "I'm Sam."]
     assert [f.source_path for f in review.fields if f.audience == "reviewer"] == ["scenario.turns.1.expect", "scenario.turns.3.expect"]
+
+
+def test_written_perform_makes_the_medium_visible_to_the_reviewer() -> None:
+    lesson = PerformTaskLesson.model_validate({
+        "type": "perform", "modalities": ["reading_writing"],
+        "scenario": {"turns": [
+            {"role": "friend", "text": "Write soon."},
+            {"role": "learner", "expect": "Best wishes, Jo."},
+        ]},
+    })
+    review = review_integrative_lesson(lesson)
+    assert review is not None
+    assert "Allowed modes — reviewer only:** Reading and writing" in review.markdown()
+    assert [f.text for f in review.fields if f.audience == "learner"] == ["Write soon."]
 
 
 def test_perform_role_name_does_not_imply_a_written_source() -> None:

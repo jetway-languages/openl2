@@ -759,6 +759,12 @@ def preview_integrative_lesson(lesson: TaskLesson) -> ExercisePreview | None:
     if lesson.type not in {"perform", "role_play"}:
         return None
     fields = [PreviewField(label="Introduction", text=lesson.introduction, source_path="introduction")] if lesson.introduction else []
+    if lesson.modalities:
+        names = {"listening_speaking": "Listening and speaking", "reading_writing": "Reading and writing"}
+        fields.append(PreviewField(
+            label="Allowed modes", text=" or ".join(names[mode] for mode in lesson.modalities),
+            audience="reviewer", source_path="modalities",
+        ))
     if lesson.type == "perform":
         if lesson.scenario.setting:
             fields.append(PreviewField(label="Situation", text=lesson.scenario.setting, source_path="scenario.setting"))
