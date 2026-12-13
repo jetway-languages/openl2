@@ -266,3 +266,9 @@ comparison. Its own extended reading and writing still need B1 evidence.
   The sign-off in A1 74 is appropriate for a written exchange. Without
   the explicit mode it looked like a spoken goodbye. The renderer and
   audit suites passed 46 tests.
+- Verified A1 18–21, 31–34 and 49–51 after redistributing the numbers.
+  The classmate example models age with “She is four”. The ticket
+  exercise joins “Look at the ticket” with its price. Availability at
+  six in 33 gives the learner a reason to suggest seven from 32.
+  The room enquiry and the park now share “in May”. Independent review
+  of the five changed Core lessons confirmed the cues and transfer.
