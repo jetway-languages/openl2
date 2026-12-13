@@ -140,7 +140,11 @@ progression where there is a meaningful pedagogical reason.
 ### 3. Core exercise quality
 
 Review every Core exercise through the actual renderer, including
-presentations, utterances, derived clozes and available hint inputs.
+presentations, utterances, cloze previews and available hint inputs.
+Distinguish authored and inferred spans from projected blanks. For grammar,
+try hiding only the target form. Record what stays visible and what a short
+French meaning cue could convey without giving away the answer. Try another
+blank before flagging a sentence. Judge generated exercises separately.
 
 Check for
 

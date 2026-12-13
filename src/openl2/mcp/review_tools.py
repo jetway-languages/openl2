@@ -69,8 +69,9 @@ def render_course_material(
 
     Uses the same rendering as the local viewer. Pass level='all' for a track,
     task_id for one task, or task_id plus exercise_id for one exercise. Pages
-    follow authored order. Derived cloze examples and hint inputs are for
-    reviewers. Applications determine the prompts learners receive.
+    follow authored order. Reviewers can distinguish authored and inferred
+    spans from projected blanks, where an application may choose other words.
+    Try a short meaning cue and check which form the learner must supply.
     """
     if offset < 0 or not 1 <= limit <= 50:
         raise ValueError("offset must be nonnegative and limit must be between 1 and 50")

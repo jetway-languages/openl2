@@ -6,9 +6,9 @@ from openl2.courses.exercise_preview import (
     REVIEW_BOUNDARY,
     build_exercise_preview_context,
     preview_exercise,
-    recall_opportunities,
     preview_task_walkthrough,
     preview_vocab_pack_walkthrough,
+    recall_opportunities,
 )
 from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
@@ -381,6 +381,7 @@ def test_word_boundary_cloze_snapping_and_role_play_illustrative_labels() -> Non
     md = preview_task_walkthrough(doc, targets)
     # Word-boundary snapping: never emits sub-word 'sechsund_____'
     assert "sechsund_____" not in md
+    assert "**Inferred span — reviewer only:** `Das kostet _____ Euro.`" in md
     assert "`Das kostet _____ Euro.` (blanked target: `sechsundvierzig`)" in md
     # Role Play separates open production and illustrative example turns from scripted Expected answer
     assert "Expected answer" not in md
@@ -473,3 +474,45 @@ def test_dialogue_echo_is_a_review_question_only(reply: str, echo: bool) -> None
     assert review is not None
     assert any(f.label == "Repeated reply" and f.audience == "reviewer" for f in review.fields) == echo
     assert [f.text for f in review.fields if f.audience == "learner"] == ["Two tickets?"]
+
+
+def test_mixed_presentation_separates_projected_grammar_from_authored_recall() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "names", "outcome": "Ask for a name.",
+        "lessons": [{"type": "core", "title": "Names", "concepts": ["ask", "verb"], "exercises": [
+            {"type": "presentation", "id": "P1", "presentation_concepts": ["concept:ask", "concept:verb"],
+             "annotated_text": "[Comment [tu t'appelles](concept:verb)](concept:ask) ?",
+             "explanation": "Ask a classmate their name."},
+        ]}],
+    })
+    targets = [
+        {"ref": "concept:ask", "text": "comment <forme>", "skill": {"type": "syntax"}},
+        {"ref": "concept:verb", "text": "tu t'appelles", "skill": {"type": "morphology"}},
+    ]
+    exercises = doc.lessons[0].exercises
+    ctx = build_exercise_preview_context(targets, exercises)
+    fields = preview_exercise(exercises[0], context=ctx).fields
+    authored = next(f for f in fields if f.label == "Authored span")
+    projected = next(f for f in fields if f.label == "Projected blank")
+    assert authored.source == "authored" and "Comment _____ ?" in authored.text
+    assert projected.source == "projected" and projected.audience == "reviewer"
+    assert "comment <forme>" in projected.text and "hides every word" in projected.text
+    md = preview_task_walkthrough(doc, targets)
+    blind, _, key = md.partition("**Targets (")
+    assert "Comment _____ ?" in blind and blind.count("_____") == 1
+    assert "Projected blank · `Comment tu t'appelles ?`" in key
+    assert "Full-utterance production" not in md and "whole response" not in md
+    assert "No independent cloze" not in md
+
+
+def test_projected_clause_link_does_not_create_a_shared_blank() -> None:
+    targets = [
+        {"ref": "concept:relative", "text": "relative pronoun", "skill": {"type": "clause_linking"}},
+        {"ref": "concept:dem", "text": "dem"},
+    ]
+    shared = UtteranceExercise(type="utterance", annotated_text="Der Mann, [[dem](concept:dem)](concept:relative) ich helfe.")
+    ctx = build_exercise_preview_context(targets, [shared])
+    md = preview_exercise(shared, context=ctx).markdown()
+    assert "Projected blank" in md and "Authored span" in md
+    assert "Shared blank" not in md
+    assert md.count("blanked `dem`") == 1

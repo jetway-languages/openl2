@@ -79,6 +79,10 @@ Agents can inspect the same rendered sequence via the MCP tools `render_course_m
 3. For a dialogue, hide the expected replies and take the learner’s part. Use what earlier lessons established. Keep the partner’s private directions hidden. Read the turns aloud, including the one after each reply. Does the exchange still make sense if the learner gives a different reasonable answer?
 4. Identify what the learner accomplished. For a request, who actually asked for the item? For listening or reading, what information did the learner need to understand to answer? A successful conversation still leaves the independent clozes to check.
 
+An **authored span** comes from the course annotations. An **inferred span** comes from analysis, matching a component or expanding a partial word. For a **projected blank**, the application may choose different words to hide.
+
+For grammar, try a blank yourself. In “Das ist der Mann, dem ich helfe”, hide *dem* and leave *ich helfe* visible. An English cue like “whom” conveys the meaning while the learner still has to choose the correct German form. Hiding *Mann* would test vocabulary. If a projection misses the point, look for a better blank in the same sentence. Flag the course if none of its examples can elicit the target even with a cue. Check any generated exercise separately.
+
 Record the exercise or turn, what the learner could see or hear, and where the attempt broke down. A shared blank or a repeated reply calls for judgment. Repeating a time to confirm an appointment can be exactly right.
 
 ## 5. Export and test with learners

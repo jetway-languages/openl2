@@ -32,10 +32,10 @@ REVIEW_BOUNDARY = (
 
 REALIZATION_WALKTHROUGH_NOTE = (
     "> " + REVIEW_BOUNDARY + " "
-    "Each target has a sample recall prompt when its answer can be located. "
-    "Try the blank before reading the answer. Check whether the remaining context is enough or an L1 cue is needed. "
-    "Hint inputs and expected replies are shown for review. An application may use a translation as a cue "
-    "or let the learner respond to the partner directly."
+    "Try the blanks before reading the answers. Authored spans come from annotations. "
+    "Inferred spans rely on analysis or matching. For a projected blank, the application can choose other words. "
+    "Try a short meaning cue in the learner’s language. What must the learner work out? "
+    "Hint inputs and expected replies are shown for review."
 )
 
 _WORD_CHAR_RE = re.compile(r"\w", re.UNICODE)
@@ -64,7 +64,7 @@ class PreviewField(BaseModel):
     text: str
     format: Literal["plain", "inline_code"] = "plain"
     audience: Literal["learner", "reviewer"] = "learner"
-    source: Literal["authored", "unavailable"] = "authored"
+    source: Literal["authored", "unavailable", "projected", "inferred"] = "authored"
     source_path: str = ""
 
     @property
@@ -259,7 +259,11 @@ class RecallOpportunity:
     answer: str
     whole_response: bool
     source: RecallSource
-    variable_answer: bool
+    blank_source: Literal["authored", "projected", "inferred"]
+
+    @property
+    def variable_answer(self) -> bool:
+        return self.blank_source == "projected"
 
     @property
     def visible_answer(self) -> bool:
@@ -433,7 +437,7 @@ def resolve_practice_segments_for_ref(
             set(),
             language=context.language,
         )
-    except Exception:
+    except ValueError:
         return []
     if not matches:
         return []
@@ -490,13 +494,12 @@ def _span_covered_by_competing_explicit_annotation(
                 continue
             # Check if explicit annotation covers the practice span (e.g. [in Paris](concept:in-spatial-location)
             # covering 'in' of unbracketed 'in-time-period', or [It is](concept:present-be-third-person) covering 'is').
-            if s_start <= p_start and s_end >= p_end:
-                if context is not None:
-                    s_info = context.catalog.get(s_ref) or {}
-                    s_sk = s_info.get("skill")
-                    s_skill = str(s_sk.get("key") or s_sk.get("name") or "") if isinstance(s_sk, dict) else ""
-                    if s_info.get("kind") == "skill" and (s_skill == target_skill or s_ref in context.skill_definitions):
-                        return True
+            if context is not None and s_start <= p_start and s_end >= p_end:
+                s_info = context.catalog.get(s_ref) or {}
+                s_sk = s_info.get("skill")
+                s_skill = str(s_sk.get("key") or s_sk.get("name") or "") if isinstance(s_sk, dict) else ""
+                if s_info.get("kind") == "skill" and (s_skill == target_skill or s_ref in context.skill_definitions):
+                    return True
     return False
 
 
@@ -520,7 +523,7 @@ def _matched_focus_ud_refs(
             continue
         try:
             matches = match_dependencies(ref, definition, None, resolution.analysis, None, set(), language=context.language)
-        except Exception:
+        except ValueError:
             continue
         if not matches:
             continue
@@ -558,6 +561,7 @@ def recall_opportunities(
             if label and text.strip(" .!?。？！").casefold() == label.casefold():
                 spans.append((ref, ((0, len(text)),), "presentation"))
 
+    authored_spans = {(ref, ranges) for ref, ranges, source in spans if source in {"annotation", "occurrence"}}
     candidates = []
     for ref, ranges, source in spans:
         if (selected or targets) and ref not in selected:
@@ -592,10 +596,17 @@ def recall_opportunities(
             continue
         seen.add((ref, segments))
         prompt, answer = _render_segmented_cloze(text, segments)
-        skill = (targets.get(ref) or {}).get("skill") or {}
+        target = targets.get(ref) or (context.catalog.get(ref, {}) if context else {})
+        skill = target.get("skill")
+        skill_type = skill.get("type") if isinstance(skill, dict) else target.get("skill_type")
+        if skill_type in {"syntax", "clause_linking"}:
+            blank_source = "projected"
+        elif (ref, segments) in authored_spans:
+            blank_source = "authored"
+        else:
+            blank_source = "inferred"
         result.append(RecallOpportunity(
-            ref, segments, prompt, answer, is_full_utterance_blank(text, segments), source,
-            isinstance(skill, dict) and skill.get("type") in {"syntax", "clause_linking"},
+            ref, segments, prompt, answer, is_full_utterance_blank(text, segments), source, blank_source,
         ))
     return result
 
@@ -617,8 +628,7 @@ def _recall_fields(exercise: TaskExercise, context: ExercisePreviewContext | Non
     catalog = context.catalog if context else {}
     explanations = context.presentation_explanations if context else {}
     explanation_ids = context.presentation_explanation_ids if context else {}
-    cloze_parts: list[str] = []
-    seen_clozes: set[tuple[str, str]] = set()
+    cloze_parts: dict[str, list[str]] = {"authored": [], "inferred": [], "projected": []}
     hint_parts: list[str] = []
     for option in opportunities:
         resolved_ref = option.ref
@@ -629,15 +639,19 @@ def _recall_fields(exercise: TaskExercise, context: ExercisePreviewContext | Non
         skill_name = str(skill_info.get("name") or "") if isinstance(skill_info, dict) else ""
         cloze_sentence, answer_text = option.prompt, option.answer
 
-        cloze_key = (cloze_sentence, answer_text)
-        if cloze_key not in seen_clozes:
-            seen_clozes.add(cloze_key)
+        if option.variable_answer:
+            sample = f"`{concept_label}` → `{cloze_sentence}` (`{answer_text}`)"
             if option.whole_response:
-                cloze_parts.append(
-                    f"Full-utterance production (`{answer_text}` covers all word tokens)"
-                )
-            else:
-                cloze_parts.append(f"`{cloze_sentence}` (blanked target: `{answer_text}`)")
+                sample += ". This projection hides every word. Try a smaller blank"
+            elif option.visible_answer:
+                sample += ". This projection leaves the answer visible"
+        elif option.whole_response:
+            sample = f"Full-utterance production (`{answer_text}` covers all word tokens)"
+        else:
+            sample = f"`{cloze_sentence}` (blanked target: `{answer_text}`)"
+        group = cloze_parts[option.blank_source]
+        if sample not in group:
+            group.append(sample)
 
         concept_desc = f"Concept `{concept_label}`"
         if sense:
@@ -649,10 +663,8 @@ def _recall_fields(exercise: TaskExercise, context: ExercisePreviewContext | Non
 
         if option.source in {"component", "analysis", "occurrence"}:
             concept_desc += f" ({option.source})"
-        if option.visible_answer:
+        if option.visible_answer and not option.variable_answer:
             concept_desc += " (answer also visible in the prompt)"
-        if option.variable_answer:
-            concept_desc += " (possible mask only, verify the generated completion)"
         expl_text = explanations.get(resolved_ref)
         if context is not None and expl_text:
             ex_id = explanation_ids.get(resolved_ref, "presentation")
@@ -663,29 +675,31 @@ def _recall_fields(exercise: TaskExercise, context: ExercisePreviewContext | Non
         else:
             explanation_desc = "presentation explanation"
 
-        hint_parts.append(
-            f"blanked `{answer_text}` + {concept_desc} + {explanation_desc} + optional sentence translation"
-        )
+        answer = "" if option.variable_answer else f"blanked `{answer_text}` + "
+        hint_parts.append(f"{answer}{concept_desc} + {explanation_desc} + optional sentence translation")
 
-    fields.extend([
-        PreviewField(
-            label="Recall from presentation" if exercise.type == "presentation" else "Derived cloze",
-            text=" · ".join(cloze_parts),
-            format="inline_code",
-            audience="reviewer",
+    for source, label in (
+        ("authored", "Authored span"),
+        ("inferred", "Inferred span"),
+        ("projected", "Projected blank"),
+    ):
+        if not cloze_parts[source]:
+            continue
+        text = " · ".join(cloze_parts[source])
+        if source == "projected":
+            text += ". The application may choose other words. What must the learner work out with a short L1 cue?"
+        fields.append(PreviewField(
+            label=label, text=text, format="inline_code", audience="reviewer", source=source,
             source_path="annotated_text",
-        ),
-        PreviewField(
-            label="Possible hint inputs",
-            text=" | ".join(hint_parts),
-            format="inline_code",
-            audience="reviewer",
-            source_path="annotated_text",
-        ),
-    ])
+        ))
+    fields.append(PreviewField(
+        label="Possible hint inputs", text=" | ".join(hint_parts), format="inline_code",
+        audience="reviewer", source_path="annotated_text",
+    ))
     by_mask: dict[tuple[tuple[int, int], ...], list[str]] = {}
     for option in opportunities:
-        by_mask.setdefault(option.segments, []).append(option.ref)
+        if not option.variable_answer:
+            by_mask.setdefault(option.segments, []).append(option.ref)
     for refs in by_mask.values():
         if len(refs) > 1:
             fields.append(PreviewField(
@@ -998,7 +1012,7 @@ def _format_surface_coverage_section(
     utterance_counts: dict[str, int] = {}
     intro_texts: dict[str, set[str]] = {}
     distinct_utterance_texts: dict[str, set[str]] = {}
-    evidence: dict[str, list[tuple[str, str, RecallOpportunity]]] = {}
+    evidence: dict[str, list[tuple[TaskExercise, str, RecallOpportunity]]] = {}
     answers: dict[str, set[str]] = {}
     missing: dict[str, list[str]] = {}
     for index, exercise in enumerate(exercises):
@@ -1010,8 +1024,8 @@ def _format_surface_coverage_section(
             for ref in {resolve_ref(raw) for raw in exercise.presentation_concepts} - refs:
                 missing.setdefault(ref, []).append(key)
         for option in options:
-            evidence.setdefault(option.ref, []).append((exercise.type, key, option))
-            if not option.whole_response:
+            evidence.setdefault(option.ref, []).append((exercise, key, option))
+            if not option.whole_response and not option.variable_answer:
                 answers.setdefault(option.prompt.casefold(), set()).add(option.answer.casefold())
         for ref in refs:
             if exercise.type == "presentation":
@@ -1068,11 +1082,14 @@ def _format_surface_coverage_section(
         if not options:
             lines.append("  - No independent cloze found. Check the target span and any required runtime generation.")
             continue
-        kind, key, example = min(options, key=lambda row: (
-            row[2].source == "analysis", row[2].visible_answer, row[2].whole_response, row[0] == "presentation",
+        exercise, key, example = min(options, key=lambda row: (
+            row[2].source == "analysis", row[2].visible_answer, row[2].whole_response, row[0].type == "presentation",
         ))
-        origin = "Reuse presentation" if kind == "presentation" else "Practice"
-        if example.whole_response:
+        origin = "Reuse presentation" if exercise.type == "presentation" else "Practice"
+        if example.variable_answer:
+            sentence = _plain(exercise.text, exercise.annotated_text)
+            cue = f"Projected blank · `{sentence}`. Which words would you hide to test this target?"
+        elif example.whole_response:
             cue = f"whole response `{example.answer}` needs a meaning cue or a partner turn"
         else:
             if example.prompt not in prompts:
@@ -1087,8 +1104,8 @@ def _format_surface_coverage_section(
         skill = context.focus_targets.get(resolved, {}).get("skill")
         if isinstance(skill, dict) and skill.get("type") == "word_order":
             cue += ". Check whether the activity asks for ordering or recall"
-        if example.variable_answer:
-            cue += ". Verify the generated completion"
+        if not example.variable_answer:
+            cue += f" ({example.blank_source} span)"
         if example.source == "component":
             cue += " (nested component)"
         if example.source == "analysis":
@@ -1098,7 +1115,7 @@ def _format_surface_coverage_section(
     sections = []
     if prompts:
         sections.append("**Try the blanks before checking the targets (reviewer only)**\n" + "\n".join(
-            f"- {_markdown_text(prompt).replace(r'\_', '_')}" for prompt in prompts
+            "- " + _markdown_text(prompt).replace(r"\_", "_") for prompt in prompts
         ))
     target_lines = "\n".join(_format_target_line(t) for t in targets)
     sections.append(f"**Targets ({len(targets)}):**\n{target_lines}")

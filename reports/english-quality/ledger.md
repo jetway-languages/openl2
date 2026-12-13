@@ -6,6 +6,16 @@ The outcome tables below use current positions. Retired rows point to
 the material that replaced them. Earlier batch notes record the decisions
 as they happened, including issues resolved in later batches.
 
+## Review status after the cloze preview change
+
+The judgments below predate the distinction between authored spans,
+inferred spans and projected blanks. The new walkthrough and target-fit
+rules change audit revisions. I confirmed the first English A1 task is
+stale and left the saved judgments intact. Rendering all 877 A1 Core
+exercises found 77 with a projected blank. During the next review, check
+which form the learner has to supply given a short French meaning cue.
+A projection alone cannot establish that a generated exercise works.
+
 ## Follow-up on independent recall
 
 The original register and verification below describe the earlier walkthroughs.
