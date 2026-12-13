@@ -248,7 +248,21 @@ comparison. Its own extended reading and writing still need B1 evidence.
   original cloze answers restored their examples. After the revisions
   the possessive cue at 38 now gives two owners for “their”. In 81,
   the caller asks for Anna, who is busy. The learner knows when to
-  suggest a callback. At 45 either object can go in either place.
+  suggest a callback. At 86 either object can go in either place.
   All 90 fresh walkthroughs in `tidy1/a1` have current annotation
   facts and no invalid selections. Four remaining placement warnings
   concern four, twenty, six and May. Check these in context.
+- The A2 register now includes a current position alongside the original
+  one. Use original numbers in the earlier notes and outcome tables.
+  New tasks 46, 51 and 60 cover getting to a new job, putting off lunch
+  and asking a friend about calling the dentist, and borrowing a pen
+  to take a phone message. The bus saves two dollars but costs twenty
+  extra minutes. Either route works. The receptionist accepts a request
+  to write the number down and can repeat just the last digit. Checked
+  all 94 tasks and 11 packs after insertion. No annotation issues or
+  stale corrections were reported. The partner in 16 assumes the customer
+  is buying for a kitchen. Give that question a reason on the next pass.
+- c257921 makes the allowed modes visible in the reviewer walkthrough.
+  The sign-off in A1 74 is appropriate for a written exchange. Without
+  the explicit mode it looked like a spoken goodbye. The renderer and
+  audit suites passed 46 tests.
