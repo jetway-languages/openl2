@@ -5,6 +5,7 @@ import pytest
 from partial_inventory import require_full_closure
 import yaml
 
+from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result
 from openl2.courses.context import resolve_level_context
 from openl2.courses.course_project import STRICT_CLOSURE
 from openl2.courses.exports.compiler import compile_level_export
@@ -369,8 +370,20 @@ def test_nested_participle_realization_gates_full_validation_and_publication(tmp
     all_issues = list(workspace.issues(scope="all", include_persisted_audits=False))
     if valid:
         assert task_issues == all_issues == []
-        _validate_publication_readiness(workspace)
+        with pytest.raises(ValueError, match="course.audit_check_pending"):
+            _validate_publication_readiness(workspace)
+        audit = prepare_audit_check(workspace, "task:a1:cefr.a1.it.cook")
+        result = AuditCheckResult(check_id=audit.check_id, expected_revision=audit.revision)
         assert len(compile_level_export(level).tasks) == 1
+        if inner == "[cucinato](concept:cook)":
+            # The surface matches, but the whole participle cannot fill the root slot.
+            issues = audit.content.context["annotation_reviews"]["ex_one"]["validation_issues"]
+            assert "template_binding" in {issue["code"] for issue in issues}
+            with pytest.raises(ValueError, match="valid selected annotation"):
+                submit_audit_result(workspace, result)
+        else:
+            submit_audit_result(workspace, result)
+            _validate_publication_readiness(workspace)
     else:
         for issues in (task_issues, all_issues):
             assert len(issues) == 2  # Core introduction and Perform learner turn.

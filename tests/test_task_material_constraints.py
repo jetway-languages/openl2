@@ -20,6 +20,7 @@ from openl2.courses.task_validation import (
     _add_partial_annotation_issues,
     _add_pattern_slot_annotation_issues,
     _annotation_refs_from_text_fields,
+    _is_exact_literal_component_candidate,
     validate_task_files,
 )
 from openl2.courses.validators import REGISTRY, run_validators
@@ -1377,6 +1378,27 @@ def test_overlapping_obligation_supplies_fixed_head_to_person_and_auxiliary_fram
         assert not found
     else:
         assert 'task-pattern-slot-unannotated' in found
+
+
+@pytest.mark.parametrize(
+    "language,parent,child,expected",
+    [
+        ("en", "Subject were Verb", "we", False),
+        ("en", "Subject Adverb before a main verb", "I", False),
+        ("en", "turn item off", "it", False),
+        ("fr", "été", "t", False),
+        ("en", "I Verb", "i", True),
+        ("en", "<request>, please.", "Please", True),
+        ("en", "turn <item> off", "item", False),
+        ("zh", "早上好", "好", True),
+    ],
+)
+def test_implicit_literal_components_require_whole_words_in_spaced_languages(
+    language: str, parent: str, child: str, expected: bool,
+) -> None:
+    assert _is_exact_literal_component_candidate(
+        language=language, parent_text=parent, child_text=child, child_surface=child,
+    ) is expected
 
 
 def test_fixed_concept_nesting_warns_and_points_to_decomposition(tmp_path: Path) -> None:

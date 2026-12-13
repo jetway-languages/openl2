@@ -9,6 +9,8 @@ from typing import Iterable, Mapping
 
 from pydantic import ValidationError
 
+from openl2.tokenizer import is_no_space_language
+
 from .analysis_store import AnalysisStore, TextLocation
 from .annotation_matches import (
     annotation_gaps,
@@ -1685,6 +1687,7 @@ def _add_pattern_slot_annotation_issues(
             )
             if not declared_literal and not _is_exact_literal_component_candidate(
                 parent_text=concept_text,
+                language=language,
                 child_text=str(child_entry.get("concept") or ""),
                 child_surface=child_surface,
             ):
@@ -1835,6 +1838,7 @@ def _named_annotation_placeholder_ranges(
 def _is_exact_literal_component_candidate(
     *,
     parent_text: str,
+    language: str,
     child_text: str,
     child_surface: str,
 ) -> bool:
@@ -1848,7 +1852,13 @@ def _is_exact_literal_component_candidate(
         return False
     literal_parent = _PLACEHOLDER_RE.sub(" ", parent_text)
     literal_parent = _ALTERNATIVE_VARIABLE_RE.sub(" ", literal_parent)
-    return normalized_child_surface in literal_parent.casefold()
+    # A grammar citation may contain labels such as "item" or "main verb".
+    # Neither "it" in the former nor "I" in the latter is a fixed component.
+    # Declared components have already been checked by projected position.
+    if is_no_space_language(language):
+        return normalized_child_surface in literal_parent.casefold()
+    pattern = rf"(?<!\w){re.escape(normalized_child_surface)}(?!\w)"
+    return re.search(pattern, literal_parent.casefold()) is not None
 
 
 def _has_annotated_surface(*values: str | None) -> bool:
