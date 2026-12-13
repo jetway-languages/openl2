@@ -76,15 +76,49 @@ lessons:
   - type: utterance
     id: SIGN-CLOSE-U
     annotated_text: '[What](concept:what) [time](concept:time) [does [the [shop](concept:shop)](concept:the-noun) [close](concept:close-business)](concept:does-third-person-singular-subject-verb)?'
+- type: reading
+  name: shop-hours
+  title: At the shop
+  instructions: Lisez l’avis du magasin pour préparer votre visite. Répondez en français.
+  passage:
+    annotated_text: '[[Tuesday](concept:tuesday) to [Saturday](concept:saturday)](concept:first-day-to-last-day). [[The [shop](concept:shop)](concept:the-noun) is](concept:present-be-singular-nominal) [open](concept:open-business) [from [nine](concept:nine) to [four](concept:four)](concept:from-time-to-time). [[The [entrance](concept:entrance)](concept:the-noun) is](concept:present-be-singular-nominal) [next to [the [cafe](concept:cafe-2)](concept:the-noun)](concept:next-to-thing). [[The [exit](concept:exit)](concept:the-noun) is](concept:present-be-singular-nominal) [next to [the [park](concept:park)](concept:the-noun)](concept:next-to-thing).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: day
+    question:
+      text: Votre ami propose de venir lundi ou mardi. Quel jour le magasin est-il ouvert ?
+      concept_occurrences: []
+    reference_answer:
+      text: Mardi.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: closing
+    question:
+      text: À quelle heure ferme-t-il ce jour-là ?
+      concept_occurrences: []
+    reference_answer:
+      text: À quatre heures.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: entrance
+    question:
+      text: Quel lieu se trouve à côté de l’entrée ?
+      concept_occurrences: []
+    reference_answer:
+      text: Le café.
+      concept_occurrences: []
 - type: perform
   modalities:
+  - listening_speaking
   - reading_writing
   scenario:
     title: Plan a visit to the shop
-    setting: 'Vous lisez l’avis affiché sur la porte du magasin (en anglais) et vous organisez une visite avec votre ami : vérifiez les horaires d’ouverture, indiquez où se trouvent l’entrée et la sortie, puis fixez un rendez-vous mardi à quatorze heures.'
+    setting: Votre ami veut aller au magasin lundi. Utilisez l’avis que vous venez de lire pour lui dire si c’est possible et lui indiquer les horaires et les accès. Vous êtes libre mardi à deux heures.
     turns:
-    - role: visitor notice
-      annotated_text: '[[Tuesday](concept:tuesday) to [Saturday](concept:saturday)](concept:first-day-to-last-day). [[The [shop](concept:shop)](concept:the-noun) is](concept:present-be-singular-nominal) [open](concept:open-business) [from [nine](concept:nine) to [four](concept:four)](concept:from-time-to-time). [[The [entrance](concept:entrance)](concept:the-noun) is](concept:present-be-singular-nominal) [next to [the [cafe](concept:cafe-2)](concept:the-noun)](concept:next-to-thing). [[The [exit](concept:exit)](concept:the-noun) is](concept:present-be-singular-nominal) [next to [the [park](concept:park)](concept:the-noun)](concept:next-to-thing).'
     - role: partner
       annotated_text: '[Can [we](concept:subject-pronouns-we) [go](concept:go)](concept:can-question-order) [to [the [shop](concept:shop)](concept:the-noun)](concept:to-place-prepositions-of-movement) [on [Monday](concept:monday)](concept:on-day)?'
     - role: learner

@@ -104,21 +104,44 @@ lessons:
     response_language: instruction
     question: Quelle taille de café a-t-il choisie ?
     reference_answer: Un petit café.
+- type: reading
+  name: cafe-prices
+  title: At the café
+  instructions: Vous avez deux dollars pour un café. Lisez la carte et répondez en français.
+  passage:
+    annotated_text: '[[A [[small](concept:small) [coffee](concept:coffee)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound) is](concept:present-be-singular-nominal) [[two](concept:two) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural). [[A [[large](concept:large) [coffee](concept:coffee)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound) is](concept:present-be-singular-nominal) [[four](concept:four) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural). [[A [sandwich](concept:sandwich)](concept:a-noun-phrase-beginning-with-a-consonant-sound) is](concept:present-be-singular-nominal) [[six](concept:six) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural). [[Water](concept:water) is](concept:present-be-singular-nominal) [[two](concept:two) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: size
+    question:
+      text: Quelle taille de café pouvez-vous acheter ?
+      concept_occurrences: []
+    reference_answer:
+      text: Un petit café.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: food
+    question:
+      text: Combien coûte un sandwich ?
+      concept_occurrences: []
+    reference_answer:
+      text: Six dollars.
+      concept_occurrences: []
 - type: perform
   modalities:
+  - listening_speaking
   - reading_writing
   scenario:
     title: Choose lunch from the cafe menu
-    setting: Lisez le menu. Vous voulez un sandwich, un petit café et un grand café, sans eau. Commandez les articles et payez le total.
+    setting: Vous voulez un sandwich et un café. Choisissez le café à deux dollars sur la carte que vous venez de lire. Refusez l’eau et réglez la commande.
     turns:
-    - role: cafe menu
-      text: A small coffee is two dollars. A large coffee is four dollars. A sandwich is six dollars. Water is two dollars.
-      annotated_text: '[[A [[small](concept:small) [coffee](concept:coffee)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound) is](concept:present-be-singular-nominal) [[two](concept:two) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural). [[A [[large](concept:large) [coffee](concept:coffee)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound) is](concept:present-be-singular-nominal) [[four](concept:four) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural). [[A [sandwich](concept:sandwich)](concept:a-noun-phrase-beginning-with-a-consonant-sound) is](concept:present-be-singular-nominal) [[six](concept:six) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural). [[Water](concept:water) is](concept:present-be-singular-nominal) [[two](concept:two) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
     - role: server
       annotated_text: '[Hello](concept:hello). [There is](concept:there-is) [a [sandwich](concept:sandwich)](concept:a-noun-phrase-beginning-with-a-consonant-sound) [on](concept:on) [the [menu](concept:menu)](concept:the-noun) [today](concept:today).'
     - role: learner
-      expect: A sandwich, a small coffee, and a large coffee, please.
-      expect_annotated_text: '[[A [sandwich](concept:sandwich)](concept:a-noun-phrase-beginning-with-a-consonant-sound), [a [[small](concept:small) [coffee](concept:coffee)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound), [and](concept:and) [a [[large](concept:large) [coffee](concept:coffee)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound), please](concept:polite-item-request).'
+      expect_annotated_text: '[[A [sandwich](concept:sandwich)](concept:a-noun-phrase-beginning-with-a-consonant-sound) [and](concept:and) [a [[small](concept:small) [coffee](concept:coffee)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound), please](concept:polite-item-request).'
     - role: server
       text: Water?
       annotated_text: '[Water](concept:water)?'
@@ -126,8 +149,7 @@ lessons:
       expect: No, thank you.
       expect_annotated_text: '[No](concept:no-reply), [thank you](concept:thank-you).'
     - role: server
-      text: That is twelve dollars.
-      annotated_text: '[[That](concept:that) is](concept:present-be-singular-nominal) [[twelve](concept:twelve) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
+      annotated_text: '[[That](concept:that) is](concept:present-be-singular-nominal) [[eight](concept:eight) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
     - role: learner
       expect: Here you are.
       expect_annotated_text: '[Here you are](concept:handing-over-an-item-1).'

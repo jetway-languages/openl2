@@ -70,24 +70,44 @@ lessons:
     id: NUM4-U03-2
     text: Ninety dollars, please.
     annotated_text: '[[[Ninety](concept:ninety) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural), please](concept:polite-item-request).'
-- type: perform
+- type: role_play
   modalities:
   - listening_speaking
   - reading_writing
-  scenario:
+  role_play:
     title: Choose a bag
-    setting: Au marché, vous voyez deux sacs. Le sac bleu coûte quatre-vingt-dix dollars et le sac rouge, plus petit, coûte quatre-vingts dollars. Demandez le prix du plus petit sac et expliquez votre choix.
-    turns:
-    - role: assistant
-      text: The blue bag is ninety dollars.
-      annotated_text: '[[The [[blue](concept:blue) [bag](concept:bag)](concept:adjective-before-noun)](concept:the-noun) is](concept:present-be-singular-nominal) [[ninety](concept:ninety) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
-    - role: learner
-      expect: How much is the smaller bag? What is the price?
-      expect_annotated_text: '[How much is [the [[smaller](concept:small)](concept:comparative-default-er) [bag](concept:bag)](concept:the-noun)](concept:how-much-is-item)? [[What](concept:what) is [the [price](concept:price)](concept:the-noun)](concept:question-phrase-is-third-person-singular-subject)?'
-    - role: assistant
-      text: Eighty dollars.
-      annotated_text: '[[Eighty](concept:eighty) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
-    - role: learner
-      expect_annotated_text: '[I would like [the [[red](concept:red) [bag](concept:bag)](concept:adjective-before-noun)](concept:the-noun)](concept:i-would-like-noun) [because](concept:because) [it is](concept:present-be-third-person) [[cheaper](concept:cheap)](concept:comparative-default-er) [than [the [[blue](concept:blue) [bag](concept:bag)](concept:adjective-before-noun)](concept:the-noun)](concept:than-comparison-standard).'
-    - role: assistant
-      annotated_text: '[Here you are](concept:handing-over-an-item-1).'
+    setting: Au marché, vous hésitez entre un grand sac bleu et un petit sac rouge. Comparez les prix avant de choisir.
+    character_name: Sam
+    character_role: Market seller
+    partner_instructions: You sell a large blue bag for ninety dollars and a smaller red one for eighty. Give the second price when asked. Accept either choice. If the shopper has not explained it, ask why. Repeat a price on request and hand over the bag they chose.
+    opening_question: The blue bag is ninety dollars.
+    annotated_text: '[[The [[blue](concept:blue) [bag](concept:bag)](concept:adjective-before-noun)](concept:the-noun) is](concept:present-be-singular-nominal) [[ninety](concept:ninety) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
+    goals:
+    - Demandez le prix du petit sac.
+    - Choisissez un sac et dites pourquoi.
+    example_scenario:
+      id: S-RP-72
+      title: ''
+      setting: Au marché, vous hésitez entre un grand sac bleu et un petit sac rouge. Comparez les prix avant de choisir.
+      turns:
+      - role: interlocutor
+        text: The blue bag is ninety dollars.
+        annotated_text: '[[The [[blue](concept:blue) [bag](concept:bag)](concept:adjective-before-noun)](concept:the-noun) is](concept:present-be-singular-nominal) [[ninety](concept:ninety) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
+        concept_occurrences: []
+      - role: learner
+        expect_annotated_text: '[How much is [the [[smaller](concept:small)](concept:comparative-default-er) [bag](concept:bag)](concept:the-noun)](concept:how-much-is-item)?'
+        concept_occurrences: []
+        achieved_goals:
+        - Demandez le prix du petit sac.
+      - role: interlocutor
+        text: Eighty dollars.
+        annotated_text: '[[Eighty](concept:eighty) [[dollars](concept:dollar)](concept:noun-s)](concept:counted-plural).'
+        concept_occurrences: []
+      - role: learner
+        expect_annotated_text: '[I would like [the [[red](concept:red) [bag](concept:bag)](concept:adjective-before-noun)](concept:the-noun)](concept:i-would-like-noun) [because](concept:because) [it is](concept:present-be-third-person) [[cheaper](concept:cheap)](concept:comparative-default-er) [than [the [[blue](concept:blue) [bag](concept:bag)](concept:adjective-before-noun)](concept:the-noun)](concept:than-comparison-standard).'
+        concept_occurrences: []
+        achieved_goals:
+        - Choisissez un sac et dites pourquoi.
+      - role: interlocutor
+        annotated_text: '[Here you are](concept:handing-over-an-item-1).'
+        concept_occurrences: []
