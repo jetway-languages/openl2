@@ -128,3 +128,14 @@ findings recorded. Rerendered rows still need a final independent pass.
   In 91 the learner now follows a recovery story and responds to a
   friend's reaction. Check the abrupt jump to the driver in 90 and
   questions about the teacher in 48 during the independent review.
+- 385b5dc covers the latter A2 interactions. d9fb4af allows joint previews
+  with new tasks, existing lessons and packs. All six targeted MCP tests
+  passed, including a rejected duplicate assignment with unchanged files.
+- Corrected senses and auxiliary annotations in 31 A2 tasks. Rerendered all
+  91. The follow-up to “Have you ever been abroad?” in 67 now leaves
+  London visible and asks for “abroad”. Reviewed the short answers in 47
+  and the rate and agreement in 82. No invalid selected annotations.
+- The current A1 preview is retrying 34–88 after an isolated “I was”
+  failed the predicate check. The next steps are to regroup vocabulary,
+  repair agreement across shared patterns and normalize annotations,
+  then repeat the course and task reviews with their final revisions.
