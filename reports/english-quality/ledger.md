@@ -100,3 +100,14 @@ findings recorded. Rerendered rows still need a final independent pass.
   The name exchange in 8 now gives both speakers a reason to ask for a
   repetition. Revisit the price echo, ticket handover and hotel choices
   when rehearsing the final audio path.
+- d1f31aa adds course-wide reuse evidence. The 191 tasks include the B1
+  handoff. Scripted replies, examples, partner turns, texts and recordings
+  are separate. Explicit mentions miss some implicit constructions.
+  Investigate apparent gaps against the actual exercises. 89 focused
+  tests passed.
+- A2 17–41 applied and rendered with 16 as the entry point. The dropped
+  phone in 30 now calls for a brief scripted exchange. Corrected the parse
+  of “Where were they?” in 23. Revisit the illustrative conversations
+  about missed calls, the photo and Saturday plans in 29–35 and 41.
+  A1 34–62 preview caught a lost evening introduction and a dependency
+  on watch. Restore the prerequisites before applying.
