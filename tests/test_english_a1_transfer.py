@@ -8,7 +8,9 @@ import pytest
 from openl2.courses.analysis_store import TextLocation
 from openl2.courses.annotation_validation import propose_annotations, validate_annotation
 from openl2.courses.course_progress import course_progress
+from openl2.courses.learning_units import project_literal_range
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
+from openl2.courses.task_material_text import concept_decomposition_parts
 from openl2.courses.text_context import text_context, text_context_session
 from openl2.courses.workspace import CourseWorkspace
 
@@ -97,6 +99,26 @@ def test_clock_time_requires_its_taught_construction(course, analyses, text):
 def test_clock_boundaries_and_whole_hours(course, analyses):
     assert readings(course, analyses["At eight."], withhold="clock-hour-minute")
     assert not readings(course, analyses["At eight thirty."], withhold="thirty")
+
+
+@pytest.mark.parametrize("pattern, component, phrase, expected", [
+    ("i-verb", "subject-pronouns-i", "I speak", "I"),
+    ("like-verb-ing", "like-enjoyment", "like reading", "like"),
+    ("it-is-hour-o-clock", "o-clock", "It is two o'clock", "o'clock"),
+    ("feel-state-adjective", "feel", "feel tired", "feel"),
+    ("remind-person-to-verb", "remind", "remind me to call", "remind"),
+    ("permission-to-action", "permission", "permission to use", "permission"),
+    ("ask-person-to-verb", "ask", "ask him to call", "ask"),
+])
+def test_english_patterns_preserve_the_practiced_component(a2, pattern, component, phrase, expected):
+    session, _ = a2
+    ref = session.graph.resolve_ref(pattern)
+    parts = concept_decomposition_parts(session.context.target_inventory, ref)
+    child = next(part for part in parts if part.ref == session.graph.resolve_ref(component))
+    template = session.graph.definition(ref).text
+    span = project_literal_range(template, phrase, child.start, child.end, language="en")
+    assert span is not None
+    assert phrase[slice(*span)] == expected
 
 
 @pytest.mark.parametrize("text", [

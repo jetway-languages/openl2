@@ -75,22 +75,24 @@ concept_sets:
     description: Express a clock time directly or using half past, quarter past, and quarter to.
   concepts:
   - id: it-is-hour-o-clock
-    text: it is Hour o'clock
-    decomposition: it is Hour [o'clock](concept:o-clock)
+    text: it is <hour> o'clock
+    decomposition: it is <hour> [o'clock](concept:o-clock)
     pattern:
       any_of:
       - hour -[cop]-> copula; hour -[nsubj]-> subject; hour -[advmod]-> unit; subject << copula; copula << hour; hour << unit
       - unit -[cop]-> copula; unit -[nsubj]-> subject; unit -[nummod]-> hour; subject << copula; copula << hour; hour << unit
       - head -[nummod|obl:unmarked]-> hour; head -[advmod]-> unit; hour << unit
+    practice:
+    - subject
+    - copula
+    - unit
+    slots:
+      hour: hour
     subject: it
     copula: is
     hour: <NUM>
     unit: o'clock
     head: <VERB|NUM>
-    practice:
-    - subject
-    - copula
-    - unit
   - id: clock-hour-minute
     text: <hour> <clock minute>
     sense: Give a twelve-hour clock time by saying the hour followed by the minutes
@@ -229,17 +231,19 @@ concept_sets:
     slots:
       verb: action
   - id: like-verb-ing
-    text: like Verb
-    decomposition: '[like](concept:like-enjoyment) Verb'
+    text: like <verb-ing>
+    decomposition: '[like](concept:like-enjoyment) <verb-ing>'
     pattern:
       any_of:
       - main -[xcomp]-> action; main << action; ! main -[aux]-> would/'d
       - main -[obj]-> action; main << action; ! main -[aux]-> would/'d
-    main: like/likes
-    action: <VERB, VerbForm=Part|Ger>
     practice:
     - main
     - action
+    slots:
+      verb-ing: action
+    main: like/likes
+    action: <VERB, VerbForm=Part|Ger>
   - id: enjoy-verb-ing
     text: enjoy Verb
     decomposition: '[enjoy](concept:enjoy) Verb'
@@ -319,17 +323,19 @@ concept_sets:
     description: Use feel with an adjective describing the subject's experienced physical or emotional state. This is the linking-verb use, not tactile examination of an object or a surface's texture; nouns and manner adverbs are not interchangeable state complements.
   concepts:
   - id: feel-state-adjective
-    text: feel Adjective
+    text: feel <adjective>
     sense: Select a predicative adjective expressing an experienced physical or emotional state, with feel as the lexical head. Subject and finite person form are separate
-    decomposition: '[feel](concept:feel) Adjective'
-    pattern: verb -[xcomp]-> adjective; verb << adjective
-    verb: feel
-    adjective: <ADJ>
     aliases:
     - feel-adjective
+    decomposition: '[feel](concept:feel) <adjective>'
+    pattern: verb -[xcomp]-> adjective; verb << adjective
     practice:
     - verb
     - adjective
+    slots:
+      adjective: adjective
+    verb: feel
+    adjective: <ADJ>
 - name: Counted noun phrases
   kind: skill
   skill:
@@ -590,17 +596,20 @@ concept_sets:
     name: Reminding someone to act
   concepts:
   - id: remind-person-to-verb
-    text: remind person to verb
+    text: remind <person> to <verb>
     sense: prompt someone to remember to do an action
-    decomposition: '[remind](concept:remind) person to verb'
+    decomposition: '[remind](concept:remind) <person> to <verb>'
     pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head -[obj|iobj]-> recipient; head << recipient; recipient << to
+    practice:
+    - head
+    - to
+    slots:
+      person: recipient
+      verb: action
     head: remind/reminds/reminded
     to: to
     action: <VERB, VerbForm=Inf>
     recipient: <NOUN|PROPN|PRON>
-    practice:
-    - head
-    - to
 - name: Availability to a group
   kind: skill
   skill:
@@ -684,16 +693,19 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     recipient: <NOUN|PROPN|PRON>
   - id: ask-person-to-verb
-    text: ask person to verb
-    decomposition: '[ask](concept:ask) person to verb'
+    text: ask <person> to <verb>
+    decomposition: '[ask](concept:ask) <person> to <verb>'
     pattern: main -[obj|iobj]-> person; main -[xcomp]-> action; action -[mark]-> marker; main << person; person << marker; marker << action
+    practice:
+    - main
+    - marker
+    slots:
+      person: person
+      verb: action
     main: ask
     person: <NOUN|PROPN|PRON>
     marker: to
     action: <VERB, VerbForm=Inf>
-    practice:
-    - main
-    - marker
 - name: Action complements with turn and permission
   kind: skill
   skill:
@@ -714,21 +726,23 @@ concept_sets:
     - to
     - action
   - id: permission-to-action
-    text: permission to verb
+    text: permission to <verb>
     sense: Specify the action for which authorization is given or required; fixed noun head permission followed by to and a base lexical verb; objects and adjuncts are outside the frame
-    decomposition: '[permission](concept:permission) to verb'
+    decomposition: '[permission](concept:permission) to <verb>'
     pattern:
       any_of:
       - verb -[obj]-> noun; noun -[acl|xcomp]-> action; action -[mark]-> to; verb << noun; noun << to; to << action
       - noun -[acl|xcomp]-> action; action -[mark]-> to; noun << to; to << action
-    noun: permission
-    to: to
-    action: <VERB, VerbForm=Inf>
-    verb: <VERB>
     practice:
     - noun
     - to
     - action
+    slots:
+      verb: action
+    noun: permission
+    to: to
+    action: <VERB, VerbForm=Inf>
+    verb: <VERB>
 - name: Adjective + to-infinitive
   kind: skill
   skill:

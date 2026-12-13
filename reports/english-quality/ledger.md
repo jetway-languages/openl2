@@ -37,7 +37,9 @@ were added.
   (194 A1 and 222 A2). All 27 outcomes have practice. The 1,197 distinct
   teaching targets each have an introduction and subsequent practice.
   The 12 optional packs have no prerequisite gaps. The two levels have
-  811 and 1,021 derived clozes respectively.
+  811 and 1,021 cloze previews respectively. These counts describe
+  the preview. They cannot establish which concepts a learner can
+  retrieve independently.
 - All 1,885 checks are current and clean. They cover 182 tasks, 12
   packs, two levels, 1,210 Concepts, 283 Concept Sets, 194 Skills, one
   Skill cluster and the course. Compared each revision accepted by
@@ -156,6 +158,28 @@ existing B1 tasks do not yet establish a complete reading or writing
 progression at B1.
 
 ## Batch history
+
+### English pattern corrections
+
+Six presentations named a target that the importer could not find in
+the sentence. For example, `I Verb` treated the word “Verb” as fixed.
+Writing `I <verb>` lets the importer find “I” in “I speak English.”
+Restored slots for the patterns containing *I*, *o'clock*, *feel*,
+*remind*, *permission* and *ask*. The hobbies lesson also needed
+`like <verb-ing>` so “like” could fill the verb slot in “I like reading.”
+The lesson text, exercise order and concept IDs stayed the same.
+
+All 877 A1 and 1,274 A2 Core templates passed local material resolution.
+The local exercise test saved a cloze with the intended primary concept
+for each of the six previously blocked targets. It used temporary
+database tables and offline substitutes for translations and voices.
+It did not test live hint quality or review scheduling.
+
+Compared the affected walkthroughs with their prior evidence and
+refreshed 147 checks, including 122 tasks. The visible changes in the
+walkthroughs were pattern labels. The time expressions now supply
+their own fixed “it is” and the health lesson reuses “feel” after
+its introduction. The B1 records remain outside this review.
 
 ### Baseline and resume points
 
