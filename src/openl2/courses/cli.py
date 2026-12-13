@@ -16,7 +16,7 @@ from . import audit_checks
 from .analysis_provider import analyze_text as analyze_text_provider
 from .analysis_store import AnalysisStore, TextLocation
 from .passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
-from .annotation_validation import propose_annotations, reject_stale_analysis
+from .annotation_validation import propose_annotations, reject_stale_analysis, validate_annotation
 from .audit_changes import resolve_scope
 from .check_findings import describe_finding
 from .composition_check import check_course_composition
@@ -29,15 +29,17 @@ from .inventory_layout import plan_level_migration, teaching_placements
 from .inventory_storage import load_inventory
 from .issues import Severity, ValidationIssue, sort_issues
 from .lesson_planning import prior_level_target_refs
-from .linguistic_analysis import LinguisticAnalysis
+from .linguistic_analysis import LinguisticAnalysis, TextAnalyzer
 from .linguistic_coverage import split_linguistic_coverage
 from .operations import MigrateLevelInventoryOp, MoveInventoryConceptsOp, SetExerciseSourceOp
+from .preparation import PreparationSession
 from .provider_inspection import inspect_provider
 from .repository import LevelRepository
 from .structure import validate_structure
 from .target_authoring import course_authoring_content_hash
 from .target_load import lesson_target_loads
 from .targets import list_courses as discover_course_targets
+from .task_material_text import resolve_task_material_text_fields
 from .task_validation import validate_task_files
 from .text_context import text_context
 from .validators import REGISTRY, run_validators
@@ -1316,6 +1318,43 @@ def level_composition(path: Path, require_connected: bool = False, task: list[st
     rows = check_course_composition(path, task_ids=set(task) if task else None)
     typer.echo(json.dumps(rows, indent=2))
     if require_connected and any(row["state"] != "connected" for row in rows):
+        raise typer.Exit(1)
+
+
+@level_app.command("check-pack-annotations")
+def level_check_pack_annotations(path: Path) -> None:
+    """Check each optional vocabulary exercise against saved linguistic evidence."""
+    context = resolve_level_context(path)
+    store = AnalysisStore(resolve_course_root(path))
+    grammar = PreparationSession(context.target_inventory, context.level).matcher
+    checked = failed = 0
+    for pack in LevelRepository(context.level_dir).load_level_vocab_packs().packs:
+        for index, exercise in enumerate(pack.document.exercises, 1):
+            checked += 1
+            label = f"{pack.pack_id}/{exercise.id or index}"
+            pair = resolve_task_material_text_fields(exercise.text, exercise.annotated_text, context=label)
+            problems = [error.message for error in pair.errors]
+            if not pair.annotated_text:
+                problems.append("Missing annotation")
+            if not problems:
+                facts = store.resolve(context.language, pair.plain_text, legacy=exercise.analysis)
+                problems.extend(facts.diagnostics)
+                if facts.analysis:
+                    result = validate_annotation(
+                        context.target_inventory, pair.annotated_text,
+                        validation_closure=context.validation_closure, level=context.level,
+                        analysis=facts.analysis, concept_occurrences=tuple(exercise.concept_occurrences),
+                        _matcher=grammar.with_analyzer(TextAnalyzer(context.language, [facts.analysis])),
+                    )
+                    problems.extend(f"{issue.code} {issue.message}" for issue in result.issues)
+                    problems.extend(result.unchecked)
+            if problems:
+                failed += 1
+                typer.echo(f"{label}  {pair.plain_text}")
+                for problem in problems:
+                    typer.echo(f"  {problem}")
+    typer.echo(f"Checked {checked} vocabulary exercises. {failed} need review.")
+    if failed:
         raise typer.Exit(1)
 
 

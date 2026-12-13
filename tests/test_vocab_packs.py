@@ -3,7 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from typer.testing import CliRunner
 
+from openl2.courses.cli import app
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
 from openl2.courses.operations import (
@@ -298,3 +300,38 @@ def test_vocab_pack_operations_anchors_validation_mcp_and_sync(
     exprs = inv["communicative_expression_concepts"]
     scaffold = next(item for item in exprs if item["phrase"] == "I want water")
     assert scaffold["graduated_by_skill_key"] == "polite-request-with-i-want"
+
+
+@pytest.mark.parametrize(
+    "word,with_facts,expected",
+    [
+        ("bread", True, "0 need review"),
+        ("bread", False, "No saved linguistic facts"),
+        ("butter", True, "lexical_lemma_mismatch"),
+    ],
+)
+def test_pack_annotation_check(tmp_path: Path, word: str, with_facts: bool, expected: str) -> None:
+    level = _make_course_with_packs(tmp_path)
+    _write_yaml(level / "vocab_packs.yaml", "vocab_packs: [bakery]")
+    body = f"""pack: bakery
+title: Bakery
+category: topical
+topic: Shopping
+after_task: order-drink
+concepts: [bread]
+exercises:
+- type: utterance
+  id: loaf
+  annotated_text: '[{word}](concept:bread)'
+"""
+    if with_facts:
+        body += f"""  analysis:
+    text: {word}
+    tokens: [{{text: {word}, start: 0, end: {len(word)}, lemma: {word}, pos: NOUN}}]
+"""
+    _write_yaml(level / "vocab_packs" / "bakery.yaml", body)
+    result = CliRunner().invoke(app, ["level", "check-pack-annotations", str(level)])
+    assert expected in result.output, (result.output, result.exception)
+    assert result.exit_code == (0 if word == "bread" and with_facts else 1)
+    if result.exit_code:
+        assert "bakery/loaf" in result.output

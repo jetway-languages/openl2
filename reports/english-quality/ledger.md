@@ -406,3 +406,9 @@ traceable. Identify moved tasks by ID in the register.
   items remain. Verified the final course evidence and all four shared
   inventory scopes against the independent recheck. No placement
   or lexical changes since the last review.
+- Added `openl2 level check-pack-annotations` for repeatable checks of
+  optional sentences. The command reports each affected exercise and
+  returns a failing exit status for unresolved or unavailable evidence.
+  Tested a valid example, an incorrect lexical sense selection and
+  missing facts. All 41 CLI, audit and pack tests passed. Both English
+  pack checks finished with no issues.

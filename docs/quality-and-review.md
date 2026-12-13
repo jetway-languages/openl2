@@ -43,6 +43,20 @@ When [reviewing the whole level](choosing-integrative-lessons.md#reviewing-the-w
   2. Call `submit_audit_results` to record findings (an empty findings list records a clean review).
   3. Any subsequent edit to a Concept, Lesson, or Exercise automatically marks only the affected checks stale.
 
+## Checking vocabulary pack sentences
+
+Run `openl2 level check-pack-annotations courses/cefr/en/a2` on the level
+you’re reviewing. This read-only check uses the saved analysis for each
+exercise and reports the pack, exercise and sentence when a check fails
+or the evidence is incomplete. It exits with a nonzero status in either case.
+
+Check what the annotation actually claims. For example, “My brother has
+short hair” is natural English. A pattern that explicitly expects “he has”,
+“she has” or “it has” cannot account for “My brother has”. Check the other
+examples, too, before changing the pattern. Rerender the pack to verify
+the resulting blanks and hints. Regular validation still checks where the
+pack belongs and whether its prerequisites have been taught.
+
 ## Following a target across levels
 
 In a course audit, find the target’s numeric ID in `context.targets`.
