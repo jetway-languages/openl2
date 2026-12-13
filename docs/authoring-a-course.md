@@ -72,6 +72,15 @@ openl2 site course COURSE_DIR --out dist/site
 
 Agents can inspect the same rendered sequence via the MCP tools `render_course_material` and `render_presentation_progression`, and run `check_course_health` to triage validation findings and stale audits.
 
+### Review a task or vocabulary pack
+
+1. Try the blanks before reading the answers. What would you say? If several answers work, decide which alternatives to accept or what a short cue in the learner’s language would need to convey. A generated cue can come from the sentence and the intended sense. Check the actual cue in any application that relies on it.
+2. Follow each taught Concept to an answer the learner can produce in a later review. A presentation can supply the sentence. In “We need two _____”, *boxes* could test the word *box* or how to form its plural. Check that each can be selected and reviewed separately. For a whole reply like “Thank you”, try the partner turn or meaning cue that prompts it.
+3. For a dialogue, hide the expected replies and take the learner’s part. Use what earlier lessons established. Keep the partner’s private directions hidden. Read the turns aloud, including the one after each reply. Does the exchange still make sense if the learner gives a different reasonable answer?
+4. Identify what the learner accomplished. For a request, who actually asked for the item? For listening or reading, what information did the learner need to understand to answer? A successful conversation still leaves the independent clozes to check.
+
+Record the exercise or turn, what the learner could see or hear, and where the attempt broke down. A shared blank or a repeated reply calls for judgment. Repeating a time to confirm an appointment can be exactly right.
+
 ## 5. Export and test with learners
 
 Use [Export and publish](export-and-publish.md) to try the course in a learning application. Compare the cues and answer choices the learner receives with the material you reviewed.

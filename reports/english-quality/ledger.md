@@ -6,7 +6,31 @@ The outcome tables below use current positions. Retired rows point to
 the material that replaced them. Earlier batch notes record the decisions
 as they happened, including issues resolved in later batches.
 
-## Verification
+## Follow-up on independent recall
+
+The original register and verification below describe the earlier walkthroughs.
+The revised renderer and audit rules require a new judgment for each of the
+182 A1–A2 tasks and 12 vocabulary packs. The 12 B1 tasks and four B1 packs
+also need fresh reviews. No previous pass was carried forward automatically.
+
+| Recall evidence | A1 | A2 |
+| --- | ---: | ---: |
+| Targets with a contextual practice candidate | 538 | 654 |
+| Targets relying on a whole reply from a presentation | 5 | 0 |
+
+All 23 targets that looked missing in the earlier preview now have a candidate.
+Eighteen have contextual practice. For *no*, *great*, *thank you*, *you too*
+and *can I help you*, check the meaning cue or preceding partner turn. For
+“_____ are engineers”, check how the learner can distinguish *we* from *they*.
+In the plural lesson, check that *boxes* and *cities* each support independent
+review of the word and the plural rule. These checks apply to spoken practice
+as well as written blanks.
+
+The next review should try the prompts before opening the answer key, follow
+the dialogue from the learner’s perspective and record findings on the relevant
+exercise or turn. The renderer cannot verify the quality of generated cues.
+
+## Earlier verification
 
 The review started at `1c360b8`. Both levels passed strict validation
 with no errors, warnings or incomplete linguistic checks. The final

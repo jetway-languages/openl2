@@ -46,6 +46,22 @@ rules:
     warn_when: >-
       The lesson leaves the whole opaque, duplicates a full sequence for a component, demands unsupported
       anchor production before component focus, or never returns to the complete target.
+- id: course.lesson.independent_recall
+  lesson_types: [core]
+  applies_when: exercise_source is course.
+  requirement: >-
+    For each taught Concept, find a cloze that can be used for learning and later review.
+    Name the missing words and check what the learner has to supply. A presentation can
+    provide the sentence. If two Concepts share a blank, check how the cue and review
+    target distinguish them. For a whole reply, identify the meaning cue or partner turn.
+    For a generated completion, verify the generated answer when available.
+    Hearing a word, seeing it inside a larger answer, or using it in Perform or Role Play
+    alone does not establish independent recall.
+  finding:
+    warn_when: >-
+      The only evidence is a possible runtime match whose target or cue cannot be verified.
+    error_when: >-
+      No exercise can elicit a taught Concept independently, or the answer tests another Concept.
 - id: course.lesson.performance_readiness
   lesson_types: [perform, role_play]
   applies_when: The lesson is Perform or Role Play material.

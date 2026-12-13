@@ -16,14 +16,15 @@ rules:
 - id: course.exercise.standalone_coherence
   exercise_types: [presentation, utterance]
   requirement: >-
-    An exercise contains enough context to be understood and answered without hidden preceding turns.
-    For partial-span practice, the remaining words together with the intended Concept sense and
-    explanation should give a meaningful reason to supply the target. Allow equivalent wording.
-    Do not assume a specific hint or translation will be displayed.
+    Try the exercise as a later review. Hide the answer, annotations and explanation.
+    Say what the prompt means and give another plausible answer. If the distinction matters,
+    check whether a cue in the learner's language could convey it from the supplied sense
+    and sentence. Record any required support and distinguish it from what is actually shown.
+    Allow equivalent replies. Check whether visible words give the answer away.
   finding:
     error_when: >-
-      Deictic, referential, or discourse-dependent language lacks required context, or a partial-span
-      utterance provides too little context to elicit its target coherently.
+      The exercise depends on a missing prior turn, or even with a faithful meaning cue
+      the learner must guess a hidden fact or an arbitrary distinction.
 - id: course.exercise.type_fit
   exercise_types: [presentation, utterance]
   requirement: >-
@@ -34,8 +35,9 @@ rules:
 - id: course.exercise.target_fit
   exercise_types: [presentation, utterance]
   requirement: >-
-    The exercise directly and accurately practices its declared target Concepts in producible learner
-    language.
+    Compare the actual blank with the declared sense or grammatical operation.
+    For example, if the target is a plural ending, check that the learner must
+    produce the plural. A blank elsewhere in a sentence containing a plural fails this test.
   finding:
     error_when: >-
       A target is absent, incidental, incorrectly realized, or a different Concept is actually assessed.

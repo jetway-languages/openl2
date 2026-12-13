@@ -416,6 +416,10 @@ def test_perform_readiness_is_reviewed_with_preceding_task_material(tmp_path: Pa
         {"position": 2, "ref": perform.object_ref, "type": "perform", "modalities": []},
     ]
     assert any(rule.id == "course.lesson.performance_readiness" for rule in material.rules)
+    assert any(rule.id == "course.lesson.independent_recall" for rule in material.rules)
+    assert "Repeated reply" in (perform.review_markdown or "")
+    assert "Repeated reply" in material.content.objects[0].review_markdown
+    assert "Reuse presentation" in material.content.objects[0].review_markdown
 
 
 def test_level_review_keeps_individual_prerequisites_distinct_from_sets(tmp_path: Path) -> None:
