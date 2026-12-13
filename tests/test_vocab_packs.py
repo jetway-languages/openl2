@@ -270,6 +270,7 @@ def test_vocab_pack_operations_anchors_validation_mcp_and_sync(
         pack_id="exam-drinks",
         title="I want milk.",
         topic="Exam drink review",
+        priority="high",
         category="exam",
         after_task="greet",
         concepts=["bread", "butter", "cheese", "i-want-item"],
@@ -277,6 +278,7 @@ def test_vocab_pack_operations_anchors_validation_mcp_and_sync(
         skip_audit=True,
     )
     ws = CourseWorkspace(level_dir.parent)
+    assert load_level_vocab_packs(level_dir).packs[-1].document.priority == "high"
     pack_codes = {i.rule for i in ws.issues(scope="all")}
     assert "vocab-pack-duplicate-target" in pack_codes
     assert "vocab-pack-target-kind" in pack_codes

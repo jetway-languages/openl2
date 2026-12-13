@@ -19,9 +19,11 @@ Learners rarely stay inside a single tool—they combine courses, flashcard deck
 
 A flashcard is a UI artifact, not a unit of knowledge. OpenL2 models typed **Lexical Concepts**, assessable grammatical **Skills**, **Communicative Expressions**, and **Orthography**—so apps can diagnose *why* a learner struggled, credit implicit reuse when a word or Skill appears in a real conversation, and schedule contextual reviews instead of repeating stale cards.
 
-## 4. Make pedagogy explicit and explainable, not black-box magic
+## 4. Make teaching decisions explicit
 
-Most courses hide their craft behind opaque lesson numbers (*"Trust us, this is A2 Lesson 14"*). OpenL2 distills curriculum design into explicit, inspectable rules and best practices: backward design from observable real-world tasks, explicit level boundaries and exit criteria, transparent prerequisite graphs, and deterministic difficulty scoring. Teachers, learners, and developers can always inspect *why* a lesson exists and *why* a passage was scored the way it was.
+Authors can trace a level outcome to the tasks that teach it, inspect the prerequisites for each task and see how the compiler scored the difficulty of a passage.
+
+For beginners we favor [short spoken exchanges](choosing-integrative-lessons.md) because authors can plan exactly when learners will need earlier vocabulary and grammar again. The course records the dialogue and its teaching targets. Applications decide when to offer a hint, a replay or a model answer.
 
 ## 5. Curricula should be forkable, not one-size-fits-all
 

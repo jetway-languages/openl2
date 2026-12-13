@@ -2,7 +2,7 @@
 
 OpenL2 supports third-party plugins for exporting compiled courses to new apps, connecting AI clients over MCP, and exchanging learner memory state via `openl2-study`.
 
-*(Looking to use the built-in Anki, Book, or Jetway plugins? See [Export & publish a course](export-and-publish.md).)*
+For instructions on using the built-in exporters, see [Export & publish a course](export-and-publish.md).
 
 ## Discovering installed exporter plugins
 
@@ -38,7 +38,7 @@ register_plugin(
 
 > **Note:** `OpenL2Plugin` registers discovery metadata only—it does not automatically mount a subcommand onto `openl2`. Ship your own CLI entry point (for example, `my-target-export`) that calls `compile_level_export(...)`, and list its command names in `commands` for discoverability.
 
-See [Integrating OpenL2](integrating.md) for the `compile_level_export(...)` Python API, and `src/openl2/plugins/anki/`, `src/openl2/plugins/book/`, and `src/openl2/plugins/jetway/` for reference implementations.
+See [Integrating OpenL2](integrating.md) for the `compile_level_export(...)` Python API and [the built-in plugins](../src/openl2/plugins/) for reference implementations.
 
 ## Packaging an AI client plugin (MCP)
 

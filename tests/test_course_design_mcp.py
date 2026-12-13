@@ -2545,7 +2545,14 @@ def test_mcp_level_audit_uses_a_compact_normalized_sequence_projection(tmp_path:
     assert payload["count"] == payload["returned"] == 1
     content = payload.checks[0].content.model_dump(mode="json", exclude_none=True)
     serialized = json.dumps(content)
-    assert len(serialized) < 20_000
+    # Bound the normalized projection separately from the actual lesson text.
+    projection = json.loads(serialized)
+    for task in projection["objects"][0]["value"]["tasks"]:
+        practice, = task.pop("practice")
+        assert practice["type"] == "perform"
+        assert "Partner (classmate): Hello." in practice["evidence"]
+        assert "concept:hello" not in practice["evidence"]
+    assert len(json.dumps(projection)) < 20_000
     assert all(forbidden not in serialized for forbidden in ('"lessons"', '"scenario"', '"exercises"', '"task_ids"'))
     assert [item["object"] for item in content["objects"]] == ["task_sequence"]
     sequence = content["objects"][0]["value"]
@@ -2567,6 +2574,8 @@ def test_mcp_level_audit_uses_a_compact_normalized_sequence_projection(tmp_path:
             "concept_set_ids",
             "prerequisite_task_ids",
             "unmet_prerequisite_concept_set_ids",
+            "unmet_prerequisite_target_ids",
+            "practice",
         }
         == set(task)
         for task in sequence["tasks"]

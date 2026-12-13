@@ -35,7 +35,7 @@ openl2 validate "$HOME/my-courses/berlin-dev-de"
 
 ## 3. Publish or export your adapted course
 
-Once validation passes, you can publish a browsable reference site, export to Anki, or publish to Jetway:
+Once validation passes, you can build a reference site or export flashcards.
 
 ```bash
 # Static HTML reference site
@@ -43,9 +43,8 @@ openl2 site course "$HOME/my-courses/berlin-dev-de" --out dist/berlin-dev-de
 
 # Export flashcards to Anki
 openl2 anki --help
-
-# Publish privately to Jetway
-openl2 jetway publish "$HOME/my-courses/berlin-dev-de" --visibility private
 ```
+
+For other formats and private publishing, see [Export and publish](export-and-publish.md).
 
 See [Authoring a course](authoring-a-course.md) for day-to-day MCP editing workflows, or [Build your first course](first-course.md) if you want to start from scratch instead of forking.

@@ -27,6 +27,7 @@ from openl2.courses.audit_checks import (
 from openl2.courses.lesson_planning import LessonScheduleError
 from openl2.courses.workspace import CourseWorkspace
 from openl2.mcp.course_design import check_course_health
+from openl2.mcp.payloads import AuditSequenceValue
 
 
 def _write(path: Path, content: str) -> None:
@@ -415,6 +416,93 @@ def test_perform_readiness_is_reviewed_with_preceding_task_material(tmp_path: Pa
         {"position": 2, "ref": perform.object_ref, "type": "perform", "modalities": []},
     ]
     assert any(rule.id == "course.lesson.performance_readiness" for rule in material.rules)
+
+
+def test_level_review_keeps_individual_prerequisites_distinct_from_sets(tmp_path: Path) -> None:
+    course = _course(tmp_path)
+    path = course.course_dir / "concepts.yaml"
+    path.write_text(path.read_text().replace(
+        "  kind: skill", "  prerequisites: [concept:pronoun]\n  kind: skill"
+    ) + """- name: Pronouns
+  kind: skill
+  skill: {type: morphology}
+  concepts:
+  - {id: pronoun, text: I}
+""")
+    prepared = prepare_audit_check(course, audit_checks_module.level_check_id("a1"))
+    task = AuditSequenceValue.model_validate(prepared.content.objects[0].value).tasks[0]
+    targets = {item["text"]: item["id"] for item in prepared.content.context["targets"]}
+    group, = prepared.content.context["concept_sets"]
+    assert group["depends_on_ids"] == []
+    assert group["depends_on_target_ids"] == task.unmet_prerequisite_target_ids == [targets["I"]]
+    assert task.unmet_prerequisite_concept_set_ids == []
+
+
+def test_level_review_tracks_what_learners_see_and_must_supply(tmp_path: Path) -> None:
+    course = _course(tmp_path)
+    task_path = course.focus_level_dir / "tasks" / "greet.yaml"
+    task_path.write_text(task_path.read_text() + """- type: reading
+  name: read-note
+  title: Note
+  instructions: Find the name.
+  passage: {text: I am Sam.}
+  questions:
+  - id: who
+    question_language: target
+    question: {text: Who wrote it?}
+    reference_answer: {text: Sam}
+- type: perform
+  modalities: [listening_speaking, reading_writing]
+  scenario:
+    title: Greet a classmate
+    setting: Introduce yourself.
+    turns:
+    - {role: classmate, text: Hello.}
+    - {role: learner, expect: I am Alex.}
+""")
+    level_id = audit_checks_module.level_check_id("a1")
+    prepared = prepare_audit_check(course, level_id)
+    tasks = AuditSequenceValue.model_validate(prepared.content.objects[0].value).tasks
+    reading, dialogue = tasks[0].practice
+    assert reading.type == "reading" and reading.name == "read-note"
+    assert "I am Sam." in reading.evidence and "Who wrote it?" in reading.evidence
+    assert "Introduce yourself." in dialogue.evidence and "I am Alex." in dialogue.evidence
+    assert "reviewer only" in dialogue.evidence
+    assert tasks[0].integrative_modalities == ["listening_speaking", "reading_writing"]
+    task_path.write_text(task_path.read_text().replace("Find the name.", "Sam wrote this."))
+    assert prepare_audit_check(course, level_id).revision != prepared.revision
+
+
+def test_level_review_uses_role_play_goals_instead_of_example_answers(tmp_path: Path) -> None:
+    course = _course(tmp_path)
+    path = course.focus_level_dir / "tasks" / "greet.yaml"
+    path.write_text(path.read_text() + """- type: role_play
+  modalities: [listening_speaking]
+  role_play:
+    title: Meet a neighbor
+    setting: You meet outside.
+    character_name: Alex
+    character_role: neighbor
+    opening_question: Are you new here?
+    goals: [Introduce yourself., Ask a question.]
+    partner_instructions: Give your name when asked.
+    example_scenario:
+      id: greeting
+      turns:
+      - {role: interlocutor, text: Are you new here?}
+      - role: learner
+        expect: I am Sam. What is your name?
+        achieved_goals: [Introduce yourself., Ask a question.]
+""")
+    level_id = audit_checks_module.level_check_id("a1")
+    prepared = prepare_audit_check(course, level_id)
+    task = AuditSequenceValue.model_validate(prepared.content.objects[0].value).tasks[0]
+    evidence = task.practice[0].evidence
+    assert "Ask a question." in evidence and "Are you new here?" in evidence
+    assert "Private partner instructions — reviewer only" in evidence
+    assert "I am Sam." not in evidence
+    path.write_text(path.read_text().replace("I am Sam.", "I am Maria."))
+    assert prepare_audit_check(course, level_id).revision == prepared.revision
 
 
 def test_exercise_object_refs_remain_stable_across_insertions(tmp_path: Path) -> None:

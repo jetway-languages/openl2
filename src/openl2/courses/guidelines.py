@@ -117,6 +117,7 @@ GUIDELINE_TOPICS: dict[str, GuidelineTopic] = {
         summary="How to decide whether content belongs at a level.",
         rules=(
             "Use the level's exit criteria as the authority for level fit.",
+            "Check opportunities for every outcome across the level, including permitted help. Trace each available delivery path. A supplied answer cannot establish independent use.",
             "Place a Concept or Skill at the first level where it is load-bearing for a task or explicitly required by the course design.",
             "Move misplaced inventory to its proper level rather than dropping it.",
             "For A1-style levels, prefer short, concrete, predictable communication with strong support.",
@@ -199,10 +200,12 @@ GUIDELINE_TOPICS: dict[str, GuidelineTopic] = {
         rules=(
             "Inspect task state first so material only uses prior-task, current-task, or support-only Concepts.",
             "Give every Core lesson a short, natural target-language example sentence title from its exercises (course.lesson.title).",
-            "Pair Core instruction with the integrative activity that establishes the outcome (Perform or Role Play for production; Listening/Reading/Writing for receptive or written outcomes).",
+            "For everyday beginner tasks, try a short spoken Perform after Core. With a new script, plan print practice alongside speech. Follow the stated goals of reading and exam courses.",
+            "Around A2 or equivalent, choose freely among activities. Use Perform for an unfamiliar routine, Role Play for independent choices using familiar language, and Listening, Reading or Writing when those abilities need practice.",
+            "Keep each supplementary activity tied to the task. Put a written source in a Reading lesson, keep the answers out of the setting, and avoid using a document as a speaker.",
             "Use presentation to introduce targets needing explanation (listing all co-introduced targets in presentation_concepts) and utterance for additional producible practice; do not duplicate the same sentence as both.",
             "Declare reusable literal components once on the Concept's decomposition; in lesson annotations, annotate the enclosing construction and its concrete slot fillers rather than repeating fixed components.",
-            "In Perform learner turns, author only the expected L2 response and ensure the immediately preceding turn makes its translated 'Try to say' cue clear.",
+            "In Perform, write the expected learner reply in the target language. The setting and preceding dialogue should make its purpose and referents clear.",
             "Give every Perform and Role Play a natural conversational entry and closure: never open with an unprompted cold-start declarative statement out of thin air, and never pad a resolved exchange by polling sibling closed-class items ('And in March? And in June or July?').",
             "Keep Perform/Role Play turns purposeful: learner turns should change what the partner knows or does; avoid unmotivated echo replies (course.task_material.echo_purpose).",
             "For comprehension questions (Listening, Video, Reading), ask one independently answerable question per item in its declared language with a minimal source-grounded reference answer.",

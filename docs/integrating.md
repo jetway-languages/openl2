@@ -54,9 +54,8 @@ List registered exporter plugins in your environment:
 openl2 plugins list
 ```
 
-- **Using built-in exporters** (static site, Anki `.apkg`/AnkiConnect, Book, Jetway): see [Export & publish a course](export-and-publish.md).
-- **Building & registering a third-party plugin** (Python entry points, MCP plugins, `openl2-study`): see [Building plugins](plugins.md), and `src/openl2/plugins/anki/`, `src/openl2/plugins/book/`, and `src/openl2/plugins/jetway/` for reference implementations.
+See [Export & publish a course](export-and-publish.md) for the built-in exporters and [Building plugins](plugins.md) to register your own.
 
-### Jetway prerequisite boundary
+### Prerequisites in exported material
 
-When integrating with Jetway or mirroring its export format, note that Jetway's exported `concept_sets[].depends_on_concept_set_keys` carries **Concept Set–level** dependencies only. Individual Concept prerequisites declared on a set (such as requiring `I` and `you` before a `have` possession set) are enforced by OpenL2 during validation and compilation (`CompiledTask.prerequisites_by_ref`) and are filtered out of `depends_on_concept_set_keys`. If your runtime needs Concept-level prerequisite edges for adaptive sequencing, read `CompiledTask.prerequisites_by_ref` directly from `compile_level_export`.
+For adaptive sequencing, read `CompiledTask.prerequisites_by_ref` from `compile_level_export`. An exporter may preserve only the dependencies between Concept Sets. Check the [publishing plugin’s prerequisite mapping](../src/openl2/plugins/jetway/README.md#prerequisites-in-the-export) before relying on its output for individual Concept dependencies.

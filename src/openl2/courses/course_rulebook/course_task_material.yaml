@@ -36,15 +36,15 @@ rules:
   lesson_types: [perform]
   applies_when: The task material contains a Perform learner turn.
   requirement: >-
-    Because the UI translates each learner turn's expected L2 response as a "Try to say" cue, the
-    immediately preceding dialogue must make that response's referent and conversational purpose clear
-    without an extra instruction.
+    The setting and preceding dialogue make it clear what the expected learner reply refers to
+    and why the learner would say it. Allow natural alternatives that serve the same purpose.
+    Evaluate the exchange without assuming the application supplies a translation.
   finding:
     warn_when: >-
-      The translated expected response requires context absent from the immediately preceding dialogue.
+      A natural next move is possible but the script asks for an additional detail without prompting it.
     error_when: >-
-      The expected response contradicts the dialogue, has no recoverable referent, or cannot work as the
-      next conversational move.
+      The expected response contradicts the dialogue, requires a hidden fact such as a fictional location,
+      has no recoverable referent, or cannot work as the next conversational move.
 - id: course.task_material.naturalness
   lesson_types: [perform, role_play]
   applies_when: Evaluate Perform or Role Play material only.
@@ -100,12 +100,12 @@ rules:
       pad the dialogue.
 - id: course.task_material.outcome_fidelity
   requirement: >-
-    Task material teaches and assesses the task's declared learner outcome rather than drifting to side
-    content. Declare the capability actually practiced: a spoken exchange does not establish written form
-    completion, and a Listening lesson establishes receptive understanding rather than speaking.
+    Each activity contributes to the task’s stated purpose. A lesson may rehearse part of an
+    outcome. Judge the task as a whole. A spoken exchange can prepare learners to write a note,
+    but writing requires producing text. Keep unrelated supplementary activities with their own tasks.
   finding:
     warn_when: >-
-      Material omits the load-bearing behavior or primarily teaches or assesses something else.
+      A supplementary lesson serves an unrelated purpose or the main activity omits a necessary move.
     error_when: >-
       The task material cannot establish the declared outcome.
 - id: course.task_material.modality_fidelity

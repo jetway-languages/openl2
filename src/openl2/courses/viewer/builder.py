@@ -245,7 +245,7 @@ def _annotation_spans_from_nodes(
 
 def _project_material_components(plain_text: str, spans: list[AnnotationSpanView], catalog: dict[str, ConceptCatalogEntry]) -> None:
     # Authored nesting supplies template fillers. Fixed components come from
-    # inventory decomposition, just as they do at the Jetway import boundary.
+    # inventory decomposition.
     seen = {(span.ref, span.start, span.end) for span in spans}
     lexical_refs = getattr(catalog, "lexical_refs", None)
     if lexical_refs is None:

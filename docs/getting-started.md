@@ -70,7 +70,7 @@ Omit the `env` block if you want the agent to work directly on the repository's 
 - **[Adapt a Course](adapt-a-course.md)** — Fork CEFR, HSK, JLPT, or Latin for a specific learner, job, or goal using MCP or Git.
 - **[Build Your First Course](first-course.md)** — Author a new focused course from scratch on top of a language library.
 - **[Analyze Text & Difficulty](text-analysis.md)** — Score real-world passages against a language library and inspect interactive HTML reports.
-- **[Export & Publish](export-and-publish.md)** — Publish static reference sites, [export a course to Anki](export-and-publish.md#export-a-course-to-anki), or [publish a course to Jetway](export-and-publish.md#publish-a-course-to-jetway).
+- **[Export & Publish](export-and-publish.md)** — Build a reference site, export flashcards or publish a course through a plugin.
 
 ### Developers
 

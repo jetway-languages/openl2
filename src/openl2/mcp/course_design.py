@@ -7227,6 +7227,7 @@ def apply_upsert_vocab_pack(
     skip_audit: bool = False,
     refactor_id: str = "",
     track: str = "",
+    priority: Literal["normal", "high"] = "normal",
 ) -> TaskMutationResponse:
     """Create or replace an optional off-spine Vocab Pack (topical or exam)."""
     workspace = _resolve_course(course, level, track=track)
@@ -7239,6 +7240,7 @@ def apply_upsert_vocab_pack(
         title=str(title).strip(),
         topic=topic.strip(),
         category=category,
+        priority=priority,
         after_task=_canonical_batch_task_id(workspace, after_task),
         concepts=tuple(c.strip() for c in concepts if c.strip()),
         exercises=exercise_payloads,

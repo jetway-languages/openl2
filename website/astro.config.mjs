@@ -108,6 +108,7 @@ export default defineConfig({
           label: 'Authoring & Quality',
           items: [
             { label: 'Authoring a Course', slug: 'guides/authoring-a-course' },
+            { label: 'Choosing Integrative Lessons', slug: 'guides/choosing-integrative-lessons' },
             { label: 'Quality & Review', slug: 'guides/quality-and-review' },
           ],
         },

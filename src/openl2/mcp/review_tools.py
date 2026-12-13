@@ -69,8 +69,8 @@ def render_course_material(
 
     Uses the same rendering as the local viewer. Pass level='all' for a track,
     task_id for one task, or task_id plus exercise_id for one exercise. Pages
-    follow authored order, not Jetway scheduling. Missing instructions stay
-    missing; no multiple-choice, cloze or modality-specific prompts are generated.
+    follow authored order. Derived cloze examples and hint inputs are for
+    reviewers. Applications determine the prompts learners receive.
     """
     if offset < 0 or not 1 <= limit <= 50:
         raise ValueError("offset must be nonnegative and limit must be between 1 and 50")

@@ -1047,6 +1047,7 @@ class AuditSequenceTask(WireModel):
     new_target_count: int
     concept_set_ids: list[int]
     prerequisite_task_ids: list[str]
+    unmet_prerequisite_target_ids: list[int]
     unmet_prerequisite_concept_set_ids: list[int]
     core_target_ids: list[int] | None = None
     position: int | None = None
@@ -1055,9 +1056,21 @@ class AuditSequenceTask(WireModel):
     course_position: int | None = None
 
 
+class AuditPracticeEvidence(WireModel):
+    type: Literal["perform", "role_play", "listening", "reading", "writing", "video"]
+    title: str
+    name: str | None = None
+    evidence: str
+
+
+class AuditLevelTask(AuditSequenceTask):
+    register: Literal["informal", "neutral", "formal"] = Field()
+    practice: list[AuditPracticeEvidence]
+
+
 class AuditSequenceValue(WireModel):
     level: str
-    tasks: list[AuditSequenceTask]
+    tasks: list[AuditLevelTask]
 
 
 class AuditLessonPosition(WireModel):
@@ -1105,6 +1118,7 @@ class AuditConceptSetSummary(WireModel):
     id: int
     name: str
     depends_on_ids: list[int]
+    depends_on_target_ids: list[int]
     first_task_id: str | None = None
 
 

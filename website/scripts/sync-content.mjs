@@ -21,6 +21,7 @@ const DOC_LINK_MAP = new Map([
   ['export-and-publish.md', '/guides/export-and-publish/'],
   ['learner-modeling.md', '/guides/learner-modeling/'],
   ['authoring-a-course.md', '/guides/authoring-a-course/'],
+  ['choosing-integrative-lessons.md', '/guides/choosing-integrative-lessons/'],
   ['quality-and-review.md', '/guides/quality-and-review/'],
   ['integrating.md', '/guides/integrating/'],
   ['plugins.md', '/guides/plugins/'],

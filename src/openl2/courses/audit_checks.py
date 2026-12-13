@@ -418,6 +418,16 @@ def _course_content(
         for concept_key in concept_set.concepts:
             target_sets.setdefault(f"concept:{concept_key}", set()).add(concept_set.key)
 
+    # A prerequisite can name a single concept. Its first teaching may differ
+    # from the first task that teaches any member of the containing set.
+    set_dependencies = {
+        key: [ref for ref in group.prerequisites if not ref.startswith("concept:")]
+        for key, group in concept_sets.items()
+    }
+    concept_dependencies = {
+        key: [ref for ref in group.prerequisites if ref.startswith("concept:")]
+        for key, group in concept_sets.items()
+    }
     ordered: list[dict[str, Any]] = []
     level_criteria: list[dict[str, Any]] = []
     compiled_positions: dict[tuple[str, str, str], int] = {}
@@ -463,31 +473,39 @@ def _course_content(
             )
 
     first_task_by_set: dict[str, str] = {}
+    first_task_by_concept: dict[str, str] = {}
     for task in ordered:
+        for ref in task["target_refs"]:
+            first_task_by_concept.setdefault(ref, task["document"].task)
         for concept_set_ref in task["concept_set_refs"]:
             first_task_by_set.setdefault(concept_set_ref, task["document"].task)
 
-    used_target_refs = sorted({ref for task in ordered for ref in task["target_refs"]})
-    target_ids = {ref: index for index, ref in enumerate(used_target_refs, start=1)}
     relevant_set_refs = {key for task in ordered for key in task["concept_set_refs"]}
     pending_set_refs = list(relevant_set_refs)
     while pending_set_refs:
         concept_set_ref = pending_set_refs.pop()
-        for dependency in concept_sets[concept_set_ref].prerequisites:
+        for dependency in set_dependencies[concept_set_ref]:
             if dependency not in relevant_set_refs:
                 relevant_set_refs.add(dependency)
                 pending_set_refs.append(dependency)
+    used_target_refs = sorted(
+        {ref for task in ordered for ref in task["target_refs"]}
+        | {ref for key in relevant_set_refs for ref in concept_dependencies[key]}
+    )
+    target_ids = {ref: index for index, ref in enumerate(used_target_refs, start=1)}
     set_ids = {key: index for index, key in enumerate(sorted(relevant_set_refs), start=1)}
 
     seen_targets: set[str] = set()
     task_summaries: list[dict[str, Any]] = []
     for task in ordered:
         new_target_refs = [ref for ref in task["target_refs"] if ref not in seen_targets]
+        required = sorted({ref for key in task["concept_set_refs"] for ref in concept_dependencies[key]})
+        unmet = [target_ids[ref] for ref in required if ref not in seen_targets]
+        prerequisite_task_ids = [first_task_by_concept[ref] for ref in required if ref in seen_targets]
         seen_targets.update(task["target_refs"])
         prerequisite_set_refs = sorted(
-            {dependency for concept_set_ref in task["concept_set_refs"] for dependency in concept_sets[concept_set_ref].prerequisites}
+            {dependency for concept_set_ref in task["concept_set_refs"] for dependency in set_dependencies[concept_set_ref]}
         )
-        prerequisite_task_ids: list[str] = []
         unmet_prerequisite_set_refs: list[str] = []
         for concept_set_ref in prerequisite_set_refs:
             owner_id = first_task_by_set.get(concept_set_ref)
@@ -514,6 +532,7 @@ def _course_content(
                 "core_target_ids": [target_ids[ref] for ref in task["core_target_refs"]],
                 "concept_set_ids": [set_ids[key] for key in task["concept_set_refs"]],
                 "prerequisite_task_ids": list(dict.fromkeys(prerequisite_task_ids)),
+                "unmet_prerequisite_target_ids": unmet,
                 "unmet_prerequisite_concept_set_ids": [set_ids[key] for key in unmet_prerequisite_set_refs],
             }
         )
@@ -549,7 +568,8 @@ def _course_content(
                 {
                     "id": set_ids[key],
                     "name": concept_sets[key].name,
-                    "depends_on_ids": [set_ids[dependency] for dependency in concept_sets[key].prerequisites],
+                    "depends_on_target_ids": [target_ids[ref] for ref in concept_dependencies[key]],
+                    "depends_on_ids": [set_ids[dependency] for dependency in set_dependencies[key]],
                     **({"first_task_id": first_task_by_set[key]} if key in first_task_by_set else {}),
                 }
                 for key in sorted(relevant_set_refs)
@@ -558,20 +578,44 @@ def _course_content(
     )
 
 
+def _level_practice(document: TaskDocument) -> list[dict[str, JsonValue]]:
+    """Keep the input, directions and expected action together in lesson order."""
+    practice: list[dict[str, JsonValue]] = []
+    for lesson in document.lessons:
+        preview = preview_integrative_lesson(lesson)
+        if preview is None:
+            continue
+        # A reference dialogue is one possible path, not a requirement of a live interaction.
+        # Annotation spans and alternative examples remain in the task walkthrough.
+        lines = [
+            f"{field.display_label}: {field.text}"
+            for field in preview.fields
+            if not field.source_path.startswith("role_play.example_scenario")
+            and not field.source_path.endswith("annotated_text")
+        ]
+        if lesson.type == "perform":
+            title = lesson.scenario.title
+        elif lesson.type == "role_play":
+            title = lesson.role_play.title
+        else:
+            title = lesson.title
+        practice.append({
+            "type": lesson.type,
+            "title": title,
+            **({"name": lesson.name} if lesson.type in {"listening", "reading", "writing", "video"} else {}),
+            "evidence": "\n".join(lines),
+        })
+    return practice
+
+
 def _level_content(
     course: CourseWorkspace,
     inventory: TargetCourseInventory,
     level: str,
     documents: Callable[[str], list[TaskDocument]],
 ) -> AuditCheckContent:
-    """Build the normalized sequence projection needed by level rules.
-
-    Task, lesson, and exercise checks already review their full bodies. Level
-    checks compare outcomes, target load, duplication, and prerequisites across
-    an ordered sequence, so repeating those bodies makes the evidence harder to
-    evaluate without adding relevant information.
-    """
-
+    """Include outcome evidence while leaving Core exercises and annotations to task review."""
+    by_task = {document.task: document for document in documents(level)}
     progression = _course_content(course, inventory, documents).context
     tasks = [task for task in progression["tasks"] if task["level"] == level]
     target_ids = {target_id for task in tasks for target_id in task["target_ids"]}
@@ -585,6 +629,9 @@ def _level_content(
             if dependency_id not in concept_set_ids:
                 concept_set_ids.add(dependency_id)
                 pending_concept_set_ids.append(dependency_id)
+    target_ids.update(
+        target_id for key in concept_set_ids for target_id in concept_sets_by_id[key]["depends_on_target_ids"]
+    )
     selected_targets = [target for target in progression["targets"] if target["id"] in target_ids]
     local_target_ids = {target["id"]: index for index, target in enumerate(selected_targets, start=1)}
     selected_concept_sets = [concept_set for concept_set in progression["concept_sets"] if concept_set["id"] in concept_set_ids]
@@ -597,6 +644,7 @@ def _level_content(
             "outcome": task["outcome"],
             "level_outcome_refs": task["level_outcome_refs"],
             "integrative_modalities": task["integrative_modalities"],
+            "practice": _level_practice(by_task[task["task"]]),
             "register": task["register"],
             "target_ids": [local_target_ids[target_id] for target_id in task["target_ids"]],
             "target_count": task["target_count"],
@@ -604,6 +652,9 @@ def _level_content(
             "new_target_count": task["new_target_count"],
             "concept_set_ids": [local_concept_set_ids[concept_set_id] for concept_set_id in task["concept_set_ids"]],
             "prerequisite_task_ids": task["prerequisite_task_ids"],
+            "unmet_prerequisite_target_ids": [
+                local_target_ids[ref] for ref in task["unmet_prerequisite_target_ids"]
+            ],
             "unmet_prerequisite_concept_set_ids": [
                 local_concept_set_ids[concept_set_id] for concept_set_id in task["unmet_prerequisite_concept_set_ids"]
             ],
@@ -632,8 +683,9 @@ def _level_content(
             ],
             "concept_sets": [
                 {
-                    **{key: value for key, value in concept_set.items() if key not in {"id", "depends_on_ids"}},
+                    **{key: value for key, value in concept_set.items() if key not in {"id", "depends_on_ids", "depends_on_target_ids"}},
                     "id": local_concept_set_ids[concept_set["id"]],
+                    "depends_on_target_ids": [local_target_ids[ref] for ref in concept_set["depends_on_target_ids"]],
                     "depends_on_ids": [local_concept_set_ids[dependency_id] for dependency_id in concept_set["depends_on_ids"]],
                 }
                 for concept_set in selected_concept_sets

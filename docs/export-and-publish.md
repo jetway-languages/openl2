@@ -1,6 +1,6 @@
 # Export & publish a course
 
-Once your course passes `openl2 validate`, you can publish it as a static web reference, export flashcards for Anki, or publish it directly to Jetway—using the same YAML source.
+Once your course passes `openl2 validate`, you can build a reference site, export flashcards, render a workbook or publish the course to a learning application.
 
 ## Publish a static reference site
 
@@ -72,13 +72,9 @@ Key options:
 - `--no-llm`: Deterministic template mode with zero API calls.
 - `--cache-dir` / `--no-cache`: Caches generated unit JSON by content hash in `.openl2-book-cache/` so unchanged tasks are not re-generated.
 
-## Publish a course to Jetway
+## Publish to a learning application
 
-Publish a private or public course directly to Jetway:
-
-```bash
-openl2 jetway publish courses/cefr/de --visibility private
-```
+Run `openl2 plugins list` to see which exporters are installed. The [course publishing plugin](../src/openl2/plugins/jetway/README.md) documents sign-in, private publishing and visibility options.
 
 ---
 

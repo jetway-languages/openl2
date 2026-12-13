@@ -35,7 +35,6 @@ REALIZATION_WALKTHROUGH_NOTE = (
     "or let the learner respond to the partner directly."
 )
 
-_WRITTEN_INPUT_ROLE_MARKERS = ("notice", "sign", "board", "schedule", "menu", "announcement")
 _WORD_CHAR_RE = re.compile(r"\w", re.UNICODE)
 _SPACE_DELIMITED_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ\u0100-\u024F\u0370-\u03FF\u0400-\u04FF0-9]")
 
@@ -625,11 +624,7 @@ def _turn_fields(turns: list[TaskScriptTurn], prefix: str = "", *, is_perform: b
                 ))
         else:
             role_lower = turn.role.casefold()
-            is_written = any(marker in role_lower for marker in _WRITTEN_INPUT_ROLE_MARKERS)
-            if is_written:
-                speaker_label = f"Written input ({turn.role})"
-                spans_label = "Written input spans"
-            elif is_perform:
+            if is_perform:
                 speaker_label = "Partner" if role_lower == "partner" else f"Partner ({turn.role})"
                 spans_label = "Partner spans"
             else:

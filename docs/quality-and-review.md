@@ -8,7 +8,7 @@ Valid YAML does not guarantee good language teaching. OpenL2 separates quality i
 | --- | --- | --- |
 | **Authoring validation** | Valid fields, identities, references, and ownership. | Automatically before MCP edits are saved. |
 | **Source validation** | File layout, prerequisite/introduction order, closed-class dose caps, annotations, cross-level consistency, persisted audit findings, and audit freshness (`WARN` by default; `ERROR` with `--require-audit`). | **CLI:** `openl2 validate <path> [--require-audit]` · **MCP:** `check_course_health` |
-| **Publication readiness** | Completeness and audit freshness gates (every Task target has a teaching Lesson; exercises are present when `exercise_source: course`; all `task` and `vocab_pack` semantic walkthrough audits are fresh with no unresolved `error` findings). | **CLI:** `openl2 jetway publish` · **MCP:** `check_course_health` |
+| **Publication readiness** | Completeness and audit freshness gates (every Task target has a teaching Lesson; exercises are present when `exercise_source: course`; all `task` and `vocab_pack` semantic walkthrough audits are fresh with no unresolved `error` findings). | [Publishing checks](export-and-publish.md) · **MCP:** `check_course_health` |
 | **Semantic audit** | Holistic pedagogical quality: rendered task walkthroughs, dialogue naturalness and conversational entry/closure, explanation clarity, level fit, and transfer readiness. | **CLI:** prepare packets (`openl2 audit`) · **MCP:** `prepare_audit_checks` + `submit_audit_results` |
 
 ## CLI validation
@@ -27,6 +27,10 @@ openl2 validate courses/cefr/en/a1 --only tasks
 ## Semantic audits (CLI vs. MCP)
 
 Canonical audit rules live in `src/openl2/courses/course_rulebook/`, with language-specific conventions in `src/openl2/courses/concept_authoring_rules/`. Audits are versioned independently per scope (`concept`, `skill`, `concept_set`, `skill_cluster`, `task`, `vocab_pack`, `level`, `course`). Each `task` check (`task:<level>:<task_id>`) reviews one holistic learner-ordered **Rendered Task Walkthrough** covering the task outcome, targets, Core exercises, annotations, and integrative `perform` / `role_play` / `listening` / `reading` / `writing` lessons together while still attaching findings to exact `task`, `task_material`, `lesson`, or `exercise` `object_ref`s.
+
+In a task walkthrough, distinguish what the learner has to work out from what the instructions and cues supply. A translated reply can help someone rehearse a request while giving away the answer to a listening question.
+
+When [reviewing the whole level](choosing-integrative-lessons.md#reviewing-the-whole-level), follow each outcome across its mapped tasks. If you find a gap, name the ability learners have no chance to practice. Check both voice and text choices against the given level conditions. Use the lesson evidence to distinguish a missing opportunity from an application choice that the course leaves open.
 
 - **From the CLI (read-only preview):** Prepare audit packets without running a model or saving judgments:
   ```bash

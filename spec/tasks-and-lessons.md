@@ -34,7 +34,7 @@ An empty `lessons: []` list is valid while drafting; publication readiness check
 A populated Spine Task follows this sequence:
 
 1. **`core`** (required first): Introduces and practices the Concepts needed for the task outcome (including woven closed-system members such as numbers, days, months, clock times, or prices used in the scenario).
-2. **Main integrative activity**: `perform`, `role_play`, or (for receptive outcomes) `listening` with comprehension questions.
+2. **Integrative practice**. A task with authored Core exercises includes at least one of `perform`, `role_play`, `reading`, `writing`, or `listening` with comprehension questions. A task may contain at most one interaction lesson (`perform` or `role_play`).
 
 Named `listening`, `reading`, `writing`, and `video` lessons may also supplement an interaction task before or after `perform` / `role_play`.
 

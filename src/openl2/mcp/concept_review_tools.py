@@ -168,7 +168,7 @@ class ConceptInspection(WireModel):
     has_more: bool
     omitted_evidence_count: int
     compiled_included: bool
-    runtime_boundary: str = "Compiled templates are the content sent to Jetway; Jetway selects modalities and schedules exercises."
+    runtime_boundary: str = "Applications use compiled templates to schedule practice and choose among the allowed modes."
 
 
 def _component_ancestors(ref: str, catalog: ConceptCatalog) -> set[str]:
@@ -236,7 +236,7 @@ def inspect_concept(
     component_limit: int = 50,
     component_offset: int = 0,
 ) -> ConceptInspection:
-    """Join Concept senses/decomposition to teaching, annotated use and Jetway templates.
+    """Join Concept senses and components to teaching, annotated use and compiled templates.
 
     Accepts a canonical ref or unambiguous friendly selector. Evidence includes
     component uses inside parent annotations, and distinguishes explicit focus.

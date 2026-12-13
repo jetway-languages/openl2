@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from openl2.courses.exercise_preview import (
+    REVIEW_BOUNDARY,
     build_exercise_preview_context,
     preview_exercise,
     preview_task_walkthrough,
@@ -80,10 +81,25 @@ def test_perform_keeps_introduction_and_each_learner_move() -> None:
     })
     review = review_integrative_lesson(lesson)
     assert review is not None
-    assert review.fields[0].text == lesson.introduction
+    assert [f.text for f in review.fields if f.audience == "learner"] == [
+        lesson.introduction, lesson.scenario.setting, "Hello.", "What is your name?",
+    ]
     assert "**Instruction:**" not in review.markdown()
     assert [f.text for f in review.fields if f.audience == "reviewer"] == ["Hi.", "I'm Sam."]
     assert [f.source_path for f in review.fields if f.audience == "reviewer"] == ["scenario.turns.1.expect", "scenario.turns.3.expect"]
+
+
+def test_perform_role_name_does_not_imply_a_written_source() -> None:
+    lesson = PerformTaskLesson.model_validate({
+        "type": "perform",
+        "scenario": {"turns": [
+            {"role": "designer", "text": "What color?"},
+            {"role": "learner", "expect": "Blue."},
+        ]},
+    })
+    review = review_integrative_lesson(lesson)
+    assert review is not None
+    assert review.fields[0].label == "Partner (designer)"
 
 
 def test_plain_source_cannot_inject_review_markdown() -> None:
@@ -189,11 +205,11 @@ def test_utterance_realization_preview_shows_cloze_and_generated_hint_inputs() -
     assert "**Annotated spans — reviewer only:**" in u1_md
     assert "`I need a _____ to London.`" in u1_md
     assert "blanked target: `ticket`" in u1_md
-    assert "**Generated hint inputs — reviewer only:** Downstream generated L1 hint inputs:" in u1_md
+    assert "**Possible hint inputs — reviewer only:**" in u1_md
     assert "Concept `ticket`" in u1_md
     assert "a printed or digital travel pass" in u1_md
     assert "presentation P1:" in u1_md
-    assert "generated sentence L1 translation" in u1_md
+    assert "optional sentence translation" in u1_md
 
     # Punctuation-only remainder ("!") must still be classified as full-utterance production, not "_____!"
     u2_md = preview_exercise(full_span, context=ctx).markdown("U2")
@@ -202,7 +218,7 @@ def test_utterance_realization_preview_shows_cloze_and_generated_hint_inputs() -
     assert "presentation explanation (none in this lesson)" in u2_md
 
 
-def test_task_and_pack_walkthroughs_report_surface_coverage_and_perform_cues() -> None:
+def test_task_and_pack_walkthroughs_report_surface_coverage_and_scripted_replies() -> None:
     doc = TaskDocument.model_validate({
         "task": "buy-a-ticket",
         "outcome": "Buy a single train ticket.",
@@ -250,11 +266,11 @@ def test_task_and_pack_walkthroughs_report_surface_coverage_and_perform_cues() -
         {"ref": "concept:platform", "kind": "lexical", "text": "platform", "sense": "station boarding area"},
     ]
     walkthrough = preview_task_walkthrough(doc, targets)
-    assert "Downstream realization note:" in walkthrough
+    assert REVIEW_BOUNDARY in walkthrough
     assert "- `ticket`: 1 intro · 1 practice (1 transfer) · input: 0 · learner prod: 1" in walkthrough
     assert "- `platform`: 1 intro · 0 authored practice utterances (presentation-only) · input: 0 · learner prod: 0 — ⚠️ 0 integrative uses" in walkthrough
     assert "intro repeats verbatim" not in walkthrough
-    assert "Learner cue (generated L1 'Try to say' from target reply)" in walkthrough
+    assert walkthrough.partition("At the station counter.")[2].count("One ticket, please.") == 1
     assert "**Expected target reply — reviewer only:** One ticket, please." in walkthrough
     assert "**Learner turn spans — reviewer only:**" in walkthrough
 
@@ -342,6 +358,6 @@ def test_word_boundary_cloze_snapping_and_role_play_illustrative_labels() -> Non
     assert "`Das kostet _____ Euro.` (blanked target: `sechsundvierzig`)" in md
     # Role Play separates open production and illustrative example turns from scripted Expected answer
     assert "Expected answer" not in md
-    assert "Illustrative author reference only" in md
-    assert "Illustrative learner turn (not exported to Jetway)" in md
+    assert "**Example dialogue note — reviewer only:**" in md
+    assert "**Illustrative learner turn — reviewer only:** Das kostet sechsundvierzig Euro." in md
     assert "role play: open (1 in illustrative example)" in md

@@ -25,7 +25,7 @@ Instead of re-drilling *Kaffee* or *möchten*, your app diagnoses the actual gap
 
 ## 2. Schedule contextual spaced repetition
 
-An SRS built on OpenL2—such as **[Jetway](https://jetway.ai/spaced-repetition/)**—schedules Concepts and Skills rather than static flashcards:
+A spaced repetition system can schedule each Concept or Skill for review in a variety of contexts.
 
 - **Credit implicit reuse automatically:** If a learner orders *"Vorrei un tè"* in a role-play or understands *"Vorrei un'acqua"* in a listening exercise, your runtime reads the annotations (`volere` + conditional `io vorrei`) and credits review automatically.
 - **Select varied, contextual sentences:** When a Skill is due, pick a fresh sentence or dialogue that exercises that Skill alongside familiar vocabulary instead of repeating the same prompt.

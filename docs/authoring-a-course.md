@@ -7,7 +7,9 @@ If you haven't seen a minimal course yet, start with [Build your first course](f
 1. **Define Level Outcomes** (`level.yaml`): observable capabilities expected by the end of a level.
 2. **Sequence Tasks** (`tasks.yaml`): concrete, bounded scenarios serving those outcomes.
 3. **Select or add Concepts and Skills**: reuse entries from the shared language library (`uses_library`), and add any course-specific items in `local_concepts.yaml`. Prefer shared `constructions.yaml` templates, explicit `practice`/`slots`, typed lexical `features:` (declared in `library.yaml`), and inline `examples` (`matches` / `near_misses`) for repeatable grammar families (verified via `openl2-course library validate <lib> --run-examples`).
-4. **Author Lessons, Weaving, and Optional Vocab Packs** (`tasks/<slug>.yaml`, `vocab_packs/<slug>.yaml`): Core presentations and utterances leading into `perform`, `role_play`, or `listening`, plus optional off-spine `vocab_packs` (`topical` or `exam`) for non-essential open-taxonomy breadth.
+4. **Author Lessons, Weaving, and Optional Vocab Packs** (`tasks/<slug>.yaml`, `vocab_packs/<slug>.yaml`): Core presentations and utterances leading into an integrative activity, plus optional off-spine `vocab_packs` (`topical` or `exam`) for non-essential open-taxonomy breadth.
+
+For a beginner task, try writing the conversation a learner could have after Core. Use the [decision tree for authors](choosing-integrative-lessons.md#decision-tree-for-authors) to choose between Perform and Role Play and decide what else to include.
 
 ### Placement & class-weaving decision tree
 
@@ -55,7 +57,4 @@ Agents can inspect the same rendered sequence via the MCP tools `render_course_m
 
 ## 5. Export and test with learners
 
-- **Anki:** `openl2 anki --help`
-- **Jetway:** `openl2 jetway publish COURSE_DIR --visibility private`
-
-See [Integrating OpenL2](integrating.md) for exporter details.
+Use [Export and publish](export-and-publish.md) to try the course in a learning application. Compare the cues and answer choices the learner receives with the material you reviewed.
