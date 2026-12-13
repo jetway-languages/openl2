@@ -578,7 +578,7 @@ class BatchReplaceMediaLessonInput(ToolInput):
     op: Literal["replace_media_lesson"]
     task_id: str
     lesson_index: int = Field(ge=0)
-    lesson: Annotated[ListeningTaskLesson | VideoTaskLesson, Field(discriminator="type")]
+    lesson: Annotated[ListeningTaskLesson | VideoTaskLesson | ReadingTaskLesson | WritingTaskLesson, Field(discriminator="type")]
     insert: bool = Field(default=False, description="Insert before this index instead of replacing; index may equal the lesson count to append.")
 
 
@@ -6048,7 +6048,7 @@ def prepare_refactor_lessons(
     """Prepare complete task lesson replacements without changing course files.
 
     Use {type: existing, index: N} to retain any current lesson's full content,
-    including Listening/Video, then combine with prepare_refactor_media_lessons
+    including named lessons, then combine with prepare_refactor_media_lessons
     to replace media in the same atomic batch. Each Core exercise
     needs a stable ID. Pass batch_id to
     apply_refactor_batch. Handles expire after an hour or a server restart.
@@ -6088,7 +6088,7 @@ def prepare_refactor_media_lessons(
     operations: list[BatchReplaceMediaLessonInput],
     track: str = "",
 ) -> wire.PreparedBatchResponse:
-    """Prepare complete Listening/Video replacements without writing course files.
+    """Stage a complete Listening, Video, Reading or Writing lesson without writing course files.
 
     Each replacement addresses a zero-based index in the task at execution time.
     Use insert=true to insert before that index, or append at the lesson count.

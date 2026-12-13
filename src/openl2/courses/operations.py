@@ -1972,10 +1972,10 @@ class ReplaceMediaLessonOp(Operation):
         document = repository.load_task_file_document(self.task_id)
         if not 0 <= self.lesson_index <= len(document.lessons) or (not self.insert and self.lesson_index == len(document.lessons)):
             raise OperationError("Media lesson index is missing")
-        if self.lesson.get("type") not in {"listening", "video"}:
-            raise OperationError("Only Listening/Video media lessons can be inserted or replaced")
+        if self.lesson.get("type") not in {"listening", "video", "reading", "writing"}:
+            raise OperationError("Only Listening, Video, Reading or Writing lessons can be inserted or replaced")
         if not self.insert and document.lessons[self.lesson_index].type != self.lesson.get("type"):
-            raise OperationError("Media replacement must match the existing Listening/Video lesson type")
+            raise OperationError("Media replacement must match the existing lesson type")
         payload = task_document_payload(document)
         if self.insert:
             payload["lessons"].insert(self.lesson_index, dict(self.lesson))

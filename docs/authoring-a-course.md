@@ -35,6 +35,15 @@ Use the agent's MCP authoring tools for:
 - **Structural changes** (reordering Tasks, moving teaching targets between lessons)
 - **Material edits** (explanations, examples, dialogues, and annotations)
 
+When a change spans several lessons, prepare the Core and conversation with
+`prepare_refactor_lessons`. Keep named lessons by index. Use
+`prepare_refactor_media_lessons` for Listening, Video, Reading and Writing.
+Supply the complete lesson and its zero-based position after the preceding
+edits. Set `insert` to add a lesson. Preview the handles together with
+`apply_refactor_batch`, inspect the result, then apply with the preview token.
+Read the new walkthrough in order. Check whether the setup for one activity
+reveals an answer in the next.
+
 All inventory edits are checked against the latest file state so stale or conflicting writes are rejected automatically. Use Git to diff, commit, and revert versions as you iterate.
 
 ## 3. Personalize an existing course

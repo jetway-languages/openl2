@@ -374,6 +374,42 @@ def test_listening_occurrences_reject_invalid_membership(tmp_path: Path, change:
     assert any(issue.severity == 'ERROR' for issue in validate_task_files(resolve_level_context(level)))
 
 
+def test_mcp_batch_inserts_reading_and_writing_without_changing_spoken_lesson(tmp_path: Path, monkeypatch, mcp_server) -> None:
+    level = occurrence_course(tmp_path)
+    path = level / "tasks/read.yaml"
+    monkeypatch.setenv("OPENL2_COURSES_DIR", str(tmp_path))
+    manager = mcp_server._tool_manager
+
+    def call(name, **args):
+        request = {"course": "cefr", "track": "de", "level": "a1", **args}
+        result = asyncio.run(manager.call_tool(name, request, context=None, convert_result=True))
+        assert not result.isError, result
+        return result.structuredContent
+
+    reading = {
+        "type": "reading", "name": "note", "title": "A short update", "instructions": "Read the note.",
+        "passage": {"annotated_text": ANNOTATED, "concept_occurrences": [OCCURRENCE]},
+        "questions": [{"id": "when", "question_language": "instruction", "response_language": "instruction",
+                       "question": {"text": "When did the reader finish?"}, "reference_answer": {"text": "Today."}}],
+    }
+    writing = {"type": "writing", "name": "reply", "title": "Reply to a reader", "prompt": "Say when you read."}
+    before = path.read_bytes()
+    op = {"op": "replace_media_lesson", "task_id": "cefr.a1.de.read", "insert": True}
+    batch = call("prepare_refactor_media_lessons", operations=[
+        {**op, "lesson_index": 1, "lesson": reading},
+        {**op, "lesson_index": 3, "lesson": writing},
+    ])["batch_id"]
+    preview = call("apply_refactor_batch", batch_ids=[batch])
+    assert preview["ok"], preview
+    assert path.read_bytes() == before
+    assert call("apply_refactor_batch", batch_ids=[batch], mode="apply", preview_token=preview["preview_token"])["ok"]
+    lessons = yaml.safe_load(path.read_text())["lessons"]
+    assert [item["type"] for item in lessons] == ["core", "reading", "perform", "writing"]
+    assert lessons[1]["passage"]["concept_occurrences"][0]["segments"] == OCCURRENCE["segments"]
+    assert lessons[3]["prompt"] == writing["prompt"]
+    assert client_input_schema_size(manager._tools["prepare_refactor_media_lessons"].parameters) < 5000
+
+
 def test_mcp_listening_occurrences_preserve_omission_and_guard_edits(tmp_path: Path, monkeypatch, mcp_server) -> None:
     level = listening_occurrence_course(tmp_path)
     path = level / 'tasks/read.yaml'
