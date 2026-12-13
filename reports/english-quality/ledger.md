@@ -1,14 +1,98 @@
 # English quality work ledger
 
-Start at `1c360b8` on main. Scope and acceptance checks are in
-[the run prompt](../../prompts/english-quality.md). Work locally in OpenL2.
-Keep all material edits in typed authoring tools. No publication or deployment.
+The [review register](reviews.tsv) tracks the initial and final positions
+of each task, pack and level in the [English review](../../prompts/english-quality.md).
+The outcome tables below use current positions. Retired rows point to
+the material that replaced them. Earlier batch notes record the decisions
+as they happened, including issues resolved in later batches.
 
-[Review register](reviews.tsv) lists each task in teaching order, followed by
-packs and the level review. Numbers refer to this register. A render alone
-leaves both the substantive review and verification open.
+## Verification
 
-## Baseline and resume points
+Start with the two level exports, the track check and the independent
+walkthroughs. After a material change, refresh all affected reviews,
+submit judgments against the revisions actually read and recheck
+freshness. The original baseline is `1c360b8`.
+
+## Course progression
+
+The 88 A1 tasks introduce 535 distinct targets. Of these, 365 occur in
+later A2 practice, including 301 in Core utterances and 45 in scripted
+learner replies. These counts overlap. The wider count includes partner
+speech, example replies, readings and recordings. It measures the
+opportunities the course supplies. It cannot show which replies a
+learner will choose, what an app will schedule or what anyone retains.
+
+A1 learners can use speech or text for 83 of the 87 exchanges. The
+two phone exchanges at 63 and 66 require speech and the written
+exchanges at 74 and 78 require text. In A2, 83 exchanges permit either
+mode, seven require speech and four require text. Separate sources
+add details that matter in both paths. For example, the A2 class
+recording at 2 changes the day. The hotel offers at 10 and shopping
+note at 17 require reading. At 25 someone who missed a birthday has
+a reason to read the learner’s message. At 29 the timing of a missed
+call matters when explaining what happened. At 39 a friend needs
+the revised plan.
+
+## Practice by outcome
+
+The numbers in these two tables use the **current** order in the register.
+Read each row from left to right. A scripted reply asks the learner to
+retrieve the language. A Role Play example is only one possible response.
+For the independent choices we also checked the goals, the information
+each speaker has and what the partner can do if the learner says no.
+
+| A1 outcome | Early practice | Later use and choice |
+| --- | --- | --- |
+| Direct speech | 1–8 greetings, requests and prices | 25 check a bus time. 63 and 66 respond to personal questions and a call. A2 2 checks an uncertain detail. |
+| Recordings | 5–6 and 11 pick out an item, a total or a number | 65 sort out two announcements. 81 distinguish a meeting time from a callback. A2 2 changes the expected day. |
+| Functional print | 64 find a price on a menu | 75–77 follow a notice, a program and form fields. A2 10 compares three offers. |
+| Social exchange | 1–3 introduce yourself, 8 ask for repetition | 21 offer help. 72 choose a bag. A2 42 accepts or declines an invitation and settles the time. |
+| Personal information | 14–19 talk about home and identity | 34–36 describe a colleague. 54–56 talk about family and ages. 77–78 check and share details. A2 77 adds duration. |
+| Repair | 8 ask for a repeated name, 10 check a turn | 63 ask to hear a missing question. 77 correct a record. A2 55 and 62 check a route and dispute a price. |
+| Concrete information | 7 and 11–13 prices and quantities, 22–27 times | 45–46 check accommodation. 70–72 choose and pay. A2 21 applies quantities to a shared meal. |
+| Service transactions | 4–5 order, 28–30 make a request | 45–47 ask for hotel help. 68–72 make a purchase. A2 56 asks a shop to remedy a problem. |
+| Plans | 33 and 57–60 availability and preferences | 67 and 73–75 invite or change a date. 85 and 88 make arrangements. A2 39–42 negotiates changes. |
+| Description | 31–36 people, 39–43 routines | 54–57 relatives and interests. A2 1 and 4 contrast habits with current events. |
+| Immediate needs | 47 and 52–53 explain a problem and request help | 61–62 describe a health problem. A2 51 and 57–58 discuss practical help and appointments. |
+| Short writing | 32 leave a meeting message | 74 reply to an invitation. 77–78 provide personal details. 84 recount a day. A2 25 combines a sequence with a reaction. |
+| Relay | 32 a meeting time, 66 a telephone arrangement | 75–76 use the information on a notice. A2 80 and 90–93 change the speaker or recipient. |
+
+| A2 outcome | Earlier practice | Later use and choice |
+| --- | --- | --- |
+| Relevant speech | 2 clarify a class detail, 29 connect a missed call to a past activity | 55 follow directions. 57–61 deal with calls, numbers and connection problems. |
+| Everyday print | 10 compare listings, 17 separate items needed from those at home | 53 follow instructions. 63 organize collection. 84–85 decide under time and price constraints. |
+| Familiar information | 1 and 4–8 routines and circumstances, 14–16 ownership and quantities | 36 compare resources. 46 choose a commute. 54–55 explain a route. |
+| Social and service exchanges | 12–19 fit, preferences and ordering | 42 reschedule. 56 request a remedy. 62 check a bill. 67 identify an item. |
+| Everyday description | 1–8 home and habits, 23–27 past context | 33–35 describe education. 77 introduce yourself to a neighbor with details of residence and work. |
+| Plans and views | 8–10 comparison, 37–42 intentions | 47 choose a backup. 83 help a friend decide whether to visit an island. 88–89 take someone else's preferences into account. |
+| Correspondence | 25 send news, 39 propose a change | 56 request help from a shop. 63 coordinate collection. 81 and 89 reply to proposals. |
+| Relay | 49 explain obligations, 53 interpret instructions | 80 report a message. In 90–93 the original message supplies information for someone else. |
+| Recordings | 2 and 29 class details and a missed call | 42 and 57–59 plans and calls. 72 readiness. 87 a closure. 89 changed plans. 94 a story. |
+| Narratives and information | 17 and 53 follow everyday written information | 79, 92 and 94 connect facts and follow events beyond a single detail. |
+| Connected writing | 23–25 past states and ordered events | 25 write about a birthday. 77 describe life in the neighborhood. 82 tell someone who missed an outing what happened. |
+| Repair | 2 an uncertain detail, 55 a repeated direction | 60 check a digit, 61 a password, 62 a conflicting total, 67 the identity of a jacket. |
+| Collaboration | 3 and 5 offer help, 21–22 share supplies, 36 agree on a budget | 43–44 divide jobs. 71–72 identify work still to do. 89 agree on arrangements. |
+| Past experiences | 23–35 short past accounts | 69–70 ask about experience. 74 explain a recovery. 82–83 give an account. 94 react to events. |
+
+A1 already gives learners a few decisions with limited options. In 72
+they can take either bag. In 86 they can put either object on either
+surface. In 88 they need to ask the room price before deciding. At A2
+the first two choices concern a familiar routine and one uncertain
+class detail. In 3 they rehearse a division of work before negotiating
+it in 43. Scripted practice returns where timing, politeness or the
+wording of a short response matters. There is no required ratio.
+
+The first B1 billing task can build on A2 56 and 62. Later B1 tasks
+combine dividing work with explaining a rule (43–53), comparing
+imperfect offers (10 and 85), dealing with uncertainty (47 and 84)
+and passing on changes (80 and 90–93). Chronology, hypothetical
+reasoning and source comparison introduce new demands. The twelve
+existing B1 tasks do not yet establish a complete reading or writing
+progression at B1.
+
+## Batch history
+
+### Baseline and resume points
 
 - Rendered all 195 checks from the starting commit. A1 has 873 exercises,
   A2 has 1,389, including packs. Each review includes both the complete
@@ -19,24 +103,11 @@ leaves both the substantive review and verification open.
   inventory and later-level records. Check current applicability before
   resolving each. Preserve unrelated B1 work.
 - To resume, compare HEAD to the last verified batch and inspect the register
-  and outstanding queue. Regenerate changed evidence with
+  and the verification section. Regenerate changed evidence with
   `prepare_audit_checks`. Recheck downstream dependencies and current
   revisions before `submit_audit_results` and `check_records`.
 
-## Outstanding queue
-
-| Area | Evidence to examine | Status |
-| --- | --- | --- |
-| Progression | Trace 13 A1 and 14 A2 outcomes through controlled practice, later retrieval, choice, and the B1 handoff. | Under review |
-| Integrative lessons | Inspect both paths, rehearse Perform turns and challenge Role Plays. The earliest A2 dedicated listening, reading and writing are 42, 51 and 54. | Under review |
-| Core and packs | Inspect each example, French explanation, cloze and hint. Check repeated answers in A1 7, 12, 14, 18, 26, 34, 36, 51, 56, 79 and 82. | Under review |
-| Inventory | Check shared Skills, senses, sets, prerequisites, useful optional language, ownership and productive reuse. | Open |
-| Analysis | Trace every incomplete word form to the selected span, analysis and license. | Under review |
-| Annotations | Distinguish literal decomposition from slot fillers and accidental substrings. Check teaching credit after edits. | Open |
-| Semantic review | Revisit saved findings and inspect every current render for additional problems. | Open |
-| Verification | Re-render, request independent review, refresh all applicable checks, run strict validation and tests, check guidance. | Open |
-
-## Strict baseline
+### Strict baseline
 
 Both focus validations with `--require-audit` exited 0 with no errors.
 A1 returned 197 warnings (148 nested annotations, 44 shared findings,
@@ -45,7 +116,7 @@ A1 returned 197 warnings (148 nested annotations, 44 shared findings,
 13 level, task or pack findings) and 713 incomplete fields. The 44
 shared findings include one course progression warning.
 
-## Infrastructure checks
+### Infrastructure checks
 
 - `c94988e` separates substrings in grammatical labels from fixed words.
   `c9f00d2` follows individual prerequisites and includes off-spine pack
@@ -70,7 +141,7 @@ shared findings include one course progression warning.
   and time questions. Review current equivalents and all 25 live shared
   findings in the inventory and course passes.
 
-## Learner review
+### Learner review
 
 Independent first passes now cover all 873 A1 and 1,389 A2 exercises, the
 integrative paths, 27 level outcomes and all 12 B1 entry tasks. See local
@@ -153,7 +224,7 @@ findings recorded. Rerendered rows still need a final independent pass.
   Follow up on support names, clipped hint formatting, and the punctuation
   of the reservation in 45.
 
-## Second pass
+### Second pass
 
 Task numbers below retain the starting order so earlier evidence remains
 traceable. Identify moved tasks by ID in the register.
@@ -195,54 +266,7 @@ traceable. Identify moved tasks by ID in the register.
   selections and negative examples without an obligation. The new
   infinitive pattern distinguishes hope from want and decide.
 
-## Outcome review
-
-These are the paths to verify in the new renders. Each row starts with
-the language the learner practices and ends with a different use of it.
-A dialogue example shows one possible answer. The role instructions and
-facts available to each person determine whether a decision is real.
-
-| A1 outcome | Controlled practice, later use and transfer |
-| --- | --- |
-| Direct speech | 1–8 greetings and simple questions, 25 price or quantity, 63–66 directions and calls. A2 2 checks a changed detail. |
-| Recordings | 5–6 and 11–13 isolate an item or number. 65 and 81 require picking out the relevant detail. A2 2 changes the expected day. |
-| Functional print | 64 menu, 75–77 notices and personal details. A2 10 requires choosing among real differences in hotel offers. |
-| Social exchange | 1–3 names and replies, 8 repairing an introduction, 21 offering help and 72 speaking to a seller. A2 42 adds a polite refusal and counteroffer. |
-| Personal information | 14–19 residence and identity, 31–36 descriptions, 54–57 family, 77–81 contact details. A2 74 extends a description with duration. |
-| Repair | 8 asks for a repeated name, 10 and 26 check details, 66 and 77 confirm information. A2 53 and 59 check a route and dispute a price. |
-| Concrete information | 7 and 11–13 numbers, 22–27 prices and times, 45–46 accommodation, 70–72 purchase choices. A2 21 applies quantities to a shared meal. |
-| Service transactions | 4–5 ordering, 28–30 polite requests, 45–47 hotel help, 68–72 shopping. A2 54 requires a remedy for a purchase. |
-| Plans | 33 and 57–60 preferences, 67 and 73–75 invitations, 85 and 88 future arrangements. A2 39–42 changes a plan and negotiates a time. |
-| Description | 31–36 people, 39–43 work and routines, 54–57 relatives. A2 1 and 4 contrast habits with actions in progress. |
-| Immediate needs | 47 and 52–53 a problem and a request, 61–62 health. A2 55–56 calls for help and checks availability. |
-| Short writing | 32 simple message, 74 invitation response, 77–78 personal details, 84 past activities. A2 25 combines sequence and reaction in a message. |
-| Relay | 32 a message time, 66 a telephone arrangement, 75–76 notices. A2 77 and 87–90 change the speaker and intended recipient. |
-
-| A2 outcome | Controlled practice, later use and transfer |
-| --- | --- |
-| Relevant speech | 2 clarifying a detail, 53 following directions, 55–58 dealing with a phone call and connection problems. |
-| Everyday print | 10 comparing listings, 51 instructions, 60 collection notice, 81–82 schedule and accommodation constraints. |
-| Familiar information | 1 and 4–8 routines and circumstances, 14–16 quantities, 36 resources, 52–53 places and routes. |
-| Social and service exchanges | 12–19 fit, preferences and ordering, 42 rescheduling, 54 returns, 59 billing and 64 identifying an item. |
-| Everyday description | 1–8 home and habits, 23–27 past context, 33–35 education, 74 length of residence and work. |
-| Plans and views | 8–10 comparison, 37–42 intentions, 46 contingencies, 80 recommendations, 85–86 responding to other people's preferences. |
-| Correspondence | 25 news, 39 a change of plan, 54 a service request, 60 collection arrangements, 78 and 86 replies to specific proposals. |
-| Relay | 48 obligations and 51 instructions prepare 77 reported speech. In 87–90 the original message supplies facts to pass to someone else. |
-| Recordings | 2 revised class details, 42 and 55–57 plans and calls, 69 readiness, 84 a closure, 86 changed plans, 91 a story. |
-| Written accounts | 51 and 60 prepare following practical details. 76, 89 and 91 require following information or events beyond a single fact. |
-| Connected writing | 23–25 past states and ordered events, 25 birthday message, 79 an event narrative with a reason or reaction. |
-| Repair | 2 an uncertain detail, 53 a repeated instruction, 58 a password, 59 a conflicting total, 64 proof of payment. |
-| Collaboration | 3 and 5 offering help, 21–22 allocating supplies, 36 budget, 43–44 sharing duties, 68–69 work still to do, 86 agreement. |
-| Past experiences | 23–35 short past accounts, 66–67 experience and follow-up, 71 a recovered item, 79–80 narrative detail, 91 reaction to events. |
-
-The first B1 billing task can build on A2 59 and 64. Later B1 work combines
-separate strands of A2 practice, including dividing work and reporting a
-rule (43–51), comparing imperfect offers (10 and 82), handling uncertainty
-(46 and 81) and explaining a change to someone else (77 and 87–90).
-B1 introduces new demands in chronology, hypothetical reasoning and source
-comparison. Its own extended reading and writing still need B1 evidence.
-
-## Second walkthrough
+### Second walkthrough
 
 - A1 second review covered all 88 tasks and both packs. All 821
   original cloze answers restored their examples. After the revisions
@@ -253,7 +277,7 @@ comparison. Its own extended reading and writing still need B1 evidence.
   facts and no invalid selections. Four remaining placement warnings
   concern four, twenty, six and May. Check these in context.
 - The A2 register now includes a current position alongside the original
-  one. Use original numbers in the earlier notes and outcome tables.
+  one. Earlier notes use original numbers unless otherwise stated.
   New tasks 46, 51 and 60 cover getting to a new job, putting off lunch
   and asking a friend about calling the dentist, and borrowing a pen
   to take a phone message. The bus saves two dollars but costs twenty
@@ -273,7 +297,7 @@ comparison. Its own extended reading and writing still need B1 evidence.
   The room enquiry and the park now share “in May”. Independent review
   of the five changed Core lessons confirmed the cues and transfer.
 
-## Independent checks and repairs
+### Independent checks and repairs
 
 - Confirmed by replaying the affected B1 material at `1c360b8` that
   the affirmative agreement repair had left a gap for “I haven’t
@@ -359,3 +383,18 @@ comparison. Its own extended reading and writing still need B1 evidence.
   tasks compile to 194 scheduled lessons. The course description now
   describes the actual A1, A2 and introductory B1 material. The metadata
   tool also made the existing default track (en) explicit.
+- The full track check flagged the three remaining targets in the family
+  pack after the move to 77. Combined them with the birthday picnic
+  after A2 25. The seven words each have an introduction and practice.
+  An independent reader could supply “gift” and “card” for the same
+  cue. The revised prompts ask for a name on the card and candles
+  on the cake. Checked the new clozes and the rendered examples.
+  The original pack is absent from the full inventory. The cleanup
+  checked the saved revision and removed only its finding and result.
+  The current A2 order ends with nature at 104 and the level at 105.
+- The pack validator checks placement, targets and markup. A separate
+  replay with the task sentence validator also found a subject mismatch
+  in the hair example and four unverified adjective constructions. Both
+  installed English parsers attach the heads of “one-way” and “part-time”
+  as compounds here. Check the lexical cue and article without claiming
+  extra practice of the adjective construction.
