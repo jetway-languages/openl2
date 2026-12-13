@@ -11,7 +11,7 @@ from openl2.courses.course_progress import course_progress
 from openl2.courses.exercise_preview import build_exercise_preview_context, recall_opportunities
 from openl2.courses.learning_units import project_literal_range
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
-from openl2.courses.task_files import PresentationExercise
+from openl2.courses.task_files import PresentationExercise, load_level_tasks
 from openl2.courses.task_material_text import concept_decomposition_parts
 from openl2.courses.text_context import text_context, text_context_session
 from openl2.courses.workspace import CourseWorkspace
@@ -355,3 +355,17 @@ def test_plural_price_question_keeps_how_much_intact(course):
         session.graph.resolve_ref(pattern): ("How much _____ those red bags?", "are"),
         session.graph.resolve_ref("how-much"): ("_____ are those red bags?", "How much"),
     }
+
+
+@pytest.mark.parametrize("name", ["preparing-for-friends", "changed-evening-plan"])
+def test_audio_only_dialogue_introduces_who_speaks_first(name):
+    """The comprehension questions use names that neither voice says aloud."""
+    level = Path(__file__).resolve().parents[1] / "courses/cefr/en/a2"
+    lesson, = (
+        lesson for task in load_level_tasks(level, required=True).tasks
+        for lesson in task.document.lessons if lesson.type == "listening" and lesson.name == name
+    )
+    speakers = {speaker.id: speaker.name for speaker in lesson.speakers}
+    intro = lesson.introduction or ""
+    assert all(person in intro for person in speakers.values())
+    assert f"{speakers[lesson.cues[0].speaker]} parle en premier" in intro

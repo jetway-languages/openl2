@@ -9,8 +9,8 @@ as they happened, including issues resolved in later batches.
 ## Follow-up on independent recall
 
 The original register and verification below describe the earlier walkthroughs.
-The revised renderer and audit rules require a new judgment for each of the
-182 A1–A2 tasks and 12 vocabulary packs. No previous pass was carried forward automatically.
+I reviewed the 182 A1 and A2 tasks and 12 vocabulary packs again with
+the revised renderer and audit rules. Each received a new judgment.
 
 The new review started at `13d75bf`. I checked all 12 B1 tasks and four
 packs against their rendered prompts, answers, examples and partner
@@ -37,17 +37,83 @@ fresh review. The transfer, renderer, pack and audit suites passed 151 tests.
 | Targets with a contextual practice candidate | 538 | 654 |
 | Targets relying on a whole reply from a presentation | 5 | 0 |
 
-All 23 targets that looked missing in the earlier preview now have a candidate.
-Eighteen have contextual practice. For *no*, *great*, *thank you*, *you too*
-and *can I help you*, check the meaning cue or preceding partner turn. For
-“_____ are engineers”, check how the learner can distinguish *we* from *they*.
-In the plural lesson, check that *boxes* and *cities* each support independent
-review of the word and the plural rule. These checks apply to spoken practice
-as well as written blanks.
+### What changed after trying the blanks
 
-The next review should try the prompts before opening the answer key, follow
-the dialogue from the learner’s perspective and record findings on the relevant
-exercise or turn. The renderer cannot verify the quality of generated cues.
+The walkthroughs cover 893 A1 and 1,375 A2 Core and pack exercises.
+Gemini Neon read all 210 task and pack walkthroughs, including the B1
+sample, through the Antigravity CLI. Where a long input was cut off,
+I sent the final items again in a shorter batch. I checked suggested
+changes against the text, the role instructions and the English
+definitions. The final renders differ from the starting point in 33
+A1 items and 34 A2 items.
+
+In A1 the seller offers coffee and the learner asks “How much is the
+coffee?” At the station in task 9, the information desk gives directions
+and the server quotes a price. In task 20 the learner checks whether
+the second document is a ticket. In task 28 the learner asks for help
+before the employee asks for the ticket. In task 49 the friend asks
+what the learner eats for dinner instead of supplying the answer.
+
+A2 task 15 now separates the words from the plural endings. “Do you
+have a _____ for these bottles?” asks for *box*. “Can we visit the
+_____ today?” asks for *city*. The learner also forms *boxes* and
+*countries*. For the last item a cue like « deux pays » distinguishes
+*countries* from *cities*. Task 52 lets the learner ask to have the
+window closed. It now tests *turn off* in “_____ the machine _____
+first” and the general verb and particle pattern in “Please _____ my
+phone” with *pick up*. In task 72 the negative reply no longer gives away
+*yet* in the question. The partner knows when the guests arrive, so
+the learner has a reason to ask.
+
+I checked the listening questions with the speaker labels hidden. In
+A2 tasks 72 and 89, the voices never say the names used in the questions.
+The French introductions now identify both speakers and who speaks
+first. Both regression cases failed with the old introductions and
+passed with the revisions. In A2 task 2, the sample prompts now hide
+both digits of each room number. The initial zero in 08 belongs with
+the eight, as in the earlier analysis of room 58.
+
+### What a candidate proves
+
+Each of the 1,197 A1 and A2 targets has a Core or pack recall candidate.
+The five short replies in the table can use a translation or partner cue.
+In A1 task 18, “_____ are engineers” needs a cue distinguishing *nous*
+from *ils* or *elles*. In task 7, *Coffee?* provides a complete echo
+question alongside the price example. The sample “Two _____” alone
+cannot establish whether the learner would spontaneously check a price.
+
+Some blanks test more than one thing. “I _____ pizza” can retrieve the
+verb and its use with a direct object. Count a response once when
+interpreting the evidence. To check whether the learner can produce
+the whole phrase, use a full sentence cue. For genuine alternatives
+such as *may* and *might*, a translation alone may not distinguish the
+forms. Accept equivalent answers or specify the form in the cue. The
+walkthrough cannot establish what a live application will generate,
+accept or schedule.
+
+Strict B1 validation reports two errors and 50 warnings, including the
+semantic findings above. The separate pack check flags six exercises. In *Public and
+social*, two uses of *for* need their senses resolved and *laws* needs
+plural licensing. In *Development and support*, the unresolved patterns
+are *stays clean* and two instances of *allow someone to do something*.
+These are separate from the semantic findings. Two task readings rely
+on supplied annotations for *switched off* and *earlier*.
+
+### Verification of the new judgments
+
+Strict validation with `--require-audit` found no issues in A1 or A2.
+All 1,901 saved reviews are current. The 1,885 A1, A2 and shared checks
+have no open findings. I matched all 210 task and pack revisions to their
+walkthroughs and checked 3,547 A1 and A2 task annotations. The separate
+pack check cleared all 16 A1 and 99 A2 exercises. The final targeted
+test run passed 153 tests. The catalog run passed all 18 tracks.
+
+I kept the machine status in the role play in A2 task 52. Core asks
+“Is the machine on?” In the conversation the learner knows the answer
+and needs a friend to act on it. Treat this as guided practice. In A2
+task 72, the English definition of *I am* includes auxiliary uses. The
+adverb position has a presentation in `A49-P-FREQUENCY`, and the ticket
+example now prompts for *am just checking* without splitting *I’m*.
 
 ## Earlier verification
 
@@ -101,12 +167,12 @@ openl2 validate courses/cefr/en/a1 --scope focus --require-audit
 openl2 level check-pack-annotations courses/cefr/en/a1
 ```
 
-The 16 saved B1 records and three B1 findings are unchanged. The wider
+At the end of that pass the 16 B1 records still had three findings. The wider
 track check reports 22 partial annotations, ten nesting warnings and
 two incomplete language checks in B1. Separate sentence checks also
 flag six B1 pack exercises. Replaying the original checkout confirmed
 the same six exercises had those issues before this review. The handoff
-is covered below. B1 requires its own review.
+is covered below. See the follow-up above for the new B1 judgments.
 
 A cloze can still allow alternatives when stripped of its meaning cue.
 For instance, both “part-time” and “full-time” can describe a job.

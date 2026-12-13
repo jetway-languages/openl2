@@ -1,5 +1,5 @@
 task: cefr.a1.en.check-which-device-you-can-use
-outcome: report a broken device, request an alternative and check permission to make a call
+outcome: report a broken phone and ask permission to use a colleague’s phone
 level_outcome_refs:
 - handle-basic-service-transaction
 - state-immediate-need
@@ -61,20 +61,11 @@ lessons:
   - reading_writing
   scenario:
     title: Borrow a phone
-    setting: Votre portable est en panne et vous devez joindre Anna. Expliquez le problème à votre collègue et demandez à utiliser son téléphone pour l’appeler.
+    setting: Votre portable est en panne. Expliquez le problème à un collègue et demandez à utiliser son téléphone.
     turns:
     - role: learner
-      expect_annotated_text: '[[My [cell phone](concept:cell-phone)](concept:my-noun) is](concept:present-be-singular-nominal) [broken](concept:broken).'
+      expect_annotated_text: '[[My [cell phone](concept:cell-phone)](concept:my-noun) is](concept:present-be-singular-nominal) [broken](concept:broken). [Can I [use](concept:use) [your [cell phone](concept:cell-phone)](concept:your-noun)](concept:can-i-verb)?'
     - role: colleague
-      annotated_text: '[Sorry](concept:sorry). [How can I help you](concept:offer-help-how-can-i-you)?'
-    - role: learner
-      expect_annotated_text: '[Can I [use](concept:use) [your [cell phone](concept:cell-phone)](concept:your-noun)](concept:can-i-verb)?'
-    - role: colleague
-      text: Yes, of course.
       annotated_text: '[Yes, of course](concept:yes-of-course).'
     - role: learner
-      expect: Can I call Anna?
-      expect_annotated_text: '[Can I [call](concept:call) [Anna](concept:Anna)](concept:can-i-verb)?'
-    - role: colleague
-      text: Sure.
-      annotated_text: '[Sure](concept:sure).'
+      expect_annotated_text: '[Thank you](concept:thank-you).'
