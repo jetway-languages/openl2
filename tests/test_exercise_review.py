@@ -10,6 +10,7 @@ from openl2.courses.exercise_preview import (
     preview_vocab_pack_walkthrough,
 )
 from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
+from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.task_files import (
     ListeningTaskLesson,
     PerformTaskLesson,
@@ -183,7 +184,7 @@ def test_utterance_realization_preview_shows_cloze_and_generated_hint_inputs() -
         id="P1",
         presentation_concepts=["concept:ticket"],
         annotated_text="I have two [tickets](concept:ticket).",
-        explanation="Use `ticket` for a travel or entry pass.",
+        explanation="Use `ticket` for a travel or entry pass. " + "Example " * 8 + "`I bought a ticket for the early train.`",
     )
     utterance = UtteranceExercise(
         type="utterance",
@@ -209,6 +210,9 @@ def test_utterance_realization_preview_shows_cloze_and_generated_hint_inputs() -
     assert "Concept `ticket`" in u1_md
     assert "a printed or digital travel pass" in u1_md
     assert "presentation P1:" in u1_md
+    assert 'Example..."' in u1_md
+    assert u1_md.count("`") % 2 == 0
+    assert "I bought" not in u1_md
     assert "optional sentence translation" in u1_md
 
     # Punctuation-only remainder ("!") must still be classified as full-utterance production, not "_____!"
@@ -268,11 +272,16 @@ def test_task_and_pack_walkthroughs_report_surface_coverage_and_scripted_replies
     walkthrough = preview_task_walkthrough(doc, targets)
     assert REVIEW_BOUNDARY in walkthrough
     assert "- `ticket`: 1 intro · 1 practice (1 transfer) · input: 0 · learner prod: 1" in walkthrough
-    assert "- `platform`: 1 intro · 0 authored practice utterances (presentation-only) · input: 0 · learner prod: 0 — ⚠️ 0 integrative uses" in walkthrough
+    assert "- `platform`: 1 intro · 0 authored practice utterances · input: 0 · learner prod: 0 — ⚠️ 0 integrative uses" in walkthrough
     assert "intro repeats verbatim" not in walkthrough
     assert walkthrough.partition("At the station counter.")[2].count("One ticket, please.") == 1
     assert "**Expected target reply — reviewer only:** One ticket, please." in walkthrough
     assert "**Learner turn spans — reviewer only:**" in walkthrough
+
+    doc.lessons[1].scenario.turns[1].expect_annotated_text = "Which [platform](concept:platform)?"
+    with_production = preview_task_walkthrough(doc, targets)
+    assert "0 authored practice utterances · input: 0 · learner prod: 1" in with_production
+    assert "presentation-only" not in with_production
 
     pack = VocabPackDocument.model_validate({
         "pack": "station-signs",
@@ -293,7 +302,7 @@ def test_task_and_pack_walkthroughs_report_surface_coverage_and_scripted_replies
         ],
     })
     pack_md = preview_vocab_pack_walkthrough(pack, [{"ref": "concept:exit", "kind": "lexical", "text": "exit", "sense": "way out"}])
-    assert "- `exit`: 1 intro · 0 authored practice utterances (presentation-only)" in pack_md
+    assert "- `exit`: 1 intro · 0 authored practice utterances" in pack_md
     assert "intro repeats verbatim" not in pack_md
 
 
@@ -361,3 +370,24 @@ def test_word_boundary_cloze_snapping_and_role_play_illustrative_labels() -> Non
     assert "**Example dialogue note — reviewer only:**" in md
     assert "**Illustrative learner turn — reviewer only:** Das kostet sechsundvierzig Euro." in md
     assert "role play: open (1 in illustrative example)" in md
+
+
+def test_fallback_clozes_keep_support_names_visible_and_allow_shared_vocabulary() -> None:
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "places", "language": "en", "stable_ids": True,
+        "concept_sets": [
+            {"name": "Cast", "kind": "lexical", "support_only": True, "concepts": [
+                {"id": "guest", "text": "Mary", "sense": "a guest", "pos": "noun"},
+                "concept:cafe",
+            ]},
+            {"name": "Places", "kind": "lexical", "concepts": [
+                {"id": "cafe", "text": "cafe", "sense": "a coffee shop", "pos": "noun"},
+            ]},
+        ],
+    }).compile()
+    use = UtteranceExercise(type="utterance", id="where", annotated_text="[Mary](concept:guest) is at the [cafe](concept:cafe).")
+    ctx = build_exercise_preview_context([], [use], inventory=inventory)
+    md = preview_exercise(use, context=ctx).markdown("where")
+    assert "Mary is at the _____." in md
+    assert "_____ is at the cafe." not in md
+    assert "blanked target: `Mary`" not in md

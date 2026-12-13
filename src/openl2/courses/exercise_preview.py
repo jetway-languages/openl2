@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .analysis_store import AnalysisStore
 from .annotation_syntax import AnnotationNode
 from .dependency_patterns import match_dependencies
-from .inventory_models import CourseConceptReferenceResolver, TargetCourseInventory
+from .inventory_models import CourseConceptReferenceResolver, TargetCourseInventory, explicit_support_only_concept_refs
 from .task_files import QuestionResponseSettings, TaskDocument, TaskExercise, TaskLesson, TaskScriptTurn
 from .task_material_text import normalize_course_concept_ref, parse_annotated_text, render_nodes
 from .vocab_packs import VocabPackDocument
@@ -46,6 +46,7 @@ class ExercisePreviewContext:
     presentation_explanations: dict[str, str] = dc_field(default_factory=dict)
     presentation_explanation_ids: dict[str, str] = dc_field(default_factory=dict)
     ud_pattern_refs: frozenset[str] = dc_field(default_factory=frozenset)
+    support_only_refs: frozenset[str] = dc_field(default_factory=frozenset)
     skill_definitions: dict[str, Any] = dc_field(default_factory=dict)
     decomposition_children: dict[str, frozenset[str]] = dc_field(default_factory=dict)
     analysis_store: AnalysisStore | None = None
@@ -201,6 +202,7 @@ def build_exercise_preview_context(
         presentation_explanations=explanations,
         presentation_explanation_ids=explanation_ids,
         ud_pattern_refs=ud_refs,
+        support_only_refs=frozenset(explicit_support_only_concept_refs(inventory)) if inventory else frozenset(),
         skill_definitions=skill_defs,
         decomposition_children=decomp_children,
         analysis_store=analysis_store,
@@ -307,6 +309,18 @@ def is_full_utterance_blank(plain_text: str, segments: Sequence[tuple[int, int]]
     remaining_parts.append(plain_text[cursor:])
     remaining = "".join(remaining_parts)
     return _WORD_CHAR_RE.search(remaining) is None
+
+
+def _explanation_excerpt(text: str, limit: int = 120) -> str:
+    """End between words or inline examples so later hints still render as Markdown."""
+    if len(text) <= limit:
+        return text
+    end = 0
+    for token in re.finditer(r"(?:`[^`]*`|[^\s`]+)+", text):
+        if token.end() > limit - 3:
+            break
+        end = token.end()
+    return text[:end] + "..."
 
 
 def _render_segmented_cloze(plain_text: str, segments: Sequence[tuple[int, int]]) -> tuple[str, str]:
@@ -515,7 +529,9 @@ def _derive_utterance_realization_fields(
     if not candidates and spans:
         fallback_all: list[tuple[list[tuple[int, int]], str, str]] = []
         for start, end, _surface, raw_ref, resolved_ref in spans:
-            practice_segs = resolve_practice_segments_for_ref(plain_text, resolved_ref, context)
+            if context is not None and resolved_ref in context.support_only_refs:
+                continue
+            practice_segs = resolve_practice_segments_for_ref(plain_text, resolved_ref, context, hint_span=(start, end))
             segs = practice_segs if practice_segs else [(start, end)]
             fallback_all.append((segs, raw_ref, resolved_ref))
         partial = [item for item in fallback_all if not is_full_utterance_blank(plain_text, item[0])]
@@ -571,7 +587,7 @@ def _derive_utterance_realization_fields(
         expl_text = explanations.get(resolved_ref)
         if context is not None and expl_text:
             ex_id = explanation_ids.get(resolved_ref, "presentation")
-            snippet = expl_text if len(expl_text) <= 120 else expl_text[:117].rstrip() + "..."
+            snippet = _explanation_excerpt(expl_text)
             explanation_desc = f'presentation {ex_id}: "{snippet}"'
         elif context is not None:
             explanation_desc = "presentation explanation (none in this lesson)"
@@ -952,7 +968,7 @@ def _format_surface_coverage_section(
         is_ud = resolved in context.ud_pattern_refs
 
         if utterances == 0:
-            practice_part = "0 authored practice utterances (presentation-only)"
+            practice_part = "0 authored practice utterances"
         elif transfer_count == 0:
             practice_part = f"{utterances} practice utterance{'s' if utterances != 1 else ''} (0 transfer)"
         else:
