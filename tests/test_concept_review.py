@@ -87,6 +87,34 @@ def test_level_selection_follows_use_components_and_transitive_dependencies(cour
         audit_checks.inventory_review_selection(course, ["oops"])
 
 
+def test_inventory_review_includes_pack_evidence_and_only_the_required_concept(course: CourseWorkspace) -> None:
+    path = course.course_dir / "concepts.yaml"
+    data = yaml.safe_load(path.read_text())
+    basics = next(group for group in data["concept_sets"] if group["name"] == "Basics")
+    basics["depends_on"].append("concept:bored")
+    path.write_text(yaml.safe_dump(data))
+    level = course.level("a2").level_dir
+    (level / "vocab_packs.yaml").write_text("vocab_packs: [parties]\n")
+    (level / "vocab_packs").mkdir()
+    (level / "vocab_packs" / "parties.yaml").write_text(yaml.safe_dump({
+        "pack": "parties", "title": "Celebrate", "topic": "Festivities", "category": "topical",
+        "after_task": "cefr.a2.en.activity", "concepts": ["celebrate"],
+        "exercises": [{
+            "id": "party", "type": "presentation", "presentation_concepts": ["celebrate"],
+            "annotated_text": "[Celebrate](concept:celebrate) [although](concept:advanced) ...",
+            "explanation": "Use this verb for a special occasion.",
+        }],
+    }))
+    refreshed = CourseWorkspace(course.course_dir, focus="a2")
+    selected = audit_checks.inventory_review_selection(refreshed, ["a2"])
+    assert {r.kind for r in selected[_ref(refreshed, "bored")]} == {"dependency"}
+    assert {r.kind for r in selected[_ref(refreshed, "celebrate")]} == {
+        "teaching_target", "presentation_focus", "annotation",
+    }
+    assert {r.source_ref for r in selected[_ref(refreshed, "advanced")]} == {"vocab_pack/parties"}
+    assert _ref(refreshed, "sibling") not in selected
+
+
 def test_shared_skill_retains_full_membership_revision_and_status(course: CourseWorkspace) -> None:
     a2 = list_inventory_audit_checks("cefr", ["a2"], scope="skill")
     check = a2.checks[0]

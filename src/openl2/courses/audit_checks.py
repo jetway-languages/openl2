@@ -931,6 +931,7 @@ def inventory_review_selection(course: CourseWorkspace, levels: Iterable[str]) -
     selected = select_review_inventory(
         _inventory(course),
         ((level, document) for level in names for document in _task_documents(course, level)),
+        ((level, pack) for level in names for pack in _vocab_pack_documents(course, level)),
     )
     ids = {}
     for ref, reasons in selected.items():

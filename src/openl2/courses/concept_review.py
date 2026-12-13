@@ -8,9 +8,10 @@ from typing import Iterable, Literal
 from pydantic import BaseModel, ConfigDict
 
 from .inventory_models import CourseConceptReferenceResolver, TargetCourseInventory
-from .lesson_planning import lesson_annotation_refs
-from .task_files import TaskDocument
+from .lesson_planning import annotation_refs_in_payload, lesson_annotation_refs
+from .task_files import CoreTaskLesson, TaskDocument
 from .task_material_text import build_target_concept_catalog
+from .vocab_packs import VocabPackDocument
 
 
 class InclusionReason(BaseModel):
@@ -24,11 +25,13 @@ class InclusionReason(BaseModel):
 def select_review_inventory(
     inventory: TargetCourseInventory,
     documents: Iterable[tuple[str, TaskDocument]],
+    packs: Iterable[tuple[str, VocabPackDocument]] = (),
 ) -> dict[str, list[InclusionReason]]:
     """Select references, component closure, owning sets/skills and prerequisite sets.
 
     An owning set selects its check, not every sibling Concept. A prerequisite
-    set selects all its members. Skill checks still review the entire Skill.
+    set selects all its members. A direct prerequisite selects one Concept.
+    Skill checks still review the entire Skill.
     Reasons form traceable edges back to authored use; cycles are visited once.
     """
     catalog = build_target_concept_catalog(inventory)
@@ -50,20 +53,29 @@ def select_review_inventory(
         if reason not in selected[ref]:
             selected[ref].append(reason)
 
+    def add_exercises(source: CoreTaskLesson | VocabPackDocument, address: str, level: str) -> None:
+        for concept in source.concepts:
+            add(resolver.resolve(concept.ref), "teaching_target", address, level)
+        for index, exercise in enumerate(source.exercises, 1):
+            if exercise.type == "presentation":
+                for ref in exercise.presentation_concepts:
+                    add(resolver.resolve(ref), "presentation_focus", f"{address}/{exercise.id or f'EX{index:03d}'}", level)
+
     for level, document in documents:
         for lesson in document.lessons:
             address = f"{document.task}/{lesson.type}"
             if lesson.type in {"listening", "video", "writing", "reading"}:
                 address += f"/{lesson.name}"
             if lesson.type == "core":
-                for concept in lesson.concepts:
-                    add(resolver.resolve(concept.ref), "teaching_target", address, level)
-                for index, exercise in enumerate(lesson.exercises, 1):
-                    if exercise.type == "presentation":
-                        for ref in exercise.presentation_concepts:
-                            add(resolver.resolve(ref), "presentation_focus", f"{address}/{exercise.id or f'EX{index:03d}'}", level)
+                add_exercises(lesson, address, level)
             for ref in sorted(lesson_annotation_refs(lesson)):
                 add(resolver.resolve(ref), "annotation", address, level)
+
+    for level, pack in packs:
+        address = f"vocab_pack/{pack.pack}"
+        add_exercises(pack, address, level)
+        for ref in sorted(annotation_refs_in_payload(pack.model_dump(mode="json", exclude_none=True)["exercises"])):
+            add(resolver.resolve(ref), "annotation", address, level)
 
     while pending:
         ref = pending.popleft()
@@ -82,6 +94,9 @@ def select_review_inventory(
             if item.skill:
                 add(f"skill:{item.skill}", "owning_skill", ref)
             for key in item.prerequisites:
+                if key.startswith("concept:"):
+                    add(key, "dependency", ref)
+                    continue
                 dependency = f"concept_set:{key}"
                 add(dependency, "dependency", ref)
                 if dependency not in expanded_dependencies:
