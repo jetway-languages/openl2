@@ -121,3 +121,10 @@ findings recorded. Rerendered rows still need a final independent pass.
   available hint inputs for ambiguous times, incidental words and names
   in the next pass. The first preview of later A2 dialogue identified
   seven parsing and preparation issues. Corrections are in progress.
+- 0bd3419 covers the A2 Core pass. The revised 42–91 interaction
+  batch passed preview and application. Inspected fresh renders for
+  41–91, all selected annotations valid. A caller leaves an actionable
+  callback in 57. In 59 the guest must catch a ten-dollar discrepancy.
+  In 91 the learner now follows a recovery story and responds to a
+  friend's reaction. Check the abrupt jump to the driver in 90 and
+  questions about the teacher in 48 during the independent review.
