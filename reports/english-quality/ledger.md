@@ -241,3 +241,14 @@ rule (43–51), comparing imperfect offers (10 and 82), handling uncertainty
 (46 and 81) and explaining a change to someone else (77 and 87–90).
 B1 introduces new demands in chronology, hypothetical reasoning and source
 comparison. Its own extended reading and writing still need B1 evidence.
+
+## Second walkthrough
+
+- A1 second review covered all 88 tasks and both packs. All 821
+  original cloze answers restored their examples. After the revisions
+  the possessive cue at 38 now gives two owners for “their”. In 81,
+  the caller asks for Anna, who is busy. The learner knows when to
+  suggest a callback. At 45 either object can go in either place.
+  All 90 fresh walkthroughs in `tidy1/a1` have current annotation
+  facts and no invalid selections. Four remaining placement warnings
+  concern four, twenty, six and May. Check these in context.
