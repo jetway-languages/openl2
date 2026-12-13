@@ -308,3 +308,17 @@ comparison. Its own extended reading and writing still need B1 evidence.
   Rehearsal included offline synthesis of 84 Perform scripts. This
   checks the scripted sequence and text supplied to synthesis. Voice
   quality and live response handling remain application concerns.
+- Submitted 91 judgments against the reviewed A1 revisions. The typed
+  response confirmed 88 tasks, two packs and one level, all clean.
+  Checked the full track for retired identities before clearing the
+  former borrowing pack and the orphaned Modal can finding. Neither
+  identity could be prepared. Both removals used their saved revisions.
+  All other persisted results and findings were unchanged by that cleanup.
+- During A2 review, integrated “repeat” and “number” into the call
+  about the dentist. The holiday camp’s kitchen and café now have
+  separate accounts, so the assistant can ask which one to charge.
+  Use the reviewed `refine` preview for task and pack verification.
+  Compare the final renders to `provisional/a2` by stable ID. Recheck
+  the role instructions and examples in 29, 43, 50, 61, 66, 86 and 87
+  and the Core expressions flagged in 42, 82 and 84. Positions here
+  refer to the current 94-task order.
