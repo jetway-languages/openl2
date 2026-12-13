@@ -10,8 +10,18 @@ as they happened, including issues resolved in later batches.
 
 The original register and verification below describe the earlier walkthroughs.
 The revised renderer and audit rules require a new judgment for each of the
-182 A1–A2 tasks and 12 vocabulary packs. The 12 B1 tasks and four B1 packs
-also need fresh reviews. No previous pass was carried forward automatically.
+182 A1–A2 tasks and 12 vocabulary packs. No previous pass was carried forward automatically.
+
+The new review started at `13d75bf`. I checked all 12 B1 tasks and four
+packs against their rendered prompts, answers, examples and partner
+instructions. Gemini Neon also reviewed the walkthroughs. In Core, I
+corrected three uses of the verb *drink* tagged as a beverage, gave the
+wait at the station a duration and corrected the cold-room example, the
+French causative note and two collocations. The new B1 judgments record
+18 task findings and two pack findings. Two errors need attention first.
+Task 3 never agrees on a backup plan for a late train. Task 11 gives no
+intelligible reason to prefer one training format. See the [findings](../../courses/cefr/en/audits/findings.yaml)
+for the remaining examples, goals and placement decisions.
 
 | Recall evidence | A1 | A2 |
 | --- | ---: | ---: |
