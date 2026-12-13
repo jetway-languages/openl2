@@ -322,3 +322,21 @@ comparison. Its own extended reading and writing still need B1 evidence.
   the role instructions and examples in 29, 43, 50, 61, 66, 86 and 87
   and the Core expressions flagged in 42, 82 and 84. Positions here
   refer to the current 94-task order.
+- The A2 batch changed 73 tasks and five packs. Compared each of the
+  105 current walkthroughs with the proposed version used by the two
+  independent reviewers. They match exactly. No stale facts or invalid
+  annotations. The shopping note at 17 distinguishes food already at
+  home from what to buy. The missed call at 29 lets the listener identify
+  a time before explaining what they were doing. Later, 84 gives the
+  travelers a new arrival time. The writing task uses a different route.
+- Cross-checking the original five A1 findings identified one more
+  change. In 56 the learner still only gave ages during registration.
+  Core had both moves but the Perform exchange promised both. Use
+  two family photos to prompt a question and an answer. The earlier
+  submission for 56 and the level review will need replacement once
+  that exchange changes.
+- Complete test run passed 1,590 with eight skips. Discovered the
+  installed language pipelines in the separate authoring environment.
+  All four Stanza and three UDPipe cases passed there. The remaining
+  skip is the legacy flat-catalog test, which finds no concepts.yaml
+  in the shipped courses. Verify exports against the actual level roots.

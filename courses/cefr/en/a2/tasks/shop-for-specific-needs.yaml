@@ -1,8 +1,9 @@
 task: cefr.a2.en.shop-for-specific-needs
-outcome: ask for groceries, state quantities, and check whether the store has what you need
+outcome: use a short shopping note to ask for groceries, state quantities and decide what to do if an item is unavailable
 level_outcome_refs:
 - exchange-familiar-information
 - manage-routine-social-and-service-exchanges
+- find-predictable-everyday-information
 lessons:
 - type: core
   title: We need some rice.
@@ -51,7 +52,7 @@ lessons:
     annotated_text: '[There is](concept:there-is) [rice](concept:rice) [in [the [cart](concept:cart)](concept:the-noun)](concept:in-spatial-location).'
   - type: utterance
     id: SHOP-CART-U
-    annotated_text: '[There is](concept:there-is) [water](concept:water) [in [the [cart](concept:cart)](concept:the-noun)](concept:in-spatial-location).'
+    annotated_text: '[There is](concept:there-is) [[a [bottle](concept:bottle)](concept:a-noun-phrase-beginning-with-a-consonant-sound) of [water](concept:water)](concept:container-of-contents) [in [the [cart](concept:cart)](concept:the-noun)](concept:in-spatial-location).'
   - type: utterance
     id: A2-P03
     annotated_text: '[How much](concept:how-much) [rice](concept:rice) [do [we](concept:subject-pronouns-we) [need](concept:need)](concept:do-non-third-person-singular-subject-verb)?'
@@ -77,51 +78,88 @@ lessons:
   - type: utterance
     id: SHOP-MUCH-MILK-U
     annotated_text: '[There is not](concept:there-is-not) [much](concept:much) [milk](concept:milk).'
+- type: reading
+  name: dinner-note
+  title: A note from your roommate
+  instructions: Votre colocataire vous laisse un mot avant les courses. Vérifiez ce qu’il faut rapporter.
+  passage:
+    annotated_text: '[We [need](concept:need)](concept:we-verb) [rice](concept:rice) [and](concept:and) [[vegetables](concept:vegetable)](concept:noun-s) [for [dinner](concept:dinner)](concept:for-occasion). [We [have](concept:have)](concept:we-verb) [bread](concept:bread).
+
+      [Please [bring](concept:bring) [[two](concept:two) [[apples](concept:apple)](concept:noun-s)](concept:counted-plural) [too](concept:too-addition)](concept:please-verb).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: meal
+    question:
+      text: Quels aliments faut-il pour le dîner ?
+      concept_occurrences: []
+    reference_answer:
+      text: Du riz et des légumes.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: skip
+    question:
+      text: Qu’est-ce qui est déjà à la maison ?
+      concept_occurrences: []
+    reference_answer:
+      text: Du pain.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: quantity
+    question:
+      text: Combien de fruits faut-il rapporter ?
+      concept_occurrences: []
+    reference_answer:
+      text: Deux pommes.
+      concept_occurrences: []
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
     title: Do you have any rice?
-    setting: Vous faites les courses pour un dîner à deux. Vous cherchez du riz, des légumes et des pommes. Vérifiez ce qui est disponible, indiquez les quantités et décidez quoi prendre si un produit manque.
+    setting: Vous faites les courses pour deux. Il vous faut du riz, des légumes et deux pommes. Vous avez déjà du pain. Si un produit manque, voyez ce que propose le commerçant ou décidez de vous en passer.
     character_name: Alex
     character_role: store assistant
-    partner_instructions: You are a store assistant. Rice and vegetables are available, but there are no apples; reveal the missing apples only when asked. Use simple language such as We do not have any apples. Bread is available if the learner wants an alternative, and accepting no replacement is sensible. Ask how much rice and how many vegetables they need, one question at a time. Accept simple plausible quantities, including some rice, without requiring new weight units. Confirm their final items and quantities; do not force purchases.
-    opening_question: Hello. What do you need for dinner?
-    annotated_text: '[Hello](concept:hello). [What](concept:what) [do [you](concept:you-subject-pronouns) [need](concept:need)](concept:do-non-third-person-singular-subject-verb) [for [dinner](concept:dinner)](concept:for-occasion)?'
+    partner_instructions: You work at a small grocery store. Ask how you can help. Rice and vegetables are available, but you are out of apples. Say this when the customer asks. Accept an approximate amount. If they want another fruit, explain that you have none today. Check the final order and accept a correction or a decision to leave.
+    opening_question: Hello. Can I help you?
+    annotated_text: '[Hello](concept:hello). [Can I help you](concept:offer-help-can-i-you)?'
     goals:
-    - Demandez si deux aliments sont disponibles.
+    - Renseignez-vous sur les aliments disponibles.
     - Indiquez les quantités souhaitées.
-    - Confirmez votre choix final, ou une solution si un produit manque.
+    - Confirmez ce que vous prenez si un produit manque.
     example_scenario:
       id: S-RP-SHOP-FOR-SPECIFIC-NEEDS
       title: ''
-      setting: Vous faites les courses pour un dîner à deux. Vous cherchez du riz, des légumes et des pommes. Vérifiez ce qui est disponible, indiquez les quantités et décidez quoi prendre si un produit manque.
+      setting: Vous faites les courses pour deux. Il vous faut du riz, des légumes et deux pommes. Vous avez déjà du pain. Si un produit manque, voyez ce que propose le commerçant ou décidez de vous en passer.
       turns:
       - role: interlocutor
-        annotated_text: '[Hello](concept:hello). [What](concept:what) [do [you](concept:you-subject-pronouns) [need](concept:need)](concept:do-non-third-person-singular-subject-verb) [for [dinner](concept:dinner)](concept:for-occasion)?'
+        annotated_text: '[Hello](concept:hello). [Can I help you](concept:offer-help-can-i-you)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Do [you](concept:you-subject-pronouns) [have](concept:have)](concept:do-non-third-person-singular-subject-verb) [any](concept:any) [rice](concept:rice) [and](concept:and) [any](concept:any) [[apples](concept:apple)](concept:noun-s)?'
+        expect_annotated_text: '[Do [you](concept:you-subject-pronouns) [have](concept:have)](concept:do-non-third-person-singular-subject-verb) [any](concept:any) [rice](concept:rice)? [I [need](concept:need)](concept:i-verb) [[two](concept:two) [[apples](concept:apple)](concept:noun-s)](concept:counted-plural) [too](concept:too-addition).'
         concept_occurrences: []
         achieved_goals:
-        - Demandez si deux aliments sont disponibles.
+        - Renseignez-vous sur les aliments disponibles.
       - role: interlocutor
-        annotated_text: '[We [have](concept:have)](concept:we-verb) [rice](concept:rice) [and](concept:and) [[vegetables](concept:vegetable)](concept:noun-s), [but](concept:basic-connectors-but) [we](concept:subject-pronouns-we) [do not [have](concept:have)](concept:do-not-verb) [any](concept:any) [[apples](concept:apple)](concept:noun-s). [How much](concept:how-much) [rice](concept:rice) [do [you](concept:you-subject-pronouns) [need](concept:need)](concept:do-non-third-person-singular-subject-verb)?'
+        annotated_text: '[We [have](concept:have)](concept:we-verb) [rice](concept:rice), [but](concept:basic-connectors-but) [we](concept:subject-pronouns-we) [do not [have](concept:have)](concept:do-not-verb) [any](concept:any) [[apples](concept:apple)](concept:noun-s). [How much](concept:how-much) [rice](concept:rice) [do [you](concept:you-subject-pronouns) [need](concept:need)](concept:do-non-third-person-singular-subject-verb)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[I [need](concept:need)](concept:i-verb) [some](concept:some) [rice](concept:rice) [and](concept:and) [some](concept:some) [[vegetables](concept:vegetable)](concept:noun-s). [We](concept:subject-pronouns-we) [do not [need](concept:need)](concept:do-not-verb) [many](concept:many) [[vegetables](concept:vegetable)](concept:noun-s).'
+        expect_annotated_text: '[I [need](concept:need)](concept:i-verb) [some](concept:some) [rice](concept:rice). [Do [you](concept:you-subject-pronouns) [have](concept:have)](concept:do-non-third-person-singular-subject-verb) [any](concept:any) [[vegetables](concept:vegetable)](concept:noun-s)?'
         concept_occurrences: []
         achieved_goals:
         - Indiquez les quantités souhaitées.
       - role: interlocutor
-        annotated_text: '[Would [you](concept:you-subject-pronouns) like](concept:offer-preference-question) [some](concept:some) [bread](concept:bread)?'
+        annotated_text: '[Yes](concept:yes-reply). [Do [you](concept:you-subject-pronouns) [need](concept:need)](concept:do-non-third-person-singular-subject-verb) [many](concept:many) [[vegetables](concept:vegetable)](concept:noun-s)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Yes](concept:yes-reply), [please](concept:please).'
+        expect_annotated_text: '[No](concept:no-reply). [[I would like [some](concept:some) [rice](concept:rice) [and](concept:and) [some](concept:some) [[vegetables](concept:vegetable)](concept:noun-s)](concept:i-would-like-noun), please](concept:polite-item-request).'
         concept_occurrences: []
         achieved_goals:
-        - Confirmez votre choix final, ou une solution si un produit manque.
+        - Confirmez ce que vous prenez si un produit manque.
       - role: interlocutor
-        annotated_text: '[Great](concept:great), [some](concept:some) [rice](concept:rice), [vegetables](concept:vegetable), and [bread](concept:bread). [Thank you](concept:thank-you)!'
+        annotated_text: '[OK](concept:ok-2). [Here you are](concept:handing-over-an-item-1).'
         concept_occurrences: []
