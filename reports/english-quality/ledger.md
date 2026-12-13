@@ -352,3 +352,10 @@ comparison. Its own extended reading and writing still need B1 evidence.
   Rechecked 42 renders including adjacent tasks and the level review.
   Both reviewers cleared the changes. The 94 tasks compile to 222
   scheduled lessons with no expression gaps or task load issues.
+- A1 56 now uses family photos. After identifying Thomas, the learner
+  says how old he is and asks about Anna’s brother. Replayed the lines
+  with local speech synthesis and checked the new exchange alongside
+  55 and 57. The independent review found no further issue. The 88
+  tasks compile to 194 scheduled lessons. The course description now
+  describes the actual A1, A2 and introductory B1 material. The metadata
+  tool also made the existing default track (en) explicit.
