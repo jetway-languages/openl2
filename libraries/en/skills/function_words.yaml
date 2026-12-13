@@ -987,18 +987,23 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     auxiliary: do
   - id: no-obligation-third-person
-    text: <subject> doesn't <required action>
-    pattern: action -[nsubj]-> subject; action -[aux]-> auxiliary; action -[advmod]-> negative; subject << auxiliary; auxiliary << negative; negative << action
-    action: <VERB, VerbForm=Inf>
-    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
-    auxiliary: does
-    negative: n't
+    text: <subject> doesn't have to <verb phrase>
+    sense: say that a person need not do something. After doesn’t use have to and a base verb
+    pattern: obligation -[nsubj]-> subject; obligation -[aux]-> auxiliary; obligation -[advmod]-> negative; obligation -[xcomp]-> action; action -[mark]-> to; subject << auxiliary; auxiliary << negative; negative << obligation; obligation << to; to << action
     practice:
     - auxiliary
     - negative
+    - obligation
+    - to
     slots:
       subject: subject
-      required action: action
+      verb phrase: action
+    subject: <NOUN|PROPN|PRON|NUM, effective_person=3, effective_number=Sing>
+    auxiliary: does
+    negative: n't
+    obligation: have
+    to: to
+    action: <VERB, VerbForm=Inf>
   - id: personal-has-to
     text: <subject> has to <verb phrase>
     pattern: obligation -[xcomp]-> action; action -[mark]-> to; obligation << to; to << action; obligation -[nsubj]-> subject; subject << obligation

@@ -152,3 +152,92 @@ findings recorded. Rerendered rows still need a final independent pass.
   including initiations. It does not verify timing on a client device.
   Follow up on support names, clipped hint formatting, and the punctuation
   of the reservation in 45.
+
+## Second pass
+
+Task numbers below retain the starting order so earlier evidence remains
+traceable. Identify moved tasks by ID in the register.
+
+- 98cb6d7 completes the first A1 changes. An independent reread of
+  all 88 A1 tasks restored 821 rendered clozes and tried alternative
+  responses in 72, 86 and 88. Sixteen tasks need further changes,
+  including room dates, possessive cues and the partner's choices in 86.
+- c9367aa keeps an incidental name visible and avoids cutting off a
+  quotation inside a hint. Thirteen renderer tests passed. The previous
+  cutoff broke 48 A1 hints. Check the final hints again.
+- 5808b2b and 2725c18 correct shared definitions, practice boundaries
+  and English agreement. The latter includes four analyses where
+  “yesterday” had displaced “you” as the subject. The six revised
+  patterns passed the 24 positive and negative probes in the live
+  library. Six unreferenced duplicate definitions were removed after
+  checking all dependent courses.
+- The broader infrastructure run found four failures in the fixtures
+  for words selected across a gap. 005cb23 now checks the publication
+  gate before and after review. It credits validated segments without
+  crediting the intervening words. All 68 tests in the three affected
+  suites passed. Repeat the combined run at the end.
+- b5aa306 keeps the inventory identity scheme across revisions. An
+  unchanged library word previously appeared to leave the inventory
+  when replacing local groups. The regression test covers a task that
+  references such a word. Revised local groups retain all existing
+  Concept IDs, remove one duplicate definition and separate work,
+  physical objects, personal history, opinions and games. Added
+  “full-time” to contrast with “part-time” in the revised work pack.
+  Four diagnostics concerned the reporting verb in A2 91. Its selection
+  is just the verb, so the label now describes that selection. The
+  dependency pattern still requires earlier quoted speech and a speaker.
+  The three other diagnostics concern B1 duration and progress. Check
+  those against the original handoff before closing.
+- The independent A2 Core review identified six conflicting prompts,
+  vague French hints, repeated examples and the distinction between
+  “hope to” and “want to”. See `a2second.md` for every decision.
+  Verified the English library against the existing “doesn’t have to”
+  selections and negative examples without an obligation. The new
+  infinitive pattern distinguishes hope from want and decide.
+
+## Outcome review
+
+These are the paths to verify in the new renders. Each row starts with
+the language the learner practices and ends with a different use of it.
+A dialogue example shows one possible answer. The role instructions and
+facts available to each person determine whether a decision is real.
+
+| A1 outcome | Controlled practice, later use and transfer |
+| --- | --- |
+| Direct speech | 1–8 greetings and simple questions, 25 price or quantity, 63–66 directions and calls. A2 2 checks a changed detail. |
+| Recordings | 5–6 and 11–13 isolate an item or number. 65 and 81 require picking out the relevant detail. A2 2 changes the expected day. |
+| Functional print | 64 menu, 75–77 notices and personal details. A2 10 requires choosing among real differences in hotel offers. |
+| Social exchange | 1–3 names and replies, 8 repairing an introduction, 21 offering help and 72 speaking to a seller. A2 42 adds a polite refusal and counteroffer. |
+| Personal information | 14–19 residence and identity, 31–36 descriptions, 54–57 family, 77–81 contact details. A2 74 extends a description with duration. |
+| Repair | 8 asks for a repeated name, 10 and 26 check details, 66 and 77 confirm information. A2 53 and 59 check a route and dispute a price. |
+| Concrete information | 7 and 11–13 numbers, 22–27 prices and times, 45–46 accommodation, 70–72 purchase choices. A2 21 applies quantities to a shared meal. |
+| Service transactions | 4–5 ordering, 28–30 polite requests, 45–47 hotel help, 68–72 shopping. A2 54 requires a remedy for a purchase. |
+| Plans | 33 and 57–60 preferences, 67 and 73–75 invitations, 85 and 88 future arrangements. A2 39–42 changes a plan and negotiates a time. |
+| Description | 31–36 people, 39–43 work and routines, 54–57 relatives. A2 1 and 4 contrast habits with actions in progress. |
+| Immediate needs | 47 and 52–53 a problem and a request, 61–62 health. A2 55–56 calls for help and checks availability. |
+| Short writing | 32 simple message, 74 invitation response, 77–78 personal details, 84 past activities. A2 25 combines sequence and reaction in a message. |
+| Relay | 32 a message time, 66 a telephone arrangement, 75–76 notices. A2 77 and 87–90 change the speaker and intended recipient. |
+
+| A2 outcome | Controlled practice, later use and transfer |
+| --- | --- |
+| Relevant speech | 2 clarifying a detail, 53 following directions, 55–58 dealing with a phone call and connection problems. |
+| Everyday print | 10 comparing listings, 51 instructions, 60 collection notice, 81–82 schedule and accommodation constraints. |
+| Familiar information | 1 and 4–8 routines and circumstances, 14–16 quantities, 36 resources, 52–53 places and routes. |
+| Social and service exchanges | 12–19 fit, preferences and ordering, 42 rescheduling, 54 returns, 59 billing and 64 identifying an item. |
+| Everyday description | 1–8 home and habits, 23–27 past context, 33–35 education, 74 length of residence and work. |
+| Plans and views | 8–10 comparison, 37–42 intentions, 46 contingencies, 80 recommendations, 85–86 responding to other people's preferences. |
+| Correspondence | 25 news, 39 a change of plan, 54 a service request, 60 collection arrangements, 78 and 86 replies to specific proposals. |
+| Relay | 48 obligations and 51 instructions prepare 77 reported speech. In 87–90 the original message supplies facts to pass to someone else. |
+| Recordings | 2 revised class details, 42 and 55–57 plans and calls, 69 readiness, 84 a closure, 86 changed plans, 91 a story. |
+| Written accounts | 51 and 60 prepare following practical details. 76, 89 and 91 require following information or events beyond a single fact. |
+| Connected writing | 23–25 past states and ordered events, 25 birthday message, 79 an event narrative with a reason or reaction. |
+| Repair | 2 an uncertain detail, 53 a repeated instruction, 58 a password, 59 a conflicting total, 64 proof of payment. |
+| Collaboration | 3 and 5 offering help, 21–22 allocating supplies, 36 budget, 43–44 sharing duties, 68–69 work still to do, 86 agreement. |
+| Past experiences | 23–35 short past accounts, 66–67 experience and follow-up, 71 a recovered item, 79–80 narrative detail, 91 reaction to events. |
+
+The first B1 billing task can build on A2 59 and 64. Later B1 work combines
+separate strands of A2 practice, including dividing work and reporting a
+rule (43–51), comparing imperfect offers (10 and 82), handling uncertainty
+(46 and 81) and explaining a change to someone else (77 and 87–90).
+B1 introduces new demands in chronology, hypothetical reasoning and source
+comparison. Its own extended reading and writing still need B1 evidence.
