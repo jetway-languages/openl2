@@ -10,22 +10,23 @@ from openl2.courses.task_design import communicative_expression_practice_gaps
 from openl2.courses.validators.task_concept_load import task_concept_load_issues
 
 COURSES = Path(__file__).resolve().parents[1] / "courses"
-INVENTORIES = sorted({resolve_course_root(path.parent) / "concepts.yaml" for path in COURSES.rglob("concepts.yaml")})
+# A shared library can supply the entire inventory without a local concepts.yaml.
+TRACKS = sorted({resolve_course_root(path.parent) for path in COURSES.rglob("tasks.yaml")})
 
 
-@pytest.mark.parametrize("path", INVENTORIES, ids=lambda path: str(path.parent.relative_to(COURSES)))
-def test_shipped_catalog_and_all_authored_material_resolve(path: Path) -> None:
-    source = load_inventory(path)
+@pytest.mark.parametrize("track", TRACKS, ids=lambda track: str(track.relative_to(COURSES)))
+def test_shipped_catalog_and_all_authored_material_resolve(track: Path) -> None:
+    source = load_inventory(track)
     inventory = source.compile()
-    validation = validate_target_course(path.parent, source=source, inventory=inventory)
+    validation = validate_target_course(track, source=source, inventory=inventory)
     assert not validation.mutation_issues, validation.mutation_issues
 
     shared_inventories = {}
-    for task_order in sorted(path.parent.rglob("tasks.yaml")):
+    for task_order in sorted(track.rglob("tasks.yaml")):
         context = resolve_level_context(task_order.parent, shared_inventories=shared_inventories)
         compiled = compile_level_export(context, required_tasks=True)
         expected_tasks = yaml.safe_load(task_order.read_text())["tasks"]
-        assert len(compiled.tasks) == len(expected_tasks)
+        assert [task.task_source.task_id for task in compiled.tasks] == expected_tasks
         tasks = [task.task_source for task in compiled.tasks]
         assert not task_concept_load_issues(context.level, tasks)
         for task in tasks:

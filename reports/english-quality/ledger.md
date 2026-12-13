@@ -412,3 +412,10 @@ traceable. Identify moved tasks by ID in the register.
   Tested a valid example, an incorrect lexical sense selection and
   missing facts. All 41 CLI, audit and pack tests passed. Both English
   pack checks finished with no issues.
+- The shipped catalog test used to discover zero courses because it
+  looked only for a local concepts.yaml. The updated test resolves
+  the track of each teaching order. It checks inventory references,
+  compiles all 46 level exports and compares their exact task order.
+  All 18 tracks passed, including the English courses that share the
+  library. Submitted all 1,885 judgments and compared the recorded
+  revisions to the evidence for every active review.
