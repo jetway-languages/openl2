@@ -2,21 +2,31 @@
 
 from __future__ import annotations
 
-from contextlib import contextmanager
 import fcntl
 import shutil
 import tempfile
 import threading
 import unicodedata
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Annotated, Any, Iterator, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from openl2.courses.annotation_syntax import decomposition_parts
+from openl2.courses.construction_providers import SLOTS, ProviderGraph
 from openl2.courses.course_project import EXPLICIT_AXIS, course_root_for_id, default_courses_root, load_course_metadata
-from openl2.courses.dependency_patterns import PatternAlternatives
+from openl2.courses.dependency_patterns import PatternAlternatives, ud_pos_constraint
 from openl2.courses.exports.compiler import compile_level_export
-from openl2.courses.inventory_models import ConceptKind, PartOfSpeech, SkillType
+from openl2.courses.inventory_models import (
+    ConceptKind,
+    CourseConceptReferenceResolver,
+    PartOfSpeech,
+    SkillType,
+    TargetCourseInventory,
+)
+from openl2.courses.inventory_storage import load_inventory
 from openl2.courses.io import load_yaml
 from openl2.courses.libraries import (
     default_libraries_root,
@@ -26,9 +36,12 @@ from openl2.courses.libraries import (
     load_library,
     override_libraries_root,
     resolve_library_dir,
+)
+from openl2.courses.libraries import (
     validate_library as validate_library_dir,
 )
 from openl2.courses.repository import write_yaml_atomic
+from openl2.courses.target_authoring import document_target_refs, resolve_task_authoring_payload
 from openl2.courses.targets import resolve_course
 from openl2.languages import require_canonical_study_language_code
 from openl2.mcp.payloads import WireModel
@@ -171,8 +184,15 @@ class AddLibraryAliasOp(BaseModel):
     aliases: list[str] = Field(min_length=1)
 
 
+class RetireLibraryConceptOp(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["retire_concept"]
+    id: str = Field(min_length=1)
+
+
 LibraryOperation = Annotated[
-    UpsertLibraryConceptOp | UpsertLibrarySkillOp | AddLibraryAliasOp,
+    UpsertLibraryConceptOp | UpsertLibrarySkillOp | AddLibraryAliasOp | RetireLibraryConceptOp,
     Field(discriminator="op"),
 ]
 
@@ -600,12 +620,113 @@ def search_library_concepts(
     )
 
 
+def _check_retirement_references(
+    inventory: TargetCourseInventory, ids: set[str], track_root: Path | None = None
+) -> None:
+    """Check the original identities before any selector can resolve to a different Concept."""
+    graph = ProviderGraph(inventory)
+    retiring = {ref: c.authoring_id for ref, c in graph.concepts.items() if c.authoring_id in ids}
+    if len(retiring) != len(ids) or set(retiring.values()) != ids:
+        raise ValueError("Retirement requires unique, explicit Concept IDs in every inventory.")
+
+    def protect(ref: str, owner: str) -> None:
+        if ref in retiring:
+            raise ValueError(f"Cannot retire {retiring[ref]!r}: referenced by {owner}.")
+
+    def protect_set(key: str, owner: str) -> None:
+        for candidate in graph.candidates(key):
+            protect(candidate.ref, owner)
+
+    seen_members: set[str] = set()
+    for group in inventory.concept_sets:
+        owned = {f"concept:{key}" for key in group.concepts}
+        for ref in seen_members & owned:
+            protect(ref, group.name)
+        seen_members.update(owned & retiring.keys())
+        if group.skill and owned and owned <= retiring.keys() and (group.references or group.concept_sets):
+            raise ValueError(f"Cannot empty Skill {group.name!r} while it still provides other Concepts.")
+        for ref in group.references:
+            protect(graph.resolve_ref(ref), group.name)
+        for selection in group.concept_sets:
+            if selection.id:
+                protect(graph.resolve_ref(selection.id), group.name)
+            for provider in selection.slots.values():
+                protect_set(graph.group_key(provider, group.level), group.name)
+        if group.concept_sets:
+            for candidate in graph.candidates(group.key):
+                if candidate.ref not in owned:
+                    protect(candidate.ref, group.name)
+        for dependency in group.prerequisites:
+            if dependency.startswith("concept:"):
+                protect(dependency, group.name)
+            else:
+                protect_set(dependency, group.name)
+
+    removed_skills = {
+        alias.casefold()
+        for skill in inventory.skills
+        if skill.concepts and all(c.authoring_id in ids for c in skill.concepts)
+        for alias in (skill.key, skill.key.rsplit("-", 1)[0], skill.name)
+    }
+    resolver = CourseConceptReferenceResolver(inventory)
+    for ref, definition in (graph.concepts | graph.structures).items():
+        graduated_by = getattr(definition, "graduated_by_skill", None)
+        if graduated_by and graduated_by.casefold() in removed_skills:
+            raise ValueError(f"Cannot remove Skill {graduated_by!r}: referenced by {ref}.")
+        if realizes := getattr(definition, "realizes_concept", None):
+            protect(f"concept:{realizes}", ref)
+        if decomposition := getattr(definition, "decomposition", None):
+            resolve = graph.resolve_ref if ref in graph.structures else resolver.resolve
+            for part in decomposition_parts(definition.text, decomposition, resolve, ref):
+                protect(part.ref, ref)
+        # Named providers can lose a member without breaking compilation.
+        slots = [] if getattr(definition, "pattern", None) else SLOTS.findall(definition.text)
+        for role in (getattr(definition, "roles", None) or {}).values():
+            if role.startswith("<"):
+                name = role[1:-1].split(",")[0].strip()
+                if ud_pos_constraint(name) is None:
+                    slots.append(name)
+        for slot in slots:
+            protect_set(graph.group_key(slot.split(",")[0].strip(), graph.definition_levels.get(ref)), ref)
+
+    if track_root is not None:
+        class RetirementResolver(CourseConceptReferenceResolver):
+            owner: Path
+
+            def resolve(self, selector: str | Mapping[str, Any]) -> str:
+                ref = super().resolve(selector)
+                protect(ref, str(self.owner))
+                return ref
+
+        task_resolver = RetirementResolver(inventory)
+        for pattern in ("tasks/*.yaml", "vocab_packs/*.yaml"):
+            for path in sorted(track_root.rglob(pattern)):
+                if "audits" in path.relative_to(track_root).parts:
+                    continue
+                task_resolver.owner = path
+                payload = resolve_task_authoring_payload(load_yaml(path), task_resolver)
+                for ref in document_target_refs(payload):
+                    protect(ref, str(path))
+
+
+def _validate_retirements(library_dir: Path, language: str, ids: set[str]) -> None:
+    _, source = load_library(library_dir)
+    _check_retirement_references(source.compile(), ids)
+    for course_id, track, _, _ in dependent_courses(language):
+        root = course_root_for_id(course_id)
+        track_root = root / track if load_course_metadata(root).track_axis == EXPLICIT_AXIS else root
+        _check_retirement_references(load_inventory(track_root).compile(), ids, track_root)
+
+
 def apply_library_concepts(
     language: str,
     operations: Annotated[list[LibraryOperation], Field(min_length=1, max_length=50)],
     expected_revision: str,
 ) -> LibraryMutationResponse:
-    """Atomically upsert Concepts, Skills, or aliases in a shared language library.
+    """Atomically upsert Concepts, Skills, or aliases, or retire unused Concepts by exact ID.
+
+    Send retire_concept operations in a separate batch. Retirement removes the
+    definition and its aliases, and removes its owning set or Skill if empty.
 
     Routes writes to canonical shards (lexicon/<letter>.yaml, expressions.yaml,
     skills/<skill_type>.yaml) unless an explicit shard is given, preserves existing
@@ -640,8 +761,31 @@ def apply_library_concepts(
                             return rel, group_idx, concept_idx
             return None
 
+        retiring = {op.id for op in operations if isinstance(op, RetireLibraryConceptOp)}
+        if retiring:
+            try:
+                if len(retiring) != len(operations):
+                    raise ValueError("Use a retirement-only batch with distinct Concept IDs.")
+                for concept_id in sorted(retiring):
+                    if find_concept_location(concept_id) is None:
+                        raise ValueError(f"Unknown library Concept ID: {concept_id!r}.")
+                _validate_retirements(library_dir, canonical, retiring)
+            except (ValueError, OSError) as exc:
+                return LibraryMutationResponse(ok=False, language=canonical, revision=current_revision, error=str(exc))
+
         for op in operations:
-            if isinstance(op, UpsertLibraryConceptOp):
+            if isinstance(op, RetireLibraryConceptOp):
+                location = find_concept_location(op.id)
+                assert location is not None  # Checked under the library lock before any mutations.
+                rel, group_idx, concept_idx = location
+                groups = docs[rel]["concept_sets"]
+                group = groups[group_idx]
+                group["concepts"].pop(concept_idx)
+                if not group["concepts"] and not group.get("concept_sets") and not group.get("templates"):
+                    groups.pop(group_idx)
+                dirty_shards.add(rel)
+
+            elif isinstance(op, UpsertLibraryConceptOp):
                 existing = find_concept_location(op.id.strip())
                 if existing is not None and op.shard is None and op.concept_set is None:
                     rel, group_idx, concept_idx = existing

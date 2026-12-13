@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from openl2.courses.io import load_yaml, write_yaml_atomic
 from openl2.courses.libraries import default_libraries_root
 from openl2.mcp.course_design import mcp
 from openl2.mcp.dev_call import call_tool
@@ -370,6 +371,129 @@ def test_library_rejects_nested_shards_and_preserves_skill_siblings(
     assert mut["ok"] is True
     after = _run("search_library_concepts", {"language": "es-mx", "concept_set": "Presentarse con me llamo y soy"})
     assert before_ids <= {c["id"] for c in after["concepts"]}
+
+
+def _retire(revision: str, *ids: str) -> dict:
+    return _run(
+        "apply_library_concepts",
+        {
+            "language": "es-mx",
+            "expected_revision": revision,
+            "operations": [{"op": "retire_concept", "id": concept_id} for concept_id in ids],
+        },
+    )
+
+
+def _retirement_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+    libs, courses = _setup_isolated_workspace(tmp_path, monkeypatch)
+    shard = libs / "es-mx" / "lexicon" / "retirement.yaml"
+    group = {
+        "name": "Fauna",
+        "kind": "lexical",
+        "description": "Mamíferos",
+        "concepts": [
+            {"id": "nutria-test", "text": "la nutria", "aliases": ["nutria-alias"], "pos": "noun", "sense": "Mamífero acuático"},
+            {"id": "tejon-test", "text": "el tejón", "frequency_rank": 2501, "pos": "noun", "sense": "Mamífero terrestre"},
+        ],
+    }
+    write_yaml_atomic(shard, {"concept_sets": [group]})
+    return shard, courses
+
+
+def test_retirement_preserves_siblings_and_prunes_only_empty_groups(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    shard, _ = _retirement_fixture(tmp_path, monkeypatch)
+    skills = shard.parents[1] / "skills" / "construction.yaml"
+    expected_skills = load_yaml(skills)
+    expected_group = next(g for g in expected_skills["concept_sets"] if g["name"] == "Presentarse con me llamo y soy")
+    expected_group["concepts"] = [c for c in expected_group["concepts"] if c["id"] != "me-llamo-nombre"]
+    expected_lexicon = load_yaml(shard)
+    expected_lexicon["concept_sets"][0]["concepts"].pop(0)
+    rev = _run("inspect_library", {"language": "es-mx"})["revision"]
+    before = shard.read_bytes()
+    for ids in (("nutria-alias",), ("nutria-test", "missing"), ("nutria-test", "nutria-test")):
+        result = _retire(rev, *ids)
+        assert not result["ok"] and result["revision"] == rev
+    mixed = _run("apply_library_concepts", {
+        "language": "es-mx", "expected_revision": rev,
+        "operations": [
+            {"op": "retire_concept", "id": "nutria-test"},
+            {"op": "add_alias", "id": "tejon-test", "aliases": ["tejon-alias"]},
+        ],
+    })
+    assert not mixed["ok"] and "retirement-only" in mixed["error"]
+    assert shard.read_bytes() == before
+
+    result = _retire(rev, "nutria-test", "me-llamo-nombre")
+    assert result["ok"], result
+    assert result["revision"] != rev and result["applied_count"] == 2
+    assert result["changed_shards"] == ["lexicon/retirement.yaml", "skills/construction.yaml"]
+    assert load_yaml(skills) == expected_skills
+    assert load_yaml(shard) == expected_lexicon
+    assert _run("search_library_concepts", {"language": "es-mx", "query": "nutria-alias"})["total"] == 0
+    assert "revision conflict" in _retire(rev, "tejon-test")["error"].lower()
+    final = _retire(result["revision"], "tejon-test", "soy-nombre")
+    assert final["ok"], final
+    assert load_yaml(shard) == {"concept_sets": []}
+    expected_skills["concept_sets"].remove(expected_group)
+    assert load_yaml(skills) == expected_skills
+
+
+@pytest.mark.parametrize("dependency", [
+    {"concepts": ["nutria-alias"]},
+    {"concept_sets": [{"name": "Fauna", "pos": "noun"}]},
+    {"prerequisites": ["Fauna"]},
+    {"prerequisites": ["concept:nutria-alias"]},
+    {"decomposition": "[nutria](concept:nutria-alias) recién nacida"},
+])
+def test_retirement_rejects_inventory_dependencies(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, dependency: dict
+) -> None:
+    shard, _ = _retirement_fixture(tmp_path, monkeypatch)
+    doc = load_yaml(shard)
+    member = {"id": "cria-test", "text": "nutria recién nacida", "sense": "Una cría de nutria", "pos": "noun"}
+    group = {"name": "Crías", "kind": "lexical", "concepts": [member]}
+    if "decomposition" in dependency:
+        member.update(dependency)
+    else:
+        group.update(dependency)
+    doc["concept_sets"].append(group)
+    write_yaml_atomic(shard, doc)
+    rev = _run("inspect_library", {"language": "es-mx"})["revision"]
+    before = shard.read_bytes()
+    result = _retire(rev, "nutria-test")
+    assert not result["ok"] and "Cannot retire 'nutria-test'" in result["error"], result
+    assert result["revision"] == rev and shard.read_bytes() == before
+
+
+def test_retirement_checks_dependent_tasks_packs_and_local_overlays(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    shard, courses = _retirement_fixture(tmp_path, monkeypatch)
+    created = _run("create_course", {
+        "course_id": "mx-basics", "name": "Mexican Spanish Basics", "track": "es-mx",
+        "language": "es-mx", "level": "a1", "uses_library": "es-mx@^1.0",
+    })
+    assert created["ok"]
+    rev = _run("inspect_library", {"language": "es-mx"})["revision"]
+    before = shard.read_bytes()
+    course = courses / "mx-basics"
+    for filename, payload in (
+        ("tasks/test.yaml", {"lessons": [{"concepts": [{"ref": {"set": "Fauna", "text": "la nutria"}}]}]}),
+        ("tasks/test.yaml", {"exercises": [{"annotated_text": "[nutria](concept:nutria-alias)"}]}),
+        ("vocab_packs/test.yaml", {"exercises": [{"presentation_concepts": ["nutria-test"]}]}),
+        ("local_concepts.yaml", {"concept_sets": [{"name": "Animales locales", "concepts": ["nutria-test"]}]}),
+    ):
+        source = course / filename
+        write_yaml_atomic(source, payload)
+        result = _retire(rev, "tejon-test", "nutria-test")
+        assert not result["ok"] and "Cannot retire 'nutria-test'" in result["error"], result
+        assert result["revision"] == rev and shard.read_bytes() == before
+        source.unlink()
+    result = _retire(rev, "tejon-test", "nutria-test")
+    assert result["ok"], result
+    assert load_yaml(shard) == {"concept_sets": []}
 
 
 def test_library_tools_follow_openl2_courses_dir_sibling_libraries(
