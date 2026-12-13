@@ -724,6 +724,29 @@ def test_batch_submission_validates_all_results_before_persisting(tmp_path: Path
     assert load_check_records(course.course_dir) == []
 
 
+def test_clear_legacy_inventory_findings_requires_retired_identity_and_exact_revision(tmp_path: Path) -> None:
+    course = _course(tmp_path)
+    current = check_ids_for_scope(course, "concept")[0]
+    path = course.course_dir / "audits" / "findings.yaml"
+    retired = {"check_id": "concept:former", "revision": "rev_old", "scope": "concept"}
+    live = {**retired, "check_id": current}
+    _write(path, yaml.safe_dump([retired, live]))
+
+    def clear(key: str, revision: str = "rev_old"):
+        return clear_audit_results(course.course_dir, [AuditResultRevision(check_id=key, expected_revision=revision)])
+
+    with pytest.raises(ValueError, match="has changed"):
+        clear("concept:former", "rev_unrelated")
+    with pytest.raises(ValueError, match="No persisted"):
+        clear(current)
+    with pytest.raises(ValueError, match="No persisted"):
+        clear("concept:unknown")
+    assert load_findings(course.course_dir) == [retired, live]
+    assert clear("concept:former").cleared_finding_count == 1
+    assert load_findings(course.course_dir) == [live]
+    assert load_check_records(course.course_dir) == []
+
+
 def test_selected_result_clear_is_revision_checked_and_batch_atomic(tmp_path: Path) -> None:
     course = _course(tmp_path)
     task_id = task_check_id("a1", "cefr.a1.en.greet")

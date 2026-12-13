@@ -1383,6 +1383,21 @@ def clear_audit_results(course_dir: Path, results: Iterable[AuditResultRevision]
 
     checks = load_check_records(course_dir)
     checks_by_id = {str(item.get("check_id") or ""): item for item in checks}
+    findings = load_findings(course_dir)
+    # Older inventory migrations sometimes removed the result row but left
+    # findings. Only allow these to be retired when their whole identity has
+    # disappeared from the track and every finding has the requested revision.
+    orphan_ids = {item.check_id for item in selected if item.check_id not in checks_by_id}
+    if orphan_ids:
+        workspace = CourseWorkspace(course_dir)
+        for scope in ("concept", "concept_set", "skill"):
+            missing = {key for key in orphan_ids if key.startswith(f"{scope}:")}
+            if not missing:
+                continue
+            for key in missing.difference(check_ids_for_scope(workspace, scope)):
+                rows = [finding for finding in findings if finding.get("check_id") == key]
+                if rows and len({row.get("revision") for row in rows}) == 1:
+                    checks_by_id[key] = rows[0]
     for item in selected:
         persisted = checks_by_id.get(item.check_id)
         if persisted is None:
@@ -1391,7 +1406,6 @@ def clear_audit_results(course_dir: Path, results: Iterable[AuditResultRevision]
             raise ValueError(f"Audit result {item.check_id!r} has changed since the requested revision")
 
     revisions_by_id = {item.check_id: item.expected_revision for item in selected}
-    findings = load_findings(course_dir)
     removed_findings = [
         finding for finding in findings if revisions_by_id.get(str(finding.get("check_id") or "")) == str(finding.get("revision") or "")
     ]
