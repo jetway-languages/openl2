@@ -444,3 +444,14 @@ def test_placeholder_ranges_optional_affix_hyphens():
     assert placeholder_ranges("un-<adjective>", "unhappy") == ((2, 7),)
     assert placeholder_ranges("re-<verb>", "rewrite") == ((2, 7),)
     assert placeholder_ranges("re-<verb>", "re-enter") == ((3, 8),)
+
+
+def test_german_stem_boundary_is_not_part_of_the_spoken_word():
+    template = "wir <Stamm>-en"
+    assert project_literal_range(template, "Wir wohnen", 0, 3, language="de") == (0, 3)
+    assert project_literal_range(template, "Wir wohnen", 12, 14, language="de") == (8, 10)
+    assert project_literal_range(template, "Sie wohnen", 0, 3, language="de") is None
+    assert project_literal_range(template, "Wir wohnt", 0, 3, language="de") is None
+    assert project_literal_range("re-<verb>", "rewrite", 0, 2) == (0, 2)
+    assert project_literal_range("re-<verb>", "re-enter", 0, 2) == (0, 2)
+    assert project_literal_range("X-ray <noun>", "Xray image", 0, 1) is None

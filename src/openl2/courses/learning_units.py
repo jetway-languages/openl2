@@ -497,6 +497,16 @@ def project_literal_range(
     match = re.fullmatch("".join(pattern_parts), surface, flags=re.IGNORECASE)
     if match is not None:
         return match.span("component")
+    # Match the affix notation accepted by placeholder_ranges. A separator
+    # next to a slot can be silent ("wir <Stamm>-en" -> "Wir wohnen").
+    # Retry after exact alignment so written hyphens keep their offsets.
+    separator = re.search(r"(?<=>)-(?=[^\W\d_])|(?<=[^\W\d_])-(?=<)", template)
+    if separator:
+        boundary = separator.start()
+        return project_literal_range(
+            template[:boundary] + template[boundary + 1:], surface,
+            start - int(start > boundary), end - int(end > boundary), language=language,
+        )
     inverted = _german_inverted_person_range(template, surface, start, end, language)
     if inverted is not None:
         return inverted
