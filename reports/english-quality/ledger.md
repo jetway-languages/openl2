@@ -340,3 +340,15 @@ comparison. Its own extended reading and writing still need B1 evidence.
   All four Stanza and three UDPipe cases passed there. The remaining
   skip is the legacy flat-catalog test, which finds no concepts.yaml
   in the shipped courses. Verify exports against the actual level roots.
+- The final A2 changes cover 20 tasks and one pack. Independently read
+  every changed render against the previous review. The missed call in
+  29 now matches the goal. A request for help in 30 permits a polite
+  refusal. In 42, 57 and 59 the listener has to hear the relevant
+  detail. The work in 43 can be divided without splitting a single job
+  between two people. In 76 “Would you like…?” returns as a way of
+  responding to a tired visitor, after its introduction in A1 30.
+  The verb “move” now belongs to 77. The learner can tell a neighbor
+  when they moved here without taking the family vocabulary pack.
+  Rechecked 42 renders including adjacent tasks and the level review.
+  Both reviewers cleared the changes. The 94 tasks compile to 222
+  scheduled lessons with no expression gaps or task load issues.
