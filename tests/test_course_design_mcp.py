@@ -6020,7 +6020,9 @@ def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: P
     assert yaml.safe_load((level_dir / "tasks.yaml").read_text())["tasks"][-1] == destination
 
 
-def test_vocab_pack_edits_preserve_explicit_occurrences() -> None:
+def test_vocab_pack_edits_preserve_explicit_occurrences(tmp_path: Path) -> None:
+    make_valid_level(tmp_path)
+    workspace = course_design._resolve_course(COURSE, LEVEL, track=TRACK)
     occurrence = {"concept_ref": "concept:pick-up", "segments": [
         {"start": 0, "end": 4, "text": "Pick"}, {"start": 8, "end": 10, "text": "up"},
     ]}
@@ -6034,4 +6036,7 @@ def test_vocab_pack_edits_preserve_explicit_occurrences() -> None:
         "title": "Housework", "category": "topical", "topic": "Tidying up",
         "concepts": ["pick-up"], "exercises": exercises,
     })
-    assert pack.model_dump(mode="json", exclude_unset=True)["exercises"] == exercises
+    operation, = course_design._compile_refactor_batch_operations(workspace, [pack])
+    assert isinstance(operation, course_design.UpsertVocabPackOp)
+    document = operation._build_document()
+    assert [ex.concept_occurrences[0].model_dump() for ex in document.exercises] == [occurrence, occurrence]
