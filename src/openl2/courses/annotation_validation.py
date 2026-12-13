@@ -5,8 +5,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from hashlib import sha256
-from itertools import product
+from collections.abc import Collection
 from hashlib import sha256
 from itertools import product
 from typing import Literal
@@ -22,6 +21,7 @@ from .concept_occurrences import ConceptOccurrence, resolve_occurrence
 from .construction_matching import (
     CHART_ITERATION_LIMIT,
     CHART_SPAN_LIMIT,
+    POS,
     SOLUTION_LIMIT,
     Node,
     Resolver,
@@ -47,7 +47,7 @@ from .dependency_patterns import (
 )
 from .inventory_models import TargetCourseInventory
 from .learning_units import english_literal_pattern, is_unrealized_literal_alternative, literal_spelling_pattern, project_literal_range
-from .linguistic_analysis import LinguisticAnalysis, TextAnalyzer, project_analysis, transcription_pauses
+from .linguistic_analysis import AnalysisToken, LinguisticAnalysis, TextAnalyzer, project_analysis, transcription_pauses
 from .matching_diagnostics import MatchDiagnostic, explain_no_match, explain_teaching
 from .surface_alignment import (
     chart_markup,
@@ -580,6 +580,21 @@ def validate_annotation(
     return result
 
 
+def _has_inflection_evidence(token: AnalysisToken, lemmas: Collection[str], pos: str | None) -> bool:
+    """A lemma identifies the lexeme. A form feature must also explain the change."""
+    if not token.lemma or literal_key(token.lemma) not in lemmas:
+        return False
+    if pos and POS.get(token.pos) != pos and not (token.pos == "AUX" and pos == "auxiliary"):
+        return False
+    if token.pos == "NOUN":
+        return token.morphology.get("Number") == "Plur"
+    if token.pos in {"VERB", "AUX"}:
+        return token.morphology.get("VerbForm") in {"Fin", "Part", "Ger"}
+    if token.pos in {"ADJ", "ADV"}:
+        return token.morphology.get("Degree") in {"Cmp", "Sup"}
+    return False
+
+
 def _validate_annotation(
     inventory: TargetCourseInventory,
     annotated_text: str,
@@ -1010,8 +1025,10 @@ def _validate_annotation(
                         features["alignment_part"] = "head" if (start, start + len(surface)) == segments[0] else "tail"
                         if (start, start + len(surface)) in segments[1:]:
                             features["form"] = "component"
-                    unchecked.append(UncheckedCheck(code="word_form_unchecked", message=f"{ref}: lexical realization {surface!r} is supplied by annotation", concept_ref=ref))
-                    if lexical_alignment is None and not graph.licenses_exact_realization(ancestors, ref, surface):
+                    # An alignment or an exact dictionary mapping establishes the
+                    # form directly. A general morphology license alone cannot.
+                    form_checked = lexical_alignment is not None or graph.licenses_exact_realization(ancestors, ref, surface)
+                    if not form_checked:
                         expected_text = concept.text
                         alternatives = matcher.lexical_lemmas.get(ref, ())
                         if len(alternatives) > 1 and len(indexes) == 1:
@@ -1072,6 +1089,8 @@ def _validate_annotation(
                                 if tok_idx == 0 and citation and (start + realized.idx) in child_det_starts:
                                     continue
                                 fact = token_facts.get((start + realized.idx, start + realized.idx + len(realized.text)))
+                                if len(surface_tokens) == 1 and fact is not None:
+                                    form_checked = _has_inflection_evidence(fact.data, alternatives, getattr(concept, "pos", None))
                                 if (literal_key(expected_token.text) != literal_key(realized.text) and fact is not None
                                         and fact.data.lemma and literal_key(fact.lemma_) != literal_key(expected_token.text)):
                                     # German/Dutch separable verbs: Stanza may lemmatize the finite stem without
@@ -1092,6 +1111,8 @@ def _validate_annotation(
                                     if not has_separable_prt:
                                         issue("lexical_lemma_mismatch", ref)
                                         break
+                    if not form_checked:
+                        unchecked.append(UncheckedCheck(code="word_form_unchecked", message=f"{ref}: lexical realization {surface!r} is supplied by annotation", concept_ref=ref))
                     citation_for_plural = lexical_citation_head(concept.text, inventory.language, getattr(concept, "pos", None))
                     canonical_noun_head = citation_for_plural[1] if citation_for_plural else concept.text
                     if (

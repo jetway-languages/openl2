@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
 from openl2.courses.analysis_store import MaterialAddress
 from openl2.courses.cli import collect_level_validation_issues
 from openl2.courses.concept_occurrences import ConceptOccurrence
@@ -20,7 +21,6 @@ from openl2.courses.inventory_storage import load_inventory
 from openl2.courses.learning_units import placeholder_ranges, project_literal_range
 from openl2.courses.linguistic_analysis import LinguisticAnalysis, TextAnalyzer, project_analysis
 from openl2.courses.material_context import material_context
-from partial_inventory import match_template, validate_template
 from openl2.courses.material_derivations import propose_material_annotations, validate_material_derivation
 from openl2.courses.operations import CreateTaskOp, OperationError
 from openl2.courses.preparation import material_preparation_refs
@@ -31,6 +31,7 @@ from openl2.courses.workspace import CourseWorkspace
 from openl2.mcp.construction_tools import apply_choose_material_annotation, apply_replace_construction_inventory
 from openl2.mcp.course_design import create_course
 from openl2.plugins.jetway.sync import course_inventory_payload
+from partial_inventory import match_template, validate_template
 
 
 def test_syntax_concept_can_require_a_participle_without_licensing_bare_inflection(source):
@@ -263,7 +264,58 @@ def test_explicit_irregular_identity_and_correct_productive_forms_remain_valid(i
             {"people": {"lemma": "people", "pos": "NOUN", "morphology": {"Number": "Plur"}}},
         ),
     ]:
-        assert not validate_template(inventory, markup, analysis=facts(text, **analysis)).issues
+        result = validate_template(inventory, markup, analysis=facts(text, **analysis))
+        assert not result.issues
+        assert not result.unchecked_checks
+
+
+@pytest.mark.parametrize("token", [
+    None,
+    {"pos": "NOUN", "morphology": {"Number": "Plur"}},
+    {"lemma": "ticket", "pos": "NOUN"},
+    {"lemma": "ticket", "pos": "NOUN", "morphology": {"Gender": "Fem"}},
+    {"lemma": "ticket", "pos": "VERB", "morphology": {"VerbForm": "Fin"}},
+])
+def test_inflected_word_stays_unchecked_without_matching_form_evidence(inventory, token):
+    analysis = facts("tickets", tickets=token) if token is not None else None
+    result = validate_template(inventory, "[[tickets](concept:ticket)](concept:plural)", analysis=analysis)
+    assert "word_form_unchecked" in {check.code for check in result.unchecked_checks}
+
+
+def test_inflection_evidence_is_specific_to_the_annotated_span(inventory):
+    analysis = facts("tickets tickets", tickets={"lemma": "ticket", "pos": "NOUN", "morphology": {"Number": "Plur"}})
+    analysis.tokens[1] = analysis.tokens[1].model_copy(update={"lemma": None})
+    noun = "[[tickets](concept:ticket)](concept:plural)"
+    result = validate_template(inventory, f"{noun} {noun}", analysis=analysis)
+    assert not result.issues
+    assert [check.code for check in result.unchecked_checks] == ["word_form_unchecked"]
+
+
+def test_lexical_evidence_does_not_grant_a_morphology_license(inventory):
+    analysis = facts("tickets", tickets={"lemma": "ticket", "pos": "NOUN", "morphology": {"Number": "Plur"}})
+    bare = validate_template(inventory, "[tickets](concept:ticket)", analysis=analysis)
+    assert "unlicensed_plural_realization" in {issue.code for issue in bare.issues}
+    analysis = facts("runs", runs={"lemma": "run", "pos": "VERB", "morphology": {"VerbForm": "Fin"}})
+    bare = validate_template(inventory, "[runs](concept:run)", analysis=analysis)
+    assert "unlicensed_verb_realization" in {issue.code for issue in bare.issues}
+
+
+def test_inflection_evidence_and_agreement_are_independent(source):
+    source.concept_sets.append(CourseConceptSetInput.model_validate({
+        "name": "Agreement", "kind": "skill", "skill": {"type": "morphology"},
+        "concepts": [{"id": "agrees", "text": "he <Verb, form=finite, person=3>"}],
+    }))
+    inventory = source.compile()
+    annotation = "[he [runs](concept:run)](concept:agrees)"
+
+    def validate(**features):
+        analysis = facts("he runs", runs={"lemma": "run", "pos": "VERB", "morphology": {"VerbForm": "Fin", **features}})
+        return validate_template(inventory, annotation, analysis=analysis)
+
+    correct = validate(Person="3")
+    assert not correct.issues and not correct.unchecked_checks
+    assert "feature_mismatch" in {issue.code for issue in validate(Person="1").issues}
+    assert [(check.code, check.feature) for check in validate().unchecked_checks] == [("feature_unchecked", "person")]
 
 
 def test_supplied_initial_sound_is_checked_without_guessing_from_spelling(inventory):
@@ -952,14 +1004,14 @@ def test_split_english_particle_requires_its_lexeme_and_word_order(source):
         return [c for c in result.candidates if not c.issues and {verb, split, item} <= set(c.concept_refs)]
 
     prepared = {verb, split, item}
-    assert readings(prepared)
+    assert any(not c.unchecked_checks for c in readings(prepared))
     for required in prepared:
         assert not readings(prepared - {required})
     assert not readings(prepared, relation="prep")
     assert not readings(prepared, particle_head=5)
     assert not readings(prepared, surface="picked")
     past = graph.resolve_ref("past-particle-verb")
-    assert any(past in c.concept_refs for c in readings(prepared | {past}, surface="picked"))
+    assert any(past in c.concept_refs and not c.unchecked_checks for c in readings(prepared | {past}, surface="picked"))
 
     her, benefit = (graph.resolve_ref(alias) for alias in ("her", "benefit"))
     text = "pick it up for her"

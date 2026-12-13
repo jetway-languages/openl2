@@ -44,3 +44,18 @@ A1 returned 197 warnings (148 nested annotations, 44 shared findings,
 (43 nested annotations, 9 dense turns, the same 44 shared findings,
 13 level, task or pack findings) and 713 incomplete fields. The 44
 shared findings include one course progression warning.
+
+## Infrastructure checks
+
+- `c94988e` separates substrings in grammatical labels from fixed words.
+  `c9f00d2` follows individual prerequisites and includes off-spine pack
+  evidence. The four focused suites passed 322 tests. Level selection now
+  returns 1,209 Concepts, 277 sets and 196 Skills, plus cluster and course.
+- Replayed 1,101 word-form notices in 920 fields across both levels.
+  903 have matching token, lemma, part of speech and inflection evidence,
+  194 have an exact dictionary mapping and four have a verified segmented
+  alignment. Strict derivation replay found no unchecked fields or errors.
+  The linguistic suites passed 259 tests. Retest after material changes.
+- Baseline inventory includes findings on 19 retired identifiers with no
+  matching result rows. Check replacements, retain all live findings for
+  review and use explicit revision-checked removal only for retired IDs.
