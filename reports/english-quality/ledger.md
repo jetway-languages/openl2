@@ -1,0 +1,46 @@
+# English quality work ledger
+
+Start at `1c360b8` on main. Scope and acceptance checks are in
+[the run prompt](../../prompts/english-quality.md). Work locally in OpenL2.
+Keep all material edits in typed authoring tools. No publication or deployment.
+
+[Review register](reviews.tsv) lists each task in teaching order, followed by
+packs and the level review. Numbers refer to this register. A render alone
+leaves both the substantive review and verification open.
+
+## Baseline and resume points
+
+- Rendered all 195 checks from the starting commit. A1 has 873 exercises,
+  A2 has 1,389, including packs. Each review includes both the complete
+  evidence and the Markdown a reviewer sees.
+- Local working files live under `.openl2/english-quality/`. The baseline
+  directory holds numbered reviews by level, strict validation logs and exit
+  codes. `findings.tsv` indexes all 65 saved findings, including shared
+  inventory and later-level records. Check current applicability before
+  resolving each. Preserve unrelated B1 work.
+- To resume, compare HEAD to the last verified batch and inspect the register
+  and outstanding queue. Regenerate changed evidence with
+  `prepare_audit_checks`. Recheck downstream dependencies and current
+  revisions before `submit_audit_results` and `check_records`.
+
+## Outstanding queue
+
+| Area | Evidence to examine | Status |
+| --- | --- | --- |
+| Progression | Trace 13 A1 and 14 A2 outcomes through controlled practice, later retrieval, choice, and the B1 handoff. | Under review |
+| Integrative lessons | Inspect both paths, rehearse Perform turns and challenge Role Plays. The earliest A2 dedicated listening, reading and writing are 42, 51 and 54. | Under review |
+| Core and packs | Inspect each example, French explanation, cloze and hint. Check repeated answers in A1 7, 12, 14, 18, 26, 34, 36, 51, 56, 79 and 82. | Under review |
+| Inventory | Check shared Skills, senses, sets, prerequisites, useful optional language, ownership and productive reuse. | Open |
+| Analysis | Trace every incomplete word form to the selected span, analysis and license. | Under review |
+| Annotations | Distinguish literal decomposition from slot fillers and accidental substrings. Check teaching credit after edits. | Open |
+| Semantic review | Revisit saved findings and inspect every current render for additional problems. | Open |
+| Verification | Re-render, request independent review, refresh all applicable checks, run strict validation and tests, check guidance. | Open |
+
+## Strict baseline
+
+Both focus validations with `--require-audit` exited 0 with no errors.
+A1 returned 197 warnings (148 nested annotations, 44 shared findings,
+5 task findings) and 207 incomplete fields. A2 returned 109 warnings
+(43 nested annotations, 9 dense turns, the same 44 shared findings,
+13 level, task or pack findings) and 713 incomplete fields. The 44
+shared findings include one course progression warning.
