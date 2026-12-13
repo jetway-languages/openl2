@@ -10,26 +10,27 @@ concept_sets:
     pattern: verb -[obj]-> symptom; verb << symptom
     verb: <VERB, lemma=have>
     symptom: <NOUN>
-    practice: [verb, symptom]
+    practice:
+    - verb
+    - symptom
 - name: Giving your age
   kind: skill
   skill:
     type: construction
     name: Giving your age
-    description: State an age in years with a numerical age predicate, selecting the subject and form
-      of be separately; distinguish stated age from the adjective old meaning aged.
+    description: State an age in years with a numerical age predicate, selecting the subject and form of be separately; distinguish stated age from the adjective old meaning aged.
   concepts:
   - id: age-in-years
     text: <age number> years old
-    sense: states a numerical age in years, independently of subject or tense; this plural pattern excludes
-      exactly one year old and does not mean aged
+    sense: states a numerical age in years, independently of subject or tense; this plural pattern excludes exactly one year old and does not mean aged
     decomposition: <age number> [[years](concept:year)](concept:noun-s) old
-    pattern: years -[nummod]-> number; old -[obl:unmarked|obl:tmod]-> years; number << years; years <<
-      old
+    pattern: years -[nummod]-> number; old -[obl:unmarked|obl:tmod]-> years; number << years; years << old
     number: <NUM>
     years: years
     old: old
-    practice: [years, old]
+    practice:
+    - years
+    - old
     slots:
       age number: number
 - name: Name the day with a copular clause
@@ -44,7 +45,9 @@ concept_sets:
     subject: today
     copula: is
     day: <NOUN|PROPN|PRON>
-    practice: [subject, copula]
+    practice:
+    - subject
+    - copula
     slots:
       day: day
 - name: Talking about likes and dislikes
@@ -60,7 +63,8 @@ concept_sets:
     pattern: verb -[obj]-> object; verb << object; ! verb -[aux]-> would/'d
     verb: like/likes
     object: <NOUN|PROPN|PRON>
-    practice: [verb]
+    practice:
+    - verb
     slots:
       noun phrase: object
 - name: Telling the time
@@ -75,17 +79,18 @@ concept_sets:
     decomposition: it is Hour [o'clock](concept:o-clock)
     pattern:
       any_of:
-      - hour -[cop]-> copula; hour -[nsubj]-> subject; hour -[advmod]-> unit; subject << copula; copula
-        << hour; hour << unit
-      - unit -[cop]-> copula; unit -[nsubj]-> subject; unit -[nummod]-> hour; subject << copula; copula
-        << hour; hour << unit
+      - hour -[cop]-> copula; hour -[nsubj]-> subject; hour -[advmod]-> unit; subject << copula; copula << hour; hour << unit
+      - unit -[cop]-> copula; unit -[nsubj]-> subject; unit -[nummod]-> hour; subject << copula; copula << hour; hour << unit
       - head -[nummod|obl:unmarked]-> hour; head -[advmod]-> unit; hour << unit
     subject: it
     copula: is
     hour: <NUM>
     unit: o'clock
     head: <VERB|NUM>
-    practice: [subject, copula, unit]
+    practice:
+    - subject
+    - copula
+    - unit
   - id: clock-hour-minute
     text: <hour> <clock minute>
     sense: Give a twelve-hour clock time by saying the hour followed by the minutes
@@ -96,7 +101,9 @@ concept_sets:
       - hour -[conj|nummod|dep]-> minute; hour << minute
     hour: <NUM>
     minute: five/ten/fifteen/twenty/thirty/forty/fifty
-    practice: [hour, minute]
+    practice:
+    - hour
+    - minute
     slots:
       hour: hour
       clock minute: minute
@@ -115,7 +122,8 @@ concept_sets:
     pattern: verb -[obj]-> object; verb << object
     verb: have/has/had
     object: <NOUN|PROPN|PRON>
-    practice: [verb]
+    practice:
+    - verb
     slots:
       noun phrase: object
 - name: Would like
@@ -127,52 +135,59 @@ concept_sets:
   - id: i-would-like-noun
     text: I would like <noun phrase>
     decomposition: '[I](concept:subject-pronouns-i) would like <noun phrase>'
-    pattern: verb -[nsubj]-> subject; verb -[aux]-> modal; verb -[obj|xcomp]-> item; subject << modal;
-      modal << verb; verb << item
+    pattern: verb -[nsubj]-> subject; verb -[aux]-> modal; verb -[obj|xcomp]-> item; subject << modal; modal << verb; verb << item
     subject: I
     modal: would/'d
     verb: like
     item: <NOUN|PROPN|PRON|ADJ>
-    practice: [subject, modal, verb]
+    practice:
+    - subject
+    - modal
+    - verb
     slots:
       noun phrase: item
   - id: i-d-like-to-verb
     text: I'd like to Verb
-    pattern: desire -[nsubj]-> subject; desire -[aux]-> modal; desire -[xcomp]-> action; action -[mark]->
-      to; subject << modal; modal << desire; desire << to; to << action
+    pattern: desire -[nsubj]-> subject; desire -[aux]-> modal; desire -[xcomp]-> action; action -[mark]-> to; subject << modal; modal << desire; desire << to; to << action
     subject: I
     modal: '''d/would'
     desire: like
     to: to
     action: <VERB, VerbForm=Inf>
-    practice: [subject, modal, desire, to]
+    practice:
+    - subject
+    - modal
+    - desire
+    - to
   - id: offer-preference-question
     text: would <offer addressee> like
     sense: Ask politely what the listener wants, or offer a particular item
     pattern:
       any_of:
-      - verb -[nsubj]-> subject; verb -[aux]-> modal; modal << subject; subject << verb; verb -[obj]->
-        item; verb << item
-      - verb -[nsubj]-> subject; verb -[aux]-> modal; modal << subject; subject << verb; verb -[obj]->
-        requested; requested << modal
+      - verb -[nsubj]-> subject; verb -[aux]-> modal; modal << subject; subject << verb; verb -[obj]-> item; verb << item
+      - verb -[nsubj]-> subject; verb -[aux]-> modal; modal << subject; subject << verb; verb -[obj]-> requested; requested << modal
     modal: would
     subject: <NOUN|PROPN|PRON>
     verb: like
     item: <NOUN|PROPN|PRON|VERB>
     requested: <PRON|NOUN|PROPN>
-    practice: [modal, verb]
+    practice:
+    - modal
+    - verb
     slots:
       offer addressee: subject
   - id: polite-group-wish
     text: we would like <object phrase>
     decomposition: '[we](concept:we) would like <object phrase>'
-    pattern: desire -[nsubj]-> speaker; desire -[aux]-> modal; desire -[obj]-> item; speaker << modal;
-      modal << desire; desire << item
+    pattern: desire -[nsubj]-> speaker; desire -[aux]-> modal; desire -[obj]-> item; speaker << modal; modal << desire; desire << item
     speaker: we
     modal: would
     desire: like
     item: <NOUN|PROPN|PRON>
-    practice: [speaker, modal, desire]
+    practice:
+    - speaker
+    - modal
+    - desire
     slots:
       object phrase: item
 - name: Placing an object
@@ -183,13 +198,16 @@ concept_sets:
   concepts:
   - id: put-noun-place
     text: <placement verb> <noun phrase> <locative complement>
-    pattern: action -[obj]-> object; action -[obl|nmod]-> place; place -[case]-> preposition; action <<
-      object; object << preposition; preposition << place
+    pattern: action -[obj]-> object; action -[obl|nmod]-> place; place -[case]-> preposition; action << object; object << preposition; preposition << place
     action: <VERB, lemma=put|leave|keep|place|set>
     object: <NOUN|PROPN|PRON>
     place: <NOUN|PROPN>
     preposition: <ADP>
-    practice: [action, object, preposition, place]
+    practice:
+    - action
+    - object
+    - preposition
+    - place
     slots:
       placement verb: action
       noun phrase: object
@@ -207,7 +225,9 @@ concept_sets:
     main: <VERB, lemma=like>
     to: to
     action: <VERB, VerbForm=Inf>
-    practice: [main, to]
+    practice:
+    - main
+    - to
     slots:
       verb: action
   - id: like-verb-ing
@@ -219,7 +239,9 @@ concept_sets:
       - main -[obj]-> action; main << action; ! main -[aux]-> would/'d
     main: like/likes
     action: <VERB, VerbForm=Part|Ger>
-    practice: [main, action]
+    practice:
+    - main
+    - action
   - id: enjoy-verb-ing
     text: enjoy Verb
     decomposition: '[enjoy](concept:enjoy) Verb'
@@ -229,16 +251,21 @@ concept_sets:
       - main -[obj]-> action; main << action
     main: enjoy
     action: <VERB, VerbForm=Part|Ger>
-    practice: [main, action]
+    practice:
+    - main
+    - action
   - id: decide-to-verb
     text: to <verb phrase>
+    sense: after decide, use to and a base verb to name the action someone chooses
     pattern: main -[xcomp]-> action; action -[mark]-> marker; main << marker; marker << action
+    practice:
+    - main
+    - marker
+    slots:
+      verb phrase: action
     main: <VERB, lemma=decide>
     marker: to
     action: <VERB, VerbForm=Inf>
-    practice: [main, marker]
-    slots:
-      verb phrase: action
   - id: want-to-verb
     text: want to <verb>
     decomposition: '[want](concept:want) to <verb>'
@@ -246,7 +273,9 @@ concept_sets:
     main: <VERB, lemma=want>
     marker: to
     action: <VERB, VerbForm=Inf>
-    practice: [main, marker]
+    practice:
+    - main
+    - marker
     slots:
       verb: action
 - name: Presenting an item
@@ -262,7 +291,9 @@ concept_sets:
     here: here
     copula: is/'s
     item: <NOUN|PROPN, effective_number=Sing>
-    practice: [here, copula]
+    practice:
+    - here
+    - copula
     slots:
       request item: item
   - id: here-are-items
@@ -272,7 +303,9 @@ concept_sets:
     here: here
     copula: are
     item: <NOUN|PROPN, effective_number=Plur>
-    practice: [here, copula]
+    practice:
+    - here
+    - copula
     slots:
       plural noun phrase: item
 - name: Describing a felt state with an adjective
@@ -280,21 +313,20 @@ concept_sets:
   skill:
     type: construction
     name: Describing a felt state with an adjective
-    description: Use feel with an adjective describing the subject's experienced physical or emotional
-      state. This is the linking-verb use, not tactile examination of an object or a surface's texture;
-      nouns and manner adverbs are not interchangeable state complements.
+    description: Use feel with an adjective describing the subject's experienced physical or emotional state. This is the linking-verb use, not tactile examination of an object or a surface's texture; nouns and manner adverbs are not interchangeable state complements.
   concepts:
   - id: feel-state-adjective
     text: feel Adjective
-    sense: Select a predicative adjective expressing an experienced physical or emotional state, with
-      feel as the lexical head. Subject and finite person form are separate
+    sense: Select a predicative adjective expressing an experienced physical or emotional state, with feel as the lexical head. Subject and finite person form are separate
     decomposition: '[feel](concept:feel) Adjective'
     pattern: verb -[xcomp]-> adjective; verb << adjective
     verb: feel
     adjective: <ADJ>
     aliases:
     - feel-adjective
-    practice: [verb, adjective]
+    practice:
+    - verb
+    - adjective
 - name: Counted noun phrases
   kind: skill
   skill:
@@ -306,7 +338,9 @@ concept_sets:
     pattern: noun -[nummod]-> quantity; quantity << noun
     noun: <NOUN, Number=Sing>
     quantity: <NUM>
-    practice: [quantity, noun]
+    practice:
+    - quantity
+    - noun
     slots:
       singular quantity: quantity
       count noun: noun
@@ -315,7 +349,9 @@ concept_sets:
     pattern: noun -[nummod]-> quantity; quantity << noun
     noun: <NOUN, Number=Plur>
     quantity: <NUM>
-    practice: [quantity, noun]
+    practice:
+    - quantity
+    - noun
     slots:
       plural quantity: quantity
       plural count noun: noun
@@ -331,7 +367,9 @@ concept_sets:
     pattern: modal -[nsubj]-> subject; subject << modal
     subject: <NOUN|PROPN|PRON>
     modal: can
-    practice: [subject, modal]
+    practice:
+    - subject
+    - modal
 - name: Directing attention with look at
   kind: skill
   skill:
@@ -340,15 +378,15 @@ concept_sets:
   concepts:
   - id: at-target-of-gaze
     text: at <object phrase>
-    sense: the person or thing towards which someone directs their gaze
-    pattern: verb -[obl|nmod]-> target; target -[case]-> preposition; verb << preposition; preposition
-      << target
-    verb: <VERB>
-    preposition: at
-    target: <NOUN|PROPN|PRON>
-    practice: [preposition]
+    sense: use at after look to name the person or thing in view
+    pattern: verb -[obl|nmod]-> target; target -[case]-> preposition; verb << preposition; preposition << target
+    practice:
+    - preposition
     slots:
       object phrase: target
+    verb: <VERB, lemma=look>
+    preposition: at
+    target: <NOUN|PROPN|PRON>
 - name: Modifying a verb with a following adverb
   kind: skill
   skill:
@@ -357,14 +395,16 @@ concept_sets:
   concepts:
   - id: verb-adverb-modifier
     text: <verb> <adverb>
-    sense: add a place, manner, or time adverb after a verb or predicate adjective
+    sense: put an adverb of place, manner or time after the verb it modifies
     pattern: verb -[advmod]-> adverb; verb << adverb
-    verb: <VERB|ADJ>
-    adverb: <ADV>
-    practice: [verb, adverb]
+    practice:
+    - verb
+    - adverb
     slots:
       verb: verb
       adverb: adverb
+    verb: <VERB>
+    adverb: <ADV>
 - name: Modifying an adjective with a preceding adverb
   kind: skill
   skill:
@@ -372,12 +412,17 @@ concept_sets:
     name: Modifying an adjective with a preceding adverb
   concepts:
   - id: adverb-before-adjective
-    text: Adverb Adjective
-    sense: modify an adjective with a preceding degree or time adverb
+    text: <adverb> <adjective>
+    sense: put an adverb such as very before the adjective it modifies
     pattern: adjective -[advmod]-> adverb; adverb << adjective
+    practice:
+    - adverb
+    - adjective
+    slots:
+      adverb: adverb
+      adjective: adjective
     adjective: <ADJ>
     adverb: <ADV>
-    practice: [adverb, adjective]
 - name: Adding a bare time expression to a verb
   kind: skill
   skill:
@@ -390,7 +435,9 @@ concept_sets:
     pattern: verb -[obl:unmarked|obl:tmod]-> time
     verb: <VERB>
     time: <NOUN|PROPN>
-    practice: [verb, time]
+    practice:
+    - verb
+    - time
     slots:
       verb: verb
       time noun: time
@@ -406,7 +453,9 @@ concept_sets:
     main: <VERB>
     marker: to
     purpose: <VERB, VerbForm=Inf>
-    practice: [marker, purpose]
+    practice:
+    - marker
+    - purpose
     slots:
       verb phrase: purpose
 - name: Separable everyday phrasal verbs
@@ -425,14 +474,18 @@ concept_sets:
     verb: call
     object: <NOUN|PROPN|PRON>
     particle: back
-    practice: [verb, particle]
+    practice:
+    - verb
+    - particle
   - id: turn-item-off
     text: turn item off
     pattern: verb -[obj]-> object; verb -[compound:prt]-> particle; verb << object; object << particle
     verb: turn
     object: <NOUN|PROPN|PRON>
     particle: 'off'
-    practice: [verb, particle]
+    practice:
+    - verb
+    - particle
 - name: Equality comparisons
   kind: skill
   skill:
@@ -441,28 +494,32 @@ concept_sets:
   concepts:
   - id: not-as-adjective-as
     text: not as <adjective> as <noun phrase>
-    pattern: quality -[cop]-> copula; quality -[advmod]-> negative; quality -[advmod]-> degree; quality
-      -[obl|nmod]-> standard; standard -[case]-> comparison; negative << degree; degree << quality; quality
-      << comparison; comparison << standard
+    pattern: quality -[cop]-> copula; quality -[advmod]-> negative; quality -[advmod]-> degree; quality -[obl|nmod]-> standard; standard -[case]-> comparison; negative << degree; degree << quality; quality << comparison; comparison << standard
     degree: as
     quality: <ADJ>
     comparison: as
     standard: <NOUN|PROPN|PRON>
     copula: <AUX>
     negative: not
-    practice: [negative, degree, quality, comparison]
+    practice:
+    - negative
+    - degree
+    - quality
+    - comparison
     slots:
       adjective: quality
       noun phrase: standard
   - id: as-adjective-as
     text: as <adjective> as <noun phrase>
-    pattern: quality -[advmod]-> degree; quality -[obl|nmod]-> standard; standard -[case]-> comparison;
-      degree << quality; quality << comparison; comparison << standard
+    pattern: quality -[advmod]-> degree; quality -[obl|nmod]-> standard; standard -[case]-> comparison; degree << quality; quality << comparison; comparison << standard
     degree: as
     quality: <ADJ>
     comparison: as
     standard: <NOUN|PROPN|PRON>
-    practice: [degree, quality, comparison]
+    practice:
+    - degree
+    - quality
+    - comparison
     slots:
       adjective: quality
       noun phrase: standard
@@ -491,7 +548,7 @@ concept_sets:
   concepts:
   - id: learn-to-verb
     text: to <verb phrase>
-    sense: acquire the ability to perform an action
+    sense: after learn, use to and a base verb to name the skill someone acquires
     construction: en.verb-to-infinitive
     head: <VERB, lemma=learn>
 - name: Beginning an action
@@ -502,7 +559,7 @@ concept_sets:
   concepts:
   - id: start-to-verb
     text: to <verb phrase>
-    sense: begin performing an action
+    sense: after start, use to and a base verb to name the action that begins
     construction: en.verb-to-infinitive
     head: <VERB, lemma=start>
 - name: Helping with a task
@@ -515,13 +572,14 @@ concept_sets:
     text: help person with task
     sense: assist someone in doing a task or dealing with a problem
     decomposition: '[help](concept:help) person with task'
-    pattern: help -[obj]-> person; help -[obl|nmod]-> task; task -[case]-> with_word; help << person;
-      person << with_word; with_word << task
+    pattern: help -[obj]-> person; help -[obl|nmod]-> task; task -[case]-> with_word; help << person; person << with_word; with_word << task
     help: help
     person: <NOUN|PROPN|PRON>
     with_word: with
     task: <NOUN|PROPN|PRON>
-    practice: [help, with_word]
+    practice:
+    - help
+    - with_word
 - name: Reminding someone to act
   kind: skill
   skill:
@@ -532,13 +590,14 @@ concept_sets:
     text: remind person to verb
     sense: prompt someone to remember to do an action
     decomposition: '[remind](concept:remind) person to verb'
-    pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head -[obj|iobj]-> recipient;
-      head << recipient; recipient << to
+    pattern: head -[xcomp]-> action; action -[mark]-> to; to << action; head -[obj|iobj]-> recipient; head << recipient; recipient << to
     head: remind/reminds/reminded
     to: to
     action: <VERB, VerbForm=Inf>
     recipient: <NOUN|PROPN|PRON>
-    practice: [head, to]
+    practice:
+    - head
+    - to
 - name: Availability to a group
   kind: skill
   skill:
@@ -552,7 +611,9 @@ concept_sets:
     state: open
     to: to
     group: <NOUN|PROPN|PRON>
-    practice: [state, to]
+    practice:
+    - state
+    - to
 - name: Required states with must
   kind: skill
   skill:
@@ -562,14 +623,15 @@ concept_sets:
   - id: must-be-description
     text: must be <description>
     sense: requires someone or something to be in a specified state
-    practice: [modal, be]
+    practice:
+    - modal
+    - be
     slots:
       description: description
     explicit_annotation_required: true
     pattern:
       any_of:
-      - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]->
-        be; subject << modal; modal << be; be << description
+      - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]-> be; subject << modal; modal << be; be << description
       - description -[aux]-> modal; description -[cop|aux:pass]-> be; modal << be; be << description
     modal: must
     subject: <NOUN|PROPN|PRON>
@@ -584,13 +646,15 @@ concept_sets:
   - id: there-will-be-noun-phrase
     text: there will be noun phrase
     sense: predicts that something will exist or happen
-    pattern: be -[expl]-> there; be -[aux]-> will; be -[cop|nsubj]-> entity; there << will; will << be;
-      be << entity
+    pattern: be -[expl]-> there; be -[aux]-> will; be -[cop|nsubj]-> entity; there << will; will << be; be << entity
     there: there
     will: will
     be: be
     entity: <NOUN|PROPN|PRON>
-    practice: [there, will, be]
+    practice:
+    - there
+    - will
+    - be
 - name: Verb + object + to-infinitive
   kind: skill
   skill:
@@ -599,65 +663,69 @@ concept_sets:
   concepts:
   - id: want-another-to-act
     text: <person> to <verb phrase>
-    sense: Express what the subject wants another person to do, with an object-form person and to followed
-      by a base verb; the head want takes independently selected finite morphology
+    sense: follow want with the person who should act, then to and a base verb. Use the object form of a pronoun
     pattern:
       any_of:
-      - head -[xcomp]-> action; action -[mark]-> to; to << action; head -[obj]-> recipient; head << recipient;
-        recipient << to
-      - head -[ccomp]-> action; action -[nsubj]-> recipient; action -[mark]-> to; head << recipient; recipient
-        << to; to << action
-    head: <VERB>
-    to: to
-    action: <VERB, VerbForm=Inf>
-    recipient: <NOUN|PROPN|PRON>
-    practice: [head, recipient, to, action]
+      - head -[xcomp]-> action; action -[mark]-> to; to << action; head -[obj]-> recipient; head << recipient; recipient << to
+      - head -[ccomp]-> action; action -[nsubj]-> recipient; action -[mark]-> to; head << recipient; recipient << to; to << action
+    practice:
+    - head
+    - recipient
+    - to
+    - action
     slots:
       person: recipient
       verb phrase: action
+    head: <VERB, lemma=want>
+    to: to
+    action: <VERB, VerbForm=Inf>
+    recipient: <NOUN|PROPN|PRON>
   - id: ask-person-to-verb
     text: ask person to verb
     decomposition: '[ask](concept:ask) person to verb'
-    pattern: main -[obj|iobj]-> person; main -[xcomp]-> action; action -[mark]-> marker; main << person;
-      person << marker; marker << action
+    pattern: main -[obj|iobj]-> person; main -[xcomp]-> action; action -[mark]-> marker; main << person; person << marker; marker << action
     main: ask
     person: <NOUN|PROPN|PRON>
     marker: to
     action: <VERB, VerbForm=Inf>
-    practice: [main, marker]
+    practice:
+    - main
+    - marker
 - name: Action complements with turn and permission
   kind: skill
   skill:
     type: construction
     name: Action complements with turn and permission
-    description: Specify the action associated with the selected noun heads turn or permission using to
-      followed by a base lexical verb; determiners, objects and adjuncts compose separately.
+    description: Specify the action associated with the selected noun heads turn or permission using to followed by a base lexical verb; determiners, objects and adjuncts compose separately.
   concepts:
   - id: turn-to-action
     text: turn to verb
-    sense: Specify the action for a person's turn; fixed noun head turn followed by to and a base lexical
-      verb; possessives, objects and adjuncts are outside the frame
+    sense: Specify the action for a person's turn; fixed noun head turn followed by to and a base lexical verb; possessives, objects and adjuncts are outside the frame
     decomposition: '[turn](concept:turn) to verb'
     pattern: noun -[acl]-> action; action -[mark]-> to; noun << to; to << action
     noun: turn
     to: to
     action: <VERB, VerbForm=Inf>
-    practice: [noun, to, action]
+    practice:
+    - noun
+    - to
+    - action
   - id: permission-to-action
     text: permission to verb
-    sense: Specify the action for which authorization is given or required; fixed noun head permission
-      followed by to and a base lexical verb; objects and adjuncts are outside the frame
+    sense: Specify the action for which authorization is given or required; fixed noun head permission followed by to and a base lexical verb; objects and adjuncts are outside the frame
     decomposition: '[permission](concept:permission) to verb'
     pattern:
       any_of:
-      - verb -[obj]-> noun; noun -[acl|xcomp]-> action; action -[mark]-> to; verb << noun; noun << to;
-        to << action
+      - verb -[obj]-> noun; noun -[acl|xcomp]-> action; action -[mark]-> to; verb << noun; noun << to; to << action
       - noun -[acl|xcomp]-> action; action -[mark]-> to; noun << to; to << action
     noun: permission
     to: to
     action: <VERB, VerbForm=Inf>
     verb: <VERB>
-    practice: [noun, to, action]
+    practice:
+    - noun
+    - to
+    - action
 - name: Adjective + to-infinitive
   kind: skill
   skill:
@@ -671,7 +739,9 @@ concept_sets:
     quality: easy
     to: to
     action: <VERB, VerbForm=Inf>
-    practice: [quality, to]
+    practice:
+    - quality
+    - to
     slots:
       verb phrase: action
 - name: Quoting a rate
@@ -681,12 +751,18 @@ concept_sets:
     name: Quoting a rate
   concepts:
   - id: amount-per-period
-    text: Money amounts Unit of time in a rate
-    sense: quote the price for each unit of time
-    pattern: amount -[obl:unmarked|obl:tmod|nmod:unmarked]-> period; amount << period
+    text: <price> a/an <period>
+    sense: give the price for one unit of time with a or an before the time unit
+    pattern: amount -[obl:unmarked|obl:tmod|nmod:unmarked]-> period; amount << period; period -[det]-> article; amount << article; article << period
+    practice:
+    - article
+    - period
+    slots:
+      price: amount
+      period: period
     amount: <NUM|NOUN>
     period: day/week/month/year/hour/night
-    practice: [amount, period]
+    article: a/an
 - name: Describing an arrangement with the present progressive
   kind: skill
   skill:
@@ -700,7 +776,9 @@ concept_sets:
     pattern: participle -[aux]-> auxiliary; auxiliary << participle
     auxiliary: am/is/are/'m/'s/'re
     participle: <VERB, VerbForm=Part, Tense=Pres>
-    practice: [auxiliary, participle]
+    practice:
+    - auxiliary
+    - participle
 - name: Going for an activity
   kind: skill
   skill:
@@ -708,12 +786,16 @@ concept_sets:
     name: Going for an activity
   concepts:
   - id: go-for-an-outing
-    text: for Purpose of an outing
+    text: for <activity>
+    sense: use for after go to name an activity such as a walk or dinner
     pattern: action -[obl|nmod]-> activity; activity -[case]-> marker; action << marker; marker << activity
-    action: <VERB>
+    practice:
+    - marker
+    slots:
+      activity: activity
+    action: <VERB, lemma=go>
     marker: for
     activity: <NOUN|PROPN>
-    practice: [marker]
 - name: Saying whom an option suits
   kind: skill
   skill:
@@ -727,7 +809,8 @@ concept_sets:
     quality: <ADJ>
     marker: for
     person: <NOUN|PROPN|PRON>
-    practice: [marker]
+    practice:
+    - marker
 - name: Specifying who or what you mean
   kind: skill
   skill:
@@ -740,7 +823,9 @@ concept_sets:
     pattern: noun -[appos]-> detail; noun << detail
     noun: <NOUN|PROPN|PRON>
     detail: <NOUN|PROPN|PRON>
-    practice: [noun, detail]
+    practice:
+    - noun
+    - detail
 - name: Deducing a state with must
   kind: skill
   skill:
@@ -750,14 +835,15 @@ concept_sets:
   - id: must-be-description-2
     text: must be <description>
     sense: expresses a confident conclusion about a present state
-    practice: [modal, be]
+    practice:
+    - modal
+    - be
     slots:
       description: description
     explicit_annotation_required: true
     pattern:
       any_of:
-      - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]->
-        be; subject << modal; modal << be; be << description
+      - description -[nsubj|nsubj:pass]-> subject; description -[aux]-> modal; description -[cop|aux:pass]-> be; subject << modal; modal << be; be << description
       - description -[aux]-> modal; description -[cop|aux:pass]-> be; modal << be; be << description
     modal: must
     subject: <NOUN|PROPN|PRON>
@@ -772,13 +858,15 @@ concept_sets:
   - id: how-much-is-item
     text: how much is <item>
     sense: asking the price of a particular item
-    pattern: much -[advmod]-> how; much -[cop]-> copula; much -[nsubj]-> item; how << much; much << copula;
-      copula << item
+    pattern: much -[advmod]-> how; much -[cop]-> copula; much -[nsubj]-> item; how << much; much << copula; copula << item
     copula: is
     item: <NOUN|PROPN|PRON, effective_number=Sing>
     much: much
     how: how
-    practice: [how, much, copula]
+    practice:
+    - how
+    - much
+    - copula
     slots:
       item: item
 - name: Asking location with where is and where are
@@ -794,7 +882,9 @@ concept_sets:
     place: <NOUN|PROPN>
     copula: is/'s
     question: where
-    practice: [question, copula]
+    practice:
+    - question
+    - copula
     slots:
       place: place
   - id: where-are-places
@@ -804,7 +894,9 @@ concept_sets:
     copula: are
     question: where
     place: <NOUN|PROPN, effective_number=Plur>
-    practice: [question, copula]
+    practice:
+    - question
+    - copula
     slots:
       places: place
 - name: Requests and permission with can
@@ -834,15 +926,16 @@ concept_sets:
   - id: requesting-an-item-2
     text: can I have <item>
     sense: asking to receive a particular item
-    decomposition: '[can [I](concept:subject-pronouns-i) [have](concept:have-receive)](concept:can-question-order)
-      <item>'
-    pattern: verb -[aux]-> modal; verb -[nsubj]-> subject; verb -[obj]-> item; modal << subject; subject
-      << verb; verb << item
+    decomposition: '[can [I](concept:subject-pronouns-i) [have](concept:have-receive)](concept:can-question-order) <item>'
+    pattern: verb -[aux]-> modal; verb -[nsubj]-> subject; verb -[obj]-> item; modal << subject; subject << verb; verb << item
     modal: can
     subject: I
     verb: have
     item: <NOUN|PROPN>
-    practice: [modal, subject, verb]
+    practice:
+    - modal
+    - subject
+    - verb
     slots:
       item: item
 - name: Greeting someone by name with hi
@@ -860,7 +953,8 @@ concept_sets:
       - greeting -[vocative]-> person; greeting << person
     greeting: hi
     person: <PROPN|NOUN>
-    practice: [greeting]
+    practice:
+    - greeting
     slots:
       person: person
 - name: Introducing names with my name is and this is
@@ -872,13 +966,15 @@ concept_sets:
   - id: my-name-is-name
     text: my name is <name>
     sense: introducing oneself by stating one's name
-    pattern: person -[cop]-> copula; person -[nsubj]-> name; name -[nmod:poss]-> my; my << name; name
-      << copula; copula << person
+    pattern: person -[cop]-> copula; person -[nsubj]-> name; name -[nmod:poss]-> my; my << name; name << copula; copula << person
     copula: is
     person: <NOUN|PROPN|PRON>
     name: name
     my: my
-    practice: [my, name, copula]
+    practice:
+    - my
+    - name
+    - copula
     slots:
       name: person
   - id: this-is-person
@@ -889,7 +985,9 @@ concept_sets:
     subject: this
     copula: is
     name: <NOUN|PROPN|PRON>
-    practice: [subject, copula]
+    practice:
+    - subject
+    - copula
     slots:
       name: name
 - name: Inviting someone with do you want to and would you like to
@@ -901,27 +999,33 @@ concept_sets:
   - id: do-you-want-to-verb
     text: do you want to <verb phrase>
     sense: informally inviting someone to take part in an activity
-    pattern: want -[aux]-> aux_do; want -[nsubj]-> subject; want -[xcomp]-> action; action -[mark]-> to;
-      aux_do << subject; subject << want; want << to; to << action
+    pattern: want -[aux]-> aux_do; want -[nsubj]-> subject; want -[xcomp]-> action; action -[mark]-> to; aux_do << subject; subject << want; want << to; to << action
     subject: you
     to: to
     action: <VERB, VerbForm=Inf>
     aux_do: do
     want: want
-    practice: [aux_do, subject, want, to]
+    practice:
+    - aux_do
+    - subject
+    - want
+    - to
     slots:
       verb phrase: action
   - id: would-you-like-to-verb
     text: would you like to <verb phrase>
     sense: politely inviting someone to take part in an activity
-    pattern: preference -[nsubj]-> subject; preference -[aux]-> modal; preference -[xcomp]-> action; action
-      -[mark]-> to; modal << subject; subject << preference; preference << to; to << action
+    pattern: preference -[nsubj]-> subject; preference -[aux]-> modal; preference -[xcomp]-> action; action -[mark]-> to; modal << subject; subject << preference; preference << to; to << action
     modal: would
     subject: you
     preference: like
     to: to
     action: <VERB, VerbForm=Inf>
-    practice: [modal, subject, preference, to]
+    practice:
+    - modal
+    - subject
+    - preference
+    - to
     slots:
       verb phrase: action
 - name: Polite requests with please
@@ -940,7 +1044,8 @@ concept_sets:
       - request -[advmod]-> marker; request << marker
     request: <VERB|NOUN|PROPN|ADJ|ADV|PRON>
     marker: please
-    practice: [marker]
+    practice:
+    - marker
     slots:
       request: request
 - name: Asking about availability with do you have
@@ -952,13 +1057,15 @@ concept_sets:
   - id: do-you-have-item
     text: do you have <item>
     sense: asking whether a requested item is available
-    pattern: verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; auxiliary << subject;
-      subject << verb; verb << item
+    pattern: verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; auxiliary << subject; subject << verb; verb << item
     auxiliary: do
     subject: you
     verb: have
     item: <NOUN|PROPN|PRON>
-    practice: [auxiliary, subject, verb]
+    practice:
+    - auxiliary
+    - subject
+    - verb
     slots:
       item: item
   - id: do-you-have-this-in-color
@@ -966,19 +1073,19 @@ concept_sets:
     sense: asking whether an item is available in a particular color
     pattern:
       any_of:
-      - verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; verb -[obl|nmod]-> color;
-        color -[case]-> preposition; auxiliary << subject; subject << verb; verb << item; item << preposition;
-        preposition << color
-      - verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; item -[obl|nmod]-> color;
-        color -[case]-> preposition; auxiliary << subject; subject << verb; verb << item; item << preposition;
-        preposition << color
+      - verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; verb -[obl|nmod]-> color; color -[case]-> preposition; auxiliary << subject; subject << verb; verb << item; item << preposition; preposition << color
+      - verb -[aux]-> auxiliary; verb -[nsubj]-> subject; verb -[obj]-> item; item -[obl|nmod]-> color; color -[case]-> preposition; auxiliary << subject; subject << verb; verb << item; item << preposition; preposition << color
     auxiliary: do
     subject: you
     verb: have
     item: <NOUN|PROPN|PRON>
     preposition: in
     color: <ADJ|NOUN>
-    practice: [auxiliary, subject, verb, preposition]
+    practice:
+    - auxiliary
+    - subject
+    - verb
+    - preposition
     slots:
       item: item
       color: color
@@ -991,26 +1098,31 @@ concept_sets:
   - id: hello-this-is-name
     text: hello, this is <name>
     sense: open a phone conversation by identifying yourself or the organization you represent
-    pattern: person -[discourse]-> greeting; person -[cop]-> copula; person -[nsubj]-> subject; subject
-      << copula; copula << person
+    pattern: person -[discourse]-> greeting; person -[cop]-> copula; person -[nsubj]-> subject; subject << copula; copula << person
     greeting: hello
     subject: this
     copula: is
     person: <PROPN|NOUN>
-    practice: [greeting, subject, copula]
+    practice:
+    - greeting
+    - subject
+    - copula
     slots:
       name: person
   - id: can-i-speak-to-name
     text: can I speak to <name>
     sense: asking to speak to a named person on the telephone
-    pattern: action -[aux]-> modal; action -[nsubj]-> subject; action -[obl]-> person; person -[case]->
-      to; modal << subject; subject << action; action << to; to << person
+    pattern: action -[aux]-> modal; action -[nsubj]-> subject; action -[obl]-> person; person -[case]-> to; modal << subject; subject << action; action << to; to << person
     modal: can
     subject: I
     to: to
     person: <NOUN|PROPN|PRON>
     action: speak
-    practice: [modal, subject, action, to]
+    practice:
+    - modal
+    - subject
+    - action
+    - to
     slots:
       name: person
   - id: i-am-calling-to-verb
@@ -1019,16 +1131,18 @@ concept_sets:
     decomposition: I am [calling](concept:call) to <verb phrase>
     pattern:
       any_of:
-      - call -[nsubj]-> speaker; call -[aux]-> auxiliary; call -[xcomp]-> action; action -[mark]-> marker;
-        speaker << auxiliary; auxiliary << call; call << marker; marker << action
-      - call -[nsubj]-> speaker; call -[aux]-> auxiliary; call -[advcl]-> action; action -[mark]-> marker;
-        speaker << auxiliary; auxiliary << call; call << marker; marker << action
+      - call -[nsubj]-> speaker; call -[aux]-> auxiliary; call -[xcomp]-> action; action -[mark]-> marker; speaker << auxiliary; auxiliary << call; call << marker; marker << action
+      - call -[nsubj]-> speaker; call -[aux]-> auxiliary; call -[advcl]-> action; action -[mark]-> marker; speaker << auxiliary; auxiliary << call; call << marker; marker << action
     speaker: I
     auxiliary: am
     call: calling
     marker: to
     action: <VERB>
-    practice: [speaker, auxiliary, call, marker]
+    practice:
+    - speaker
+    - auxiliary
+    - call
+    - marker
     slots:
       verb phrase: action
   - id: phone-name-speaking
@@ -1040,7 +1154,8 @@ concept_sets:
       - speaking -[nsubj]-> name; name << speaking
     speaking: speaking
     name: <PROPN|NOUN>
-    practice: [speaking]
+    practice:
+    - speaking
     slots:
       name: name
 - name: Checking understanding with an echo question
@@ -1056,7 +1171,9 @@ concept_sets:
     pattern: content -[punct]-> mark; content << mark
     content: <NOUN|PROPN|PRON|NUM|ADJ|ADV|VERB|INTJ>
     mark: '?'
-    practice: [content, mark]
+    practice:
+    - content
+    - mark
     slots:
       echo content: content
 - name: Asking someone's occupation with what does ... do
@@ -1068,13 +1185,15 @@ concept_sets:
   - id: what-does-person-do
     text: what does <person> do
     sense: asking about another person's job
-    pattern: verb -[obj]-> what; verb -[aux]-> auxiliary; verb -[nsubj]-> subject; what << auxiliary;
-      auxiliary << subject; subject << verb
+    pattern: verb -[obj]-> what; verb -[aux]-> auxiliary; verb -[nsubj]-> subject; what << auxiliary; auxiliary << subject; subject << verb
     what: what
     auxiliary: does
     subject: <NOUN|PROPN|PRON>
     verb: do
-    practice: [what, auxiliary, verb]
+    practice:
+    - what
+    - auxiliary
+    - verb
     slots:
       person: subject
 - name: Leave-taking with see you on and see you at
@@ -1086,13 +1205,15 @@ concept_sets:
   - id: see-you-on-day
     text: see you on <day>
     sense: saying goodbye while referring to an arranged meeting day
-    pattern: verb -[obj]-> you; verb -[obl|obl:unmarked]-> day; day -[case]-> prep; verb << prep; prep
-      << day
+    pattern: verb -[obj]-> you; verb -[obl|obl:unmarked]-> day; day -[case]-> prep; verb << prep; prep << day
     verb: see
     you: you
     prep: 'on'
     day: <PROPN|NOUN>
-    practice: [verb, you, prep]
+    practice:
+    - verb
+    - you
+    - prep
     slots:
       day: day
   - id: see-you-at-time
@@ -1102,7 +1223,9 @@ concept_sets:
     verb: see
     prep: at
     time: <NUM|NOUN|PROPN>
-    practice: [verb, prep]
+    practice:
+    - verb
+    - prep
     slots:
       time: time
 - name: Asking event times with what time is
@@ -1114,13 +1237,15 @@ concept_sets:
   - id: what-time-is-event
     text: what time is <event>
     sense: asking when an event takes place
-    pattern: time -[det]-> what; time -[cop]-> copula; time -[nsubj]-> event; what << time; time << copula;
-      copula << event
+    pattern: time -[det]-> what; time -[cop]-> copula; time -[nsubj]-> event; what << time; time << copula; copula << event
     what: what
     time: time
     copula: is
     event: <NOUN|PROPN>
-    practice: [what, time, copula]
+    practice:
+    - what
+    - time
+    - copula
     slots:
       event: event
 - name: Making suggestions with why don't
@@ -1133,8 +1258,7 @@ concept_sets:
     text: why don't we <verb phrase>
     sense: suggesting an action to carry out together
     decomposition: '[why](concept:why) don''t [we](concept:we) <verb phrase>'
-    pattern: action -[advmod]-> reason; action -[aux]-> auxiliary; action -[advmod]-> negative; action
-      -[nsubj]-> subject; reason << auxiliary; negative << subject; subject << action
+    pattern: action -[advmod]-> reason; action -[aux]-> auxiliary; action -[advmod]-> negative; action -[nsubj]-> subject; reason << auxiliary; negative << subject; subject << action
     reason: why
     auxiliary: do
     negative: n't
@@ -1142,21 +1266,28 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     aliases:
     - why-don-t-we-verb-2
-    practice: [reason, auxiliary, negative, subject]
+    practice:
+    - reason
+    - auxiliary
+    - negative
+    - subject
     slots:
       verb phrase: action
   - id: suggest-why-dont-you
     text: why don't you <verb phrase>
     sense: suggesting an action for the other person to take
     decomposition: '[why](concept:why) don''t [you](concept:you-subject-pronouns) <verb phrase>'
-    pattern: action -[advmod]-> reason; action -[aux]-> auxiliary; action -[advmod]-> negative; action
-      -[nsubj]-> subject; reason << auxiliary; negative << subject; subject << action
+    pattern: action -[advmod]-> reason; action -[aux]-> auxiliary; action -[advmod]-> negative; action -[nsubj]-> subject; reason << auxiliary; negative << subject; subject << action
     reason: why
     auxiliary: do
     negative: n't
     subject: you
     action: <VERB, VerbForm=Inf>
-    practice: [reason, auxiliary, negative, subject]
+    practice:
+    - reason
+    - auxiliary
+    - negative
+    - subject
     slots:
       verb phrase: action
 - name: Joint suggestions with let's
@@ -1175,7 +1306,9 @@ concept_sets:
     invite: let
     joint: '''s'
     action: <VERB, VerbForm=Inf>
-    practice: [invite, joint]
+    practice:
+    - invite
+    - joint
     slots:
       verb phrase: action
 - name: Introducing opinions with I think
@@ -1193,7 +1326,9 @@ concept_sets:
     clause: <VERB|ADJ|NOUN|PROPN|PRON>
     aliases:
     - i-think-clause-2
-    practice: [subject, opinion]
+    practice:
+    - subject
+    - opinion
     slots:
       clause: clause
 - name: Polite requests and permission with could
@@ -1211,7 +1346,9 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     aliases:
     - could-you-verb-2
-    practice: [auxiliary, subject]
+    practice:
+    - auxiliary
+    - subject
     slots:
       verb phrase: action
   - id: could-i-verb
@@ -1221,7 +1358,9 @@ concept_sets:
     auxiliary: could
     subject: I
     action: <VERB, VerbForm=Inf>
-    practice: [auxiliary, subject]
+    practice:
+    - auxiliary
+    - subject
     slots:
       verb phrase: action
 - name: Proposing options with how about
@@ -1240,7 +1379,9 @@ concept_sets:
     how: how
     about: about
     proposal: <NOUN|PROPN|PRON|VERB|NUM>
-    practice: [how, about]
+    practice:
+    - how
+    - about
     slots:
       suggestion: proposal
 - name: Clarifying details with do you mean
@@ -1252,15 +1393,16 @@ concept_sets:
   - id: do-you-mean-detail
     text: do you mean <detail>
     sense: checking whether one has correctly understood a detail
-    decomposition: '[do [you](concept:you-subject-pronouns) [mean](concept:mean-intend)](concept:do-non-third-person-singular-subject-verb)
-      <detail>'
-    pattern: action -[aux]-> auxiliary; action -[nsubj]-> subject; action -[obj|obl:unmarked]-> detail;
-      auxiliary << subject; subject << action; action << detail
+    decomposition: '[do [you](concept:you-subject-pronouns) [mean](concept:mean-intend)](concept:do-non-third-person-singular-subject-verb) <detail>'
+    pattern: action -[aux]-> auxiliary; action -[nsubj]-> subject; action -[obj|obl:unmarked]-> detail; auxiliary << subject; subject << action; action << detail
     auxiliary: do
     subject: you
     action: mean
     detail: <NOUN|PROPN|PRON|NUM|ADJ>
-    practice: [auxiliary, subject, action]
+    practice:
+    - auxiliary
+    - subject
+    - action
     slots:
       detail: detail
 - name: Asking word meaning with what does ... mean
@@ -1273,13 +1415,15 @@ concept_sets:
     text: what does <word> mean
     sense: asking someone to explain the meaning of a word
     decomposition: '[what](concept:what) does <word> [mean](concept:mean-signify)'
-    pattern: action -[obj]-> question; action -[aux]-> auxiliary; action -[nsubj|ccomp|xcomp]-> word;
-      question << auxiliary; auxiliary << word; word << action
+    pattern: action -[obj]-> question; action -[aux]-> auxiliary; action -[nsubj|ccomp|xcomp]-> word; question << auxiliary; auxiliary << word; word << action
     question: what
     auxiliary: does
     word: <VERB|ADJ|NOUN|PROPN|ADV|INTJ|PRON>
     action: mean
-    practice: [question, auxiliary, action]
+    practice:
+    - question
+    - auxiliary
+    - action
     slots:
       word: word
 - name: Expressing gratitude with thanks for
@@ -1296,7 +1440,9 @@ concept_sets:
     thanks: thanks
     marker: for
     item: <NOUN|PROPN|PRON>
-    practice: [thanks, marker]
+    practice:
+    - thanks
+    - marker
     slots:
       something: item
 - name: Apologizing with sorry
@@ -1315,7 +1461,8 @@ concept_sets:
       - apology -[ccomp]-> reason; apology << reason
     apology: sorry
     reason: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [apology]
+    practice:
+    - apology
     slots:
       clause: reason
 - name: Polite item requests with I would like
@@ -1327,13 +1474,15 @@ concept_sets:
   - id: requesting-an-item-1
     text: I would like <item>
     sense: politely requesting a particular item
-    pattern: preference -[nsubj]-> subject; preference -[aux]-> modal; preference -[obj]-> item; subject
-      << modal; modal << preference; preference << item
+    pattern: preference -[nsubj]-> subject; preference -[aux]-> modal; preference -[obj]-> item; subject << modal; modal << preference; preference << item
     subject: I
     modal: would
     preference: like
     item: <NOUN|PROPN|PRON>
-    practice: [subject, modal, preference]
+    practice:
+    - subject
+    - modal
+    - preference
     slots:
       item: item
 - name: Short present-tense answers with do and don't
@@ -1344,29 +1493,32 @@ concept_sets:
   concepts:
   - id: affirmative-short-do
     text: yes, <subject> do
-    sense: affirm a present-tense do-question without repeating the action
+    sense: confirm an action in a short answer with I, you, we, they or a plural noun phrase followed by do
     decomposition: '[yes](concept:yes-reply), <subject> do'
-    pattern: auxiliary -[nsubj]-> subject; auxiliary -[discourse]-> marker; marker << subject; subject
-      << auxiliary
+    pattern: auxiliary -[nsubj]-> subject; auxiliary -[discourse]-> marker; marker << subject; subject << auxiliary; ! auxiliary -[nsubj]-> <NOUN|PROPN|PRON|DET, effective_number=Sing, effective_person=3>
+    practice:
+    - marker
+    - auxiliary
+    slots:
+      subject: subject
     marker: 'yes'
     subject: <NOUN|PROPN|PRON>
     auxiliary: do
-    practice: [marker, auxiliary]
-    slots:
-      subject: subject
   - id: negative-short-do
     text: no, <subject> don't
-    sense: deny a present-tense do-question without repeating the action
+    sense: deny an action in a short answer with I, you, we, they or a plural noun phrase followed by don’t
     decomposition: '[no](concept:no-reply), <subject> don''t'
-    pattern: auxiliary -[nsubj]-> subject; auxiliary -[discourse]-> marker; marker << subject; subject
-      << auxiliary; auxiliary -[advmod]-> negative; auxiliary << negative
+    pattern: auxiliary -[nsubj]-> subject; auxiliary -[discourse]-> marker; marker << subject; subject << auxiliary; auxiliary -[advmod]-> negative; auxiliary << negative; ! auxiliary -[nsubj]-> <NOUN|PROPN|PRON|DET, effective_number=Sing, effective_person=3>
+    practice:
+    - marker
+    - auxiliary
+    - negative
+    slots:
+      subject: subject
     marker: 'no'
     subject: <NOUN|PROPN|PRON>
     auxiliary: do
     negative: n't
-    practice: [marker, auxiliary, negative]
-    slots:
-      subject: subject
 - name: Polite action desires with I would like to
   kind: skill
   skill:
@@ -1376,8 +1528,7 @@ concept_sets:
   - id: i-would-like-to-verb
     text: I would like to <verb phrase>
     sense: politely introducing a desired action
-    pattern: desire -[nsubj]-> speaker; desire -[aux]-> modal; desire -[xcomp]-> action; action -[mark]->
-      to; speaker << modal; modal << desire; desire << to; to << action
+    pattern: desire -[nsubj]-> speaker; desire -[aux]-> modal; desire -[xcomp]-> action; action -[mark]-> to; speaker << modal; modal << desire; desire << to; to << action
     speaker: I
     modal: would
     desire: like
@@ -1385,6 +1536,10 @@ concept_sets:
     action: <VERB, VerbForm=Inf>
     aliases:
     - i-would-like-to-verb-2
-    practice: [speaker, modal, desire, to]
+    practice:
+    - speaker
+    - modal
+    - desire
+    - to
     slots:
       verb phrase: action
