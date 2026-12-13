@@ -111,3 +111,13 @@ findings recorded. Rerendered rows still need a final independent pass.
   about missed calls, the photo and Saturday plans in 29–35 and 41.
   A1 34–62 preview caught a lost evening introduction and a dependency
   on watch. Restore the prerequisites before applying.
+- 669d90f supports retirement after checking consumers, provider
+  selections, course material and overlays. All 17 library tests passed.
+  Retain the health and pronoun entries used by other courses.
+- A2 Core edits across 62 tasks applied. Rendered all 91 tasks and
+  checked their selected analyses, with zero stale or invalid results.
+  For example, learners now use “almost” to report progress with homework
+  and “even” to express surprise that the early bus is late. Examine the
+  available hint inputs for ambiguous times, incidental words and names
+  in the next pass. The first preview of later A2 dialogue identified
+  seven parsing and preparation issues. Corrections are in progress.
