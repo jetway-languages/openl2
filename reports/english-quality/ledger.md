@@ -139,3 +139,16 @@ findings recorded. Rerendered rows still need a final independent pass.
   failed the predicate check. The next steps are to regroup vocabulary,
   repair agreement across shared patterns and normalize annotations,
   then repeat the course and task reviews with their final revisions.
+- d1090e3 covers A2 sense repairs. 5b63621 adds paired agreement
+  checks. In a temporary copy the six affected English constructions
+  accepted 14 valid controls and rejected 10 mismatches. Focused pattern
+  tests passed with three optional spaCy UDPipe cases skipped.
+- Applied and rerendered A1 34–88 with its neighbors and both packs.
+  Task 42 now introduces “evening” on its own. In 83 “She was with
+  me” connects the confirmation to Anna. Writing in 74 and 84 and
+  a recorded message in 81 create opportunities beyond the flexible
+  conversation path. Reviewed 58 fresh walkthroughs with zero invalid
+  selected annotations. Speech synthesis covers the scripted turns,
+  including initiations. It does not verify timing on a client device.
+  Follow up on support names, clipped hint formatting, and the punctuation
+  of the reservation in 45.
