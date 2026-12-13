@@ -8,10 +8,67 @@ as they happened, including issues resolved in later batches.
 
 ## Verification
 
-Start with the two level exports, the track check and the independent
-walkthroughs. After a material change, refresh all affected reviews,
-submit judgments against the revisions actually read and recheck
-freshness. The original baseline is `1c360b8`.
+The review started at `1c360b8`. Both levels passed strict validation
+with no errors, warnings or incomplete linguistic checks. The final
+independent walkthroughs found no substantive problems in the
+authored material. Validation checks consistency. The outcome review
+below explains why the practice is appropriate.
+
+| Measure | A1 before | A1 after | A2 before | A2 after |
+| --- | ---: | ---: | ---: | ---: |
+| Tasks | 88 | 88 | 91 | 94 |
+| Optional packs | 2 | 2 | 12 | 10 |
+| Core and pack exercises | 873 | 893 | 1,389 | 1,373 |
+| Perform | 84 | 84 | 5 | 6 |
+| Role Play | 3 | 3 | 86 | 88 |
+| Listening | 11 | 12 | 8 | 10 |
+| Reading | 3 | 3 | 9 | 11 |
+| Writing | 2 | 4 | 11 | 13 |
+| Level-specific semantic findings | 5 | 0 | 13 | 0 |
+| All warnings, including shared findings | 197 | 0 | 109 | 0 |
+| Incomplete automatic language checks | 207 | 0 | 713 | 0 |
+
+The initial totals for both levels include the same 44 shared findings. Retired
+identities were checked against the entire track before clearing their
+old records. Current equivalents received new reviews. No overrides
+were added.
+
+- Both exports match teaching order and the reviewed lesson schedules
+  (194 A1 and 222 A2). All 27 outcomes have practice. The 1,197 distinct
+  teaching targets each have an introduction and subsequent practice.
+  The 12 optional packs have no prerequisite gaps. The two levels have
+  811 and 1,021 derived clozes respectively.
+- All 1,885 checks are current and clean. They cover 182 tasks, 12
+  packs, two levels, 1,210 Concepts, 283 Concept Sets, 194 Skills, one
+  Skill cluster and the course. Compared each revision accepted by
+  `submit_audit_results` with its `prepare_audit_checks` evidence and
+  verified current status with `check_records`.
+- The main test run passed 1,590 tests. Of the eight skips, all seven
+  language pipeline cases passed in the authoring environment. The
+  remaining test now discovers the 18 shipped tracks and checks the
+  exact task order of the exports. All 18 passed. The follow-up CLI,
+  pack and audit run passed 41 tests.
+- To repeat the final level checks, run both commands below for each
+  level. Change `a1` to `a2` for the second run.
+
+```sh
+openl2 validate courses/cefr/en/a1 --scope focus --require-audit
+openl2 level check-pack-annotations courses/cefr/en/a1
+```
+
+The 16 saved B1 records and three B1 findings are unchanged. The wider
+track check reports 22 partial annotations, ten nesting warnings and
+two incomplete language checks in B1. Separate sentence checks also
+flag six B1 pack exercises. Replaying the original checkout confirmed
+the same six exercises had those issues before this review. The handoff
+is covered below. B1 requires its own review.
+
+A cloze can still allow alternatives when stripped of its meaning cue.
+For instance, both “part-time” and “full-time” can describe a job.
+Use the available meaning or translation when soliciting a particular
+word, or allow a reasonable alternative. Offline rehearsal and partner
+simulations do not establish live voice quality, response acceptance
+or learner mastery.
 
 ## Course progression
 
@@ -22,8 +79,16 @@ speech, example replies, readings and recordings. It measures the
 opportunities the course supplies. It cannot show which replies a
 learner will choose, what an app will schedule or what anyone retains.
 
+For instance, A1 44 teaches “next to” by placing a window beside a
+door. In A2 7 the learner tells a guest where to find the elevator.
+A2 55 puts a location first in the sentence and lets the learner
+check a route past a park. In A2 87 a recorded announcement directs
+listeners to the door next to the gym. The order matters. By the
+time the phrase helps someone find a new entrance, it has already
+served to describe a room, give directions and check them.
+
 A1 learners can use speech or text for 83 of the 87 exchanges. The
-two phone exchanges at 63 and 66 require speech and the written
+request for repetition at 63 and callback at 66 require speech. The written
 exchanges at 74 and 78 require text. In A2, 83 exchanges permit either
 mode, seven require speech and four require text. Separate sources
 add details that matter in both paths. For example, the A2 class
@@ -409,7 +474,7 @@ traceable. Identify moved tasks by ID in the register.
 - Added `openl2 level check-pack-annotations` for repeatable checks of
   optional sentences. The command reports each affected exercise and
   returns a failing exit status for unresolved or unavailable evidence.
-  Tested a valid example, an incorrect lexical sense selection and
+  Tested a valid example, an incorrect lexical selection and
   missing facts. All 41 CLI, audit and pack tests passed. Both English
   pack checks finished with no issues.
 - The shipped catalog test used to discover zero courses because it
