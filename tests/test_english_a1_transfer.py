@@ -336,3 +336,22 @@ def test_declared_adverb_order_can_overlap_a_present_perfect_annotation(a2):
     option, = recall_opportunities(exercise, ctx)
     assert option.ref == session.graph.resolve_ref("frequency-after-auxiliary")
     assert (option.source, option.answer) == ("analysis", "have just finished")
+
+
+def test_plural_price_question_keeps_how_much_intact(course):
+    session, _ = course
+    pattern = "question-phrase-are-you-or-plural-subject"
+    exercise = PresentationExercise(
+        type="presentation", id="P", presentation_concepts=[pattern, "how-much"],
+        annotated_text=f"[[How much](concept:how-much) are those red bags](concept:{pattern})?",
+        explanation="Ask the price of several items.",
+    )
+    context = build_exercise_preview_context(
+        [{"ref": pattern}, {"ref": "how-much"}], [exercise],
+        inventory=session.context.target_inventory,
+        analysis_store=AnalysisStore(Path(__file__).resolve().parents[1] / "courses/cefr/en"),
+    )
+    assert {o.ref: (o.prompt, o.answer) for o in recall_opportunities(exercise, context)} == {
+        session.graph.resolve_ref(pattern): ("How much _____ those red bags?", "are"),
+        session.graph.resolve_ref("how-much"): ("_____ are those red bags?", "How much"),
+    }

@@ -23,6 +23,15 @@ Task 3 never agrees on a backup plan for a late train. Task 11 gives no
 intelligible reason to prefer one training format. See the [findings](../../courses/cefr/en/audits/findings.yaml)
 for the remaining examples, goals and placement decisions.
 
+For A1 task 69, the practice roles used to split *How much* and ask
+for *much are*. With the English plural question now testing only the
+copula, the renderer produces “How much _____ those blue shirts?” and
+“_____ are those blue shirts?” separately. A regression test checks both
+answers against the saved analysis. In the A2 fitness pack, *special*
+now describes equipment for a particular purpose. The two concepts,
+their groups, the affected skill and cluster, task and pack all passed
+fresh review. The transfer, renderer, pack and audit suites passed 151 tests.
+
 | Recall evidence | A1 | A2 |
 | --- | ---: | ---: |
 | Targets with a contextual practice candidate | 538 | 654 |
