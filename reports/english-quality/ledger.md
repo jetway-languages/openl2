@@ -69,3 +69,26 @@ shared findings include one course progression warning.
   polite request pattern, and obsolete keys for past states, reporting
   and time questions. Review current equivalents and all 25 live shared
   findings in the inventory and course passes.
+
+## Learner review
+
+Independent first passes now cover all 873 A1 and 1,389 A2 exercises, the
+integrative paths, 27 level outcomes and all 12 B1 entry tasks. See local
+`a1review.md`, `a2core.md` and `transition.md` for item findings and
+alternative responses. First review means the material was examined and
+findings recorded. Rerendered rows still need a final independent pass.
+
+- `807694b` supports atomic Reading and Writing changes with the other
+  lessons. Nineteen focused transport, schema and closure tests passed.
+- `c633e68` introduces the first recorded message, listings, short account
+  and correspondence in A2 2, 10, 25 and 39. Checked the rendered wording,
+  answer sources and placement alongside the preceding and following tasks.
+- Opening A2 revision keeps independent comparison and clarification in 1–2.
+  Spoken rehearsals in 3 and 12 practice household jobs and clothing fit.
+  In 10, the park hotel costs least, the station saves time and the café
+  hotel offers space. The partner has all three offers. The reading precedes
+  the discussion. Verified the compiled order and all 19 rerenders in
+  `first/a2`. No invalid annotations or stale corrections in these checks.
+- The first A1 number moves exceeded the target limit at 6, 7 and 22.
+  The revised distribution passed preview. Recheck the actual lesson order
+  and production evidence after application.
