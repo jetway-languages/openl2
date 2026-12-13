@@ -83,17 +83,17 @@ WITHOUT_EDGE = re.compile(rf"!\s*({NAME})\s*-\[(\*|[a-z]+(?::[a-z]+)?(?:\|[a-z]+
 ORDER = re.compile(rf"({NAME})\s*(<<|<)\s*({NAME})")
 FEATURE_CMP = re.compile(rf"({NAME})\.({NAME})\s*(==|!=)\s*({NAME})\.({NAME})")
 
+_AGREEMENT_FEATURES = frozenset({"effective_number", "effective_person", "effective_person_number", "overt_subject_person"})
+
 BUILTIN_LOWERCASE_FEATURE_KEYS: frozenset[str] = (
     frozenset({
         "lemma",
         "surface",
-        "effective_number",
-        "effective_person",
         "initial_sound",
-        "overt_subject_person",
         "form",
         "alignment_part",
     })
+    | _AGREEMENT_FEATURES
     | _AFFIX_FEATURE_KEYS
 )
 
@@ -418,7 +418,7 @@ def _token_feature(analysis, token_index: int, key: str, children, *, language: 
     if k in {"surface", "form_ends", "form_starts", "form_regex"}:
         return analysis.tokens[token_index].text.casefold()
     derived = derived_token_feature(analysis, token_index, key, children, language=language)
-    if derived is not None or key in {"effective_number", "effective_person", "initial_sound", "overt_subject_person"}:
+    if derived is not None or key in _AGREEMENT_FEATURES or key == "initial_sound":
         return derived
     if key[:1].isupper():
         return analysis.tokens[token_index].morphology.get(key)
@@ -611,7 +611,7 @@ def match_dependencies(
                                     _token_feature(analysis, h, k, children, language=language)
                                     if h is not None and (
                                         k[:1].isupper()
-                                        or k in {"effective_number", "effective_person", "overt_subject_person"}
+                                        or k in _AGREEMENT_FEATURES
                                         or k.casefold() in _AFFIX_FEATURE_KEYS
                                     )
                                     else node.feature(k)

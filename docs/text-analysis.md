@@ -29,6 +29,18 @@ Each report shows:
 
 This lets learning apps recommend authentic reading and listening material right at a learner's edge (*i+1*) without relying on inconsistent LLM guesses.
 
+## Check subject agreement
+
+Use `effective_person_number` when a form accepts particular combinations
+of person and number. For example, English *are* takes *we*, *you* or
+*they*. A pronoun role can use
+`<PRON, effective_person_number=1Plur|2Sing|2Plur|2|3Plur>`. Separate
+lists of people and numbers would also admit *I* and *she*. The value
+`2` accepts second person when the analyzer leaves number unspecified.
+Include a partial value only when the missing feature cannot change the
+choice of form. Check a singular noun, a coordinated subject and a
+counterexample against the exported pattern.
+
 ## Live sample reports
 
 Each report below was generated directly with `openl2 analyze-text --html` across OpenL2's open courses and language libraries:

@@ -14,7 +14,7 @@ from openl2.courses.analysis_store import TextLocation
 from openl2.courses.annotation_validation import propose_annotations, validate_annotation
 from openl2.courses.construction_matching import lexical_citation_head
 from openl2.courses.construction_providers import ProviderGraph
-from openl2.courses.dependency_patterns import match_dependencies
+from openl2.courses.dependency_patterns import match_dependencies, match_exported_matcher_definition
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.libraries import load_library, validate_skill_examples
 from openl2.courses.linguistic_analysis import AnalysisToken, AnalyzerIdentity, LinguisticAnalysis, udpipe_analyses
@@ -273,6 +273,38 @@ def _wrapper_free_inventory():
     ).compile()
 
 
+@pytest.mark.parametrize(("subject", "morphology", "expected"), [
+    ("I", {"Person": "1", "Number": "Sing"}, {"do"}),
+    ("I", {"Person": "1"}, {"do"}),
+    ("you", {"Person": "2"}, {"do", "are"}),
+    ("you", {"Person": "2", "Number": "Sing"}, {"do", "are"}),
+    ("we", {"Person": "1", "Number": "Plur"}, {"do", "are"}),
+    ("they", {"Person": "3", "Number": "Plur"}, {"do", "are"}),
+    ("they", {"Number": "Plur"}, {"do", "are"}),
+    ("she", {"Person": "3", "Number": "Sing"}, set()),
+    ("she", {"Person": "3"}, set()),
+    ("you", {}, set()),
+])
+def test_person_number_alternatives_preserve_pairs_and_require_explicit_partial_readings(subject, morphology, expected):
+    accepted = set()
+    for auxiliary, relation, predicate, pos, readings in (
+        ("do", "aux", "work", "VERB", "1|1Sing|1Plur|2|2Sing|2Plur|3Plur|Plur"),
+        ("are", "cop", "ready", "ADJ", "1Plur|2|2Sing|2Plur|3Plur|Plur"),
+    ):
+        analysis = _ud_sentence(f"{auxiliary} {subject} {predicate}", [
+            (auxiliary, auxiliary, "AUX", {}, relation, 2),
+            (subject, subject, "PRON", morphology, "nsubj", 2),
+            (predicate, predicate, pos, {}, "root", 2),
+        ])
+        matcher = {
+            "pattern": "head -[aux|cop]-> aux; head -[nsubj]-> subject; aux << subject; subject << head",
+            "roles": {"head": "<VERB|ADJ>", "aux": auxiliary, "subject": f"<PRON, effective_person_number={readings}>"},
+        }
+        if match_exported_matcher_definition("concept:question", matcher, analysis):
+            accepted.add(auxiliary)
+    assert accepted == expected
+
+
 def test_ud_enrichment_effective_number_person_and_initial_sound():
     coord = _ud_sentence(
         "Anna and Ben work.",
@@ -298,6 +330,12 @@ def test_ud_enrichment_effective_number_person_and_initial_sound():
         ],
     )
     assert effective_number(disj, 0) == "Sing"
+    matcher = {
+        "pattern": "verb -[nsubj]-> subject",
+        "roles": {"verb": "<VERB>", "subject": "<PROPN, effective_person_number=3Plur>"},
+    }
+    assert match_exported_matcher_definition("concept:plural", matcher, coord)
+    assert not match_exported_matcher_definition("concept:plural", matcher, disj)
 
     np = _ud_sentence(
         "a new office",

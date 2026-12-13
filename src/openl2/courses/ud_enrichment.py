@@ -316,6 +316,13 @@ def derived_token_feature(
         return effective_number(analysis, token_index, children)
     if feature == "effective_person":
         return effective_person(analysis, token_index)
+    if feature == "effective_person_number":
+        # Keep alternatives paired. Independent Person and Number lists would
+        # admit their entire cross product. A partial reading such as "2" must
+        # be explicitly allowed alongside complete readings such as "2Sing".
+        person = effective_person(analysis, token_index)
+        number = effective_number(analysis, token_index, children)
+        return f"{person or ''}{number or ''}" or None
     if feature == "overt_subject_person":
         return overt_subject_person(analysis, token_index, children)
     if feature == "initial_sound":
