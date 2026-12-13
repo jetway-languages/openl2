@@ -59,3 +59,13 @@ shared findings include one course progression warning.
 - Baseline inventory includes findings on 19 retired identifiers with no
   matching result rows. Check replacements, retain all live findings for
   review and use explicit revision-checked removal only for retired IDs.
+
+- `fde3378` handles orphan findings. 80 audit tests passed. Checked
+  identities against the entire current inventory and attempted to prepare
+  all 73 missing checks. None resolved. Removed 54 retired result rows and
+  19 orphan findings through `clear_audit_results` with exact revisions.
+  Confirmed every other row and finding is unchanged. The retired entries
+  included separate size and ticket requests now covered by the general
+  polite request pattern, and obsolete keys for past states, reporting
+  and time questions. Review current equivalents and all 25 live shared
+  findings in the inventory and course passes.
