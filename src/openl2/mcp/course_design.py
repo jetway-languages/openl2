@@ -183,6 +183,7 @@ from openl2.courses.task_planning import minimum_new_concepts_for_open_tasks, op
 from openl2.courses.task_state import compute_level_state
 from openl2.courses.task_validation import validate_task_files
 from openl2.courses.validators.task_concept_load import task_concept_load_issues
+from openl2.courses.validators.vocab_packs import check_vocab_packs
 from openl2.courses.vocab_packs import VocabPackCategory, vocab_pack_document_payload
 from openl2.courses.workspace import CourseWorkspace, LevelView
 from openl2.languages import resolve_study_language_code
@@ -574,6 +575,34 @@ class BatchSetTurnOccurrencesInput(ToolInput):
     concept_occurrences: list[ConceptOccurrence]
 
 
+class BatchCreateTaskInput(ToolInput):
+    op: Literal["create_task"]
+    task: TaskCreateInput
+    after_task_id: str = Field(min_length=1, description="Existing task to insert after.")
+
+
+class BatchUpsertVocabPackInput(ToolInput):
+    op: Literal["upsert_vocab_pack"]
+    pack_id: str
+    title: InstructionalLessonTitle
+    topic: str
+    category: VocabPackCategory
+    after_task: str
+    concepts: list[str]
+    exercises: list[PresentationTaskExerciseInput | UtteranceTaskExerciseInput]
+    priority: Literal["normal", "high"] = "normal"
+    slot_refs: list[str] = Field(default_factory=list)
+    introduction: str | None = None
+
+
+class BatchRemoveVocabPackInput(ToolInput):
+    op: Literal["remove_vocab_pack"]
+    pack_id: str
+
+
+RefactorVocabPackInput = Annotated[BatchUpsertVocabPackInput | BatchRemoveVocabPackInput, Field(discriminator="op")]
+
+
 class BatchReplaceMediaLessonInput(ToolInput):
     op: Literal["replace_media_lesson"]
     task_id: str
@@ -612,6 +641,9 @@ RefactorBatchOperationInput = Annotated[
     | BatchReorderLessonExerciseInput
     | BatchReplaceTaskLessonsInput
     | BatchReplaceMediaLessonInput
+    | BatchCreateTaskInput
+    | BatchUpsertVocabPackInput
+    | BatchRemoveVocabPackInput
     | BatchSetExerciseOccurrencesInput
     | BatchSetTurnOccurrencesInput
     | BatchSetTextAnalysisInput
@@ -5795,6 +5827,27 @@ def _compile_refactor_batch_operations(
                     for occurrence in item.concept_occurrences
                 ), level=workspace.focus,
             ))
+        elif isinstance(item, BatchCreateTaskInput):
+            task = item.task
+            payload = resolve_task_authoring_payload(_input_payload(TaskCreateInput, task), resolver)
+            lessons = _assign_missing_exercise_ids(payload.get("lessons", []))
+            operations.append(CreateTaskOp(
+                task_id=task.id, outcome=task.outcome, level_outcome_refs=tuple(task.level_outcome_refs),
+                register=task.register_, lessons=tuple(lessons), level=workspace.focus,
+            ))
+            operations.append(MoveTaskOp(task_id=task.id, after=canonical(item.after_task_id), level=workspace.focus))
+        elif isinstance(item, BatchUpsertVocabPackInput):
+            # A new task can be an anchor. The operation checks the exact ID
+            # against the staged order, after preceding handles have run.
+            operations.append(UpsertVocabPackOp(
+                pack_id=item.pack_id, title=str(item.title), topic=item.topic,
+                category=item.category, priority=item.priority, after_task=item.after_task,
+                concepts=tuple(item.concepts), slot_refs=tuple(item.slot_refs), introduction=item.introduction,
+                exercises=tuple(ex.model_dump(mode="json", exclude_none=True, exclude_unset=True) for ex in item.exercises),
+                level=workspace.focus,
+            ))
+        elif isinstance(item, BatchRemoveVocabPackInput):
+            operations.append(RemoveVocabPackOp(pack_id=item.pack_id, level=workspace.focus))
         elif isinstance(item, BatchReplaceMediaLessonInput):
             operations.append(ReplaceMediaLessonOp(
                 task_id=canonical(item.task_id),
@@ -6082,6 +6135,26 @@ def prepare_refactor_occurrences(
     return _prepare_refactor_batch(course, level, track, operations)
 
 
+def prepare_refactor_new_tasks(
+    course: str,
+    level: str,
+    operations: list[BatchCreateTaskInput],
+    track: str = "",
+) -> wire.PreparedBatchResponse:
+    """Stage complete new tasks after existing tasks for one combined preview with lesson or pack changes."""
+    return _prepare_refactor_batch(course, level, track, operations)
+
+
+def prepare_refactor_vocab_packs(
+    course: str,
+    level: str,
+    operations: list[RefactorVocabPackInput],
+    track: str = "",
+) -> wire.PreparedBatchResponse:
+    """Stage full pack replacements or removals. Use exact IDs for anchors, including tasks created in earlier handles."""
+    return _prepare_refactor_batch(course, level, track, operations)
+
+
 def prepare_refactor_media_lessons(
     course: str,
     level: str,
@@ -6120,7 +6193,8 @@ def apply_refactor_batch(
     """Preview or apply prepared batches together with one validation and audit-impact pass.
 
     First use prepare_refactor_operations, prepare_refactor_exercises,
-    prepare_refactor_lessons, prepare_refactor_media_lessons, or prepare_refactor_analysis. Operations execute in supplied
+    prepare_refactor_lessons, prepare_refactor_new_tasks, prepare_refactor_vocab_packs,
+    prepare_refactor_media_lessons, or prepare_refactor_analysis. Operations execute in supplied
     order. Apply requires the successful preview's token and the same ordered operations.
     Lesson replacements must pass in edited tasks. Unchanged downstream tasks may retain
     identical findings. Annotation-only repairs and active refactors also compare their existing findings.
@@ -6540,6 +6614,8 @@ def _apply_refactor_batch(
             unchanged_material.difference_update(op.address for op in compiled if isinstance(op, SetRefactorTextAnalysisOp))
         level_context = resolve_level_context(scratch.focus_level_dir)
         raw_issues = validate_task_files(level_context, task_ids=validation_task_ids)
+        if any(isinstance(op, (UpsertVocabPackOp, RemoveVocabPackOp, CreateTaskOp)) for op in compiled):
+            raw_issues = [*raw_issues, *check_vocab_packs(scratch, language=workspace.language)]
         actionable_issues, _ = split_linguistic_coverage(raw_issues)
         validation = _task_material_validation_payload(validated_sources, raw_issues, include_issues=True)
         validation["issues"] = _address_refactor_issues(actionable_issues, scratch_sources)
@@ -8476,6 +8552,8 @@ def create_server() -> FastMCP:
     register_tool(prepare_refactor_exercises, category="edit")
     register_tool(prepare_refactor_lessons, category="edit")
     register_tool(prepare_refactor_media_lessons, category="edit")
+    register_tool(prepare_refactor_new_tasks, category="edit")
+    register_tool(prepare_refactor_vocab_packs, category="edit")
     register_tool(prepare_refactor_occurrences, category="edit")
     register_tool(prepare_refactor_analysis, category="edit")
     register_tool(discard_refactor_batches, category="edit")

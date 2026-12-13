@@ -5978,3 +5978,43 @@ def test_annotation_failure_returns_typed_diagnostics(mcp_server, tmp_path, monk
     errors = [issue for issue in issues if issue['severity'] == 'ERROR']
     assert errors and all(issue['details']['material_kind'] == kind for issue in errors)
     assert all(issue['details']['block_id'] == ('passage' if kind == 'reading' else 'day') for issue in errors)
+
+
+def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: Path) -> None:
+    level_dir = make_valid_level(tmp_path)
+    source = "cefr.a1.en.greet"
+    destination = "cefr.a1.en.welcome"
+    pack_path = level_dir / "vocab_packs" / "times.yaml"
+    pack_path.parent.mkdir(exist_ok=True)
+    pack = {
+        "pack": "times", "title": "Other times", "topic": "Times of day",
+        "category": "topical", "after_task": source, "concepts": ["morning"],
+    }
+    pack_path.write_text(yaml.safe_dump(pack))
+    (level_dir / "vocab_packs.yaml").write_text("vocab_packs: [times]\n")
+    options = {"course": COURSE, "level": LEVEL, "track": TRACK}
+    new = course_design.prepare_refactor_new_tasks(**options, operations=[{
+        "op": "create_task", "after_task_id": source,
+        "task": {"id": destination, "outcome": "welcome someone", "lessons": []},
+    }])
+    remove = course_design.prepare_refactor_vocab_packs(**options, operations=[{
+        "op": "remove_vocab_pack", "pack_id": "times",
+    }])
+    rewrite = course_design.prepare_refactor_vocab_packs(**options, operations=[{
+        "op": "upsert_vocab_pack", "pack_id": "times", "after_task": destination,
+        "title": "Extra times", "category": "topical", "topic": "Times",
+        "concepts": ["morning"], "exercises": [],
+    }])
+    invalid = course_design.apply_refactor_batch(**options, batch_ids=[new["batch_id"], rewrite["batch_id"]])
+    assert not invalid["ok"] and invalid["report_id"]
+    batches = [new["batch_id"], remove["batch_id"]]
+    preview = course_design.apply_refactor_batch(**options, batch_ids=batches)
+    assert preview["ok"], preview
+    assert pack_path.exists()
+    assert not (level_dir / "tasks" / "welcome.yaml").exists()
+    result = course_design.apply_refactor_batch(
+        **options, batch_ids=batches, mode="apply", preview_token=preview["preview_token"],
+    )
+    assert result["ok"], result
+    assert not pack_path.exists()
+    assert yaml.safe_load((level_dir / "tasks.yaml").read_text())["tasks"][-1] == destination

@@ -44,6 +44,14 @@ edits. Set `insert` to add a lesson. Preview the handles together with
 Read the new walkthrough in order. Check whether the setup for one activity
 reveals an answer in the next.
 
+When vocabulary moves from a pack into a new task, prepare the original
+lessons, then use `prepare_refactor_new_tasks` to place the new task after
+an existing one. Use `prepare_refactor_vocab_packs` to replace the remaining
+pack or remove it if it is empty. A replacement can name the new task as
+its anchor by full ID. Preview all handles together so that the validator
+sees the final teaching order. Check the pack walkthrough as well as the
+tasks where the words now appear.
+
 All inventory edits are checked against the latest file state so stale or conflicting writes are rejected automatically. Use Git to diff, commit, and revert versions as you iterate.
 
 ## 3. Personalize an existing course
