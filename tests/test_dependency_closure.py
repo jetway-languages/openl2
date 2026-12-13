@@ -255,7 +255,7 @@ def test_course_policy_controls_saved_and_proposed_readings(tmp_path, monkeypatc
     for g in data["concept_sets"]:
         for c in g.get("concepts", []):
             if isinstance(c, dict) and (c.get("id") == "the-place" or c.get("id") == "the-noun"):
-                for field in ("pattern", "roles", "article", "noun"):
+                for field in ("pattern", "roles", "article", "noun", "practice", "slots"):
                     c.pop(field, None)
     with pytest.raises(ValidationError, match="require_dependency_coverage"):
         CourseInventoryAuthoringSource.model_validate(data)
