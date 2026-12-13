@@ -92,3 +92,11 @@ findings recorded. Rerendered rows still need a final independent pass.
 - The first A1 number moves exceeded the target limit at 6, 7 and 22.
   The revised distribution passed preview. Recheck the actual lesson order
   and production evidence after application.
+
+- A1 1–33 applied with 34 rechecked as the next task. All 34 walkthroughs
+  have valid selected annotations and current facts. Four people now form
+  a group in 19. Six is a message time in 32, fourteen a ticket price in
+  11 and twenty a price in 20. Task 16 can concentrate on residence.
+  The name exchange in 8 now gives both speakers a reason to ask for a
+  repetition. Revisit the price echo, ticket handover and hotel choices
+  when rehearsing the final audio path.
