@@ -581,6 +581,14 @@ class BatchCreateTaskInput(ToolInput):
     after_task_id: str = Field(min_length=1, description="Existing task to insert after.")
 
 
+class PackPresentationInput(PresentationTaskExerciseInput):
+    concept_occurrences: list[ConceptOccurrence] = Field(default_factory=list)
+
+
+class PackUtteranceInput(UtteranceTaskExerciseInput):
+    concept_occurrences: list[ConceptOccurrence] = Field(default_factory=list)
+
+
 class BatchUpsertVocabPackInput(ToolInput):
     op: Literal["upsert_vocab_pack"]
     pack_id: str
@@ -589,7 +597,7 @@ class BatchUpsertVocabPackInput(ToolInput):
     category: VocabPackCategory
     after_task: str
     concepts: list[str]
-    exercises: list[PresentationTaskExerciseInput | UtteranceTaskExerciseInput]
+    exercises: list[PackPresentationInput | PackUtteranceInput]
     priority: Literal["normal", "high"] = "normal"
     slot_refs: list[str] = Field(default_factory=list)
     introduction: str | None = None
@@ -7298,7 +7306,7 @@ def apply_upsert_vocab_pack(
     category: VocabPackCategory,
     after_task: str,
     concepts: list[str],
-    exercises: list[PresentationTaskExerciseInput | UtteranceTaskExerciseInput] | None = None,
+    exercises: list[PackPresentationInput | PackUtteranceInput] | None = None,
     slot_refs: list[str] | None = None,
     skip_audit: bool = False,
     refactor_id: str = "",

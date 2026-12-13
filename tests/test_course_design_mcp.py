@@ -6018,3 +6018,20 @@ def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: P
     assert result["ok"], result
     assert not pack_path.exists()
     assert yaml.safe_load((level_dir / "tasks.yaml").read_text())["tasks"][-1] == destination
+
+
+def test_vocab_pack_edits_preserve_explicit_occurrences() -> None:
+    occurrence = {"concept_ref": "concept:pick-up", "segments": [
+        {"start": 0, "end": 4, "text": "Pick"}, {"start": 8, "end": 10, "text": "up"},
+    ]}
+    exercises = [
+        {"type": "presentation", "presentation_concepts": ["pick-up"],
+         "annotated_text": "Pick it up.", "concept_occurrences": [occurrence]},
+        {"type": "utterance", "text": "Pick it up!", "concept_occurrences": [occurrence]},
+    ]
+    pack = course_design.BatchUpsertVocabPackInput.model_validate({
+        "op": "upsert_vocab_pack", "pack_id": "cleaning", "after_task": "room",
+        "title": "Housework", "category": "topical", "topic": "Tidying up",
+        "concepts": ["pick-up"], "exercises": exercises,
+    })
+    assert pack.model_dump(mode="json", exclude_unset=True)["exercises"] == exercises
