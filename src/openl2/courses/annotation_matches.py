@@ -16,7 +16,7 @@ from typing import Iterable, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .concept_occurrences import ConceptOccurrence, resolve_occurrence
+from .concept_occurrences import ConceptOccurrence, SelectedSurface, resolve_occurrence
 from .learning_units import LiteralAlignment, contracted_fixed_positions, lexical_literal_realizations, placeholder_ranges
 from .task_material_text import AnnotationNode, ConceptCatalog, render_nodes, resolve_task_material_text_fields
 
@@ -266,6 +266,19 @@ class UnannotatedSpan(ReviewModel):
     end: int
 
 
+def occurrence_coverage(node: AnnotationNode, surface: SelectedSurface, catalog: ConceptCatalog) -> set[int]:
+    """Project fixed words and annotated fillers back onto their selected source characters."""
+    if node.ref not in catalog:
+        return set()
+    virtual_gaps = {
+        position for start, end in _unannotated_ranges([node], catalog) for position in range(start, end)
+    }
+    return {
+        source_position for position, source_position in enumerate(surface.positions)
+        if source_position is not None and position not in virtual_gaps
+    }
+
+
 def _uncovered_ranges(
     nodes: list[str | AnnotationNode], catalog: ConceptCatalog, occurrences: Iterable[ConceptOccurrence],
 ) -> Iterable[tuple[int, int]]:
@@ -278,13 +291,7 @@ def _uncovered_ranges(
             node, surface = resolve_occurrence(nodes, occurrence)
         except ValueError:
             continue  # Invalid occurrences have their own diagnostic and supply no coverage.
-        virtual_gaps = {
-            position for start, end in _unannotated_ranges([node], catalog) for position in range(start, end)
-        }
-        uncovered.difference_update(
-            source_position for position, source_position in enumerate(surface.positions)
-            if source_position is not None and position not in virtual_gaps
-        )
+        uncovered.difference_update(occurrence_coverage(node, surface, catalog))
     start = previous = None
     for position in sorted(uncovered):
         if previous is not None and position != previous + 1:

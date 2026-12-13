@@ -8,6 +8,7 @@ import pytest
 from partial_inventory import require_full_closure
 import yaml
 
+from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result
 from openl2.courses.concept_occurrences import ConceptOccurrence, resolve_occurrence
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
@@ -61,10 +62,19 @@ def occurrence_course(tmp_path: Path, *, annotated: str = ANNOTATED, occurrence:
     return level
 
 
+def check_reviewed_fixture(level: Path) -> None:
+    workspace = CourseWorkspace(level.parent, focus="a1", language="de")
+    with pytest.raises(ValueError, match="course.audit_check_pending"):
+        _validate_publication_readiness(workspace)
+    check = prepare_audit_check(workspace, "task:a1:cefr.a1.de.read")
+    submit_audit_result(workspace, AuditCheckResult(check_id=check.check_id, expected_revision=check.revision))
+    _validate_publication_readiness(workspace)
+
+
 def test_discontinuous_occurrence_roundtrips_and_exports(tmp_path: Path) -> None:
     level = occurrence_course(tmp_path)
     assert validate_task_files(resolve_level_context(level)) == []
-    _validate_publication_readiness(CourseWorkspace(level.parent, focus='a1', language='de'))
+    check_reviewed_fixture(level)
     document = load_level_tasks(level).tasks[0].document
     saved = task_document_payload(document)['lessons'][0]['exercises'][0]['concept_occurrences']
     assert saved[0]['segments'] == OCCURRENCE['segments']
@@ -76,11 +86,21 @@ def test_discontinuous_occurrence_roundtrips_and_exports(tmp_path: Path) -> None
     assert template['concept_occurrences'] == saved
 
 
+def test_task_review_keeps_omitted_words_outside_occurrence_coverage(tmp_path: Path) -> None:
+    level = occurrence_course(tmp_path, annotated="Ich habe heute [gelesen](concept:part).")
+    workspace = CourseWorkspace(level.parent, focus="a1", language="de")
+    check = prepare_audit_check(workspace, "task:a1:cefr.a1.de.read")
+    issues = check.content.context["annotation_reviews"]["read-example"]["validation_issues"]
+    assert any(issue["code"] == "uncovered_text" and "heute" in issue["message"] for issue in issues)
+    with pytest.raises(ValueError, match="valid selected annotation"):
+        submit_audit_result(workspace, AuditCheckResult(check_id=check.check_id, expected_revision=check.revision))
+
+
 def test_occurrence_fixed_word_coverage_reaches_task_review(tmp_path: Path) -> None:
     level = occurrence_course(tmp_path, annotated=ANNOTATED.replace('[Ich habe](concept:finite)', 'Ich habe'))
     issues = validate_task_files(resolve_level_context(level))
     assert not [issue for issue in issues if issue.rule in {'task-text-unannotated-span', 'task-annotation-gap'}]
-    _validate_publication_readiness(CourseWorkspace(level.parent, focus='a1', language='de'))
+    check_reviewed_fixture(level)
     require_full_closure(tmp_path / "cefr")
     strict = {issue.rule for issue in validate_task_files(resolve_level_context(level))}
     assert "task-derivation-dependency_analysis_missing" in strict
@@ -208,7 +228,7 @@ def test_perform_occurrences_validate_and_view_actual_segments(tmp_path: Path, r
     level = perform_occurrence_course(tmp_path, role)
     context = resolve_level_context(level)
     assert validate_task_files(context) == []
-    _validate_publication_readiness(CourseWorkspace(level.parent, focus="a1", language="de"))
+    check_reviewed_fixture(level)
     document = load_level_tasks(level).tasks[0].document
     turn = task_document_payload(document)["lessons"][1]["scenario"]["turns"][0]
     assert turn["concept_occurrences"][0]["segments"] == OCCURRENCE["segments"]

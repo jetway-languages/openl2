@@ -12,6 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .annotation_matches import occurrence_coverage
 from .annotation_normalization import AnnotationNormalizer, literal_component_evidence
 from .annotation_syntax import AnnotationNode, annotation_spans, render_annotated_nodes
 from .check_findings import UncheckedCheck
@@ -1605,6 +1606,8 @@ def _validate_annotation(
             graph._annotation_normalizer = normalizer
         occurrence_nodes = literal_component_evidence(parse_annotated_text(canonical_annotation()), normalizer.catalog)
     fixed_spans = best_plan[4]
+    primary_issue_count = len(issues)
+    covered_by_occurrences: set[int] = set()
     for occurrence in concept_occurrences:
         try:
             selected, surface = resolve_occurrence(occurrence_nodes, occurrence)
@@ -1623,6 +1626,8 @@ def _validate_annotation(
                 _matcher=matcher.with_analyzer(TextAnalyzer(inventory.language, [projected] if projected else [])),
                 _fragment=True, _preparation_only=_preparation_only, _realization_context=tuple(scoped_context),
             )
+            if not outcome.issues:
+                covered_by_occurrences.update(occurrence_coverage(selected, surface, normalizer.catalog))
             if not outcome.issues and len(occurrence.segments) == 1 and (_check_dependencies or graph.dependency_definitions):
                 # A fixed Concept selected by offsets owns the same internal
                 # edges as its bracketed spelling. Never bridge disjoint spans.
@@ -1641,6 +1646,19 @@ def _validate_annotation(
             unchecked.extend(outcome.unchecked_checks)
         except ValueError as error:
             issue("invalid_occurrence", str(error))
+    if covered_by_occurrences:
+        # Fragment issues have fragment-relative offsets. Compare only issues
+        # from the primary pass, whose positions address the complete sentence.
+        issues[:primary_issue_count] = [
+            item for item in issues[:primary_issue_count]
+            if not (
+                item.code == "uncovered_text" and item.start is not None and item.end is not None
+                and all(
+                    idx in covered_by_occurrences or unicodedata.category(plain[idx])[0] not in "LMNS"
+                    for idx in range(item.start, item.end)
+                )
+            )
+        ]
     dependency_matches = []
     structural_matches = []
     if not _preparation_only and not _fragment and (graph.dependency_definitions or _check_dependencies):
