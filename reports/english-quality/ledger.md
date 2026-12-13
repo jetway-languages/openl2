@@ -272,3 +272,28 @@ comparison. Its own extended reading and writing still need B1 evidence.
   six in 33 gives the learner a reason to suggest seven from 32.
   The room enquiry and the park now share “in May”. Independent review
   of the five changed Core lessons confirmed the cues and transfer.
+
+## Independent checks and repairs
+
+- Confirmed by replaying the affected B1 material at `1c360b8` that
+  the affirmative agreement repair had left a gap for “I haven’t
+  finished”. The perfect negative now recognizes the contraction with
+  its original restrictions on subject, order and past participle.
+  All 19 current A2 selections and eight additional positive examples
+  matched. Forty near misses failed as intended. The B1 duration task
+  passed the scoped replay. The two unrelated B1 form notices predate
+  this work.
+- Removed two duplicate requests from the English library after moving
+  active uses in tasks and packs onto the same A1 forms. Earlier
+  selection receipts preserve the annotation at the time of selection.
+  The writing support message in original A2 86 now uses the shared
+  action request. The new pattern following “hope” selects the infinitive
+  like “learn to” and “decide to”, leaving the governing verb visible.
+- The A1 reviewer found two clozes that hid both objects along with
+  “put” and “on”. The placement pattern now leaves the objects visible.
+  A1 74 and 78 will explicitly cue the medium, 75 will use different
+  places before the shop notice, and 86 will signal when to open the door.
+- The combined run passed 888 tests with four skips. While revising
+  packs we found that typed pack edits rejected a segmented occurrence
+  even if the author left it unchanged. 7058c74 adds support for both
+  exercise types. All 14 focused tests passed. Full suite in progress.

@@ -815,19 +815,33 @@ concept_sets:
   concepts:
   - id: perfect-negative-have
     text: <subject> have not <perfect participle>
-    sense: Negative present perfect with I, you, we, they, or a plural subject, have not, and a past participle
-    construction: en.auxiliary-negation
+    sense: say that something has not happened using I, you, we, they or a plural noun phrase followed by have not or haven't and a past participle
+    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    practice:
+    - auxiliary
+    - negative
+    slots:
+      subject: subject
+      predicate: predicate
     subject: <NOUN|PROPN|PRON, effective_person_number=1|1Sing|1Plur|2|2Sing|2Plur|3Plur|Plur>
     auxiliary: have
     predicate: <VERB, VerbForm=Part, Tense=Past>
+    negative: not/n't
   - id: perfect-negative-third
     text: he/she/it has not <perfect participle>
-    sense: present-perfect negative with a third-person singular subject where has not precedes the past participle
+    sense: say that something has not happened using he, she or it followed by has not or hasn't and a past participle
     decomposition: '[he](concept:subject-pronouns-he)/[she](concept:subject-pronouns-she)/[it](concept:subject-pronouns-it) has not <perfect participle>'
-    construction: en.auxiliary-negation
+    pattern: predicate -[nsubj]-> subject; predicate -[aux]-> auxiliary; subject << auxiliary; auxiliary << predicate; predicate -[advmod]-> negative; auxiliary << negative; negative << predicate
+    practice:
+    - auxiliary
+    - negative
+    slots:
+      subject: subject
+      predicate: predicate
     subject: he/she/it
     auxiliary: has
     predicate: <VERB, VerbForm=Part, Tense=Past>
+    negative: not/n't
 - name: Ditransitive indirect objects
   kind: skill
   skill:

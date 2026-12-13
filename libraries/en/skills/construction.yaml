@@ -199,19 +199,17 @@ concept_sets:
   - id: put-noun-place
     text: <placement verb> <noun phrase> <locative complement>
     pattern: action -[obj]-> object; action -[obl|nmod]-> place; place -[case]-> preposition; action << object; object << preposition; preposition << place
-    action: <VERB, lemma=put|leave|keep|place|set>
-    object: <NOUN|PROPN|PRON>
-    place: <NOUN|PROPN>
-    preposition: <ADP>
     practice:
     - action
-    - object
     - preposition
-    - place
     slots:
       placement verb: action
       noun phrase: object
       locative complement: place
+    action: <VERB, lemma=put|leave|keep|place|set>
+    object: <NOUN|PROPN|PRON>
+    place: <NOUN|PROPN>
+    preposition: <ADP>
 - name: Everyday verb complements
   kind: skill
   skill:
@@ -279,7 +277,7 @@ concept_sets:
     slots:
       verb: action
   - id: hope-to-verb
-    text: hope to <action>
+    text: to <verb phrase>
     sense: after hope, use to and a base verb to name an action someone would like to do
     construction: en.verb-to-infinitive
     head: <VERB, lemma=hope>
@@ -1470,26 +1468,6 @@ concept_sets:
     - apology
     slots:
       clause: reason
-- name: Polite item requests with I would like
-  kind: skill
-  skill:
-    type: construction
-    name: Polite item requests with I would like
-  concepts:
-  - id: requesting-an-item-1
-    text: I would like <item>
-    sense: politely requesting a particular item
-    pattern: preference -[nsubj]-> subject; preference -[aux]-> modal; preference -[obj]-> item; subject << modal; modal << preference; preference << item
-    subject: I
-    modal: would
-    preference: like
-    item: <NOUN|PROPN|PRON>
-    practice:
-    - subject
-    - modal
-    - preference
-    slots:
-      item: item
 - name: Short present-tense answers with do and don't
   kind: skill
   skill:
@@ -1524,27 +1502,3 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     auxiliary: do
     negative: n't
-- name: Polite action desires with I would like to
-  kind: skill
-  skill:
-    type: construction
-    name: Polite action desires with I would like to
-  concepts:
-  - id: i-would-like-to-verb
-    text: I would like to <verb phrase>
-    sense: politely introducing a desired action
-    pattern: desire -[nsubj]-> speaker; desire -[aux]-> modal; desire -[xcomp]-> action; action -[mark]-> to; speaker << modal; modal << desire; desire << to; to << action
-    speaker: I
-    modal: would
-    desire: like
-    to: to
-    action: <VERB, VerbForm=Inf>
-    aliases:
-    - i-would-like-to-verb-2
-    practice:
-    - speaker
-    - modal
-    - desire
-    - to
-    slots:
-      verb phrase: action
