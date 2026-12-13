@@ -777,3 +777,37 @@ def test_role_play_example_scenario_roundtrip_preview_and_addressing(
     repo.save_task_file_document(doc)
     issues = validate_task_files(resolve_level_context(courses_root / "mx-rp"))
     assert "task-role-play-example-turn-dense" in {i.rule for i in issues}
+
+
+def test_replacing_inventory_keeps_stable_ids_in_existing_lesson_targets(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _setup_isolated_workspace(tmp_path, monkeypatch)
+    created = _run("create_course", {
+        "course_id": "mx-days", "name": "Days", "track": "es-mx",
+        "language": "es-mx", "level": "a1", "uses_library": "es-mx@^1.0",
+    })
+    assert created["ok"]
+    course = {"course": "mx-days", "level": "a1"}
+    source = _run("get_course_inventory", course)
+    groups = source["source"]["concept_sets"]
+    word = next(item for group in groups if group.get("kind") == "lexical"
+                for item in group["concepts"] if isinstance(item, dict) and item.get("id"))
+    task = _run("apply_create_task", {
+        **course,
+        "task": {
+            "id": "mx-days.a1.first", "outcome": "describe a day",
+            "lessons": [{"type": "core", "title": "Mi día.", "concepts": [word["id"]]}],
+        },
+    })
+    assert task["ok"], task
+    before = _run("get_course_inventory", course)
+    groups.append({
+        "name": "Guests", "kind": "lexical", "support_only": True,
+        "concepts": [{"id": "guest", "text": "Sofía", "sense": "nombre de una persona", "pos": "noun"}],
+    })
+    replaced = _run("apply_replace_course_inventory", {
+        **course, "language": "es-mx", "expected_content_hash": before["content_hash"], "concept_sets": groups,
+    })
+    assert replaced["ok"], replaced.get("blockers")
+    assert replaced["inventory_changes"]["removed"]["concepts"] == []

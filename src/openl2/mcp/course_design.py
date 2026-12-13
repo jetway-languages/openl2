@@ -7741,6 +7741,16 @@ def _compact_inventory_failure(
     return response
 
 
+def _preserve_inventory_identity(
+    source: CourseInventoryAuthoringSource, current: CourseInventoryAuthoringSource,
+) -> CourseInventoryAuthoringSource:
+    """Keep library ID mode and closure facts that are intentionally absent from the client schema."""
+    return source.model_copy(update={
+        "stable_ids": current.stable_ids,
+        "closure_baseline_edges": current.closure_baseline_edges,
+    })
+
+
 def _apply_inventory_source(
     workspace: CourseWorkspace,
     source: CourseInventoryAuthoringSource,
@@ -7750,6 +7760,7 @@ def _apply_inventory_source(
     include_inventory: bool = False,
 ) -> JSON:
     previous_source = load_target_course_inventory(workspace.course_dir / "concepts.yaml")
+    source = _preserve_inventory_identity(source, previous_source)
     return _execute_inventory_mutation(
         workspace,
         previous_source,
@@ -8395,6 +8406,7 @@ def apply_revise_course_inventory(
     if conflict is not None:
         return conflict
     previous_source = load_target_course_inventory(workspace.course_dir / "concepts.yaml")
+    source = _preserve_inventory_identity(source, previous_source)
     replacements = list(reference_replacements or [])
     try:
         canonical_replacements = _canonical_reference_replacements(previous_source, source, replacements)
