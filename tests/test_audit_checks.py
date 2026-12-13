@@ -492,6 +492,7 @@ def test_level_review_uses_role_play_goals_instead_of_example_answers(tmp_path: 
       - {role: interlocutor, text: Are you new here?}
       - role: learner
         expect: I am Sam. What is your name?
+        expect_annotated_text: '[I am](concept:hello) Sam. What is your name?'
         achieved_goals: [Introduce yourself., Ask a question.]
 """)
     level_id = audit_checks_module.level_check_id("a1")
@@ -501,7 +502,9 @@ def test_level_review_uses_role_play_goals_instead_of_example_answers(tmp_path: 
     assert "Ask a question." in evidence and "Are you new here?" in evidence
     assert "Private partner instructions — reviewer only" in evidence
     assert "I am Sam." not in evidence
-    path.write_text(path.read_text().replace("I am Sam.", "I am Maria."))
+    course_review = prepare_audit_check(course, audit_checks_module.course_check_id())
+    assert course_review.content.context["tasks"][0]["practice_mentions"] == {"illustrative_reply": [1]}
+    path.write_text(path.read_text().replace("Sam.", "Maria."))
     assert prepare_audit_check(course, level_id).revision == prepared.revision
 
 
@@ -904,6 +907,13 @@ def test_course_health_preserves_prior_level_teaching_for_synthetic_audit_paths(
     assert [task["task"] for task in prepared.content.context["tasks"]] == [
         "closure.a1.foundation", "closure.a2.reuse", "closure.a2.reteach",
     ]
+    targets = {item["text"]: item["id"] for item in prepared.content.context["targets"]}
+    reuse = prepared.content.context["tasks"][1]
+    assert targets["a"] not in reuse["core_target_ids"]
+    assert reuse["practice_mentions"] == {
+        "core_utterance": sorted(targets[key] for key in "abcde"),
+        "perform_reply": sorted(targets[key] for key in "bcd"),
+    }
     for check_id in (audit_checks_module.course_check_id(), audit_checks_module.level_check_id("a2")):
         check = prepare_audit_check(course, check_id)
         submit_audit_result(course, AuditCheckResult(check_id=check_id, expected_revision=check.revision))

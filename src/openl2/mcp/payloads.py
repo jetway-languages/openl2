@@ -1035,6 +1035,15 @@ class AuditTaskValue(WireModel):
     targets: list[AuditTarget]
 
 
+class AuditPracticeMentions(WireModel):
+    core_utterance: list[int] | None = None
+    perform_reply: list[int] | None = None
+    illustrative_reply: list[int] | None = None
+    partner: list[int] | None = None
+    passage: list[int] | None = None
+    recording: list[int] | None = None
+
+
 class AuditSequenceTask(WireModel):
     task: str
     outcome: str
@@ -1050,6 +1059,7 @@ class AuditSequenceTask(WireModel):
     unmet_prerequisite_target_ids: list[int]
     unmet_prerequisite_concept_set_ids: list[int]
     core_target_ids: list[int] | None = None
+    practice_mentions: AuditPracticeMentions | None = None
     position: int | None = None
     level: str | None = None
     level_position: int | None = None

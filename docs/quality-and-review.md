@@ -41,6 +41,26 @@ When [reviewing the whole level](choosing-integrative-lessons.md#reviewing-the-w
   2. Call `submit_audit_results` to record findings (an empty findings list records a clean review).
   3. Any subsequent edit to a Concept, Lesson, or Exercise automatically marks only the affected checks stale.
 
+## Following a target across levels
+
+In a course audit, find the target’s numeric ID in `context.targets`.
+Find its introduction in `core_target_ids`, then follow the same ID through
+later tasks in `practice_mentions`. IDs are local to the prepared course
+review. A level review has its own numbering.
+
+For example, after teaching how to ask for a price, look for the learner
+asking again in a different shop. A price question in `partner` gives the
+learner a chance to understand it. A `perform_reply` asks the learner to
+produce it. An `illustrative_reply` shows one route through a Role Play.
+Check the goals and partner instructions to see whether a learner could
+finish without asking.
+
+This index follows explicit annotations. A Core utterance can contain a
+word outside the blank. A recording or passage can contain it without
+asking the learner to act on it. Writing and unscripted turns can invite
+reuse without specifying the words. Read the walkthrough before judging
+a gap or adding more practice.
+
 ## Reviewed annotation matches (MCP)
 
 When `task-text-partially-annotated` flags a surface match against an inventory Concept:

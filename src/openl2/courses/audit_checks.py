@@ -34,7 +34,7 @@ from .exercise_preview import (
 )
 from .inventory_models import GenuineSkill, TargetCourseInventory
 from .issues import Severity, ValidationIssue
-from .lesson_planning import compile_lesson_schedule
+from .lesson_planning import annotation_refs_in_payload, compile_lesson_schedule
 from .repository import LevelRepository
 from .target_authoring import load_course_inventory
 from .task_files import TaskDocument, TaskExercise, TaskLesson, TaskSource
@@ -397,6 +397,41 @@ def _target_catalog(inventory: TargetCourseInventory) -> dict[str, dict[str, Any
     return targets
 
 
+def _practice_mentions(document: TaskDocument, target_ids: dict[str, int]) -> dict[str, list[int]]:
+    """Index explicit annotated uses, including targets taught in other levels.
+
+    Keep illustrative Role Play answers separate from scheduled Perform turns.
+    An incidental mention in a Core utterance need not become its cloze.
+    """
+    mentions: dict[str, set[int]] = {}
+
+    def record(kind: str, payload: object) -> None:
+        ids = {target_ids[ref] for ref in annotation_refs_in_payload(payload) if ref in target_ids}
+        if ids:
+            mentions.setdefault(kind, set()).update(ids)
+
+    for lesson in document.lessons:
+        if lesson.type == "core":
+            for exercise in lesson.exercises:
+                if exercise.type == "utterance":
+                    record("core_utterance", exercise.model_dump(exclude_none=True))
+        elif lesson.type == "perform":
+            for turn in lesson.scenario.turns:
+                record("perform_reply" if turn.role == "learner" else "partner", turn.model_dump(exclude_none=True))
+        elif lesson.type == "role_play":
+            role = lesson.role_play
+            record("partner", {"annotated_text": role.annotated_text})
+            if role.example_scenario:
+                for turn in role.example_scenario.turns:
+                    if turn.role == "learner":
+                        record("illustrative_reply", turn.model_dump(exclude_none=True))
+        elif lesson.type == "reading":
+            record("passage", lesson.passage.model_dump(exclude_none=True))
+        elif lesson.type == "listening":
+            record("recording", [cue.model_dump(exclude_none=True) for cue in lesson.cues])
+    return {key: sorted(ids) for key, ids in mentions.items()}
+
+
 def _course_content(
     course: CourseWorkspace,
     inventory: TargetCourseInventory,
@@ -530,6 +565,7 @@ def _course_content(
                 "new_target_ids": [target_ids[ref] for ref in new_target_refs],
                 "new_target_count": len(new_target_refs),
                 "core_target_ids": [target_ids[ref] for ref in task["core_target_refs"]],
+                "practice_mentions": _practice_mentions(document, target_ids),
                 "concept_set_ids": [set_ids[key] for key in task["concept_set_refs"]],
                 "prerequisite_task_ids": list(dict.fromkeys(prerequisite_task_ids)),
                 "unmet_prerequisite_target_ids": unmet,
