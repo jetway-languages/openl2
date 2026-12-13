@@ -398,3 +398,11 @@ traceable. Identify moved tasks by ID in the register.
   installed English parsers attach the heads of “one-way” and “part-time”
   as compounds here. Check the lexical cue and article without claiming
   extra practice of the adjective construction.
+- Independently checked all three revised renderings. “He has short
+  hair” fits the subject pattern. The two compounds retain their
+  lexical clozes, meanings and articles. Reran sentence validation
+  against saved linguistic analyses and explicit occurrence segments
+  for all 16 A1 and 99 A2 pack exercises. No issues or unchecked
+  items remain. Verified the final course evidence and all four shared
+  inventory scopes against the independent recheck. No placement
+  or lexical changes since the last review.
