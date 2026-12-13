@@ -5,11 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from openl2.courses.analysis_store import TextLocation
+from openl2.courses.analysis_store import AnalysisStore, TextLocation
 from openl2.courses.annotation_validation import propose_annotations, validate_annotation
 from openl2.courses.course_progress import course_progress
+from openl2.courses.exercise_preview import build_exercise_preview_context, recall_opportunities
 from openl2.courses.learning_units import project_literal_range
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
+from openl2.courses.task_files import PresentationExercise
 from openl2.courses.task_material_text import concept_decomposition_parts
 from openl2.courses.text_context import text_context, text_context_session
 from openl2.courses.workspace import CourseWorkspace
@@ -302,3 +304,35 @@ def test_past_infinitive_complement_uses_its_governing_verb(a2, analyses):
     car = readings(a2, analyses["I started the car."])
     infinitive = a2[0].graph.resolve_ref("start-to-verb")
     assert car and all(infinitive not in candidate.concept_refs for candidate in car)
+
+
+def test_preview_projects_only_the_spoken_pronoun_from_a_shared_frame(course):
+    session, _ = course
+    pronouns = [f"subject-pronouns-{name}" for name in ("he", "she", "it")]
+    exercise = PresentationExercise(
+        type="presentation", id="P", presentation_concepts=pronouns,
+        annotated_text="[She is](concept:present-be-third-person) here.", explanation="Identify the speaker.",
+    )
+    context = build_exercise_preview_context(
+        [{"ref": ref} for ref in pronouns], [exercise], inventory=session.context.target_inventory,
+    )
+    option, = recall_opportunities(exercise, context)
+    assert option.ref == session.graph.resolve_ref("subject-pronouns-she")
+    assert (option.source, option.prompt, option.answer) == ("component", "_____ is here.", "She")
+
+
+def test_declared_adverb_order_can_overlap_a_present_perfect_annotation(a2):
+    session, _ = a2
+    exercise = PresentationExercise(
+        type="presentation", id="P", presentation_concepts=["frequency-after-auxiliary"],
+        annotated_text="[I have just finished](concept:present-perfect-have) the salad.",
+        explanation="Just comes after have.",
+    )
+    ctx = build_exercise_preview_context(
+        [{"ref": "frequency-after-auxiliary"}, {"ref": "present-perfect-have"}], [exercise],
+        inventory=session.context.target_inventory,
+        analysis_store=AnalysisStore(Path(__file__).resolve().parents[1] / "courses/cefr/en"),
+    )
+    option, = recall_opportunities(exercise, ctx)
+    assert option.ref == session.graph.resolve_ref("frequency-after-auxiliary")
+    assert (option.source, option.answer) == ("analysis", "have just finished")

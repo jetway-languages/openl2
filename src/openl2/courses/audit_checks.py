@@ -792,7 +792,7 @@ def _task_walkthrough_objects(
     ]
     targets = _task_targets(document, inventory)
     core_exercises = [ex for lesson in document.lessons if lesson.type == "core" for ex in lesson.exercises]
-    preview_ctx = build_exercise_preview_context(targets, core_exercises, inventory=inventory)
+    preview_ctx = build_exercise_preview_context(targets, core_exercises, inventory=inventory, analysis_store=analysis_store)
     for lesson in document.lessons:
         lesson_key = lesson_audit_key(lesson)
         objects.append(_lesson_object(level, document.task, lesson_key, lesson))

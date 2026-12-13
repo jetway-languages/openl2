@@ -15,9 +15,11 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from .analysis_store import AnalysisStore
-from .annotation_syntax import AnnotationNode
+from .annotation_syntax import AnnotationNode, decomposition_parts
+from .concept_occurrences import ConceptOccurrence, resolve_occurrence, select_surface
 from .dependency_patterns import match_dependencies
 from .inventory_models import CourseConceptReferenceResolver, TargetCourseInventory, explicit_support_only_concept_refs
+from .learning_units import lexical_literal_realizations, project_literal_range
 from .task_files import QuestionResponseSettings, TaskDocument, TaskExercise, TaskLesson, TaskScriptTurn
 from .task_material_text import normalize_course_concept_ref, parse_annotated_text, render_nodes
 from .vocab_packs import VocabPackDocument
@@ -30,7 +32,8 @@ REVIEW_BOUNDARY = (
 
 REALIZATION_WALKTHROUGH_NOTE = (
     "> " + REVIEW_BOUNDARY + " "
-    "The cloze preview blanks the words selected by a Skill’s `practice:` roles or an annotated lexical span. "
+    "Each target has a sample recall prompt when its answer can be located. "
+    "Try the blank before reading the answer. Check whether the remaining context is enough or an L1 cue is needed. "
     "Hint inputs and expected replies are shown for review. An application may use a translation as a cue "
     "or let the learner respond to the partner directly."
 )
@@ -127,6 +130,17 @@ def _inventory_catalog(
     ud_refs: set[str] = set()
     skill_defs: dict[str, Any] = {}
     decomp_children: dict[str, frozenset[str]] = {}
+
+    def record_parts(ref: str, text: str, decomposition: str | None) -> None:
+        try:
+            parts = decomposition_parts(text, decomposition, resolve_ref, ref)
+        except ValueError:
+            # Invalid decompositions belong in validation, never as evidence for a blank.
+            return
+        if parts:
+            catalog[ref]["parts"] = tuple(part for part in parts if not part.expanded)
+            decomp_children[ref] = frozenset(part.ref for part in parts)
+
     for concept in inventory.concepts:
         ref = f"concept:{concept.key}"
         catalog[ref] = {
@@ -136,11 +150,7 @@ def _inventory_catalog(
             **({"sense": concept.sense} if concept.sense else {}),
             **({"pos": str(concept.pos.value if hasattr(concept.pos, "value") else concept.pos)} if concept.pos else {}),
         }
-        decomp = getattr(concept, "decomposition", None)
-        if isinstance(decomp, str) and decomp.strip():
-            children = _resolved_refs_in_annotated(decomp, resolve_ref) - {ref}
-            if children:
-                decomp_children[ref] = frozenset(children)
+        record_parts(ref, concept.text, concept.decomposition)
     for skill in inventory.skills:
         for skill_concept in skill.concepts:
             ref = f"concept:{skill.key}.{skill_concept.key}"
@@ -156,11 +166,7 @@ def _inventory_catalog(
                 skill_defs[ref] = skill_concept
                 if not skill_concept.explicit_annotation_required:
                     ud_refs.add(ref)
-            decomp = getattr(skill_concept, "decomposition", None)
-            if isinstance(decomp, str) and decomp.strip():
-                children = _resolved_refs_in_annotated(decomp, resolve_ref) - {ref}
-                if children:
-                    decomp_children[ref] = frozenset(children)
+            record_parts(ref, skill_concept.text, skill_concept.decomposition)
     return catalog, frozenset(ud_refs), skill_defs, decomp_children
 
 
@@ -242,15 +248,79 @@ def _resolved_refs_in_annotated(annotated: str | None, resolve_ref: Callable[[st
     return {resolved for _, _, _, _, resolved in spans}
 
 
-def _resolved_refs_in_occurrences(occurrences: Any, resolve_ref: Callable[[str], str]) -> set[str]:
-    if not occurrences:
-        return set()
-    refs: set[str] = set()
-    for item in occurrences:
-        raw_ref = getattr(item, "concept_ref", None)
-        if isinstance(raw_ref, str) and raw_ref:
-            refs.add(resolve_ref(raw_ref))
-    return refs
+RecallSource = Literal["annotation", "component", "occurrence", "analysis", "presentation"]
+
+
+@dataclass(frozen=True)
+class RecallOpportunity:
+    ref: str
+    segments: tuple[tuple[int, int], ...]
+    prompt: str
+    answer: str
+    whole_response: bool
+    source: RecallSource
+    variable_answer: bool
+
+    @property
+    def visible_answer(self) -> bool:
+        # A second occurrence may model a response deliberately. Flag it for review.
+        return len(self.segments) == 1 and bool(
+            re.search(r"(?<!\w)" + re.escape(self.answer) + r"(?!\w)", self.prompt, re.IGNORECASE)
+        )
+
+
+def _realized_spans(
+    nodes: list[str | AnnotationNode],
+    occurrences: Sequence[ConceptOccurrence],
+    context: ExercisePreviewContext | None,
+) -> list[tuple[str, tuple[tuple[int, int], ...], RecallSource]]:
+    """Only credit components whose literal actually occurs on this branch."""
+    resolve = context.resolve_ref if context else normalize_course_concept_ref
+    text = render_nodes(nodes)
+    _, spans = _collect_positioned_spans(nodes, resolve)
+    result: list[tuple[str, tuple[tuple[int, int], ...], RecallSource]] = [
+        (ref, ((start, end),), "annotation") for start, end, _, _, ref in spans
+    ]
+    for occurrence in occurrences:
+        try:
+            node, selected = resolve_occurrence(nodes, occurrence)
+        except ValueError:
+            # Validation reports stale offsets. Never mask unrelated words in their place.
+            continue
+        result.append((resolve(node.ref), selected.source_ranges(0, len(selected.text)), "occurrence"))
+    if not context:
+        return result
+
+    seen = {(ref, ranges) for ref, ranges, _ in result}
+    # Iterating the appended components also projects nested decompositions.
+    for ref, ranges, _ in result:
+        entry = context.catalog.get(ref, {})
+        parts = entry.get("parts")
+        if not parts:
+            continue
+        surface = select_surface(text, ranges)
+        positions = {pos: i for i, pos in enumerate(surface.positions) if pos is not None}
+        children = tuple(
+            (child, positions[start], positions[end - 1] + 1)
+            for start, end, _, _, child in spans
+            if start < end and all(pos in positions for pos in range(start, end))
+        )
+        alignments = lexical_literal_realizations(
+            tuple((p.ref, p.start, p.end) for p in parts), children,
+            frozenset(child for child, _, _ in children if context.catalog.get(child, {}).get("kind") == "lexical"),
+        )
+        for part in parts:
+            projected = project_literal_range(
+                entry["text"], surface.text, part.start, part.end,
+                language=context.language, literal_realizations=alignments,
+            )
+            if projected is None:
+                continue
+            child_ranges = surface.source_ranges(*projected)
+            if child_ranges and (part.ref, child_ranges) not in seen:
+                seen.add((part.ref, child_ranges))
+                result.append((part.ref, child_ranges, "component"))
+    return result
 
 
 def _merge_adjacent_segments(plain_text: str, segments: Sequence[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -369,7 +439,7 @@ def resolve_practice_segments_for_ref(
         return []
     practice_roles = set(getattr(definition, "practice", ()) or ())
     match = matches[0]
-    if hint_span is not None and len(matches) > 1:
+    if hint_span is not None:
         h_start, h_end = hint_span
         for cand in matches:
             cand_start = min(b.start for b in cand.bindings)
@@ -377,6 +447,8 @@ def resolve_practice_segments_for_ref(
             if cand_end > h_start and cand_start < h_end:
                 match = cand
                 break
+        else:
+            return []
     chosen_bindings = [b for b in match.bindings if b.role in practice_roles] if practice_roles else list(match.bindings)
     if not chosen_bindings:
         chosen_bindings = list(match.bindings)
@@ -467,109 +539,100 @@ def _matched_focus_ud_refs(
     return matched
 
 
-def _derive_utterance_realization_fields(
-    annotated_text: str,
-    context: ExercisePreviewContext | None,
-    *,
-    concept_occurrences: Any = None,
-) -> list[PreviewField]:
-    resolve_ref = context.resolve_ref if context is not None else normalize_course_concept_ref
-    try:
-        nodes = parse_annotated_text(annotated_text)
-    except ValueError:
-        return []
-    plain_text = render_nodes(nodes)
-    _, spans = _collect_positioned_spans(nodes, resolve_ref)
+def recall_opportunities(
+    exercise: TaskExercise, context: ExercisePreviewContext | None,
+) -> list[RecallOpportunity]:
+    """Project each independent answer without choosing a schedule or generating an L1 cue."""
+    resolve = context.resolve_ref if context else normalize_course_concept_ref
+    targets = context.focus_targets if context else {}
+    text = _plain(exercise.text, exercise.annotated_text)
+    nodes = parse_annotated_text(exercise.annotated_text) if exercise.annotated_text else [text]
+    spans = _realized_spans(nodes, exercise.concept_occurrences or (), context)
+    selected = set(targets)
+    if exercise.type == "presentation":
+        declared = {resolve(r) for r in exercise.presentation_concepts}
+        selected = declared & selected if selected else declared
+        if not spans and len(declared) == 1:
+            ref = next(iter(declared))
+            label = (targets.get(ref) or {}).get("text")
+            if label and text.strip(" .!?。？！").casefold() == label.casefold():
+                spans.append((ref, ((0, len(text)),), "presentation"))
 
-    focus_targets = context.focus_targets if context is not None else {}
-    catalog = context.catalog if context is not None else {}
-    explanations = context.presentation_explanations if context is not None else {}
-    explanation_ids = context.presentation_explanation_ids if context is not None else {}
-
-    # Build candidate (segments, raw_ref, resolved_ref, source_kind) tuples.
-    candidates: list[tuple[list[tuple[int, int]], str, str]] = []
-    seen_refs: set[str] = set()
-
-    # 1. Focus targets matched via explicit brackets (refined by Skill practice: roles when available)
-    if focus_targets:
-        for start, end, _surface, raw_ref, resolved_ref in spans:
-            if resolved_ref not in focus_targets:
-                continue
-            practice_segs = resolve_practice_segments_for_ref(plain_text, resolved_ref, context, hint_span=(start, end))
-            segs = practice_segs if practice_segs else [(start, end)]
-            candidates.append((segs, raw_ref, resolved_ref))
-            seen_refs.add(resolved_ref)
-
-        # 2. Unbracketed UD-pattern focus targets matched via saved analysis + practice: roles
-        for resolved_ref in focus_targets:
-            if resolved_ref in seen_refs:
-                continue
-            if context is not None and resolved_ref not in context.ud_pattern_refs:
-                continue
-            practice_segs = resolve_practice_segments_for_ref(plain_text, resolved_ref, context)
-            if practice_segs and not _span_covered_by_competing_explicit_annotation(practice_segs, resolved_ref, spans, context):
-                candidates.append((practice_segs, resolved_ref, resolved_ref))
-                seen_refs.add(resolved_ref)
-
-        # 3. Explicit concept_occurrences segments for focus targets if still not found
-        if concept_occurrences:
-            for occ in concept_occurrences:
-                raw_ref = getattr(occ, "concept_ref", None)
-                if not isinstance(raw_ref, str) or not raw_ref:
-                    continue
-                resolved_ref = resolve_ref(raw_ref)
-                if resolved_ref not in focus_targets or resolved_ref in seen_refs:
-                    continue
-                occ_segs = [(s.start, s.end) for s in (getattr(occ, "segments", None) or [])]
-                if occ_segs:
-                    candidates.append((_merge_adjacent_segments(plain_text, occ_segs), raw_ref, resolved_ref))
-                    seen_refs.add(resolved_ref)
-
-    # 4. Fallback when no focus target matched: non-full-utterance inline spans (refined by practice: roles)
-    if not candidates and spans:
-        fallback_all: list[tuple[list[tuple[int, int]], str, str]] = []
-        for start, end, _surface, raw_ref, resolved_ref in spans:
-            if context is not None and resolved_ref in context.support_only_refs:
-                continue
-            practice_segs = resolve_practice_segments_for_ref(plain_text, resolved_ref, context, hint_span=(start, end))
-            segs = practice_segs if practice_segs else [(start, end)]
-            fallback_all.append((segs, raw_ref, resolved_ref))
-        partial = [item for item in fallback_all if not is_full_utterance_blank(plain_text, item[0])]
-        candidates = partial[:2] if partial else fallback_all[:1]
-
-    if not candidates:
-        return []
-
-    analysis = None
-    if context is not None and context.analysis_store is not None and plain_text:
-        analysis = context.analysis_store.resolve(context.language, plain_text).analysis
-
-    deduped: list[tuple[list[tuple[int, int]], str, str]] = []
-    seen_keys: set[tuple[tuple[tuple[int, int], ...], str]] = set()
-    for segs, raw_ref, resolved_ref in candidates:
-        snapped_segs = snap_segments_to_word_boundaries(plain_text, segs, analysis=analysis)
-        if not snapped_segs:
+    candidates = []
+    for ref, ranges, source in spans:
+        if (selected or targets) and ref not in selected:
             continue
-        key = (tuple(snapped_segs), resolved_ref)
-        if key not in seen_keys:
-            seen_keys.add(key)
-            deduped.append((snapped_segs, raw_ref, resolved_ref))
+        if context and ref in context.support_only_refs:
+            continue
+        practice = resolve_practice_segments_for_ref(
+            text, ref, context, hint_span=(ranges[0][0], ranges[-1][1])
+        ) if len(ranges) == 1 else []
+        candidates.append((ref, practice or ranges, source))
+    if context and selected:
+        explicit = _collect_positioned_spans(nodes, resolve)[1]
+        found = {ref for ref, _, _ in candidates}
+        for ref in targets:
+            if ref not in selected or ref in found or ref not in context.ud_pattern_refs:
+                continue
+            segments = resolve_practice_segments_for_ref(text, ref, context)
+            # A declared presentation target can overlap a different construction
+            # (e.g. adverb placement inside the present perfect).
+            if segments and (
+                exercise.type == "presentation"
+                or not _span_covered_by_competing_explicit_annotation(segments, ref, explicit, context)
+            ):
+                candidates.append((ref, segments, "analysis"))
 
+    analysis = context.analysis_store.resolve(context.language, text).analysis if context and context.analysis_store else None
+    result = []
+    seen = set()
+    for ref, ranges, source in candidates:
+        segments = tuple(snap_segments_to_word_boundaries(text, ranges, analysis=analysis))
+        if not segments or (ref, segments) in seen or not any(_WORD_CHAR_RE.search(text[a:b]) for a, b in segments):
+            continue
+        seen.add((ref, segments))
+        prompt, answer = _render_segmented_cloze(text, segments)
+        skill = (targets.get(ref) or {}).get("skill") or {}
+        result.append(RecallOpportunity(
+            ref, segments, prompt, answer, is_full_utterance_blank(text, segments), source,
+            isinstance(skill, dict) and skill.get("type") in {"syntax", "clause_linking"},
+        ))
+    return result
+
+
+def _recall_fields(exercise: TaskExercise, context: ExercisePreviewContext | None) -> list[PreviewField]:
+    opportunities = recall_opportunities(exercise, context)
+    fields: list[PreviewField] = []
+    if context and exercise.type == "presentation":
+        declared = {context.resolve_ref(ref) for ref in exercise.presentation_concepts}
+        missing = declared - {option.ref for option in opportunities}
+        if missing:
+            fields.append(PreviewField(
+                label="Missing target span", text=", ".join(sorted(missing)),
+                audience="reviewer", source_path="presentation_concepts",
+            ))
+    if not opportunities:
+        return fields
+    focus_targets = context.focus_targets if context else {}
+    catalog = context.catalog if context else {}
+    explanations = context.presentation_explanations if context else {}
+    explanation_ids = context.presentation_explanation_ids if context else {}
     cloze_parts: list[str] = []
     seen_clozes: set[tuple[str, str]] = set()
     hint_parts: list[str] = []
-    for segs, raw_ref, resolved_ref in deduped:
+    for option in opportunities:
+        resolved_ref = option.ref
         target_info = focus_targets.get(resolved_ref) or catalog.get(resolved_ref) or {}
-        concept_label = str(target_info.get("text") or raw_ref)
+        concept_label = str(target_info.get("text") or resolved_ref)
         sense = str(target_info.get("sense") or "")
         skill_info = target_info.get("skill")
         skill_name = str(skill_info.get("name") or "") if isinstance(skill_info, dict) else ""
-        cloze_sentence, answer_text = _render_segmented_cloze(plain_text, segs)
+        cloze_sentence, answer_text = option.prompt, option.answer
 
         cloze_key = (cloze_sentence, answer_text)
         if cloze_key not in seen_clozes:
             seen_clozes.add(cloze_key)
-            if is_full_utterance_blank(plain_text, segs):
+            if option.whole_response:
                 cloze_parts.append(
                     f"Full-utterance production (`{answer_text}` covers all word tokens)"
                 )
@@ -584,6 +647,12 @@ def _derive_utterance_realization_fields(
         else:
             concept_desc += " (Concept sense/gloss)"
 
+        if option.source in {"component", "analysis", "occurrence"}:
+            concept_desc += f" ({option.source})"
+        if option.visible_answer:
+            concept_desc += " (answer also visible in the prompt)"
+        if option.variable_answer:
+            concept_desc += " (possible mask only, verify the generated completion)"
         expl_text = explanations.get(resolved_ref)
         if context is not None and expl_text:
             ex_id = explanation_ids.get(resolved_ref, "presentation")
@@ -598,9 +667,9 @@ def _derive_utterance_realization_fields(
             f"blanked `{answer_text}` + {concept_desc} + {explanation_desc} + optional sentence translation"
         )
 
-    return [
+    fields.extend([
         PreviewField(
-            label="Derived cloze",
+            label="Recall from presentation" if exercise.type == "presentation" else "Derived cloze",
             text=" · ".join(cloze_parts),
             format="inline_code",
             audience="reviewer",
@@ -613,11 +682,22 @@ def _derive_utterance_realization_fields(
             audience="reviewer",
             source_path="annotated_text",
         ),
-    ]
+    ])
+    by_mask: dict[tuple[tuple[int, int], ...], list[str]] = {}
+    for option in opportunities:
+        by_mask.setdefault(option.segments, []).append(option.ref)
+    for refs in by_mask.values():
+        if len(refs) > 1:
+            fields.append(PreviewField(
+                label="Shared blank", audience="reviewer", source_path="annotated_text",
+                text=f"{', '.join(refs)}. Check that each target can be cued and reviewed separately.",
+            ))
+    return fields
 
 
 def _turn_fields(turns: list[TaskScriptTurn], prefix: str = "", *, is_perform: bool = False) -> list[PreviewField]:
     fields: list[PreviewField] = []
+    preceding_partner: list[str] = []
     for index, turn in enumerate(turns):
         path = f"{prefix}turns.{index}"
         learner = turn.role.casefold() == "learner" or turn.expect is not None or turn.expect_annotated_text is not None
@@ -630,6 +710,12 @@ def _turn_fields(turns: list[TaskScriptTurn], prefix: str = "", *, is_perform: b
                 text=reply_text,
                 source_path=f"{path}.expect",
             ))
+            if preceding_partner and re.findall(r"\w+", reply_text.casefold()) == preceding_partner:
+                fields.append(PreviewField(
+                    label="Repeated reply", audience="reviewer", source_path=f"{path}.expect",
+                    text="What does repeating the partner’s words accomplish here? Check for confirmation or repair.",
+                ))
+            preceding_partner = []
             learner_annotated = turn.expect_annotated_text if has_expect else turn.annotated_text
             if learner_annotated:
                 fields.append(PreviewField(
@@ -639,6 +725,7 @@ def _turn_fields(turns: list[TaskScriptTurn], prefix: str = "", *, is_perform: b
                     source_path=f"{path}.{'expect_annotated_text' if has_expect else 'annotated_text'}",
                 ))
         else:
+            preceding_partner = re.findall(r"\w+", _plain(turn.text, turn.annotated_text).casefold())
             role_lower = turn.role.casefold()
             if is_perform:
                 speaker_label = "Partner" if role_lower == "partner" else f"Partner ({turn.role})"
@@ -676,28 +763,13 @@ def preview_exercise(
             label="Explanation", text=exercise.explanation or "Not authored.", format="inline_code",
             source="authored" if exercise.explanation else "unavailable", source_path="explanation",
         ))
-        if exercise.annotated_text:
-            fields.append(PreviewField(
-                label="Annotated spans",
-                text=exercise.annotated_text,
-                audience="reviewer",
-                source_path="annotated_text",
-            ))
-    else:
-        if exercise.annotated_text:
-            fields.append(PreviewField(
-                label="Annotated spans",
-                text=exercise.annotated_text,
-                audience="reviewer",
-                source_path="annotated_text",
-            ))
-            fields.extend(
-                _derive_utterance_realization_fields(
-                    exercise.annotated_text,
-                    context,
-                    concept_occurrences=getattr(exercise, "concept_occurrences", None),
-                )
-            )
+    if exercise.annotated_text:
+        fields.append(PreviewField(
+            label="Annotated spans", text=exercise.annotated_text,
+            audience="reviewer", source_path="annotated_text",
+        ))
+    if exercise.type == "utterance" or context:
+        fields.extend(_recall_fields(exercise, context))
     return ExercisePreview(title="Presentation" if exercise.type == "presentation" else "Utterance", fields=fields)
 
 
@@ -821,7 +893,6 @@ def _collect_integrative_coverage(
     context: ExercisePreviewContext,
 ) -> _IntegrativeCoverage:
     resolve_ref = context.resolve_ref
-    decomp = context.decomposition_children
     input_counts: dict[str, int] = {}
     scripted_production_counts: dict[str, int] = {}
     role_play_example_counts: dict[str, int] = {}
@@ -829,17 +900,11 @@ def _collect_integrative_coverage(
     has_productive_integrative = False
 
     def _collect_text_refs(annotated: str | None, plain: str | None, occurrences: Any = None) -> set[str]:
-        explicit_spans: list[tuple[int, int, str, str, str]] = []
-        if annotated:
-            try:
-                _, explicit_spans = _collect_positioned_spans(parse_annotated_text(annotated), resolve_ref)
-            except ValueError:
-                explicit_spans = []
-        refs = {s_ref for _, _, _, _, s_ref in explicit_spans} | _resolved_refs_in_occurrences(occurrences, resolve_ref)
         resolved_plain = _plain(plain, annotated)
-        if resolved_plain:
-            refs |= _matched_focus_ud_refs(resolved_plain, context, explicit_spans=explicit_spans)
-        return _expand_decompositions(refs, decomp)
+        nodes = parse_annotated_text(annotated) if annotated else [resolved_plain]
+        _, explicit_spans = _collect_positioned_spans(nodes, resolve_ref)
+        refs = {ref for ref, _, _ in _realized_spans(nodes, occurrences or (), context)}
+        return refs | _matched_focus_ud_refs(resolved_plain, context, explicit_spans=explicit_spans)
 
     def _bump(bucket: dict[str, int], refs: set[str]) -> None:
         for ref in refs:
@@ -901,15 +966,15 @@ def _collect_integrative_coverage(
                 for choice in q.choices:
                     q_refs |= _collect_text_refs(choice.annotated_text, choice.text)
                 _bump(input_counts, q_refs)
-                _bump(
-                    scripted_production_counts,
-                    _collect_text_refs(q.reference_answer.annotated_text, q.reference_answer.text),
-                )
+                if q.response_language == "target" and not q.choices:
+                    _bump(scripted_production_counts, _collect_text_refs(
+                        q.reference_answer.annotated_text, q.reference_answer.text,
+                    ))
         elif lesson.type == "writing":
             has_productive_integrative = True
             for block in lesson.support_blocks:
                 _bump(
-                    scripted_production_counts,
+                    input_counts,
                     _collect_text_refs(block.annotated_text, block.text, getattr(block, "concept_occurrences", None)),
                 )
     return _IntegrativeCoverage(
@@ -929,41 +994,35 @@ def _format_surface_coverage_section(
     integrative: _IntegrativeCoverage | None = None,
 ) -> str:
     resolve_ref = context.resolve_ref
-    decomp = context.decomposition_children
     intro_counts: dict[str, int] = {}
     utterance_counts: dict[str, int] = {}
     intro_texts: dict[str, set[str]] = {}
     distinct_utterance_texts: dict[str, set[str]] = {}
-    for exercise in exercises:
+    evidence: dict[str, list[tuple[str, str, RecallOpportunity]]] = {}
+    answers: dict[str, set[str]] = {}
+    missing: dict[str, list[str]] = {}
+    for index, exercise in enumerate(exercises):
         plain = _plain(exercise.text, exercise.annotated_text).strip().casefold()
-        explicit_spans: list[tuple[int, int, str, str, str]] = []
-        if exercise.annotated_text:
-            try:
-                _, explicit_spans = _collect_positioned_spans(parse_annotated_text(exercise.annotated_text), resolve_ref)
-            except ValueError:
-                explicit_spans = []
-        annotated_refs = {s_ref for _, _, _, _, s_ref in explicit_spans} | _resolved_refs_in_occurrences(
-            getattr(exercise, "concept_occurrences", None), resolve_ref
-        )
-        if plain:
-            annotated_refs |= _matched_focus_ud_refs(
-                _plain(exercise.text, exercise.annotated_text), context, explicit_spans=explicit_spans
-            )
-        expanded_refs = _expand_decompositions(annotated_refs, decomp)
+        options = recall_opportunities(exercise, context)
+        key = exercise.id or str(index + 1)
+        refs = {o.ref for o in options}
         if exercise.type == "presentation":
-            declared = {resolve_ref(ref) for ref in exercise.presentation_concepts}
-            counted_intros = declared if declared else expanded_refs
-            for ref in counted_intros:
+            for ref in {resolve_ref(raw) for raw in exercise.presentation_concepts} - refs:
+                missing.setdefault(ref, []).append(key)
+        for option in options:
+            evidence.setdefault(option.ref, []).append((exercise.type, key, option))
+            if not option.whole_response:
+                answers.setdefault(option.prompt.casefold(), set()).add(option.answer.casefold())
+        for ref in refs:
+            if exercise.type == "presentation":
                 intro_counts[ref] = intro_counts.get(ref, 0) + 1
-                if plain:
-                    intro_texts.setdefault(ref, set()).add(plain)
-        else:
-            for ref in expanded_refs:
+                intro_texts.setdefault(ref, set()).add(plain)
+            else:
                 utterance_counts[ref] = utterance_counts.get(ref, 0) + 1
-                if plain:
-                    distinct_utterance_texts.setdefault(ref, set()).add(plain)
+                distinct_utterance_texts.setdefault(ref, set()).add(plain)
 
     lines: list[str] = []
+    prompts: list[str] = []
     for target in targets:
         raw_ref = str(target.get("ref") or "")
         resolved = resolve_ref(raw_ref) if raw_ref else ""
@@ -999,14 +1058,52 @@ def _format_surface_coverage_section(
                 elif not is_ud and prod == 0 and inp == 0:
                     flags.append("0 integrative uses")
 
-        if is_ud:
-            note = " (UD-pattern Concept; unbracketed realizations also resolve via dependency parse)" if context.analysis_store is None else ""
-        else:
-            if utterances > 0 and transfer_count == 0:
-                flags.append("practice repeats intro verbatim (0 transfer utterances)")
-            note = f" — ⚠️ {'; '.join(flags)}" if flags else ""
+        if utterances and not transfer_count:
+            flags.append("practice repeats intro verbatim (0 transfer utterances)")
+        note = " — ⚠️ " + ", ".join(flags) if flags else ""
         lines.append(f"- `{label}`: {' · '.join(parts)}{note}")
-    return "**Target progression & surface coverage (reviewer only):**\n" + "\n".join(lines)
+        if resolved in missing:
+            lines.append(f"  - Missing target span in presentation {', '.join(missing[resolved])}.")
+        options = evidence.get(resolved, [])
+        if not options:
+            lines.append("  - No independent cloze found. Check the target span and any required runtime generation.")
+            continue
+        kind, key, example = min(options, key=lambda row: (
+            row[2].source == "analysis", row[2].visible_answer, row[2].whole_response, row[0] == "presentation",
+        ))
+        origin = "Reuse presentation" if kind == "presentation" else "Practice"
+        if example.whole_response:
+            cue = f"whole response `{example.answer}` needs a meaning cue or a partner turn"
+        else:
+            if example.prompt not in prompts:
+                prompts.append(example.prompt)
+            cue = f"`{example.prompt}` → `{example.answer}`"
+            others = answers[example.prompt.casefold()] - {example.answer.casefold()}
+            if others:
+                cue += ". Same prompt also takes " + ", ".join(f"`{a}`" for a in sorted(others))
+                cue += ". Give a meaning cue or accept alternatives"
+            if example.visible_answer:
+                cue += ". Answer also visible in the prompt"
+        skill = context.focus_targets.get(resolved, {}).get("skill")
+        if isinstance(skill, dict) and skill.get("type") == "word_order":
+            cue += ". Check whether the activity asks for ordering or recall"
+        if example.variable_answer:
+            cue += ". Verify the generated completion"
+        if example.source == "component":
+            cue += " (nested component)"
+        if example.source == "analysis":
+            cue += ". Inferred from analysis, verify the runtime target link"
+        lines.append(f"  - {origin} `{key}` · {cue}")
+
+    sections = []
+    if prompts:
+        sections.append("**Try the blanks before checking the targets (reviewer only)**\n" + "\n".join(
+            f"- {_markdown_text(prompt).replace(r'\_', '_')}" for prompt in prompts
+        ))
+    target_lines = "\n".join(_format_target_line(t) for t in targets)
+    sections.append(f"**Targets ({len(targets)}):**\n{target_lines}")
+    sections.append("**Target progression & surface coverage (reviewer only):**\n" + "\n".join(lines))
+    return "\n\n".join(sections)
 
 
 def preview_task_walkthrough(
@@ -1032,8 +1129,6 @@ def preview_task_walkthrough(
     if document.register_ != "neutral":
         sections.append(f"**Register:** {_markdown_text(document.register_)}")
     if targets:
-        target_lines = "\n".join(_format_target_line(t) for t in targets)
-        sections.append(f"**Targets ({len(targets)}):**\n{target_lines}")
         integrative = _collect_integrative_coverage(
             [lesson for lesson in document.lessons if lesson.type != "core"],
             context,
@@ -1078,8 +1173,6 @@ def preview_vocab_pack_walkthrough(
         REALIZATION_WALKTHROUGH_NOTE,
     ]
     if targets:
-        target_lines = "\n".join(_format_target_line(t) for t in targets)
-        sections.append(f"**Targets ({len(targets)}):**\n{target_lines}")
         sections.append(_format_surface_coverage_section(targets, pack.exercises, context))
     for index, exercise in enumerate(pack.exercises):
         ref = exercise.id or f"legacy:vocab_pack:{index}"

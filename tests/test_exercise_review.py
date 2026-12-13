@@ -6,6 +6,7 @@ from openl2.courses.exercise_preview import (
     REVIEW_BOUNDARY,
     build_exercise_preview_context,
     preview_exercise,
+    recall_opportunities,
     preview_task_walkthrough,
     preview_vocab_pack_walkthrough,
 )
@@ -407,3 +408,68 @@ def test_fallback_clozes_keep_support_names_visible_and_allow_shared_vocabulary(
     assert "Mary is at the _____." in md
     assert "_____ is at the cafe." not in md
     assert "blanked target: `Mary`" not in md
+
+
+def test_discontinuous_answer_preserves_the_intervening_object() -> None:
+    exercise = UtteranceExercise.model_validate({
+        "type": "utterance", "annotated_text": "Please turn the light off.",
+        "concept_occurrences": [{"concept_ref": "concept:turn-off", "segments": [
+            {"start": 7, "end": 11, "text": "turn"}, {"start": 22, "end": 25, "text": "off"},
+        ]}],
+    })
+    option, = recall_opportunities(exercise, None)
+    assert (option.prompt, option.answer, option.source) == ("Please _____ the light _____.", "turn / off", "occurrence")
+
+
+def test_review_distinguishes_independent_answers_from_shared_masks_and_leaks() -> None:
+    targets = [{"ref": "concept:box"}, {"ref": "concept:plural"}]
+    shared = UtteranceExercise(type="utterance", annotated_text="Two [[boxes](concept:box)](concept:plural).")
+    clean = UtteranceExercise(type="utterance", annotated_text="I need a [box](concept:box).")
+    leak = UtteranceExercise(type="utterance", annotated_text="One [box](concept:box) or a box each?")
+    ctx = build_exercise_preview_context(targets, [shared, clean, leak])
+    assert "Shared blank — reviewer only" in preview_exercise(shared, context=ctx).markdown()
+    assert "Shared blank" not in preview_exercise(clean, context=ctx).markdown()
+    assert "answer also visible" in preview_exercise(leak, context=ctx).markdown()
+    assert "answer also visible" not in preview_exercise(clean, context=ctx).markdown()
+
+
+def test_walkthrough_distinguishes_whole_response_cues_and_missing_recall() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "choose", "outcome": "Choose a drink.",
+        "lessons": [
+            {"type": "core", "title": "Choose", "concepts": ["yes", "tea", "coffee", "water"], "exercises": [
+                {"type": "presentation", "id": "P1", "presentation_concepts": ["concept:yes"],
+                 "annotated_text": "[Yes](concept:yes).", "explanation": "Agree."},
+                {"type": "presentation", "id": "P2", "presentation_concepts": ["concept:water"],
+                 "annotated_text": "Some [tea](concept:tea).", "explanation": "Ask for water."},
+                {"type": "utterance", "id": "U1", "annotated_text": "[Tea](concept:tea), please."},
+                {"type": "utterance", "id": "U2", "annotated_text": "[Coffee](concept:coffee), please."},
+            ]},
+            {"type": "perform", "scenario": {"turns": [
+                {"role": "server", "text": "What would you like to drink?"},
+                {"role": "learner", "expect_annotated_text": "[Water](concept:water), please."},
+            ]}},
+        ],
+    })
+    targets = [{"ref": "concept:" + word, "text": word} for word in ("yes", "tea", "coffee", "water")]
+    md = preview_task_walkthrough(doc, targets)
+    assert "Reuse presentation `P1` · whole response" in md
+    blind, _, key = md.partition("**Targets (")
+    assert "_____," in blind and "Coffee" not in blind and "Tea" not in blind
+    assert "Same prompt also takes" in key
+    assert "Missing target span in presentation P2" in md
+    assert md.count("No independent cloze found") == 1
+    assert "learner prod: 1" in md
+
+
+@pytest.mark.parametrize("reply,echo", [("Two tickets.", True), ("Yes, please.", False)])
+def test_dialogue_echo_is_a_review_question_only(reply: str, echo: bool) -> None:
+    lesson = PerformTaskLesson.model_validate({
+        "type": "perform", "scenario": {"turns": [
+            {"role": "partner", "text": "Two tickets?"}, {"role": "learner", "expect": reply},
+        ]},
+    })
+    review = review_integrative_lesson(lesson)
+    assert review is not None
+    assert any(f.label == "Repeated reply" and f.audience == "reviewer" for f in review.fields) == echo
+    assert [f.text for f in review.fields if f.audience == "learner"] == ["Two tickets?"]

@@ -719,6 +719,7 @@ def build_snapshot(path: Path | str, *, include_validation=True, include_evidenc
     source_path = Path(path).expanduser().resolve()
     course = _workspace_from_path(source_path)
     level_views = course.levels
+    analysis_store = AnalysisStore(course.course_dir)
     contexts = {level_name: level_view.context() for level_name, level_view in level_views.items()}
     first_context = next(iter(contexts.values()))
     issues, coverage = _validation_results(course, first_context) if include_validation else ([], split_linguistic_coverage([])[1])
@@ -868,10 +869,15 @@ def build_snapshot(path: Path | str, *, include_validation=True, include_evidenc
         vocab_pack_nodes: list[VocabPackViewNode] = []
         for vp_src in loaded_vocab_packs.packs:
             vp_doc = vp_src.document
+            pack_context = build_exercise_preview_context(
+                [{"ref": target.ref} for target in vp_doc.concepts], vp_doc.exercises,
+                inventory=contexts[level_name].target_inventory,
+                analysis_store=analysis_store,
+            )
             vp_exercises = _material_exercise_nodes(
                 {
                     "exercises": [
-                        {**ex.model_dump(exclude_none=True), "review": preview_exercise(ex)}
+                        {**ex.model_dump(exclude_none=True), "review": preview_exercise(ex, context=pack_context)}
                         for ex in vp_doc.exercises
                     ]
                 },
