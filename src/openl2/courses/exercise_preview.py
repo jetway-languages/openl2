@@ -38,6 +38,7 @@ REALIZATION_WALKTHROUGH_NOTE = (
     "Hint inputs and expected replies are shown for review."
 )
 
+_HAN_KANA_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]")
 _WORD_CHAR_RE = re.compile(r"\w", re.UNICODE)
 _SPACE_DELIMITED_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ\u0100-\u024F\u0370-\u03FF\u0400-\u04FF0-9]")
 
@@ -260,6 +261,7 @@ class RecallOpportunity:
     whole_response: bool
     source: RecallSource
     blank_source: Literal["authored", "projected", "inferred"]
+    repeated_surface: bool = False
 
     @property
     def variable_answer(self) -> bool:
@@ -268,6 +270,8 @@ class RecallOpportunity:
     @property
     def visible_answer(self) -> bool:
         # A second occurrence may model a response deliberately. Flag it for review.
+        if self.repeated_surface:
+            return True
         return len(self.segments) == 1 and bool(
             re.search(r"(?<!\w)" + re.escape(self.answer) + r"(?!\w)", self.prompt, re.IGNORECASE)
         )
@@ -588,10 +592,21 @@ def recall_opportunities(
                 candidates.append((ref, segments, "analysis"))
 
     analysis = context.analysis_store.resolve(context.language, text).analysis if context and context.analysis_store else None
+    # Tokenizers may group adjacent words in unspaced text (e.g. 考汉 in 考汉语).
+    # Trust the annotated boundaries there. For repeats, compare other realized
+    # spans or whole tokens, so the は inside はじめまして isn't a second topic particle.
+    unspaced = bool(_HAN_KANA_RE.search(text))
+    boundaries = set()
+    if unspaced:
+        boundaries.update(ranges[0] for _, ranges, _ in spans if len(ranges) == 1)
+        boundaries.update((tok.start, tok.end) for tok in getattr(analysis, "tokens", ()))
     result = []
     seen = set()
     for ref, ranges, source in candidates:
-        segments = tuple(snap_segments_to_word_boundaries(text, ranges, analysis=analysis))
+        exact = unspaced and (ref, ranges) in authored_spans and any(
+            _HAN_KANA_RE.search(text, start, end) for start, end in ranges
+        )
+        segments = tuple(snap_segments_to_word_boundaries(text, ranges, analysis=None if exact else analysis))
         if not segments or (ref, segments) in seen or not any(_WORD_CHAR_RE.search(text[a:b]) for a, b in segments):
             continue
         seen.add((ref, segments))
@@ -607,6 +622,10 @@ def recall_opportunities(
             blank_source = "inferred"
         result.append(RecallOpportunity(
             ref, segments, prompt, answer, is_full_utterance_blank(text, segments), source, blank_source,
+            repeated_surface=len(segments) == 1 and any(
+                (b <= segments[0][0] or a >= segments[0][1]) and text[a:b] == answer
+                for a, b in boundaries
+            ),
         ))
     return result
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 
 from openl2.courses.exercise_preview import (
@@ -516,3 +518,28 @@ def test_projected_clause_link_does_not_create_a_shared_blank() -> None:
     assert "Projected blank" in md and "Authored span" in md
     assert "Shared blank" not in md
     assert md.count("blanked `dem`") == 1
+
+
+@pytest.mark.parametrize(
+    ("text", "token", "answer", "prompt"),
+    [
+        ("明天[考](concept:target)汉语。", (2, 4), "考", "明天_____汉语。"),
+        ("これ[は](concept:target)本です。", (0, 3), "は", "これ_____本です。"),
+        ("She [work](concept:target)s.", (4, 9), "works", "She _____."),
+    ],
+)
+def test_recall_respects_explicit_unspaced_words_inside_analysis_tokens(text, token, answer, prompt) -> None:
+    exercise = UtteranceExercise(type="utterance", annotated_text=text)
+    analysis = SimpleNamespace(tokens=[SimpleNamespace(start=token[0], end=token[1])])
+    store = SimpleNamespace(resolve=lambda *_: SimpleNamespace(analysis=analysis))
+    ctx = build_exercise_preview_context([{"ref": "concept:target"}], [exercise], analysis_store=store)
+    option, = recall_opportunities(exercise, ctx)
+    assert (option.answer, option.prompt) == (answer, prompt)
+    assert option.blank_source == ("inferred" if answer == "works" else "authored")
+
+
+def test_repeat_in_unspaced_script_requires_a_separate_realization() -> None:
+    repeated = UtteranceExercise(type="utterance", annotated_text="我[叫](concept:name)王明。你[叫](concept:name)李月。")
+    embedded = UtteranceExercise(type="utterance", annotated_text="[はじめまして](concept:greet)。私[は](concept:topic)学生です。")
+    assert all(option.visible_answer for option in recall_opportunities(repeated, None))
+    assert not any(option.visible_answer for option in recall_opportunities(embedded, None))
