@@ -2,6 +2,7 @@ task: cefr.a1.it.dare-dati-alla-reception
 outcome: give a name and date of birth one item at a time during registration
 level_outcome_refs:
 - exchange-basic-personal-information
+- write-basic-information-or-message
 lessons:
 - type: core
   title: Il nome è Anna.
@@ -19,8 +20,7 @@ lessons:
     - aprile
     id: IT1-MES0-P2
     explanation: '`Aprile` is April. Keep day before month in a date.'
-    text: La data di nascita è tre aprile.
-    annotated_text: '[La data di nascita](concept:data-nascita) [è](concept:e-verbo) [tre](concept:tre) [aprile](concept:aprile).'
+    annotated_text: '[Tre](concept:tre) [aprile](concept:aprile).'
   - type: utterance
     id: IT1-MES0-U2
     text: È aprile.
@@ -30,8 +30,7 @@ lessons:
     - dicembre
     id: IT1-MES1-P4
     explanation: '`Dicembre` is December. Keep day before month in a date.'
-    text: La data di nascita è dieci dicembre.
-    annotated_text: '[La data di nascita](concept:data-nascita) [è](concept:e-verbo) [dieci](concept:dieci) [dicembre](concept:dicembre).'
+    annotated_text: '[Dieci](concept:dieci) [dicembre](concept:dicembre).'
   - type: utterance
     id: IT1-MES1-U4
     text: È dicembre.
@@ -44,21 +43,21 @@ lessons:
     presentation_concepts:
     - nome
     id: IT1-31-P01
-    explanation: Nome is first name on a basic form.
+    explanation: On a form, `nome` means given name.
     text: Il nome è Anna.
     annotated_text: '[Il nome](concept:nome) [è](concept:e-verbo) [Anna](concept:nome-anna).'
   - type: presentation
     presentation_concepts:
     - cognome
     id: IT1-31-P02
-    explanation: Cognome is family name. In this rehearsal the receptionist checks it for you.
+    explanation: '`Cognome` means family name, as in Rossi.'
     text: Il cognome?
     annotated_text: '[Il cognome](concept:cognome)?'
   - type: presentation
     presentation_concepts:
     - data-nascita
     id: IT1-31-P03
-    explanation: Data di nascita is the standard form label for date of birth.
+    explanation: '`Data di nascita` means date of birth. Give the day, month and year in that order.'
     text: La data di nascita?
     annotated_text: '[La data di nascita](concept:data-nascita)?'
   - type: presentation
@@ -66,7 +65,7 @@ lessons:
     - firmare
     - firmi-qui
     id: IT1-31-P05
-    explanation: '`Firmare` means to sign. `Firmi qui` politely tells one person to sign here. Learn `firmi` as this exact formal instruction; it addresses someone as `Lei`, although you normally leave `Lei` unsaid.'
+    explanation: '`Firmare` means to sign. `Firmi` is the formal instruction for one person. `Qui` tells you where to sign.'
     text: Firmi qui.
     annotated_text: '[[Firmi](concept:firmare)](concept:firmi-qui) [qui](concept:qui).'
   - type: utterance
@@ -79,8 +78,7 @@ lessons:
     annotated_text: '[Il cognome](concept:cognome) [è](concept:e-verbo) [Rossi](concept:cognome-rossi).'
   - type: utterance
     id: IT1-V03
-    text: La data di nascita è tre maggio.
-    annotated_text: '[La data di nascita](concept:data-nascita) [è](concept:e-verbo) [tre](concept:tre) [maggio](concept:maggio).'
+    annotated_text: '[La data di nascita](concept:data-nascita)? [Tre](concept:tre) [maggio](concept:maggio).'
   - type: utterance
     id: IT1-V04
     text: Firmi qui, per favore.
@@ -111,44 +109,31 @@ lessons:
   - reading_writing
   scenario:
     title: Dare dati alla reception
-    setting: At reception, explain that you speak a little Italian, ask for a repeated question, and give a supported date of birth. Respond one detail at a time.
+    setting: You’re Anna Rossi, born on 28 April 1982. Give your details at reception. You miss the first question about your birth date.
     turns:
-    - role: learner
-      expect: Parlo un po’ italiano.
-      expect_annotated_text: '[[Parlo](concept:parlare)](concept:presente-are-io) [un po’](concept:un-po) [italiano](concept:italiano-lingua).'
     - role: partner
-      text: Va bene. Il nome?
-      annotated_text: '[Va bene](concept:va-bene). [Il nome](concept:nome)?'
+      annotated_text: '[Buongiorno](concept:buongiorno). [Il nome](concept:nome)?'
     - role: learner
-      expect: Anna.
       expect_annotated_text: '[Anna](concept:nome-anna).'
     - role: partner
-      text: Il cognome?
       annotated_text: '[Il cognome](concept:cognome)?'
     - role: learner
-      expect: Rossi.
       expect_annotated_text: '[Rossi](concept:cognome-rossi).'
     - role: partner
-      text: La data di nascita?
       annotated_text: '[La data di nascita](concept:data-nascita)?'
     - role: learner
-      expect: Scusi, può ripetere?
       expect_annotated_text: '[Scusi](concept:scusi), [può ripetere](concept:puo-ripetere)?'
     - role: partner
-      text: La data di nascita?
       annotated_text: '[La data di nascita](concept:data-nascita)?'
     - role: learner
-      expect: Ventotto aprile millenovecentottantadue.
       expect_annotated_text: '[[Vent](concept:venti)[otto](concept:otto)](concept:numero-composto) [aprile](concept:aprile) [[millenovecent](concept:millenovecento)[ottanta](concept:ottanta)[due](concept:due)](concept:anno-composto).'
     - role: partner
-      text: Dicembre?
-      annotated_text: '[Dicembre](concept:dicembre)?'
-    - role: learner
-      expect: No, aprile.
-      expect_annotated_text: '[No](concept:no), [aprile](concept:aprile).'
-    - role: partner
-      text: Firmi qui, per favore.
       annotated_text: '[[Firmi](concept:firmare)](concept:firmi-qui) [qui](concept:qui), [per favore](concept:per-favore).'
     - role: learner
-      expect: Va bene.
-      expect_annotated_text: '[Va bene](concept:va-bene).'
+      expect_annotated_text: '[Va bene](concept:va-bene), [grazie](concept:grazie).'
+- type: writing
+  name: la-scheda
+  title: La scheda di Luca
+  prompt: Register Luca Rossi for a class. Copy the labels “Nome”, “Cognome” and “Data di nascita” into a message to the school and add the right detail after each one. Luca was born on 1 December 2003. Write the month in Italian.
+  support_blocks: []
+  estimated_minutes: 4
