@@ -80,9 +80,7 @@ concept_sets:
     sense: een keuze aanbieden tussen twee mogelijkheden
     pattern: a -[conj]-> b; b -[cc]-> of; a << of; of << b
     practice:
-    - a
     - of
-    - b
     slots:
       optie: a
     a: <NOUN|PROPN|ADJ|VERB|ADV|NUM|PRON>
@@ -210,9 +208,7 @@ concept_sets:
       - t1 -[case]-> van; t2 -[case|cc]-> tot; van << t1; t1 << tot; tot << t2
     practice:
     - van
-    - t1
     - tot
-    - t2
     slots:
       begintijd: t1
       eindtijd: t2
@@ -647,3 +643,55 @@ concept_sets:
     - t
     slots:
       tijdsbepaling: t
+- name: Een tijd na een heel uur aangeven
+  kind: skill
+  skill:
+    type: function_words
+    name: Een tijd na een heel uur aangeven
+    description: Gebruik na voor een tijd die later ligt dan het genoemde uur. Het precieze tijdstip blijft open.
+  concepts:
+  - id: na-uur
+    text: na <uur> uur
+    sense: later dan het genoemde hele uur
+    pattern:
+      any_of:
+      - num -[case]-> na; num -[fixed]-> uur; na << num; num << uur
+      - uur -[case]-> na; uur -[nummod]-> num; na << num; num << uur
+    practice:
+    - na
+    slots:
+      uur: num
+    na: na
+    num: <NUM>
+    uur: uur
+- name: Twee plaatsen naast elkaar aanduiden
+  kind: skill
+  skill:
+    type: function_words
+    name: Twee plaatsen naast elkaar aanduiden
+    description: Gebruik naast voor een plaats direct aan de ene of de andere kant van de genoemde plek. Bij is minder precies.
+  concepts:
+  - id: location-naast
+    text: naast <plaats>
+    sense: direct aan de linker- of rechterkant van een plaats
+    construction: nl.prep-obj
+    prep: naast
+    obj: <NOUN|PROPN>
+- name: Twee namen met en verbinden
+  kind: skill
+  skill:
+    type: function_words
+    name: Twee namen met en verbinden
+    description: Met en voeg je twee namen samen, bijvoorbeeld die van personen of van plaatsen.
+  concepts:
+  - id: naam-en
+    text: <naam> en <naam>
+    sense: twee namen als één groep of opsomming noemen
+    pattern: a -[conj]-> b; b -[cc]-> en; a << en; en << b
+    practice:
+    - en
+    slots:
+      naam: a
+    a: <PROPN>
+    en: en
+    b: <PROPN>

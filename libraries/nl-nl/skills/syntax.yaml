@@ -4,8 +4,7 @@ concept_sets:
   skill:
     type: syntax
     name: Een registratiegegeven noemen en navragen
-    description: Verbind één registratieveld met de bijbehorende waarde, vraag naar
-      die waarde en controleer een getoonde waarde; het veld is enkelvoudig.
+    description: Verbind één registratieveld met de bijbehorende waarde, vraag naar die waarde en controleer een getoonde waarde; het veld is enkelvoudig.
   concepts:
   - id: wat-is
     text: Wat is <registratiegegeven>?
@@ -14,35 +13,35 @@ concept_sets:
       any_of:
       - wat -[cop]-> is; wat -[nsubj]-> item; wat << is; is << item
       - is -[nsubj]-> wat; is -[obj|xcomp]-> item; wat << is; is << item
+    practice:
+    - wat
+    - is
+    slots:
+      registratiegegeven: item
     wat: wat
     is: is
     item: <NOUN|PROPN>
-    practice: [wat, is, item]
-    slots:
-      registratiegegeven: item
   - id: mijn-is
     text: Mijn <registratieveld> is <gegevenwaarde>.
     sense: eigen waarde bij één enkelvoudig registratieveld; mijn vervangt het lidwoord
     pattern:
       any_of:
-      - val -[cop]-> is; val -[nsubj]-> veld; veld -[nmod:poss|det]-> mijn; mijn <<
-        veld; veld << is; is << val
-      - is -[nsubj]-> veld; is -[obj|xcomp|obl]-> val; veld -[nmod:poss|det]-> mijn;
-        mijn << veld; veld << is; is << val
-      - veld -[nmod:poss|det]-> mijn; veld -[cop]-> is; veld -[parataxis|obl|nmod]->
-        val; mijn << veld; veld << is
+      - val -[cop]-> is; val -[nsubj]-> veld; veld -[nmod:poss|det]-> mijn; mijn << veld; veld << is; is << val
+      - is -[nsubj]-> veld; is -[obj|xcomp|obl]-> val; veld -[nmod:poss|det]-> mijn; mijn << veld; veld << is; is << val
+      - veld -[nmod:poss|det]-> mijn; veld -[cop]-> is; veld -[parataxis|obl|nmod]-> val; mijn << veld; veld << is
+    practice:
+    - mijn
+    - is
+    slots:
+      registratieveld: veld
+      gegevenwaarde: val
     mijn: mijn
     veld: <NOUN|PROPN>
     is: is
     val: <NOUN|PROPN|NUM|SYM|X|PRON>
-    practice: [mijn, veld, is, val]
-    slots:
-      registratieveld: veld
-      gegevenwaarde: val
   - id: is-dit
     text: Is dit <registratiegegeven>?
-    sense: controle of een getoonde waarde bij één enkelvoudig genoemd registratiegegeven
-      hoort
+    sense: controle of een getoonde waarde bij één enkelvoudig genoemd registratiegegeven hoort
     pattern:
       any_of:
       - item -[cop]-> is; item -[nsubj]-> dit; is << dit; dit << item
@@ -50,7 +49,10 @@ concept_sets:
     is: is
     dit: dit
     item: <NOUN|PROPN>
-    practice: [is, dit, item]
+    practice:
+    - is
+    - dit
+    - item
     slots:
       registratiegegeven: item
 - name: Passief in heden, verleden en voltooide tijd
@@ -58,74 +60,74 @@ concept_sets:
   skill:
     type: syntax
     name: Passief in heden, verleden en voltooide tijd
-    description: Vorm passieve zinnen in de tegenwoordige, verleden en voltooide tijd
-      en met modale werkwoorden met worden en zijn.
+    description: Vorm passieve zinnen in de tegenwoordige, verleden en voltooide tijd en met modale werkwoorden met worden en zijn.
   concepts:
   - id: passive-present-worden
     text: <onderwerp> wordt/worden <voltooid deelwoord>
-    sense: een tegenwoordige of geplande passieve handeling beschrijven met wordt
-      of worden en een voltooid deelwoord
+    sense: een tegenwoordige of geplande passieve handeling beschrijven met wordt of worden en een voltooid deelwoord
     pattern:
       any_of:
-      - action -[nsubj:pass]-> patient; action -[aux:pass]-> wordt_aux; patient <<
-        wordt_aux; wordt_aux << action
-      - action -[nsubj:pass]-> patient; action -[aux:pass]-> worden_aux; patient <<
-        worden_aux; worden_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> wordt_aux; patient << wordt_aux; wordt_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> worden_aux; patient << worden_aux; worden_aux << action
     patient: <NOUN|PROPN|PRON>
     wordt_aux: wordt
     worden_aux: worden
     action: <VERB, VerbForm=Part>
-    practice: [wordt_aux, worden_aux, action]
+    practice:
+    - wordt_aux
+    - worden_aux
+    - action
     slots:
       onderwerp: patient
       voltooid deelwoord: action
   - id: passive-past-werd
     text: <onderwerp> werd/werden <voltooid deelwoord>
-    sense: een passieve handeling in de verleden tijd beschrijven met werd of werden
-      en een voltooid deelwoord
+    sense: een passieve handeling in de verleden tijd beschrijven met werd of werden en een voltooid deelwoord
     pattern:
       any_of:
-      - action -[nsubj:pass]-> patient; action -[aux:pass]-> werd_aux; patient <<
-        werd_aux; werd_aux << action
-      - action -[nsubj:pass]-> patient; action -[aux:pass]-> werden_aux; patient <<
-        werden_aux; werden_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> werd_aux; patient << werd_aux; werd_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> werden_aux; patient << werden_aux; werden_aux << action
     patient: <NOUN|PROPN|PRON>
     werd_aux: werd
     werden_aux: werden
     action: <VERB, VerbForm=Part>
-    practice: [werd_aux, werden_aux, action]
+    practice:
+    - werd_aux
+    - werden_aux
+    - action
     slots:
       onderwerp: patient
       voltooid deelwoord: action
   - id: passive-perfect-zijn
     text: <onderwerp> is/zijn <voltooid deelwoord>
-    sense: een voltooide passieve handeling met tegenwoordig resultaat beschrijven
-      met is of zijn en een voltooid deelwoord
+    sense: een voltooide passieve handeling met tegenwoordig resultaat beschrijven met is of zijn en een voltooid deelwoord
     pattern:
       any_of:
-      - action -[nsubj:pass]-> patient; action -[aux:pass]-> is_aux; patient << is_aux;
-        is_aux << action
-      - action -[nsubj:pass]-> patient; action -[aux:pass]-> zijn_aux; patient <<
-        zijn_aux; zijn_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> is_aux; patient << is_aux; is_aux << action
+      - action -[nsubj:pass]-> patient; action -[aux:pass]-> zijn_aux; patient << zijn_aux; zijn_aux << action
     patient: <NOUN|PROPN|PRON>
     is_aux: is
     zijn_aux: zijn
     action: <VERB, VerbForm=Part>
-    practice: [is_aux, zijn_aux, action]
+    practice:
+    - is_aux
+    - zijn_aux
+    - action
     slots:
       onderwerp: patient
       voltooid deelwoord: action
   - id: passive-modal-worden
     text: <onderwerp> moet/kan worden <voltooid deelwoord>
-    sense: noodzaak of mogelijkheid in de lijdende vorm uitdrukken met een modaal
-      werkwoord, worden en een voltooid deelwoord
-    pattern: action -[nsubj:pass]-> patient; action -[aux]-> modal; action -[aux:pass]->
-      worden_aux; patient << modal; modal << worden_aux; worden_aux << action
+    sense: noodzaak of mogelijkheid in de lijdende vorm uitdrukken met een modaal werkwoord, worden en een voltooid deelwoord
+    pattern: action -[nsubj:pass]-> patient; action -[aux]-> modal; action -[aux:pass]-> worden_aux; patient << modal; modal << worden_aux; worden_aux << action
     patient: <NOUN|PROPN|PRON>
     modal: <AUX, lemma=moeten|kunnen|mogen|willen|zullen>
     worden_aux: worden
     action: <VERB, VerbForm=Part>
-    practice: [modal, worden_aux, action]
+    practice:
+    - modal
+    - worden_aux
+    - action
     slots:
       onderwerp: patient
       voltooid deelwoord: action
@@ -134,87 +136,91 @@ concept_sets:
   skill:
     type: syntax
     name: Voorwaardelijke en beleefde zinnen met zou en zouden
-    description: Druk hypothetische plannen, niet-werkelijke voorwaarden, beleefde
-      verzoeken en onvervulde handelingen in het verleden uit met zou of zouden.
+    description: Druk hypothetische plannen, niet-werkelijke voorwaarden, beleefde verzoeken en onvervulde handelingen in het verleden uit met zou of zouden.
   concepts:
   - id: conditional-zou-inf
     text: <onderwerp> zou/zouden <infinitief>
-    sense: een hypothetisch plan, wens of voorwaardelijke uitspraak uitdrukken met
-      zou of zouden en een infinitief
+    sense: een hypothetisch plan, wens of voorwaardelijke uitspraak uitdrukken met zou of zouden en een infinitief
     pattern:
       any_of:
       - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; subj << zou_aux; zou_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; subj << zouden_aux; zouden_aux
-        << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; subj << zouden_aux; zouden_aux << verb
     subj: <NOUN|PROPN|PRON>
     zou_aux: zou
     zouden_aux: zouden
     verb: <VERB, VerbForm=Inf>
-    practice: [zou_aux, zouden_aux, verb]
+    practice:
+    - zou_aux
+    - zouden_aux
+    - verb
     slots:
       onderwerp: subj
       infinitief: verb
   - id: hypothetical-als-zou
     text: als <verleden tijd>, zou/zouden <onderwerp> <infinitief>
-    sense: een denkbeeldige of onwaarschijnlijke voorwaarde in de verleden tijd stellen,
-      gevolgd door een hoofdzin met zou of zouden
+    sense: een denkbeeldige of onwaarschijnlijke voorwaarde in de verleden tijd stellen, gevolgd door een hoofdzin met zou of zouden
     pattern:
       any_of:
-      - main -[advcl]-> cond; cond -[mark]-> als_c; main -[aux]-> zou_aux; main -[nsubj]->
-        subj; als_c << cond; cond << zou_aux; zou_aux << main
-      - main -[advcl]-> cond; cond -[mark]-> als_c; main -[aux]-> zouden_aux; main
-        -[nsubj]-> subj; als_c << cond; cond << zouden_aux; zouden_aux << main
+      - main -[advcl]-> cond; cond -[mark]-> als_c; main -[aux]-> zou_aux; main -[nsubj]-> subj; als_c << cond; cond << zou_aux; zou_aux << main
+      - main -[advcl]-> cond; cond -[mark]-> als_c; main -[aux]-> zouden_aux; main -[nsubj]-> subj; als_c << cond; cond << zouden_aux; zouden_aux << main
     als_c: als
     cond: <VERB|AUX, Tense=Past>
     zou_aux: zou
     zouden_aux: zouden
     subj: <NOUN|PROPN|PRON>
     main: <VERB, VerbForm=Inf>
-    practice: [als_c, cond, zou_aux, zouden_aux, main]
+    practice:
+    - als_c
+    - cond
+    - zou_aux
+    - zouden_aux
+    - main
     slots:
       verleden tijd: cond
       onderwerp: subj
       infinitief: main
   - id: polite-request-zou
     text: zou/zouden <onderwerp> kunnen <infinitief>
-    sense: een beleefd verzoek doen met geïnverteerd zou of zouden, kunnen en een
-      infinitief
+    sense: een beleefd verzoek doen met geïnverteerd zou of zouden, kunnen en een infinitief
     pattern:
       any_of:
-      - verb -[aux]-> zou_aux; verb -[nsubj]-> subj; verb -[aux]-> kunnen_aux; zou_aux
-        << subj; subj << kunnen_aux; kunnen_aux << verb
-      - verb -[aux]-> zouden_aux; verb -[nsubj]-> subj; verb -[aux]-> kunnen_aux;
-        zouden_aux << subj; subj << kunnen_aux; kunnen_aux << verb
+      - verb -[aux]-> zou_aux; verb -[nsubj]-> subj; verb -[aux]-> kunnen_aux; zou_aux << subj; subj << kunnen_aux; kunnen_aux << verb
+      - verb -[aux]-> zouden_aux; verb -[nsubj]-> subj; verb -[aux]-> kunnen_aux; zouden_aux << subj; subj << kunnen_aux; kunnen_aux << verb
     zou_aux: zou
     zouden_aux: zouden
     subj: <NOUN|PROPN|PRON>
     kunnen_aux: kunnen
     verb: <VERB, VerbForm=Inf>
-    practice: [zou_aux, zouden_aux, subj, kunnen_aux, verb]
+    practice:
+    - zou_aux
+    - zouden_aux
+    - subj
+    - kunnen_aux
+    - verb
     slots:
       onderwerp: subj
       infinitief: verb
   - id: past-conditional-zou-hebben
     text: <onderwerp> zou/zouden hebben/zijn <voltooid deelwoord>
-    sense: verwijzen naar een niet-uitgevoerde handeling in het verleden met zou of
-      zouden, hebben of zijn en een voltooid deelwoord
+    sense: verwijzen naar een niet-uitgevoerde handeling in het verleden met zou of zouden, hebben of zijn en een voltooid deelwoord
     pattern:
       any_of:
-      - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; verb -[aux]-> hebben_aux; subj
-        << zou_aux; zou_aux << hebben_aux; hebben_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; verb -[aux]-> hebben_aux;
-        subj << zouden_aux; zouden_aux << hebben_aux; hebben_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; verb -[aux]-> zijn_aux; subj
-        << zou_aux; zou_aux << zijn_aux; zijn_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; verb -[aux]-> zijn_aux; subj
-        << zouden_aux; zouden_aux << zijn_aux; zijn_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; verb -[aux]-> hebben_aux; subj << zou_aux; zou_aux << hebben_aux; hebben_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; verb -[aux]-> hebben_aux; subj << zouden_aux; zouden_aux << hebben_aux; hebben_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zou_aux; verb -[aux]-> zijn_aux; subj << zou_aux; zou_aux << zijn_aux; zijn_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> zouden_aux; verb -[aux]-> zijn_aux; subj << zouden_aux; zouden_aux << zijn_aux; zijn_aux << verb
     subj: <NOUN|PROPN|PRON>
     zou_aux: zou
     zouden_aux: zouden
     hebben_aux: hebben
     zijn_aux: zijn
     verb: <VERB, VerbForm=Part>
-    practice: [zou_aux, zouden_aux, hebben_aux, zijn_aux, verb]
+    practice:
+    - zou_aux
+    - zouden_aux
+    - hebben_aux
+    - zijn_aux
+    - verb
     slots:
       onderwerp: subj
       voltooid deelwoord: verb
@@ -223,25 +229,25 @@ concept_sets:
   skill:
     type: syntax
     name: Beknopte bijzinnen, voltooid verleden tijd en laten
-    description: Gebruik beknopte bijzinnen met zonder/door te, werkwoorden met een
-      te-infinitief, de voltooid verleden tijd met had/was en causatief laten.
+    description: Gebruik beknopte bijzinnen met zonder/door te, werkwoorden met een te-infinitief, de voltooid verleden tijd met had/was en causatief laten.
   concepts:
   - id: infinitive-zonder-door-te
     text: zonder/door te <infinitief>
-    sense: het ontbreken of het middel van een handeling uitdrukken met zonder of
-      door, te en een infinitief
+    sense: het ontbreken of het middel van een handeling uitdrukken met zonder of door, te en een infinitief
     pattern:
       any_of:
-      - main -[advcl]-> verb; verb -[mark]-> zonder_m; verb -[mark]-> te_m; zonder_m
-        << te_m; te_m << verb
-      - main -[advcl]-> verb; verb -[mark]-> door_m; verb -[mark]-> te_m; door_m <<
-        te_m; te_m << verb
+      - main -[advcl]-> verb; verb -[mark]-> zonder_m; verb -[mark]-> te_m; zonder_m << te_m; te_m << verb
+      - main -[advcl]-> verb; verb -[mark]-> door_m; verb -[mark]-> te_m; door_m << te_m; te_m << verb
     main: <VERB|AUX|ADJ|NOUN>
     zonder_m: zonder
     door_m: door
     te_m: te
     verb: <VERB, VerbForm=Inf>
-    practice: [zonder_m, door_m, te_m, verb]
+    practice:
+    - zonder_m
+    - door_m
+    - te_m
+    - verb
     slots:
       infinitief: verb
   - id: infinitive-complement-te
@@ -251,52 +257,58 @@ concept_sets:
     main: <VERB, lemma=vergeten|beginnen|besluiten|beloven>
     te_m: te
     verb: <VERB, VerbForm=Inf>
-    practice: [main, te_m, verb]
+    practice:
+    - main
+    - te_m
+    - verb
     slots:
       infinitief: verb
   - id: plusquamperfectum-had-was
     text: <onderwerp> had/was <voltooid deelwoord>
-    sense: een handeling beschrijven die al voltooid was vóór een ander moment in
-      het verleden, met had, hadden, was of waren en een voltooid deelwoord
+    sense: een handeling beschrijven die al voltooid was vóór een ander moment in het verleden, met had, hadden, was of waren en een voltooid deelwoord
     pattern:
       any_of:
       - verb -[nsubj]-> subj; verb -[aux]-> had_aux; subj << had_aux; had_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> hadden_aux; subj << hadden_aux; hadden_aux
-        << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> hadden_aux; subj << hadden_aux; hadden_aux << verb
       - verb -[nsubj]-> subj; verb -[aux]-> was_aux; subj << was_aux; was_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> waren_aux; subj << waren_aux; waren_aux
-        << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> waren_aux; subj << waren_aux; waren_aux << verb
     subj: <NOUN|PROPN|PRON>
     had_aux: had
     hadden_aux: hadden
     was_aux: was
     waren_aux: waren
     verb: <VERB, VerbForm=Part>
-    practice: [had_aux, hadden_aux, was_aux, waren_aux, verb]
+    practice:
+    - had_aux
+    - hadden_aux
+    - was_aux
+    - waren_aux
+    - verb
     slots:
       onderwerp: subj
       voltooid deelwoord: verb
   - id: causative-laten-inf
     text: laten <object> <infinitief>
-    sense: uitdrukken dat iemand een ander iets laat doen met laten, een object en
-      een kale infinitief
+    sense: uitdrukken dat iemand een ander iets laat doen met laten, een object en een kale infinitief
     pattern:
       any_of:
-      - laat_v -[xcomp]-> action; action -[obj]-> target; laat_v << target; target
-        << action
-      - laten_v -[xcomp]-> action; action -[obj]-> target; laten_v << target; target
-        << action
-      - liet_v -[xcomp]-> action; action -[obj]-> target; liet_v << target; target
-        << action
-      - lieten_v -[xcomp]-> action; action -[obj]-> target; lieten_v << target; target
-        << action
+      - laat_v -[xcomp]-> action; action -[obj]-> target; laat_v << target; target << action
+      - laten_v -[xcomp]-> action; action -[obj]-> target; laten_v << target; target << action
+      - liet_v -[xcomp]-> action; action -[obj]-> target; liet_v << target; target << action
+      - lieten_v -[xcomp]-> action; action -[obj]-> target; lieten_v << target; target << action
     laat_v: laat
     laten_v: laten
     liet_v: liet
     lieten_v: lieten
     target: <NOUN|PROPN|PRON>
     action: <VERB, VerbForm=Inf>
-    practice: [laat_v, laten_v, liet_v, lieten_v, target, action]
+    practice:
+    - laat_v
+    - laten_v
+    - liet_v
+    - lieten_v
+    - target
+    - action
     slots:
       object: target
       infinitief: action
