@@ -48,6 +48,7 @@ from .dependency_patterns import (
     uses_ud_pos_roles,
 )
 from .inventory_models import TargetCourseInventory
+from .japanese_word_forms import japanese_inflection
 from .learning_units import english_literal_pattern, is_unrealized_literal_alternative, literal_spelling_pattern, project_literal_range
 from .linguistic_analysis import AnalysisToken, LinguisticAnalysis, TextAnalyzer, project_analysis, transcription_pauses
 from .matching_diagnostics import MatchDiagnostic, explain_no_match, explain_teaching
@@ -1146,17 +1147,20 @@ def _validate_annotation(
                                             and literal(citation[1], surface[right - start:].lstrip())):
                                         form_checked = True
                                     continue
+                                japanese_form = False
                                 if len(surface_tokens) == 1:
                                     pos = getattr(concept, "pos", None)
                                     if fact is not None:
-                                        form_checked = _has_inflection_evidence(fact.data, alternatives, pos, language)
+                                        japanese_form = language == "ja" and japanese_inflection(fact.data, expected_text, pos)
+                                        form_checked = japanese_form or _has_inflection_evidence(fact.data, alternatives, pos, language)
                                         if not form_checked and language in {"de", "nl"} and pos == "verb":
                                             form_checked = split_verb_checked(fact, ref, alternatives)
                                     elif language in {"de", "nl", "it"} and any(skill_types.get(a) == "morphology" for a in ancestors):
                                         form_checked = any(
                                             annotated_stem_evidence(t.data, language, alternatives, left, right, pos) for t in doc
                                         )
-                                if (literal_key(expected_token.text) != literal_key(realized.text) and fact is not None
+                                if (not japanese_form and literal_key(expected_token.text) != literal_key(realized.text)
+                                        and fact is not None
                                         and fact.data.lemma and literal_key(fact.lemma_) != literal_key(expected_token.text)):
                                     # German/Dutch separable verbs: Stanza may lemmatize the finite stem without
                                     # its separated particle (e.g. 'kommt ... an' -> lemma 'kommen' + compound:prt 'an').

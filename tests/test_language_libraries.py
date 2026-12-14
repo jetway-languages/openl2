@@ -791,3 +791,40 @@ def test_closure_baseline_edges_and_display_text_wiring(tmp_path: Path) -> None:
     )
     xcomp_res = validate_annotation(inv, "[voglio](concept:volere) [andare](concept:andare)", level="main", analysis=xcomp_analysis)
     assert any(i.code == "unmatched_dependency" and "xcomp" in i.message for i in xcomp_res.issues)
+
+
+@pytest.mark.parametrize(
+    "citation,form,lemma,tag,pos,ok",
+    [
+        ("する", "し", "為る", "動詞-非自立可能-サ行変格", "AUX", True),
+        ("ある", "あり", "有る", "動詞-非自立可能-五段-ラ行", "VERB", True),
+        ("読む", "読ん", "読む", "動詞-一般-五段-マ行", "VERB", True),
+        ("いる", "い", "居る", "動詞-非自立可能-上一段-ア行", "VERB", True),
+        ("はく", "はき", "掻く", "動詞-一般-五段-カ行", "VERB", False),
+        ("行く", "行っ", "行う", "動詞-非自立可能-五段-カ行", "VERB", False),
+        ("読む", "読み", "読む", "名詞-普通名詞-一般", "NOUN", False),
+        ("ある", "あり", "有る", "動詞-非自立可能-五段-カ行", "VERB", False),
+        ("する", "だ", "為る", "動詞-非自立可能-サ行変格", "AUX", False),
+        ("する", "し", "為る", None, "VERB", False),
+    ],
+)
+def test_japanese_inflected_head_requires_lemma_surface_and_class(citation, form, lemma, tag, pos, ok):
+    inv = CourseInventoryAuthoringSource(
+        course="demo-ja",
+        language="ja-jp",
+        concept_sets=[{
+            "name": "Verbs",
+            "kind": "lexical",
+            "concepts": [{"id": "word", "text": citation, "pos": "verb", "sense": "test"}],
+        }],
+    ).compile()
+    analysis = LinguisticAnalysis(
+        text=form,
+        tokens=[AnalysisToken(text=form, start=0, end=len(form), lemma=lemma, pos=pos, tag=tag)],
+    )
+    result = validate_annotation(inv, f"[{form}](concept:word)", analysis=analysis, validation_closure="open")
+    assert any(check.code == "word_form_unchecked" for check in result.unchecked_checks) != ok
+    if ok:
+        assert not any(issue.code == "lexical_lemma_mismatch" for issue in result.issues)
+    elif lemma != citation:
+        assert any(issue.code == "lexical_lemma_mismatch" for issue in result.issues)

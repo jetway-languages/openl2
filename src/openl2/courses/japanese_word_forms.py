@@ -1,0 +1,61 @@
+"""Japanese conjugated heads with a UniDic part of speech and inflection class."""
+
+from .linguistic_analysis import AnalysisToken
+
+# UniDic sometimes reports an orthographic variant as the dictionary form.
+# Each exception still requires the surface stem and the inflection class.
+_VARIANTS = {
+    "する": "為る",
+    "ある": "有る",
+    "いる": "居る",
+    "出かける": "出掛ける",
+    "くださる": "下さる",
+    "はく": "履く",
+    "いい": "良い",
+    "閉じる": "閉ずる",
+    "投じる": "投ずる",
+}
+_GODAN = {
+    "う": ("ワア行", "いっわえお"),
+    "く": ("カ行", "きいかけこ"),
+    "ぐ": ("ガ行", "ぎいがげご"),
+    "す": ("サ行", "しせさそ"),
+    "つ": ("タ行", "ちったてと"),
+    "ぬ": ("ナ行", "にんなねの"),
+    "ぶ": ("バ行", "びんばべぼ"),
+    "む": ("マ行", "みんまめも"),
+    "る": ("ラ行", "りっられろ"),
+}
+
+
+def japanese_inflection(token: AnalysisToken, citation: str, pos: str | None) -> bool:
+    """Check one complete analyzer token, including any stem before an auxiliary."""
+    if not token.tag or not token.lemma or not citation:
+        return False
+    if token.lemma not in (citation, _VARIANTS.get(citation)):
+        return False
+    if pos == "adjective" and token.pos == "ADJ" and token.tag.startswith("形容詞-"):
+        stem = "よ" if citation == "いい" else citation[:-1]
+        return citation.endswith("い") and token.text in {stem + suffix for suffix in ("く", "かっ", "けれ")}
+    if pos != "verb" or token.pos not in {"VERB", "AUX"} or not token.tag.startswith("動詞-"):
+        return False
+    form = token.text
+    if citation == "する":
+        return token.tag.endswith("-サ行変格") and form in {"し", "せ", "さ"}
+    if citation in {"来る", "くる"}:
+        return token.tag.endswith("-カ行変格") and form in {"来", "き", "こ"}
+    if "-上一段-" in token.tag or "-下一段-" in token.tag:
+        return citation.endswith("る") and form == citation[:-1]
+    if citation.endswith("じる") and token.tag.endswith("-サ行変格"):
+        return form == citation[:-1]
+    if citation[-1] not in _GODAN:
+        return False
+    row, endings = _GODAN[citation[-1]]
+    if not token.tag.endswith("-五段-" + row):
+        return False
+    if citation == "行く":
+        endings = "きっかけこ"
+    elif citation == "くださる":
+        endings += "い"
+    stem = "履" if citation == "はく" and token.lemma == "履く" else citation[:-1]
+    return len(form) == len(stem) + 1 and form.startswith(stem) and form[-1] in endings
