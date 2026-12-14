@@ -10,13 +10,12 @@ concept_sets:
     text: <Subjekt> <finites Verb> gern
     decomposition: <Subjekt> <finites Verb> [gern](concept:gern-mit-freude)
     pattern: verb -[advmod]-> gern; verb << gern
-    verb: <VERB, VerbForm=Fin>
-    gern: gern/gerne
     practice:
-    - verb
     - gern
     slots:
       finites Verb: verb
+    verb: <VERB, VerbForm=Fin>
+    gern: gern/gerne
 - name: Den Infinitiv nach können und möchten ans Satzende stellen
   kind: skill
   skill:
@@ -104,15 +103,14 @@ concept_sets:
     text: mögen <Akkusativ> nicht
     decomposition: '[mögen](concept:moegen-vorliebe) <Akkusativ> nicht'
     pattern: verb -[obj]-> item; verb -[advmod]-> neg; verb << item; item << neg
-    verb: <VERB, lemma=mögen>
-    item: <NOUN|PROPN|PRON>
-    neg: nicht
     practice:
     - verb
-    - item
     - neg
     slots:
       Akkusativ: item
+    verb: <VERB, lemma=mögen>
+    item: <NOUN|PROPN|PRON>
+    neg: nicht
 - name: Das Partizip im einfachen Perfektsatz ans Ende stellen
   kind: skill
   skill:
@@ -126,14 +124,8 @@ concept_sets:
       any_of:
       - participle -[nsubj|nsubj:pass]-> subject; participle -[aux]-> auxiliary; participle -[obj|obl|advmod|xcomp]-> middle; auxiliary << middle; middle << participle
       - adj_part -[nsubj|nsubj:pass]-> subject; adj_part -[cop]-> auxiliary; adj_part -[obl|advmod|nmod]-> middle; auxiliary << middle; middle << adj_part
-    subject: <NOUN|PROPN|PRON>
-    auxiliary: <AUX, VerbForm=Fin>
-    middle: <NOUN|PROPN|PRON|ADV|ADJ|NUM>
-    participle: <VERB, VerbForm=Part>
-    adj_part: angekommen/gefahren/gegangen/geblieben
     practice:
     - auxiliary
-    - middle
     - participle
     - adj_part
     slots:
@@ -141,6 +133,11 @@ concept_sets:
       Verb: auxiliary
       Ergänzung oder Angabe: middle
       Partizip II: participle
+    subject: <NOUN|PROPN|PRON>
+    auxiliary: <AUX, VerbForm=Fin>
+    middle: <NOUN|PROPN|PRON|ADV|ADJ|NUM>
+    participle: <VERB, VerbForm=Part>
+    adj_part: angekommen/gefahren/gegangen/geblieben
 - name: W-Fragen bilden
   kind: skill
   skill:
@@ -158,7 +155,6 @@ concept_sets:
     practice:
     - wh
     - verb
-    - subject
     slots:
       Fragewort: wh
       Verb und Subjekt: verb

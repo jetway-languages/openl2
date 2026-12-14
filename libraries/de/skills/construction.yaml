@@ -8,17 +8,16 @@ concept_sets:
   concepts:
   - id: arbeiten-als-beruf
     text: <arbeiten> als <Beruf>
-    display_text: arbeiten als <Beruf>
     pattern: verb -[obl|xcomp]-> job; job -[case|mark]-> als; verb << als; als << job
-    verb: <VERB, lemma=arbeiten>
-    als: als
-    job: <NOUN>
     practice:
     - verb
     - als
-    - job
     slots:
       Beruf: job
+    display_text: arbeiten als <Beruf>
+    verb: <VERB, lemma=arbeiten>
+    als: als
+    job: <NOUN>
 - name: Volle Stunden angeben
   kind: skill
   skill:
@@ -58,16 +57,15 @@ concept_sets:
     description: Eine empfundene Beschwerde wird als Akkusativergänzung mit haben verbunden. Das Subjekt und die passende Präsensform von haben werden unabhängig gewählt. Bei den eingeführten pluralischen Schmerzbezeichnungen Kopfschmerzen und Bauchschmerzen steht kein Artikel. Die Konstruktion beschreibt einen körperlichen Zustand; sie behauptet keinen Besitz eines Gegenstands.
   concepts:
   - id: haben-koerperliche-beschwerde
-    pattern: verb -[obj]-> symptom; verb << symptom
-    verb: habe/hast/hat/haben/habt
-    symptom: Kopfschmerzen/Bauchschmerzen/Schmerzen/Fieber/Husten/Schnupfen
     text: haben <Beschwerde>
     decomposition: '[haben](concept:haben) <Beschwerde>'
+    pattern: verb -[obj]-> symptom; verb << symptom
     practice:
     - verb
-    - symptom
     slots:
       Beschwerde: symptom
+    verb: habe/hast/hat/haben/habt
+    symptom: Kopfschmerzen/Bauchschmerzen/Schmerzen/Fieber/Husten/Schnupfen
 - name: Eine Vorliebe mit mögen ausdrücken
   kind: skill
   skill:
@@ -79,13 +77,12 @@ concept_sets:
     text: mögen <Akkusativ>
     decomposition: '[mögen](concept:moegen-vorliebe) <Akkusativ>'
     pattern: verb -[obj]-> item; verb << item
-    verb: mag/magst/mögen/mögt
-    item: <NOUN|PROPN|PRON>
     practice:
     - verb
-    - item
     slots:
       Akkusativ: item
+    verb: mag/magst/mögen/mögt
+    item: <NOUN|PROPN|PRON>
 - name: Die Herkunft mit kommen aus angeben
   kind: skill
   skill:
@@ -95,17 +92,16 @@ concept_sets:
   concepts:
   - id: kommen-aus-herkunftsort
     text: <kommen> aus <Land>
-    display_text: kommen aus <Land>
     pattern: verb -[obl]-> place; place -[case]-> aus; verb << aus; aus << place
-    verb: <VERB, lemma=kommen>
-    aus: aus
-    place: <PROPN|NOUN>
     practice:
     - verb
     - aus
-    - place
     slots:
       Land: place
+    display_text: kommen aus <Land>
+    verb: <VERB, lemma=kommen>
+    aus: aus
+    place: <PROPN|NOUN>
 - name: Eine Eigenschaft mit sein nennen
   kind: skill
   skill:
@@ -119,16 +115,15 @@ concept_sets:
       any_of:
       - adj -[nsubj]-> subject; adj -[cop]-> ist; subject << ist; ist << adj
       - adj -[nsubj]-> subject; adj -[cop]-> ist; subject << adj; adj << ist
-    subject: <NOUN|PROPN|PRON>
-    ist: ist
-    adj: <ADJ|ADV>
     practice:
-    - subject
     - ist
     - adj
     slots:
       Subjekt: subject
       Adjektiv: adj
+    subject: <NOUN|PROPN|PRON>
+    ist: ist
+    adj: <ADJ|ADV>
 - name: Uhrzeiten mit Stunden und Minuten angeben
   kind: skill
   skill:
@@ -211,15 +206,14 @@ concept_sets:
       - wie -[cop]-> ist; wie -[nsubj]-> item; wie << ist; ist << item
       - ist -[advmod]-> wie; ist -[nsubj]-> item; wie << ist; ist << item
       - item -[advmod]-> wie; item -[cop]-> ist; wie << ist; ist << item
-    wie: wie
-    ist: ist
-    item: <NOUN|PROPN>
     practice:
     - wie
     - ist
-    - item
     slots:
       Angabe im Nominativ: item
+    wie: wie
+    ist: ist
+    item: <NOUN|PROPN>
 - name: Namen und Nummern zuordnen
   kind: skill
   skill:
@@ -230,16 +224,15 @@ concept_sets:
   - id: ist
     text: <Namensangabe im Nominativ> ist <Name>
     pattern: name -[nsubj]-> label; name -[cop]-> ist; label << ist; ist << name
-    label: <NOUN>
-    ist: ist
-    name: <PROPN|NOUN>
     practice:
     - label
     - ist
-    - name
     slots:
       Namensangabe im Nominativ: label
       Name: name
+    label: <NOUN>
+    ist: ist
+    name: <PROPN|NOUN>
   - id: ist-2
     text: <Nummernangabe im Nominativ> ist <Ziffernfolge>
     pattern: value -[nsubj]-> label; value -[cop]-> ist; label << ist; ist << value
@@ -307,15 +300,14 @@ concept_sets:
     text: wie heißt <Personenbezeichnung im Nominativ Singular>
     decomposition: '[wie](concept:wie) [heißt](concept:heißen) <Personenbezeichnung im Nominativ Singular>'
     pattern: verb -[advmod]-> wie; verb -[nsubj]-> person; wie << verb; verb << person
-    wie: wie
-    verb: heißt
-    person: <NOUN|PROPN|PRON>
     practice:
     - wie
     - verb
-    - person
     slots:
       Personenbezeichnung im Nominativ Singular: person
+    wie: wie
+    verb: heißt
+    person: <NOUN|PROPN|PRON>
 - name: Einen Ort mit wo ist lokalisieren
   kind: skill
   skill:
@@ -330,15 +322,14 @@ concept_sets:
       - ist -[advmod]-> wo; ist -[nsubj]-> place; wo << ist; ist << place
       - place -[advmod]-> wo; place -[cop]-> ist; wo << ist; ist << place
       - wo -[cop]-> ist; wo -[nsubj]-> place; wo << ist; ist << place
-    wo: wo
-    ist: ist
-    place: <NOUN|PROPN>
     practice:
     - wo
     - ist
-    - place
     slots:
       Gesuchter Ort im Nominativ Singular: place
+    wo: wo
+    ist: ist
+    place: <NOUN|PROPN>
 - name: Verb mit Akkusativobjekt
   kind: skill
   skill:
@@ -692,21 +683,20 @@ concept_sets:
     type: construction
     name: Höflich bestellen
   concepts:
-  - text: ich hätte gern <Speise oder Getränk>
+  - id: ich-haette-gern
+    text: ich hätte gern <Speise oder Getränk>
     sense: höfliche Bestellung einer Speise oder eines Getränks im Restaurant
     pattern: verb -[nsubj]-> ich; verb -[advmod]-> gern; verb -[obj]-> item; ich << verb; verb << gern; gern << item
-    ich: ich
-    verb: hätte
-    gern: gern/gerne
-    item: <NOUN|PROPN>
-    id: ich-haette-gern
     practice:
     - ich
     - verb
     - gern
-    - item
     slots:
       Speise oder Getränk: item
+    ich: ich
+    verb: hätte
+    gern: gern/gerne
+    item: <NOUN|PROPN>
 - name: Höflich um etwas bitten
   kind: skill
   skill:
@@ -714,19 +704,18 @@ concept_sets:
     name: Höflich um etwas bitten
   concepts:
   - id: sache-bitte
-    aliases:
-    - migrated-sache-bitte-c94f6e5cb9
     text: <Sache>, bitte
     sense: kurze höfliche Bitte um einen Gegenstand
+    aliases:
+    - migrated-sache-bitte-c94f6e5cb9
     decomposition: <Sache>, [bitte](concept:bitte-hoeflich)
     pattern: item -[appos|advmod|discourse|dep]-> bitte; item << bitte
-    item: <NOUN|PROPN>
-    bitte: bitte
     practice:
-    - item
     - bitte
     slots:
       Sache: item
+    item: <NOUN|PROPN>
+    bitte: bitte
 - name: Einen Termin mit passt es um ... Uhr vorschlagen
   kind: skill
   skill:
@@ -762,16 +751,15 @@ concept_sets:
     text: wie komme ich zum/zur <Ziel>
     sense: jemanden nach dem Weg zu einem mit zu bezeichneten Ziel fragen, das man erreichen möchte
     pattern: verb -[advmod]-> wie; verb -[nsubj]-> ich; verb -[obl]-> dest; dest -[case]-> prep; wie << verb; verb << ich; ich << prep; prep << dest
-    wie: wie
-    verb: komme
-    ich: ich
-    prep: zum/zur
-    dest: <NOUN|PROPN>
     practice:
     - wie
     - verb
     - ich
     - prep
-    - dest
     slots:
       Ziel: dest
+    wie: wie
+    verb: komme
+    ich: ich
+    prep: zum/zur
+    dest: <NOUN|PROPN>
