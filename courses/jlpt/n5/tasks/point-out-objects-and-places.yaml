@@ -1,5 +1,5 @@
 task: jlpt.n5.ja-jp.point-out-objects-and-places
-outcome: identify and select items using それ・あれ and この・その・あの・どの while shopping for clothes and everyday goods
+outcome: Point out a book, confirm that the clerk picked the right one and check the price.
 level_outcome_refs:
 - shopping-and-prices
 register: formal
@@ -29,17 +29,17 @@ lessons:
     - ja-dem-ano
     - ja-dem-dono
     id: ex_n5_t9_p2
-    explanation: Place `この`, `その`, `あの`, and `どの` directly before a noun ('this N', 'that N', 'that N over there', 'which N').
-    text: この本は安いです。その本も安いです。あの本は高いです。田中さんの本はどの本ですか。
-    annotated_text: '[この](concept:ja-dem-kono)[本](concept:lex-hon)[は](concept:ja-part-wa)[安い](concept:lex-yasui)[です](concept:ja-copula-desu)。[その](concept:ja-dem-sono)[本](concept:lex-hon)も[安い](concept:lex-yasui)[です](concept:ja-copula-desu)。[あの](concept:ja-dem-ano)[本](concept:lex-hon)[は](concept:ja-part-wa)[高い](concept:lex-takai)[です](concept:ja-copula-desu)。[田中](concept:name-tanaka)さん[の](concept:ja-part-no)[本](concept:lex-hon)[は](concept:ja-part-wa)[どの](concept:ja-dem-dono)[本](concept:lex-hon)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    explanation: Place `この`, `その` or `あの` before a noun to point to something near you, near the listener or far from both of you. Ask which one with `どの` plus the noun.
+    text: この本は安いです。その本は高いです。田中さんの本はどの本ですか。あの本です。
+    annotated_text: '[この](concept:ja-dem-kono)[本](concept:lex-hon)[は](concept:ja-part-wa)[安い](concept:lex-yasui)[です](concept:ja-copula-desu)。[その](concept:ja-dem-sono)[本](concept:lex-hon)[は](concept:ja-part-wa)[高い](concept:lex-takai)[です](concept:ja-copula-desu)。[田中](concept:name-tanaka)さん[の](concept:ja-part-no)[本](concept:lex-hon)[は](concept:ja-part-wa)[どの](concept:ja-dem-dono)[本](concept:lex-hon)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。[あの](concept:ja-dem-ano)[本](concept:lex-hon)[です](concept:ja-copula-desu)。'
   - type: utterance
     id: ex_n5_t9_u1
     text: それは私の本です。あれは先生の本です。
     annotated_text: '[それ](concept:ja-dem-sore)[は](concept:ja-part-wa)[私](concept:ja-pron-watashi)[の](concept:ja-part-no)[本](concept:lex-hon)[です](concept:ja-copula-desu)。[あれ](concept:ja-dem-are)[は](concept:ja-part-wa)[先生](concept:lex-sensei)[の](concept:ja-part-no)[本](concept:lex-hon)[です](concept:ja-copula-desu)。'
   - type: utterance
     id: ex_n5_t9_u2
-    text: このりんごをお願いします。あのりんごもください。
-    annotated_text: '[この](concept:ja-dem-kono)[りんご](concept:lex-ringo)[を](concept:ja-part-o)[お願いします](concept:expr-onegaishimasu)。[あの](concept:ja-dem-ano)[りんご](concept:lex-ringo)もください。'
+    text: このりんごとあのりんごをお願いします。
+    annotated_text: '[この](concept:ja-dem-kono)[りんご](concept:lex-ringo)[と](concept:ja-part-to)[あの](concept:ja-dem-ano)[りんご](concept:lex-ringo)[を](concept:ja-part-o)[お願いします](concept:expr-onegaishimasu)。'
   - type: utterance
     id: ex_n5_t9_u3
     text: どのパンが好きですか。
@@ -53,7 +53,7 @@ lessons:
   - listening_speaking
   scenario:
     title: お店で品物を選ぶ
-    setting: You are at a bookshop asking about books on the counter and on the shelf.
+    setting: The Japanese book you want is on a shelf across the shop. Point it out, ask the price once the clerk has it and buy it.
     turns:
     - role: staff
       text: いらっしゃいませ。どの本ですか。
@@ -67,3 +67,9 @@ lessons:
     - role: learner
       expect: はい、それはいくらですか。
       expect_annotated_text: はい、[それ](concept:ja-dem-sore)[は](concept:ja-part-wa)[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。
+    - role: staff
+      text: 三百円です。
+      annotated_text: 三百[円](concept:lex-en)[です](concept:ja-copula-desu)。
+    - role: learner
+      expect: それをお願いします。
+      expect_annotated_text: '[それ](concept:ja-dem-sore)[を](concept:ja-part-o)[お願いします](concept:expr-onegaishimasu)。'

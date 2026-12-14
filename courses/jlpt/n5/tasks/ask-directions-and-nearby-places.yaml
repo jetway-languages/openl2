@@ -1,5 +1,5 @@
 task: jlpt.n5.ja-jp.ask-directions-and-nearby-places
-outcome: ask where common places are, understand basic directions, and read a short location notice
+outcome: Ask where the library is and use a notice to place it in relation to the station.
 level_outcome_refs:
 - directions-and-places
 register: formal
@@ -9,7 +9,6 @@ lessons:
   concepts:
   - ja-interrog-doko
   - ja-part-ni
-  - ja-part-no
   - lex-eki
   - lex-toshokan
   - lex-mae
@@ -26,12 +25,11 @@ lessons:
   - type: presentation
     presentation_concepts:
     - ja-part-ni
-    - ja-part-no
     - lex-toshokan
     - lex-mae
     - lex-aru
     id: ex_n5_t5_p2
-    explanation: '`の` links nouns (`駅の前` = in front of the station) and `に` marks existence with `あります` (`ある`).'
+    explanation: '`図書館` is the library. `駅の前` means in front of the station. Use `に` after the place and end with `あります` to say where something is.'
     text: 図書館は駅の前にあります。
     annotated_text: '[図書館](concept:lex-toshokan)[は](concept:ja-part-wa)[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)[に](concept:ja-part-ni)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)。'
   - type: utterance
@@ -59,3 +57,22 @@ lessons:
     reference_answer:
       text: In front of the station.
       concept_occurrences: []
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 図書館への案内
+    setting: You have just read where the library is. Help a visitor find it and answer their question about the station.
+    turns:
+    - role: visitor
+      text: すみません。図書館はどこですか。
+      annotated_text: '[すみません](concept:expr-sumimasen)。[図書館](concept:lex-toshokan)[は](concept:ja-part-wa)[どこ](concept:ja-interrog-doko)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: learner
+      expect: 駅の前にあります。
+      expect_annotated_text: '[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)[に](concept:ja-part-ni)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)。'
+    - role: visitor
+      text: 駅の前ですか。
+      annotated_text: '[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: learner
+      expect: はい。
+      expect_annotated_text: はい。

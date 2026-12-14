@@ -1,5 +1,5 @@
 task: jlpt.n1.ja-jp.evaluate-corporate-finance-and-organizational-strategy
-outcome: interpret corporate earnings, capital investment, M&A, supply-chain efficiency, and labor strategy in executive briefings and financial reporting
+outcome: Answer questions about annual results and explain how the next investment will improve efficiency.
 level_outcome_refs:
 - corporate-finance-and-strategy
 register: formal
@@ -33,7 +33,7 @@ lessons:
     id: ex_n1_t8_p2
     explanation: '`投資` = investment, `効率` = efficiency, `投じる` = to pour/allocate (capital, effort, resources) into a goal.'
     text: 生産効率を高めるため、次世代設備への投資に多額の資金を投じております。
-    annotated_text: 生産[効率](concept:lex-kouritsu)を高めるため、次世代設備への[投資](concept:lex-toushi)に多額の資金を[投じて](concept:lex-toujiru)おります。
+    annotated_text: '[生産](concept:lex-seisan)[効率](concept:lex-kouritsu)を高めるため、次世代設備への[投資](concept:lex-toushi)に多額の資金を[投じて](concept:lex-toujiru)おります。'
   - type: utterance
     id: ex_n1_t8_u1
     text: 中間決算の時点で業績は順調に推移しており、年間の収益計画を達成できる見込みです。
@@ -42,25 +42,6 @@ lessons:
     id: ex_n1_t8_u2
     text: 成長分野への戦略投資に経営資源を投じることで、業務効率の飛躍的な改善を目指します。
     annotated_text: 成長分野への戦略[投資](concept:lex-toushi)に経営資源を[投じる](concept:lex-toujiru)ことで、業務[効率](concept:lex-kouritsu)の飛躍的な改善を目指します。
-- type: perform
-  modalities:
-  - listening_speaking
-  scenario:
-    title: 決算説明会で投資家からの質問に答える
-    setting: You are presenting quarterly financial results at an investor briefing and answering an analyst's questions about earnings and capital allocation.
-    turns:
-    - role: analyst
-      text: 今期決算の業績評価と収益目標の進捗についてお聞かせください。
-      annotated_text: 今期[決算](concept:lex-kessan)の[業績](concept:lex-gyouseki)評価と[収益](concept:lex-shuueki)目標の進捗についてお聞かせください。
-    - role: learner
-      expect: 海外事業の収益が堅調で、今期決算では当初の業績目標を達成いたしました。
-      expect_annotated_text: 海外事業の[収益](concept:lex-shuueki)が堅調で、今期[決算](concept:lex-kessan)では当初の[業績](concept:lex-gyouseki)目標を[達成](concept:lex-tassei)いたしました。
-    - role: analyst
-      text: 来期に向けた投資戦略と効率化の取り組みはどのようにお考えですか。
-      annotated_text: 来期に向けた[投資](concept:lex-toushi)戦略と[効率](concept:lex-kouritsu)化の取り組みはどのようにお考えですか。
-    - role: learner
-      expect: 業務効率をさらに高めるため、研究開発投資に積極的に資金を投じる方針です。
-      expect_annotated_text: 業務[効率](concept:lex-kouritsu)をさらに高めるため、研究開発[投資](concept:lex-toushi)に積極的に資金を[投じる](concept:lex-toujiru)方針です。
 - type: reading
   name: earnings-analysis-article
   title: 経済記事：大手メーカーの好決算と成長投資
@@ -78,3 +59,22 @@ lessons:
     reference_answer:
       text: It achieved record performance and met its revenue target ahead of schedule; next, it plans to invest capital in factory automation to improve production efficiency.
       concept_occurrences: []
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 決算説明会で投資家からの質問に答える
+    setting: You speak for the company in the earnings note. Report its record results and early achievement of the revenue target. Explain why the next investment will focus on factory automation.
+    turns:
+    - role: analyst
+      text: 今期決算の業績評価と収益目標の進捗についてお聞かせください。
+      annotated_text: 今期[決算](concept:lex-kessan)の[業績](concept:lex-gyouseki)評価と[収益](concept:lex-shuueki)目標の進捗についてお聞かせください。
+    - role: learner
+      expect: 今期の決算では業績が過去最高となり、収益目標を前倒しで達成いたしました。
+      expect_annotated_text: 今期[の](concept:ja-part-no)[決算](concept:lex-kessan)では[業績](concept:lex-gyouseki)[が](concept:ja-part-ga)過去最高[と](concept:ja-part-to)なり、[収益](concept:lex-shuueki)[目標](concept:lex-mokuhyou)[を](concept:ja-part-o)前倒し[で](concept:ja-part-de)[達成](concept:lex-tassei)いたしました。
+    - role: analyst
+      text: 来期に向けた投資戦略と効率化の取り組みはどのようにお考えですか。
+      annotated_text: 来期に向けた[投資](concept:lex-toushi)戦略と[効率](concept:lex-kouritsu)化の取り組みはどのようにお考えですか。
+    - role: learner
+      expect: 生産効率を高めるため、工場の自動化への投資に重点的に資金を投じる方針です。
+      expect_annotated_text: '[生産](concept:lex-seisan)[効率](concept:lex-kouritsu)[を](concept:ja-part-o)高める[ため](concept:ja-link-tame)、[工場](concept:lex-koujou-factory)[の](concept:ja-part-no)自動化への[投資](concept:lex-toushi)[に](concept:ja-part-ni)重点的[に](concept:ja-part-ni)資金[を](concept:ja-part-o)[投じる](concept:lex-toujiru)方針[です](concept:ja-copula-desu)。'

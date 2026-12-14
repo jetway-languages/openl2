@@ -1,5 +1,5 @@
 task: jlpt.n3.ja-jp.delegate-tasks-and-workplace-etiquette
-outcome: use polite workplace greetings and discuss delegating tasks or involuntary duties using 失礼します, causative (〜させる), and causative-passive (〜させられる)
+outcome: Brief a supervisor on delegated work and explain why a client had you redo a report.
 level_outcome_refs:
 - workplace-delegation-and-etiquette
 register: formal
@@ -41,37 +41,46 @@ lessons:
   - type: utterance
     id: ex_n3_t6_u2
     text: 厳しい評価のあとで、判断の理由を説明させられました。
-    annotated_text: 厳しい[評価](concept:lex-hyouka)[の](concept:ja-part-no)あとで、[判断](concept:lex-handan)[の](concept:ja-part-no)理由[を](concept:ja-part-o)説明[させられました](concept:ja-causative-passive)。
+    annotated_text: '[厳しい](concept:lex-kibishii)[評価](concept:lex-hyouka)[の](concept:ja-part-no)あとで、[判断](concept:lex-handan)[の](concept:ja-part-no)理由[を](concept:ja-part-o)説明[させられました](concept:ja-causative-passive)。'
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
     title: 上司に仕事の分担を報告する
-    setting: Enter Tanaka-san's office politely, report which task you will have a junior colleague handle, and mention one task you were made to redo due to a client request.
+    setting: Enter your supervisor’s office. Explain that a junior colleague will check the materials, then explain how yesterday’s client request affected your report.
     character_name: 田中さん
     character_role: manager
-    partner_instructions: Greet the learner when they enter the office and ask how they are dividing the work with their junior colleague. Keep Japanese within JLPT N3.
+    partner_instructions: Invite the learner into your office. Ask who will check today’s materials, then ask what happened with yesterday’s report.
     opening_question: はい、どうぞ。今日の仕事の進め方はどうしますか。
     annotated_text: はい、どうぞ。今日の仕事の進め方[は](concept:ja-part-wa)どう[し](concept:lex-suru)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。
     goals:
-    - Open politely with 失礼します.
-    - Explain delegating a task using 〜させます.
-    - Mention a task you were made to redo using 〜させられました.
+    - Enter the office politely.
+    - Explain who will check the materials.
+    - Describe the revision the client required.
     example_scenario:
       id: S-RP-JLPT-N3-DELEGATE
       title: ''
-      setting: Report task delegation to Tanaka-san in the office.
+      setting: Enter your supervisor’s office. Explain that a junior colleague will check the materials, then explain how yesterday’s client request affected your report.
       turns:
       - role: interlocutor
         text: はい、どうぞ。今日の仕事の進め方はどうしますか。
         annotated_text: はい、どうぞ。今日の仕事の進め方[は](concept:ja-part-wa)どう[し](concept:lex-suru)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。
         concept_occurrences: []
       - role: learner
-        expect: 失礼します。後輩に資料を確認させます。昨日は取引先の要望で長い報告を書き直させられました。
-        expect_annotated_text: '[失礼します](concept:expr-shitsurei-shimasu)。後輩[に](concept:ja-part-ni)[資料](concept:lex-shiryou)[を](concept:ja-part-o)[確認](concept:lex-kakunin)[させます](concept:ja-causative)。昨日は取引先の要望で長い報告を書き直[させられました](concept:ja-causative-passive)。'
+        expect: 失礼します。後輩に資料を確認させます。
+        expect_annotated_text: '[失礼します](concept:expr-shitsurei-shimasu)。後輩[に](concept:ja-part-ni)[資料](concept:lex-shiryou)[を](concept:ja-part-o)[確認](concept:lex-kakunin)[させ](concept:ja-causative)[ます](concept:ja-verb-masu)。'
         concept_occurrences: []
         achieved_goals:
-        - Open politely with 失礼します.
-        - Explain delegating a task using 〜させます.
-        - Mention a task you were made to redo using 〜させられました.
+        - Enter the office politely.
+        - Explain who will check the materials.
+      - role: interlocutor
+        text: 昨日の報告書はどうなりましたか。
+        annotated_text: '[昨日](concept:lex-kinou)[の](concept:ja-part-no)報告書[は](concept:ja-part-wa)[どう](concept:ja-interrog-dou)なりました[か](concept:ja-part-ka)。'
+        concept_occurrences: []
+      - role: learner
+        expect: 取引先の要望で、もう一度書き直させられました。
+        expect_annotated_text: 取引先[の](concept:ja-part-no)要望[で](concept:ja-part-de)、[もう](concept:lex-mou)[一度](concept:lex-ichido)書き直[させられ](concept:ja-causative-passive)[ました](concept:ja-verb-masu)。
+        concept_occurrences: []
+        achieved_goals:
+        - Describe the revision the client required.

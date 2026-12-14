@@ -1,5 +1,5 @@
 task: jlpt.n2.ja-jp.decline-requests-and-submit-formal-proposals
-outcome: politely decline infeasible client requests using 恐れ入りますが and 〜かねる, negotiate reasonable alternatives, and close formal proposals with ご検討のほどよろしくお願いいたします
+outcome: Decline a shortened delivery deadline politely and propose a workable alternative.
 level_outcome_refs:
 - formal-proposals-and-declining
 register: formal
@@ -48,34 +48,43 @@ lessons:
   - reading_writing
   role_play:
     title: 取引先からの納期変更依頼を丁寧に断り代替案を示す
-    setting: A client, Sato-sama, asks if you can move up the delivery deadline by a week. Politely decline using 恐れ入りますが and 〜かねる, propose a reasonable schedule, and close with ご検討のほどよろしくお願いいたします.
+    setting: A client wants the order a week early. Quality checks take until Thursday. You can offer a partial shipment on Friday and the balance on Monday.
     character_name: 佐藤様
     character_role: external client
-    partner_instructions: Ask the learner if the delivery (納品) can be moved one week earlier than the original deadline (締め切り). Accept a polite refusal if they offer a reasonable alternative schedule.
+    partner_instructions: Request delivery a week earlier. If the supplier declines, ask whether they could ship part of the order first.
     opening_question: お世話になっております。今回の納品なのですが、締め切りを一週間早めていただくことは可能でしょうか。
     annotated_text: お世話になっております。今回の[納品](concept:lex-nouhin)なのですが、[締め切り](concept:lex-shimekiri)を一週間早めていただくことは可能でしょうか。
     goals:
-    - Open the refusal with 恐れ入りますが and decline politely using 〜かねる.
-    - Offer a reasonable alternative (妥当 / 改めて) and close with ご検討のほどよろしくお願いいたします.
+    - Decline politely and give a reason.
+    - Offer a specific alternative and invite the client to consider it.
     example_scenario:
       id: S-RP-JLPT-N2-DECLINE
       title: ''
-      setting: Politely decline an expedited delivery request and propose a realistic schedule.
+      setting: A client wants the order a week early. Quality checks take until Thursday. You can offer a partial shipment on Friday and the balance on Monday.
       turns:
       - role: interlocutor
         text: お世話になっております。今回の納品なのですが、締め切りを一週間早めていただくことは可能でしょうか。
         annotated_text: お世話になっております。今回の[納品](concept:lex-nouhin)なのですが、[締め切り](concept:lex-shimekiri)を一週間早めていただくことは可能でしょうか。
         concept_occurrences: []
       - role: learner
-        expect: 恐れ入りますが、一週間前倒しでの納品はお受けいたしかねます。改めて妥当な日程案をお送りいたしますので、ご検討のほどよろしくお願いいたします。
-        expect_annotated_text: '[恐れ入りますが](concept:expr-osoreirimasu-ga)、一週間前倒しでの[納品](concept:lex-nouhin)はお受けいたし[かねます](concept:ja-constr-kaneru)。[改めて](concept:lex-aratamete)[妥当](concept:lex-datou)な日程案をお送りいたしますので、[ご検討のほどよろしくお願いいたします](concept:expr-gokentou-no-hodo)。'
+        expect: 恐れ入りますが、木曜日まで検査がございますので、一週間前倒しでの納品はお受けいたしかねます。
+        expect_annotated_text: '[恐れ入りますが](concept:expr-osoreirimasu-ga)、[木曜日](concept:lex-mokuyoubi)[まで](concept:ja-part-made)検査[が](concept:ja-part-ga)ござい[ます](concept:ja-verb-masu)[ので](concept:ja-link-node)、[一](concept:lex-ichi)週間前倒し[で](concept:ja-part-de)[の](concept:ja-part-no)[納品](concept:lex-nouhin)[は](concept:ja-part-wa)お受けいたし[かねます](concept:ja-constr-kaneru)。'
         concept_occurrences: []
         achieved_goals:
-        - Open the refusal with 恐れ入りますが and decline politely using 〜かねる.
-        - Offer a reasonable alternative (妥当 / 改めて) and close with ご検討のほどよろしくお願いいたします.
+        - Decline politely and give a reason.
+      - role: interlocutor
+        text: 一部だけでも先にお願いできませんか。
+        annotated_text: 一部[だけ](concept:ja-part-dake)[でも](concept:lex-demo)[先](concept:lex-saki)[に](concept:ja-part-ni)お願いできませんか。
+        concept_occurrences: []
+      - role: learner
+        expect: 金曜日に半数、残りは月曜日という日程ではいかがでしょうか。ご検討のほどよろしくお願いいたします。
+        expect_annotated_text: '[金曜日](concept:lex-kinyoubi)[に](concept:ja-part-ni)半数、残り[は](concept:ja-part-wa)[月曜日](concept:lex-getsuyoubi)という日程[で](concept:ja-part-de)[は](concept:ja-part-wa)いかがでしょうか。[ご検討のほどよろしくお願いいたします](concept:expr-gokentou-no-hodo)。'
+        concept_occurrences: []
+        achieved_goals:
+        - Offer a specific alternative and invite the client to consider it.
 - type: writing
   name: polite-refusal-proposal-email
   title: 納期変更の辞退と代替案のメールを書く
-  prompt: Write a formal 4–5 sentence business email to a client politely declining a request to move up a delivery deadline (締め切り／納品) using 恐れ入りますが and 〜かねる, proposing a reasonable alternative (妥当／改めて), and closing with ご検討のほどよろしくお願いいたします.
+  prompt: Send the client a short follow-up email. Restate the request you cannot meet, explain why and set out the two proposed delivery dates and quantities. Close by asking the client to consider your revised schedule.
   support_blocks: []
   estimated_minutes: 6
