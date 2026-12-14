@@ -1,5 +1,5 @@
 task: exchange-contact-details-after-class
-outcome: Ask someone’s surname, give a phone number, and check that they recorded it correctly.
+outcome: Give a surname, show your phone number and correct a mistake in the last digits.
 level_outcome_refs:
 - exchange-basic-personal-information
 - write-a-short-practical-message
@@ -44,61 +44,36 @@ lessons:
     presentation_concepts:
     - numero-5
     id: ex_num5_pres
-    explanation: Cinco is 5. Use it with other digits when giving a phone number.
-    annotated_text: '[cinco](concept:numero-5).'
+    explanation: Cinco is five. You can say the digits of a phone number one at a time.
+    annotated_text: '[Cinco](concept:numero-5).'
   - type: utterance
     id: ex_num5_utt
-    annotated_text: '[Este es mi número.](concept:este-es-mi-numero) [Tres](concept:numero-3). [Uno](concept:numero-1). [Cuatro](concept:numero-4). [Cinco](concept:numero-5).'
-- type: role_play
-  role_play:
-    title: Datos de contacto
-    setting: You are registering for a course and the administrator needs your surname and a number where you can be reached. Give a made-up number and ask her to check one detail.
-    character_name: Lucía
-    character_role: course administrator
-    partner_instructions: Ask for one detail at a time. Ask for the surname and the phone number. Repeat the number back and let the learner confirm or correct it. Accept digits, written-out numbers, or a number shown on a card.
-    register: formal
-    opening_question: ¿Cómo se apellida?
-    annotated_text: '[¿Cómo se apellida?](concept:como-se-apellida)'
-    goals:
-    - Give a surname and a phone number.
-    - Confirm or correct what the administrator read back.
-    example_scenario:
-      id: S-RP-EXCHANGE-CONTACT-DETAILS-AFTER-CLASS
-      title: ''
-      setting: You are registering for a course and the administrator needs your surname and a number where you can be reached. Give a made-up number and ask her to check one detail.
-      turns:
-      - role: interlocutor
-        text: ¿Cómo se apellida?
-        annotated_text: '[¿Cómo se apellida?](concept:como-se-apellida)'
-        concept_occurrences: []
-      - role: learner
-        expect: Soy Carlos.
-        expect_annotated_text: '[Soy [Carlos](concept:name-carlos).](concept:soy-nombre)'
-        concept_occurrences: []
-      - role: interlocutor
-        text: Gracias. ¿Cuál es su número?
-        annotated_text: '[Gracias.](concept:gracias) [¿Cuál es su número?](concept:cual-es-su-numero)'
-        concept_occurrences: []
-      - role: learner
-        expect: Este es mi número. Tres. Uno. Cuatro. Cinco.
-        expect_annotated_text: '[Este es mi número.](concept:este-es-mi-numero) [Tres](concept:numero-3). [Uno](concept:numero-1). [Cuatro](concept:numero-4). [Cinco](concept:numero-5).'
-        concept_occurrences: []
-        achieved_goals:
-        - Give a surname and a phone number.
-      - role: interlocutor
-        text: Tres. Uno. Cuatro. Dos. ¿Es correcto?
-        annotated_text: '[Tres](concept:numero-3). [Uno](concept:numero-1). [Cuatro](concept:numero-4). [Dos](concept:numero-2). [¿Es correcto?](concept:es-correcto)'
-        concept_occurrences: []
-      - role: learner
-        expect: No. Tres. Uno. Cuatro. Cinco.
-        expect_annotated_text: '[No](concept:neg-no). [Tres](concept:numero-3). [Uno](concept:numero-1). [Cuatro](concept:numero-4). [Cinco](concept:numero-5).'
-        concept_occurrences: []
-        achieved_goals:
-        - Confirm or correct what the administrator read back.
-      - role: interlocutor
-        text: Gracias. Hasta luego.
-        annotated_text: '[Gracias.](concept:gracias) [Hasta luego.](concept:hasta-luego)'
-        concept_occurrences: []
+    annotated_text: '[Este es mi número.](concept:este-es-mi-numero) [Tres](concept:numero-3), [uno](concept:numero-1), [cuatro](concept:numero-4), [cinco](concept:numero-5).'
+  - type: utterance
+    id: ex_use_15_6
+    annotated_text: '[Buenos días.](concept:buenos-dias) [¿Cómo se apellida?](concept:como-se-apellida)'
+  - type: utterance
+    id: ex_use_15_7
+    annotated_text: ¿[El apellido](concept:apellido)?
+- type: perform
+  scenario:
+    id: S-RP-EXCHANGE-CONTACT-DETAILS-AFTER-CLASS
+    setting: You’re registering for a course under the surname Reyes. Your mobile number ends in 3145. Check what the clerk has written.
+    turns:
+    - role: interlocutor
+      annotated_text: '[¿Cómo se apellida?](concept:como-se-apellida)'
+    - role: learner
+      expect_annotated_text: '[Reyes](concept:name-reyes).'
+    - role: interlocutor
+      annotated_text: '[¿Cuál es su número?](concept:cual-es-su-numero)'
+    - role: learner
+      expect_annotated_text: '[Este es mi número.](concept:este-es-mi-numero)'
+    - role: interlocutor
+      annotated_text: '[Tres](concept:numero-3), [uno](concept:numero-1), [cuatro](concept:numero-4), [dos](concept:numero-2). [¿Es correcto?](concept:es-correcto)'
+    - role: learner
+      expect_annotated_text: '[No](concept:neg-no). [Tres](concept:numero-3), [uno](concept:numero-1), [cuatro](concept:numero-4), [cinco](concept:numero-5).'
+    - role: interlocutor
+      annotated_text: '[Gracias.](concept:gracias)'
 - type: writing
   name: leave-contact-details
   title: Datos de contacto

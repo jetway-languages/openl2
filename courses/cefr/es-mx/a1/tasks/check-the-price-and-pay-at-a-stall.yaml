@@ -24,10 +24,15 @@ lessons:
   - type: presentation
     presentation_concepts:
     - pago-con-tarjeta
-    - no-aceptamos-tarjeta
     id: ex_a9f05926
-    explanation: Ask if the stall accepts cards. No aceptamos tarjeta means you need another method.
-    annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta) [No aceptamos tarjeta.](concept:no-aceptamos-tarjeta)'
+    explanation: Ask if you can pay by card with ¿Puedo pagar con tarjeta?
+    annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta)'
+  - type: presentation
+    presentation_concepts:
+    - no-aceptamos-tarjeta
+    id: ex_a9f05926_1
+    explanation: No aceptamos tarjeta means the seller doesn’t take cards.
+    annotated_text: '[No aceptamos tarjeta.](concept:no-aceptamos-tarjeta)'
   - type: presentation
     presentation_concepts:
     - en-efectivo
@@ -38,6 +43,12 @@ lessons:
   - type: utterance
     id: ex_9a25fe37
     annotated_text: '[Perdón.](concept:perdon) [¿Cuánto cuesta?](concept:cuanto-cuesta)'
+  - type: utterance
+    id: ex_use_18_5
+    annotated_text: '[¿Cuánto es?](concept:cuanto-es)'
+  - type: utterance
+    id: ex_use_18_6
+    annotated_text: '[¿Tiene cambio?](concept:tiene-cambio)'
 - type: listening
   name: hear-how-to-pay
   title: En el puesto
@@ -66,45 +77,22 @@ lessons:
     - Card
     - Cash
     - Both card and cash
-- type: role_play
-  role_play:
-    title: En el puesto del mercado
-    setting: At a market stall, point to a bag of fruit and ask the price. You have cash and a card, but you prefer to pay by card.
-    character_name: Rosa
-    character_role: market stall owner
-    partner_instructions: Give a simple whole-number price in pesos when asked. Tell the learner the stall accepts cash only. Give them a chance to switch payment method or ask about change. Keep turns short.
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Ask for the price.
-    - Ask about card payment and confirm how you will pay.
-    example_scenario:
-      id: S-RP-CHECK-THE-PRICE-AND-PAY-AT-A-STALL
-      setting: At a market stall, point to a bag of fruit and ask the price. You have cash and a card, but you prefer to pay by card.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-      - role: learner
-        expect: Buenos días. ¿Cuánto cuesta?
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [¿Cuánto cuesta?](concept:cuanto-cuesta)'
-        achieved_goals:
-        - Ask for the price.
-      - role: interlocutor
-        text: Quince.
-        annotated_text: '[Quince](concept:numero-15).'
-      - role: learner
-        expect: ¿Puedo pagar con tarjeta?
-        expect_annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta)'
-      - role: interlocutor
-        text: No aceptamos tarjeta.
-        annotated_text: '[No aceptamos tarjeta.](concept:no-aceptamos-tarjeta)'
-      - role: learner
-        expect: En efectivo. ¿Tiene cambio?
-        expect_annotated_text: '[En efectivo.](concept:en-efectivo) [¿Tiene cambio?](concept:tiene-cambio)'
-        achieved_goals:
-        - Ask about card payment and confirm how you will pay.
-      - role: interlocutor
-        text: Sí. Muchas gracias.
-        annotated_text: '[Sí](concept:afirm-si). [Muchas gracias.](concept:muchas-gracias)'
+- type: perform
+  scenario:
+    id: S-RP-CHECK-THE-PRICE-AND-PAY-AT-A-STALL
+    setting: You’re buying fruit at a stall. Ask the price and try to pay by card. You also have a large bill, so check that the seller can make change.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: '[Buenos días.](concept:buenos-dias) [¿Cuánto cuesta?](concept:cuanto-cuesta)'
+    - role: interlocutor
+      annotated_text: '[Quince](concept:numero-15).'
+    - role: learner
+      expect_annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta)'
+    - role: interlocutor
+      annotated_text: '[No aceptamos tarjeta.](concept:no-aceptamos-tarjeta)'
+    - role: learner
+      expect_annotated_text: '[En efectivo.](concept:en-efectivo) [¿Tiene cambio?](concept:tiene-cambio)'
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si).'

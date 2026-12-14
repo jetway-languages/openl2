@@ -39,6 +39,12 @@ lessons:
   - type: utterance
     id: ex_f46306b0
     annotated_text: '[Siga derecho.](concept:siga-derecho) [A la derecha.](concept:a-la-derecha)'
+  - type: utterance
+    id: ex_use_21_4
+    annotated_text: '[Disculpe.](concept:disculpe) ¿[Dónde está [la [farmacia](concept:farmacia)](concept:articulo-def-la)](concept:donde-esta-referente)? [¿Por dónde me voy?](concept:por-donde-me-voy)'
+  - type: utterance
+    id: ex_use_21_5
+    annotated_text: '[Hasta la esquina.](concept:hasta-la-esquina) [A la izquierda.](concept:a-la-izquierda)'
 - type: listening
   name: hear-a-turn-at-the-corner
   title: Un cruce
@@ -80,45 +86,20 @@ lessons:
     - Right
     - Left
     - Back the way they came
-- type: role_play
-  role_play:
-    title: Rumbo al mercado
-    setting: You are looking for the market and have reached an unfamiliar corner. Ask a passerby how to get there.
-    character_name: Miguel
-    character_role: passerby
-    partner_instructions: 'Give two short directions in sequence: go straight to the corner, then turn right. If asked, repeat the relevant part slowly. Avoid naming additional streets or landmarks unless the learner requests them.'
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Ask which way to go.
-    - Check or restate the straight segment and turn.
-    example_scenario:
-      id: S-RP-FOLLOW-TWO-SHORT-DIRECTIONS
-      setting: You are looking for the market and have reached an unfamiliar corner. Ask a passerby how to get there.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-      - role: learner
-        expect: Disculpe. ¿Por dónde me voy?
-        expect_annotated_text: '[Disculpe.](concept:disculpe) [¿Por dónde me voy?](concept:por-donde-me-voy)'
-        achieved_goals:
-        - Ask which way to go.
-      - role: interlocutor
-        text: Siga derecho. Hasta la esquina.
-        annotated_text: '[Siga derecho.](concept:siga-derecho) [Hasta la esquina.](concept:hasta-la-esquina)'
-      - role: learner
-        expect: ¿Mande? Más despacio, por favor.
-        expect_annotated_text: '[¿Mande?](concept:mande-pregunta) [Más despacio, por favor.](concept:mas-despacio)'
-      - role: interlocutor
-        text: Hasta la esquina. A la derecha.
-        annotated_text: '[Hasta la esquina.](concept:hasta-la-esquina) [A la derecha.](concept:a-la-derecha)'
-      - role: learner
-        expect: Siga derecho. A la derecha.
-        expect_annotated_text: '[Siga derecho.](concept:siga-derecho) [A la derecha.](concept:a-la-derecha)'
-        achieved_goals:
-        - Check or restate the straight segment and turn.
-      - role: interlocutor
-        text: Sí. Hasta luego.
-        annotated_text: '[Sí](concept:afirm-si). [Hasta luego.](concept:hasta-luego)'
+- type: perform
+  scenario:
+    id: S-RP-FOLLOW-TWO-SHORT-DIRECTIONS
+    setting: You’re walking to the market. Ask a passerby for directions. You miss the turn, so ask for it again.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: '[Disculpe.](concept:disculpe) ¿[Dónde está [el [mercado](concept:mercado)](concept:articulo-def-el)](concept:donde-esta-referente)?'
+    - role: interlocutor
+      annotated_text: '[Siga derecho.](concept:siga-derecho) [Hasta la esquina.](concept:hasta-la-esquina) [A la derecha.](concept:a-la-derecha)'
+    - role: learner
+      expect_annotated_text: '[¿Me lo repite, por favor?](concept:repita)'
+    - role: interlocutor
+      annotated_text: '[A la derecha.](concept:a-la-derecha)'
+    - role: learner
+      expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
