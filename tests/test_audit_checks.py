@@ -5,6 +5,8 @@ from pathlib import Path
 import pytest
 import yaml
 from openl2.courses import audit_checks as audit_checks_module
+from openl2.courses import workspace as workspace_module
+from openl2.courses.analysis_store import AnalysisStore
 from openl2.courses.audit_checks import (
     DEFAULT_AUDIT_SCOPES,
     AuditCheckResult,
@@ -164,6 +166,42 @@ def test_batch_shares_instruction_language_and_saved_status_snapshot(tmp_path: P
     assert actual == expected
     assert [check.status for check in actual] == ["clean", "not_checked"]
     assert calls == {"language": 1, "records": 1}
+
+
+def test_task_and_pack_share_context_and_facts_only_until_the_next_batch(tmp_path, monkeypatch):
+    course = _course(tmp_path)
+    ids = [check_ids_for_scope(course, scope)[0] for scope in ("task", "vocab_pack", "course")]
+    expected = [prepare_audit_check(course, check_id) for check_id in ids]
+    reads = []
+    resolve = workspace_module.resolve_level_context
+    predictions = AnalysisStore._load_predictions
+    records = AnalysisStore._load_yaml_records
+
+    def resolve_once(path):
+        reads.append("context")
+        return resolve(path)
+
+    def load_predictions(store):
+        reads.append("predictions")
+        return predictions(store)
+
+    def load_records(store, path, model):
+        reads.append(path.name)
+        return records(store, path, model)
+
+    monkeypatch.setattr(workspace_module, "resolve_level_context", resolve_once)
+    monkeypatch.setattr(AnalysisStore, "_load_predictions", load_predictions)
+    monkeypatch.setattr(AnalysisStore, "_load_yaml_records", load_records)
+    assert audit_checks_module.prepare_audit_checks(course, ids) == expected
+    assert sorted(reads) == ["context", "corrections.yaml", "predictions"]
+
+    reads.clear()
+    path = course.focus_level_dir / "tasks" / "greet.yaml"
+    _write(path, path.read_text().replace("introduce yourself", "say who you are"))
+    updated = audit_checks_module.prepare_audit_checks(course, ids)
+    assert sorted(reads) == ["context", "corrections.yaml", "predictions"]
+    assert updated[0].revision != expected[0].revision
+    assert updated[1].revision == expected[1].revision
 
 
 def test_lesson_title_review_has_the_named_lesson_material_as_evidence(tmp_path: Path) -> None:

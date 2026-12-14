@@ -43,6 +43,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterable, Iterator
 
+from .analysis_store import AnalysisStore
+from .build_session import build_read
 from .context import (
     LevelContext,
     SharedInventoryContext,
@@ -119,7 +121,7 @@ class LevelView:
 
     def context(self) -> LevelContext:
         if not self._cache_context:
-            return resolve_level_context(self.level_dir)
+            return build_read("level_context", self.level_dir, lambda: resolve_level_context(self.level_dir))
         if self._context is None:
             self._context = resolve_level_context(self.level_dir, shared_inventories=self._shared_inventories)
         return self._context
@@ -416,11 +418,14 @@ class CourseWorkspace:
                 for _ in relative.parts:
                     scratch_root = scratch_root.parent
                 shutil.copy2(metadata_path, scratch_root / "course.yaml")
-            yield CourseWorkspace(
-                scratch_course,
-                focus=self.focus,
-                language=self._language_override,
-            )
+            try:
+                yield CourseWorkspace(
+                    scratch_course,
+                    focus=self.focus,
+                    language=self._language_override,
+                )
+            finally:
+                AnalysisStore(scratch_course).release_cached_records()
         finally:
             shutil.rmtree(tmp_root, ignore_errors=True)
 

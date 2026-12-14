@@ -20,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from openl2.courses.json_types import JsonValue
 
 from .analysis_store import AnalysisStore, TextLocation, address_for_material
+from .build_session import build_session
 from .concept_authoring_rules import ResolvedConceptAuthoringRules, load_concept_authoring_rules
 from .concept_review import InclusionReason, select_review_inventory
 from .course_project import OPEN_CLOSURE, find_course_root, load_course_metadata
@@ -1239,6 +1240,7 @@ def _status(
     return "findings" if int(record.get("finding_count", 0) or 0) else "clean"
 
 
+@build_session
 def prepare_audit_check(
     course: CourseWorkspace,
     check_id: str,
@@ -1299,6 +1301,7 @@ def prepare_audit_check(
     )
 
 
+@build_session
 def prepare_audit_checks(
     course: CourseWorkspace,
     check_ids: Iterable[str],

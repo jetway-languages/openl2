@@ -180,6 +180,12 @@ def node_annotation_spans(node, doc):
         yield from node_annotation_spans(child, doc)
 
 
+# An inventory-backed resolver keys each result by the exact grammar, placement,
+# facts and request. Reuse its serialized proofs across builds and temporary
+# preview copies. Keep raw resolvers (which can use arbitrary analyzers) local.
+_INVENTORY_CACHE = CompilerCache(max_entries=48_000, max_bytes=64 * 1024 * 1024)
+
+
 class Resolver:
     def __init__(self, inventory, nlp, linguistic=True, use_decomposition=True):
         self.nlp = nlp
@@ -420,6 +426,7 @@ class Resolver:
         result.inventory_revision = sha256(json.dumps(inventory.model_dump(mode="json"), sort_keys=True).encode()).hexdigest()
         placed = sorted(inventory.concept_levels.items()) if inventory.concept_levels is not None else None
         result.cache_namespace = fingerprint([result.inventory_revision, placed, level])
+        result.compiler_cache = _INVENTORY_CACHE
         # Include ownership outside this level and ignore synthetic references:
         # only exclusively support-owned Concepts waive preparation.
         result.support = explicit_support_only_concept_refs(inventory)

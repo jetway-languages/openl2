@@ -578,7 +578,8 @@ def validate_annotation(
     check_dependencies = validation_closure == STRICT_CLOSURE and not _fragment and not _preparation_only
     key = fingerprint([compiler_revision(), matcher.cache_namespace, annotated_text, matcher_context,
                        _context_fingerprint or validation_context(analysis, prepared, required, previously_taught, concept_occurrences),
-                       _preparation_only, _realization_context, _root_expected, _logical_analysis, check_dependencies]) if cacheable else None
+                       _preparation_only, _realization_context, _root_expected, _logical_analysis, check_dependencies,
+                       _fragment]) if cacheable else None
     if cacheable and _reflexive_heads:
         key = fingerprint([key, _reflexive_heads])
     cached = matcher.compiler_cache.get("validation", key) if cacheable else None

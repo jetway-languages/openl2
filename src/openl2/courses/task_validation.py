@@ -23,6 +23,7 @@ from .annotation_matches import (
 )
 from .annotation_normalization import literal_component_evidence
 from .annotation_validation import validate_annotation
+from .build_session import build_read, build_session
 from .concept_occurrences import ConceptOccurrence, resolve_occurrence
 from .construction_matching import Resolver
 from .construction_providers import ProviderGraph
@@ -91,6 +92,7 @@ class _LoadedTask:
     annotation_refs: set[str]
 
 
+@build_session
 def validate_task_files(
     context: LevelContext,
     *,
@@ -731,9 +733,6 @@ def _add_nonlexical_presentation_errors(
         )
 
 
-_DEPENDENCY_EVIDENCE_CACHE: dict[tuple[int, str | None, str], tuple[ProviderGraph, Resolver, AnalysisStore]] = {}
-
-
 def _dependency_evidence(
     context: LevelContext,
     *,
@@ -745,22 +744,19 @@ def _dependency_evidence(
 ) -> tuple[set[str], set[int]]:
     if context.target_inventory is None or not annotated_text or not text:
         return set(), set()
-    course_root = resolve_course_root(context.level_dir)
-    cache_key = (id(context.target_inventory), context.level, str(course_root))
-    cached = _DEPENDENCY_EVIDENCE_CACHE.get(cache_key)
-    if cached is None:
-        if len(_DEPENDENCY_EVIDENCE_CACHE) > 8:
-            _DEPENDENCY_EVIDENCE_CACHE.clear()
+    def load_evidence():
         graph = ProviderGraph(context.target_inventory, context.level)
         base_matcher = Resolver.from_inventory(
             context.target_inventory,
             TextAnalyzer(context.language),
             context.level,
+            _graph=graph,
         )
-        store = AnalysisStore(course_root)
-        cached = (graph, base_matcher, store)
-        _DEPENDENCY_EVIDENCE_CACHE[cache_key] = cached
-    graph, base_matcher, store = cached
+        return graph, base_matcher, AnalysisStore(resolve_course_root(context.level_dir))
+
+    graph, base_matcher, store = build_read(
+        "dependency_evidence", (context.level_dir, context.level, id(context.target_inventory)), load_evidence,
+    )
     if not graph.dependency_definitions:
         return set(), set()
     analysis = store.resolve(context.language, text, address).analysis

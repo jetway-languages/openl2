@@ -15,13 +15,15 @@ from typing import Iterable, Literal, TypeVar
 import yaml
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, computed_field, model_validator
 
+from .build_session import build_read
 from .compatibility import merge_aliases
 from .linguistic_analysis import LinguisticAnalysis
 from .surface_alignment import interpreted_analysis
 
 _RecordT = TypeVar("_RecordT", bound=BaseModel)
-_PREDICTIONS_CACHE: dict[Path, tuple[tuple[int, int], dict[tuple[str, str], "PredictionRecord"]]] = {}
-_YAML_RECORDS_CACHE: dict[Path, tuple[tuple[int, int], dict["TextLocation", BaseModel]]] = {}
+_FileSignature = tuple[int, int, int, int, int]
+_PREDICTIONS_CACHE: dict[Path, tuple[_FileSignature, dict[tuple[str, str], "PredictionRecord"]]] = {}
+_YAML_RECORDS_CACHE: dict[Path, tuple[_FileSignature, dict["TextLocation", BaseModel]]] = {}
 
 
 def digest(value) -> str:
@@ -185,12 +187,12 @@ def _location_sort_key(loc: TextLocation) -> tuple:
     )
 
 
-def _stat_sig(path: Path) -> tuple[int, int] | None:
+def _stat_sig(path: Path) -> _FileSignature | None:
     try:
         st = path.stat()
     except FileNotFoundError:
         return None
-    return (st.st_mtime_ns, st.st_size)
+    return st.st_dev, st.st_ino, st.st_ctime_ns, st.st_mtime_ns, st.st_size
 
 
 def _atomic_write_text(path: Path, content: str) -> bool:
@@ -218,6 +220,12 @@ class AnalysisStore:
     @property
     def selections_path(self) -> Path:
         return self.root / "selections.yaml"
+
+    def release_cached_records(self) -> None:
+        """Drop the parsed sidecars when a temporary course is discarded."""
+        _PREDICTIONS_CACHE.pop(self.predictions_path.resolve(), None)
+        for path in (self.corrections_path, self.selections_path):
+            _YAML_RECORDS_CACHE.pop(path.resolve(), None)
 
     def _load_predictions(self) -> dict[tuple[str, str], PredictionRecord]:
         path = self.predictions_path.resolve()
@@ -272,7 +280,7 @@ class AnalysisStore:
         cached = _YAML_RECORDS_CACHE.get(resolved)
         if cached is not None and cached[0] == sig:
             return cached[1]  # type: ignore[return-value]
-        raw = yaml.safe_load(resolved.read_text(encoding="utf-8"))
+        raw = yaml.load(resolved.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         records: dict[TextLocation, _RecordT] = {}
         if isinstance(raw, list):
             for item in raw:
@@ -361,7 +369,9 @@ class AnalysisStore:
         return self._write_yaml_records(self.corrections_path, records)
 
     def correction(self, address: TextLocation) -> CorrectionRecord | None:
-        return self._load_yaml_records(self.corrections_path, CorrectionRecord).get(address)
+        corrections = build_read("analysis_corrections", self.root,
+            lambda: self._load_yaml_records(self.corrections_path, CorrectionRecord))
+        return corrections.get(address)
 
     def selection(self, address: TextLocation) -> SelectionRecord | None:
         return self._load_yaml_records(self.selections_path, SelectionRecord).get(address)
@@ -373,7 +383,10 @@ class AnalysisStore:
         address: TextLocation | None = None,
         legacy: LinguisticAnalysis | None = None,
     ) -> AnalysisResolution:
-        prediction = self._load_predictions().get((language, text))
+        # A read-only compiler build may resolve thousands of sentences from
+        # the same two files. Writes and subsequent builds still check disk.
+        predictions = build_read("analysis_predictions", self.root, self._load_predictions)
+        prediction = predictions.get((language, text))
         correction = self.correction(address) if address else None
         diagnostics = []
         analysis = None

@@ -90,6 +90,35 @@ def test_inventory_edits_and_fact_corrections_invalidate_cached_negative_matches
     assert cache.stats['matches_misses'] == misses + 1
 
 
+def test_separate_inventory_builds_share_proofs_but_recheck_teaching_and_facts(monkeypatch):
+    cache = CompilerCache()
+    monkeypatch.setattr(matching, "_INVENTORY_CACHE", cache)
+    session, material, _ = matcher_for(CompilerCache())
+    inventory = session.context.target_inventory
+    text = material.content["annotated_text"]
+    facts = material.facts.analysis
+
+    def check(available, analysis=facts):
+        return validate_material_derivation(
+            inventory.model_copy(deep=True), text, level="main", prepared=available, analysis=analysis,
+        )
+
+    first = check(set())
+    assert first.issues
+    misses = cache.stats["validation_misses"]
+    first.issues.clear()
+    assert check(set()).issues
+    assert cache.stats["validation_misses"] == misses
+    assert cache.stats["validation_memory_hits"]
+    check(set(first.concept_refs))
+    assert cache.stats["validation_misses"] > misses
+    misses = cache.stats["validation_misses"]
+    corrected = facts.model_copy(deep=True)
+    corrected.tokens[1].morphology["Tense"] = "Past"
+    check(set(), corrected)
+    assert cache.stats["validation_misses"] > misses
+
+
 def test_cache_corruption_version_changes_and_concurrent_writes_are_safe(tmp_path):
     cache = CompilerCache(tmp_path)
     key = 'a' * 64

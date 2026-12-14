@@ -1,12 +1,14 @@
 """Portable evidence, honest alternatives, and explicit selection versus audit."""
 
 import asyncio
+import os
 import shutil
 from pathlib import Path
 
+import openl2.courses.analysis_store as store_module
 import openl2.courses.text_context as context_module
 import pytest
-from openl2.courses.analysis_store import AnalysisStore, MaterialAddress
+from openl2.courses.analysis_store import AnalysisStore, CorrectionRecord, MaterialAddress
 from openl2.courses.audit_checks import (
     AuditCheckResult,
     prepare_audit_check,
@@ -351,6 +353,35 @@ def sample(tmp_path, monkeypatch):
         level="main", task_id="sample.coffee", lesson_type="core", exercise_id="EX"
     )
     return workspace, address, source
+
+
+def test_scratch_discards_temporary_records_and_replacement_with_same_timestamp_is_visible(sample):
+    workspace, address, _ = sample
+    store = AnalysisStore(workspace.course_dir)
+    store.save_prediction("en", facts("Coffee.", Coffee={"pos": "NOUN"}))
+    before = store.resolve("en", "Coffee.", address)
+    with workspace.scratch() as scratch:
+        copy = AnalysisStore(scratch.course_dir)
+        assert copy.resolve("en", "Coffee.", address) == before
+        copy.save_correction(CorrectionRecord(
+            language="en", address=address, analysis=facts("Coffee."), reason="test",
+        ))
+        prediction_path = copy.predictions_path.resolve()
+        correction_path = copy.corrections_path.resolve()
+        assert prediction_path in store_module._PREDICTIONS_CACHE
+        assert correction_path in store_module._YAML_RECORDS_CACHE
+    assert prediction_path not in store_module._PREDICTIONS_CACHE
+    assert correction_path not in store_module._YAML_RECORDS_CACHE
+    assert store.resolve("en", "Coffee.", address) == before
+
+    path = store.predictions_path
+    previous = path.stat()
+    replacement = path.with_suffix(".replacement")
+    replacement.write_bytes(path.read_bytes().replace(b"NOUN", b"VERB"))
+    os.utime(replacement, ns=(previous.st_atime_ns, previous.st_mtime_ns))
+    replacement.replace(path)
+    assert path.stat().st_size == previous.st_size
+    assert store.resolve("en", "Coffee.", address).revision != before.revision
 
 
 def inspect(sample, **kwargs):

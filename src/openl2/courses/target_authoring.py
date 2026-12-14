@@ -207,8 +207,9 @@ def course_authoring_content_hash(
         *course_dir.rglob("vocab_packs.yaml"),
         *course_dir.rglob("vocab_packs/*.yaml"),
     ]
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     for path in sorted(set(paths)):
-        documents[str(path.relative_to(course_dir))] = yaml.safe_load(path.read_text(encoding="utf-8"))
+        documents[str(path.relative_to(course_dir))] = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
     policy_paths = [*course_dir.rglob("level.yaml")]
     try:
         policy_paths.append(find_course_root(course_dir) / "course.yaml")
@@ -216,7 +217,7 @@ def course_authoring_content_hash(
         pass
     for path in policy_paths:
         if path.is_file():
-            documents[os.path.relpath(path, course_dir)] = yaml.safe_load(path.read_text(encoding="utf-8"))
+            documents[os.path.relpath(path, course_dir)] = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
     payload = json.dumps(
         {
             "inventory": course_inventory_authoring_payload(inventory),
