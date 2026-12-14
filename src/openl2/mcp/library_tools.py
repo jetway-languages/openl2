@@ -187,6 +187,14 @@ class AddLibraryAliasOp(BaseModel):
     aliases: list[str] = Field(min_length=1)
 
 
+class ReplaceProviderMembersOp(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["replace_provider_members"]
+    name: str = Field(min_length=1)
+    concept_ids: list[str] = Field(min_length=1)
+
+
 class RetireLibraryConceptOp(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -195,7 +203,7 @@ class RetireLibraryConceptOp(BaseModel):
 
 
 LibraryOperation = Annotated[
-    UpsertLibraryConceptOp | UpsertLibrarySkillOp | AddLibraryAliasOp | RetireLibraryConceptOp,
+    UpsertLibraryConceptOp | UpsertLibrarySkillOp | AddLibraryAliasOp | RetireLibraryConceptOp | ReplaceProviderMembersOp,
     Field(discriminator="op"),
 ]
 
@@ -778,6 +786,9 @@ def apply_library_concepts(
 ) -> LibraryMutationResponse:
     """Atomically upsert Concepts, Skills, or aliases, or retire unused Concepts by exact ID.
 
+    Use replace_provider_members for an existing lexical set made entirely of
+    references. Supply its exact name and the complete ordered list of Concept IDs.
+
     Send retire_concept operations in a separate batch. Retirement removes the
     definition and its aliases, and removes its owning set or Skill if empty.
 
@@ -849,6 +860,43 @@ def apply_library_concepts(
                 group["concepts"].pop(concept_idx)
                 if not group["concepts"] and not group.get("concept_sets") and not group.get("templates"):
                     groups.pop(group_idx)
+                dirty_shards.add(rel)
+
+            elif isinstance(op, ReplaceProviderMembersOp):
+                matches = [
+                    (rel, group) for rel, doc in docs.items() for group in doc["concept_sets"]
+                    if group.get("name") == op.name
+                ]
+                if len(matches) != 1:
+                    return LibraryMutationResponse(
+                        ok=False, language=canonical, revision=current_revision,
+                        error=f"Expected one provider named {op.name!r}, found {len(matches)}.",
+                    )
+                rel, group = matches[0]
+                members = group.get("concepts")
+                if (group.get("kind") != "lexical" or set(group) != {"name", "concepts", "kind"}
+                        or not members or not all(isinstance(m, str) and m.startswith("concept:") for m in members)):
+                    return LibraryMutationResponse(
+                        ok=False, language=canonical, revision=current_revision,
+                        error="Only a plain lexical set of Concept references can have its members replaced.",
+                    )
+                if len(set(op.concept_ids)) != len(op.concept_ids):
+                    return LibraryMutationResponse(
+                        ok=False, language=canonical, revision=current_revision,
+                        error="Duplicate provider member IDs.",
+                    )
+                for cid in op.concept_ids:
+                    location = find_concept_location(cid)
+                    if location is not None:
+                        source, idx, member = location
+                        owner = docs[source]["concept_sets"][idx]
+                        if owner["concepts"][member].get("kind", owner.get("kind")) == "lexical":
+                            continue
+                    return LibraryMutationResponse(
+                        ok=False, language=canonical, revision=current_revision,
+                        error=f"Expected an existing lexical Concept ID, got {cid!r}.",
+                    )
+                group["concepts"] = [f"concept:{cid}" for cid in op.concept_ids]
                 dirty_shards.add(rel)
 
             elif isinstance(op, UpsertLibraryConceptOp):

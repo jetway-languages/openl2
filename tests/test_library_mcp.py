@@ -946,3 +946,34 @@ def test_move_last_expression_only_drops_plain_empty_group(tmp_path, monkeypatch
         assert groups[-2]["description"] == group["description"]
     elif keep != "none":
         assert groups[-2]["concepts"] == [other]
+
+
+def test_replace_provider_members_preserves_owners_and_rejects_invalid_references(tmp_path, monkeypatch):
+    libs, _ = _setup_isolated_workspace(tmp_path, monkeypatch)
+    root = libs / "en"
+    shutil.copytree(Path(__file__).resolve().parents[1] / "libraries" / "en", root)
+    doc = load_yaml(root / "lexicon/_providers.yaml")
+    provider, other = doc["concept_sets"]
+    owner_file = root / "lexicon/b.yaml"
+    original = owner_file.read_bytes()
+    revision = _run("inspect_library", {"language": "en"})["revision"]
+
+    def apply(name, ids):
+        return _run("apply_library_concepts", {
+            "language": "en", "expected_revision": revision,
+            "operations": [{"op": "replace_provider_members", "name": name, "concept_ids": ids}],
+        })
+
+    name = provider["name"]
+    for invalid, ids in (("missing-set", ["car"]), ("Lexicon (D)", ["car"]), (name, ["car", "car"]),
+                         (name, ["missing-id"]), (name, ["by-transport"])):
+        assert not apply(invalid, ids)["ok"]
+        assert _run("inspect_library", {"language": "en"})["revision"] == revision
+    ids = [ref.split(":")[1] for ref in provider["concepts"] if ref != "concept:bike"]
+    result = apply(name, ids)
+    assert result["ok"], result
+    assert result["changed_shards"] == ["lexicon/_providers.yaml"]
+    changed = load_yaml(root / "lexicon/_providers.yaml")["concept_sets"]
+    assert changed == [dict(provider, concepts=[f"concept:{cid}" for cid in ids]), other]
+    assert owner_file.read_bytes() == original
+    assert "revision conflict" in apply(name, ["bus"])["error"]
