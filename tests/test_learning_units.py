@@ -411,6 +411,9 @@ def test_load_counts_distinct_forms_and_joint_teaching_without_counting_decompos
     prior = lesson_target_loads([second], inventory=inventory, prior_refs=["I", "you"])["second#core"]
     assert prior.new_target_count == 7
     assert prior.review_target_count == 2
+    assert not task_concept_load_issues("next", [second], inventory=inventory, prior_refs=["I", "you"])
+    overloaded = task_concept_load_issues("next", [second], inventory=inventory, prior_refs=["I"])
+    assert overloaded[0].details["new_unit_count"] == 8
 
 
 
