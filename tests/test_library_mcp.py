@@ -857,6 +857,17 @@ def test_role_play_example_scenario_roundtrip_preview_and_addressing(
 
     repo = LevelRepository(courses_root / "mx-rp")
     doc = repo.load_task_file_document("greet-rp")
+    # Both sides of the example must say exactly what their annotations cover.
+    turns = doc.lessons[1].role_play.example_scenario.turns
+    turns[0].text = "¡Hola, vecino!"
+    turns[1].expect = "¡Hola, Sofía!"
+    repo.save_task_file_document(doc)
+    mismatches = [
+        issue for issue in validate_task_files(resolve_level_context(courses_root / "mx-rp"))
+        if issue.rule == "task-text-annotated-text-mismatch"
+    ]
+    assert {(i.details["turn_index"], i.details["field"]) for i in mismatches} == {(0, "text"), (1, "expect")}
+    turns[0].text = None
     doc.lessons[1].role_play.example_scenario.turns[1].expect = "Hola. Mucho gusto. Adiós."
     doc.lessons[1].role_play.example_scenario.turns[1].expect_annotated_text = None
     repo.save_task_file_document(doc)

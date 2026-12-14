@@ -668,11 +668,17 @@ def _validate_role_play_example_scenario(
                 )
             )
         if raw_text is not None or raw_ann is not None:
-            plain = (
-                raw_text or ""
-                if raw_ann is None
-                else resolve_task_material_text_fields(raw_text, raw_ann, context=f"role_play.example_scenario.turns[{idx}]").plain_text
-            )
+            plain = raw_text or ""
+            if raw_ann is not None:
+                turn_location = f"{location}.turns[{idx}]"
+                resolved = resolve_task_material_text_fields(raw_text, raw_ann, context=turn_location)
+                for error in resolved.errors:
+                    issues.append(_task_material_text_error_issue(
+                        context, turn_location, error,
+                        issue_details={**details, "turn_index": idx,
+                                       "field": "text" if turn.role == "interlocutor" else "expect"},
+                    ))
+                plain = resolved.plain_text
             sentences = [s for s in re.split(r"[.!?。！？]+", plain.strip()) if s.strip()]
             if len(sentences) >= 3:
                 issues.append(
