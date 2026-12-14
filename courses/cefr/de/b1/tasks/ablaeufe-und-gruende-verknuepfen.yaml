@@ -1,5 +1,5 @@
 task: cefr.b1.de.ablaeufe-und-gruende-verknuepfen
-outcome: make a travel contingency plan and pick out changes in a voice message
+outcome: pass on a change of arrival time and agree where to wait and how to stay in touch
 level_outcome_refs:
 - give-brief-reasons-and-explanations
 - handle-routine-travel-situations
@@ -80,27 +80,61 @@ lessons:
   - type: utterance
     id: ex_use_5_13
     annotated_text: '[Es regnet](concept:de2-weather-es), sodass [wir](concept:wir) [später](concept:de2-spaeter) [ankommen](concept:de2-ankommen).'
+- type: listening
+  name: zugwechsel
+  title: Eine Nachricht aus dem Zug
+  introduction: You’re meeting Tim and Anna at a station in Vienna. Tim leaves a voice message. Work out whose plans have changed and whom you need to contact.
+  speakers:
+  - id: speaker
+    name: Tim
+    voice_gender: male
+  cues:
+  - id: zugwechsel-1
+    speaker: speaker
+    annotated_text: '[Hallo](concept:hallo)! [Ich bin](concept:ich-bin) [noch](concept:de2-noch) im [Zug](concept:der-zug). [Der Zug](concept:der-zug) [hat](concept:haben) [leider](concept:de2-leider) [Verspätung](concept:de2-verspaetung). [Ich bin](concept:ich-bin) nicht [um [zehn](concept:zehn) Uhr](concept:um-uhr), sondern [um [elf](concept:elf) Uhr](concept:um-uhr) [in [Wien](concept:wien)](concept:in). [Anna](concept:Anna) [kommt](concept:kommen-zu-einem-ort) [mit [dem [Bus](concept:der-bus)](concept:dem-nomen-maskulin)](concept:mit). [Sie ist](concept:er-sie-es-ist) [schon](concept:de2-schon) [um [zehn](concept:zehn) Uhr](concept:um-uhr) am [Bahnhof](concept:der-bahnhof). [Kannst du](concept:du-kannst) [ihr](concept:de2-ihr-dat) [bitte](concept:bitte-hoeflich) eine [Nachricht](concept:de2-nachricht) [schicken](concept:de2-schicken)? Sobald [der Zug](concept:der-zug) [ankommt](concept:de2-ankommen), [schicke](concept:de2-schicken) [ich](concept:ich) [dir](concept:de2-dir) eine [Nachricht](concept:de2-nachricht).'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Who will arrive first, and how long will they have to wait?
+    reference_answer: Anna arrives by bus at ten. Tim’s train is delayed until eleven, an hour later.
+  - question_language: instruction
+    response_language: instruction
+    question: Who needs a message from you?
+    reference_answer: Anna needs to know about the delay.
+  - question_language: instruction
+    response_language: instruction
+    question: How will you know when Tim arrives?
+    reference_answer: He’ll send you a message when the train arrives.
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
     title: Am Bahnhof
-    setting: You and Tim are taking a train. Decide where to wait if it rains and how to let each other know when the train arrives.
-    character_name: Tim
-    character_role: travel companion coordinating departure and arrival
-    partner_instructions: Use du. Ask what to do if it rains. Suggest waiting in the station, then ask how you will know the train has arrived. Accept any practical arrangement.
+    setting: Call Anna before her bus reaches Vienna. Pass on Tim’s message, agree where the two of you can wait if it rains and decide how she’ll know he’s arrived.
+    character_name: Anna
+    character_role: Friend travelling to Vienna by bus
+    partner_instructions: Use du. You expect to meet Tim at ten. If he’s delayed, ask where to wait in case of rain. You may have to leave the meeting point for a few minutes. Ask the learner to let you know when his train arrives.
     register: informal
-    opening_question: Wo warten wir, wenn es regnet?
-    annotated_text: '[Wo](concept:wo) [warten](concept:de2-warten) [wir](concept:wir), wenn [es regnet](concept:de2-weather-es)?'
+    opening_question: Kommt der Zug um zehn Uhr an?
+    annotated_text: '[Kommt](concept:de2-ankommen) [der Zug](concept:der-zug) [um [zehn](concept:zehn) Uhr](concept:um-uhr) [an](concept:de2-ankommen)?'
     goals:
-    - Say where to wait if it rains.
-    - Agree on how to stay in touch.
+    - Pass on the delay and the new arrival time.
+    - Agree where to wait if it rains.
+    - Arrange to tell Anna when Tim arrives.
     example_scenario:
       id: S-RP-ABLAEUFE-UND-GRUENDE-VERKNUEPFEN
       title: ''
-      setting: You and Tim are taking a train. Decide where to wait if it rains and how to let each other know when the train arrives.
+      setting: Call Anna before her bus reaches Vienna. Pass on Tim’s message, agree where the two of you can wait if it rains and decide how she’ll know he’s arrived.
       turns:
+      - role: interlocutor
+        annotated_text: '[Kommt](concept:de2-ankommen) [der Zug](concept:der-zug) [um [zehn](concept:zehn) Uhr](concept:um-uhr) [an](concept:de2-ankommen)?'
+        concept_occurrences: []
+      - role: learner
+        expect_annotated_text: '[Nein](concept:nein-antwort), [der Zug](concept:der-zug) [hat](concept:haben) [Verspätung](concept:de2-verspaetung). [Er](concept:er) [kommt](concept:de2-ankommen) [um [elf](concept:elf) Uhr](concept:um-uhr) [an](concept:de2-ankommen).'
+        concept_occurrences: []
+        achieved_goals:
+        - Pass on the delay and the new arrival time.
       - role: interlocutor
         annotated_text: '[Wo](concept:wo) [warten](concept:de2-warten) [wir](concept:wir), wenn [es regnet](concept:de2-weather-es)?'
         concept_occurrences: []
@@ -109,7 +143,7 @@ lessons:
         expect_annotated_text: Falls [es regnet](concept:de2-weather-es), [warten](concept:de2-warten) [wir](concept:wir) im [Bahnhof](concept:der-bahnhof).
         concept_occurrences: []
         achieved_goals:
-        - Say where to wait if it rains.
+        - Agree where to wait if it rains.
       - role: interlocutor
         annotated_text: '[Gut](concept:de2-gut). [Kannst du](concept:du-kannst) [mir](concept:de2-mir) [eine [Nachricht](concept:de2-nachricht)](concept:eine-nomen-feminin-unbestimmter-artikel-im-akkusativ) [schicken](concept:de2-schicken)?'
         concept_occurrences: []
@@ -117,32 +151,7 @@ lessons:
         expect_annotated_text: '[Ja](concept:ja-antwort). Sobald [der Zug](concept:der-zug) [ankommt](concept:de2-ankommen), [schicke](concept:de2-schicken) [ich](concept:ich) [dir](concept:de2-dir) eine [Nachricht](concept:de2-nachricht).'
         concept_occurrences: []
         achieved_goals:
-        - Agree on how to stay in touch.
+        - Arrange to tell Anna when Tim arrives.
       - role: interlocutor
         annotated_text: '[Danke](concept:danke)!'
         concept_occurrences: []
-- type: listening
-  name: zugwechsel
-  title: Eine Nachricht vom Bahnhof
-  introduction: Tim has left you a message. Listen for the change to his journey and how he’ll let you know when he arrives.
-  speakers:
-  - id: speaker
-    name: Caller
-    voice_gender: male
-  cues:
-  - id: zugwechsel-1
-    speaker: speaker
-    annotated_text: '[Hallo](concept:hallo)! [Der Zug](concept:der-zug) [hat](concept:haben) [Verspätung](concept:de2-verspaetung). [Ich bin](concept:ich-bin) [um [elf](concept:elf) Uhr](concept:um-uhr) [in [Wien](concept:wien)](concept:in). Sobald [der Zug](concept:der-zug) [ankommt](concept:de2-ankommen), [schicke](concept:de2-schicken) [ich](concept:ich) [dir](concept:de2-dir) eine [Nachricht](concept:de2-nachricht).'
-  comprehension_questions:
-  - question_language: instruction
-    response_language: instruction
-    question: Why is Tim arriving later?
-    reference_answer: His train is delayed.
-  - question_language: instruction
-    response_language: instruction
-    question: When and where will he arrive?
-    reference_answer: At eleven in Vienna.
-  - question_language: instruction
-    response_language: instruction
-    question: How will you know he has arrived?
-    reference_answer: He will send a message when the train arrives.
