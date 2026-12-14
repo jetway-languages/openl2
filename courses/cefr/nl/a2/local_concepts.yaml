@@ -260,3 +260,26 @@ concept_sets:
     text: eens
     sense: een keer, ook als verzachting van een verzoek
     pos: adverb
+  - id: nl-lex-de-schoen
+    text: de schoen
+    sense: kledingstuk dat de voet bedekt en beschermt
+    pos: noun
+- name: Twee naamwoorden verbinden met van
+  kind: skill
+  skill:
+    type: function_words
+    name: Twee naamwoorden verbinden met van
+    description: Gebruik van tussen twee naamwoordgroepen om aan te geven bij wie of wat iets hoort, bijvoorbeeld het bericht van Anna of het nummer van de kamer.
+  concepts:
+  - id: nominal-van
+    text: <naamwoord> van <aanvulling>
+    sense: van verbindt een naamwoord met een persoon of zaak die het nader bepaalt
+    pattern: head -[nmod]-> complement; complement -[case]-> marker; head << marker; marker << complement
+    practice:
+    - marker
+    slots:
+      naamwoord: head
+      aanvulling: complement
+    head: <NOUN>
+    complement: <NOUN|PROPN>
+    marker: van

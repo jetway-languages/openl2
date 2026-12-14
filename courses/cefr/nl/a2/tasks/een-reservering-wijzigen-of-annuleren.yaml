@@ -1,12 +1,12 @@
 task: cefr.a2.nl.een-reservering-wijzigen-of-annuleren
-outcome: identify an existing booking, clarify a new date, choose a feasible change or cancellation, and check the confirmation
+outcome: change a hotel booking and check the new date, or cancel it if no date works
 level_outcome_refs:
 - manage-routine-social-and-service-exchanges
 register: formal
 lessons:
 - type: core
   title: Ik wil de reservering wijzigen.
-  introduction: Find an existing booking by name and reference. State the date you need, distinguish changing it from cancelling it, and check the final confirmation. Reuse the hotel Wi-Fi steps to open that confirmation on your phone.
+  introduction: Give the booking number and the date you need. If the hotel is full that day, decide whether another date works.
   concepts:
   - service-reservation
   - service-confirmation
@@ -19,7 +19,7 @@ lessons:
     presentation_concepts:
     - service-reservation
     id: have-booking
-    explanation: '`De reservering` is a booking already made. Use `Ik heb een reservering` when asking a receptionist to find it.'
+    explanation: '`Een reservering` is a booking. Use `de reservering` when you refer to it again.'
     text: Ik heb een reservering.
     annotated_text: '[Ik heb](concept:hebben-ik) [een [reservering](concept:service-reservation)](concept:een-2).'
   - type: utterance
@@ -30,7 +30,7 @@ lessons:
     presentation_concepts:
     - booking-reference
     id: reference
-    explanation: '`Het reserveringsnummer` identifies the booking. Read a short code digit by digit to avoid confusing it with an amount or date.'
+    explanation: '`Het reserveringsnummer` is the booking reference. You can say it digit by digit.'
     text: 'Het reserveringsnummer: acht twee vier.'
     annotated_text: '[Het reserveringsnummer](concept:booking-reference): [acht](concept:acht) [twee](concept:twee) [vier](concept:vier).'
   - type: utterance
@@ -41,7 +41,7 @@ lessons:
     presentation_concepts:
     - service-change
     id: change-booking
-    explanation: '`Wijzigen` changes an existing arrangement. Name the reservation before this final infinitive after `wil`; then give the replacement date in a separate familiar sentence.'
+    explanation: '`Ik wil de reservering wijzigen` means “I’d like to change the booking.”'
     text: Ik wil de reservering wijzigen.
     annotated_text: '[Ik wil](concept:willen-ik) [de reservering](concept:service-reservation) [wijzigen](concept:service-change).'
   - type: utterance
@@ -52,7 +52,7 @@ lessons:
     presentation_concepts:
     - service-cancel
     id: cancel-booking
-    explanation: '`Annuleren` cancels the booking, while `wijzigen` keeps it with different details. Ask about the offered conditions before choosing.'
+    explanation: '`Annuleren` means “to cancel.” Use it if you no longer need the booking.'
     text: Ik wil de reservering annuleren.
     annotated_text: '[Ik wil](concept:willen-ik) [de reservering](concept:service-reservation) [annuleren](concept:service-cancel).'
   - type: utterance
@@ -63,7 +63,7 @@ lessons:
     presentation_concepts:
     - service-confirmation
     id: confirmation-request
-    explanation: '`De bevestiging` is a message confirming the final arrangement. Request it after agreeing a change or cancellation, and check that its date matches your choice.'
+    explanation: '`De bevestiging` is the confirmation. Ask for it once the hotel has made the change.'
     text: De bevestiging, graag.
     annotated_text: '[[De bevestiging](concept:service-confirmation), graag](concept:graag-2).'
   - type: utterance
@@ -76,71 +76,75 @@ lessons:
     annotated_text: '[Nee, dan kan ik niet.](concept:Nee, dan kan ik niet.) [Ik wil](concept:willen-ik) [de reservering](concept:service-reservation) [annuleren](concept:service-cancel).'
   - type: utterance
     id: booking-password-reuse
-    text: Ik wil het wifiwachtwoord opnieuw invoeren.
-    annotated_text: '[Ik wil](concept:willen-ik) [het wifiwachtwoord](concept:hotel-password) [opnieuw](concept:try-again) [invoeren](concept:enter-data).'
+    annotated_text: '[Ik wil](concept:willen-ik) [de afspraak](concept:agreed-appointment) [wijzigen](concept:service-change).'
   - type: presentation
     presentation_concepts:
     - nl-lex-blijven
     id: stay-amsterdam-pres
-    explanation: '`Blijven` means “to stay” or “to remain”.'
+    explanation: '`Ik blijf in Amsterdam` means “I’m staying in Amsterdam.” The group form is `wij blijven`.'
     text: Ik blijf in Amsterdam.
     annotated_text: '[Ik](concept:subject-ik) [blijf](concept:nl-lex-blijven) [in [Amsterdam](concept:city-amsterdam)](concept:in).'
   - type: utterance
     id: stay-here-utt
     text: Wij blijven hier.
     annotated_text: '[Wij](concept:subject-wij-we) [blijven](concept:nl-lex-blijven) [hier](concept:place-here).'
+  - type: utterance
+    id: a2-practice-37-15
+    annotated_text: '[Ik heb](concept:hebben-ik) [[de bevestiging](concept:service-confirmation) van [de reservering](concept:service-reservation)](concept:nominal-van).'
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
-    title: Een andere aankomstdatum
-    setting: Your hotel booking is under De Vries, reference 824, for arrival on 12 June. You now need 13 June. You could also arrive on 14 June if necessary; decide whether to accept that alternative or cancel under the hotel's stated offer. Ask for confirmation. To open it on your phone, you also need the guest Wi-Fi details.
+    title: Een andere aankomstdag
+    setting: Your hotel booking is for 12 June. The reference is 824. You need to arrive on 13 June instead. If that’s impossible, you could arrive on 14 June or cancel. Get confirmation of your decision.
     character_name: Robin
-    character_role: hotel receptionist
-    partner_instructions: Locate booking 824 for De Vries, arrival 12 June. Ask only for details still missing. June 13 is unavailable; offer June 14 at the same price, or cancellation with a full refund under this specific booking's terms. Do not impose fees or claim a general legal entitlement. Confirm the chosen outcome explicitly; if changed, repeat the new arrival date; if cancelled, confirm cancellation and refund. When asked for Wi-Fi, give network Hotel and password Nederland8; invite the learner to choose the network and enter the password to read the confirmation. Accept simple prepared requests and date fragments; do not quiz grammar.
+    character_role: a hotel receptionist
+    partner_instructions: Use u. Find booking 824 for 12 June. Ask which date the guest needs before offering options. There are no rooms on 13 June. Offer 14 June or cancellation. Confirm the final choice.
     character_gender: female
     register: formal
-    opening_question: Hallo. Waarmee kan ik u helpen?
-    annotated_text: '[Hallo](concept:hallo). [Waarmee kan ik u helpen](concept:waarmee kan ik u helpen)?'
+    opening_question: Kan ik u helpen?
+    annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
     goals:
-    - Identify the booking by name, reference and original date.
-    - Request the date change and respond to the available alternative.
-    - Choose the change or cancellation and request confirmation.
-    - Obtain the Wi-Fi details and confirm the step needed to read the message on your phone.
+    - Identify your booking and give the reference.
+    - Request the new date.
+    - Respond to the alternative and ask for confirmation.
     example_scenario:
       id: example_dialogue
-      title: Een andere aankomstdatum
+      title: Een andere aankomstdag
+      setting: Your hotel booking is for 12 June. The reference is 824. You need to arrive on 13 June instead. If that’s impossible, you could arrive on 14 June or cancel. Get confirmation of your decision.
       turns:
       - role: interlocutor
-        annotated_text: '[Hallo](concept:hallo). [Waarmee kan ik u helpen](concept:waarmee kan ik u helpen)?'
+        text: Kan ik u helpen?
+        annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Ik](concept:subject-ik) [heb](concept:hebben-possession) een [reservering](concept:service-reservation) op [twaalf](concept:twaalf) juni. Mijn [reserveringsnummer](concept:booking-reference) [is](concept:zijn-copula) [acht](concept:acht) [twee](concept:twee) [vier](concept:vier).'
+        expect: Ik wil de reservering wijzigen. Het reserveringsnummer is acht twee vier.
+        expect_annotated_text: '[Ik wil](concept:willen-ik) [de reservering](concept:service-reservation) [wijzigen](concept:service-change). [Het reserveringsnummer](concept:booking-reference) [is](concept:zijn-copula) [acht](concept:acht) [twee](concept:twee) [vier](concept:vier).'
         concept_occurrences: []
         achieved_goals:
-        - Identify the booking by name, reference and original date.
+        - Identify your booking and give the reference.
       - role: interlocutor
-        annotated_text: Uw [reservering](concept:service-reservation) [is](concept:zijn-copula) op [twaalf](concept:twaalf) juni. [Kunt](concept:kunnen-possibility) [u](concept:reflexive-u) op [veertien](concept:veertien) juni [komen](concept:komen-arrival)?
+        text: Twaalf juni. Klopt dat?
+        annotated_text: '[[Twaalf](concept:twaalf) [juni](concept:juni)](concept:calendar-date-order). [Klopt dat](concept:klopt-dat)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Ik](concept:subject-ik) [wil](concept:want-intend) mijn [reservering](concept:service-reservation) [wijzigen](concept:service-change) naar [dertien](concept:dertien) juni.'
+        expect: Ja. Ik wil op dertien juni komen.
+        expect_annotated_text: '[Ja](concept:ja). [Ik wil](concept:willen-ik) [op [[dertien](concept:dertien) [juni](concept:juni)](concept:calendar-date-order)](concept:on-calendar-date) [komen](concept:komen-arrival).'
         concept_occurrences: []
         achieved_goals:
-        - Request the date change and respond to the available alternative.
+        - Request the new date.
       - role: interlocutor
-        annotated_text: Op [dertien](concept:dertien) juni [hebben](concept:hebben-possession) [wij](concept:subject-wij-we) geen [kamer](concept:de-kamer). [U](concept:reflexive-u) [kunt](concept:kunnen-ability) [de reservering](concept:service-reservation) [wijzigen](concept:service-change) of [annuleren](concept:service-cancel).
+        text: Op dertien juni hebben wij geen kamer. Kunt u op veertien juni komen?
+        annotated_text: '[Op [[dertien](concept:dertien) [juni](concept:juni)](concept:calendar-date-order)](concept:on-calendar-date) [hebben](concept:hebben-possession) [wij](concept:subject-wij-we) geen [kamer](concept:de-kamer). [Kunt](concept:kunnen-possibility) [u](concept:subject-u) op [veertien](concept:veertien) [juni](concept:juni) [komen](concept:komen-arrival)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Ik](concept:subject-ik) [wil](concept:want-intend) [wijzigen](concept:service-change) naar [veertien](concept:veertien) juni. [Mag](concept:permission-may) [ik](concept:subject-ik) een [bevestiging](concept:service-confirmation)?'
+        expect: Ja, dat kan. De bevestiging, graag.
+        expect_annotated_text: '[Ja, dat kan.](concept:ja-dat-kan) [[De bevestiging](concept:service-confirmation), graag](concept:graag-2).'
         concept_occurrences: []
         achieved_goals:
-        - Choose the change or cancellation and request confirmation.
+        - Respond to the alternative and ask for confirmation.
       - role: interlocutor
-        annotated_text: '[Natuurlijk](concept:natuurlijk), uw [reservering](concept:service-reservation) [is](concept:zijn-copula) [nu](concept:time-now) op [veertien](concept:veertien) juni. [U](concept:reflexive-u) [kunt](concept:kunnen-ability) [het netwerk](concept:wifi-network) [kiezen](concept:choose-option) en [het wifiwachtwoord](concept:hotel-password) [invoeren](concept:enter-data).'
+        text: Hier alstublieft.
+        annotated_text: '[Hier alstublieft](concept:hier-alstublieft).'
         concept_occurrences: []
-      - role: learner
-        expect_annotated_text: '[Ik](concept:subject-ik) [wil](concept:want-intend) [het netwerk](concept:wifi-network) [kiezen](concept:choose-option). [Ik](concept:subject-ik) [wil](concept:want-intend) [het wifiwachtwoord](concept:hotel-password) [invoeren](concept:enter-data).'
-        concept_occurrences: []
-        achieved_goals:
-        - Obtain the Wi-Fi details and confirm the step needed to read the message on your phone.
