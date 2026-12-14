@@ -162,22 +162,23 @@ lessons:
   - reading_writing
   role_play:
     title: Een rugzak kwijt
-    setting: You are leaving the hotel. Your small backpack is missing. You last had it in the restaurant at eight. Check whether it was found and how to get to the collection point.
+    setting: You’re leaving a hotel complex. Your small backpack is missing. You last had it in the restaurant at eight. Ask a member of staff where to find it. The directions come too fast. Ask for help and make sure you get both turns right.
     character_name: Robin
     character_role: a hotel employee
-    partner_instructions: Use u. Ask when and where the bag was last seen unless the guest already told you. A small backpack was found in the restaurant. It is at the collection point. Give directions when asked, left at the bridge and right at the corner. Correct a wrong turn.
+    partner_instructions: Use u. Ask when and where the guest last saw the bag. A small backpack from the restaurant is now at reception. Explain the route. Take the left at the bridge, then the right at the corner. If asked, repeat one turn at a time. Correct a wrong turn.
     character_gender: female
     register: formal
     opening_question: Kan ik u helpen?
     annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
     goals:
-    - Describe the item you lost.
+    - Describe what you lost.
     - Say where and when you last had it.
-    - Find out where to collect it and check the directions.
+    - Find out where to collect the bag.
+    - Ask for a slower explanation and check the turns.
     example_scenario:
       id: example_dialogue
       title: Een rugzak kwijt
-      setting: You are leaving the hotel. Your small backpack is missing. You last had it in the restaurant at eight. Check whether it was found and how to get to the collection point.
+      setting: You’re leaving a hotel complex. Your small backpack is missing. You last had it in the restaurant at eight. Ask a member of staff where to find it. The directions come too fast. Ask for help and make sure you get both turns right.
       turns:
       - role: interlocutor
         text: Kan ik u helpen?
@@ -188,7 +189,7 @@ lessons:
         expect_annotated_text: '[Ik heb [mijn [kleine](concept:klein) [rugzak](concept:travel-backpack)](concept:mijn) [[verloren](concept:lose-belonging)](concept:part-lost-belonging)](concept:ik-heb-2).'
         concept_occurrences: []
         achieved_goals:
-        - Describe the item you lost.
+        - Describe what you lost.
       - role: interlocutor
         text: Had u de rugzak in het restaurant?
         annotated_text: '[Had](concept:hebben-possession) [u](concept:subject-u) [de rugzak](concept:travel-backpack) [in [het restaurant](concept:het-restaurant)](concept:in)?'
@@ -200,24 +201,35 @@ lessons:
         achieved_goals:
         - Say where and when you last had it.
       - role: interlocutor
-        text: Uw rugzak is bij het afhaalpunt.
-        annotated_text: '[Uw [rugzak](concept:travel-backpack)](concept:possessive-uw) [is](concept:zijn-location) [bij [het afhaalpunt](concept:parcel-collection-point)](concept:location-bij).'
+        text: Uw rugzak is bij de receptie.
+        annotated_text: '[Uw [rugzak](concept:travel-backpack)](concept:possessive-uw) [is](concept:zijn-location) [bij [de receptie](concept:de-receptie)](concept:location-bij).'
         concept_occurrences: []
       - role: learner
-        expect: Waar is het afhaalpunt?
-        expect_annotated_text: '[Waar is [het afhaalpunt](concept:parcel-collection-point)](concept:waar-is)?'
+        expect: Waar is de receptie?
+        expect_annotated_text: '[Waar is [de receptie](concept:de-receptie)](concept:waar-is)?'
         concept_occurrences: []
+        achieved_goals:
+        - Find out where to collect the bag.
       - role: interlocutor
         text: Bij de brug links. Bij de hoek rechts.
         annotated_text: '[Bij [de brug](concept:route-bridge)](concept:location-bij) [links](concept:links). [Bij [de hoek](concept:route-corner)](concept:location-bij) [rechts](concept:rechts).'
         concept_occurrences: []
       - role: learner
-        expect: Bij de brug links?
+        expect: Sorry, ik begrijp het niet. Langzamer alstublieft.
+        expect_annotated_text: '[Sorry](concept:sorry), [ik begrijp het niet](concept:ik begrijp het niet). [Langzamer alstublieft](concept:langzamer-alstublieft).'
+        concept_occurrences: []
+      - role: interlocutor
+        text: Bij de brug links.
+        annotated_text: '[Bij [de brug](concept:route-bridge)](concept:location-bij) [links](concept:links).'
+        concept_occurrences: []
+      - role: learner
         expect_annotated_text: '[Bij [de brug](concept:route-bridge)](concept:location-bij) [links](concept:links)?'
         concept_occurrences: []
-        achieved_goals:
-        - Find out where to collect it and check the directions.
       - role: interlocutor
-        text: Ja, prima.
-        annotated_text: '[Ja](concept:ja), [prima](concept:prima).'
+        annotated_text: '[Ja](concept:ja). [Bij [de hoek](concept:route-corner)](concept:location-bij) [rechts](concept:rechts).'
         concept_occurrences: []
+      - role: learner
+        expect_annotated_text: '[Bij [de hoek](concept:route-corner)](concept:location-bij) [rechts](concept:rechts). [Dank u wel](concept:dank-u-wel).'
+        concept_occurrences: []
+        achieved_goals:
+        - Ask for a slower explanation and check the turns.
