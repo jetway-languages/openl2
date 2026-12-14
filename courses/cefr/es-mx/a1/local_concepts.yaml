@@ -117,3 +117,30 @@ concept_sets:
     text: el oeste
     sense: punto cardinal por donde se pone el sol
     pos: noun
+- name: Devolver una pregunta breve
+  kind: communicative_expression
+  concepts:
+  - id: devolver-y-tu
+    text: ¿Y tú?
+    sense: Devolver la misma pregunta a alguien a quien se trata de tú
+  - id: devolver-y-usted
+    text: ¿Y usted?
+    sense: Devolver la pregunta a una persona a quien se trata de usted
+- name: Decir cómo se siente una persona con estar
+  kind: skill
+  skill:
+    type: construction
+    name: Decir cómo se siente una persona con estar
+    description: Usar una forma de estar con un adjetivo para comunicar un estado de ánimo o una condición física.
+  concepts:
+  - id: estar-con-estado
+    text: estar <adjetivo>
+    sense: Expresa cómo se encuentra una persona en ese momento
+    decomposition: '[estar](concept:estar-estado) <adjetivo>'
+    pattern: estado -[cop]-> verbo; verbo << estado
+    practice:
+    - verbo
+    slots:
+      adjetivo: estado
+    estado: <ADJ>
+    verbo: <AUX|VERB, lemma=estar, VerbForm=Fin>

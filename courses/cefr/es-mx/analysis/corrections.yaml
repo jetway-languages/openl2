@@ -3562,7 +3562,7 @@
     field: annotated_text
   language: es-mx
   analysis:
-    text: Uno, dos, uno.
+    text: Uno, dos.
     tokens:
     - text: Uno
       start: 0
@@ -3597,31 +3597,9 @@
       like_num: true
       dependency: conj
       head_start: 0
-    - text: ','
+    - text: .
       start: 8
       end: 9
-      lemma: ','
-      pos: PUNCT
-      tag: fc
-      morphology:
-        PunctType: Comm
-      like_num: false
-      dependency: punct
-      head_start: 10
-    - text: uno
-      start: 10
-      end: 13
-      lemma: uno
-      pos: NUM
-      tag: z0
-      morphology:
-        NumType: Card
-      like_num: true
-      dependency: conj
-      head_start: 0
-    - text: .
-      start: 13
-      end: 14
       lemma: .
       pos: PUNCT
       tag: fp
@@ -3638,9 +3616,9 @@
       model_version: 1.15.1
       config_digest: 6bdaee98c1777e0dc7b4a54be81a3b767493a50ee3b8b4374eb29b062b0f88d4
       adapter_version: '1'
-  reason: The digits in a phone number or code are separately enunciated cardinal
-    numbers. They form a series, with no apposition or modification of a noun.
-  baseline_revision: 380b7c20101996a1f61c745ace3f473d9fe8c3c6adfb94972c72b466355e1e68
+  reason: These are successive digits of a code. Uno and dos are both cardinal numbers,
+    and the second digit continues the sequence.
+  baseline_revision: d18b09287f422952151c0482c120c08dd2b5929c847bbb5bc1bf4114693261cf
 - schema_version: 1
   address:
     level: a1
@@ -3651,7 +3629,7 @@
     field: annotated_text
   language: es-mx
   analysis:
-    text: Dos, uno, dos.
+    text: Dos, uno. ¿Es correcto?
     tokens:
     - text: Dos
       start: 0
@@ -3686,120 +3664,9 @@
       like_num: true
       dependency: conj
       head_start: 0
-    - text: ','
+    - text: .
       start: 8
       end: 9
-      lemma: ','
-      pos: PUNCT
-      tag: fc
-      morphology:
-        PunctType: Comm
-      like_num: false
-      dependency: punct
-      head_start: 10
-    - text: dos
-      start: 10
-      end: 13
-      lemma: dos
-      pos: NUM
-      tag: z0
-      morphology:
-        NumType: Card
-      like_num: true
-      dependency: conj
-      head_start: 0
-    - text: .
-      start: 13
-      end: 14
-      lemma: .
-      pos: PUNCT
-      tag: fp
-      morphology:
-        PunctType: Peri
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:es:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-es
-      model_version: 1.15.1
-      config_digest: 6bdaee98c1777e0dc7b4a54be81a3b767493a50ee3b8b4374eb29b062b0f88d4
-      adapter_version: '1'
-  reason: The digits in a phone number or code are separately enunciated cardinal
-    numbers. They form a series, with no apposition or modification of a noun.
-  baseline_revision: 5ec2f58385b653f984c994471313b5766e43346686358b20b42dc8b50d8b6272
-- schema_version: 1
-  address:
-    level: a1
-    task_id: recognize-low-digits-in-a-code
-    lesson_type: core
-    exercise_id: ex_use_13_7
-    lesson_name: ''
-    field: annotated_text
-  language: es-mx
-  analysis:
-    text: Uno, dos, uno. ¿Es correcto?
-    tokens:
-    - text: Uno
-      start: 0
-      end: 3
-      lemma: uno
-      pos: NUM
-      tag: z0
-      morphology:
-        NumType: Card
-      like_num: true
-      dependency: root
-      head_start: 0
-    - text: ','
-      start: 3
-      end: 4
-      lemma: ','
-      pos: PUNCT
-      tag: fc
-      morphology:
-        PunctType: Comm
-      like_num: false
-      dependency: punct
-      head_start: 5
-    - text: dos
-      start: 5
-      end: 8
-      lemma: dos
-      pos: NUM
-      tag: z0
-      morphology:
-        NumType: Card
-      like_num: true
-      dependency: conj
-      head_start: 0
-    - text: ','
-      start: 8
-      end: 9
-      lemma: ','
-      pos: PUNCT
-      tag: fc
-      morphology:
-        PunctType: Comm
-      like_num: false
-      dependency: punct
-      head_start: 10
-    - text: uno
-      start: 10
-      end: 13
-      lemma: uno
-      pos: NUM
-      tag: z0
-      morphology:
-        NumType: Card
-      like_num: true
-      dependency: conj
-      head_start: 0
-    - text: .
-      start: 13
-      end: 14
       lemma: .
       pos: PUNCT
       tag: fp
@@ -3809,8 +3676,8 @@
       dependency: punct
       head_start: 0
     - text: ¿
-      start: 15
-      end: 16
+      start: 10
+      end: 11
       lemma: ¿
       pos: PUNCT
       tag: fia
@@ -3819,10 +3686,10 @@
         PunctType: Qest
       like_num: false
       dependency: punct
-      head_start: 19
+      head_start: 14
     - text: Es
-      start: 16
-      end: 18
+      start: 11
+      end: 13
       lemma: ser
       pos: AUX
       tag: vsip3s0
@@ -3834,10 +3701,10 @@
         VerbForm: Fin
       like_num: false
       dependency: cop
-      head_start: 19
+      head_start: 14
     - text: correcto
-      start: 19
-      end: 27
+      start: 14
+      end: 22
       lemma: correcto
       pos: ADJ
       tag: aq0ms0
@@ -3846,10 +3713,10 @@
         Number: Sing
       like_num: false
       dependency: root
-      head_start: 19
+      head_start: 14
     - text: '?'
-      start: 27
-      end: 28
+      start: 22
+      end: 23
       lemma: '?'
       pos: PUNCT
       tag: fit
@@ -3858,7 +3725,7 @@
         PunctType: Qest
       like_num: false
       dependency: punct
-      head_start: 19
+      head_start: 14
     provenance: stanza:es:1.15.1
     analyzer:
       engine: stanza
@@ -3867,9 +3734,9 @@
       model_version: 1.15.1
       config_digest: 6bdaee98c1777e0dc7b4a54be81a3b767493a50ee3b8b4374eb29b062b0f88d4
       adapter_version: '1'
-  reason: The digits in a phone number or code are separately enunciated cardinal
-    numbers. They form a series, with no apposition or modification of a noun.
-  baseline_revision: a886a266ef76340879a19d412ddcad5256af3e27082fcff6a1755827766b2c4e
+  reason: These are successive digits of a code. Uno and dos are both cardinal numbers,
+    and the second digit continues the sequence.
+  baseline_revision: b0f35a048a5df410a200df884e34eaf383de42b3ff934fe8de11a40c02bc4e7c
 - schema_version: 1
   address:
     level: a1

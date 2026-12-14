@@ -1,5 +1,5 @@
 task: check-what-language-someone-speaks
-outcome: Say how much Spanish you speak when you meet another student.
+outcome: Say how much Spanish you speak and tell a classmate which language you study.
 level_outcome_refs:
 - exchange-basic-personal-information
 - say-what-you-do-or-like
@@ -13,14 +13,20 @@ lessons:
   - espanol
   - ingles
   - muchas-gracias
+  - accion-objeto-directo
   exercises:
   - type: presentation
     presentation_concepts:
     - hablas-espanol
-    - un-poquito
     id: ex_2026743e
-    explanation: Use ¿Hablas español? with someone you address as tú. Un poquito is a natural short reply when you can speak only a little.
-    annotated_text: '[¿Hablas español?](concept:hablas-espanol) [Un poquito.](concept:un-poquito)'
+    explanation: Ask a classmate ¿Hablas español? to find out if you can speak Spanish together.
+    annotated_text: '[¿Hablas español?](concept:hablas-espanol)'
+  - type: presentation
+    presentation_concepts:
+    - un-poquito
+    id: a1-practice-16-6
+    explanation: If you can speak just a little, reply Un poquito.
+    annotated_text: '[Un poquito.](concept:un-poquito)'
   - type: presentation
     presentation_concepts:
     - espanol
@@ -28,6 +34,12 @@ lessons:
     id: ex_69de28b8
     explanation: Say español and inglés for the languages. Spanish language names are written with a lowercase initial within a sentence.
     annotated_text: '[El español](concept:espanol). [El inglés](concept:ingles).'
+  - type: presentation
+    presentation_concepts:
+    - accion-objeto-directo
+    id: a1-practice-16-7
+    explanation: Put the language after estudio. In Yo estudio inglés, the word inglés tells you what I study. It doesn’t need an article.
+    annotated_text: '[[[Yo](concept:pron-yo) [[estudio](concept:estudiar)](concept:presente-ar-primera-singular)](concept:sujeto-expreso-verbo) [inglés](concept:ingles)](concept:accion-objeto-directo).'
   - type: presentation
     presentation_concepts:
     - muchas-gracias
@@ -40,20 +52,25 @@ lessons:
   - type: utterance
     id: ex_51e8e62a
     annotated_text: '[Hola.](concept:hola) [¿Hablas español?](concept:hablas-espanol)'
+  - type: utterance
+    id: a1-practice-16-8
+    annotated_text: ¿[[[Estudias](concept:estudiar)](concept:presente-ar-segunda-singular) [español](concept:espanol)](concept:accion-objeto-directo)?
+  - type: utterance
+    id: a1-practice-16-9
+    annotated_text: ¿[[[Estudias](concept:estudiar)](concept:presente-ar-segunda-singular) [inglés](concept:ingles)](concept:accion-objeto-directo)?
+  - type: utterance
+    id: a1-practice-16-10
+    annotated_text: '[Muchas gracias.](concept:muchas-gracias) [Hasta luego.](concept:hasta-luego)'
 - type: perform
   scenario:
     id: S-RP-CHECK-WHAT-LANGUAGE-SOMEONE-SPEAKS
-    setting: You speak a little Spanish. A student asks whether the two of you can talk in Spanish. Introduce yourself as Carlos.
+    setting: You speak a little Spanish and study English. Tell another student how much Spanish you speak. Check whether they study Spanish, then compare languages.
     turns:
     - role: interlocutor
       annotated_text: '[Hola.](concept:hola) [¿Hablas español?](concept:hablas-espanol)'
     - role: learner
-      expect_annotated_text: '[Sí](concept:afirm-si). [Un poquito.](concept:un-poquito)'
+      expect_annotated_text: '[Sí](concept:afirm-si). [Un poquito.](concept:un-poquito) ¿[[[Estudias](concept:estudiar)](concept:presente-ar-segunda-singular) [español](concept:espanol)](concept:accion-objeto-directo)?'
     - role: interlocutor
-      annotated_text: '[¿Cómo te llamas?](concept:como-te-llamas)'
+      annotated_text: '[Sí](concept:afirm-si). [¿Y tú?](concept:devolver-y-tu)'
     - role: learner
-      expect_annotated_text: '[Me llamo [Carlos](concept:name-carlos).](concept:me-llamo-nombre)'
-    - role: interlocutor
-      annotated_text: '[Mucho gusto.](concept:mucho-gusto)'
-    - role: learner
-      expect_annotated_text: '[Mucho gusto.](concept:mucho-gusto)'
+      expect_annotated_text: '[[[Yo](concept:pron-yo) [[estudio](concept:estudiar)](concept:presente-ar-primera-singular)](concept:sujeto-expreso-verbo) [inglés](concept:ingles)](concept:accion-objeto-directo).'
