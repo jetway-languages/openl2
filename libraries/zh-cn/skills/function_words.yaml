@@ -263,7 +263,7 @@ concept_sets:
   skill:
     type: function_words
     name: 标明地点和方向
-    description: 选择表示所在地点、出发点、终点或移动方向的形式。在加地点可说明所在位置；说明动作发生的地点时放在动作前。
+    description: 用“在”说明位置，用“往”说明方向。用“从”引出起点，用“从……到……”说明路线或时间范围。
   concepts:
   - id: zh-concept-7
     text: 在<地点>
@@ -282,37 +282,37 @@ concept_sets:
       地点: obj
   - id: zh-concept-35
     text: 从<起点>
-    sense: 引出移动路线的出发点
+    sense: 说明起点，可以是出发的地方、开始的时间或思考问题的角度
     pattern:
       any_of:
       - obj -[case|mark]-> prep; prep << obj
       - prep -[obj|obl|xcomp|ccomp]-> obj; prep << obj
       - head -[mark|case]-> prep; head -[obj|obl|iobj]-> obj; prep << obj
-    prep: 从
-    obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
-    head: <VERB|ADJ|NOUN|PROPN|PRON>
     practice:
     - prep
     slots:
       起点: obj
+    prep: 从
+    obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
+    head: <VERB|ADJ|NOUN|PROPN|PRON>
   - id: zh-concept-36
     text: 从<起点>到<终点>
-    sense: 依次说明移动路线的出发点和到达点
+    sense: 说明一段路的起点和终点，或一段时间的开始和结束
     pattern:
       any_of:
       - a -[case]-> cong; b -[case|mark]-> dao; cong << a; a << dao; dao << b
       - a -[case]-> cong; dao -[obl|nmod]-> a; dao -[obj|obl]-> b; cong << a; a << dao; dao << b
       - cong -[obj|obl]-> a; dao -[obj|obl]-> b; cong << a; a << dao; dao << b
-    cong: 从
-    a: <NOUN|PROPN|PRON|NUM|ADV|PART>
-    dao: 到
-    b: <NOUN|PROPN|PRON|NUM|ADV|PART>
     practice:
     - cong
     - dao
     slots:
       起点: a
       终点: b
+    cong: 从
+    a: <NOUN|PROPN|PRON|NUM|ADV|PART>
+    dao: 到
+    b: <NOUN|PROPN|PRON|NUM|ADV|PART>
   - id: zh-concept-37
     text: 往<方向><移动动作>
     sense: 在移动动作前标明所朝的方向
