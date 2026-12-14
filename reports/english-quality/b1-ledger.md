@@ -23,3 +23,37 @@ The original HYP-8 and HYP-10 repeated dinner with almost interchangeable time l
 Checked tasks 4–8 in `.openl2/english-b1/v2/b1`. The conversation at the café now distinguishes working at home from arriving for coffee. The meeting update stays on a single preparation timeline. In the room comparison, choosing the larger room raises a practical question about the bags. An absent friend with two suitcases still needs advice, whichever room the partners choose. Nora can hear about a real or imagined destination and decide if she would enjoy it.
 
 The late colleague now needs information from a recorded message. The source distinguishes today’s list, tomorrow’s meeting and permission for both colleagues to work from home. The answer to the permission question illustrates “let us work” after a separate Core introduction and practice. Follow up the wording of the deduction about waiting in the final review.
+
+## A2 handoff
+
+| Earlier work | New decision in B1 | Later use |
+| --- | --- | --- |
+| A1 71 asks for the total, A2 19 checks the meal order | 1 asks why the dinner price appears at lunch and checks the correction | 6 weighs a twenty-dollar saving against a walk with bags |
+| A2 71 checks preparations | 2 assigns jobs, 5 reports progress against a start date | 8 relays an instruction and negotiates the handoff, 11 assigns work and informs others |
+| A2 84 reads a train schedule and 93 relays departure information | 3 sets a fallback when a waiting limit expires | 12 checks a course timetable against the last bus and a hospital appointment |
+| A2 90–92 interpret notices and pass on relevant details | 9 must distinguish Monday from Saturday and compare the new notice with an older source | 10 explains an exception to a restriction and negotiates a change |
+| A2 82 writes about an unexpected event | 4 distinguishes a former routine from this morning, 7 describes a stay and a surprise in a personal letter | 11 uses a previous experience to justify a practical recommendation |
+
+Both the voice and text route include fixed tasks. The recording, library notice and letters test different demands on the learner. On the text route a partner interaction can be completed without speaking. No course record shows which medium a learner chose or whether they mastered it.
+
+## Core and optional practice
+
+The four original packs supplied 46 exercises. I moved seven pairs of exercises intact by ID into relevant Core lessons, then reviewed and edited their wording in context.
+
+| Target | Core task | Reason to use it |
+| --- | --- | --- |
+| support | 4 | Explain who supported a change of routine or job |
+| receive | 5 | Check whether a colleague received the list |
+| consider | 6 | Consider a room and its cost |
+| provide, allow | 7 | Tell a visitor about hotel amenities and restrictions |
+| continue, follow | 8 | Continue a meeting and follow an agreed plan |
+
+All four verbs in the former *Follow-up actions in decisions* pack now have compulsory learning and review material, so the empty pack was retired. The three remaining packs cover sources, public life and local development. An opening time, permission to use a street and a bus connection are now actual facts to work with in 9, 10 and 12. The public meeting can end in a request to allow cars after six. A different answer needs a solution for people returning home.
+
+### What to hide
+
+- In BILL-6 leave “Please ask her why” and hide “the bill is”. A cue such as “pourquoi le montant est différent” leaves English subject–verb order to the learner. Hiding *why* and *different* alone misses that choice.
+- In BRIEF-6 leave “The phones” and try “doivent être éteints”. The answer needs the modal, passive auxiliary and participle. The separate exercise BRIEF-4 asks for the action in the base form.
+- In PAST-4 “autrefois, elle n’allait pas au bureau en voiture” calls for a negative former habit. Keep “drive to the office” visible. In DUR-2 and DUR-4 a duration and a starting day distinguish *for* from *since*.
+- In COMP-2 and COMP-4 ordinary and emphatic concession can both produce natural English. A cue can ask for the stronger two-word link in COMP-4. In ACT-4 leave “They finish” visible to focus on *reading*. In REP-10 show the person after *let* and hide the following verb to elicit the bare infinitive.
+- An example answer can illustrate any of these choices. A different natural solution to the Role Play can still accomplish the goal.
