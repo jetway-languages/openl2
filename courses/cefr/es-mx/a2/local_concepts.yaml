@@ -241,3 +241,96 @@ concept_sets:
       verbo pronominal: verbo
     verbo: <VERB, lemma=preocupar|relajar|enfermar, Number=Sing, Person=1, Mood=Ind, VerbForm=Fin>
     persona: me
+- name: Comprobar mensajes y servicios
+  kind: lexical
+  concepts:
+  - id: reenviar-mensaje
+    text: reenviar
+    sense: Volver a enviar algo a su destinatario o enviárselo a otra persona
+    pos: verb
+  - id: incluir-precio
+    text: incluir
+    sense: Contar algo como parte de una cantidad o de lo que se ofrece
+    pos: verb
+- name: Describir el desnivel de un camino
+  kind: lexical
+  concepts:
+  - id: empinado-camino
+    text: empinado
+    sense: Que sube o baja con mucha inclinación
+    pos: adjective
+- name: Contar cuándo empieza el día
+  kind: skill
+  skill:
+    type: morphology
+    name: Contar cuándo empieza el día
+    description: Usar la primera persona de dos verbos que cambian de raíz al conjugarse.
+  concepts:
+  - id: despierto-presente
+    text: despierto
+    sense: Forma de despertarse que usa quien habla para decir cuándo deja de dormir
+    realizes_concept: despertarse
+    pattern: verbo
+    practice:
+    - verbo
+    verbo: <VERB, lemma=despertar, Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin>
+  - id: visto-presente
+    text: visto
+    sense: Forma de vestirse que usa quien habla para decir cuándo se pone la ropa
+    realizes_concept: vestirse
+    pattern: verbo
+    practice:
+    - verbo
+    verbo: <VERB, lemma=vestir, Mood=Ind, Tense=Pres, Person=1, Number=Sing, VerbForm=Fin>
+- name: Decir qué cubre un precio
+  kind: skill
+  skill:
+    type: morphology
+    name: Decir qué cubre un precio
+    description: Preguntar qué cosas o servicios forman parte de un precio.
+  concepts:
+  - id: incluye-presente
+    text: incluye
+    sense: Forma de incluir con un precio, importe o servicio como sujeto singular
+    realizes_concept: incluir-precio
+    pattern: verbo
+    practice:
+    - verbo
+    verbo: <VERB, lemma=incluir, Mood=Ind, Tense=Pres, Person=3, Number=Sing, VerbForm=Fin>
+- name: Decir qué se necesita para realizar un trámite
+  kind: skill
+  skill:
+    type: construction
+    name: Decir qué se necesita para realizar un trámite
+    description: Indica el documento, permiso o condición necesarios para realizar una acción.
+  concepts:
+  - id: con-requisito
+    text: con <requisito>
+    sense: Indica el documento, permiso o condición necesarios para realizar una acción
+    pattern: actividad -[obl]-> requisito; requisito -[case]-> enlace; enlace << requisito
+    practice:
+    - enlace
+    slots:
+      requisito: requisito
+    actividad: <VERB>
+    requisito: <NOUN, lemma=identificación|recibo|permiso|anticipación|confirmación>
+    enlace: con
+- name: Explicar un motivo con un nombre
+  kind: skill
+  skill:
+    type: construction
+    name: Explicar un motivo con un nombre
+    description: Explica la causa de un estado o de un hecho mediante la preposición por y un sustantivo.
+  concepts:
+  - id: motivo-por-nombre
+    text: <hecho> por <motivo>
+    sense: Vincula un estado o hecho con la causa que lo explica
+    pattern: hecho -[nmod|obl]-> motivo; motivo -[case]-> enlace; hecho << enlace; enlace << motivo
+    practice:
+    - enlace
+    slots:
+      hecho: hecho
+      motivo: motivo
+    hecho: <NOUN|VERB|ADJ>
+    motivo: <NOUN>
+    enlace: por
