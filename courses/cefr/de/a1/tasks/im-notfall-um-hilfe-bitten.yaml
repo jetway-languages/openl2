@@ -1,5 +1,5 @@
 task: cefr.a1.de.im-notfall-um-hilfe-bitten
-outcome: call for urgent help and say that a doctor or the police is needed
+outcome: call for help and tell a passer-by which emergency service you need
 level_outcome_refs:
 - state-immediate-need
 register: formal
@@ -66,6 +66,15 @@ lessons:
   - type: utterance
     id: de-a1-emergency-safe-utt
     annotated_text: '[[Die Wohnung](concept:die-wohnung) ist [sicher](concept:de-lex-sicher)](concept:subjekt-ist-adjektiv).'
+  - type: utterance
+    id: ex_use_32_8
+    annotated_text: '[Hilfe!](concept:hilfe) [Ich brauche einen Arzt](concept:ich brauche einen Arzt).'
+  - type: utterance
+    id: ex_use_32_9
+    annotated_text: '[Es ist ein Notfall](concept:es ist ein Notfall). [Rufen Sie bitte die Polizei](concept:rufen Sie bitte die Polizei).'
+  - type: utterance
+    id: ex_use_32_10
+    annotated_text: '[Was ist passiert](concept:was ist passiert)? [Brauchen Sie einen Arzt oder die Polizei](concept:brauchen Sie einen Arzt oder die Polizei)?'
 - type: perform
   modalities:
   - listening_speaking
@@ -73,24 +82,19 @@ lessons:
   scenario:
     id: DE030-SC001
     title: Im Notfall
-    setting: After a road accident, someone needs medical help and you also need the police. Ask a passerby for help, one short request at a time.
+    setting: You need medical help. Get a passer-by’s attention, explain that it’s an emergency and ask for a doctor.
     turns:
     - role: learner
-      expect: Hilfe!
       expect_annotated_text: '[Hilfe!](concept:hilfe)'
     - role: person
-      text: Was ist passiert?
       annotated_text: '[Was ist passiert](concept:was ist passiert)?'
     - role: learner
-      expect_annotated_text: '[Es ist ein Notfall](concept:es ist ein Notfall). [Ich brauche einen Arzt](concept:ich brauche einen Arzt).'
+      expect_annotated_text: '[Es ist ein Notfall](concept:es ist ein Notfall).'
     - role: person
-      text: Ja.
+      annotated_text: '[Brauchen Sie einen Arzt oder die Polizei](concept:brauchen Sie einen Arzt oder die Polizei)?'
+    - role: learner
+      expect_annotated_text: '[Ich brauche einen Arzt](concept:ich brauche einen Arzt).'
+    - role: person
       annotated_text: '[Ja](concept:ja-antwort).'
     - role: learner
-      expect_annotated_text: '[Rufen Sie bitte die Polizei](concept:rufen Sie bitte die Polizei).'
-    - role: person
-      text: Ja.
-      annotated_text: '[Ja](concept:ja-antwort).'
-    - role: learner
-      expect: Danke.
       expect_annotated_text: '[Danke](concept:danke).'
