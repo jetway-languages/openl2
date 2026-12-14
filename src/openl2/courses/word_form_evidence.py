@@ -35,11 +35,87 @@ def _german_adjective_endings(case: str, number: str, gender: str) -> tuple[str,
     return ()
 
 
+def _french_declension(stem: str, word: str, pos: str, gender: str, number: str) -> bool:
+    if pos not in {"ADJ", "NOUN"} or gender not in {"Masc", "Fem"} or number not in {"Sing", "Plur"}:
+        return False
+    if pos == "NOUN":
+        # Occupational nouns with a productive feminine, e.g. employé, cuisinier.
+        if gender != "Fem" or stem not in {"employé", "professeur", "cuisinier"}:
+            return False
+        base = "cuisinière" if stem == "cuisinier" else stem + "e"
+    elif gender == "Fem":
+        special = {"beau": "belle", "nouveau": "nouvelle", "cher": "chère"}
+        base = special.get(stem, stem if stem.endswith("e") else stem + "e")
+    else:
+        base = stem
+    return word == base + ("s" if number == "Plur" else "")
+
+
+def french_determined_noun(
+    article: AnalysisToken, noun: AnalysisToken, citation_head: str
+) -> bool:
+    """An explicitly annotated article precedes its own lexical head."""
+    base = citation_head.casefold()
+    if (
+        noun.pos != "NOUN" or (noun.lemma or "").casefold() != base
+        or article.head_start != noun.start or article.end + 1 != noun.start
+    ):
+        return False
+    if article.pos == "ADP" and article.dependency == "case" and article.text.casefold() == "au":
+        return (
+            article.lemma == "à" and noun.text.casefold() == base
+            and noun.morphology.get("Gender") == "Masc" and noun.morphology.get("Number") == "Sing"
+        )
+    return (
+        article.pos == "DET" and article.dependency == "det" and article.text.casefold() == "les"
+        and article.morphology.get("Number") == noun.morphology.get("Number") == "Plur"
+        and noun.text.casefold() == base + "s"
+    )
+
+
+def _french_pronominal(tokens: Sequence[AnalysisToken], citation: str, start: int, end: int) -> bool:
+    # The lexical span may include the clitic (se prépare) or just the
+    # predicate (me [prépare], me suis [levé]).
+    head = next((t for t in tokens if t.end == end and t.pos == "VERB"), None)
+    if not head or not head.lemma or citation.casefold() != "se " + head.lemma.casefold():
+        return False
+    finite = head
+    if head.morphology.get("VerbForm") == "Part":
+        aux = next((t for t in tokens if t.pos == "AUX" and t.lemma == "être"
+                    and t.dependency in {"aux", "aux:tense"} and t.head_start == head.start
+                    and t.end + 1 == head.start), None)
+        if not aux:
+            return False
+        finite = aux
+    if finite.morphology.get("VerbForm") != "Fin":
+        return False
+    person, number = (finite.morphology.get(k) for k in ("Person", "Number"))
+    pronouns = {
+        ("1", "Sing"): {"me", "m'"}, ("2", "Sing"): {"te", "t'"},
+        ("1", "Plur"): {"nous"}, ("2", "Plur"): {"vous"},
+        ("3", "Sing"): {"se", "s'"}, ("3", "Plur"): {"se", "s'"},
+    }.get((person, number), set())
+    for clitic in tokens:
+        word = clitic.text.casefold().replace("’", "'")
+        if (
+            word in pronouns and clitic.pos == "PRON" and clitic.head_start == head.start
+            and clitic.dependency in {"obj", "iobj", "expl:pv", "expl:pass"}
+            and clitic.morphology.get("Person") == person
+            and clitic.morphology.get("Number", number) == number
+            and clitic.end + (0 if word.endswith("'") else 1) == finite.start
+            and (start == head.start or (finite is head and start == clitic.start))
+        ):
+            return True
+    return False
+
+
 def declension_evidence(token: AnalysisToken, language: str) -> bool:
     """The caller has checked the dictionary lemma and any declared part of speech."""
     stem, word = (token.lemma or "").lower(), token.text.lower()
     morph = token.morphology
     number, gender, case = (morph.get(k, "") for k in ("Number", "Gender", "Case"))
+    if language == "fr":
+        return _french_declension(stem, word, token.pos, gender, number)
     if language == "es" and token.pos == "ADJ" and stem.endswith("o"):
         ending = {("Sing", "Fem"): "a", ("Plur", "Masc"): "os", ("Plur", "Fem"): "as"}.get((number, gender))
         return ending is not None and word == stem[:-1] + ending
@@ -203,6 +279,18 @@ def annotated_stem_evidence(
     lemma, word = token.lemma.lower(), token.text.lower()
     prefix, stem, suffix = word[: left - token.start], word[left - token.start : right - token.start], word[right - token.start :]
     morph = token.morphology
+    if language == "fr" and token.pos == "VERB" and pos in {None, "verb"}:
+        if prefix or lemma not in lemmas or lemma != stem + "er":
+            return False
+        if morph.get("VerbForm") == "Part":
+            return suffix in {"é", "ée", "és", "ées"}
+        if morph.get("VerbForm") == "Fin" and morph.get("Tense") == "Imp":
+            endings = {
+                ("1", "Sing"): "ais", ("2", "Sing"): "ais", ("3", "Sing"): "ait",
+                ("1", "Plur"): "ions", ("2", "Plur"): "iez", ("3", "Plur"): "aient",
+            }
+            return suffix == endings.get((morph.get("Person"), morph.get("Number")))
+        return False
     if language == "it" and token.pos == "NUM" and pos is None and morph.get("NumType") == "Card":
         return _italian_cardinal_stem(lemmas, lemma, prefix, stem, suffix)
     if language == "de" and token.pos == "NUM" and pos is None:
@@ -277,6 +365,8 @@ def verb_phrase_evidence(
     projected_reflexive: bool = False,
 ) -> bool:
     """Verify a finite verb and its attested reflexive or fixed object."""
+    if language == "fr":
+        return _french_pronominal(tokens, citation, start, end)
     head = next((t for t in tokens if t.start == start), None)
     if not (head and head.pos == "VERB" and head.lemma and head.morphology.get("VerbForm") == "Fin"):
         return False

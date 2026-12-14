@@ -65,6 +65,7 @@ from .task_material_text import parse_annotated_text, render_nodes
 from .word_form_evidence import (
     annotated_stem_evidence,
     declension_evidence,
+    french_determined_noun,
     italian_cardinal_evidence,
     separable_evidence,
     spanish_ordinal_evidence,
@@ -601,7 +602,7 @@ def _has_inflection_evidence(token: AnalysisToken, lemmas: Collection[str], pos:
         return False
     if pos and POS.get(token.pos) != pos and not (token.pos == "AUX" and pos == "auxiliary"):
         return False
-    if language in {"nl", "de", "it", "es"} and declension_evidence(token, language):
+    if language in {"nl", "de", "it", "es", "fr"} and declension_evidence(token, language):
         return True
     if token.pos == "NOUN":
         return token.morphology.get("Number") == "Plur"
@@ -1148,6 +1149,11 @@ def _validate_annotation(
                                 right = left + len(realized.text)
                                 fact = token_facts.get((left, right))
                                 if tok_idx == 0 and citation and left in child_det_ends:
+                                    if (language == "fr" and fact is not None and child_det_ends[left] == right
+                                            and len(surface_tokens) == 2 and getattr(concept, "pos", None) == "noun"):
+                                        noun = token_facts.get((start + surface_tokens[1].idx, start + len(surface)))
+                                        if noun and french_determined_noun(fact.data, noun.data, citation[1]):
+                                            form_checked = True
                                     # A separately annotated determiner can replace
                                     # the citation article while leaving the head intact.
                                     if (fact is not None and fact.pos_ == "DET"
@@ -1167,7 +1173,7 @@ def _validate_annotation(
                                             form_checked = spanish_ordinal_evidence(fact.data, alternatives, analysis.tokens)
                                         if not form_checked and language in {"de", "nl"} and pos == "verb":
                                             form_checked = split_verb_checked(fact, ref, alternatives)
-                                    elif language in {"de", "nl", "it"} and any(skill_types.get(a) == "morphology" for a in ancestors):
+                                    elif language in {"de", "nl", "it", "fr"} and any(skill_types.get(a) == "morphology" for a in ancestors):
                                         form_checked = any(
                                             annotated_stem_evidence(t.data, language, alternatives, left, right, pos) for t in doc
                                         )
@@ -1195,7 +1201,7 @@ def _validate_annotation(
                                     if not has_separable_prt:
                                         issue("lexical_lemma_mismatch", ref)
                                         break
-                    if (not form_checked and analysis and language in {"de", "it"}
+                    if (not form_checked and analysis and language in {"de", "it", "fr"}
                             and getattr(concept, "pos", None) == "verb" and " " in concept.text):
                         form_checked = verb_phrase_evidence(
                             analysis.tokens, language, concept.text, start, start + len(surface),

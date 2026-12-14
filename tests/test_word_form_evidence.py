@@ -4,7 +4,8 @@ import pytest
 
 from openl2.courses.concept_occurrences import ConceptOccurrence
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
-from openl2.courses.linguistic_analysis import LinguisticAnalysis
+from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
+from openl2.courses.word_form_evidence import french_determined_noun
 from partial_inventory import validate_template
 
 
@@ -38,6 +39,12 @@ def checked(source, markup, text, *facts):
 @pytest.mark.parametrize(
     "language,lemma,surface,features",
     [
+        ("fr", "parfait", "parfaite", {"Gender": "Fem", "Number": "Sing"}),
+        ("fr", "prêt", "prête", {"Gender": "Fem", "Number": "Sing"}),
+        ("fr", "cher", "chère", {"Gender": "Fem", "Number": "Sing"}),
+        ("fr", "nouveau", "nouvelle", {"Gender": "Fem", "Number": "Sing"}),
+        ("fr", "grand", "grandes", {"Gender": "Fem", "Number": "Plur"}),
+        ("fr", "calme", "calmes", {"Gender": "Masc", "Number": "Plur"}),
         ("it", "aperto", "aperta", {"Gender": "Fem", "Number": "Sing"}),
         ("it", "piccolo", "piccole", {"Gender": "Fem", "Number": "Plur"}),
         ("it", "alto", "alti", {"Gender": "Masc", "Number": "Plur"}),
@@ -399,3 +406,69 @@ def test_spanish_pronominal_form_cannot_borrow_a_different_object_pronoun():
     verb = dict(text="levanto", pos="VERB", lemma="levantar", dependency="root", head_start=3,
                 morphology=features | {"VerbForm": "Fin"})
     assert not checked(source, "Te [levanto](concept:word)", "Te levanto", pron, verb)
+
+
+@pytest.mark.parametrize("lemma,word", [("employé", "employée"), ("professeur", "professeure"), ("cuisinier", "cuisinière")])
+def test_french_occupation_agrees_with_feminine_noun(lemma, word):
+    source = inventory("fr", "un " + lemma, "noun")
+    token = dict(text=word, pos="NOUN", lemma=lemma, morphology={"Gender": "Fem", "Number": "Sing"})
+    markup = f"[{word}](concept:word)"
+    assert checked(source, markup, word, token)
+    assert not checked(source, markup, word, dict(token, morphology={"Number": "Sing"}))
+    assert not checked(source, markup, word, dict(token, pos="ADJ"))
+
+
+@pytest.mark.parametrize("word,features", [
+    ("parlais", {"VerbForm": "Fin", "Tense": "Imp", "Person": "1", "Number": "Sing"}),
+    ("parlé", {"VerbForm": "Part"}),
+])
+def test_french_stem_requires_lemma_and_matching_ending_in_morphology(word, features):
+    source = inventory("fr", "parler", "verb", frame="<Words>" + word[4:])
+    token = dict(text=word, lemma="parler", pos="VERB", morphology=features)
+    inner = "[parl](concept:word)" + word[4:]
+    markup = f"[{inner}](concept:form)"
+    assert checked(source, markup, word, token)
+    assert not checked(source, inner, word, token)
+    assert not checked(source, markup, word, dict(token, lemma="partir"))
+    assert not checked(source, markup, word, dict(token, morphology={"VerbForm": "Fin", "Tense": "Pres"}))
+
+
+@pytest.mark.parametrize("prefix,clitic,pos,dep,noun,lemma,number", [
+    ("au", "à", "ADP", "case", "café", "café", "Sing"),
+    ("les", "le", "DET", "det", "livres", "livre", "Plur"),
+])
+def test_french_article_requires_attached_noun_with_matching_lemma(prefix, clitic, pos, dep, noun, lemma, number):
+    offset = len(prefix) + 1
+    article = AnalysisToken(text=prefix, start=0, end=len(prefix), pos=pos, lemma=clitic,
+                            dependency=dep, head_start=offset, morphology={"Number": number})
+    head = AnalysisToken(text=noun, start=offset, end=offset + len(noun), pos="NOUN", lemma=lemma,
+                         morphology={"Number": number, "Gender": "Masc"})
+    assert french_determined_noun(article, head, lemma)
+    assert not french_determined_noun(article, head, "autre")
+    assert not french_determined_noun(article.model_copy(update={"head_start": 0}), head, lemma)
+    assert not french_determined_noun(article, head.model_copy(update={"morphology": {}}), lemma)
+
+
+def test_french_reflexive_requires_a_matching_clitic_and_agreeing_auxiliary():
+    source = inventory("fr", "se lever", "verb")
+    clitic = dict(text="me", pos="PRON", dependency="obj", head_start=8, morphology={"Person": "1", "Number": "Sing"})
+    aux = dict(text="suis", pos="AUX", lemma="être", dependency="aux:tense", head_start=8,
+               morphology={"VerbForm": "Fin", "Person": "1", "Number": "Sing"})
+    verb = dict(text="levé", pos="VERB", lemma="lever", morphology={"VerbForm": "Part"})
+    markup, text = "me suis [levé](concept:word)", "me suis levé"
+    assert checked(source, markup, text, clitic, aux, verb)
+    assert not checked(source, markup, text, dict(clitic, head_start=3), aux, verb)
+    assert not checked(source, markup, text, clitic, dict(aux, lemma="avoir"), verb)
+    assert not checked(source, markup, text, clitic, dict(aux, morphology=aux["morphology"] | {"Person": "3"}), verb)
+
+
+@pytest.mark.parametrize("markup", ["[se prépare](concept:word)", "se [prépare](concept:word)"])
+def test_french_finite_reflexive_span_checks_pronoun_attachment(markup):
+    source = inventory("fr", "se préparer", "verb")
+    person = {"Person": "3", "Number": "Sing"}
+    clitic = dict(text="se", pos="PRON", dependency="obj", head_start=3, morphology={"Person": "3"})
+    verb = dict(text="prépare", pos="VERB", lemma="préparer", morphology=person | {"VerbForm": "Fin"})
+    assert checked(source, markup, "se prépare", clitic, verb)
+    assert not checked(source, markup, "se prépare", dict(clitic, dependency="nsubj"), verb)
+    assert not checked(source, markup, "se prépare", dict(clitic, head_start=0), verb)
+    assert not checked(source, markup, "se prépare", clitic, dict(verb, lemma="lever"))
