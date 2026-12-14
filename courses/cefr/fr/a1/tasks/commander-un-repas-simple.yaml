@@ -68,13 +68,40 @@ lessons:
     id: FR23-EX009
     text: Un café avec du sucre.
     annotated_text: '[[Un](concept:un-article) café](concept:le-cafe) [avec [du [sucre](concept:fr-sucre)](concept:fr-partitif-du)](concept:fr-avec-accompagnement).'
+- type: reading
+  name: menu-cafe
+  title: Le menu
+  instructions: Read the menu before ordering.
+  passage:
+    annotated_text: '[Sandwich](concept:un-sandwich) : [cinq](concept:cinq) [euros](concept:un-euro).
+
+      [Café](concept:le-cafe) : [deux](concept:deux) [euros](concept:un-euro).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: budget
+    question:
+      text: What could you order with only three euros?
+      concept_occurrences: []
+    reference_answer:
+      text: A coffee.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: repas
+    question:
+      text: How much would a sandwich and coffee cost together?
+      concept_occurrences: []
+    reference_answer:
+      text: Seven euros.
+      concept_occurrences: []
 - type: perform
-  introduction: Use the short cues to rehearse the exchange. The suggested response is support for practice.
   modalities:
   - reading_writing
   scenario:
-    title: 'Sandwich : cinq euros.'
-    setting: Order in the café’s text chat. The first message is its short menu; use it to choose and check a price.
+    title: La commande
+    setting: Order a sandwich without cheese by text. Check the price against the menu and thank the café.
     turns:
     - role: partenaire
       text: 'Sandwich : cinq euros. Café : deux euros.'
@@ -86,8 +113,7 @@ lessons:
       text: Avec du fromage ?
       annotated_text: '[Avec [du [fromage](concept:le-fromage)](concept:fr-partitif-du)](concept:fr-avec-accompagnement) ?'
     - role: learner
-      expect: Sans fromage.
-      expect_annotated_text: '[Sans [fromage](concept:le-fromage)](concept:fr-sans-ingredient).'
+      expect_annotated_text: '[Sans [fromage](concept:le-fromage)](concept:fr-sans-ingredient), [s''il vous plaît](concept:s-il-vous-plait).'
     - role: partenaire
       text: Cinq euros.
       annotated_text: '[Cinq](concept:cinq) [[euros](concept:un-euro)](concept:fr-nom-pluriel-s).'
@@ -97,3 +123,5 @@ lessons:
     - role: partenaire
       text: Oui.
       annotated_text: '[Oui](concept:oui).'
+    - role: learner
+      expect_annotated_text: '[Merci](concept:merci).'

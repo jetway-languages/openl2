@@ -1,8 +1,8 @@
 task: cefr.a1.fr.donner-une-raison-et-nuancer
-outcome: donner une raison ou un besoin simple et exprimer un doute ou une certitude
+outcome: expliquer une indisponibilité et dire si un autre jour est possible
 level_outcome_refs:
+- coordinate-simple-plan
 - understand-short-direct-speech
-- repair-understanding
 lessons:
 - type: core
   title: Donner une raison et exprimer un doute
@@ -30,7 +30,7 @@ lessons:
     annotated_text: C'[est](concept:fr-etre-copule) [un besoin](concept:fr-lex-besoin).
   - type: utterance
     id: FR-A1-DIRE_ET_DEMANDER_DANS_-E-04
-    annotated_text: Le [besoin](concept:fr-lex-besoin) [est](concept:fr-etre-copule) [grand](concept:fr-grand-taille).
+    annotated_text: '[Un besoin](concept:fr-lex-besoin) ? [J''ai soif](concept:j-ai-soif).'
   - type: presentation
     presentation_concepts:
     - fr-lex-croire
@@ -58,40 +58,60 @@ lessons:
   - type: utterance
     id: FR-A1-DIRE_ET_DEMANDER_DANS_-E-12
     annotated_text: '[Il](concept:il) [est](concept:fr-etre-copule) [sûr](concept:fr-lex-sur).'
-- type: role_play
+- type: perform
   modalities:
   - listening_speaking
   - reading_writing
-  role_play:
-    title: Vérifier un projet simple
-    setting: Vous discutez avec une amie pour confirmer si un rendez-vous est sûr ou seulement possible.
-    character_name: Anna
-    character_role: amie qui vérifie un rendez-vous
-    partner_instructions: Ask the learner if Monday is certain and why they want to meet.
-    opening_question: On se retrouve lundi ? Tu es sûr ?
-    annotated_text: '[On se retrouve](concept:fr-on-se-retrouve-proposition) [lundi](concept:lundi) ? Tu [es](concept:fr-etre-copule) [sûr](concept:fr-lex-sur) ?'
-    goals:
-    - Exprimer un doute avec peut-être ou confirmer avec sûr.
-    - Mentionner une raison ou un besoin simple.
-    example_scenario:
-      id: S-RP-DONNER_UNE_RAISON
-      title: ''
-      setting: Vous discutez avec une amie pour confirmer si un rendez-vous est sûr ou seulement possible.
-      turns:
-      - role: interlocutor
-        annotated_text: '[On se retrouve](concept:fr-on-se-retrouve-proposition) [lundi](concept:lundi) ? Tu [es](concept:fr-etre-copule) [sûr](concept:fr-lex-sur) ?'
-        concept_occurrences: []
-      - role: learner
-        expect_annotated_text: '[Peut-être](concept:fr-lex-peut-etre) [lundi](concept:lundi). J''[ai](concept:fr-avoir-etat) [une raison](concept:fr-lex-raison).'
-        concept_occurrences: []
-        achieved_goals:
-        - Exprimer un doute avec peut-être ou confirmer avec sûr.
-        - Mentionner une raison ou un besoin simple.
-      - role: interlocutor
-        annotated_text: '[Thomas](concept:Thomas) [peut](concept:fr-pouvoir-lexical) [croire](concept:fr-lex-croire) [Anna](concept:Anna) ?'
-        concept_occurrences: []
-      - role: learner
-        expect_annotated_text: '[Oui](concept:oui), [c''[est](concept:fr-etre-copule) [un besoin](concept:fr-lex-besoin)](concept:fr-cest-nom).'
-        concept_occurrences: []
-        achieved_goals:
-        - Mentionner une raison ou un besoin simple.
+  scenario:
+    title: Lundi ou samedi ?
+    setting: You’re working on Monday. You might be able to meet on Saturday morning but you’re still unsure.
+    turns:
+    - role: partenaire
+      annotated_text: Tu [peux](concept:fr-pouvoir-lexical) [venir](concept:fr-venir-deplacement) [lundi](concept:lundi) ?
+      concept_occurrences:
+      - concept_ref: fr-pouvoir-tu
+        segments:
+        - start: 0
+          end: 7
+          text: Tu peux
+      - concept_ref: fr-pouvoir-action
+        segments:
+        - start: 3
+          end: 13
+          text: peux venir
+    - role: learner
+      expect_annotated_text: Je ne [peux](concept:fr-pouvoir-lexical) pas [venir](concept:fr-venir-deplacement) [lundi](concept:lundi).
+      concept_occurrences:
+      - concept_ref: fr-pouvoir-je
+        segments:
+        - start: 0
+          end: 2
+          text: Je
+        - start: 6
+          end: 10
+          text: peux
+      - concept_ref: fr-pouvoir-action
+        segments:
+        - start: 6
+          end: 10
+          text: peux
+        - start: 15
+          end: 20
+          text: venir
+      - concept_ref: ne-pas
+        segments:
+        - start: 3
+          end: 14
+          text: ne peux pas
+    - role: partenaire
+      annotated_text: '[Pourquoi](concept:fr-lex-pourquoi) ?'
+    - role: learner
+      expect_annotated_text: '[Je [travaille](concept:travailler)](concept:fr-present-je) [lundi](concept:lundi).'
+    - role: partenaire
+      annotated_text: '[Samedi](concept:samedi) ?'
+    - role: learner
+      expect_annotated_text: '[Oui](concept:oui), [peut-être](concept:fr-lex-peut-etre).'
+    - role: partenaire
+      annotated_text: '[Le matin](concept:le-matin) ?'
+    - role: learner
+      expect_annotated_text: '[Oui](concept:oui), [le matin](concept:le-matin).'
