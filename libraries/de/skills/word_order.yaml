@@ -269,3 +269,23 @@ concept_sets:
     - participle
     slots:
       Partizip II: participle
+- name: Eine kurze Aussage mit nicht direkt nach dem Verb verneinen
+  kind: skill
+  skill:
+    type: word_order
+    name: Eine kurze Aussage mit nicht direkt nach dem Verb verneinen
+    description: Bei einem Nomen oder Namen als Subjekt und einem einfachen Vollverb kann nicht unmittelbar nach dem finiten Verb stehen. Der Bus fährt nicht. Anna arbeitet nicht. Das Muster gilt für den vollständigen Satz ohne weitere Ergänzungen. In Ich arbeite heute nicht steht die Zeitangabe vor nicht. Bei nicht am Montag geht es um den Tag.
+  concepts:
+  - id: aussage-ohne-ergaenzung-nicht
+    text: <Subjekt> <Verb> nicht
+    sense: eine kurze Aussage ohne weitere Ergänzung verneinen
+    pattern: verb -[nsubj]-> subject; verb -[advmod]-> neg; subject < verb; verb < neg
+    practice:
+    - neg
+    slots:
+      Subjekt: subject
+      Verb: verb
+    explicit_annotation_required: true
+    verb: <VERB, VerbForm=Fin>
+    subject: <NOUN|PROPN>
+    neg: nicht
