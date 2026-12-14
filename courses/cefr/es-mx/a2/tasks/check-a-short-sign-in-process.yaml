@@ -6,7 +6,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: ¿La clave? ¿Puede escribirlo?
+  title: ¿La clave? ¿Me la puede escribir?
   concepts:
   - clave
   - contrasena-temporal
@@ -32,35 +32,67 @@ lessons:
   - type: utterance
     id: ex_7b54d884
     annotated_text: ¿[La [clave](concept:clave)](concept:articulo-def-la)? [¿Me la puede escribir?](concept:me-la-puede-escribir)
+  - type: utterance
+    id: ex_use_68_3
+    annotated_text: ¿[Dónde está [mi [clave](concept:clave)](concept:pos-mi)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_68_4
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [la contraseña temporal](concept:contrasena-temporal)](concept:accion-objeto-directo).'
+  - type: utterance
+    id: ex_use_68_5
+    annotated_text: ¿[El internet](concept:internet)? [No funciona.](concept:no-funciona)
+  - type: utterance
+    id: ex_use_68_6
+    annotated_text: ¿[Dónde está [el [micrófono](concept:microfono)](concept:articulo-def-el)](concept:donde-esta-referente)?
 - type: role_play
   role_play:
     title: La clave de acceso
-    setting: You have to connect to a service with an access code. Check whether to use the existing password or a temporary code.
+    setting: The internet sign-in page asks for a password. Ask the desk which one to use first and what comes next.
     character_name: Iris
     character_role: service desk employee
-    partner_instructions: Offer one instruction at a time. Tell the learner how to check whether the code is temporary and confirm which they will use.
+    partner_instructions: The learner needs a temporary password first, then their own code. Explain one step at a time. If they ask for the temporary password in writing, hand them a slip.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Identify the correct code or password.
-    - Check the next step after entering it.
+    - Check which password to use first.
+    - Ask for it in writing.
+    - Confirm the next step.
     example_scenario:
-      setting: You have to connect to a service with an access code. Check whether to use the existing password or a temporary code.
+      title: ''
+      setting: The internet sign-in page asks for a password. Ask the desk which one to use first and what comes next.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Necesito](concept:necesitar) [el internet](concept:internet). ¿[Necesito](concept:necesitar) [la contraseña temporal](concept:contrasena-temporal)?'
+        expect: ¿Necesito mi clave?
+        expect_annotated_text: ¿[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [mi [clave](concept:clave)](concept:pos-mi)?
+        concept_occurrences: []
         achieved_goals:
-        - Identify the correct code or password.
+        - Check which password to use first.
       - role: interlocutor
-        annotated_text: '[Sí](concept:afirm-si). [Necesita](concept:necesitar) [la contraseña temporal](concept:contrasena-temporal).'
+        text: Primero, la contraseña temporal.
+        annotated_text: '[Primero](concept:ordinal-1), [la contraseña temporal](concept:contrasena-temporal).'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Me la puede escribir?](concept:me-la-puede-escribir) ¿[Necesito](concept:necesitar) mi [clave](concept:clave)?'
+        expect: ¿Me la puede escribir?
+        expect_annotated_text: '[¿Me la puede escribir?](concept:me-la-puede-escribir)'
+        concept_occurrences: []
         achieved_goals:
-        - Check the next step after entering it.
+        - Ask for it in writing.
       - role: interlocutor
-        annotated_text: '[Aquí tiene.](concept:aqui-tiene) [Después](concept:despues) [necesita](concept:necesitar) [una](concept:numero-1) [clave](concept:clave).'
+        text: Aquí tiene.
+        annotated_text: '[Aquí tiene.](concept:aqui-tiene)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias) [Así está bien.](concept:asi-bien)'
+        expect: ¿Después necesito mi clave?
+        expect_annotated_text: ¿[Después](concept:despues) [[necesito](concept:necesitar)](concept:presente-ar-primera-singular) [mi [clave](concept:clave)](concept:pos-mi)?
+        concept_occurrences: []
+        achieved_goals:
+        - Confirm the next step.
+      - role: interlocutor
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
+        concept_occurrences: []

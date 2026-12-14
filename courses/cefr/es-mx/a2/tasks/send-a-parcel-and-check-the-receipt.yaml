@@ -1,11 +1,11 @@
 task: send-a-parcel-and-check-the-receipt
-outcome: Ask what is needed to send a parcel and confirm when it can be collected.
+outcome: Send a parcel, confirm the delivery day and ask for the receipt.
 level_outcome_refs:
 - handle-a-routine-service-problem
 register: formal
 lessons:
 - type: core
-  title: ¿Es correcto? ¿La dirección?
+  title: ¿La entrega?
   concepts:
   - paquete
   - direccion
@@ -31,39 +31,67 @@ lessons:
   - type: utterance
     id: ex_52c843b3
     annotated_text: '[¿Es correcto?](concept:es-correcto) ¿[La dirección](concept:direccion)?'
+  - type: utterance
+    id: ex_use_25_3
+    annotated_text: ¿[Dónde está [la [ventanilla](concept:ventanilla)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_25_4
+    annotated_text: ¿[La entrega](concept:entrega)? ¿[El miércoles](concept:miercoles)?
+  - type: utterance
+    id: ex_use_25_5
+    annotated_text: ¿[Esta [dirección](concept:direccion)](concept:dem-esta)?
+  - type: utterance
+    id: ex_use_25_6
+    annotated_text: '[[El [recibo](concept:recibo)](concept:articulo-def-el), por favor](concept:pedido-nominal-por-favor).'
 - type: role_play
   role_play:
     title: En el mostrador de envíos
-    setting: You are sending a small parcel. Check the address, the kind of confirmation you will receive, and when the recipient can expect it.
+    setting: You are sending a parcel to Puebla. Show the postal address on your phone, check the delivery day and ask for a receipt.
     character_name: Alma
     character_role: shipping counter employee
-    partner_instructions: Ask for the destination address. Offer a simple estimate and note that the learner will receive a receipt. Let them repeat back one key detail.
+    partner_instructions: Ask for the postal address and use Friday as your delivery estimate. Correct any different day the learner suggests. Hand over the receipt when requested.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Confirm the destination or address.
-    - Ask about delivery and confirm one useful detail.
+    - Give the destination and show the address.
+    - Check the delivery day.
+    - Ask for a receipt.
     example_scenario:
       id: example_dialogue
       title: Enviar un paquete y revisar el recibo
+      setting: You are sending a parcel to Puebla. Show the postal address on your phone, check the delivery day and ask for a receipt.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[La dirección postal](concept:direccion-postal). [Puebla](concept:puebla-toponimo).'
+        expect: Este paquete. ¿Me puede ayudar?
+        expect_annotated_text: '[Este [paquete](concept:paquete)](concept:dem-este). [¿Me puede ayudar?](concept:me-puede-ayudar)'
         concept_occurrences: []
-        achieved_goals:
-        - Confirm the destination or address.
       - role: interlocutor
-        annotated_text: '[La entrega](concept:entrega). [El jueves](concept:jueves).'
+        text: ¿La dirección postal?
+        annotated_text: ¿[La dirección postal](concept:direccion-postal)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: ¿[El jueves](concept:jueves)? [¿Es correcto?](concept:es-correcto)
+        expect: Puebla. Aquí tiene.
+        expect_annotated_text: '[Puebla](concept:puebla-toponimo). [Aquí tiene.](concept:aqui-tiene)'
         concept_occurrences: []
         achieved_goals:
-        - Ask about delivery and confirm one useful detail.
+        - Give the destination and show the address.
       - role: interlocutor
-        annotated_text: '[El recibo](concept:recibo). [Aquí tiene.](concept:aqui-tiene)'
+        text: La entrega. El viernes.
+        annotated_text: '[La entrega](concept:entrega). [El viernes](concept:viernes).'
+        concept_occurrences: []
+      - role: learner
+        expect: ¿El viernes? El recibo, por favor.
+        expect_annotated_text: ¿[El viernes](concept:viernes)? [[El [recibo](concept:recibo)](concept:articulo-def-el), por favor](concept:pedido-nominal-por-favor).
+        concept_occurrences: []
+        achieved_goals:
+        - Check the delivery day.
+        - Ask for a receipt.
+      - role: interlocutor
+        text: Aquí tiene.
+        annotated_text: '[Aquí tiene.](concept:aqui-tiene)'
         concept_occurrences: []

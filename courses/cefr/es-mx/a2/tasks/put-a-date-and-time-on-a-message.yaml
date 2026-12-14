@@ -39,47 +39,60 @@ lessons:
   - type: utterance
     id: ex_e752ea7f
     annotated_text: '[¿Es correcto?](concept:es-correcto) [Gracias por avisar.](concept:gracias-por-avisar)'
+  - type: utterance
+    id: ex_use_13_5
+    annotated_text: '[La [clase](concept:clase)](concept:articulo-def-la). [El miércoles](concept:miercoles) [a la una](concept:a-la-una).'
+  - type: utterance
+    id: ex_use_13_6
+    annotated_text: ¿[La fecha](concept:fecha)? [El martes](concept:martes).
+  - type: utterance
+    id: ex_use_13_7
+    annotated_text: ¿[La hora](concept:hora)? [A la una](concept:a-la-una).
 - type: role_play
   role_play:
     title: Los datos de la reunión
-    setting: A classmate asks you to send the details of a course meeting. Send a short message with a made-up date and time and ask them to confirm it.
+    setting: A classmate needs the date and time of your class. You have Tuesday at one on your calendar. Leave those details and check your classmate’s reply.
     character_name: Iván
     character_role: classmate
-    partner_instructions: Ask for a day and time. If the learner leaves one out, ask for it. Once they provide both, read one back with an error so the learner can correct it.
+    partner_instructions: Ask for the class details. Read back the right hour but the wrong day. Let the learner correct it, then repeat the corrected day.
     register: neutral
     opening_question: ¿Me manda un mensaje?
     annotated_text: '[¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
     goals:
-    - Write the day and hour.
-    - State why you are meeting.
-    - Correct one detail or confirm the reply.
+    - Give the day and hour of the class.
+    - Correct the detail your classmate gets wrong.
     example_scenario:
       id: example_dialogue
       title: Confirmar fecha y hora de la cita
+      setting: A classmate needs the date and time of your class. You have Tuesday at one on your calendar. Leave those details and check your classmate’s reply.
       turns:
       - role: interlocutor
+        text: ¿Me manda un mensaje?
         annotated_text: '[¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[La clase](concept:clase). [El martes](concept:martes) [a la una](concept:a-la-una).'
+        expect: La clase. El martes a la una.
+        expect_annotated_text: '[La [clase](concept:clase)](concept:articulo-def-la). [El martes](concept:martes) [a la una](concept:a-la-una).'
         concept_occurrences: []
         achieved_goals:
-        - Write the day and hour.
-        - State why you are meeting.
+        - Give the day and hour of the class.
       - role: interlocutor
-        annotated_text: '[El miércoles](concept:miercoles) [a la una](concept:a-la-una). [¿Es correcto?](concept:es-correcto)'
+        text: ¿El miércoles a la una?
+        annotated_text: ¿[El miércoles](concept:miercoles) [a la una](concept:a-la-una)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[No](concept:neg-no), [el martes](concept:martes) [a la una](concept:a-la-una). [¿Le parece bien?](concept:parece)'
+        expect: No, el martes a la una.
+        expect_annotated_text: '[No](concept:neg-no), [el martes](concept:martes) [a la una](concept:a-la-una).'
         concept_occurrences: []
         achieved_goals:
-        - Correct one detail or confirm the reply.
+        - Correct the detail your classmate gets wrong.
       - role: interlocutor
-        annotated_text: '[Perdón.](concept:perdon) [El martes](concept:martes) [a la una](concept:a-la-una).'
+        text: El martes. Gracias.
+        annotated_text: '[El martes](concept:martes). [Gracias.](concept:gracias)'
         concept_occurrences: []
 - type: writing
   name: confirm-the-plan-in-writing
   title: Confirmar una cita
-  prompt: Write a short message in Spanish to a classmate. Confirm that you can meet next Wednesday at one o’clock to work on your presentation. Ask them to send you a message if the time changes. Write three to five short sentences.
+  prompt: Write a message in Spanish to your classmate. Confirm a class next Wednesday at one o’clock and ask for a message if the time changes. Use two or three short sentences.
   support_blocks: []
   estimated_minutes: 5

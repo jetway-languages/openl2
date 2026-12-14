@@ -44,39 +44,64 @@ lessons:
   - type: utterance
     id: ex_c3ade0dc
     annotated_text: '[Sin [chile](concept:chile)](concept:sin-referente). [Gracias.](concept:gracias)'
+  - type: utterance
+    id: ex_use_21_5
+    annotated_text: ¿[Hay [cebolla](concept:cebolla)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_21_6
+    annotated_text: ¿[Hay [arroz](concept:arroz)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_21_7
+    annotated_text: '[El arroz](concept:arroz) [sin [chile](concept:chile)](concept:sin-referente).'
+  - type: utterance
+    id: ex_use_21_8
+    annotated_text: '[El pollo](concept:pollo) [sin [cebolla](concept:cebolla)](concept:sin-referente). [Gracias.](concept:gracias)'
 - type: role_play
   role_play:
     title: Un pedido sin cebolla
-    setting: You are ordering a meal but want it without onion. Check whether your first choice can be adjusted, or select another dish.
+    setting: You would like chicken with rice. Ask which dish contains onion and see if the cook can leave it out.
     character_name: Raúl
     character_role: server
-    partner_instructions: First offer a dish with onion that can be made without it. If asked about the second option, name one contrasting ingredient without discussing medical risks.
+    partner_instructions: The chicken comes with onion and the rice does not. The cook can leave the onion out of the chicken. Let the learner ask for the change.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Ask about one ingredient.
-    - Request the change or choose a different dish.
+    - Check the ingredients in two dishes.
+    - Request a change or choose another dish.
     example_scenario:
       title: ''
-      setting: You are ordering a meal but want it without onion. Check whether your first choice can be adjusted, or select another dish.
+      setting: You would like chicken with rice. Ask which dish contains onion and see if the cook can leave it out.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿Hay [cebolla](concept:cebolla)?'
+        expect: ¿El pollo? ¿Hay cebolla?
+        expect_annotated_text: ¿[El pollo](concept:pollo)? ¿[Hay [cebolla](concept:cebolla)](concept:hay-referente)?
         concept_occurrences: []
-        achieved_goals:
-        - Ask about one ingredient.
       - role: interlocutor
-        annotated_text: Hay [cebolla](concept:cebolla). Hay [arroz](concept:arroz).
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[El pollo](concept:pollo) sin [cebolla](concept:cebolla), por favor.'
+        expect: ¿El arroz?
+        expect_annotated_text: ¿[El arroz](concept:arroz)?
         concept_occurrences: []
         achieved_goals:
-        - Request the change or choose a different dish.
+        - Check the ingredients in two dishes.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Un momento, por favor.](concept:un-momento)'
+        text: No.
+        annotated_text: '[No](concept:neg-no).'
+        concept_occurrences: []
+      - role: learner
+        expect: El pollo sin cebolla. Gracias.
+        expect_annotated_text: '[El pollo](concept:pollo) [sin [cebolla](concept:cebolla)](concept:sin-referente). [Gracias.](concept:gracias)'
+        concept_occurrences: []
+        achieved_goals:
+        - Request a change or choose another dish.
+      - role: interlocutor
+        text: De acuerdo.
+        annotated_text: '[De acuerdo.](concept:de-acuerdo)'
         concept_occurrences: []

@@ -6,7 +6,7 @@ level_outcome_refs:
 register: informal
 lessons:
 - type: core
-  title: ¿La sal? ¿Es correcto?
+  title: ¿Dos gramos?
   concepts:
   - receta
   - aceite
@@ -25,39 +25,64 @@ lessons:
   - type: utterance
     id: ex_14a32bd8
     annotated_text: ¿[La sal](concept:sal)? [¿Es correcto?](concept:es-correcto)
+  - type: utterance
+    id: ex_use_33_2
+    annotated_text: ¿[[Dos](concept:numero-2) [gramos](concept:gramo)](concept:cardinal-nombre-plural)?
+  - type: utterance
+    id: ex_use_33_3
+    annotated_text: ¿[Hay [aceite](concept:aceite)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_33_4
+    annotated_text: '[[[Puedo](concept:poder)](concept:puedo-presente) [comprar](concept:comprar)](concept:poder-infinitivo) [aceite](concept:aceite).'
+  - type: utterance
+    id: ex_use_33_5
+    annotated_text: ¿[La cantidad](concept:cantidad)? ¿[[Dos](concept:numero-2) [gramos](concept:gramo)](concept:cardinal-nombre-plural)?
 - type: role_play
   role_play:
     title: Un ingrediente que falta
-    setting: A friend is cooking with you. Check how much oil or salt is needed and suggest what to do if an ingredient is missing.
+    setting: You and a friend are cooking. Check how much salt the recipe calls for. You can go to the store if anything is missing.
     character_name: Bibiana
     character_role: friend
-    partner_instructions: Read a simple quantity for one ingredient and mention that another is missing. Let the learner propose a practical replacement or omission.
+    partner_instructions: The recipe calls for two grams of salt. Tell your friend the amount and mention that you are out of oil. Respond to the proposed solution.
     register: informal
-    opening_question: ¿Qué te parece?
-    annotated_text: '[¿Qué te parece?](concept:que-te-parece)'
+    opening_question: ¿La receta?
+    annotated_text: ¿[La receta](concept:receta)?
     goals:
-    - Check an ingredient quantity.
-    - Agree what to do about the missing ingredient.
+    - Confirm how much salt to use.
+    - Offer a solution for the missing ingredient.
     example_scenario:
       title: ''
-      setting: A friend is cooking with you. Check how much oil or salt is needed and suggest what to do if an ingredient is missing.
+      setting: You and a friend are cooking. Check how much salt the recipe calls for. You can go to the store if anything is missing.
       turns:
       - role: interlocutor
-        annotated_text: '[¿Qué te parece?](concept:que-te-parece)'
+        text: ¿La receta?
+        annotated_text: ¿[La receta](concept:receta)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Me parece bien.](concept:me-parece-bien) ¿[La receta](concept:receta) [necesita](concept:necesitar) [sal](concept:sal)?'
+        expect: Sí. ¿La sal?
+        expect_annotated_text: '[Sí](concept:afirm-si). ¿[La sal](concept:sal)?'
         concept_occurrences: []
-        achieved_goals:
-        - Check an ingredient quantity.
       - role: interlocutor
-        annotated_text: '[La receta](concept:receta) [necesita](concept:necesitar) un [gramo](concept:gramo). [No](concept:neg-no) hay [aceite](concept:aceite).'
+        text: Dos gramos.
+        annotated_text: '[[Dos](concept:numero-2) [gramos](concept:gramo)](concept:cardinal-nombre-plural).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Hay otra opción?](concept:hay-otra-opcion) [Puedo](concept:poder) [comprar](concept:comprar) [aceite](concept:aceite).'
+        expect: ¿Dos gramos? ¿El aceite?
+        expect_annotated_text: ¿[[Dos](concept:numero-2) [gramos](concept:gramo)](concept:cardinal-nombre-plural)? ¿[El aceite](concept:aceite)?
         concept_occurrences: []
         achieved_goals:
-        - Agree what to do about the missing ingredient.
+        - Confirm how much salt to use.
       - role: interlocutor
-        annotated_text: '[Sale.](concept:sale-acuerdo) [Me parece bien.](concept:me-parece-bien)'
+        text: No hay aceite.
+        annotated_text: '[No](concept:neg-no) [hay [aceite](concept:aceite)](concept:hay-referente).'
+        concept_occurrences: []
+      - role: learner
+        expect: Puedo comprar aceite.
+        expect_annotated_text: '[[[Puedo](concept:poder)](concept:puedo-presente) [comprar](concept:comprar)](concept:poder-infinitivo) [aceite](concept:aceite).'
+        concept_occurrences: []
+        achieved_goals:
+        - Offer a solution for the missing ingredient.
+      - role: interlocutor
+        text: Sale. Gracias.
+        annotated_text: '[Sale.](concept:sale-acuerdo) [Gracias.](concept:gracias)'
         concept_occurrences: []

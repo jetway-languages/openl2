@@ -1,5 +1,5 @@
 task: request-an-item-you-left-behind
-outcome: Explain where you last had an item and ask whether someone found it.
+outcome: Identify a lost item and agree how to collect it.
 level_outcome_refs:
 - handle-a-routine-service-problem
 - navigate-travel-and-local-services
@@ -25,34 +25,72 @@ lessons:
   - type: utterance
     id: ex_464e1779
     annotated_text: '[¿Me puede ayudar?](concept:me-puede-ayudar) [Hay un problema.](concept:hay-un-problema)'
+  - type: utterance
+    id: ex_use_41_2
+    annotated_text: '[[[Perdí](concept:perder-objeto)](concept:preterito-er-primera-singular) [mi [cartera](concept:cartera)](concept:pos-mi)](concept:accion-objeto-directo).'
+  - type: utterance
+    id: ex_use_41_3
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [[buscar](concept:buscar) [mi [cartera](concept:cartera)](concept:pos-mi)](concept:accion-objeto-directo)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_41_4
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [[encontrar](concept:encontrar) [mi [maleta](concept:maleta)](concept:pos-mi)](concept:accion-objeto-directo)](concept:poder-infinitivo) [aquí](concept:aqui)?
+  - type: utterance
+    id: ex_use_41_5
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [[guardar](concept:guardar) [mi [mochila](concept:mochila)](concept:pos-mi)](concept:accion-objeto-directo)](concept:poder-infinitivo) [aquí](concept:aqui)?
 - type: role_play
   role_play:
     title: Lo que se quedó en el hotel
-    setting: You think you left an item in a hotel lobby. Describe when you last saw it and ask whether staff kept it somewhere safe.
+    setting: You left a black backpack at the hotel yesterday after dinner. Ask whether staff have it. Check that it is yours before arranging to collect it.
     character_name: Celia
     character_role: hotel staff
-    partner_instructions: Ask when and where the learner last had the item. Say one person may have found it and offer a time to check again.
+    partner_instructions: There are two backpacks, red and black. Check where the learner was, offer a color to check and ask to see identification at pickup. Keep the bag until they can come back with it.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Say what you lost and where you last had it.
-    - Ask how you can claim it if found.
+    - Say what you are looking for and where you were.
+    - Describe your bag to distinguish it from another one.
+    - Arrange to collect it.
     example_scenario:
       id: example_dialogue
       title: Preguntar por unos lentes olvidados
+      setting: You left a black backpack at the hotel yesterday after dinner. Ask whether staff have it. Check that it is yours before arranging to collect it.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Ayer](concept:ayer) [cené](concept:cenar) en [el hotel](concept:hotel). ¿Dónde está mi [mochila](concept:mochila)?'
+        expect: Ayer cené en el hotel. Perdí mi mochila.
+        expect_annotated_text: '[Ayer](concept:ayer) [[cené](concept:cenar) en [el hotel](concept:hotel)](concept:verbo-en-lugar). [[[Perdí](concept:perder-objeto)](concept:preterito-er-primera-singular) [mi [mochila](concept:mochila)](concept:pos-mi)](concept:accion-objeto-directo).'
+        concept_occurrences: []
         achieved_goals:
-        - Say what you lost and where you last had it.
+        - Say what you are looking for and where you were.
       - role: interlocutor
-        annotated_text: Hay una [mochila](concept:mochila). [Necesita](concept:necesitar) [recoger](concept:recoger) [la mochila](concept:mochila) a las [dos](concept:numero-2).
+        text: ¿La mochila roja?
+        annotated_text: ¿[La [mochila](concept:mochila)](concept:articulo-def-la) [roja](concept:rojo)?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: ¿[Necesito](concept:necesitar) mi [identificación](concept:identificacion)?
+        expect: No. Mi mochila es negra.
+        expect_annotated_text: '[No](concept:neg-no). [Mi [mochila](concept:mochila)](concept:pos-mi) [[es](concept:ser)](concept:es-presente) [negra](concept:negro).'
+        concept_occurrences: []
         achieved_goals:
-        - Ask how you can claim it if found.
+        - Describe your bag to distinguish it from another one.
       - role: interlocutor
-        annotated_text: '[Sí](concept:afirm-si). [Necesita](concept:necesitar) su [identificación](concept:identificacion).'
+        text: La mochila negra. ¿Su identificación?
+        annotated_text: '[[La [mochila](concept:mochila)](concept:articulo-def-la) [negra](concept:negro)](concept:acuerdo-adj-fem-sing). ¿[Su [identificación](concept:identificacion)](concept:pos-su)?'
+        concept_occurrences: []
+      - role: learner
+        expect: ¿Puedo recoger la mochila? ¿A las dos?
+        expect_annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [recoger](concept:recoger)](concept:poder-infinitivo) [la [mochila](concept:mochila)](concept:articulo-def-la)? ¿[A las [dos](concept:numero-2)](concept:a-las-hora)?
+        concept_occurrences: []
+        achieved_goals:
+        - Arrange to collect it.
+      - role: interlocutor
+        text: Sí. Necesita su identificación.
+        annotated_text: '[Sí](concept:afirm-si). [[Necesita](concept:necesitar)](concept:presente-ar-tercera-singular) [su [identificación](concept:identificacion)](concept:pos-su).'
+        concept_occurrences: []
+      - role: learner
+        expect: Muchas gracias.
+        expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
+        concept_occurrences: []

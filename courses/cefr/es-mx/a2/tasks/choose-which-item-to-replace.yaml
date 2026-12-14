@@ -6,7 +6,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: No funciona. ¿El cargador?
+  title: Mi cargador no funciona.
   concepts:
   - cargador
   - cable
@@ -39,48 +39,78 @@ lessons:
     id: ex_5cc46e69
     explanation: Aparato is a device or appliance.
     annotated_text: '[El aparato](concept:aparato).'
+  - type: utterance
+    id: ex_use_26_4
+    annotated_text: '[Mi [cargador](concept:cargador)](concept:pos-mi) [no funciona.](concept:no-funciona)'
+  - type: utterance
+    id: ex_use_26_5
+    annotated_text: ¿[La batería](concept:bateria)?
+  - type: utterance
+    id: ex_use_26_6
+    annotated_text: ¿[El cargador](concept:cargador) [grande](concept:grande)? [¿Cuánto cuesta?](concept:cuanto-cuesta)
+  - type: utterance
+    id: ex_use_26_7
+    annotated_text: ¿[Hay [garantía](concept:garantia)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_26_8
+    annotated_text: '[Este [aparato](concept:aparato)](concept:dem-este) [no funciona.](concept:no-funciona)'
 - type: role_play
   role_play:
     title: Un cargador de repuesto
-    setting: A charger stopped working and the store can exchange it. Compare two replacements by price or compatibility and confirm your choice.
+    setting: Your charger broke. The shop offers to take it back if you choose a replacement. Check two prices and pick the cheaper replacement.
     character_name: Jorge
     character_role: sales associate
-    partner_instructions: Show two options and describe one concrete difference. Let the learner ask about price, return policy, or whether the product fits their device.
+    partner_instructions: You can exchange the failed charger. The small replacement costs 100 pesos and the large one 200. Offer the two sizes and let the learner ask the prices before choosing.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Identify the failed item.
-    - Ask about one difference between the options.
-    - Choose a replacement and confirm it.
+    - Identify the problem and ask for an exchange.
+    - Check both prices.
+    - Choose a replacement.
     example_scenario:
       title: ''
-      setting: A charger stopped working and the store can exchange it. Compare two replacements by price or compatibility and confirm your choice.
+      setting: Your charger broke. The shop offers to take it back if you choose a replacement. Check two prices and pick the cheaper replacement.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: Este [cargador](concept:cargador) [no funciona.](concept:no-funciona) [¿Se puede cambiar?](concept:se-puede-cambiar)
+        expect: Mi cargador no funciona. ¿Se puede cambiar?
+        expect_annotated_text: '[Mi [cargador](concept:cargador)](concept:pos-mi) [no funciona.](concept:no-funciona) [¿Se puede cambiar?](concept:se-puede-cambiar)'
         concept_occurrences: []
         achieved_goals:
-        - Identify the failed item.
+        - Identify the problem and ask for an exchange.
       - role: interlocutor
-        annotated_text: '[Sí](concept:afirm-si). Hay un [cargador](concept:cargador) [nuevo](concept:nuevo).'
+        text: Sí. ¿El cargador chico?
+        annotated_text: '[Sí](concept:afirm-si). ¿[El cargador](concept:cargador) [chico](concept:chico-pequeno)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta) ¿Hay [garantía](concept:garantia)?'
+        expect: ¿Cuánto cuesta?
+        expect_annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta)'
         concept_occurrences: []
-        achieved_goals:
-        - Ask about one difference between the options.
       - role: interlocutor
-        annotated_text: '[El cargador](concept:cargador) [chico](concept:chico-pequeno). [El cargador](concept:cargador) [grande](concept:grande).'
+        text: Cien pesos.
+        annotated_text: '[[Cien](concept:numero-100) [pesos](concept:peso)](concept:cardinal-nombre-plural).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[El cargador](concept:cargador) [chico](concept:chico-pequeno), por favor. [Me parece bien.](concept:me-parece-bien)'
+        expect: ¿El cargador grande?
+        expect_annotated_text: ¿[El cargador](concept:cargador) [grande](concept:grande)?
         concept_occurrences: []
         achieved_goals:
-        - Choose a replacement and confirm it.
+        - Check both prices.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Aquí tiene.](concept:aqui-tiene)'
+        text: Doscientos.
+        annotated_text: '[Doscientos](concept:numero-200).'
+        concept_occurrences: []
+      - role: learner
+        expect: El cargador chico, por favor.
+        expect_annotated_text: '[[El cargador](concept:cargador) [chico](concept:chico-pequeno), por favor](concept:pedido-nominal-por-favor).'
+        concept_occurrences: []
+        achieved_goals:
+        - Choose a replacement.
+      - role: interlocutor
+        text: Aquí tiene.
+        annotated_text: '[Aquí tiene.](concept:aqui-tiene)'
         concept_occurrences: []

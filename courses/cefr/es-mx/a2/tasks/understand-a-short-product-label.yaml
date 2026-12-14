@@ -5,7 +5,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: ¿La etiqueta?
+  title: La fecha y el lugar
   concepts:
   - marca-comercial
   - etiqueta
@@ -17,30 +17,57 @@ lessons:
   - type: presentation
     presentation_concepts:
     - marca-comercial
-    - etiqueta
-    - producto
-    - conservar
     id: ex_cb442f9f
-    explanation: Marca identifies a brand or make, etiqueta is its label, producto is the item, and conservar refers to keeping it in usable condition.
-    annotated_text: '[La marca](concept:marca-comercial). [La etiqueta](concept:etiqueta). [El producto](concept:producto). [Conservar](concept:conservar).'
+    explanation: La marca tells you who makes the item.
+    annotated_text: ¿[Te gusta [la [marca](concept:marca-comercial)](concept:articulo-def-la)](concept:gustar-singular)?
+  - type: presentation
+    presentation_concepts:
+    - etiqueta
+    id: ex_cb442f9f_1
+    explanation: La etiqueta is the label attached to a product.
+    annotated_text: ¿[Dónde está [la [etiqueta](concept:etiqueta)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: presentation
+    presentation_concepts:
+    - producto
+    id: ex_cb442f9f_2
+    explanation: El producto is the item for sale.
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [revisar](concept:revisar)](concept:necesitar-infinitivo) [el producto](concept:producto).'
+  - type: presentation
+    presentation_concepts:
+    - conservar
+    id: ex_cb442f9f_3
+    explanation: Conservar tells you how to store something.
+    annotated_text: '[Conservar](concept:conservar) [el producto](concept:producto) [aquí](concept:aqui).'
   - type: presentation
     presentation_concepts:
     - fecha-de-vencimiento
     id: ex_d3c51bbd
     explanation: Fecha de vencimiento is the use-by or expiration date on the package.
-    annotated_text: '[La fecha de vencimiento](concept:fecha-de-vencimiento).'
+    annotated_text: ¿[Dónde está [la fecha de vencimiento](concept:fecha-de-vencimiento)](concept:donde-esta-referente)?
   - type: utterance
     id: ex_2b537ae0
-    annotated_text: ¿[La etiqueta](concept:etiqueta)?
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [revisar](concept:revisar)](concept:necesitar-infinitivo) [la etiqueta](concept:etiqueta).'
   - type: presentation
     presentation_concepts:
     - es-lex-el-origen
     id: ex_origen_pres
-    explanation: El origen names where a product comes from on a label.
-    annotated_text: '[El origen](concept:es-lex-el-origen).'
+    explanation: El origen on a label tells you where the product comes from.
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [revisar](concept:revisar)](concept:necesitar-infinitivo) [el origen](concept:es-lex-el-origen).'
   - type: utterance
     id: ex_origen_utt
-    annotated_text: '[La etiqueta](concept:etiqueta). [El origen](concept:es-lex-el-origen).'
+    annotated_text: ¿[Dónde está [el origen](concept:es-lex-el-origen)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_75_8
+    annotated_text: '[Me gusta [esta [marca](concept:marca-comercial)](concept:dem-esta)](concept:gustar-singular).'
+  - type: utterance
+    id: ex_use_75_9
+    annotated_text: ¿[Hay [un [producto](concept:producto)](concept:articulo-ind-un)](concept:hay-referente) [nuevo](concept:nuevo)?
+  - type: utterance
+    id: ex_use_75_10
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [conservar](concept:conservar)](concept:necesitar-infinitivo) [el jugo](concept:jugo-bebida).'
+  - type: utterance
+    id: ex_use_75_11
+    annotated_text: ¿[El jueves](concept:jueves)? ¿[La fecha de vencimiento](concept:fecha-de-vencimiento)?
 - type: reading
   name: read-a-use-date
   title: Una etiqueta
@@ -92,39 +119,46 @@ lessons:
 - type: role_play
   role_play:
     title: Lo que dice la etiqueta
-    setting: A label gives a brief instruction for storing a product. Ask a staff member which detail applies after opening it.
+    setting: Check the juice label before buying. Ask the clerk to confirm the expiry day. Check where to keep it.
     character_name: Ángela
     character_role: shop employee
-    partner_instructions: Give one straightforward storage instruction and tell the learner where to find it on the label. Avoid claiming safety guidance for an actual product.
+    partner_instructions: Check the learner's reading of the label. It says Friday and the refrigerator. Correct any mix-up. Wait for the second question before providing both details.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Find the relevant information on the label.
-    - Confirm what the instruction says.
+    - Ask for the expiry day.
+    - Confirm where to keep the juice.
     example_scenario:
       id: example_dialogue
       title: Revisar la etiqueta del jugo
+      setting: Check the juice label before buying. Ask the clerk to confirm the expiry day. Check where to keep it.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿Dónde está [la etiqueta](concept:etiqueta)?'
+        expect: Buenos días. ¿La fecha de vencimiento?
+        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿[La fecha de vencimiento](concept:fecha-de-vencimiento)?'
         concept_occurrences: []
         achieved_goals:
-        - Find the relevant information on the label.
+        - Ask for the expiry day.
       - role: interlocutor
-        annotated_text: '[Aquí tiene.](concept:aqui-tiene) [Necesita](concept:necesitar) [conservar](concept:conservar).'
+        text: El viernes.
+        annotated_text: '[El viernes](concept:viernes).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Necesito](concept:necesitar) [conservar](concept:conservar). [¿Es correcto?](concept:es-correcto)'
+        expect: ¿El refrigerador?
+        expect_annotated_text: ¿[El refrigerador](concept:refrigerador)?
         concept_occurrences: []
         achieved_goals:
-        - Confirm what the instruction says.
+        - Confirm where to keep the juice.
       - role: interlocutor
-        annotated_text: '[Sí](concept:afirm-si). [Así está bien.](concept:asi-bien)'
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
         concept_occurrences: []
       - role: learner
+        expect: Muchas gracias.
         expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
         concept_occurrences: []

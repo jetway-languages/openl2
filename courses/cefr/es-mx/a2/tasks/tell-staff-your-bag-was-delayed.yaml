@@ -25,34 +25,68 @@ lessons:
   - type: utterance
     id: ex_d4684c28
     annotated_text: '[Hay una demora.](concept:hay-una-demora) ¿[El equipaje](concept:equipaje)?'
+  - type: utterance
+    id: ex_use_51_2
+    annotated_text: ¿[Dónde está [mi [equipaje](concept:equipaje)](concept:pos-mi)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_51_3
+    annotated_text: '[Hay [un [retraso](concept:retraso)](concept:articulo-ind-un)](concept:hay-referente).'
+  - type: utterance
+    id: ex_use_51_4
+    annotated_text: ¿[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [el [seguro](concept:seguro)](concept:articulo-def-el)](concept:accion-objeto-directo)?
+  - type: utterance
+    id: ex_use_51_5
+    annotated_text: ¿[La etiqueta de equipaje](concept:etiqueta-de-equipaje)? [Aquí tiene.](concept:aqui-tiene)
 - type: role_play
   role_play:
     title: Equipaje retrasado
-    setting: Your luggage did not arrive with you. Explain what is missing and check whether staff can contact you about its arrival.
+    setting: Your blue suitcase did not arrive with your flight. Identify it at the baggage desk and agree how to receive an update.
     character_name: Ana
     character_role: baggage desk employee
-    partner_instructions: Ask for a short description and a means of contact. Give a practical explanation of how the learner can follow up.
+    partner_instructions: A shipment of bags is late. You have a photo of a blue suitcase. Check whether it belongs to this traveler, ask for the luggage tag and get a number for an update. Agree how to contact the traveler.
     register: formal
-    opening_question: Hay una demora.
-    annotated_text: '[Hay una demora.](concept:hay-una-demora)'
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Explain what did not arrive.
-    - Confirm how you can check or receive it.
+    - Report the missing luggage.
+    - Identify your bag and check what the employee needs.
+    - Ask how to receive an update.
     example_scenario:
       id: example_dialogue
       title: Reportar equipaje retrasado
+      setting: Your blue suitcase did not arrive with your flight. Identify it at the baggage desk and agree how to receive an update.
       turns:
       - role: interlocutor
-        annotated_text: '[Hay una demora.](concept:hay-una-demora)'
+        text: Buenos días.
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[No](concept:neg-no) [llegó](concept:llegar) mi [equipaje](concept:equipaje). [No](concept:neg-no) [llegó](concept:llegar) mi [maleta](concept:maleta) [azul](concept:azul).'
+        expect: No llegó mi equipaje.
+        expect_annotated_text: '[No](concept:neg-no) [[llegó](concept:llegar)](concept:preterito-ar-tercera-singular) [mi [equipaje](concept:equipaje)](concept:pos-mi).'
+        concept_occurrences: []
         achieved_goals:
-        - Explain what did not arrive.
+        - Report the missing luggage.
       - role: interlocutor
-        annotated_text: '[Lo siento.](concept:lo-siento) [¿Cuál es su número?](concept:cual-es-su-numero)'
+        text: ¿La maleta azul?
+        annotated_text: ¿[La maleta](concept:maleta) [azul](concept:azul)?
+        concept_occurrences: []
       - role: learner
+        expect: Sí. ¿Necesita la etiqueta de equipaje?
+        expect_annotated_text: '[Sí](concept:afirm-si). ¿[[Necesita](concept:necesitar)](concept:presente-ar-tercera-singular) [la etiqueta de equipaje](concept:etiqueta-de-equipaje)?'
+        concept_occurrences: []
+        achieved_goals:
+        - Identify your bag and check what the employee needs.
+      - role: interlocutor
+        text: Sí. ¿Cuál es su número?
+        annotated_text: '[Sí](concept:afirm-si). [¿Cuál es su número?](concept:cual-es-su-numero)'
+        concept_occurrences: []
+      - role: learner
+        expect: Este es mi número. ¿Me manda un mensaje?
         expect_annotated_text: '[Este es mi número.](concept:este-es-mi-numero) [¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
+        concept_occurrences: []
         achieved_goals:
-        - Confirm how you can check or receive it.
+        - Ask how to receive an update.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [No se preocupe.](concept:no-se-preocupe)'
+        text: Sí. De acuerdo.
+        annotated_text: '[Sí](concept:afirm-si). [De acuerdo.](concept:de-acuerdo)'
+        concept_occurrences: []

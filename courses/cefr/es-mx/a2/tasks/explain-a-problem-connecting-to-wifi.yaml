@@ -6,7 +6,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: No funciona. ¿La contraseña?
+  title: La contraseña no funciona.
   concepts:
   - red
   - contrasena
@@ -32,48 +32,66 @@ lessons:
   - type: utterance
     id: ex_6e71d384
     annotated_text: '[No funciona.](concept:no-funciona) ¿[La contraseña](concept:contrasena)?'
+  - type: utterance
+    id: ex_use_22_3
+    annotated_text: '[Mi [computadora](concept:computadora)](concept:pos-mi) [no funciona.](concept:no-funciona)'
+  - type: utterance
+    id: ex_use_22_4
+    annotated_text: ¿[Dónde está [la [contraseña](concept:contrasena)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_22_5
+    annotated_text: ¿[Esta [red](concept:red)](concept:dem-esta)?
+  - type: utterance
+    id: ex_use_22_6
+    annotated_text: '[El enlace](concept:enlace) [no funciona.](concept:no-funciona)'
+  - type: utterance
+    id: ex_use_22_7
+    annotated_text: ¿[Esta [pantalla](concept:pantalla)](concept:dem-esta)?
 - type: role_play
   role_play:
     title: Un problema con la conexión
-    setting: You need to connect your laptop at a library. The network appears on the screen, but the password is rejected.
+    setting: At the library, your computer shows a Wi-Fi network but the password fails. Check the network name and work out where to find the right password.
     character_name: Mónica
     character_role: library staff
-    partner_instructions: Give a network name and a simple instruction. If the learner reports that it still does not work, explain where to check the information again.
+    partner_instructions: Ask whether the learner selected the library’s network. The current password is displayed on the right of the information screen. Offer to show it to them if needed.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Describe the difficulty.
-    - Check the connection information.
-    - Confirm the next thing you will try.
+    - Explain the problem.
+    - Check the network and ask where to find the password.
+    - Say what you will try next.
     example_scenario:
       title: ''
-      setting: You need to connect your laptop at a library. The network appears on the screen, but the password is rejected.
+      setting: At the library, your computer shows a Wi-Fi network but the password fails. Check the network name and work out where to find the right password.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [La contraseña](concept:contrasena) [no funciona.](concept:no-funciona)'
+        expect: La contraseña no funciona.
+        expect_annotated_text: '[La contraseña](concept:contrasena) [no funciona.](concept:no-funciona)'
         concept_occurrences: []
         achieved_goals:
-        - Describe the difficulty.
+        - Explain the problem.
       - role: interlocutor
-        annotated_text: '[Un momento, por favor.](concept:un-momento) [Aquí tiene.](concept:aqui-tiene)'
+        text: ¿Esta red?
+        annotated_text: ¿[Esta [red](concept:red)](concept:dem-esta)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Es correcto?](concept:es-correcto) [Todavía no.](concept:todavia-no)'
+        expect: Sí. ¿Dónde está la contraseña?
+        expect_annotated_text: '[Sí](concept:afirm-si). ¿[Dónde está [la [contraseña](concept:contrasena)](concept:articulo-def-la)](concept:donde-esta-referente)?'
         concept_occurrences: []
         achieved_goals:
-        - Check the connection information.
+        - Check the network and ask where to find the password.
       - role: interlocutor
-        annotated_text: '[El letrero](concept:letrero). [A la derecha.](concept:a-la-derecha)'
+        text: Aquí. A la derecha.
+        annotated_text: '[Aquí](concept:aqui). [A la derecha.](concept:a-la-derecha)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[De acuerdo.](concept:de-acuerdo) [Puedo](concept:poder) [intentar](concept:intentar).'
+        expect: Gracias. Voy a intentar.
+        expect_annotated_text: '[Gracias.](concept:gracias) [[Voy](concept:voy-presente) a [intentar](concept:intentar)](concept:ir-a-plan).'
         concept_occurrences: []
         achieved_goals:
-        - Confirm the next thing you will try.
-      - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [No se preocupe.](concept:no-se-preocupe)'
-        concept_occurrences: []
+        - Say what you will try next.

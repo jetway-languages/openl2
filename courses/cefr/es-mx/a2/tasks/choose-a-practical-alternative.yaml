@@ -54,54 +54,61 @@ lessons:
   - type: utterance
     id: ex_3cf4c304
     annotated_text: '[De acuerdo.](concept:de-acuerdo) [Gracias.](concept:gracias)'
+  - type: utterance
+    id: ex_use_7_7
+    annotated_text: '[Mañana](concept:manana-tiempo) [no](concept:neg-no) [[puedo](concept:poder)](concept:puedo-presente). [¿Qué recomienda?](concept:recomienda)'
+  - type: utterance
+    id: ex_use_7_8
+    annotated_text: ¿[Hoy](concept:hoy) [a las [cuatro](concept:numero-4)](concept:a-las-hora)? [De acuerdo.](concept:de-acuerdo)
 - type: role_play
   role_play:
     title: Otra opción para hoy
-    setting: You came to a service desk because you need to collect a form today. You can go somewhere else, but you cannot return tomorrow.
+    setting: You need to pick up a form today. The local desk has closed. Ask about alternatives and choose a place and time you can manage.
     character_name: Elena
     character_role: service desk employee
-    partner_instructions: Tell the learner this desk is closed for the rest of today. At first offer the same desk tomorrow. The other branch can issue the form this afternoon but is ten minutes away on foot. Mention that only after the learner asks for an alternative, then confirm which option they will use.
+    partner_instructions: Offer tomorrow at nine here. If that will not work, suggest the downtown branch at four today. Listen for the time and location the learner confirms. Correct any mix-up.
     register: formal
-    opening_question: Lo siento.
-    annotated_text: '[Lo siento.](concept:lo-siento)'
+    opening_question: Lo siento. Cerrado por hoy.
+    annotated_text: '[Lo siento.](concept:lo-siento) [Cerrado por hoy.](concept:cerrado-por-hoy)'
     goals:
-    - Ask what would be possible instead.
-    - Reject an option that cannot work for you and ask for another.
-    - Choose one practical next step.
+    - Ask what the employee recommends.
+    - Explain why the first offer will not work and ask for another.
+    - Check where and when to go.
     example_scenario:
       title: ''
-      setting: You came to a service desk because you need to collect a form today. You can go somewhere else, but you cannot return tomorrow.
+      setting: You need to pick up a form today. The local desk has closed. Ask about alternatives and choose a place and time you can manage.
       turns:
       - role: interlocutor
-        annotated_text: '[Lo siento.](concept:lo-siento)'
+        text: Lo siento. Cerrado por hoy.
+        annotated_text: '[Lo siento.](concept:lo-siento) [Cerrado por hoy.](concept:cerrado-por-hoy)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Qué pasó?](concept:que-paso)'
-        concept_occurrences: []
-      - role: interlocutor
-        annotated_text: '[Cerrado por hoy.](concept:cerrado-por-hoy)'
-        concept_occurrences: []
-      - role: learner
+        expect: ¿Qué recomienda?
         expect_annotated_text: '[¿Qué recomienda?](concept:recomienda)'
         concept_occurrences: []
         achieved_goals:
-        - Ask what would be possible instead.
+        - Ask what the employee recommends.
       - role: interlocutor
-        annotated_text: '[Lo vemos mañana.](concept:lo-vemos-manana) [¿Le parece bien?](concept:parece)'
+        text: Mañana a las nueve. ¿Le parece bien?
+        annotated_text: '[Mañana](concept:manana-tiempo) [a las [nueve](concept:numero-9)](concept:a-las-hora). [¿Le parece bien?](concept:parece)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Mañana](concept:manana) [no](concept:neg-no). [¿Hay otra opción?](concept:hay-otra-opcion)'
+        expect: Mañana no puedo. ¿Hay otra opción?
+        expect_annotated_text: '[Mañana](concept:manana-tiempo) [no](concept:neg-no) [[puedo](concept:poder)](concept:puedo-presente). [¿Hay otra opción?](concept:hay-otra-opcion)'
         concept_occurrences: []
         achieved_goals:
-        - Reject an option that cannot work for you and ask for another.
+        - Explain why the first offer will not work and ask for another.
       - role: interlocutor
-        annotated_text: Esta [tarde](concept:tarde). [¿Le parece bien?](concept:parece)
+        text: El centro. Hoy a las cuatro.
+        annotated_text: '[El centro](concept:centro). [Hoy](concept:hoy) [a las [cuatro](concept:numero-4)](concept:a-las-hora).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[De acuerdo.](concept:de-acuerdo) [Muchas gracias.](concept:muchas-gracias)'
+        expect: ¿El centro? ¿A las cuatro?
+        expect_annotated_text: ¿[El centro](concept:centro)? ¿[A las [cuatro](concept:numero-4)](concept:a-las-hora)?
         concept_occurrences: []
         achieved_goals:
-        - Choose one practical next step.
+        - Check where and when to go.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Que le vaya bien.](concept:que-le-vaya-bien)'
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
         concept_occurrences: []

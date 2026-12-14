@@ -1,5 +1,5 @@
 task: agree-on-a-simple-ingredient-substitution
-outcome: Suggest a practical ingredient substitution and give a simple reason.
+outcome: Identify a missing ingredient, agree on a substitute and offer to help.
 level_outcome_refs:
 - describe-and-compare-everyday-options
 - ask-for-and-give-practical-advice
@@ -25,33 +25,56 @@ lessons:
   - type: utterance
     id: ex_b0d71fc4
     annotated_text: ¿[La carne](concept:carne)? [¿Hay otra opción?](concept:hay-otra-opcion)
+  - type: utterance
+    id: ex_use_54_2
+    annotated_text: ¿[Hay [carne](concept:carne)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_54_3
+    annotated_text: ¿[El pollo](concept:pollo) [[es](concept:ser)](concept:es-presente) [fresco](concept:fresco-alimento)?
+  - type: utterance
+    id: ex_use_54_4
+    annotated_text: '[[Voy](concept:voy-presente) a [[mezclar](concept:mezclar) [el arroz](concept:arroz)](concept:accion-objeto-directo)](concept:ir-a-plan).'
+  - type: utterance
+    id: ex_use_54_5
+    annotated_text: ¿[[[Puedes](concept:poder)](concept:puedes-presente) [[cortar](concept:cortar) [la cebolla](concept:cebolla)](concept:accion-objeto-directo)](concept:poder-infinitivo)?
 - type: role_play
   role_play:
     title: Otra opción para la receta
-    setting: You are helping a friend make a dish and one main ingredient is unavailable. Choose another relevant option and explain the change.
+    setting: You and a friend are cooking. There is no red meat. Explain the problem and suggest another ingredient your friend has.
     character_name: Mara
     character_role: friend
-    partner_instructions: Name the ingredient that is missing and offer one alternative. Check how the learner wants to adjust the meal.
+    partner_instructions: You have fresh chicken and rice. Offer one option when asked. Find out what the learner can do to help prepare it.
     register: informal
-    opening_question: ¿Qué te parece?
-    annotated_text: '[¿Qué te parece?](concept:que-te-parece)'
+    opening_question: ¿Qué pasó?
+    annotated_text: '[¿Qué pasó?](concept:que-paso)'
     goals:
-    - Name the missing ingredient.
-    - Suggest a replacement and give a reason.
+    - Name the missing ingredient and ask for an alternative.
+    - Agree on a replacement and say how you can help.
     example_scenario:
-      setting: You are helping a friend make a dish and one main ingredient is unavailable. Choose another relevant option and explain the change.
+      title: ''
+      setting: You and a friend are cooking. There is no red meat. Explain the problem and suggest another ingredient your friend has.
       turns:
       - role: interlocutor
-        annotated_text: '[¿Qué te parece?](concept:que-te-parece)'
+        text: ¿Qué pasó?
+        annotated_text: '[¿Qué pasó?](concept:que-paso)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Hay un problema.](concept:hay-un-problema) [No](concept:neg-no) hay [carne](concept:carne).'
+        expect: No hay carne. ¿Hay otra opción?
+        expect_annotated_text: '[No](concept:neg-no) [hay [carne](concept:carne)](concept:hay-referente). [¿Hay otra opción?](concept:hay-otra-opcion)'
+        concept_occurrences: []
         achieved_goals:
-        - Name the missing ingredient.
+        - Name the missing ingredient and ask for an alternative.
       - role: interlocutor
-        annotated_text: Hay [pollo](concept:pollo) [fresco](concept:fresco-alimento). [¿Qué te parece?](concept:que-te-parece)
+        text: Hay pollo fresco.
+        annotated_text: '[Hay [pollo](concept:pollo)](concept:hay-referente) [fresco](concept:fresco-alimento).'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Necesito](concept:necesitar) [el pollo](concept:pollo) porque [no](concept:neg-no) hay [carne](concept:carne). [Puedo](concept:poder) [cortar](concept:cortar).'
+        expect: Me parece bien. Puedo cortar el pollo.
+        expect_annotated_text: '[Me parece bien.](concept:me-parece-bien) [[[Puedo](concept:poder)](concept:puedo-presente) [[cortar](concept:cortar) [el pollo](concept:pollo)](concept:accion-objeto-directo)](concept:poder-infinitivo).'
+        concept_occurrences: []
         achieved_goals:
-        - Suggest a replacement and give a reason.
+        - Agree on a replacement and say how you can help.
       - role: interlocutor
-        annotated_text: '[Me parece bien.](concept:me-parece-bien) [Después](concept:despues) [puedo](concept:poder) [mezclar](concept:mezclar).'
+        text: De acuerdo.
+        annotated_text: '[De acuerdo.](concept:de-acuerdo)'
+        concept_occurrences: []

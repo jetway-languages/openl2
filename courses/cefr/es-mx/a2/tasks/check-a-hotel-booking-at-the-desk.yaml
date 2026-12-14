@@ -6,7 +6,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: Hay un problema. ¿La habitación doble?
+  title: ¿Se puede cambiar la habitación?
   concepts:
   - hotel
   - habitacion
@@ -32,54 +32,67 @@ lessons:
   - type: utterance
     id: ex_562882fc
     annotated_text: '[Hay un problema.](concept:hay-un-problema) ¿[La habitación doble](concept:reservacion-doble)?'
+  - type: utterance
+    id: ex_use_19_3
+    annotated_text: ¿[Mi [reservación](concept:reservacion)](concept:pos-mi)?
+  - type: utterance
+    id: ex_use_19_4
+    annotated_text: ¿[[Dos](concept:numero-2) [personas](concept:persona)](concept:cardinal-nombre-plural)?
+  - type: utterance
+    id: ex_use_19_5
+    annotated_text: ¿[Dónde está [mi [maleta](concept:maleta)](concept:pos-mi)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_19_6
+    annotated_text: ¿[La habitación doble](concept:reservacion-doble)? [¿Es correcto?](concept:es-correcto)
 - type: role_play
   role_play:
     title: Un problema con la reservación
-    setting: Your hotel booking is for two people, but the staff sees a room for one. Check the name, confirm what you booked, and find a workable room.
+    setting: At your hotel, you booked a double room under the name Reyes. The clerk offers a room for one. Check your booking and ask to switch.
     character_name: Marta
     character_role: hotel receptionist
-    partner_instructions: Say the booking is listed under the right name but the room type is wrong. Offer one immediate correction or a later move. Let the learner confirm the choice in their own words.
+    partner_instructions: You see a single room on the booking. Ask for the guest’s last name, then check the room type. A double is available today. Offer it if the learner needs a change.
     register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    opening_question: Buenos días. ¿El apellido?
+    annotated_text: '[Buenos días.](concept:buenos-dias) ¿[El [apellido](concept:apellido)](concept:articulo-def-el)?'
     goals:
-    - Say what you booked and what differs.
-    - Ask what can be done.
-    - Confirm the solution.
+    - Give the name on the reservation.
+    - Explain what you booked and ask for a change.
+    - Confirm which room you want.
     example_scenario:
       title: ''
-      setting: Your hotel booking is for two people, but the staff sees a room for one. Check the name, confirm what you booked, and find a workable room.
+      setting: At your hotel, you booked a double room under the name Reyes. The clerk offers a room for one. Check your booking and ask to switch.
       turns:
       - role: interlocutor
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
+        text: Buenos días. ¿El apellido?
+        annotated_text: '[Buenos días.](concept:buenos-dias) ¿[El [apellido](concept:apellido)](concept:articulo-def-el)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [Hay un problema.](concept:hay-un-problema)'
-        concept_occurrences: []
-      - role: interlocutor
-        annotated_text: '[¿Qué pasó?](concept:que-paso)'
-        concept_occurrences: []
-      - role: learner
-        expect_annotated_text: '[Compré](concept:comprar) [la habitación doble](concept:reservacion-doble). Hay una [habitación](concept:habitacion) [chica](concept:chico-pequeno).'
+        expect: Reyes.
+        expect_annotated_text: '[Reyes](concept:name-reyes).'
         concept_occurrences: []
         achieved_goals:
-        - Say what you booked and what differs.
+        - Give the name on the reservation.
       - role: interlocutor
-        annotated_text: '[Lo siento.](concept:lo-siento) [Lo vemos mañana.](concept:lo-vemos-manana)'
+        text: ¿Una persona?
+        annotated_text: ¿[Una [persona](concept:persona)](concept:articulo-ind-una)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Se puede cambiar?](concept:se-puede-cambiar) [¿Qué recomienda?](concept:recomienda)'
+        expect: Dos personas. ¿Se puede cambiar?
+        expect_annotated_text: '[[Dos](concept:numero-2) [personas](concept:persona)](concept:cardinal-nombre-plural). [¿Se puede cambiar?](concept:se-puede-cambiar)'
         concept_occurrences: []
         achieved_goals:
-        - Ask what can be done.
+        - Explain what you booked and ask for a change.
       - role: interlocutor
-        annotated_text: '[Hoy](concept:hoy) [la habitación doble](concept:reservacion-doble). [¿Le parece bien?](concept:parece)'
+        text: Sí. ¿La habitación doble?
+        annotated_text: '[Sí](concept:afirm-si). ¿[La habitación doble](concept:reservacion-doble)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Me parece bien.](concept:me-parece-bien) [La habitación doble](concept:reservacion-doble), por favor.'
+        expect: Sí. La habitación doble, por favor.
+        expect_annotated_text: '[Sí](concept:afirm-si). [[La habitación doble](concept:reservacion-doble), por favor](concept:pedido-nominal-por-favor).'
         concept_occurrences: []
         achieved_goals:
-        - Confirm the solution.
+        - Confirm which room you want.
       - role: interlocutor
-        annotated_text: '[Aquí tiene.](concept:aqui-tiene) [Que le vaya bien.](concept:que-le-vaya-bien)'
+        text: Aquí tiene.
+        annotated_text: '[Aquí tiene.](concept:aqui-tiene)'
         concept_occurrences: []

@@ -1,5 +1,5 @@
 task: talk-about-whom-you-visited
-outcome: Say whom you visited and add a short detail about what you did together.
+outcome: Say who came to visit and name one thing you did together.
 level_outcome_refs:
 - give-a-short-account-of-an-event
 register: informal
@@ -24,34 +24,61 @@ lessons:
   - type: utterance
     id: ex_da4a4731
     annotated_text: '[Mi](concept:pos-mi) [prima](concept:prima). [Mi](concept:pos-mi) [amigo](concept:amigo).'
+  - type: utterance
+    id: ex_use_59_2
+    annotated_text: '[Ayer](concept:ayer) [[llegó](concept:llegar)](concept:preterito-ar-tercera-singular) [mi [prima](concept:prima)](concept:pos-mi).'
+  - type: utterance
+    id: ex_use_59_3
+    annotated_text: ¿[Tu [primo](concept:primo)](concept:pos-tu)?
+  - type: utterance
+    id: ex_use_59_4
+    annotated_text: '[Mi [amiga](concept:amiga)](concept:pos-mi) [[llegó](concept:llegar)](concept:preterito-ar-tercera-singular) [ayer](concept:ayer).'
+  - type: utterance
+    id: ex_use_59_5
+    annotated_text: ¿[Dónde está [mi [amigo](concept:amigo)](concept:pos-mi)](concept:donde-esta-referente)?
 - type: role_play
   role_play:
     title: Una visita de fin de semana
-    setting: A neighbor asks about your weekend. Mention a friend or relative you saw and a shared activity.
+    setting: A neighbor asks about your weekend. Say who came to visit and tell them what you did together.
     character_name: Ismael
     character_role: neighbor
-    partner_instructions: Ask whom the learner visited and one thing they did together. Accept invented personal information.
+    partner_instructions: Ask about the weekend. Check which relative or friend visited. Follow up on something they did together.
     register: informal
-    opening_question: ¿Qué pasó?
-    annotated_text: '[¿Qué pasó?](concept:que-paso)'
+    opening_question: ¿Qué tal?
+    annotated_text: '[¿Qué tal?](concept:que-tal)'
     goals:
-    - Identify whom you visited.
-    - Give one detail about your time together.
+    - Identify your visitor.
+    - Say what you did together.
     example_scenario:
       id: example_dialogue
       title: Contar a quién visitaste
+      setting: A neighbor asks about your weekend. Say who came to visit and tell them what you did together.
       turns:
       - role: interlocutor
-        annotated_text: '[¿Qué pasó?](concept:que-paso)'
+        text: ¿Qué tal?
+        annotated_text: '[¿Qué tal?](concept:que-tal)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Hola.](concept:hola) [Ayer](concept:ayer) [llegó](concept:llegar) mi [prima](concept:prima).'
+        expect: El sábado llegó mi prima.
+        expect_annotated_text: '[El sábado](concept:sabado) [[llegó](concept:llegar)](concept:preterito-ar-tercera-singular) [mi [prima](concept:prima)](concept:pos-mi).'
+        concept_occurrences: []
         achieved_goals:
-        - Identify whom you visited.
+        - Identify your visitor.
       - role: interlocutor
-        annotated_text: ¿Te gusta [la cafetería](concept:cafeteria)?
+        text: ¿Tu prima?
+        annotated_text: ¿[Tu [prima](concept:prima)](concept:pos-tu)?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Sí](concept:afirm-si). [Comimos](concept:comer) en [la cafetería](concept:cafeteria).'
+        expect: Sí. Comimos en la cafetería.
+        expect_annotated_text: '[Sí](concept:afirm-si). [[[Comimos](concept:comer)](concept:preterito-er-primera-plural) en [la cafetería](concept:cafeteria)](concept:verbo-en-lugar).'
+        concept_occurrences: []
         achieved_goals:
-        - Give one detail about your time together.
+        - Say what you did together.
       - role: interlocutor
-        annotated_text: '[Me parece bien.](concept:me-parece-bien) [Hasta luego.](concept:hasta-luego)'
+        text: ¿Te gusta la cafetería?
+        annotated_text: ¿[Te gusta [la [cafetería](concept:cafeteria)](concept:articulo-def-la)](concept:gustar-singular)?
+        concept_occurrences: []
+      - role: learner
+        expect: Sí. Me gusta el café.
+        expect_annotated_text: '[Sí](concept:afirm-si). [Me gusta [el [café](concept:cafe-bebida)](concept:articulo-def-el)](concept:gustar-singular).'
+        concept_occurrences: []

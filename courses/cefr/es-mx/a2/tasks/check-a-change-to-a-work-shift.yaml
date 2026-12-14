@@ -6,7 +6,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: Cambio de horario. ¿Es correcto?
+  title: El miércoles a las nueve.
   concepts:
   - empleo
   - empresa
@@ -32,6 +32,18 @@ lessons:
     id: ex_41f77ae7
     explanation: Responsabilidad names a responsibility or duty.
     annotated_text: '[La responsabilidad](concept:responsabilidad).'
+  - type: utterance
+    id: ex_use_30_3
+    annotated_text: ¿[El miércoles](concept:miercoles) [a las [nueve](concept:numero-9)](concept:a-las-hora)?
+  - type: utterance
+    id: ex_use_30_4
+    annotated_text: ¿[Dónde está [la [oficina](concept:oficina)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_30_5
+    annotated_text: '[Le paso el mensaje.](concept:le-paso-el-mensaje) [Mañana](concept:manana-tiempo) [a las [nueve](concept:numero-9)](concept:a-las-hora).'
+  - type: utterance
+    id: ex_use_30_6
+    annotated_text: '[Mi [trabajo](concept:trabajo)](concept:pos-mi).'
 - type: listening
   name: hear-the-new-day-for-work
   title: Un aviso en la oficina
@@ -73,36 +85,49 @@ lessons:
 - type: role_play
   role_play:
     title: Un cambio de turno
-    setting: A colleague says your shift moved to another day. Confirm the time, who is affected, and what you need to send by message.
+    setting: Your supervisor changes your shift and your coworker Ana is out. Check the new day and time. Offer to tell Ana when to come to the office.
     character_name: Ramón
     character_role: supervisor
-    partner_instructions: Say that only one shift has changed and give a time. Let the learner clarify whether they or another person must inform the team.
+    partner_instructions: The learner and Ana should both come in on Wednesday at nine. Ana is out. If asked, make that clear and have the learner repeat what they will tell her.
     register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    opening_question: Cambio de horario.
+    annotated_text: '[Cambio de horario.](concept:cambio-de-horario)'
     goals:
-    - Check the updated time.
-    - Confirm who will notify the relevant person.
+    - Confirm the day and time.
+    - Say who will notify Ana and repeat the message.
     example_scenario:
       title: ''
-      setting: A colleague says your shift moved to another day. Confirm the time, who is affected, and what you need to send by message.
+      setting: Your supervisor changes your shift and your coworker Ana is out. Check the new day and time. Offer to tell Ana when to come to the office.
       turns:
       - role: interlocutor
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
+        text: Cambio de horario.
+        annotated_text: '[Cambio de horario.](concept:cambio-de-horario)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Cambio de horario.](concept:cambio-de-horario) [¿A qué hora?](concept:a-que-hora)'
+        expect: ¿El miércoles?
+        expect_annotated_text: ¿[El miércoles](concept:miercoles)?
         concept_occurrences: []
-        achieved_goals:
-        - Check the updated time.
       - role: interlocutor
-        annotated_text: '[El miércoles](concept:miercoles) a las [nueve](concept:numero-9). [¿Le parece bien?](concept:parece)'
+        text: A las nueve. ¿Le parece bien?
+        annotated_text: '[A las [nueve](concept:numero-9)](concept:a-las-hora). [¿Le parece bien?](concept:parece)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Me queda bien.](concept:me-queda-bien) [Le paso el mensaje.](concept:le-paso-el-mensaje)'
+        expect: Me queda bien. ¿Ana?
+        expect_annotated_text: '[Me queda bien.](concept:me-queda-bien) ¿[Ana](concept:name-ana)?'
         concept_occurrences: []
         achieved_goals:
-        - Confirm who will notify the relevant person.
+        - Confirm the day and time.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Gracias por avisar.](concept:gracias-por-avisar)'
+        text: No se encuentra.
+        annotated_text: '[No se encuentra.](concept:no-se-encuentra)'
+        concept_occurrences: []
+      - role: learner
+        expect: Le paso el mensaje. El miércoles a las nueve.
+        expect_annotated_text: '[Le paso el mensaje.](concept:le-paso-el-mensaje) [El miércoles](concept:miercoles) [a las [nueve](concept:numero-9)](concept:a-las-hora).'
+        concept_occurrences: []
+        achieved_goals:
+        - Say who will notify Ana and repeat the message.
+      - role: interlocutor
+        text: Muchas gracias.
+        annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
         concept_occurrences: []

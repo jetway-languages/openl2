@@ -1,12 +1,12 @@
 task: follow-an-itinerary-in-a-station
-outcome: Use a simple itinerary to check which route or platform to take and explain it to a companion.
+outcome: Use a route note to locate the first train and confirm which line to take next.
 level_outcome_refs:
 - navigate-travel-and-local-services
 - relay-a-short-practical-message
 register: formal
 lessons:
 - type: core
-  title: Perdón. ¿La línea?
+  title: ¿Dónde está la línea dos?
   concepts:
   - linea
   - ruta
@@ -34,6 +34,21 @@ lessons:
   - type: utterance
     id: ex_38421b68
     annotated_text: '[Perdón.](concept:perdon) ¿[La línea](concept:linea)?'
+  - type: utterance
+    id: ex_use_20_3
+    annotated_text: ¿[Dónde está [la [estación](concept:estacion-transporte)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_20_4
+    annotated_text: ¿[Hay [un [mapa](concept:mapa)](concept:articulo-ind-un)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_20_5
+    annotated_text: ¿[La línea](concept:linea) [cinco](concept:numero-5)?
+  - type: utterance
+    id: ex_use_20_6
+    annotated_text: ¿[Hay [una [conexión](concept:conexion)](concept:articulo-ind-una)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_20_7
+    annotated_text: '[Primero](concept:ordinal-1) [la línea](concept:linea) [dos](concept:numero-2). [Después](concept:despues) [la línea](concept:linea) [cinco](concept:numero-5).'
 - type: reading
   name: read-a-two-line-itinerary
   title: Un cambio de línea
@@ -83,36 +98,52 @@ lessons:
 - type: role_play
   role_play:
     title: Un cambio de línea
-    setting: You need to transfer to a different route. Find out which line goes toward your destination and what you will tell your companion.
+    setting: You have a route note for a train trip. Ask a station employee where to start and which line to change to. Read the route back in order.
     character_name: Luis
     character_role: station staff
-    partner_instructions: Give a line number and a direction, then mention a connection. Use two concrete details and correct the learner gently if they repeat the wrong one.
+    partner_instructions: The traveler starts on line two, to the right of the ticket counter, then changes to line five. Give the direction and check the transfer. Correct a mix-up in the order.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Check which line or connection to take.
-    - Relay one route detail to your companion.
+    - Check where the first line is.
+    - Check the connection.
+    - Repeat the two lines in order.
     example_scenario:
       title: ''
-      setting: You need to transfer to a different route. Find out which line goes toward your destination and what you will tell your companion.
+      setting: You have a route note for a train trip. Ask a station employee where to start and which line to change to. Read the route back in order.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿[La línea](concept:linea) [dos](concept:numero-2)?'
+        expect: ¿Dónde está la línea dos?
+        expect_annotated_text: ¿[Dónde está [la línea](concept:linea)](concept:donde-esta-referente) [dos](concept:numero-2)?
         concept_occurrences: []
         achieved_goals:
-        - Check which line or connection to take.
+        - Check where the first line is.
       - role: interlocutor
-        annotated_text: '[La línea](concept:linea) [dos](concept:numero-2). [Después](concept:despues) hay una [conexión](concept:conexion).'
+        text: A la derecha.
+        annotated_text: '[A la derecha.](concept:a-la-derecha)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Te aviso.](concept:te-aviso) [La línea](concept:linea) [dos](concept:numero-2), [después](concept:despues) [la conexión](concept:conexion).'
+        expect: ¿La conexión? ¿La línea cinco?
+        expect_annotated_text: ¿[La conexión](concept:conexion)? ¿[La línea](concept:linea) [cinco](concept:numero-5)?
         concept_occurrences: []
         achieved_goals:
-        - Relay one route detail to your companion.
+        - Check the connection.
       - role: interlocutor
-        annotated_text: '[Así está bien.](concept:asi-bien) [Siga derecho.](concept:siga-derecho)'
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
+        concept_occurrences: []
+      - role: learner
+        expect: La línea dos. Después la línea cinco.
+        expect_annotated_text: '[La línea](concept:linea) [dos](concept:numero-2). [Después](concept:despues) [la línea](concept:linea) [cinco](concept:numero-5).'
+        concept_occurrences: []
+        achieved_goals:
+        - Repeat the two lines in order.
+      - role: interlocutor
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
         concept_occurrences: []

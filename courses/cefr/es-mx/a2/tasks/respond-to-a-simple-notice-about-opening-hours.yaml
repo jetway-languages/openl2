@@ -25,10 +25,22 @@ lessons:
   - type: utterance
     id: ex_5af52f5d
     annotated_text: '[Cerrado por hoy.](concept:cerrado-por-hoy) [¿A qué hora abren?](concept:a-que-hora-abren)'
+  - type: utterance
+    id: ex_use_48_2
+    annotated_text: ¿[Mañana](concept:manana-tiempo)? ¿[Abierto](concept:abierto-disponible)?
+  - type: utterance
+    id: ex_use_48_3
+    annotated_text: ¿[Hoy](concept:hoy)? [Cerrado](concept:cerrado-no-disponible).
+  - type: utterance
+    id: ex_use_48_4
+    annotated_text: ¿[Hay [servicio](concept:servicio)](concept:hay-referente) [hoy](concept:hoy)?
+  - type: utterance
+    id: ex_use_48_5
+    annotated_text: ¿[El anuncio](concept:anuncio)? [No entiendo.](concept:no-entiendo)
 - type: reading
   name: read-a-change-in-opening
   title: Aviso en la entrada
-  instructions: Compare the two notices and decide on which day you can come back.
+  instructions: Read the notice and decide when you can come back.
   passage:
     annotated_text: '[Horario de atención](concept:horario-de-atencion).
 
@@ -76,31 +88,53 @@ lessons:
 - type: role_play
   role_play:
     title: Un aviso en la ventanilla
-    setting: You see a notice at a service counter. Find out whether it is closed all day or only for a short time.
+    setting: A notice says the service counter is closed today. Find out when you can collect your order tomorrow.
     character_name: Otilia
     character_role: staff member
-    partner_instructions: Tell the learner the desk is closed but another service remains open. Give the next opening period and allow a clarification.
+    partner_instructions: The counter is closed today. Tomorrow it opens at nine. People can collect orders as soon as it opens. Check the day or time if the learner gets it wrong.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Explain which service is unavailable.
-    - Check the next opening time.
+    - Check which counter is closed.
+    - Find out when you can return.
+    - Check whether you can collect your order then.
     example_scenario:
       id: example_dialogue
       title: Preguntar por el horario de la ventanilla
+      setting: A notice says the service counter is closed today. Find out when you can collect your order tomorrow.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: Hay un [servicio](concept:servicio) [cerrado](concept:cerrado-no-disponible). [¿A qué hora abren?](concept:a-que-hora-abren)
+        expect: ¿El mostrador? ¿Cerrado?
+        expect_annotated_text: ¿[El mostrador](concept:mostrador)? ¿[Cerrado](concept:cerrado-no-disponible)?
+        concept_occurrences: []
         achieved_goals:
-        - Explain which service is unavailable.
+        - Check which counter is closed.
       - role: interlocutor
-        annotated_text: '[Cerrado por hoy.](concept:cerrado-por-hoy) [Mañana](concept:manana-tiempo) [trabajamos](concept:trabajar) a las [nueve](concept:numero-9).'
+        text: Sí. Cerrado por hoy.
+        annotated_text: '[Sí](concept:afirm-si). [Cerrado por hoy.](concept:cerrado-por-hoy)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: A las [nueve](concept:numero-9). [¿Es correcto?](concept:es-correcto)
+        expect: ¿Mañana? ¿A qué hora abren?
+        expect_annotated_text: ¿[Mañana](concept:manana-tiempo)? [¿A qué hora abren?](concept:a-que-hora-abren)
+        concept_occurrences: []
         achieved_goals:
-        - Check the next opening time.
+        - Find out when you can return.
       - role: interlocutor
-        annotated_text: '[Sí](concept:afirm-si). [Hasta mañana.](concept:hasta-manana)'
+        text: A las nueve.
+        annotated_text: '[A las [nueve](concept:numero-9)](concept:a-las-hora).'
+        concept_occurrences: []
+      - role: learner
+        expect: ¿Puedo recoger mi compra a las nueve?
+        expect_annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [recoger](concept:recoger)](concept:poder-infinitivo) [mi [compra](concept:compra)](concept:pos-mi) [a las [nueve](concept:numero-9)](concept:a-las-hora)?
+        concept_occurrences: []
+        achieved_goals:
+        - Check whether you can collect your order then.
+      - role: interlocutor
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
+        concept_occurrences: []

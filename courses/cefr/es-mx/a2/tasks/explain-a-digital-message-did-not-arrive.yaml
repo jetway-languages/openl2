@@ -25,33 +25,62 @@ lessons:
   - type: utterance
     id: ex_b050bd74
     annotated_text: '[¿Es correcto?](concept:es-correcto) [Te aviso.](concept:te-aviso)'
+  - type: utterance
+    id: ex_use_42_2
+    annotated_text: '[No](concept:neg-no) [[llegó](concept:llegar)](concept:preterito-ar-tercera-singular) [el mensaje](concept:mensaje).'
+  - type: utterance
+    id: ex_use_42_3
+    annotated_text: '[No](concept:neg-no) [[llegó](concept:llegar)](concept:preterito-ar-tercera-singular) [la llamada](concept:llamada).'
+  - type: utterance
+    id: ex_use_42_4
+    annotated_text: ¿[[[Puedes](concept:poder)](concept:puedes-presente) [[enviar](concept:enviar) [el archivo](concept:archivo)](concept:accion-objeto-directo)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_42_5
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [[recibir](concept:recibir) [el mensaje](concept:mensaje)](concept:accion-objeto-directo)](concept:poder-infinitivo) [aquí](concept:aqui)?
 - type: role_play
   role_play:
     title: Un mensaje que no llegó
-    setting: A friend says they sent you a message with meeting details, but you have not received it. Confirm how they sent it and suggest another way.
+    setting: A friend sent a file with the meeting time to your phone. You have no message. Ask for it by email and agree how to let your friend know it arrived.
     character_name: Roberto
     character_role: friend
-    partner_instructions: Mention a message you sent earlier. Accept a practical alternate channel and ask the learner to confirm when it arrives.
+    partner_instructions: Ask if your friend got your message. If it did not arrive, check whether email will work and ask them to let you know when it arrives.
     register: informal
-    opening_question: Hola.
-    annotated_text: '[Hola.](concept:hola)'
+    opening_question: ¿El mensaje?
+    annotated_text: ¿[El mensaje](concept:mensaje)?
     goals:
-    - Explain what was missing.
-    - Agree where to resend the details.
+    - Say what is missing.
+    - Ask your friend to resend it.
+    - Confirm where to send it and promise a reply.
     example_scenario:
-      setting: A friend says they sent you a message with meeting details, but you have not received it. Confirm how they sent it and suggest another way.
+      title: ''
+      setting: A friend sent a file with the meeting time to your phone. You have no message. Ask for it by email and agree how to let your friend know it arrived.
       turns:
       - role: interlocutor
-        annotated_text: '[Hola.](concept:hola)'
+        text: ¿El mensaje?
+        annotated_text: ¿[El mensaje](concept:mensaje)?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Hola.](concept:hola) [No](concept:neg-no) [llegó](concept:llegar) [el mensaje](concept:mensaje).'
+        expect: No llegó el mensaje. ¿Puedes enviar el archivo?
+        expect_annotated_text: '[No](concept:neg-no) [[llegó](concept:llegar)](concept:preterito-ar-tercera-singular) [el mensaje](concept:mensaje). ¿[[[Puedes](concept:poder)](concept:puedes-presente) [[enviar](concept:enviar) [el archivo](concept:archivo)](concept:accion-objeto-directo)](concept:poder-infinitivo)?'
+        concept_occurrences: []
         achieved_goals:
-        - Explain what was missing.
+        - Say what is missing.
+        - Ask your friend to resend it.
       - role: interlocutor
-        annotated_text: '[Lo siento.](concept:lo-siento) [¿Hay otra opción?](concept:hay-otra-opcion)'
+        text: Sí. ¿Tu correo electrónico?
+        annotated_text: '[Sí](concept:afirm-si). ¿[Tu [correo electrónico](concept:correo-electronico)](concept:pos-tu)?'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Este es mi correo.](concept:este-es-mi-correo) [¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
-        achieved_goals:
-        - Agree where to resend the details.
+        expect: Sí. Este es mi correo.
+        expect_annotated_text: '[Sí](concept:afirm-si). [Este es mi correo.](concept:este-es-mi-correo)'
+        concept_occurrences: []
       - role: interlocutor
-        annotated_text: '[Sale.](concept:sale-acuerdo) [Gracias por avisar.](concept:gracias-por-avisar)'
+        text: Sale.
+        annotated_text: '[Sale.](concept:sale-acuerdo)'
+        concept_occurrences: []
+      - role: learner
+        expect: Te aviso.
+        expect_annotated_text: '[Te aviso.](concept:te-aviso)'
+        concept_occurrences: []
+        achieved_goals:
+        - Confirm where to send it and promise a reply.

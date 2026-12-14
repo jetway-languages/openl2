@@ -24,39 +24,62 @@ lessons:
   - type: utterance
     id: ex_5160b405
     annotated_text: ¿[El principio](concept:principio)? [¿Me lo repite, por favor?](concept:repita)
+  - type: utterance
+    id: ex_use_36_2
+    annotated_text: ¿[El comienzo](concept:comienzo)? [A las [nueve](concept:numero-9)](concept:a-las-hora).
+  - type: utterance
+    id: ex_use_36_3
+    annotated_text: '[La reunión](concept:reunion) [terminó](concept:terminar) [a las [once](concept:numero-11)](concept:a-las-hora).'
+  - type: utterance
+    id: ex_use_36_4
+    annotated_text: ¿[La duración](concept:duracion)? [[Dos](concept:numero-2) [horas](concept:hora)](concept:cardinal-nombre-plural).
 - type: role_play
   role_play:
     title: El inicio y el final
-    setting: Someone missed an event review. Tell them when the event started, when it ended, and what detail should go in the note.
+    setting: Your classmate missed a meeting that ran from nine to eleven. Help them record the two times and check the note.
     character_name: Diana
     character_role: classmate
-    partner_instructions: Ask for start and end separately. Repeat one of the details with a small error so the learner can catch and correct it.
+    partner_instructions: Ask for a start time and an end time separately. Repeat the end time with a one-hour mistake and let your classmate correct it.
     register: neutral
-    opening_question: ¿Qué pasó?
-    annotated_text: '[¿Qué pasó?](concept:que-paso)'
+    opening_question: ¿La reunión? ¿A qué hora?
+    annotated_text: ¿[La reunión](concept:reunion)? [¿A qué hora?](concept:a-que-hora)
     goals:
     - Give the beginning and end in order.
-    - Confirm one of the details in a short recap.
+    - Correct a mistake in the note.
     example_scenario:
       id: example_dialogue
       title: Confirmar el inicio y el final del evento
+      setting: Your classmate missed a meeting that ran from nine to eleven. Help them record the two times and check the note.
       turns:
       - role: interlocutor
-        annotated_text: '[¿Qué pasó?](concept:que-paso)'
+        text: ¿La reunión? ¿A qué hora?
+        annotated_text: ¿[La reunión](concept:reunion)? [¿A qué hora?](concept:a-que-hora)
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: Primero [entré](concept:entrar) a las [nueve](concept:numero-9). [Después](concept:despues) [la reunión](concept:reunion) [terminó](concept:terminar) a las [once](concept:numero-11).
+        expect: A las nueve.
+        expect_annotated_text: '[A las [nueve](concept:numero-9)](concept:a-las-hora).'
+        concept_occurrences: []
+      - role: interlocutor
+        text: ¿El final?
+        annotated_text: ¿[El final](concept:final)?
+        concept_occurrences: []
+      - role: learner
+        expect: La reunión terminó a las once.
+        expect_annotated_text: '[La reunión](concept:reunion) [terminó](concept:terminar) [a las [once](concept:numero-11)](concept:a-las-hora).'
         concept_occurrences: []
         achieved_goals:
         - Give the beginning and end in order.
       - role: interlocutor
-        annotated_text: '[La reunión](concept:reunion) [terminó](concept:terminar) a las [doce](concept:numero-12). [¿Es correcto?](concept:es-correcto)'
+        text: ¿A las doce?
+        annotated_text: ¿[A las [doce](concept:numero-12)](concept:a-las-hora)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[No](concept:neg-no). [La reunión](concept:reunion) [terminó](concept:terminar) a las [once](concept:numero-11).'
+        expect: No. A las once.
+        expect_annotated_text: '[No](concept:neg-no). [A las [once](concept:numero-11)](concept:a-las-hora).'
         concept_occurrences: []
         achieved_goals:
-        - Confirm one of the details in a short recap.
+        - Correct a mistake in the note.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Gracias.](concept:gracias)'
+        text: Gracias.
+        annotated_text: '[Gracias.](concept:gracias)'
         concept_occurrences: []

@@ -5,7 +5,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: Hay un problema. No funciona.
+  title: El archivo no funciona.
   concepts:
   - aplicacion-programa
   - archivo
@@ -24,39 +24,60 @@ lessons:
   - type: utterance
     id: ex_f9171ac5
     annotated_text: '[Hay un problema.](concept:hay-un-problema) [No funciona.](concept:no-funciona)'
+  - type: utterance
+    id: ex_use_38_2
+    annotated_text: '[La aplicación](concept:aplicacion-programa) [no funciona.](concept:no-funciona)'
+  - type: utterance
+    id: ex_use_38_3
+    annotated_text: '[Hay [un [error](concept:error)](concept:articulo-ind-un)](concept:hay-referente).'
+  - type: utterance
+    id: ex_use_38_4
+    annotated_text: ¿[El archivo](concept:archivo)? [¿Me manda un mensaje?](concept:me-manda-un-mensaje)
+  - type: utterance
+    id: ex_use_38_5
+    annotated_text: ¿[Hay [una [falla](concept:falla)](concept:articulo-ind-una)](concept:hay-referente)?
 - type: role_play
   role_play:
     title: Un problema con el pedido
-    setting: You ordered something through an app, but the confirmation file does not open. Explain the problem and ask how you can get another copy.
+    setting: Your purchase went through, but the confirmation file in the app will not open. Describe the problem and ask support to send a copy by email.
     character_name: Ernesto
     character_role: support representative
-    partner_instructions: Ask what failed and when. Offer to send another confirmation and check where the learner would like it delivered.
+    partner_instructions: The app is having trouble displaying files. Acknowledge the problem. If the learner asks for another copy, confirm how to send it. Accept a gesture or a made-up address.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Describe the failed step.
-    - Ask for the confirmation and agree how to receive it.
+    - Describe what went wrong.
+    - Ask for a copy and say how you want to receive it.
     example_scenario:
       title: ''
-      setting: You ordered something through an app, but the confirmation file does not open. Explain the problem and ask how you can get another copy.
+      setting: Your purchase went through, but the confirmation file in the app will not open. Describe the problem and ask support to send a copy by email.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Ayer](concept:ayer) [compré](concept:comprar) en [la aplicación](concept:aplicacion-programa). [No funciona.](concept:no-funciona)'
+        expect: Ayer compré en la aplicación. El archivo no funciona.
+        expect_annotated_text: '[Ayer](concept:ayer) [[[compré](concept:comprar)](concept:preterito-ar-primera-singular) en [la aplicación](concept:aplicacion-programa)](concept:verbo-en-lugar). [El archivo](concept:archivo) [no funciona.](concept:no-funciona)'
         concept_occurrences: []
         achieved_goals:
-        - Describe the failed step.
+        - Describe what went wrong.
       - role: interlocutor
-        annotated_text: '[Lo siento.](concept:lo-siento) Hay una [falla](concept:falla).'
+        text: Lo siento. Hay una falla.
+        annotated_text: '[Lo siento.](concept:lo-siento) [Hay [una [falla](concept:falla)](concept:articulo-ind-una)](concept:hay-referente).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Este es mi correo.](concept:este-es-mi-correo) [¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
+        expect: Necesito el archivo. ¿Me manda un mensaje?
+        expect_annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [el [archivo](concept:archivo)](concept:articulo-def-el)](concept:accion-objeto-directo). [¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
         concept_occurrences: []
         achieved_goals:
-        - Ask for the confirmation and agree how to receive it.
+        - Ask for a copy and say how you want to receive it.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [No se preocupe.](concept:no-se-preocupe)'
+        text: Sí. ¿Su correo electrónico?
+        annotated_text: '[Sí](concept:afirm-si). ¿[Su [correo electrónico](concept:correo-electronico)](concept:pos-su)?'
+        concept_occurrences: []
+      - role: learner
+        expect: Este es mi correo. Muchas gracias.
+        expect_annotated_text: '[Este es mi correo.](concept:este-es-mi-correo) [Muchas gracias.](concept:muchas-gracias)'
         concept_occurrences: []

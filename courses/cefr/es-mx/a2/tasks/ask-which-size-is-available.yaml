@@ -25,39 +25,64 @@ lessons:
   - type: utterance
     id: ex_6c6776d8
     annotated_text: ¿[La talla](concept:talla)? [¿Hay otra opción?](concept:hay-otra-opcion)
+  - type: utterance
+    id: ex_use_35_2
+    annotated_text: ¿[[Hay [talla](concept:talla)](concept:hay-referente) [chica](concept:chico-pequeno)](concept:acuerdo-adj-fem-sing)?
+  - type: utterance
+    id: ex_use_35_3
+    annotated_text: ¿[Hay [un [descuento](concept:descuento)](concept:articulo-ind-un)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_35_4
+    annotated_text: ¿[La [camisa](concept:camisa)](concept:articulo-def-la) [chica](concept:chico-pequeno)?
+  - type: utterance
+    id: ex_use_35_5
+    annotated_text: ¿[La oferta](concept:oferta)?
 - type: role_play
   role_play:
     title: Otra talla
-    setting: A shop has the clothes you want at a discount, but you need to check whether they are available in your size.
+    setting: You need a small jacket. You can also use a small shirt, but only if it costs less. Ask about size and compare prices before deciding.
     character_name: Irene
     character_role: shop assistant
-    partner_instructions: Say the first size is unavailable and offer one nearby size or an item that costs more. Let the learner decide.
+    partner_instructions: Small jackets are sold out. Offer a small shirt. The shirt is 200 pesos and the jacket is 300. Give both prices when the learner asks.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Ask for a particular size.
-    - Compare the alternatives and choose one.
+    - Ask whether the jacket is available in your size.
+    - Compare the prices and choose a garment.
     example_scenario:
       title: ''
-      setting: A shop has the clothes you want at a discount, but you need to check whether they are available in your size.
+      setting: You need a small jacket. You can also use a small shirt, but only if it costs less. Ask about size and compare prices before deciding.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿Hay una [chamarra](concept:chamarra) [chica](concept:chico-pequeno)?'
+        expect: ¿La chamarra? ¿Hay talla chica?
+        expect_annotated_text: ¿[La [chamarra](concept:chamarra)](concept:articulo-def-la)? ¿[[Hay [talla](concept:talla)](concept:hay-referente) [chica](concept:chico-pequeno)](concept:acuerdo-adj-fem-sing)?
         concept_occurrences: []
         achieved_goals:
-        - Ask for a particular size.
+        - Ask whether the jacket is available in your size.
       - role: interlocutor
-        annotated_text: '[No](concept:neg-no) hay [talla](concept:talla) [chica](concept:chico-pequeno). Hay una [blusa](concept:blusa) [chica](concept:chico-pequeno).'
+        text: No. Hay una camisa chica.
+        annotated_text: '[No](concept:neg-no). [Hay [una [camisa](concept:camisa)](concept:articulo-ind-una)](concept:hay-referente) [chica](concept:chico-pequeno).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[La blusa](concept:blusa) [es](concept:ser) más [cara](concept:caro-precio) que [la chamarra](concept:chamarra). [Compro](concept:comprar) [la blusa](concept:blusa) [chica](concept:chico-pequeno).'
+        expect: ¿La camisa? ¿Cuánto cuesta?
+        expect_annotated_text: ¿[La [camisa](concept:camisa)](concept:articulo-def-la)? [¿Cuánto cuesta?](concept:cuanto-cuesta)
+        concept_occurrences: []
+      - role: interlocutor
+        text: Doscientos pesos. La chamarra, trescientos.
+        annotated_text: '[[Doscientos](concept:numero-200) [pesos](concept:peso)](concept:cardinal-nombre-plural). [La [chamarra](concept:chamarra)](concept:articulo-def-la), [trescientos](concept:numero-300).'
+        concept_occurrences: []
+      - role: learner
+        expect: La camisa es menos cara que la chamarra. La camisa, por favor.
+        expect_annotated_text: '[[La [camisa](concept:camisa)](concept:articulo-def-la) [[es](concept:ser)](concept:es-presente) menos [cara](concept:caro-precio) que [la [chamarra](concept:chamarra)](concept:articulo-def-la)](concept:menos-adjetivo-que). [[La [camisa](concept:camisa)](concept:articulo-def-la), por favor](concept:pedido-nominal-por-favor).'
         concept_occurrences: []
         achieved_goals:
-        - Compare the alternatives and choose one.
+        - Compare the prices and choose a garment.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Aquí tiene.](concept:aqui-tiene)'
+        text: Aquí tiene.
+        annotated_text: '[Aquí tiene.](concept:aqui-tiene)'
         concept_occurrences: []

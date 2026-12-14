@@ -35,39 +35,74 @@ lessons:
   - type: utterance
     id: ex_fondo_utt
     annotated_text: ¿[El fondo](concept:es-lex-el-fondo)?
+  - type: utterance
+    id: ex_use_67_4
+    annotated_text: ¿[Dónde está [la [fila](concept:fila)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_67_5
+    annotated_text: ¿[Ocupado](concept:ocupado)?
+  - type: utterance
+    id: ex_use_67_6
+    annotated_text: ¿[Hay [una [sala](concept:sala)](concept:articulo-ind-una)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_67_7
+    annotated_text: ¿[Libre](concept:libre-disponible)? ¿[Listo](concept:listo-preparado)?
+  - type: utterance
+    id: ex_use_67_8
+    annotated_text: ¿[El fondo](concept:es-lex-el-fondo)? [A la derecha.](concept:a-la-derecha)
 - type: role_play
   role_play:
     title: Un lugar disponible
-    setting: One room or desk is occupied. Ask whether you can wait or use another one, and confirm what you choose.
+    setting: You need a meeting room. Find out if you can use another room now or wait for the first one.
     character_name: Gonzalo
     character_role: facility attendant
-    partner_instructions: Say that a room is occupied and offer an alternative now or a short wait. Confirm the learner’s preference.
+    partner_instructions: The nearest room is occupied. The room on the right is available. Offer the second room when asked, or agree to let the visitor wait.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Ask which facility is available.
-    - Decide whether to wait or use the other option.
+    - Check whether a room is free.
+    - Ask about another option.
+    - Check whether that room is free before accepting.
     example_scenario:
       title: ''
-      setting: One room or desk is occupied. Ask whether you can wait or use another one, and confirm what you choose.
+      setting: You need a meeting room. Find out if you can use another room now or wait for the first one.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿Hay una [sala](concept:sala)?'
+        expect: ¿Hay una sala?
+        expect_annotated_text: ¿[Hay [una [sala](concept:sala)](concept:articulo-ind-una)](concept:hay-referente)?
         concept_occurrences: []
         achieved_goals:
-        - Ask which facility is available.
+        - Check whether a room is free.
       - role: interlocutor
-        annotated_text: Hay una [sala](concept:sala) [ocupada](concept:ocupado). Hay una [sala](concept:sala) [lista](concept:listo-preparado).
+        text: Ocupada. ¿Puede esperar?
+        annotated_text: '[Ocupada](concept:ocupado). ¿[[Puede](concept:poder) [esperar](concept:esperar)](concept:poder-infinitivo)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Necesito](concept:necesitar) [la sala](concept:sala) [lista](concept:listo-preparado). [Muchas gracias.](concept:muchas-gracias)'
+        expect: ¿Hay otra opción?
+        expect_annotated_text: '[¿Hay otra opción?](concept:hay-otra-opcion)'
         concept_occurrences: []
         achieved_goals:
-        - Decide whether to wait or use the other option.
+        - Ask about another option.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Aquí tiene.](concept:aqui-tiene)'
+        text: Sí. A la derecha.
+        annotated_text: '[Sí](concept:afirm-si). [A la derecha.](concept:a-la-derecha)'
+        concept_occurrences: []
+      - role: learner
+        expect: ¿Libre?
+        expect_annotated_text: ¿[Libre](concept:libre-disponible)?
+        concept_occurrences: []
+        achieved_goals:
+        - Check whether that room is free before accepting.
+      - role: interlocutor
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
+        concept_occurrences: []
+      - role: learner
+        expect: Muchas gracias.
+        expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
         concept_occurrences: []

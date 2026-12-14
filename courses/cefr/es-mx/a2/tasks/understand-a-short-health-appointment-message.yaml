@@ -25,6 +25,18 @@ lessons:
   - type: utterance
     id: ex_0612166a
     annotated_text: ¿[La cita médica](concept:cita-medica)? [¿Es correcto?](concept:es-correcto)
+  - type: utterance
+    id: ex_use_37_2
+    annotated_text: ¿[El hospital](concept:hospital)?
+  - type: utterance
+    id: ex_use_37_3
+    annotated_text: ¿[Dónde está [la [clínica](concept:clinica)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_37_4
+    annotated_text: ¿[El viernes](concept:viernes) [a la una](concept:a-la-una)?
+  - type: utterance
+    id: ex_use_37_5
+    annotated_text: ¿[La cita médica](concept:cita-medica)? ¿[El viernes](concept:viernes)?
 - type: reading
   name: read-an-appointment-reminder
   title: Información de la cita
@@ -76,42 +88,46 @@ lessons:
 - type: role_play
   role_play:
     title: Los datos de la cita médica
-    setting: A friend asks you to check a message about an appointment. Work with a receptionist to identify the facility and the appointment time.
+    setting: Your friend has a reminder for Friday at one. Check whether the appointment is at the clinic or the hospital and confirm what to tell your friend.
     character_name: Elisa
     character_role: clinic receptionist
-    partner_instructions: Provide a plausible appointment time and distinguish the clinic from the hospital. Ask the learner to repeat the details they will pass on.
+    partner_instructions: The appointment is at the clinic on the ground floor, Friday at one. Correct a wrong building, ask the learner to check the time, and listen for the details they will pass on.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Confirm time and place.
-    - Tell the friend what the notice actually says.
+    - Check which building and when.
+    - Repeat what you will tell your friend.
     example_scenario:
       id: example_dialogue
       title: Confirmar los datos de la cita médica
+      setting: Your friend has a reminder for Friday at one. Check whether the appointment is at the clinic or the hospital and confirm what to tell your friend.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿Dónde está [la clínica](concept:clinica)?'
+        expect: ¿La cita médica? ¿El hospital?
+        expect_annotated_text: ¿[La cita médica](concept:cita-medica)? ¿[El hospital](concept:hospital)?
         concept_occurrences: []
       - role: interlocutor
-        annotated_text: '[A la derecha.](concept:a-la-derecha) Hay una [cita médica](concept:cita-medica).'
+        text: No. La clínica.
+        annotated_text: '[No](concept:neg-no). [La clínica](concept:clinica).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿A qué hora?](concept:a-que-hora) ¿[Puedo](concept:poder) [llegar](concept:llegar) [a la una](concept:a-la-una)?'
+        expect: ¿El viernes a la una?
+        expect_annotated_text: ¿[El viernes](concept:viernes) [a la una](concept:a-la-una)?
         concept_occurrences: []
         achieved_goals:
-        - Confirm time and place.
+        - Check which building and when.
       - role: interlocutor
-        annotated_text: '[A la una](concept:a-la-una). [¿Me lo repite, por favor?](concept:repita)'
+        text: Sí. Planta baja.
+        annotated_text: '[Sí](concept:afirm-si). [Planta baja](concept:planta-baja).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[A la una](concept:a-la-una). [Le paso el mensaje.](concept:le-paso-el-mensaje)'
+        expect: El viernes a la una. La clínica.
+        expect_annotated_text: '[El viernes](concept:viernes) [a la una](concept:a-la-una). [La clínica](concept:clinica).'
         concept_occurrences: []
         achieved_goals:
-        - Tell the friend what the notice actually says.
-      - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Que le vaya bien.](concept:que-le-vaya-bien)'
-        concept_occurrences: []
+        - Repeat what you will tell your friend.

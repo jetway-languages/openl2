@@ -1,5 +1,5 @@
 task: leave-a-message-for-someone-by-phone
-outcome: Ask for an unavailable person, leave a brief message, and confirm the person who will receive it.
+outcome: Leave a message for someone who is out and check the time the receptionist heard.
 level_outcome_refs:
 - relay-a-short-practical-message
 register: formal
@@ -39,6 +39,15 @@ lessons:
   - type: utterance
     id: ex_ea76c3ae
     annotated_text: '[Me llamo [Ana](concept:name-ana).](concept:me-llamo-nombre) [¿Le puedo dejar un recado?](concept:le-puedo-dejar-recado)'
+  - type: utterance
+    id: ex_use_8_5
+    annotated_text: ¿[Carlos](concept:name-carlos)?
+  - type: utterance
+    id: ex_use_8_6
+    annotated_text: '[La [clase](concept:clase)](concept:articulo-def-la). ¿[Mañana](concept:manana-tiempo) [a las [diez](concept:numero-10)](concept:a-las-hora)?'
+  - type: utterance
+    id: ex_use_8_7
+    annotated_text: '[Sí](concept:afirm-si). [Le paso el mensaje.](concept:le-paso-el-mensaje)'
 - type: listening
   name: hear-a-message-being-left
   title: Una llamada
@@ -98,45 +107,60 @@ lessons:
 - type: role_play
   role_play:
     title: Un recado por teléfono
-    setting: You phone to reach Carlos about tomorrow’s appointment. He is unavailable. Give your name, leave a short message, and check that it will reach him.
+    setting: Phone Carlos to confirm a class tomorrow at ten. If he is out, leave your name and a message with the class time.
     character_name: Teresa
     character_role: receptionist
-    partner_instructions: Answer with ¿Bueno? Say Carlos is not available. Ask who is calling and ask what should be relayed. When the learner gives enough detail, say you will pass it on.
+    partner_instructions: Carlos is out. Ask who is calling, listen for the purpose and time, then read the time back and offer to pass it on.
     register: formal
     opening_question: ¿Bueno?
     annotated_text: '[¿Bueno?](concept:bueno-telefono)'
     goals:
-    - Say who you are and whom you are trying to reach.
-    - Leave the purpose and one useful detail.
-    - Check that the message will be passed on.
+    - Ask for Carlos.
+    - Give your name and ask to leave a message.
+    - Say what is happening and when.
+    - Confirm or correct the time.
     example_scenario:
       id: example_dialogue
       title: Dejar un recado para Carlos
+      setting: Phone Carlos to confirm a class tomorrow at ten. If he is out, leave your name and a message with the class time.
       turns:
       - role: interlocutor
+        text: ¿Bueno?
         annotated_text: '[¿Bueno?](concept:bueno-telefono)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Soy](concept:ser) de [México](concept:mexico-pais). ¿Dónde está [el compañero](concept:companero)?'
+        expect: Buenos días. ¿Carlos?
+        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿[Carlos](concept:name-carlos)?'
         concept_occurrences: []
         achieved_goals:
-        - Say who you are and whom you are trying to reach.
+        - Ask for Carlos.
       - role: interlocutor
+        text: No se encuentra. ¿De parte de quién?
         annotated_text: '[No se encuentra.](concept:no-se-encuentra) [¿De parte de quién?](concept:de-parte-de-quien)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Este es mi número.](concept:este-es-mi-numero) [Mañana](concept:manana-tiempo) a las [diez](concept:numero-10).'
+        expect: Me llamo Ana. ¿Le puedo dejar un recado?
+        expect_annotated_text: '[Me llamo [Ana](concept:name-ana).](concept:me-llamo-nombre) [¿Le puedo dejar un recado?](concept:le-puedo-dejar-recado)'
         concept_occurrences: []
         achieved_goals:
-        - Leave the purpose and one useful detail.
+        - Give your name and ask to leave a message.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [¿Es correcto?](concept:es-correcto)'
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Sí](concept:afirm-si). [¿Le puedo dejar un recado?](concept:le-puedo-dejar-recado)'
+        expect: La clase. Mañana a las diez.
+        expect_annotated_text: '[La [clase](concept:clase)](concept:articulo-def-la). [Mañana](concept:manana-tiempo) [a las [diez](concept:numero-10)](concept:a-las-hora).'
         concept_occurrences: []
         achieved_goals:
-        - Check that the message will be passed on.
+        - Say what is happening and when.
       - role: interlocutor
-        annotated_text: '[No se preocupe.](concept:no-se-preocupe) [Le paso el mensaje.](concept:le-paso-el-mensaje)'
+        text: ¿A las diez? Le paso el mensaje.
+        annotated_text: ¿[A las [diez](concept:numero-10)](concept:a-las-hora)? [Le paso el mensaje.](concept:le-paso-el-mensaje)
         concept_occurrences: []
+      - role: learner
+        expect: Sí. Muchas gracias.
+        expect_annotated_text: '[Sí](concept:afirm-si). [Muchas gracias.](concept:muchas-gracias)'
+        concept_occurrences: []
+        achieved_goals:
+        - Confirm or correct the time.

@@ -1,5 +1,5 @@
 task: check-whether-an-activity-has-finished
-outcome: Check whether a planned activity has started or finished and relay the answer.
+outcome: Check whether an activity has finished and confirm a time to pass on.
 level_outcome_refs:
 - manage-plans-and-invitations
 - relay-a-short-practical-message
@@ -24,39 +24,60 @@ lessons:
   - type: utterance
     id: ex_2f6a1f44
     annotated_text: '[Todavía no.](concept:todavia-no) [Gracias por avisar.](concept:gracias-por-avisar)'
+  - type: utterance
+    id: ex_use_58_2
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [comenzar](concept:comenzar)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_58_3
+    annotated_text: ¿[La [clase](concept:clase)](concept:articulo-def-la) [acabó](concept:acabar-terminar)?
+  - type: utterance
+    id: ex_use_58_4
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [empezar](concept:empezar)](concept:poder-infinitivo)?
 - type: role_play
   role_play:
     title: ¿Ya terminó?
-    setting: A friend is waiting for the start or end of a session. Contact an organizer and find out whether the friend should still wait.
+    setting: Your classmates are waiting to use a room. Ask the organizer if the previous class has finished and find out when to come back.
     character_name: Elsa
     character_role: session organizer
-    partner_instructions: Give a clear current status and a simple estimate. Let the learner ask which stage the activity is in.
+    partner_instructions: The previous class is running late. It finishes at four. Give the new time when asked, and correct a mistaken time before the learner passes it on.
     register: neutral
-    opening_question: ¿Qué pasó?
-    annotated_text: '[¿Qué pasó?](concept:que-paso)'
+    opening_question: Buenos días.
+    annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Find out the current stage.
-    - Tell the friend whether to wait or come over.
+    - Check whether class has finished.
+    - Find out when the room will be free.
+    - Confirm the time you will pass on.
     example_scenario:
       title: ''
-      setting: A friend is waiting for the start or end of a session. Contact an organizer and find out whether the friend should still wait.
+      setting: Your classmates are waiting to use a room. Ask the organizer if the previous class has finished and find out when to come back.
       turns:
       - role: interlocutor
-        annotated_text: '[¿Qué pasó?](concept:que-paso)'
+        text: Buenos días.
+        annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: ¿[La clase](concept:clase) [acabó](concept:acabar-terminar)? [¿A qué hora?](concept:a-que-hora)
+        expect: ¿La clase acabó?
+        expect_annotated_text: ¿[La [clase](concept:clase)](concept:articulo-def-la) [acabó](concept:acabar-terminar)?
         concept_occurrences: []
         achieved_goals:
-        - Find out the current stage.
+        - Check whether class has finished.
       - role: interlocutor
+        text: Todavía no. Hay una demora.
         annotated_text: '[Todavía no.](concept:todavia-no) [Hay una demora.](concept:hay-una-demora)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Puedo](concept:poder) [esperar](concept:esperar). [Les aviso.](concept:les-aviso)'
+        expect: ¿A qué hora?
+        expect_annotated_text: '[¿A qué hora?](concept:a-que-hora)'
         concept_occurrences: []
         achieved_goals:
-        - Tell the friend whether to wait or come over.
+        - Find out when the room will be free.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Gracias por avisar.](concept:gracias-por-avisar)'
+        text: A las cuatro.
+        annotated_text: '[A las [cuatro](concept:numero-4)](concept:a-las-hora).'
         concept_occurrences: []
+      - role: learner
+        expect: ¿A las cuatro? Les aviso.
+        expect_annotated_text: ¿[A las [cuatro](concept:numero-4)](concept:a-las-hora)? [Les aviso.](concept:les-aviso)
+        concept_occurrences: []
+        achieved_goals:
+        - Confirm the time you will pass on.

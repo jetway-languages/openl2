@@ -26,36 +26,70 @@ lessons:
   - type: utterance
     id: ex_e4d100ab
     annotated_text: '[Cambio de horario.](concept:cambio-de-horario) [¿Hay otra opción?](concept:hay-otra-opcion)'
+  - type: utterance
+    id: ex_use_40_2
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [[reservar](concept:reservar) [una [habitación](concept:habitacion)](concept:articulo-ind-una)](concept:accion-objeto-directo)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_40_3
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [[cancelar](concept:cancelar) [la cita](concept:cita)](concept:accion-objeto-directo)](concept:necesitar-infinitivo).'
+  - type: utterance
+    id: ex_use_40_4
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [confirmar](concept:confirmar)](concept:poder-infinitivo) [la fecha](concept:fecha)?
+  - type: utterance
+    id: ex_use_40_5
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [[reprogramar](concept:reponer-disponibilidad) [la reunión](concept:reunion)](concept:accion-objeto-directo)](concept:necesitar-infinitivo).'
 - type: role_play
   role_play:
     title: Otra fecha para la cita
-    setting: You cannot attend a booked appointment. Find out whether you can move it rather than lose it and confirm the available replacement.
+    setting: You have a Tuesday appointment. You work all day Tuesday and on Wednesday morning. Move it to another day and confirm the new time.
     character_name: Iker
     character_role: appointments clerk
-    partner_instructions: Give one unavailable time and two possible times. Ask which is suitable and summarize the change.
+    partner_instructions: Offer Wednesday at ten. If the learner needs another time, offer four that afternoon. Make sure the learner has the new day and time right.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Explain that you need a change.
-    - Choose and confirm a replacement time.
+    - Identify the appointment and ask to move it.
+    - Turn down a time that does not work and ask for another.
+    - Confirm the new day and time.
     example_scenario:
-      setting: You cannot attend a booked appointment. Find out whether you can move it rather than lose it and confirm the available replacement.
+      title: ''
+      setting: You have a Tuesday appointment. You work all day Tuesday and on Wednesday morning. Move it to another day and confirm the new time.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Necesito](concept:necesitar) [reprogramar](concept:reponer-disponibilidad). [¿Se puede cambiar?](concept:se-puede-cambiar)'
+        expect: Necesito reprogramar mi cita. El martes trabajo.
+        expect_annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [[reprogramar](concept:reponer-disponibilidad) [mi [cita](concept:cita)](concept:pos-mi)](concept:accion-objeto-directo)](concept:necesitar-infinitivo). [El martes](concept:martes) [[trabajo](concept:trabajar)](concept:presente-ar-primera-singular).'
+        concept_occurrences: []
         achieved_goals:
-        - Explain that you need a change.
+        - Identify the appointment and ask to move it.
       - role: interlocutor
-        annotated_text: '[No](concept:neg-no) hay [cita](concept:cita) [hoy](concept:hoy). ¿A las [diez](concept:numero-10)?'
+        text: ¿El miércoles a las diez?
+        annotated_text: ¿[El miércoles](concept:miercoles) [a las [diez](concept:numero-10)](concept:a-las-hora)?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Me queda bien.](concept:me-queda-bien) [Confirmo](concept:confirmar) [la cita](concept:cita) a las [diez](concept:numero-10).'
+        expect: No puedo. ¿Hay otra opción?
+        expect_annotated_text: '[No](concept:neg-no) [[puedo](concept:poder)](concept:puedo-presente). [¿Hay otra opción?](concept:hay-otra-opcion)'
+        concept_occurrences: []
         achieved_goals:
-        - Choose and confirm a replacement time.
+        - Turn down a time that does not work and ask for another.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Confirmo](concept:confirmar) [la cita](concept:cita) a las [diez](concept:numero-10).'
+        text: ¿A las cuatro?
+        annotated_text: ¿[A las [cuatro](concept:numero-4)](concept:a-las-hora)?
+        concept_occurrences: []
+      - role: learner
+        expect: Me queda bien. El miércoles a las cuatro.
+        expect_annotated_text: '[Me queda bien.](concept:me-queda-bien) [El miércoles](concept:miercoles) [a las [cuatro](concept:numero-4)](concept:a-las-hora).'
+        concept_occurrences: []
+        achieved_goals:
+        - Confirm the new day and time.
+      - role: interlocutor
+        text: De acuerdo.
+        annotated_text: '[De acuerdo.](concept:de-acuerdo)'
+        concept_occurrences: []
 - type: writing
   name: write-to-change-a-reservation
   title: Otra fecha

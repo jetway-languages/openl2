@@ -1,5 +1,5 @@
 task: give-a-friend-a-short-tour-plan
-outcome: Suggest a short outing with a reason and agree on one alternative.
+outcome: Give a reason for visiting one place and agree on a second stop.
 level_outcome_refs:
 - manage-plans-and-invitations
 - navigate-travel-and-local-services
@@ -26,41 +26,58 @@ lessons:
   - type: utterance
     id: ex_f41c2bba
     annotated_text: ¿[La alberca](concept:alberca)? [¿Qué te parece?](concept:que-te-parece)
+  - type: utterance
+    id: ex_use_49_2
+    annotated_text: '[Me gusta [la [playa](concept:playa)](concept:articulo-def-la)](concept:gustar-singular).'
+  - type: utterance
+    id: ex_use_49_3
+    annotated_text: ¿[Dónde está [la [alberca](concept:alberca)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_49_4
+    annotated_text: ¿[[[Puedes](concept:poder)](concept:puedes-presente) [nadar](concept:nadar)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_49_5
+    annotated_text: '[[Voy](concept:voy-presente) a [caminar](concept:caminar)](concept:ir-a-plan).'
 - type: role_play
   role_play:
     title: Un paseo con otra opción
-    setting: You and a friend want to swim or walk somewhere nearby. Suggest a place and a backup plan depending on the weather.
+    setting: A friend wants to go swimming. Explain why you would like to start at the beach and agree where to swim afterward.
     character_name: Esteban
     character_role: friend
-    partner_instructions: Offer an outdoor and an indoor possibility. Ask which is better if the weather changes later.
+    partner_instructions: Suggest the beach for a walk. Offer the pool as a second stop or accept another suggestion.
     register: informal
-    opening_question: ¿Qué te parece?
-    annotated_text: '[¿Qué te parece?](concept:que-te-parece)'
+    opening_question: ¿La playa?
+    annotated_text: ¿[La playa](concept:playa)?
     goals:
-    - Offer a place with one reason.
-    - Agree on a backup option.
+    - Explain why you want to start at the beach.
+    - Agree where to swim afterward.
     example_scenario:
       title: ''
-      setting: You and a friend want to swim or walk somewhere nearby. Suggest a place and a backup plan depending on the weather.
+      setting: A friend wants to go swimming. Explain why you would like to start at the beach and agree where to swim afterward.
       turns:
       - role: interlocutor
-        annotated_text: '[¿Qué te parece?](concept:que-te-parece)'
+        text: ¿La playa?
+        annotated_text: ¿[La playa](concept:playa)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[La playa](concept:playa) [es](concept:ser) más [bonita](concept:bonito) que [el parque](concept:parque). [Puedo](concept:poder) [caminar](concept:caminar).'
+        expect: Sí. Me gusta la playa porque puedo caminar.
+        expect_annotated_text: '[Sí](concept:afirm-si). [[Me gusta [la [playa](concept:playa)](concept:articulo-def-la)](concept:gustar-singular) porque [[[puedo](concept:poder)](concept:puedo-presente) [caminar](concept:caminar)](concept:poder-infinitivo)](concept:porque-causa).'
         concept_occurrences: []
         achieved_goals:
-        - Offer a place with one reason.
+        - Explain why you want to start at the beach.
       - role: interlocutor
-        annotated_text: '[Me parece bien.](concept:me-parece-bien) Hay una [alberca](concept:alberca).'
+        text: ¿La alberca después?
+        annotated_text: ¿[La alberca](concept:alberca) [después](concept:despues)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: Me gusta [la alberca](concept:alberca). [Puedo](concept:poder) [nadar](concept:nadar).
+        expect: Me parece bien. Puedo nadar.
+        expect_annotated_text: '[Me parece bien.](concept:me-parece-bien) [[[Puedo](concept:poder)](concept:puedo-presente) [nadar](concept:nadar)](concept:poder-infinitivo).'
         concept_occurrences: []
         achieved_goals:
-        - Agree on a backup option.
+        - Agree where to swim afterward.
       - role: interlocutor
-        annotated_text: '[Sale.](concept:sale-acuerdo) [Me parece bien.](concept:me-parece-bien)'
+        text: Sale.
+        annotated_text: '[Sale.](concept:sale-acuerdo)'
         concept_occurrences: []
 - type: writing
   name: write-a-walking-plan

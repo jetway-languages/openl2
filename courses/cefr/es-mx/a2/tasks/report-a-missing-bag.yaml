@@ -55,7 +55,16 @@ lessons:
     annotated_text: '[Recoger](concept:recoger).'
   - type: utterance
     id: ex_99c993d9
-    annotated_text: ¿[Recoger](concept:recoger)?
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [[recoger](concept:recoger) [mi [mochila](concept:mochila)](concept:pos-mi)](concept:accion-objeto-directo)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_11_8
+    annotated_text: ¿[Mi [mochila](concept:mochila)](concept:pos-mi)?
+  - type: utterance
+    id: ex_use_11_9
+    annotated_text: ¿[El metro](concept:metro-transporte)?
+  - type: utterance
+    id: ex_use_11_10
+    annotated_text: ¿[Mañana](concept:manana-tiempo) [a las [diez](concept:numero-10)](concept:a-las-hora)?
 - type: listening
   name: hear-which-item-is-missing
   title: En objetos perdidos
@@ -103,58 +112,68 @@ lessons:
 - type: role_play
   role_play:
     title: En objetos perdidos
-    setting: You left a backpack on public transport. Ask at lost and found, describe it, and find out how to check again if it is not there.
+    setting: You left your backpack on the metro. Describe it at lost and found. If the attendant shows you a different bag, explain the difference and find out when to check again.
     character_name: Elena
     character_role: lost and found attendant
-    partner_instructions: Ask what was lost, its color, and one detail about the trip. You have a similar backpack but it is a different color. Clarify that it may be turned in later and suggest one practical next step.
+    partner_instructions: A red backpack was handed in today. Ask about the trip and the color. If that backpack is not theirs, offer a time to check again tomorrow. Confirm where to return.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Name the missing item and give one identifying detail.
-    - Tell the attendant where you last had it.
-    - Confirm what to do if it is not there.
+    - Identify the item and where you left it.
+    - Say whether the bag is yours and give a specific detail.
+    - Arrange another time to check.
     example_scenario:
       id: example_dialogue
       title: Reportar una mochila perdida
+      setting: You left your backpack on the metro. Describe it at lost and found. If the attendant shows you a different bag, explain the difference and find out when to check again.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [¿Me puede ayudar?](concept:me-puede-ayudar)'
+        expect: ¿Me puede ayudar? ¿Dónde está mi mochila?
+        expect_annotated_text: '[¿Me puede ayudar?](concept:me-puede-ayudar) ¿[Dónde está [mi [mochila](concept:mochila)](concept:pos-mi)](concept:donde-esta-referente)?'
         concept_occurrences: []
       - role: interlocutor
-        annotated_text: '[Sí](concept:afirm-si). [¿Qué pasó?](concept:que-paso)'
+        text: ¿El metro?
+        annotated_text: ¿[El metro](concept:metro-transporte)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: Mi [mochila](concept:mochila) [negra](concept:negro). [Hay un problema.](concept:hay-un-problema)
+        expect: Sí. Hoy.
+        expect_annotated_text: '[Sí](concept:afirm-si). [Hoy](concept:hoy).'
         concept_occurrences: []
         achieved_goals:
-        - Name the missing item and give one identifying detail.
+        - Identify the item and where you left it.
       - role: interlocutor
-        annotated_text: '[Un momento, por favor.](concept:un-momento) ¿[El metro](concept:metro-longitud)?'
+        text: ¿La mochila roja?
+        annotated_text: ¿[La [mochila](concept:mochila)](concept:articulo-def-la) [roja](concept:rojo)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Sí](concept:afirm-si). [El metro](concept:metro-longitud), [hoy](concept:hoy).'
+        expect: No. La mochila negra.
+        expect_annotated_text: '[No](concept:neg-no). [[La [mochila](concept:mochila)](concept:articulo-def-la) [negra](concept:negro)](concept:acuerdo-adj-fem-sing).'
         concept_occurrences: []
         achieved_goals:
-        - Tell the attendant where you last had it.
+        - Say whether the bag is yours and give a specific detail.
       - role: interlocutor
-        annotated_text: '[Todavía no.](concept:todavia-no) [Aquí](concept:aqui) hay una [mochila](concept:mochila) [roja](concept:rojo).'
+        text: Todavía no. ¿Mañana a las diez?
+        annotated_text: '[Todavía no.](concept:todavia-no) ¿[Mañana](concept:manana-tiempo) [a las [diez](concept:numero-10)](concept:a-las-hora)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Qué recomienda?](concept:recomienda) [¿Hay otra opción?](concept:hay-otra-opcion)'
+        expect: ¿Puedo recoger mi mochila aquí?
+        expect_annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [[recoger](concept:recoger) [mi [mochila](concept:mochila)](concept:pos-mi)](concept:accion-objeto-directo)](concept:poder-infinitivo) [aquí](concept:aqui)?
         concept_occurrences: []
         achieved_goals:
-        - Confirm what to do if it is not there.
+        - Arrange another time to check.
       - role: interlocutor
-        annotated_text: '[Lo vemos mañana.](concept:lo-vemos-manana) [No se preocupe.](concept:no-se-preocupe)'
+        text: Sí. Aquí.
+        annotated_text: '[Sí](concept:afirm-si). [Aquí](concept:aqui).'
         concept_occurrences: []
 - type: writing
   name: write-a-description-for-lost-and-found
   title: Un objeto perdido
-  prompt: Fill out a short lost-property report in Spanish. Say what is missing, describe its color and one distinctive feature, say where you last saw it, and give an invented way to reach you. Write four short lines.
+  prompt: Write a lost-property report in Spanish. Name your item and its color, say where you left it and add a made-up phone number. Three short lines are enough.
   support_blocks:
   - id: p1
     annotated_text: '[Hay un problema.](concept:hay-un-problema)'

@@ -1,5 +1,5 @@
 task: respond-to-a-transport-delay
-outcome: Identify the effect of a delay, ask about an alternative, and relay the change to a travel companion.
+outcome: Check which departure is delayed and confirm another bus and its platform.
 level_outcome_refs:
 - navigate-travel-and-local-services
 - relay-a-short-practical-message
@@ -45,6 +45,15 @@ lessons:
   - type: utterance
     id: ex_e67c153b
     annotated_text: ¿[El [andén](concept:anden)](concept:articulo-def-el) [dos](concept:numero-2)? [¿Es correcto?](concept:es-correcto)
+  - type: utterance
+    id: ex_use_9_6
+    annotated_text: ¿[El boleto](concept:boleto)?
+  - type: utterance
+    id: ex_use_9_7
+    annotated_text: '[A las [cuatro](concept:numero-4)](concept:a-las-hora). [Andén](concept:anden) [dos](concept:numero-2).'
+  - type: utterance
+    id: ex_use_9_8
+    annotated_text: ¿[Hay [una [demora](concept:demora)](concept:articulo-ind-una)](concept:hay-referente)?
 - type: listening
   name: hear-a-delay-and-a-response
   title: Un anuncio en la estación
@@ -86,45 +95,57 @@ lessons:
 - type: role_play
   role_play:
     title: Una demora en la terminal
-    setting: Your bus has been delayed, and you need to tell your travel companion what to do. Ask the employee which departure is affected and whether you can take another bus.
+    setting: You and a friend have tickets for the four o’clock bus. Ask at the station about the delay. Find out which other bus to take and check its platform before you tell your friend.
     character_name: Jaime
     character_role: bus terminal staff
-    partner_instructions: Say there is a delay. Distinguish a bus originally leaving at 4 from another leaving at 4:30. Only one boarding gate changes. Give the learner one chance to check the time, then ask what they will tell their companion.
+    partner_instructions: The four o’clock bus is delayed. The five o’clock bus is on time, at platform two. Give the alternative when asked, then check the learner has both details right.
     register: formal
     opening_question: Hay una demora.
     annotated_text: '[Hay una demora.](concept:hay-una-demora)'
     goals:
-    - Check which bus or time changed.
-    - Ask whether there is another departure or boarding place.
-    - Relay the key change to your companion.
+    - Check which departure is delayed.
+    - Ask for an alternative.
+    - Confirm the new time and platform together.
     example_scenario:
       id: example_dialogue
       title: Revisar una demora en la terminal
+      setting: You and a friend have tickets for the four o’clock bus. Ask at the station about the delay. Find out which other bus to take and check its platform before you tell your friend.
       turns:
       - role: interlocutor
+        text: Hay una demora.
         annotated_text: '[Hay una demora.](concept:hay-una-demora)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar) [¿A qué hora?](concept:a-que-hora)'
+        expect: ¿A las cuatro?
+        expect_annotated_text: ¿[A las [cuatro](concept:numero-4)](concept:a-las-hora)?
         concept_occurrences: []
         achieved_goals:
-        - Check which bus or time changed.
+        - Check which departure is delayed.
       - role: interlocutor
-        annotated_text: '[Cambio de horario.](concept:cambio-de-horario) A las [cuatro](concept:numero-4).'
+        text: Sí. Cambio de horario.
+        annotated_text: '[Sí](concept:afirm-si). [Cambio de horario.](concept:cambio-de-horario)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Hay otra opción?](concept:hay-otra-opcion) ¿Dónde está [el andén](concept:anden)?'
+        expect: ¿Hay otra opción?
+        expect_annotated_text: '[¿Hay otra opción?](concept:hay-otra-opcion)'
         concept_occurrences: []
         achieved_goals:
-        - Ask whether there is another departure or boarding place.
+        - Ask for an alternative.
       - role: interlocutor
-        annotated_text: '[Siga derecho.](concept:siga-derecho) [A la derecha.](concept:a-la-derecha)'
+        text: A las cinco. Andén dos.
+        annotated_text: '[A las [cinco](concept:numero-5)](concept:a-las-hora). [Andén](concept:anden) [dos](concept:numero-2).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Te aviso.](concept:te-aviso) [Cambio de horario.](concept:cambio-de-horario)'
+        expect: ¿A las cinco? ¿Andén dos?
+        expect_annotated_text: ¿[A las [cinco](concept:numero-5)](concept:a-las-hora)? ¿[Andén](concept:anden) [dos](concept:numero-2)?
         concept_occurrences: []
         achieved_goals:
-        - Relay the key change to your companion.
+        - Confirm the new time and platform together.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Que le vaya bien.](concept:que-le-vaya-bien)'
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
+        concept_occurrences: []
+      - role: learner
+        expect: Gracias por avisar.
+        expect_annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar)'
         concept_occurrences: []

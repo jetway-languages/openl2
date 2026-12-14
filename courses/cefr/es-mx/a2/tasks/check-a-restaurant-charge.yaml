@@ -1,5 +1,5 @@
 task: check-a-restaurant-charge
-outcome: Ask about a restaurant charge and check what is included before paying.
+outcome: Check a restaurant bill, question a charge and arrange payment.
 level_outcome_refs:
 - handle-a-routine-service-problem
 - describe-and-compare-everyday-options
@@ -29,39 +29,70 @@ lessons:
   - type: utterance
     id: ex_9a32ba72
     annotated_text: '[¿Me trae la cuenta, por favor?](concept:me-trae-la-cuenta)'
+  - type: utterance
+    id: ex_use_52_2
+    annotated_text: ¿[[La [cuenta](concept:la-cuenta-restaurante)](concept:articulo-def-la), por favor](concept:pedido-nominal-por-favor)?
+  - type: utterance
+    id: ex_use_52_3
+    annotated_text: ¿[La propina](concept:propina)? [¿Puedo pagar con [tarjeta](concept:tarjeta)?](concept:pago-con-tarjeta)
+  - type: utterance
+    id: ex_use_52_4
+    annotated_text: ¿[El consumo](concept:consumo)? [¿Cuánto es?](concept:cuanto-es)
+  - type: utterance
+    id: ex_use_52_5
+    annotated_text: ¿[[Puede](concept:poder) [[cobrar](concept:cobrar) [la bebida](concept:bebida)](concept:accion-objeto-directo)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_52_6
+    annotated_text: ¿[[Una [moneda](concept:moneda)](concept:articulo-ind-una), por favor](concept:pedido-nominal-por-favor)?
 - type: role_play
   role_play:
     title: Una duda sobre la cuenta
-    setting: Your restaurant total seems higher than expected. Ask what it includes and confirm whether the tip is separate.
+    setting: You ordered one drink. Check the bill and correct any mistake before you pay.
     character_name: Eugenio
     character_role: server
-    partner_instructions: Explain one charge, such as an additional drink. Clarify whether tip is included if asked and offer to correct an error.
+    partner_instructions: The bill includes an extra drink. Wait for the learner to spot it, acknowledge the error and correct it. Accept cash or card.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Ask which charge is included.
-    - Confirm what you plan to pay.
+    - Ask for your bill.
+    - Identify an incorrect charge.
+    - Check how to pay.
     example_scenario:
       title: ''
-      setting: Your restaurant total seems higher than expected. Ask what it includes and confirm whether the tip is separate.
+      setting: You ordered one drink. Check the bill and correct any mistake before you pay.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Me trae la cuenta, por favor?](concept:me-trae-la-cuenta) ¿[Pago](concept:pago) [la propina](concept:propina)?'
+        expect: ¿Me trae la cuenta, por favor?
+        expect_annotated_text: '[¿Me trae la cuenta, por favor?](concept:me-trae-la-cuenta)'
         concept_occurrences: []
         achieved_goals:
-        - Ask which charge is included.
+        - Ask for your bill.
       - role: interlocutor
-        annotated_text: '[Aquí tiene.](concept:aqui-tiene) Hay una [bebida](concept:bebida).'
+        text: Aquí tiene. Dos bebidas.
+        annotated_text: '[Aquí tiene.](concept:aqui-tiene) [[Dos](concept:numero-2) [bebidas](concept:bebida)](concept:cardinal-nombre-plural).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta) [Pago](concept:pago) [la propina](concept:propina).'
+        expect: No. Una bebida.
+        expect_annotated_text: '[No](concept:neg-no). [Una [bebida](concept:bebida)](concept:articulo-ind-una).'
         concept_occurrences: []
         achieved_goals:
-        - Confirm what you plan to pay.
+        - Identify an incorrect charge.
       - role: interlocutor
-        annotated_text: '[De acuerdo.](concept:de-acuerdo) [Un momento, por favor.](concept:un-momento)'
+        text: Lo siento. Hay un error.
+        annotated_text: '[Lo siento.](concept:lo-siento) [Hay [un [error](concept:error)](concept:articulo-ind-un)](concept:hay-referente).'
+        concept_occurrences: []
+      - role: learner
+        expect: ¿Puedo pagar con tarjeta?
+        expect_annotated_text: '[¿Puedo pagar con [tarjeta](concept:tarjeta)?](concept:pago-con-tarjeta)'
+        concept_occurrences: []
+        achieved_goals:
+        - Check how to pay.
+      - role: interlocutor
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
         concept_occurrences: []

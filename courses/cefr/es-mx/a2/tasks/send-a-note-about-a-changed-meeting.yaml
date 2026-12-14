@@ -44,37 +44,62 @@ lessons:
   - type: utterance
     id: ex_21fdfd5b
     annotated_text: '[A las [dos](concept:numero-2)](concept:a-las-hora). [Les aviso.](concept:les-aviso)'
+  - type: utterance
+    id: ex_use_45_6
+    annotated_text: ¿[[[Puedes](concept:poder)](concept:puedes-presente) [asistir](concept:asistir)](concept:poder-infinitivo) [el jueves](concept:jueves)?
+  - type: utterance
+    id: ex_use_45_7
+    annotated_text: '[No](concept:neg-no) [[puedo](concept:poder) [asistir](concept:asistir)](concept:poder-infinitivo). [[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [avisar](concept:avisar)](concept:necesitar-infinitivo).'
+  - type: utterance
+    id: ex_use_45_8
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [[cambiar](concept:cambiar) [la fecha](concept:fecha)](concept:accion-objeto-directo)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_45_9
+    annotated_text: ¿[Próximo](concept:proximo)? ¿[El jueves](concept:jueves)?
 - type: role_play
   role_play:
     title: La reunión cambió de horario
-    setting: One member of your group cannot attend. Tell the group the next possible meeting time and ask them to confirm.
+    setting: You cannot attend tomorrow’s meeting. Ask two classmates about moving it to Thursday afternoon. Tania is speaking for both of them.
     character_name: Tania
     character_role: classmate
-    partner_instructions: Ask whether the previous meeting is canceled or only moved. Confirm the purpose and repeat the new time to check it.
+    partner_instructions: Both of you can attend on Thursday at four. Say so if the learner suggests an earlier time. Check that everyone has the same new time.
     register: neutral
-    opening_question: Hola.
-    annotated_text: '[Hola.](concept:hola)'
+    opening_question: ¿La reunión? ¿Mañana?
+    annotated_text: ¿[La reunión](concept:reunion)? ¿[Mañana](concept:manana-tiempo)?
     goals:
-    - Give the new meeting time.
-    - Make clear what changed and request confirmation.
+    - Explain why tomorrow will not work.
+    - Offer another time.
+    - Check that the new time works for both classmates.
     example_scenario:
       id: example_dialogue
       title: Avisar del nuevo horario de la reunión
+      setting: You cannot attend tomorrow’s meeting. Ask two classmates about moving it to Thursday afternoon. Tania is speaking for both of them.
       turns:
       - role: interlocutor
-        annotated_text: '[Hola.](concept:hola)'
+        text: ¿La reunión? ¿Mañana?
+        annotated_text: ¿[La reunión](concept:reunion)? ¿[Mañana](concept:manana-tiempo)?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Les aviso.](concept:les-aviso) Hay una [reunión](concept:reunion) a las [tres](concept:numero-3).'
+        expect: No puedo asistir porque trabajo. ¿El jueves a las tres?
+        expect_annotated_text: '[[No](concept:neg-no) [[puedo](concept:poder) [asistir](concept:asistir)](concept:poder-infinitivo) porque [[trabajo](concept:trabajar)](concept:presente-ar-primera-singular)](concept:porque-causa). ¿[El jueves](concept:jueves) [a las [tres](concept:numero-3)](concept:a-las-hora)?'
+        concept_occurrences: []
         achieved_goals:
-        - Give the new meeting time.
+        - Explain why tomorrow will not work.
+        - Offer another time.
       - role: interlocutor
-        annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar) [¿A qué hora?](concept:a-que-hora)'
+        text: ¿A las cuatro?
+        annotated_text: ¿[A las [cuatro](concept:numero-4)](concept:a-las-hora)?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Cambio de horario.](concept:cambio-de-horario) [¿Les queda bien?](concept:les-queda-bien)'
+        expect: De acuerdo. ¿Les queda bien?
+        expect_annotated_text: '[De acuerdo.](concept:de-acuerdo) [¿Les queda bien?](concept:les-queda-bien)'
+        concept_occurrences: []
         achieved_goals:
-        - Make clear what changed and request confirmation.
+        - Check that the new time works for both classmates.
       - role: interlocutor
-        annotated_text: '[Me queda bien.](concept:me-queda-bien) [Confirmo](concept:confirmar) [la reunión](concept:reunion).'
+        text: Sí. El jueves a las cuatro.
+        annotated_text: '[Sí](concept:afirm-si). [El jueves](concept:jueves) [a las [cuatro](concept:numero-4)](concept:a-las-hora).'
+        concept_occurrences: []
 - type: writing
   name: write-a-change-of-time
   title: Cambiar la hora

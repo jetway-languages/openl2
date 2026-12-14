@@ -32,10 +32,25 @@ lessons:
   - type: utterance
     id: ex_93c021f3
     annotated_text: ¿[El vuelo](concept:vuelo)? [¿Me lo repite, por favor?](concept:repita)
+  - type: utterance
+    id: ex_use_50_3
+    annotated_text: ¿[Dónde está [el [aeropuerto](concept:aeropuerto)](concept:articulo-def-el)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_50_4
+    annotated_text: ¿[El vuelo](concept:vuelo)? ¿[A las [cuatro](concept:numero-4)](concept:a-las-hora)?
+  - type: utterance
+    id: ex_use_50_5
+    annotated_text: ¿[Dónde está [mi [asiento](concept:asiento)](concept:pos-mi)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_50_6
+    annotated_text: '[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [mi [tarjeta de embarque](concept:tarjeta-de-embarque)](concept:pos-mi).'
+  - type: utterance
+    id: ex_use_50_7
+    annotated_text: ¿[El pase de abordar](concept:pase-de-abordar)?
 - type: reading
   name: read-a-boarding-change
   title: Una tarjeta actualizada
-  instructions: Compare the two boarding cards and identify what changed.
+  instructions: Compare the flight and seat on the boarding pass before and after the notice. What changed?
   passage:
     annotated_text: '[El pase de abordar](concept:pase-de-abordar).
 
@@ -85,36 +100,45 @@ lessons:
 - type: role_play
   role_play:
     title: Los datos del vuelo
-    setting: At an airport, someone announces a change. Confirm which flight and seat are affected before you move.
+    setting: You have seat nine on flight five. You hear about a schedule change. Find out whether it affects your flight and whether you should change seats.
     character_name: Mariana
     character_role: airport employee
-    partner_instructions: Identify one of two flights and say whether the seat has changed. Let the learner confirm the detail they need to act on.
+    partner_instructions: Flight five now leaves at four. The seat stays the same. Give the time when asked about the change. Confirm seat nine only when the learner checks.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Check the affected flight.
-    - Confirm whether you have the same seat.
+    - Ask which flight has a new time.
+    - Confirm your seat number.
     example_scenario:
       title: ''
-      setting: At an airport, someone announces a change. Confirm which flight and seat are affected before you move.
+      setting: You have seat nine on flight five. You hear about a schedule change. Find out whether it affects your flight and whether you should change seats.
       turns:
       - role: interlocutor
+        text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: Hay un [anuncio](concept:anuncio). ¿[Necesito](concept:necesitar) [confirmar](concept:confirmar) [el vuelo](concept:vuelo)?
+        expect: Cambio de horario. ¿El vuelo cinco?
+        expect_annotated_text: '[Cambio de horario.](concept:cambio-de-horario) ¿[El vuelo](concept:vuelo) [cinco](concept:numero-5)?'
         concept_occurrences: []
         achieved_goals:
-        - Check the affected flight.
+        - Ask which flight has a new time.
       - role: interlocutor
-        annotated_text: '[Cambio de horario.](concept:cambio-de-horario) [Necesita](concept:necesitar) [confirmar](concept:confirmar) [el vuelo](concept:vuelo).'
+        text: Sí. A las cuatro.
+        annotated_text: '[Sí](concept:afirm-si). [A las [cuatro](concept:numero-4)](concept:a-las-hora).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: ¿[Necesito](concept:necesitar) [confirmar](concept:confirmar) [el asiento](concept:asiento)?
+        expect: ¿Mi asiento? ¿Nueve?
+        expect_annotated_text: ¿[Mi [asiento](concept:asiento)](concept:pos-mi)? ¿[Nueve](concept:numero-9)?
         concept_occurrences: []
         achieved_goals:
-        - Confirm whether you have the same seat.
+        - Confirm your seat number.
       - role: interlocutor
-        annotated_text: '[No](concept:neg-no). [No se preocupe.](concept:no-se-preocupe)'
+        text: Sí. Asiento nueve.
+        annotated_text: '[Sí](concept:afirm-si). [Asiento](concept:asiento) [nueve](concept:numero-9).'
+        concept_occurrences: []
+      - role: learner
+        expect: Gracias.
+        expect_annotated_text: '[Gracias.](concept:gracias)'
         concept_occurrences: []
