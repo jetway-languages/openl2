@@ -4254,7 +4254,9 @@ def make_media_refactor_level(tmp_path: Path) -> tuple[Path, dict]:
     return path, _task_document(task["task"])
 
 
-def test_prepared_full_task_and_media_replacement_is_atomic_and_preserves_fields(mcp_server: FastMCP, tmp_path: Path) -> None:
+def test_prepared_full_task_and_media_replacement_is_atomic_and_preserves_fields(
+    mcp_server: FastMCP, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
     path, original = make_media_refactor_level(tmp_path)
     # Both lesson edits are needed: either old annotation keeps the task invalid.
     broken = json.loads(json.dumps(original))
@@ -4287,9 +4289,20 @@ def test_prepared_full_task_and_media_replacement_is_atomic_and_preserves_fields
     assert preview["ok"] is True, preview
     assert path.read_bytes() == before
     assert preview["audit_impact"]["counts_by_scope"]["task"] == 1
+    original_filter = audit_changes.current_audit_checks
+    filtered = []
+
+    def filter_checks(workspace, checks):
+        current = original_filter(workspace, checks)
+        filtered.append(current)
+        return current
+
+    monkeypatch.setattr(audit_changes, "current_audit_checks", filter_checks)
     applied = call("apply_refactor_batch", batch_ids=[core_batch, media_batch], mode="apply", preview_token=preview["preview_token"])
     assert applied["ok"] is True, applied
     assert applied["changed_count"] == 1
+    assert len(filtered) == 1
+    assert {scope: len(ids) for scope, ids in filtered[0].items()} == preview["audit_impact"]["counts_by_scope"]
     assert _task_document(original["task"]) == original
 
 

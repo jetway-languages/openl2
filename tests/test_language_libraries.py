@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
@@ -35,6 +36,7 @@ from openl2.courses.library_operations import (
     UpdateLibraryConceptOp,
 )
 from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
+from openl2.courses.task_references import task_reference_resolver
 
 
 def test_analyzer_registry_default_and_custom(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -213,6 +215,23 @@ def test_course_uses_library_with_local_concepts_overlay(tmp_path: Path) -> None
     inv = load_inventory(course_dir).compile()
     keys = {c.authoring_id for c in inv.concepts} | {c.authoring_id for s in inv.skills for c in s.concepts}
     assert {"kaffee", "hallo", "verb-obj", "anna-local"} <= keys
+
+    # Task reads and writes reuse the resolver until an inventory input changes.
+    original = task_reference_resolver(course_dir)
+    assert original.resolve("kaffee") == "concept:kaffee"
+    assert task_reference_resolver(course_dir, required=True) is original
+    shard = libs_root / "de" / "lexicon" / "k.yaml"
+    previous = shard.stat()
+    replacement = shard.with_suffix(".replacement")
+    replacement.write_text(shard.read_text().replace("kaffee", "mokka1"))
+    os.utime(replacement, ns=(previous.st_atime_ns, previous.st_mtime_ns))
+    replacement.replace(shard)
+    assert shard.stat().st_size == previous.st_size
+    current = task_reference_resolver(course_dir)
+    assert current.resolve("mokka1") == "concept:mokka1"
+    assert not current.matching_candidates("kaffee")
+    (course_dir / "local_concepts.yaml").unlink()
+    assert not task_reference_resolver(course_dir).matching_candidates("anna-local")
 
     # Version constraint mismatch fails cleanly
     with pytest.raises(ValueError, match="does not satisfy"):

@@ -17,13 +17,13 @@ from pydantic import AliasChoices, BaseModel, ConfigDict, Field, computed_field,
 
 from .build_session import build_read
 from .compatibility import merge_aliases
+from .io import FileSignature, file_signature
 from .linguistic_analysis import LinguisticAnalysis
 from .surface_alignment import interpreted_analysis
 
 _RecordT = TypeVar("_RecordT", bound=BaseModel)
-_FileSignature = tuple[int, int, int, int, int]
-_PREDICTIONS_CACHE: dict[Path, tuple[_FileSignature, dict[tuple[str, str], "PredictionRecord"]]] = {}
-_YAML_RECORDS_CACHE: dict[Path, tuple[_FileSignature, dict["TextLocation", BaseModel]]] = {}
+_PREDICTIONS_CACHE: dict[Path, tuple[FileSignature, dict[tuple[str, str], PredictionRecord]]] = {}
+_YAML_RECORDS_CACHE: dict[Path, tuple[FileSignature, dict[TextLocation, BaseModel]]] = {}
 
 
 def digest(value) -> str:
@@ -187,12 +187,11 @@ def _location_sort_key(loc: TextLocation) -> tuple:
     )
 
 
-def _stat_sig(path: Path) -> _FileSignature | None:
+def _stat_sig(path: Path) -> FileSignature | None:
     try:
-        st = path.stat()
+        return file_signature(path)
     except FileNotFoundError:
         return None
-    return st.st_dev, st.st_ino, st.st_ctime_ns, st.st_mtime_ns, st.st_size
 
 
 def _atomic_write_text(path: Path, content: str) -> bool:

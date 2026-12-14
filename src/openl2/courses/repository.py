@@ -17,11 +17,6 @@ from .support import (
     SOURCE_SUPPORT_SURFACES,
     TRANSLATION_SUPPORT_VALUES,
 )
-from .target_authoring import (
-    load_course_inventory,
-    render_task_authoring_payload,
-    resolve_task_authoring_payload,
-)
 from .task_files import (
     LevelTasks,
     TaskDocument,
@@ -32,6 +27,7 @@ from .task_files import (
     task_document_payload,
     task_file_path,
 )
+from .task_references import render_task_authoring_payload, resolve_task_authoring_payload, task_reference_resolver
 from .vocab_packs import (
     LevelVocabPacks,
     VocabPackDocument,
@@ -80,19 +76,13 @@ class LevelRepository:
         task_document = TaskDocument.model_validate(document) if isinstance(document, dict) else document
         path = self.task_file_path(task_document.task)
         payload = task_document_payload(task_document)
-        from .target_authoring import (
-            load_course_inventory,
-            render_task_authoring_payload,
-            resolve_task_authoring_payload,
-        )
-
         target = infer_target_from_path(self.level_dir)
-        source = load_course_inventory(target.track_root / "concepts.yaml")
+        resolver = task_reference_resolver(target.track_root, required=True)
         previous = self.load_task_file_document(task_document.task) if path.exists() else None
         legacy = {e.id: e.analysis for e in previous.exercises} if previous else {}
         if any(e.analysis is not None and e.analysis != legacy.get(e.id) for e in task_document.exercises):
             raise ValueError("New linguistic facts must use apply_text_analysis_correction; inline analysis is legacy read compatibility only")
-        payload = render_task_authoring_payload(resolve_task_authoring_payload(payload, source), source)
+        payload = render_task_authoring_payload(resolve_task_authoring_payload(payload, resolver), resolver)
         write_yaml_atomic(path, payload)
         return path
 
@@ -138,8 +128,8 @@ class LevelRepository:
         path = self.vocab_pack_file_path(pack_document.pack)
         payload = vocab_pack_document_payload(pack_document)
         target = infer_target_from_path(self.level_dir)
-        source = load_course_inventory(target.track_root / "concepts.yaml")
-        payload = render_task_authoring_payload(resolve_task_authoring_payload(payload, source), source)
+        resolver = task_reference_resolver(target.track_root, required=True)
+        payload = render_task_authoring_payload(resolve_task_authoring_payload(payload, resolver), resolver)
         write_yaml_atomic(path, payload)
         return path
 

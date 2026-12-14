@@ -13,12 +13,18 @@ from .course_project import infer_target_from_path
 
 TEACHING_TARGETABLE = "targetable"
 _YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+FileSignature = tuple[int, int, int, int, int]
+
+
+def file_signature(path: Path) -> FileSignature:
+    """Detect atomic replacements even when a copy preserves size and mtime."""
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_ctime_ns, stat.st_mtime_ns, stat.st_size
 
 
 def load_yaml(path: Path) -> dict:
     resolved = path.resolve()
-    stat = resolved.stat()
-    data = deepcopy(_load_yaml_cached(str(resolved), stat.st_mtime_ns, stat.st_size))
+    data = deepcopy(_load_yaml_cached(str(resolved), file_signature(resolved)))
     if not isinstance(data, dict):
         raise ValueError(f"Expected a mapping in {path}")
     return data
@@ -35,12 +41,12 @@ def write_yaml_atomic(path: Path, document: dict[str, Any]) -> None:
         handle.write(serialized)
         temp_path = Path(handle.name)
     temp_path.replace(path)
-    invalidate_yaml_cache(path)
+    # An atomic replacement gets a different signature. Keep other files hot.
 
 
 @lru_cache(maxsize=512)
-def _load_yaml_cached(path: str, mtime_ns: int, size: int) -> object:
-    del mtime_ns, size
+def _load_yaml_cached(path: str, signature: FileSignature) -> object:
+    del signature
     with Path(path).open(encoding="utf-8") as handle:
         return yaml.load(handle, Loader=_YAML_LOADER)
 

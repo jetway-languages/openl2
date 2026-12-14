@@ -30,7 +30,7 @@ from openl2.courses.derivation_validation import material_fields
 from openl2.courses.annotation_syntax import parse_annotated_text, render_nodes
 from openl2.courses.check_findings import describe_finding
 from openl2.courses.concept_occurrences import ConceptOccurrence
-from openl2.courses.context import SkillRecord, resolve_level_context
+from openl2.courses.context import LevelContext, SkillRecord, resolve_level_context
 from openl2.courses.course_project import (
     CourseMetadata,
     course_root_for_id,
@@ -1335,6 +1335,13 @@ def _apply_operations(
     affected_checks: audit_checks.AuditCheckIds = {}
     cascade_issues: list[Any] = []
     analysis_context = None
+    # These edits cannot create, remove or rename a check. Preserve the pre-
+    # and post-edit impact of each operation, then read the level once to
+    # filter the union. A refactor session records an impact per operation.
+    filter_at_end = refactor is None and all(isinstance(op, (
+        ReplaceTaskLessonsOp, ReplaceMediaLessonOp, SetExerciseOccurrencesOp,
+        SetTurnOccurrencesOp, SetRefactorTextAnalysisOp, SetRefactorTextAnalysesOp,
+    )) for op in operations)
     for operation in operations:
         fresh_course = _refresh_workspace(course)
         if isinstance(operation, (SetRefactorTextAnalysisOp, SetRefactorTextAnalysesOp)):
@@ -1364,16 +1371,12 @@ def _apply_operations(
                 payload["refactor"] = _task_refactor_payload(refactor)
             return payload
         post_course = _refresh_workspace(course)
-        operation_units = audit_changes.merge_audit_checks(
-            audit_changes.operation_audit_checks(fresh_course, operation),
-            audit_changes.operation_audit_checks(post_course, operation),
-        )
-        operation_units = audit_changes.current_audit_checks(post_course, operation_units)
-        affected_checks = audit_changes.current_audit_checks(
-            post_course,
-            audit_changes.merge_audit_checks(affected_checks, operation_units),
-        )
+        operation_units = audit_changes.operation_audit_checks(post_course, operation)
+        affected_checks = audit_changes.merge_audit_checks(affected_checks, operation_units)
+        if not filter_at_end:
+            affected_checks = audit_changes.current_audit_checks(post_course, affected_checks)
         if refactor is not None:
+            operation_units = audit_changes.current_audit_checks(post_course, operation_units)
             refactor = _record_task_operation(post_course, refactor, operation, affected_checks=operation_units)
         try:
             cascade_issues.extend(operation.cascade_issues(post_course))
@@ -1381,6 +1384,8 @@ def _apply_operations(
             logger.exception("operation cascade analysis failed for %s", operation.describe())
         summaries.append(operation.describe())
     fresh_course = _refresh_workspace(course)
+    if filter_at_end:
+        affected_checks = audit_changes.current_audit_checks(fresh_course, affected_checks)
     audit = _run_auto_audit(fresh_course, affected_checks, skip_audit=skip_audit or refactor is not None)
     payload = {
         **context,
@@ -4121,9 +4126,11 @@ def _level_design_payload(
     validation: JSON | None = None,
     concept_catalog: dict[str, dict[str, Any]] | None = None,
     validation_scope: Literal["level", "affected_tasks"] = "level",
+    _context: LevelContext | None = None,
+    _sources: list[TaskSource] | None = None,
 ) -> JSON:
-    sources = list(_task_sources(level_dir))
-    context = resolve_level_context(level_dir)
+    sources = list(_task_sources(level_dir)) if _sources is None else _sources
+    context = _context or resolve_level_context(level_dir)
     schedule = compile_lesson_schedule(sources, inventory=context.target_inventory)
     loads = lesson_target_loads(sources, inventory=context.target_inventory, prior_refs=prior_level_target_refs(level_dir))
     validation = validation or _validate_task_material_payload(level_dir)
@@ -5993,8 +6000,10 @@ def _dependent_validation_task_ids(
     level_dir: Path,
     operations: list[Operation],
     directly_affected: set[str],
+    *,
+    _sources: list[TaskSource] | None = None,
 ) -> list[str]:
-    sources = list(_task_sources(level_dir))
+    sources = list(_task_sources(level_dir)) if _sources is None else _sources
     ordered_ids = [source.task_id for source in sources]
     dependency_ops = {
         "move_task",
@@ -6621,13 +6630,15 @@ def _apply_refactor_batch(
                 audit_changes.merge_audit_checks(pre_checks, post_checks),
             )
         affected_checks = audit_changes.current_audit_checks(scratch, affected_checks)
+        scratch_sources = list(_task_sources(scratch.focus_level_dir))
         validation_task_ids = _dependent_validation_task_ids(
             scratch.focus_level_dir,
             compiled,
             set(affected_task_ids),
+            _sources=scratch_sources,
         )
-        scratch_sources = list(_task_sources(scratch.focus_level_dir))
-        validated_sources = [source for source in scratch_sources if source.task_id in set(validation_task_ids)]
+        validated_ids = set(validation_task_ids)
+        validated_sources = [source for source in scratch_sources if source.task_id in validated_ids]
         annotation_repair = False
         unchanged_material = set()
         material_operations = (
@@ -6662,13 +6673,15 @@ def _apply_refactor_batch(
                 validation=validation,
                 concept_catalog=build_context_concept_catalog(level_context),
                 validation_scope="affected_tasks",
+                _context=level_context,
+                _sources=scratch_sources,
             )
         except LessonScheduleError:
             # The validation report retains the cycle. A design summary needs
             # a valid schedule and must not crash a baseline-debt repair.
             design = None
         try:
-            after_schedule = compile_lesson_schedule(_task_sources(scratch.focus_level_dir))
+            after_schedule = compile_lesson_schedule(scratch_sources)
         except LessonScheduleError:
             # The cycle remains a source validation error and blocks a clean
             # preview. Do not crash before returning its actionable findings.

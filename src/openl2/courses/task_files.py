@@ -8,10 +8,12 @@ from urllib.parse import parse_qs, urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
-from .build_session import build_read
+from .build_session import build_session
 from .concept_occurrences import ConceptOccurrence
+from .course_project import infer_target_from_path
 from .io import load_yaml
 from .linguistic_analysis import LinguisticAnalysis
+from .task_references import resolve_task_authoring_payload, task_reference_resolver
 from .task_material_text import normalize_course_concept_ref, resolve_task_material_text_fields, skill_identity_for_ref
 
 TaskExerciseType = Literal["presentation", "utterance"]
@@ -71,9 +73,6 @@ class YouTubeTaskMedia(BaseModel):
 
 
 TaskMedia = Annotated[YouTubeTaskMedia, Field(discriminator="type")]
-
-
-_TARGET_REFERENCE_CACHE: dict[Path, tuple[int, object]] = {}
 
 
 class TaskOrderFile(BaseModel):
@@ -979,30 +978,13 @@ def load_task_order(level_dir: Path, *, required: bool = False) -> TaskOrderFile
 
 def load_task_file(path: Path) -> TaskDocument:
     raw_document = load_yaml(path) or {}
-    from .course_project import infer_target_from_path
-    from .target_authoring import course_concept_reference_resolver, load_course_inventory, resolve_task_authoring_payload
 
     try:
         target = infer_target_from_path(path)
     except ValueError:
         target = None
     if target is not None:
-        inventory_path = target.track_root / "concepts.yaml"
-
-        from .inventory_storage import inventory_paths
-
-        def load_resolver():
-            paths = inventory_paths(target.track_root)
-            if not paths:
-                return None
-            modified = hash(tuple((str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in paths))
-            cached = _TARGET_REFERENCE_CACHE.get(inventory_path)
-            if cached is None or cached[0] != modified:
-                cached = (modified, course_concept_reference_resolver(load_course_inventory(inventory_path)))
-                _TARGET_REFERENCE_CACHE[inventory_path] = cached
-            return cached[1]
-
-        resolver = build_read("inventory_reference_resolver", inventory_path, load_resolver)
+        resolver = task_reference_resolver(target.track_root)
         if resolver is not None:
             raw_document = resolve_task_authoring_payload(raw_document, resolver)
     return TaskDocument.model_validate(raw_document)
@@ -1025,6 +1007,7 @@ def load_task_file_index(level_dir: Path) -> dict[str, tuple[Path, TaskDocument]
     return index
 
 
+@build_session
 def load_level_tasks(level_dir: Path, *, required: bool = False) -> LevelTasks:
     order = load_task_order(level_dir, required=required)
     file_index = load_task_file_index(level_dir)

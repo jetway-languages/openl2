@@ -10,29 +10,23 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .build_session import build_read
+from .build_session import build_session
 from .construction_providers import ProviderGraph
 from .course_project import infer_target_from_path
 from .inventory_models import explicit_support_only_concept_refs
-from .inventory_storage import inventory_paths
 from .io import load_yaml
 from .preparation import PreparationSession, payload_preparation_refs
-from .target_authoring import (
-    course_concept_reference_resolver,
-    load_course_inventory,
-    resolve_task_authoring_payload,
-)
 from .task_files import (
     ConceptDoseOverride,
     InstructionalLessonTitle,
     TaskConceptDeclaration,
     TaskExercise,
     TaskSource,
-    _TARGET_REFERENCE_CACHE,
     _exercise_payload,
     _normalize_concept_declarations,
 )
 from .task_material_text import collect_annotations, normalize_course_concept_ref, parse_annotated_text
+from .task_references import resolve_task_authoring_payload, task_reference_resolver
 
 VocabPackCategory = Literal["topical", "exam"]
 VocabPackPriority = Literal["high", "normal"]
@@ -197,20 +191,7 @@ def load_vocab_pack_file(path: Path) -> VocabPackDocument:
     except ValueError:
         target = None
     if target is not None:
-        inventory_path = target.track_root / "concepts.yaml"
-
-        def load_resolver():
-            paths = inventory_paths(target.track_root)
-            if not paths:
-                return None
-            modified = hash(tuple((str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in paths))
-            cached = _TARGET_REFERENCE_CACHE.get(inventory_path)
-            if cached is None or cached[0] != modified:
-                cached = (modified, course_concept_reference_resolver(load_course_inventory(inventory_path)))
-                _TARGET_REFERENCE_CACHE[inventory_path] = cached
-            return cached[1]
-
-        resolver = build_read("inventory_reference_resolver", inventory_path, load_resolver)
+        resolver = task_reference_resolver(target.track_root)
         if resolver is not None:
             raw_document = resolve_task_authoring_payload(raw_document, resolver)
     return VocabPackDocument.model_validate(raw_document)
@@ -223,6 +204,7 @@ def iter_vocab_pack_file_paths(level_dir: Path) -> list[Path]:
     return sorted(path for path in directory.glob("*.yaml") if path.is_file())
 
 
+@build_session
 def load_level_vocab_packs(level_dir: Path, *, required: bool = False) -> LevelVocabPacks:
     order_path = level_dir / "vocab_packs.yaml"
     order = load_vocab_pack_order(level_dir, required=required)

@@ -6,6 +6,8 @@ from .course_project import EXPLICIT_AXIS, explicit_levels, find_course_root, lo
 from .inventory_models import CourseInventoryAuthoringSource, course_inventory_authoring_payload
 from .io import load_yaml, write_yaml_atomic
 from .libraries import (
+    LIBRARY_CONSTRUCTIONS_FILENAME,
+    LIBRARY_MANIFEST_FILENAME,
     library_concept_files,
     load_library,
     resolve_library_dir,
@@ -51,13 +53,18 @@ def course_owned_inventory_paths(track_root: Path) -> tuple[Path, ...]:
     return tuple(path for path in paths if path.is_file())
 
 
-def inventory_paths(track_root: Path) -> tuple[Path, ...]:
+def inventory_paths(track_root: Path, *, include_metadata: bool = False) -> tuple[Path, ...]:
     """Enumerate inventory source, including shared library shards and local overlays."""
     root = Path(track_root)
     lib_info = _resolve_track_library(root)
     if lib_info is not None:
-        _, _, library_dir = lib_info
-        return (*library_concept_files(library_dir), *_local_concept_paths(root))
+        _, course_root, library_dir = lib_info
+        paths = (*library_concept_files(library_dir), *_local_concept_paths(root))
+        if include_metadata:
+            metadata = (course_root / "course.yaml", library_dir / LIBRARY_MANIFEST_FILENAME,
+                        library_dir / LIBRARY_CONSTRUCTIONS_FILENAME)
+            return (*paths, *(path for path in metadata if path.is_file()))
+        return paths
     return course_owned_inventory_paths(root)
 
 
