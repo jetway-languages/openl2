@@ -1,5 +1,67 @@
 # English B1 sample
 
+## Current review
+
+The sample has 15 tasks and two optional packs. All 82 Core targets and
+eight optional targets have a presentation and a separate practice
+utterance. The [register](reviews.tsv) records the selected blanks and
+the reviewed revisions. I found 58 authored blanks, one inferred blank
+and 31 projections. All 336 annotation checks had current analysis and
+the separate pack check cleared all 16 exercises.
+
+Every task includes a Role Play that can run in voice or text. Six
+listening lessons, four readings and five writing assignments ask learners
+to work with a particular source or write for an absent reader. The
+examples below show where a decision depends on what someone else says.
+
+### From a service exchange to a recommendation
+
+Task 1 starts with a familiar problem. The menu said eight dollars and the
+bill says twelve. The learner can ask for an explanation, challenge the
+charge directly or ask for a corrected bill. The server can explain the
+lunch and dinner prices. This is a short entry point to indirect questions.
+Task 2 adds a message the colleague missed and the need to cover the last
+arrivals after she leaves.
+
+In task 6, the larger room looks twenty dollars cheaper. Ben needs a bus
+both ways at ten dollars a trip. With transport included, either room
+costs eighty dollars. A recommendation based on price alone misses the
+point of his message. He prefers the space but has a call at seven. The
+learner can justify a quiet room or explain how he could make the call
+from the larger one.
+
+### Using earlier language in a new decision
+
+- In task 13 a report promises everyone a two-dollar ticket. The school
+  corrects the claim for the seven o’clock show. A learner who gives Tom
+  the right adult price still needs to explain why the report was wrong
+  and tell the other parents when they can buy tickets. The writing task
+  asks for a correction that a family can pass on.
+- Task 14 brings back the fallback plan from task 3. The delayed train
+  arrives at 6:30. The bus reaches the hotel at 6:50. The park is ten
+  minutes away on foot, the friend can arrive at 6:45, and the drive
+  takes ten minutes. Both routes meet the seven o’clock deadline. The
+  two bags matter. So does the possibility of a further delay.
+- Task 15 returns to A2 task 95. The learner can take the hotel job or
+  invent a different outcome. The friend now needs advice about combining
+  study and work. The former teacher has a different reason to read the
+  story. The letter asks how the learner felt at a turning point and
+  what they would do differently today.
+
+The last three tasks draw on material that previously appeared earlier
+in B1 or in a pack. Task 13 now teaches the five words from the sources
+pack. Tasks 14 and 15 each introduce four targets. A learner can skip
+the remaining packs on public affairs and local development without
+losing a required step in these decisions.
+
+The [course ledger](ledger.md) records the full verification. The
+following notes preserve the findings and counts from earlier versions
+of the sample.
+
+---
+
+## Earlier twelve-task sample
+
 The sample starts at 5a785b8 with 12 tasks, four optional packs, 17 review packets including the level, and 20 saved findings. The baseline includes 134 Core exercises and 46 pack exercises. Every task offered a Role Play in voice or text. Neither path required following a whole recording, reading a source or writing to an absent reader. Late A2 already asks learners to do all three.
 
 The OpenL2 walkthroughs in `.openl2/english-b1/baseline` show a second problem. Several of the last four conversations force the speakers to say virtually every Core word. The training example asks whether a case is a better choice at a hotel. The lexical practice can carry the vocabulary. The partners need different reasons for wanting to hold the training in different places.

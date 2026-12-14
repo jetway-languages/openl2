@@ -1,10 +1,98 @@
 # English quality work ledger
 
-The [review register](reviews.tsv) tracks the initial and final positions
-of each task, pack and level in the [English review](../../prompts/english-quality.md).
-The outcome tables below use current positions. Retired rows point to
-the material that replaced them. Earlier batch notes record the decisions
-as they happened, including issues resolved in later batches.
+## Current review
+
+The [register](reviews.tsv) gives the current order, the reviewed revision and the
+decision for every English task, vocabulary pack, level and the course. Positions
+restart at each level. Packs follow the tasks in the register. Their lessons
+remain optional and each pack names the task after which it can appear.
+
+| OpenL2 walkthroughs | A1 | A2 | B1 |
+| --- | ---: | ---: | ---: |
+| Tasks | 88 | 95 | 15 |
+| Optional packs | 2 | 9 | 2 |
+| Core targets | 535 | 605 | 82 |
+| Optional targets | 8 | 49 | 8 |
+| Presentations | 427 | 593 | 90 |
+| Practice utterances | 480 | 782 | 90 |
+| Preferred blanks from authored spans | 385 | 483 | 58 |
+| Preferred blanks from inferred spans | 127 | 118 | 1 |
+| Preferred projected blanks | 31 | 53 | 31 |
+| Annotation checks in the walkthroughs | 1,517 | 2,168 | 336 |
+
+### What changed in practice
+
+I tried one blank for each of the 1,287 targets in the OpenL2 walkthroughs
+after `12577d4`. A learner can now practise each target with a distinct
+prompt and answer pair within the lesson. I ignored capitalization and
+punctuation when comparing pairs. I also compared each of the 1,352 practice
+utterances with the presentations in its lesson. None simply repeats an
+introduction. A single utterance can supply more than one exercise when the
+blanks differ.
+
+- In A1 task 2, Maria introduces herself before saying which language she
+  speaks. That gives the verb a second context without asking for a later
+  sentence pattern.
+- In task 4, the learner uses *and* to thank Anna and Thomas, then
+  links two drinks in an order. In task 6, a customer checks a
+  one-dollar charge and another orders two coffees. The learner can
+  recall *dollar* and form a plural in separate sentences.
+- In task 74, Anna confirms a time before signing off. The previous
+  practice repeated the sign-off with different punctuation. In task 84,
+  the family visit and the brother’s workday give the learner a second
+  subject and event for the past tense.
+- In tasks 11, 29 and 51, the revised preview found separate opportunities
+  in the existing material. I tried them with *person* and *people*, with
+  *have* for a reservation and a key, and with *like* for a restaurant
+  and a park.
+
+The register shows the 115 projected blanks in brackets and the French
+cues I tried. More than one word can fit some gaps. In A2 task 67,
+*which*, *that* and omission can all work in “the room you visited.”
+When testing a particular form, give a cue that singles it out. In a
+conversation, all three can convey the intended meaning. An application
+that chooses another blank may need a different cue. These trials describe
+the OpenL2 preview and make no claim about scheduling or learner retention.
+
+### What learners have to do
+
+A1 uses 84 Perform lessons and three Role Plays. A learner can practise
+either by voice or in writing in 83 exchanges. Two require speech and
+two require writing. The twelve listening lessons include recognizing a
+purchase total before the learner has to negotiate a transaction.
+
+A2 has six Perform lessons and 89 Role Plays. Eighty-four exchanges offer
+either mode, seven require speech and four require writing. In task 95 the
+learner has classes every morning. The hotel first offers training on Monday
+morning. The learner has to raise the conflict, find another time and tell
+a friend what happened. All four work and study targets moved into Core so
+a learner who skipped every pack can still do this.
+
+The [B1 review](b1-ledger.md) follows that decision into a conversation a
+year later. B1 also asks learners to compare evidence, negotiate a change
+of plan and write for someone who missed the conversation. The 15 tasks
+give an introduction to B1. They do not establish mastery of the full level.
+
+### Verification
+
+I compared all 211 rendered tasks and packs with their audit walkthroughs.
+The annotation checks had current analysis and no outstanding issues.
+Separate pack checks covered 16 exercises in A1, 91 in A2 and 16 in B1.
+I renewed eight A1 judgments and the course progression judgment. The other
+206 entries for active tasks, packs and levels retained their reviewed
+revisions. All 1,222 Core targets had their declared prerequisites in place.
+
+`openl2 validate courses/cefr/en --require-audit` passed with 2,226 current
+checks and no open findings. The register includes five retired packs for
+traceability. They have no live review revision.
+
+---
+
+## Previous review history
+
+The counts, task numbers and descriptions below belong to the review
+named in each section. They document how earlier issues were found and
+resolved. The register above supersedes those snapshots.
 
 ## A1 and A2 after the cloze preview change
 
@@ -235,7 +323,7 @@ word, or allow a reasonable alternative. Offline rehearsal and partner
 simulations do not establish live voice quality, response acceptance
 or learner mastery.
 
-## Course progression
+## Progression in the earlier A1 and A2 review
 
 The 88 A1 tasks introduce 535 distinct targets. Of these, 365 occur in
 later A2 practice, including 301 in Core utterances and 45 in scripted
@@ -263,9 +351,9 @@ a reason to read the learner’s message. At 29 the timing of a missed
 call matters when explaining what happened. At 39 a friend needs
 the revised plan.
 
-## Practice by outcome
+## Earlier practice by outcome
 
-The numbers in these two tables use the **current** order in the register.
+The numbers in these tables follow the earlier 88-task A1 and 94-task A2 order.
 Read each row from left to right. A scripted reply asks the learner to
 retrieve the language. A Role Play example is only one possible response.
 For the independent choices we also checked the goals, the information
