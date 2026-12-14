@@ -71,17 +71,17 @@ In task 8 the manager asks the person listening to finish the list and send it t
 
 Both pack findings concerned important verbs that a learner could skip. The moves above address those findings. The smaller remaining packs introduce 5, 7 and 4 concepts. The public affairs pack now teaches *war* before the second exercise on *peace* uses it. *Police* sits next to *security* in the local development pack.
 
-### Remaining inventory concerns
+### Inventory findings from the first pass
 
-Five shared English Skills combine operations that need different feedback.
+Five shared English Skills combined operations that needed different feedback.
 
 - Knowing when to use *unless* or *once* does little to diagnose the choice of *would* in an imagined situation.
 - A learner can tell a story using *used to* and still need help choosing between *have been working* and *had finished*.
 - Choosing *although* and placing *too* or *enough* around an adjective call for different corrections.
 - The verb after *finish* takes *-ing*. That rule gives little help choosing *where* or *whose* in a relative clause.
-- Past modal judgments, reported instructions and the bare verb after *let* or *make* have different structures. The last of these is missing from the parent Skill’s description.
+- Past modal judgments, reported instructions and the bare verb after *let* or *make* have different structures. The last of these was missing from the parent Skill’s description.
 
-These concerns belong to the shared inventory. The individual exercises have stable IDs and their own teaching examples. A change to the parent Skills needs a separate migration of shared references.
+The individual exercises already had stable IDs and their own teaching examples. Correcting the grouping required moving the Concepts in the shared English library. See the follow-up below.
 
 ## Later practice
 
@@ -93,7 +93,7 @@ The two levels both taught *before* and *after* with the *-ing* form. The sample
 
 A2 taught how to relay a message that is still current. In B1, REP-5 explains why the meeting is now in the past. REP-6 in the new OpenL2 walkthrough asks for both *said* and *was late*. The old projection supplied *was* and asked only for *said* and *late*.
 
-The final checks used the OpenL2 walkthroughs under `.openl2/english-b1/final`.
+The first pass used the OpenL2 walkthroughs under `.openl2/english-b1/final`.
 
 - The sample has 12 Core lessons, 12 open Role Plays, three writing tasks, a listening script for a manager’s message and a written notice. Tasks 8 and 9 provide the only dedicated examples of listening and reading respectively. Each of the eight level outcomes has an opportunity for practice. This sample alone cannot establish readiness to exit B1.
 - Every one of the 74 Core targets has an explicit link in both a presentation and a different utterance. The 74 practice sentences include 39 vocabulary items with authored blanks and 35 patterns with projected blanks. An especially important case for a later application check is BILL-6. The projected words *why* and *different* still leave the word order visible.
@@ -104,7 +104,7 @@ The recheck covered 638 current records relevant to B1. I submitted 128 fresh ju
 
 All 90 target IDs and 180 exercise occurrences survive the move. Four exercise ID strings were already shared across different lessons. References need the owning task or pack together with the exercise ID.
 
-## Strict validation
+## Strict validation before the Skill split
 
 At `502cd31`, `openl2 validate courses/cefr/en --require-audit` reported 194 errors and five warnings. Every error was a stale walkthrough from a lower level. B1 had zero errors. All five warnings were the shared Skill findings described above. The task audit and exercise review test files passed all 36 tests.
 
@@ -114,6 +114,22 @@ At `502cd31`, `openl2 validate courses/cefr/en --require-audit` reported 194 err
 | A2 | 94 | 10 |
 | B1 | 0 | 0 |
 
-The last A1 and A2 walkthrough judgments were saved in `80d6ac4`. The next commit, `5a785b8`, changed the exercise preview and both the lesson and exercise review rules. OpenL2 includes the rendered walkthrough and applicable rules in the review revision. This B1 pass began at that newer commit. I verified that the 194 earlier records and the A1 and A2 course files still match `80d6ac4`.
+At the time, the most recent A1 and A2 walkthrough judgments were from `80d6ac4`. The next commit, `5a785b8`, changed the exercise preview and both the lesson and exercise review rules. OpenL2 includes the rendered walkthrough and applicable rules in the review revision. This B1 pass began at that newer commit. I verified that the 194 earlier records and the A1 and A2 course files still match `80d6ac4`.
 
-Whole-track strict validation will need a separate review of those 194 walkthroughs using the revised renderer. The B1 audit left their original judgments in place.
+The B1 audit left those original judgments in place for a separate A1 and A2 review using the revised renderer.
+
+## Skill split
+
+At `88d701c`, 24 Concepts from the five flagged groups moved to 15 Skills. The learners still encounter the same sentences in the same order. A learner who understands *unless* can now receive separate feedback on forming a hypothetical result with *would*.
+
+| Task | What the new Skills distinguish |
+| --- | --- |
+| 3 | Imagined conditions in either clause order, an exception with *unless*, and the timing of one event relative to another |
+| 4 | A former habit or state, an activity that has continued into the present, and an earlier event in a past narrative |
+| 6 | Contrasting clauses, a limit or sufficient degree with an infinitive, and the consequence expressed by *so … that* |
+| 7 | An activity expressed with an *-ing* complement and a detail added with *where* or *whose* |
+| 8 | A judgment about the past, reporting a past situation, reporting an instruction with *to*, and using a bare infinitive after *let* or *make* |
+
+The library operation compiled all ten levels in six dependent English courses. I compared snapshots of 1,330 shared definitions and 276 course files outside the audit directories. The moved definitions gained aliases for their old qualified keys. The Concept IDs, patterns, senses, practice fields and all course files stayed unchanged. Both resolvers returned the intended target for every old qualified key and every short ID in all six courses. A consumer that stores qualified keys as raw strings will see new keys after the split.
+
+I compared all 180 exercise previews under `.openl2/english-b1/split/final` with the first pass. The blanks hide the same words. Three practice answers now come from authored construction spans, *too tired to walk*, *early enough to check* and *let me check*. The span *told us to check* is inferred because the annotation also includes the subject. That leaves 42 Core practice targets with authored blanks, one with an inferred blank and 31 with projected blanks. All 74 still have a separate explicit Utterance link. All 239 task annotation checks remain clean.
