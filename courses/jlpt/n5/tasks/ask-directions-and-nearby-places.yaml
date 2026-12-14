@@ -1,5 +1,5 @@
 task: jlpt.n5.ja-jp.ask-directions-and-nearby-places
-outcome: use a school notice to tell a visitor where the library is
+outcome: Use a study group notice to give directions and correct a mix-up about the evening teacher.
 level_outcome_refs:
 - directions-and-places
 register: formal
@@ -13,6 +13,7 @@ lessons:
   - lex-toshokan
   - lex-mae
   - lex-aru
+  - ja-part-de
   exercises:
   - type: presentation
     presentation_concepts:
@@ -48,12 +49,29 @@ lessons:
     id: ex_d602eab3a4ba
     text: コーヒーはありますか。
     annotated_text: '[コーヒー](concept:lex-koohii)[は](concept:ja-part-wa)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。'
+  - type: presentation
+    presentation_concepts:
+    - ja-part-de
+    id: ex_n5_t4_p2
+    explanation: 図書館で tells us where you study. Compare 駅の前にあります, where に marks the location of the library itself.
+    text: 図書館で日本語を勉強します。
+    annotated_text: '[図書館](concept:lex-toshokan)[で](concept:ja-part-de)[日本語](concept:lex-nihongo)[を](concept:ja-part-o)[勉強](concept:lex-benkyou)[し](concept:lex-suru)[ます](concept:ja-verb-masu)。'
+  - type: utterance
+    id: ex_16fc647374ab
+    text: 田中さんは日本で勉強します。
+    annotated_text: '[田中](concept:name-tanaka)さん[は](concept:ja-part-wa)[日本](concept:lex-nihon)[で](concept:ja-part-de)[勉強](concept:lex-benkyou)[し](concept:lex-suru)[ます](concept:ja-verb-masu)。'
 - type: reading
   name: school-area-notice
-  title: 学校の近くの案内
-  instructions: Read this short notice posted on a language school bulletin board.
+  title: 日本語の勉強
+  instructions: Read the sign for a Japanese study group. Find the meeting place and the teacher for each session.
   passage:
-    annotated_text: '[図書館](concept:lex-toshokan)[は](concept:ja-part-wa)[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)[に](concept:ja-part-ni)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)。'
+    annotated_text: '[日本語](concept:lex-nihongo)[の](concept:ja-part-no)[勉強](concept:lex-benkyou)
+
+      [図書館](concept:lex-toshokan)（[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)）
+
+      [朝](concept:lex-asa)：[田中](concept:name-tanaka)[先生](concept:lex-sensei)
+
+      [夜](concept:lex-yoru)：[佐藤](concept:name-sato)[先生](concept:lex-sensei)'
     concept_occurrences: []
   questions:
   - question_language: instruction
@@ -65,12 +83,21 @@ lessons:
     reference_answer:
       text: In front of the station.
       concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: n5-study-leader
+    question:
+      text: Who leads the evening group?
+      concept_occurrences: []
+    reference_answer:
+      text: Sato.
+      concept_occurrences: []
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: 図書館への案内
-    setting: A visitor wants to find the library. Use the notice you just read to tell them where to go, then confirm the landmark.
+    setting: A visitor wants to join the evening study group. Use the sign to give directions and check who leads that session.
     turns:
     - role: visitor
       text: すみません。図書館はどこですか。
@@ -79,8 +106,8 @@ lessons:
       expect: 駅の前にあります。
       expect_annotated_text: '[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)[に](concept:ja-part-ni)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)。'
     - role: visitor
-      text: 駅の前ですか。
-      annotated_text: '[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+      text: 夜は田中先生ですか。
+      annotated_text: '[夜](concept:lex-yoru)[は](concept:ja-part-wa)[田中](concept:name-tanaka)[先生](concept:lex-sensei)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
     - role: learner
-      expect: はい。
-      expect_annotated_text: はい。
+      expect: 夜は佐藤先生です。
+      expect_annotated_text: '[夜](concept:lex-yoru)[は](concept:ja-part-wa)[佐藤](concept:name-sato)[先生](concept:lex-sensei)[です](concept:ja-copula-desu)。'
