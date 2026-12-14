@@ -81,6 +81,17 @@ def facts(text, provenance="author", **words):
     )
 
 
+def test_retained_lesson_indices_survive_operation_serialization():
+    replacement = ReplaceTaskLessonsOp(
+        "sample.coffee", ({"type": "core"}, {"type": "perform"}), retained_indices=(1,),
+    )
+    args = replacement.to_args()
+    assert ReplaceTaskLessonsOp.from_args(args) == replacement
+    for invalid in ([-1], [2], [0, 0], [False], "1"):
+        with pytest.raises(OperationError, match="retained_indices"):
+            ReplaceTaskLessonsOp.from_args({**args, "retained_indices": invalid})
+
+
 def test_supporting_address_expansion_can_teach_selected_words_without_waiving_closure(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENL2_COURSES_DIR", str(tmp_path))
     monkeypatch.delenv("OPENL2_SPACY_PYTHON", raising=False)

@@ -5841,6 +5841,9 @@ def _compile_refactor_batch_operations(
                     task_id=task_id,
                     lessons=_stable_task_lesson_payloads(workspace, task_id, item.lessons, _sources=sources, _resolver=resolver),
                     level=workspace.focus,
+                    retained_indices=tuple(
+                        index for index, lesson in enumerate(item.lessons) if isinstance(lesson, ExistingTaskLessonInput)
+                    ),
                 )
             )
         elif isinstance(item, BatchSetTextAnalysisInput):
@@ -6144,8 +6147,8 @@ def prepare_refactor_lessons(
 ) -> wire.PreparedBatchResponse:
     """Prepare complete task lesson replacements without changing course files.
 
-    Use {type: existing, index: N} to retain any current lesson's full content,
-    including named lessons, then combine with prepare_refactor_media_lessons
+    Use {type: existing, index: N} to keep the lesson at original index N,
+    including earlier edits in the batch. Combine with prepare_refactor_media_lessons
     to replace media in the same atomic batch. Each Core exercise
     needs a stable ID. Pass batch_id to
     apply_refactor_batch. Handles expire after an hour or a server restart.

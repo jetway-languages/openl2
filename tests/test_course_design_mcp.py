@@ -4306,6 +4306,63 @@ def test_prepared_full_task_and_media_replacement_is_atomic_and_preserves_fields
     assert _task_document(original["task"]) == original
 
 
+def test_retained_lesson_keeps_earlier_exercise_edit_in_the_same_batch(tmp_path: Path) -> None:
+    path, original = make_media_refactor_level(tmp_path)
+    before = path.read_bytes()
+    task_id = original["task"]
+    example = original["lessons"][0]["exercises"][0]
+    revised = {**example, "explanation": "Greet a classmate as you arrive."}
+    practice = {**original["lessons"][2], "introduction": "Say hello to the new student."}
+    operations = [
+        {"op": "replace_lesson_exercise", "lesson": {"task_id": task_id, "type": "core"},
+         "exercise_id": revised["id"], "exercise": revised},
+        {"op": "replace_task_lessons", "task_id": task_id, "lessons": [
+            {"type": "existing", "index": 0}, {"type": "existing", "index": 1}, practice,
+            {"type": "existing", "index": 3},
+        ]},
+    ]
+    preview = apply_refactor_batch(course=COURSE, level=LEVEL, operations=operations)
+    assert preview["ok"], preview
+    assert path.read_bytes() == before
+    result = apply_refactor_batch(course=COURSE, level=LEVEL, operations=operations,
+                                  mode="apply", preview_token=preview["preview_token"])
+    assert result["ok"], result
+    expected = original["lessons"]
+    expected[0]["exercises"][0] = revised
+    expected[2] = practice
+    assert _task_document(task_id)["lessons"] == expected
+
+
+def test_retaining_named_lessons_tracks_reordering_and_rejects_removal(tmp_path: Path) -> None:
+    path, original = make_media_refactor_level(tmp_path)
+    before = path.read_bytes()
+    task_id = original["task"]
+    core, listening, practice, video = original["lessons"]
+
+    def retain(*indices):
+        return {"op": "replace_task_lessons", "task_id": task_id,
+                "lessons": [{"type": "existing", "index": i} for i in indices]}
+
+    failed = apply_refactor_batch(course=COURSE, level=LEVEL, operations=[
+        retain(0, 2, 3), retain(0, 1, 2, 3),
+    ])
+    assert not failed["ok"]
+    assert "removed or renamed" in failed["validation_errors"][0]
+    assert path.read_bytes() == before
+
+    revised = {**listening, "introduction": "Listen for the greeting."}
+    operations = [
+        {"op": "replace_media_lesson", "task_id": task_id, "lesson_index": 1, "lesson": revised},
+        retain(0, 3, 2, 1), retain(0, 3, 1, 2),
+    ]
+    preview = apply_refactor_batch(course=COURSE, level=LEVEL, operations=operations)
+    assert preview["ok"], preview
+    result = apply_refactor_batch(course=COURSE, level=LEVEL, operations=operations,
+                                  mode="apply", preview_token=preview["preview_token"])
+    assert result["ok"], result
+    assert _task_document(task_id)["lessons"] == [core, video, revised, practice]
+
+
 def test_prepared_media_rejects_invalid_final_content_and_stale_preview(tmp_path: Path) -> None:
     path, original = make_media_refactor_level(tmp_path)
     lesson = original["lessons"][1]

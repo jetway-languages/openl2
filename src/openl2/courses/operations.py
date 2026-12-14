@@ -1328,12 +1328,15 @@ class ReplaceTaskLessonsOp(Operation):
     task_id: str
     lessons: tuple[dict[str, Any], ...]
     level: str = ""
+    # Destination slots whose identity was resolved against the pre-batch task.
+    retained_indices: tuple[int, ...] = ()
 
     def to_args(self) -> dict[str, Any]:
         return {
             "task_id": self.task_id,
             "lessons": list(self.lessons),
             **({"level": self.level} if self.level else {}),
+            **({"retained_indices": list(self.retained_indices)} if self.retained_indices else {}),
         }
 
     @classmethod
@@ -1341,10 +1344,16 @@ class ReplaceTaskLessonsOp(Operation):
         lessons = args.get("lessons")
         if not isinstance(lessons, list) or any(not isinstance(lesson, dict) for lesson in lessons):
             raise OperationError("replace_task_lessons requires a list of lesson mappings")
+        retained = args.get("retained_indices", [])
+        if (not isinstance(retained, list)
+                or any(type(i) is not int or not 0 <= i < len(lessons) for i in retained)
+                or len(set(retained)) != len(retained)):
+            raise OperationError("retained_indices must be distinct lesson indices")
         return cls(
             task_id=str(args.get("task_id", "")).strip(),
             lessons=tuple(dict(lesson) for lesson in lessons),
             level=str(args.get("level", "")).strip(),
+            retained_indices=tuple(retained),
         )
 
     def describe(self) -> str:
@@ -1356,7 +1365,17 @@ class ReplaceTaskLessonsOp(Operation):
         repository = LevelRepository(_resolve_level(course, self.level))
         document = repository.load_task_file_document(self.task_id)
         payload = task_document_payload(document)
-        payload["lessons"] = deepcopy(list(self.lessons))
+        # Earlier operations can edit or reorder the retained lessons. Read
+        # their latest content using TaskDocument's unique (type, name) keys.
+        current = {(item["type"], item.get("name")): item for item in payload["lessons"]}
+        lessons = list(self.lessons)
+        for index in self.retained_indices:
+            original = self.lessons[index]
+            identity = original.get("type"), original.get("name")
+            if identity not in current:
+                raise OperationError(f"Retained lesson {identity} was removed or renamed in this batch")
+            lessons[index] = current[identity]
+        payload["lessons"] = deepcopy(lessons)
         preserve_lesson_overrides(document, payload["lessons"])
         preserve_exercise_occurrences(document, payload["lessons"])
         return repository, TaskDocument.model_validate(payload)
