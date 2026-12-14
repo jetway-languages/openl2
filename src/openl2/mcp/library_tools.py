@@ -783,6 +783,7 @@ def apply_library_concepts(
     To split a plain Skill, send a batch of upsert_skill operations, one per
     destination with move_concept_ids instead of concepts. This retains each
     definition and ID and adds its old qualified key as a lookup alias.
+    Upserts retain aliases when omitted. Pass aliases=[] to clear them.
 
     Routes writes to canonical shards (lexicon/<letter>.yaml, expressions.yaml,
     skills/<skill_type>.yaml) unless an explicit shard is given, preserves existing
@@ -850,6 +851,10 @@ def apply_library_concepts(
 
             elif isinstance(op, UpsertLibraryConceptOp):
                 existing = find_concept_location(op.id.strip())
+                if existing is not None and op.aliases is None:
+                    rel, group_idx, concept_idx = existing
+                    previous = docs[rel]["concept_sets"][group_idx]["concepts"][concept_idx]
+                    op = op.model_copy(update={"aliases": previous.get("aliases")})
                 if existing is not None and op.shard is None and op.concept_set is None:
                     rel, group_idx, concept_idx = existing
                     group = docs[rel]["concept_sets"][group_idx]
@@ -932,7 +937,10 @@ def apply_library_concepts(
                 for item in op.concepts:
                     new_item = _skill_concept_dict(item)
                     if new_item["id"] in index_by_id:
-                        merged_concepts[index_by_id[new_item["id"]]] = new_item
+                        index = index_by_id[new_item["id"]]
+                        if item.aliases is None and merged_concepts[index].get("aliases"):
+                            new_item["aliases"] = merged_concepts[index]["aliases"]
+                        merged_concepts[index] = new_item
                     else:
                         index_by_id[new_item["id"]] = len(merged_concepts)
                         merged_concepts.append(new_item)

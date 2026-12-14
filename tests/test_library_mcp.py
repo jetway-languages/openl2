@@ -64,6 +64,7 @@ def test_split_library_skill_preserves_members_and_qualified_references(tmp_path
     old = load_yaml(shard)["concept_sets"][0]
     before = load_library(root)[1].compile()
     resolver = CourseConceptReferenceResolver(before)
+    old_graph = ProviderGraph(before)
     previous = {c["id"]: resolver.resolve(c["id"]) for c in old["concepts"]}
     first, *others = previous
     revision = _run("inspect_library", {"language": "es-mx"})["revision"]
@@ -95,8 +96,21 @@ def test_split_library_skill_preserves_members_and_qualified_references(tmp_path
         assert resolver.resolve(old_ref) == graph.resolve_ref(old_ref) == new_ref
         assert graph.definition(new_ref).key == cid
         assert graph.definition(new_ref).model_dump(exclude={"aliases"}) == (
-            ProviderGraph(before).definition(old_ref).model_dump(exclude={"aliases"})
+            old_graph.definition(old_ref).model_dump(exclude={"aliases"})
         )
+
+    # Ordinary subsequent edits should not invalidate a stored qualified selector.
+    row = dict(old["concepts"][0])
+    row["roles"] = {k: row.pop(k) for k in ("principal", "causa", "enlace")}
+    for operation in (
+        {"op": "upsert_skill", "name": primary["name"], "skill_type": "clause_linking", "concepts": [row]},
+        {"op": "upsert_concept", "kind": "skill", **row},
+    ):
+        revision = _run("inspect_library", {"language": "es-mx"})["revision"]
+        result = apply(operation)
+        assert result["ok"], result
+        updated = load_library(root)[1].compile()
+        assert CourseConceptReferenceResolver(updated).resolve(previous[first]) == resolver.resolve(first)
 
 
 def test_library_inspect_search_apply_alias_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
