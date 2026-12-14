@@ -4637,60 +4637,32 @@
     field: annotated_text
   language: it
   analysis:
-    text: Mi chiamo Anna, sono di Milano.
+    text: No, sono di Milano.
     tokens:
-    - text: Mi
+    - text: 'No'
       start: 0
       end: 2
-      lemma: mi
-      pos: PRON
-      tag: PC
+      lemma: 'No'
+      pos: INTJ
+      tag: I
       morphology:
-        Clitic: 'Yes'
-        Number: Sing
-        Person: '1'
-        PronType: Prs
+        Polarity: Neg
       like_num: false
-      dependency: iobj
-      head_start: 3
-    - text: chiamo
-      start: 3
-      end: 9
-      lemma: chiamarsi
-      pos: VERB
-      tag: V
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 3
-    - text: Anna
-      start: 10
-      end: 14
-      lemma: Anna
-      pos: PROPN
-      tag: SP
-      morphology: {}
-      like_num: false
-      dependency: nsubj
-      head_start: 3
+      dependency: discourse
+      head_start: 12
     - text: ','
-      start: 14
-      end: 15
+      start: 2
+      end: 3
       lemma: ','
       pos: PUNCT
       tag: FF
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 24
+      head_start: 0
     - text: sono
-      start: 16
-      end: 20
+      start: 4
+      end: 8
       lemma: essere
       pos: AUX
       tag: VA
@@ -4702,37 +4674,37 @@
         VerbForm: Fin
       like_num: false
       dependency: cop
-      head_start: 24
+      head_start: 12
     - text: di
-      start: 21
-      end: 23
+      start: 9
+      end: 11
       lemma: di
       pos: ADP
       tag: E
       morphology: {}
       like_num: false
       dependency: case
-      head_start: 24
+      head_start: 12
     - text: Milano
-      start: 24
-      end: 30
+      start: 12
+      end: 18
       lemma: Milano
       pos: PROPN
       tag: SP
       morphology: {}
       like_num: false
-      dependency: parataxis
-      head_start: 3
+      dependency: root
+      head_start: 12
     - text: .
-      start: 30
-      end: 31
+      start: 18
+      end: 19
       lemma: .
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 3
+      head_start: 12
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -4741,9 +4713,9 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
-    with mi in the first person or ti in direct address.
-  baseline_revision: ac4b751f28a7520370335bfa97985a9c589687c753514fae141c5405cefa4f2f
+  reason: The speaker answers a question about their hometown. Sono here is first-person
+    singular.
+  baseline_revision: 58e2daa089cec9dfa97ab54ab539350e7bd1af56404d639fefe3a80d67feb158
 - schema_version: 1
   address:
     level: a1
@@ -7546,87 +7518,6 @@
 - schema_version: 1
   address:
     level: a1
-    task_id: cefr.a1.it.dire-un-sintomo
-    lesson_type: core
-    exercise_id: IT1-34-U-NEEDINF
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Hai bisogno di dormire?
-    tokens:
-    - text: Hai
-      start: 0
-      end: 3
-      lemma: avere
-      pos: VERB
-      tag: V
-      morphology:
-        VerbForm: Fin
-        Mood: Ind
-        Tense: Pres
-        Number: Sing
-        Person: '2'
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: bisogno
-      start: 4
-      end: 11
-      lemma: bisogno
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Masc
-        Number: Sing
-      like_num: false
-      dependency: obj
-      head_start: 0
-    - text: di
-      start: 12
-      end: 14
-      lemma: di
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: mark
-      head_start: 15
-    - text: dormire
-      start: 15
-      end: 22
-      lemma: dormire
-      pos: VERB
-      tag: V
-      morphology:
-        VerbForm: Inf
-      like_num: false
-      dependency: acl
-      head_start: 4
-    - text: '?'
-      start: 22
-      end: 23
-      lemma: '?'
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Bisogno is a masculine singular noun, the direct object in the expression
-    avere bisogno. Hai addresses one listener.
-  baseline_revision: db856613d3035c617963190cef2d35a959778b75ad3728f66d018ab4e587c940
-- schema_version: 1
-  address:
-    level: a1
     task_id: cefr.a1.it.leggere-un-orario
     lesson_type: core
     exercise_id: IT1-38-P-ALLUNA
@@ -9213,6 +9104,166 @@
       adapter_version: '1'
   reason: Stanza mistags adjective 'chiuso' as VERB participle
   baseline_revision: 6f14bee22089803f41a567e938eb4c01f3a4727be4a10c242eaca51d0b85b1e2
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.parlare-delle-lingue
+    lesson_type: core
+    exercise_id: IT1-06-P02
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Luca, parli italiano?
+    tokens:
+    - text: Luca
+      start: 0
+      end: 4
+      lemma: Luca
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: vocative
+      head_start: 6
+    - text: ','
+      start: 4
+      end: 5
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: parli
+      start: 6
+      end: 11
+      lemma: parlare
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Sing
+        Person: '2'
+      like_num: false
+      dependency: root
+      head_start: 6
+    - text: italiano
+      start: 12
+      end: 20
+      lemma: italiano
+      pos: NOUN
+      tag: S
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 6
+    - text: '?'
+      start: 20
+      end: 21
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 6
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: Parli asks one named listener about a language they speak. It is second-person
+    singular present and the language name is its direct object.
+  baseline_revision: 9f0c5d1d821c61d4b41b0dba8c49fab21587901a30ea5b6a37f50953ea50bc7b
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.parlare-delle-lingue
+    lesson_type: core
+    exercise_id: IT1-06-U02
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Anna, parli inglese?
+    tokens:
+    - text: Anna
+      start: 0
+      end: 4
+      lemma: Anna
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: vocative
+      head_start: 6
+    - text: ','
+      start: 4
+      end: 5
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: parli
+      start: 6
+      end: 11
+      lemma: parlare
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Sing
+        Person: '2'
+      like_num: false
+      dependency: root
+      head_start: 6
+    - text: inglese
+      start: 12
+      end: 19
+      lemma: inglese
+      pos: NOUN
+      tag: S
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 6
+    - text: '?'
+      start: 19
+      end: 20
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 6
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: Parli asks one named listener about a language they speak. It is second-person
+    singular present and the language name is its direct object.
+  baseline_revision: 088aa585419133d3aba48772685826e2a5b6d6c170b107572b2ab9227d9adccc
 - schema_version: 1
   address:
     level: a1
