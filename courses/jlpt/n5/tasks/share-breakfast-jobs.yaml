@@ -1,5 +1,5 @@
 task: jlpt.n5.ja-jp.share-breakfast-jobs
-outcome: Decide who will make breakfast, wash the fruit and carry the drinks.
+outcome: Agree on where to eat breakfast and split the work of preparing and carrying it.
 level_outcome_refs:
 - food-and-ordering
 - daily-routines-and-time
@@ -8,23 +8,48 @@ lessons:
 - type: core
   title: 家でパンを作ります。
   concepts:
+  - ja-ichidan-masu
+  - ja-godan-masu
   - lex-tsukuru
   - lex-arau
   - lex-tanomu
   - lex-motsu
+  - lex-ja
   exercises:
+  - type: presentation
+    presentation_concepts:
+    - ja-ichidan-masu
+    id: ex_03e4db1cad6e
+    explanation: You know the polite ending `ます` from `勉強します`. With verbs like `食べる` (たべる), drop the final `る` and add `ます` to get `食べます` (たべます). Try the same change with `見る` (みる).
+    text: 朝ご飯にパンを食べます。
+    annotated_text: '[朝ご飯](concept:lex-asagohan)[に](concept:ja-part-ni)[パン](concept:lex-pan)[を](concept:ja-part-o)[[食べ](concept:lex-taberu)[ます](concept:ja-verb-masu)](concept:ja-ichidan-masu)。'
+  - type: utterance
+    id: ex_a0bc5523beb9
+    text: 家で映画を見ます。
+    annotated_text: '[家](concept:lex-ie)[で](concept:ja-part-de)[映画](concept:lex-eiga)[を](concept:ja-part-o)[[見](concept:lex-miru)[ます](concept:ja-verb-masu)](concept:ja-ichidan-masu)。'
+  - type: presentation
+    presentation_concepts:
+    - ja-godan-masu
+    id: ex_1c3b048a6687
+    explanation: With verbs like `飲む` (のむ), the last vowel changes from u to i before `ます`. Here `む` becomes `み`, giving `飲みます` (のみます). Try it with `読む` (よむ).
+    text: 朝はお茶を飲みます。
+    annotated_text: '[朝](concept:lex-asa)[は](concept:ja-part-wa)[お茶](concept:lex-ocha)[を](concept:ja-part-o)[[飲み](concept:lex-nomu)[ます](concept:ja-verb-masu)](concept:ja-godan-masu)。'
+  - type: utterance
+    id: ex_d6b759216b03
+    text: 午後、図書館で本を読みます。
+    annotated_text: '[午後](concept:lex-gogo)、[図書館](concept:lex-toshokan)[で](concept:ja-part-de)[本](concept:lex-hon)[を](concept:ja-part-o)[[読み](concept:lex-yomu)[ます](concept:ja-verb-masu)](concept:ja-godan-masu)。'
   - type: presentation
     presentation_concepts:
     - lex-tsukuru
     id: ex_d993432fd570
-    explanation: '`作る` (つくる) means to make something. Try a food you know before `を作ります`.'
+    explanation: '`作る` (つくる) means to make something. Here the final `る` changes to `り` in `作ります` (つくります). Try a food you know before `を作ります`.'
     text: 家でパンを作ります。
     annotated_text: 家でパンを[作り](concept:lex-tsukuru)ます。
   - type: presentation
     presentation_concepts:
     - lex-arau
     id: ex_450ac885cda1
-    explanation: Use `洗う` (あらう) with something you wash, such as `りんご`.
+    explanation: Use `洗う` (あらう) with something you wash, such as `りんご`. Listen for the change from `う` to `い` in `洗います` (あらいます).
     text: りんごを洗います。
     annotated_text: りんごを[洗い](concept:lex-arau)ます。
   - type: presentation
@@ -38,7 +63,7 @@ lessons:
     presentation_concepts:
     - lex-motsu
     id: ex_f848e8030faf
-    explanation: '`持つ` (もつ) means to hold or carry. Stress `私が` when you offer to take the water yourself.'
+    explanation: '`持つ` (もつ) means to hold or carry. The polite form is `持ちます` (もちます). Say `私が` to offer to carry the water yourself.'
     text: 私が水を持ちます。
     annotated_text: '[私](concept:ja-pron-watashi)[が](concept:ja-part-ga)[水](concept:lex-mizu)[を](concept:ja-part-o)[持ち](concept:lex-motsu)[ます](concept:ja-verb-masu)。'
   - type: utterance
@@ -57,12 +82,23 @@ lessons:
     id: ex_611aaeaab539
     text: 私がかばんを持ちます。
     annotated_text: 私がかばんを[持ち](concept:lex-motsu)ます。
+  - type: presentation
+    presentation_concepts:
+    - lex-ja
+    id: ex_e4ededc26e5e
+    explanation: '`じゃ` means “well then” when you’re ready to act or say goodbye.'
+    text: じゃ、行きましょう。
+    annotated_text: '[じゃ](concept:lex-ja)、行きましょう。'
+  - type: utterance
+    id: ex_dc7879c2fdeb
+    text: じゃ、パンと水をお願いします。
+    annotated_text: '[じゃ](concept:lex-ja)、[パン](concept:lex-pan)[と](concept:ja-part-to)[水](concept:lex-mizu)[を](concept:ja-part-o)[お願いします](concept:expr-onegaishimasu)。'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: 朝ご飯を作りましょう
-    setting: A friend is making breakfast. Offer to wash the apples. Let your friend carry the water while you take the milk.
+    setting: You’re getting breakfast ready with a friend. You need to eat on campus this morning. Volunteer to wash the apples. Find out whether your friend wants milk and offer to carry it.
     turns:
     - role: friend
       text: 私が朝ご飯を作ります。
@@ -71,8 +107,20 @@ lessons:
       expect: 私はりんごを洗います。
       expect_annotated_text: '[私](concept:ja-pron-watashi)[は](concept:ja-part-wa)[りんご](concept:lex-ringo)[を](concept:ja-part-o)[洗い](concept:lex-arau)[ます](concept:ja-verb-masu)。'
     - role: friend
-      text: ありがとう。私が水を持ちますね。
-      annotated_text: ありがとう。[私](concept:ja-pron-watashi)[が](concept:ja-part-ga)[水](concept:lex-mizu)[を](concept:ja-part-o)[持ち](concept:lex-motsu)[ます](concept:ja-verb-masu)[ね](concept:ja-part-ne)。
+      text: 今日はどこで食べますか。
+      annotated_text: '[今日](concept:lex-kyou)[は](concept:ja-part-wa)[どこ](concept:ja-interrog-doko)[で](concept:ja-part-de)[[食べ](concept:lex-taberu)[ます](concept:ja-verb-masu)](concept:ja-ichidan-masu)[か](concept:ja-part-ka)。'
     - role: learner
-      expect: はい。牛乳は私が持ちます。
-      expect_annotated_text: はい。[牛乳](concept:lex-gyuunyuu)[は](concept:ja-part-wa)[私](concept:ja-pron-watashi)[が](concept:ja-part-ga)[持ち](concept:lex-motsu)[ます](concept:ja-verb-masu)。
+      expect: 大学で食べます。
+      expect_annotated_text: '[大学](concept:lex-daigaku)[で](concept:ja-part-de)[[食べ](concept:lex-taberu)[ます](concept:ja-verb-masu)](concept:ja-ichidan-masu)。'
+    - role: friend
+      text: じゃ、私が水を持ちますね。
+      annotated_text: '[じゃ](concept:lex-ja)、[私](concept:ja-pron-watashi)[が](concept:ja-part-ga)[水](concept:lex-mizu)[を](concept:ja-part-o)[持ち](concept:lex-motsu)[ます](concept:ja-verb-masu)[ね](concept:ja-part-ne)。'
+    - role: learner
+      expect: 牛乳は飲みますか。
+      expect_annotated_text: '[牛乳](concept:lex-gyuunyuu)[は](concept:ja-part-wa)[[飲み](concept:lex-nomu)[ます](concept:ja-verb-masu)](concept:ja-godan-masu)[か](concept:ja-part-ka)。'
+    - role: friend
+      text: はい、お願いします。
+      annotated_text: はい、[お願いします](concept:expr-onegaishimasu)。
+    - role: learner
+      expect: 牛乳は私が持ちます。
+      expect_annotated_text: '[牛乳](concept:lex-gyuunyuu)[は](concept:ja-part-wa)[私](concept:ja-pron-watashi)[が](concept:ja-part-ga)[持ち](concept:lex-motsu)[ます](concept:ja-verb-masu)。'
