@@ -57,3 +57,32 @@ All four verbs in the former *Follow-up actions in decisions* pack now have comp
 - In PAST-4 “autrefois, elle n’allait pas au bureau en voiture” calls for a negative former habit. Keep “drive to the office” visible. In DUR-2 and DUR-4 a duration and a starting day distinguish *for* from *since*.
 - In COMP-2 and COMP-4 ordinary and emphatic concession can both produce natural English. A cue can ask for the stronger two-word link in COMP-4. In ACT-4 leave “They finish” visible to focus on *reading*. In REP-10 show the person after *let* and hide the following verb to elicit the bare infinitive.
 - An example answer can illustrate any of these choices. A different natural solution to the Role Play can still accomplish the goal.
+
+## Findings from the original walkthroughs
+
+The saved review had 18 task findings and two pack findings. The seven goals that prescribed a form now ask what changed, what the listener needs to know, or what the speakers agreed to do. The exact form still gets a separate exercise. The other eleven task findings involved missing facts, incompatible timelines or decisions the speakers had little reason to make.
+
+Two examples show how I checked the revised answers.
+
+- In the delayed train example, a learner who says only “I will call you” still owes Sam a place to meet. The station café works at two fifteen. At three, the partners need a different plan.
+- In the training example, “Should we pay more for the hotel on Monday?” gives the learner a reason to mention the last video call. Rachel agrees to prepare and send the schedule. In the Friday alternative the pair could take turns leading parts of the call. The note to absent colleagues must still say when to attend and whom to ask about each job.
+
+In task 8 the manager asks the person listening to finish the list and send it to Sam. Sam says the train was late. This leaves the learner free to infer a long wait. The learner can send the list as soon as it is finished and Sam can check it before the meeting. The exchange now has a reason to use the time link from task 3.
+
+Both pack findings concerned important verbs that a learner could skip. The moves above address those findings. The smaller remaining packs introduce 5, 7 and 4 concepts. The public affairs pack now teaches *war* before the second exercise on *peace* uses it. *Police* sits next to *security* in the local development pack.
+
+### Remaining inventory concerns
+
+Five shared English Skills combine operations that need different feedback.
+
+- Knowing when to use *unless* or *once* does little to diagnose the choice of *would* in an imagined situation.
+- A learner can tell a story using *used to* and still need help choosing between *have been working* and *had finished*.
+- Choosing *although* and placing *too* or *enough* around an adjective call for different corrections.
+- The verb after *finish* takes *-ing*. That rule gives little help choosing *where* or *whose* in a relative clause.
+- Past modal judgments, reported instructions and the bare verb after *let* or *make* have different structures. The last of these is missing from the parent Skill’s description.
+
+These concerns belong to the shared inventory. The individual exercises have stable IDs and their own teaching examples. A change to the parent Skills needs a separate migration of shared references.
+
+## Later practice
+
+Nine changes bring the earlier forms into tasks 9–12 without adding new targets. A learner who has just learned *information* sees “I haven’t received the _____ yet.” That revisits *receive* and *yet* from 5. The example with Ben in 12 uses the conditional from 3 to compare journeys. “If you studied here, you could walk to the hospital in ten minutes.” The learner can make the same point with a simpler sentence.
