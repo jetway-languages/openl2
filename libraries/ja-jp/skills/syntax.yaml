@@ -22,7 +22,14 @@ concept_sets:
     arg: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     head: <VERB|AUX|ADJ|NOUN>
     dep: <VERB|AUX|ADJ|NOUN>
-    practice: [subj, pred, aux, arg, verb, dep, head]
+    practice:
+    - subj
+    - pred
+    - aux
+    - arg
+    - verb
+    - dep
+    - head
 - name: 名詞修飾と連体節
   kind: skill
   skill:
@@ -35,16 +42,23 @@ concept_sets:
     sense: 指示詞・数量詞・名詞＋の・形容詞を名詞の前に置いて修飾する構造
     pattern:
       any_of:
+      - noun -[acl]-> adj; adj < noun
       - noun -[det|nummod|nmod|amod|compound]-> mod; mod << noun
       - head -[advmod]-> adv; adv << head
+    practice:
+    - mod
+    - noun
+    - adv
+    - head
+    - adj
+    slots:
+      修飾語: mod
     noun: <NOUN|PROPN|PRON|NUM>
     mod: <DET|NUM|NOUN|PROPN|PRON|ADJ|VERB>
     head: <NOUN|PROPN|PRON>
     adv: <ADV|ADJ|NOUN>
+    adj: <ADJ>
     display_text: <修飾語>名詞
-    practice: [mod, noun, adv, head]
-    slots:
-      修飾語: mod
   - id: ja-relative-clause
     text: 連体修飾節＋名詞
     sense: 動詞や形容詞の普通形を名詞の前に直接置き、その名詞を詳しく説明する連体修飾節
@@ -52,7 +66,9 @@ concept_sets:
     noun: <NOUN|PROPN|PRON>
     cl: <VERB|ADJ|NOUN>
     display_text: <連体修飾節>名詞
-    practice: [cl, noun]
+    practice:
+    - cl
+    - noun
     slots:
       連体修飾節: cl
 - name: アスペクトと補助動詞構文
@@ -73,7 +89,9 @@ concept_sets:
     te: て/で
     iru: いる/い
     display_text: <動詞て形>いる
-    practice: [te, iru]
+    practice:
+    - te
+    - iru
     slots:
       動詞て形: verb
   - id: ja-te-aru
@@ -87,7 +105,9 @@ concept_sets:
     te: て/で
     aru: ある/あり/あっ
     display_text: <動詞て形>ある
-    practice: [te, aru]
+    practice:
+    - te
+    - aru
     slots:
       動詞て形: verb
   - id: ja-te-oku
@@ -101,7 +121,9 @@ concept_sets:
     te: て/で
     oku: おく/おき/おい
     display_text: <動詞て形>おく
-    practice: [te, oku]
+    practice:
+    - te
+    - oku
     slots:
       動詞て形: verb
   - id: ja-te-miru
@@ -115,7 +137,9 @@ concept_sets:
     te: て/で
     miru: みる/み/見る/見
     display_text: <動詞て形>みる
-    practice: [te, miru]
+    practice:
+    - te
+    - miru
     slots:
       動詞て形: verb
   - id: ja-te-shimau
@@ -129,7 +153,9 @@ concept_sets:
     te: て/で
     shimau: しまう/しまい/しまっ
     display_text: <動詞て形>しまう
-    practice: [te, shimau]
+    practice:
+    - te
+    - shimau
     slots:
       動詞て形: verb
   - id: ja-te-iku-kuru
@@ -143,7 +169,9 @@ concept_sets:
     te: て/で
     dir: いく/いき/いっ/くる/き/行く/来る
     display_text: <動詞て形>いく／くる
-    practice: [te, dir]
+    practice:
+    - te
+    - dir
     slots:
       動詞て形: verb
 - name: 授受補助動詞
@@ -164,7 +192,9 @@ concept_sets:
     te: て/で
     giv: あげる/あげ/くれる/くれ/もらう/もらい/もらっ/くださる/くださっ/いただく/いただき
     display_text: <動詞て形>あげる／くれる／もらう
-    practice: [te, giv]
+    practice:
+    - te
+    - giv
     slots:
       動詞て形: verb
 - name: 名詞化構文
@@ -184,6 +214,7 @@ concept_sets:
     cl: <VERB|ADJ>
     nom: の/こと/事
     display_text: <普通形>の／こと
-    practice: [nom]
+    practice:
+    - nom
     slots:
       普通形: cl

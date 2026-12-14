@@ -48,18 +48,21 @@ concept_sets:
   - id: ja-constr-temo-ii
     text: 動詞て形＋もいい
     sense: 行為の許可を求めたり与えたりする構文
-    pattern: verb -[mark]-> te; te -[fixed]-> mo; te -[fixed]-> ii
-    verb: <VERB|ADJ>
-    te: て/で
-    mo: も
-    ii: いい/よい/良い
-    display_text: <動詞て形>もいい
+    pattern:
+      any_of:
+      - verb -[mark]-> te; verb -[case]-> mo; te -[fixed]-> ii; te < mo; mo < ii
+      - verb -[mark]-> te; te -[fixed]-> mo; te -[fixed]-> ii
     practice:
     - te
     - mo
     - ii
     slots:
       動詞て形: verb
+    verb: <VERB|ADJ>
+    te: て/で
+    mo: も
+    ii: いい/よい/良い
+    display_text: <動詞て形>もいい
   - id: ja-constr-tewa-ikenai
     text: 動詞て形＋はいけない
     sense: 行為の禁止やルール違反を伝える構文
@@ -266,18 +269,18 @@ concept_sets:
   - id: ja-constr-kamoshirenai
     text: 普通形＋かもしれない
     sense: 確証はないがそうなる可能性があるという不確実な推量を表す構文
-    pattern: pred -[mark]-> ka; ka -[fixed]-> mo; ka -[fixed]-> shire
-    pred: <VERB|ADJ|NOUN>
-    ka: か
-    mo: も
-    shire: しれ/知れ
-    display_text: <普通形>かもしれない
+    pattern: pred -[mark|case]-> ka; ka -[fixed]-> mo; ka -[fixed]-> shire; ka < mo; mo < shire
     practice:
     - ka
     - mo
     - shire
     slots:
       普通形: pred
+    pred: <VERB|ADJ|NOUN>
+    ka: か
+    mo: も
+    shire: しれ/知れ
+    display_text: <普通形>かもしれない
   - id: ja-constr-deshou
     text: 普通形＋でしょう／だろう
     sense: 話し手の推量や相手への丁寧な確認を表す構文
@@ -397,20 +400,21 @@ concept_sets:
     sense: その行為をする必要がないこと、または決してそうならないことを表す構文
     pattern:
       any_of:
+      - cl -[compound]-> koto; koto -[fixed]-> wa; koto -[compound]-> aru; koto < wa; wa < aru
       - cl -[compound]-> koto; koto -[fixed|case]-> wa; koto -[fixed]-> aru
       - koto -[acl]-> cl; koto -[fixed|case]-> wa; koto -[compound|aux|fixed]-> aru
       - aru -[nsubj]-> koto; koto -[acl]-> cl; koto -[case]-> wa
-    koto: こと/事
-    cl: <VERB>
-    wa: は
-    aru: あり/ない/なかっ
-    display_text: <動詞辞書形>ことはない
     practice:
     - koto
     - wa
     - aru
     slots:
       動詞辞書形: cl
+    koto: こと/事
+    cl: <VERB>
+    wa: は
+    aru: あり/ない/なかっ
+    display_text: <動詞辞書形>ことはない
   - id: ja-constr-wake-niwa-ikanai
     text: 動詞辞書形＋わけにはいかない
     sense: 社会的常識・立場・心情からそうするわけにはいかないという心理的・道義的不可能を表す構文
@@ -489,16 +493,38 @@ concept_sets:
   - id: ja-constr-ni-motozuite
     text: 名詞＋に基づいて／に応じて
     sense: 基準・根拠に依拠すること（に基づいて）や状況の変化に合わせた対応（に応じて）を表す複合助詞構文
-    construction: ja-jp.ni-fixed-compound
+    pattern:
+      any_of:
+      - noun -[case]-> ni; ni -[fixed]-> v; ni < v
+      - v -[obl]-> noun; noun -[case]-> ni; v -[mark]-> te; ni < v; v < te
+    practice:
+    - ni
+    - v
+    - te
+    slots:
+      noun: noun
     noun: <NOUN|PROPN|PRON>
+    ni: に
     v: 基づい/基づき/応じ
+    te: て
     display_text: <名詞>に基づいて／に応じて
   - id: ja-constr-ni-watatte
     text: 名詞＋にわたって／に沿って／に加えて
     sense: 期間・範囲の広がり（にわたって）、基準への準拠（に沿って）、追加（に加えて）を表す複合助詞構文
-    construction: ja-jp.ni-fixed-compound
+    pattern:
+      any_of:
+      - noun -[case]-> ni; ni -[fixed]-> v; ni < v
+      - v -[obl]-> noun; noun -[case]-> ni; v -[mark]-> te; ni < v; v < te
+    practice:
+    - ni
+    - v
+    - te
+    slots:
+      noun: noun
     noun: <NOUN|PROPN|PRON|NUM>
+    ni: に
     v: わたっ/渡っ/沿っ/加え
+    te: て
     display_text: <名詞>にわたって／に沿って／に加えて
   - id: ja-constr-o-kikkake-ni
     text: 名詞＋をきっかけに／を除いて
@@ -586,12 +612,6 @@ concept_sets:
     text: 動詞ない形語幹＋ずにはいられない
     sense: 感情や衝動を抑えきれず自然にそうしてしまうことを表す構文
     pattern: main -[advcl]-> cl; cl -[aux]-> zu; main -[aux]-> rare; main -[aux]-> neg
-    main: い
-    cl: <VERB>
-    zu: ず
-    rare: られ
-    neg: ない/なかっ/ませ
-    display_text: <動詞ない形語幹>ずにはいられない
     practice:
     - zu
     - main
@@ -599,6 +619,12 @@ concept_sets:
     - neg
     slots:
       動詞ない形語幹: cl
+    main: い
+    cl: <VERB>
+    zu: ず
+    rare: られ
+    neg: ない/なかっ/なく/ませ
+    display_text: <動詞ない形語幹>ずにはいられない
 - name: 論説・文語系構文
   kind: skill
   skill:
@@ -609,31 +635,41 @@ concept_sets:
   - id: ja-constr-zaru-o-enai
     text: 動詞ない形語幹＋ざるを得ない
     sense: 本意ではなくても状況上そうするほかないというやむを得ない必然を表す硬い構文
-    pattern: verb -[aux]-> zaru; zaru -[fixed]-> o; zaru -[fixed]-> e
-    verb: <VERB>
-    zaru: ざる
-    o: を
-    e: 得/え
-    display_text: <動詞ない形語幹>ざるを得ない
+    pattern:
+      any_of:
+      - e -[advcl]-> verb; verb -[aux]-> zaru; verb -[case]-> o; zaru < o; o < e
+      - verb -[aux]-> zaru; zaru -[fixed]-> o; zaru -[fixed]-> e
     practice:
     - zaru
     - o
     - e
     slots:
       動詞ない形語幹: verb
+    verb: <VERB>
+    zaru: ざる
+    o: を
+    e: 得/え
+    display_text: <動詞ない形語幹>ざるを得ない
   - id: ja-constr-kanenai
     text: 動詞連用形＋かねない
     sense: 望ましくない事態が起こる恐れ・危険性があることを表す構文
-    pattern: verb -[mark|aux]-> kane; verb -[aux]-> neg
-    verb: <VERB>
-    kane: かね
-    neg: ない/なかっ
-    display_text: <動詞連用形>かねない
+    pattern:
+      any_of:
+      - verb -[mark|aux]-> kane; verb -[aux]-> mase; verb -[aux]-> n; kane < mase; mase < n
+      - verb -[mark|aux]-> kane; verb -[aux]-> neg
     practice:
     - kane
     - neg
+    - mase
+    - n
     slots:
       動詞連用形: verb
+    verb: <VERB>
+    kane: かね
+    neg: ない/なかっ
+    mase: ませ
+    n: ん
+    display_text: <動詞連用形>かねない
   - id: ja-constr-ni-hoka-naranai
     text: 名詞＋にほかならない
     sense: 他の理由ではなくまさにそれ自身であると強く断定する硬い構文
@@ -701,21 +737,24 @@ concept_sets:
     sense: 程度が極限に達していること（極まりない）や強い感情・耐えがたさ（に堪えない）を表す文語的評価構文
     pattern:
       any_of:
+      - kiwa_mari -[aux]-> neg; kiwa_mari < neg
       - mari -[obl]-> kiwa; mari -[aux]-> neg
       - tae -[obl]-> noun; noun -[case]-> ni; tae -[aux]-> neg
+    practice:
+    - kiwa_mari
+    - kiwa
+    - mari
+    - neg
+    - ni
+    - tae
     mari: まり/まる
     kiwa: 極
     tae: 堪え/耐え
     noun: <NOUN|PROPN|VERB>
     ni: に
     neg: ない/なかっ
+    kiwa_mari: 極まり
     display_text: <な形容詞語幹>極まりない／名詞・動詞に堪えない
-    practice:
-    - kiwa
-    - mari
-    - neg
-    - ni
-    - tae
   - id: ja-constr-o-yogi-naku
     text: 名詞＋を余儀なくされる
     sense: 外部のやむを得ない事情によって不本意な決断や変更を強いられることを表す硬い構文

@@ -132,16 +132,21 @@ concept_sets:
   - id: ja-link-mae-ato
     text: 動詞・名詞＋前に／あとで
     sense: 二つの出来事の時間的な前後関係を表す接続表現
-    pattern: rel -[acl|nmod]-> cl; rel -[case]-> p
-    rel: 前/あと/後
-    cl: <VERB|NOUN>
-    p: に/で
-    display_text: <動詞・名詞>前に／あとで
+    pattern:
+      any_of:
+      - after -[acl]-> cl; cl << after
+      - rel -[acl|nmod]-> cl; rel -[case]-> p
     practice:
     - rel
     - p
+    - after
     slots:
       動詞・名詞: cl
+    rel: 前/あと/後
+    cl: <VERB|NOUN>
+    p: に/で
+    after: あと/後
+    display_text: <動詞・名詞>前に／あとで
   - id: ja-link-te-kara
     text: 動詞て形＋から
     sense: 前件の動作を終えた後に後件を行うという時間的順序を表す接続表現

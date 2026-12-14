@@ -20,8 +20,13 @@ concept_sets:
   - id: ja-verb-masu
     text: 動詞連用形＋ます
     sense: 動詞に付いて丁寧な現在・未来・過去・否定を表す助動詞
-    construction: ja-jp.verb-masu
+    pattern: verb -[aux]-> aux
+    practice:
+    - aux
+    slots:
+      verb: verb
     verb: <VERB>
+    aux: ます/まし/ませ/ましょ/ましょう
     display_text: <動詞連用形>ます
   - id: ja-ichidan-masu
     text: <一段動詞>ます
@@ -139,14 +144,14 @@ concept_sets:
     text: 動詞＋よう／おう（意向形）
     sense: 話し手の意志や相手への誘いを表す意向形
     pattern: verb -[aux]-> vol
-    verb: <VERB|AUX>
-    vol: う/よう
-    display_text: <動詞>よう／おう
     practice:
     - verb
     - vol
     slots:
       動詞: verb
+    verb: <VERB|AUX>
+    vol: う/よう/ましょう
+    display_text: <動詞>よう／おう
   - id: ja-verb-imperative
     text: 動詞＋ろ／な（命令・禁止形）
     sense: 相手に行動を直接命じる命令形と行動を禁じる禁止形
@@ -173,29 +178,37 @@ concept_sets:
   - id: ja-causative
     text: 動詞未然形＋せる／させる（使役）
     sense: 他者に動作を行わせる（強制）または許す（許可）ことを表す使役形
-    pattern: verb -[aux]-> caus
-    verb: <VERB>
-    caus: せる/せ/させる/させ
-    display_text: <動詞未然形>せる／させる
+    pattern:
+      any_of:
+      - verb -[aux]-> sa; verb -[aux]-> caus; sa < caus
+      - verb -[aux]-> caus; verb < caus
     practice:
-    - verb
+    - sa
     - caus
     slots:
       動詞未然形: verb
+    verb: <VERB>
+    caus: せる/せ/させる/させ
+    sa: さ
+    display_text: <動詞未然形>せる／させる
   - id: ja-causative-passive
     text: 動詞未然形＋させられる（使役受身）
     sense: 他者によって意に反して動作を強いられることを表す使役受身形
-    pattern: verb -[aux]-> caus; verb -[aux]-> pas
-    verb: <VERB>
-    caus: せ/させ
-    pas: れる/れ/られる/られ
-    display_text: <動詞未然形>させられる
+    pattern:
+      any_of:
+      - verb -[aux]-> sa; verb -[aux]-> caus; verb -[aux]-> pas; sa < caus; caus < pas
+      - verb -[aux]-> caus; verb -[aux]-> pas; caus < pas
     practice:
-    - verb
+    - sa
     - caus
     - pas
     slots:
       動詞未然形: verb
+    verb: <VERB>
+    caus: せ/させ/さ
+    pas: れる/れ/られる/られ
+    sa: さ
+    display_text: <動詞未然形>させられる
 - name: 条件形（ば・たら・なら・と）
   kind: skill
   skill:
