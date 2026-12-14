@@ -9,15 +9,36 @@ concept_sets:
   - id: ja-part-wa
     text: は
     sense: 文の主題や対比を示す係助詞
-    construction: ja-jp.case-particle
+    pattern:
+      any_of:
+      - noun -[case]-> p
+      - cl -[mark]-> nom; cl -[case]-> p; nom < p
+    practice:
+    - p
+    slots:
+      noun: noun
     noun: <NOUN|PROPN|PRON|NUM|ADV>
     p: は
+    cl: <VERB>
+    nom: <SCONJ|PART, form_regex=/^(の|か)$/>
   - id: ja-part-ga
     text: が
     sense: 動作の主体・状態の対象・新情報の主語を示す格助詞
-    construction: ja-jp.case-particle
+    pattern:
+      any_of:
+      - noun -[case]-> p
+      - cl -[mark]-> nom; cl -[case]-> p; nom < p
+      - adj -[mark]-> suffix; adj -[case]-> p; suffix < p
+    practice:
+    - p
+    slots:
+      noun: noun
     noun: <NOUN|PROPN|PRON|NUM>
     p: が
+    cl: <VERB>
+    nom: <SCONJ, form_regex=/^の$/>
+    adj: <ADJ>
+    suffix: <PART, form_regex=/^さ$/>
   - id: ja-part-o
     text: を
     sense: 他動詞の直接目的語や移動の通過点・出発点を示す格助詞
@@ -27,9 +48,24 @@ concept_sets:
   - id: ja-part-ni
     text: に
     sense: 存在場所・到着点・時間・相手・対象を示す格助詞
-    construction: ja-jp.case-particle
+    pattern:
+      any_of:
+      - noun -[case]-> p
+      - cl -[mark]-> nom; cl -[case]-> p; nom < p
+      - motion -[advcl|obl]-> aim; aim -[case]-> p; aim < p; p < motion
+      - thing -[fixed]-> p; thing -[fixed]-> existence; thing < p; p < existence
+    practice:
+    - p
+    slots:
+      noun: noun
     noun: <NOUN|PROPN|PRON|NUM>
     p: に
+    cl: <VERB>
+    nom: <SCONJ, form_regex=/^の$/>
+    motion: <VERB, lemma_regex=/^(行く|来る|帰る)$/>
+    aim: <VERB>
+    thing: <NOUN, form_regex=/^(こと|事)$/>
+    existence: <VERB, lemma_regex=/^(有る|ある)$/>
   - id: ja-part-de
     text: で
     sense: 動作の場所・手段・道具・材料・原因を示す格助詞
@@ -45,15 +81,36 @@ concept_sets:
   - id: ja-part-no
     text: の
     sense: 所有・所属・同格など名詞同士を結びつける格助詞
-    construction: ja-jp.case-particle
+    pattern:
+      any_of:
+      - noun -[case]-> p
+      - verb -[mark]-> limiter; verb -[case]-> p; limiter < p
+      - head -[nmod]-> nominal; nominal -[case]-> p; nominal < p; p << head
+    practice:
+    - p
+    slots:
+      noun: noun
     noun: <NOUN|PROPN|PRON|NUM>
     p: の
+    verb: <VERB>
+    limiter: <PART, form_regex=/^ばかり$/>
+    head: <NOUN|PROPN>
+    nominal: <ADJ>
   - id: ja-part-mo
     text: も
     sense: 同様の事柄を追加・並列する係助詞
-    construction: ja-jp.case-particle
+    pattern:
+      any_of:
+      - noun -[case]-> p
+      - thing -[fixed]-> p; thing -[fixed]-> existence; thing < p; p < existence
+    practice:
+    - p
+    slots:
+      noun: noun
     noun: <NOUN|PROPN|PRON|NUM|ADV>
     p: も
+    thing: <NOUN, form_regex=/^(こと|事)$/>
+    existence: <VERB, lemma_regex=/^(有る|ある)$/>
   - id: ja-part-to
     text: と
     sense: 並列・共同動作の相手・引用内容を示す格助詞

@@ -9,13 +9,26 @@ concept_sets:
   - id: ja-copula-desu
     text: 名詞・形容詞＋です
     sense: 名詞やな形容詞に付いて丁寧な断定を表す助動詞
-    pattern: pred -[cop|aux]-> cop
+    pattern:
+      any_of:
+      - v -[aux]-> adj; v -[aux]-> cop; adj < cop
+      - v -[mark]-> reason; v -[aux]-> cop; reason < cop
+      - v -[punct]-> quote; v -[punct]-> opening; v -[aux]-> cop; opening < v; v < quote; quote < cop
+      - v -[mark]-> te; te -[fixed]-> ii; v -[aux]-> cop; ii < cop
+      - pred -[cop|aux]-> cop
     practice:
     - cop
     slots:
       名詞・形容詞: pred
     pred: <NOUN|PROPN|PRON|ADJ|NUM|ADV>
     cop: です/でし
+    v: <VERB>
+    adj: <AUX, form_regex=/^(たい|にくい|やすい)$/>
+    reason: <SCONJ, form_regex=/^から$/>
+    quote: <PUNCT, form_regex=/^」$/>
+    opening: <PUNCT, form_regex=/^「$/>
+    te: <SCONJ, form_regex=/^[てで]$/>
+    ii: <AUX|ADJ, form_regex=/^(いい|良い)$/>
     display_text: <名詞・形容詞>です
   - id: ja-verb-masu
     text: 動詞連用形＋ます
@@ -51,14 +64,19 @@ concept_sets:
   - id: ja-copula-da
     text: 名詞・な形容詞＋だ／である
     sense: 名詞やな形容詞の普通体および書面体の断定を表す助動詞
-    pattern: pred -[cop|aux]-> cop
-    pred: <NOUN|PROPN|PRON|ADJ>
-    cop: だ/だっ/で/な
-    display_text: <名詞・な形容詞>だ／である
+    pattern:
+      any_of:
+      - v -[aux]-> obligation; v -[aux]-> cop; obligation < cop
+      - pred -[cop|aux]-> cop
     practice:
     - cop
     slots:
       名詞・な形容詞: pred
+    pred: <NOUN|PROPN|PRON|ADJ>
+    cop: だ/だっ/で/な
+    v: <VERB>
+    obligation: <AUX, form_regex=/^べき$/>
+    display_text: <名詞・な形容詞>だ／である
   - id: ja-neg-nai
     text: 動詞未然形・形容詞＋ない
     sense: 動詞・形容詞の普通体否定を表す助動詞
@@ -139,22 +157,39 @@ concept_sets:
   - id: ja-verb-potential
     text: 動詞＋られる／える（可能形）
     sense: 動作を行う能力や状況的な可能性を表す動詞活用形
+    pattern: verb
+    practice:
+    - verb
+    slots:
+      動詞: verb
+    verb: <VERB, Mood=Pot>
     display_text: <動詞>られる／える
   - id: ja-verb-volitional
     text: 動詞＋よう／おう（意向形）
     sense: 話し手の意志や相手への誘いを表す意向形
-    pattern: verb -[aux]-> vol
+    pattern:
+      any_of:
+      - godan
+      - verb -[aux]-> vol
     practice:
     - verb
     - vol
+    - godan
     slots:
       動詞: verb
     verb: <VERB|AUX>
     vol: う/よう/ましょう
+    godan: <VERB, form_from_lemma=-う:+おう|-く:+こう|-ぐ:+ごう|-す:+そう|-つ:+とう|-ぬ:+のう|-ぶ:+ぼう|-む:+もう|-る:+ろう>
     display_text: <動詞>よう／おう
   - id: ja-verb-imperative
     text: 動詞＋ろ／な（命令・禁止形）
     sense: 相手に行動を直接命じる命令形と行動を禁じる禁止形
+    pattern: verb
+    practice:
+    - verb
+    slots:
+      動詞: verb
+    verb: <VERB, Mood=Imp>
     display_text: <動詞>ろ／な
 - name: 態（受身・使役・使役受身）
   kind: skill

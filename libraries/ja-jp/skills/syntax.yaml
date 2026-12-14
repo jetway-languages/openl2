@@ -209,12 +209,15 @@ concept_sets:
     sense: 動詞や節を名詞化して主語・目的語・述語として使えるようにする
     pattern:
       any_of:
+      - cl -[compound]-> nom; nom -[fixed]-> additive; nom -[fixed]-> existence; nom < additive; additive < existence
       - cl -[mark|case]-> nom; cl << nom
       - nom -[acl]-> cl; cl << nom
-    cl: <VERB|ADJ>
-    nom: の/こと/事
-    display_text: <普通形>の／こと
     practice:
     - nom
     slots:
       普通形: cl
+    cl: <VERB|ADJ>
+    nom: の/こと/事
+    additive: <ADP, form_regex=/^も$/>
+    existence: <VERB, lemma_regex=/^(有る|ある)$/>
+    display_text: <普通形>の／こと
