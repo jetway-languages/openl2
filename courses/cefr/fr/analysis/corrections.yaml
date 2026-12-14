@@ -363,20 +363,14 @@
     field: annotated_text
   language: fr
   analysis:
-    text: Elle est professeure.
+    text: Anna est professeure.
     tokens:
-    - text: Elle
+    - text: Anna
       start: 0
       end: 4
-      lemma: lui
-      pos: PRON
-      morphology:
-        Case: Nom
-        Emph: 'No'
-        Gender: Fem
-        Number: Sing
-        Person: '3'
-        PronType: Prs
+      lemma: Anna
+      pos: PROPN
+      morphology: {}
       like_num: false
       dependency: nsubj
       head_start: 9
@@ -414,7 +408,7 @@
       like_num: false
       dependency: punct
       head_start: 9
-    provenance: stanza:fr:1.15.1
+    provenance: author
     analyzer:
       engine: stanza
       engine_version: 1.15.1
@@ -422,7 +416,9 @@
       model_version: 1.15.1
       config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
       adapter_version: '1'
-  reason: Feminine profession professeure lemmatized to masculine citation lemma professeur
+  reason: Professeure is the feminine singular realization of professeur for Anna.
+    The masculine citation lemma preserves the same occupation as in the other examples.
+  baseline_revision: 6c9c604ca18b8d95e3a5aa38e093ca45f96a4c6c1d4f77f099a4d9989e78002b
 - schema_version: 1
   address:
     level: a1
@@ -505,6 +501,79 @@
       adapter_version: '1'
   reason: Predicate profession noun employée mis-parsed as passive participle by Stanza
     fr
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.fr.parler-des-professions
+    lesson_type: perform
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    turn_index: 6
+  language: fr
+  analysis:
+    text: Elle est cuisinière ?
+    tokens:
+    - text: Elle
+      start: 0
+      end: 4
+      lemma: lui
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Gender: Fem
+        Number: Sing
+        Person: '3'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 9
+    - text: est
+      start: 5
+      end: 8
+      lemma: être
+      pos: AUX
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 9
+    - text: cuisinière
+      start: 9
+      end: 19
+      lemma: cuisinier
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: root
+      head_start: 9
+    - text: '?'
+      start: 20
+      end: 21
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 9
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Cuisinière names Anna’s occupation in this exchange. It is a feminine singular
+    predicate noun after être, matching the earlier cuisinier example.
+  baseline_revision: 7e289837cd2d78d30749130795fcf6573d88844479c7d70a486da36582b77639
 - schema_version: 1
   address:
     level: a1
