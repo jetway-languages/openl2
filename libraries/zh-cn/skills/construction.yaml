@@ -362,3 +362,39 @@ concept_sets:
     verb: <VERB>
     gei: 给
     recipient: <NOUN|PROPN|PRON>
+- name: 用到说明动作的结果和可能性
+  kind: skill
+  skill:
+    type: construction
+    name: 用到说明动作的结果和可能性
+    description: 找是动作，找到说明有了结果。没找到说明这次没有结果，找不到说明没有办法找到。类似的说法有看到、拿到、听不到。这里的到和八点到、到北京里的到用法不同。
+  concepts:
+  - id: verb-dao-result
+    text: <动作>到
+    sense: 放在动作后，说明看见、听见、获得等结果已经或可以实现
+    pattern: verb -[mark]-> dao; verb << dao
+    practice:
+    - dao
+    slots:
+      动作: verb
+    explicit_annotation_required: true
+    verb: <VERB>
+    dao: 到
+  - id: verb-bu-dao
+    text: <动作>不到
+    sense: 放在动作后，说明无法达到预期的结果
+    pattern:
+      any_of:
+      - verb -[mark]-> budao; verb << budao
+      - verb -[advmod]-> neg; verb -[mark]-> dao; verb << neg; neg << dao
+    practice:
+    - budao
+    - neg
+    - dao
+    slots:
+      动作: verb
+    explicit_annotation_required: true
+    verb: <VERB>
+    budao: 不到
+    neg: 不
+    dao: 到
