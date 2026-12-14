@@ -1,5 +1,5 @@
 task: cefr.a1.de.nach-der-abfahrtszeit-fragen
-outcome: ask about departures, select the relevant announced or written time, and relay each traveller's destination and departure time
+outcome: ask for a departure time, find it in an announcement or on a board and pass it on
 level_outcome_refs:
 - understand-short-direct-speech
 - exchange-concrete-information
@@ -10,7 +10,7 @@ register: formal
 lessons:
 - type: core
   title: Wann fährt der Bus?
-  introduction: Ask when a train or bus leaves. On a departure board, match the destination to its time under Abfahrt. In an announcement, listen for the same pair; pass on only the time the traveller needs. The supported written confirmation uses the board entries, not the times in the earlier audio.
+  introduction: Ask when a train or bus leaves. Match the destination to its time under Abfahrt on a board or in an announcement. When someone misses the answer, pass on the time for their train.
   concepts:
   - wann-fährt-verkehrsmittel-8f5f08c46d
   - abfahren
@@ -156,24 +156,20 @@ lessons:
     reference_answer: Eight o’clock.
 - type: perform
   modalities:
+  - listening_speaking
   - reading_writing
   scenario:
     title: Zwei Abfahrten
-    setting: You need the Berlin train; your companion needs the Vienna train. Ask an employee when the trains leave. Read their short departure-board reply, tell your companion your Berlin time, then answer their question about Vienna. Write short supported messages.
+    setting: Ask the employee when the Berlin train leaves. Your companion missed the answer. Tell them the destination and time.
     turns:
     - role: learner
       expect_annotated_text: '[Wann fährt [der Zug](concept:der-zug)](concept:wann-fährt-verkehrsmittel-8f5f08c46d)?'
-    - role: departure_board
-      text: 'Abfahrt
-
-        Berlin: neun Uhr.
-
-        Wien: acht Uhr.'
-      annotated_text: '[Abfahrt](concept:die-abfahrt)
-
-        [Berlin](concept:berlin): [[neun](concept:neun) Uhr](concept:uhr).
-
-        [Wien](concept:wien): [[acht](concept:acht) Uhr](concept:uhr).'
+    - role: employee
+      annotated_text: '[Der Zug](concept:der-zug) [nach [Berlin](concept:berlin)](concept:nach) [fährt](concept:abfahren) [um [neun](concept:neun) Uhr](concept:um-uhr) [ab](concept:abfahren).'
+    - role: learner
+      expect_annotated_text: '[Danke](concept:danke).'
+    - role: companion
+      annotated_text: '[Berlin](concept:berlin)?'
     - role: learner
       expect: Der Zug nach Berlin fährt um neun Uhr ab.
       expect_annotated_text: '[Der Zug](concept:der-zug) [nach [Berlin](concept:berlin)](concept:nach) [fährt](concept:abfahren) [um [neun](concept:neun) Uhr](concept:um-uhr) [ab](concept:abfahren).'
@@ -191,7 +187,33 @@ lessons:
         - start: 20
           end: 40
           text: fährt um neun Uhr ab
-    - role: companion
-      annotated_text: '[Wien](concept:wien)?'
-    - role: learner
-      expect_annotated_text: '[Der Zug](concept:der-zug) [nach [Wien](concept:wien)](concept:nach) [fährt](concept:abfahren) [um [acht](concept:acht) Uhr](concept:um-uhr) [ab](concept:abfahren).'
+- type: reading
+  name: anzeige
+  title: Abfahrt
+  instructions: Read the station board. You need to catch the Vienna train. Your friend is going to Berlin.
+  passage:
+    annotated_text: '[Abfahrt](concept:die-abfahrt)
+
+      [Berlin](concept:berlin): [[neun](concept:neun) Uhr](concept:uhr).
+
+      [Wien](concept:wien): [[acht](concept:acht) Uhr](concept:uhr).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: anzeige1
+    question:
+      text: When does your train leave?
+      concept_occurrences: []
+    reference_answer:
+      text: At eight.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: anzeige2
+    question:
+      text: What departure time should you send your friend?
+      concept_occurrences: []
+    reference_answer:
+      text: Nine o’clock.
+      concept_occurrences: []

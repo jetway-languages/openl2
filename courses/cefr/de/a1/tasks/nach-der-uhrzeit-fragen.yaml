@@ -3,6 +3,7 @@ outcome: ask for the current time, check and relay the answer, and clarify a mee
 level_outcome_refs:
 - understand-short-direct-speech
 - exchange-concrete-information
+- relay-predictable-information
 lessons:
 - type: core
   title: Wie spät ist es?
@@ -57,8 +58,10 @@ lessons:
   scenario:
     id: DE008-SC001
     title: Nach der Uhrzeit fragen
-    setting: Your companion needs the current time. Ask a passer-by, check that you heard nine, then tell your companion. You are both due to meet a friend at eleven; when your companion checks whether that meeting is at ten, correct the meeting time.
+    setting: Your companion cannot hear the passer-by. Ask what time it is, then confirm the answer for your companion. Your meeting is at eleven.
     turns:
+    - role: learner
+      expect_annotated_text: '[Entschuldigung](concept:entschuldigung-aufmerksamkeit).'
     - role: person
       text: Ja?
       annotated_text: '[Ja](concept:ja-antwort)?'
@@ -68,18 +71,10 @@ lessons:
     - role: person
       text: Es ist neun Uhr.
       annotated_text: '[Es ist [neun](concept:neun) Uhr](concept:es-ist-uhr).'
-    - role: learner
-      expect: Neun Uhr?
-      expect_annotated_text: '[[Neun](concept:neun) Uhr](concept:uhr)?'
-    - role: person
-      text: Ja.
-      annotated_text: '[Ja](concept:ja-antwort).'
     - role: companion
-      text: Wie spät ist es?
-      annotated_text: '[Wie spät ist es](concept:wie-spät-ist-es)?'
-    - role: learner
-      expect: Es ist neun Uhr.
-      expect_annotated_text: '[Es ist [neun](concept:neun) Uhr](concept:es-ist-uhr).'
+      annotated_text: '[[Neun](concept:neun) Uhr](concept:uhr)?'
+    - role: person
+      annotated_text: '[Ja](concept:ja-antwort). [Es ist [neun](concept:neun) Uhr](concept:es-ist-uhr).'
     - role: companion
       text: Um zehn Uhr?
       annotated_text: '[Um [zehn](concept:zehn) Uhr](concept:um-uhr)?'
