@@ -135,17 +135,23 @@ concept_sets:
     pattern:
       any_of:
       - after -[acl]-> cl; cl << after
-      - rel -[acl|nmod]-> cl; rel -[case]-> p
+      - before -[acl]-> cl; before -[case]-> ni; cl << before; before < ni
+      - before -[nmod]-> event; before -[case]-> ni; event << before; before < ni
+      - after -[nmod]-> noun; after -[case]-> de; noun << after; after < de
     practice:
-    - rel
-    - p
+    - before
+    - ni
     - after
+    - de
     slots:
       動詞・名詞: cl
-    rel: 前/あと/後
-    cl: <VERB|NOUN>
-    p: に/で
+    cl: <VERB>
+    before: 前
     after: あと/後
+    noun: <NOUN>
+    ni: に
+    de: で
+    event: <NOUN, form_regex=/^(日|朝食|昼食|夕食|食事|朝ご飯|昼ご飯|晩ご飯|夕飯|ご飯|仕事|勤務|出勤|出発|到着|帰国|旅行|留学|入学|卒業|授業|勉強|練習|試験|テスト|試合|映画|コンサート|大会|発表|公演|上映|開演|会議|面接|約束|予約|開始|終了|開店|閉店|入院|手術|結婚|出産|就寝|運動|入浴|休憩|締め切り|締切)$/>
     display_text: <動詞・名詞>前に／あとで
   - id: ja-link-te-kara
     text: 動詞て形＋から

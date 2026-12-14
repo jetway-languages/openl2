@@ -16,6 +16,7 @@ from openl2.courses.analyzers import (
 from openl2.courses.annotation_validation import validate_annotation
 from openl2.courses.cli import app
 from openl2.courses.context import resolve_course_contexts
+from openl2.courses.dependency_patterns import match_dependencies, supports_occurrence
 from openl2.courses.inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource
 from openl2.courses.inventory_storage import inventory_paths, load_inventory
 from openl2.courses.libraries import (
@@ -923,6 +924,51 @@ def test_japanese_stem_with_attached_auxiliary(citation, stem, lemma, following,
         assert not checked([head, aux.model_copy(update={"tag": "名詞-助動詞語幹"})], following)
     assert not checked([head, aux.model_copy(update={"head_start": len(stem)})], following)
     assert not checked([head, aux.model_copy(update={"dependency": "advmod", "pos": "ADV"})], following)
+
+
+def test_japanese_time_before_and_spatial_in_front_use_different_evidence():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries/ja-jp")
+    rule = next(
+        concept for skill in source.compile().skills for concept in skill.concepts
+        if concept.authoring_id == "ja-link-mae-ato"
+    )
+
+    def matches(*words):
+        text = ""
+        tokens = []
+        for word, pos, dependency, head in words:
+            tokens.append(AnalysisToken(
+                text=word, lemma=word, start=len(text), end=len(text + word), pos=pos,
+                dependency=dependency, head_start=head,
+            ))
+            text += word
+        analysis = LinguisticAnalysis(text=text, tokens=tokens)
+        return match_dependencies("ja-link-mae-ato", rule, None, analysis, None, set(), language="ja")
+
+    # 試合の前に駅の前で会う contains both senses. Only 試合の前に sets a time.
+    pair = matches(
+        ("試合", "NOUN", "nmod", 3), ("の", "ADP", "case", 0), ("前", "NOUN", "obl", 9), ("に", "ADP", "case", 3),
+        ("駅", "NOUN", "nmod", 7), ("の", "ADP", "case", 5), ("前", "NOUN", "obl", 9), ("で", "ADP", "case", 7),
+        ("会う", "VERB", "root", 9),
+    )
+    assert len(pair) == 1
+    assert supports_occurrence(rule, pair[0], 3, 5)
+    assert not supports_occurrence(rule, pair[0], 7, 9)
+    assert not matches(
+        ("学校", "NOUN", "nmod", 3), ("の", "ADP", "case", 0), ("前", "NOUN", "obl", 5), ("に", "ADP", "case", 3),
+        ("集まる", "VERB", "root", 5),
+    )
+    # The auxiliary in 公表する前に separates the verb head from 前.
+    verb = matches(
+        ("公表", "VERB", "acl", 4), ("する", "AUX", "aux", 0), ("前", "NOUN", "obl", 6), ("に", "ADP", "case", 4),
+        ("読む", "VERB", "root", 6),
+    )
+    assert len(verb) == 1 and supports_occurrence(rule, verb[0], 4, 6)
+    after = matches(
+        ("食事", "NOUN", "nmod", 3), ("の", "ADP", "case", 0), ("後", "NOUN", "obl", 5), ("で", "ADP", "case", 3),
+        ("帰る", "VERB", "root", 5),
+    )
+    assert len(after) == 1 and supports_occurrence(rule, after[0], 3, 5)
 
 
 def test_japanese_adjective_stem_before_sugiru_needs_attached_suffix():

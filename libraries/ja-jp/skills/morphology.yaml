@@ -62,8 +62,8 @@ concept_sets:
       near_misses:
       - 食べます
   - id: ja-copula-da
-    text: 名詞・な形容詞＋だ／である
-    sense: 名詞やな形容詞の普通体および書面体の断定を表す助動詞
+    text: 名詞・な形容詞＋だ
+    sense: 名詞やな形容詞に付いて普通体で断定を表す助動詞
     pattern:
       any_of:
       - v -[aux]-> obligation; v -[aux]-> cop; obligation < cop
@@ -73,10 +73,10 @@ concept_sets:
     slots:
       名詞・な形容詞: pred
     pred: <NOUN|PROPN|PRON|ADJ>
-    cop: だ/だっ/で/な
+    cop: だ/だっ
     v: <VERB>
     obligation: <AUX, form_regex=/^べき$/>
-    display_text: <名詞・な形容詞>だ／である
+    display_text: <名詞・な形容詞>だ
   - id: ja-neg-nai
     text: 動詞未然形・形容詞＋ない
     sense: 動詞・形容詞の普通体否定を表す助動詞
@@ -135,6 +135,19 @@ concept_sets:
       - 静かな部屋
       near_misses:
       - 大きい部屋
+  - id: ja-copula-dearu
+    text: 名詞・な形容詞＋である
+    sense: 論説や報告などの文章で、名詞やな形容詞に付いて断定を表す表現
+    pattern: pred -[cop|aux]-> de; de -[fixed]-> aru; pred < de; de << aru
+    practice:
+    - de
+    - aru
+    slots:
+      名詞・な形容詞: pred
+    pred: <NOUN|PROPN|PRON|ADJ>
+    de: で
+    aru: ある/あり/あっ
+    display_text: <名詞・な形容詞>である
 - name: 動詞て形・可能形・意向形・命令形
   kind: skill
   skill:
