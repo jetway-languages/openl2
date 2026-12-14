@@ -26,6 +26,7 @@ from .construction_matching import (
     SOLUTION_LIMIT,
     Node,
     Resolver,
+    dependency_head,
     lexical_citation_head,
     literal_key,
     node_annotation_spans,
@@ -643,6 +644,21 @@ def _validate_annotation(
     component_chart = _component_chart
     joined_boundaries = surface_space_boundaries(analysis, language=inventory.language, text=plain)
 
+    compound_spans = None
+
+    def matched_compounds():
+        """Index the matched span and its head evidence separately from the grammar license."""
+        nonlocal compound_spans
+        if compound_spans is None:
+            compound_spans = {}
+            for ref, a, b, phrase in matcher.inflected_dictionary_phrases(doc):
+                head = dependency_head(doc[a:b])
+                span = (ref, doc[a].idx, doc[b - 1].idx + len(doc[b - 1].text))
+                compound_spans[span] = head is not None and _has_inflection_evidence(
+                    head.data, {phrase.split()[head.i - a]}, getattr(graph.definition(ref), "pos", None)
+                )
+        return compound_spans
+
     diagnostic_ranges = []
 
     def issue(code, message, *, concept_ref=None, provider=None, start=None, end=None):
@@ -1075,6 +1091,8 @@ def _validate_annotation(
                             # is an exact match, even without inflection evidence.
                             form_checked = True
                         elif analysis:
+                            if len(surface_tokens) > 1 and matcher.compound_heads_by_lemma:
+                                form_checked = matched_compounds().get((ref, start, start + len(surface)), False)
                             # Compare each lexical part, using character offsets
                             # so analyzer tokenization cannot silently drop words.
                             token_facts = {(token.idx, token.idx + len(token.text)): token for token in doc}
@@ -1539,22 +1557,14 @@ def _validate_annotation(
             plan.append(plain[cursor:])
             plans.append(plan)
 
-    compound_spans = None
-
     def fixed_literal_spans(derived):
         """Use the chosen slot boundaries so an exemption never crosses a filler."""
         definition = graph.definition(derived.ref)
-        nonlocal compound_spans
         slots = list(SLOTS.finditer(definition.text))
         if definition.kind == "lexical" and " " in definition.text and plain[derived.start:derived.end].casefold() != definition.text.casefold():
-            if compound_spans is None:
-                compound_spans = {
-                    (ref, doc[a].idx, doc[b - 1].idx + len(doc[b - 1].text))
-                    for ref, a, b, _ in matcher.inflected_dictionary_phrases(doc)
-                }
             # Inflection changes the head's spelling. Internal dependencies still
             # belong to the selected lexical Concept, as in its citation form.
-            if (derived.ref, derived.start, derived.end) in compound_spans:
+            if (derived.ref, derived.start, derived.end) in matched_compounds():
                 yield derived.start, derived.end
         is_verbal_skill = (
             definition.kind == "skill"

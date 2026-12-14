@@ -904,7 +904,9 @@ def test_compound_noun_matches_its_inflected_head_and_requires_the_plural(source
         result = propose_material_annotations(inventory, text, analysis=analysis, prepared=prepared)
         return [c for c in result.candidates if room in c.concept_refs and not c.issues]
 
-    assert any(plural in c.concept_refs for c in readings("changing", {room, plural}))
+    valid = readings("changing", {room, plural})
+    assert any(plural in c.concept_refs for c in valid)
+    assert not any(check.code == "word_form_unchecked" for c in valid for check in c.unchecked_checks)
     assert not readings("changing", {room})
     assert not readings("changed", {room, plural})
     assert not readings("changing", {room, plural}, attached=False)
@@ -935,10 +937,24 @@ def test_phrasal_verb_matches_inflected_head_with_attached_particle(source):
         result = propose_material_annotations(inventory, text, analysis=analysis, prepared=prepared)
         return [c for c in result.candidates if verb in c.concept_refs and not c.issues]
 
-    assert any(past in c.concept_refs for c in readings("up", "prt", {verb, past}))
+    valid = readings("up", "prt", {verb, past})
+    assert any(past in c.concept_refs for c in valid)
+    assert not any(check.code == "word_form_unchecked" for c in valid for check in c.unchecked_checks)
     assert not readings("up", "prt", {verb})
     assert not readings("up", "prep", {verb, past})
     assert not readings("out", "prt", {verb, past})
+
+    markup = "[picked up](concept:pick-up)"
+    for relation, morphology, checked in [
+        ("compound:prt", {"VerbForm": "Part"}, True),
+        ("compound:prt", {}, False),
+        ("prep", {"VerbForm": "Part"}, False),
+    ]:
+        analysis = facts("picked up",
+            picked={"pos": "VERB", "lemma": "pick", "morphology": morphology, "dependency": "root", "head_start": 0},
+            up={"pos": "ADP", "dependency": relation, "head_start": 0})
+        result = validate_template(inventory, markup, analysis=analysis)
+        assert ("word_form_unchecked" not in {c.code for c in result.unchecked_checks}) == checked
 
 
 @pytest.mark.parametrize("apostrophe", ["'", "’"])
