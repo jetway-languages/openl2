@@ -68,6 +68,7 @@ from .word_form_evidence import (
     italian_cardinal_evidence,
     separable_evidence,
     spanish_ordinal_evidence,
+    spanish_pronominal_evidence,
     verb_phrase_evidence,
 )
 
@@ -1154,12 +1155,14 @@ def _validate_annotation(
                                             and literal(citation[1], surface[right - start:].lstrip())):
                                         form_checked = True
                                     continue
-                                japanese_form = False
+                                variant_lemma = False
                                 if len(surface_tokens) == 1:
                                     pos = getattr(concept, "pos", None)
                                     if fact is not None:
-                                        japanese_form = language == "ja" and japanese_inflection(fact.data, expected_text, pos)
-                                        form_checked = japanese_form or _has_inflection_evidence(fact.data, alternatives, pos, language)
+                                        variant_lemma = language == "ja" and japanese_inflection(fact.data, expected_text, pos)
+                                        if language == "es" and pos == "verb" and expected_text.lower().endswith("se"):
+                                            variant_lemma = spanish_pronominal_evidence(fact.data, expected_text, analysis.tokens)
+                                        form_checked = variant_lemma or _has_inflection_evidence(fact.data, alternatives, pos, language)
                                         if not form_checked and language == "es" and pos == "numeral":
                                             form_checked = spanish_ordinal_evidence(fact.data, alternatives, analysis.tokens)
                                         if not form_checked and language in {"de", "nl"} and pos == "verb":
@@ -1171,7 +1174,7 @@ def _validate_annotation(
                                     if (not form_checked and language == "it" and pos is None
                                             and getattr(concept, "features", {}).get("closed_class") == "cardinal_number"):
                                         form_checked = italian_cardinal_evidence(analysis.tokens, alternatives, left, right)
-                                if (not japanese_form and literal_key(expected_token.text) != literal_key(realized.text)
+                                if (not variant_lemma and literal_key(expected_token.text) != literal_key(realized.text)
                                         and fact is not None
                                         and fact.data.lemma and literal_key(fact.lemma_) != literal_key(expected_token.text)):
                                     # German/Dutch separable verbs: Stanza may lemmatize the finite stem without

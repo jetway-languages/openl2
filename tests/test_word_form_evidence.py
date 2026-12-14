@@ -357,3 +357,45 @@ def test_short_spanish_ordinal_needs_a_following_masculine_singular_noun(lemma, 
     assert not checked(source, f"piso [{short}](concept:word)", f"piso {short}", noun, dict(token, head_start=0))
     assert not checked(source, f"[{short}](concept:word)", short, dict(token, head_start=0))
     assert not checked(inventory("es-mx", lemma, None), markup, text, token, noun)
+
+
+@pytest.mark.parametrize(
+    "pronoun,word,lemma,person,number",
+    [
+        ("Me", "levanto", "levantar", "1", "Sing"),
+        ("te", "bañas", "bañar", "2", "Sing"),
+        ("se", "despierta", "despertar", "3", "Sing"),
+        ("nos", "levantamos", "levantar", "1", "Plur"),
+        ("se", "bañan", "bañar", "3", "Plur"),
+    ],
+)
+def test_spanish_pronominal_citation_needs_the_agreeing_attached_clitic(pronoun, word, lemma, person, number):
+    source = inventory("es-mx", lemma + "se", "verb")
+    features = {"Person": person, "Number": number}
+    start = len(pronoun) + 1
+    pron = dict(text=pronoun, pos="PRON", dependency="expl:pv", head_start=start, morphology=features)
+    verb = dict(text=word, pos="VERB", lemma=lemma, dependency="root", head_start=start,
+                morphology=features | {"VerbForm": "Fin"})
+    text, markup = f"{pronoun} {word}", f"{pronoun} [{word}](concept:word)"
+    assert checked(source, markup, text, pron, verb)
+    if pronoun == "se":
+        assert checked(source, markup, text, dict(pron, morphology={"Person": person}), verb)
+    assert not checked(source, f"[{word}](concept:word)", word, dict(verb, head_start=0))
+    assert not checked(source, markup, text, pron, dict(verb, lemma="caminar"))
+    assert not checked(source, markup, text, pron, dict(verb, morphology=features))
+    assert not checked(source, markup, text, dict(pron, head_start=0), verb)
+    assert not checked(source, markup, text, dict(pron, dependency="obj"), verb)
+    assert not checked(source, markup, text, dict(pron, morphology=features | {"Person": "0"}), verb)
+    assert not checked(source, markup, text, dict(pron, morphology=features | {"Number": "Dual"}), verb)
+    assert not checked(source, markup, text, dict(pron, pos="DET"), verb)
+    assert not checked(inventory("it", lemma + "se", "verb"), markup, text, pron, verb)
+    assert not checked(inventory("es-mx", lemma + "se", "noun"), markup, text, pron, verb)
+
+
+def test_spanish_pronominal_form_cannot_borrow_a_different_object_pronoun():
+    source = inventory("es-mx", "levantarse", "verb")
+    features = {"Person": "1", "Number": "Sing"}
+    pron = dict(text="Te", pos="PRON", dependency="expl:pv", head_start=3, morphology=features)
+    verb = dict(text="levanto", pos="VERB", lemma="levantar", dependency="root", head_start=3,
+                morphology=features | {"VerbForm": "Fin"})
+    assert not checked(source, "Te [levanto](concept:word)", "Te levanto", pron, verb)

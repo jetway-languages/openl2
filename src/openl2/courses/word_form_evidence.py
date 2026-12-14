@@ -79,6 +79,28 @@ def spanish_ordinal_evidence(token: AnalysisToken, lemmas: Collection[str], toke
     )
 
 
+def spanish_pronominal_evidence(head: AnalysisToken, citation: str, tokens: Sequence[AnalysisToken]) -> bool:
+    """A Spanish pronominal infinitive such as levantarse can surface as me levanto."""
+    lemma = (head.lemma or "").lower()
+    if not (
+        head.pos == "VERB" and head.morphology.get("VerbForm") == "Fin"
+        and lemma.endswith(("ar", "er", "ir", "ír")) and citation.lower() == lemma + "se"
+    ):
+        return False
+    person, number = (head.morphology.get(key) for key in ("Person", "Number"))
+    clitic = {
+        ("1", "Sing"): "me", ("2", "Sing"): "te", ("3", "Sing"): "se",
+        ("1", "Plur"): "nos", ("2", "Plur"): "os", ("3", "Plur"): "se",
+    }.get((person, number))
+    return any(
+        token.pos == "PRON" and token.text.lower() == clitic
+        and token.dependency == "expl:pv" and token.head_start == head.start and token.end + 1 == head.start
+        and token.morphology.get("Person") == person
+        and (token.morphology.get("Number") == number or (clitic == "se" and "Number" not in token.morphology))
+        for token in tokens
+    )
+
+
 def _dutch_verb_stem(infinitive: str) -> str:
     stem = infinitive.removesuffix("en")
     if re.search(r"([^aeiou])\1$", stem):
