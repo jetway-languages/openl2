@@ -1,8 +1,9 @@
 task: cefr.a2.fr.verifier-un-site-et-son-compte
-outcome: consulter un site, vérifier un compte ou une ligne d'information et gérer son argent
+outcome: vérifier le départ et le prix d’un billet avant de payer
 level_outcome_refs:
 - find-predictable-everyday-information
 - manage-routine-social-and-service-exchanges
+- relay-practical-information
 lessons:
 - type: core
   title: Consulter un site et gérer son compte
@@ -78,39 +79,79 @@ lessons:
   - type: utterance
     id: FR-A2-VERIFIER_UN_SITE_ET_SO-E-02
     annotated_text: Le [cours](concept:fr-cours-enseignement) [existe](concept:fr-lex-exister) à [Lyon](concept:Lyon).
+- type: reading
+  name: choix-billet
+  title: Deux départs pour Lyon
+  instructions: A friend can spend at most €15 and must leave before noon. Read the two listings and recommend a departure.
+  passage:
+    annotated_text: '[Départ](concept:fr-depart) [à [dix](concept:dix) [heures](concept:une-heure)](concept:a-2) : [quinze](concept:quinze) [euros](concept:un-euro). [Paiement](concept:fr-paiement) [par carte](concept:fr-par-carte-paiement).
+
+      [Départ](concept:fr-depart) [à [treize](concept:treize) [[heures](concept:une-heure)](concept:fr-nom-pluriel-s)](concept:a-2) : [dix](concept:dix) [euros](concept:un-euro). [Paiement](concept:fr-paiement) [en espèces](concept:fr-en-especes-paiement).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: q1
+    question:
+      text: Which departure meets both requirements?
+      concept_occurrences: []
+    reference_answer:
+      text: The ten o’clock departure.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: q2
+    question:
+      text: Why does the cheaper service not work?
+      concept_occurrences: []
+    reference_answer:
+      text: It leaves at one, after noon.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: q3
+    question:
+      text: How must you pay for your choice?
+      concept_occurrences: []
+    reference_answer:
+      text: By card.
+      concept_occurrences: []
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
-    title: Vérifier un billet et un compte en ligne
-    setting: Vous aidez une amie à consulter un site de transport, vérifier son compte et préparer l'argent du billet.
-    character_name: Sophie
-    character_role: amie qui réserve un billet en ligne
-    partner_instructions: Ask if the website is simple, whether the account is ready, and how much the ticket costs.
-    opening_question: Le site est simple ?
-    annotated_text: Le [site](concept:fr-lex-site) [est](concept:fr-etre-copule) [simple](concept:fr-lex-simple) ?
+    title: Quel billet acheter ?
+    setting: A friend wants to go to Lyon before noon for €15 or less. The site offers a €15 departure at ten and a €10 one at one. Recommend a ticket and check how to pay.
+    character_name: Paul
+    character_role: ami qui cherche un billet
+    partner_instructions: You want the cheaper service at first. You have to leave in the morning. Ask whether the earlier departure is within your budget and whether the site takes cards.
+    opening_question: Le site annonce un billet à dix euros pour Lyon. On le prend ?
+    annotated_text: '[Le](concept:fr-article-le) [site](concept:fr-lex-site) [annonce](concept:fr-lex-annoncer) [un billet](concept:un-billet) à [dix](concept:dix) [euros](concept:un-euro) [pour [Lyon](concept:Lyon)](concept:fr-pour-ville-destination). [On](concept:fr-on-nous) [le](concept:fr-objet-le) [prend](concept:fr-prendre-objet) ?'
     goals:
-    - Confirmer les informations sur un site ou un compte.
-    - Indiquer le montant ou l'argent nécessaire pour le billet.
+    - Compare the departure times and recommend a ticket.
+    - Confirm the price and how to pay.
     example_scenario:
       id: S-RP-VERIFIER_UN_SITE_ET_SO
       title: ''
-      setting: Vous aidez une amie à consulter un site de transport, vérifier son compte et préparer l'argent du billet.
+      setting: A friend wants to go to Lyon before noon for €15 or less. The site offers a €15 departure at ten and a €10 one at one. Recommend a ticket and check how to pay.
       turns:
       - role: interlocutor
-        annotated_text: Le [site](concept:fr-lex-site) [est](concept:fr-etre-copule) [simple](concept:fr-lex-simple) ?
+        annotated_text: '[Le](concept:fr-article-le) [site](concept:fr-lex-site) [annonce](concept:fr-lex-annoncer) [un billet](concept:un-billet) à [dix](concept:dix) [euros](concept:un-euro) [pour [Lyon](concept:Lyon)](concept:fr-pour-ville-destination). [On](concept:fr-on-nous) [le](concept:fr-objet-le) [prend](concept:fr-prendre-objet) ?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Oui](concept:oui), le [site](concept:fr-lex-site) [est](concept:fr-etre-copule) [simple](concept:fr-lex-simple). Le [site](concept:fr-lex-site) [annonce](concept:fr-lex-annoncer) le [départ](concept:fr-depart).'
+        expect_annotated_text: '[[Le](concept:fr-article-le) départ](concept:fr-depart) [est](concept:fr-etre-copule) [à [treize](concept:treize) [[heures](concept:une-heure)](concept:fr-nom-pluriel-s)](concept:a-2). [Tu veux](concept:fr-vouloir-2s) [partir](concept:fr-partir-deplacement) [le matin](concept:le-matin) ?'
         concept_occurrences: []
         achieved_goals:
-        - Confirmer les informations sur un site ou un compte.
+        - Compare the departure times and recommend a ticket.
       - role: interlocutor
-        annotated_text: Le [compte](concept:fr-lex-compte) [est](concept:fr-etre-copule) [prêt](concept:fr-pret) pour le [billet](concept:un-billet) ?
+        annotated_text: '[Oui](concept:oui). [Il](concept:il) [y](concept:fr-pronom-y-lieu) [a](concept:fr-avoir-possession) [un](concept:un-article) [départ](concept:fr-depart) [à [dix](concept:dix) [heures](concept:une-heure)](concept:a-2) ?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Oui](concept:oui), le [compte](concept:fr-lex-compte) [est](concept:fr-etre-copule) [prêt](concept:fr-pret). Le [billet](concept:un-billet) [peut](concept:fr-pouvoir-lexical) [valoir](concept:fr-lex-valoir) [vingt](concept:vingt) [euros](concept:un-euro), [et](concept:et) [Anna](concept:Anna) [a](concept:fr-avoir-possession) [l''argent](concept:fr-lex-argent) pour le [billet](concept:un-billet).'
+        expect_annotated_text: '[Oui](concept:oui), [le](concept:fr-article-le) [billet](concept:un-billet) [est](concept:fr-etre-copule) à [quinze](concept:quinze) [euros](concept:un-euro). [Tu peux](concept:fr-pouvoir-tu) [payer](concept:fr-payer) [par carte](concept:fr-par-carte-paiement).'
         concept_occurrences: []
         achieved_goals:
-        - Indiquer le montant ou l'argent nécessaire pour le billet.
+        - Confirm the price and how to pay.
+      - role: interlocutor
+        annotated_text: '[D’accord](concept:d-accord), [je prends](concept:fr-prendre-je) [le](concept:fr-article-le) [billet](concept:un-billet) de [quinze](concept:quinze) [euros](concept:un-euro).'
+        concept_occurrences: []
