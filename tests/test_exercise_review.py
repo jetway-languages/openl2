@@ -644,3 +644,46 @@ def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path
     assert "Practice `original`" in pack_md
     assert pack_md.count("I _____.") == 1
     assert preview_task_walkthrough(doc, targets, **kwargs) == md
+
+
+def test_repeated_inferred_subject_needs_its_own_retrieval() -> None:
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "test", "language": "fr", "concept_sets": [
+            {"kind": "lexical", "name": "Subjects", "concepts": [
+                {"id": "vous", "text": "vous", "sense": "sujet"},
+            ]},
+            {"kind": "skill", "skill": {"type": "morphology"}, "name": "Names", "concepts": [
+                {"id": "name", "text": "vous vous appelez", "decomposition": "[vous](concept:vous) vous appelez"},
+            ]},
+        ],
+    }).compile()
+    targets = [{"ref": "concept:vous", "text": "vous"}, {"ref": "concept:name", "text": "vous vous appelez"}]
+    doc = TaskDocument.model_validate({
+        "task": "check-name", "outcome": "Ask a guest's name.",
+        "lessons": [{"type": "core", "title": "Comment vous vous appelez ?", "concepts": ["vous", "name"],
+            "exercises": [
+                {"type": "presentation", "id": "P1", "presentation_concepts": ["vous", "name"],
+                 "annotated_text": "Comment [vous vous appelez](concept:name) ?", "explanation": "Use both forms."},
+                {"type": "utterance", "id": "U1", "annotated_text": "[Vous vous appelez](concept:name) Thomas ?"},
+            ],
+        }],
+    })
+    first = preview_task_walkthrough(doc, targets, inventory=inventory)
+    assert "Repeated component" in first and "_____ vous appelez" not in first
+    assert "_____ Thomas ?" in first and "Missing target span" not in first
+    assert "`vous`: 1 intro · 0 authored practice" in first
+    assert first.count("No independent cloze found") == 1
+    doc.lessons[0].exercises.append(UtteranceExercise(type="utterance", id="U2", annotated_text="[Vous](concept:vous) êtes Anna ?"))
+    second = preview_task_walkthrough(doc, targets, inventory=inventory)
+    assert "`vous`: 1 intro · 1 practice" in second and "_____ êtes Anna ?" in second
+
+
+def test_authored_copy_still_shows_warning_but_does_not_count_as_practice() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "choose", "outcome": "Choose a box.",
+        "lessons": [{"type": "core", "title": "One box", "concepts": ["box"], "exercises": [
+            {"type": "utterance", "id": "U1", "annotated_text": "One [box](concept:box) or a box each?"},
+        ]}],
+    })
+    md = preview_task_walkthrough(doc, [{"ref": "concept:box", "text": "box"}])
+    assert "answer also visible" in md and "0 authored practice" in md and "No independent cloze" in md

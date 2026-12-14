@@ -88,6 +88,16 @@ examples, too, before changing the pattern. Rerender the pack to verify
 the resulting blanks and hints. Regular validation still checks where the
 pack belongs and whether its prerequisites have been taught.
 
+## When a word appears twice
+
+Try both the phrase and the individual word. In *Vous vous appelez Thomas ?*,
+hiding the first *vous* leaves the second one visible. Keep *vous vous appelez*
+together here, then check the subject in another sentence such as
+*_____ êtes Anna ?* The walkthrough counts the introduction and shows which
+component repeats. A prompt that gives away the answer earns no independent
+practice credit. Projected grammar blanks still need a reviewer to decide
+which words to hide.
+
 ## Following a target across levels
 
 In a course audit, find the target’s numeric ID in `context.targets`.

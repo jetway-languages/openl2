@@ -628,6 +628,20 @@ def recall_opportunities(
     return result
 
 
+def _covering_answer(part: RecallOpportunity, options: Sequence[RecallOpportunity]) -> str | None:
+    """Find a usable parent blank for a repeated inferred word, e.g. vous vous appelez."""
+    if part.source != "component" or not part.visible_answer or len(part.segments) != 1:
+        return None
+    left, right = part.segments[0]
+    for parent in options:
+        if parent.variable_answer or parent.visible_answer or len(parent.segments) != 1:
+            continue
+        a, b = parent.segments[0]
+        if a <= left and right <= b and parent.answer.casefold().count(part.answer.casefold()) > 1:
+            return parent.answer
+    return None
+
+
 def _recall_fields(exercise: TaskExercise, context: ExercisePreviewContext | None) -> list[PreviewField]:
     opportunities = recall_opportunities(exercise, context)
     fields: list[PreviewField] = []
@@ -648,6 +662,13 @@ def _recall_fields(exercise: TaskExercise, context: ExercisePreviewContext | Non
     cloze_parts: dict[str, list[str]] = {"authored": [], "inferred": [], "projected": []}
     hint_parts: list[str] = []
     for option in opportunities:
+        if parent := _covering_answer(option, opportunities):
+            fields.append(PreviewField(
+                label="Repeated component", audience="reviewer", source_path="annotated_text", format="inline_code",
+                text=f"Keep `{parent}` together. Blanking `{option.answer}` alone leaves a copy visible. "
+                "Check its recall in another sentence.",
+            ))
+            continue
         resolved_ref = option.ref
         target_info = focus_targets.get(resolved_ref) or catalog.get(resolved_ref) or {}
         concept_label = str(target_info.get("text") or resolved_ref)
@@ -1021,11 +1042,15 @@ def _format_surface_coverage_section(
         plain = _plain(exercise.text, exercise.annotated_text).strip().casefold()
         options = recall_opportunities(exercise, context)
         key = exercise.id or str(index + 1)
-        refs = {o.ref for o in options}
+        # An example can introduce a word even when another copy gives away
+        # the answer. Such prompts cannot prove independent retrieval.
+        present = {o.ref for o in options}
         if exercise.type == "presentation":
-            for ref in {resolve_ref(raw) for raw in exercise.presentation_concepts} - refs:
+            for ref in {resolve_ref(raw) for raw in exercise.presentation_concepts} - present:
                 missing.setdefault(ref, []).append(key)
-        for option in options:
+        usable = [o for o in options if o.variable_answer or not o.visible_answer]
+        refs = present if exercise.type == "presentation" else {o.ref for o in usable}
+        for option in usable:
             evidence.setdefault(option.ref, []).append((exercise, key, option))
             if not option.whole_response and not option.variable_answer:
                 answers.setdefault(option.prompt.casefold(), set()).add(option.answer.casefold())
