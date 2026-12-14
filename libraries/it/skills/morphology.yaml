@@ -1940,3 +1940,43 @@ concept_sets:
     text: piacevano
     sense: imperfetto di piacere con soggetto plurale, non con la persona che prova gradimento
     realizes_concept: piacere-gradimento
+- name: Condizionale passato
+  kind: skill
+  skill:
+    type: morphology
+    name: Condizionale passato
+    description: Esprimere un’intenzione non realizzata con il condizionale di avere o essere e un participio passato.
+  concepts:
+  - id: condizionale-passato
+    text: avrei/sarei <participio passato>
+    sense: esprime un desiderio o un’intenzione non realizzata nel passato con il condizionale passato
+    pattern: part -[aux]-> aux_cnd; aux_cnd << part
+    aux_cnd: sarei/saresti/sarebbe/saremmo/sareste/sarebbero/avrei/avresti/avrebbe/avremmo/avreste/avrebbero
+    part: <VERB, VerbForm=Part>
+    practice:
+    - aux_cnd
+    - part
+    slots:
+      participio passato: part
+    aliases:
+    - condizionale-e-periodo-ipotetico-4616415a2d.condizionale-passato
+- name: Trapassato prossimo
+  kind: skill
+  skill:
+    type: morphology
+    name: Trapassato prossimo
+    description: Indicare un fatto anteriore a un altro fatto passato usando l’imperfetto dell’ausiliare e il participio passato.
+  concepts:
+  - id: trapassato-prossimo
+    text: aveva/era <participio passato>
+    sense: descrive un’azione compiuta prima di un altro momento di riferimento nel passato usando il trapassato prossimo
+    pattern: part -[aux]-> imp_aux; imp_aux << part
+    imp_aux: <AUX, lemma=avere|essere, Tense=Imp>
+    part: <VERB, VerbForm=Part>
+    practice:
+    - imp_aux
+    - part
+    slots:
+      participio passato: part
+    aliases:
+    - narrazione-al-passato-e-subordinate-implicite-109b1a9b86.trapassato-prossimo

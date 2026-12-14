@@ -4,18 +4,15 @@ concept_sets:
   skill:
     type: syntax
     name: Soggetto e copula
-    description: Collegare soggetti espliciti, copule e ausiliari ai predicati della frase italiana.
+    description: Dire chi è qualcuno o da dove viene, scegliendo una forma verbale che concorda con la persona. Il soggetto può rimanere sottinteso.
   concepts:
   - id: it-soggetto-copula
-    sense: collega soggetto, copula e ausiliare al predicato nella frase italiana
+    text: <soggetto> <copula/ausiliare> <predicato>
+    sense: accorda il verbo con la persona di cui si parla
     pattern:
       any_of:
       - pred -[cop|aux|aux:pass]-> be
       - pred -[nsubj|nsubj:pass]-> subj
-    pred: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|DET>
-    be: <AUX|VERB>
-    subj: <NOUN|PROPN|PRON|DET|NUM|ADJ|VERB>
-    text: <soggetto> <copula/ausiliare> <predicato>
     practice:
     - subj
     - be
@@ -24,92 +21,91 @@ concept_sets:
       soggetto: subj
       copula/ausiliare: be
       predicato: pred
+    pred: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|DET>
+    be: <AUX|VERB>
+    subj: <NOUN|PROPN|PRON|DET|NUM|ADJ|VERB>
 - name: Complementi obliqui e modificatori nominali
   kind: skill
   skill:
     type: syntax
     name: Complementi obliqui e modificatori nominali
-    description: Collegare complementi preposizionali, temporali, avverbiali e modificatori nominali alle proposizioni e ai nomi.
+    description: Completare una frase con un dettaglio, per esempio di luogo o di tempo, scegliendo quale elemento precisare.
   concepts:
   - id: it-complemento-obliquo
-    sense: collega complementi obliqui, di tempo, di luogo, avverbi e apposizioni al verbo o al nome
-    pattern: head -[obl|nmod|appos|advmod|compound]-> dep
-    head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM>
-    dep: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
     text: <verbo> <complemento obliquo>
+    sense: aggiunge dettagli di luogo, tempo o modo al fatto o al nome descritto
+    pattern: head -[obl|nmod|appos|advmod|compound]-> dep
     practice:
     - head
     - dep
     slots:
       verbo: head
       complemento obliquo: dep
+    head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM>
+    dep: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
 - name: Oggetto e complementi del verbo
   kind: skill
   skill:
     type: syntax
     name: Oggetto e complementi del verbo
-    description: Collegare oggetti diretti, pronomi clitici indiretti e complementi infinitivi o frasali ai verbi.
+    description: Precisare su chi o su che cosa ricade l’azione. Con un nome, l’oggetto diretto segue di solito il verbo.
   concepts:
   - id: it-oggetto-verbo
-    sense: collega oggetto diretto, complemento indiretto e complementi verbali al verbo
-    pattern: verb -[obj|iobj|xcomp|ccomp|expl]-> arg
-    verb: <VERB|AUX|ADJ>
-    arg: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM|DET>
     text: <verbo> <oggetto>
+    sense: indica chi o che cosa è coinvolto nell’azione espressa dal verbo
+    pattern: verb -[obj|iobj|xcomp|ccomp|expl]-> arg
     practice:
-    - verb
     - arg
     slots:
       verbo: verb
       oggetto: arg
+    verb: <VERB|AUX|ADJ>
+    arg: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM|DET>
 - name: Determinanti e aggettivi
   kind: skill
   skill:
     type: syntax
     name: Determinanti e aggettivi
-    description: Collegare articoli, possessivi, dimostrativi, numerali e aggettivi attributivi ai nomi.
+    description: Formare un gruppo nominale scegliendo il determinante e, quando serve, un aggettivo che concordi con il nome.
   concepts:
   - id: it-determinanti-modificatori
-    sense: collega articoli, dimostrativi, possessivi, numerali e aggettivi attributivi al nome
+    text: <determinante> <nome> <aggettivo>
+    sense: precisa il nome con una parola che lo identifica o lo descrive
     pattern:
       any_of:
       - noun -[det|det:poss|nummod]-> d
       - noun -[amod]-> adj
-    noun: <NOUN|PROPN|PRON|ADJ|NUM|VERB|INTJ|ADV>
-    d: <DET|PRON|NUM>
-    adj: <ADJ|VERB|NOUN>
-    text: <determinante> <nome> <aggettivo>
     practice:
     - d
-    - noun
     - adj
     slots:
       determinante: d
       nome: noun
       aggettivo: adj
+    noun: <NOUN|PROPN|PRON|ADJ|NUM|VERB|INTJ|ADV>
+    d: <DET|PRON|NUM>
+    adj: <ADJ|VERB|NOUN>
 - name: Coordinazione di elementi e frasi
   kind: skill
   skill:
     type: syntax
     name: Coordinazione di elementi e frasi
-    description: Collegare parole o proposizioni coordinate con una congiunzione o una virgola.
+    description: Collegare due elementi con una congiunzione adatta, per esempio e per aggiungere e o per offrire una scelta.
   concepts:
   - id: it-coordinazione
-    sense: collega parole o proposizioni coordinate nella frase italiana
+    text: <elemento> e/o/ma <elemento>
+    sense: unisce parole o frasi sullo stesso piano
     pattern:
       any_of:
       - head -[conj]-> dep
       - dep -[cc]-> cconj
+    practice:
+    - cconj
+    slots:
+      elemento: dep
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|INTJ>
     dep: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM>
     cconj: <CCONJ>
-    text: <elemento> e/o/ma <elemento>
-    practice:
-    - head
-    - cconj
-    - dep
-    slots:
-      elemento: dep
 - name: Articolo con possessivi e parentela
   kind: skill
   skill:
@@ -217,53 +213,13 @@ concept_sets:
     - inf
     slots:
       infinito: inf
-- name: Pronomi relativi indiretti e forma passiva
+- name: Forma passiva con essere e venire
   kind: skill
   skill:
     type: syntax
-    name: Pronomi relativi indiretti e forma passiva
-    description: Collegare proposizioni con preposizione più cui e dove, e formare frasi passive con essere e venire.
+    name: Forma passiva con essere e venire
+    description: Presentare un’azione dal punto di vista di chi la riceve. Scegliere essere o venire e accordare il participio con il soggetto.
   concepts:
-  - id: relativo-preposizione-cui
-    text: <nome> in/con/di/a cui <frase>
-    sense: introduce una proposizione relativa indiretta usando una preposizione seguita da cui
-    pattern:
-      any_of:
-      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> in_p; head << in_p; in_p << cui_p
-      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> con_p; head << con_p; con_p << cui_p
-      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> di_p; head << di_p; di_p << cui_p
-      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> a_p; head << a_p; a_p << cui_p
-      - head -[acl:relcl]-> verb; verb -[obl]-> cui_p; cui_p -[case]-> per_p; head << per_p; per_p << cui_p
-    head: <NOUN|PROPN>
-    in_p: in
-    con_p: con
-    di_p: di
-    a_p: a
-    per_p: per
-    cui_p: cui
-    verb: <VERB|ADJ|NOUN>
-    practice:
-    - in_p
-    - con_p
-    - di_p
-    - a_p
-    - per_p
-    - cui_p
-    slots:
-      nome: head
-      frase: verb
-  - id: relativo-dove
-    text: <luogo> dove <frase>
-    sense: identifica un luogo mediante una proposizione relativa introdotta da dove
-    pattern: place -[acl:relcl]-> verb; verb -[advmod]-> dove_w; place << dove_w; dove_w << verb
-    place: <NOUN|PROPN>
-    dove_w: dove
-    verb: <VERB|ADJ|NOUN>
-    practice:
-    - dove_w
-    slots:
-      luogo: place
-      frase: verb
   - id: passivo-essere
     text: <soggetto> essere <participio passato>
     sense: forma una frase passiva con essere e un participio passato concordato
@@ -291,6 +247,8 @@ concept_sets:
     state_p: state
     aux_p: <AUX, lemma=essere>
     part: <VERB, VerbForm=Part>
+    aliases:
+    - pronomi-relativi-indiretti-e-forma-passiva-e93182aa87.passivo-essere
   - id: passivo-venire
     text: <soggetto> venire <participio passato>
     sense: forma una frase passiva dinamica nei tempi semplici usando venire e un participio passato concordato
@@ -312,3 +270,5 @@ concept_sets:
     vengono_v: vengono
     aux_v: <AUX, lemma=venire>
     part: <VERB, VerbForm=Part>
+    aliases:
+    - pronomi-relativi-indiretti-e-forma-passiva-e93182aa87.passivo-venire
