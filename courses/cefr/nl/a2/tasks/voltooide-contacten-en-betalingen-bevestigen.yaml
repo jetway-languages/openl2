@@ -6,7 +6,7 @@ level_outcome_refs:
 lessons:
 - type: core
   title: Ik heb Anna opgebeld.
-  introduction: You already know `ik heb gewerkt` and `ik heb gekookt`. Use the same frame to report a completed call or payment.
+  introduction: A colleague is about to call someone you’ve already spoken to. Use `ik heb` with the completed action to explain which jobs you’ve done.
   concepts:
   - call-opbellen
   - participle-d
@@ -170,21 +170,49 @@ lessons:
           end: 20
           text: opgebeld
     - role: colleague
-      annotated_text: '[Thomas](concept:name-thomas)?'
-    - role: learner
-      expect_annotated_text: '[Ik heb [ge[antwoord](concept:answer-respond)](concept:participle-existing-td)](concept:ik-heb-2).'
-    - role: colleague
-      annotated_text: '[Tien](concept:tien) [euro](concept:de-euro)?'
-    - role: learner
-      expect_annotated_text: Ik heb [tien](concept:tien) [euro](concept:de-euro) [[betaal](concept:payment-pay)d](concept:participle-no-ge).
+      annotated_text: Ik [kan](concept:kunnen-ability) [Thomas](concept:name-thomas) [bellen](concept:bellen).
       concept_occurrences:
-      - concept_ref: ik-heb-2
+      - concept_ref: kunnen-infinitive
+        segments:
+        - start: 3
+          end: 6
+          text: kan
+        - start: 14
+          end: 20
+          text: bellen
+      - concept_ref: kunnen-ik
         segments:
         - start: 0
           end: 6
-          text: Ik heb
+          text: Ik kan
+    - role: learner
+      expect_annotated_text: '[Nee](concept:nee), [ik heb [ge[antwoord](concept:answer-respond)](concept:participle-existing-td)](concept:ik-heb-2).'
+    - role: colleague
+      annotated_text: Ik [kan](concept:kunnen-ability) [tien](concept:tien) [euro](concept:de-euro) [betalen](concept:payment-pay).
+      concept_occurrences:
+      - concept_ref: kunnen-infinitive
+        segments:
+        - start: 3
+          end: 6
+          text: kan
         - start: 17
           end: 24
+          text: betalen
+      - concept_ref: kunnen-ik
+        segments:
+        - start: 0
+          end: 6
+          text: Ik kan
+    - role: learner
+      expect_annotated_text: '[Nee](concept:nee), ik heb [tien](concept:tien) [euro](concept:de-euro) [[betaal](concept:payment-pay)d](concept:participle-no-ge).'
+      concept_occurrences:
+      - concept_ref: ik-heb-2
+        segments:
+        - start: 5
+          end: 11
+          text: ik heb
+        - start: 22
+          end: 29
           text: betaald
     - role: colleague
       annotated_text: '[Dank je](concept:dank je).'
