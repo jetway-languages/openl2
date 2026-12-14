@@ -16,6 +16,7 @@ from openl2.courses.construction_matching import lexical_citation_head
 from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.dependency_patterns import match_dependencies, match_exported_matcher_definition
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
+from openl2.courses.learning_units import placeholder_ranges
 from openl2.courses.libraries import load_library, validate_skill_examples
 from openl2.courses.linguistic_analysis import AnalysisToken, AnalyzerIdentity, LinguisticAnalysis, udpipe_analyses
 from openl2.courses.passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
@@ -54,6 +55,90 @@ def _ud_sentence(text: str, specs: list[tuple[str, str, str, dict[str, str], str
             )
         )
     return LinguisticAnalysis(text=text, tokens=tokens, provenance="udpipe:en:ud2")
+
+
+@pytest.fixture(scope="module")
+def english_graph():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "en")
+    return ProviderGraph(source.compile())
+
+
+def test_embedded_why_keeps_recipient_separate_from_statement(english_graph):
+    concept = english_graph.concepts[english_graph.resolve_ref("embedded-why-statement-order")]
+    text = "ask her why the bill is different"
+    ranges = placeholder_ranges(concept.text, text, language="en")
+    assert ranges is not None
+    assert [text[a:b] for a, b in ranges] == ["her", "the bill is different"]
+
+
+@pytest.fixture(scope="module")
+def english_patterns(english_graph):
+    graph = english_graph
+
+    def matches(analysis, *slugs):
+        return {
+            slug for slug in slugs
+            if match_dependencies(
+                graph.resolve_ref(slug), graph.concepts[graph.resolve_ref(slug)],
+                None, analysis, None, set(), language="en",
+            )
+        }
+
+    return matches
+
+
+@pytest.mark.parametrize("condition_first", [True, False])
+def test_second_conditional_distinguishes_clause_order(english_patterns, condition_first):
+    condition = [
+        ("if", "if", "SCONJ", {}, "mark", "had"),
+        ("I", "I", "PRON", {}, "nsubj", "had"),
+        ("had", "have", "VERB", {"Tense": "Past"}, "advcl", "help"),
+        ("time", "time", "NOUN", {}, "obj", "had"),
+    ]
+    result = [
+        ("she", "she", "PRON", {}, "nsubj", "help"),
+        ("would", "would", "AUX", {}, "aux", "help"),
+        ("help", "help", "VERB", {}, "root", "help"),
+    ]
+    tokens = condition + result if condition_first else result + condition
+    words = [t[0] for t in tokens]
+    analysis = _ud_sentence(" ".join(words), [(*t[:-1], words.index(t[-1])) for t in tokens])
+    first, last = "second-conditional-if", "second-conditional-would-could"
+    assert english_patterns(analysis, first, last) == {first if condition_first else last}
+
+
+@pytest.mark.parametrize("marker", ["Although", "Though", "Even though"])
+def test_concession_practices_the_chosen_marker(english_patterns, marker):
+    offset = int(marker == "Even though")
+    words = [("Even", "even", "ADV", {}, "advmod", 4)] if offset else []
+    conjunction = marker.split()[-1]
+    analysis = _ud_sentence(f"{marker} it was late she called", words + [
+        (conjunction, conjunction.lower(), "SCONJ", {}, "mark", 3 + offset),
+        ("it", "it", "PRON", {}, "nsubj", 3 + offset),
+        ("was", "be", "AUX", {}, "cop", 3 + offset),
+        ("late", "late", "ADJ", {}, "advcl", 5 + offset),
+        ("she", "she", "PRON", {}, "nsubj", 5 + offset),
+        ("called", "call", "VERB", {}, "root", 5 + offset),
+    ])
+    plain, emphatic = "concession-although", "concession-even-though"
+    assert english_patterns(analysis, plain, emphatic) == {emphatic if offset else plain}
+
+
+@pytest.mark.parametrize("progressive", [False, True])
+def test_duration_marker_does_not_turn_a_progressive_into_simple_perfect(english_patterns, progressive):
+    verb = "waiting" if progressive else "waited"
+    head = 3 if progressive else 2
+    prefix = "She has been" if progressive else "She has"
+    auxiliary = [("been", "be", "AUX", {"VerbForm": "Part", "Tense": "Past"}, "aux", head)] if progressive else []
+    analysis = _ud_sentence(f"{prefix} {verb} for hours", [
+        ("She", "she", "PRON", {}, "nsubj", head),
+        ("has", "have", "AUX", {"Tense": "Pres"}, "aux", head),
+        *auxiliary,
+        (verb, "wait", "VERB", {"VerbForm": "Part", "Tense": "Pres" if progressive else "Past"}, "root", head),
+        ("for", "for", "ADP", {}, "case", head + 2),
+        ("hours", "hour", "NOUN", {}, "obl", head),
+    ])
+    assert bool(english_patterns(analysis, "duration-for-perfect")) is (not progressive)
 
 
 @pytest.mark.parametrize(("specs", "expected"), [

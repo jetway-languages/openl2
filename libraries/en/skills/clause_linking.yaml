@@ -291,21 +291,22 @@ concept_sets:
     description: Report or embed why-, wh-, and if/whether-questions using statement word order.
   concepts:
   - id: embedded-why-statement-order
-    text: ask/tell someone why <statement>
+    text: ask/tell <person> why <statement>
     sense: ask or tell someone the reason, using statement order after why in the embedded question
     pattern:
       any_of:
       - report -[iobj|obj]-> recipient; report -[ccomp]-> pred; pred -[advmod]-> reason; report << recipient; recipient << reason; reason << pred
       - report -[iobj|obj]-> recipient; report -[obj]-> reason; reason -[advcl:relcl|ccomp]-> pred; report << recipient; recipient << reason; reason << pred
-    report: <VERB, lemma=ask|tell>
-    recipient: <PRON|NOUN|PROPN>
-    reason: why
-    pred: <VERB|AUX|ADJ|NOUN|ADV>
     practice:
     - reason
     - pred
     slots:
+      person: recipient
       statement: pred
+    report: <VERB, lemma=ask|tell>
+    recipient: <PRON|NOUN|PROPN>
+    reason: why
+    pred: <VERB|AUX|ADJ|NOUN|ADV>
   - id: embedded-if-whether-question
     text: ask/know if/whether <statement>
     sense: embed a yes/no question using if or whether with statement word order
@@ -353,14 +354,8 @@ concept_sets:
     sense: state an imaginary or unlikely present/future condition and its hypothetical result
     pattern:
       any_of:
-      - main -[advcl]-> cond; cond -[mark]-> if_word; main -[nsubj]-> subj; main -[aux]-> would_m
-      - main -[advcl]-> cond; cond -[mark]-> if_word; main -[nsubj]-> subj; main -[aux]-> could_m
-    if_word: if
-    cond: <VERB|AUX|ADJ|NOUN, Tense=Past>
-    subj: <NOUN|PROPN|PRON>
-    would_m: would
-    could_m: could
-    main: <VERB|AUX|ADJ|NOUN>
+      - main -[advcl]-> cond; cond -[mark]-> if_word; main -[nsubj]-> subj; main -[aux]-> would_m; if_word << cond; cond << main
+      - main -[advcl]-> cond; cond -[mark]-> if_word; main -[nsubj]-> subj; main -[aux]-> could_m; if_word << cond; cond << main
     practice:
     - if_word
     - cond
@@ -371,6 +366,12 @@ concept_sets:
       subject: subj
       past: cond
       verb: main
+    if_word: if
+    cond: <VERB|AUX|ADJ|NOUN, Tense=Past>
+    subj: <NOUN|PROPN|PRON>
+    would_m: would
+    could_m: could
+    main: <VERB|AUX|ADJ|NOUN>
   - id: second-conditional-would-could
     text: <subject> would/could <verb> if <clause>
     sense: state a hypothetical result followed by its if-condition
@@ -444,14 +445,14 @@ concept_sets:
     pattern:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> although_c
-      - main -[advcl]-> sub; sub -[mark]-> though_c
+      - main -[advcl]-> sub; sub -[mark]-> though_c; ! sub -[advmod]-> even
+    practice:
+    - although_c
+    - though_c
     main: <VERB|AUX|ADJ|NOUN>
     although_c: although
     though_c: though
     sub: <VERB|AUX|ADJ|NOUN>
-    practice:
-    - although_c
-    - though_c
   - id: concession-even-though
     text: even though <clause>, <clause>
     sense: introduce an emphatic concession contrasting with the main clause

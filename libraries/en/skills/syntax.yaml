@@ -1052,10 +1052,6 @@ concept_sets:
     text: have/has <past participle> for <duration>
     sense: state how long an action or state has lasted up to now
     pattern: verb -[aux]-> have_aux; verb -[obl]-> dur; dur -[case]-> for_prep; for_prep << dur
-    have_aux: <AUX, lemma=have, Tense=Pres>
-    verb: <VERB, VerbForm=Part>
-    for_prep: for
-    dur: <NOUN, lemma=second|minute|hour|day|week|month|year|decade|century|time|while|age|night|morning|afternoon|evening|summer|winter|spring|autumn|fall|semester|term>
     practice:
     - have_aux
     - verb
@@ -1063,14 +1059,14 @@ concept_sets:
     slots:
       past participle: verb
       duration: dur
+    have_aux: <AUX, lemma=have, Tense=Pres>
+    verb: <VERB, VerbForm=Part, Tense=Past>
+    for_prep: for
+    dur: <NOUN, lemma=second|minute|hour|day|week|month|year|decade|century|time|while|age|night|morning|afternoon|evening|summer|winter|spring|autumn|fall|semester|term>
   - id: starting-point-since
     text: have/has <past participle> since <point in time>
     sense: state the starting point of an action or state continuing up to now
     pattern: verb -[aux]-> have_aux; verb -[obl]-> point; point -[case]-> since_prep; since_prep << point
-    have_aux: <AUX, lemma=have, Tense=Pres>
-    verb: <VERB, VerbForm=Part>
-    since_prep: since
-    point: <NOUN|PROPN|NUM>
     practice:
     - have_aux
     - verb
@@ -1078,19 +1074,23 @@ concept_sets:
     slots:
       past participle: verb
       point in time: point
+    have_aux: <AUX, lemma=have, Tense=Pres>
+    verb: <VERB, VerbForm=Part, Tense=Past>
+    since_prep: since
+    point: <NOUN|PROPN|NUM>
   - id: already-perfect
     text: have/has already <past participle>
     sense: emphasize that an action has happened sooner than expected
     pattern: verb -[aux]-> have_aux; verb -[advmod]-> already_adv; have_aux << already_adv
-    have_aux: <AUX, lemma=have, Tense=Pres>
-    already_adv: already
-    verb: <VERB, VerbForm=Part>
     practice:
     - have_aux
     - already_adv
     - verb
     slots:
       past participle: verb
+    have_aux: <AUX, lemma=have, Tense=Pres>
+    already_adv: already
+    verb: <VERB, VerbForm=Part, Tense=Past>
   - id: yet-perfect
     text: haven't/hasn't <past participle> yet
     sense: indicate that an expected action has not happened up to now
@@ -1100,12 +1100,6 @@ concept_sets:
       - verb -[aux]-> has_aux; verb -[advmod]-> nt_neg; verb -[advmod]-> yet_adv; verb << yet_adv
       - verb -[aux]-> have_aux; verb -[advmod]-> not_neg; verb -[advmod]-> yet_adv; verb << yet_adv
       - verb -[aux]-> has_aux; verb -[advmod]-> not_neg; verb -[advmod]-> yet_adv; verb << yet_adv
-    have_aux: have
-    has_aux: has
-    nt_neg: n't
-    not_neg: not
-    verb: <VERB, VerbForm=Part>
-    yet_adv: yet
     practice:
     - have_aux
     - has_aux
@@ -1115,6 +1109,12 @@ concept_sets:
     - yet_adv
     slots:
       past participle: verb
+    have_aux: have
+    has_aux: has
+    nt_neg: n't
+    not_neg: not
+    verb: <VERB, VerbForm=Part, Tense=Past>
+    yet_adv: yet
 - name: Gerunds and extended relative clauses
   kind: skill
   skill:
