@@ -579,6 +579,41 @@ def test_repeat_in_unspaced_script_requires_a_separate_realization() -> None:
     embedded = UtteranceExercise(type="utterance", annotated_text="[はじめまして](concept:greet)。私[は](concept:topic)学生です。")
     assert all(option.visible_answer for option in recall_opportunities(repeated, None))
     assert not any(option.visible_answer for option in recall_opportunities(embedded, None))
+    assert not any(option.written_cue for option in recall_opportunities(embedded, None))
+
+
+@pytest.mark.parametrize("projected", [False, True])
+def test_han_inside_a_word_is_a_possible_written_cue(projected) -> None:
+    doc = TaskDocument.model_validate({
+        "task": "charge", "outcome": "Explain why a device stopped working.",
+        "lessons": [{"type": "core", "title": "Battery", "concepts": ["power"], "exercises": [
+            {"type": "utterance", "id": "u1", "annotated_text": "电脑没有[电](concept:power)了。"},
+        ]}],
+    })
+    target = {"ref": "concept:power", "text": "电"}
+    if projected:
+        target["skill"] = {"type": "syntax"}
+    blind, _, key = preview_task_walkthrough(doc, [target]).partition("**Targets (")
+    assert "电脑没有_____" not in blind
+    assert "same characters" in key.partition("## Core")[0]
+    assert "same characters" in key.partition("## Core")[2]
+    assert "Practice `u1`" in key
+    assert "answer also visible" not in key
+
+
+def test_prefer_a_fresh_prompt_to_a_kanji_cue_with_a_different_reading() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "read", "outcome": "Say what you read.",
+        "lessons": [{"type": "core", "title": "Books", "concepts": ["book"], "exercises": [
+            {"type": "utterance", "id": "u1", "annotated_text": "日本語の[本](concept:book)を読みます。"},
+            {"type": "utterance", "id": "u2", "annotated_text": "この[本](concept:book)を読みます。"},
+        ]}],
+    })
+    target = {"ref": "concept:book", "text": "本"}
+    blind, _, key = preview_task_walkthrough(doc, [target]).partition("**Targets (")
+    assert "この_____を読みます" in blind
+    assert "Practice `u2`" in key
+    assert "same characters" in key
 
 
 def test_unspaced_predicate_with_inferred_practice_roles(monkeypatch) -> None:

@@ -40,6 +40,8 @@ REALIZATION_WALKTHROUGH_NOTE = (
 )
 
 _HAN_KANA_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]")
+_HAN_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]")
+_WRITTEN_CUE_NOTE = "The same characters appear elsewhere. Check whether they give away the answer"
 _WORD_CHAR_RE = re.compile(r"\w", re.UNICODE)
 _SPACE_DELIMITED_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ\u0100-\u024F\u0370-\u03FF\u0400-\u04FF0-9]")
 
@@ -295,6 +297,17 @@ class RecallOpportunity:
             return True
         return len(self.segments) == 1 and bool(
             re.search(r"(?<!\w)" + re.escape(self.answer) + r"(?!\w)", self.prompt, re.IGNORECASE)
+        )
+
+    @property
+    def written_cue(self) -> bool:
+        # 电 in 电脑 can supply the spelling of 电. Kanji in a compound
+        # may have a different reading, so this isn't a second realization.
+        return (
+            len(self.segments) == 1
+            and self.answer in self.prompt
+            and bool(_HAN_RE.search(self.answer))
+            and not self.visible_answer
         )
 
 
@@ -687,6 +700,8 @@ def _recall_fields(exercise: TaskExercise, context: ExercisePreviewContext | Non
             sample = f"Full-utterance production (`{answer_text}` covers all word tokens)"
         else:
             sample = f"`{cloze_sentence}` (blanked target: `{answer_text}`)"
+        if option.written_cue:
+            sample += f". {_WRITTEN_CUE_NOTE}"
         group = cloze_parts[option.blank_source]
         if sample not in group:
             group.append(sample)
@@ -1115,7 +1130,7 @@ def _format_surface_coverage_section(
         exercise, key, example = min(options, key=lambda row: (
             row[0].type == "presentation",
             _plain(row[0].text, row[0].annotated_text).strip().casefold() in introductions,
-            row[2].visible_answer, row[2].whole_response, row[2].source == "analysis",
+            row[2].visible_answer, row[2].whole_response, row[2].written_cue, row[2].source == "analysis",
         ))
         origin = "Reuse presentation" if exercise.type == "presentation" else "Practice"
         if example.variable_answer:
@@ -1128,12 +1143,12 @@ def _format_surface_coverage_section(
                 cue = f"Projected blank · `{example.prompt}` → `{example.answer}`"
                 if example.visible_answer:
                     cue += ". This projection leaves the answer visible"
-                elif example.prompt not in prompts:
+                elif not example.written_cue and example.prompt not in prompts:
                     prompts.append(example.prompt)
         elif example.whole_response:
             cue = f"whole response `{example.answer}` needs a meaning cue or a partner turn"
         else:
-            if example.prompt not in prompts:
+            if not example.written_cue and example.prompt not in prompts:
                 prompts.append(example.prompt)
             cue = f"`{example.prompt}` → `{example.answer}`"
             others = answers[example.prompt.casefold()] - {example.answer.casefold()}
@@ -1142,6 +1157,8 @@ def _format_surface_coverage_section(
                 cue += ". Give a meaning cue or accept alternatives"
             if example.visible_answer:
                 cue += ". Answer also visible in the prompt"
+        if example.written_cue:
+            cue += f". {_WRITTEN_CUE_NOTE}"
         skill = context.focus_targets.get(resolved, {}).get("skill")
         if isinstance(skill, dict) and skill.get("type") == "word_order":
             cue += ". Check whether the activity asks for ordering or recall"

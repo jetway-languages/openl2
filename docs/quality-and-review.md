@@ -98,6 +98,14 @@ component repeats. A prompt that gives away the answer earns no independent
 practice credit. Projected grammar blanks still need a reviewer to decide
 which words to hide.
 
+In Chinese and Japanese, check the writing as well as the word boundaries.
+In *电脑没有_____了*, the first character of *电脑* gives the learner the
+spelling of *电*. Try *手机没有_____了* instead. The walkthrough flags
+these clues and looks for another prompt for blind review. Keep useful
+collocations in the introduction. A shared character alone tells you little
+about pronunciation. For example, *本* sounds different in *日本語* and
+when it means “book.”
+
 ## Following a target across levels
 
 In a course audit, find the target’s numeric ID in `context.targets`.
