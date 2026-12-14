@@ -182,15 +182,22 @@ concept_sets:
     godan: <VERB, form_from_lemma=-う:+おう|-く:+こう|-ぐ:+ごう|-す:+そう|-つ:+とう|-ぬ:+のう|-ぶ:+ぼう|-む:+もう|-る:+ろう>
     display_text: <動詞>よう／おう
   - id: ja-verb-imperative
-    text: 動詞＋ろ／な（命令・禁止形）
+    text: 動詞の命令形・辞書形＋な（禁止）
     sense: 相手に行動を直接命じる命令形と行動を禁じる禁止形
-    pattern: verb
+    pattern:
+      any_of:
+      - verb
+      - base -[mark]-> na; base << na
     practice:
     - verb
+    - base
+    - na
     slots:
       動詞: verb
     verb: <VERB, Mood=Imp>
-    display_text: <動詞>ろ／な
+    display_text: <動詞>の命令形／辞書形＋な
+    base: <VERB, form_regex=/^.*[うくぐすつぬぶむる]$/>
+    na: <PART, form_regex=/^な$/>
 - name: 態（受身・使役・使役受身）
   kind: skill
   skill:
@@ -321,19 +328,14 @@ concept_sets:
     slots:
       動詞連用形: stem
   - id: ja-keigo-kenjougo
-    text: お＋動詞連用形＋する／いたす（謙譲語）
+    text: お＋動詞連用形／ご＋漢語名詞＋する・いたす（謙譲語）
     sense: 自分の動作をへりくだって相手への敬意を示す謙譲語の基本構文
     pattern:
       any_of:
+      - verb -[compound]-> pref; verb -[aux]-> itasu; pref << verb; verb << itasu
       - verb -[aux]-> itasu
       - verb -[compound]-> pref; verb -[aux]-> suru
       - o_verb -[aux]-> suru
-    verb: <VERB|NOUN>
-    itasu: いたし/いたす/致し/致す
-    pref: お/ご
-    suru: し/する/さ
-    o_verb: お送り/お返し
-    display_text: お<動詞連用形>する／いたす
     practice:
     - pref
     - verb
@@ -342,3 +344,10 @@ concept_sets:
     - o_verb
     slots:
       動詞連用形: verb
+      漢語名詞: verb
+    verb: <VERB|NOUN>
+    itasu: いたし/いたす/致し/致す
+    pref: お/ご
+    suru: し/する/さ
+    o_verb: お送り/お返し
+    display_text: お<動詞連用形>・ご<漢語名詞>＋する／いたす
