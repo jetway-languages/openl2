@@ -1,5 +1,5 @@
 task: cefr.a2.de.lebensmittel-in-passender-menge-kaufen
-outcome: Buy a stated quantity of food, respond to availability and price, and agree payment.
+outcome: ask for food by weight, choose an alternative and check the price before paying
 level_outcome_refs:
 - manage-routine-social-and-service-exchanges
 - clarify-and-repair-understanding
@@ -20,7 +20,7 @@ lessons:
     - de2-warenmenge
     id: de2-grocery-kilo
     explanation: Put the food directly after the quantity. `Ein Kilo Reis` means “a kilo of rice”.
-    annotated_text: '[Ich möchte](concept:ich-möchte) [[[ein [Kilo](concept:de2-kilo)](concept:ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ)](concept:ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ) [Reis](concept:de2-reis)](concept:de2-warenmenge).'
+    annotated_text: '[Ich möchte](concept:ich-möchte) [[ein [Kilo](concept:de2-kilo)](concept:ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ) [Reis](concept:de2-reis)](concept:de2-warenmenge).'
   - type: presentation
     presentation_concepts:
     - de2-gramm
@@ -32,13 +32,13 @@ lessons:
     - de2-packung
     id: de2-grocery-pack
     explanation: '`die Packung` is one packaged unit. A package does not have one fixed weight. Reuse feminine `eine`: `eine Packung Reis`. Unlike the measures Kilo and Gramm, counted packages use plural `Packungen`.'
-    annotated_text: '[Ich möchte](concept:ich-möchte) [[[eine [Packung](concept:de2-packung)](concept:eine-nomen-feminin-unbestimmter-artikel-im-akkusativ)](concept:eine-nomen-feminin-unbestimmter-artikel-im-akkusativ) [Reis](concept:de2-reis)](concept:de2-warenmenge).'
+    annotated_text: '[Ich möchte](concept:ich-möchte) [[eine [Packung](concept:de2-packung)](concept:eine-nomen-feminin-unbestimmter-artikel-im-akkusativ) [Reis](concept:de2-reis)](concept:de2-warenmenge).'
   - type: utterance
     id: de2-grocery-potato-quantity
     annotated_text: '[Ich möchte](concept:ich-möchte) [[zwei](concept:zwei) [Kilo](concept:de2-kilo) [Kartoffeln](concept:de2-kartoffel)](concept:de2-warenmenge).'
   - type: utterance
     id: de2-grocery-vegetable-quantity
-    annotated_text: '[Ich möchte](concept:ich-möchte) [[[ein [Kilo](concept:de2-kilo)](concept:ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ)](concept:ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ) [Gemüse](concept:de2-gemuese)](concept:de2-warenmenge).'
+    annotated_text: '[Ich möchte](concept:ich-möchte) [[ein [Kilo](concept:de2-kilo)](concept:ein-nomen-neutrum-unbestimmter-artikel-im-akkusativ) [Gemüse](concept:de2-gemuese)](concept:de2-warenmenge).'
   - type: utterance
     id: de2-grocery-packages
     annotated_text: '[Ich möchte](concept:ich-möchte) [[[zwei](concept:zwei) [Packungen](concept:de2-packung)](concept:zahl-nomen-plural) [Reis](concept:de2-reis)](concept:de2-warenmenge).'
@@ -71,10 +71,10 @@ lessons:
   - reading_writing
   role_play:
     title: Lebensmittel kaufen
-    setting: At a small food shop, you need two kilos of potatoes and one package of rice for a shared meal. You can use other vegetables if potatoes are unavailable. Check what the shop has, decide the amounts and check the price before choosing card or cash.
+    setting: You need two kilos of mixed vegetables for a soup and one packet of rice. You could use potatoes instead. Check what the shop has and what it will cost before choosing how to pay.
     character_name: Frau Weber
     character_role: shopkeeper weighing and selling groceries
-    partner_instructions: 'There are no potatoes today. Offer vegetables at two euros for one kilo; a package of rice costs three euros. Allow the learner to ask availability, choose one or two kilos of vegetables or decline the substitute, and keep the rice purchase. State the correct total: one kilo plus rice is five euros; two kilos plus rice is seven euros; rice alone is three euros. Confirm the quantities, then ask “Mit Karte oder bar?” Both methods work. Reveal price details when asked and accept natural short requests. Do not require extra foods, complex weights or bargaining.'
+    partner_instructions: Use Sie. You only have potatoes left today. They cost two euros a kilo. A packet of rice costs three euros. Offer what you have, price the order the customer chooses and accept cash or card.
     register: formal
     opening_question: Was möchten Sie?
     annotated_text: '[Was möchten Sie](concept:was möchten Sie)?'
@@ -85,21 +85,24 @@ lessons:
     example_scenario:
       id: S-RP-LEBENSMITTEL-IN-PASSENDER-MENGE-KAUFEN
       title: ''
-      setting: At a small food shop, you need two kilos of potatoes and one package of rice for a shared meal. You can use other vegetables if potatoes are unavailable. Check what the shop has, decide the amounts and check the price before choosing card or cash.
+      setting: You need two kilos of mixed vegetables for a soup and one packet of rice. You could use potatoes instead. Check what the shop has and what it will cost before choosing how to pay.
       turns:
       - role: interlocutor
         annotated_text: '[Was möchten Sie](concept:was möchten Sie)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Haben](concept:haben) [Sie](concept:sie-personalpronomen-3) [Kartoffeln](concept:de2-kartoffel)? [Ich möchte](concept:ich-möchte) [zwei](concept:zwei) [Kilo](concept:de2-kilo) [Kartoffeln](concept:de2-kartoffel).'
+        expect: Haben Sie Gemüse? Ich möchte zwei Kilo Gemüse.
+        expect_annotated_text: '[Haben](concept:haben) [Sie](concept:sie-personalpronomen-3) [Gemüse](concept:de2-gemuese)? [Ich möchte](concept:ich-möchte) [zwei](concept:zwei) [Kilo](concept:de2-kilo) [Gemüse](concept:de2-gemuese).'
         concept_occurrences: []
         achieved_goals:
         - Request the needed food and quantity and check availability.
       - role: interlocutor
-        annotated_text: '[Nein](concept:nein-antwort). [Wir](concept:wir) [haben](concept:haben) [Gemüse](concept:de2-gemuese).'
+        text: Wir haben Kartoffeln.
+        annotated_text: '[Wir haben](concept:wir-haben) [Kartoffeln](concept:de2-kartoffel).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Zwei](concept:zwei) [Kilo](concept:de2-kilo) [Gemüse](concept:de2-gemuese), [bitte](concept:bitte-hoeflich). [Wie viel kostet [die Packung](concept:de2-packung)](concept:wie-viel-kostet-gegenstand-8ad6d49fef) [Reis](concept:de2-reis)?'
+        expect: Zwei Kilo Kartoffeln, bitte. Wie viel kostet die Packung Reis?
+        expect_annotated_text: '[[Zwei](concept:zwei) [Kilo](concept:de2-kilo) [Kartoffeln](concept:de2-kartoffel)](concept:de2-warenmenge), [bitte](concept:bitte-hoeflich). [Wie viel kostet [die Packung](concept:de2-packung)](concept:wie-viel-kostet-gegenstand-8ad6d49fef) [Reis](concept:de2-reis)?'
         concept_occurrences: []
         achieved_goals:
         - Decide whether to take the available alternative and confirm the amount you want.
@@ -107,7 +110,7 @@ lessons:
         annotated_text: '[Das kostet [drei](concept:drei) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Gut](concept:de2-gut). [Ich möchte](concept:ich-möchte) [[[eine [Packung](concept:de2-packung)](concept:eine-nomen-feminin-unbestimmter-artikel-im-akkusativ)](concept:eine-nomen-feminin-unbestimmter-artikel-im-akkusativ) [Reis](concept:de2-reis)](concept:de2-warenmenge).'
+        expect_annotated_text: '[Gut](concept:de2-gut). [Ich möchte](concept:ich-möchte) [[eine [Packung](concept:de2-packung)](concept:eine-nomen-feminin-unbestimmter-artikel-im-akkusativ) [Reis](concept:de2-reis)](concept:de2-warenmenge).'
         concept_occurrences: []
       - role: interlocutor
         annotated_text: '[Das kostet [sieben](concept:sieben) Euro](concept:migrated-das-kostet-zahl-euro-2237954bcc).'
