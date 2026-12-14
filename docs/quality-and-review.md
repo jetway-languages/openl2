@@ -24,6 +24,25 @@ openl2 validate courses/cefr/en --require-audit
 openl2 validate courses/cefr/en/a1 --only tasks
 ```
 
+### Repeated previews
+
+OpenL2 reuses grammar matches and annotation checks within a running process.
+If you start a fresh CLI process for each edit, you can share those results
+across runs. Set the directory before starting OpenL2.
+
+```bash
+export OPENL2_COMPILER_CACHE_DIR="$PWD/.cache/openl2-compiler"
+```
+
+Keep this directory private. It can contain examples from your course. You
+can delete it at any time to reclaim space. Unset the variable to return to
+in-memory reuse only.
+
+Changing a sentence, its linguistic analysis, the grammar or what the learner
+has already studied makes OpenL2 check the affected material again. Each
+preview still reads the course and checks revisions. Audit decisions stay in
+the course's review records.
+
 ## Semantic audits (CLI vs. MCP)
 
 Canonical audit rules live in `src/openl2/courses/course_rulebook/`, with language-specific conventions in `src/openl2/courses/concept_authoring_rules/`. Audits are versioned independently per scope (`concept`, `skill`, `concept_set`, `skill_cluster`, `task`, `vocab_pack`, `level`, `course`). Each `task` check (`task:<level>:<task_id>`) reviews one holistic learner-ordered **Rendered Task Walkthrough** covering the task outcome, targets, Core exercises, annotations, and integrative `perform` / `role_play` / `listening` / `reading` / `writing` lessons together while still attaching findings to exact `task`, `task_material`, `lesson`, or `exercise` `object_ref`s.

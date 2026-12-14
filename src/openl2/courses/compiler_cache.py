@@ -24,7 +24,8 @@ def fingerprint(value) -> str:
 @lru_cache(maxsize=1)
 def compiler_revision() -> str:
     """Code changes, including adapters and validation rules, invalidate artifacts."""
-    root = Path(__file__).parent
+    # Include shared tokenization and language adapters outside courses/.
+    root = Path(__file__).parent.parent
     digest = sha256(f"compiler-cache-v1:{sys.version_info[:2]}:{unicodedata.unidata_version}".encode())
     for path in sorted(root.rglob("*")):
         if path.suffix not in {".py", ".yaml", ".yml"} or "__pycache__" in path.parts:
@@ -49,6 +50,13 @@ class CompilerCache:
     JSON has no timestamps or machine-specific Python serialization. Reading a
     record returns a new object, so rejected/stale annotations cannot poison it.
     """
+
+    @classmethod
+    def for_authoring(cls) -> CompilerCache:
+        """Reuse results between requests. Disk storage is an explicit opt-in."""
+        directory = os.environ.get("OPENL2_COMPILER_CACHE_DIR", "").strip()
+        root = Path(directory).expanduser().absolute() if directory else None
+        return cls(root, max_entries=48_000, max_bytes=64 * 1024 * 1024)
 
     def __init__(self, root: Path | None = None, *, max_entries=128, max_bytes=32 * 1024 * 1024, max_entry_bytes=128 * 1024 * 1024, enabled=True):
         self.root = Path(root) if root is not None else None

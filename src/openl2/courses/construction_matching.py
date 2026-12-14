@@ -183,7 +183,7 @@ def node_annotation_spans(node, doc):
 # An inventory-backed resolver keys each result by the exact grammar, placement,
 # facts and request. Reuse its serialized proofs across builds and temporary
 # preview copies. Keep raw resolvers (which can use arbitrary analyzers) local.
-_INVENTORY_CACHE = CompilerCache(max_entries=48_000, max_bytes=64 * 1024 * 1024)
+_INVENTORY_CACHE = CompilerCache.for_authoring()
 
 
 class Resolver:

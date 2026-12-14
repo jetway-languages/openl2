@@ -119,6 +119,32 @@ def test_separate_inventory_builds_share_proofs_but_recheck_teaching_and_facts(m
     assert cache.stats["validation_misses"] > misses
 
 
+def test_authoring_can_opt_into_disk_reuse_and_recover_invalid_proofs(tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENL2_COMPILER_CACHE_DIR", raising=False)
+    isolated, material, matcher = matcher_for(CompilerCache.for_authoring())
+    inventory = isolated.context.target_inventory
+    text = material.content["annotated_text"]
+
+    def validate(resolver):
+        return validate_material_derivation(inventory, text, level="main", analysis=material.facts.analysis,
+                                            prepared=set(), _matcher=resolver)
+
+    expected = validate(matcher)
+    assert matcher.compiler_cache.root is None
+    monkeypatch.setenv("OPENL2_COMPILER_CACHE_DIR", str(tmp_path))
+    matcher.compiler_cache = CompilerCache.for_authoring()
+    assert validate(matcher) == expected
+    fresh = CompilerCache.for_authoring()
+    matcher.compiler_cache = fresh
+    assert validate(matcher) == expected
+    assert fresh.stats["validation_disk_hits"] > 0
+    for record in (tmp_path / "validation").glob("*.json"):
+        fresh.put("validation", record.stem, {"unknown_field": True})
+    matcher.compiler_cache = CompilerCache.for_authoring()
+    assert validate(matcher) == expected
+    assert matcher.compiler_cache.stats["validation_writes"] > 0
+
+
 def test_cache_corruption_version_changes_and_concurrent_writes_are_safe(tmp_path):
     cache = CompilerCache(tmp_path)
     key = 'a' * 64

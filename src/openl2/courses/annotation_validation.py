@@ -10,7 +10,7 @@ from hashlib import sha256
 from itertools import product
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .annotation_matches import occurrence_coverage
 from .annotation_normalization import AnnotationNormalizer, literal_component_evidence
@@ -584,7 +584,11 @@ def validate_annotation(
         key = fingerprint([key, _reflexive_heads])
     cached = matcher.compiler_cache.get("validation", key) if cacheable else None
     if cached is not None:
-        return AnnotationCandidate.model_validate(cached)
+        try:
+            return AnnotationCandidate.model_validate(cached)
+        except ValidationError:
+            # An unreadable optional artifact must never block a fresh proof.
+            pass
     result = _validate_annotation(
         inventory, annotated_text, level=level, analysis=analysis, prepared=prepared, required=required,
         previously_taught=previously_taught, _matcher=matcher, _component_chart=_component_chart,
