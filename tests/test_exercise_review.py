@@ -574,6 +574,26 @@ def test_recall_respects_explicit_unspaced_words_inside_analysis_tokens(text, to
     assert option.blank_source == ("inferred" if answer == "works" else "authored")
 
 
+def test_unspaced_word_and_its_suffix_have_distinct_recall_prompts() -> None:
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "test", "language": "zh-cn", "concept_sets": [
+            {"kind": "skill", "skill": {"type": "morphology"}, "name": "Suffixes", "concepts": [
+                {"id": "suffix", "text": "子", "sense": "轻声名词后缀"},
+            ]},
+            {"kind": "lexical", "name": "Homes", "concepts": [
+                {"id": "home", "text": "房子", "sense": "住宅", "decomposition": "房[子](concept:suffix)"},
+            ]},
+        ],
+    }).compile()
+    exercise = UtteranceExercise(type="utterance", annotated_text="我喜欢这座[房子](concept:home)。")
+    analysis = SimpleNamespace(tokens=[SimpleNamespace(start=5, end=7)])
+    store = SimpleNamespace(resolve=lambda *_: SimpleNamespace(analysis=analysis))
+    targets = [{"ref": "concept:home"}, {"ref": "concept:suffix"}]
+    ctx = build_exercise_preview_context(targets, [exercise], inventory=inventory, analysis_store=store)
+    prompts = {(x.prompt, x.answer, x.source) for x in recall_opportunities(exercise, ctx)}
+    assert prompts == {("我喜欢这座_____。", "房子", "annotation"), ("我喜欢这座房_____。", "子", "component")}
+
+
 def test_repeat_in_unspaced_script_requires_a_separate_realization() -> None:
     repeated = UtteranceExercise(type="utterance", annotated_text="我[叫](concept:name)王明。你[叫](concept:name)李月。")
     embedded = UtteranceExercise(type="utterance", annotated_text="[はじめまして](concept:greet)。私[は](concept:topic)学生です。")

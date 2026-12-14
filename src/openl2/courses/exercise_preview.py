@@ -642,8 +642,9 @@ def recall_opportunities(
 
     analysis = context.analysis_for(text) if context else None
     # Tokenizers may group adjacent words in unspaced text (e.g. 考汉 in 考汉语).
-    # Trust the annotated boundaries there. For repeats, compare other realized
-    # spans or whole tokens, so the は inside はじめまして isn't a second topic particle.
+    # Preserve both annotations and literal decompositions there. A single
+    # 房子 token must still allow recall of 子. For repeats, compare other
+    # realized spans or whole tokens so は in はじめまして isn't a second particle.
     unspaced = bool(_HAN_KANA_RE.search(text))
     boundaries = set()
     if unspaced:
@@ -652,7 +653,7 @@ def recall_opportunities(
     result = []
     seen = set()
     for ref, ranges, source in candidates:
-        exact = unspaced and (ref, ranges) in authored_spans and any(
+        exact = unspaced and (source == "component" or (ref, ranges) in authored_spans) and any(
             _HAN_KANA_RE.search(text, start, end) for start, end in ranges
         )
         segments = tuple(snap_segments_to_word_boundaries(text, ranges, analysis=None if exact else analysis))
