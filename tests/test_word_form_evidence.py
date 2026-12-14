@@ -36,6 +36,15 @@ def checked(source, markup, text, *facts):
     return "word_form_unchecked" not in {issue.code for issue in result.unchecked_checks}
 
 
+def test_dutch_capitalized_numeral_keeps_the_second_stress_mark():
+    source = inventory("nl-nl", "één", "numeral")
+    token = {"text": "Eén", "pos": "NUM", "lemma": "één"}
+    assert checked(source, "[Eén](concept:word)", "Eén", token)
+    assert not checked(source, "[Eén](concept:word)", "Eén", dict(token, pos="DET", lemma="een"))
+    assert not checked(source, "[Een](concept:word)", "Een", dict(token, text="Een"))
+    assert not checked(source, "[eén](concept:word)", "eén", dict(token, text="eén"))
+
+
 @pytest.mark.parametrize(
     "language,lemma,surface,features",
     [

@@ -605,6 +605,10 @@ def _has_inflection_evidence(token: AnalysisToken, lemmas: Collection[str], pos:
     """A lemma identifies the lexeme. A form feature must also explain the change."""
     if not token.lemma or literal_key(token.lemma) not in lemmas:
         return False
+    # Dutch omits the stress mark on the initial capital of één. The
+    # remaining accent and numeral analysis distinguish Eén from the article.
+    if language == "nl" and pos == "numeral" and token.pos == "NUM":
+        return token.text == "Eén" and literal_key(token.lemma) == "één"
     if pos and POS.get(token.pos) != pos and not (token.pos == "AUX" and pos == "auxiliary"):
         return False
     if language in {"nl", "de", "it", "es", "fr"} and declension_evidence(token, language):
