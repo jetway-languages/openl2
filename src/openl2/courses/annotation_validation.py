@@ -593,7 +593,7 @@ def _has_inflection_evidence(token: AnalysisToken, lemmas: Collection[str], pos:
         return False
     if pos and POS.get(token.pos) != pos and not (token.pos == "AUX" and pos == "auxiliary"):
         return False
-    if language in {"nl", "de", "it"} and declension_evidence(token, language):
+    if language in {"nl", "de", "it", "es"} and declension_evidence(token, language):
         return True
     if token.pos == "NOUN":
         return token.morphology.get("Number") == "Plur"

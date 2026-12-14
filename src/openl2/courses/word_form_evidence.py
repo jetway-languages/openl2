@@ -40,6 +40,9 @@ def declension_evidence(token: AnalysisToken, language: str) -> bool:
     stem, word = (token.lemma or "").lower(), token.text.lower()
     morph = token.morphology
     number, gender, case = (morph.get(k, "") for k in ("Number", "Gender", "Case"))
+    if language == "es" and token.pos == "ADJ" and stem.endswith("o"):
+        ending = {("Sing", "Fem"): "a", ("Plur", "Masc"): "os", ("Plur", "Fem"): "as"}.get((number, gender))
+        return ending is not None and word == stem[:-1] + ending
     if language == "it" and token.pos in {"NOUN", "ADJ"}:
         if stem.endswith("e"):
             return token.pos == "ADJ" and number == "Plur" and word == stem[:-1] + "i"

@@ -42,6 +42,9 @@ def checked(source, markup, text, *facts):
         ("it", "piccolo", "piccole", {"Gender": "Fem", "Number": "Plur"}),
         ("it", "alto", "alti", {"Gender": "Masc", "Number": "Plur"}),
         ("it", "gentile", "gentili", {"Number": "Plur"}),
+        ("es-mx", "pequeño", "pequeña", {"Gender": "Fem", "Number": "Sing"}),
+        ("es-mx", "blanco", "blancas", {"Gender": "Fem", "Number": "Plur"}),
+        ("es-mx", "amarillo", "amarillos", {"Gender": "Masc", "Number": "Plur"}),
         ("de", "klein", "kleines", {"Case": "Acc", "Degree": "Pos", "Gender": "Neut", "Number": "Sing"}),
         ("de", "groß", "großen", {"Case": "Dat", "Degree": "Pos", "Gender": "Masc", "Number": "Sing"}),
         ("nl-nl", "groot", "grote", {"Degree": "Pos"}),
@@ -69,9 +72,24 @@ def test_adjective_needs_lemma_spelling_and_agreement_evidence(language, lemma, 
         assert not checked(source, markup, surface, dict(token, tag="ADJ|vrij|basis|zonder"))
     if language == "de":
         assert not checked(source, markup, surface, dict(token, dependency="root"))
-    if language == "it" and lemma.endswith("o"):
+    if language in {"it", "es-mx"} and lemma.endswith("o"):
         wrong = features | {"Gender": "Masc" if features["Gender"] == "Fem" else "Fem"}
         assert not checked(source, markup, surface, dict(token, morphology=wrong))
+        wrong = features | {"Number": "Sing" if features["Number"] == "Plur" else "Plur"}
+        assert not checked(source, markup, surface, dict(token, morphology=wrong))
+
+
+@pytest.mark.parametrize(
+    "lemma,surface,pos,tag",
+    [
+        ("libro", "libra", "noun", "NOUN"),
+        ("grande", "granda", "adjective", "ADJ"),
+        ("blanco", "blance", "adjective", "ADJ"),
+    ],
+)
+def test_spanish_agreement_only_covers_regular_adjectives_in_o(lemma, surface, pos, tag):
+    token = {"text": surface, "pos": tag, "lemma": lemma, "morphology": {"Gender": "Fem", "Number": "Sing"}}
+    assert not checked(inventory("es-mx", lemma, pos), f"[{surface}](concept:word)", surface, token)
 
 
 @pytest.mark.parametrize(
