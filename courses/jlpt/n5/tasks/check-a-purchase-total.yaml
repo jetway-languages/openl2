@@ -1,0 +1,92 @@
+task: jlpt.n5.ja-jp.check-a-purchase-total
+outcome: Check the price of a small bag and calculate the total with a second purchase.
+level_outcome_refs:
+- shopping-and-prices
+register: formal
+lessons:
+- type: core
+  title: これは百円です。
+  concepts:
+  - lex-hyaku
+  - lex-sen
+  - lex-man
+  - lex-zenbu
+  - lex-chiisana
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-hyaku
+    id: ex_a36193edc56f
+    explanation: '`百` (ひゃく) means a hundred. Say `百円` for 100 yen.'
+    text: これは百円です。
+    annotated_text: これは[百](concept:lex-hyaku)円です。
+  - type: presentation
+    presentation_concepts:
+    - lex-sen
+    id: ex_1d9ffd308a4a
+    explanation: '`千` (せん) means a thousand. `千円` is 1,000 yen.'
+    text: 本は千円です。
+    annotated_text: 本は[千](concept:lex-sen)円です。
+  - type: presentation
+    presentation_concepts:
+    - lex-man
+    id: ex_af8b4e057160
+    explanation: '`万` (まん) counts groups of ten thousand. Say `一万円` (いちまんえん) for 10,000 yen.'
+    text: かばんは一万円です。
+    annotated_text: かばんは一[万](concept:lex-man)円です。
+  - type: presentation
+    presentation_concepts:
+    - lex-zenbu
+    id: ex_243ff53e9e7b
+    explanation: Use `全部` (ぜんぶ) for all of something. `全部で` asks for or gives the total.
+    text: 全部で三つです。
+    annotated_text: '[全部](concept:lex-zenbu)で三つです。'
+  - type: presentation
+    presentation_concepts:
+    - lex-chiisana
+    id: ex_90b239e933f6
+    explanation: '`小さな` (ちいさな) comes right before a noun. Say `小さな店` or end the sentence with `店は小さいです`.'
+    text: 小さな店です。
+    annotated_text: '[小さな](concept:lex-chiisana)店です。'
+  - type: utterance
+    id: ex_e7fa6075c0c7
+    text: 切手は一枚百円ですか。
+    annotated_text: 切手は一枚[百](concept:lex-hyaku)円ですか。
+  - type: utterance
+    id: ex_59eaf3d936b4
+    text: 二千円あります。
+    annotated_text: 二[千](concept:lex-sen)円あります。
+  - type: utterance
+    id: ex_8d75c98c8435
+    text: この服は三万円です。
+    annotated_text: この服は三[万](concept:lex-man)円です。
+  - type: utterance
+    id: ex_78757aec7acd
+    text: 全部でいくらですか。
+    annotated_text: '[全部](concept:lex-zenbu)でいくらですか。'
+  - type: utterance
+    id: ex_b2eece1d1cfb
+    text: 小さな公園があります。
+    annotated_text: '[小さな](concept:lex-chiisana)公園があります。'
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 全部でいくらですか
+    setting: You want the small bag and a book. Check both prices and confirm the total before buying.
+    turns:
+    - role: learner
+      expect: この小さなかばんはいくらですか。
+      expect_annotated_text: '[この](concept:ja-dem-kono)[小さな](concept:lex-chiisana)[かばん](concept:lex-kaban)[は](concept:ja-part-wa)[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: clerk
+      text: 千円です。
+      annotated_text: '[千](concept:lex-sen)[円](concept:lex-en)[です](concept:ja-copula-desu)。'
+    - role: learner
+      expect: じゃあ、この本もお願いします。全部でいくらですか。
+      expect_annotated_text: じゃあ、[この](concept:ja-dem-kono)[本](concept:lex-hon)[も](concept:ja-part-mo)[お願いします](concept:expr-onegaishimasu)。[全部](concept:lex-zenbu)[で](concept:ja-part-de)[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。
+    - role: clerk
+      text: 本は五百円ですから、全部で千五百円です。
+      annotated_text: '[本](concept:lex-hon)[は](concept:ja-part-wa)[五](concept:lex-go)[百](concept:lex-hyaku)[円](concept:lex-en)[です](concept:ja-copula-desu)[から](concept:ja-link-kara)、[全部](concept:lex-zenbu)[で](concept:ja-part-de)[千](concept:lex-sen)[五](concept:lex-go)[百](concept:lex-hyaku)[円](concept:lex-en)[です](concept:ja-copula-desu)。'
+    - role: learner
+      expect: 千五百円ですね。お願いします。
+      expect_annotated_text: '[千](concept:lex-sen)[五](concept:lex-go)[百](concept:lex-hyaku)[円](concept:lex-en)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。[お願いします](concept:expr-onegaishimasu)。'

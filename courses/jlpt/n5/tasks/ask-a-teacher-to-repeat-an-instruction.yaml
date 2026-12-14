@@ -1,0 +1,101 @@
+task: jlpt.n5.ja-jp.ask-a-teacher-to-repeat-an-instruction
+outcome: Ask a teacher to repeat the first instruction and check that you understood it.
+level_outcome_refs:
+- greetings-and-introductions
+- daily-routines-and-time
+register: formal
+lessons:
+- type: core
+  title: 先生の話を聞きます。
+  concepts:
+  - lex-hanashi
+  - lex-mouichido
+  - lex-naze
+  - lex-hontou
+  - lex-hajime
+  - lex-hajimete
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-hanashi
+    id: ex_b4be24e2cd2d
+    explanation: '`話` (はなし) can be a story or what someone says. `先生の話を聞きます` means listen to the teacher.'
+    text: 先生の話を聞きます。
+    annotated_text: 先生の[話](concept:lex-hanashi)を聞きます。
+  - type: presentation
+    presentation_concepts:
+    - lex-mouichido
+    id: ex_c14d50f66751
+    explanation: '`もう一度` (もういちど) means once more. Add `お願いします` for a quick request to repeat something.'
+    text: もう一度お願いします。
+    annotated_text: '[もう一度](concept:lex-mouichido)お願いします。'
+  - type: presentation
+    presentation_concepts:
+    - lex-naze
+    id: ex_ae9dc63d946f
+    explanation: '`なぜ` means why. `なぜですか` asks for the reason behind what you just heard.'
+    text: なぜですか。
+    annotated_text: '[なぜ](concept:lex-naze)ですか。'
+  - type: presentation
+    presentation_concepts:
+    - lex-hontou
+    id: ex_248cf260ee2b
+    explanation: Say `ほんとうですか` to check surprising information. You may also see `本当`.
+    text: ほんとうですか。
+    annotated_text: '[ほんとう](concept:lex-hontou)ですか。'
+  - type: presentation
+    presentation_concepts:
+    - lex-hajime
+    id: ex_5204ed4e0b5c
+    explanation: '`初め` (はじめ) is the beginning. Use `授業の初めに` for something at the start of class.'
+    text: 授業の初めに話します。
+    annotated_text: 授業の[初め](concept:lex-hajime)に話します。
+  - type: presentation
+    presentation_concepts:
+    - lex-hajimete
+    id: ex_36d36ee1c76e
+    explanation: '`初めて` (はじめて) means for the first time. Use it before what you did.'
+    text: 初めて日本に来ました。
+    annotated_text: '[初めて](concept:lex-hajimete)日本に来ました。'
+  - type: utterance
+    id: ex_n5_t22_eu7
+    text: その話はほんとうですか。
+    annotated_text: その[話](concept:lex-hanashi)は[ほんとう](concept:lex-hontou)ですか。
+  - type: utterance
+    id: ex_n5_t22_eu8
+    text: もう一度言ってください。
+    annotated_text: '[もう一度](concept:lex-mouichido)言ってください。'
+  - type: utterance
+    id: ex_n5_t22_eu8b
+    text: なぜ日本語を勉強しますか。
+    annotated_text: '[なぜ](concept:lex-naze)日本語を勉強しますか。'
+  - type: utterance
+    id: ex_4f53cea01402
+    text: 映画の初めは面白かったです。
+    annotated_text: 映画の[初め](concept:lex-hajime)は面白かったです。
+  - type: utterance
+    id: ex_ee2fe08039e6
+    text: ここで初めて先生に会いました。
+    annotated_text: ここで[初めて](concept:lex-hajimete)先生に会いました。
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: もう一度お願いします
+    setting: You missed the start of your teacher’s instructions. Ask for a repeat. Check whether the class needs to listen to a story or read it.
+    turns:
+    - role: teacher
+      text: 授業の初めに、私の話を聞いてください。
+      annotated_text: '[授業](concept:lex-jugyou)[の](concept:ja-part-no)[初め](concept:lex-hajime)[に](concept:ja-part-ni)、[私](concept:ja-pron-watashi)[の](concept:ja-part-no)[話](concept:lex-hanashi)[を](concept:ja-part-o)[聞い](concept:lex-kiku)てください。'
+    - role: learner
+      expect: すみません。もう一度お願いします。
+      expect_annotated_text: '[すみません](concept:expr-sumimasen)。[もう一度](concept:lex-mouichido)[お願いします](concept:expr-onegaishimasu)。'
+    - role: teacher
+      text: 私の話を聞いてください。
+      annotated_text: '[私](concept:ja-pron-watashi)[の](concept:ja-part-no)[話](concept:lex-hanashi)[を](concept:ja-part-o)[聞い](concept:lex-kiku)てください。'
+    - role: learner
+      expect: 本は読みませんか。
+      expect_annotated_text: '[本](concept:lex-hon)[は](concept:ja-part-wa)読みませんか。'
+    - role: teacher
+      text: 本はあとです。
+      annotated_text: '[本](concept:lex-hon)[は](concept:ja-part-wa)あとです。'

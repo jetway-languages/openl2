@@ -1,0 +1,96 @@
+task: jlpt.n5.ja-jp.find-time-for-a-meal
+outcome: Find a time for a meal by comparing afternoon and evening plans.
+level_outcome_refs:
+- daily-routines-and-time
+- simple-invitations-and-plans
+register: formal
+lessons:
+- type: core
+  title: 昼にご飯を食べます。
+  concepts:
+  - lex-hiru
+  - lex-jikan
+  - lex-yuugata
+  - lex-ban
+  - lex-maiban
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-hiru
+    id: ex_598d642b549e
+    explanation: '`昼` (ひる) often means midday or lunchtime. `昼に` places the meal around noon.'
+    text: 昼にご飯を食べます。
+    annotated_text: '[昼](concept:lex-hiru)にご飯を食べます。'
+  - type: presentation
+    presentation_concepts:
+    - lex-jikan
+    id: ex_1f065b8bbf73
+    explanation: '`時間` (じかん) means time. Ask `時間がありますか` to see if someone is free.'
+    text: 今日は時間がありますか。
+    annotated_text: 今日は[時間](concept:lex-jikan)がありますか。
+  - type: presentation
+    presentation_concepts:
+    - lex-yuugata
+    id: ex_bb0bda263dfc
+    explanation: '`夕方` (ゆうがた) is the later part of the afternoon, as daylight starts to fade.'
+    text: 夕方、家で日本語の勉強をします。
+    annotated_text: '[夕方](concept:lex-yuugata)、家で日本語の勉強をします。'
+  - type: presentation
+    presentation_concepts:
+    - lex-ban
+    id: ex_9fc6f752dc49
+    explanation: '`晩` (ばん) means evening. Place it after the day, as in `昨日の晩` (last night).'
+    text: 昨日の晩は映画を見ました。
+    annotated_text: 昨日の[晩](concept:lex-ban)は映画を見ました。
+  - type: presentation
+    presentation_concepts:
+    - lex-maiban
+    id: ex_69bc6db39422
+    explanation: '`毎晩` (まいばん) means every evening. Say it directly before your routine.'
+    text: 毎晩、本を読みます。
+    annotated_text: '[毎晩](concept:lex-maiban)、本を読みます。'
+  - type: utterance
+    id: ex_n5_t7_e3_u1
+    text: 今日の昼はパンです。
+    annotated_text: 今日の[昼](concept:lex-hiru)はパンです。
+  - type: utterance
+    id: ex_7121123b6aa2
+    text: 朝は時間がありません。
+    annotated_text: 朝は[時間](concept:lex-jikan)がありません。
+  - type: utterance
+    id: ex_ce0a34f55974
+    text: 夕方に友達が来ます。
+    annotated_text: '[夕方](concept:lex-yuugata)[に](concept:ja-part-ni)[友達](concept:lex-tomodachi)[が](concept:ja-part-ga)[来](concept:lex-kuru)[ます](concept:ja-verb-masu)。'
+  - type: utterance
+    id: ex_ff93660302a9
+    text: 明日の晩は家にいます。
+    annotated_text: 明日の[晩](concept:lex-ban)は家にいます。
+  - type: utterance
+    id: ex_f398f860a85f
+    text: 毎晩、日本語を勉強します。
+    annotated_text: '[毎晩](concept:lex-maiban)、日本語を勉強します。'
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 明日の晩は？
+    setting: A friend asks about tomorrow. You’re busy at lunchtime and a friend is coming over in the late afternoon. Suggest dinner instead.
+    turns:
+    - role: friend
+      text: 明日の昼は時間がありますか。
+      annotated_text: '[明日](concept:lex-ashita)[の](concept:ja-part-no)[昼](concept:lex-hiru)[は](concept:ja-part-wa)[時間](concept:lex-jikan)[が](concept:ja-part-ga)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。'
+    - role: learner
+      expect: 昼は時間がありません。
+      expect_annotated_text: '[昼](concept:lex-hiru)[は](concept:ja-part-wa)[時間](concept:lex-jikan)[が](concept:ja-part-ga)ありません。'
+    - role: friend
+      text: 夕方はどうですか。
+      annotated_text: '[夕方](concept:lex-yuugata)[は](concept:ja-part-wa)[どう](concept:ja-interrog-dou)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: learner
+      expect: 夕方は友達が来ます。晩はどうですか。
+      expect_annotated_text: '[夕方](concept:lex-yuugata)[は](concept:ja-part-wa)[友達](concept:lex-tomodachi)[が](concept:ja-part-ga)[来](concept:lex-kuru)[ます](concept:ja-verb-masu)。[晩](concept:lex-ban)[は](concept:ja-part-wa)[どう](concept:ja-interrog-dou)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: friend
+      text: いいですね。一緒にご飯を食べましょう。
+      annotated_text: '[いい](concept:lex-ii)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。[一緒](concept:lex-issho)[に](concept:ja-part-ni)[ご飯](concept:lex-gohan)[を](concept:ja-part-o)[食べ](concept:lex-taberu)ましょう。'
+    - role: learner
+      expect: はい、お願いします。
+      expect_annotated_text: はい、[お願いします](concept:expr-onegaishimasu)。
