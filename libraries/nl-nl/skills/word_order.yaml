@@ -4,8 +4,7 @@ concept_sets:
   skill:
     type: word_order
     name: Lijdend voorwerp na een overgankelijk werkwoord
-    description: Plaats het lijdend voorwerp na de persoonsvorm van een overgankelijk werkwoord in hoofdzinnen
-      (of vóór het afsluitende werkwoord in infinitief- en bijzinnen).
+    description: Plaats het lijdend voorwerp na de persoonsvorm van een overgankelijk werkwoord in hoofdzinnen (of vóór het afsluitende werkwoord in infinitief- en bijzinnen).
   concepts:
   - id: nl-direct-object
     sense: lijdend voorwerp van een overgankelijk werkwoord
@@ -16,7 +15,9 @@ concept_sets:
     verb: <VERB|AUX|ADJ>
     object: <NOUN|PROPN|PRON|NUM|ADJ>
     text: <werkwoord> <lijdend voorwerp>
-    practice: [verb, object]
+    practice:
+    - verb
+    - object
     slots:
       werkwoord: verb
       lijdend voorwerp: object
@@ -25,51 +26,49 @@ concept_sets:
   skill:
     type: word_order
     name: Liever na het vervoegde werkwoord plaatsen
-    description: Plaats liever na de persoonsvorm in eenvoudige mededelende hoofdzinnen met het onderwerp
-      vooraan. Het bijwoord drukt een voorkeur boven een alternatief uit; onderwerp, werkwoord, vervoeging
-      en eventuele aanvulling worden afzonderlijk gekozen.
+    description: Plaats liever na de persoonsvorm in eenvoudige mededelende hoofdzinnen met het onderwerp vooraan. Het bijwoord drukt een voorkeur boven een alternatief uit; onderwerp, werkwoord, vervoeging en eventuele aanvulling worden afzonderlijk gekozen.
   concepts:
   - id: liever-main-clause-order
     text: <onderwerp> <persoonsvorm> liever
+    sense: in een hoofdzin na de persoonsvorm aangeven dat de ene mogelijkheid de voorkeur krijgt
     decomposition: <onderwerp> <persoonsvorm> [liever](concept:preference-liever)
     pattern: verb -[advmod]-> liever; verb << liever
-    verb: <VERB|AUX, VerbForm=Fin>
-    liever: liever
-    practice: [verb, liever]
+    practice:
+    - verb
+    - liever
     slots:
       persoonsvorm: verb
+    verb: <VERB|AUX, VerbForm=Fin>
+    liever: liever
 - name: Graag na het werkwoord plaatsen
   kind: skill
   skill:
     type: word_order
     name: Graag na het werkwoord plaatsen
-    description: Plaats graag na de persoonsvorm in een eenvoudige mededelende hoofdzin met het onderwerp
-      vooraan; persoon, werkwoordbetekenis en vervoeging worden afzonderlijk gekozen. Andere zinsvolgordes
-      vallen buiten deze introductie.
+    description: Plaats graag na de persoonsvorm in een eenvoudige mededelende hoofdzin met het onderwerp vooraan; persoon, werkwoordbetekenis en vervoeging worden afzonderlijk gekozen. Andere zinsvolgordes vallen buiten deze introductie.
   concepts:
   - id: graag-main-clause-order
     text: <onderwerp> <persoonsvorm> graag
+    sense: in een hoofdzin na de persoonsvorm aangeven dat je iets met plezier doet
     decomposition: <onderwerp> <persoonsvorm> [graag](concept:graag)
     pattern: verb -[advmod]-> graag; verb << graag
-    verb: <VERB|AUX, VerbForm=Fin>
-    graag: graag
-    practice: [verb, graag]
+    practice:
+    - verb
+    - graag
     slots:
       persoonsvorm: verb
+    verb: <VERB|AUX, VerbForm=Fin>
+    graag: graag
 - name: Een ja-neevraag met de persoonsvorm vooraan vormen
   kind: skill
   skill:
     type: word_order
     name: Een ja-neevraag met de persoonsvorm vooraan vormen
-    description: Plaats voor een neutrale ja-neevraag de voorbereide persoonsvorm voor het onderwerp.
-      Kies eerst de passende persoonsvorm; bij je of jij als enkelvoudig onderwerp na het werkwoord geldt
-      de afzonderlijk voorbereide vorm zonder toegevoegde t. Bij de beleefde aanspreekvorm u blijft de
-      eigen vervoeging gelden. Aanvullingen en vervoermiddelen worden afzonderlijk samengesteld.
+    description: Plaats voor een neutrale ja-neevraag de voorbereide persoonsvorm voor het onderwerp. Kies eerst de passende persoonsvorm; bij je of jij als enkelvoudig onderwerp na het werkwoord geldt de afzonderlijk voorbereide vorm zonder toegevoegde t. Bij de beleefde aanspreekvorm u blijft de eigen vervoeging gelden. Aanvullingen en vervoermiddelen worden afzonderlijk samengesteld.
   concepts:
   - id: nl-concept
     text: <persoonsvorm> <onderwerp>
-    sense: 'begin van een ja-neevraag: een al gekozen persoonsvorm gevolgd door het bijbehorende onderwerp;
-      geen vraagwoord'
+    sense: 'begin van een ja-neevraag: een al gekozen persoonsvorm gevolgd door het bijbehorende onderwerp; geen vraagwoord'
     pattern:
       any_of:
       - verb -[nsubj]-> subj; verb << subj
@@ -77,7 +76,9 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     subj: <NOUN|PROPN|PRON>
     pred: <NOUN|PROPN|ADJ|ADV|VERB>
-    practice: [verb, subj]
+    practice:
+    - verb
+    - subj
     slots:
       persoonsvorm: verb
       onderwerp: subj
@@ -86,30 +87,30 @@ concept_sets:
   skill:
     type: word_order
     name: Een eenvoudige werkwoordelijke hoofdzin ontkennen
-    description: 'Plaats niet aan het einde van eenvoudige hoofdzinnen met het onderwerp vooraan:
-      zonder lijdend voorwerp of na een bepaald lijdend voorwerp. Zinnen met een extra werkwoord,
-      predicatieve eigenschap of plaatsbepaling hebben andere plaatsingsregels. Gebruik geen voor
-      een onbepaalde naamwoordgroep.'
+    description: 'Plaats niet aan het einde van eenvoudige hoofdzinnen met het onderwerp vooraan: zonder lijdend voorwerp of na een bepaald lijdend voorwerp. Zinnen met een extra werkwoord, predicatieve eigenschap of plaatsbepaling hebben andere plaatsingsregels. Gebruik geen voor een onbepaalde naamwoordgroep.'
   concepts:
   - id: niet-simple-finite
     text: <onderwerp> <persoonsvorm> niet
-    sense: ontkenning aan het einde van een eenvoudige hoofdzin zonder lijdend voorwerp, ander werkwoord,
-      predicatieve eigenschap of plaatsbepaling
+    sense: ontkenning aan het einde van een eenvoudige hoofdzin zonder lijdend voorwerp, ander werkwoord, predicatieve eigenschap of plaatsbepaling
     pattern: verb -[advmod]-> niet; verb << niet
     verb: <VERB|AUX, VerbForm=Fin, lemma!=kloppen>
     niet: niet
-    practice: [verb, niet]
+    practice:
+    - verb
+    - niet
     slots:
       persoonsvorm: verb
   - id: niet-definite-object
     text: <onderwerp> <persoonsvorm> <bepaald lijdend voorwerp> niet
-    sense: ontkenning na een bepaald lijdend voorwerp in een eenvoudige hoofdzin zonder ander werkwoord,
-      predicatieve eigenschap of plaatsbepaling
+    sense: ontkenning na een bepaald lijdend voorwerp in een eenvoudige hoofdzin zonder ander werkwoord, predicatieve eigenschap of plaatsbepaling
     pattern: verb -[obj]-> obj; verb -[advmod]-> niet; verb << obj; obj << niet
     verb: <VERB, VerbForm=Fin>
     obj: <NOUN|PROPN|PRON>
     niet: niet
-    practice: [verb, obj, niet]
+    practice:
+    - verb
+    - obj
+    - niet
     slots:
       persoonsvorm: verb
       bepaald lijdend voorwerp: obj
@@ -118,10 +119,7 @@ concept_sets:
   skill:
     type: word_order
     name: Een bijvoeglijk naamwoord voor het zelfstandig naamwoord plaatsen
-    description: Plaats één al gekozen attributief bijvoeglijk naamwoord direct voor het zelfstandig naamwoord
-      dat het beschrijft. Kies de uitgang afzonderlijk. Het lidwoord blijft voor de beschrijving; een
-      predicatieve eigenschap na zijn vormt een andere constructie. Meerdere bijvoeglijke naamwoorden
-      en bijzondere nabepalingen vallen buiten dit patroon.
+    description: Plaats één al gekozen attributief bijvoeglijk naamwoord direct voor het zelfstandig naamwoord dat het beschrijft. Kies de uitgang afzonderlijk. Het lidwoord blijft voor de beschrijving; een predicatieve eigenschap na zijn vormt een andere constructie. Meerdere bijvoeglijke naamwoorden en bijzondere nabepalingen vallen buiten dit patroon.
   concepts:
   - id: adjective-before-noun
     text: <bijvoeglijk naamwoord> <zelfstandig naamwoord>
@@ -129,7 +127,9 @@ concept_sets:
     pattern: noun -[amod]-> adj; adj << noun
     adj: <ADJ, lemma!=laat|laatst>
     noun: <NOUN|PROPN>
-    practice: [adj, noun]
+    practice:
+    - adj
+    - noun
     slots:
       bijvoeglijk naamwoord: adj
       zelfstandig naamwoord: noun
@@ -138,20 +138,14 @@ concept_sets:
   skill:
     type: word_order
     name: De woordvolgorde in open hoofdzinvragen kiezen
-    description: Kies de volgorde van een gewone open hoofdzinvraag volgens de functie van het vraagdeel.
-      Een niet-onderwerp staat vóór persoonsvorm en onderwerp; een vragend onderwerp staat zelf vóór de
-      persoonsvorm en krijgt geen extra onderwerp. Kies vraagbetekenis en passende persoonsvorm afzonderlijk.
-      De eerste onderwerpvragen gebruiken wie met een enkelvoudige persoonsvorm; geen indirecte vragen
-      of bijzinnen.
+    description: Kies de volgorde van een gewone open hoofdzinvraag volgens de functie van het vraagdeel. Een niet-onderwerp staat vóór persoonsvorm en onderwerp; een vragend onderwerp staat zelf vóór de persoonsvorm en krijgt geen extra onderwerp. Kies vraagbetekenis en passende persoonsvorm afzonderlijk. De eerste onderwerpvragen gebruiken wie met een enkelvoudige persoonsvorm; geen indirecte vragen of bijzinnen.
   concepts:
   - id: wh-question-order
-    sense: gewone open hoofdzinvraag waarin het vraagdeel niet het onderwerp is; eerst vraagdeel, dan
-      voorbereide persoonsvorm, dan onderwerp
+    sense: gewone open hoofdzinvraag waarin het vraagdeel niet het onderwerp is; eerst vraagdeel, dan voorbereide persoonsvorm, dan onderwerp
     pattern:
       any_of:
       - verb -[nsubj]-> subj; verb -[advmod|obj|obl]-> wh; wh << verb; verb << subj
-      - verb -[nsubj]-> subj; verb -[advmod|obl|obj]-> wh_head; wh_head -[advmod]-> wh; wh << verb; verb
-        << subj
+      - verb -[nsubj]-> subj; verb -[advmod|obl|obj]-> wh_head; wh_head -[advmod]-> wh; wh << verb; verb << subj
       - pred -[nsubj]-> subj; pred -[aux]-> verb; pred -[advmod|obl|obj]-> wh; wh << verb; verb << subj
       - wh -[cop]-> verb; wh -[nsubj]-> subj; wh << verb; verb << subj
       - wh_head -[advmod]-> wh; wh_head -[cop]-> verb; wh_head -[nsubj]-> subj; wh << verb; verb << subj
@@ -161,19 +155,23 @@ concept_sets:
     pred: <VERB, VerbForm=Inf>
     subj: <NOUN|PROPN|PRON>
     text: <vraagwoord> <persoonsvorm> <onderwerp>?
-    practice: [wh, verb, subj]
+    practice:
+    - wh
+    - verb
+    - subj
     slots:
       vraagwoord: wh
       persoonsvorm: verb
       onderwerp: subj
   - id: subject-question-order
-    sense: gewone open hoofdzinvraag waarin het vraagdeel zelf het onderwerp is; geen tweede onderwerp;
-      wie met een enkelvoudige persoonsvorm
+    sense: gewone open hoofdzinvraag waarin het vraagdeel zelf het onderwerp is; geen tweede onderwerp; wie met een enkelvoudige persoonsvorm
     pattern: verb -[nsubj]-> wh; wh << verb
     wh: <PRON, PronType=Int>
     verb: <VERB|AUX, VerbForm=Fin>
     text: <vraagwoord> <persoonsvorm>?
-    practice: [wh, verb]
+    practice:
+    - wh
+    - verb
     slots:
       vraagwoord: wh
       persoonsvorm: verb
@@ -182,25 +180,23 @@ concept_sets:
   skill:
     type: word_order
     name: Een tijdsbepaling vooraan in een hoofdzin plaatsen
-    description: Plaats een voorbereide tijdsbepaling vooraan in een bevestigende mededelende hoofdzin.
-      Laat de al gekozen persoonsvorm op de tweede zinsdeelpositie staan en zet het onderwerp erachter.
-      Eén zinsdeel kan meer woorden bevatten. Persoonskeuze, vervoeging en de tijdsbetekenis worden apart
-      voorbereid; geen objectvooropplaatsing of bijzinnen.
+    description: Plaats een voorbereide tijdsbepaling vooraan in een bevestigende mededelende hoofdzin. Laat de al gekozen persoonsvorm op de tweede zinsdeelpositie staan en zet het onderwerp erachter. Eén zinsdeel kan meer woorden bevatten. Persoonskeuze, vervoeging en de tijdsbetekenis worden apart voorbereid; geen objectvooropplaatsing of bijzinnen.
   concepts:
   - id: time-fronted-order
-    sense: bevestigende mededelende hoofdzin met een tijdsbepaling voorop; de persoonsvorm staat op de
-      tweede zinsdeelpositie en het onderwerp volgt; voorbereide tijdsbepalingen van één of meer woorden
+    sense: bevestigende mededelende hoofdzin met een tijdsbepaling voorop; de persoonsvorm staat op de tweede zinsdeelpositie en het onderwerp volgt; voorbereide tijdsbepalingen van één of meer woorden
     pattern:
       any_of:
       - verb -[obl|advmod]-> time; verb -[nsubj]-> subj; time << verb; verb << subj
-      - pred -[obl|advmod]-> time; pred -[aux|cop]-> verb; pred -[nsubj]-> subj; time << verb; verb <<
-        subj
+      - pred -[obl|advmod]-> time; pred -[aux|cop]-> verb; pred -[nsubj]-> subj; time << verb; verb << subj
     time: <NOUN|PROPN|ADV|NUM, lemma!=wanneer|waar|hoe|hoeveel|welk|wie|wat|hier>
     verb: <VERB|AUX, VerbForm=Fin>
     subj: <NOUN|PROPN|PRON>
     pred: <VERB|ADJ|NOUN>
     text: <tijdsbepaling> <persoonsvorm> <onderwerp>
-    practice: [time, verb, subj]
+    practice:
+    - time
+    - verb
+    - subj
     slots:
       tijdsbepaling: time
       persoonsvorm: verb
@@ -210,19 +206,19 @@ concept_sets:
   skill:
     type: word_order
     name: Een eenvoudige kunnen-zin met niet ontkennen
-    description: Plaats niet vóór de infinitief in een eenvoudige kunnen-hoofdzin zonder andere aanvullingen.
-      Kies de persoonsvorm en infinitief afzonderlijk. De ontkenning betreft het kunnen uitvoeren van
-      de handeling; geen complexe negatie, focus of extra complementen.
+    description: Plaats niet vóór de infinitief in een eenvoudige kunnen-hoofdzin zonder andere aanvullingen. Kies de persoonsvorm en infinitief afzonderlijk. De ontkenning betreft het kunnen uitvoeren van de handeling; geen complexe negatie, focus of extra complementen.
   concepts:
   - id: modal-negative-order
     text: <persoonsvorm van kunnen> niet <infinitief>
-    sense: niet kunnen uitvoeren van een handeling in een eenvoudige hoofdzin; niet vóór de afsluitende
-      infinitief zonder andere aanvullingen
+    sense: niet kunnen uitvoeren van een handeling in een eenvoudige hoofdzin; niet vóór de afsluitende infinitief zonder andere aanvullingen
     pattern: inf -[aux]-> verb; inf -[advmod]-> niet; verb << niet; niet << inf
     verb: kan/kunt/kun/kunnen
     niet: niet
     inf: <VERB, VerbForm=Inf>
-    practice: [verb, niet, inf]
+    practice:
+    - verb
+    - niet
+    - inf
     slots:
       persoonsvorm van kunnen: verb
       infinitief: inf
@@ -231,14 +227,10 @@ concept_sets:
   skill:
     type: word_order
     name: Een aantal vóór het getelde naamwoord plaatsen
-    description: Plaats een voorbereid positief geheel aantal vóór de getelde telbare naamwoordgroep.
-      Gebruik afzonderlijk voorbereide enkelvoudige of meervoudige naamwoordvormen passend bij dat aantal.
-      Deze volgorde vormt zelf geen meervoud en geldt niet voor bijzondere maatnamen zoals uur, jaar of
-      euro.
+    description: Plaats een voorbereid positief geheel aantal vóór de getelde telbare naamwoordgroep. Gebruik afzonderlijk voorbereide enkelvoudige of meervoudige naamwoordvormen passend bij dat aantal. Deze volgorde vormt zelf geen meervoud en geldt niet voor bijzondere maatnamen zoals uur, jaar of euro.
   concepts:
   - id: count-noun-order
-    sense: een gekozen positief geheel aantal vóór een telbare naamwoordgroep met passend getal plaatsen;
-      één bij enkelvoud en meer dan één bij voorbereide meervoudsvormen
+    sense: een gekozen positief geheel aantal vóór een telbare naamwoordgroep met passend getal plaatsen; één bij enkelvoud en meer dan één bij voorbereide meervoudsvormen
     pattern:
       any_of:
       - noun -[nummod]-> num; num << noun
@@ -247,7 +239,10 @@ concept_sets:
     noun: <NOUN, lemma!=euro|cent>
     euro_pl: <NOUN, lemma=euro, Number=Plur>
     text: <aantal> <naamwoord>
-    practice: [num, noun, euro_pl]
+    practice:
+    - num
+    - noun
+    - euro_pl
     slots:
       aantal: num
       naamwoord: noun
@@ -256,8 +251,7 @@ concept_sets:
   skill:
     type: word_order
     name: Een kalenderdatum als dag en maand vormen
-    description: Plaats het voorbereide hoofdtelwoord voor de dag vóór de maandnaam; gebruik geen van
-      en schrijf de maand met een kleine letter. Deze eerste datumvorm bevat geen jaar en geen rangtelwoord.
+    description: Plaats het voorbereide hoofdtelwoord voor de dag vóór de maandnaam; gebruik geen van en schrijf de maand met een kleine letter. Deze eerste datumvorm bevat geen jaar en geen rangtelwoord.
   concepts:
   - id: calendar-date-order
     text: <dagnummer> <maand>
@@ -268,7 +262,9 @@ concept_sets:
       - dag -[flat|nmod]-> maand; dag << maand
     dag: <NUM>
     maand: januari/februari/maart/april/mei/juni/juli/augustus/september/oktober/november/december
-    practice: [dag, maand]
+    practice:
+    - dag
+    - maand
     slots:
       dagnummer: dag
       maand: maand
@@ -277,19 +273,17 @@ concept_sets:
   skill:
     type: word_order
     name: Een scheidbaar werkwoord in een hoofdzin plaatsen
-    description: Plaats bij een scheidbaar werkwoord de voorbereide persoonsvorm vroeg in de hoofdzin
-      en het scheidbare deel na het zinsmiddendeel. In de gekozen voorbeelden bevat dat middendeel een
-      tijdsbepaling of het vraagonderwerp. De infinitief blijft één woord. Kies betekenis en persoonsvorm
-      afzonderlijk; dit patroon behandelt geen bijzinnen of voltooide deelwoorden.
+    description: Plaats bij een scheidbaar werkwoord de voorbereide persoonsvorm vroeg in de hoofdzin en het scheidbare deel na het zinsmiddendeel. In de gekozen voorbeelden bevat dat middendeel een tijdsbepaling of het vraagonderwerp. De infinitief blijft één woord. Kies betekenis en persoonsvorm afzonderlijk; dit patroon behandelt geen bijzinnen of voltooide deelwoorden.
   concepts:
   - id: separable-finite-order
     text: <persoonsvorm> <zinsmiddendeel> <scheidbaar werkwoorddeel>
-    sense: een scheidbaar werkwoord als persoonsvorm in een hoofdzin; het zinsmiddendeel bevat voorbereide
-      zinsdelen tussen de persoonsvorm en het werkwoorddeel
+    sense: een scheidbaar werkwoord als persoonsvorm in een hoofdzin; het zinsmiddendeel bevat voorbereide zinsdelen tussen de persoonsvorm en het werkwoorddeel
     pattern: verb -[compound:prt]-> prt; verb << prt
     verb: <VERB, VerbForm=Fin>
     prt: <ADP|ADV|ADJ|NOUN|PART>
-    practice: [verb, prt]
+    practice:
+    - verb
+    - prt
     slots:
       persoonsvorm: verb
       scheidbaar werkwoorddeel: prt
@@ -298,10 +292,7 @@ concept_sets:
   skill:
     type: word_order
     name: Niet vóór het laatste deelwoord plaatsen
-    description: Plaats niet direct vóór het laatste deelwoord bij neutrale ontkenning van de hele handeling
-      in de geselecteerde eenvoudige voltooide hoofdzin. Een aanwezig bepaald object staat ervoor. De
-      gekozen persoon, het hulpwerkwoord en de deelwoordvorm blijven onafhankelijk. Dit is geen algemene
-      regel voor alle betekenissen, focus of plaatsingen van niet.
+    description: Plaats niet direct vóór het laatste deelwoord bij neutrale ontkenning van de hele handeling in de geselecteerde eenvoudige voltooide hoofdzin. Een aanwezig bepaald object staat ervoor. De gekozen persoon, het hulpwerkwoord en de deelwoordvorm blijven onafhankelijk. Dit is geen algemene regel voor alle betekenissen, focus of plaatsingen van niet.
   concepts:
   - id: perfect-niet-order
     text: niet <voltooid deelwoord>
@@ -309,7 +300,9 @@ concept_sets:
     pattern: part -[advmod]-> niet; niet << part
     niet: niet
     part: <VERB, VerbForm=Part>
-    practice: [niet, part]
+    practice:
+    - niet
+    - part
     slots:
       voltooid deelwoord: part
 - name: De persoonsvorm achteraan in een eenvoudige bijzin plaatsen
@@ -317,9 +310,7 @@ concept_sets:
   skill:
     type: word_order
     name: De persoonsvorm achteraan in een eenvoudige bijzin plaatsen
-    description: Plaats in een bijzin met één werkwoord het onderwerp vóór de overige zinsdelen en
-      de persoonsvorm achteraan. Kies de persoonsvorm onafhankelijk. Een eigenschap of plaatsbepaling
-      staat vóór de persoonsvorm; geen werkwoordclusters of bijzondere extrapositie.
+    description: Plaats in een bijzin met één werkwoord het onderwerp vóór de overige zinsdelen en de persoonsvorm achteraan. Kies de persoonsvorm onafhankelijk. Een eigenschap of plaatsbepaling staat vóór de persoonsvorm; geen werkwoordclusters of bijzondere extrapositie.
   concepts:
   - id: subordinate-finite-final
     sense: onderwerp en overige zinsdelen vóór de enige persoonsvorm in een eenvoudige bijzin
@@ -332,7 +323,10 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     pred: <ADJ|NOUN|PROPN|PRON|ADV>
     text: <voegwoord> <onderwerp> <persoonsvorm>
-    practice: [conj, subj, verb]
+    practice:
+    - conj
+    - subj
+    - verb
     slots:
       voegwoord: conj
       onderwerp: subj
@@ -342,9 +336,7 @@ concept_sets:
   skill:
     type: word_order
     name: De hoofdzin na een vooropgeplaatste bijzin ordenen
-    description: Een hele vooropgeplaatste bijzin neemt de eerste zinsdeelpositie in. Laat in de hoofdzin
-      meteen de persoonsvorm volgen en daarna het onderwerp; andere zinsdelen staan los van deze positionele
-      keuze.
+    description: Een hele vooropgeplaatste bijzin neemt de eerste zinsdeelpositie in. Laat in de hoofdzin meteen de persoonsvorm volgen en daarna het onderwerp; andere zinsdelen staan los van deze positionele keuze.
   concepts:
   - id: fronted-subordinate-v2
     sense: persoonsvorm vóór het hoofdzinonderwerp na een vooropgeplaatste bijzin
@@ -353,7 +345,10 @@ concept_sets:
     main: <VERB|AUX, VerbForm=Fin>
     subj: <NOUN|PROPN|PRON>
     text: <bijzin>, <persoonsvorm> <onderwerp>
-    practice: [sub, main, subj]
+    practice:
+    - sub
+    - main
+    - subj
     slots:
       bijzin: sub
       persoonsvorm: main
@@ -363,9 +358,7 @@ concept_sets:
   skill:
     type: word_order
     name: Een voorzetselbijwoord rond een tijdsbepaling splitsen
-    description: Plaats er vóór een gekozen tijdsbepaling en het bijbehorende op, over of mee erna. Behoud
-      de door het werkwoord of de middelrelatie gekozen vorm. De tijdsbepaling behoort niet tot de verwijzende
-      vorm zelf.
+    description: Plaats er vóór een gekozen tijdsbepaling en het bijbehorende op, over of mee erna. Behoud de door het werkwoord of de middelrelatie gekozen vorm. De tijdsbepaling behoort niet tot de verwijzende vorm zelf.
   concepts:
   - id: split-pronominal-adverb
     text: er <tijdsbepaling> op/over/mee
@@ -378,15 +371,15 @@ concept_sets:
     verb: <VERB>
     er: er
     prep: op/over/mee
-    practice: [er, prep]
+    practice:
+    - er
+    - prep
 - name: Een volle ontvanger vóór de gegeven naamwoordgroep plaatsen
   kind: skill
   skill:
     type: word_order
     name: Een volle ontvanger vóór de gegeven naamwoordgroep plaatsen
-    description: Plaats in de geselecteerde hoofdzin na de persoonsvorm eerst de volle ontvanger en dan
-      de volle naamwoordgroep voor de gegeven zaak. Dit is een alternatief voor een aan-groep; geen onvoorbereide
-      ordening van twee zwakke voornaamwoorden.
+    description: Plaats in de geselecteerde hoofdzin na de persoonsvorm eerst de volle ontvanger en dan de volle naamwoordgroep voor de gegeven zaak. Dit is een alternatief voor een aan-groep; geen onvoorbereide ordening van twee zwakke voornaamwoorden.
   concepts:
   - id: recipient-before-given-noun
     sense: volle ontvanger vóór de volle gegeven zaak na de persoonsvorm in een gewone hoofdzin
@@ -395,7 +388,10 @@ concept_sets:
     rec: <NOUN|PROPN|PRON>
     item: <NOUN|PROPN|PRON>
     text: <persoonsvorm> <ontvanger> <zaak>
-    practice: [verb, rec, item]
+    practice:
+    - verb
+    - rec
+    - item
     slots:
       persoonsvorm: verb
       ontvanger: rec
@@ -405,9 +401,7 @@ concept_sets:
   skill:
     type: word_order
     name: Te binnen een scheidbare infinitief plaatsen
-    description: 'Plaats te tussen het voorbereide scheidbare deel en de infinitiefbasis: op te bellen
-      en door te geven. De lexicale identiteit blijft opbellen of doorgeven; te maakt geen nieuw lexicaal
-      werkwoord. Andere voorvoegsels en vervangende infinitieven zijn niet inbegrepen.'
+    description: 'Plaats te tussen het voorbereide scheidbare deel en de infinitiefbasis: op te bellen en door te geven. De lexicale identiteit blijft opbellen of doorgeven; te maakt geen nieuw lexicaal werkwoord. Andere voorvoegsels en vervangende infinitieven zijn niet inbegrepen.'
   concepts:
   - id: separable-te-opbellen
     text: op te bellen
@@ -416,7 +410,10 @@ concept_sets:
     prt: op
     te: te
     verb: bellen
-    practice: [prt, te, verb]
+    practice:
+    - prt
+    - te
+    - verb
   - id: separable-te-doorgeven
     text: door te geven
     sense: te tussen door en de infinitiefbasis geven in de geselecteerde scheidbare infinitief
@@ -424,4 +421,7 @@ concept_sets:
     prt: door
     te: te
     verb: geven
-    practice: [prt, te, verb]
+    practice:
+    - prt
+    - te
+    - verb

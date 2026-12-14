@@ -4,9 +4,7 @@ concept_sets:
   skill:
     type: construction
     name: Een beroep zonder lidwoord na zijn noemen
-    description: Gebruik zijn met een ongewijzigde beroeps- of rolnaam zonder lidwoord om iemand te typeren.
-      Kies de persoonsvorm afzonderlijk; deze constructie geldt niet automatisch voor gewijzigde of nader
-      bepaalde naamwoordgroepen.
+    description: Gebruik zijn met een ongewijzigde beroeps- of rolnaam zonder lidwoord om iemand te typeren. Kies de persoonsvorm afzonderlijk; deze constructie geldt niet automatisch voor gewijzigde of nader bepaalde naamwoordgroepen.
   concepts:
   - id: zijn-role
     text: zijn <beroep of rol>
@@ -18,7 +16,9 @@ concept_sets:
       - be -[xcomp|obj|obl]-> role
     be: ben/bent/is/zijn/was/waren
     role: <NOUN>
-    practice: [be, role]
+    practice:
+    - be
+    - role
     slots:
       beroep of rol: role
 - name: Iets bestellen met 'ik wil graag'
@@ -29,26 +29,28 @@ concept_sets:
   concepts:
   - id: ik-wil-graag
     text: ik wil graag <bestelling>
+    sense: een bestelling vriendelijk formuleren met ik wil graag vóór het gewenste product
     pattern:
       any_of:
-      - wil -[nsubj]-> ik; wil -[advmod]-> graag; wil -[obj]-> item; ik << wil; wil << graag; graag <<
-        item
+      - wil -[nsubj]-> ik; wil -[advmod]-> graag; wil -[obj]-> item; ik << wil; wil << graag; graag << item
       - wil -[nsubj]-> ik; wil -[advmod]-> graag; wil -[xcomp]-> item; ik << wil; wil << graag
+    practice:
+    - ik
+    - wil
+    - graag
+    - item
+    slots:
+      bestelling: item
     ik: ik
     wil: wil
     graag: graag
     item: <NOUN|PROPN|VERB|PRON>
-    practice: [ik, wil, graag, item]
-    slots:
-      bestelling: item
 - name: Een kalenderdag of datum met het is noemen
   kind: skill
   skill:
     type: construction
     name: Een kalenderdag of datum met het is noemen
-    description: Gebruik het onpersoonlijke het is met een weekdag of kalenderdatum om de huidige dag
-      te noemen. Het verwijst hier niet naar een eerder genoemd het-woord. Een datum wordt afzonderlijk
-      gevormd; plaats geen op na het is bij deze identificatie van vandaag.
+    description: Gebruik het onpersoonlijke het is met een weekdag of kalenderdatum om de huidige dag te noemen. Het verwijst hier niet naar een eerder genoemd het-woord. Een datum wordt afzonderlijk gevormd; plaats geen op na het is bij deze identificatie van vandaag.
   concepts:
   - id: current-calendar-day
     text: het is <weekdag of kalenderdatum>
@@ -57,7 +59,10 @@ concept_sets:
     het: het
     is: is
     day: <NOUN|PROPN|NUM>
-    practice: [het, is, day]
+    practice:
+    - het
+    - is
+    - day
     slots:
       weekdag of kalenderdatum: day
 - name: Een beroep met werken als noemen
@@ -65,38 +70,41 @@ concept_sets:
   skill:
     type: construction
     name: Een beroep met werken als noemen
-    description: Gebruik werken als met een beroepsnaam om iemands werkrol te noemen. De persoon en vervoegde
-      vorm van werken worden afzonderlijk gekozen; als en de beroepsrol blijven onderdeel van dit vaste
-      werkwoordverband.
+    description: Gebruik werken als met een beroepsnaam om iemands werkrol te noemen. De persoon en vervoegde vorm van werken worden afzonderlijk gekozen; als en de beroepsrol blijven onderdeel van dit vaste werkwoordverband.
   concepts:
   - id: work-as-role
     text: werken als <beroep>
+    sense: in welk beroep of in welke functie iemand werkt
     decomposition: '[werken](concept:werken) als <beroep>'
     pattern: verb -[obl|xcomp|advcl]-> role; role -[mark|case]-> als; verb << als; als << role
+    practice:
+    - verb
+    - als
+    - role
+    slots:
+      beroep: role
     verb: werk/werkt/werken/gewerkt
     als: als
     role: <NOUN>
-    practice: [verb, als, role]
-    slots:
-      beroep: role
 - name: Smaak met iets lekker vinden uitdrukken
   kind: skill
   skill:
     type: construction
     name: Smaak met iets lekker vinden uitdrukken
-    description: Druk een smaakoordeel uit met vinden, eten of drinken als beoordeelde zaak en lekker
-      als predicatief smaakoordeel. Kies de persoonsvorm, de vraagvolgorde en eventuele ontkenning afzonderlijk.
+    description: Druk een smaakoordeel uit met vinden, eten of drinken als beoordeelde zaak en lekker als predicatief smaakoordeel. Kies de persoonsvorm, de vraagvolgorde en eventuele ontkenning afzonderlijk.
   concepts:
   - id: taste-vinden-lekker
     text: vinden <eten of drinken> lekker
-    sense: een positief smaakoordeel over eten of drinken uitdrukken; persoon, vraagvolgorde en ontkenning
-      worden afzonderlijk gekozen
+    sense: een positief smaakoordeel over eten of drinken uitdrukken; persoon, vraagvolgorde en ontkenning worden afzonderlijk gekozen
     decomposition: '[vinden](concept:vinden-judgment) <eten of drinken> [lekker](concept:lekker-taste)'
     pattern: verb -[obj]-> item; verb -[xcomp|advmod]-> lekker
     verb: vind/vindt/vinden
     item: <NOUN|PROPN|PRON>
     lekker: lekker
-    practice: [verb, item, lekker]
+    practice:
+    - verb
+    - item
+    - lekker
     slots:
       eten of drinken: item
 - name: Een voorkeur met houden van uitdrukken
@@ -104,20 +112,22 @@ concept_sets:
   skill:
     type: construction
     name: Een voorkeur met houden van uitdrukken
-    description: Gebruik houden van met een passende naamwoordgroep om waardering of genegenheid voor
-      iemand of iets uit te drukken. Behoud houden en van; kies de persoon en vervoeging afzonderlijk.
-      Eten, muziek en andere bekende zaken kunnen de aanvulling vormen.
+    description: Gebruik houden van met een passende naamwoordgroep om waardering of genegenheid voor iemand of iets uit te drukken. Behoud houden en van; kies de persoon en vervoeging afzonderlijk. Eten, muziek en andere bekende zaken kunnen de aanvulling vormen.
   concepts:
   - id: houden-van-noun-phrase
     text: houden van <naamwoordgroep>
+    sense: zeggen wie of wat iemand graag heeft of waardeert
     decomposition: '[houden](concept:houden-preference) van <naamwoordgroep>'
     pattern: verb -[obl:arg|obl]-> item; item -[case]-> van; verb << van; van << item
+    practice:
+    - verb
+    - van
+    - item
+    slots:
+      naamwoordgroep: item
     verb: houd/hou/houdt/houden
     van: van
     item: <NOUN|PROPN|PRON|VERB>
-    practice: [verb, van, item]
-    slots:
-      naamwoordgroep: item
 - name: Een uur op de klok noemen
   kind: skill
   skill:
@@ -126,14 +136,19 @@ concept_sets:
   concepts:
   - id: het-is-uur
     text: het is <uur> uur
+    sense: de huidige tijd in hele uren zeggen
     pattern: uur -[nsubj]-> het; uur -[cop]-> is; uur -[nummod]-> num; het << is; is << num; num << uur
+    practice:
+    - het
+    - is
+    - num
+    - uur
+    slots:
+      uur: num
     het: het
     is: is
     num: <NUM>
     uur: uur
-    practice: [het, is, num, uur]
-    slots:
-      uur: num
 - name: Een klacht met hebben noemen
   kind: skill
   skill:
@@ -142,21 +157,23 @@ concept_sets:
   concepts:
   - id: ik-heb
     text: ik heb <klacht>
+    sense: een lichamelijke klacht of symptoom van de spreker noemen
     pattern: verb -[nsubj]-> ik; verb -[obj]-> klacht; ik << verb; verb << klacht
+    practice:
+    - ik
+    - verb
+    - klacht
+    slots:
+      klacht: klacht
     ik: ik
     verb: heb
     klacht: hoofdpijn/keelpijn/koorts/buikpijn/pijn/hoest/verkouden/griep/rugpijn/tandpijn/allergie
-    practice: [ik, verb, klacht]
-    slots:
-      klacht: klacht
 - name: Een eigenschap met zijn verbinden
   kind: skill
   skill:
     type: construction
     name: Een eigenschap met zijn verbinden
-    description: Verbind een onderwerp met een predicatief bijvoeglijk naamwoord via het koppelwerkwoord
-      zijn. Kies de persoonsvorm afzonderlijk. Het bijvoeglijk naamwoord staat na de persoonsvorm en krijgt
-      hier geen attributieve uitgang; plaatsbepalingen zoals dichtbij zijn een andere toepassing.
+    description: Verbind een onderwerp met een predicatief bijvoeglijk naamwoord via het koppelwerkwoord zijn. Kies de persoonsvorm afzonderlijk. Het bijvoeglijk naamwoord staat na de persoonsvorm en krijgt hier geen attributieve uitgang; plaatsbepalingen zoals dichtbij zijn een andere toepassing.
   concepts:
   - id: zijn-property
     text: zijn <eigenschap>
@@ -168,7 +185,9 @@ concept_sets:
       - be -[xcomp|advmod]-> adj
     be: ben/bent/is/zijn/was/waren
     adj: <ADJ|ADV|VERB>
-    practice: [be, adj]
+    practice:
+    - be
+    - adj
     slots:
       eigenschap: adj
 - name: Aanwezigheid met er is aangeven
@@ -176,13 +195,11 @@ concept_sets:
   skill:
     type: construction
     name: Aanwezigheid met er is aangeven
-    description: Met er is of is er een nog niet geïdentificeerde persoon of zaak introduceren of naar
-      de aanwezigheid vragen met een onbepaalde enkelvoudige naamwoordgroep.
+    description: Met er is of is er een nog niet geïdentificeerde persoon of zaak introduceren of naar de aanwezigheid vragen met een onbepaalde enkelvoudige naamwoordgroep.
   concepts:
   - id: existential-singular
     text: er is <onbepaalde enkelvoudige naamwoordgroep>
-    sense: de aanwezigheid van een nog niet geïdentificeerde persoon of zaak aangeven met een onbepaald
-      enkelvoudig onderwerp
+    sense: de aanwezigheid van een nog niet geïdentificeerde persoon of zaak aangeven met een onbepaald enkelvoudig onderwerp
     pattern:
       any_of:
       - verb -[advmod|expl]-> er; verb -[nsubj]-> item; er << verb; verb << item
@@ -190,13 +207,15 @@ concept_sets:
     er: er
     verb: is
     item: <NOUN|PROPN|PRON>
-    practice: [er, verb, item]
+    practice:
+    - er
+    - verb
+    - item
     slots:
       onbepaalde enkelvoudige naamwoordgroep: item
   - id: existential-singular-question
     text: is er <onbepaalde enkelvoudige naamwoordgroep>
-    sense: vragen naar de aanwezigheid van een nog niet geïdentificeerde persoon of zaak met een onbepaald
-      enkelvoudig onderwerp
+    sense: vragen naar de aanwezigheid van een nog niet geïdentificeerde persoon of zaak met een onbepaald enkelvoudig onderwerp
     pattern:
       any_of:
       - verb -[advmod|expl]-> er; verb -[nsubj]-> item; verb << er; er << item
@@ -204,7 +223,10 @@ concept_sets:
     verb: is
     er: er
     item: <NOUN|PROPN|PRON>
-    practice: [verb, er, item]
+    practice:
+    - verb
+    - er
+    - item
     slots:
       onbepaalde enkelvoudige naamwoordgroep: item
 - name: Leeftijd met zijn en jaar noemen
@@ -212,9 +234,7 @@ concept_sets:
   skill:
     type: construction
     name: Leeftijd met zijn en jaar noemen
-    description: Noem een leeftijd in een geheel aantal jaren met zijn, het getal en jaar. Jaar blijft
-      enkelvoud na het getal. Kies onderwerp en persoonsvorm afzonderlijk; leeftijd in maanden valt buiten
-      dit patroon.
+    description: Noem een leeftijd in een geheel aantal jaren met zijn, het getal en jaar. Jaar blijft enkelvoud na het getal. Kies onderwerp en persoonsvorm afzonderlijk; leeftijd in maanden valt buiten dit patroon.
   concepts:
   - id: age-years
     text: zijn <leeftijd> jaar
@@ -227,7 +247,10 @@ concept_sets:
     be: ben/bent/is/zijn/was/waren
     num: <NUM>
     jaar: jaar
-    practice: [be, num, jaar]
+    practice:
+    - be
+    - num
+    - jaar
     slots:
       leeftijd: num
 - name: Delen van een uur aangeven
@@ -238,41 +261,52 @@ concept_sets:
   concepts:
   - id: half
     text: half <uur>
+    sense: een halfuur vóór het genoemde uur, bijvoorbeeld 7.30 bij half acht
     pattern:
       any_of:
       - half -[fixed]-> uur; half << uur
       - uur -[amod|advmod|nummod]-> half; half << uur
-    half: half
-    uur: <NUM|NOUN>
-    practice: [half, uur]
+    practice:
+    - half
+    - uur
     slots:
       uur: uur
+    half: half
+    uur: <NUM|NOUN>
   - id: kwart-over
     text: kwart over <uur>
+    sense: vijftien minuten na het genoemde uur
     pattern:
       any_of:
       - kwart -[fixed]-> over; kwart -[fixed]-> uur; kwart << over; over << uur
       - kwart -[fixed]-> uur; uur -[case]-> over; kwart << over; over << uur
       - kwart -[nmod|obl]-> uur; uur -[case]-> over; kwart << over; over << uur
+    practice:
+    - kwart
+    - over
+    - uur
+    slots:
+      uur: uur
     kwart: kwart
     over: over
     uur: <NUM|NOUN>
-    practice: [kwart, over, uur]
-    slots:
-      uur: uur
   - id: kwart-voor
     text: kwart voor <uur>
+    sense: vijftien minuten vóór het genoemde uur
     pattern:
       any_of:
       - kwart -[fixed]-> voor; kwart -[fixed]-> uur; kwart << voor; voor << uur
       - kwart -[fixed]-> uur; uur -[case]-> voor; kwart << voor; voor << uur
       - kwart -[nmod|obl]-> uur; uur -[case]-> voor; kwart << voor; voor << uur
+    practice:
+    - kwart
+    - voor
+    - uur
+    slots:
+      uur: uur
     kwart: kwart
     voor: voor
     uur: <NUM|NOUN>
-    practice: [kwart, voor, uur]
-    slots:
-      uur: uur
 - name: Herkomst met komen uit aangeven
   kind: skill
   skill:
@@ -287,7 +321,10 @@ concept_sets:
     verb: kom/komt/komen/kwam/kwamen/gekomen
     uit: uit
     place: <PROPN|NOUN>
-    practice: [verb, uit, place]
+    practice:
+    - verb
+    - uit
+    - place
     slots:
       plaats van herkomst: place
 - name: Een handeling als infinitief bij kunnen aanvullen
@@ -295,16 +332,11 @@ concept_sets:
   skill:
     type: construction
     name: Een handeling als infinitief bij kunnen aanvullen
-    description: Combineer de voorbereide persoonsvorm kan, kunt, kun of kunnen met de infinitief zonder
-      te van de handeling. Ditzelfde patroon kan een vaardigheid of een praktische mogelijkheid aanvullen;
-      de bedoelde lexicale betekenis wordt bij ieder voorbeeld afzonderlijk aangegeven. De Conceptgrens
-      omvat alleen de persoonsvorm en de infinitief. Onderwerp, persoonskeuze, aanvullingen, negatie en
-      vraagvolgorde blijven afzonderlijk.
+    description: Combineer de voorbereide persoonsvorm kan, kunt, kun of kunnen met de infinitief zonder te van de handeling. Ditzelfde patroon kan een vaardigheid of een praktische mogelijkheid aanvullen; de bedoelde lexicale betekenis wordt bij ieder voorbeeld afzonderlijk aangegeven. De Conceptgrens omvat alleen de persoonsvorm en de infinitief. Onderwerp, persoonskeuze, aanvullingen, negatie en vraagvolgorde blijven afzonderlijk.
   concepts:
   - id: kunnen-infinitive
     text: kan/kunt/kun/kunnen <infinitief>
-    sense: kunnen met een handeling in de infinitief zonder te; de hoofdzin realiseert kunnen als persoonsvorm
-      en zet de infinitief achter de overige voorbereide zinsdelen
+    sense: kunnen met een handeling in de infinitief zonder te; de hoofdzin realiseert kunnen als persoonsvorm en zet de infinitief achter de overige voorbereide zinsdelen
     construction: nl.modal-infinitive
     verb: kan/kunt/kun/kunnen
 - name: Een fles met de inhoud benoemen
@@ -312,19 +344,18 @@ concept_sets:
   skill:
     type: construction
     name: Een fles met de inhoud benoemen
-    description: Benoem de inhoud van een fles met fles gevolgd door een voorbereide stofnaam, zonder
-      van. Kies aantal, lidwoord en de voorbereide vorm fles of flessen afzonderlijk. Dit is een eerste
-      verpakkingsframe, geen algemeen systeem van maatwoorden.
+    description: Benoem de inhoud van een fles met fles gevolgd door een voorbereide stofnaam, zonder van. Kies aantal, lidwoord en de voorbereide vorm fles of flessen afzonderlijk. Dit is een eerste verpakkingsframe, geen algemeen systeem van maatwoorden.
   concepts:
   - id: bottle-content
     text: fles <inhoud als stofnaam>
-    sense: een fles of flessen met een genoemde vloeistof als inhoud; de stofnaam volgt rechtstreeks zonder
-      van
+    sense: een fles of flessen met een genoemde vloeistof als inhoud; de stofnaam volgt rechtstreeks zonder van
     decomposition: '[fles](concept:de-fles) <inhoud als stofnaam>'
     pattern: fles -[nmod|appos]-> inhoud; fles << inhoud
     fles: fles/flessen
     inhoud: <NOUN>
-    practice: [fles, inhoud]
+    practice:
+    - fles
+    - inhoud
     slots:
       inhoud als stofnaam: inhoud
 - name: Een aangewezen zaak met dit is identificeren
@@ -332,11 +363,7 @@ concept_sets:
   skill:
     type: construction
     name: Een aangewezen zaak met dit is identificeren
-    description: Identificeer één aangewezen zaak met zelfstandig dit als onderwerp, is en een identificerende
-      naamwoordgroep. Dit is hier niet het bepalende woord direct vóór het naamwoord; de naamwoordgroep
-      behoudt haar eigen passende lidwoord. Het vaste enkelvoudige kader laat een bepaald of onbepaald
-      enkelvoudig naamwoord toe. Meervoudige identificatie, afstandscontrast met dat en gewone naamwoordelijke
-      predicatie worden niet als nieuwe beheersing geclaimd.
+    description: Identificeer één aangewezen zaak met zelfstandig dit als onderwerp, is en een identificerende naamwoordgroep. Dit is hier niet het bepalende woord direct vóór het naamwoord; de naamwoordgroep behoudt haar eigen passende lidwoord. Het vaste enkelvoudige kader laat een bepaald of onbepaald enkelvoudig naamwoord toe. Meervoudige identificatie, afstandscontrast met dat en gewone naamwoordelijke predicatie worden niet als nieuwe beheersing geclaimd.
   concepts:
   - id: deictic-identification
     text: dit is <identificerende naamwoordgroep>
@@ -349,7 +376,10 @@ concept_sets:
     dit: dit
     is: is
     item: <NOUN|PROPN|PRON>
-    practice: [dit, is, item]
+    practice:
+    - dit
+    - is
+    - item
     slots:
       identificerende naamwoordgroep: item
 - name: Een noodzakelijke handeling met moeten aanvullen
@@ -357,15 +387,11 @@ concept_sets:
   skill:
     type: construction
     name: Een noodzakelijke handeling met moeten aanvullen
-    description: Combineer moeten in de betekenis noodzaak met de infinitief zonder te van de vereiste
-      handeling. In deze eenvoudige hoofdzin volgt de infinitief na een eventuele voorbereide tijdsbepaling;
-      onderwerp en modaliteitsvorm worden apart gekozen. Geen ontkenning, verleden tijd of epistemische
-      gevolgtrekking in deze introductie.
+    description: Combineer moeten in de betekenis noodzaak met de infinitief zonder te van de vereiste handeling. In deze eenvoudige hoofdzin volgt de infinitief na een eventuele voorbereide tijdsbepaling; onderwerp en modaliteitsvorm worden apart gekozen. Geen ontkenning, verleden tijd of epistemische gevolgtrekking in deze introductie.
   concepts:
   - id: moeten-infinitive
     text: moeten <infinitief>
-    sense: de noodzakelijke handeling als infinitief zonder te bij moeten; in een eenvoudige hoofdzin
-      staat die na de voorbereide tijdsbepaling
+    sense: de noodzakelijke handeling als infinitief zonder te bij moeten; in een eenvoudige hoofdzin staat die na de voorbereide tijdsbepaling
     decomposition: '[moeten](concept:necessity-must) <infinitief>'
     construction: nl.modal-infinitive
     verb: moet/moeten
@@ -374,15 +400,11 @@ concept_sets:
   skill:
     type: construction
     name: Een toegestane handeling bij mogen aanvullen
-    description: Combineer mogen in de betekenis toestemming met de infinitief zonder te van de handeling.
-      In deze voorbereide hoofdzin volgt die infinitief na een eventuele plaatsbepaling. Kies de persoonsvorm
-      en de ja-neevraagvolgorde afzonderlijk. Dit is geen verzoek om een voorwerp en geen uitspraak over
-      lichamelijk kunnen.
+    description: Combineer mogen in de betekenis toestemming met de infinitief zonder te van de handeling. In deze voorbereide hoofdzin volgt die infinitief na een eventuele plaatsbepaling. Kies de persoonsvorm en de ja-neevraagvolgorde afzonderlijk. Dit is geen verzoek om een voorwerp en geen uitspraak over lichamelijk kunnen.
   concepts:
   - id: mogen-infinitive
     text: mogen <infinitief>
-    sense: een toegestane handeling als infinitief zonder te bij mogen; de infinitief volgt de eventuele
-      voorbereide plaatsbepaling
+    sense: een toegestane handeling als infinitief zonder te bij mogen; de infinitief volgt de eventuele voorbereide plaatsbepaling
     decomposition: '[mogen](concept:permission-may) <infinitief>'
     construction: nl.modal-infinitive
     verb: mag/mogen
@@ -391,9 +413,7 @@ concept_sets:
   skill:
     type: construction
     name: Een gewenste handeling met willen aanvullen
-    description: Combineer willen met de infinitief zonder te van de gewenste of bedoelde handeling. De
-      persoonsvorm staat apart; de infinitief volgt eventuele voorbereide objecten en tijds- of plaatsbepalingen
-      in de hoofdzin.
+    description: Combineer willen met de infinitief zonder te van de gewenste of bedoelde handeling. De persoonsvorm staat apart; de infinitief volgt eventuele voorbereide objecten en tijds- of plaatsbepalingen in de hoofdzin.
   concepts:
   - id: willen-infinitive
     text: willen <infinitief>
@@ -406,14 +426,11 @@ concept_sets:
   skill:
     type: construction
     name: Een voorgenomen handeling met gaan aankondigen
-    description: Combineer een persoonsvorm van gaan met de infinitief zonder te om een voorgenomen handeling
-      aan te kondigen. Dit gebruik gaat niet over een fysieke bestemming; persoonsvorm en zinsvolgorde
-      worden afzonderlijk gekozen.
+    description: Combineer een persoonsvorm van gaan met de infinitief zonder te om een voorgenomen handeling aan te kondigen. Dit gebruik gaat niet over een fysieke bestemming; persoonsvorm en zinsvolgorde worden afzonderlijk gekozen.
   concepts:
   - id: prospective-gaan
     text: ga/gaat/gaan <infinitief>
-    sense: een voorgenomen handeling met de reeds gekozen tegenwoordige gaan-vorm en een infinitief zonder
-      te; geen fysieke bestemming
+    sense: een voorgenomen handeling met de reeds gekozen tegenwoordige gaan-vorm en een infinitief zonder te; geen fysieke bestemming
     construction: nl.modal-infinitive
     verb: ga/gaat/gaan
 - name: Afwezigheid van noodzaak met hoeven uitdrukken
@@ -421,9 +438,7 @@ concept_sets:
   skill:
     type: construction
     name: Afwezigheid van noodzaak met hoeven uitdrukken
-    description: Combineer hoeven met niet en te vóór de infinitief om te zeggen dat de handeling niet
-      noodzakelijk is. Niet te blijft vóór de infinitief; een voorbereide plaats- of tijdsbepaling kan
-      tussen persoonsvorm en niet staan. Dit verleent of ontkent geen toestemming.
+    description: Combineer hoeven met niet en te vóór de infinitief om te zeggen dat de handeling niet noodzakelijk is. Niet te blijft vóór de infinitief; een voorbereide plaats- of tijdsbepaling kan tussen persoonsvorm en niet staan. Dit verleent of ontkent geen toestemming.
   concepts:
   - id: hoeven-not-required
     text: hoeven niet te <infinitief>
@@ -431,15 +446,18 @@ concept_sets:
     decomposition: '[hoeven](concept:need-hoeven) niet te <infinitief>'
     pattern:
       any_of:
-      - verb -[advmod]-> niet; verb -[xcomp]-> inf; inf -[mark]-> te; verb << niet; niet << te; te <<
-        inf
+      - verb -[advmod]-> niet; verb -[xcomp]-> inf; inf -[mark]-> te; verb << niet; niet << te; te << inf
       - verb -[xcomp]-> inf; inf -[advmod]-> niet; inf -[mark]-> te; verb << niet; niet << te; te << inf
       - inf -[aux]-> verb; inf -[advmod]-> niet; inf -[mark]-> te; verb << niet; niet << te; te << inf
     verb: hoef/hoeft/hoeven
     niet: niet
     te: te
     inf: <VERB, VerbForm=Inf>
-    practice: [verb, niet, te, inf]
+    practice:
+    - verb
+    - niet
+    - te
+    - inf
     slots:
       infinitief: inf
 - name: Een verbod met mogen uitdrukken
@@ -447,9 +465,7 @@ concept_sets:
   skill:
     type: construction
     name: Een verbod met mogen uitdrukken
-    description: Combineer mogen in de toestemmingsbetekenis met niet vóór de infinitief zonder te om
-      ontbrekende toestemming uit te drukken. In deze geselecteerde hoofdzin volgt niet op een eventuele
-      voorbereide plaatsbepaling. Contrast met hoeven niet te voor ontbrekende noodzaak.
+    description: Combineer mogen in de toestemmingsbetekenis met niet vóór de infinitief zonder te om ontbrekende toestemming uit te drukken. In deze geselecteerde hoofdzin volgt niet op een eventuele voorbereide plaatsbepaling. Contrast met hoeven niet te voor ontbrekende noodzaak.
   concepts:
   - id: mogen-prohibition
     text: mogen niet <infinitief>
@@ -462,7 +478,10 @@ concept_sets:
     verb: mag/mogen
     niet: niet
     inf: <VERB, VerbForm=Inf>
-    practice: [verb, niet, inf]
+    practice:
+    - verb
+    - niet
+    - inf
     slots:
       infinitief: inf
 - name: Een predicatieve overtreffende trap met het gebruiken
@@ -470,21 +489,20 @@ concept_sets:
   skill:
     type: construction
     name: Een predicatieve overtreffende trap met het gebruiken
-    description: Gebruik het vóór de onverbogen overtreffende vorm als predicatieve vergelijking binnen
-      een opgegeven groep. Dit is geen bepaald naamwoord met lidwoord en geen attributieve overtreffende
-      vorm.
+    description: Gebruik het vóór de onverbogen overtreffende vorm als predicatieve vergelijking binnen een opgegeven groep. Dit is geen bepaald naamwoord met lidwoord en geen attributieve overtreffende vorm.
   concepts:
   - id: predicative-superlative
     text: het <overtreffende trap>
-    sense: predicatieve hoogste of laagste graad binnen de genoemde vergelijkingsgroep, zonder attributieve
-      e
+    sense: predicatieve hoogste of laagste graad binnen de genoemde vergelijkingsgroep, zonder attributieve e
     pattern:
       any_of:
       - het -[fixed]-> adj; het << adj
       - adj -[det]-> het; het << adj
     het: het
     adj: <ADJ, Degree=Sup>
-    practice: [het, adj]
+    practice:
+    - het
+    - adj
     slots:
       overtreffende trap: adj
 - name: Het bestaan van meerdere zaken met er zijn noemen
@@ -492,9 +510,7 @@ concept_sets:
   skill:
     type: construction
     name: Het bestaan van meerdere zaken met er zijn noemen
-    description: Introduceer een onbepaalde meervoudige naamwoordgroep met er zijn. Kies zijn voor de
-      meervoudige groep; de bestaande enkelvoudige er-is-constructie blijft apart. Plaatsreferentie en
-      kwantitatieve terugverwijzing zijn andere functies.
+    description: Introduceer een onbepaalde meervoudige naamwoordgroep met er zijn. Kies zijn voor de meervoudige groep; de bestaande enkelvoudige er-is-constructie blijft apart. Plaatsreferentie en kwantitatieve terugverwijzing zijn andere functies.
   concepts:
   - id: existential-plural
     text: er zijn <onbepaalde meervoudige naamwoordgroep>
@@ -506,7 +522,10 @@ concept_sets:
     er: er
     verb: zijn
     item: <NOUN|PROPN|PRON>
-    practice: [er, verb, item]
+    practice:
+    - er
+    - verb
+    - item
     slots:
       onbepaalde meervoudige naamwoordgroep: item
 - name: Met wachten op de verwachte persoon of zaak noemen
@@ -514,8 +533,7 @@ concept_sets:
   skill:
     type: construction
     name: Met wachten op de verwachte persoon of zaak noemen
-    description: Verbind wachten met op en de verwachte persoon of zaak. De voorbereide stam wacht eindigt
-      op t; persoonsvorming wordt onafhankelijk gekozen.
+    description: Verbind wachten met op en de verwachte persoon of zaak. De voorbereide stam wacht eindigt op t; persoonsvorming wordt onafhankelijk gekozen.
   concepts:
   - id: wait-for
     text: wachten op <verwachte persoon of zaak>
@@ -525,7 +543,10 @@ concept_sets:
     verb: wacht/wachten/wachtte/wachtten/gewacht
     op: op
     obj: <NOUN|PROPN|PRON>
-    practice: [verb, op, obj]
+    practice:
+    - verb
+    - op
+    - obj
     slots:
       verwachte persoon of zaak: obj
 - name: Met praten over het gespreksonderwerp noemen
@@ -533,8 +554,7 @@ concept_sets:
   skill:
     type: construction
     name: Met praten over het gespreksonderwerp noemen
-    description: Verbind praten met over en een voorbereid gespreksonderwerp. De al bekende stam praat
-      en zijn persoonsvorm staan los van de gekozen topicrelatie.
+    description: Verbind praten met over en een voorbereid gespreksonderwerp. De al bekende stam praat en zijn persoonsvorm staan los van de gekozen topicrelatie.
   concepts:
   - id: talk-about
     text: praten over <gespreksonderwerp>
@@ -544,7 +564,10 @@ concept_sets:
     verb: praat/praten/praatte/praatten/gepraat
     over: over
     obj: <NOUN|PROPN|PRON>
-    practice: [verb, over, obj]
+    practice:
+    - verb
+    - over
+    - obj
     slots:
       gespreksonderwerp: obj
 - name: Een verplicht wederkerend werkwoord gebruiken
@@ -552,9 +575,7 @@ concept_sets:
   skill:
     type: construction
     name: Een verplicht wederkerend werkwoord gebruiken
-    description: Combineer een verplicht wederkerend werkwoord zoals vergissen of melden met een wederkerend
-      voornaamwoord dat naar hetzelfde onderwerp verwijst. De persoon bepaalt de afzonderlijk gekozen
-      wederkerende vorm. Overgankelijke betekenissen van melden vallen buiten dit patroon.
+    description: Combineer een verplicht wederkerend werkwoord zoals vergissen of melden met een wederkerend voornaamwoord dat naar hetzelfde onderwerp verwijst. De persoon bepaalt de afzonderlijk gekozen wederkerende vorm. Overgankelijke betekenissen van melden vallen buiten dit patroon.
   concepts:
   - id: reflexive-vergissen
     text: vergissen <wederkerend voornaamwoord>
@@ -563,7 +584,9 @@ concept_sets:
     pattern: verb -[expl:pv|obj|iobj]-> refl
     verb: vergis/vergist/vergissen/vergiste/vergisten/vergist
     refl: me/mij/je/zich/ons/u
-    practice: [verb, refl]
+    practice:
+    - verb
+    - refl
     slots:
       wederkerend voornaamwoord: refl
   - id: reflexive-melden
@@ -573,7 +596,9 @@ concept_sets:
     pattern: verb -[expl:pv|obj|iobj]-> refl
     verb: meld/meldt/melden/meldde/meldden/gemeld
     refl: me/mij/je/zich/ons/u
-    practice: [verb, refl]
+    practice:
+    - verb
+    - refl
     slots:
       wederkerend voornaamwoord: refl
 - name: Een poging met een te-infinitief uitdrukken
@@ -581,9 +606,7 @@ concept_sets:
   skill:
     type: construction
     name: Een poging met een te-infinitief uitdrukken
-    description: Combineer proberen met de te-infinitief voor de handeling die dezelfde actor probeert
-      uit te voeren. Om is in de geselecteerde complementvorm optioneel; twee zichtbare vormvarianten
-      behouden dezelfde pogingbetekenis. Het is geen doelaanduidend om en geen voltooidetijdscluster.
+    description: Combineer proberen met de te-infinitief voor de handeling die dezelfde actor probeert uit te voeren. Om is in de geselecteerde complementvorm optioneel; twee zichtbare vormvarianten behouden dezelfde pogingbetekenis. Het is geen doelaanduidend om en geen voltooidetijdscluster.
   concepts:
   - id: attempt-te
     text: proberen te <infinitief>
@@ -593,7 +616,10 @@ concept_sets:
     verb: probeer/probeert/proberen/probeerde/probeerden/geprobeerd
     te: te
     inf: <VERB, VerbForm=Inf>
-    practice: [verb, te, inf]
+    practice:
+    - verb
+    - te
+    - inf
     slots:
       infinitief: inf
   - id: attempt-om-te
@@ -605,7 +631,11 @@ concept_sets:
     om: om
     te: te
     inf: <VERB, VerbForm=Inf>
-    practice: [verb, om, te, inf]
+    practice:
+    - verb
+    - om
+    - te
+    - inf
     slots:
       infinitief: inf
 - name: Plaatsvragen met waar is
@@ -625,7 +655,10 @@ concept_sets:
     waar: waar
     is: is/zijn
     plaats: <NOUN|PROPN|PRON>
-    practice: [waar, is, plaats]
+    practice:
+    - waar
+    - is
+    - plaats
     slots:
       plaats: plaats
 - name: Jezelf voorstellen met ik heet
@@ -646,7 +679,11 @@ concept_sets:
     heet: heet
     naam: <PROPN|NOUN>
     subj: <PRON|NOUN|PROPN>
-    practice: [ik, subj, heet, naam]
+    practice:
+    - ik
+    - subj
+    - heet
+    - naam
     slots:
       naam: naam
 - name: Iemand voorstellen met dit is
@@ -666,7 +703,10 @@ concept_sets:
     dit: dit
     is: is
     pers: <PROPN|NOUN|PRON>
-    practice: [dit, is, pers]
+    practice:
+    - dit
+    - is
+    - pers
     slots:
       persoon: pers
 - name: Beroepsvragen met wat doet
@@ -683,7 +723,10 @@ concept_sets:
     wat: wat
     doet: doet
     pers: <PROPN|NOUN|PRON>
-    practice: [wat, doet, pers]
+    practice:
+    - wat
+    - doet
+    - pers
     slots:
       persoon: pers
 - name: Taalvaardigheid vragen met spreek je
@@ -700,7 +743,10 @@ concept_sets:
     verb: spreek/spreekt
     subj: je/jij/u
     taal: <PROPN|NOUN>
-    practice: [verb, subj, taal]
+    practice:
+    - verb
+    - subj
+    - taal
     slots:
       taal: taal
 - name: Beschikbaarheid vragen met hebt u
@@ -717,7 +763,10 @@ concept_sets:
     verb: hebt/heeft
     u: u
     item: <NOUN|PRON, lemma!=zoon|dochter|broer|zus|vader|moeder|kind|familie>
-    practice: [verb, u, item]
+    practice:
+    - verb
+    - u
+    - item
     slots:
       gevraagde zaak: item
 - name: Beschikbaarheid vragen met heb je ... tijd
@@ -732,15 +781,17 @@ concept_sets:
     sense: informele vraag of de ander op een dag beschikbaar is
     pattern:
       any_of:
-      - verb -[nsubj]-> je; verb -[obj]-> tijd; verb -[obl|advmod]-> dag; verb << je; je << dag; dag <<
-        tijd
-      - verb -[nsubj]-> je; verb -[obl|advmod]-> dag; dag -[nmod]-> tijd; verb << je; je << dag; dag <<
-        tijd
+      - verb -[nsubj]-> je; verb -[obj]-> tijd; verb -[obl|advmod]-> dag; verb << je; je << dag; dag << tijd
+      - verb -[nsubj]-> je; verb -[obl|advmod]-> dag; dag -[nmod]-> tijd; verb << je; je << dag; dag << tijd
     verb: heb
     je: je/jij
     dag: <NOUN|PROPN|ADV>
     tijd: tijd
-    practice: [verb, je, dag, tijd]
+    practice:
+    - verb
+    - je
+    - dag
+    - tijd
     slots:
       dag: dag
 - name: Om een middel vragen met hebt u iets tegen
@@ -753,14 +804,18 @@ concept_sets:
   - id: hebt-u-iets-tegen
     text: hebt u iets tegen <klacht>
     sense: beleefde vraag naar een middel tegen een klacht
-    pattern: verb -[nsubj]-> u; verb -[obj]-> iets; iets -[nmod]-> klacht; klacht -[case]-> tegen; verb
-      << u; u << iets; iets << tegen; tegen << klacht
+    pattern: verb -[nsubj]-> u; verb -[obj]-> iets; iets -[nmod]-> klacht; klacht -[case]-> tegen; verb << u; u << iets; iets << tegen; tegen << klacht
     verb: hebt/heeft
     u: u
     iets: iets
     tegen: tegen
     klacht: <NOUN>
-    practice: [verb, u, iets, tegen, klacht]
+    practice:
+    - verb
+    - u
+    - iets
+    - tegen
+    - klacht
     slots:
       klacht: klacht
 - name: Telefonisch opnemen met 'met'
@@ -793,7 +848,10 @@ concept_sets:
     hoe: hoe
     is: is/zijn
     subj: <NOUN|PROPN|PRON>
-    practice: [hoe, is, subj]
+    practice:
+    - hoe
+    - is
+    - subj
     slots:
       onderwerp: subj
 - name: Voorstellen doen met zullen we
@@ -813,7 +871,10 @@ concept_sets:
     zullen: zullen
     we: we/wij
     inf: <VERB, VerbForm=Inf>
-    practice: [zullen, we, inf]
+    practice:
+    - zullen
+    - we
+    - inf
     slots:
       handeling: inf
 - name: Verjaardagsdatum noemen met ik ben jarig op
@@ -826,14 +887,18 @@ concept_sets:
   - id: ik-ben-jarig-op
     text: ik ben jarig op <datum>
     sense: de dag en maand van de eigen verjaardag geven
-    pattern: jarig -[nsubj]-> ik; jarig -[cop]-> ben; jarig -[obl]-> datum; datum -[case]-> op; ik <<
-      ben; ben << jarig; jarig << op; op << datum
+    pattern: jarig -[nsubj]-> ik; jarig -[cop]-> ben; jarig -[obl]-> datum; datum -[case]-> op; ik << ben; ben << jarig; jarig << op; op << datum
     ik: ik
     ben: ben
     jarig: jarig
     op: op
     datum: <NOUN|PROPN|NUM>
-    practice: [ik, ben, jarig, op, datum]
+    practice:
+    - ik
+    - ben
+    - jarig
+    - op
+    - datum
     slots:
       datum: datum
 - name: Leeftijdsvragen met hoe oud is
@@ -851,7 +916,11 @@ concept_sets:
     oud: oud
     is: is/zijn
     pers: <NOUN|PROPN|PRON>
-    practice: [hoe, oud, is, pers]
+    practice:
+    - hoe
+    - oud
+    - is
+    - pers
     slots:
       persoon: pers
 - name: Beleefde verzoeken met mag ik en graag
@@ -868,7 +937,10 @@ concept_sets:
     mag: mag
     ik: ik
     item: <NOUN|PRON>
-    practice: [mag, ik, item]
+    practice:
+    - mag
+    - ik
+    - item
     slots:
       gevraagd voorwerp: item
   - id: graag-2
@@ -877,6 +949,8 @@ concept_sets:
     pattern: item -[advmod|parataxis]-> graag; item << graag
     item: <NOUN|PROPN|PRON>
     graag: graag
-    practice: [item, graag]
+    practice:
+    - item
+    - graag
     slots:
       gevraagd voorwerp: item
