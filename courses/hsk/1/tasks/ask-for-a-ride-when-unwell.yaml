@@ -1,5 +1,5 @@
 task: hsk.1.zh-cn.ask-for-a-ride-when-unwell
-outcome: tell a friend you feel ill and ask for a ride to the hospital
+outcome: ask for a ride to see a doctor and agree on a pickup time
 level_outcome_refs:
 - illness-and-care
 - travel-information
@@ -44,7 +44,7 @@ lessons:
   - listening_speaking
   scenario:
     title: 你能来我家吗？
-    setting: You feel too ill to drive. Ask a friend to take you to the hospital. You’re at home and would like to leave at ten.
+    setting: It’s nine. You feel ill and want to sleep for one more hour before seeing the doctor. Ask a friend to drive you there. Agree on a time to leave.
     turns:
     - role: learner
       expect_annotated_text: '[我](concept:我)[[生病](concept:生病)了](concept:zh-concept-5)。[你](concept:你)[能[开车](concept:开车)[来](concept:来)[我](concept:我)[家](concept:家-住所)](concept:zh-concept-15)[吗](concept:吗)？'
@@ -53,6 +53,41 @@ lessons:
     - role: learner
       expect_annotated_text: '[我](concept:我)[想[去](concept:去)[医院](concept:医院)[看病](concept:看病)](concept:zh-concept-12)。'
     - role: friend
-      annotated_text: '[几点](concept:几点)[去](concept:去)？'
+      annotated_text: '[现在](concept:现在)[去](concept:去)[吗](concept:吗)？'
     - role: learner
-      expect_annotated_text: '[[[十](concept:十)点](concept:zh-concept)[去](concept:去)吧](concept:zh-concept-6)。[谢谢](concept:谢谢)[你](concept:你)。'
+      expect_annotated_text: '[我](concept:我)[想[再[睡](concept:睡)[一](concept:一)[个](concept:个)[小时](concept:小时)](concept:zh-concept-19)](concept:zh-concept-12)。[[[十](concept:十)点](concept:zh-concept)[去](concept:去)吧](concept:zh-concept-6)。'
+    - role: friend
+      annotated_text: '[好](concept:好-2)，[我](concept:我)[[十](concept:十)点](concept:zh-concept)[到](concept:到)。'
+- type: listening
+  name: who-is-away
+  title: 王明今天来吗？
+  introduction: Li Yue phones Wang Ming’s brother. Listen for what he can and cannot tell her.
+  speakers:
+  - id: a
+    name: 李月
+    voice_gender: female
+  - id: b
+    name: 哥哥
+    voice_gender: male
+  cues:
+  - id: who-is-away-1
+    speaker: a
+    annotated_text: '[王明](concept:王明)[今天](concept:今天)[来](concept:来)[上课](concept:上课)[吗](concept:吗)？'
+  - id: who-is-away-2
+    speaker: b
+    annotated_text: '[不](concept:不)[来](concept:来)。[他](concept:他)[[生病](concept:生病)了](concept:zh-concept-5)。'
+  - id: who-is-away-3
+    speaker: a
+    annotated_text: '[什么](concept:什么)[病](concept:病)？'
+  - id: who-is-away-4
+    speaker: b
+    annotated_text: '[我](concept:我)[不](concept:不)[知道](concept:知道)。[[[我](concept:我)[爸爸](concept:爸爸)](concept:hsk1-pronoun-kinship)和[他](concept:他)](concept:zh-concept-4)[[去](concept:去)[医院](concept:医院)[看病](concept:看病)了](concept:zh-concept-5)。'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Who went to the hospital with Wang Ming?
+    reference_answer: His father.
+  - question_language: instruction
+    response_language: instruction
+    question: Can Li Yue tell the teacher what illness Wang Ming has?
+    reference_answer: No. His brother does not know.

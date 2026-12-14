@@ -1,5 +1,5 @@
 task: hsk.2.zh-cn.check-the-class-before-a-test
-outcome: check the classroom for a test and correct a class number
+outcome: identify your Chinese class by the teacher and correct a mistake before the test
 level_outcome_refs:
 - school-and-after-class
 - study-information
@@ -53,19 +53,51 @@ lessons:
   - listening_speaking
   scenario:
     title: 你也在二班吗？
-    setting: At a new high school, you wrote down Class One for your Chinese test. You think it might be wrong. Check with another student and suggest going to the right room together.
+    setting: Your Chinese teacher is Mr Wang. You wrote down Class One for today’s test, but you are new here and may have the number wrong. Find a classmate with the same teacher and suggest going together.
     turns:
     - role: student
-      annotated_text: '[你](concept:你)[去](concept:去)[一](concept:一)[班](concept:班)[吗](concept:吗)？'
+      annotated_text: '[你](concept:你)[去](concept:去)[一](concept:一)[班](concept:班)[考试](concept:考试)[吗](concept:吗)？'
     - role: learner
-      expect_annotated_text: '[我们](concept:我们)[今天](concept:今天)[在[一](concept:一)[班](concept:班)](concept:zh-concept-7)[考试](concept:考试)[吗](concept:吗)？'
+      expect_annotated_text: '[是](concept:是)。[你](concept:你)[在[几](concept:几)[班](concept:班)](concept:zh-concept-7)？'
     - role: student
-      annotated_text: '[不](concept:不)[是](concept:是)。[你](concept:你)[学](concept:学)[汉语](concept:汉语)[吗](concept:吗)？'
+      annotated_text: '[我](concept:我)[在[二](concept:二)[班](concept:班)](concept:zh-concept-7)。[谁](concept:谁)[教](concept:教)[你](concept:你)[汉语](concept:汉语)？'
     - role: learner
-      expect_annotated_text: '[我](concept:我)[学](concept:学)[汉语](concept:汉语)。[汉语](concept:汉语)[老师](concept:老师)[教](concept:教)[几](concept:几)[班](concept:班)？'
+      expect_annotated_text: '[王](concept:hsk2-surname-wang)[老师](concept:老师)。'
     - role: student
-      annotated_text: '[汉语](concept:汉语)[老师](concept:老师)[教](concept:教)[二](concept:二)[班](concept:班)。[今天](concept:今天)[我们](concept:我们)[在[二](concept:二)[班](concept:班)](concept:zh-concept-7)[考试](concept:考试)。'
+      annotated_text: '[那](concept:那)[你](concept:你)[也](concept:也)[在[二](concept:二)[班](concept:班)](concept:zh-concept-7)！[王](concept:hsk2-surname-wang)[老师](concept:老师)[教](concept:教)[二](concept:二)[班](concept:班)。'
     - role: learner
-      expect_annotated_text: '[那](concept:那)[我](concept:我)[[写](concept:写)[错](concept:错)了](concept:zh-concept-5)。[我们](concept:我们)[[一起](concept:一起)[去](concept:去)吧](concept:zh-concept-6)。'
+      expect_annotated_text: '[那](concept:那)[我](concept:我)[[写](concept:写)[错](concept:错)了](concept:zh-concept-5)。[[我们](concept:我们)[一起](concept:一起)[去](concept:去)吧](concept:zh-concept-6)。'
     - role: student
       annotated_text: '[好](concept:好-2)！'
+- type: reading
+  name: where-is-the-test
+  title: 汉语考试
+  instructions: Check the high school’s exam notice. Class Two normally meets on the first floor.
+  passage:
+    annotated_text: '[高中](concept:高中)[汉语](concept:汉语)[考试](concept:考试)
+
+      [一](concept:一)[班](concept:班)：[上午](concept:上午)[[九](concept:九)点](concept:zh-concept)，[一](concept:一)[楼](concept:楼)。
+
+      [二](concept:二)[班](concept:班)：[上午](concept:上午)[[十](concept:十)点](concept:zh-concept)，[二](concept:二)[楼](concept:楼)。
+
+      [二](concept:二)[班](concept:班)[不要[去](concept:去)[一](concept:一)[楼](concept:楼)](concept:zh-concept-17)。'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: where-is-the-test-1
+    question:
+      text: Class Two normally meets downstairs. What should a student in that class do today?
+      concept_occurrences: []
+    reference_answer:
+      text: Go to the second floor for the ten o’clock test.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: where-is-the-test-2
+    question:
+      text: Who still needs to go to the first floor?
+      concept_occurrences: []
+    reference_answer:
+      text: Class One, at nine.
+      concept_occurrences: []
