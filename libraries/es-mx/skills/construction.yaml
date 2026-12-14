@@ -786,3 +786,28 @@ concept_sets:
     - participio
     slots:
       participio: participio
+- name: Decir dónde se celebra una actividad
+  kind: skill
+  skill:
+    type: construction
+    name: Decir dónde se celebra una actividad
+    description: Situar una cita, clase u otra actividad en el lugar donde se realiza.
+  concepts:
+  - id: evento-es-en
+    text: <evento> es en <lugar>
+    sense: Identifica el lugar donde se realiza una actividad programada
+    decomposition: <evento> [[es](concept:ser)](concept:es-presente) en <lugar>
+    pattern:
+      any_of:
+      - lugar -[nsubj]-> evento; lugar -[cop]-> verbo; lugar -[case]-> prep; evento << verbo; verbo << prep; prep << lugar
+      - verbo -[nsubj]-> evento; verbo -[obl]-> lugar; lugar -[case]-> prep; evento << verbo; verbo << prep; prep << lugar
+    practice:
+    - verbo
+    - prep
+    slots:
+      evento: evento
+      lugar: lugar
+    evento: <NOUN, lemma=cita|reunión|clase|fiesta|concierto|junta|curso|examen|entrevista|actividad|evento|partido|taller|conferencia|ceremonia|boda|desfile|presentación, Number=Sing>
+    verbo: es
+    prep: en
+    lugar: <NOUN, lemma=clínica|hospital|sala|escuela|biblioteca|oficina|parque|universidad|cine|restaurante|mercado|casa|teatro|museo|cafetería|centro|hotel|estación|salón|plaza|jardín|iglesia|playa|estadio>
