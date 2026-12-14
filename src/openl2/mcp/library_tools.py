@@ -25,6 +25,7 @@ from openl2.courses.inventory_models import (
     PartOfSpeech,
     SkillType,
     TargetCourseInventory,
+    skill_key,
 )
 from openl2.courses.inventory_storage import load_inventory
 from openl2.courses.io import load_yaml
@@ -173,6 +174,7 @@ class UpsertLibrarySkillOp(BaseModel):
     description: str | None = None
     prerequisites: list[str] | None = None
     concepts: list[LibrarySkillConceptInput] = Field(default_factory=list)
+    move_concept_ids: list[str] = Field(default_factory=list)
     shard: str | None = None
 
 
@@ -718,6 +720,56 @@ def _validate_retirements(library_dir: Path, language: str, ids: set[str]) -> No
         _check_retirement_references(load_inventory(track_root).compile(), ids, track_root)
 
 
+def _plain_skill(group: dict[str, Any]) -> bool:
+    # A shared pattern, selection or template cannot follow just one member.
+    return bool(group.get("skill")) and not group.keys() - {"name", "skill", "kind", "concepts"}
+
+
+def _take_skill_members(
+    docs: dict[str, dict[str, Any]],
+    operations: list[LibraryOperation],
+    language: str,
+    dirty_shards: set[str],
+) -> dict[str, dict[str, Any]]:
+    """Detach moved rows before merging destinations so moves cannot cascade within a batch."""
+    destinations: dict[str, str] = {}
+    for op in operations:
+        if not isinstance(op, UpsertLibrarySkillOp) or not op.move_concept_ids or op.concepts:
+            raise ValueError("Use a separate batch of upsert_skill moves without new Concept definitions.")
+        for identifier in op.move_concept_ids:
+            if identifier in destinations:
+                raise ValueError(f"Cannot move Concept {identifier!r} more than once.")
+            destinations[identifier] = skill_key(language, op.name, _enum_str(op.skill_type))
+
+    moved: dict[str, dict[str, Any]] = {}
+    for rel, doc in docs.items():
+        for group in list(doc["concept_sets"]):
+            members = group.get("concepts") or []
+            selected = [c for c in members if isinstance(c, dict) and c.get("id") in destinations]
+            if not selected:
+                continue
+            skill = group.get("skill")
+            if not _plain_skill(group) or not all(isinstance(c, dict) for c in members):
+                raise ValueError(f"Only members of plain Skills can be moved: {group['name']!r}.")
+            old_key = skill_key(language, skill.get("name") or group["name"], skill["type"])
+            for member in selected:
+                identifier = member["id"]
+                if destinations[identifier] == old_key:
+                    raise ValueError(f"Concept {identifier!r} already belongs to Skill {group['name']!r}.")
+                # A qualified reference contains the former Skill key. Keep it
+                # usable for saved selectors as well as the stable authoring ID.
+                alias = f"{old_key}.{identifier}"
+                member["aliases"] = list(dict.fromkeys([*(member.get("aliases") or []), alias]))
+                moved[identifier] = member
+            group["concepts"] = [c for c in members if c.get("id") not in destinations]
+            if not group["concepts"]:
+                doc["concept_sets"].remove(group)
+            dirty_shards.add(rel)
+    if missing := destinations.keys() - moved.keys():
+        raise ValueError(f"Unknown library Concept IDs: {sorted(missing)}.")
+    return moved
+
+
 def apply_library_concepts(
     language: str,
     operations: Annotated[list[LibraryOperation], Field(min_length=1, max_length=50)],
@@ -727,6 +779,10 @@ def apply_library_concepts(
 
     Send retire_concept operations in a separate batch. Retirement removes the
     definition and its aliases, and removes its owning set or Skill if empty.
+
+    To split a plain Skill, send a batch of upsert_skill operations, one per
+    destination with move_concept_ids instead of concepts. This retains each
+    definition and ID and adds its old qualified key as a lookup alias.
 
     Routes writes to canonical shards (lexicon/<letter>.yaml, expressions.yaml,
     skills/<skill_type>.yaml) unless an explicit shard is given, preserves existing
@@ -760,6 +816,13 @@ def apply_library_concepts(
                         if isinstance(item, dict) and item.get("id") == concept_id:
                             return rel, group_idx, concept_idx
             return None
+
+        moved = {}
+        if any(isinstance(op, UpsertLibrarySkillOp) and op.move_concept_ids for op in operations):
+            try:
+                moved = _take_skill_members(docs, operations, canonical, dirty_shards)
+            except ValueError as exc:
+                return LibraryMutationResponse(ok=False, language=canonical, revision=current_revision, error=str(exc))
 
         retiring = {op.id for op in operations if isinstance(op, RetireLibraryConceptOp)}
         if retiring:
@@ -843,6 +906,15 @@ def apply_library_concepts(
                     ),
                     None,
                 )
+                if op.move_concept_ids and target_group is not None:
+                    target_skill = target_group.get("skill") or {}
+                    if (target_skill.get("type") != skill_type_str or target_skill.get("name") != op.name.strip()
+                            or not _plain_skill(target_group)
+                            or not all(isinstance(c, dict) for c in target_group.get("concepts", ()))):
+                        return LibraryMutationResponse(
+                            ok=False, language=canonical, revision=current_revision,
+                            error=f"Move destination {op.name!r} must match an existing plain Skill or create a new one.",
+                        )
                 skill_block: dict[str, Any] = {"type": skill_type_str, "name": op.name.strip()}
                 if op.description is not None:
                     skill_block["description"] = op.description
@@ -853,6 +925,7 @@ def apply_library_concepts(
                 merged_concepts: list[dict[str, Any]] = [
                     dict(item) for item in ((target_group.get("concepts") if target_group else None) or []) if isinstance(item, dict)
                 ]
+                merged_concepts.extend(moved[identifier] for identifier in op.move_concept_ids)
                 index_by_id = {
                     str(item.get("id")): idx for idx, item in enumerate(merged_concepts) if item.get("id")
                 }

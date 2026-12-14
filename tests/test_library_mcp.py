@@ -8,8 +8,10 @@ from pathlib import Path
 
 import pytest
 
+from openl2.courses.construction_providers import ProviderGraph
+from openl2.courses.inventory_models import CourseConceptReferenceResolver
 from openl2.courses.io import load_yaml, write_yaml_atomic
-from openl2.courses.libraries import default_libraries_root
+from openl2.courses.libraries import default_libraries_root, load_library
 from openl2.mcp.course_design import mcp
 from openl2.mcp.dev_call import call_tool
 from openl2.mcp.schema_contracts import assert_typed_schema, client_input_schema_size
@@ -53,6 +55,48 @@ def test_shipped_uses_library_courses_pass_inspect_course_through_fastmcp() -> N
     ):
         res = _run("inspect_course", args)
         assert res["resolved"] is True
+
+
+def test_split_library_skill_preserves_members_and_qualified_references(tmp_path, monkeypatch):
+    libs, _ = _setup_isolated_workspace(tmp_path, monkeypatch)
+    root = libs / "es-mx"
+    shard = root / "skills/clause_linking.yaml"
+    old = load_yaml(shard)["concept_sets"][0]
+    before = load_library(root)[1].compile()
+    resolver = CourseConceptReferenceResolver(before)
+    previous = {c["id"]: resolver.resolve(c["id"]) for c in old["concepts"]}
+    first, *others = previous
+    revision = _run("inspect_library", {"language": "es-mx"})["revision"]
+
+    def move(name, ids, kind="clause_linking"):
+        return {"op": "upsert_skill", "name": name, "skill_type": kind, "move_concept_ids": ids}
+
+    def apply(*ops):
+        return _run("apply_library_concepts", {
+            "language": "es-mx", "expected_revision": revision, "operations": list(ops),
+        })
+
+    primary = move("Expresar una causa", [first])
+    for bad in (move("Otra causa", [first]), move("Otro grupo", ["missing-member"]),
+                move("Otro grupo", ["el-agua"]), move(old["name"], others)):
+        assert not apply(primary, bad)["ok"]
+        assert _run("inspect_library", {"language": "es-mx"})["revision"] == revision
+
+    response = apply(primary, move("Contrastes y consecuencias", others, "construction"))
+    assert response["ok"], response
+    assert set(response["changed_shards"]) == {"skills/clause_linking.yaml", "skills/construction.yaml"}
+    assert old["name"] not in {g["name"] for g in load_yaml(shard)["concept_sets"]}
+    inventory = load_library(root)[1].compile()
+    graph = ProviderGraph(inventory)
+    resolver = CourseConceptReferenceResolver(inventory)
+    for cid, old_ref in previous.items():
+        new_ref = resolver.resolve(cid)
+        assert new_ref != old_ref
+        assert resolver.resolve(old_ref) == graph.resolve_ref(old_ref) == new_ref
+        assert graph.definition(new_ref).key == cid
+        assert graph.definition(new_ref).model_dump(exclude={"aliases"}) == (
+            ProviderGraph(before).definition(old_ref).model_dump(exclude={"aliases"})
+        )
 
 
 def test_library_inspect_search_apply_alias_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
