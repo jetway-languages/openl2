@@ -1144,9 +1144,9 @@
     field: annotated_text
   language: fr
   analysis:
-    text: Je parlerai demain. J’écouterai de la musique.
+    text: J’écouterai de la musique ce soir.
     tokens:
-    - text: Je
+    - text: J’
       start: 0
       end: 2
       lemma: moi
@@ -1159,56 +1159,10 @@
         PronType: Prs
       like_num: false
       dependency: nsubj
-      head_start: 3
-    - text: parlerai
-      start: 3
-      end: 11
-      lemma: parler
-      pos: VERB
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Fut
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 3
-    - text: demain
-      start: 12
-      end: 18
-      lemma: demain
-      pos: ADV
-      morphology: {}
-      like_num: false
-      dependency: advmod
-      head_start: 3
-    - text: .
-      start: 18
-      end: 19
-      lemma: .
-      pos: PUNCT
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 3
-    - text: J’
-      start: 20
-      end: 22
-      lemma: moi
-      pos: PRON
-      morphology:
-        Case: Nom
-        Emph: 'No'
-        Number: Sing
-        Person: '1'
-        PronType: Prs
-      like_num: false
-      dependency: nsubj
-      head_start: 22
+      head_start: 2
     - text: écouterai
-      start: 22
-      end: 31
+      start: 2
+      end: 11
       lemma: écouter
       pos: VERB
       morphology:
@@ -1219,20 +1173,20 @@
         VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 22
+      head_start: 2
     - text: de
-      start: 32
-      end: 34
+      start: 12
+      end: 14
       lemma: de
       pos: ADP
       morphology:
         ExtPos: DET
       like_num: false
       dependency: det
-      head_start: 38
+      head_start: 18
     - text: la
-      start: 35
-      end: 37
+      start: 15
+      end: 17
       lemma: le
       pos: DET
       morphology:
@@ -1242,10 +1196,10 @@
         PronType: Art
       like_num: false
       dependency: fixed
-      head_start: 32
+      head_start: 12
     - text: musique
-      start: 38
-      end: 45
+      start: 18
+      end: 25
       lemma: musique
       pos: NOUN
       morphology:
@@ -1253,17 +1207,40 @@
         Number: Sing
       like_num: false
       dependency: obj
-      head_start: 22
+      head_start: 2
+    - text: ce
+      start: 26
+      end: 28
+      lemma: ce
+      pos: DET
+      morphology:
+        Gender: Masc
+        Number: Sing
+        PronType: Dem
+      like_num: false
+      dependency: det
+      head_start: 29
+    - text: soir
+      start: 29
+      end: 33
+      lemma: soir
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:mod
+      head_start: 2
     - text: .
-      start: 45
-      end: 46
+      start: 33
+      end: 34
       lemma: .
       pos: PUNCT
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 22
-    provenance: stanza:fr:1.15.1
+      head_start: 2
+    provenance: author
     analyzer:
       engine: stanza
       engine_version: 1.15.1
@@ -1271,7 +1248,8 @@
       model_version: 1.15.1
       config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
       adapter_version: '1'
-  reason: Stanza fr mis-tagged futur écouterai as Tense=Pres
+  reason: The future form écouterai of écouter expresses a planned action or situation.
+  baseline_revision: b8f906774ca4a85a6cd2529b76ebce843ee06fd47e1e41da2c8b0acb2dc7c81e
 - schema_version: 1
   address:
     level: a2
@@ -1489,6 +1467,94 @@
     exercise_id: ''
     lesson_name: ''
     field: annotated_text
+    block_id: example_turn:0
+  language: fr
+  analysis:
+    text: Tu travailleras à Lyon demain ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: travailleras
+      start: 3
+      end: 15
+      lemma: travailler
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: à
+      start: 16
+      end: 17
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 18
+    - text: Lyon
+      start: 18
+      end: 22
+      lemma: Lyon
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 3
+    - text: demain
+      start: 23
+      end: 29
+      lemma: demain
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 3
+    - text: '?'
+      start: 30
+      end: 31
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form travailleras of travailler expresses a planned action or
+    situation.
+  baseline_revision: f7fbdddb4848d2d6f05bb6948d7ba4ec53b8aeffe4a4f33ca6eb1b1642178cd5
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.annoncer-les-projets-de-chacun
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
     block_id: opening_question
   language: fr
   analysis:
@@ -1567,6 +1633,1575 @@
       config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
       adapter_version: '1'
   reason: Stanza fr mis-tagged futur travailleras as Tense=Pres
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-arrivees
+    lesson_type: core
+    exercise_id: FR-A2-082-02
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu viendras à dix heures.
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: viendras
+      start: 3
+      end: 11
+      lemma: venir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: à
+      start: 12
+      end: 13
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 18
+    - text: dix
+      start: 14
+      end: 17
+      lemma: dix
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 18
+    - text: heures
+      start: 18
+      end: 24
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 3
+    - text: .
+      start: 24
+      end: 25
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form viendras of venir expresses a planned action or situation.
+  baseline_revision: 6396d7183af4c58402a48dad467bbb15781423241bcfeab899b79d55193fcb3e
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-arrivees
+    lesson_type: core
+    exercise_id: FR-A2-082-08
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu viendras avec Thomas à dix-huit heures ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: viendras
+      start: 3
+      end: 11
+      lemma: venir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: avec
+      start: 12
+      end: 16
+      lemma: avec
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 17
+    - text: Thomas
+      start: 17
+      end: 23
+      lemma: Thomas
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 3
+    - text: à
+      start: 24
+      end: 25
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 35
+    - text: dix-huit
+      start: 26
+      end: 34
+      lemma: dix-huit
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 35
+    - text: heures
+      start: 35
+      end: 41
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 3
+    - text: '?'
+      start: 42
+      end: 43
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form viendras of venir expresses a planned action or situation.
+  baseline_revision: e0ead6a0059110bb55c2bd3c2124d6f158d40d7cc14cb576fd27cbd82116129a
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-arrivees
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: example_turn:0
+  language: fr
+  analysis:
+    text: Tu viendras à dix-huit heures ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: viendras
+      start: 3
+      end: 11
+      lemma: venir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: à
+      start: 12
+      end: 13
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 23
+    - text: dix-huit
+      start: 14
+      end: 22
+      lemma: dix-huit
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 23
+    - text: heures
+      start: 23
+      end: 29
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 3
+    - text: '?'
+      start: 30
+      end: 31
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form viendras of venir expresses a planned action or situation.
+  baseline_revision: b28446aa7da79eecc4c1573100b5a1728dc7454952bde13263fde40a01b53a5a
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-arrivees
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: opening_question
+  language: fr
+  analysis:
+    text: Tu viendras à dix-huit heures ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: viendras
+      start: 3
+      end: 11
+      lemma: venir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: à
+      start: 12
+      end: 13
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 23
+    - text: dix-huit
+      start: 14
+      end: 22
+      lemma: dix-huit
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 23
+    - text: heures
+      start: 23
+      end: 29
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 3
+    - text: '?'
+      start: 30
+      end: 31
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form viendras of venir expresses a planned action or situation.
+  baseline_revision: b28446aa7da79eecc4c1573100b5a1728dc7454952bde13263fde40a01b53a5a
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: core
+    exercise_id: FR-A2-078-01
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: J’irai à Paris demain.
+    tokens:
+    - text: J’
+      start: 0
+      end: 2
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 2
+    - text: irai
+      start: 2
+      end: 6
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 2
+    - text: à
+      start: 7
+      end: 8
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 9
+    - text: Paris
+      start: 9
+      end: 14
+      lemma: Paris
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 2
+    - text: demain
+      start: 15
+      end: 21
+      lemma: demain
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 2
+    - text: .
+      start: 21
+      end: 22
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 2
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form irai of aller expresses a planned action or situation.
+  baseline_revision: 0993d124292feb300a3b604f8257a368cf00429e3761035d8815651dbafc5188
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: core
+    exercise_id: FR-A2-078-02
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu iras à Lyon.
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: iras
+      start: 3
+      end: 7
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: à
+      start: 8
+      end: 9
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 10
+    - text: Lyon
+      start: 10
+      end: 14
+      lemma: Lyon
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 3
+    - text: .
+      start: 14
+      end: 15
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form iras of aller expresses a planned action or situation.
+  baseline_revision: ca80e6dde7dbf20ccab96d5737dc321717310d00d76039079a2472c4534ac5c4
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: core
+    exercise_id: FR-A2-078-04
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Nous irons au Canada.
+    tokens:
+    - text: Nous
+      start: 0
+      end: 4
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: irons
+      start: 5
+      end: 10
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: au
+      start: 11
+      end: 13
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 14
+    - text: Canada
+      start: 14
+      end: 20
+      lemma: Canada
+      pos: PROPN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:arg
+      head_start: 5
+    - text: .
+      start: 20
+      end: 21
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form irons of aller expresses a planned action or situation.
+  baseline_revision: 7299f9502c9eee371844d2e16e7f0f5982e6168c18d841d96f68d91fccdc3c0f
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: core
+    exercise_id: FR-A2-078-05
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Vous irez en Italie.
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: irez
+      start: 5
+      end: 9
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: en
+      start: 10
+      end: 12
+      lemma: en
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 13
+    - text: Italie
+      start: 13
+      end: 19
+      lemma: Italie
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:mod
+      head_start: 5
+    - text: .
+      start: 19
+      end: 20
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form irez of aller expresses a planned action or situation.
+  baseline_revision: e2fd68b904c717263518928f40f6a430be869a7fd6df01a8640caea202557db7
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: core
+    exercise_id: FR-A2-078-07
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: J’irai au Canada le quatorze juillet.
+    tokens:
+    - text: J’
+      start: 0
+      end: 2
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 2
+    - text: irai
+      start: 2
+      end: 6
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 2
+    - text: au
+      start: 7
+      end: 9
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 10
+    - text: Canada
+      start: 10
+      end: 16
+      lemma: Canada
+      pos: PROPN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:arg
+      head_start: 2
+    - text: le
+      start: 17
+      end: 19
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 29
+    - text: quatorze
+      start: 20
+      end: 28
+      lemma: quatorze
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 29
+    - text: juillet
+      start: 29
+      end: 36
+      lemma: juillet
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:mod
+      head_start: 2
+    - text: .
+      start: 36
+      end: 37
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 2
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form irai of aller expresses a planned action or situation. In
+    the date le quatorze juillet, juillet heads the time phrase. Quatorze gives the
+    day of the month.
+  baseline_revision: 2ee4bc9c7f644a0bf82058ec75136d3a761a400781a198e55c51cb0ef3710c03
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: core
+    exercise_id: FR-A2-078-08
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu iras en Italie samedi ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: iras
+      start: 3
+      end: 7
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: en
+      start: 8
+      end: 10
+      lemma: en
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 11
+    - text: Italie
+      start: 11
+      end: 17
+      lemma: Italie
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:mod
+      head_start: 3
+    - text: samedi
+      start: 18
+      end: 24
+      lemma: samedi
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:mod
+      head_start: 3
+    - text: '?'
+      start: 25
+      end: 26
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form iras of aller expresses a planned action or situation.
+  baseline_revision: 2ebd6dbfeda11cb171289e8ba1edb0e5128e62ef4627ae97cc76b961f5f353b0
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: core
+    exercise_id: ex_cb8b8771de07
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Nous irons ensemble à Lyon.
+    tokens:
+    - text: Nous
+      start: 0
+      end: 4
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: irons
+      start: 5
+      end: 10
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: ensemble
+      start: 11
+      end: 19
+      lemma: ensemble
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 5
+    - text: à
+      start: 20
+      end: 21
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 22
+    - text: Lyon
+      start: 22
+      end: 26
+      lemma: Lyon
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 5
+    - text: .
+      start: 26
+      end: 27
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form irons of aller expresses a planned action or situation.
+  baseline_revision: 417827bcfb80f584d6bce15f6bf6a822235a6561ebe04ddee92a33f940c05ab2
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: core
+    exercise_id: ex_eb1b79b18058
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Vous irez à Lyon le matin ?
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: irez
+      start: 5
+      end: 9
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: à
+      start: 10
+      end: 11
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 12
+    - text: Lyon
+      start: 12
+      end: 16
+      lemma: Lyon
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 5
+    - text: le
+      start: 17
+      end: 19
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 20
+    - text: matin
+      start: 20
+      end: 25
+      lemma: matin
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:mod
+      head_start: 5
+    - text: '?'
+      start: 26
+      end: 27
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form irez of aller expresses a planned action or situation.
+  baseline_revision: a5aeff74c3f65ed99e51050a9f57828d3d019262ecb31b98d1fa9af7eeac3dca
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-destinations
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    block_id: example_turn:1
+  language: fr
+  analysis:
+    text: Deux billets. Nous irons à Lyon ensemble.
+    tokens:
+    - text: Deux
+      start: 0
+      end: 4
+      lemma: deux
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 5
+    - text: billets
+      start: 5
+      end: 12
+      lemma: billet
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Plur
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: .
+      start: 12
+      end: 13
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    - text: Nous
+      start: 14
+      end: 18
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 19
+    - text: irons
+      start: 19
+      end: 24
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 19
+    - text: à
+      start: 25
+      end: 26
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 27
+    - text: Lyon
+      start: 27
+      end: 31
+      lemma: Lyon
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 19
+    - text: ensemble
+      start: 32
+      end: 40
+      lemma: ensemble
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 19
+    - text: .
+      start: 40
+      end: 41
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 19
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form irons of aller expresses a planned action or situation.
+  baseline_revision: 8ad7046df19f07a1d0d20e95b12d68ea392ebba2bd0f5ceec90e08da383ec701
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-presences
+    lesson_type: core
+    exercise_id: FR-A2-080-01
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Je serai ici demain.
+    tokens:
+    - text: Je
+      start: 0
+      end: 2
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: serai
+      start: 3
+      end: 8
+      lemma: être
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: ici
+      start: 9
+      end: 12
+      lemma: ici
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 3
+    - text: demain
+      start: 13
+      end: 19
+      lemma: demain
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 3
+    - text: .
+      start: 19
+      end: 20
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form serai of être expresses a planned action or situation.
+  baseline_revision: 32084533033935a02fddf59a0093dc59edc602c3a169b2219c0dc0b19f112618
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-presences
+    lesson_type: core
+    exercise_id: FR-A2-080-08
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu seras à Lyon dimanche ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: seras
+      start: 3
+      end: 8
+      lemma: être
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: à
+      start: 9
+      end: 10
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 11
+    - text: Lyon
+      start: 11
+      end: 15
+      lemma: Lyon
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 3
+    - text: dimanche
+      start: 16
+      end: 24
+      lemma: dimanche
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:mod
+      head_start: 3
+    - text: '?'
+      start: 25
+      end: 26
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form seras of être expresses a planned action or situation.
+  baseline_revision: ec5822845eff813430d7078f0d68750fdc2dd15f6dfbe8c0f8d79b8624303b45
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-presences
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: example_turn:0
+  language: fr
+  analysis:
+    text: Tu seras disponible à seize heures ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 9
+    - text: seras
+      start: 3
+      end: 8
+      lemma: être
+      pos: AUX
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 9
+    - text: disponible
+      start: 9
+      end: 19
+      lemma: disponible
+      pos: ADJ
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: root
+      head_start: 9
+    - text: à
+      start: 20
+      end: 21
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 28
+    - text: seize
+      start: 22
+      end: 27
+      lemma: seize
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 28
+    - text: heures
+      start: 28
+      end: 34
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 9
+    - text: '?'
+      start: 35
+      end: 36
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 9
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form seras of être expresses a planned action or situation.
+  baseline_revision: 94775e870ab108861a64e051e951b31744725ac1433d41bdb276c42f258b5020
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.confirmer-les-presences
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: opening_question
+  language: fr
+  analysis:
+    text: Tu seras disponible à seize heures ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 9
+    - text: seras
+      start: 3
+      end: 8
+      lemma: être
+      pos: AUX
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 9
+    - text: disponible
+      start: 9
+      end: 19
+      lemma: disponible
+      pos: ADJ
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: root
+      head_start: 9
+    - text: à
+      start: 20
+      end: 21
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 28
+    - text: seize
+      start: 22
+      end: 27
+      lemma: seize
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 28
+    - text: heures
+      start: 28
+      end: 34
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 9
+    - text: '?'
+      start: 35
+      end: 36
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 9
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form seras of être expresses a planned action or situation.
+  baseline_revision: 94775e870ab108861a64e051e951b31744725ac1433d41bdb276c42f258b5020
 - schema_version: 1
   address:
     level: a2
@@ -1774,7 +3409,178 @@
     field: annotated_text
   language: fr
   analysis:
-    text: Nous habitions à Paris. Vous travailliez ici ? Elles habitaient à Lyon.
+    text: Vous travailliez ici le soir ?
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: travailliez
+      start: 5
+      end: 16
+      lemma: travailler
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '2'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: ici
+      start: 17
+      end: 20
+      lemma: ici
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 5
+    - text: le
+      start: 21
+      end: 23
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 24
+    - text: soir
+      start: 24
+      end: 28
+      lemma: soir
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:mod
+      head_start: 5
+    - text: '?'
+      start: 29
+      end: 30
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The question asks about a past routine. With vous, the imperfect is travailliez.
+    The present is travaillez.
+  baseline_revision: 0b7e01c659c451c1fe05ada9615384ecd29290bb181f5e085ed8445f6be754e7
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.decrire-une-situation-passee
+    lesson_type: core
+    exercise_id: FR-A2-048-05
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Vous étiez à Lyon ?
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: étiez
+      start: 5
+      end: 10
+      lemma: être
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '2'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: à
+      start: 11
+      end: 12
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 13
+    - text: Lyon
+      start: 13
+      end: 17
+      lemma: Lyon
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 5
+    - text: '?'
+      start: 18
+      end: 19
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The speaker asks where someone was at a particular time. Étiez is the imperfect
+    of être with vous.
+  baseline_revision: 1fd5c50268fb8a9db1290cfb69ad6f6465cc77bb8ef4c669694427d19ec35ec9
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.decrire-une-situation-passee
+    lesson_type: core
+    exercise_id: FR-A2-048-08
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Nous étions ici. Vous étiez au café ?
     tokens:
     - text: Nous
       start: 0
@@ -1790,10 +3596,10 @@
       like_num: false
       dependency: nsubj
       head_start: 5
-    - text: habitions
+    - text: étions
       start: 5
-      end: 14
-      lemma: habiter
+      end: 11
+      lemma: être
       pos: VERB
       morphology:
         Mood: Ind
@@ -1804,27 +3610,18 @@
       like_num: false
       dependency: root
       head_start: 5
-    - text: à
-      start: 15
-      end: 16
-      lemma: à
-      pos: ADP
+    - text: ici
+      start: 12
+      end: 15
+      lemma: ici
+      pos: ADV
       morphology: {}
       like_num: false
-      dependency: case
-      head_start: 17
-    - text: Paris
-      start: 17
-      end: 22
-      lemma: Paris
-      pos: PROPN
-      morphology: {}
-      like_num: false
-      dependency: obl:arg
+      dependency: advmod
       head_start: 5
     - text: .
-      start: 22
-      end: 23
+      start: 15
+      end: 16
       lemma: .
       pos: PUNCT
       morphology: {}
@@ -1832,8 +3629,8 @@
       dependency: punct
       head_start: 5
     - text: Vous
-      start: 24
-      end: 28
+      start: 17
+      end: 21
       lemma: vous
       pos: PRON
       morphology:
@@ -1844,11 +3641,11 @@
         PronType: Prs
       like_num: false
       dependency: nsubj
-      head_start: 29
-    - text: travailliez
-      start: 29
-      end: 40
-      lemma: travailler
+      head_start: 22
+    - text: étiez
+      start: 22
+      end: 27
+      lemma: être
       pos: VERB
       morphology:
         Mood: Ind
@@ -1858,82 +3655,37 @@
         VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 29
-    - text: ici
-      start: 41
-      end: 44
-      lemma: ici
-      pos: ADV
-      morphology: {}
-      like_num: false
-      dependency: advmod
-      head_start: 29
-    - text: '?'
-      start: 45
-      end: 46
-      lemma: '?'
-      pos: PUNCT
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 29
-    - text: Elles
-      start: 47
-      end: 52
-      lemma: elles
-      pos: PRON
-      morphology:
-        Case: Nom
-        Emph: 'No'
-        Gender: Fem
-        Number: Plur
-        Person: '3'
-        PronType: Prs
-      like_num: false
-      dependency: nsubj
-      head_start: 53
-    - text: habitaient
-      start: 53
-      end: 63
-      lemma: habiter
-      pos: VERB
-      morphology:
-        Mood: Ind
-        Number: Plur
-        Person: '3'
-        Tense: Imp
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 53
-    - text: à
-      start: 64
-      end: 65
+      head_start: 22
+    - text: au
+      start: 28
+      end: 30
       lemma: à
       pos: ADP
       morphology: {}
       like_num: false
       dependency: case
-      head_start: 66
-    - text: Lyon
-      start: 66
-      end: 70
-      lemma: Lyon
-      pos: PROPN
-      morphology: {}
+      head_start: 31
+    - text: café
+      start: 31
+      end: 35
+      lemma: café
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
       like_num: false
       dependency: obl:arg
-      head_start: 53
-    - text: .
-      start: 70
-      end: 71
-      lemma: .
+      head_start: 22
+    - text: '?'
+      start: 36
+      end: 37
+      lemma: '?'
       pos: PUNCT
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 53
-    provenance: stanza:fr:1.15.1
+      head_start: 22
+    provenance: author
     analyzer:
       engine: stanza
       engine_version: 1.15.1
@@ -1941,7 +3693,354 @@
       model_version: 1.15.1
       config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
       adapter_version: '1'
-  reason: Stanza fr mis-tagged imparfait travailliez as Tense=Pres
+  reason: The speaker asks where someone was at a particular time. Étiez is the imperfect
+    of être with vous.
+  baseline_revision: a83879c640068af647e71f5ae95c12dd9dabf574610bd5111d470b30c5b2ba4f
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.decrire-une-situation-passee
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: example_turn:0
+  language: fr
+  analysis:
+    text: Vous étiez à Paris hier à sept heures ?
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: étiez
+      start: 5
+      end: 10
+      lemma: être
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '2'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: à
+      start: 11
+      end: 12
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 13
+    - text: Paris
+      start: 13
+      end: 18
+      lemma: Paris
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 5
+    - text: hier
+      start: 19
+      end: 23
+      lemma: hier
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 5
+    - text: à
+      start: 24
+      end: 25
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 31
+    - text: sept
+      start: 26
+      end: 30
+      lemma: sept
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 31
+    - text: heures
+      start: 31
+      end: 37
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 5
+    - text: '?'
+      start: 38
+      end: 39
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The speaker asks where someone was at a particular time. Étiez is the imperfect
+    of être with vous.
+  baseline_revision: bb6dcb33b82554d412eeb62f93f1d457d09b3d33f2d7349f3485449c17c4b827
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.decrire-une-situation-passee
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: example_turn:4
+  language: fr
+  analysis:
+    text: Vous étiez à Lyon à sept heures ?
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: étiez
+      start: 5
+      end: 10
+      lemma: être
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '2'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: à
+      start: 11
+      end: 12
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 13
+    - text: Lyon
+      start: 13
+      end: 17
+      lemma: Lyon
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 5
+    - text: à
+      start: 18
+      end: 19
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 25
+    - text: sept
+      start: 20
+      end: 24
+      lemma: sept
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 25
+    - text: heures
+      start: 25
+      end: 31
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 5
+    - text: '?'
+      start: 32
+      end: 33
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The speaker asks where someone was at a particular time. Étiez is the imperfect
+    of être with vous.
+  baseline_revision: f504733bb2d941407de68f994fe4a6c272798c7a0022c2512fe2259b59dbaaa8
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.decrire-une-situation-passee
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: opening_question
+  language: fr
+  analysis:
+    text: Vous étiez à Paris hier à sept heures ?
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: étiez
+      start: 5
+      end: 10
+      lemma: être
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '2'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: à
+      start: 11
+      end: 12
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 13
+    - text: Paris
+      start: 13
+      end: 18
+      lemma: Paris
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: obl:arg
+      head_start: 5
+    - text: hier
+      start: 19
+      end: 23
+      lemma: hier
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 5
+    - text: à
+      start: 24
+      end: 25
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 31
+    - text: sept
+      start: 26
+      end: 30
+      lemma: sept
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 31
+    - text: heures
+      start: 31
+      end: 37
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 5
+    - text: '?'
+      start: 38
+      end: 39
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The speaker asks where someone was at a particular time. Étiez is the imperfect
+    of être with vous.
+  baseline_revision: bb6dcb33b82554d412eeb62f93f1d457d09b3d33f2d7349f3485449c17c4b827
 - schema_version: 1
   address:
     level: a2
@@ -2361,6 +4460,117 @@
       config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
       adapter_version: '1'
   reason: Stanza fr tagged subject jour as obl:mod
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.parler-des-gens-et-de-la-vie-sociale
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    block_id: example_turn:3
+  language: fr
+  analysis:
+    text: Merci ! Tu viendras chez moi vendredi ?
+    tokens:
+    - text: Merci
+      start: 0
+      end: 5
+      lemma: merci
+      pos: INTJ
+      morphology: {}
+      like_num: false
+      dependency: root
+      head_start: 0
+    - text: '!'
+      start: 6
+      end: 7
+      lemma: '!'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: Tu
+      start: 8
+      end: 10
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 11
+    - text: viendras
+      start: 11
+      end: 19
+      lemma: venir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 11
+    - text: chez
+      start: 20
+      end: 24
+      lemma: chez
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 25
+    - text: moi
+      start: 25
+      end: 28
+      lemma: moi
+      pos: PRON
+      morphology:
+        Emph: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: obl:mod
+      head_start: 11
+    - text: vendredi
+      start: 29
+      end: 37
+      lemma: vendredi
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:mod
+      head_start: 11
+    - text: '?'
+      start: 38
+      end: 39
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 11
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form viendras of venir expresses a planned action or situation.
+  baseline_revision: cf04983f9d192c79e97871a2ea877b4463216918a0126f31bd64f4e603388268
 - schema_version: 1
   address:
     level: a2
@@ -2920,6 +5130,290 @@
 - schema_version: 1
   address:
     level: a2
+    task_id: cefr.a2.fr.preciser-qui-attend
+    lesson_type: core
+    exercise_id: FR-A2-003-04
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Nous attendons le train.
+    tokens:
+    - text: Nous
+      start: 0
+      end: 4
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: attendons
+      start: 5
+      end: 14
+      lemma: attendre
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: le
+      start: 15
+      end: 17
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 18
+    - text: train
+      start: 18
+      end: 23
+      lemma: train
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 5
+    - text: .
+      start: 23
+      end: 24
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Nous attendons describes a wait in progress. The future form is nous attendrons.
+  baseline_revision: d79483bde79d084a47fe742c5fe07b972be9528b7ea2fb0c991613a9d80a8a0f
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.preciser-qui-attend
+    lesson_type: core
+    exercise_id: FR-A2-003-USE-3
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Nous attendons ici.
+    tokens:
+    - text: Nous
+      start: 0
+      end: 4
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: attendons
+      start: 5
+      end: 14
+      lemma: attendre
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: ici
+      start: 15
+      end: 18
+      lemma: ici
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 5
+    - text: .
+      start: 18
+      end: 19
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Nous attendons describes a wait in progress. The future form is nous attendrons.
+  baseline_revision: c3b7dae997e70fe67cfc832bf18caec4129044099534c14553c4b6dd515b626b
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.preciser-qui-attend
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    block_id: example_turn:1
+  language: fr
+  analysis:
+    text: Oui, nous attendons le train. Et toi ?
+    tokens:
+    - text: Oui
+      start: 0
+      end: 3
+      lemma: oui
+      pos: INTJ
+      morphology: {}
+      like_num: false
+      dependency: discourse
+      head_start: 10
+    - text: ','
+      start: 3
+      end: 4
+      lemma: ','
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: nous
+      start: 5
+      end: 9
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 10
+    - text: attendons
+      start: 10
+      end: 19
+      lemma: attendre
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 10
+    - text: le
+      start: 20
+      end: 22
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 23
+    - text: train
+      start: 23
+      end: 28
+      lemma: train
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 10
+    - text: .
+      start: 28
+      end: 29
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 10
+    - text: Et
+      start: 30
+      end: 32
+      lemma: et
+      pos: CCONJ
+      morphology: {}
+      like_num: false
+      dependency: cc
+      head_start: 33
+    - text: toi
+      start: 33
+      end: 36
+      lemma: toi
+      pos: PRON
+      morphology:
+        Emph: 'Yes'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: root
+      head_start: 33
+    - text: '?'
+      start: 37
+      end: 38
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 33
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Nous attendons describes a wait in progress. The future form is nous attendrons.
+  baseline_revision: 42467786f4820352a2871ccfd29680270aa5a566b00cee9169d50d09d37fac8f
+- schema_version: 1
+  address:
+    level: a2
     task_id: cefr.a2.fr.preparer-la-piece
     lesson_type: core
     exercise_id: FR-A2-061-03
@@ -3101,6 +5595,995 @@
       config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
       adapter_version: '1'
   reason: Stanza fr parsed predicate profession employé as passive VERB employer
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.prevoir-les-ressources
+    lesson_type: core
+    exercise_id: FR-A2-079-01
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: J’aurai un billet demain.
+    tokens:
+    - text: J’
+      start: 0
+      end: 2
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 2
+    - text: aurai
+      start: 2
+      end: 7
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 2
+    - text: un
+      start: 8
+      end: 10
+      lemma: un
+      pos: DET
+      morphology:
+        Definite: Ind
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 11
+    - text: billet
+      start: 11
+      end: 17
+      lemma: billet
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 2
+    - text: demain
+      start: 18
+      end: 24
+      lemma: demain
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 2
+    - text: .
+      start: 24
+      end: 25
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 2
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form aurai of avoir expresses a planned action or situation.
+  baseline_revision: 2bb55e362f437b19904895430ac66f2e3c50a754fa95f7c1ac85b48b408b99ae
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.prevoir-les-ressources
+    lesson_type: core
+    exercise_id: FR-A2-079-02
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu auras une chambre.
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: auras
+      start: 3
+      end: 8
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: une
+      start: 9
+      end: 12
+      lemma: un
+      pos: DET
+      morphology:
+        Definite: Ind
+        Gender: Fem
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 13
+    - text: chambre
+      start: 13
+      end: 20
+      lemma: chambre
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 3
+    - text: .
+      start: 20
+      end: 21
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form auras of avoir expresses a planned action or situation.
+  baseline_revision: 20d9872fc5aaa1e8acd0b88a9526c03e5e17783a975e663af9ed133031be1df8
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.prevoir-les-ressources
+    lesson_type: core
+    exercise_id: FR-A2-079-07
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: J’aurai le code de retrait demain. Nous aurons la confirmation.
+    tokens:
+    - text: J’
+      start: 0
+      end: 2
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 2
+    - text: aurai
+      start: 2
+      end: 7
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 2
+    - text: le
+      start: 8
+      end: 10
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 11
+    - text: code
+      start: 11
+      end: 15
+      lemma: code
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 2
+    - text: de
+      start: 16
+      end: 18
+      lemma: de
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 19
+    - text: retrait
+      start: 19
+      end: 26
+      lemma: retrait
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: nmod
+      head_start: 11
+    - text: demain
+      start: 27
+      end: 33
+      lemma: demain
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 2
+    - text: .
+      start: 33
+      end: 34
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 2
+    - text: Nous
+      start: 35
+      end: 39
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 40
+    - text: aurons
+      start: 40
+      end: 46
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 40
+    - text: la
+      start: 47
+      end: 49
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Fem
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 50
+    - text: confirmation
+      start: 50
+      end: 62
+      lemma: confirmation
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 40
+    - text: .
+      start: 62
+      end: 63
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 40
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form aurai of avoir expresses a planned action or situation.
+  baseline_revision: 7e7d609feef1e48b4edd22799bce0b3b21dccbc4c8b338e3ed9184f8b89008a6
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.prevoir-les-ressources
+    lesson_type: core
+    exercise_id: FR-A2-079-08
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu auras l’avis de passage.
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: auras
+      start: 3
+      end: 8
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: l’
+      start: 9
+      end: 11
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 11
+    - text: avis
+      start: 11
+      end: 15
+      lemma: avis
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 3
+    - text: de
+      start: 16
+      end: 18
+      lemma: de
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 19
+    - text: passage
+      start: 19
+      end: 26
+      lemma: passage
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: nmod
+      head_start: 11
+    - text: .
+      start: 26
+      end: 27
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form auras of avoir expresses a planned action or situation.
+  baseline_revision: 1bcd6c45b1449c00603147e3a1f96cdd0050d92e4081d7a4b31cbc8e3c0c704e
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.prevoir-les-ressources
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: example_turn:0
+  language: fr
+  analysis:
+    text: Tu auras l’avis de passage demain ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: auras
+      start: 3
+      end: 8
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: l’
+      start: 9
+      end: 11
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 11
+    - text: avis
+      start: 11
+      end: 15
+      lemma: avis
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 3
+    - text: de
+      start: 16
+      end: 18
+      lemma: de
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 19
+    - text: passage
+      start: 19
+      end: 26
+      lemma: passage
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: nmod
+      head_start: 11
+    - text: demain
+      start: 27
+      end: 33
+      lemma: demain
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 3
+    - text: '?'
+      start: 34
+      end: 35
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form auras of avoir expresses a planned action or situation.
+  baseline_revision: 7315f6e5878d8fdeb5fc7904c86e23c84f1ed1df4f34ace24d6040729f7f0683
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.prevoir-les-ressources
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    block_id: example_turn:1
+  language: fr
+  analysis:
+    text: Non, j’aurai le code de retrait.
+    tokens:
+    - text: Non
+      start: 0
+      end: 3
+      lemma: non
+      pos: ADV
+      morphology:
+        Polarity: Neg
+      like_num: false
+      dependency: discourse
+      head_start: 7
+    - text: ','
+      start: 3
+      end: 4
+      lemma: ','
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: j’
+      start: 5
+      end: 7
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 7
+    - text: aurai
+      start: 7
+      end: 12
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 7
+    - text: le
+      start: 13
+      end: 15
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 16
+    - text: code
+      start: 16
+      end: 20
+      lemma: code
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 7
+    - text: de
+      start: 21
+      end: 23
+      lemma: de
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 24
+    - text: retrait
+      start: 24
+      end: 31
+      lemma: retrait
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: nmod
+      head_start: 16
+    - text: .
+      start: 31
+      end: 32
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 7
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form aurai of avoir expresses a planned action or situation.
+  baseline_revision: b26b49d876cfa6b6d5fa7bdb23342dce19c01720f7b738220ddf0f427b047e5a
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.prevoir-les-ressources
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    block_id: opening_question
+  language: fr
+  analysis:
+    text: Tu auras l’avis de passage demain ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: auras
+      start: 3
+      end: 8
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: l’
+      start: 9
+      end: 11
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 11
+    - text: avis
+      start: 11
+      end: 15
+      lemma: avis
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 3
+    - text: de
+      start: 16
+      end: 18
+      lemma: de
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 19
+    - text: passage
+      start: 19
+      end: 26
+      lemma: passage
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: nmod
+      head_start: 11
+    - text: demain
+      start: 27
+      end: 33
+      lemma: demain
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 3
+    - text: '?'
+      start: 34
+      end: 35
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form auras of avoir expresses a planned action or situation.
+  baseline_revision: 7315f6e5878d8fdeb5fc7904c86e23c84f1ed1df4f34ace24d6040729f7f0683
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.repartir-les-activites-futures
+    lesson_type: core
+    exercise_id: FR-A2-081-02
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu feras une promenade.
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: feras
+      start: 3
+      end: 8
+      lemma: faire
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: une
+      start: 9
+      end: 12
+      lemma: un
+      pos: DET
+      morphology:
+        Definite: Ind
+        Gender: Fem
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 13
+    - text: promenade
+      start: 13
+      end: 22
+      lemma: promenade
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 3
+    - text: .
+      start: 22
+      end: 23
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form feras of faire expresses a planned action or situation.
+  baseline_revision: c804f1e4badba3bcaa554e43987be660d94b8cf1e35195f04b5fd7a18e194b6b
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.fr.repartir-les-activites-futures
+    lesson_type: core
+    exercise_id: FR-A2-081-08
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Tu feras le repas ce soir ?
+    tokens:
+    - text: Tu
+      start: 0
+      end: 2
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: feras
+      start: 3
+      end: 8
+      lemma: faire
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Fut
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: le
+      start: 9
+      end: 11
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 12
+    - text: repas
+      start: 12
+      end: 17
+      lemma: repas
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 3
+    - text: ce
+      start: 18
+      end: 20
+      lemma: ce
+      pos: DET
+      morphology:
+        Gender: Masc
+        Number: Sing
+        PronType: Dem
+      like_num: false
+      dependency: det
+      head_start: 21
+    - text: soir
+      start: 21
+      end: 25
+      lemma: soir
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:mod
+      head_start: 3
+    - text: '?'
+      start: 26
+      end: 27
+      lemma: '?'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The future form feras of faire expresses a planned action or situation.
+  baseline_revision: 3803d032711f6fc7f16f87cc9e700a3572ed5aee994a31829ecf43869ebf904b
 - schema_version: 1
   address:
     level: a2
@@ -3502,3 +6985,2149 @@
       config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
       adapter_version: '1'
   reason: Stanza fr mis-tagged noun reçu (receipt) as VERB recevoir
+- schema_version: 1
+  address:
+    level: a2
+    task_id: ''
+    pack_id: souhaits-et-vie-personnelle
+    lesson_type: vocab_pack
+    exercise_id: FR-A2-PARLER_DES_GENS_ET_DE_-E-04
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Anna espère un message de Thomas.
+    tokens:
+    - text: Anna
+      start: 0
+      end: 4
+      lemma: Anna
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: espère
+      start: 5
+      end: 11
+      lemma: espérer
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: un
+      start: 12
+      end: 14
+      lemma: un
+      pos: DET
+      morphology:
+        Definite: Ind
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 15
+    - text: message
+      start: 15
+      end: 22
+      lemma: message
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 5
+    - text: de
+      start: 23
+      end: 25
+      lemma: de
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 26
+    - text: Thomas
+      start: 26
+      end: 32
+      lemma: Thomas
+      pos: PROPN
+      morphology: {}
+      like_num: false
+      dependency: nmod
+      head_start: 15
+    - text: .
+      start: 32
+      end: 33
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Anna espère describes what Anna hopes for now. The future form is espérera.
+  baseline_revision: e6d800a18acad90b359ecab07896bf1649fc169dc58f69c55c620523d1e13886
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.discuter-d-hypotheses-et-de-conseils
+    lesson_type: core
+    exercise_id: FR-B1-CND-3
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Si j'avais un billet, je visiterais le musée.
+    tokens:
+    - text: Si
+      start: 0
+      end: 2
+      lemma: si
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 5
+    - text: j'
+      start: 3
+      end: 5
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: avais
+      start: 5
+      end: 10
+      lemma: avoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: advcl
+      head_start: 25
+    - text: un
+      start: 11
+      end: 13
+      lemma: un
+      pos: DET
+      morphology:
+        Definite: Ind
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 14
+    - text: billet
+      start: 14
+      end: 20
+      lemma: billet
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 5
+    - text: ','
+      start: 20
+      end: 21
+      lemma: ','
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    - text: je
+      start: 22
+      end: 24
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 25
+    - text: visiterais
+      start: 25
+      end: 35
+      lemma: visiter
+      pos: VERB
+      morphology:
+        Mood: Cnd
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 25
+    - text: le
+      start: 36
+      end: 38
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 39
+    - text: musée
+      start: 39
+      end: 44
+      lemma: musée
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 25
+    - text: .
+      start: 44
+      end: 45
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 25
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Visiterais gives the result of the hypothesis si j’avais un billet.
+  baseline_revision: 7d47dedb36b983ff273d42a3862a53b0ef8f80390f3c48a81ce1aac17491ca25
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.discuter-d-hypotheses-et-de-conseils
+    lesson_type: core
+    exercise_id: FR-B1-CND-4
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Si nous habitions ici, nous irions au musée.
+    tokens:
+    - text: Si
+      start: 0
+      end: 2
+      lemma: si
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 8
+    - text: nous
+      start: 3
+      end: 7
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 8
+    - text: habitions
+      start: 8
+      end: 17
+      lemma: habiter
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: advcl
+      head_start: 28
+    - text: ici
+      start: 18
+      end: 21
+      lemma: ici
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 8
+    - text: ','
+      start: 21
+      end: 22
+      lemma: ','
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 8
+    - text: nous
+      start: 23
+      end: 27
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 28
+    - text: irions
+      start: 28
+      end: 34
+      lemma: aller
+      pos: VERB
+      morphology:
+        Mood: Cnd
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 28
+    - text: au
+      start: 35
+      end: 37
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 38
+    - text: musée
+      start: 38
+      end: 43
+      lemma: musée
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:arg
+      head_start: 28
+    - text: .
+      start: 43
+      end: 44
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 28
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Irions gives the result of the hypothesis si nous habitions ici.
+  baseline_revision: add11289ab4c25ad5d0ee3444a8d303dba62e04271c6564f4060229b3c16edb8
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.discuter-d-hypotheses-et-de-conseils
+    lesson_type: core
+    exercise_id: FR-B1-CND-6
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Vous devriez réserver une chambre.
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: devriez
+      start: 5
+      end: 12
+      lemma: devoir
+      pos: VERB
+      morphology:
+        Mood: Cnd
+        Number: Plur
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: réserver
+      start: 13
+      end: 21
+      lemma: réserver
+      pos: VERB
+      morphology:
+        VerbForm: Inf
+      like_num: false
+      dependency: xcomp
+      head_start: 5
+    - text: une
+      start: 22
+      end: 25
+      lemma: un
+      pos: DET
+      morphology:
+        Definite: Ind
+        Gender: Fem
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 26
+    - text: chambre
+      start: 26
+      end: 33
+      lemma: chambre
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 13
+    - text: .
+      start: 33
+      end: 34
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Devriez expresses advice with the present conditional of devoir.
+  baseline_revision: 130610b68926005bb936d6259b97a3d0ab4e83e20704dea659ea9935707348ca
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.discuter-d-hypotheses-et-de-conseils
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    block_id: example_turn:1
+  language: fr
+  analysis:
+    text: Si je prenais le train, j’arriverais à dix heures et demie. On peut prendre
+      le bus.
+    tokens:
+    - text: Si
+      start: 0
+      end: 2
+      lemma: si
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 6
+    - text: je
+      start: 3
+      end: 5
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 6
+    - text: prenais
+      start: 6
+      end: 13
+      lemma: prendre
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: advcl
+      head_start: 26
+    - text: le
+      start: 14
+      end: 16
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 17
+    - text: train
+      start: 17
+      end: 22
+      lemma: train
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 6
+    - text: ','
+      start: 22
+      end: 23
+      lemma: ','
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 6
+    - text: j’
+      start: 24
+      end: 26
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 26
+    - text: arriverais
+      start: 26
+      end: 36
+      lemma: arriver
+      pos: VERB
+      morphology:
+        Mood: Cnd
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 26
+    - text: à
+      start: 37
+      end: 38
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 43
+    - text: dix
+      start: 39
+      end: 42
+      lemma: dix
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 43
+    - text: heures
+      start: 43
+      end: 49
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:arg
+      head_start: 26
+    - text: et
+      start: 50
+      end: 52
+      lemma: et
+      pos: CCONJ
+      morphology: {}
+      like_num: false
+      dependency: cc
+      head_start: 53
+    - text: demie
+      start: 53
+      end: 58
+      lemma: demie
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: conj
+      head_start: 43
+    - text: .
+      start: 58
+      end: 59
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 26
+    - text: 'On'
+      start: 60
+      end: 62
+      lemma: 'on'
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Gender: Masc
+        Number: Sing
+        Person: '3'
+        PronType: Ind
+      like_num: false
+      dependency: nsubj
+      head_start: 63
+    - text: peut
+      start: 63
+      end: 67
+      lemma: pouvoir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 63
+    - text: prendre
+      start: 68
+      end: 75
+      lemma: prendre
+      pos: VERB
+      morphology:
+        VerbForm: Inf
+      like_num: false
+      dependency: xcomp
+      head_start: 63
+    - text: le
+      start: 76
+      end: 78
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 79
+    - text: bus
+      start: 79
+      end: 82
+      lemma: bus
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 68
+    - text: .
+      start: 82
+      end: 83
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 63
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Arriverais gives the result of a hypothetical journey introduced by si je
+    prenais.
+  baseline_revision: 744fde96fd9a3a56aefc3c35c83d924e7d95acc9da9dc54ab04b4380972e6ec9
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: core
+    exercise_id: FR-B1-SUB-1
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Il faut que tu partes tôt.
+    tokens:
+    - text: Il
+      start: 0
+      end: 2
+      lemma: lui
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Gender: Masc
+        Number: Sing
+        Person: '3'
+        PronType: Prs
+      like_num: false
+      dependency: expl:subj
+      head_start: 3
+    - text: faut
+      start: 3
+      end: 7
+      lemma: falloir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: que
+      start: 8
+      end: 11
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 15
+    - text: tu
+      start: 12
+      end: 14
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 15
+    - text: partes
+      start: 15
+      end: 21
+      lemma: partir
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: ccomp
+      head_start: 3
+    - text: tôt
+      start: 22
+      end: 25
+      lemma: tôt
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 15
+    - text: .
+      start: 25
+      end: 26
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by il faut que calls for the present subjunctive form
+    partes.
+  baseline_revision: fcf29eba23b05f8cbc3b67ad1d14eddc4b91e56dbcefbf3cdde1d21f96b3f35e
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: core
+    exercise_id: FR-B1-SUB-2
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Il faut que nous finissions le travail.
+    tokens:
+    - text: Il
+      start: 0
+      end: 2
+      lemma: lui
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Gender: Masc
+        Number: Sing
+        Person: '3'
+        PronType: Prs
+      like_num: false
+      dependency: expl:subj
+      head_start: 3
+    - text: faut
+      start: 3
+      end: 7
+      lemma: falloir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: que
+      start: 8
+      end: 11
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 17
+    - text: nous
+      start: 12
+      end: 16
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 17
+    - text: finissions
+      start: 17
+      end: 27
+      lemma: finir
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: ccomp
+      head_start: 3
+    - text: le
+      start: 28
+      end: 30
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 31
+    - text: travail
+      start: 31
+      end: 38
+      lemma: travail
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 17
+    - text: .
+      start: 38
+      end: 39
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by il faut que calls for the present subjunctive form
+    finissions.
+  baseline_revision: 5aa77734c8639a8b7ec972779bddac67e59ebc3026480f1df955a43108c4c95b
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: core
+    exercise_id: FR-B1-SUB-3
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Je veux que tu viennes demain.
+    tokens:
+    - text: Je
+      start: 0
+      end: 2
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: veux
+      start: 3
+      end: 7
+      lemma: vouloir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: que
+      start: 8
+      end: 11
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 15
+    - text: tu
+      start: 12
+      end: 14
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 15
+    - text: viennes
+      start: 15
+      end: 22
+      lemma: venir
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: ccomp
+      head_start: 3
+    - text: demain
+      start: 23
+      end: 29
+      lemma: demain
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 15
+    - text: .
+      start: 29
+      end: 30
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by je veux que calls for the present subjunctive form
+    viennes.
+  baseline_revision: eaa49653263a66fda0b74c8a9958011d47b76d9be4c2a702437936ad72738cd2
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: core
+    exercise_id: FR-B1-SUB-4
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Elle veut que nous restions ici.
+    tokens:
+    - text: Elle
+      start: 0
+      end: 4
+      lemma: lui
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Gender: Fem
+        Number: Sing
+        Person: '3'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: veut
+      start: 5
+      end: 9
+      lemma: vouloir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: que
+      start: 10
+      end: 13
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 19
+    - text: nous
+      start: 14
+      end: 18
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 19
+    - text: restions
+      start: 19
+      end: 27
+      lemma: rester
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: ccomp
+      head_start: 5
+    - text: ici
+      start: 28
+      end: 31
+      lemma: ici
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 19
+    - text: .
+      start: 31
+      end: 32
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by elle veut que calls for the present subjunctive
+    form restions.
+  baseline_revision: 3f37bab398e35e1903a2cd26a96368ad43951d460e9ced1398f2c85114a38454
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: core
+    exercise_id: FR-B1-SUB-5
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Je prépare le repas pour que tu puisses manger.
+    tokens:
+    - text: Je
+      start: 0
+      end: 2
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: prépare
+      start: 3
+      end: 10
+      lemma: préparer
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: le
+      start: 11
+      end: 13
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 14
+    - text: repas
+      start: 14
+      end: 19
+      lemma: repas
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 3
+    - text: pour
+      start: 20
+      end: 24
+      lemma: pour
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 32
+    - text: que
+      start: 25
+      end: 28
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 32
+    - text: tu
+      start: 29
+      end: 31
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 32
+    - text: puisses
+      start: 32
+      end: 39
+      lemma: pouvoir
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: advcl
+      head_start: 3
+    - text: manger
+      start: 40
+      end: 46
+      lemma: manger
+      pos: VERB
+      morphology:
+        VerbForm: Inf
+      like_num: false
+      dependency: xcomp
+      head_start: 32
+    - text: .
+      start: 46
+      end: 47
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by pour que calls for the present subjunctive form
+    puisses.
+  baseline_revision: 56598b811da8b212030f031fffa2ac3867ea83c03be7b06f8366a0ed1d4a13c8
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: core
+    exercise_id: FR-B1-SUB-6
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Nous partons tôt pour que vous arriviez à l'heure.
+    tokens:
+    - text: Nous
+      start: 0
+      end: 4
+      lemma: nous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 5
+    - text: partons
+      start: 5
+      end: 12
+      lemma: partir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: tôt
+      start: 13
+      end: 16
+      lemma: tôt
+      pos: ADV
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 5
+    - text: pour
+      start: 17
+      end: 21
+      lemma: pour
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 31
+    - text: que
+      start: 22
+      end: 25
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 31
+    - text: vous
+      start: 26
+      end: 30
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 31
+    - text: arriviez
+      start: 31
+      end: 39
+      lemma: arriver
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Plur
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: advcl
+      head_start: 5
+    - text: à
+      start: 40
+      end: 41
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 44
+    - text: l'
+      start: 42
+      end: 44
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Fem
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 44
+    - text: heure
+      start: 44
+      end: 49
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: obl:arg
+      head_start: 31
+    - text: .
+      start: 49
+      end: 50
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by pour que calls for the present subjunctive form
+    arriviez.
+  baseline_revision: 8409529822155a9c8c548fdbca659d589a6f9e54001ed0187ec2ee1d95fb4e4e
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: core
+    exercise_id: FR-B1-SUB-8
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Je prépare le sac avant que tu viennes.
+    tokens:
+    - text: Je
+      start: 0
+      end: 2
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: prépare
+      start: 3
+      end: 10
+      lemma: préparer
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: le
+      start: 11
+      end: 13
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 14
+    - text: sac
+      start: 14
+      end: 17
+      lemma: sac
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 3
+    - text: avant
+      start: 18
+      end: 23
+      lemma: avant
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 31
+    - text: que
+      start: 24
+      end: 27
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 31
+    - text: tu
+      start: 28
+      end: 30
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 31
+    - text: viennes
+      start: 31
+      end: 38
+      lemma: venir
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: advcl
+      head_start: 3
+    - text: .
+      start: 38
+      end: 39
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by avant que calls for the present subjunctive form
+    viennes.
+  baseline_revision: 0f29699f5b41eea04a6a928f0ae24814ada818b9ef58ce1aacbe261d6f1d6e4c
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    block_id: example_turn:1
+  language: fr
+  analysis:
+    text: Le train part à huit heures ! Il faut que tu viennes à sept heures et demie.
+    tokens:
+    - text: Le
+      start: 0
+      end: 2
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 3
+    - text: train
+      start: 3
+      end: 8
+      lemma: train
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: nsubj
+      head_start: 9
+    - text: part
+      start: 9
+      end: 13
+      lemma: partir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 9
+    - text: à
+      start: 14
+      end: 15
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 21
+    - text: huit
+      start: 16
+      end: 20
+      lemma: huit
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 21
+    - text: heures
+      start: 21
+      end: 27
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:mod
+      head_start: 9
+    - text: '!'
+      start: 28
+      end: 29
+      lemma: '!'
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 9
+    - text: Il
+      start: 30
+      end: 32
+      lemma: lui
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Gender: Masc
+        Number: Sing
+        Person: '3'
+        PronType: Prs
+      like_num: false
+      dependency: expl:subj
+      head_start: 33
+    - text: faut
+      start: 33
+      end: 37
+      lemma: falloir
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 33
+    - text: que
+      start: 38
+      end: 41
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 45
+    - text: tu
+      start: 42
+      end: 44
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 45
+    - text: viennes
+      start: 45
+      end: 52
+      lemma: venir
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: ccomp
+      head_start: 33
+    - text: à
+      start: 53
+      end: 54
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 60
+    - text: sept
+      start: 55
+      end: 59
+      lemma: sept
+      pos: NUM
+      morphology:
+        Number: Plur
+      like_num: true
+      dependency: nummod
+      head_start: 60
+    - text: heures
+      start: 60
+      end: 66
+      lemma: heure
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Plur
+      like_num: false
+      dependency: obl:arg
+      head_start: 45
+    - text: et
+      start: 67
+      end: 69
+      lemma: et
+      pos: CCONJ
+      morphology: {}
+      like_num: false
+      dependency: cc
+      head_start: 70
+    - text: demie
+      start: 70
+      end: 75
+      lemma: demie
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: conj
+      head_start: 60
+    - text: .
+      start: 75
+      end: 76
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 33
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by il faut que calls for the present subjunctive form
+    viennes.
+  baseline_revision: 7617b676545a319a9f80fb3df2ec9d6f39fe38a943404e0f19b6bca854d3690a
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.exprimer-necessite-souhait-et-but
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    block_id: example_turn:5
+  language: fr
+  analysis:
+    text: On se retrouve au café de la gare pour que tu puisses manger.
+    tokens:
+    - text: 'On'
+      start: 0
+      end: 2
+      lemma: 'on'
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Gender: Masc
+        Number: Sing
+        Person: '3'
+        PronType: Ind
+      like_num: false
+      dependency: nsubj
+      head_start: 6
+    - text: se
+      start: 3
+      end: 5
+      lemma: soi
+      pos: PRON
+      morphology:
+        Person: '3'
+        PronType: Prs
+        Reflex: 'Yes'
+      like_num: false
+      dependency: obj
+      head_start: 6
+    - text: retrouve
+      start: 6
+      end: 14
+      lemma: retrouver
+      pos: VERB
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 6
+    - text: au
+      start: 15
+      end: 17
+      lemma: à
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 18
+    - text: café
+      start: 18
+      end: 22
+      lemma: café
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl:arg
+      head_start: 6
+    - text: de
+      start: 23
+      end: 25
+      lemma: de
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 29
+    - text: la
+      start: 26
+      end: 28
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Fem
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 29
+    - text: gare
+      start: 29
+      end: 33
+      lemma: gare
+      pos: NOUN
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: nmod
+      head_start: 18
+    - text: pour
+      start: 34
+      end: 38
+      lemma: pour
+      pos: ADP
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 46
+    - text: que
+      start: 39
+      end: 42
+      lemma: que
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 46
+    - text: tu
+      start: 43
+      end: 45
+      lemma: toi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 46
+    - text: puisses
+      start: 46
+      end: 53
+      lemma: pouvoir
+      pos: VERB
+      morphology:
+        Mood: Sub
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: advcl
+      head_start: 6
+    - text: manger
+      start: 54
+      end: 60
+      lemma: manger
+      pos: VERB
+      morphology:
+        VerbForm: Inf
+      like_num: false
+      dependency: xcomp
+      head_start: 46
+    - text: .
+      start: 60
+      end: 61
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 6
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: The clause introduced by pour que calls for the present subjunctive form
+    puisses.
+  baseline_revision: 92ccfcebe13c58692ba6ae5c97b78484d2d538d7cfacecbe350cd3a40b1de08e
+- schema_version: 1
+  address:
+    level: b1
+    task_id: cefr.b1.fr.raconter-un-ordre-d-evenements-passes
+    lesson_type: core
+    exercise_id: FR-B1-PQP-2
+    lesson_name: ''
+    field: annotated_text
+  language: fr
+  analysis:
+    text: Vous aviez terminé le travail quand je suis arrivé.
+    tokens:
+    - text: Vous
+      start: 0
+      end: 4
+      lemma: vous
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Plur
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 11
+    - text: aviez
+      start: 5
+      end: 10
+      lemma: avoir
+      pos: AUX
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '2'
+        Tense: Imp
+        VerbForm: Fin
+      like_num: false
+      dependency: aux:tense
+      head_start: 11
+    - text: terminé
+      start: 11
+      end: 18
+      lemma: terminer
+      pos: VERB
+      morphology:
+        Gender: Masc
+        Number: Sing
+        VerbForm: Part
+        Voice: Act
+      like_num: false
+      dependency: root
+      head_start: 11
+    - text: le
+      start: 19
+      end: 21
+      lemma: le
+      pos: DET
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 22
+    - text: travail
+      start: 22
+      end: 29
+      lemma: travail
+      pos: NOUN
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 11
+    - text: quand
+      start: 30
+      end: 35
+      lemma: quand
+      pos: SCONJ
+      morphology: {}
+      like_num: false
+      dependency: mark
+      head_start: 44
+    - text: je
+      start: 36
+      end: 38
+      lemma: moi
+      pos: PRON
+      morphology:
+        Case: Nom
+        Emph: 'No'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 44
+    - text: suis
+      start: 39
+      end: 43
+      lemma: être
+      pos: AUX
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: aux:tense
+      head_start: 44
+    - text: arrivé
+      start: 44
+      end: 50
+      lemma: arriver
+      pos: VERB
+      morphology:
+        Gender: Masc
+        Number: Sing
+        VerbForm: Part
+        Voice: Act
+      like_num: false
+      dependency: advcl
+      head_start: 11
+    - text: .
+      start: 50
+      end: 51
+      lemma: .
+      pos: PUNCT
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 11
+    provenance: author
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-fr
+      model_version: 1.15.1
+      config_digest: 2c0450a1d78a1a86af0dfe437182d179341ea7cd7cc9e69187f1cab747d13fe6
+      adapter_version: '1'
+  reason: Aviez is the imperfect auxiliary that forms the pluperfect with terminé.
+  baseline_revision: a28e478d01cb8c9571fdcd7a0b77a111c043088f86a8ffe354551ed2cbfb0402

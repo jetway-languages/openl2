@@ -6,11 +6,13 @@ The review covers 187 authored tasks and 11 optional vocabulary packs in the [Fr
 
 | Level | Tasks | Packs | Core targets with separate practice, before and after | Pack targets with separate practice | Core and pack exercises, before and after |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| A1 | 61 | 1 | 327 → 388 of 388 | 4 of 4 | 589 → 644 |
-| A2 | 112 | 2 | 516 → 624 of 624 | 11 of 11 | 1,045 → 1,153 |
+| A1 | 61 | 1 | 327 → 388 of 388 | 4 of 4 | 589 → 655 |
+| A2 | 112 | 2 | 516 → 624 of 624 | 11 of 11 | 1,045 → 1,178 |
 | B1 | 14 | 8 | 71 → 73 of 73 | 47 of 47 | 240 → 244 |
 
 The starting counts come from the first walkthrough. All 1,085 Core target placements and 62 pack placements now have an explanation and a separate practice example. The first practice prompt and answer for each placement form 1,147 distinct pairs across all three levels. Three pairs of A1 targets used to share both the same prompt and the same answer. In task 41, the learner completes `Je _____ à gauche ?` with *tourne* to recall the verb. To practice giving directions, they supply *tournez* in `À la gare, _____ à gauche.`
+
+In A1 task 23, the learner practices *neuf* in `Tu travailles à _____ heures ?` and *à neuf heures* in `À Lyon, le train part _____.` In A2 task 62, the learner uses *d’abord* in a short account of a train trip and *ensuite* and *enfin* in a longer story about a museum visit.
 
 A short meaning cue still matters. For `_____, Anna.`, ask how Thomas tells his new classmate he is pleased to meet her. Her name stays visible as he recalls *Enchanté*. In the conversation he can say *Enchanté* on its own. In six examples of word order, the blank includes more than one word. For `Je cherche une _____.`, a cue about a red jacket lets the learner supply *veste rouge*. Showing the French phrase in the cue would defeat the exercise. In B1 task 1 the learner supplies both *pour que* and *arriviez* in `Nous partons tôt _____ vous _____ à l’heure.` The subject remains visible so the learner must choose the form that agrees with it.
 
@@ -36,7 +38,7 @@ In A2 task 75, a guest can see two WiFi networks. When the first one fails, the 
 
 A2 task 91 asks the learner to work around a morning commitment when booking an appointment. In B1 task 1 the proposed meeting time is the train’s departure time. The learner has to explain why that will not work. In task 2 Anna needs to leave the museum at noon. The train would give the friends just an hour and a half. The learner suggests the bus and checks the timing with the phrase from the end of A2, *Si j’ai bien compris, on peut rester deux heures au musée ?*
 
-In the rendered Core examples, explicit annotations show 184 A1 targets again in A2 and 97 A2 targets again in B1. Counting dialogue and other lesson text as well raises those figures to 239 and 127. These counts include language that learners hear or read.
+In the rendered Core examples, explicit annotations show 189 A1 targets again in A2 and 97 A2 targets again in B1. Counting dialogue and other lesson text as well raises those figures to 241 and 127. These counts include language that learners hear or read.
 
 The course index links learner replies to 491 of the 1,085 Core targets in the same task. Those links cover 175 of the 187 tasks. Reading the other 12 conversations showed that their model replies also draw on the lesson. For instance, in A2 task 82 the learner compares ticket prices with *Le cinéma est plus cher que l’exposition*. The index misses the comparison. The examples show what a learner could say in the exchange. Actual answers can vary.
 
@@ -44,7 +46,9 @@ The course index links learner replies to 491 of the 1,085 Core targets in the s
 
 In A2 task 50 *nous sortons du café* means leaving a place. In *elles finissent le café*, the friends are finishing a drink. The annotations now distinguish the two. The same review separated the verb for walking from reports that the heating or a wireless connection failed, and the partitive in *gagner du temps* from the contraction in *le prix du billet*. In B1, four reviewed word matches exclude the standalone readings of *bien*, *même* and *alors* in *bien que*, *même si* and *alors que*.
 
-All 35 stated outcomes have practice evidence. OpenL2 returned analysis for all 3,539 annotated locations. The three pack checks, French library examples and strict course validation passed. The saved audits cover 1,806 current revisions across the course, levels, tasks, packs and inventory.
+The analyzer initially marked some verb forms with the wrong tense or mood. The corrected readings include the future in *J’irai à Paris demain* (A2 task 99) and the subjunctive in *Il faut que tu partes tôt* (B1 task 1).
+
+All 35 stated outcomes have practice evidence. OpenL2 returned analysis for all 3,575 annotated locations. The three pack checks, French library examples and strict course validation passed. The saved audits cover 1,806 current revisions across the course, levels, tasks, packs and inventory.
 
 These checks cover authored French and the OpenL2 walkthrough. They do not establish how a particular app schedules reviews, generates hints, accepts alternative answers or recognizes speech. Learner performance still needs classroom or product evidence.
 
