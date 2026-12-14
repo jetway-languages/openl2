@@ -1,0 +1,79 @@
+task: een-hotelprijs-afspreken
+outcome: ask about a hotel room for a particular date and check the quoted price
+level_outcome_refs:
+- handle-basic-service-transaction
+- repair-understanding
+register: formal
+lessons:
+- type: core
+  title: Hebt u een kamer?
+  introduction: Check the night and the price of a hotel room. Ask the receptionist to confirm a detail if you are unsure.
+  concepts:
+  - november
+  - december
+  - negentig
+  - honderd
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - november
+    id: een-hotelprijs-afspreken-november
+    explanation: '`November` means November. Use `op` before a particular date.'
+    annotated_text: '[Ik [kom](concept:komen-arrival)](concept:komen-ik) [op [[acht](concept:acht) [november](concept:november)](concept:calendar-date-order)](concept:on-calendar-date).'
+  - type: utterance
+    id: een-hotelprijs-afspreken-use-november
+    annotated_text: '[Zullen we [op [[vijf](concept:vijf) [november](concept:november)](concept:calendar-date-order)](concept:on-calendar-date) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
+  - type: presentation
+    presentation_concepts:
+    - december
+    id: een-hotelprijs-afspreken-december
+    explanation: '`December` is the last month of the year. Dutch month names take a lowercase letter after the day number.'
+    annotated_text: '[Ik [kom](concept:komen-arrival)](concept:komen-ik) [op [[vijf](concept:vijf) [december](concept:december)](concept:calendar-date-order)](concept:on-calendar-date).'
+  - type: utterance
+    id: een-hotelprijs-afspreken-use-december
+    annotated_text: '[Zullen we [op [[acht](concept:acht) [december](concept:december)](concept:calendar-date-order)](concept:on-calendar-date) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
+  - type: presentation
+    presentation_concepts:
+    - negentig
+    id: een-hotelprijs-afspreken-negentig
+    explanation: '`Negentig` means ninety. Listen for the difference from `negentien` (nineteen).'
+    annotated_text: '[Negentig](concept:negentig) [euro](concept:de-euro).'
+  - type: utterance
+    id: een-hotelprijs-afspreken-use-negentig
+    annotated_text: '[Ja](concept:ja), [negentig](concept:negentig) [euro](concept:de-euro).'
+  - type: presentation
+    presentation_concepts:
+    - honderd
+    id: een-hotelprijs-afspreken-honderd
+    explanation: '`Honderd euro` means one hundred euros. In Dutch, `honderd` on its own is enough.'
+    annotated_text: '[Honderd](concept:honderd) [euro](concept:de-euro).'
+  - type: utterance
+    id: een-hotelprijs-afspreken-use-honderd
+    annotated_text: '[Nee](concept:nee), [honderd](concept:honderd) [euro](concept:de-euro).'
+  - type: utterance
+    id: een-hotelprijs-afspreken-request
+    annotated_text: '[Hebt u [een [kamer](concept:de-kamer)](concept:een-2)?](concept:polite-availability) [Op [[tien](concept:tien) [november](concept:november)](concept:calendar-date-order)](concept:on-calendar-date)?'
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: Een nacht in december
+    setting: You are asking about a room for 8 December. Correct the date if the receptionist mishears you. You can spend up to €100. Check the price and thank them.
+    turns:
+    - role: receptionist
+      annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
+    - role: learner
+      expect_annotated_text: '[Hebt u [een [kamer](concept:de-kamer)](concept:een-2)?](concept:polite-availability) [Op [[acht](concept:acht) [december](concept:december)](concept:calendar-date-order)](concept:on-calendar-date)?'
+    - role: receptionist
+      annotated_text: '[Op [[acht](concept:acht) [november](concept:november)](concept:calendar-date-order)](concept:on-calendar-date)?'
+    - role: learner
+      expect_annotated_text: '[Nee](concept:nee), [[acht](concept:acht) [december](concept:december)](concept:calendar-date-order).'
+    - role: receptionist
+      annotated_text: '[Ja](concept:ja).'
+    - role: learner
+      expect_annotated_text: '[Hoeveel kost dit](concept:hoeveel kost dit)?'
+    - role: receptionist
+      annotated_text: '[Honderd](concept:honderd) [euro](concept:de-euro).'
+    - role: learner
+      expect_annotated_text: '[Oké](concept:oké). [Dank u wel](concept:dank-u-wel).'

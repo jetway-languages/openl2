@@ -1,18 +1,20 @@
 task: cefr.a1.nl.reisinformatie-doorgeven
-outcome: confirm a traveller's destination and pass on simple information about a companion and a flight
+outcome: confirm a flight destination and fare and explain how a companion will travel
 level_outcome_refs:
 - exchange-concrete-information
 - produce-short-personal-description
 lessons:
 - type: core
-  title: Op het vliegveld
-  introduction: When someone hands you an itinerary, use `u gaat` for their own trip. Use `hij gaat` or `zij gaat` for someone travelling separately.
+  title: U gaat naar Amsterdam.
+  introduction: Confirm a fare and the traveller’s destination. Use `u gaat` when you address the customer and `hij gaat` or `zij gaat` for someone else.
   concepts:
   - subject-u
   - gaan-u
   - het-vliegtuig
   - subject-het
   - gaan-derde-enkelvoud
+  - vijftig
+  - zestig
   exercises:
   - type: utterance
     id: destination-ik-station
@@ -79,6 +81,24 @@ lessons:
       - start: 19
         end: 27
         text: is groot
+  - type: presentation
+    presentation_concepts:
+    - vijftig
+    id: a1-practice-34-11
+    explanation: '`Vijftig` is fifty. Listen for the last syllable `-tig`.'
+    annotated_text: '[Vijftig](concept:vijftig) [euro](concept:de-euro).'
+  - type: presentation
+    presentation_concepts:
+    - zestig
+    id: a1-practice-34-12
+    explanation: '`Zestig` is sixty. Use it before `euro` when quoting a fare.'
+    annotated_text: '[Zestig](concept:zestig) [euro](concept:de-euro).'
+  - type: utterance
+    id: a1-practice-34-13
+    annotated_text: '[Hoeveel kost dit](concept:hoeveel kost dit)? [Vijftig](concept:vijftig) [euro](concept:de-euro)?'
+  - type: utterance
+    id: a1-practice-34-14
+    annotated_text: '[Nee](concept:nee), [zestig](concept:zestig) [euro](concept:de-euro).'
 - type: perform
   modalities:
   - listening_speaking
@@ -86,12 +106,20 @@ lessons:
   scenario:
     id: confirm-travel-itinerary
     title: De reisgegevens
-    setting: You are checking two bookings. Address the traveller politely. Their flight goes to Amsterdam. Thomas is travelling to the station by bus.
+    setting: You are checking two travel bookings. Address the customer politely. Their flight to Amsterdam costs €60. Thomas has a bus ticket to the station.
     turns:
     - role: traveller
-      annotated_text: '[Het vliegtuig](concept:het-vliegtuig)? [Het [gaat](concept:gaan)](concept:gaan-derde-enkelvoud) [naar [Amsterdam](concept:city-amsterdam)](concept:naar)?'
+      annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [naar [Amsterdam](concept:city-amsterdam)](concept:naar). [Klopt dat](concept:klopt-dat)?'
     - role: learner
       expect_annotated_text: '[Ja](concept:ja), [u [gaat](concept:gaan)](concept:gaan-u) [naar [Amsterdam](concept:city-amsterdam)](concept:naar).'
+    - role: traveller
+      annotated_text: '[Met [het vliegtuig](concept:het-vliegtuig)](concept:met-2)?'
+    - role: learner
+      expect_annotated_text: '[Ja](concept:ja).'
+    - role: traveller
+      annotated_text: '[Vijftig](concept:vijftig) [euro](concept:de-euro)?'
+    - role: learner
+      expect_annotated_text: '[Nee](concept:nee), [zestig](concept:zestig) [euro](concept:de-euro).'
     - role: traveller
       annotated_text: '[Thomas](concept:name-thomas)?'
     - role: learner

@@ -1,5 +1,5 @@
 task: cefr.a1.nl.hotelvoorzieningen-vinden
-outcome: ask where hotel facilities are and understand short directions
+outcome: ask where hotel facilities and nearby public services are and follow short directions
 level_outcome_refs:
 - understand-short-direct-speech
 - exchange-concrete-information
@@ -7,7 +7,7 @@ level_outcome_refs:
 lessons:
 - type: core
   title: Waar is de lift?
-  introduction: Ask a hotel staff member where familiar facilities are. Use the existing where-question with each new place, and listen for a short direction.
+  introduction: Find your way around a hotel. You can ask the same question about places outside, such as the hospital or police station.
   concepts:
   - hotel-lift
   - de-receptie
@@ -20,65 +20,87 @@ lessons:
     presentation_concepts:
     - hotel-lift
     id: hotel-place-0
-    explanation: '`De lift` means “the lift or elevator”. Reuse `waar is` to ask where this place is in the hotel. Keep its article: `Waar is de lift?`'
+    explanation: '`De lift` means lift or elevator. Ask `Waar is de lift?` for directions.'
     text: Waar is de lift?
     annotated_text: '[Waar is [de lift](concept:hotel-lift)](concept:waar-is)?'
   - type: presentation
     presentation_concepts:
     - de-receptie
     id: hotel-place-1
-    explanation: '`De receptie` means “reception”. Reuse `waar is` to ask where this place is in the hotel. Keep its article: `Waar is de receptie?`'
+    explanation: '`De receptie` is the reception desk.'
     text: Waar is de receptie?
     annotated_text: '[Waar is [de receptie](concept:de-receptie)](concept:waar-is)?'
   - type: presentation
     presentation_concepts:
     - de-trap
     id: hotel-place-2
-    explanation: '`De trap` means “the stairs”. Reuse `waar is` to ask where this place is in the hotel. Keep its article: `Waar is de trap?`'
+    explanation: '`De trap` is the stairs. Dutch uses a singular noun here.'
     text: Waar is de trap?
     annotated_text: '[Waar is [de trap](concept:de-trap)](concept:waar-is)?'
   - type: presentation
     presentation_concepts:
     - het-restaurant
     id: hotel-place-3
-    explanation: '`Het restaurant` means “the restaurant”. Reuse `waar is` to ask where this place is in the hotel. Keep its article: `Waar is het restaurant?`'
+    explanation: '`Het restaurant` is the restaurant. Keep `het` when asking where it is.'
     text: Waar is het restaurant?
     annotated_text: '[Waar is [het restaurant](concept:het-restaurant)](concept:waar-is)?'
   - type: utterance
     id: hotel-room-reuse
     text: Waar is mijn kamer?
     annotated_text: '[Waar is [mijn [kamer](concept:de-kamer)](concept:mijn)](concept:waar-is)?'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - het-ziekenhuis
     id: ex_099890b5
+    explanation: '`Het ziekenhuis` is the hospital. Ask `Waar is het ziekenhuis?` if you need directions.'
     text: Waar is het ziekenhuis?
     annotated_text: '[Waar is [het ziekenhuis](concept:het-ziekenhuis)](concept:waar-is)?'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - het-politiebureau
     id: locate-police-station
+    explanation: '`Het politiebureau` means the police station. Listen for `politie` at the beginning.'
     text: Waar is het politiebureau?
     annotated_text: '[Waar is [het politiebureau](concept:het-politiebureau)](concept:waar-is)?'
+  - type: utterance
+    id: a1-practice-69-8
+    annotated_text: '[Pardon](concept:pardon), [waar is [de lift](concept:hotel-lift)](concept:waar-is)?'
+  - type: utterance
+    id: a1-practice-69-9
+    annotated_text: '[Ik [zoek](concept:seat-search)](concept:ik) [de receptie](concept:de-receptie).'
+  - type: utterance
+    id: a1-practice-69-10
+    annotated_text: '[De trap](concept:de-trap) [is](concept:zijn-location) [links](concept:links).'
+  - type: utterance
+    id: a1-practice-69-11
+    annotated_text: '[Ik [zoek](concept:seat-search)](concept:ik) [het restaurant](concept:het-restaurant).'
+  - type: utterance
+    id: a1-practice-69-12
+    annotated_text: '[Is](concept:zijn-location) [het ziekenhuis](concept:het-ziekenhuis) [dichtbij](concept:dichtbij)?'
+  - type: utterance
+    id: a1-practice-69-13
+    annotated_text: '[Ik [zoek](concept:seat-search)](concept:ik) [het politiebureau](concept:het-politiebureau).'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: De weg in het hotel
-    setting: At reception, ask the staff member where the lift and the restaurant are before going to your room.
+    setting: In a hotel lobby, ask a staff member for the restaurant. Find out whether you can take the lift. Check the directions.
     turns:
     - role: staff
-      text: Kan ik u helpen?
       annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
     - role: learner
-      expect: Waar is de lift?
-      expect_annotated_text: '[Waar is [de lift](concept:hotel-lift)](concept:waar-is)?'
-    - role: staff
-      text: Links.
-      annotated_text: '[Links](concept:links).'
-    - role: learner
-      expect: Waar is het restaurant?
       expect_annotated_text: '[Waar is [het restaurant](concept:het-restaurant)](concept:waar-is)?'
     - role: staff
-      text: Rechts.
-      annotated_text: '[Rechts](concept:rechts).'
+      annotated_text: '[Daar](concept:place-there). [De trap](concept:de-trap) [is](concept:zijn-location) [links](concept:links).'
     - role: learner
-      expect: Dank u wel.
+      expect_annotated_text: '[Is er [een [lift](concept:hotel-lift)](concept:een-2)](concept:existential-singular-question)?'
+    - role: staff
+      annotated_text: '[Ja](concept:ja). [De lift](concept:hotel-lift) [is](concept:zijn-location) [rechts](concept:rechts).'
+    - role: learner
+      expect_annotated_text: '[Rechts](concept:rechts)?'
+    - role: staff
+      annotated_text: '[Ja](concept:ja).'
+    - role: learner
       expect_annotated_text: '[Dank u wel](concept:dank-u-wel).'
