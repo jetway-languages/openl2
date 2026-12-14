@@ -101,3 +101,82 @@ concept_sets:
     text: finalmente
     sense: al final, por último
     pos: adverb
+- name: Especificar una posibilidad o una manera
+  kind: skill
+  skill:
+    type: construction
+    name: Especificar una posibilidad o una manera
+    description: Presentar una acción con un infinitivo precedido de un nombre y de la preposición de.
+  concepts:
+  - id: nombre-de-infinitivo
+    text: <nombre> de <acción>
+    sense: Precisa de qué acción se habla después de posibilidad, manera o libertad
+    pattern: nombre -[acl]-> accion; accion -[mark]-> enlace; nombre << enlace; enlace << accion
+    practice:
+    - enlace
+    slots:
+      nombre: nombre
+      acción: accion
+    nombre: <NOUN, lemma=posibilidad|manera|libertad>
+    accion: <VERB, VerbForm=Inf>
+    enlace: de
+- name: Contar qué había pasado ya
+  kind: skill
+  skill:
+    type: construction
+    name: Contar qué había pasado ya
+    description: Nombrar a la persona o cosa que ya había realizado la acción antes de otro suceso.
+  concepts:
+  - id: sujeto-ya-habia
+    text: <sujeto> ya había <participio>
+    sense: Identifica quién había hecho algo antes del momento narrado
+    pattern: accion -[nsubj]-> sujeto; accion -[aux]-> auxiliar; accion -[advmod]-> anterior; sujeto << anterior; anterior << auxiliar; auxiliar << accion
+    practice:
+    - anterior
+    slots:
+      sujeto: sujeto
+      participio: accion
+    accion: <VERB, VerbForm=Part>
+    sujeto: <NOUN|PRON|PROPN>
+    auxiliar: <AUX, lemma=haber, Tense=Imp, Mood=Ind, VerbForm=Fin>
+    anterior: ya
+- name: Destacar lo que hace falta
+  kind: skill
+  skill:
+    type: construction
+    name: Destacar lo que hace falta
+    description: Destacar una necesidad o una carencia y precisar a continuación en qué consiste.
+  concepts:
+  - id: lo-que-es
+    text: Lo que <acción> es <referente>
+    sense: Enlaza lo que se necesita o falta con el nombre que identifica esa necesidad
+    pattern: cosa -[csubj]-> accion; cosa -[cop]-> ser; accion -[obj|nsubj]-> que; accion -[nsubj|det|obj]-> lo; lo < que; que << accion; accion << ser; ser << cosa
+    practice:
+    - ser
+    slots:
+      acción: accion
+      referente: cosa
+    cosa: <NOUN>
+    ser: es
+    accion: <VERB, lemma=necesitar|faltar>
+    lo: lo
+    que: que
+- name: Decir cuánto tiempo ha pasado desde un hecho
+  kind: skill
+  skill:
+    type: construction
+    name: Decir cuánto tiempo ha pasado desde un hecho
+    description: Relacionar una acción en pasado con el tiempo que ha transcurrido desde entonces.
+  concepts:
+  - id: evento-hace-tiempo
+    text: <hecho> hace <duración>
+    sense: Sitúa el hecho en el pasado contando hacia atrás desde el momento actual
+    pattern: hecho -[advcl]-> hace; hace -[obj|obl]-> duracion; hecho << hace; hace << duracion
+    practice:
+    - hecho
+    slots:
+      hecho: hecho
+      duración: duracion
+    hecho: <VERB, Mood=Ind, Tense=Past>
+    hace: hace
+    duracion: <NOUN, lemma=hora|día|semana|mes|año>
