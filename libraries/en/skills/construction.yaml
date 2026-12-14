@@ -1516,3 +1516,110 @@ concept_sets:
     subject: <NOUN|PROPN|PRON>
     auxiliary: do
     negative: n't
+- name: Too and enough with an infinitive
+  kind: skill
+  skill:
+    type: construction
+    name: Too and enough with an infinitive
+    description: Place too before an adjective when a quality prevents an action, or enough after it when the quality allows the action. Add to and a base verb.
+  concepts:
+  - id: too-adj-to-verb
+    text: too <adjective> to <verb>
+    sense: express that an excessive degree prevents an action
+    pattern: adj -[advmod]-> too_adv; adj -[advcl|xcomp]-> verb; verb -[mark]-> to_part; too_adv << adj; adj << to_part; to_part << verb
+    too_adv: too
+    adj: <ADJ|ADV>
+    to_part: to
+    verb: <VERB, VerbForm=Inf>
+    practice:
+    - too_adv
+    - adj
+    - to_part
+    - verb
+    slots:
+      adjective: adj
+      verb: verb
+    aliases:
+    - concession-contrast-and-degree-results-66f7691d07.too-adj-to-verb
+  - id: adj-enough-to-verb
+    text: <adjective> enough to <verb>
+    sense: express that a degree is sufficient for an action
+    pattern: adj -[advmod]-> enough_adv; adj -[advcl|xcomp]-> verb; verb -[mark]-> to_part; adj << enough_adv; enough_adv << to_part; to_part << verb
+    adj: <ADJ|ADV>
+    enough_adv: enough
+    to_part: to
+    verb: <VERB, VerbForm=Inf>
+    practice:
+    - adj
+    - enough_adv
+    - to_part
+    - verb
+    slots:
+      adjective: adj
+      verb: verb
+    aliases:
+    - concession-contrast-and-degree-results-66f7691d07.adj-enough-to-verb
+- name: Reporting requests and instructions
+  kind: skill
+  skill:
+    type: construction
+    name: Reporting requests and instructions
+    description: Use asked or told, name the person expected to act and add to and a base verb for the requested action.
+  concepts:
+  - id: reported-request-told-asked-to
+    text: <subject> asked/told <person> to <verb>
+    sense: report a request or instruction using asked/told + object + to-infinitive
+    pattern: report -[nsubj]-> speaker; report -[iobj|obj]-> recipient; report -[xcomp]-> action; action -[mark]-> to_part; report << recipient; recipient << to_part; to_part << action
+    speaker: <NOUN|PROPN|PRON>
+    report: <VERB, lemma=ask|tell, Tense=Past>
+    recipient: <PRON|NOUN|PROPN>
+    to_part: to
+    action: <VERB, VerbForm=Inf>
+    practice:
+    - report
+    - recipient
+    - to_part
+    - action
+    slots:
+      subject: speaker
+      person: recipient
+      verb: action
+    aliases:
+    - past-modals-and-reported-speech-407317e958.reported-request-told-asked-to
+- name: Bare infinitives after let and make
+  kind: skill
+  skill:
+    type: construction
+    name: Bare infinitives after let and make
+    description: Choose let for permission or make for an obligation. Name the person, then use a base verb without to.
+  concepts:
+  - id: causative-let-make
+    text: let/make <person> <verb>
+    sense: express permission or causation using let or make + object + bare infinitive
+    pattern:
+      any_of:
+      - let_v -[obj]-> person; let_v -[xcomp]-> action; let_v << person; person << action
+      - lets_v -[obj]-> person; lets_v -[xcomp]-> action; lets_v << person; person << action
+      - make_v -[obj]-> person; make_v -[xcomp]-> action; make_v << person; person << action
+      - makes_v -[obj]-> person; makes_v -[xcomp]-> action; makes_v << person; person << action
+      - made_v -[obj]-> person; made_v -[xcomp]-> action; made_v << person; person << action
+    let_v: let
+    lets_v: lets
+    make_v: make
+    makes_v: makes
+    made_v: made
+    person: <PRON|NOUN|PROPN>
+    action: <VERB, VerbForm=Inf>
+    practice:
+    - let_v
+    - lets_v
+    - make_v
+    - makes_v
+    - made_v
+    - person
+    - action
+    slots:
+      person: person
+      verb: action
+    aliases:
+    - past-modals-and-reported-speech-407317e958.causative-let-make

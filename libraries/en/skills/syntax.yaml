@@ -974,73 +974,6 @@ concept_sets:
     slots:
       subject: patient
       past participle: action
-- name: Past habits and complex past aspect
-  kind: skill
-  skill:
-    type: syntax
-    name: Past habits and complex past aspect
-    description: Describe discontinued past habits with used to, ongoing duration with present perfect continuous, and earlier past events with past perfect.
-  concepts:
-  - id: used-to-past-habit
-    text: <subject> used to <verb>
-    sense: describe a regular past habit or state that is no longer true
-    pattern: used -[nsubj]-> subj; used -[xcomp]-> verb; verb -[mark]-> to_part; subj << used; used << to_part; to_part << verb
-    subj: <NOUN|PROPN|PRON>
-    used: used
-    to_part: to
-    verb: <VERB, VerbForm=Inf>
-    practice:
-    - used
-    - to_part
-    slots:
-      subject: subj
-      verb: verb
-  - id: didnt-use-to
-    text: <subject> didn't use to <verb>
-    sense: deny a past habit or state using didn't use to
-    pattern: use -[nsubj]-> subj; use -[aux]-> did; use -[advmod]-> neg; use -[xcomp]-> verb; verb -[mark]-> to_part
-    subj: <NOUN|PROPN|PRON>
-    did: did
-    neg: n't
-    use: use
-    to_part: to
-    verb: <VERB, VerbForm=Inf>
-    practice:
-    - did
-    - neg
-    - use
-    - to_part
-    slots:
-      subject: subj
-      verb: verb
-  - id: present-perfect-continuous
-    text: <subject> have/has been <verb-ing>
-    sense: describe an activity that started in the past and is still continuing
-    pattern: verb -[nsubj]-> subj; verb -[aux]-> have_aux; verb -[aux]-> been_aux; have_aux << been_aux; been_aux << verb
-    subj: <NOUN|PROPN|PRON>
-    have_aux: <AUX, lemma=have>
-    been_aux: been
-    verb: <VERB, VerbForm=Part, Tense=Pres>
-    practice:
-    - have_aux
-    - been_aux
-    - verb
-    slots:
-      subject: subj
-      verb-ing: verb
-  - id: past-perfect-narrative
-    text: <subject> had <past participle>
-    sense: refer to an event completed before another point in the past
-    pattern: verb -[nsubj]-> subj; verb -[aux]-> had_aux; subj << had_aux; had_aux << verb
-    subj: <NOUN|PROPN|PRON>
-    had_aux: had
-    verb: <VERB, VerbForm=Part>
-    practice:
-    - had_aux
-    - verb
-    slots:
-      subject: subj
-      past participle: verb
 - name: Duration and perfect time markers
   kind: skill
   skill:
@@ -1115,12 +1048,101 @@ concept_sets:
     not_neg: not
     verb: <VERB, VerbForm=Part, Tense=Past>
     yet_adv: yet
-- name: Gerunds and extended relative clauses
+- name: Past habits and states with used to
   kind: skill
   skill:
     type: syntax
-    name: Gerunds and extended relative clauses
-    description: Use -ing verb forms after prepositions and verbs, and specify places or possession with where/whose relative clauses.
+    name: Past habits and states with used to
+    description: Describe an earlier habit or state with used to and a base verb. After didn't, use the form use to.
+  concepts:
+  - id: used-to-past-habit
+    text: <subject> used to <verb>
+    sense: describe a regular past habit or state that is no longer true
+    pattern: used -[nsubj]-> subj; used -[xcomp]-> verb; verb -[mark]-> to_part; subj << used; used << to_part; to_part << verb
+    subj: <NOUN|PROPN|PRON>
+    used: used
+    to_part: to
+    verb: <VERB, VerbForm=Inf>
+    practice:
+    - used
+    - to_part
+    slots:
+      subject: subj
+      verb: verb
+    aliases:
+    - past-habits-and-complex-past-aspect-3c70f0e794.used-to-past-habit
+  - id: didnt-use-to
+    text: <subject> didn't use to <verb>
+    sense: deny a past habit or state using didn't use to
+    pattern: use -[nsubj]-> subj; use -[aux]-> did; use -[advmod]-> neg; use -[xcomp]-> verb; verb -[mark]-> to_part
+    subj: <NOUN|PROPN|PRON>
+    did: did
+    neg: n't
+    use: use
+    to_part: to
+    verb: <VERB, VerbForm=Inf>
+    practice:
+    - did
+    - neg
+    - use
+    - to_part
+    slots:
+      subject: subj
+      verb: verb
+    aliases:
+    - past-habits-and-complex-past-aspect-3c70f0e794.didnt-use-to
+- name: Present perfect continuous
+  kind: skill
+  skill:
+    type: syntax
+    name: Present perfect continuous
+    description: Describe an activity continuing from the past with have or has, been and the -ing form of the verb.
+  concepts:
+  - id: present-perfect-continuous
+    text: <subject> have/has been <verb-ing>
+    sense: describe an activity that started in the past and is still continuing
+    pattern: verb -[nsubj]-> subj; verb -[aux]-> have_aux; verb -[aux]-> been_aux; have_aux << been_aux; been_aux << verb
+    subj: <NOUN|PROPN|PRON>
+    have_aux: <AUX, lemma=have>
+    been_aux: been
+    verb: <VERB, VerbForm=Part, Tense=Pres>
+    practice:
+    - have_aux
+    - been_aux
+    - verb
+    slots:
+      subject: subj
+      verb-ing: verb
+    aliases:
+    - past-habits-and-complex-past-aspect-3c70f0e794.present-perfect-continuous
+- name: Past perfect in a narrative
+  kind: skill
+  skill:
+    type: syntax
+    name: Past perfect in a narrative
+    description: Use had and a past participle to show that one event had already happened by a later point in the story.
+  concepts:
+  - id: past-perfect-narrative
+    text: <subject> had <past participle>
+    sense: refer to an event completed before another point in the past
+    pattern: verb -[nsubj]-> subj; verb -[aux]-> had_aux; subj << had_aux; had_aux << verb
+    subj: <NOUN|PROPN|PRON>
+    had_aux: had
+    verb: <VERB, VerbForm=Part>
+    practice:
+    - had_aux
+    - verb
+    slots:
+      subject: subj
+      past participle: verb
+    aliases:
+    - past-habits-and-complex-past-aspect-3c70f0e794.past-perfect-narrative
+- name: Gerund complements
+  kind: skill
+  skill:
+    type: syntax
+    name: Gerund complements
+    description: Name an activity with the -ing form after a preposition or a verb such as enjoy, keep or finish.
   concepts:
   - id: preposition-plus-gerund
     text: before/after/without <verb-ing>
@@ -1134,6 +1156,8 @@ concept_sets:
     - gerund
     slots:
       verb-ing: gerund
+    aliases:
+    - gerunds-and-extended-relative-clauses-78e494091a.preposition-plus-gerund
   - id: verb-plus-gerund
     text: enjoy/keep/finish <verb-ing>
     sense: follow gerund-taking verbs with an -ing verb complement
@@ -1145,27 +1169,57 @@ concept_sets:
     - gerund
     slots:
       verb-ing: gerund
-  - id: relative-where-place
-    text: <place> where <clause>
-    sense: identify a place by describing what happens there using where
-    pattern: place -[acl:relcl]-> verb; verb -[advmod]-> where_adv; place << where_adv; where_adv << verb
-    place: <NOUN|PROPN>
-    where_adv: where
-    verb: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - gerunds-and-extended-relative-clauses-78e494091a.verb-plus-gerund
+- name: Modals for evaluating past events
+  kind: skill
+  skill:
+    type: syntax
+    name: Modals for evaluating past events
+    description: Choose should for a missed opportunity, must for a strong deduction, or might or could for a possibility. Follow the modal with have and a past participle.
+  concepts:
+  - id: should-have-past-regret
+    text: <subject> should have <past participle>
+    sense: express past advice, criticism, or regret about something not done
+    pattern: verb -[nsubj]-> subj; verb -[aux]-> should_aux; verb -[aux]-> have_aux; subj << should_aux; should_aux << have_aux; have_aux << verb
+    subj: <NOUN|PROPN|PRON>
+    should_aux: should
+    have_aux: have
+    verb: <VERB, VerbForm=Part>
     practice:
-    - where_adv
+    - should_aux
+    - have_aux
+    - verb
     slots:
-      place: place
-      clause: verb
-  - id: relative-whose-possession
-    text: <noun> whose <noun> <verb>
-    sense: link a person or thing to something belonging to them using whose
-    pattern: head -[acl:relcl]-> verb; verb -[nsubj|obj|obl]-> owned; owned -[nmod:poss]-> whose_pron; head << whose_pron; whose_pron << owned
-    head: <NOUN|PROPN>
-    whose_pron: whose
-    owned: <NOUN>
-    verb: <VERB|AUX|ADJ|ADV>
+      subject: subj
+      past participle: verb
+    aliases:
+    - past-modals-and-reported-speech-407317e958.should-have-past-regret
+  - id: modal-have-past-deduction
+    text: <subject> must/might/could have <past participle>
+    sense: make a logical deduction or guess about a past event
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux]-> must_m; verb -[aux]-> have_aux; subj << must_m; must_m << have_aux; have_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> might_m; verb -[aux]-> have_aux; subj << might_m; might_m << have_aux; have_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> could_m; verb -[aux]-> have_aux; subj << could_m; could_m << have_aux; have_aux << verb
+      - verb -[nsubj]-> subj; verb -[aux]-> may_m; verb -[aux]-> have_aux; subj << may_m; may_m << have_aux; have_aux << verb
+    subj: <NOUN|PROPN|PRON>
+    must_m: must
+    might_m: might
+    could_m: could
+    may_m: may
+    have_aux: have
+    verb: <VERB, VerbForm=Part>
     practice:
-    - whose_pron
+    - must_m
+    - might_m
+    - could_m
+    - may_m
+    - have_aux
+    - verb
     slots:
-      verb: verb
+      subject: subj
+      past participle: verb
+    aliases:
+    - past-modals-and-reported-speech-407317e958.modal-have-past-deduction

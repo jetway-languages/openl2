@@ -342,12 +342,12 @@ concept_sets:
     - pred
     slots:
       statement: pred
-- name: Second conditional and condition linkers
+- name: Second conditional
   kind: skill
   skill:
     type: clause_linking
-    name: Second conditional and condition linkers
-    description: Express hypothetical situations with if + past / would, negative conditions with unless, and immediate sequence with as soon as.
+    name: Second conditional
+    description: Imagine a different situation with if and a past form. Use would or could and a base verb for the result, in either clause order.
   concepts:
   - id: second-conditional-if
     text: if <subject> <past>, <subject> would <verb>
@@ -372,6 +372,8 @@ concept_sets:
     would_m: would
     could_m: could
     main: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - second-conditional-and-condition-linkers-32f193bb0c.second-conditional-if
   - id: second-conditional-would-could
     text: <subject> would/could <verb> if <clause>
     sense: state a hypothetical result followed by its if-condition
@@ -394,6 +396,15 @@ concept_sets:
       subject: subj
       verb: main
       clause: cond
+    aliases:
+    - second-conditional-and-condition-linkers-32f193bb0c.second-conditional-would-could
+- name: Exceptions with unless
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Exceptions with unless
+    description: State what happens, then use unless to introduce the one condition that changes the outcome.
+  concepts:
   - id: condition-unless
     text: <clause> unless <clause>
     sense: state an exception meaning if not
@@ -403,6 +414,15 @@ concept_sets:
     cond: <VERB|AUX|ADJ|NOUN>
     practice:
     - unless_word
+    aliases:
+    - second-conditional-and-condition-linkers-32f193bb0c.condition-unless
+- name: Timing events with until, once and as soon as
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Timing events with until, once and as soon as
+    description: Choose until for an endpoint, once for an event that triggers the next step or as soon as for an immediate response.
+  concepts:
   - id: time-as-soon-as
     text: as soon as <clause>
     sense: link two actions where the second happens immediately after the first
@@ -418,6 +438,8 @@ concept_sets:
     - as2
     slots:
       clause: sub
+    aliases:
+    - second-conditional-and-condition-linkers-32f193bb0c.time-as-soon-as
   - id: time-until-once
     text: <clause> until/once <clause>
     sense: connect an action to its endpoint or trigger using until or once
@@ -432,12 +454,14 @@ concept_sets:
     practice:
     - until_c
     - once_c
-- name: Concession, contrast, and degree results
+    aliases:
+    - second-conditional-and-condition-linkers-32f193bb0c.time-until-once
+- name: Linking contrasting ideas
   kind: skill
   skill:
     type: clause_linking
-    name: Concession, contrast, and degree results
-    description: Connect contrasting ideas with although/even though/while and express limits or results with too...to, enough to, and so...that.
+    name: Linking contrasting ideas
+    description: Contrast two facts with while. Use although for an unexpected contrast and even though to emphasize it.
   concepts:
   - id: concession-although
     text: although <clause>, <clause>
@@ -453,6 +477,8 @@ concept_sets:
     although_c: although
     though_c: though
     sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - concession-contrast-and-degree-results-66f7691d07.concession-although
   - id: concession-even-though
     text: even though <clause>, <clause>
     sense: introduce an emphatic concession contrasting with the main clause
@@ -464,6 +490,8 @@ concept_sets:
     practice:
     - even_adv
     - though_conj
+    aliases:
+    - concession-contrast-and-degree-results-66f7691d07.concession-even-though
   - id: contrast-while
     text: <clause> while <clause>
     sense: contrast two facts or simultaneous situations using while
@@ -473,38 +501,15 @@ concept_sets:
     sub: <VERB|AUX|ADJ|NOUN>
     practice:
     - while_conj
-  - id: too-adj-to-verb
-    text: too <adjective> to <verb>
-    sense: express that an excessive degree prevents an action
-    pattern: adj -[advmod]-> too_adv; adj -[advcl|xcomp]-> verb; verb -[mark]-> to_part; too_adv << adj; adj << to_part; to_part << verb
-    too_adv: too
-    adj: <ADJ|ADV>
-    to_part: to
-    verb: <VERB, VerbForm=Inf>
-    practice:
-    - too_adv
-    - adj
-    - to_part
-    - verb
-    slots:
-      adjective: adj
-      verb: verb
-  - id: adj-enough-to-verb
-    text: <adjective> enough to <verb>
-    sense: express that a degree is sufficient for an action
-    pattern: adj -[advmod]-> enough_adv; adj -[advcl|xcomp]-> verb; verb -[mark]-> to_part; adj << enough_adv; enough_adv << to_part; to_part << verb
-    adj: <ADJ|ADV>
-    enough_adv: enough
-    to_part: to
-    verb: <VERB, VerbForm=Inf>
-    practice:
-    - adj
-    - enough_adv
-    - to_part
-    - verb
-    slots:
-      adjective: adj
-      verb: verb
+    aliases:
+    - concession-contrast-and-degree-results-66f7691d07.contrast-while
+- name: Results with so and that
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Results with so and that
+    description: Use so before an adjective and introduce the result with a that clause.
+  concepts:
   - id: so-adj-that-clause
     text: so <adjective> that <clause>
     sense: link a high degree of a quality to its result clause
@@ -520,54 +525,50 @@ concept_sets:
     slots:
       adjective: adj
       clause: res_clause
-- name: Past modals and reported speech
+    aliases:
+    - concession-contrast-and-degree-results-66f7691d07.so-adj-that-clause
+- name: Relative clauses with where and whose
   kind: skill
   skill:
     type: clause_linking
-    name: Past modals and reported speech
-    description: Express past advice or deduction with modal + have + past participle, and report statements or requests.
+    name: Relative clauses with where and whose
+    description: Add a detail that identifies a noun. Use where for a place and whose before the noun that belongs to someone or something.
   concepts:
-  - id: should-have-past-regret
-    text: <subject> should have <past participle>
-    sense: express past advice, criticism, or regret about something not done
-    pattern: verb -[nsubj]-> subj; verb -[aux]-> should_aux; verb -[aux]-> have_aux; subj << should_aux; should_aux << have_aux; have_aux << verb
-    subj: <NOUN|PROPN|PRON>
-    should_aux: should
-    have_aux: have
-    verb: <VERB, VerbForm=Part>
+  - id: relative-where-place
+    text: <place> where <clause>
+    sense: identify a place by describing what happens there using where
+    pattern: place -[acl:relcl]-> verb; verb -[advmod]-> where_adv; place << where_adv; where_adv << verb
+    place: <NOUN|PROPN>
+    where_adv: where
+    verb: <VERB|AUX|ADJ|NOUN>
     practice:
-    - should_aux
-    - have_aux
-    - verb
+    - where_adv
     slots:
-      subject: subj
-      past participle: verb
-  - id: modal-have-past-deduction
-    text: <subject> must/might/could have <past participle>
-    sense: make a logical deduction or guess about a past event
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subj; verb -[aux]-> must_m; verb -[aux]-> have_aux; subj << must_m; must_m << have_aux; have_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> might_m; verb -[aux]-> have_aux; subj << might_m; might_m << have_aux; have_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> could_m; verb -[aux]-> have_aux; subj << could_m; could_m << have_aux; have_aux << verb
-      - verb -[nsubj]-> subj; verb -[aux]-> may_m; verb -[aux]-> have_aux; subj << may_m; may_m << have_aux; have_aux << verb
-    subj: <NOUN|PROPN|PRON>
-    must_m: must
-    might_m: might
-    could_m: could
-    may_m: may
-    have_aux: have
-    verb: <VERB, VerbForm=Part>
+      place: place
+      clause: verb
+    aliases:
+    - gerunds-and-extended-relative-clauses-78e494091a.relative-where-place
+  - id: relative-whose-possession
+    text: <noun> whose <noun> <verb>
+    sense: link a person or thing to something belonging to them using whose
+    pattern: head -[acl:relcl]-> verb; verb -[nsubj|obj|obl]-> owned; owned -[nmod:poss]-> whose_pron; head << whose_pron; whose_pron << owned
+    head: <NOUN|PROPN>
+    whose_pron: whose
+    owned: <NOUN>
+    verb: <VERB|AUX|ADJ|ADV>
     practice:
-    - must_m
-    - might_m
-    - could_m
-    - may_m
-    - have_aux
-    - verb
+    - whose_pron
     slots:
-      subject: subj
-      past participle: verb
+      verb: verb
+    aliases:
+    - gerunds-and-extended-relative-clauses-78e494091a.relative-whose-possession
+- name: Reporting a past situation
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Reporting a past situation
+    description: Report what someone said about a past situation. Use a past form in the reported clause and include the listener after told.
+  concepts:
   - id: reported-speech-said-told
     text: <subject> said that <past clause>
     sense: report a past situation using said or told followed by a clause in the past tense
@@ -586,49 +587,5 @@ concept_sets:
     say: <VERB, lemma=say|tell, Tense=Past, VerbForm=Fin>
     reported: <VERB|AUX|ADJ|NOUN>
     past_aux: <AUX, Tense=Past, VerbForm=Fin>
-  - id: reported-request-told-asked-to
-    text: <subject> asked/told <person> to <verb>
-    sense: report a request or instruction using asked/told + object + to-infinitive
-    pattern: report -[nsubj]-> speaker; report -[iobj|obj]-> recipient; report -[xcomp]-> action; action -[mark]-> to_part; report << recipient; recipient << to_part; to_part << action
-    speaker: <NOUN|PROPN|PRON>
-    report: <VERB, lemma=ask|tell, Tense=Past>
-    recipient: <PRON|NOUN|PROPN>
-    to_part: to
-    action: <VERB, VerbForm=Inf>
-    practice:
-    - report
-    - recipient
-    - to_part
-    - action
-    slots:
-      subject: speaker
-      person: recipient
-      verb: action
-  - id: causative-let-make
-    text: let/make <person> <verb>
-    sense: express permission or causation using let or make + object + bare infinitive
-    pattern:
-      any_of:
-      - let_v -[obj]-> person; let_v -[xcomp]-> action; let_v << person; person << action
-      - lets_v -[obj]-> person; lets_v -[xcomp]-> action; lets_v << person; person << action
-      - make_v -[obj]-> person; make_v -[xcomp]-> action; make_v << person; person << action
-      - makes_v -[obj]-> person; makes_v -[xcomp]-> action; makes_v << person; person << action
-      - made_v -[obj]-> person; made_v -[xcomp]-> action; made_v << person; person << action
-    let_v: let
-    lets_v: lets
-    make_v: make
-    makes_v: makes
-    made_v: made
-    person: <PRON|NOUN|PROPN>
-    action: <VERB, VerbForm=Inf>
-    practice:
-    - let_v
-    - lets_v
-    - make_v
-    - makes_v
-    - made_v
-    - person
-    - action
-    slots:
-      person: person
-      verb: action
+    aliases:
+    - past-modals-and-reported-speech-407317e958.reported-speech-said-told
