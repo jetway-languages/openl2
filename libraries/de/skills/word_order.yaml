@@ -83,15 +83,17 @@ concept_sets:
   concepts:
   - id: subjekt-verb-zeitangabe
     text: <Subjekt und Verb> <Zeitangabe>
-    pattern: verb -[obl|advmod]-> time; verb << time
-    verb: <VERB, VerbForm=Fin>
-    time: Uhr/morgen/gestern/heute/Montag/Dienstag/Mittwoch/Donnerstag/Freitag/Samstag/Sonntag
+    pattern: verb -[nsubj]-> subject; verb -[obl]-> time; time -[case]-> um; subject << verb; verb < um; um << time
     practice:
     - verb
-    - time
+    - um
     slots:
       Subjekt und Verb: verb
       Zeitangabe: time
+    subject: <PRON|PROPN|NOUN>
+    verb: <VERB, VerbForm=Fin>
+    time: Uhr
+    um: um
 - name: Nicht nach dem nominalen Objekt von mögen stellen
   kind: skill
   skill:

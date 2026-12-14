@@ -44,23 +44,28 @@ concept_sets:
     second: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
     verb: <VERB|AUX>
 - name: Eine Aussage mit weil begründen
+  kind: skill
   skill:
     type: clause_linking
     name: Eine Aussage mit weil begründen
     description: Die zweite Proposition mit weil nennt den Grund der ersten. Im Hauptsatz bleibt die vorbereitete finite Verbposition erhalten; im weil-Satz steht das finite Verb am Ende. Die aktuelle Einführung übt abhängige Aussagen mit genau einem finiten Verb, einschließlich der vorbereiteten Gegenwarts- und Präteritumformen. Der Platzhalter Verbendsatz umfasst hier genau diese Subjekt-Prädikat-Proposition; Perfekt- und Modalverbgruppen im Nebensatz sind noch nicht vorbereitet. Die ersten Modelle stellen den Hauptsatz voran; beide Aussagen und der kausale Zusammenhang müssen sinnvoll sein.
-  kind: skill
   concepts:
   - id: de2-weil
     text: weil <Nebensatz>
     sense: eine Aussage durch einen nachgestellten Grund mit finitem Verb am Ende begründen
-    pattern: main -[advcl]-> sub; sub -[mark]-> conj; conj << sub
+    pattern:
+      any_of:
+      - main -[advcl]-> pred; pred -[mark]-> conj; conj << pred; pred -[cop|aux]-> sub; pred << sub
+      - main -[advcl]-> sub; sub -[mark]-> conj; conj << sub
     practice:
     - conj
+    - sub
     slots:
       Nebensatz: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     conj: weil
-    sub: <VERB|AUX|ADJ|NOUN>
 - name: Hauptsätze mit und oder aber verbinden
   skill:
     type: clause_linking
@@ -393,63 +398,75 @@ concept_sets:
   - id: de3-nebensatz-waehrend-bevor
     text: während <Nebensatz mit Verb am Ende>
     sense: zwei gleichzeitige Handlungen mit während verbinden
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-waehrend-bevor
     pattern:
       any_of:
+      - main -[advcl]-> pred; pred -[mark]-> waehrend_c; waehrend_c << pred; pred -[cop|aux]-> sub; pred << sub
       - main -[advcl]-> sub; sub -[mark]-> waehrend_c; waehrend_c << sub
     practice:
     - waehrend_c
+    - sub
     slots:
       Nebensatz mit Verb am Ende: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     waehrend_c: während
-    sub: <VERB|AUX|ADJ|NOUN>
-    aliases:
-    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-waehrend-bevor
   - id: de3-nebensatz-bevor
     text: bevor <Nebensatz mit Verb am Ende>
     sense: mit bevor ausdrücken, was vor einer zweiten Handlung geschieht
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-bevor
     pattern:
       any_of:
+      - main -[advcl]-> pred; pred -[mark]-> bevor_c; bevor_c << pred; pred -[cop|aux]-> sub; pred << sub
       - main -[advcl]-> sub; sub -[mark]-> bevor_c; bevor_c << sub
     practice:
     - bevor_c
+    - sub
     slots:
       Nebensatz mit Verb am Ende: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     bevor_c: bevor
-    sub: <VERB|AUX|ADJ|NOUN>
-    aliases:
-    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-bevor
   - id: de3-nebensatz-nachdem-sobald
     text: nachdem <Nebensatz mit Verb am Ende>
     sense: mit nachdem ein bereits abgeschlossenes Ereignis nennen
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-nachdem-sobald
     pattern:
       any_of:
+      - main -[advcl]-> pred; pred -[mark]-> nachdem_c; nachdem_c << pred; pred -[cop|aux]-> sub; pred << sub
       - main -[advcl]-> sub; sub -[mark]-> nachdem_c; nachdem_c << sub
     practice:
     - nachdem_c
+    - sub
     slots:
       Nebensatz mit Verb am Ende: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     nachdem_c: nachdem
-    sub: <VERB|AUX|ADJ|NOUN>
-    aliases:
-    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-nachdem-sobald
   - id: de3-nebensatz-sobald
     text: sobald <Nebensatz mit Verb am Ende>
     sense: mit sobald ausdrücken, wann eine Handlung unmittelbar folgt
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-sobald
     pattern:
       any_of:
+      - main -[advcl]-> pred; pred -[mark]-> sobald_c; sobald_c << pred; pred -[cop|aux]-> sub; pred << sub
       - main -[advcl]-> sub; sub -[mark]-> sobald_c; sobald_c << sub
     practice:
     - sobald_c
+    - sub
     slots:
       Nebensatz mit Verb am Ende: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     sobald_c: sobald
-    sub: <VERB|AUX|ADJ|NOUN>
-    aliases:
-    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-sobald
 - name: Zweck und Folge im Nebensatz
   kind: skill
   skill:
@@ -460,33 +477,39 @@ concept_sets:
   - id: de3-nebensatz-damit-falls-sodass
     text: damit <Nebensatz mit Verb am Ende>
     sense: mit damit den Zweck einer Handlung ausdrücken
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-damit-falls-sodass
     pattern:
       any_of:
+      - main -[advcl|ccomp]-> pred; pred -[mark]-> damit_c; damit_c << pred; pred -[cop|aux]-> sub; pred << sub
       - main -[advcl|ccomp]-> sub; sub -[mark]-> damit_c; damit_c << sub
     practice:
     - damit_c
+    - sub
     slots:
       Nebensatz mit Verb am Ende: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     damit_c: damit
-    sub: <VERB|AUX|ADJ|NOUN>
-    aliases:
-    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-damit-falls-sodass
   - id: de3-nebensatz-sodass
     text: sodass <Nebensatz mit Verb am Ende>
     sense: mit sodass eine tatsächliche Folge benennen
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-sodass
     pattern:
       any_of:
+      - main -[advcl|ccomp]-> pred; pred -[mark]-> sodass_c; sodass_c << pred; pred -[cop|aux]-> sub; pred << sub
       - main -[advcl|ccomp]-> sub; sub -[mark]-> sodass_c; sodass_c << sub
     practice:
     - sodass_c
+    - sub
     slots:
       Nebensatz mit Verb am Ende: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     sodass_c: sodass
-    sub: <VERB|AUX|ADJ|NOUN>
-    aliases:
-    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-sodass
 - name: Bedingung und Einräumung im Nebensatz
   kind: skill
   skill:
@@ -497,28 +520,36 @@ concept_sets:
   - id: de3-nebensatz-falls
     text: falls <Nebensatz mit Verb am Ende>
     sense: mit falls eine mögliche Bedingung nennen
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-falls
     pattern:
       any_of:
+      - main -[advcl|ccomp]-> pred; pred -[mark]-> falls_c; falls_c << pred; pred -[cop|aux]-> sub; pred << sub
       - main -[advcl|ccomp]-> sub; sub -[mark]-> falls_c; falls_c << sub
     practice:
     - falls_c
+    - sub
     slots:
       Nebensatz mit Verb am Ende: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     falls_c: falls
-    sub: <VERB|AUX|ADJ|NOUN>
-    aliases:
-    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-falls
   - id: de3-nebensatz-obwohl
     text: obwohl <Nebensatz mit Verb am Ende>
     sense: einen Gegensatz oder eine unerwartete Tatsache mit obwohl und Verbendstellung einleiten
-    pattern: main -[advcl]-> sub; sub -[mark]-> obwohl_c; obwohl_c << sub
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-obwohl
+    pattern:
+      any_of:
+      - main -[advcl]-> pred; pred -[mark]-> obwohl_c; obwohl_c << pred; pred -[cop|aux]-> sub; pred << sub
+      - main -[advcl]-> sub; sub -[mark]-> obwohl_c; obwohl_c << sub
     practice:
     - obwohl_c
+    - sub
     slots:
       Nebensatz mit Verb am Ende: sub
     main: <VERB|AUX|ADJ|NOUN>
+    pred: <VERB|ADJ|NOUN|ADV|PRON>
+    sub: <VERB|AUX, VerbForm=Fin>
     obwohl_c: obwohl
-    sub: <VERB|AUX|ADJ|NOUN>
-    aliases:
-    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-obwohl

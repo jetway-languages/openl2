@@ -239,6 +239,59 @@ def test_german_pilot_library_and_cli_validate() -> None:
         assert all(ctx.target_inventory.concept_levels is not None for ctx in ctxs)
 
 
+def test_german_time_and_subordinate_clauses_recall_the_finite_verb() -> None:
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries/de")
+    rules = {item.authoring_id: item for skill in source.compile().skills for item in skill.concepts}
+
+    def blanked(rule_id, text, *parts):
+        rule = rules[rule_id]
+        offsets = [text.index(word) for word, *_ in parts]
+        tokens = [
+            AnalysisToken(
+                text=word, start=start, end=start + len(word), pos=pos, dependency=dependency,
+                head_start=offsets[head], morphology={"VerbForm": form[0]} if form else {},
+            )
+            for start, (word, pos, dependency, head, *form) in zip(offsets, parts, strict=True)
+        ]
+        if "," in text:
+            comma = text.index(",")
+            tokens.append(AnalysisToken(
+                text=",", start=comma, end=comma + 1, pos="PUNCT", dependency="punct",
+                head_start=next(t.start for t in tokens if t.dependency == "advcl"),
+            ))
+            tokens.sort(key=lambda token: token.start)
+        analysis = LinguisticAnalysis(text=text, tokens=tokens)
+        matches = match_dependencies(rule_id, rule, None, analysis, None, set(), language="de")
+        assert len(matches) == 1
+        bindings = sorted(matches[0].bindings, key=lambda item: item.start)
+        return [item.text for item in bindings if item.role in rule.practice]
+
+    assert blanked(
+        "subjekt-verb-zeitangabe", "Wir frühstücken um neun Uhr",
+        ("Wir", "PRON", "nsubj", 1), ("frühstücken", "VERB", "root", 1, "Fin"),
+        ("um", "ADP", "case", 4), ("neun", "NUM", "nummod", 4), ("Uhr", "NOUN", "obl", 1),
+    ) == ["frühstücken", "um"]
+    # The copula is finite even when the adjective heads the clause.
+    assert blanked(
+        "de2-weil", "Ich bleibe, weil ich krank bin",
+        ("Ich", "PRON", "nsubj", 1), ("bleibe", "VERB", "root", 1, "Fin"),
+        ("weil", "SCONJ", "mark", 4), ("ich", "PRON", "nsubj", 4),
+        ("krank", "ADJ", "advcl", 1), ("bin", "AUX", "cop", 4, "Fin"),
+    ) == ["weil", "bin"]
+    assert blanked(
+        "de3-nebensatz-damit-falls-sodass", "Ich helfe, damit du arbeiten kannst",
+        ("Ich", "PRON", "nsubj", 1), ("helfe", "VERB", "root", 1, "Fin"),
+        ("damit", "SCONJ", "mark", 4), ("du", "PRON", "nsubj", 4),
+        ("arbeiten", "VERB", "advcl", 1, "Inf"), ("kannst", "AUX", "aux", 4, "Fin"),
+    ) == ["damit", "kannst"]
+    assert blanked(
+        "de3-nebensatz-falls", "Falls es regnet, warten wir",
+        ("Falls", "SCONJ", "mark", 2), ("es", "PRON", "nsubj", 2),
+        ("regnet", "VERB", "advcl", 3, "Fin"), ("warten", "VERB", "root", 3, "Fin"),
+        ("wir", "PRON", "nsubj", 3),
+    ) == ["Falls", "regnet"]
+
+
 def test_library_course_level_scoping_in_provider_graph() -> None:
     from openl2.courses.construction_providers import ProviderGraph
 
