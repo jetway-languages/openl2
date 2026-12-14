@@ -616,6 +616,25 @@ def test_prefer_a_fresh_prompt_to_a_kanji_cue_with_a_different_reading() -> None
     assert "same characters" in key
 
 
+def test_check_retrieval_order_per_target_and_prefer_a_later_prompt() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "read", "outcome": "Ask about opening hours.",
+        "lessons": [{"type": "core", "title": "Hours", "concepts": ["open", "noon"], "exercises": [
+            {"type": "presentation", "id": "p1", "presentation_concepts": ["open"],
+             "annotated_text": "We are [open](concept:open).", "explanation": "You can come in."},
+            {"type": "utterance", "id": "early", "annotated_text": "Do you [open](concept:open) at [noon](concept:noon)?"},
+            {"type": "presentation", "id": "p2", "presentation_concepts": ["noon"],
+             "annotated_text": "At [noon](concept:noon).", "explanation": "Twelve in the daytime."},
+            {"type": "utterance", "id": "later", "annotated_text": "We close at [noon](concept:noon)."},
+        ]}],
+    })
+    targets = [{"ref": f"concept:{w}", "text": w} for w in ("open", "noon")]
+    review = preview_task_walkthrough(doc, targets)
+    assert review.count("practice before introduction in `early`") == 1
+    assert "Practice `later` · `We close at _____.`" in review
+    assert "Practice `early` · `Do you _____ at noon?`" in review
+
+
 def test_unspaced_predicate_with_inferred_practice_roles(monkeypatch) -> None:
     exercise = UtteranceExercise(type="utterance", annotated_text="[我想去](concept:want)。")
     monkeypatch.setattr("openl2.courses.exercise_preview.resolve_practice_segments_for_ref", lambda *_a, **_kw: [(1, 2)])

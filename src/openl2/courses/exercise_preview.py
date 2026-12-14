@@ -121,9 +121,21 @@ def _plain(text: str | None, annotated: str | None) -> str:
     return render_nodes(parse_annotated_text(annotated)) if annotated else ""
 
 
-def _build_ref_resolver(inventory: TargetCourseInventory | None) -> Callable[[str], str]:
+def _build_ref_resolver(
+    inventory: TargetCourseInventory | None, targets: Sequence[dict[str, Any]],
+) -> Callable[[str], str]:
     if inventory is None:
-        return normalize_course_concept_ref
+        # A standalone preview can match an explicit target ID to the bare
+        # selector in presentation_concepts. Leave other aliases unresolved.
+        refs = {t.get("ref") for t in targets}
+
+        def _standalone(raw_ref: str) -> str:
+            ref = normalize_course_concept_ref(raw_ref)
+            if ref not in refs and not ref.startswith("concept:") and f"concept:{ref}" in refs:
+                return f"concept:{ref}"
+            return ref
+
+        return _standalone
     resolver = CourseConceptReferenceResolver(inventory)
 
     def _resolve(raw_ref: str) -> str:
@@ -196,7 +208,7 @@ def build_exercise_preview_context(
     task_id: str = "",
     pack_id: str = "",
 ) -> ExercisePreviewContext:
-    resolve_ref = _build_ref_resolver(inventory)
+    resolve_ref = _build_ref_resolver(inventory, targets)
     catalog, ud_refs, skill_defs, decomp_children = _inventory_catalog(inventory, resolve_ref)
     resolved_lang = language or (getattr(inventory, "language", None) or "en")
     focus_targets: dict[str, dict[str, Any]] = {}
@@ -1050,6 +1062,7 @@ def _format_surface_coverage_section(
     utterance_counts: dict[str, int] = {}
     intro_texts: dict[str, set[str]] = {}
     distinct_utterance_texts: dict[str, set[str]] = {}
+    before_intro: dict[str, list[str]] = {}
     evidence: dict[str, list[tuple[TaskExercise, str, RecallOpportunity]]] = {}
     answers: dict[str, set[str]] = {}
     missing: dict[str, list[str]] = {}
@@ -1076,6 +1089,8 @@ def _format_surface_coverage_section(
             else:
                 utterance_counts[ref] = utterance_counts.get(ref, 0) + 1
                 distinct_utterance_texts.setdefault(ref, set()).add(plain)
+                if not intro_counts.get(ref):
+                    before_intro.setdefault(ref, []).append(key)
 
     lines: list[str] = []
     prompts: list[str] = []
@@ -1116,6 +1131,9 @@ def _format_surface_coverage_section(
 
         if utterances and not transfer_count:
             flags.append("practice repeats intro verbatim (0 transfer utterances)")
+        early = before_intro.get(resolved, []) if intros else []
+        if early:
+            flags.append("practice before introduction in " + ", ".join(f"`{key}`" for key in early))
         note = " — ⚠️ " + ", ".join(flags) if flags else ""
         lines.append(f"- `{label}`: {' · '.join(parts)}{note}")
         if resolved in missing:
@@ -1129,6 +1147,7 @@ def _format_surface_coverage_section(
         introductions = intro_texts.get(resolved, set())
         exercise, key, example = min(options, key=lambda row: (
             row[0].type == "presentation",
+            row[1] in early,
             _plain(row[0].text, row[0].annotated_text).strip().casefold() in introductions,
             row[2].visible_answer, row[2].whole_response, row[2].written_cue, row[2].source == "analysis",
         ))

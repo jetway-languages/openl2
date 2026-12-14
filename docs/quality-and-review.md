@@ -88,6 +88,14 @@ examples, too, before changing the pattern. Rerender the pack to verify
 the resulting blanks and hints. Regular validation still checks where the
 pack belongs and whether its prerequisites have been taught.
 
+## Check what learners see first
+
+Read the exercises in order. If a practice prompt uses a target before
+its introduction, the walkthrough names the exercise and looks for
+another example after the introduction. In a lesson about shop hours,
+for instance, teach *treize* before asking learners to recall it in
+*Le café est ouvert de huit heures et demie à _____ heures.*
+
 ## When a word appears twice
 
 Try both the phrase and the individual word. In *Vous vous appelez Thomas ?*,
