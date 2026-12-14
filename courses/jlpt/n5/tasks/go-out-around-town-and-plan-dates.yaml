@@ -14,6 +14,7 @@ lessons:
   - lex-jidousha
   - lex-kousaten
   - lex-kouban
+  - lex-kakaru
   exercises:
   - type: presentation
     presentation_concepts:
@@ -33,6 +34,13 @@ lessons:
     explanation: '`交差点` (こうさてん) is an intersection and `自動車` (じどうしゃ) means car. A `交番` (こうばん) is a neighborhood police box where you can ask for directions.'
     text: あの交差点には自動車が多いです。交番は角にあります。
     annotated_text: '[あの](concept:ja-dem-ano)[交差点](concept:lex-kousaten)[に](concept:ja-part-ni)[は](concept:ja-part-wa)[自動車](concept:lex-jidousha)[が](concept:ja-part-ga)多い[です](concept:ja-copula-desu)。[交番](concept:lex-kouban)[は](concept:ja-part-wa)角[に](concept:ja-part-ni)あります。'
+  - type: presentation
+    presentation_concepts:
+    - lex-kakaru
+    id: ex_bd9445723f8f
+    explanation: かかる means that something takes time. 何分かかりますか (なんぷんかかりますか) asks how many minutes. Add 歩いて (あるいて) for “on foot.” 五分 (ごふん) is five minutes. 一時間 (いちじかん) is an hour.
+    text: 駅まで何分かかりますか。
+    annotated_text: '[駅](concept:lex-eki)[まで](concept:ja-part-made)[何](concept:ja-interrog-nani)分[かかり](concept:lex-kakaru)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。'
   - type: utterance
     id: ex_n5_t23_u1
     text: これから友達と出かけます。駅までタクシーで行って、地下鉄に乗ります。
@@ -41,12 +49,16 @@ lessons:
     id: ex_n5_t23_u2
     text: 交差点の近くに交番があります。自動車が多いですね。
     annotated_text: '[交差点](concept:lex-kousaten)[の](concept:ja-part-no)[近く](concept:lex-chikaku)[に](concept:ja-part-ni)[交番](concept:lex-kouban)[が](concept:ja-part-ga)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)。[自動車](concept:lex-jidousha)[が](concept:ja-part-ga)[多い](concept:lex-ooi)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。'
+  - type: utterance
+    id: ex_65734a6b6f54
+    text: 大学まで一時間かかります。
+    annotated_text: '[大学](concept:lex-daigaku)[まで](concept:ja-part-made)[一](concept:lex-ichi)[時間](concept:lex-jikan)[かかり](concept:lex-kakaru)[ます](concept:ja-verb-masu)。'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: 交番で道を聞く
-    setting: At a police box, ask how to walk to the subway station. Repeat the turn to check you understood, then thank the officer.
+    setting: At a police box, ask how to walk to the subway station. Repeat the turn, ask how many minutes it takes and thank the officer.
     turns:
     - role: officer
       text: こんにちは。
@@ -56,13 +68,19 @@ lessons:
       expect_annotated_text: '[すみません](concept:expr-sumimasen)、[地下鉄](concept:lex-chikatetsu)[の](concept:ja-part-no)[駅](concept:lex-eki)[は](concept:ja-part-wa)どこ[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
     - role: officer
       text: この交番からまっすぐ行って、銀行の前の交差点を右へ曲がってください。
-      annotated_text: '[この](concept:ja-dem-kono)[交番](concept:lex-kouban)[から](concept:ja-part-kara)[まっすぐ](concept:lex-massugu)行って、[銀行](concept:lex-ginkou)[の](concept:ja-part-no)[前](concept:lex-mae)[の](concept:ja-part-no)[交差点](concept:lex-kousaten)[を](concept:ja-part-o)[右](concept:lex-migi)[へ](concept:ja-part-e)曲がってください。'
+      annotated_text: '[この](concept:ja-dem-kono)[交番](concept:lex-kouban)[から](concept:ja-part-kara)[まっすぐ](concept:lex-massugu)行って、[銀行](concept:lex-ginkou)[の](concept:ja-part-no)[前](concept:lex-mae)[の](concept:ja-part-no)[交差点](concept:lex-kousaten)[を](concept:ja-part-o)[右](concept:lex-migi)[へ](concept:ja-part-e)[曲がっ](concept:lex-magaru)てください。'
     - role: learner
       expect: 銀行の前の交差点を右ですね。
       expect_annotated_text: '[銀行](concept:lex-ginkou)[の](concept:ja-part-no)[前](concept:lex-mae)[の](concept:ja-part-no)[交差点](concept:lex-kousaten)[を](concept:ja-part-o)[右](concept:lex-migi)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。'
     - role: officer
       text: はい。
       annotated_text: はい。
+    - role: learner
+      expect: 駅まで歩いて何分かかりますか。
+      expect_annotated_text: '[駅](concept:lex-eki)[まで](concept:ja-part-made)[歩い](concept:lex-aruku)[て](concept:ja-verb-te-form)[何](concept:ja-interrog-nani)分[かかり](concept:lex-kakaru)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。'
+    - role: officer
+      text: 五分ですよ。
+      annotated_text: '[五](concept:lex-go)分[です](concept:ja-copula-desu)[よ](concept:ja-part-yo)。'
     - role: learner
       expect: ありがとうございます。
       expect_annotated_text: '[ありがとうございます](concept:expr-arigatou-gozaimasu)。'

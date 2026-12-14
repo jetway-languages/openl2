@@ -20,16 +20,16 @@ lessons:
     - ja-keigo-kenjougo
     - lex-houkoku
     id: ex_n2_t1_p1
-    explanation: Begin business messages with `お世話になっております`. Humble `お〜する／ご〜いたす` (using `ご` for Sino-Japanese nouns like `ご報告いたします`) lowers your own action to show respect.
+    explanation: Greet a regular client with お世話になっております. For your own action, use ご with 報告 (ほうこく, report) in ご報告いたします. With a verb stem such as 知らせ, use お instead. お知らせいたします means “I’ll let you know.”
     text: お世話になっております。結果をご報告いたします。
-    annotated_text: '[お世話になっております](concept:expr-osewa-ni-natte-orimasu)。結果をご[報告](concept:lex-houkoku)[いたします](concept:ja-keigo-kenjougo)。'
+    annotated_text: '[お世話になっております](concept:expr-osewa-ni-natte-orimasu)。[結果](concept:lex-kekka)をご[報告](concept:lex-houkoku)[いたします](concept:ja-keigo-kenjougo)。'
   - type: presentation
     presentation_concepts:
     - ja-keigo-sonkeigo
     - expr-kashikomarimashita
     - lex-irai
     id: ex_n2_t1_p2
-    explanation: '`かしこまりました` formally accepts a request (`依頼`). Honorific `お〜になる` elevates a superior''s action (`お読みになりましたか`).'
+    explanation: Accept a client’s 依頼 (いらい, request) with かしこまりました. To ask whether their manager has read something, use お読みになりましたか. Keep the honorific verb for the other person’s action.
     text: ご依頼ありがとうございます。かしこまりました。部長はもう資料をお読みになりましたか。
     annotated_text: ご[依頼](concept:lex-irai)[ありがとうございます](concept:expr-arigatou-gozaimasu)。[かしこまりました](concept:expr-kashikomarimashita)。[部長](concept:lex-buchou)[は](concept:ja-part-wa)もう[資料](concept:lex-shiryou)[を](concept:ja-part-o)[お読みになりました](concept:ja-keigo-sonkeigo)[か](concept:ja-part-ka)。
   - type: utterance
@@ -40,51 +40,112 @@ lessons:
     id: ex_n2_t1_u2
     text: かしこまりました。部長はもう報告書をお読みになりましたか。
     annotated_text: '[かしこまりました](concept:expr-kashikomarimashita)。[部長](concept:lex-buchou)[は](concept:ja-part-wa)もう[報告](concept:lex-houkoku)書[を](concept:ja-part-o)[お読みになりました](concept:ja-keigo-sonkeigo)[か](concept:ja-part-ka)。'
+  - type: utterance
+    id: ex_8e5c91da78ca
+    text: 金曜日までに結果をご報告いたします。
+    annotated_text: 金曜日までに[結果](concept:lex-kekka)[を](concept:ja-part-o)ご[報告](concept:lex-houkoku)[いたします](concept:ja-keigo-kenjougo)。
+  - type: utterance
+    id: ex_f51219801da2
+    text: どちらの会社からのご依頼ですか。
+    annotated_text: どちら[の](concept:ja-part-no)[会社](concept:lex-kaisha)[から](concept:ja-part-kara)[の](concept:ja-part-no)ご[依頼](concept:lex-irai)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。
+- type: listening
+  name: review-call
+  title: 社内の確認
+  introduction: A client is about to call. Find out what you can send while the manager reviews the report and when the client can have the rest.
+  speakers:
+  - id: a
+    name: 佐藤
+    voice_gender: female
+  - id: b
+    name: 田中
+    voice_gender: male
+  cues:
+  - id: review-call-1
+    speaker: a
+    annotated_text: 集計[は](concept:ja-part-wa)[もう](concept:lex-mou)済んでいます。数字だけなら今[すぐ](concept:lex-sugu)先方にお送りできます。
+  - id: review-call-2
+    speaker: b
+    annotated_text: '[部長](concept:lex-buchou)[は](concept:ja-part-wa)もう[資料](concept:lex-shiryou)[を](concept:ja-part-o)[お読みになりました](concept:ja-keigo-sonkeigo)[か](concept:ja-part-ka)。'
+  - id: review-call-3
+    speaker: a
+    annotated_text: いいえ。図が[一つ](concept:lex-hitotsu)昨年のままだったので、差し替えているところです。
+  - id: review-call-4
+    speaker: b
+    annotated_text: では、[資料](concept:lex-shiryou)は何時になりそうですか。
+  - id: review-call-5
+    speaker: a
+    annotated_text: '[部長](concept:lex-buchou)[が](concept:ja-part-ga)戻るのが[二](concept:lex-ni)時です。二時半には[確認](concept:lex-kakunin)が済みますから、資料一式を[三](concept:lex-san)時までにお送りできます。'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: What could the client receive straight away?
+    reference_answer: The figures on their own.
+  - question_language: instruction
+    response_language: instruction
+    question: Why is the full document delayed?
+    reference_answer: A chart needs replacing, and the manager must review the document.
+  - question_language: instruction
+    response_language: instruction
+    question: What does two o’clock refer to?
+    reference_answer: The manager returns at two. The review will be done by half past two, in time to send the complete report by three.
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
-    title: 取引先からの依頼に対応する
-    setting: A client is calling about the report they requested. The figures are ready and the draft is under review. You can send it by 3 pm today.
+    title: 会議に間に合いますか
+    setting: A regular client needs an update before a meeting. Use the information from your colleague and find out which part the client needs first.
     character_name: 高橋様
     character_role: external client
-    partner_instructions: Ask your supplier for a progress report. Follow up about the figures and when you can expect the report.
+    partner_instructions: You need the latest figures for a meeting at two. The rest of the report can wait until three. Ask when you can have the numbers. If offered an unchecked draft, explain that the figures alone will do. Confirm the two deliveries separately.
     opening_question: お世話になっております。先日ご依頼した資料の進捗をご報告いただけますか。
     annotated_text: '[お世話になっております](concept:expr-osewa-ni-natte-orimasu)。先日ご[依頼](concept:lex-irai)した[資料](concept:lex-shiryou)[の](concept:ja-part-no)進捗をご[報告](concept:lex-houkoku)いただけますか。'
     goals:
-    - Greet the client and acknowledge their request.
-    - Explain which work is finished and what remains.
-    - Promise a specific reporting time in humble language.
+    - Acknowledge the request and report your progress.
+    - Find out what the client needs before the meeting.
+    - Agree on what you will send now and what will come later.
     example_scenario:
       id: S-RP-JLPT-N2-KEIGO
       title: ''
-      setting: A client is calling about the report they requested. The figures are ready and the draft is under review. You can send it by 3 pm today.
+      setting: A regular client needs an update before a meeting. Use the information from your colleague and find out which part the client needs first.
       turns:
       - role: interlocutor
         text: お世話になっております。先日ご依頼した資料の進捗をご報告いただけますか。
         annotated_text: '[お世話になっております](concept:expr-osewa-ni-natte-orimasu)。先日ご[依頼](concept:lex-irai)した[資料](concept:lex-shiryou)[の](concept:ja-part-no)進捗をご[報告](concept:lex-houkoku)いただけますか。'
         concept_occurrences: []
       - role: learner
-        expect: お世話になっております。かしこまりました。
-        expect_annotated_text: '[お世話になっております](concept:expr-osewa-ni-natte-orimasu)。[かしこまりました](concept:expr-kashikomarimashita)。'
+        expect: お世話になっております。集計はもう済み、今は図を一つ差し替えているところです。
+        expect_annotated_text: '[お世話になっております](concept:expr-osewa-ni-natte-orimasu)。集計[は](concept:ja-part-wa)[もう](concept:lex-mou)済み、今は図を[一つ](concept:lex-hitotsu)差し替えているところです。'
         concept_occurrences: []
         achieved_goals:
-        - Greet the client and acknowledge their request.
+        - Acknowledge the request and report your progress.
       - role: interlocutor
-        text: 集計はもうお済みでしょうか。
-        annotated_text: 集計[は](concept:ja-part-wa)[もう](concept:lex-mou)お済みでしょうか。
+        text: 実は、二時から会議がありまして。それまでに間に合いますか。
+        annotated_text: 実は、[二](concept:lex-ni)時から[会議](concept:lex-kaigi)[が](concept:ja-part-ga)ありまして。それまでに間に合いますか。
         concept_occurrences: []
       - role: learner
-        expect: はい、集計は終わり、現在原稿を確認しております。本日三時までに結果をご報告いたします。
-        expect_annotated_text: はい、集計[は](concept:ja-part-wa)[終わり](concept:lex-owari)、現在原稿[を](concept:ja-part-o)[確認](concept:lex-kakunin)しております。本日[三](concept:lex-san)時[まで](concept:ja-part-made)[に](concept:ja-part-ni)[結果](concept:lex-kekka)[を](concept:ja-part-o)ご[報告](concept:lex-houkoku)[いたします](concept:ja-keigo-kenjougo)。
+        expect: 資料全体は三時になります。会議では、どの部分をお使いでしょうか。
+        expect_annotated_text: '[資料](concept:lex-shiryou)[全体](concept:lex-zentai)は[三](concept:lex-san)時になります。[会議](concept:lex-kaigi)では、どの[部分](concept:lex-bubun)をお使いでしょうか。'
         concept_occurrences: []
         achieved_goals:
-        - Explain which work is finished and what remains.
-        - Promise a specific reporting time in humble language.
+        - Find out what the client needs before the meeting.
+      - role: interlocutor
+        text: 売り上げの数字だけお願いできますか。
+        annotated_text: 売り上げの数字だけお願いできますか。
+        concept_occurrences: []
+      - role: learner
+        expect: かしこまりました。数字を先にお送りし、資料は三時までにお届けします。
+        expect_annotated_text: '[かしこまりました](concept:expr-kashikomarimashita)。数字を先にお送りし、[資料](concept:lex-shiryou)は[三](concept:lex-san)時までにお届けします。'
+        concept_occurrences: []
+        achieved_goals:
+        - Agree on what you will send now and what will come later.
+      - role: interlocutor
+        text: 助かります。よろしくお願いします。
+        annotated_text: 助かります。[よろしくお願いします](concept:expr-yoroshiku-onegaishimasu)。
+        concept_occurrences: []
 - type: writing
   name: business-report-email
-  title: 業務報告メールを書く
-  prompt: Follow up on the client call. In a short email, thank the client for the request, explain what is ready, mention the check still in progress and confirm when you will send the report.
+  title: 送付の予定を知らせる
+  prompt: Write a short email to the client attaching the figures. Distinguish the attachment from the full report and confirm the deadline you agreed. Your manager will receive a copy, so be clear about what still needs checking.
   support_blocks: []
-  estimated_minutes: 5
+  estimated_minutes: 8

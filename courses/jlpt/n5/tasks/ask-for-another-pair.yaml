@@ -13,6 +13,8 @@ lessons:
   - lex-surippa
   - lex-hoka
   - lex-hanbun
+  - lex-onaji
+  - lex-chigau
   exercises:
   - type: presentation
     presentation_concepts:
@@ -49,6 +51,20 @@ lessons:
     explanation: '`半分` (はんぶん) means half. `パンを半分食べます` leaves the other half.'
     text: パンを半分食べます。
     annotated_text: パンを[半分](concept:lex-hanbun)食べます。
+  - type: presentation
+    presentation_concepts:
+    - lex-onaji
+    id: ex_8c263fa0f684
+    explanation: '`同じ` (おなじ) means the same. Put the noun right after it, as in `同じ本`.'
+    text: 同じ本があります。
+    annotated_text: '[同じ](concept:lex-onaji)[本](concept:lex-hon)[が](concept:ja-part-ga)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)。'
+  - type: presentation
+    presentation_concepts:
+    - lex-chigau
+    id: ex_db17d5bf8de0
+    explanation: '`違う` (ちがう) means to differ. `番号が違います` can tell someone they have the wrong number.'
+    text: 番号が違います。
+    annotated_text: '[番号](concept:lex-bangou)[が](concept:ja-part-ga)[違い](concept:lex-chigau)[ます](concept:ja-verb-masu)。'
   - type: utterance
     id: ex_n5_t19_eu9
     text: 大切な物です。
@@ -56,7 +72,7 @@ lessons:
   - type: utterance
     id: ex_n5_t19_eu10
     text: その箱の中にスリッパがあります。
-    annotated_text: その[箱](concept:lex-hako)の中に[スリッパ](concept:lex-surippa)があります。
+    annotated_text: '[その](concept:ja-dem-sono)[箱](concept:lex-hako)の中に[スリッパ](concept:lex-surippa)があります。'
   - type: utterance
     id: ex_71071f803097
     text: ほかのスリッパはありますか。
@@ -65,12 +81,20 @@ lessons:
     id: ex_77a94c203094
     text: りんごを半分ください。
     annotated_text: りんごを[半分](concept:lex-hanbun)ください。
+  - type: utterance
+    id: ex_69ee46524e35
+    text: 先生と同じ店で買いました。
+    annotated_text: '[先生](concept:lex-sensei)[と](concept:ja-part-to)[同じ](concept:lex-onaji)[店](concept:lex-mise)[で](concept:ja-part-de)[買い](concept:lex-kau)[ました](concept:ja-verb-masu)。'
+  - type: utterance
+    id: ex_95cc1122cee7
+    text: 私のかばんはこれと違います。
+    annotated_text: '[私](concept:ja-pron-watashi)[の](concept:ja-part-no)[かばん](concept:lex-kaban)[は](concept:ja-part-wa)[これ](concept:ja-dem-kore)[と](concept:ja-part-to)[違い](concept:lex-chigau)[ます](concept:ja-verb-masu)。'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: ほかのスリッパはありますか
-    setting: You want small slippers. The box by the counter looks promising. Check what’s in it, then ask to see a smaller pair. The ones in this box are too big.
+    setting: You want small slippers. Ask what’s in the box by the counter. The slippers are too big. Ask whether the pair in another box is the same, then ask to see the smaller pair.
     turns:
     - role: clerk
       text: いらっしゃいませ。
@@ -85,8 +109,14 @@ lessons:
       expect: 少し大きいです。ほかのスリッパはありますか。
       expect_annotated_text: '[少し](concept:lex-sukoshi)[大きい](concept:lex-ookii)[です](concept:ja-copula-desu)。[ほか](concept:lex-hoka)[の](concept:ja-part-no)[スリッパ](concept:lex-surippa)[は](concept:ja-part-wa)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。'
     - role: clerk
-      text: はい、小さいスリッパもあります。
-      annotated_text: はい、[小さい](concept:lex-chiisai)[スリッパ](concept:lex-surippa)[も](concept:ja-part-mo)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)。
+      text: はい、あの箱にもあります。
+      annotated_text: はい、[あの](concept:ja-dem-ano)[箱](concept:lex-hako)[に](concept:ja-part-ni)[も](concept:ja-part-mo)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)。
+    - role: learner
+      expect: あの箱のスリッパも同じですか。
+      expect_annotated_text: '[あの](concept:ja-dem-ano)[箱](concept:lex-hako)[の](concept:ja-part-no)[スリッパ](concept:lex-surippa)[も](concept:ja-part-mo)[同じ](concept:lex-onaji)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: clerk
+      text: いいえ、違います。小さいスリッパです。
+      annotated_text: いいえ、[違い](concept:lex-chigau)[ます](concept:ja-verb-masu)。[小さい](concept:lex-chiisai)[スリッパ](concept:lex-surippa)[です](concept:ja-copula-desu)。
     - role: learner
       expect: じゃ、見せてください。
       expect_annotated_text: '[じゃ](concept:lex-ja)、[見せ](concept:lex-miseru)[て](concept:ja-verb-te-form)ください。'

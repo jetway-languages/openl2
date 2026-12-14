@@ -1,11 +1,11 @@
 task: jlpt.n3.ja-jp.narrate-workplace-changes-and-experiences
-outcome: Listen for a meeting change and pass the new time to a colleague for confirmation.
+outcome: Reconcile a meeting time with an earlier message and ask one colleague to check the change.
 level_outcome_refs:
 - workplace-events-and-voice
 register: formal
 lessons:
 - type: core
-  title: 会議の変更を確認してもらいました。
+  title: 会議の時間が変わりました
   concepts:
   - ja-passive
   - ja-te-ageru-kureru-morau
@@ -19,55 +19,79 @@ lessons:
     - expr-otsukaresama-desu
     - lex-kaigi
     - lex-henkou
-    - ja-te-ageru-kureru-morau
-    - lex-kakunin
     id: ex_n3_t2_p1
-    explanation: '`お疲れ様です` is the standard workplace greeting. `〜てもらいます` means ''have someone do X for you''.'
-    text: お疲れ様です。会議の変更を確認してもらいました。
-    annotated_text: '[お疲れ様です](concept:expr-otsukaresama-desu)。[会議](concept:lex-kaigi)[の](concept:ja-part-no)[変更](concept:lex-henkou)[を](concept:ja-part-o)[確認](concept:lex-kakunin)し[てもらいました](concept:ja-te-ageru-kureru-morau)。'
+    explanation: Use `お疲れ様です` to greet colleagues. `会議` is a meeting. Listen for the new time before `に変更になりました`.
+    text: お疲れ様です。明日の会議は三時に変更になりました。
+    annotated_text: '[お疲れ様です](concept:expr-otsukaresama-desu)。[明日](concept:lex-ashita)[の](concept:ja-part-no)[会議](concept:lex-kaigi)[は](concept:ja-part-wa)[三](concept:lex-san)時[に](concept:ja-part-ni)[変更](concept:lex-henkou)[に](concept:ja-part-ni)[なり](concept:lex-naru)[ました](concept:ja-verb-masu)。'
+  - type: presentation
+    presentation_concepts:
+    - lex-kakunin
+    - ja-te-ageru-kureru-morau
+    id: ex_n3_t2_p2
+    explanation: With `人に〜てもらう`, someone does you a favor. Sato checked the time for you. `確認する` means to check or confirm.
+    text: 佐藤さんに時間を確認してもらいました。
+    annotated_text: '[佐藤](concept:name-sato)さん[に](concept:ja-part-ni)[時間](concept:lex-jikan)[を](concept:ja-part-o)[確認](concept:lex-kakunin)[し](concept:lex-suru)[てもらいました](concept:ja-te-ageru-kureru-morau)。'
   - type: presentation
     presentation_concepts:
     - ja-passive
-    id: ex_n3_t2_p2
-    explanation: The passive `〜れる／〜られる` expresses an action done to the subject (`頼まれました` = 'was asked').
-    text: 田中さんに資料を頼まれました。
-    annotated_text: '[田中](concept:name-tanaka)さん[に](concept:ja-part-ni)資料[を](concept:ja-part-o)頼ま[れました](concept:ja-passive)。'
+    id: ex_355ace69d704
+    explanation: Here `聞かれました` means “I was asked.” In the passive, `田中さんに` identifies the person who asked.
+    text: 田中さんに会議の時間を聞かれました。
+    annotated_text: '[田中](concept:name-tanaka)さん[に](concept:ja-part-ni)[会議](concept:lex-kaigi)[の](concept:ja-part-no)[時間](concept:lex-jikan)[を](concept:ja-part-o)聞か[れました](concept:ja-passive)。'
   - type: utterance
     id: ex_n3_t2_u1
-    text: お疲れ様です。佐藤さんに会議の変更を確認してもらいました。
-    annotated_text: '[お疲れ様です](concept:expr-otsukaresama-desu)。[佐藤](concept:name-sato)さん[に](concept:ja-part-ni)[会議](concept:lex-kaigi)[の](concept:ja-part-no)[変更](concept:lex-henkou)[を](concept:ja-part-o)[確認](concept:lex-kakunin)し[てもらいました](concept:ja-te-ageru-kureru-morau)。'
+    text: お疲れ様です。会議の変更についてお知らせします。
+    annotated_text: '[お疲れ様です](concept:expr-otsukaresama-desu)。[会議](concept:lex-kaigi)[の](concept:ja-part-no)[変更](concept:lex-henkou)[について](concept:ja-constr-ni-tsuite)お知らせ[し](concept:lex-suru)[ます](concept:ja-verb-masu)。'
   - type: utterance
     id: ex_n3_t2_u2
-    text: 会議の時間を聞かれました。
-    annotated_text: '[会議](concept:lex-kaigi)[の](concept:ja-part-no)時間[を](concept:ja-part-o)聞か[れました](concept:ja-passive)。'
+    text: 山田さんに会議の場所を確認してもらいました。
+    annotated_text: '[山田](concept:name-yamada)さん[に](concept:ja-part-ni)[会議](concept:lex-kaigi)[の](concept:ja-part-no)[場所](concept:lex-basho)[を](concept:ja-part-o)[確認](concept:lex-kakunin)[し](concept:lex-suru)[てもらいました](concept:ja-te-ageru-kureru-morau)。'
+  - type: utterance
+    id: ex_9a02a2c787b8
+    text: 今日の会議で名前を聞かれました。
+    annotated_text: '[今日](concept:lex-kyou)[の](concept:ja-part-no)[会議](concept:lex-kaigi)[で](concept:ja-part-de)[名前](concept:lex-namae)[を](concept:ja-part-o)聞か[れました](concept:ja-passive)。'
 - type: listening
-  name: workplace-meeting-change
-  title: 会議の変更連絡
-  introduction: Tanaka calls Sato about this afternoon’s meeting. Listen for the detail you will need to pass on to Yamada.
+  name: message-for-yamada
+  title: 山田さんへの連絡
+  introduction: Tanaka calls Sato about an afternoon meeting. Yamada has already told a visitor when to arrive. Listen for what has to change and what still needs checking.
   speakers:
-  - id: tn
-    name: 田中さん
-    voice_gender: male
-  - id: st
-    name: 佐藤さん
+  - id: a
+    name: 田中
     voice_gender: female
+  - id: b
+    name: 佐藤
+    voice_gender: male
   cues:
-  - id: n3-work-1
-    speaker: tn
-    text: お疲れ様です。今日の会議は二時から三時に変更になりました。
-    annotated_text: '[お疲れ様です](concept:expr-otsukaresama-desu)。[今日](concept:lex-kyou)[の](concept:ja-part-no)[会議](concept:lex-kaigi)[は](concept:ja-part-wa)[二](concept:lex-ni)時[から](concept:ja-part-kara)[三](concept:lex-san)時[に](concept:ja-part-ni)[変更](concept:lex-henkou)[に](concept:ja-part-ni)なり[ました](concept:ja-verb-masu)。'
-  - id: n3-work-2
-    speaker: st
-    text: ありがとうございます。山田さんにも確認してもらいます。
-    annotated_text: '[ありがとうございます](concept:expr-arigatou-gozaimasu)。[山田](concept:name-yamada)さんにも[確認](concept:lex-kakunin)し[てもらいます](concept:ja-te-ageru-kureru-morau)。'
+  - id: message-for-yamada-1
+    speaker: a
+    annotated_text: '[お疲れ様です](concept:expr-otsukaresama-desu)。[山田](concept:name-yamada)さん[は](concept:ja-part-wa)[い](concept:lex-iru)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。'
+  - id: message-for-yamada-2
+    speaker: b
+    annotated_text: '[今](concept:lex-ima)、[昼](concept:lex-hiru)ご飯[を](concept:ja-part-o)[食べ](concept:lex-taberu)[に](concept:ja-part-ni)[行き](concept:lex-iku)[ました](concept:ja-verb-masu)。何か[あり](concept:lex-aru)[ました](concept:ja-verb-masu)[か](concept:ja-part-ka)。'
+  - id: message-for-yamada-3
+    speaker: a
+    annotated_text: '[今日](concept:lex-kyou)[の](concept:ja-part-no)[会議](concept:lex-kaigi)[は](concept:ja-part-wa)、[二](concept:lex-ni)時[から](concept:ja-part-kara)[三](concept:lex-san)時[に](concept:ja-part-ni)[変更](concept:lex-henkou)[に](concept:ja-part-ni)[なり](concept:lex-naru)[ました](concept:ja-verb-masu)。'
+  - id: message-for-yamada-4
+    speaker: b
+    annotated_text: あ、[さっき](concept:lex-sakki)お客さん[に](concept:ja-part-ni)[時間](concept:lex-jikan)[を](concept:ja-part-o)聞か[れました](concept:ja-passive)。「山田さん[に](concept:ja-part-ni)[二](concept:lex-ni)時[と](concept:ja-part-to)[聞き](concept:lex-kiku)ました」と言っ[ていました](concept:ja-te-iru)[よ](concept:ja-part-yo)。
+  - id: message-for-yamada-5
+    speaker: a
+    annotated_text: では、[山田](concept:name-yamada)さん[に](concept:ja-part-ni)お客さん[の](concept:ja-part-no)都合[を](concept:ja-part-o)[確認](concept:lex-kakunin)[し](concept:lex-suru)てもらえますか。[部屋](concept:lex-heya)[は](concept:ja-part-wa)同じ[です](concept:ja-copula-desu)。
+  - id: message-for-yamada-6
+    speaker: b
+    annotated_text: はい、帰ってきたら、[すぐ](concept:lex-sugu)に伝え[ます](concept:ja-verb-masu)。
   comprehension_questions:
   - question_language: instruction
     response_language: instruction
-    question: What time should Yamada come to the meeting?
-    reference_answer: Three o’clock this afternoon, an hour later than planned.
+    question: Why might the visitor arrive an hour early?
+    reference_answer: Yamada told the visitor two o’clock. The meeting now starts at three in the same room.
+  - question_language: instruction
+    response_language: instruction
+    question: What does Tanaka need Yamada to find out?
+    reference_answer: Whether the visitor can make the later time. Passing on the change alone would leave that open.
 - type: writing
-  name: meeting-change-memo
-  title: 会議変更のメモを書く
-  prompt: Yamada missed Tanaka’s call. Write a short, polite message to Yamada. Greet your colleague, pass on the old and new meeting times and ask Yamada to confirm the change.
+  name: a-message-on-the-desk
+  title: 山田さんの机に
+  prompt: Leave a polite note in Japanese for Yamada. Include both times, say what stays the same and ask for a reply about the visitor’s availability.
   support_blocks: []
   estimated_minutes: 4
