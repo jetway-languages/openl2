@@ -441,6 +441,7 @@ def _load_material_records(level_dir: Path, task_sources: tuple[TaskSource, ...]
                     lesson.exercises,
                     inventory=inventory,
                     analysis_store=analysis_store,
+                    level=level_dir.name, task_id=source.task_id,
                 )
                 records.append(
                     {

@@ -32,6 +32,10 @@ For Perform and Role Play, the walkthrough lists any modes the author specified.
 
 In a task walkthrough, distinguish what the learner has to work out from what the instructions and cues supply. A translated reply can help someone rehearse a request while giving away the answer to a listening question.
 
+Check the blank in the saved exercise. A reviewer can correct a word boundary or grammatical reading for one exercise or turn. That correction follows the specific exercise or turn, even if another task uses the same sentence. If the text changes, review the correction again.
+
+Count the opening line of a Role Play once. The rest of the example shows how the exchange might go. The partner may say something different when a learner changes the plan. Check how the task works for a learner who declines the first offer or asks for clarification.
+
 When [reviewing the whole level](choosing-integrative-lessons.md#reviewing-the-whole-level), follow each outcome across its mapped tasks. If you find a gap, name the ability learners have no chance to practice. Check both voice and text choices against the given level conditions. Use the lesson evidence to distinguish a missing opportunity from an application choice that the course leaves open.
 
 - **From the CLI (read-only preview):** Prepare audit packets without running a model or saving judgments:

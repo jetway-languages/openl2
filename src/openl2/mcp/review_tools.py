@@ -98,6 +98,7 @@ def render_course_material(
                 core_exercises,
                 inventory=inventory,
                 analysis_store=analysis_store,
+                level=level_name, task_id=source.task_id,
             )
             for lesson in source.document.lessons:
                 lesson_key = f"{lesson.type}:{lesson.name}" if lesson.type in {"listening", "video", "writing", "reading"} else lesson.type

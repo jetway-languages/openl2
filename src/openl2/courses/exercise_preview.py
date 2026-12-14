@@ -8,18 +8,19 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from dataclasses import field as dc_field
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .analysis_store import AnalysisStore
+from .analysis_store import AnalysisStore, TextLocation
 from .annotation_syntax import AnnotationNode, decomposition_parts
 from .concept_occurrences import ConceptOccurrence, resolve_occurrence, select_surface
 from .dependency_patterns import match_dependencies
 from .inventory_models import CourseConceptReferenceResolver, TargetCourseInventory, explicit_support_only_concept_refs
 from .learning_units import lexical_literal_realizations, project_literal_range
+from .linguistic_analysis import LinguisticAnalysis
 from .task_files import QuestionResponseSettings, TaskDocument, TaskExercise, TaskLesson, TaskScriptTurn
 from .task_material_text import normalize_course_concept_ref, parse_annotated_text, render_nodes
 from .vocab_packs import VocabPackDocument
@@ -56,6 +57,17 @@ class ExercisePreviewContext:
     analysis_store: AnalysisStore | None = None
     language: str = "en"
     resolve_ref: Callable[[str], str] = normalize_course_concept_ref
+    location: TextLocation | None = None
+
+    def for_exercise(self, exercise_id: str | None) -> ExercisePreviewContext:
+        if self.location is None or not exercise_id:
+            return self
+        return replace(self, location=self.location.model_copy(update={"exercise_id": exercise_id}))
+
+    def analysis_for(self, text: str) -> LinguisticAnalysis | None:
+        if not self.analysis_store or not text:
+            return None
+        return self.analysis_store.resolve(self.language, text, self.location).analysis
 
 
 class PreviewField(BaseModel):
@@ -178,6 +190,8 @@ def build_exercise_preview_context(
     inventory: TargetCourseInventory | None = None,
     analysis_store: AnalysisStore | None = None,
     language: str | None = None,
+    level: str = "",
+    task_id: str = "",
 ) -> ExercisePreviewContext:
     resolve_ref = _build_ref_resolver(inventory)
     catalog, ud_refs, skill_defs, decomp_children = _inventory_catalog(inventory, resolve_ref)
@@ -214,6 +228,7 @@ def build_exercise_preview_context(
         decomposition_children=decomp_children,
         analysis_store=analysis_store,
         language=resolved_lang,
+        location=TextLocation(level=level, task_id=task_id, lesson_type="core") if level and task_id else None,
         resolve_ref=resolve_ref,
     )
 
@@ -429,15 +444,15 @@ def resolve_practice_segments_for_ref(
     definition = context.skill_definitions.get(resolved_ref)
     if definition is None or not getattr(definition, "pattern", None):
         return []
-    resolution = context.analysis_store.resolve(context.language, plain_text)
-    if resolution.analysis is None:
+    analysis = context.analysis_for(plain_text)
+    if analysis is None:
         return []
     try:
         matches = match_dependencies(
             resolved_ref,
             definition,
             None,
-            resolution.analysis,
+            analysis,
             None,
             set(),
             language=context.language,
@@ -526,6 +541,8 @@ def recall_opportunities(
     exercise: TaskExercise, context: ExercisePreviewContext | None,
 ) -> list[RecallOpportunity]:
     """Project each independent answer without choosing a schedule or generating an L1 cue."""
+    if context:
+        context = context.for_exercise(exercise.id)
     resolve = context.resolve_ref if context else normalize_course_concept_ref
     targets = context.focus_targets if context else {}
     text = _plain(exercise.text, exercise.annotated_text)
@@ -566,7 +583,7 @@ def recall_opportunities(
             if segments:
                 candidates.append((ref, tuple(segments), "analysis"))
 
-    analysis = context.analysis_store.resolve(context.language, text).analysis if context and context.analysis_store else None
+    analysis = context.analysis_for(text) if context else None
     # Tokenizers may group adjacent words in unspaced text (e.g. 考汉 in 考汉语).
     # Trust the annotated boundaries there. For repeats, compare other realized
     # spans or whole tokens, so the は inside はじめまして isn't a second topic particle.
@@ -907,84 +924,69 @@ def _collect_integrative_coverage(
     has_role_play = False
     has_productive_integrative = False
 
-    def _collect_text_refs(annotated: str | None, plain: str | None, occurrences: Any = None) -> set[str]:
+    def refs(block, *, learner_turn=False, **parts) -> set[str]:
+        annotated = getattr(block, "annotated_text", None)
+        plain = getattr(block, "text", None) or getattr(block, "opening_question", None)
+        if learner_turn:
+            annotated = block.expect_annotated_text or annotated
+            plain = block.expect or plain
         resolved_plain = _plain(plain, annotated)
         nodes = parse_annotated_text(annotated) if annotated else [resolved_plain]
         _, explicit_spans = _collect_positioned_spans(nodes, resolve_ref)
-        refs = {ref for ref, _, _ in _realized_spans(nodes, occurrences or (), context)}
-        return refs | _matched_focus_ud_refs(resolved_plain, context, explicit_spans=explicit_spans)
+        occurrences = getattr(block, "concept_occurrences", None) or ()
+        found = {ref for ref, _, _ in _realized_spans(nodes, occurrences, context)}
+        scoped = context
+        if context.location:
+            address = TextLocation(
+                level=context.location.level, task_id=context.location.task_id,
+                lesson_type=lesson.type, lesson_name=getattr(lesson, "name", ""),
+                field="expect_annotated_text" if learner_turn and block.expect_annotated_text else "annotated_text",
+                **parts,
+            )
+            scoped = replace(context, location=address)
+        return found | _matched_focus_ud_refs(resolved_plain, scoped, explicit_spans=explicit_spans)
 
-    def _bump(bucket: dict[str, int], refs: set[str]) -> None:
-        for ref in refs:
+    def _bump(bucket: dict[str, int], assignments: set[str]) -> None:
+        for ref in assignments:
             bucket[ref] = bucket.get(ref, 0) + 1
 
     for lesson in lessons:
-        if lesson.type == "perform":
-            has_productive_integrative = True
-            for turn in lesson.scenario.turns:
-                is_learner = (
-                    turn.role.casefold() == "learner"
-                    or turn.expect is not None
-                    or turn.expect_annotated_text is not None
-                )
-                if is_learner:
-                    refs = _collect_text_refs(
-                        turn.expect_annotated_text or turn.annotated_text,
-                        turn.expect or turn.text,
-                        getattr(turn, "concept_occurrences", None),
-                    )
-                    _bump(scripted_production_counts, refs)
-                else:
-                    refs = _collect_text_refs(turn.annotated_text, turn.text, getattr(turn, "concept_occurrences", None))
-                    _bump(input_counts, refs)
-        elif lesson.type == "role_play":
-            has_role_play = True
-            rp = lesson.role_play
-            _bump(
-                input_counts,
-                _collect_text_refs(
-                    getattr(rp, "annotated_text", None) or getattr(rp, "opening_question_annotated_text", None),
-                    getattr(rp, "opening_question", None),
-                ),
-            )
-            if rp.example_scenario:
-                for turn in rp.example_scenario.turns:
-                    is_learner = (
-                        turn.role.casefold() == "learner"
-                        or turn.expect is not None
-                        or turn.expect_annotated_text is not None
-                    )
-                    if is_learner:
-                        refs = _collect_text_refs(
-                            turn.expect_annotated_text or turn.annotated_text,
-                            turn.expect or turn.text,
-                            getattr(turn, "concept_occurrences", None),
-                        )
-                        _bump(role_play_example_counts, refs)
-                    else:
-                        refs = _collect_text_refs(turn.annotated_text, turn.text, getattr(turn, "concept_occurrences", None))
-                        _bump(input_counts, refs)
+        if lesson.type in {"perform", "role_play"}:
+            if lesson.type == "perform":
+                has_productive_integrative = True
+                turns = lesson.scenario.turns
+                bucket = scripted_production_counts
+            else:
+                has_role_play = True
+                rp = lesson.role_play
+                _bump(input_counts, refs(rp, block_id="opening_question"))
+                turns = rp.example_scenario.turns if rp.example_scenario else []
+                bucket = role_play_example_counts
+            for index, turn in enumerate(turns):
+                learner = turn.role.casefold() == "learner" or turn.expect is not None or turn.expect_annotated_text is not None
+                # Only the opening line is fixed in an open exchange. An
+                # example may repeat it or invent a different partner reply.
+                if lesson.type == "role_play" and not learner:
+                    continue
+                parts = {"turn_index": index} if lesson.type == "perform" else {"block_id": f"example_turn:{index}"}
+                _bump(bucket if learner else input_counts, refs(turn, learner_turn=learner, **parts))
         elif lesson.type == "listening":
             for cue in lesson.cues:
-                _bump(input_counts, _collect_text_refs(cue.annotated_text, cue.text, getattr(cue, "concept_occurrences", None)))
+                _bump(input_counts, refs(cue, cue_id=cue.id))
         elif lesson.type == "reading":
-            _bump(input_counts, _collect_text_refs(lesson.passage.annotated_text, lesson.passage.text))
+            _bump(input_counts, refs(lesson.passage, block_id="passage"))
             for q in lesson.questions:
-                q_refs = _collect_text_refs(q.question.annotated_text, q.question.text)
-                for choice in q.choices:
-                    q_refs |= _collect_text_refs(choice.annotated_text, choice.text)
+                q_refs = refs(q.question, block_id=f"question:{q.id}") if q.question_language == "target" else set()
+                if q.choices_language == "target":
+                    for index, choice in enumerate(q.choices):
+                        q_refs |= refs(choice, block_id=f"choice:{q.id}:{index}")
                 _bump(input_counts, q_refs)
                 if q.response_language == "target" and not q.choices:
-                    _bump(scripted_production_counts, _collect_text_refs(
-                        q.reference_answer.annotated_text, q.reference_answer.text,
-                    ))
+                    _bump(scripted_production_counts, refs(q.reference_answer, block_id=f"answer:{q.id}"))
         elif lesson.type == "writing":
             has_productive_integrative = True
             for block in lesson.support_blocks:
-                _bump(
-                    input_counts,
-                    _collect_text_refs(block.annotated_text, block.text, getattr(block, "concept_occurrences", None)),
-                )
+                _bump(input_counts, refs(block, block_id=block.id))
     return _IntegrativeCoverage(
         input_counts=input_counts,
         scripted_production_counts=scripted_production_counts,
@@ -1123,6 +1125,7 @@ def preview_task_walkthrough(
     *,
     inventory: TargetCourseInventory | None = None,
     analysis_store: AnalysisStore | None = None,
+    level: str = "",
 ) -> str:
     """Render the complete learner-ordered task walkthrough as Markdown."""
     core_exercises = [ex for lesson in document.lessons if lesson.type == "core" for ex in lesson.exercises]
@@ -1131,6 +1134,7 @@ def preview_task_walkthrough(
         core_exercises,
         inventory=inventory,
         analysis_store=analysis_store,
+        level=level, task_id=document.task,
     )
     sections = [
         f"# Task · {_markdown_text(document.task)}",

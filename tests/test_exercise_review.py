@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from openl2.courses.analysis_store import AnalysisStore, CorrectionRecord, TextLocation
 from openl2.courses.exercise_preview import (
     REVIEW_BOUNDARY,
     ExercisePreviewContext,
@@ -15,6 +16,7 @@ from openl2.courses.exercise_preview import (
 )
 from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
+from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.task_files import (
     ListeningTaskLesson,
     PerformTaskLesson,
@@ -391,6 +393,8 @@ def test_word_boundary_cloze_snapping_and_role_play_illustrative_labels() -> Non
     assert "**Example dialogue note — reviewer only:**" in md
     assert "**Illustrative learner turn — reviewer only:** Das kostet sechsundvierzig Euro." in md
     assert "role play: open (1 in illustrative example)" in md
+    opening = next(line for line in md.splitlines() if line.startswith("- `Bitte weiter`:"))
+    assert "input: 1" in opening
 
 
 def test_fallback_clozes_keep_support_names_visible_and_allow_shared_vocabulary() -> None:
@@ -575,3 +579,53 @@ def test_inferred_practice_skips_a_formula_and_finds_a_later_use(monkeypatch) ->
     annotated = UtteranceExercise(type="utterance", annotated_text="[[I](concept:clause.subject) see](concept:introduction).")
     option, = recall_opportunities(annotated, ctx)
     assert (option.source, option.prompt) == ("annotation", "_____ see.")
+
+
+def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path) -> None:
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "sample", "language": "en", "stable_ids": True,
+        "concept_sets": [{
+            "name": "Assertions", "kind": "skill",
+            "skill": {"name": "Assertions", "type": "syntax"},
+            "concepts": [{
+                "id": "pronoun-first", "text": "<subject> <verb>",
+                "pattern": "verb -[nsubj]-> subject; subject << verb",
+                "verb": "<VERB>", "subject": "<PRON>", "practice": ["verb"],
+            }],
+        }],
+    }).compile()
+    ref = f"concept:{inventory.skills[0].key}.pronoun-first"
+    targets = [{"ref": ref, "text": "<subject> <verb>"}]
+    sentence = "I agree."
+    doc = TaskDocument.model_validate({
+        "task": "agreement", "outcome": "Agree with a colleague.",
+        "lessons": [
+            {"type": "core", "title": sentence, "concepts": [{"ref": ref}],
+             "exercises": [{"id": key, "type": "utterance", "text": sentence} for key in ("original", "corrected")]},
+            {"type": "perform", "scenario": {"setting": "Confirm a choice.", "title": "Agree", "turns": [
+                {"role": "partner", "annotated_text": sentence},
+                {"role": "learner", "expect_annotated_text": sentence},
+            ]}},
+        ],
+    })
+    correct = LinguisticAnalysis(text=sentence, tokens=[
+        AnalysisToken(text="I", pos="PRON", start=0, end=1, dependency="nsubj", head_start=2),
+        AnalysisToken(text="agree", pos="VERB", start=2, end=7, dependency="root", head_start=2),
+        AnalysisToken(text=".", pos="PUNCT", start=7, end=8, dependency="punct", head_start=2),
+    ])
+    wrong = correct.model_copy(deep=True)
+    wrong.tokens[0].pos = "NUM"
+    store = AnalysisStore(tmp_path)
+    store.save_prediction("en", wrong)
+    for address in (
+        TextLocation(level="a1", task_id=doc.task, lesson_type="core", exercise_id="corrected"),
+        TextLocation(level="a1", task_id=doc.task, lesson_type="perform", turn_index=1, field="expect_annotated_text"),
+    ):
+        store.save_correction(CorrectionRecord(language="en", address=address, analysis=correct, reason="Pronoun"))
+
+    md = preview_task_walkthrough(doc, targets, level="a1", inventory=inventory, analysis_store=store)
+    assert "1 practice (1 transfer) · input: 0 · learner prod: 1" in md
+    assert "Practice `corrected`" in md
+    assert md.count("I _____.") == 1
+    other = preview_task_walkthrough(doc, targets, level="a2", inventory=inventory, analysis_store=store)
+    assert "I _____." not in other

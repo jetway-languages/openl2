@@ -749,7 +749,7 @@ def _task_object(
             **({"concept_dose_override": document.concept_dose_override.model_dump()} if document.concept_dose_override is not None else {}),
             "targets": targets,
         },
-        review_markdown=preview_task_walkthrough(document, targets, inventory=inventory, analysis_store=analysis_store),
+        review_markdown=preview_task_walkthrough(document, targets, inventory=inventory, analysis_store=analysis_store, level=level),
     )
 
 
@@ -792,7 +792,9 @@ def _task_walkthrough_objects(
     ]
     targets = _task_targets(document, inventory)
     core_exercises = [ex for lesson in document.lessons if lesson.type == "core" for ex in lesson.exercises]
-    preview_ctx = build_exercise_preview_context(targets, core_exercises, inventory=inventory, analysis_store=analysis_store)
+    preview_ctx = build_exercise_preview_context(
+        targets, core_exercises, inventory=inventory, analysis_store=analysis_store, level=level, task_id=document.task,
+    )
     for lesson in document.lessons:
         lesson_key = lesson_audit_key(lesson)
         objects.append(_lesson_object(level, document.task, lesson_key, lesson))

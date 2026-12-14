@@ -145,7 +145,7 @@ def _refine_cloze_choice(
     """Return (cloze_prompt, answer, is_partial) preferring Skill practice: roles over full-clause spans."""
     analysis = None
     if preview_ctx is not None and preview_ctx.analysis_store is not None and full_text:
-        analysis = preview_ctx.analysis_store.resolve(preview_ctx.language, full_text).analysis
+        analysis = preview_ctx.analysis_for(full_text)
     if preview_ctx is not None:
         resolved = preview_ctx.resolve_ref(ref)
         segs = resolve_practice_segments_for_ref(full_text, resolved, preview_ctx)
@@ -306,6 +306,7 @@ def extract_task_book_context(
                     lesson.exercises,
                     inventory=level_inventory,
                     analysis_store=book_analysis_store,
+                    level=compiled_level.level, task_id=doc.task,
                 )
                 if level_inventory is not None
                 else None
@@ -328,7 +329,7 @@ def extract_task_book_context(
                     compiled_level=compiled_level,
                     compiled_task=compiled_task,
                     ctx_label=ctx,
-                    preview_ctx=lesson_preview_ctx,
+                    preview_ctx=lesson_preview_ctx.for_exercise(ex.id) if lesson_preview_ctx else None,
                 )
                 if cloze is not None:
                     cloze_exercises.append(cloze)
