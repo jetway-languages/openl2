@@ -11,24 +11,22 @@ remain optional and each pack names the task after which it can appear.
 | --- | ---: | ---: | ---: |
 | Tasks | 88 | 95 | 15 |
 | Optional packs | 2 | 9 | 2 |
-| Core targets | 535 | 605 | 82 |
+| Core targets | 535 | 606 | 82 |
 | Optional targets | 8 | 49 | 8 |
-| Presentations | 427 | 593 | 90 |
-| Practice utterances | 480 | 782 | 90 |
-| Preferred blanks from authored spans | 385 | 483 | 58 |
+| Presentations | 427 | 594 | 90 |
+| Practice utterances | 487 | 783 | 90 |
+| Preferred blanks from authored spans | 385 | 484 | 58 |
 | Preferred blanks from inferred spans | 127 | 118 | 1 |
 | Preferred projected blanks | 31 | 53 | 31 |
-| Annotation checks in the walkthroughs | 1,517 | 2,168 | 336 |
+| Annotation checks in the walkthroughs | 1,524 | 2,174 | 336 |
 
 ### What changed in practice
 
-I tried one blank for each of the 1,287 targets in the OpenL2 walkthroughs
-after `12577d4`. A learner can now practise each target with a distinct
-prompt and answer pair within the lesson. I ignored capitalization and
-punctuation when comparing pairs. I also compared each of the 1,352 practice
-utterances with the presentations in its lesson. None simply repeats an
-introduction. A single utterance can supply more than one exercise when the
-blanks differ.
+The 1,288 targets each have a distinct prompt and answer pair within
+their lesson. All 1,360 practice utterances differ from the presentations
+in the same lesson, even after ignoring capitalization and punctuation.
+Two blanks can draw on the same sentence. In “We hope to visit the
+library on Sunday”, one asks for *hope* and another asks for *hope to*.
 
 - In A1 task 2, Maria introduces herself before saying which language she
   speaks. That gives the verb a second context without asking for a later
@@ -46,8 +44,12 @@ blanks differ.
   *have* for a reservation and a key, and with *like* for a restaurant
   and a park.
 
-The register shows the 115 projected blanks in brackets and the French
-cues I tried. More than one word can fit some gaps. In A2 task 67,
+The register gives French cues for all 115 projected blanks and 66 other
+examples. The prompts in A1 tasks 17, 24 and 60 have changed. For
+“Anna _____ teacher”, the cue « Anna est enseignante » invites *is a*.
+A learner who supplies only *is* still needs the article.
+
+More than one word can fit some gaps. In A2 task 67,
 *which*, *that* and omission can all work in “the room you visited.”
 When testing a particular form, give a cue that singles it out. In a
 conversation, all three can convey the intended meaning. An application
@@ -58,26 +60,81 @@ the OpenL2 preview and make no claim about scheduling or learner retention.
 
 A1 uses 84 Perform lessons and three Role Plays. A learner can practise
 either by voice or in writing in 83 exchanges. Two require speech and
-two require writing. The twelve listening lessons include recognizing a
-purchase total before the learner has to negotiate a transaction.
+two require writing. In one of the twelve listening lessons, the learner
+hears the total change when a customer adds water to a coffee order. In
+the next task the learner checks a price at a noisy stand.
 
 A2 has six Perform lessons and 89 Role Plays. Eighty-four exchanges offer
 either mode, seven require speech and four require writing. In task 95 the
-learner has classes every morning. The hotel first offers training on Monday
-morning. The learner has to raise the conflict, find another time and tell
-a friend what happened. All four work and study targets moved into Core so
-a learner who skipped every pack can still do this.
+learner has classes every morning. The receptionist opens with “Would
+you like a full-time job?” The learner first met this question form in
+A1 task 30 with “Would you like a room?” Here they ask about part-time
+work, raise a conflict with Monday morning training and tell a friend
+what happened. All four work and study targets are in Core, so a learner
+who skips the optional packs can still make the call.
 
 The [B1 review](b1-ledger.md) follows that decision into a conversation a
-year later. B1 also asks learners to compare evidence, negotiate a change
-of plan and write for someone who missed the conversation. The 15 tasks
-give an introduction to B1. They do not establish mastery of the full level.
+year later. The 15 tasks introduce B1 work on comparing evidence, changing
+a plan and writing for someone who missed the conversation.
+
+### What carries over between levels
+
+- In [A2 task 2](../../courses/cefr/en/a2/tasks/check-and-clarify-a-detail.yaml),
+  the learner first hears when the school is closed. At reception they
+  check a different class and point to *Surname* on a form. They can ask
+  “What does it mean?” without pronouncing the label. The receptionist
+  answers with *last name*, taught in A1 task 63.
+- In [A2 task 3](../../courses/cefr/en/a2/tasks/coordinate-household-jobs.yaml),
+  a housemate needs a dish and asks whether it is clean. “I’m washing it
+  now” gives a reason to use the present progressive. In
+  [task 64](../../courses/cefr/en/a2/tasks/suggest-an-activity-and-a-break.yaml),
+  a friend asks what to make for dinner. The learner suggests a salad,
+  offers to wash the vegetables and asks the friend to bring the bowl.
+  They agree on a ten-minute rest before starting. In task 92, learners
+  meet *get* in the sense of obtaining something. Earlier, in task 11,
+  *get* meant arriving at a place.
+- A1 task 75 introduces *is open* for shop hours. In
+  [A2 task 86](../../courses/cefr/en/a2/tasks/arrange-a-visit-around-availability.yaml),
+  the model “The library opens at nine” leads to “What time does the
+  shop _____ on Saturday?” In the conversation, Alex is free from one
+  on Sunday. The learner knows the library opens at two. In B1 task 9,
+  a change to the usual hours makes the date of each source important.
+- A1 tasks 65 and 66 distinguish a train running *late* from a request
+  to call *later*. The comparative and superlative exercises in A2
+  tasks 9 and 10 refer to scheduled times. The latest train of the
+  evening can still be on time.
 
 ### Verification
 
-I compared all 211 rendered tasks and packs with their audit walkthroughs.
-The annotation checks had current analysis and no outstanding issues.
-Separate pack checks covered 16 exercises in A1, 91 in A2 and 16 in B1.
+I compared all 211 task and pack walkthroughs with the reviewed revisions.
+All 4,034 annotation checks had current analysis and no outstanding
+issues. The packs accounted for 16 exercises in A1, 91 in A2 and 16 in B1.
+
+I checked the first and last eight tasks of each level and the other
+affected conversations against their instructions and examples. All
+1,223 Core targets have their declared prerequisites in place. The
+[register](reviews.tsv) records 215 active revisions and keeps five
+retired packs for reference.
+
+I renewed the reviews of 28 tasks, all three levels and the course.
+The remaining 183 active entries kept their existing reviews. Two
+additional checks covered *late* and the vocabulary group it belongs to.
+The course passed `openl2 validate courses/cefr/en --require-audit`.
+All 2,226 saved reviews matched current revisions. No findings remain open.
+
+---
+
+## Previous review history
+
+The counts, task numbers and descriptions below belong to the review
+named in each section. They document how earlier issues were found and
+resolved. The register above supersedes those snapshots.
+
+## English practice through `5589f29`
+
+After the preview change in `12577d4`, the review in `0aaaa26` covered
+1,287 targets and 1,352 practice utterances. The following conversation
+review in `5589f29` kept those totals.
 
 The practice review renewed eight A1 judgments and the course progression
 judgment. A second review of the conversations changed four tasks.
@@ -98,21 +155,13 @@ judgment. A second review of the conversations changed four tasks.
   Learners can work out how long they have together without guessing
   a travel time.
 
-The latest review renewed those four tasks and all three level judgments.
+That second review renewed those four tasks and all three level judgments.
 The other 208 active register entries retained their reviewed revisions.
 All 1,222 Core targets had their declared prerequisites in place.
 
 `openl2 validate courses/cefr/en --require-audit` passed with 2,226 current
 checks and no open findings. The register includes five retired packs for
 traceability. They have no live review revision.
-
----
-
-## Previous review history
-
-The counts, task numbers and descriptions below belong to the review
-named in each section. They document how earlier issues were found and
-resolved. The register above supersedes those snapshots.
 
 ## A1 and A2 after the cloze preview change
 
@@ -179,11 +228,12 @@ I checked all 12 B1 tasks and four packs against their rendered prompts,
 answers, examples and partner instructions. Gemini Neon also reviewed the walkthroughs. In Core, I
 corrected three uses of the verb *drink* tagged as a beverage, gave the
 wait at the station a duration and corrected the cold-room example, the
-French causative note and two collocations. The new B1 judgments record
-18 task findings and two pack findings. Two errors need attention first.
-Task 3 never agrees on a backup plan for a late train. Task 11 gives no
-intelligible reason to prefer one training format. See the [findings](../../courses/cefr/en/audits/findings.yaml)
-for the remaining examples, goals and placement decisions.
+French causative note and two collocations. The B1 judgments at `124c3cd` recorded
+18 task findings and two pack findings. Task 3 lacked a backup plan for
+a late train. Task 11 gave no reason to prefer one training format.
+The original findings remain available in that revision of
+`courses/cefr/en/audits/findings.yaml`. The [B1 ledger](b1-ledger.md)
+records how the review closed them.
 
 For A1 task 69, the practice roles used to split *How much* and ask
 for *much are*. With the English plural question now testing only the

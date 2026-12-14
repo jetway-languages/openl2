@@ -23,20 +23,30 @@ lunch and dinner prices. This is a short entry point to indirect questions.
 Task 2 adds a message the colleague missed and the need to cover the last
 arrivals after she leaves.
 
-In task 6, the larger room looks twenty dollars cheaper. Ben needs a bus
-both ways at ten dollars a trip. With transport included, either room
-costs eighty dollars. A recommendation based on price alone misses the
-point of his message. He prefers the space but has a call at seven. The
-learner can justify a quiet room or explain how he could make the call
-from the larger one.
+In [task 6](../../courses/cefr/en/b1/tasks/compare-options-and-constraints.yaml),
+the learner and Leo choose a room for tonight. Ben arrives tomorrow.
+The writing prompt sends the learner back to the two room prices and
+Ben’s message. The larger room costs sixty dollars. Ben needs a bus both
+ways at ten dollars a trip. Either option costs him eighty dollars in
+all. He prefers the space but has a call at seven. The learner can
+recommend the quiet room or explain how to make the call from the
+larger one.
 
 ### Using earlier language in a new decision
 
 - In [task 9](../../courses/cefr/en/b1/tasks/discuss-media-information-and-sources.yaml)
-  Hannah remembers an eight o’clock opening. The current notice says
-  nine and rules out the library café that morning. Her departure stays
-  at ten in both lessons. Working at the station first and waiting for
-  the library to open are both possible.
+  Hannah has seen last year’s video. Eight is the usual opening time,
+  but the library opens at nine this Monday and its café is closed.
+  The station café next door is already open. The learner can suggest
+  working there first or waiting for the library to open. Hannah leaves at ten.
+- In [task 12](../../courses/cefr/en/b1/tasks/discuss-education-health-and-development.yaml)
+  Ben writes that he’ll call the university about the train. By the
+  time he speaks to the learner he has made the call. “Did they tell
+  you when the train arrives?” brings back the indirect question from
+  task 1. The London train arrives at ten to five. It takes another
+  twenty minutes to walk to the hospital, so Ben would miss his
+  five o’clock appointment. At the local university, class ends at four
+  and the hospital is a ten-minute walk away.
 - In task 13 a report promises everyone a two-dollar ticket. The school
   corrects the claim for the seven o’clock show. A learner who gives Tom
   the right adult price still needs to explain why the report was wrong
