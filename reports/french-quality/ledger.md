@@ -32,9 +32,13 @@ A short meaning cue still matters. For `_____, Anna.`, ask how Thomas tells his 
 
 In A1, learners practice whole expressions such as *tu habites*, *nous avons* and *vous avez* before isolating the subject pronouns. The later blanks in tasks 6, 9 and 12 ask them to supply the pronouns separately. The closing tasks move from checking dates for a room to correcting a friend at the station. In A2 the learner negotiates when to call Anna, then finds out where she is at the station and agrees how long to wait.
 
-A2 task 91 asks the learner to work around a morning commitment when booking an appointment. In B1 task 1 the proposed meeting time is the train’s departure time. The learner has to explain why that will not work. In task 2 the bus gives the friends two hours at the museum. The train leaves less time for their visit. If they want a full two hours on Saturday, they need to choose the bus.
+In A2 task 75, a guest can see two WiFi networks. When the first one fails, the guest asks *Vous pouvez m’aider ?* and the receptionist suggests *l’autre*. In task 95 Anna says *Il pleut.* The learner can use *à cause de la pluie* to explain the change of plan to Thomas.
 
-Explicit annotations in later Core examples reuse 184 A1 targets in A2 and 97 A2 targets in B1. Including annotated dialogue and other lesson text raises those counts to 231 and 126. Each of the 187 guided or illustrative conversations includes a learner turn linked to at least one target from its Core lesson. Across all tasks, those turns include 552 of the 1,085 Core placements. These counts describe opportunities in the authored material. They omit unmarked and inferred matches. Open role plays may elicit other valid answers.
+A2 task 91 asks the learner to work around a morning commitment when booking an appointment. In B1 task 1 the proposed meeting time is the train’s departure time. The learner has to explain why that will not work. In task 2 Anna needs to leave the museum at noon. The train would give the friends just an hour and a half. The learner suggests the bus and checks the timing with the phrase from the end of A2, *Si j’ai bien compris, on peut rester deux heures au musée ?*
+
+In the rendered Core examples, explicit annotations show 184 A1 targets again in A2 and 97 A2 targets again in B1. Counting dialogue and other lesson text as well raises those figures to 239 and 127. These counts include language that learners hear or read.
+
+The course index links learner replies to 491 of the 1,085 Core targets in the same task. Those links cover 175 of the 187 tasks. Reading the other 12 conversations showed that their model replies also draw on the lesson. For instance, in A2 task 82 the learner compares ticket prices with *Le cinéma est plus cher que l’exposition*. The index misses the comparison. The examples show what a learner could say in the exchange. Actual answers can vary.
 
 ## Language and verification
 
