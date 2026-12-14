@@ -278,3 +278,20 @@ def test_preverbal_gei_still_marks_the_recipient_of_a_call():
     assert [(t.text, t.head_start, t.dependency) for t in result.tokens] == [
         ("给", 1, "case"), ("你", 2, "obl"), ("打", 2, "root"), ("电话", 2, "obj"),
     ]
+
+
+@pytest.mark.parametrize("unit", list("天年次个周月日家"))
+def test_each_unit_does_not_inherit_the_determiner_tag(unit):
+    raw = LinguisticAnalysis.model_validate({
+        "text": f"每{unit}都行",
+        "tokens": [
+            {"text": "每" + unit, "start": 0, "end": 2, "pos": "DET", "tag": "DT", "dependency": "nsubj", "head_start": 3},
+            {"text": "都", "start": 2, "end": 3, "pos": "ADV", "dependency": "advmod", "head_start": 3},
+            {"text": "行", "start": 3, "end": 4, "pos": "VERB", "dependency": "root", "head_start": 3},
+        ],
+    })
+    result = _postprocess_zh_analysis(raw)
+    assert [(t.text, t.pos, t.tag, t.head_start) for t in result.tokens[:2]] == [
+        ("每", "DET", "DT", 1), (unit, "NOUN", "NNB", 3),
+    ]
+    assert _postprocess_zh_analysis(result) == result

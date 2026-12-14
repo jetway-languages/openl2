@@ -491,7 +491,7 @@ def _stanza_doc_to_analysis(text: str, doc, *, lang_code: str, engine_version: s
                 "model": f"stanza-{lang_code}",
                 "model_version": engine_version,
                 "config_digest": config_digest,
-                "adapter_version": "3" if lang_code in {"zh", "zh-hans", "zh-hant"} else "1",
+                "adapter_version": "4" if lang_code in {"zh", "zh-hans", "zh-hant"} else "1",
             },
             "tokens": tokens,
         }
@@ -687,7 +687,7 @@ _ZH_SPLIT_2_EXACT: dict[str, tuple[str, str, str, str, str, str | None]] = {
     "还要": ("还", "ADV", "advmod", "要", "AUX", "aux"),
     "还得": ("还", "ADV", "advmod", "得", "AUX", "aux"),
 }
-_ZH_MEI_UNITS = frozenset("天年次个周月日")
+_ZH_MEI_UNITS = frozenset("天年次个周月日家")
 _ZH_LE_STEMS = frozenset("饱坏完病走来去吃买好大小冷热忙累饿贵晚早懂忘错对")
 _ZH_DE_VERBS = frozenset("做听跳说写跑吃看唱画走玩学游睡起站坐开打骑")
 _ZH_DE_ADJS = frozenset("快慢好多少早晚高远近")
@@ -799,7 +799,11 @@ def _postprocess_zh_analysis(analysis: LinguisticAnalysis) -> LinguisticAnalysis
                 text="每", start=s0, end=s0 + 1, lemma="每", pos="DET", tag="DT",
                 dependency="det", head_start=s0 + 1,
             )
-            t2 = t.model_copy(update={"text": w[1], "start": s0 + 1, "lemma": w[1], "pos": "NOUN", "head_start": h2})
+            # The fused token often has the determiner tag of 每. The
+            # unit has its own noun/classifier tag after segmentation.
+            t2 = t.model_copy(update={
+                "text": w[1], "start": s0 + 1, "lemma": w[1], "pos": "NOUN", "tag": "NNB", "head_start": h2,
+            })
             repoint[s0] = s0 + 1
             new_toks.extend([t1, t2])
             changed = True
