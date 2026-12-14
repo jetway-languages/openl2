@@ -1,5 +1,5 @@
 task: select-a-simple-lunch-dish
-outcome: Use a short menu to request a familiar dish.
+outcome: Order a dish and check that the server heard you correctly.
 level_outcome_refs:
 - handle-a-simple-transaction
 register: formal
@@ -11,58 +11,102 @@ lessons:
   - plato
   - sopa
   - ensalada
+  - numero-23
+  - numero-24
   exercises:
   - type: presentation
     presentation_concepts:
     - menu
-    - plato
-    - sopa
-    - ensalada
     id: ex_ce3e73ce
-    explanation: Menú is the list of dishes and options, plato a dish being served, sopa a soup, and ensalada a salad.
-    annotated_text: '[El menú](concept:menu). [El plato](concept:plato). [La sopa](concept:sopa). [La ensalada](concept:ensalada).'
+    explanation: A menú shows what you can order.
+    annotated_text: '[El [menú](concept:menu)](concept:articulo-def-el).'
+  - type: presentation
+    presentation_concepts:
+    - plato
+    id: ex_ce3e73ce_1
+    explanation: A plato can be a plate or a dish on the menu.
+    annotated_text: '[El [plato](concept:plato)](concept:articulo-def-el).'
+  - type: presentation
+    presentation_concepts:
+    - sopa
+    id: ex_ce3e73ce_2
+    explanation: Sopa means soup. You can order one serving with una sopa.
+    annotated_text: '[La [sopa](concept:sopa)](concept:articulo-def-la).'
+  - type: presentation
+    presentation_concepts:
+    - ensalada
+    id: ex_ce3e73ce_3
+    explanation: Ensalada means salad. Use una when you order one.
+    annotated_text: '[La [ensalada](concept:ensalada)](concept:articulo-def-la).'
   - type: utterance
     id: ex_76526733
     annotated_text: '[[Una [sopa](concept:sopa)](concept:articulo-ind-una), por favor](concept:pedido-nominal-por-favor).'
+  - type: utterance
+    id: ex_use_63_2
+    annotated_text: '[[El [menú](concept:menu)](concept:articulo-def-el), por favor](concept:pedido-nominal-por-favor).'
+  - type: utterance
+    id: ex_use_63_3
+    annotated_text: ¿[Hay [ensalada](concept:ensalada)](concept:hay-referente)?
+  - type: presentation
+    presentation_concepts:
+    - numero-23
+    id: ex_21213504
+    explanation: The soup costs twenty-three pesos. Write veintitrés as one word with an accent on the é.
+    annotated_text: ¿[La [sopa](concept:sopa)](concept:articulo-def-la)? [[Veintitrés](concept:numero-23) [pesos](concept:peso)](concept:cardinal-nombre-plural).
+  - type: utterance
+    id: ex_use_73_8
+    annotated_text: ¿[Veintitrés](concept:numero-23)? [¿Es correcto?](concept:es-correcto)
+  - type: presentation
+    presentation_concepts:
+    - numero-24
+    id: ex_21213504_1
+    explanation: The salad is twenty-four pesos. Listen for cuatro after veinti-.
+    annotated_text: ¿[La [ensalada](concept:ensalada)](concept:articulo-def-la)? [[Veinticuatro](concept:numero-24) [pesos](concept:peso)](concept:cardinal-nombre-plural).
+  - type: utterance
+    id: ex_amount_24
+    annotated_text: '[Veinticuatro](concept:numero-24). [En efectivo.](concept:en-efectivo)'
+  - type: utterance
+    id: ex_use_63_11
+    annotated_text: ¿[Este [plato](concept:plato)](concept:dem-este)?
 - type: role_play
   role_play:
     title: ¿Sopa o ensalada?
-    setting: A server points out the menu choices. Ask for soup or salad and check the choice they repeat back.
+    setting: Today’s lunch includes soup or salad. Check what the server heard before they leave.
     character_name: Javier
     character_role: server
-    partner_instructions: Mention two dishes and a simple price. Confirm the order and let the learner correct you if they wanted the other one.
+    partner_instructions: Greet the learner. Soup and salad are available. Check the order once, naming just one dish. If corrected, acknowledge the change and use the learner’s choice.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Choose a dish from the menu.
-    - Confirm which dish was ordered.
+    - Order one dish.
+    - Confirm or correct the server’s order.
     example_scenario:
       id: S-RP-SELECT-A-SIMPLE-LUNCH-DISH
-      setting: A server points out the menu choices. Ask for soup or salad and check the choice they repeat back.
+      title: ''
+      setting: Today’s lunch includes soup or salad. Check what the server heard before they leave.
       turns:
       - role: interlocutor
         text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
-      - role: learner
-        expect: Buenos días. El menú, por favor.
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [El menú](concept:menu), por favor.'
-      - role: interlocutor
-        text: Hay sopa. Hay ensalada.
-        annotated_text: Hay [sopa](concept:sopa). Hay [ensalada](concept:ensalada).
+        concept_occurrences: []
       - role: learner
         expect: Una sopa, por favor.
-        expect_annotated_text: Una [sopa](concept:sopa), por favor.
+        expect_annotated_text: '[[Una [sopa](concept:sopa)](concept:articulo-ind-una), por favor](concept:pedido-nominal-por-favor).'
+        concept_occurrences: []
         achieved_goals:
-        - Choose a dish from the menu.
+        - Order one dish.
       - role: interlocutor
-        text: Una ensalada. Cincuenta.
-        annotated_text: '[Una](concept:numero-1) [ensalada](concept:ensalada). [Cincuenta](concept:numero-50).'
+        text: ¿Una ensalada?
+        annotated_text: ¿[Una [ensalada](concept:ensalada)](concept:articulo-ind-una)?
+        concept_occurrences: []
       - role: learner
-        expect: No. Una sopa, por favor.
-        expect_annotated_text: '[No](concept:neg-no). Una [sopa](concept:sopa), por favor.'
+        expect: No, una sopa, por favor.
+        expect_annotated_text: '[No](concept:neg-no), [[una [sopa](concept:sopa)](concept:articulo-ind-una), por favor](concept:pedido-nominal-por-favor).'
+        concept_occurrences: []
         achieved_goals:
-        - Confirm which dish was ordered.
+        - Confirm or correct the server’s order.
       - role: interlocutor
         text: Perdón. Una sopa.
-        annotated_text: '[Perdón.](concept:perdon) [Una](concept:numero-1) [sopa](concept:sopa).'
+        annotated_text: '[Perdón.](concept:perdon) [Una [sopa](concept:sopa)](concept:articulo-ind-una).'
+        concept_occurrences: []

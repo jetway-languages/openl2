@@ -1,28 +1,45 @@
 task: identify-simple-clothing-with-a-shop-assistant
-outcome: Identify a familiar article of clothing and ask whether another item is available.
+outcome: Ask about a shirt, check its price and choose the item you want.
 level_outcome_refs:
 - describe-familiar-people-and-places
 - handle-a-simple-transaction
 register: formal
 lessons:
 - type: core
-  title: ¿Dónde está la camiseta?
+  title: ¿Hay una playera?
   concepts:
   - playera
   - pantalon
   - vestido
   - falda
   - blusa
+  - numero-60
+  - numero-70
   exercises:
   - type: presentation
     presentation_concepts:
     - playera
-    - pantalon
-    - vestido
-    - falda
     id: ex_f2e43d61
-    explanation: Playera is a T-shirt, pantalón is a pair of trousers, vestido a dress, and falda a skirt.
-    annotated_text: '[La playera](concept:playera). [El pantalón](concept:pantalon). [El vestido](concept:vestido). [La falda](concept:falda).'
+    explanation: In Mexico a playera is a T-shirt.
+    annotated_text: '[La playera](concept:playera).'
+  - type: presentation
+    presentation_concepts:
+    - pantalon
+    id: ex_f2e43d61_1
+    explanation: Use the singular el pantalón for a pair of pants.
+    annotated_text: '[El pantalón](concept:pantalon).'
+  - type: presentation
+    presentation_concepts:
+    - vestido
+    id: ex_f2e43d61_2
+    explanation: Vestido means dress. It takes the masculine article el.
+    annotated_text: '[El vestido](concept:vestido).'
+  - type: presentation
+    presentation_concepts:
+    - falda
+    id: ex_f2e43d61_3
+    explanation: Falda means skirt.
+    annotated_text: '[La falda](concept:falda).'
   - type: utterance
     id: ex_d7389868
     annotated_text: ¿[Dónde está [la [playera](concept:playera)](concept:articulo-def-la)](concept:donde-esta-referente)?
@@ -35,13 +52,40 @@ lessons:
   - type: utterance
     id: ex_44ee11db
     annotated_text: ¿[Dónde está [la [blusa](concept:blusa)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: presentation
+    presentation_concepts:
+    - numero-60
+    id: ex_vp_num40_70_pres_1
+    explanation: Sesenta means sixty. En efectivo tells the seller you’re paying in cash.
+    annotated_text: '[Sesenta](concept:numero-60). [En efectivo.](concept:en-efectivo)'
+  - type: presentation
+    presentation_concepts:
+    - numero-70
+    id: ex_vp_num40_70_pres_2
+    explanation: Setenta means seventy. Listen for the t in the middle to distinguish it from sesenta, sixty.
+    annotated_text: ¿[Setenta](concept:numero-70)? [¿Tiene cambio?](concept:tiene-cambio)
+  - type: utterance
+    id: ex_vp_num17_70_utt
+    annotated_text: ¿[Sesenta](concept:numero-60)? [No](concept:neg-no). [Setenta](concept:numero-70).
+  - type: utterance
+    id: ex_use_54_10
+    annotated_text: ¿[Ese [vestido](concept:vestido)](concept:dem-ese)?
+  - type: utterance
+    id: ex_use_54_11
+    annotated_text: ¿[Esta [falda](concept:falda)](concept:dem-esta)?
+  - type: utterance
+    id: ex_check_54_0
+    annotated_text: ¿[La [playera](concept:playera)](concept:articulo-def-la)? [Sesenta](concept:numero-60).
+  - type: utterance
+    id: ex_check_54_1
+    annotated_text: ¿[La blusa](concept:blusa)? [Setenta](concept:numero-70).
 - type: role_play
   role_play:
     title: En la tienda de ropa
     setting: Choose between a T-shirt and a blouse. Ask for the price before you buy.
     character_name: Patricia
     character_role: clothing shop assistant
-    partner_instructions: You sell T-shirts for ninety pesos and blouses for a hundred. Offer the item requested. If they ask for another item, suggest the other choice.
+    partner_instructions: You sell T-shirts for ninety pesos and blouses for eighty. Offer the item requested. If they ask for another item, suggest the other choice.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
@@ -71,8 +115,6 @@ lessons:
         expect: ¿Cuánto cuesta?
         expect_annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta)'
         concept_occurrences: []
-        achieved_goals:
-        - Check the price and choose an item.
       - role: interlocutor
         text: Noventa.
         annotated_text: '[Noventa](concept:numero-90).'
@@ -81,3 +123,5 @@ lessons:
         expect: La playera, por favor.
         expect_annotated_text: '[[La [playera](concept:playera)](concept:articulo-def-la), por favor](concept:pedido-nominal-por-favor).'
         concept_occurrences: []
+        achieved_goals:
+        - Check the price and choose an item.

@@ -1,12 +1,12 @@
 task: check-a-familiar-time-period
-outcome: Distinguish whether a short message refers to a week, a month, or a year.
+outcome: Clarify the length of a course and confirm the month.
 level_outcome_refs:
 - navigate-places-and-times
 - understand-basic-practical-information
 register: informal
 lessons:
 - type: core
-  title: La semana. El mes.
+  title: ¿Una semana?
   concepts:
   - semana
   - mes
@@ -14,19 +14,35 @@ lessons:
   - minuto
   - madrugada
   - medianoche
+  - es-lex-el-siglo
   exercises:
   - type: presentation
     presentation_concepts:
     - semana
-    - mes
-    - ano
-    - minuto
     id: ex_1a24313a
-    explanation: Semana is a week, mes a month, año a year, and minuto a minute.
-    annotated_text: '[La semana](concept:semana). [El mes](concept:mes). [El año](concept:ano). [El minuto](concept:minuto).'
+    explanation: A semana is a week, seven days.
+    annotated_text: '[La semana](concept:semana).'
+  - type: presentation
+    presentation_concepts:
+    - mes
+    id: ex_1a24313a_1
+    explanation: Mes means month. You can use it to describe how long a course lasts.
+    annotated_text: '[El mes](concept:mes).'
+  - type: presentation
+    presentation_concepts:
+    - ano
+    id: ex_1a24313a_2
+    explanation: Año means year. The ñ represents one sound, like the middle of canyon.
+    annotated_text: '[El año](concept:ano).'
+  - type: presentation
+    presentation_concepts:
+    - minuto
+    id: ex_1a24313a_3
+    explanation: A minuto is a minute. Un minuto, por favor asks someone to wait.
+    annotated_text: '[El minuto](concept:minuto).'
   - type: utterance
     id: ex_b0bcff50
-    annotated_text: '[La semana](concept:semana). [El mes](concept:mes).'
+    annotated_text: ¿[Una [semana](concept:semana)](concept:articulo-ind-una)?
   - type: presentation
     presentation_concepts:
     - madrugada
@@ -41,54 +57,38 @@ lessons:
     annotated_text: '[La medianoche](concept:medianoche).'
   - type: utterance
     id: ex_1d54d65f
-    annotated_text: '[La madrugada](concept:madrugada). [¿Es correcto?](concept:es-correcto)'
-- type: role_play
-  role_play:
-    title: ¿Una semana o un mes?
-    setting: A friend is helping you interpret a card that gives a membership period. Check whether it gives a week, a month, or a year.
-    character_name: Omar
-    character_role: friend
-    partner_instructions: Read short options one at a time, such as a week or a month. Let the learner check which label goes on the card.
-    register: informal
-    opening_question: Hola.
-    annotated_text: '[Hola.](concept:hola)'
-    goals:
-    - Recognize the period named.
-    - Check a second period if needed.
-    example_scenario:
-      id: S-RP-CHECK-A-FAMILIAR-TIME-PERIOD
-      title: ''
-      setting: A friend is helping you interpret a card that gives a membership period. Check whether it gives a week, a month, or a year.
-      turns:
-      - role: interlocutor
-        text: Hola.
-        annotated_text: '[Hola.](concept:hola)'
-        concept_occurrences: []
-      - role: learner
-        expect: Hola. Esta tarjeta.
-        expect_annotated_text: '[Hola.](concept:hola) Esta [tarjeta](concept:tarjeta).'
-        concept_occurrences: []
-      - role: interlocutor
-        text: Un mes.
-        annotated_text: '[Un](concept:numero-1) [mes](concept:mes).'
-        concept_occurrences: []
-      - role: learner
-        expect: ¿Un mes?
-        expect_annotated_text: ¿[Un](concept:numero-1) [mes](concept:mes)?
-        concept_occurrences: []
-        achieved_goals:
-        - Recognize the period named.
-      - role: interlocutor
-        text: Sí. Un mes.
-        annotated_text: '[Sí](concept:afirm-si). [Un](concept:numero-1) [mes](concept:mes).'
-        concept_occurrences: []
-      - role: learner
-        expect: ¿Una semana?
-        expect_annotated_text: ¿[Una](concept:numero-1) [semana](concept:semana)?
-        concept_occurrences: []
-        achieved_goals:
-        - Check a second period if needed.
-      - role: interlocutor
-        text: No. Un mes.
-        annotated_text: '[No](concept:neg-no). [Un](concept:numero-1) [mes](concept:mes).'
-        concept_occurrences: []
+    annotated_text: ¿[Esta [madrugada](concept:madrugada)](concept:dem-esta)?
+  - type: utterance
+    id: ex_use_72_5
+    annotated_text: ¿[Un [mes](concept:mes)](concept:articulo-ind-un)?
+  - type: utterance
+    id: ex_use_72_6
+    annotated_text: '[[Un [minuto](concept:minuto)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+  - type: presentation
+    presentation_concepts:
+    - es-lex-el-siglo
+    id: ES-A1-HABLAR_DE_IDEAS_GRUPOS-C-05
+    explanation: Un siglo is a century, a period of one hundred years.
+    annotated_text: '[Un [siglo](concept:es-lex-el-siglo)](concept:articulo-ind-un).'
+  - type: utterance
+    id: ES-A1-HABLAR_DE_IDEAS_GRUPOS-C-06
+    annotated_text: ¿[El [siglo](concept:es-lex-el-siglo)](concept:articulo-def-el) [veinte](concept:numero-20)?
+  - type: utterance
+    id: ex_use_72_13
+    annotated_text: ¿[Un [año](concept:ano)](concept:articulo-ind-un)?
+  - type: utterance
+    id: ex_recall_72_13
+    annotated_text: ¿[Medianoche](concept:medianoche)?
+- type: perform
+  scenario:
+    id: S-RP-CHECK-A-FAMILIAR-TIME-PERIOD
+    setting: A friend is choosing a short course for you both. Correct the length and confirm the month. You want one month in January.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[Una [semana](concept:semana)](concept:articulo-ind-una)?
+    - role: learner
+      expect_annotated_text: '[No](concept:neg-no), [un [mes](concept:mes)](concept:articulo-ind-un).'
+    - role: interlocutor
+      annotated_text: ¿[Enero](concept:mes-enero)?
+    - role: learner
+      expect_annotated_text: '[Sí](concept:afirm-si).'

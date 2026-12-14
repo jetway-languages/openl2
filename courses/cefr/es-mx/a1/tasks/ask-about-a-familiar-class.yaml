@@ -1,5 +1,5 @@
 task: ask-about-a-familiar-class
-outcome: Check which class a peer is talking about and identify an unfamiliar word.
+outcome: Check the day of a class and ask someone to repeat the time.
 level_outcome_refs:
 - manage-simple-social-exchange
 - say-what-you-do-or-like
@@ -13,16 +13,33 @@ lessons:
   - curso
   - palabra
   - lunes
+  - mes-agosto
+  - mes-septiembre
   exercises:
   - type: presentation
     presentation_concepts:
     - escuela
-    - clase
-    - curso
-    - palabra
     id: ex_db3dda5f
-    explanation: Escuela is a school, clase a class meeting, curso a set of lessons, and palabra a word.
-    annotated_text: '[La escuela](concept:escuela). [La clase](concept:clase). [El curso](concept:curso). [La palabra](concept:palabra).'
+    explanation: Escuela is a school, the place where you study.
+    annotated_text: '[La [escuela](concept:escuela)](concept:articulo-def-la).'
+  - type: presentation
+    presentation_concepts:
+    - clase
+    id: ex_db3dda5f_1
+    explanation: Clase can refer to a particular session, such as Monday’s class.
+    annotated_text: '[La [clase](concept:clase)](concept:articulo-def-la).'
+  - type: presentation
+    presentation_concepts:
+    - curso
+    id: ex_db3dda5f_2
+    explanation: A curso is a whole course. It can include many classes.
+    annotated_text: '[El [curso](concept:curso)](concept:articulo-def-el).'
+  - type: presentation
+    presentation_concepts:
+    - palabra
+    id: ex_db3dda5f_3
+    explanation: Una palabra is one word. Use it when you want to ask about something you heard.
+    annotated_text: '[La [palabra](concept:palabra)](concept:articulo-def-la).'
   - type: utterance
     id: ex_7a3456c8
     annotated_text: ¿[El curso](concept:curso)? [No entiendo.](concept:no-entiendo)
@@ -34,54 +51,52 @@ lessons:
     annotated_text: '[El lunes](concept:lunes).'
   - type: utterance
     id: ex_lunes_utt
-    annotated_text: ¿[La clase](concept:clase)? [El lunes](concept:lunes).
-- type: role_play
-  role_play:
-    title: ¿De qué clase hablamos?
-    setting: A classmate mentions a course and a word you did not catch. Ask them to repeat which class they mean.
-    character_name: Jimena
-    character_role: classmate
-    partner_instructions: Mention one course with a simple name. Repeat one word slowly and let the learner check what they heard.
-    register: informal
-    opening_question: Hola.
-    annotated_text: '[Hola.](concept:hola)'
-    goals:
-    - Check which class or course your peer means.
-    - Ask them to repeat an unfamiliar word.
-    example_scenario:
-      id: S-RP-ASK-ABOUT-A-FAMILIAR-CLASS
-      title: ''
-      setting: A classmate mentions a course and a word you did not catch. Ask them to repeat which class they mean.
-      turns:
-      - role: interlocutor
-        text: Hola.
-        annotated_text: '[Hola.](concept:hola)'
-        concept_occurrences: []
-      - role: learner
-        expect: Hola. ¿La clase?
-        expect_annotated_text: '[Hola.](concept:hola) ¿[La clase](concept:clase)?'
-        concept_occurrences: []
-        achieved_goals:
-        - Check which class or course your peer means.
-      - role: interlocutor
-        text: Sí. El curso. El lunes.
-        annotated_text: '[Sí](concept:afirm-si). [El curso](concept:curso). [El lunes](concept:lunes).'
-        concept_occurrences: []
-      - role: learner
-        expect: ¿Me lo repite, por favor?
-        expect_annotated_text: '[¿Me lo repite, por favor?](concept:repita)'
-        concept_occurrences: []
-        achieved_goals:
-        - Ask them to repeat an unfamiliar word.
-      - role: interlocutor
-        text: El curso. La escuela.
-        annotated_text: '[El curso](concept:curso). [La escuela](concept:escuela).'
-        concept_occurrences: []
-      - role: learner
-        expect: Muchas gracias.
-        expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
-        concept_occurrences: []
-      - role: interlocutor
-        text: De nada. Hasta luego.
-        annotated_text: '[De nada.](concept:de-nada) [Hasta luego.](concept:hasta-luego)'
-        concept_occurrences: []
+    annotated_text: '[El lunes](concept:lunes). [¿A qué hora?](concept:a-que-hora)'
+  - type: utterance
+    id: ex_use_61_4
+    annotated_text: ¿[Dónde está [la [escuela](concept:escuela)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_61_5
+    annotated_text: ¿[Esta [palabra](concept:palabra)](concept:dem-esta)?
+  - type: presentation
+    presentation_concepts:
+    - mes-agosto
+    id: ex_vp_mes_fa1
+    explanation: Agosto is August. The stress falls on gos.
+    annotated_text: '[Agosto](concept:mes-agosto).'
+  - type: presentation
+    presentation_concepts:
+    - mes-septiembre
+    id: ex_vp_mes_fa1_1
+    explanation: Septiembre means September. The stress falls on tiem.
+    annotated_text: '[Septiembre](concept:mes-septiembre).'
+  - type: utterance
+    id: ex_vp_course_month
+    annotated_text: ¿[Septiembre](concept:mes-septiembre)? [No](concept:neg-no). [Agosto](concept:mes-agosto).
+  - type: utterance
+    id: ex_check_61_0
+    annotated_text: '[Agosto](concept:mes-agosto). [El lunes](concept:lunes) [a las [dos](concept:numero-2)](concept:a-las-hora).'
+  - type: utterance
+    id: ex_check_61_1
+    annotated_text: '[Septiembre](concept:mes-septiembre). [El lunes](concept:lunes) [a las [tres](concept:numero-3)](concept:a-las-hora).'
+- type: perform
+  scenario:
+    id: S-RP-ASK-ABOUT-A-FAMILIAR-CLASS
+    setting: At the course desk, check whether class is on Monday. Ask the receptionist to repeat the time.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[El [curso](concept:curso)](concept:articulo-def-el)?
+    - role: learner
+      expect_annotated_text: '[Sí](concept:afirm-si). ¿[El lunes](concept:lunes)?'
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si).'
+    - role: learner
+      expect_annotated_text: '[¿A qué hora?](concept:a-que-hora)'
+    - role: interlocutor
+      annotated_text: '[A las [ocho](concept:numero-8)](concept:a-las-hora).'
+    - role: learner
+      expect_annotated_text: '[¿Me lo repite, por favor?](concept:repita)'
+    - role: interlocutor
+      annotated_text: '[A las [ocho](concept:numero-8)](concept:a-las-hora).'
+    - role: learner
+      expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias)'

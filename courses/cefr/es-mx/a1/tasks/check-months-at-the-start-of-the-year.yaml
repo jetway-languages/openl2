@@ -1,5 +1,5 @@
 task: check-months-at-the-start-of-the-year
-outcome: Identify January or February in a simple calendar exchange.
+outcome: Choose a month for a course and check the class time on a schedule.
 level_outcome_refs:
 - navigate-places-and-times
 - understand-basic-practical-information
@@ -10,6 +10,8 @@ lessons:
   concepts:
   - mes-enero
   - mes-febrero
+  - mes-octubre
+  - mes-noviembre
   exercises:
   - type: presentation
     presentation_concepts:
@@ -20,57 +22,97 @@ lessons:
     annotated_text: '[Enero](concept:mes-enero). [Febrero](concept:mes-febrero).'
   - type: utterance
     id: ex_8d51a023
-    annotated_text: '[Enero](concept:mes-enero). [¿Es correcto?](concept:es-correcto)'
+    annotated_text: ¿[Enero](concept:mes-enero)? [¿A qué hora?](concept:a-que-hora)
   - type: utterance
     id: ex_feb_utt
-    annotated_text: '[Febrero](concept:mes-febrero). [¿Es correcto?](concept:es-correcto)'
+    annotated_text: '[Febrero](concept:mes-febrero). [A las [ocho](concept:numero-8)](concept:a-las-hora).'
+  - type: presentation
+    presentation_concepts:
+    - mes-octubre
+    id: ex_vp_mes_fa1_2
+    explanation: Octubre means October. Say the c before the t.
+    annotated_text: '[Octubre](concept:mes-octubre).'
+  - type: presentation
+    presentation_concepts:
+    - mes-noviembre
+    id: ex_vp_mes_fa2
+    explanation: Noviembre means November. Listen for the stressed syllable viem.
+    annotated_text: ¿[Noviembre](concept:mes-noviembre)?
+  - type: utterance
+    id: ex_vp_check_october
+    annotated_text: '[Octubre](concept:mes-octubre). [¿Es correcto?](concept:es-correcto)'
+  - type: utterance
+    id: ex_check_amount_or_month_67
+    annotated_text: '[Noviembre](concept:mes-noviembre). [¿A qué hora?](concept:a-que-hora)'
 - type: role_play
   role_play:
     title: Una fecha para el taller
-    setting: You are booking a place in a workshop listed early in the year. Check which month the organizer means.
+    setting: You can take a course in January or February. Choose the month and ask what time class starts.
     character_name: Alicia
     character_role: workshop organizer
-    partner_instructions: Offer dates in January and February. Repeat the month separately if asked.
+    partner_instructions: Offer January first. February is available too. Check if Monday works. The January class starts at nine and the February one at eight. Give the time when asked.
     register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    opening_question: ¿Enero?
+    annotated_text: ¿[Enero](concept:mes-enero)?
     goals:
-    - Identify the two offered months.
-    - Confirm one.
+    - Choose a month for the course.
+    - Ask what time the class starts.
     example_scenario:
       id: S-RP-CHECK-MONTHS-AT-THE-START-OF-THE-YEAR
       title: ''
-      setting: You are booking a place in a workshop listed early in the year. Check which month the organizer means.
+      setting: You can take a course in January or February. Choose the month and ask what time class starts.
       turns:
       - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
+        text: ¿Enero?
+        annotated_text: ¿[Enero](concept:mes-enero)?
         concept_occurrences: []
       - role: learner
-        expect: Buenos días. El curso.
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [El curso](concept:curso).'
-        concept_occurrences: []
-      - role: interlocutor
-        text: Enero. Febrero.
-        annotated_text: '[Enero](concept:mes-enero). [Febrero](concept:mes-febrero).'
-        concept_occurrences: []
-      - role: learner
-        expect: Enero. Febrero.
-        expect_annotated_text: '[Enero](concept:mes-enero). [Febrero](concept:mes-febrero).'
+        expect: No. Febrero.
+        expect_annotated_text: '[No](concept:neg-no). [Febrero](concept:mes-febrero).'
         concept_occurrences: []
         achieved_goals:
-        - Identify the two offered months.
+        - Choose a month for the course.
       - role: interlocutor
-        text: ¿Cuál de los dos?
-        annotated_text: '[¿Cuál de los dos?](concept:cual)'
+        text: ¿El lunes?
+        annotated_text: ¿[El lunes](concept:lunes)?
         concept_occurrences: []
       - role: learner
-        expect: Febrero. ¿Es correcto?
-        expect_annotated_text: '[Febrero](concept:mes-febrero). [¿Es correcto?](concept:es-correcto)'
+        expect: Sí. ¿A qué hora?
+        expect_annotated_text: '[Sí](concept:afirm-si). [¿A qué hora?](concept:a-que-hora)'
         concept_occurrences: []
         achieved_goals:
-        - Confirm one.
+        - Ask what time the class starts.
       - role: interlocutor
-        text: Sí. Febrero.
-        annotated_text: '[Sí](concept:afirm-si). [Febrero](concept:mes-febrero).'
+        text: A las ocho.
+        annotated_text: '[A las [ocho](concept:numero-8)](concept:a-las-hora).'
         concept_occurrences: []
+- type: reading
+  name: horario-de-otono
+  title: El curso de música
+  instructions: A music school offers a new course each month. Check the timetable for the later sessions.
+  passage:
+    annotated_text: '[Septiembre](concept:mes-septiembre): [El lunes](concept:lunes) [a las [ocho](concept:numero-8)](concept:a-las-hora).
+
+      [Octubre](concept:mes-octubre): [El martes](concept:martes) [a las [cinco](concept:numero-5)](concept:a-las-hora).
+
+      [Noviembre](concept:mes-noviembre): [El sábado](concept:sabado) [a las [nueve](concept:numero-9)](concept:a-las-hora).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: q1
+    question:
+      text: Which month works if you can only come on weekends?
+      concept_occurrences: []
+    reference_answer:
+      text: November.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: q2
+    question:
+      text: What day and time is the October class?
+      concept_occurrences: []
+    reference_answer:
+      text: Tuesday at five.
+      concept_occurrences: []

@@ -1,16 +1,15 @@
 task: check-a-payment-in-hundreds
-outcome: Distinguish a quoted amount of one, two, or three hundred pesos.
+outcome: Check a price in hundreds of pesos and ask if the seller has change.
 level_outcome_refs:
 - handle-a-simple-transaction
 - understand-basic-practical-information
 register: formal
 lessons:
 - type: core
-  title: Trescientos. ¿Es correcto?
+  title: ¿Tiene cambio?
   concepts:
   - numero-100
   - numero-200
-  - numero-300
   - billete
   - caja-registradora
   - terminal-pago
@@ -18,77 +17,59 @@ lessons:
   - type: presentation
     presentation_concepts:
     - numero-100
-    - numero-200
-    - numero-300
-    - billete
     id: ex_966d8e23
-    explanation: Cien means 100 when it stands alone. Doscientos and trescientos give amounts of two or three hundred. Billete is a banknote.
-    annotated_text: '[Cien](concept:numero-100). [Doscientos](concept:numero-200). [Trescientos](concept:numero-300). [El billete](concept:billete).'
-  - type: utterance
-    id: ex_b0d07ead
-    annotated_text: '[Trescientos](concept:numero-300). [¿Es correcto?](concept:es-correcto)'
+    explanation: Use cien for exactly one hundred.
+    annotated_text: '[[Cien](concept:numero-100) [pesos](concept:peso)](concept:cardinal-nombre-plural).'
+  - type: presentation
+    presentation_concepts:
+    - numero-200
+    id: ex_966d8e23_1
+    explanation: Doscientos means two hundred. The ending matches the masculine plural pesos.
+    annotated_text: '[[Doscientos](concept:numero-200) [pesos](concept:peso)](concept:cardinal-nombre-plural).'
+  - type: presentation
+    presentation_concepts:
+    - billete
+    id: ex_966d8e23_3
+    explanation: A billete is a banknote.
+    annotated_text: '[Un [billete](concept:billete)](concept:articulo-ind-un).'
   - type: presentation
     presentation_concepts:
     - caja-registradora
     id: ex_ebf95109
-    explanation: Caja registradora is the cash register, and terminal is the card reader.
+    explanation: La caja registradora is the machine that records the sale.
     annotated_text: '[La caja registradora](concept:caja-registradora).'
   - type: presentation
     presentation_concepts:
     - terminal-pago
     id: ex_6f55771e
-    explanation: Caja registradora is the cash register, and terminal is the card reader.
+    explanation: La terminal is the card reader you use to pay.
     annotated_text: '[La terminal](concept:terminal-pago).'
   - type: utterance
     id: ex_d6d39026
     annotated_text: ¿[La terminal](concept:terminal-pago)?
-- type: role_play
-  role_play:
-    title: Un pago en efectivo
-    setting: A seller gives you a round total. Repeat it back before you hand over the payment.
-    character_name: Nidia
-    character_role: cashier
-    partner_instructions: Name an amount of 100, 200, or 300 pesos. If the learner is unsure, repeat the number only, then confirm the payment method.
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Identify the price.
-    - Confirm the amount before paying.
-    example_scenario:
-      id: S-RP-CHECK-A-PAYMENT-IN-HUNDREDS
-      title: ''
-      setting: A seller gives you a round total. Repeat it back before you hand over the payment.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-        concept_occurrences: []
-      - role: learner
-        expect: Buenos días. ¿Cuánto es?
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [¿Cuánto es?](concept:cuanto-es)'
-        concept_occurrences: []
-      - role: interlocutor
-        text: Doscientos.
-        annotated_text: '[Doscientos](concept:numero-200).'
-        concept_occurrences: []
-      - role: learner
-        expect: ¿Doscientos?
-        expect_annotated_text: ¿[Doscientos](concept:numero-200)?
-        concept_occurrences: []
-        achieved_goals:
-        - Identify the price.
-      - role: interlocutor
-        text: Sí. Doscientos.
-        annotated_text: '[Sí](concept:afirm-si). [Doscientos](concept:numero-200).'
-        concept_occurrences: []
-      - role: learner
-        expect: Doscientos. En efectivo.
-        expect_annotated_text: '[Doscientos](concept:numero-200). [En efectivo.](concept:en-efectivo)'
-        concept_occurrences: []
-        achieved_goals:
-        - Confirm the amount before paying.
-      - role: interlocutor
-        text: Muchas gracias. Buen día.
-        annotated_text: '[Muchas gracias.](concept:muchas-gracias) [Buen día.](concept:buen-dia)'
-        concept_occurrences: []
+  - type: utterance
+    id: ex_use_74_8
+    annotated_text: ¿[Doscientos](concept:numero-200)? [¿Tiene cambio?](concept:tiene-cambio)
+  - type: utterance
+    id: ex_use_74_7
+    annotated_text: ¿[Dónde está [la [caja registradora](concept:caja-registradora)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_74_8_transfer
+    annotated_text: ¿[Ese [billete](concept:billete)](concept:dem-ese)?
+- type: perform
+  scenario:
+    id: S-RP-CHECK-A-PAYMENT-IN-HUNDREDS
+    setting: You have a 200-peso bill. Check the total and ask about change before you pay.
+    turns:
+    - role: interlocutor
+      annotated_text: '[[Cien](concept:numero-100) [pesos](concept:peso)](concept:cardinal-nombre-plural).'
+    - role: learner
+      expect_annotated_text: ¿[Cien](concept:numero-100)?
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si).'
+    - role: learner
+      expect_annotated_text: '[¿Tiene cambio?](concept:tiene-cambio)'
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si).'
+    - role: learner
+      expect_annotated_text: '[Gracias.](concept:gracias)'

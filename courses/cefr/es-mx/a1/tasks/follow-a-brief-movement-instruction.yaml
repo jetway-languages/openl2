@@ -1,12 +1,12 @@
 task: follow-a-brief-movement-instruction
-outcome: Distinguish two movement instructions and check which one applies to you.
+outcome: Find out where to get on a bus.
 level_outcome_refs:
 - navigate-places-and-times
 - understand-basic-practical-information
 register: formal
 lessons:
 - type: core
-  title: Bajar. ¿Me lo repite, por favor?
+  title: ¿Puedo bajar aquí?
   concepts:
   - entrar
   - salir
@@ -39,45 +39,30 @@ lessons:
     annotated_text: '[Bajar](concept:bajar-transporte).'
   - type: utterance
     id: ex_53da30b9
-    annotated_text: '[Bajar](concept:bajar-transporte). [¿Me lo repite, por favor?](concept:repita)'
-- type: role_play
-  role_play:
-    title: ¿Subir o bajar?
-    setting: You are talking to an attendant about getting to your stop. Check whether you should get on here or get off at the next stop.
-    character_name: Jorge
-    character_role: transport attendant
-    partner_instructions: Give a short direction to board or get off and one indication of place. Let the learner ask for the action to be repeated.
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Identify the movement requested.
-    - Check where to do it.
-    example_scenario:
-      id: S-RP-FOLLOW-A-BRIEF-MOVEMENT-INSTRUCTION
-      setting: You are talking to an attendant about getting to your stop. Check whether you should get on here or get off at the next stop.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-      - role: learner
-        expect: Disculpe. ¿Dónde está la parada?
-        expect_annotated_text: '[Disculpe.](concept:disculpe) ¿Dónde está [la parada](concept:parada-transporte)?'
-      - role: interlocutor
-        text: Subir. La parada.
-        annotated_text: '[Subir](concept:subir-transporte). [La parada](concept:parada-transporte).'
-      - role: learner
-        expect: ¿Me lo repite, por favor?
-        expect_annotated_text: '[¿Me lo repite, por favor?](concept:repita)'
-      - role: interlocutor
-        text: Bajar. La parada.
-        annotated_text: '[Bajar](concept:bajar-transporte). [La parada](concept:parada-transporte).'
-      - role: learner
-        expect: Bajar. ¿Aquí?
-        expect_annotated_text: '[Bajar](concept:bajar-transporte). ¿[Aquí](concept:aqui)?'
-        achieved_goals:
-        - Identify the movement requested.
-        - Check where to do it.
-      - role: interlocutor
-        text: No. Allá.
-        annotated_text: '[No](concept:neg-no). [Allá](concept:alla).'
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [bajar](concept:bajar-transporte)](concept:poder-infinitivo) [aquí](concept:aqui)?
+  - type: utterance
+    id: ex_use_86_5
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [entrar](concept:entrar)](concept:poder-infinitivo)?
+  - type: utterance
+    id: ex_use_86_6
+    annotated_text: '[[Voy](concept:voy-presente) a [salir](concept:salir)](concept:ir-a-plan).'
+  - type: utterance
+    id: ex_use_86_7
+    annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [subir](concept:subir-transporte)](concept:poder-infinitivo)?
+- type: perform
+  scenario:
+    id: S-RP-FOLLOW-A-BRIEF-MOVEMENT-INSTRUCTION
+    setting: You want to get on a bus. The driver points to another door. Check where you can get on.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: '[Disculpe.](concept:disculpe) ¿[[[Puedo](concept:poder)](concept:puedo-presente) [subir](concept:subir-transporte)](concept:poder-infinitivo) [aquí](concept:aqui)?'
+    - role: interlocutor
+      annotated_text: '[No](concept:neg-no), [allá](concept:alla).'
+    - role: learner
+      expect_annotated_text: ¿[[[Puedo](concept:poder)](concept:puedo-presente) [subir](concept:subir-transporte)](concept:poder-infinitivo) [allá](concept:alla)?
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si).'
+    - role: learner
+      expect_annotated_text: '[Gracias.](concept:gracias)'

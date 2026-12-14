@@ -1,5 +1,5 @@
 task: check-if-a-place-is-free-to-enter
-outcome: Check whether a place is open to visitors and whether there is an entry fee.
+outcome: Find the public entrance to a building and ask if you need to pay.
 level_outcome_refs:
 - navigate-places-and-times
 - understand-basic-practical-information
@@ -12,58 +12,64 @@ lessons:
   - publico-adjective
   - privado
   - persona
+  - entrada
   exercises:
   - type: presentation
     presentation_concepts:
     - gratis
-    - publico-adjective
-    - privado
-    - persona
     id: ex_3759b825
-    explanation: Gratis means free of charge. Público is open to the public and privado is restricted. Persona is a person.
-    annotated_text: '[Gratis](concept:gratis). [Público](concept:publico-adjective). [Privado](concept:privado). [La persona](concept:persona).'
+    explanation: Gratis means free of charge.
+    annotated_text: '[Gratis](concept:gratis).'
+  - type: presentation
+    presentation_concepts:
+    - publico-adjective
+    id: ex_3759b825_1
+    explanation: Público can describe a place open to everyone.
+    annotated_text: '[[El [parque](concept:parque)](concept:articulo-def-el) [público](concept:publico-adjective)](concept:acuerdo-adj-masc-sing).'
+  - type: presentation
+    presentation_concepts:
+    - privado
+    id: ex_3759b825_2
+    explanation: Privado means private. Here it describes a private apartment.
+    annotated_text: '[[El [departamento](concept:departamento)](concept:articulo-def-el) [privado](concept:privado)](concept:acuerdo-adj-masc-sing).'
+  - type: presentation
+    presentation_concepts:
+    - persona
+    id: ex_3759b825_3
+    explanation: Persona means person. It takes la even when you’re talking about a man.
+    annotated_text: '[La [persona](concept:persona)](concept:articulo-def-la).'
   - type: utterance
     id: ex_50452f24
     annotated_text: '[Gratis](concept:gratis). [¿Es correcto?](concept:es-correcto)'
-- type: role_play
-  role_play:
-    title: ¿La entrada es gratis?
-    setting: There are two rooms at an event. Find out which is open to visitors and whether it costs anything to enter.
-    character_name: Aldo
-    character_role: attendant
-    partner_instructions: Clearly describe one public room and one restricted room. Give a brief answer about the admission price if asked.
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Identify which room is open to the public.
-    - Confirm whether entry is free.
-    example_scenario:
-      id: S-RP-CHECK-IF-A-PLACE-IS-FREE-TO-ENTER
-      setting: There are two rooms at an event. Find out which is open to visitors and whether it costs anything to enter.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-      - role: learner
-        expect: Disculpe. ¿Dónde está la sala?
-        expect_annotated_text: '[Disculpe.](concept:disculpe) ¿Dónde está [la sala](concept:sala)?'
-      - role: interlocutor
-        text: Esta sala. Abierto al público.
-        annotated_text: Esta [sala](concept:sala). [Abierto al público.](concept:abierto-al-publico)
-      - role: learner
-        expect: ¿Esta sala?
-        expect_annotated_text: ¿Esta [sala](concept:sala)?
-        achieved_goals:
-        - Identify which room is open to the public.
-      - role: interlocutor
-        text: Sí. Gratis.
-        annotated_text: '[Sí](concept:afirm-si). [Gratis](concept:gratis).'
-      - role: learner
-        expect: Gratis. Muchas gracias.
-        expect_annotated_text: '[Gratis](concept:gratis). [Muchas gracias.](concept:muchas-gracias)'
-        achieved_goals:
-        - Confirm whether entry is free.
-      - role: interlocutor
-        text: Sí. De nada.
-        annotated_text: '[Sí](concept:afirm-si). [De nada.](concept:de-nada)'
+  - type: presentation
+    presentation_concepts:
+    - entrada
+    id: ex_use_82_2
+    explanation: At a public building, look for entrada to find the way in. You can check by pointing and asking ¿La entrada?
+    annotated_text: ¿[La [entrada](concept:entrada)](concept:articulo-def-la)?
+  - type: utterance
+    id: ex_use_82_6
+    annotated_text: ¿[Una [persona](concept:persona)](concept:articulo-ind-una)?
+  - type: utterance
+    id: ex_recall_82_7
+    annotated_text: ¿[[El [parque](concept:parque)](concept:articulo-def-el) [privado](concept:privado)](concept:acuerdo-adj-masc-sing)?
+  - type: utterance
+    id: ex_recall_82_8
+    annotated_text: ¿[[El [edificio](concept:edificio)](concept:articulo-def-el) [público](concept:publico-adjective)](concept:acuerdo-adj-masc-sing)?
+- type: perform
+  scenario:
+    id: S-RP-CHECK-IF-A-PLACE-IS-FREE-TO-ENTER
+    setting: You see a sign saying the building is open to the public. Find out where to go in and ask about the entry fee.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: '[Disculpe.](concept:disculpe) ¿[Dónde está [la [entrada](concept:entrada)](concept:articulo-def-la)](concept:donde-esta-referente)?'
+    - role: interlocutor
+      annotated_text: '[Está [aquí](concept:aqui)](concept:esta-adverbio-locativo). [Abierto al público.](concept:abierto-al-publico)'
+    - role: learner
+      expect_annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta)'
+    - role: interlocutor
+      annotated_text: '[Gratis](concept:gratis).'
+    - role: learner
+      expect_annotated_text: '[Gracias.](concept:gracias)'

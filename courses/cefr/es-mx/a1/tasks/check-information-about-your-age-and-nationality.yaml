@@ -6,22 +6,39 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: ¿La nacionalidad? ¿Es correcto?
+  title: ¿Su edad?
   concepts:
   - edad
   - nacionalidad
   - profesion
   - domicilio
+  - numero-21
+  - numero-22
   exercises:
   - type: presentation
     presentation_concepts:
     - edad
-    - nacionalidad
-    - profesion
-    - domicilio
     id: ex_b9490094
-    explanation: Edad is age, nacionalidad is nationality, profesión is occupation, and domicilio is your address of residence.
-    annotated_text: '[La edad](concept:edad). [La nacionalidad](concept:nacionalidad). [La profesión](concept:profesion). [El domicilio](concept:domicilio).'
+    explanation: Edad is age. On a form, enter the number of years.
+    annotated_text: '[La edad](concept:edad).'
+  - type: presentation
+    presentation_concepts:
+    - nacionalidad
+    id: ex_b9490094_1
+    explanation: Nacionalidad means nationality. A form may ask you to choose a country.
+    annotated_text: '[La nacionalidad](concept:nacionalidad).'
+  - type: presentation
+    presentation_concepts:
+    - profesion
+    id: ex_b9490094_2
+    explanation: Profesión is your occupation, the kind of work you do.
+    annotated_text: '[La profesión](concept:profesion).'
+  - type: presentation
+    presentation_concepts:
+    - domicilio
+    id: ex_b9490094_3
+    explanation: Domicilio means your home address on a form.
+    annotated_text: '[El domicilio](concept:domicilio).'
   - type: utterance
     id: ex_8e570575
     annotated_text: ¿[Su [nacionalidad](concept:nacionalidad)](concept:pos-su)?
@@ -31,23 +48,34 @@ lessons:
   - type: utterance
     id: ex_use_60_3
     annotated_text: ¿[Su [profesión](concept:profesion)](concept:pos-su)?
+  - type: presentation
+    presentation_concepts:
+    - numero-21
+    - numero-22
+    id: ex_a1f108da
+    explanation: Twenty-one and twenty-two each take one word. Write an accent on the last syllable of veintidós.
+    annotated_text: '[Veintiuno](concept:numero-21). [Veintidós](concept:numero-22).'
+  - type: utterance
+    id: ex_use_60_8
+    annotated_text: '[Veintiuno](concept:numero-21). [¿Es correcto?](concept:es-correcto)'
+  - type: utterance
+    id: ex_use_60_9
+    annotated_text: '[No](concept:neg-no). [Veintidós](concept:numero-22).'
 - type: perform
   scenario:
     id: S-RP-CHECK-INFORMATION-ABOUT-YOUR-AGE-AND-NATIONALITY
-    setting: The clerk checks your registration form. You’re twenty and from Mexico. Give your age and check which field comes next.
+    setting: A clerk is checking your registration. You’re twenty and from Mexico. Give your age and confirm your country.
     turns:
     - role: interlocutor
       annotated_text: ¿[Su [edad](concept:edad)](concept:pos-su)?
     - role: learner
       expect_annotated_text: '[Veinte](concept:numero-20).'
     - role: interlocutor
-      annotated_text: ¿[Su [nacionalidad](concept:nacionalidad)](concept:pos-su)?
+      annotated_text: ¿[México](concept:mexico-pais)?
     - role: learner
-      expect_annotated_text: ¿[Aquí](concept:aqui)?
+      expect_annotated_text: '[Sí](concept:afirm-si).'
     - role: interlocutor
-      annotated_text: '[Sí](concept:afirm-si).'
-    - role: learner
-      expect_annotated_text: '[Gracias.](concept:gracias)'
+      annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
 - type: writing
   name: complete-two-registration-fields
   title: Datos para inscribirse

@@ -6,7 +6,7 @@ level_outcome_refs:
 register: informal
 lessons:
 - type: core
-  title: Mi madre. Mi padre.
+  title: Mi familia
   concepts:
   - madre
   - padre
@@ -18,15 +18,30 @@ lessons:
   - type: presentation
     presentation_concepts:
     - madre
-    - padre
-    - nina
-    - nino
     id: ex_954b0a6f
-    explanation: Madre and padre name parents. Niña and niño name children, with the ending indicating the form used.
-    annotated_text: '[La madre](concept:madre). [El padre](concept:padre). [La niña](concept:nina). [El niño](concept:nino).'
+    explanation: Madre means mother. Mamá is more familiar.
+    annotated_text: '[La madre](concept:madre).'
+  - type: presentation
+    presentation_concepts:
+    - padre
+    id: ex_954b0a6f_1
+    explanation: Padre means father. Papá is more familiar.
+    annotated_text: '[El padre](concept:padre).'
+  - type: presentation
+    presentation_concepts:
+    - nina
+    id: ex_954b0a6f_2
+    explanation: Niña means girl. Listen for the ñ in the middle.
+    annotated_text: '[La niña](concept:nina).'
+  - type: presentation
+    presentation_concepts:
+    - nino
+    id: ex_954b0a6f_3
+    explanation: Niño means boy. The ending changes to o.
+    annotated_text: '[El niño](concept:nino).'
   - type: utterance
     id: ex_2d52bc52
-    annotated_text: '[Mi](concept:pos-mi) [madre](concept:madre). [Mi](concept:pos-mi) [padre](concept:padre).'
+    annotated_text: ¿[Tu [padre](concept:padre)](concept:pos-tu)?
   - type: presentation
     presentation_concepts:
     - familia
@@ -41,54 +56,26 @@ lessons:
     annotated_text: '[El hijo](concept:hijo).'
   - type: utterance
     id: ex_0a65e583
-    annotated_text: '[Mi](concept:pos-mi) [hijo](concept:hijo). [Mi](concept:pos-mi) [familia](concept:familia).'
-- type: role_play
-  role_play:
-    title: Otra foto de la familia
-    setting: Show a friend a real or made-up family picture. Identify a parent and a child in the picture.
-    character_name: Eva
-    character_role: friend
-    partner_instructions: Ask who two people are and let the learner use short family labels. If they do not want to share personal details, use a made-up scene.
-    register: informal
-    opening_question: Hola.
-    annotated_text: '[Hola.](concept:hola)'
-    goals:
-    - Name a familiar family relationship.
-    - Identify an adult and a child.
-    example_scenario:
-      id: S-RP-IDENTIFY-A-PARENT-OR-CHILD-IN-A-PHOTO
-      title: ''
-      setting: Show a friend a real or made-up family picture. Identify a parent and a child in the picture.
-      turns:
-      - role: interlocutor
-        text: Hola.
-        annotated_text: '[Hola.](concept:hola)'
-        concept_occurrences: []
-      - role: learner
-        expect: Hola. ¿Qué tal?
-        expect_annotated_text: '[Hola.](concept:hola) [¿Qué tal?](concept:que-tal)'
-        concept_occurrences: []
-      - role: interlocutor
-        text: ¿Ella?
-        annotated_text: ¿[Ella](concept:pron-ella)?
-        concept_occurrences: []
-      - role: learner
-        expect: La madre. El padre.
-        expect_annotated_text: '[La madre](concept:madre). [El padre](concept:padre).'
-        concept_occurrences: []
-        achieved_goals:
-        - Name a familiar family relationship.
-      - role: interlocutor
-        text: ¿El niño?
-        annotated_text: ¿[El niño](concept:nino)?
-        concept_occurrences: []
-      - role: learner
-        expect: Un niño. La madre.
-        expect_annotated_text: '[Un](concept:numero-1) [niño](concept:nino). [La madre](concept:madre).'
-        concept_occurrences: []
-        achieved_goals:
-        - Identify an adult and a child.
-      - role: interlocutor
-        text: Muchas gracias.
-        annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
-        concept_occurrences: []
+    annotated_text: '[Mi [hijo](concept:hijo)](concept:pos-mi).'
+  - type: utterance
+    id: ex_use_80_5
+    annotated_text: ¿[Tu [familia](concept:familia)](concept:pos-tu)?
+  - type: utterance
+    id: ex_recall_80_9
+    annotated_text: ¿[Dónde está [la [niña](concept:nina)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_recall_80_10
+    annotated_text: ¿[Dónde está [el [niño](concept:nino)](concept:articulo-def-el)](concept:donde-esta-referente)?
+- type: perform
+  scenario:
+    id: S-RP-IDENTIFY-A-PARENT-OR-CHILD-IN-A-PHOTO
+    setting: Show a friend a photo of your mother and your son. Your friend thinks the boy is your brother.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[Tu [madre](concept:madre)](concept:pos-tu)?
+    - role: learner
+      expect_annotated_text: '[Sí](concept:afirm-si).'
+    - role: interlocutor
+      annotated_text: ¿[Tu [hermano](concept:hermano)](concept:pos-tu)?
+    - role: learner
+      expect_annotated_text: '[No](concept:neg-no), [mi [hijo](concept:hijo)](concept:pos-mi).'
