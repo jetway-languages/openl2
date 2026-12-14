@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections import Counter, defaultdict
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from dataclasses import field as dc_field
@@ -522,6 +523,13 @@ def resolve_practice_segments_for_ref(
             if max(b.end for b in match.bindings) <= start or min(b.start for b in match.bindings) >= end:
                 continue
         chosen = [b for b in match.bindings if b.role in practice_roles] or match.bindings
+        # A noisy parse can attach a greeting to the next verb as its object
+        # ("Hoi. Spreek je Nederlands?"). Do not infer a practice span across
+        # a sentence break. An explicit annotation can still join the parts.
+        if hint_span is None and len(chosen) > 1:
+            phrase = plain_text[min(b.start for b in chosen):max(b.end for b in chosen)]
+            if re.search(r"[。！？]|[.!?]\s+", phrase):
+                continue
         segments = _merge_adjacent_segments(plain_text, [(b.start, b.end) for b in chosen])
         if hint_span is not None:
             segments = _include_bound_endings(segments, analysis, hint_span, {b.start for b in match.bindings})
@@ -1086,6 +1094,11 @@ def _recall_words(text: str) -> str:
     return re.sub(r"[^\w]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
 
 
+def _practice_words(row: _RecallExample) -> str:
+    exercise = row[0]
+    return _recall_words(_plain(exercise.text, exercise.annotated_text))
+
+
 def _practice_examples(
     evidence: dict[str, list[_RecallExample]],
     intro_texts: dict[str, set[str]],
@@ -1097,7 +1110,7 @@ def _practice_examples(
 
     def limitations(row: _RecallExample) -> tuple[bool, ...]:
         exercise, key, option = row
-        words = _recall_words(_plain(exercise.text, exercise.annotated_text))
+        words = _practice_words(row)
         return (
             exercise.type == "presentation", key in before_intro.get(option.ref, []),
             words in intro_texts.get(option.ref, set()), option.visible_answer,
@@ -1134,7 +1147,47 @@ def _practice_examples(
     for ref in sorted(choices, key=lambda k: len(choices[k])):
         if not assign(ref, set()):
             shared.add(ref)
+    if not shared:
+        _spread_practice(choices, selected, set(owners), evidence)
     return selected, shared
+
+
+def _spread_practice(
+    choices: dict[str, dict[tuple[str, str], _RecallExample]],
+    selected: dict[str, _RecallExample],
+    taken: set[tuple[str, str]],
+    evidence: dict[str, list[_RecallExample]],
+) -> None:
+    """Keep useful pairs. Look for another context when a third target uses the same sentence."""
+    uses = Counter(_practice_words(selected[ref]) for ref in choices)
+    if max(uses.values(), default=0) < 3:
+        return
+    answers: dict[str, set[str]] = defaultdict(set)
+    for rows in evidence.values():
+        for _, _, option in rows:
+            if not option.variable_answer and not option.whole_response:
+                answers[_recall_words(option.prompt)].add(_recall_words(option.answer))
+
+    # Try targets with more options first. Never take another target's blank,
+    # trade an explicit link for an inferred one or introduce a competing answer.
+    for ref in sorted(choices, key=lambda key: -len(choices[key])):
+        current = selected[ref]
+        source = _practice_words(current)
+        if uses[source] < 3:
+            continue
+        for blank, row in choices[ref].items():
+            if blank in taken or uses[_practice_words(row)] >= 2:
+                continue
+            option = row[2]
+            if option.source != current[2].source or option.blank_source != current[2].blank_source:
+                continue
+            if not option.variable_answer and len(answers[blank[0]]) > 1:
+                continue
+            taken.add(blank)
+            selected[ref] = row
+            uses[source] -= 1
+            uses[_practice_words(row)] += 1
+            break
 
 
 def _format_surface_coverage_section(
@@ -1282,6 +1335,20 @@ def _format_surface_coverage_section(
         if example.source == "analysis":
             cue += ". Inferred from analysis, verify the runtime target link"
         lines.append(f"  - {origin} `{key}` · {cue}")
+
+    # One good example can illustrate several targets. Show concentrations
+    # only in the answer key so reviewers can try the blanks without hints.
+    sources: dict[str, list[TaskExercise]] = defaultdict(list)
+    for row in selected.values():
+        if row[0].type == "utterance":
+            sources[_practice_words(row)].append(row[0])
+    for group in sources.values():
+        if len(group) >= 3:
+            text = _plain(group[0].text, group[0].annotated_text)
+            lines.append(
+                f"- {len(group)} targets draw on `{text}`. "
+                "Can the learner recall them in another situation?"
+            )
 
     sections = []
     if prompts:

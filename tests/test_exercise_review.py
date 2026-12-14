@@ -737,11 +737,96 @@ def test_distinct_prompts_can_require_reassigning_the_first_example() -> None:
     assert all(f"Practice `{key}`" in review for key in ("all", "word", "two"))
 
 
+@pytest.mark.parametrize("extra", [True, False])
+def test_separate_a_third_target_but_keep_a_useful_pair(extra: bool) -> None:
+    exercises = [
+        {"type": "presentation", "id": "model", "presentation_concepts": ["train", "today", "by"],
+         "annotated_text": "I travel [by](concept:by) [train](concept:train) [today](concept:today).",
+         "explanation": "Say how you plan to travel."},
+        {"type": "utterance", "id": "trip",
+         "annotated_text": "We go [by](concept:by) [train](concept:train) [today](concept:today)."},
+        {"type": "utterance", "id": "ticket", "annotated_text": "Two tickets for [today](concept:today), please."},
+    ]
+    if extra:
+        exercises.append({"type": "utterance", "id": "arrival",
+                          "annotated_text": "When does the [train](concept:train) arrive?"})
+    doc = TaskDocument.model_validate({
+        "task": "trip", "outcome": "Talk about a trip.",
+        "lessons": [{"type": "core", "title": "Travel", "concepts": ["train", "today", "by"], "exercises": exercises}],
+    })
+    targets = [{"ref": f"concept:{key}", "text": key} for key in ("train", "today", "by")]
+    review = preview_task_walkthrough(doc, targets)
+    assert review.count("Practice `trip`") == 2
+    assert ("Practice `arrival`" in review) == extra
+    assert ("Practice `ticket`" in review) != extra
+    assert "Shared practice blank" not in review
+    assert "targets draw on" not in review
+
+
+def test_one_sentence_with_three_distinct_blanks_is_a_review_question() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "trip", "outcome": "Talk about a trip.",
+        "lessons": [{"type": "core", "title": "Travel", "concepts": ["by", "train", "today"], "exercises": [
+            {"type": "presentation", "id": "model", "presentation_concepts": ["by", "train", "today"],
+             "annotated_text": "I travel [by](concept:by) [train](concept:train) [today](concept:today).",
+             "explanation": "Model the phrase."},
+            {"type": "utterance", "id": "plan", "annotated_text": "We go [by](concept:by) [train](concept:train) today."},
+            {"type": "utterance", "id": "check", "annotated_text": "We go by train [today](concept:today)?"},
+        ]}],
+    })
+    targets = [{"ref": f"concept:{key}", "text": key} for key in ("by", "train", "today")]
+    blind, _, key = preview_task_walkthrough(doc, targets).partition("**Targets (")
+    assert "We go by train today" not in blind
+    assert "Shared practice blank" not in key
+    assert key.count("3 targets draw on `We go by train today.`") == 1
+    assert "Practice `check` · `We go by train _____?`" in key
+
+
+def test_variety_cannot_justify_a_cue_or_an_echo() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "buy", "outcome": "Buy fruit.",
+        "lessons": [{"type": "core", "title": "Fruit", "concepts": ["buy", "apples", "red"], "exercises": [
+            {"type": "presentation", "id": "intro", "presentation_concepts": ["buy"],
+             "annotated_text": "I [buy](concept:buy) fruit.", "explanation": "Pay for fruit."},
+            {"type": "presentation", "id": "model", "presentation_concepts": ["red", "apples"],
+             "annotated_text": "These are [red](concept:red) [apples](concept:apples).",
+             "explanation": "Model the phrase."},
+            {"type": "utterance", "id": "both", "annotated_text": "I [buy](concept:buy) [red](concept:red) [apples](concept:apples)."},
+            {"type": "utterance", "id": "cue", "annotated_text": "I buy fruit. You [buy](concept:buy) milk."},
+            {"type": "utterance", "id": "echo", "annotated_text": "I [buy](concept:buy) fruit!"},
+        ]}],
+    })
+    targets = [{"ref": f"concept:{key}", "text": key} for key in ("buy", "apples", "red")]
+    review = preview_task_walkthrough(doc, targets)
+    assert review.count("Practice `both`") == 3
+    assert "Shared practice blank" not in review
+
+
 def test_unspaced_predicate_with_inferred_practice_roles(monkeypatch) -> None:
     exercise = UtteranceExercise(type="utterance", annotated_text="[我想去](concept:want)。")
     monkeypatch.setattr("openl2.courses.exercise_preview.resolve_practice_segments_for_ref", lambda *_a, **_kw: [(1, 2)])
     option, = recall_opportunities(exercise, None)
     assert (option.prompt, option.answer, option.blank_source) == ("我_____去。", "想", "inferred")
+
+
+def test_an_inferred_object_cannot_come_from_the_previous_sentence(monkeypatch) -> None:
+    ref = "concept:verb-object"
+    ctx = ExercisePreviewContext(
+        focus_targets={ref: {"text": "verb and object", "skill": {"type": "syntax"}}},
+        ud_pattern_refs=frozenset({ref}),
+        skill_definitions={ref: SimpleNamespace(pattern="verb -[obj]-> object", practice=["verb", "object"])},
+        analysis_store=SimpleNamespace(resolve=lambda *_: SimpleNamespace(analysis=SimpleNamespace(tokens=[]))),
+    )
+    exercise = UtteranceExercise(type="utterance", text="Hoi. Spreek je Nederlands?")
+    verb = SimpleNamespace(role="verb", start=5, end=11)
+    wrong = SimpleNamespace(role="object", start=0, end=4)
+    right = SimpleNamespace(role="object", start=15, end=25)
+    matches = [SimpleNamespace(bindings=[verb, wrong])]
+    monkeypatch.setattr("openl2.courses.exercise_preview.match_dependencies", lambda *_a, **_kw: matches)
+    assert not recall_opportunities(exercise, ctx)
+    matches.append(SimpleNamespace(bindings=[verb, right]))
+    option, = recall_opportunities(exercise, ctx)
+    assert (option.prompt, option.answer) == ("Hoi. _____ je _____?", "Spreek / Nederlands")
 
 
 def test_inferred_practice_skips_a_formula_and_finds_a_later_use(monkeypatch) -> None:

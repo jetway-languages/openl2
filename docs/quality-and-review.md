@@ -111,6 +111,20 @@ have useful blanks in the same sentence, as in *你住哪间_____？* (屋子)
 and *你住哪间屋_____？* (子). The learner needs to know what the blank
 asks for in each case. Check the proposed meaning cue as well.
 
+Try the exercise again with a different sentence. If the only way to
+practice *meet*, *him* and *there* is *Please meet him there*, a learner
+can get all three right by remembering the line. Give the listener a new
+reason to use a word. After *Please meet him there*, try *Thomas is at the
+station. Can you call him?*
+
+When three or more targets draw on one sentence, the walkthrough looks
+for another usable example in the lesson. It points out remaining groups
+in the answer key. Some short exchanges work well as a unit. Read the
+whole exchange and check what each blank asks for. In Spanish, *la camisa
+blanca* lets a learner practice the feminine ending. *La camisa azul*
+shows a second kind of adjective. Swapping one example for the other
+changes what the learner has to recall.
+
 Read the examples in order. A learner who sees *I lost my card* while
 learning *lost* may still be waiting to learn *card*. The walkthrough
 points to earlier presentations that use the target as context. An
