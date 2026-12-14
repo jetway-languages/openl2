@@ -1,44 +1,48 @@
 # French course review
 
-The review covers the 187 authored tasks and 11 optional vocabulary packs in the French CEFR course. The current B1 material covers 14 tasks. Its results describe that sequence and its eight declared outcomes.
+The review covers 187 authored tasks and 11 optional vocabulary packs in the [French course](../../courses/cefr/fr). B1 currently has 14 tasks addressing eight stated outcomes. The [task and pack index](multilevel-review.tsv) gives the outcome, activity order, example opening and closing turns, exercise counts and exact OpenL2 revision for each item.
 
-## What changed
+## Practice and review
 
-| Level | Tasks | Packs | Core targets with a separate practice blank, before and after | Pack targets with a separate practice blank | Core and pack exercises, before and after |
+| Level | Tasks | Packs | Core targets with separate practice, before and after | Pack targets with separate practice | Core and pack exercises, before and after |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| A1 | 61 | 1 | 327 → 388 of 388 | 4 of 4 | 589 → 641 |
+| A1 | 61 | 1 | 327 → 388 of 388 | 4 of 4 | 589 → 644 |
 | A2 | 112 | 2 | 516 → 624 of 624 | 11 of 11 | 1,045 → 1,153 |
-| B1 | 14 | 8 | 71 → 73 of 73 | 47 of 47 | 240 → 240 |
+| B1 | 14 | 8 | 71 → 73 of 73 | 47 of 47 | 240 → 244 |
 
-Each target has an explanation and an opportunity to retrieve it in a different utterance. The course now has 1,085 Core target placements and 62 in packs. The starting counts refer to the blanks visible in the first walkthrough. The final count includes the greeting *Enchanté*. That response needs a situation or a meaning cue since the blank covers the whole reply. Two passive forms in B1 already had separate practice sentences. The preview now shows those sentences first. The [task and pack index](multilevel-review.tsv) lists outcomes, lesson sequences, example dialogue openings and endings, and the revisions reviewed.
+The starting counts come from the first walkthrough. All 1,085 Core target placements and 62 pack placements now have an explanation and a separate practice example. The first practice prompt and answer for each placement form 1,147 distinct pairs across all three levels. Three pairs of A1 targets used to share both the same prompt and the same answer. In task 41, the learner completes `Je _____ à gauche ?` with *tourne* to recall the verb. To practice giving directions, they supply *tournez* in `À la gare, _____ à gauche.`
+
+A short meaning cue still matters. *Enchanté* fills a whole reply. In six examples of word order, the blank includes more than one word. For `Je cherche une _____.`, a cue about a red jacket lets the learner supply *veste rouge*. Showing the French phrase in the cue would defeat the exercise. In B1 task 1 the learner supplies both *pour que* and *arriviez* in `Nous partons tôt _____ vous _____ à l’heure.` The subject remains visible so the learner must choose the form that agrees with it.
 
 ## What learners do
 
-A1 keeps 59 guided spoken exchanges. The two role plays give learners a choice they can make with familiar words. In task 36 they can accept Monday or offer a different day. In task 52 they can reject the blue book and describe their own. In the closing station exchange the learner corrects a friend about a landmark and checks which platform the friend needs. The friend corrects the platform number in turn. Three pronouns that learners met inside longer phrases now have their own explanations and blanks. Task 6 contrasts *je* in *Je n’aime pas la musique* with the shorter *j’* in *J’aime*. In task 9, learners supply *tu* before *es* when asking about one friend, and *nous* before *sommes* when describing their group. Eleven listening, three reading and three writing lessons provide chances to work with a message, schedule or other source.
+| Level | Perform | Role play | Listening | Reading | Writing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A1 | 59 | 2 | 11 | 3 | 3 |
+| A2 | 0 | 112 | 6 | 5 | 7 |
+| B1 | 0 | 14 | 4 | 4 | 5 |
 
-A2 has 112 role plays. The assistant at the café now answers the learner’s question about a key inside a lost bag. At the station, the clerk replies when asked about bringing a suitcase. In task 64 the learner has ten minutes before leaving a café. Anna needs help finding something and is waiting for someone. The jacket, its color and the name Thomas emerge in response to the learner’s questions. The learner can now decide whether to wait. In task 91, the receptionist reveals an alternative appointment only after the learner explains when they are available. In task 110 Anna suggests a film. The learner declines because of work and proposes a different day. A separate written invitation from Thomas changes the times, so copying the first reply would produce a scheduling mistake. A2 now has five listening, four reading and six writing lessons, up from eight such lessons combined.
+**A1** keeps most exchanges short and guided. In task 25 a friend starts giving a phone number in pairs. The learner interrupts to ask for one digit at a time and checks a digit. The recording and the conversation use different numbers. Task 37 asks the learner to propose a March date when the café is closed in February. In the two role plays, learners choose when they can meet a friend or identify their book and decide where to leave it.
 
-B1 adds four listening, four reading and five writing lessons alongside 14 role plays. In task 9 a message about a parcel supplies the facts for tracing a delivery. In task 14 travelers need to distinguish a cancellation from a predicted arrival time. A friend pushes back on the proposed bus. The learner then sends a third person a usable plan. These are different reasons to listen, speak and write about the same problem.
+**A2** introduces a reason to pass information to someone else early in the course. In task 11 a message says that two friends get up at nine. Anna suggests getting everyone together then. The learner has to explain the problem and agree on a better time. Task 35 turns a change of travel plans into a written update. In task 62 the listener hears Anna describe her Sunday, then tells someone who joined her at the cinema what happened before the film. In task 95 Thomas wants to wait until tomorrow for a decision. Only the learner has heard that Anna needs to book the tickets tonight. In task 96, *Il est malade. Pourtant, il travaille.* gives the learner a reason to expect the opposite. The previous example about a slow, quiet train lacked this contrast.
+
+**B1** asks learners to compare sources, resolve misunderstandings and justify decisions. In task 7 a colleague thinks the reservation system is down. The messages show that bookings still work and only card payments fail. The learner explains how to pay today and asks the colleague to update the group. In task 14 the eight o’clock train is cancelled. The next train will *probably* arrive at ten thirty. Thomas reminds the learner about a ten o’clock appointment. They have to agree on a better option and send Anna a plan she can follow.
 
 ## Continuity
 
-In A1 task 59 the learner follows a script to ask about two possible dates for a room. In A2 task 1, Anna asks about tomorrow before disclosing her own conflict. Agreeing immediately is a plausible first answer. The learner still has to find a day that works. The next task returns to the station from the end of A1, this time to locate Anna and agree on a short wait.
+In A1, learners practice whole expressions such as *tu habites*, *nous avons* and *vous avez* before isolating the subject pronouns. The later blanks in tasks 6, 9 and 12 ask them to supply the pronouns separately. The closing tasks move from checking dates for a room to correcting a friend at the station. In A2 the learner negotiates when to call Anna, then finds out where she is at the station and agrees how long to wait.
 
-A2 task 91 asks the learner to find a time that works for a doctor’s appointment. B1 task 1 makes timing harder. The friend proposes meeting at eight, exactly when the train leaves. The learner needs to explain the problem and agree when to leave. In B1 task 2 the bus gives the friends two hours at the museum. Taking the train means accepting a shorter visit. Either choice can work if they agree on the tradeoff.
+A2 task 91 asks the learner to work around a morning commitment when booking an appointment. In B1 task 1 the proposed meeting time is the train’s departure time. The learner has to explain why that will not work. In task 2 the bus gives the friends two hours at the museum. The train leaves less time for their visit. If they want a full two hours on Saturday, they need to choose the bus.
 
-The review checks the order of all introductions, practice evidence for all 35 declared outcomes and dependencies on earlier material. Explicit references in the next level’s annotated Core examples reuse at least 184 A1 targets in A2 and 85 A2 targets in B1. Including the illustrative dialogues and other marked lesson spans raises those counts to 229 and 114. These counts omit unmarked reuse and inferred matches. They measure opportunities for reuse. An illustrative reply cannot tell us which words a learner will actually produce.
+Explicit annotations in later Core examples reuse 184 A1 targets in A2 and 97 A2 targets in B1. Including annotated dialogue and other lesson text raises those counts to 231 and 125. Each of the 187 guided or illustrative conversations includes a learner turn linked to at least one target from its Core lesson. Across all tasks, those turns include 551 of the 1,085 Core placements. These counts describe opportunities in the authored material. They omit unmarked and inferred matches. Open role plays may elicit other valid answers.
 
-## Language and review checks
+## Language and verification
 
-The lexical review distinguished coffee from the place that serves it, taking a train from taking a piece of fruit, and location from other uses of *être*. The examples and stored annotations now agree on the French text for nine A2 dialogue turns that had drifted apart. Learners practice forming passive sentences separately from expressing simultaneous action with a gerund. *Il faut attendre* now illustrates an impersonal construction. In task 94, the blank leaves *dix minutes* as a clue. The previous example gave away *il faut* in the next sentence. The original concept IDs remain available. The course records two reviewed word matches in B1. *Bien que* and *même si* introduce concessions. Treating *bien* as a description of how well an action went, or *même* as a standalone adverb, would teach the wrong use in these sentences.
+In A2 task 50 *nous sortons du café* means leaving a place. In *elles finissent le café*, the friends are finishing a drink. The annotations now distinguish the two. The same review separated the verb for walking from reports that the heating or a wireless connection failed, and the partitive in *gagner du temps* from the contraction in *le prix du billet*. In B1, four reviewed word matches exclude the standalone readings of *bien*, *même* and *alors* in *bien que*, *même si* and *alors que*.
 
-In 13 patterns, smaller blanks leave a useful clue on the page. For *Comment est Anna ?*, hide *Comment est* and cue a request for a description. For *Qui est Thomas ?*, hide *Qui est* and cue an identity question. To practice *Ne ferme pas la fenêtre*, leave the command in view and supply *Ne … pas*. In *Les clés ont été trouvées dans le sac*, hide *ont été trouvées* so the learner can use *les clés* to work out agreement.
+All 35 stated outcomes have practice evidence. OpenL2 returned analysis for all 3,541 annotated locations. The three pack checks, French library examples and strict course validation passed. The saved audits cover 1,806 current revisions across the course, levels, tasks, packs and inventory.
 
-OpenL2 uses local word forms and analysis evidence for French agreement, contracted articles, reflexives and regular verb stems. When the analysis marked *cuisinière* as an adjective in a question about a profession, the correction belongs to that particular line.
-
-Across 3,484 annotated locations, OpenL2 had analysis evidence for every line. The three pack checks completed without errors. The course passed strict validation with 1,806 current audit results covering tasks, packs, levels, the course and the French inventory. We retired 97 saved results for removed definitions. The focused tests for word forms, French analysis, annotation coverage, pattern matching and library changes passed all 289 cases.
-
-The results describe the OpenL2 walkthrough and authored opportunities for practice. Application scheduling, generated hints, accepted alternatives, speech recognition and learner performance were outside this review.
+These checks cover authored French and the OpenL2 walkthrough. They do not establish how a particular app schedules reviews, generates hints, accepts alternative answers or recognizes speech. Learner performance still needs classroom or product evidence.
 
 ---
 
