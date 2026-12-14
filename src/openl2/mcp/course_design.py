@@ -5675,6 +5675,8 @@ def _stable_task_lesson_payloads(
 def _compile_refactor_batch_operations(
     workspace: CourseWorkspace,
     inputs: list[RefactorBatchOperationInput],
+    *,
+    preparing: bool = False,
 ) -> list[Operation]:
     # Compile all handles against one immutable source/inventory snapshot.
     sources = _task_sources(workspace.focus_level_dir)
@@ -5682,6 +5684,20 @@ def _compile_refactor_batch_operations(
 
     def canonical(task_id):
         return _canonical_batch_task_id(workspace, task_id, _sources=sources)
+
+    created: set[str] = set()
+
+    def material_destination(task_id: str) -> str:
+        # Analysis and media have separate preparation handles. Only a fully
+        # qualified ID can refer to a pending task. Combined preview and apply
+        # require the exact creation to precede this edit in the same batch.
+        if task_id in created:
+            return task_id
+        if preparing and "." in task_id and task_id.rsplit(".", 1)[1] and any(
+            task_id.rsplit(".", 1)[0] == source.task_id.rsplit(".", 1)[0] for source in sources
+        ):
+            return task_id
+        return canonical(task_id)
 
     def batch_address(lesson):
         return _batch_lesson_address(workspace, lesson, _sources=sources)
@@ -5817,7 +5833,7 @@ def _compile_refactor_batch_operations(
                 raise ValueError("Text location level differs from the refactor level")
             location = item.location
             if not location.pack_id:
-                location = location.model_copy(update={"task_id": canonical(location.task_id)})
+                location = location.model_copy(update={"task_id": material_destination(location.task_id)})
             operations.append(SetRefactorTextAnalysisOp(location, item.analysis, item.reason))
         elif isinstance(item, BatchSetExerciseOccurrencesInput):
             address = batch_address(item.lesson)
@@ -5846,6 +5862,7 @@ def _compile_refactor_batch_operations(
                 register=task.register_, lessons=tuple(lessons), level=workspace.focus,
             ))
             operations.append(MoveTaskOp(task_id=task.id, after=canonical(item.after_task_id), level=workspace.focus))
+            created.add(task.id)
         elif isinstance(item, BatchUpsertVocabPackInput):
             # A new task can be an anchor. The operation checks the exact ID
             # against the staged order, after preceding handles have run.
@@ -5860,7 +5877,7 @@ def _compile_refactor_batch_operations(
             operations.append(RemoveVocabPackOp(pack_id=item.pack_id, level=workspace.focus))
         elif isinstance(item, BatchReplaceMediaLessonInput):
             operations.append(ReplaceMediaLessonOp(
-                task_id=canonical(item.task_id),
+                task_id=material_destination(item.task_id),
                 lesson_index=item.lesson_index,
                 lesson=item.lesson.model_dump(mode="json", by_alias=True, exclude_none=True, exclude_unset=True),
                 level=workspace.focus,
@@ -6048,9 +6065,9 @@ def _prepare_refactor_batch(
     inputs = _REFACTOR_BATCH_ADAPTER.validate_python(operations)
     if not inputs:
         raise ValueError("A prepared batch requires at least one operation")
-    # Compile now to reject invalid addresses and unstable exercise IDs before
-    # issuing a handle. No operation is applied during preparation.
-    compiled = _compile_refactor_batch_operations(workspace, inputs)
+    # A media or analysis destination may be created by a preceding handle.
+    # Check those references against the combined order at preview and apply.
+    compiled = _compile_refactor_batch_operations(workspace, inputs, preparing=True)
     now = monotonic()
     for key, prepared in list(_PREPARED_REFACTOR_BATCHES.items()):
         if prepared.expires_at <= now:
@@ -6124,7 +6141,8 @@ def prepare_refactor_analysis(
 ) -> wire.PreparedBatchResponse:
     """Stage addressed analysis alongside text edits, without writing either.
 
-    Combine this handle after lesson/exercise handles in apply_refactor_batch.
+    Place this after the new task or lesson edits in apply_refactor_batch.
+    Address new tasks by their exact full ID.
     Every analysis must match the proposed text exactly. The preview token pins
     source and saved analysis together; changing either requires a new preview.
     Original predictions are preserved. Saving corrections never grants review.
@@ -6176,8 +6194,8 @@ def prepare_refactor_media_lessons(
     Each replacement addresses a zero-based index in the task at execution time.
     Use insert=true to insert before that index, or append at the lesson count.
     Other lessons are retained. Supply every field of the new media
-    lesson. Combine this handle after prepare_refactor_lessons handles in
-    apply_refactor_batch; only the final combined state is strictly validated.
+    lesson. In apply_refactor_batch, place this handle after the lesson edits
+    or task creation. Address new tasks by their exact full ID.
     """
     return _prepare_refactor_batch(course, level, track, operations)
 

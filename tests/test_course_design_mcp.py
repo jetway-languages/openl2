@@ -6095,3 +6095,49 @@ def test_vocab_pack_edits_preserve_explicit_occurrences(tmp_path: Path) -> None:
     assert isinstance(operation, course_design.UpsertVocabPackOp)
     document = operation._build_document()
     assert [ex.concept_occurrences[0].model_dump() for ex in document.exercises] == [occurrence, occurrence]
+
+
+def test_analysis_and_media_follow_task_creation_in_one_preview(tmp_path: Path) -> None:
+    level_dir = make_valid_level(tmp_path)
+    options = {"course": COURSE, "level": LEVEL, "track": TRACK}
+    task_id = "cefr.a1.en.call"
+    new = course_design.prepare_refactor_new_tasks(**options, operations=[{
+        "op": "create_task", "after_task_id": "cefr.a1.en.greet",
+        "task": {"id": task_id, "outcome": "ask someone to call", "lessons": [{
+            "type": "core", "title": "Phone.", "concepts": ["phone"], "exercises": [
+                {"type": "presentation", "id": "CALL1", "presentation_concepts": ["phone"],
+                 "annotated_text": "[Phone](concept:phone).", "explanation": "Use the phone for calls."},
+                {"id": "CALL2", "type": "utterance", "annotated_text": "[Phone](concept:phone)!"},
+            ],
+        }]},
+    }])["batch_id"]
+    address = TextLocation(level=LEVEL, task_id=task_id, lesson_type="core", exercise_id="CALL2")
+    analysis = LinguisticAnalysis(text="Phone!", tokens=[
+        AnalysisToken(text="Phone", lemma="phone", start=0, end=5, pos="NOUN", dependency="root", head_start=0),
+        AnalysisToken(text="!", start=5, end=6, pos="PUNCT", dependency="punct", head_start=0),
+    ])
+    correction = course_design.prepare_refactor_analysis(**options, operations=[{
+        "op": "set_text_analysis", "location": address.model_dump(exclude_none=True),
+        "reason": "The label names an object.", "analysis": analysis.model_dump(),
+    }])["batch_id"]
+    media = course_design.prepare_refactor_media_lessons(**options, operations=[{
+        "op": "replace_media_lesson", "task_id": task_id, "lesson_index": 1, "insert": True,
+        "lesson": {"type": "writing", "name": "call-back", "title": "Call back",
+                   "prompt": "Leave a note asking your roommate to call you.", "estimated_minutes": 2},
+    }])["batch_id"]
+    path = level_dir / "tasks" / "call.yaml"
+    for ids in ([correction], [media, new], [correction, new]):
+        with pytest.raises(ValueError, match="not found"):
+            course_design.apply_refactor_batch(**options, batch_ids=ids)
+        assert not path.exists()
+    batches = [new, media, correction]
+    preview = course_design.apply_refactor_batch(**options, batch_ids=batches)
+    assert preview["ok"], preview
+    assert not path.exists()
+    result = course_design.apply_refactor_batch(
+        **options, batch_ids=batches, mode="apply", preview_token=preview["preview_token"],
+    )
+    assert result["ok"], result
+    assert yaml.safe_load(path.read_text())["lessons"][1]["name"] == "call-back"
+    facts = get_text_analysis_state(**options, location=address).facts
+    assert facts.source == "correction" and facts.analysis == analysis
