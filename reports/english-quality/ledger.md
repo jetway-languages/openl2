@@ -56,6 +56,12 @@ The register now includes those cues and counts the extra practice in
 A2 tasks 15 and 52. No lesson edits were needed. The [B1 ledger](b1-ledger.md)
 tracks work since the earlier review below.
 
+After the A1 and A2 reviews in `46072b5` and the B1 audit update in
+`3603efa`, `openl2 validate courses/cefr/en --require-audit` reported no
+issues across A1, A2 and the 12-task B1 sample. The walkthroughs establish
+that a renderer can offer these exercises. Which prompts and meaning cues
+learners actually receive depends on the application.
+
 ## Earlier review at `13d75bf`
 
 I reviewed the 182 A1 and A2 tasks and 12 vocabulary packs again with
