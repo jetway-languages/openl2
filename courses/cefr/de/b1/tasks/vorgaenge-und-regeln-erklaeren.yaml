@@ -1,11 +1,12 @@
 task: cefr.b1.de.vorgaenge-und-regeln-erklaeren
-outcome: report past passive actions, explain rules with modal passives, and name the agent with von
+outcome: read an office update and relay which travel arrangements are complete and which can still change
 level_outcome_refs:
 - summarize-or-relay-familiar-information
 - understand-connected-familiar-texts
 lessons:
 - type: core
   title: Das Formular muss heute geprüft werden.
+  introduction: In a handover, a colleague needs to know which jobs are finished, which are still required and what can change. Listen for the difference between wurde, muss and kann.
   concepts:
   - de3-passiv-praeteritum
   - de3-passiv-modal-muss
@@ -48,39 +49,87 @@ lessons:
   - type: utterance
     id: DE3-PAS-08
     annotated_text: '[Der Brief](concept:de2-brief) wurde von der [Nachbarin](concept:de2-nachbarin) [geschrieben](concept:de2-geschrieben).'
+- type: reading
+  name: uebergabe
+  title: Eine Nachricht aus dem Büro
+  instructions: Read the office note. Frau Weber needs to know what has already happened and which arrangements she can still change.
+  passage:
+    annotated_text: '[Der Brief](concept:de2-brief) wurde am [Montag](concept:der-montag) [geschickt](concept:de2-schicken). [Das Formular](concept:de2-formular) muss [heute](concept:heute) [geprüft](concept:de2-pruefen) werden. [Die Buchung](concept:de2-buchung) kann [heute](concept:heute) [geändert](concept:de2-aendern) werden, aber [die Rechnung](concept:die-rechnung) muss [morgen](concept:morgen) [bezahlt](concept:de2-bezahlen) werden.'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: uebergabe1
+    question:
+      text: What is already on its way?
+      concept_occurrences: []
+    reference_answer:
+      text: The letter was sent on Monday.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: uebergabe2
+    question:
+      text: Which two things can the office deal with today?
+      concept_occurrences: []
+    reference_answer:
+      text: It needs to check the form and can change the booking.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: uebergabe3
+    question:
+      text: When is payment due?
+      concept_occurrences: []
+    reference_answer:
+      text: Tomorrow.
+      concept_occurrences: []
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
-    title: Reparatur und Buchungsregeln im Büro
-    setting: You are briefing a colleague about a repair that was done yesterday and explaining which forms must be checked and which bookings can still be changed today.
+    title: Vor der Reise
+    setting: Frau Weber missed the office update. Use the note to explain which travel arrangements are complete and what needs attention today.
     character_name: Frau Weber
     character_role: office coordinator asking for a status update
-    partner_instructions: Ask when the door was repaired and by whom. Then ask what still must be checked today and whether the booking can be changed.
+    partner_instructions: Use Sie. Find out when the letter was sent and what needs checking. You may have to move the trip. Ask whether the booking can still be changed.
     register: formal
-    opening_question: Wurde die Tür gestern repariert?
-    annotated_text: Wurde [die Tür](concept:de2-tuer) [gestern](concept:gestern) [repariert](concept:de2-reparieren)?
+    opening_question: Wurde der Brief gestern geschickt?
+    annotated_text: Wurde [der Brief](concept:de2-brief) [gestern](concept:gestern) [geschickt](concept:de2-schicken)?
     goals:
-    - Report what was repaired using wurde + Partizip II and name the agent with von.
-    - Explain what must be checked or can be changed using Modalpassiv.
+    - Report when the letter was sent.
+    - Explain what needs to be checked today.
+    - Answer the question about changing the booking.
     example_scenario:
       id: S-RP-VORGAENGE-UND-REGELN-ERKLAEREN
-      setting: You are briefing a colleague about a repair that was done yesterday and explaining which forms must be checked and which bookings can still be changed today.
+      title: ''
+      setting: Frau Weber missed the office update. Use the note to explain which travel arrangements are complete and what needs attention today.
       turns:
       - role: interlocutor
-        annotated_text: Wurde [die Tür](concept:de2-tuer) [gestern](concept:gestern) [repariert](concept:de2-reparieren)?
+        annotated_text: Wurde [der Brief](concept:de2-brief) [gestern](concept:gestern) [geschickt](concept:de2-schicken)?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Die Tür](concept:de2-tuer) wurde [gestern](concept:gestern) von dem [Kollegen](concept:de2-kollege) [repariert](concept:de2-reparieren).'
+        expect_annotated_text: '[Nein](concept:nein-antwort). [Der Brief](concept:de2-brief) wurde am [Montag](concept:der-montag) [geschickt](concept:de2-schicken).'
+        concept_occurrences: []
         achieved_goals:
-        - Report what was repaired using wurde + Partizip II and name the agent with von.
+        - Report when the letter was sent.
       - role: interlocutor
-        annotated_text: '[Was](concept:was) muss [heute](concept:heute) [noch](concept:de2-noch) [geprüft](concept:de2-pruefen) werden?'
+        annotated_text: '[Was](concept:was) muss [heute](concept:heute) [geprüft](concept:de2-pruefen) werden?'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Das Formular](concept:de2-formular) muss [heute](concept:heute) [geprüft](concept:de2-pruefen) werden. [Die Buchung](concept:de2-buchung) kann [heute](concept:heute) [geändert](concept:de2-aendern) werden.'
+        expect_annotated_text: '[Das Formular](concept:de2-formular) muss [heute](concept:heute) [geprüft](concept:de2-pruefen) werden.'
+        concept_occurrences: []
         achieved_goals:
-        - Explain what must be checked or can be changed using Modalpassiv.
+        - Explain what needs to be checked today.
       - role: interlocutor
-        annotated_text: '[Danke](concept:danke) für [die Nachricht](concept:de2-nachricht).'
+        annotated_text: Kann [die Buchung](concept:de2-buchung) [geändert](concept:de2-aendern) werden?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Gern](concept:gern-mit-freude). [Ich gebe Bescheid.](concept:de2-bescheid)'
+        expect_annotated_text: '[Ja](concept:ja-antwort). [Die Buchung](concept:de2-buchung) kann [heute](concept:heute) [geändert](concept:de2-aendern) werden.'
+        concept_occurrences: []
+        achieved_goals:
+        - Answer the question about changing the booking.
+      - role: interlocutor
+        annotated_text: '[Vielen Dank.](concept:de2-vielen-dank)'
+        concept_occurrences: []
