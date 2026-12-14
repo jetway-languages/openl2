@@ -295,10 +295,17 @@ concept_sets:
     sense: ask or tell someone the reason, using statement order after why in the embedded question
     pattern:
       any_of:
-      - report -[iobj|obj]-> recipient; report -[ccomp]-> pred; pred -[advmod]-> reason; report << recipient; recipient << reason; reason << pred
-      - report -[iobj|obj]-> recipient; report -[obj]-> reason; reason -[advcl:relcl|ccomp]-> pred; report << recipient; recipient << reason; reason << pred
+      - report -[iobj|obj]-> recipient; report -[ccomp]-> quality; quality -[advmod]-> reason; report << recipient; recipient << reason; quality -[nsubj]-> subj; quality -[cop]-> pred; reason << subj; subj << pred; subj -[det]-> det; reason << det; det << subj
+      - report -[iobj|obj]-> recipient; report -[ccomp]-> quality; quality -[advmod]-> reason; report << recipient; recipient << reason; quality -[nsubj]-> subj; quality -[cop]-> pred; reason << subj; subj << pred
+      - report -[iobj|obj]-> recipient; report -[ccomp]-> pred; pred -[advmod]-> reason; report << recipient; recipient << reason; pred -[nsubj]-> subj; reason << subj; subj << pred; subj -[det]-> det; reason << det; det << subj
+      - report -[iobj|obj]-> recipient; report -[ccomp]-> pred; pred -[advmod]-> reason; report << recipient; recipient << reason; pred -[nsubj]-> subj; reason << subj; subj << pred
+      - report -[iobj|obj]-> recipient; report -[obj]-> reason; reason -[advcl:relcl|ccomp]-> quality; report << recipient; recipient << reason; quality -[nsubj]-> subj; quality -[cop]-> pred; reason << subj; subj << pred; subj -[det]-> det; reason << det; det << subj
+      - report -[iobj|obj]-> recipient; report -[obj]-> reason; reason -[advcl:relcl|ccomp]-> quality; report << recipient; recipient << reason; quality -[nsubj]-> subj; quality -[cop]-> pred; reason << subj; subj << pred
+      - report -[iobj|obj]-> recipient; report -[obj]-> reason; reason -[advcl:relcl|ccomp]-> pred; report << recipient; recipient << reason; pred -[nsubj]-> subj; reason << subj; subj << pred; subj -[det]-> det; reason << det; det << subj
+      - report -[iobj|obj]-> recipient; report -[obj]-> reason; reason -[advcl:relcl|ccomp]-> pred; report << recipient; recipient << reason; pred -[nsubj]-> subj; reason << subj; subj << pred
     practice:
-    - reason
+    - det
+    - subj
     - pred
     slots:
       person: recipient
@@ -306,42 +313,54 @@ concept_sets:
     report: <VERB, lemma=ask|tell>
     recipient: <PRON|NOUN|PROPN>
     reason: why
-    pred: <VERB|AUX|ADJ|NOUN|ADV>
+    pred: <VERB|AUX>
+    quality: <ADJ|NOUN|PROPN|ADV|PRON|NUM>
+    subj: <NOUN|PROPN|PRON>
+    det: <DET>
   - id: embedded-if-whether-question
     text: ask/know if/whether <statement>
     sense: embed a yes/no question using if or whether with statement word order
     pattern:
       any_of:
-      - verb -[ccomp|advcl]-> pred; pred -[mark]-> if_m; verb << if_m; if_m << pred
-      - verb -[ccomp|advcl]-> pred; pred -[mark]-> whether_m; verb << whether_m; whether_m << pred
-    verb: <VERB, lemma=ask|know|check|tell|see>
-    if_m: if
-    whether_m: whether
-    pred: <VERB|AUX|ADJ|NOUN|ADV>
+      - verb -[ccomp|advcl]-> quality; quality -[mark]-> marker; verb << marker; quality -[nsubj]-> subj; quality -[cop]-> pred; marker << subj; subj << pred; subj -[det]-> det; marker << det; det << subj
+      - verb -[ccomp|advcl]-> quality; quality -[mark]-> marker; verb << marker; quality -[nsubj]-> subj; quality -[cop]-> pred; marker << subj; subj << pred
+      - verb -[ccomp|advcl]-> pred; pred -[mark]-> marker; verb << marker; pred -[nsubj]-> subj; marker << subj; subj << pred; subj -[det]-> det; marker << det; det << subj
+      - verb -[ccomp|advcl]-> pred; pred -[mark]-> marker; verb << marker; pred -[nsubj]-> subj; marker << subj; subj << pred
     practice:
-    - if_m
-    - whether_m
+    - marker
+    - det
+    - subj
+    - pred
     slots:
       statement: pred
+    verb: <VERB, lemma=ask|know|check|tell|see>
+    pred: <VERB|AUX>
+    quality: <ADJ|NOUN|PROPN|ADV|PRON|NUM>
+    subj: <NOUN|PROPN|PRON>
+    det: <DET>
+    marker: if/whether
   - id: embedded-wh-question
     text: know/tell where/when/what/how <statement>
     sense: embed an information question using statement word order after the question word
     pattern:
       any_of:
+      - verb -[ccomp]-> wh; wh -[nsubj]-> subj; wh -[cop]-> cop; verb << wh; wh << subj; subj << cop; subj -[det]-> det; wh << det; det << subj
       - verb -[ccomp]-> wh; wh -[nsubj]-> subj; wh -[cop]-> cop; verb << wh; wh << subj; subj << cop
+      - verb -[ccomp]-> pred; pred -[advmod|obj|nsubj]-> wh; verb << wh; wh << pred; pred -[nsubj]-> subj; wh << subj; subj << pred
       - verb -[ccomp]-> pred; pred -[advmod|obj|nsubj]-> wh; verb << wh; wh << pred
-    verb: <VERB, lemma=ask|know|tell|check|see>
-    wh: <ADV|PRON|DET, lemma=where|when|what|how|who>
-    subj: <NOUN|PROPN|PRON>
-    cop: <AUX, lemma=be>
-    pred: <VERB|AUX|ADJ|NOUN>
     practice:
-    - wh
+    - det
     - subj
     - cop
     - pred
     slots:
       statement: pred
+    verb: <VERB, lemma=ask|know|tell|check|see>
+    wh: <ADV|PRON|DET, lemma=where|when|what|how|who>
+    subj: <NOUN|PROPN|PRON>
+    cop: <AUX, lemma=be>
+    pred: <VERB|AUX|ADJ|NOUN>
+    det: <DET>
 - name: Second conditional
   kind: skill
   skill:

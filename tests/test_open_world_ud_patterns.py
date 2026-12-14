@@ -71,6 +71,53 @@ def test_embedded_why_keeps_recipient_separate_from_statement(english_graph):
     assert [text[a:b] for a, b in ranges] == ["her", "the bill is different"]
 
 
+@pytest.mark.parametrize(
+    "slug, prefix, head, expected",
+    [
+        ("embedded-why-statement-order", "Ask her why", "different", "the bill is"),
+        ("embedded-if-whether-question", "Ask if", "ready", "if the bill is"),
+        ("embedded-if-whether-question", "Ask whether", "ready", "whether the bill is"),
+        ("embedded-wh-question", "Ask where", None, "the bill is"),
+    ],
+)
+@pytest.mark.parametrize("inverted", [False, True])
+def test_embedded_question_practices_statement_order(english_graph, slug, prefix, head, expected, inverted):
+    """Require learners to supply the subject and copula in the correct order."""
+    first, *recipient, wh = prefix.split()
+    length = len(prefix.split())
+    predicate = length + 3 if head else length - 1
+    subject = length + 2 if inverted else length + 1
+    if head is None:
+        wh_spec = (wh, wh, "ADV", {}, "ccomp", 0)
+    elif wh == "why":
+        wh_spec = (wh, wh, "ADV", {}, "obj", 0)
+    else:
+        wh_spec = (wh, wh, "SCONJ", {}, "mark", predicate)
+    copula = ("is", "be", "AUX", {}, "cop", predicate)
+    tokens = [
+        (first, "ask", "VERB", {}, "root", 0),
+        *((word, "she", "PRON", {}, "iobj", 0) for word in recipient),
+        wh_spec,
+        *([copula] if inverted else []),
+        ("the", "the", "DET", {}, "det", subject),
+        ("bill", "bill", "NOUN", {}, "nsubj", predicate),
+        *([] if inverted else [copula]),
+    ]
+    if head:
+        relation, governor = ("advcl:relcl", 2) if wh == "why" else ("ccomp", 0)
+        tokens.append((head, head, "ADJ", {}, relation, governor))
+    text = " ".join(t[0] for t in tokens)
+    ref = english_graph.resolve_ref(slug)
+    concept = english_graph.concepts[ref]
+    matches = match_dependencies(ref, concept, None, _ud_sentence(text, tokens), None, set(), language="en")
+    if inverted:
+        assert not matches
+        return
+    assert len(matches) == 1
+    answer = sorted((b.start, b.end) for b in matches[0].bindings if b.role in concept.practice)
+    assert " ".join(text[start:end] for start, end in answer) == expected
+
+
 @pytest.fixture(scope="module")
 def english_patterns(english_graph):
     graph = english_graph
