@@ -4,11 +4,7 @@ concept_sets:
   skill:
     type: clause_linking
     name: Den Inhalt einer Mitteilung oder Ansicht mit dass nennen
-    description: Ein Hauptsatz mit sagen oder glauben eröffnet den Inhalt einer Mitteilung bzw. Ansicht.
-      Der dass-Satz nennt die Aussage selbst und stellt das finite Verb ans Ende. Beide Satzteile gehören
-      zum Muster; dass ist keine Frage und begründet nicht wie weil. Die aktuelle Einführung übt genau
-      ein finites Verb in der abhängigen Aussage, einschließlich getrennt realisierter vorbereiteter Ich-
-      und Wir-Formen. Perfekt- und Modalverbgruppen im Nebensatz sind noch nicht vorbereitet.
+    description: Ein Hauptsatz mit sagen oder glauben eröffnet den Inhalt einer Mitteilung bzw. Ansicht. Der dass-Satz nennt die Aussage selbst und stellt das finite Verb ans Ende. Beide Satzteile gehören zum Muster; dass ist keine Frage und begründet nicht wie weil. Die aktuelle Einführung übt genau ein finites Verb in der abhängigen Aussage, einschließlich getrennt realisierter vorbereiteter Ich- und Wir-Formen. Perfekt- und Modalverbgruppen im Nebensatz sind noch nicht vorbereitet.
   concepts:
   - id: de2-dass
     sense: den propositionalen Inhalt einer Mitteilung oder Ansicht mit abschließendem finitem Verb nennen
@@ -27,137 +23,102 @@ concept_sets:
   skill:
     type: clause_linking
     name: Mit nicht und sondern eine Angabe korrigieren
-    description: 'Eine zurückgewiesene Zeit- oder Ortsangabe wird mit sondern durch eine parallele richtige
-      Angabe ersetzt. Beide Teile beziehen sich auf dieselbe vorbereitete Aussage: Ich wohne nicht hier,
-      sondern dort. Ich arbeite nicht am Montag, sondern am Dienstag. Nicht markiert die falsche Angabe,
-      sondern führt die richtige ein; die geteilten Satzteile werden nicht wiederholt. Additives nicht
-      nur ... sondern auch ist ein anderes System.'
+    description: 'Eine zurückgewiesene Zeit- oder Ortsangabe wird mit sondern durch eine parallele richtige Angabe ersetzt. Beide Teile beziehen sich auf dieselbe vorbereitete Aussage: Ich wohne nicht hier, sondern dort. Ich arbeite nicht am Montag, sondern am Dienstag. Nicht markiert die falsche Angabe, sondern führt die richtige ein; die geteilten Satzteile werden nicht wiederholt. Additives nicht nur ... sondern auch ist ein anderes System.'
   concepts:
   - id: de2-nicht-sondern
     text: nicht <Satzglied>, sondern <Satzglied>
     sense: eine zurückgewiesene Zeit- oder Ortsangabe durch eine richtige parallele Angabe ersetzen
     pattern:
       any_of:
-      - first -[advmod]-> neg; first -[conj]-> second; second -[cc]-> conj; neg << first; first << conj;
-        conj << second
-      - verb -[advmod]-> neg; first -[conj]-> second; second -[cc]-> conj; neg << first; first << conj;
-        conj << second
-      - verb -[advmod]-> neg; verb -[obl|obj|advmod]-> first; verb -[conj|obl|obj|advmod]-> second; second
-        -[cc]-> conj; neg << first; first << conj; conj << second
+      - first -[advmod]-> neg; first -[conj]-> second; second -[cc]-> conj; neg << first; first << conj; conj << second
+      - verb -[advmod]-> neg; first -[conj]-> second; second -[cc]-> conj; neg << first; first << conj; conj << second
+      - verb -[advmod]-> neg; verb -[obl|obj|advmod]-> first; verb -[conj|obl|obj|advmod]-> second; second -[cc]-> conj; neg << first; first << conj; conj << second
+    practice:
+    - neg
+    - conj
+    slots:
+      Satzglied: first
     neg: nicht
     first: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
     conj: sondern
     second: <NOUN|PROPN|PRON|ADV|ADJ|NUM|VERB>
     verb: <VERB|AUX>
-    practice:
-    - neg
-    - first
-    - conj
-    - second
-    slots:
-      Satzglied: first
 - name: Eine Aussage mit weil begründen
   skill:
     type: clause_linking
     name: Eine Aussage mit weil begründen
-    description: Die zweite Proposition mit weil nennt den Grund der ersten. Im Hauptsatz bleibt die vorbereitete
-      finite Verbposition erhalten; im weil-Satz steht das finite Verb am Ende. Die aktuelle Einführung
-      übt abhängige Aussagen mit genau einem finiten Verb, einschließlich der vorbereiteten Gegenwarts-
-      und Präteritumformen. Der Platzhalter Verbendsatz umfasst hier genau diese Subjekt-Prädikat-Proposition;
-      Perfekt- und Modalverbgruppen im Nebensatz sind noch nicht vorbereitet. Die ersten Modelle stellen
-      den Hauptsatz voran; beide Aussagen und der kausale Zusammenhang müssen sinnvoll sein.
+    description: Die zweite Proposition mit weil nennt den Grund der ersten. Im Hauptsatz bleibt die vorbereitete finite Verbposition erhalten; im weil-Satz steht das finite Verb am Ende. Die aktuelle Einführung übt abhängige Aussagen mit genau einem finiten Verb, einschließlich der vorbereiteten Gegenwarts- und Präteritumformen. Der Platzhalter Verbendsatz umfasst hier genau diese Subjekt-Prädikat-Proposition; Perfekt- und Modalverbgruppen im Nebensatz sind noch nicht vorbereitet. Die ersten Modelle stellen den Hauptsatz voran; beide Aussagen und der kausale Zusammenhang müssen sinnvoll sein.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-weil
+  - id: de2-weil
+    text: weil <Nebensatz>
     sense: eine Aussage durch einen nachgestellten Grund mit finitem Verb am Ende begründen
     pattern: main -[advcl]-> sub; sub -[mark]-> conj; conj << sub
+    practice:
+    - conj
+    slots:
+      Nebensatz: sub
     main: <VERB|AUX|ADJ|NOUN>
     conj: weil
     sub: <VERB|AUX|ADJ|NOUN>
-    text: weil <Nebensatz>
-    practice:
-    - conj
-    - sub
-    slots:
-      Nebensatz: sub
 - name: Hauptsätze mit und oder aber verbinden
   skill:
     type: clause_linking
     name: Hauptsätze mit und oder aber verbinden
-    description: Und fügt eine zweite Aussage hinzu; aber verbindet eine kontrastierende zweite Aussage.
-      Beide Teile bleiben selbständige Hauptsätze mit der bereits vorbereiteten finiten Verbposition.
-      Beide Propositionen müssen für Addition oder Kontrast inhaltlich passen. Diese Einführung koordiniert
-      vollständige Aussagen und ist keine allgemeine Nominal- oder Satzteilkoordination.
+    description: Und fügt eine zweite Aussage hinzu; aber verbindet eine kontrastierende zweite Aussage. Beide Teile bleiben selbständige Hauptsätze mit der bereits vorbereiteten finiten Verbposition. Beide Propositionen müssen für Addition oder Kontrast inhaltlich passen. Diese Einführung koordiniert vollständige Aussagen und ist keine allgemeine Nominal- oder Satzteilkoordination.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-und-clauses
+  - id: de2-und-clauses
     text: <Hauptsatz> und <Hauptsatz>
     sense: zwei vollständige Aussagen additiv verbinden
     pattern: first -[conj]-> second; second -[cc]-> conj; first << conj; conj << second
+    practice:
+    - conj
+    slots:
+      Hauptsatz: first
     first: <VERB|AUX|ADJ|NOUN|ADV>
     conj: und
     second: <VERB|AUX|ADJ|NOUN|ADV>
-    practice:
-    - first
-    - conj
-    - second
-    slots:
-      Hauptsatz: first
-  - kind: skill
-    id: de2-aber-clauses
+  - id: de2-aber-clauses
     text: <Hauptsatz>, aber <Hauptsatz>
     sense: zwei vollständige Aussagen kontrastierend verbinden
     pattern: first -[conj]-> second; second -[cc]-> conj; first << conj; conj << second
+    practice:
+    - conj
+    slots:
+      Hauptsatz: first
     first: <VERB|AUX|ADJ|NOUN|ADV>
     conj: aber
     second: <VERB|AUX|ADJ|NOUN|ADV>
-    practice:
-    - first
-    - conj
-    - second
-    slots:
-      Hauptsatz: first
 - name: Eine offene Bedingung voranstellen
   skill:
     type: clause_linking
     name: Eine offene Bedingung voranstellen
-    description: Ein vorangestellter wenn-Satz nennt eine reale offene Bedingung mit finitem Verb am Ende.
-      Die folgende Hauptsatzfolge beginnt mit ihrem finiten Verb vor dem Subjekt, weil der ganze wenn-Satz
-      die erste Position einnimmt. Der Platzhalter Hauptsatz umfasst hier genau diese Fortsetzung mit
-      finitem Verb zuerst. Das Muster umfasst beide Propositionen und ihre Bedingungsbeziehung. Keine
-      irreale oder vergangene wiederholte Bedeutung.
+    description: Ein vorangestellter wenn-Satz nennt eine reale offene Bedingung mit finitem Verb am Ende. Die folgende Hauptsatzfolge beginnt mit ihrem finiten Verb vor dem Subjekt, weil der ganze wenn-Satz die erste Position einnimmt. Der Platzhalter Hauptsatz umfasst hier genau diese Fortsetzung mit finitem Verb zuerst. Das Muster umfasst beide Propositionen und ihre Bedingungsbeziehung. Keine irreale oder vergangene wiederholte Bedeutung.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-wenn
+  - id: de2-wenn
+    text: wenn <Nebensatz>, <Verb> <Subjekt>
     sense: eine offene Bedingung mit Verbendstellung und anschließender finiter Hauptsatzfortsetzung nennen
     pattern:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> conj; conj << sub
       - main -[advcl]-> sub; sub -[obj]-> obj; obj -[mark]-> conj; conj << sub
-    main: <VERB|AUX|ADJ|NOUN>
-    conj: wenn
-    sub: <VERB|AUX|ADJ|NOUN>
-    obj: <NOUN|PROPN|PRON>
-    text: wenn <Nebensatz>, <Verb> <Subjekt>
     practice:
     - conj
-    - sub
     - main
     slots:
       Nebensatz: sub
       Verb: main
+    main: <VERB|AUX|ADJ|NOUN>
+    conj: wenn
+    sub: <VERB|AUX|ADJ|NOUN>
+    obj: <NOUN|PROPN|PRON>
 - name: Eine indirekte Frage einbetten
   skill:
     type: clause_linking
     name: Eine indirekte Frage einbetten
-    description: Eine Matrix mit fragen oder wissen nimmt einen abhängigen Frageinhalt auf. Ob fragt nach
-      einer Ja/Nein-Alternative, ein vorbereitetes W-Fragewort nach der entsprechenden offenen Information.
-      Im abhängigen Teil steht das einzelne finite Verb zuletzt; keine Perfekt- oder Modalverbgruppe wird
-      hier verlangt. Beide Propositionen gehören zum Muster, das W-Wort behält seine separat vorbereitete
-      Fragebedeutung.
+    description: Eine Matrix mit fragen oder wissen nimmt einen abhängigen Frageinhalt auf. Ob fragt nach einer Ja/Nein-Alternative, ein vorbereitetes W-Fragewort nach der entsprechenden offenen Information. Im abhängigen Teil steht das einzelne finite Verb zuletzt; keine Perfekt- oder Modalverbgruppe wird hier verlangt. Beide Propositionen gehören zum Muster, das W-Wort behält seine separat vorbereitete Fragebedeutung.
   kind: skill
   concepts:
   - kind: skill
@@ -192,8 +153,7 @@ concept_sets:
   skill:
     type: clause_linking
     name: Relativsätze im Nominativ, Akkusativ, Dativ und mit Präposition
-    description: Ein Nomen mit einem Relativsatz mit Verbendstellung im Nominativ, Akkusativ, Dativ oder
-      nach einer Präposition näher bestimmen oder beschreiben.
+    description: Ein Nomen mit einem Relativsatz mit Verbendstellung im Nominativ, Akkusativ, Dativ oder nach einer Präposition näher bestimmen oder beschreiben.
   concepts:
   - id: de3-relativsatz-nom
     text: <Nomen>, der oder die oder das <Verb am Ende>
@@ -218,16 +178,12 @@ concept_sets:
       Verb am Ende: verb
   - id: de3-relativsatz-akk
     text: <Nomen>, den oder die oder das <Subjekt> <Verb am Ende>
-    sense: ein Nomen mit einem Relativpronomen im Akkusativ als direktem Objekt des Relativsatzes näher
-      beschreiben
+    sense: ein Nomen mit einem Relativpronomen im Akkusativ als direktem Objekt des Relativsatzes näher beschreiben
     pattern:
       any_of:
-      - head -[acl:relcl]-> verb; verb -[obj]-> rel_den; verb -[nsubj]-> subj; head << rel_den; rel_den
-        << subj; subj << verb
-      - head -[acl:relcl]-> verb; verb -[obj]-> rel_die; verb -[nsubj]-> subj; head << rel_die; rel_die
-        << subj; subj << verb
-      - head -[acl:relcl]-> verb; verb -[obj]-> rel_das; verb -[nsubj]-> subj; head << rel_das; rel_das
-        << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obj]-> rel_den; verb -[nsubj]-> subj; head << rel_den; rel_den << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obj]-> rel_die; verb -[nsubj]-> subj; head << rel_die; rel_die << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obj]-> rel_das; verb -[nsubj]-> subj; head << rel_das; rel_das << subj; subj << verb
     head: <NOUN|PROPN>
     rel_den: den
     rel_die: die
@@ -248,12 +204,9 @@ concept_sets:
     sense: ein Nomen mit einem Relativpronomen im Dativ als Dativobjekt des Relativsatzes näher beschreiben
     pattern:
       any_of:
-      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_dem; verb -[nsubj]-> subj; head << rel_dem;
-        rel_dem << subj; subj << verb
-      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_der; verb -[nsubj]-> subj; head << rel_der;
-        rel_der << subj; subj << verb
-      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_denen; verb -[nsubj]-> subj; head <<
-        rel_denen; rel_denen << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_dem; verb -[nsubj]-> subj; head << rel_dem; rel_dem << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_der; verb -[nsubj]-> subj; head << rel_der; rel_der << subj; subj << verb
+      - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_denen; verb -[nsubj]-> subj; head << rel_denen; rel_denen << subj; subj << verb
     head: <NOUN|PROPN>
     rel_dem: dem
     rel_der: der
@@ -271,30 +224,19 @@ concept_sets:
       Verb am Ende: verb
   - id: de3-relativsatz-praep
     text: <Nomen>, <Präposition> <Relativpronomen> <Subjekt> <Verb am Ende>
-    sense: einen Relativsatz mit einer Präposition und dem passenden Relativpronomen im geforderten Kasus
-      einleiten
+    sense: einen Relativsatz mit einer Präposition und dem passenden Relativpronomen im geforderten Kasus einleiten
     pattern:
       any_of:
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> in_p; head << in_p;
-        in_p << rel_dem; rel_dem << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> mit_p; head << mit_p;
-        mit_p << rel_dem; rel_dem << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> auf_p; head << auf_p;
-        auf_p << rel_dem; rel_dem << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> von_p; head << von_p;
-        von_p << rel_dem; rel_dem << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_der; rel_der -[case]-> in_p; head << in_p;
-        in_p << rel_der; rel_der << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_der; rel_der -[case]-> mit_p; head << mit_p;
-        mit_p << rel_der; rel_der << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_den; rel_den -[case]-> in_p; head << in_p;
-        in_p << rel_den; rel_den << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_die; rel_die -[case]-> in_p; head << in_p;
-        in_p << rel_die; rel_die << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_das; rel_das -[case]-> in_p; head << in_p;
-        in_p << rel_das; rel_das << verb
-      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_denen; rel_denen -[case]-> mit_p; head <<
-        mit_p; mit_p << rel_denen; rel_denen << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> in_p; head << in_p; in_p << rel_dem; rel_dem << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> mit_p; head << mit_p; mit_p << rel_dem; rel_dem << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> auf_p; head << auf_p; auf_p << rel_dem; rel_dem << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_dem; rel_dem -[case]-> von_p; head << von_p; von_p << rel_dem; rel_dem << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_der; rel_der -[case]-> in_p; head << in_p; in_p << rel_der; rel_der << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_der; rel_der -[case]-> mit_p; head << mit_p; mit_p << rel_der; rel_der << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_den; rel_den -[case]-> in_p; head << in_p; in_p << rel_den; rel_den << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_die; rel_die -[case]-> in_p; head << in_p; in_p << rel_die; rel_die << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_das; rel_das -[case]-> in_p; head << in_p; in_p << rel_das; rel_das << verb
+      - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_denen; rel_denen -[case]-> mit_p; head << mit_p; mit_p << rel_denen; rel_denen << verb
     head: <NOUN|PROPN>
     in_p: in
     mit_p: mit
@@ -327,16 +269,14 @@ concept_sets:
   skill:
     type: clause_linking
     name: Infinitivsätze mit um zu, ohne zu, statt zu und zu plus Infinitiv
-    description: Einen Zweck mit um … zu, das Ausbleiben einer Handlung mit ohne … zu, eine Alternative
-      mit statt/anstatt … zu sowie Infinitivergänzungen mit zu und Infinitiv ausdrücken.
+    description: Einen Zweck mit um … zu, das Ausbleiben einer Handlung mit ohne … zu, eine Alternative mit statt/anstatt … zu sowie Infinitivergänzungen mit zu und Infinitiv ausdrücken.
   concepts:
   - id: de3-infinitiv-um-zu
     text: um ... zu <Infinitiv>
     sense: einen Zweck oder ein Ziel bei gleichem Subjekt mit um … zu und Infinitiv ausdrücken
     pattern:
       any_of:
-      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> um_m; inf -[mark]-> zu_p; um_m << zu_p; zu_p <<
-        inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> um_m; inf -[mark]-> zu_p; um_m << zu_p; zu_p << inf
       - main -[advcl|xcomp]-> inf; inf -[mark|case]-> um_m; um_m << inf
     main: <VERB|AUX|ADJ|NOUN>
     um_m: um
@@ -353,8 +293,7 @@ concept_sets:
     sense: ausdrücken, dass eine Handlung ohne eine andere Handlung stattfindet, mit ohne … zu und Infinitiv
     pattern:
       any_of:
-      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> ohne_m; inf -[mark]-> zu_p; ohne_m << zu_p; zu_p
-        << inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> ohne_m; inf -[mark]-> zu_p; ohne_m << zu_p; zu_p << inf
       - main -[advcl|xcomp]-> inf; inf -[mark|case]-> ohne_m; ohne_m << inf
     main: <VERB|AUX|ADJ|NOUN>
     ohne_m: ohne
@@ -371,10 +310,8 @@ concept_sets:
     sense: eine nicht ausgeführte Alternative mit statt oder anstatt … zu und Infinitiv ausdrücken
     pattern:
       any_of:
-      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> statt_m; inf -[mark]-> zu_p; statt_m << zu_p; zu_p
-        << inf
-      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> anstatt_m; inf -[mark]-> zu_p; anstatt_m << zu_p;
-        zu_p << inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> statt_m; inf -[mark]-> zu_p; statt_m << zu_p; zu_p << inf
+      - main -[advcl|xcomp]-> inf; inf -[mark|case]-> anstatt_m; inf -[mark]-> zu_p; anstatt_m << zu_p; zu_p << inf
       - main -[advcl|xcomp]-> inf; inf -[mark|case]-> statt_m; statt_m << inf
       - main -[advcl|xcomp]-> inf; inf -[mark|case]-> anstatt_m; anstatt_m << inf
     main: <VERB|AUX|ADJ|NOUN>
@@ -407,8 +344,7 @@ concept_sets:
   skill:
     type: clause_linking
     name: Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
-    description: Sätze mit den unterordnenden Konjunktionen obwohl, während, bevor, nachdem, sobald, damit,
-      falls und sodass mit Verbendstellung verbinden.
+    description: Sätze mit den unterordnenden Konjunktionen obwohl, während, bevor, nachdem, sobald, damit, falls und sodass mit Verbendstellung verbinden.
   concepts:
   - id: de3-nebensatz-obwohl
     text: obwohl <Nebensatz mit Verb am Ende>
@@ -441,8 +377,7 @@ concept_sets:
       Nebensatz mit Verb am Ende: sub
   - id: de3-nebensatz-nachdem-sobald
     text: nachdem oder sobald <Nebensatz mit Verb am Ende>
-    sense: eine abgeschlossene Vorhandlung oder einen unmittelbaren Auslöser mit nachdem oder sobald und
-      Verbendstellung verbinden
+    sense: eine abgeschlossene Vorhandlung oder einen unmittelbaren Auslöser mit nachdem oder sobald und Verbendstellung verbinden
     pattern:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> nachdem_c; nachdem_c << sub
@@ -459,8 +394,7 @@ concept_sets:
       Nebensatz mit Verb am Ende: sub
   - id: de3-nebensatz-damit-falls-sodass
     text: damit oder falls oder sodass <Nebensatz mit Verb am Ende>
-    sense: einen Zweck mit damit, eine offene Bedingung mit falls oder eine Folge mit sodass und Verbendstellung
-      ausdrücken
+    sense: einen Zweck mit damit, eine offene Bedingung mit falls oder eine Folge mit sodass und Verbendstellung ausdrücken
     pattern:
       any_of:
       - main -[advcl|ccomp]-> sub; sub -[mark]-> damit_c; damit_c << sub

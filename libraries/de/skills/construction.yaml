@@ -368,14 +368,44 @@ concept_sets:
     text: geben <Dativ> <Akkusativ>
     sense: eine empfangende Person im Dativ und die übergebene Sache im Akkusativ verbinden
     decomposition: '[geben](concept:de2-geben) <Dativ> <Akkusativ>'
-    construction: de.ditransitive-dat-acc
+    pattern:
+      any_of:
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; dat -[det]-> dat_det; dat_det << dat; acc -[det]-> acc_det; acc_det << acc
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; dat -[det]-> dat_det; dat_det << dat
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; acc -[det]-> acc_det; acc_det << acc
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    practice:
+    - dat_det
+    - acc_det
+    slots:
+      Dativ: dat
+      Akkusativ: acc
     verb: gebe/gibst/gibt/geben/gebt/gegeben/gab
+    dat: <NOUN|PROPN|PRON>
+    dat_det: <DET>
+    acc: <NOUN|PROPN|PRON>
+    acc_det: <DET>
   - id: de2-schicken-dat-acc
     text: schicken <Dativ> <Akkusativ>
     sense: eine empfangende Person im Dativ und die gesendete Sache im Akkusativ verbinden
     decomposition: '[schicken](concept:de2-schicken) <Dativ> <Akkusativ>'
-    construction: de.ditransitive-dat-acc
+    pattern:
+      any_of:
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; dat -[det]-> dat_det; dat_det << dat; acc -[det]-> acc_det; acc_det << acc
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; dat -[det]-> dat_det; dat_det << dat
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; acc -[det]-> acc_det; acc_det << acc
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    practice:
+    - dat_det
+    - acc_det
+    slots:
+      Dativ: dat
+      Akkusativ: acc
     verb: schicke/schickst/schickt/schicken/geschickt
+    dat: <NOUN|PROPN|PRON>
+    dat_det: <DET>
+    acc: <NOUN|PROPN|PRON>
+    acc_det: <DET>
 - name: Helfen mit Dativ
   kind: skill
   skill:
@@ -387,14 +417,17 @@ concept_sets:
     text: helfen <Dativ>
     sense: die unterstützte Person als Dativobjekt von helfen ausdrücken
     decomposition: '[helfen](concept:helfen-unterstuetzen) <Dativ>'
-    pattern: verb -[obl:arg|iobj]-> dat
-    verb: helfe/hilfst/hilft/helfen/helft/geholfen
-    dat: <NOUN|PROPN|PRON>
+    pattern:
+      any_of:
+      - verb -[obl:arg|iobj]-> dat; dat -[det]-> dat_det; dat_det << dat
+      - verb -[obl:arg|iobj]-> dat
     practice:
-    - verb
-    - dat
+    - dat_det
     slots:
       Dativ: dat
+    verb: helfe/hilfst/hilft/helfen/helft/geholfen
+    dat: <NOUN|PROPN|PRON>
+    dat_det: <DET>
 - name: Person und Gegenstand bei zeigen
   kind: skill
   skill:
@@ -406,8 +439,23 @@ concept_sets:
     text: zeigen <Dativ> <Akkusativ>
     sense: eine betrachtende Person im Dativ mit dem gezeigten Gegenstand im Akkusativ verbinden
     decomposition: '[zeigen](concept:de2-zeigen) <Dativ> <Akkusativ>'
-    construction: de.ditransitive-dat-acc
+    pattern:
+      any_of:
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; dat -[det]-> dat_det; dat_det << dat; acc -[det]-> acc_det; acc_det << acc
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; dat -[det]-> dat_det; dat_det << dat
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; acc -[det]-> acc_det; acc_det << acc
+      - verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc
+    practice:
+    - dat_det
+    - acc_det
+    slots:
+      Dativ: dat
+      Akkusativ: acc
     verb: zeige/zeigst/zeigt/zeigen/gezeigt
+    dat: <NOUN|PROPN|PRON>
+    dat_det: <DET>
+    acc: <NOUN|PROPN|PRON>
+    acc_det: <DET>
 - name: Eine notwendige Handlung mit müssen ausdrücken
   skill:
     type: construction
@@ -441,36 +489,32 @@ concept_sets:
     description: Nicht dürfen verbietet die Handlung; nicht müssen hebt eine Pflicht auf und verbietet sie nicht. Die Negation steht vor dem finalen Infinitiv; vorbereitete Personenformen und Handlungen bleiben eigenständig. Geübt werden die beiden Bedeutungen in praktischen Regeln.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-nicht-duerfen
+  - id: de2-nicht-duerfen
     text: <Form von dürfen> nicht <Infinitiv>
     sense: eine Handlung als nicht erlaubt ausdrücken
     pattern: action -[aux]-> modal; action -[advmod]-> neg; neg << action
-    modal: darf/darfst/dürfen/dürft
-    neg: nicht
-    action: <VERB, VerbForm=Inf>
     practice:
     - modal
     - neg
-    - action
     slots:
       Form von dürfen: modal
       Infinitiv: action
-  - kind: skill
-    id: de2-nicht-muessen
+    modal: darf/darfst/dürfen/dürft
+    neg: nicht
+    action: <VERB, VerbForm=Inf>
+  - id: de2-nicht-muessen
     text: <Form von müssen> nicht <Infinitiv>
     sense: ausdrücken, dass eine Handlung nicht notwendig ist, ohne sie zu verbieten
     pattern: action -[aux]-> modal; action -[advmod]-> neg; neg << action
-    modal: muss/musst/müssen/müsst
-    neg: nicht
-    action: <VERB, VerbForm=Inf>
     practice:
     - modal
     - neg
-    - action
     slots:
       Form von müssen: modal
       Infinitiv: action
+    modal: muss/musst/müssen/müsst
+    neg: nicht
+    action: <VERB, VerbForm=Inf>
 - name: Eine feste Absicht mit wollen ausdrücken
   skill:
     type: construction
@@ -491,21 +535,19 @@ concept_sets:
     description: Warten verbindet das Erwartete mit auf plus Akkusativ, etwa auf eine Antwort oder auf den Bus. Das bezeichnet keinen räumlichen Zielort; die Präposition ist vom Verb abhängig. Die lexikalische Verbbedeutung und Kasusformen bleiben eigenständig.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-warten-auf
+  - id: de2-warten-auf
     text: warten auf <Akkusativ>
     sense: das erwartete Ereignis, die Sache oder Person mit auf und Akkusativ ergänzen
     decomposition: '[warten](concept:de2-warten) auf <Akkusativ>'
     pattern: verb -[obl]-> target; target -[case]-> auf; auf << target
-    verb: warte/wartest/wartet/warten/gewartet
-    auf: auf
-    target: <NOUN|PROPN|PRON>
     practice:
     - verb
     - auf
-    - target
     slots:
       Akkusativ: target
+    verb: warte/wartest/wartet/warten/gewartet
+    auf: auf
+    target: <NOUN|PROPN|PRON>
 - name: Ein Interessengebiet mit für anschließen
   skill:
     type: construction
@@ -513,24 +555,22 @@ concept_sets:
     description: Die lexikalische reflexive Bedeutung sich interessieren verbindet die Person mit einem Interessengebiet über für und Akkusativ. Die konkrete Reflexivform wird passend zum Subjekt separat gewählt. Der Verbteil trägt nur seine separat vorbereitete Personenform. Nicht transitives jemanden interessieren und nicht eine allgemeine freie Zweckangabe mit für.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-interessieren-fuer
+  - id: de2-interessieren-fuer
     text: interessieren <Reflexivpronomen> für <Akkusativ>
     sense: das Interessengebiet der reflexiven Bedeutung sich interessieren mit für und Akkusativ anschließen
     decomposition: '[interessieren](concept:de2-interessieren) <Reflexivpronomen> für <Akkusativ>'
     pattern: verb -[expl:pv|obj]-> refl; verb -[obl]-> topic; topic -[case]-> fuer; fuer << topic
-    verb: interessiere/interessierst/interessiert/interessieren
-    refl: mich/uns/dich/sich
-    fuer: für
-    topic: <NOUN|PROPN|PRON>
     practice:
     - verb
     - refl
     - fuer
-    - topic
     slots:
       Reflexivpronomen: refl
       Akkusativ: topic
+    verb: interessiere/interessierst/interessiert/interessieren
+    refl: mich/uns/dich/sich
+    fuer: für
+    topic: <NOUN|PROPN|PRON>
 - name: Eine spätere Handlung zusagen oder vorhersagen
   skill:
     type: construction
@@ -551,21 +591,19 @@ concept_sets:
     description: Bei einer vorbereiteten transitiven Handlung wird die betroffene Sache statt des Handelnden zum grammatischen Subjekt. Die Einführung übt reparieren und prüfen; der folgende Zustandsvergleich überträgt dieselbe Perspektive ausdrücklich auf die dann vorbereiteten physischen Bedeutungen öffnen und schließen. Bei genau einer Sache steht wird und das vorbereitete Partizip II. Die handelnde Person bleibt ungenannt. Die patientenbezogene Perspektive ist unabhängig vom separat geübten pronominalen Personenformmuster. Kein Zukunftsinfinitiv und keine fertige Ergebniszustandsaussage.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-passive-role
+  - id: de2-passive-role
     text: <Subjekt> wird <Partizip II>
     sense: eine einzelne betroffene Sache als Subjekt einer an ihr ausgeführten Handlung darstellen
     pattern: participle -[nsubj:pass|nsubj]-> subject; participle -[aux:pass|aux]-> aux; subject << aux; aux << participle
-    subject: <NOUN|PROPN|PRON>
-    aux: wird/werden
-    participle: <VERB, VerbForm=Part>
     practice:
-    - subject
     - aux
     - participle
     slots:
       Subjekt: subject
       Partizip II: participle
+    subject: <NOUN|PROPN|PRON>
+    aux: wird/werden
+    participle: <VERB, VerbForm=Part>
 - name: Den erreichten Zustand einer Sache beschreiben
   skill:
     type: construction
@@ -573,21 +611,19 @@ concept_sets:
     description: Ein einzelner vorbereiteter Gegenstand ist geöffnet oder geschlossen; sein plus Partizip II beschreibt den erreichten Zustand nach einer entsprechenden Handlung. Anders als wird plus Partizip im Vorgangspassiv steht der vorhandene Zustand im Vordergrund. Anders als aktives Perfekt mit haben wird weder ein handelndes Subjekt noch dessen abgeschlossene Handlung berichtet. Die Einführung beschränkt sich auf physisch öffnen und schließen; kein allgemeines sein-Passiv für jedes Verb.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-result-state
+  - id: de2-result-state
     text: <Subjekt> ist <Partizip II>
     sense: den erreichten offenen oder geschlossenen Zustand einer einzelnen Sache mit sein und Partizip beschreiben
     pattern: participle -[nsubj|nsubj:pass]-> subject; participle -[cop|aux:pass|aux]-> aux; subject << aux; aux << participle
-    subject: <NOUN|PROPN|PRON>
-    aux: ist/sind
-    participle: <VERB|ADJ, VerbForm=Part>
     practice:
-    - subject
     - aux
     - participle
     slots:
       Subjekt: subject
       Partizip II: participle
+    subject: <NOUN|PROPN|PRON>
+    aux: ist/sind
+    participle: <VERB|ADJ, VerbForm=Part>
 - name: Wetter mit Eigenschaften beschreiben
   kind: skill
   skill:
@@ -619,16 +655,15 @@ concept_sets:
     text: Bitte <Akkusativ> <Infinitiv>.
     sense: eine kurze sachliche Handlungsanweisung mit höflichem bitte und abschließendem Infinitiv formulieren
     pattern: verb -[advmod|discourse]-> bitte; verb -[obj|obl]-> item; bitte << item; item << verb
-    bitte: bitte
-    item: <NOUN|PROPN>
-    verb: <VERB, VerbForm=Inf>
     practice:
     - bitte
-    - item
     - verb
     slots:
       Akkusativ: item
       Infinitiv: verb
+    bitte: bitte
+    item: <NOUN|PROPN>
+    verb: <VERB, VerbForm=Inf>
 - name: Menge und Wareninhalt verbinden
   kind: skill
   skill:

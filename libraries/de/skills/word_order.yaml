@@ -4,9 +4,7 @@ concept_sets:
   skill:
     type: word_order
     name: Gern nach dem finiten Verb platzieren
-    description: In bejahten Hauptsätzen mit vorangestelltem Subjekt und einem einzelnen finiten Tätigkeitsverb
-      steht gern nach der passenden Verbform. Das Muster übt diese einfache Reihenfolge mit verschiedenen
-      Personen und Tätigkeiten. Gern bezeichnet Freude an der Tätigkeit; Ergänzungen folgen getrennt.
+    description: In bejahten Hauptsätzen mit vorangestelltem Subjekt und einem einzelnen finiten Tätigkeitsverb steht gern nach der passenden Verbform. Das Muster übt diese einfache Reihenfolge mit verschiedenen Personen und Tätigkeiten. Gern bezeichnet Freude an der Tätigkeit; Ergänzungen folgen getrennt.
   concepts:
   - id: gern-nach-vorgegebener-finiter-aktivitaet
     text: <Subjekt> <finites Verb> gern
@@ -14,7 +12,9 @@ concept_sets:
     pattern: verb -[advmod]-> gern; verb << gern
     verb: <VERB, VerbForm=Fin>
     gern: gern/gerne
-    practice: [verb, gern]
+    practice:
+    - verb
+    - gern
     slots:
       finites Verb: verb
 - name: Den Infinitiv nach können und möchten ans Satzende stellen
@@ -22,20 +22,16 @@ concept_sets:
   skill:
     type: word_order
     name: Den Infinitiv nach können und möchten ans Satzende stellen
-    description: Der zugehörige Tätigkeitsinfinitiv steht am Satzende, nach dem finiten Modalverb. Der
-      erste ausgewählte Teil umfasst Subjekt und finites Modalverb als bereits gebildete Einheit; die
-      interne Reihenfolge ist unabhängig als Aussage- oder Fragefolge bekannt. Zwischen dieser Einheit
-      und dem Infinitiv dürfen Objekt oder nicht stehen. Ihre Stellung zueinander wird von der Personform,
-      der Bedeutung des Modalverbs und der unabhängig bekannten Aussage- oder Fragefolge getrennt geübt.
-      Hier gilt das für einfache Hauptsätze mit können oder möchten, nicht für Nebensätze oder mehrere
-      Infinitive.
+    description: Der zugehörige Tätigkeitsinfinitiv steht am Satzende, nach dem finiten Modalverb. Der erste ausgewählte Teil umfasst Subjekt und finites Modalverb als bereits gebildete Einheit; die interne Reihenfolge ist unabhängig als Aussage- oder Fragefolge bekannt. Zwischen dieser Einheit und dem Infinitiv dürfen Objekt oder nicht stehen. Ihre Stellung zueinander wird von der Personform, der Bedeutung des Modalverbs und der unabhängig bekannten Aussage- oder Fragefolge getrennt geübt. Hier gilt das für einfache Hauptsätze mit können oder möchten, nicht für Nebensätze oder mehrere Infinitive.
   concepts:
   - id: modalverb-infinitiv-am-ende
     text: <Subjekt und finites Modalverb> <Infinitiv>
     pattern: action -[aux]-> modal; modal << action
     modal: <AUX, VerbForm=Fin>
     action: <VERB, VerbForm=Inf>
-    practice: [modal, action]
+    practice:
+    - modal
+    - action
     slots:
       Subjekt und finites Modalverb: modal
       Infinitiv: action
@@ -44,8 +40,7 @@ concept_sets:
   skill:
     type: word_order
     name: Das finite Verb in Ja/Nein-Fragen vor das Subjekt stellen
-    description: In einer Ja/Nein-Frage steht das finite Verb vor dem Subjekt. Geübt wird die Reihenfolge
-      dieser beiden Satzteile; die anschließenden Ergänzungen gehören zum jeweiligen vollständigen Frageausdruck.
+    description: In einer Ja/Nein-Frage steht das finite Verb vor dem Subjekt. Geübt wird die Reihenfolge dieser beiden Satzteile; die anschließenden Ergänzungen gehören zum jeweiligen vollständigen Frageausdruck.
   concepts:
   - id: verb-subjekt
     text: <finites Verb> <Subjekt>
@@ -56,7 +51,9 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON>
     predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
-    practice: [verb, subject]
+    practice:
+    - verb
+    - subject
     slots:
       finites Verb: verb
       Subjekt: subject
@@ -65,16 +62,16 @@ concept_sets:
   skill:
     type: word_order
     name: Trennbare Verben im Hauptsatz
-    description: Der finite Teil steht vor einem dazwischenliegenden Satzglied; die abgetrennte Vorsilbe
-      steht am Satzende. Im Aussagesatz liegt hier eine Zeitangabe dazwischen, in der W-Frage das Subjekt.
-      Die Stellung von Fragewort und Subjekt sowie die Verbform werden getrennt gelernt.
+    description: Der finite Teil steht vor einem dazwischenliegenden Satzglied; die abgetrennte Vorsilbe steht am Satzende. Im Aussagesatz liegt hier eine Zeitangabe dazwischen, in der W-Frage das Subjekt. Die Stellung von Fragewort und Subjekt sowie die Verbform werden getrennt gelernt.
   concepts:
   - id: trennbare-verbteile-mit-satzglied
     pattern: verb -[compound:prt]-> particle; verb << particle
     verb: <VERB, VerbForm=Fin>
     particle: <ADP|ADV|PART>
     text: <Verb> <Satzglied> <Präfix>
-    practice: [verb, particle]
+    practice:
+    - verb
+    - particle
     slots:
       Verb: verb
       Präfix: particle
@@ -83,15 +80,16 @@ concept_sets:
   skill:
     type: word_order
     name: Eine Uhrzeit hinter die Tätigkeit stellen
-    description: Nach Subjekt und finitem Verb folgt die bekannte Zeitangabe. Die Vorsilbe eines trennbaren
-      Verbs bleibt unabhängig davon am Ende.
+    description: Nach Subjekt und finitem Verb folgt die bekannte Zeitangabe. Die Vorsilbe eines trennbaren Verbs bleibt unabhängig davon am Ende.
   concepts:
   - id: subjekt-verb-zeitangabe
     text: <Subjekt und Verb> <Zeitangabe>
     pattern: verb -[obl|advmod]-> time; verb << time
     verb: <VERB, VerbForm=Fin>
     time: Uhr/morgen/gestern/heute/Montag/Dienstag/Mittwoch/Donnerstag/Freitag/Samstag/Sonntag
-    practice: [verb, time]
+    practice:
+    - verb
+    - time
     slots:
       Subjekt und Verb: verb
       Zeitangabe: time
@@ -100,12 +98,7 @@ concept_sets:
   skill:
     type: word_order
     name: Nicht nach dem nominalen Objekt von mögen stellen
-    description: 'In den ersten einfachen Vorliebenaussagen mit mögen folgt nicht auf das nominale Akkusativobjekt:
-      Ich mag Berlin nicht, Wir mögen Kaffee nicht. Verneint wird das Mögen, nicht die Existenz, der Besitz
-      oder der Konsum des Gegenstands. Die finite Form von mögen und sein nominaler Ergänzungsrahmen werden
-      getrennt gelernt. Dieses begrenzte Stellungsmuster gilt nicht als allgemeine Nicht-Regel; kein,
-      kontrastive Negation, Pronomenobjekte, weitere Ergänzungen und Verbklammern brauchen eigene Vorbereitung.
-      Die Beispiele verwenden artikellose Stoffnamen und Eigennamen.'
+    description: 'In den ersten einfachen Vorliebenaussagen mit mögen folgt nicht auf das nominale Akkusativobjekt: Ich mag Berlin nicht, Wir mögen Kaffee nicht. Verneint wird das Mögen, nicht die Existenz, der Besitz oder der Konsum des Gegenstands. Die finite Form von mögen und sein nominaler Ergänzungsrahmen werden getrennt gelernt. Dieses begrenzte Stellungsmuster gilt nicht als allgemeine Nicht-Regel; kein, kontrastive Negation, Pronomenobjekte, weitere Ergänzungen und Verbklammern brauchen eigene Vorbereitung. Die Beispiele verwenden artikellose Stoffnamen und Eigennamen.'
   concepts:
   - id: moegen-nominale-vorliebe-verneinen
     text: mögen <Akkusativ> nicht
@@ -114,7 +107,10 @@ concept_sets:
     verb: <VERB, lemma=mögen>
     item: <NOUN|PROPN|PRON>
     neg: nicht
-    practice: [verb, item, neg]
+    practice:
+    - verb
+    - item
+    - neg
     slots:
       Akkusativ: item
 - name: Das Partizip im einfachen Perfektsatz ans Ende stellen
@@ -122,29 +118,24 @@ concept_sets:
   skill:
     type: word_order
     name: Das Partizip im einfachen Perfektsatz ans Ende stellen
-    description: 'In einem einfachen bejahten Perfektsatz steht zuerst das Subjekt, danach die vorbereitete
-      finite Form von haben oder sein. Eine bekannte Zeit-, Orts-, Ziel- oder Mittelangabe steht zwischen
-      diesem Hilfsverb und dem Partizip II am Satzende: Ich habe gestern gefrühstückt, Wir haben in Wien
-      gewohnt, Wir sind nach Berlin gefahren. Der Verbplatz ist hier ausschließlich das passende finite
-      Hilfsverb, keine beliebige Tätigkeitsform. Die erste Übung hat jeweils eine vorbereitete Angabe;
-      ohne Angabe stehen Hilfsverb und Partizip direkt nebeneinander. Personkonjugation, Partizipbildung
-      und Hilfsverbwahl werden getrennt gelernt. Fragen, Verneinung, Voranstellung anderer Satzteile,
-      Nebensätze und die Reihenfolge mehrerer Mittelfeldglieder gehören nicht zu dieser begrenzten Übung.'
+    description: 'In einem einfachen bejahten Perfektsatz steht zuerst das Subjekt, danach die vorbereitete finite Form von haben oder sein. Eine bekannte Zeit-, Orts-, Ziel- oder Mittelangabe steht zwischen diesem Hilfsverb und dem Partizip II am Satzende: Ich habe gestern gefrühstückt, Wir haben in Wien gewohnt, Wir sind nach Berlin gefahren. Der Verbplatz ist hier ausschließlich das passende finite Hilfsverb, keine beliebige Tätigkeitsform. Die erste Übung hat jeweils eine vorbereitete Angabe; ohne Angabe stehen Hilfsverb und Partizip direkt nebeneinander. Personkonjugation, Partizipbildung und Hilfsverbwahl werden getrennt gelernt. Fragen, Verneinung, Voranstellung anderer Satzteile, Nebensätze und die Reihenfolge mehrerer Mittelfeldglieder gehören nicht zu dieser begrenzten Übung.'
   concepts:
   - id: perfekt-haben-einfache-verbklammer
     text: <Subjekt> <Verb> <Ergänzung oder Angabe> <Partizip II>
     pattern:
       any_of:
-      - participle -[nsubj|nsubj:pass]-> subject; participle -[aux]-> auxiliary; participle -[obj|obl|advmod|xcomp]->
-        middle; auxiliary << middle; middle << participle
-      - adj_part -[nsubj|nsubj:pass]-> subject; adj_part -[cop]-> auxiliary; adj_part -[obl|advmod|nmod]->
-        middle; auxiliary << middle; middle << adj_part
+      - participle -[nsubj|nsubj:pass]-> subject; participle -[aux]-> auxiliary; participle -[obj|obl|advmod|xcomp]-> middle; auxiliary << middle; middle << participle
+      - adj_part -[nsubj|nsubj:pass]-> subject; adj_part -[cop]-> auxiliary; adj_part -[obl|advmod|nmod]-> middle; auxiliary << middle; middle << adj_part
     subject: <NOUN|PROPN|PRON>
     auxiliary: <AUX, VerbForm=Fin>
     middle: <NOUN|PROPN|PRON|ADV|ADJ|NUM>
     participle: <VERB, VerbForm=Part>
     adj_part: angekommen/gefahren/gegangen/geblieben
-    practice: [auxiliary, middle, participle, adj_part]
+    practice:
+    - auxiliary
+    - middle
+    - participle
+    - adj_part
     slots:
       Subjekt: subject
       Verb: auxiliary
@@ -155,8 +146,7 @@ concept_sets:
   skill:
     type: word_order
     name: W-Fragen bilden
-    description: Das Fragewort steht vor dem finiten Verb, dann folgt das Subjekt. Die Wortstellung ist
-      unabhängig von der lexikalischen Fragebedeutung und den Konjugationsformen.
+    description: Das Fragewort steht vor dem finiten Verb, dann folgt das Subjekt. Die Wortstellung ist unabhängig von der lexikalischen Fragebedeutung und den Konjugationsformen.
   concepts:
   - id: w-frage-konstituentenfolge
     text: <Fragewort> <Verb und Subjekt>
@@ -169,7 +159,10 @@ concept_sets:
     verb: <VERB|AUX, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON>
     predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
-    practice: [wh, verb, subject]
+    practice:
+    - wh
+    - verb
+    - subject
     slots:
       Fragewort: wh
       Verb und Subjekt: verb
@@ -178,83 +171,73 @@ concept_sets:
   skill:
     type: word_order
     name: Nach einem vorangestellten Satzglied das Verb an zweiter Stelle verwenden
-    description: Eine vorangestellte Zeit- oder Ortsangabe oder ein Verweisadverb wie deshalb oder trotzdem
-      besetzt das erste Satzglied. Darauf folgen das finite Verb und das Subjekt; weitere Ergänzungen
-      stehen danach. Ein mehrwortiges erstes Satzglied wie in Berlin oder am Dienstag zählt als eine Einheit.
+    description: Eine vorangestellte Zeit- oder Ortsangabe oder ein Verweisadverb wie deshalb oder trotzdem besetzt das erste Satzglied. Darauf folgen das finite Verb und das Subjekt; weitere Ergänzungen stehen danach. Ein mehrwortiges erstes Satzglied wie in Berlin oder am Dienstag zählt als eine Einheit.
   concepts:
   - id: de2-v2-time-place
     text: <Satzglied> <Verb> <Subjekt>
-    sense: ein vorangestelltes Satzglied wie eine Zeit- oder Ortsangabe oder deshalb/trotzdem steht vor
-      dem finiten Verb; das Subjekt folgt dem Verb
+    sense: ein vorangestelltes Satzglied wie eine Zeit- oder Ortsangabe oder deshalb/trotzdem steht vor dem finiten Verb; das Subjekt folgt dem Verb
     pattern:
       any_of:
       - verb -[obl|advmod|dep|obj]-> front; verb -[nsubj]-> subject; front << verb; verb << subject
-      - predicate -[obl|advmod|dep|obj]-> front; predicate -[cop|aux]-> verb; predicate -[nsubj]-> subject;
-        front << verb; verb << subject
-    front: <ADV|NOUN|PROPN>
-    verb: <VERB|AUX, VerbForm=Fin>
-    subject: <NOUN|PROPN|PRON>
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
-    practice: [front, verb, subject]
+      - predicate -[obl|advmod|dep|obj]-> front; predicate -[cop|aux]-> verb; predicate -[nsubj]-> subject; front << verb; verb << subject
+    practice:
+    - verb
+    - subject
     slots:
       Satzglied: front
       Verb: verb
       Subjekt: subject
+    front: <ADV|NOUN|PROPN>
+    verb: <VERB|AUX, VerbForm=Fin>
+    subject: <NOUN|PROPN|PRON>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB>
 - name: Eine einfache Tätigkeit verneinen
   kind: skill
   skill:
     type: word_order
     name: Nicht nach der Zeitangabe einer einfachen Tätigkeitsaussage stellen
-    description: 'In einer einfachen subjektinitialen Aussage mit einem finiten Vollverb und einer Zeitangabe
-      steht nicht nach der Zeitangabe, wenn die Tätigkeit insgesamt verneint wird: Ich arbeite heute nicht.
-      Wir fahren morgen nicht. Subjekt, Verbform und Zeitpunkt sind bereits ausgewählt; geübt wird die
-      Stellung des bekannten Negators für diese Ereignislesart. Das Muster enthält keine Infinitiv- oder
-      Partizipklammer, keine Kopula mit prädikativem Adjektiv und keine kontrastive Auswahl eines Satzglieds.'
+    description: 'In einer einfachen subjektinitialen Aussage mit einem finiten Vollverb und einer Zeitangabe steht nicht nach der Zeitangabe, wenn die Tätigkeit insgesamt verneint wird: Ich arbeite heute nicht. Wir fahren morgen nicht. Subjekt, Verbform und Zeitpunkt sind bereits ausgewählt; geübt wird die Stellung des bekannten Negators für diese Ereignislesart. Das Muster enthält keine Infinitiv- oder Partizipklammer, keine Kopula mit prädikativem Adjektiv und keine kontrastive Auswahl eines Satzglieds.'
   concepts:
   - id: de2-event-nicht
     text: <Subjekt> <Verb> <Zeitangabe> nicht
     sense: die genannte Tätigkeit zum angegebenen Zeitpunkt insgesamt verneinen
-    pattern: verb -[nsubj]-> subject; verb -[obl|advmod]-> time; verb -[advmod]-> neg; subject << verb;
-      verb << time; time << neg
-    subject: <NOUN|PROPN|PRON>
-    verb: <VERB|AUX, VerbForm=Fin>
-    time: <ADV|NOUN|PROPN>
-    neg: nicht
-    practice: [subject, verb, time, neg]
+    pattern: verb -[nsubj]-> subject; verb -[obl|advmod]-> time; verb -[advmod]-> neg; subject << verb; verb << time; time << neg
+    practice:
+    - time
+    - neg
     slots:
       Subjekt: subject
       Verb: verb
       Zeitangabe: time
+    subject: <NOUN|PROPN|PRON>
+    verb: <VERB|AUX, VerbForm=Fin>
+    time: <ADV|NOUN|PROPN>
+    neg: nicht
 - name: Empfängerpronomen vor einer Sache
   kind: skill
   skill:
     type: word_order
     name: Ein Dativpronomen vor ein volles Akkusativobjekt stellen
-    description: 'In neutralen Aussagen steht ein unbetontes Dativpronomen vor einem vollen nominalen
-      Akkusativobjekt: Ich gebe ihr ein Buch. Wir schicken ihm einen Brief. Beide Objekte und ihre Rollen
-      sind bereits ausgewählt. Die Reihenfolge zweier Pronomen, kontrastive Betonung und alternative Informationsgliederung
-      werden hier nicht beurteilt; eine umgestellte betonte Variante ist nicht generell ungrammatisch.'
+    description: 'In neutralen Aussagen steht ein unbetontes Dativpronomen vor einem vollen nominalen Akkusativobjekt: Ich gebe ihr ein Buch. Wir schicken ihm einen Brief. Beide Objekte und ihre Rollen sind bereits ausgewählt. Die Reihenfolge zweier Pronomen, kontrastive Betonung und alternative Informationsgliederung werden hier nicht beurteilt; eine umgestellte betonte Variante ist nicht generell ungrammatisch.'
   concepts:
   - id: de2-datpron-before-np
     text: <Dativpronomen> <Akkusativ>
     sense: unbetontes Dativpronomen vor einem vollen nominalen Akkusativobjekt in neutraler Aussage
     pattern: verb -[obl:arg|iobj]-> dat; verb -[obj]-> acc; dat << acc
-    verb: <VERB|AUX>
-    dat: <PRON, Case=Dat>
-    acc: <NOUN|PROPN>
-    practice: [dat, acc]
+    practice:
+    - dat
     slots:
       Dativpronomen: dat
       Akkusativ: acc
+    verb: <VERB|AUX>
+    dat: <PRON, Case=Dat>
+    acc: <NOUN|PROPN>
 - name: Zwei Objektpronomen neutral anordnen
   kind: skill
   skill:
     type: word_order
     name: Ein Akkusativpronomen vor ein Dativpronomen stellen
-    description: 'Wenn beide ausgewählten Objekte unbetonte Personalpronomen sind, steht in neutraler
-      Folge das Akkusativpronomen vor dem Dativpronomen: Ich zeige es dir. Wir schicken ihn ihr. Die Referenz
-      und der Kasus jedes Pronomens werden separat gewählt. Diese Folge kontrastiert mit Dativpronomen
-      vor vollem Akkusativobjekt. Kontrastiv betonte Sonderstellungen sind nicht der geübte neutrale Kontext.'
+    description: 'Wenn beide ausgewählten Objekte unbetonte Personalpronomen sind, steht in neutraler Folge das Akkusativpronomen vor dem Dativpronomen: Ich zeige es dir. Wir schicken ihn ihr. Die Referenz und der Kasus jedes Pronomens werden separat gewählt. Diese Folge kontrastiert mit Dativpronomen vor vollem Akkusativobjekt. Kontrastiv betonte Sonderstellungen sind nicht der geübte neutrale Kontext.'
   concepts:
   - id: de2-accpron-before-datpron
     text: <Pronomen Akkusativ> <Dativpronomen>
@@ -263,7 +246,9 @@ concept_sets:
     verb: <VERB|AUX>
     acc: <PRON, Case=Acc>
     dat: <PRON, Case=Dat>
-    practice: [acc, dat]
+    practice:
+    - acc
+    - dat
     slots:
       Pronomen Akkusativ: acc
       Dativpronomen: dat
@@ -271,9 +256,7 @@ concept_sets:
   skill:
     type: word_order
     name: Ein abgeschlossenes Ereignis vor dem Partizip verneinen
-    description: In einem vorbereiteten Perfektsatz steht nicht nach dem gewöhnlichen Objekt und unmittelbar
-      vor dem finalen Partizip, wenn das Ereignis insgesamt verneint wird. Der Kontrast nicht die Rechnung
-      betrifft dagegen eine bestimmte Sache. Personenform, Partizip und Objekt sind separat vorbereitet.
+    description: In einem vorbereiteten Perfektsatz steht nicht nach dem gewöhnlichen Objekt und unmittelbar vor dem finalen Partizip, wenn das Ereignis insgesamt verneint wird. Der Kontrast nicht die Rechnung betrifft dagegen eine bestimmte Sache. Personenform, Partizip und Objekt sind separat vorbereitet.
   kind: skill
   concepts:
   - kind: skill
@@ -283,6 +266,8 @@ concept_sets:
     pattern: participle -[advmod]-> neg; neg << participle
     neg: nicht
     participle: <VERB, VerbForm=Part>
-    practice: [neg, participle]
+    practice:
+    - neg
+    - participle
     slots:
       Partizip II: participle
