@@ -678,6 +678,7 @@ _ZH_MODAL_ADV_BLOCKLIST = frozenset({
 })
 _ZH_SPLIT_2_EXACT: dict[str, tuple[str, str, str, str, str, str | None]] = {
     "你好": ("你", "PRON", "nsubj", "好", "ADJ", None),
+    "您好": ("您", "PRON", "nsubj", "好", "ADJ", None),
     "不想": ("不", "ADV", "advmod", "想", "AUX", "aux"),
     "不能": ("不", "ADV", "advmod", "能", "AUX", "aux"),
     "才能": ("才", "ADV", "advmod", "能", "AUX", "aux"),

@@ -7,7 +7,7 @@ import pytest
 from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.inventory_storage import load_inventory
-from openl2.courses.linguistic_analysis import LinguisticAnalysis, TextAnalyzer
+from openl2.courses.linguistic_analysis import LinguisticAnalysis, TextAnalyzer, _postprocess_zh_analysis
 from partial_inventory import match_template, validate_template
 from openl2.courses.material_derivations import propose_material_annotations
 from tests.helpers.benchmark_hsk_constructions import classifier_inventory, run_probes
@@ -120,3 +120,19 @@ def test_migrated_hsk_templates_check_composition(migrated_hsk, hsk_stanza_analy
     valid = [c for c in result.candidates if not c.issues]
     assert bool(valid) == expected
     assert not result.search_truncated
+
+
+@pytest.mark.parametrize("pronoun", ["你", "您"])
+def test_merged_greeting_preserves_pronoun_and_repoints_punctuation(pronoun):
+    merged = LinguisticAnalysis.model_validate({
+        "text": f"{pronoun}好！",
+        "tokens": [
+            {"text": f"{pronoun}好", "start": 0, "end": 2, "pos": "ADJ", "dependency": "root", "head_start": 0},
+            {"text": "！", "start": 2, "end": 3, "pos": "PUNCT", "dependency": "punct", "head_start": 0},
+        ],
+    })
+    analysis = _postprocess_zh_analysis(merged)
+    assert [(t.text, t.pos, t.dependency, t.head_start) for t in analysis.tokens] == [
+        (pronoun, "PRON", "nsubj", 1), ("好", "ADJ", "root", 1), ("！", "PUNCT", "punct", 1),
+    ]
+    assert _postprocess_zh_analysis(analysis) == analysis
