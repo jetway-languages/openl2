@@ -1,5 +1,5 @@
 task: recognize-low-digits-in-a-code
-outcome: Ask for a short code to be repeated and read it back using the digits one and two.
+outcome: Ask an attendant to repeat a short code and check it by reading it back.
 level_outcome_refs:
 - exchange-basic-personal-information
 - understand-basic-practical-information
@@ -10,6 +10,8 @@ lessons:
   - numero-1
   - numero-2
   - repita
+  - disculpe
+  - es-correcto
   exercises:
   - type: presentation
     presentation_concepts:
@@ -18,6 +20,18 @@ lessons:
     id: ex_4c5cb5d4
     explanation: 'When numbers identify a short code, say each digit clearly: uno is 1 and dos is 2.'
     annotated_text: '[Uno](concept:numero-1). [Dos](concept:numero-2).'
+  - type: presentation
+    presentation_concepts:
+    - disculpe
+    id: ex_anchor_13_disculpe
+    explanation: Use disculpe to get someone’s attention politely before asking a question.
+    annotated_text: '[Disculpe.](concept:disculpe)'
+  - type: presentation
+    presentation_concepts:
+    - es-correcto
+    id: ex_anchor_13_es_correcto
+    explanation: Ask ¿Es correcto? after reading back a code to check that you have it right.
+    annotated_text: '[¿Es correcto?](concept:es-correcto)'
   - type: utterance
     id: ex_184bc0f2
     annotated_text: '[Uno](concept:numero-1), [dos](concept:numero-2), [uno](concept:numero-1).'
@@ -30,6 +44,12 @@ lessons:
     id: ex_use_13_5
     explanation: If you miss even one digit of a code, ask to hear it again. Perdón gets the speaker’s attention.
     annotated_text: '[Perdón.](concept:perdon) [¿Me lo repite, por favor?](concept:repita)'
+  - type: utterance
+    id: ex_use_13_6
+    annotated_text: '[Disculpe.](concept:disculpe) [¿Me lo repite, por favor?](concept:repita)'
+  - type: utterance
+    id: ex_use_13_7
+    annotated_text: '[Uno](concept:numero-1), [dos](concept:numero-2), [uno](concept:numero-1). [¿Es correcto?](concept:es-correcto)'
 - type: listening
   name: hear-a-locker-code
   title: El código
@@ -69,15 +89,15 @@ lessons:
     - '121'
 - type: perform
   scenario:
-    setting: You miss the locker code at the library. Ask to hear it again, then read it back to check.
+    setting: You missed the code for a locker. Get the attendant’s attention, ask to hear it again and read it back.
     turns:
     - role: interlocutor
       annotated_text: '[Uno](concept:numero-1), [dos](concept:numero-2), [uno](concept:numero-1).'
     - role: learner
-      expect_annotated_text: '[¿Me lo repite, por favor?](concept:repita)'
+      expect_annotated_text: '[Disculpe.](concept:disculpe) [¿Me lo repite, por favor?](concept:repita)'
     - role: interlocutor
       annotated_text: '[Uno](concept:numero-1), [dos](concept:numero-2), [uno](concept:numero-1).'
     - role: learner
-      expect_annotated_text: ¿[Uno](concept:numero-1), [dos](concept:numero-2), [uno](concept:numero-1)?
+      expect_annotated_text: '[Uno](concept:numero-1), [dos](concept:numero-2), [uno](concept:numero-1). [¿Es correcto?](concept:es-correcto)'
     - role: interlocutor
       annotated_text: '[Sí](concept:afirm-si).'

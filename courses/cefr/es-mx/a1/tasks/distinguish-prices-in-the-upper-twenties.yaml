@@ -1,16 +1,18 @@
 task: distinguish-prices-in-the-upper-twenties
-outcome: Check which of two similar prices in the twenties a seller quoted.
+outcome: Ask about ice cream at a snack counter and confirm its price before ordering.
 level_outcome_refs:
 - handle-a-simple-transaction
 - understand-basic-practical-information
 register: formal
 lessons:
 - type: core
-  title: Veintiséis. ¿Es correcto?
+  title: ¿Hay helado?
   concepts:
   - numero-26
   - numero-29
   - peso
+  - botana
+  - helado
   exercises:
   - type: presentation
     presentation_concepts:
@@ -33,20 +35,38 @@ lessons:
   - type: utterance
     id: ex_amount_73_review_0
     annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta) ¿[[Veintinueve](concept:numero-29) [pesos](concept:peso)](concept:cardinal-nombre-plural)?'
+  - type: presentation
+    presentation_concepts:
+    - botana
+    id: ex_rehearse_73_ex_fe4140d1_1
+    explanation: A botana is a snack, such as peanuts or chips.
+    annotated_text: '[La [botana](concept:botana)](concept:articulo-def-la).'
+  - type: presentation
+    presentation_concepts:
+    - helado
+    id: ex_rehearse_73_ex_9204f0ca_1
+    explanation: Helado is ice cream. Order one serving with un helado.
+    annotated_text: '[El [helado](concept:helado)](concept:articulo-def-el).'
+  - type: utterance
+    id: ex_use_73_7
+    annotated_text: ¿[Hay [una [botana](concept:botana)](concept:articulo-ind-una)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_73_8
+    annotated_text: '[[Un [helado](concept:helado)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
 - type: perform
   scenario:
     id: S-RP-DISTINGUISH-PRICES-IN-THE-UPPER-TWENTIES
-    setting: You want juice. The stall lists two prices, 26 and 29 pesos. Find out which is for the juice.
+    setting: The snack counter lists two prices, 26 and 29 pesos. You want ice cream. Make sure you know which price applies before ordering.
     turns:
     - role: interlocutor
-      annotated_text: ¿[Un [café](concept:cafe-bebida)](concept:articulo-ind-un)?
+      annotated_text: ¿[Una [botana](concept:botana)](concept:articulo-ind-una)?
     - role: learner
-      expect_annotated_text: '[[Un [jugo](concept:jugo-bebida)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor). [¿Cuánto cuesta?](concept:cuanto-cuesta)'
+      expect_annotated_text: ¿[Hay [helado](concept:helado)](concept:hay-referente)?
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si).'
+    - role: learner
+      expect_annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta)'
     - role: interlocutor
       annotated_text: '[[Veintinueve](concept:numero-29) [pesos](concept:peso)](concept:cardinal-nombre-plural).'
     - role: learner
-      expect_annotated_text: ¿[Veintiséis](concept:numero-26)?
-    - role: interlocutor
-      annotated_text: '[No](concept:neg-no). [Veintinueve](concept:numero-29).'
-    - role: learner
-      expect_annotated_text: '[Gracias.](concept:gracias)'
+      expect_annotated_text: '[[Un [helado](concept:helado)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'

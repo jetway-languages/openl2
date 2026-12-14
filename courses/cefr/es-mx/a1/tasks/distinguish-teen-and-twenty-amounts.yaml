@@ -1,15 +1,17 @@
 task: distinguish-teen-and-twenty-amounts
-outcome: Distinguish nearby quantities and prices around eleven and twenty.
+outcome: Compare prices for two drinks and order the less expensive one.
 level_outcome_refs:
 - handle-a-simple-transaction
 - understand-basic-practical-information
 lessons:
 - type: core
-  title: ¿Cuánto cuesta?
+  title: ¿El agua?
   concepts:
   - numero-11
   - numero-20
   - jugo-bebida
+  - te-bebida
+  - el-agua
   exercises:
   - type: presentation
     presentation_concepts:
@@ -27,19 +29,32 @@ lessons:
   - type: utterance
     id: ex_check_24_0
     annotated_text: ¿[El jugo](concept:jugo-bebida)? [Once](concept:numero-11).
+  - type: presentation
+    presentation_concepts:
+    - te-bebida
+    - el-agua
+    id: ex_rehearse_24_ex_c7dfe60f
+    explanation: Té means tea. Write the accent on é. Agua means water. Use el before agua even though the noun is feminine.
+    annotated_text: '[El té](concept:te-bebida). [El agua](concept:el-agua).'
+  - type: utterance
+    id: ex_use_24_5
+    annotated_text: '[[Un [té](concept:te-bebida)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+  - type: utterance
+    id: ex_use_24_6
+    annotated_text: '[[El agua](concept:el-agua), por favor](concept:pedido-nominal-por-favor).'
 - type: perform
   scenario:
-    setting: You’ve seen prices of eleven and twenty pesos. Ask what the juice costs and check that you heard twenty.
+    setting: The drinks board lists two prices, eleven and twenty pesos. Ask about water and tea before ordering the cheaper drink.
     turns:
     - role: interlocutor
       annotated_text: '[Buenos días.](concept:buenos-dias)'
     - role: learner
-      expect_annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta)'
+      expect_annotated_text: ¿[El agua](concept:el-agua)? [¿Cuánto cuesta?](concept:cuanto-cuesta)
+    - role: interlocutor
+      annotated_text: '[Once](concept:numero-11).'
+    - role: learner
+      expect_annotated_text: ¿[El [té](concept:te-bebida)](concept:articulo-def-el)?
     - role: interlocutor
       annotated_text: '[Veinte](concept:numero-20).'
     - role: learner
-      expect_annotated_text: ¿[Veinte](concept:numero-20)?
-    - role: interlocutor
-      annotated_text: '[Sí](concept:afirm-si).'
-    - role: learner
-      expect_annotated_text: '[[Un [jugo](concept:jugo-bebida)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor).'
+      expect_annotated_text: '[[El agua](concept:el-agua), por favor](concept:pedido-nominal-por-favor).'

@@ -1,14 +1,16 @@
 task: recognize-numbers-on-a-small-tally
-outcome: Recognize the quantities ten and fifteen when checking a short tally.
+outcome: Ask what an item costs and listen for a different total at checkout.
 level_outcome_refs:
 - handle-a-simple-transaction
 - understand-basic-practical-information
 lessons:
 - type: core
-  title: ¿Diez?
+  title: ¿Cuánto cuesta?
   concepts:
   - numero-10
   - numero-15
+  - cuanto-cuesta
+  - cuanto-es
   exercises:
   - type: presentation
     presentation_concepts:
@@ -29,21 +31,36 @@ lessons:
   - type: utterance
     id: ex_use_17_4
     annotated_text: '[Quince](concept:numero-15). [¿Me lo repite, por favor?](concept:repita)'
+  - type: presentation
+    presentation_concepts:
+    - cuanto-cuesta
+    - cuanto-es
+    id: ex_rehearse_17_ex_91bb375e
+    explanation: Ask ¿Cuánto cuesta? as you point to one item. When you finish ordering, ask ¿Cuánto es? for the total.
+    annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta) [¿Cuánto es?](concept:cuanto-es)'
+  - type: utterance
+    id: ex_use_17_6
+    annotated_text: '[Perdón.](concept:perdon) [¿Cuánto cuesta?](concept:cuanto-cuesta)'
+  - type: utterance
+    id: ex_use_17_7
+    annotated_text: '[Perdón.](concept:perdon) [¿Cuánto es?](concept:cuanto-es)'
 - type: perform
   scenario:
-    setting: A seller counts items for two boxes. You missed the second count. Ask to hear it again, then check both numbers.
+    setting: You see a fruit stall. Ask the price of a cup of fruit, then check the total after adding a juice. You miss the total the first time.
     turns:
+    - role: interlocutor
+      annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: '[¿Cuánto cuesta?](concept:cuanto-cuesta)'
     - role: interlocutor
       annotated_text: '[Diez](concept:numero-10).'
     - role: learner
-      expect_annotated_text: ¿[Diez](concept:numero-10)?
+      expect_annotated_text: '[[Un [jugo](concept:jugo-bebida)](concept:articulo-ind-un), por favor](concept:pedido-nominal-por-favor). [¿Cuánto es?](concept:cuanto-es)'
     - role: interlocutor
-      annotated_text: '[Sí](concept:afirm-si). [Quince](concept:numero-15).'
+      annotated_text: '[Quince](concept:numero-15).'
     - role: learner
       expect_annotated_text: '[¿Me lo repite, por favor?](concept:repita)'
     - role: interlocutor
       annotated_text: '[Quince](concept:numero-15).'
     - role: learner
-      expect_annotated_text: ¿[Diez](concept:numero-10), [quince](concept:numero-15)?
-    - role: interlocutor
-      annotated_text: '[Sí](concept:afirm-si).'
+      expect_annotated_text: '[Gracias.](concept:gracias)'

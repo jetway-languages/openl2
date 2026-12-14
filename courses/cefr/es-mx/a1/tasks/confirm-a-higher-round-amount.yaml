@@ -1,5 +1,5 @@
 task: confirm-a-higher-round-amount
-outcome: Compare two prices in the hundreds and choose a shirt.
+outcome: Compare the price of shorts with the price of long pants, then choose a pair.
 level_outcome_refs:
 - handle-a-simple-transaction
 - understand-basic-practical-information
@@ -13,6 +13,8 @@ lessons:
   - dem-esta
   - cuanto-cuesta
   - comprar
+  - largo
+  - corto
   exercises:
   - type: presentation
     presentation_concepts:
@@ -42,20 +44,38 @@ lessons:
   - type: utterance
     id: ex_recall_75_5
     annotated_text: ¿[[Vas](concept:vas-presente) a [comprar](concept:comprar)](concept:ir-a-plan)?
+  - type: presentation
+    presentation_concepts:
+    - largo
+    id: ex_rehearse_75_ex_6c8eeaa1_2
+    explanation: In el pantalón largo, largo tells you the pants are full length.
+    annotated_text: '[[El [pantalón](concept:pantalon)](concept:articulo-def-el) [largo](concept:largo)](concept:acuerdo-adj-masc-sing).'
+  - type: presentation
+    presentation_concepts:
+    - corto
+    id: ex_rehearse_75_ex_6c8eeaa1_3
+    explanation: Corto means short. El pantalón corto is a pair of shorts.
+    annotated_text: '[[El [pantalón](concept:pantalon)](concept:articulo-def-el) [corto](concept:corto)](concept:acuerdo-adj-masc-sing).'
+  - type: utterance
+    id: ex_use_75_8
+    annotated_text: ¿[[El [pantalón](concept:pantalon)](concept:articulo-def-el) [largo](concept:largo)](concept:acuerdo-adj-masc-sing)? [¿Cuánto cuesta?](concept:cuanto-cuesta)
+  - type: utterance
+    id: ex_use_75_9
+    annotated_text: ¿[[El [pantalón](concept:pantalon)](concept:articulo-def-el) [corto](concept:corto)](concept:acuerdo-adj-masc-sing)?
 - type: perform
   scenario:
     id: S-RP-CONFIRM-A-HIGHER-ROUND-AMOUNT
-    setting: At a clothing stall you point to two shirts. Ask the price of each before picking the cheaper one.
+    setting: The shop has long pants and shorts. Ask about both prices, then buy the cheaper pair.
     turns:
     - role: interlocutor
-      annotated_text: ¿[Esta [camisa](concept:camisa)](concept:dem-esta)?
+      annotated_text: ¿[[El [pantalón](concept:pantalon)](concept:articulo-def-el) [largo](concept:largo)](concept:acuerdo-adj-masc-sing)?
     - role: learner
       expect_annotated_text: '[Sí](concept:afirm-si). [¿Cuánto cuesta?](concept:cuanto-cuesta)'
     - role: interlocutor
-      annotated_text: '[[Cuatrocientos](concept:numero-400) [pesos](concept:peso)](concept:cardinal-nombre-plural).'
-    - role: learner
-      expect_annotated_text: ¿[Esa [camisa](concept:camisa)](concept:dem-esa)?
-    - role: interlocutor
       annotated_text: '[[Seiscientos](concept:numero-600) [pesos](concept:peso)](concept:cardinal-nombre-plural).'
     - role: learner
-      expect_annotated_text: '[Esta [camisa](concept:camisa)](concept:dem-esta). [Gracias.](concept:gracias)'
+      expect_annotated_text: ¿[[El [pantalón](concept:pantalon)](concept:articulo-def-el) [corto](concept:corto)](concept:acuerdo-adj-masc-sing)?
+    - role: interlocutor
+      annotated_text: '[[Cuatrocientos](concept:numero-400) [pesos](concept:peso)](concept:cardinal-nombre-plural).'
+    - role: learner
+      expect_annotated_text: '[[El [pantalón](concept:pantalon)](concept:articulo-def-el) [corto](concept:corto)](concept:acuerdo-adj-masc-sing). [Gracias.](concept:gracias)'
