@@ -59,8 +59,7 @@ concept_sets:
   skill:
     type: function_words
     name: Elegir pronombres de sujeto
-    description: Escoger una forma explícita para identificar, contrastar o desambiguar el sujeto; omitirla
-      cuando el referente es claro y no hace falta destacarlo.
+    description: Escoger una forma explícita para identificar, contrastar o desambiguar el sujeto; omitirla cuando el referente es claro y no hace falta destacarlo.
   concepts:
   - id: pron-yo
     text: yo
@@ -85,8 +84,7 @@ concept_sets:
     sense: Se refiere a un grupo femenino del que forma parte quien habla
   - id: pron-ustedes
     text: ustedes
-    sense: Se refiere a las personas a quienes se dirige la palabra, con cualquier grado de confianza
-      en México
+    sense: Se refiere a las personas a quienes se dirige la palabra, con cualquier grado de confianza en México
   - id: pron-ellos
     text: ellos
     sense: Se refiere a un grupo masculino o mixto que no incluye a quienes participan en el intercambio
@@ -129,7 +127,9 @@ concept_sets:
     pattern: wh -[case]-> prep; prep < wh
     prep: por
     wh: qué
-    practice: [prep, wh]
+    practice:
+    - prep
+    - wh
 - name: Vincular elementos y enunciados breves
   kind: skill
   skill:
@@ -163,7 +163,8 @@ concept_sets:
       - neg
     neg: 'no'
     pred: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [neg]
+    practice:
+    - neg
   - id: afirm-si
     text: sí
     sense: Confirma lo preguntado o afirma frente a una negación
@@ -179,7 +180,8 @@ concept_sets:
     pattern: referente -[det]-> posesivo; posesivo << referente
     referente: <NOUN, Number=Sing>
     posesivo: mi
-    practice: [posesivo]
+    practice:
+    - posesivo
   - id: pos-mis
     text: mis <referente>
     sense: Relaciona referentes plurales con quien habla
@@ -257,8 +259,7 @@ concept_sets:
     determinante: esa
   - id: dem-esos
     text: esos
-    sense: Señala referentes masculinos o mixtos plurales cercanos a quien oye o más distantes de quien
-      habla
+    sense: Señala referentes masculinos o mixtos plurales cercanos a quien oye o más distantes de quien habla
   - id: dem-esas
     text: esas
     sense: Señala referentes femeninos plurales cercanos a quien oye o más distantes de quien habla
@@ -279,32 +280,35 @@ concept_sets:
     text: en <lugar>
     sense: Sitúa algo dentro de un lugar, en su superficie o en su ámbito
     pattern: situacion -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
-    prep: en
-    lugar: <NOUN|PROPN, lemma!=efectivo|mañana|tarde|noche|resumen|español|inglés|pasado|futuro|peligro|paz|silencio>
-    situacion: <VERB|AUX, lemma=estar|vivir|trabajar|estudiar|residir|permanecer|quedar|dormir|esperar|sentar>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       lugar: lugar
+    prep: en
+    lugar: <NOUN|PROPN, lemma!=efectivo|mañana|tarde|noche|resumen|español|inglés|pasado|futuro|peligro|paz|silencio>
+    situacion: <VERB|AUX, lemma=estar|vivir|trabajar|estudiar|residir|permanecer|quedar|dormir|esperar|sentar|conservar>
   - id: a-destino
     text: a <destino>
     sense: Señala el destino de un desplazamiento
     pattern: movimiento -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
+    practice:
+    - prep
+    slots:
+      destino: lugar
     movimiento: <VERB, lemma=ir|llegar|viajar|regresar|volver|subir|bajar|caminar>
     prep: a
     lugar: <NOUN|PROPN>
-    practice: [prep]
-    slots:
-      destino: lugar
   - id: de-origen
     text: de <origen>
     sense: Señala el lugar del que procede alguien o algo
     pattern: procedencia -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
+    practice:
+    - prep
+    slots:
+      origen: lugar
     prep: de
     lugar: <NOUN|PROPN, lemma!=mañana|tarde|noche|semana|mes|día|año|viaje>
     procedencia: <VERB|AUX, lemma=ser|venir|salir|regresar|volver|llegar|bajar|proceder>
-    practice: [prep]
-    slots:
-      origen: lugar
 - name: Distinguir clíticos de objeto directo
   kind: skill
   skill:
@@ -338,8 +342,7 @@ concept_sets:
   skill:
     type: function_words
     name: Distinguir clíticos de objeto indirecto
-    description: Elegir el clítico de objeto indirecto y reconocer el cambio de le o les a se cuando lo
-      sigue un clítico acusativo.
+    description: Elegir el clítico de objeto indirecto y reconocer el cambio de le o les a se cuando lo sigue un clítico acusativo.
   concepts:
   - id: obj-ind-me
     text: me
@@ -349,8 +352,7 @@ concept_sets:
     sense: Destinatario, beneficiario o experimentante tratado de tú
   - id: obj-ind-le
     text: le
-    sense: Destinatario, beneficiario o experimentante singular tratado de usted o mencionado en tercera
-      persona
+    sense: Destinatario, beneficiario o experimentante singular tratado de usted o mencionado en tercera persona
   - id: obj-ind-nos
     text: nos
     sense: Destinatarios o experimentantes que incluyen a quien habla
@@ -374,8 +376,7 @@ concept_sets:
     sense: Acompaña un verbo reflexivo o pronominal cuyo sujeto es la persona tratada de tú
   - id: refl-se
     text: se
-    sense: Acompaña un verbo reflexivo o pronominal con sujeto de tercera persona o tratado de usted o
-      ustedes
+    sense: Acompaña un verbo reflexivo o pronominal con sujeto de tercera persona o tratado de usted o ustedes
   - id: refl-nos
     text: nos
     sense: Acompaña un verbo reflexivo o pronominal cuyo sujeto es un grupo que incluye a quien habla
@@ -384,8 +385,7 @@ concept_sets:
   skill:
     type: function_words
     name: Relacionar finalidad, destinatario y motivo
-    description: Elegir por o para cuando la relación con un hecho se interpreta por su razón, finalidad
-      o destinatario.
+    description: Elegir por o para cuando la relación con un hecho se interpreta por su razón, finalidad o destinatario.
   concepts:
   - id: para-finalidad
     text: <acción> para <infinitivo>
@@ -394,7 +394,8 @@ concept_sets:
     principal: <VERB|ADJ>
     fin: <VERB, VerbForm=Inf>
     prep: para
-    practice: [prep]
+    practice:
+    - prep
     slots:
       infinitivo: fin
   - id: para-destinatario
@@ -528,8 +529,7 @@ concept_sets:
   skill:
     type: function_words
     name: Marcar dirección con a más el
-    description: Contraer a y el delante de un sustantivo masculino, conservando la interpretación de
-      destino.
+    description: Contraer a y el delante de un sustantivo masculino, conservando la interpretación de destino.
   concepts:
   - id: al-direccion
     text: al <lugar>
@@ -542,7 +542,10 @@ concept_sets:
     el: el
     al: al
     lugar: <NOUN|PROPN>
-    practice: [a, el, al]
+    practice:
+    - a
+    - el
+    - al
     slots:
       lugar: lugar
 - name: Relacionar un sustantivo con su origen o pertenencia
@@ -559,7 +562,8 @@ concept_sets:
     head: <NOUN|PROPN|PRON>
     de: de
     mod: <NOUN|PROPN|PRON>
-    practice: [de]
+    practice:
+    - de
     slots:
       sustantivo: head
       referente: mod
@@ -575,7 +579,10 @@ concept_sets:
     el: el
     del: del
     mod: <NOUN|PROPN|PRON>
-    practice: [de, el, del]
+    practice:
+    - de
+    - el
+    - del
     slots:
       sustantivo: head
       referente: mod
@@ -586,7 +593,8 @@ concept_sets:
     head: <NOUN|PROPN|PRON>
     de: de
     mod: <NOUN|PROPN>
-    practice: [de]
+    practice:
+    - de
     slots:
       sustantivo: head
       material: mod
@@ -621,7 +629,8 @@ concept_sets:
     pattern: referente -[case]-> enlace; enlace << referente
     enlace: sin
     referente: <NOUN|PRON|PROPN>
-    practice: [enlace]
+    practice:
+    - enlace
     slots:
       referente: referente
   - id: con-compania
@@ -630,7 +639,8 @@ concept_sets:
     pattern: referente -[case]-> enlace; enlace << referente
     enlace: con
     referente: <NOUN|PRON|PROPN>
-    practice: [enlace]
+    practice:
+    - enlace
     slots:
       persona: referente
 - name: Relacionar un sustantivo con un complemento introducido por de
@@ -646,7 +656,8 @@ concept_sets:
     nombre: <NOUN>
     complemento: <NOUN|PROPN|PRON|NUM>
     de: de
-    practice: [de]
+    practice:
+    - de
     slots:
       sustantivo: nombre
       complemento: complemento

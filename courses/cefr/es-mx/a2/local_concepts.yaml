@@ -101,3 +101,143 @@ concept_sets:
     text: especialmente
     sense: de manera particular o principal
     pos: adverb
+- name: Describir los pasos de un trayecto
+  kind: lexical
+  concepts:
+  - id: tomar-transporte
+    text: tomar
+    sense: Subir a un medio de transporte para ir a un lugar
+    pos: verb
+  - id: primero-secuencia
+    text: primero
+    sense: Antes de las demás cosas o personas en una serie de pasos
+    pos: adverb
+- name: Encargarse de una tarea con ocuparse de
+  kind: skill
+  skill:
+    type: construction
+    name: Encargarse de una tarea con ocuparse de
+    description: Indica qué tarea asume una persona.
+  concepts:
+  - id: ocuparse-de
+    text: ocuparse de <tarea>
+    sense: Indica qué tarea asume una persona
+    decomposition: '[ocuparse](concept:ocuparse) de <tarea>'
+    pattern: verbo -[expl:pv]-> se; verbo -[obl]-> tarea; tarea -[case]-> de; verbo << de; de << tarea
+    practice:
+    - de
+    slots:
+      tarea: tarea
+    verbo: <VERB, lemma=ocupar, VerbForm=Inf>
+    se: se
+    de: de
+    tarea: <NOUN>
+- name: Decir qué se intenta hacer
+  kind: skill
+  skill:
+    type: construction
+    name: Decir qué se intenta hacer
+    description: Presenta la acción que alguien procura realizar.
+  concepts:
+  - id: intentar-accion
+    text: intentar <infinitivo>
+    sense: Presenta la acción que alguien procura realizar
+    decomposition: '[intentar](concept:intentar) <infinitivo>'
+    pattern: intento -[xcomp]-> accion; intento << accion
+    practice:
+    - intento
+    slots:
+      infinitivo: accion
+    intento: <VERB, lemma=intentar>
+    accion: <VERB, VerbForm=Inf>
+- name: Describir cómo queda una prenda
+  kind: skill
+  skill:
+    type: construction
+    name: Describir cómo queda una prenda
+    description: Comenta si una prenda resulta grande, chica o ajustada para quien habla.
+  concepts:
+  - id: me-queda-talla
+    text: me queda <adjetivo>
+    sense: Comenta si una prenda resulta grande, chica o ajustada para quien habla
+    pattern: verbo -[iobj|obj|obl:arg]-> persona; verbo -[xcomp]-> ajuste; persona << verbo; verbo << ajuste
+    practice:
+    - persona
+    - verbo
+    slots:
+      adjetivo: ajuste
+    verbo: queda
+    persona: me
+    ajuste: <ADJ>
+- name: Expresar cuánto tiempo falta
+  kind: skill
+  skill:
+    type: construction
+    name: Expresar cuánto tiempo falta
+    description: Indica el tiempo que queda antes de un evento.
+  concepts:
+  - id: falta-tiempo
+    text: falta <tiempo>
+    sense: Indica el tiempo que queda antes de un evento
+    decomposition: '[falta](concept:faltar) <tiempo>'
+    pattern: verbo -[nsubj]-> cantidad; verbo << cantidad
+    practice:
+    - verbo
+    slots:
+      tiempo: cantidad
+    verbo: falta
+    cantidad: <NOUN, Number=Sing, lemma=minuto|hora|día|semana|mes|año>
+- name: Indicar la duración de una actividad
+  kind: skill
+  skill:
+    type: construction
+    name: Indicar la duración de una actividad
+    description: Añade la cantidad de tiempo que abarca una actividad.
+  concepts:
+  - id: durar-tiempo
+    text: durar <tiempo>
+    sense: Añade la cantidad de tiempo que abarca una actividad
+    decomposition: '[durar](concept:durar) <tiempo>'
+    pattern: verbo -[obl]-> cantidad; verbo << cantidad
+    practice:
+    - verbo
+    slots:
+      tiempo: cantidad
+    verbo: <VERB, lemma=durar>
+    cantidad: <NOUN, lemma=minuto|hora|día|semana|mes|año>
+- name: Explicar cómo se siente uno
+  kind: skill
+  skill:
+    type: construction
+    name: Explicar cómo se siente uno
+    description: Permite decir el estado de ánimo de quien habla con me siento y un adjetivo.
+  concepts:
+  - id: me-siento-estado
+    text: me siento <adjetivo>
+    sense: Permite decir el estado de ánimo de quien habla con me siento y un adjetivo
+    pattern: verbo -[expl:pv]-> persona; verbo -[xcomp]-> estado; persona << verbo; verbo << estado
+    practice:
+    - persona
+    - verbo
+    slots:
+      adjetivo: estado
+    verbo: siento
+    persona: me
+    estado: <ADJ>
+- name: Hablar de un cambio de ánimo o de salud en primera persona
+  kind: skill
+  skill:
+    type: construction
+    name: Hablar de un cambio de ánimo o de salud en primera persona
+    description: Usa me con la primera persona de preocuparse, relajarse o enfermarse.
+  concepts:
+  - id: me-cambio-estado
+    text: me <verbo pronominal>
+    sense: Usa me con la primera persona de preocuparse, relajarse o enfermarse
+    pattern: verbo -[expl:pv]-> persona; persona << verbo
+    practice:
+    - persona
+    slots:
+      verbo pronominal: verbo
+    verbo: <VERB, lemma=preocupar|relajar|enfermar, Number=Sing, Person=1, Mood=Ind, VerbForm=Fin>
+    persona: me

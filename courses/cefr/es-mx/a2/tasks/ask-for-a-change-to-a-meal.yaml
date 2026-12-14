@@ -56,51 +56,60 @@ lessons:
   - type: utterance
     id: ex_use_21_8
     annotated_text: '[El pollo](concept:pollo) [sin [cebolla](concept:cebolla)](concept:sin-referente). [Gracias.](concept:gracias)'
+  - type: utterance
+    id: a2-practice-21-10
+    annotated_text: ¿[Hay [frijol](concept:frijol)](concept:hay-referente)?
+  - type: utterance
+    id: a2-practice-21-11
+    annotated_text: ¿[Dónde está [este [ingrediente](concept:ingrediente)](concept:dem-este)](concept:donde-esta-referente)?
 - type: role_play
   role_play:
     title: Un pedido sin cebolla
-    setting: You would like chicken with rice. Ask which dish contains onion and see if the cook can leave it out.
+    setting: You’re ordering lunch and would like to avoid onions. Find out which dish is available without them. Ask for the one you want.
     character_name: Raúl
     character_role: server
-    partner_instructions: The chicken comes with onion and the rice does not. The cook can leave the onion out of the chicken. Let the learner ask for the change.
+    partner_instructions: The chicken has already been cooked with onion. The rice has no onion. Ask which dish the customer wants. If they ask for a different adjustment, tell them what you can offer.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Check the ingredients in two dishes.
-    - Request a change or choose another dish.
+    - Check whether the chicken comes without onion.
+    - Ask about the rice.
+    - Order a dish you can eat.
     example_scenario:
       title: ''
-      setting: You would like chicken with rice. Ask which dish contains onion and see if the cook can leave it out.
+      setting: You’re ordering lunch and would like to avoid onions. Find out which dish is available without them. Ask for the one you want.
       turns:
       - role: interlocutor
         text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect: ¿El pollo? ¿Hay cebolla?
-        expect_annotated_text: ¿[El pollo](concept:pollo)? ¿[Hay [cebolla](concept:cebolla)](concept:hay-referente)?
+        expect: ¿Hay pollo sin cebolla?
+        expect_annotated_text: ¿[Hay [pollo](concept:pollo) [sin [cebolla](concept:cebolla)](concept:sin-referente)](concept:hay-referente)?
         concept_occurrences: []
+        achieved_goals:
+        - Check whether the chicken comes without onion.
+      - role: interlocutor
+        text: No. Hay arroz.
+        annotated_text: '[No](concept:neg-no). [Hay [arroz](concept:arroz)](concept:hay-referente).'
+        concept_occurrences: []
+      - role: learner
+        expect: ¿Hay arroz sin cebolla?
+        expect_annotated_text: ¿[Hay [arroz](concept:arroz) [sin [cebolla](concept:cebolla)](concept:sin-referente)](concept:hay-referente)?
+        concept_occurrences: []
+        achieved_goals:
+        - Ask about the rice.
       - role: interlocutor
         text: Sí.
         annotated_text: '[Sí](concept:afirm-si).'
         concept_occurrences: []
       - role: learner
-        expect: ¿El arroz?
-        expect_annotated_text: ¿[El arroz](concept:arroz)?
+        expect: El arroz sin cebolla, por favor.
+        expect_annotated_text: '[[El [arroz](concept:arroz)](concept:articulo-def-el) [sin [cebolla](concept:cebolla)](concept:sin-referente), por favor](concept:pedido-nominal-por-favor).'
         concept_occurrences: []
         achieved_goals:
-        - Check the ingredients in two dishes.
-      - role: interlocutor
-        text: No.
-        annotated_text: '[No](concept:neg-no).'
-        concept_occurrences: []
-      - role: learner
-        expect: El pollo sin cebolla. Gracias.
-        expect_annotated_text: '[El pollo](concept:pollo) [sin [cebolla](concept:cebolla)](concept:sin-referente). [Gracias.](concept:gracias)'
-        concept_occurrences: []
-        achieved_goals:
-        - Request a change or choose another dish.
+        - Order a dish you can eat.
       - role: interlocutor
         text: De acuerdo.
         annotated_text: '[De acuerdo.](concept:de-acuerdo)'
