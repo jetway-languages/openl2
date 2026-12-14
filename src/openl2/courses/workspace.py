@@ -39,7 +39,6 @@ from __future__ import annotations
 
 import shutil
 import tempfile
-from .course_project import find_course_root
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterable, Iterator
@@ -51,6 +50,7 @@ from .context import (
     resolve_course_root,
     resolve_level_context,
 )
+from .course_project import find_course_root, load_course_metadata, order_levels
 from .issue_set import IssueSet
 from .issues import ValidationIssue
 from .operations import Operation
@@ -150,7 +150,14 @@ def _discover_levels(course_dir: Path) -> dict[str, Path]:
             continue
         if _has_level_assets(child):
             levels[child.name.lower()] = child
-    return levels
+    if len(levels) < 2:
+        return levels
+    try:
+        root = find_course_root(course_dir)
+    except ValueError:
+        return levels
+    metadata = load_course_metadata(root, required=False)
+    return {name: levels[name] for name in order_levels(list(levels), metadata)}
 
 
 def _has_level_assets(path: Path) -> bool:

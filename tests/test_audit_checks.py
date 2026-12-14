@@ -93,6 +93,24 @@ exercises:
     return CourseWorkspace(track, focus="a1")
 
 
+def test_course_evidence_and_default_focus_follow_declared_level_order(tmp_path: Path) -> None:
+    track = tmp_path / "courses" / "jlpt"
+    _write(
+        track / "course.yaml",
+        "course_id: jlpt\nname: JLPT\nframework_id: jlpt\ndefault_track: ja-jp\nlanguage: ja-jp\n"
+        "default_level: n5\nlevels: [N5, N4, N3, N2, N1]\n",
+    )
+    _write(track / "concepts.yaml", "course: jlpt\nlanguage: ja-jp\nconcept_sets: []\n")
+    for level in ("n1", "n4", "n5"):
+        _write(track / level / "tasks.yaml", "tasks: []\n")
+    course = CourseWorkspace(track)
+    assert course.focus == "n5"
+    assert course.level_names == ["n5", "n4", "n1"]
+    evidence = prepare_audit_check(course, "course").content
+    assert evidence.objects[0].value["levels"] == ["n5", "n4", "n1"]
+    assert [item["level"] for item in evidence.context["level_criteria"]] == course.level_names
+
+
 @pytest.mark.parametrize("field,value", [("name", "Being Yourself"), ("description", "Go beyond small talk.")])
 def test_catalog_copy_is_audited_and_invalidates_only_course_evidence(
     tmp_path: Path, field: str, value: str,

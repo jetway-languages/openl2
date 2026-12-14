@@ -338,6 +338,11 @@ def explicit_levels(track_root: Path, metadata: CourseMetadata) -> list[str]:
     if metadata.level_axis == IMPLICIT_AXIS:
         return [metadata.default_level]
     discovered = [child.name for child in _candidate_dirs(track_root) if _is_level_root(child)]
+    return order_levels(discovered, metadata)
+
+
+def order_levels(discovered: list[str], metadata: CourseMetadata) -> list[str]:
+    """Follow the author's sequence, then the framework order when no sequence is declared."""
     declared = metadata.raw.get("levels")
     if isinstance(declared, list) and declared:
         declared_strs = [str(item).strip() for item in declared if str(item).strip()]
