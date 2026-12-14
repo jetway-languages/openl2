@@ -907,3 +907,42 @@ def test_replacing_inventory_keeps_stable_ids_in_existing_lesson_targets(
     })
     assert replaced["ok"], replaced.get("blockers")
     assert replaced["inventory_changes"]["removed"]["concepts"] == []
+
+
+@pytest.mark.parametrize("keep", ["metadata", "sibling", "refilled", "none"])
+def test_move_last_expression_only_drops_plain_empty_group(tmp_path, monkeypatch, keep):
+    libs, _ = _setup_isolated_workspace(tmp_path, monkeypatch)
+    shard = libs / "es-mx" / "expressions.yaml"
+    document = load_yaml(shard)
+    expr = {"id": "move-expression-test", "text": "Con permiso.", "sense": "Pedir paso cortésmente"}
+    other = {"id": "other-expression-test", "text": "Qué amable.", "sense": "Agradecer la atención recibida"}
+    kind = "communicative_expression"
+    group = {"name": "Cortesía de prueba al paso", "kind": kind, "concepts": [expr]}
+    if keep == "metadata":
+        group["description"] = "Cortesía con desconocidos"
+    elif keep == "sibling":
+        group["concepts"].append(other)
+    document["concept_sets"].append(group)
+    write_yaml_atomic(shard, document)
+
+    operation = {"op": "upsert_concept", "kind": kind}
+    dest = "Pedir paso"
+    operations = [{**operation, **expr, "concept_set": dest}]
+    if keep == "refilled":
+        operations.append({**operation, **other, "concept_set": group["name"]})
+    result = _run("apply_library_concepts", {
+        "language": "es-mx",
+        "expected_revision": _run("inspect_library", {"language": "es-mx"})["revision"],
+        "operations": operations,
+    })
+    assert result["ok"], result
+    groups = load_yaml(shard)["concept_sets"]
+    if keep == "none":
+        assert groups[:-1] == document["concept_sets"][:-1]
+    else:
+        assert groups[-2]["name"] == group["name"]
+    assert groups[-1] == {"name": dest, "kind": kind, "concepts": [expr]}
+    if keep == "metadata":
+        assert groups[-2]["description"] == group["description"]
+    elif keep != "none":
+        assert groups[-2]["concepts"] == [other]

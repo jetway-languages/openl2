@@ -838,6 +838,7 @@ def apply_library_concepts(
             except (ValueError, OSError) as exc:
                 return LibraryMutationResponse(ok=False, language=canonical, revision=current_revision, error=str(exc))
 
+        expression_sources: list[tuple[str, dict[str, Any]]] = []
         for op in operations:
             if isinstance(op, RetireLibraryConceptOp):
                 location = find_concept_location(op.id)
@@ -866,7 +867,10 @@ def apply_library_concepts(
 
                 if existing is not None:
                     old_rel, old_group_idx, old_concept_idx = existing
-                    docs[old_rel]["concept_sets"][old_group_idx]["concepts"].pop(old_concept_idx)
+                    source = docs[old_rel]["concept_sets"][old_group_idx]
+                    source["concepts"].pop(old_concept_idx)
+                    if source.get("kind") == "communicative_expression" and not source["concepts"]:
+                        expression_sources.append((old_rel, source))
                     dirty_shards.add(old_rel)
 
                 default_shard, default_set = _default_shard_for_concept(library_dir, op)
@@ -987,6 +991,13 @@ def apply_library_concepts(
                 merged = list(dict.fromkeys([*(entry.get("aliases") or []), *(a.strip() for a in op.aliases if a.strip())]))
                 entry["aliases"] = merged
                 dirty_shards.add(rel)
+
+        # A later operation may refill a group. Only discard plain expression
+        # containers emptied by this batch, never groups with their own metadata.
+        for rel, source in expression_sources:
+            if not source["concepts"] and source.keys() <= {"name", "kind", "concepts"}:
+                groups = docs[rel]["concept_sets"]
+                groups[:] = [group for group in groups if group is not source]
 
         # Validate staged shards AND dependent courses in an isolated copy before touching the real library.
         with tempfile.TemporaryDirectory(prefix="openl2-lib-stage-") as tmp:
