@@ -246,26 +246,37 @@ concept_sets:
     sense: 感覚や根拠に基づく推量・比況（ようだ）や客観的根拠・伝聞に基づく推定（らしい）を表す構文
     pattern:
       any_of:
-      - pred -[aux]-> mod
-      - mod -[acl|nmod]-> pred
-    pred: <VERB|ADJ|NOUN>
-    mod: よう/らしい/らしく/らしかっ
-    display_text: <普通形>ようだ／らしい
+      - pred -[aux]-> mod; pred -[aux|cop]-> ending; mod << ending
+      - mod -[acl|nmod]-> pred; mod -[cop|aux]-> ending; mod << ending
+      - pred -[aux]-> rashii
+      - rashii -[acl|nmod]-> pred
     practice:
     - mod
+    - ending
+    - rashii
     slots:
       普通形: pred
+    pred: <VERB|ADJ|NOUN>
+    mod: よう
+    display_text: <普通形>ようだ／らしい
+    ending: だ/です/だっ/でし/で/なら/な
+    rashii: らしい/らしく/らしかっ
   - id: ja-constr-hazu-da
     text: 普通形＋はずだ
     sense: 根拠から当然そうであると確信する推量を表す構文
-    pattern: hazu -[acl|nmod]-> cl
+    pattern:
+      any_of:
+      - hazu -[acl|nmod]-> cl; hazu -[cop|aux]-> ending; hazu << ending
+      - hazu -[acl|nmod]-> cl
+    practice:
+    - hazu
+    - ending
+    slots:
+      普通形: cl
     cl: <VERB|ADJ|NOUN>
     hazu: はず/筈
     display_text: <普通形>はずだ
-    practice:
-    - hazu
-    slots:
-      普通形: cl
+    ending: です/だ/でし/だっ/なら/で
   - id: ja-constr-kamoshirenai
     text: 普通形＋かもしれない
     sense: 確証はないがそうなる可能性があるという不確実な推量を表す構文
@@ -295,16 +306,25 @@ concept_sets:
   - id: ja-constr-you-ni-naru-suru
     text: 動詞辞書形・ない形＋ようになる／ようにする
     sense: 能力・習慣の自然な変化（ようになる）または意識的な努力（ようにする）を表す構文
-    pattern: pred -[advcl]-> cl; cl -[aux|mark]-> you
+    pattern:
+      any_of:
+      - pred -[advcl]-> cl; cl -[aux|mark]-> you; cl -[aux|mark]-> ni; pred -[mark]-> te; te -[fixed]-> iru; you << ni; ni << pred; pred << te; te << iru
+      - pred -[advcl]-> cl; cl -[aux|mark]-> you; cl -[aux|mark]-> ni; you << ni; ni << pred
+    practice:
+    - you
+    - ni
+    - pred
+    - te
+    - iru
+    slots:
+      動詞辞書形・ない形: cl
     pred: なり/なる/なっ/し/する
     cl: <VERB>
     you: よう
     display_text: <動詞辞書形・ない形>ようになる／ようにする
-    practice:
-    - you
-    - pred
-    slots:
-      動詞辞書形・ない形: cl
+    ni: に
+    te: て
+    iru: い/いる/いれ/いよ
   - id: ja-constr-koto-ni-suru-naru
     text: 動詞辞書形・ない形＋ことにする／ことになる
     sense: 自分の意志による決定（ことにする）や外部・規則による決定（ことになる）を表す構文
@@ -531,17 +551,23 @@ concept_sets:
     sense: 変化の契機（をきっかけに）や例外の除外（を除いて）を表す構文
     pattern:
       any_of:
-      - noun -[case]-> o; o -[fixed]-> v
-      - v -[obj]-> noun; noun -[case]-> o
-    noun: <NOUN|PROPN|PRON>
-    o: を
-    v: きっかけ/契機/除い/除き
-    display_text: <名詞>をきっかけに／を除いて
+      - v -[obj]-> noun; noun -[case]-> o; v -[case|mark]-> ending; o < v; v < ending
+      - noun -[case]-> o; o -[fixed]-> v; o -[fixed]-> ending; o < v; v < ending
+      - cut -[obj]-> noun; noun -[case]-> o; o < cut
+      - noun -[case]-> o; o -[fixed]-> cut; o < cut
     practice:
     - o
     - v
+    - ending
+    - cut
     slots:
       名詞: noun
+    noun: <NOUN|PROPN|PRON>
+    o: を
+    v: きっかけ/契機/除い
+    display_text: <名詞>をきっかけに／を除いて
+    ending: に/て
+    cut: 除き
   - id: ja-constr-dokoroka
     text: 節・名詞＋どころか／ばかりでなく
     sense: 予想と正反対の強い対比（どころか）や追加強調（ばかりでなく）を表す構文
@@ -611,9 +637,11 @@ concept_sets:
   - id: ja-constr-zuni-wa-irarenai
     text: 動詞ない形語幹＋ずにはいられない
     sense: 感情や衝動を抑えきれず自然にそうしてしまうことを表す構文
-    pattern: main -[advcl]-> cl; cl -[aux]-> zu; main -[aux]-> rare; main -[aux]-> neg
+    pattern: main -[advcl]-> cl; cl -[aux]-> zu; cl -[case]-> ni; cl -[case]-> wa; main -[aux]-> rare; main -[aux]-> neg; zu < ni; ni < wa; wa < main; main < rare; rare < neg
     practice:
     - zu
+    - ni
+    - wa
     - main
     - rare
     - neg
@@ -625,6 +653,8 @@ concept_sets:
     rare: られ
     neg: ない/なかっ/なく/ませ
     display_text: <動詞ない形語幹>ずにはいられない
+    ni: に
+    wa: は
 - name: 論説・文語系構文
   kind: skill
   skill:

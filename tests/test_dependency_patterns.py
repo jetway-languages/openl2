@@ -757,3 +757,37 @@ def test_mexican_spanish_direct_objects_in_plans_and_service_requests():
     # Some duration adjuncts are tagged as objects in the Spanish analysis.
     assert not matches("durar", "minutos")
     assert not matches("correr", "horas")
+
+
+@pytest.fixture(scope="module")
+def japanese_patterns():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries/ja-jp")
+    return {c.key: c for s in source.compile().skills for c in s.concepts}
+
+
+@pytest.mark.parametrize(
+    ("rule", "verb", "auxiliaries", "expected"),
+    [
+        # In 承認された, さ is the stem of する. The causative in 説明させられた is せ.
+        ("ja-causative-passive", "承認", [("さ", "為る"), ("れ", "れる"), ("た", "た")], False),
+        ("ja-causative-passive", "承認", [("さ", "する"), ("れ", "れる"), ("た", "た")], False),
+        ("ja-causative-passive", "説明", [("さ", "為る"), ("せ", "せる"), ("られ", "られる")], True),
+        ("ja-causative-passive", "待た", [("さ", "す"), ("れ", "れる"), ("た", "た")], True),
+        # A request to walk quietly uses ように, not the speaker's inference ようです.
+        ("ja-constr-youda-rashii", "歩く", [("よう", "様"), ("に", "だ")], False),
+        ("ja-constr-youda-rashii", "帰っ", [("た", "た"), ("よう", "様"), ("です", "です")], True),
+        ("ja-constr-youda-rashii", "帰る", [("らしい", "らしい")], True),
+    ],
+)
+def test_japanese_auxiliary_contrasts(japanese_patterns, rule, verb, auxiliaries, expected):
+    text = verb
+    tokens = [AnalysisToken(text=verb, start=0, end=len(verb), pos="VERB", dependency="root", head_start=0)]
+    for form, lemma in auxiliaries:
+        start = len(text)
+        text += form
+        tokens.append(AnalysisToken(
+            text=form, start=start, end=len(text), pos="AUX", lemma=lemma, dependency="aux", head_start=0,
+        ))
+    analysis = LinguisticAnalysis(text=text, tokens=tokens, provenance="test")
+    matches = match_dependencies(rule, japanese_patterns[rule], None, analysis, None, set(), language="ja-jp")
+    assert bool(matches) is expected
