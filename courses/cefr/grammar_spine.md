@@ -1,159 +1,158 @@
-# CEFR English Grammar Spine (A1–B2)
+# English grammar across the CEFR courses
 
-This file is a cross-level grammar spine for English across CEFR levels A1 through B2. It is intentionally language-specific (English) because grammar systems are not portable across languages the way CEFR can-do statements are.
+A student [starting a course](en/a2/tasks/check-rules-and-requirements.yaml)
+asks about a uniform. They can wear one or leave it at home. Someone
+[using a washing machine](en/a2/tasks/follow-short-instructions.yaml)
+asks about opening the door while the machine is running. They have to
+wait. The difference between *don’t have to* and *mustn’t* matters in
+both A2 lessons.
 
-Its purpose is to:
-- identify bounded uses to introduce at each level,
-- keep lower-level owners stable once introduced,
-- extend existing Concepts in later tasks without duplicating their identities,
-- give each level a clear boundary before detailed skill files are built.
+Plan each step around a distinction like this. What would someone say,
+understand or do differently once they knew this use of the form?
 
-This is a planning guide, not a mastery checklist. Shared Concepts live in `en/concepts.yaml`; ordered tasks own teaching and practice. The CEFR describes communicative performance. The English Grammar Profile describes particular form-and-meaning uses observed at each level, so an entire tense or clause system cannot be assigned exclusively to one band.
+## Where to introduce a new use
 
-## Why stop at B2?
+The English course has full [A1](en/a1/overview.md) and [A2](en/a2/overview.md)
+sequences and [15 introductory B1 tasks](en/b1/overview.md). The task
+numbers below follow the order in each level. The examples come from
+Core exercises and conversations. B2 and beyond are plans for future work.
 
-This planning spine currently covers A1–B2. C1 and C2 continue to extend grammatical range and control, alongside fluency, register, and idiomatic accuracy. The boundary here limits this document's scope; it does not imply that English grammar is complete at B2.
+1. Find the outcome in the [CEFR descriptors](CEFR%20descriptors.csv)
+   and check the level’s exit criteria. Name the particular use the task
+   needs. *I would like a room* is useful long before a learner needs to
+   imagine what they would do with a week off.
+2. Look for the form in the [English library](../../libraries/en/).
+   Keep the existing concept ID when the meaning and construction carry
+   over. The word *because* and [giving a reason with a clause](../../libraries/en/skills/clause_linking.yaml)
+   deserve separate practice. A new setting for giving a reason rarely
+   needs a new grammar concept. Check [course expressions](en/a2/local_concepts.yaml)
+   for ways to put familiar grammar to work.
+3. Check the first required task that teaches the use. A phrase in a
+   partner’s reply or an optional pack can be a first encounter. Before
+   asking learners to produce it independently, give them a model and a
+   separate Core exercise where they can recall it. Inspect the blank.
+   In [A2 Task 76](en/a2/tasks/react-to-finding-something.yaml), the
+   model is *I picked it up*. The practice question `Can you _____?`
+   leaves all three words of *pick it up* for the learner to put in order.
+4. [Choose an activity](../../docs/choosing-integrative-lessons.md) that
+   gives the form a purpose. Return to it later when a different detail
+   matters. Someone who could ask when a bus leaves may now have to
+   explain why a delayed train will make them late.
 
-## Working Principles
+## A1
 
-- Introduce a bounded use when it supports a level-appropriate communicative outcome.
-- Later levels extend range and control using the existing shared identities.
-- Separate lexical items from structural patterns: modal verbs are not the same as modal frames, conjunctions are not the same as clause-linking patterns.
-- Prefer small reusable patterns over textbook-sized example sentences.
-- Functional skills should depend on these grammar systems rather than owning them.
+A learner starts with a few questions they can ask of a helpful stranger.
+“Do you speak English?” comes in [Task 3](en/a1/tasks/ask-if-someone-speaks-english.yaml).
+By [Task 25](en/a1/tasks/ask-the-airport-bus-time.yaml), “Does this bus
+go to the airport?” and “What time does it leave?” let the learner check
+both the destination and the departure time. Keep the main verb in view
+when practising *do* and *does*.
 
-## Cross-Level Spine
+The [A1 sequence](en/a1/tasks.yaml) builds short descriptions with
+articles, plurals, adjectives before nouns, possessives and demonstratives.
+Object pronouns help specify whom to call. *There is* and *there are*
+locate things in a room. When comparing routines, learners hear the
+difference between *I usually walk* and *I am always busy*.
 
-| Domain | A1 | A2 | B1 | B2 |
-|--------|----|----|----|----|
-| **Pronouns and reference** | Personal subject/object pronouns, possessive determiners, independent possessives, demonstratives | Reflexive and indefinite pronouns; who/that in simple defining clauses | Wider relative pronoun choices and clause roles, including whose; reciprocal pronouns | Pronoun use in formal/written register, determiners in academic contexts |
-| **Articles and determiners** | a/an/the in basic noun phrases | Zero article patterns (meals, transport, institutions), quantifiers (enough, several, plenty of) | Article use with abstract/uncountable nouns, determiners in generalizations | Nuanced article choice in formal/academic writing, advanced quantifier patterns |
-| **Noun phrase structure** | Singular/plural, possessive 's, basic adjective + noun | Compound nouns, noun + noun patterns, order of adjectives | Pre- and post-modification, participle modifiers (the man sitting…, a broken window) | Complex noun phrases with multiple modifiers, nominalization |
-| **Prepositions** | Core place (in, on, under, at, near, between, behind, in front of, opposite, next to) and time (at, on, in, before, after, from…to, until) prepositions | Movement prepositions (to, from, into, out of, through, across, along, past, towards), prepositional phrases of manner | Dependent prepositions after verbs/adjectives/nouns (interested in, good at, reason for), abstract preposition use | Formal/written prepositional phrases (in terms of, with regard to, in spite of) |
-| **Adjectives and adverbs** | Basic adjective predicates, adverbs of frequency (always, usually, often, sometimes, never) | Comparatives and superlatives (-er/-est, more/most, irregular), adverbs of manner (-ly), intensifiers (very, really, quite) | Modifying comparatives (much/far/a bit better), adverb position rules, comment adverbs (unfortunately, apparently) | Gradable vs. non-gradable adjectives, advanced intensifiers (utterly, thoroughly), hedging with adverbs |
-| **Present tenses** | Present simple (conjugation, negatives, questions), be in present, have for possession, there is/are | Present continuous for now and arrangements; limited present perfect for experience, recent completion, and continuing situations | Broader present simple/continuous and perfect/simple-past contrasts | Present perfect continuous (duration emphasis), advanced present tense contrasts in narrative |
-| **Past tenses** | — | Past simple regular and common irregular forms, was/were, negatives/questions; past continuous for familiar background and simultaneous actions | Broader narrative contrasts, used to for past habits, more flexible perfect/simple-past choices | Past perfect simple and continuous, narrative tense sequencing, advanced irregular past forms |
-| **Future and plans** | — | Going to (plans and intentions), present continuous for arrangements, will for offers and promises | Will vs. going to contrast, first conditional (if + present → will), time clauses with when/before/after/until + present | Future continuous (actions in progress at future time), future perfect (completion before future point), future in the past (was going to) |
-| **Modals and semi-modals** | Can (ability, requests, permission), can't (inability) | Must / mustn't (obligation/prohibition), have to / don't have to (external obligation/lack of obligation), should / shouldn't (advice), would like, could for polite requests and past ability, may/might for simple possibility | Wider modal meanings and choices, had better, be able to, broader necessity patterns | Must / can't for deduction, should have / could have / might have (past modals), modal + continuous (must be doing) |
-| **Questions** | Question words (what, where, when, who, why, how, which), do/does questions, subject-verb inversion with be | How + adjective/adverb (how far, how often, how long), question tags (basic: …isn't it?), indirect questions intro (Do you know where…?) | Embedded questions (I wonder if…, Can you tell me…), negative questions (Don't you think…?), subject vs. object questions | Rhetorical questions, question tags (full range including anomalous), questions in formal/written register |
-| **Negation** | Present simple negatives with don't/doesn't, be + not | Past simple negatives (didn't), negative imperatives (don't + verb), no/none/nothing as subjects | Negative adverbs (hardly, barely, scarcely, seldom), neither/nor, negative prefixes (un-, in-, dis-) | Negative inversion (Not only… but also, Never have I…, Seldom does…) |
-| **Connectors and clause linking** | and, or, but, because | so, then, first/next/after that/finally (sequencing), when/while (time clauses), if (basic real conditions) | Although/though/even though (concession), however/nevertheless (contrast), so that/in order to (purpose), unless, as long as, in case | whereas, despite/in spite of + -ing, provided that, not only…but also, furthermore/moreover/in addition |
-| **Conditionals** | — | Zero conditional (if + present → present) for general truths, first conditional intro (if + present → will) | First conditional (full range), second conditional (if + past → would) for hypothetical present/future | Third conditional (if + past perfect → would have), mixed conditionals, wish/if only + past perfect |
-| **Passive voice** | — | Limited present/past simple passive in familiar product and place information (is made, was built) | Broader passive description, questions, negatives, and agent phrases | Passive with all tenses, passive with modals (should be done, might have been taken), get-passive, impersonal passive (It is said that…) |
-| **Reported speech** | — | Simple say/tell statements with clear pronoun reference; relay a still-current message without requiring systematic backshift | Broader time reference and backshift, reported questions and commands | Full backshift system, reporting verbs with different patterns (suggest, warn, advise, recommend, deny, admit), reported speech without backshift |
-| **Relative clauses** | — | Short defining who/which/that clauses to identify familiar people and objects | Wider defining clause range, more flexible object omission and place/time relatives | Non-defining relative clauses (with commas), reduced relative clauses (participle: the woman sitting…), what-clauses (What I need is…) |
-| **Verb patterns** | — | Verb + to-infinitive (want to, need to, try to, decide to), verb + -ing (like, enjoy, finish, stop) | Verb + object + to-infinitive (ask/tell/want someone to do), verbs with change in meaning (stop to do vs. stop doing, remember to do vs. remember doing) | Verb + preposition + -ing (insist on doing), complex patterns (have/get something done), verbs with that-clause (suggest that, insist that) |
-| **-ing forms and infinitives** | — | Infinitive of purpose; common adjective + infinitive and verb + -ing/to patterns | Wider complement choices and meaning contrasts; extension of too/enough patterns | Perfect infinitive (to have done), continuous infinitive (to be doing), -ing clause as subject (Swimming is good exercise), perfect -ing form (Having finished…) |
-| **Wish and hypothetical** | — | — | Wish + past simple (I wish I had…), second conditional hypothetical thinking | Wish + past perfect (I wish I had known), if only, would rather + clause, it's time + past simple |
-| **Emphasis and focus** | — | — | — | Cleft sentences (It was John who…), fronting for emphasis (This I cannot accept), do/does/did for emphasis (I do understand), inversion after negative adverbs |
-| **Participle and reduced clauses** | — | — | — | Present participle clauses (Walking home, I saw…), past participle clauses (Built in 1900, the house…), having + past participle (Having finished, we left) |
+| Tasks | What learners can do at A1 |
+| --- | --- |
+| 5, 23 and 30 | Ask for a drink with *Can I have …?*, ask permission to sit, then request a room with *I would like …*. |
+| 51 and 58 | Decline food, give a reason with *because* and discuss interests with *like to read* or *like reading*. |
+| 72 and 74 | Compare two bags with *smaller* and *cheaper than*. In a message about a party, promise a call with *I will call you tomorrow*. |
+| 81–85 | Say what’s happening now, ask where someone was yesterday, describe a few completed actions and share a weekend plan with *going to*. |
 
-## Level Boundaries
+Keep the scope of the past tense modest. In [Task 84](en/a1/tasks/describe-a-simple-past-day.yaml)
+the learner can say “I was busy. I worked at home.” A partner prompts
+the next event. A2 gives learners practice asking those questions
+themselves, correcting a detail and describing what was already happening.
 
-### A1
+## A2
 
-A1 owns the grammar that lets learners build very short concrete sentences about identity, possession, location, time, ability, and simple questions.
+The [A2 sequence](en/a2/tasks.yaml) returns to familiar situations with
+more than one plausible answer. Make sure the learner has enough
+information to choose.
 
-Core systems fully established at A1:
-- personal pronouns (subject, object, possessive)
-- articles and demonstratives
-- basic noun phrases (adjective + noun, possessive 's, plural -s/-es)
-- prepositions of place and time
-- present simple (affirmative, negative, question)
-- be and have in present
-- there is/are
-- can for ability, requests, and permission
-- question formation (question words, do/does, inversion)
-- basic connectors (and, or, but, because)
-- adverbs of frequency
-- indefinite quantifiers (some, any, much, many)
+- **Which one?** Tasks 9–14 extend comparison to *better*, *the most
+  expensive*, *as … as*, *too* and *enough*. Use *one*, *ones*, *mine*
+  and *yours* to keep similar objects apart. Later, compare *the key
+  that opens this door* in Task 66 with *the jacket that I bought* in
+  Task 67. Only the second lets the speaker leave out *that*.
+- **What happened?** Tasks 23–32 add *did*, *didn’t*, negative forms of
+  *was* and *were*, and the past continuous. “I was cooking dinner when
+  you called” explains a missed call. Tasks 68–77 bring in the present
+  perfect for experience, recent events and situations that still hold.
+  A lost bag gives the speaker a reason to distinguish where they found
+  it from the fact that they have it now. “You must be relieved” offers
+  a new use of *must*. The speaker is drawing a conclusion about how
+  their friend feels.
+- **What shall we do?** Practise intentions, agreed arrangements, offers
+  and promises separately. In [Task 47](en/a2/tasks/discuss-weather-and-a-backup-plan.yaml),
+  *might* makes rain a possibility. *If it rains, we will stay at home*
+  gives the pair a plan. A learner can now negotiate an alternative.
+- **What should I pass on?** In Task 59 a caller leaves a request for
+  Sam to call back. In [Task 80](en/a2/tasks/pass-on-a-simple-message.yaml),
+  “Anna said that she is at the café” relays news that is still current.
+  Listen for who is where and who can meet. A tense change is optional
+  in this example.
 
-A1 does not own:
-- any past or future tense
-- comparatives or superlatives
-- modals beyond can
-- clause linking beyond basic coordination
-- passive voice, reported speech, or conditionals
+The passive also makes a first appearance as a teaching target. Tasks
+78–79 start with a product or building someone can point to. The speaker
+can say what it’s made of or who built it. The cinema briefing at B1
+calls for a different use of the passive.
 
-### A2
+## The opening B1 tasks
 
-A2 extends A1 into short connected accounts, practical choices, arrangements, correspondence, and understanding or relaying short sources.
+The first half of the [B1 sequence](en/b1/tasks.yaml) introduces several
+ways to explain a decision or reconstruct an event.
 
-The English A2 course introduces:
-- present continuous for now and agreed arrangements, with routine contrasts
-- regular and common irregular past forms, questions, negatives, and was/were
-- past continuous for a familiar background event and simultaneous activities
-- going to for intentions, will for offers/promises, simple real future conditions, and may/might for possibility
-- comparatives, superlatives, quantity distinctions, and manner/frequency expressions
-- could for requests and past ability; have to, should, and must with distinct negative meanings
-- simple verb complements, infinitives of purpose, defining relative clauses, and common separated phrasal verbs
-- present perfect for experience, just/already/yet, and continuing situations with for/since
-- limited present/past passive descriptions and simple reported statements
-- explicit confirmation and clarification moves, including echo questions such as “Tuesday?”
+| Tasks | What to listen for |
+| --- | --- |
+| 1–2 | Statement order inside *Can you tell me why the soup is twelve dollars?* A change of duties at a cinema calls for *the tickets must be checked inside*. |
+| 3–5 | A hypothetical trip with *if* and *would*, followed by a real arrangement with *as soon as*. A former colleague asks what has changed. *I used to take the train every day* and *I have been working all morning* refer to different periods. |
+| 6–7 | *Although* introduces a drawback when comparing rooms. *Where* and *whose* supply details about places and people. A traveller describes an activity with *enjoyed walking* and puts it in time with *before eating dinner*. |
+| 8 | The learner reports a changed deadline with *She asked me to send her the list before five today*. Sam needs to know whether he can still wait until tomorrow. |
 
-These are bounded uses, not claims of full control over every form in a grammar system. EGP A2 includes further limited uses, including affirmative future continuous, some non-defining relatives, and particular negative/question combinations. Their presence in the profile is not a requirement to make every variant a separate task. Extend them when a concrete task needs them; do not declare the whole system unavailable until B1 or B2.
+Notice what remains in Core. [Task 4](en/b1/tasks/talk-about-past-habits-and-experience.yaml)
+includes “The train had left before we arrived.” The conversation about
+working from home can succeed without the past perfect. Likewise, Task 8
+offers practice with *should have*, *must have* and *might have*. A
+later story could give learners a reason to distinguish what went wrong,
+what they can infer and what they still need to ask.
 
-Keep dense narratives, systematic reported-speech backshift, hypothetical conditionals, abstract argument, and complex clause chains beyond this course's expected independent performance. Preserve short, explicit input and opportunities to ask for clarification.
+The [last task](en/b1/tasks/tell-a-friend-why-your-plans-changed.yaml)
+revisits a job offer from A2. It asks the learner to tell a friend what
+happened and write to a former teacher. More B1 work could build on this
+with reported questions, wishes, changes of intention, and contrasts
+such as *remember to call* and *remember calling*. Let learners tell
+longer stories before asking them to manage several shifts in time.
 
-### B1
+## Planning beyond B1
 
-B1 is the level where English grammar becomes productive and flexible.
+For B2, look for tasks where a more precise form changes the reader’s
+interpretation.
 
-Primary additions and extensions for B1:
-- broader present perfect use and its contrast with past simple
-- more flexible past continuous and narrative contrasts
-- used to for past habits
-- will vs. going to contrast
-- first conditional (full range), second conditional
-- wish + past simple
-- wider present and past simple passive use
-- reported questions, commands, and broader statement time reference
-- wider defining relative clause use
-- gerunds and infinitives in more contexts
-- purpose clauses (to-infinitive, so that, in order to)
-- concession (although, even though), contrast (however), condition (unless, as long as)
-- embedded/indirect questions
-- wider use of might, may, and could for possibility
-- negative adverbs and prefixes
+- Reconstruct a missed opportunity using the past perfect continuous,
+  third or mixed conditionals and *if only*. Contrast what someone will
+  be doing at a deadline with what they will have finished.
+- Compare accounts of an event. Vary the reporting verb, the time of
+  the report and the certainty of the claim. Try impersonal passives,
+  modal verbs with perfect or continuous forms and careful hedging.
+- Edit a report for a new audience. Explore article choice with abstract
+  nouns, nominalisation, dependent prepositions, non-defining relatives,
+  reduced clauses and participle phrases. Consider what a cleft, fronting
+  or negative inversion brings into focus.
 
-B1 should still avoid:
-- past perfect as a standalone system
-- future continuous/perfect
-- third conditional and mixed conditionals
-- non-defining relative clauses
-- impersonal passive
-- full reported speech backshift
-- inversion for emphasis
+C1 and C2 can extend the grammar further as learners work across genres.
+An idiomatic conversation, a formal objection and an academic argument
+make different demands on emphasis, cohesion, register and precision.
 
-### B2
+## Sources for the A2 revision
 
-B2 completes the core grammar of English. After B2, learners refine rather than acquire.
-
-Primary additions for B2:
-- past perfect (full narrative sequencing)
-- future continuous and future perfect
-- present perfect continuous
-- third conditional and mixed conditionals
-- wish + past perfect, if only
-- passive voice across all tenses, with modals, get-passive, impersonal passive
-- full reported speech with advanced reporting verbs
-- non-defining relative clauses, reduced relative clauses, what-clauses
-- complex verb patterns (have/get something done, verb + preposition + -ing)
-- participle clauses (present, past, perfect)
-- cleft sentences and fronting for emphasis
-- negative inversion (Not only…, Never have I…)
-- modal + have (must have done, could have done, should have done)
-- formal connectors and discourse markers (furthermore, moreover, despite + -ing, provided that)
-
-After B2:
-- C1/C2 learners refine stylistic flexibility, pragmatic range, register control, and idiomatic accuracy
-- No major new grammar systems are introduced
-- Remaining refinements: collocation, hedging, advanced cohesion, genre-specific conventions
-
-## References for the A2 revision
-
-Reviewed September 4, 2026:
-
-- [Council of Europe, CEFR Companion Volume (2020)](https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4): reception, interaction, production, mediation, and online collaboration descriptors. These determine the communicative outcomes.
-- [English Grammar Profile Online](https://englishprofile.org/?menu=egp-online): 290 A2 entries in the filtered export. Read the can-do statement and lexical restrictions, not just the grammar category.
-- [Cambridge A2 Key Handbook for Teachers](https://www.cambridgeenglish.org/Images/610842-a2-key-handbook-for-teachers.pdf), language specifications: a grammar and function cross-check. The course is not organized around exam item formats.
+The 4 September 2026 review used the [Council of Europe’s CEFR Companion Volume](https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4)
+for communicative outcomes, including interaction and mediation.
+The [English Grammar Profile](https://englishprofile.org/?menu=egp-online)
+describes particular uses of English at each level. Check the examples
+and lexical limits of an entry before assigning a whole tense to a level.
+The language specifications in the [Cambridge A2 Key Handbook for Teachers](https://www.cambridgeenglish.org/images/168163-cambridge-english-key-handbook-for-teachers.pdf#page=51)
+provide a second check on grammar and functions. The course follows the
+situations learners need to handle.
