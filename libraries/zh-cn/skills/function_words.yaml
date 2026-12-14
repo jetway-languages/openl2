@@ -191,20 +191,17 @@ concept_sets:
     pattern:
       any_of:
       - a -[conj]-> b; b -[cc|case|mark]-> c; a << c; c << b
-      - h -[nsubj|obl|obj|nmod]-> a; h -[obl|obj|nmod]-> b; b -[case|cc|mark]-> c;
-        a << c; c << b
-      - h -[nsubj]-> a; h -[nsubj|nmod|obl|obj]-> n; n -[nmod|compound]-> b; n -[case|cc|mark]->
-        c; a << c; c << b
-      - a -[advcl|xcomp|ccomp|parataxis]-> b; b -[mark|cc|advmod]-> c; a << c; c <<
-        b
-      - b -[advcl|xcomp|ccomp|parataxis]-> a; b -[mark|cc|advmod]-> c; a << c; c <<
-        b
+      - h -[nsubj|obl|obj|nmod]-> a; h -[obl|obj|nmod]-> b; b -[case|cc|mark]-> c; a << c; c << b
+      - h -[nsubj]-> a; h -[nsubj|nmod|obl|obj]-> n; n -[nmod|compound]-> b; n -[case|cc|mark]-> c; a << c; c << b
+      - a -[advcl|xcomp|ccomp|parataxis]-> b; b -[mark|cc|advmod]-> c; a << c; c << b
+      - b -[advcl|xcomp|ccomp|parataxis]-> a; b -[mark|cc|advmod]-> c; a << c; c << b
     a: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART>
     c: 和
     b: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART>
     h: <VERB|ADJ|ADV|NOUN>
     n: <NOUN|PROPN>
-    practice: [c]
+    practice:
+    - c
     slots:
       名词项一: a
       名词项二: b
@@ -233,12 +230,12 @@ concept_sets:
     sense: 在句末表示情况已经发生变化或出现新的情况
     pattern:
       any_of:
-      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part;
-        head << part
+      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part; head << part
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 了
-    practice: [part]
+    practice:
+    - part
     slots:
       情况: head
 - name: 用吧提出建议
@@ -253,12 +250,12 @@ concept_sets:
     sense: 用于建议或提议末尾，语气较缓和
     pattern:
       any_of:
-      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part;
-        head << part
+      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part; head << part
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 吧
-    practice: [part]
+    practice:
+    - part
     slots:
       建议: head
 - name: 标明地点和方向
@@ -279,7 +276,8 @@ concept_sets:
     prep: 在
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       地点: obj
   - id: zh-concept-35
@@ -293,7 +291,8 @@ concept_sets:
     prep: 从
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       起点: obj
   - id: zh-concept-36
@@ -302,14 +301,15 @@ concept_sets:
     pattern:
       any_of:
       - a -[case]-> cong; b -[case|mark]-> dao; cong << a; a << dao; dao << b
-      - a -[case]-> cong; dao -[obl|nmod]-> a; dao -[obj|obl]-> b; cong << a; a <<
-        dao; dao << b
+      - a -[case]-> cong; dao -[obl|nmod]-> a; dao -[obj|obl]-> b; cong << a; a << dao; dao << b
       - cong -[obj|obl]-> a; dao -[obj|obl]-> b; cong << a; a << dao; dao << b
     cong: 从
     a: <NOUN|PROPN|PRON|NUM|ADV|PART>
     dao: 到
     b: <NOUN|PROPN|PRON|NUM|ADV|PART>
-    practice: [cong, dao]
+    practice:
+    - cong
+    - dao
     slots:
       起点: a
       终点: b
@@ -320,14 +320,15 @@ concept_sets:
       any_of:
       - dir -[case]-> wang; verb -[obl|advcl|nmod]-> dir; wang << dir; dir << verb
       - wang -[obj|obl]-> dir; verb -[advcl|obl]-> wang; wang << dir; dir << verb
-      - wang -[xcomp|ccomp|advcl]-> verb; verb -[obl|nmod]-> dir; wang << dir; dir
-        << verb
+      - wang -[xcomp|ccomp|advcl]-> verb; verb -[obl|nmod]-> dir; wang << dir; dir << verb
       - verb -[advmod|obl]-> wangdir; wangdir << verb
     wang: 往
     dir: <NOUN|PROPN|ADV|ADJ>
     wangdir: 往前/往左/往右/往东/往西/往南/往北/往里/往外/往上/往下
     verb: <VERB>
-    practice: [wang, wangdir]
+    practice:
+    - wang
+    - wangdir
     slots:
       方向: dir
       移动动作: verb
@@ -338,7 +339,8 @@ concept_sets:
     xiang: 向
     dir: <NOUN|PROPN|PRON|ADV>
     verb: <VERB>
-    practice: [xiang]
+    practice:
+    - xiang
     slots:
       方向: dir
       移动动作: verb
@@ -360,7 +362,8 @@ concept_sets:
     prep: 对
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       对象: obj
   - id: zh-concept-9
@@ -369,7 +372,8 @@ concept_sets:
     pattern: obj -[case|mark]-> prep; prep << obj
     prep: 给
     obj: <NOUN|PROPN|PRON|NUM|PART>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       对象: obj
   - id: zh-concept-38
@@ -383,7 +387,8 @@ concept_sets:
     prep: 跟
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       参与者: obj
   - id: zh-concept-76
@@ -397,7 +402,8 @@ concept_sets:
     prep: 为
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       受益者: obj
 - name: 表达行为意愿
@@ -416,7 +422,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 想
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-13
@@ -428,7 +435,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 要
     verb: <VERB|NOUN|PROPN|PRON|NUM|ADJ>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       所求: verb
 - name: 表达能力和行动条件
@@ -447,7 +455,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 会
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-15
@@ -459,7 +468,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 能
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
 - name: 表达行动许可与可行性
@@ -478,7 +488,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 可以
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
 - name: 禁止或劝阻行动
@@ -497,7 +508,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 不要
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-42
@@ -509,7 +521,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 别
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
 - name: 进行体
@@ -529,7 +542,10 @@ concept_sets:
     zheng: 正
     zai: 在
     verb: <VERB|AUX|ADJ|NOUN>
-    practice: [adv, zheng, zai]
+    practice:
+    - adv
+    - zheng
+    - zai
     slots:
       动作: verb
   - id: zh-concept-43
@@ -541,7 +557,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 正
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
 - name: 表达动作的重复
@@ -559,7 +576,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 再
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-88
@@ -571,7 +589,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 又
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       情况: verb
 - name: 程度副词
@@ -589,7 +608,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 太
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-21
@@ -601,7 +621,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 很
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-22
@@ -613,7 +634,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 非常
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-23
@@ -625,7 +647,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 真
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-46
@@ -637,7 +660,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 最
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-93
@@ -649,7 +673,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 挺
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-94
@@ -661,7 +686,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 更
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-95
@@ -673,7 +699,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 特别
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-96
@@ -685,7 +712,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 比较
     verb: <ADJ|VERB|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       性质或感受: verb
   - id: zh-concept-97
@@ -694,14 +722,16 @@ concept_sets:
     pattern:
       any_of:
       - adj -[advmod|discourse|compound:ext|xcomp]-> jile; adj << jile
-      - ji -[csubj|nsubj|advcl]-> adj; ji -[discourse|aux|mark]-> le; adj << ji; ji
-        << le
+      - ji -[csubj|nsubj|advcl]-> adj; ji -[discourse|aux|mark]-> le; adj << ji; ji << le
       - adj -[advmod]-> ji; adj -[discourse|aux|mark]-> le; adj << ji; ji << le
     adj: <ADJ|VERB>
     jile: 极了
     ji: 极
     le: 了
-    practice: [jile, ji, le]
+    practice:
+    - jile
+    - ji
+    - le
     slots:
       性质或感受: adj
 - name: 询问情况或评价
@@ -722,7 +752,10 @@ concept_sets:
     zenme: 怎么样
     z: 怎么
     yang: 样
-    practice: [zenme, z, yang]
+    practice:
+    - zenme
+    - z
+    - yang
     slots:
       对象或情况: subj
 - name: 趋向补语词
@@ -757,17 +790,15 @@ concept_sets:
       any_of:
       - a -[conj]-> b; b -[cc|case|mark]-> c; a << c; c << b
       - b -[nsubj|csubj|acl]-> a; b -[cop|cc|case|mark]-> c; a << c; c << b
-      - b -[csubj|acl]-> v; v -[obj|obl]-> a; b -[cop|cc|case|mark]-> c; a << c; c
-        << b
-      - a -[advcl|xcomp|ccomp|parataxis]-> b; b -[mark|cc|advmod]-> c; a << c; c <<
-        b
-      - b -[advcl|xcomp|ccomp|parataxis]-> a; b -[mark|cc|advmod]-> c; a << c; c <<
-        b
+      - b -[csubj|acl]-> v; v -[obj|obl]-> a; b -[cop|cc|case|mark]-> c; a << c; c << b
+      - a -[advcl|xcomp|ccomp|parataxis]-> b; b -[mark|cc|advmod]-> c; a << c; c << b
+      - b -[advcl|xcomp|ccomp|parataxis]-> a; b -[mark|cc|advmod]-> c; a << c; c << b
     a: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     c: 还是
     b: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     v: <VERB|AUX|ADJ>
-    practice: [c]
+    practice:
+    - c
     slots:
       选项一: a
       选项二: b
@@ -789,7 +820,8 @@ concept_sets:
     adv: 自己
     subj: <PRON|NOUN|PROPN>
     verb: <VERB|AUX|ADJ|NOUN>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
 - name: 句末啊的亲近语气
@@ -804,12 +836,12 @@ concept_sets:
     sense: 用于话语末尾，使语气显得亲近或带有关注
     pattern:
       any_of:
-      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part;
-        head << part
+      - head -[discourse|discourse:sp|aux|case|mark|advmod|part|obj|punct]-> part; head << part
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 啊
-    practice: [part]
+    practice:
+    - part
     slots:
       话语: head
 - name: 表达推测的确定程度
@@ -817,7 +849,7 @@ concept_sets:
   skill:
     type: function_words
     name: 表达推测的确定程度
-    description: 区分尚不确定的可能情况与确定会发生的情况。
+    description: 区分可能发生的事和预计会发生的事。
   concepts:
   - id: zh-concept-40
     text: 可能<情况>
@@ -828,9 +860,24 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 可能
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       情况: verb
+  - id: hui-prediction
+    text: 会<情况>
+    sense: 表示预计某事将发生，也可用来承诺自己将做某事
+    pattern:
+      any_of:
+      - verb -[advmod|mark|aux|case|cop|cc|nmod:tmod|obl]-> adv; adv << verb
+      - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
+    practice:
+    - adv
+    slots:
+      情况: verb
+    explicit_annotation_required: true
+    adv: 会
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
 - name: 已经发生的情况
   kind: skill
   skill:
@@ -846,7 +893,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 已经
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       情况: verb
 - name: 强调行动发生的时间
@@ -864,7 +912,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 就
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-89
@@ -876,7 +925,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 才
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
 - name: 限定所指范围
@@ -894,7 +944,8 @@ concept_sets:
       - mei -[clf|mark:clf]-> unit; mei << unit
     mei: 每
     unit: <NOUN|NUM|VERB>
-    practice: [mei]
+    practice:
+    - mei
     slots:
       单位: unit
 - name: 指示做事方式
@@ -912,7 +963,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 这么
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-49
@@ -924,7 +976,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 那么
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-50
@@ -936,7 +989,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 这样
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-51
@@ -948,7 +1002,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 那样
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
 - name: 频率副词
@@ -984,7 +1039,10 @@ concept_sets:
     b: 别
     de: 的
     item: <NOUN|PROPN|PRON>
-    practice: [bie, b, de]
+    practice:
+    - bie
+    - b
+    - de
     slots:
       人或事物: item
   - id: zh-concept-63
@@ -993,7 +1051,8 @@ concept_sets:
     pattern: item -[det|amod]-> qi; qi << item
     qi: 其他
     item: <NOUN|PROPN|PRON>
-    practice: [qi]
+    practice:
+    - qi
     slots:
       人或事物: item
 - name: 列举备选项
@@ -1010,17 +1069,15 @@ concept_sets:
       any_of:
       - a -[conj]-> b; b -[cc|case|mark]-> c; a << c; c << b
       - b -[nsubj|csubj|acl]-> a; b -[cop|cc|case|mark]-> c; a << c; c << b
-      - b -[csubj|acl]-> v; v -[obj|obl]-> a; b -[cop|cc|case|mark]-> c; a << c; c
-        << b
-      - a -[advcl|xcomp|ccomp|parataxis]-> b; b -[mark|cc|advmod]-> c; a << c; c <<
-        b
-      - b -[advcl|xcomp|ccomp|parataxis]-> a; b -[mark|cc|advmod]-> c; a << c; c <<
-        b
+      - b -[csubj|acl]-> v; v -[obj|obl]-> a; b -[cop|cc|case|mark]-> c; a << c; c << b
+      - a -[advcl|xcomp|ccomp|parataxis]-> b; b -[mark|cc|advmod]-> c; a << c; c << b
+      - b -[advcl|xcomp|ccomp|parataxis]-> a; b -[mark|cc|advmod]-> c; a << c; c << b
     a: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     c: 或
     b: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     v: <VERB|AUX|ADJ>
-    practice: [c]
+    practice:
+    - c
     slots:
       选项一: a
       选项二: b
@@ -1031,17 +1088,15 @@ concept_sets:
       any_of:
       - a -[conj]-> b; b -[cc|case|mark]-> c; a << c; c << b
       - b -[nsubj|csubj|acl]-> a; b -[cop|cc|case|mark]-> c; a << c; c << b
-      - b -[csubj|acl]-> v; v -[obj|obl]-> a; b -[cop|cc|case|mark]-> c; a << c; c
-        << b
-      - a -[advcl|xcomp|ccomp|parataxis]-> b; b -[mark|cc|advmod]-> c; a << c; c <<
-        b
-      - b -[advcl|xcomp|ccomp|parataxis]-> a; b -[mark|cc|advmod]-> c; a << c; c <<
-        b
+      - b -[csubj|acl]-> v; v -[obj|obl]-> a; b -[cop|cc|case|mark]-> c; a << c; c << b
+      - a -[advcl|xcomp|ccomp|parataxis]-> b; b -[mark|cc|advmod]-> c; a << c; c << b
+      - b -[advcl|xcomp|ccomp|parataxis]-> a; b -[mark|cc|advmod]-> c; a << c; c << b
     a: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     c: 或者
     b: <NOUN|PROPN|PRON|VERB|ADJ|NUM>
     v: <VERB|AUX|ADJ>
-    practice: [c]
+    practice:
+    - c
     slots:
       选项一: a
       选项二: b
@@ -1063,7 +1118,10 @@ concept_sets:
     zhi: 只
     shi: 是
     verb: <VERB|AUX|ADJ|NOUN>
-    practice: [adv, zhi, shi]
+    practice:
+    - adv
+    - zhi
+    - shi
     slots:
       限定内容: verb
   - id: zh-concept-71
@@ -1075,7 +1133,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 只
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       限定内容: verb
 - name: 标明行动目的
@@ -1096,7 +1155,8 @@ concept_sets:
     prep: 为了
     obj: <VERB|NOUN|PROPN|PRON|ADJ>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       目的: obj
 - name: 界定话题和针对对象
@@ -1117,7 +1177,8 @@ concept_sets:
     prep: 关于
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       话题: obj
 - name: 标明判断和行动的依据
@@ -1138,7 +1199,8 @@ concept_sets:
     prep: 根据
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART|ADV>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       依据: obj
 - name: 表达行动的必要性
@@ -1157,7 +1219,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 必须
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-81
@@ -1169,7 +1232,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 需要
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-82
@@ -1183,7 +1247,8 @@ concept_sets:
     adv: 得
     subj: <PRON|NOUN|PROPN>
     verb: <VERB|AUX|ADJ|NOUN>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-83
@@ -1197,7 +1262,10 @@ concept_sets:
     yiding: 一定
     yao: 要
     verb: <VERB|AUX|ADJ|NOUN>
-    practice: [adv, yiding, yao]
+    practice:
+    - adv
+    - yiding
+    - yao
     slots:
       动作: verb
 - name: 表达应当采取的行动
@@ -1216,7 +1284,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 应该
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-85
@@ -1228,7 +1297,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 该
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
   - id: zh-concept-86
@@ -1242,7 +1312,10 @@ concept_sets:
     zui: 最
     hao: 好
     verb: <VERB|AUX|ADJ|NOUN>
-    practice: [adv, zui, hao]
+    practice:
+    - adv
+    - zui
+    - hao
     slots:
       动作: verb
 - name: 表达受限的选择
@@ -1263,7 +1336,10 @@ concept_sets:
     zhi: 只
     neng: 能
     verb: <VERB|AUX|ADJ|NOUN>
-    practice: [adv, zhi, neng]
+    practice:
+    - adv
+    - zhi
+    - neng
     slots:
       动作: verb
 - name: 界定时间终点
@@ -1283,19 +1359,21 @@ concept_sets:
     prep: 直到
     obj: <NOUN|PROPN|NUM|VERB|ADJ>
     head: <VERB|ADJ|NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       时间或事件: obj
   - id: zh-concept-92
     text: 直到<时间>才<动作>
     sense: 强调某动作直到所说时间才发生
-    pattern: t -[case|mark]-> zhidao; verb -[advmod|mark]-> cai; zhidao << t; t <<
-      cai; cai << verb
+    pattern: t -[case|mark]-> zhidao; verb -[advmod|mark]-> cai; zhidao << t; t << cai; cai << verb
     zhidao: 直到
     t: <NOUN|PROPN|NUM|VERB>
     cai: 才
     verb: <VERB|ADJ>
-    practice: [zhidao, cai]
+    practice:
+    - zhidao
+    - cai
     slots:
       时间: t
       动作: verb
@@ -1314,7 +1392,8 @@ concept_sets:
       - adv -[xcomp|ccomp|obj|advcl|obl]-> verb; adv << verb
     adv: 怎样
     verb: <VERB|AUX|ADJ|NOUN|ADV>
-    practice: [adv]
+    practice:
+    - adv
     slots:
       动作: verb
 - name: 补充已知范围之外的内容
@@ -1335,6 +1414,9 @@ concept_sets:
     chu: 除
     le: 了
     obj: <NOUN|PROPN|PRON|NUM|VERB|ADJ|PART>
-    practice: [prep, chu, le]
+    practice:
+    - prep
+    - chu
+    - le
     slots:
       已知项: obj
