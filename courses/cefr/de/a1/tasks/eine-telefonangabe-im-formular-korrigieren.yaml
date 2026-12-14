@@ -75,13 +75,43 @@ lessons:
   - type: utterance
     id: ex_use_15_9
     annotated_text: '[Ja, das ist richtig](concept:ja, das ist richtig). [Danke](concept:danke).'
+- type: reading
+  name: kontakt
+  title: Der Eintrag
+  instructions: You’re Anna Müller. At registration, check the details on your card. Your phone number is 234568.
+  passage:
+    annotated_text: '[Vorname](concept:der-vorname): [Anna](concept:Anna).
+
+      [Familienname](concept:der-familienname): [Müller](concept:Müller).
+
+      [Telefonnummer](concept:die-telefonnummer): [acht](concept:acht) [sechs](concept:sechs) [fünf](concept:fünf) [vier](concept:vier) [drei](concept:drei) [zwei](concept:zwei).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: kontakt1
+    question:
+      text: Whose card is it? Give the family name first.
+      concept_occurrences: []
+    reference_answer:
+      text: Müller, Anna.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: kontakt2
+    question:
+      text: What number is on the card? What should you do?
+      concept_occurrences: []
+    reference_answer:
+      text: 865432. Ask the employee to correct it.
+      concept_occurrences: []
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Eine Telefonnummer korrigieren
-    setting: At registration, identify yourself as Anna so the employee can find your record. Your example telephone number is 234568. Correct the recorded number and confirm the correction.
+    setting: You’re Anna Müller. Give your first name so the employee can find your record. Correct the phone number to 234568 and check the change.
     turns:
     - role: employee
       text: Wie heißen Sie?
@@ -101,33 +131,3 @@ lessons:
     - role: learner
       expect: Ja, das ist richtig. Danke.
       expect_annotated_text: '[Ja, das ist richtig](concept:ja, das ist richtig). [Danke](concept:danke).'
-- type: reading
-  name: kontakt
-  title: Der Eintrag
-  instructions: Check the contact record before calling back.
-  passage:
-    annotated_text: '[Vorname](concept:der-vorname): [Anna](concept:Anna).
-
-      [Familienname](concept:der-familienname): [Müller](concept:Müller).
-
-      [Telefonnummer](concept:die-telefonnummer): [acht](concept:acht) [sechs](concept:sechs) [fünf](concept:fünf) [vier](concept:vier) [drei](concept:drei) [zwei](concept:zwei).'
-    concept_occurrences: []
-  questions:
-  - question_language: instruction
-    response_language: instruction
-    id: kontakt1
-    question:
-      text: Whose record is this? Give the family name first.
-      concept_occurrences: []
-    reference_answer:
-      text: Müller, Anna.
-      concept_occurrences: []
-  - question_language: instruction
-    response_language: instruction
-    id: kontakt2
-    question:
-      text: What number would you copy into the call list?
-      concept_occurrences: []
-    reference_answer:
-      text: '865432.'
-      concept_occurrences: []
