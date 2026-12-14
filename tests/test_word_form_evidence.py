@@ -334,3 +334,26 @@ def test_feminine_italian_one_requires_an_attached_hour_marker(form, lemma, pos,
     assert not checked(source, "[una](concept:word)", "una", numeral)
     assert checked(source, "[una](concept:word)", "una", dict(numeral, pos="NUM", morphology={"NumType": "Card"}))
     assert not checked(source, "[una](concept:word)", "una", dict(numeral, pos="NUM", morphology={"NumType": "Ord"}))
+
+
+@pytest.mark.parametrize("lemma,short", [("primero", "primer"), ("tercero", "tercer")])
+def test_short_spanish_ordinal_needs_a_following_masculine_singular_noun(lemma, short):
+    source = inventory("es-mx", lemma, "numeral")
+    features = {"Gender": "Masc", "Number": "Sing"}
+    token = dict(text=short, lemma=lemma, pos="ADJ", morphology=features | {"NumType": "Ord"},
+                 dependency="amod", head_start=len(short) + 1)
+    noun = dict(text="piso", lemma="piso", pos="NOUN", morphology=features)
+    text = f"{short} piso"
+    markup = f"[{short}](concept:word) piso"
+    assert checked(source, markup, text, token, noun)
+    assert not checked(source, markup, text, dict(token, lemma="segundo"), noun)
+    assert not checked(source, markup, text, dict(token, morphology=features), noun)
+    assert not checked(source, markup, text, dict(token, head_start=0), noun)
+    assert not checked(source, markup, text, dict(token, dependency="advmod"), noun)
+    assert not checked(source, markup, text, token, dict(noun, pos="VERB"))
+    for mismatch in ({"Number": "Plur"}, {"Gender": "Fem"}):
+        assert not checked(source, markup, text, token, dict(noun, morphology=features | mismatch))
+        assert not checked(source, markup, text, dict(token, morphology=token["morphology"] | mismatch), noun)
+    assert not checked(source, f"piso [{short}](concept:word)", f"piso {short}", noun, dict(token, head_start=0))
+    assert not checked(source, f"[{short}](concept:word)", short, dict(token, head_start=0))
+    assert not checked(inventory("es-mx", lemma, None), markup, text, token, noun)

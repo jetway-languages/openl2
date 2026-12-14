@@ -62,6 +62,23 @@ def declension_evidence(token: AnalysisToken, language: str) -> bool:
     return False
 
 
+def spanish_ordinal_evidence(token: AnalysisToken, lemmas: Collection[str], tokens: Sequence[AnalysisToken]) -> bool:
+    """Primero and tercero lose -o before a masculine singular noun, as in primer piso."""
+    lemma = (token.lemma or "").lower()
+    masculine = {"Gender": "Masc", "Number": "Sing"}
+    if not (
+        lemma in {"primero", "tercero"} and lemma in lemmas and token.text.lower() == lemma[:-1]
+        and token.pos == "ADJ" and token.dependency == "amod" and token.morphology.get("NumType") == "Ord"
+        and masculine.items() <= token.morphology.items()
+    ):
+        return False
+    return any(
+        head.start == token.head_start and head.start >= token.end and head.pos == "NOUN"
+        and masculine.items() <= head.morphology.items()
+        for head in tokens
+    )
+
+
 def _dutch_verb_stem(infinitive: str) -> str:
     stem = infinitive.removesuffix("en")
     if re.search(r"([^aeiou])\1$", stem):

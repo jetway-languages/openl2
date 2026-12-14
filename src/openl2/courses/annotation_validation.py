@@ -62,7 +62,14 @@ from .surface_alignment import (
     surface_space_boundaries,
 )
 from .task_material_text import parse_annotated_text, render_nodes
-from .word_form_evidence import annotated_stem_evidence, declension_evidence, italian_cardinal_evidence, separable_evidence, verb_phrase_evidence
+from .word_form_evidence import (
+    annotated_stem_evidence,
+    declension_evidence,
+    italian_cardinal_evidence,
+    separable_evidence,
+    spanish_ordinal_evidence,
+    verb_phrase_evidence,
+)
 
 
 class AnnotationIssue(BaseModel):
@@ -1153,6 +1160,8 @@ def _validate_annotation(
                                     if fact is not None:
                                         japanese_form = language == "ja" and japanese_inflection(fact.data, expected_text, pos)
                                         form_checked = japanese_form or _has_inflection_evidence(fact.data, alternatives, pos, language)
+                                        if not form_checked and language == "es" and pos == "numeral":
+                                            form_checked = spanish_ordinal_evidence(fact.data, alternatives, analysis.tokens)
                                         if not form_checked and language in {"de", "nl"} and pos == "verb":
                                             form_checked = split_verb_checked(fact, ref, alternatives)
                                     elif language in {"de", "nl", "it"} and any(skill_types.get(a) == "morphology" for a in ancestors):
