@@ -1,0 +1,134 @@
+task: jlpt.n5.ja-jp.find-the-right-station-exit
+outcome: Check which exit leads to the meeting point and follow a short direction sign.
+level_outcome_refs:
+- directions-and-places
+- simple-invitations-and-plans
+register: formal
+lessons:
+- type: core
+  title: 駅の東に公園があります。
+  concepts:
+  - lex-higashi
+  - lex-nishi
+  - lex-minami
+  - lex-kita
+  - lex-iriguchi
+  - lex-deguchi
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-higashi
+    id: ex_51216d815873
+    explanation: '`東` (ひがし) is east. `駅の東` means east of the station.'
+    text: 駅の東に公園があります。
+    annotated_text: 駅の[東](concept:lex-higashi)に公園があります。
+  - type: presentation
+    presentation_concepts:
+    - lex-nishi
+    id: ex_f276fedd2c18
+    explanation: '`西` (にし) is west. `西へ` means toward the west.'
+    text: 西に大学があります。
+    annotated_text: '[西](concept:lex-nishi)に大学があります。'
+  - type: presentation
+    presentation_concepts:
+    - lex-minami
+    id: ex_bb0e1ce7a318
+    explanation: '`南` (みなみ) is south. Look for this on signs at a station.'
+    text: 南は海です。
+    annotated_text: '[南](concept:lex-minami)は海です。'
+  - type: presentation
+    presentation_concepts:
+    - lex-kita
+    id: ex_b448f28108ea
+    explanation: '`北` (きた) means north. It often appears with the name of a gate or exit.'
+    text: 北は山です。
+    annotated_text: '[北](concept:lex-kita)は山です。'
+  - type: presentation
+    presentation_concepts:
+    - lex-iriguchi
+    id: ex_03614f6dd26c
+    explanation: '`入口` (いりぐち) marks the way in. You may also see `入り口`.'
+    text: 入口は右です。
+    annotated_text: '[入口](concept:lex-iriguchi)は右です。'
+  - type: presentation
+    presentation_concepts:
+    - lex-deguchi
+    id: ex_9156c16b86e0
+    explanation: '`出口` (でぐち) is the way out. At a large station check which exit you need.'
+    text: 出口は左です。
+    annotated_text: '[出口](concept:lex-deguchi)は左です。'
+  - type: utterance
+    id: ex_n5_t18_e1_u1
+    text: 銀行は駅の東です。
+    annotated_text: 銀行は駅の[東](concept:lex-higashi)です。
+  - type: utterance
+    id: ex_n5_t18_e1_u2
+    text: この道を西へ行きます。
+    annotated_text: この道を[西](concept:lex-nishi)へ行きます。
+  - type: utterance
+    id: ex_63b81bae85fc
+    text: 町の南に病院があります。
+    annotated_text: 町の[南](concept:lex-minami)に病院があります。
+  - type: utterance
+    id: ex_668c86cafd81
+    text: 図書館は公園の北です。
+    annotated_text: 図書館は公園の[北](concept:lex-kita)です。
+  - type: utterance
+    id: ex_2441b43c6b32
+    text: 店の入口はどこですか。
+    annotated_text: 店の[入口](concept:lex-iriguchi)はどこですか。
+  - type: utterance
+    id: ex_9bcc483ff9e7
+    text: 駅の出口で会いましょう。
+    annotated_text: 駅の[出口](concept:lex-deguchi)で会いましょう。
+- type: reading
+  name: station-sign
+  title: 駅の出口
+  instructions: You are going to the park. Read the directions at the station.
+  passage:
+    annotated_text: '[東](concept:lex-higashi)[の](concept:ja-part-no)[出口](concept:lex-deguchi)：[公園](concept:lex-kouen)、[銀行](concept:lex-ginkou)。[西](concept:lex-nishi)[の](concept:ja-part-no)[出口](concept:lex-deguchi)：[大学](concept:lex-daigaku)、[病院](concept:lex-byouin)。[公園](concept:lex-kouen)[の](concept:ja-part-no)[入口](concept:lex-iriguchi)[は](concept:ja-part-wa)[銀行](concept:lex-ginkou)[の](concept:ja-part-no)[隣](concept:lex-tonari)[です](concept:ja-copula-desu)。'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: station-sign-1
+    question:
+      text: Which exit will you take?
+      concept_occurrences: []
+    reference_answer:
+      text: The east exit.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: station-sign-2
+    question:
+      text: Where will you find the park entrance?
+      concept_occurrences: []
+    reference_answer:
+      text: Next to the bank.
+      concept_occurrences: []
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: どの出口ですか
+    setting: You’re meeting a friend at the park from the station sign. Your friend has ended up at the university. Help them find you at the park entrance.
+    turns:
+    - role: friend
+      text: 今、大学の前です。
+      annotated_text: '[今](concept:lex-ima)、[大学](concept:lex-daigaku)[の](concept:ja-part-no)[前](concept:lex-mae)[です](concept:ja-copula-desu)。'
+    - role: learner
+      expect: 大学は駅の西ですよ。
+      expect_annotated_text: '[大学](concept:lex-daigaku)[は](concept:ja-part-wa)[駅](concept:lex-eki)[の](concept:ja-part-no)[西](concept:lex-nishi)[です](concept:ja-copula-desu)[よ](concept:ja-part-yo)。'
+    - role: friend
+      text: 公園はどの出口ですか。
+      annotated_text: '[公園](concept:lex-kouen)[は](concept:ja-part-wa)[どの](concept:ja-dem-dono)[出口](concept:lex-deguchi)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: learner
+      expect: 東の出口です。銀行の隣ですよ。
+      expect_annotated_text: '[東](concept:lex-higashi)[の](concept:ja-part-no)[出口](concept:lex-deguchi)[です](concept:ja-copula-desu)。[銀行](concept:lex-ginkou)[の](concept:ja-part-no)[隣](concept:lex-tonari)[です](concept:ja-copula-desu)[よ](concept:ja-part-yo)。'
+    - role: friend
+      text: 公園の入口で会いますか。
+      annotated_text: '[公園](concept:lex-kouen)[の](concept:ja-part-no)[入口](concept:lex-iriguchi)[で](concept:ja-part-de)[会い](concept:lex-au)[ます](concept:ja-verb-masu)[か](concept:ja-part-ka)。'
+    - role: learner
+      expect: はい、そこで待っています。
+      expect_annotated_text: はい、[そこ](concept:ja-dem-soko)[で](concept:ja-part-de)[待っています](concept:ja-te-iru)。
