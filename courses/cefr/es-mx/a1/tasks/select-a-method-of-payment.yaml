@@ -26,7 +26,7 @@ lessons:
     annotated_text: '[El dinero](concept:dinero). [La tarjeta](concept:tarjeta). [El efectivo](concept:efectivo). [El peso](concept:peso).'
   - type: utterance
     id: ex_af790a7f
-    annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta) [En efectivo.](concept:en-efectivo)'
+    annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta)'
   - type: presentation
     presentation_concepts:
     - pago
@@ -48,53 +48,59 @@ lessons:
   - type: utterance
     id: ex_f6c333ab
     annotated_text: ¿[Dónde está [la [caja](concept:caja-cobro)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_53_6
+    annotated_text: ¿[Dónde está [el [cajero automático](concept:cajero-automatico)](concept:articulo-def-el)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_53_7
+    annotated_text: ¿[Mi [tarjeta](concept:tarjeta)](concept:pos-mi)?
 - type: role_play
   role_play:
     title: ¿En efectivo o con tarjeta?
-    setting: You have Mexican pesos and a card, but are unsure which method a small shop takes. Ask and confirm your choice.
+    setting: You’re at the checkout. Find out the total, ask about card payment and choose a way to pay.
     character_name: Ignacio
     character_role: shop owner
-    partner_instructions: Say whether this register takes cards. If the learner switches to cash, tell them the price again and wait for confirmation.
+    partner_instructions: Give a total of eighty pesos. You take cash only and can give change. If the learner needs an ATM, direct them to the right.
     register: formal
     opening_question: Buenos días.
     annotated_text: '[Buenos días.](concept:buenos-dias)'
     goals:
-    - Ask which method you can use.
-    - Confirm how you will pay.
+    - Ask the total.
+    - Check whether cards are accepted and arrange payment.
     example_scenario:
       id: S-RP-SELECT-A-METHOD-OF-PAYMENT
       title: ''
-      setting: You have Mexican pesos and a card, but are unsure which method a small shop takes. Ask and confirm your choice.
+      setting: You’re at the checkout. Find out the total, ask about card payment and choose a way to pay.
       turns:
       - role: interlocutor
         text: Buenos días.
         annotated_text: '[Buenos días.](concept:buenos-dias)'
         concept_occurrences: []
       - role: learner
-        expect: Buenos días. ¿Puedo pagar con tarjeta?
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) [¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta)'
-        concept_occurrences: []
-        achieved_goals:
-        - Ask which method you can use.
-      - role: interlocutor
-        text: No aceptamos tarjeta. En efectivo.
-        annotated_text: '[No aceptamos tarjeta.](concept:no-aceptamos-tarjeta) [En efectivo.](concept:en-efectivo)'
-        concept_occurrences: []
-      - role: learner
         expect: ¿Cuánto es?
         expect_annotated_text: '[¿Cuánto es?](concept:cuanto-es)'
         concept_occurrences: []
+        achieved_goals:
+        - Ask the total.
       - role: interlocutor
         text: Ochenta.
         annotated_text: '[Ochenta](concept:numero-80).'
         concept_occurrences: []
       - role: learner
-        expect: En efectivo. Muchas gracias.
-        expect_annotated_text: '[En efectivo.](concept:en-efectivo) [Muchas gracias.](concept:muchas-gracias)'
+        expect: ¿Puedo pagar con tarjeta?
+        expect_annotated_text: '[¿Puedo pagar con tarjeta?](concept:pago-con-tarjeta)'
         concept_occurrences: []
         achieved_goals:
-        - Confirm how you will pay.
+        - Check whether cards are accepted and arrange payment.
       - role: interlocutor
-        text: De nada. Buen día.
-        annotated_text: '[De nada.](concept:de-nada) [Buen día.](concept:buen-dia)'
+        text: No aceptamos tarjeta.
+        annotated_text: '[No aceptamos tarjeta.](concept:no-aceptamos-tarjeta)'
+        concept_occurrences: []
+      - role: learner
+        expect: En efectivo. ¿Tiene cambio?
+        expect_annotated_text: '[En efectivo.](concept:en-efectivo) [¿Tiene cambio?](concept:tiene-cambio)'
+        concept_occurrences: []
+      - role: interlocutor
+        text: Sí.
+        annotated_text: '[Sí](concept:afirm-si).'
         concept_occurrences: []

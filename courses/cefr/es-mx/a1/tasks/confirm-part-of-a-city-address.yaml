@@ -6,7 +6,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: ¿La colonia? ¿Es correcto?
+  title: Calle Puebla
   concepts:
   - calle
   - avenida
@@ -24,46 +24,25 @@ lessons:
     annotated_text: '[La calle](concept:calle). [La avenida](concept:avenida). [La colonia](concept:colonia-barrio). [El edificio](concept:edificio).'
   - type: utterance
     id: ex_dd8f5686
-    annotated_text: ¿[La colonia](concept:colonia-barrio)? [¿Es correcto?](concept:es-correcto)
-- type: role_play
-  role_play:
-    title: Una dirección para la entrega
-    setting: You are giving a delivery address. The caller has heard the name but may have it on the wrong line. Help them check the address detail.
-    character_name: Pilar
-    character_role: delivery dispatcher
-    partner_instructions: Ask for a street or avenue and a colonia. Repeat one detail and let the learner confirm or correct it.
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Identify the kind of address detail requested.
-    - Give or check one street or neighborhood detail.
-    example_scenario:
-      id: S-RP-CONFIRM-PART-OF-A-CITY-ADDRESS
-      setting: You are giving a delivery address. The caller has heard the name but may have it on the wrong line. Help them check the address detail.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-      - role: learner
-        expect: Buenos días. ¿La calle?
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿[La calle](concept:calle)?'
-        achieved_goals:
-        - Identify the kind of address detail requested.
-      - role: interlocutor
-        text: Sí. Su colonia, por favor.
-        annotated_text: '[Sí](concept:afirm-si). Su [colonia](concept:colonia-barrio), por favor.'
-      - role: learner
-        expect: Esta avenida. Esta colonia.
-        expect_annotated_text: Esta [avenida](concept:avenida). Esta [colonia](concept:colonia-barrio).
-        achieved_goals:
-        - Give or check one street or neighborhood detail.
-      - role: interlocutor
-        text: ¿El edificio? ¿Es correcto?
-        annotated_text: ¿[El edificio](concept:edificio)? [¿Es correcto?](concept:es-correcto)
-      - role: learner
-        expect: Sí. Muchas gracias.
-        expect_annotated_text: '[Sí](concept:afirm-si). [Muchas gracias.](concept:muchas-gracias)'
-      - role: interlocutor
-        text: De nada. Buen día.
-        annotated_text: '[De nada.](concept:de-nada) [Buen día.](concept:buen-dia)'
+    annotated_text: ¿[La [avenida](concept:avenida)](concept:articulo-def-la)?
+  - type: utterance
+    id: ex_use_45_2
+    annotated_text: ¿[El [edificio](concept:edificio)](concept:articulo-def-el)?
+  - type: utterance
+    id: ex_use_45_3
+    annotated_text: ¿[Mi [colonia](concept:colonia-barrio)](concept:pos-mi)?
+- type: perform
+  scenario:
+    id: S-RP-CONFIRM-PART-OF-A-CITY-ADDRESS
+    setting: Your delivery is going to Calle Puebla, building seven. The dispatcher has entered Puebla as the neighborhood. Correct that and give the building number.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[Colonia](concept:colonia-barrio) [Puebla](concept:puebla-toponimo)?
+    - role: learner
+      expect_annotated_text: '[Calle](concept:calle) [Puebla](concept:puebla-toponimo).'
+    - role: interlocutor
+      annotated_text: ¿[El [edificio](concept:edificio)](concept:articulo-def-el)?
+    - role: learner
+      expect_annotated_text: '[Siete](concept:numero-7).'
+    - role: interlocutor
+      annotated_text: '[Gracias.](concept:gracias)'

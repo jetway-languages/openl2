@@ -26,7 +26,7 @@ lessons:
     annotated_text: '[La abuela](concept:abuela). [El abuelo](concept:abuelo). [La tía](concept:tia). [El tío](concept:tio).'
   - type: utterance
     id: ex_e6c76cca
-    annotated_text: '[Mi](concept:pos-mi) [abuela](concept:abuela). [Mi](concept:pos-mi) [tío](concept:tio).'
+    annotated_text: ¿[Tu [abuelo](concept:abuelo)](concept:pos-tu)?
   - type: presentation
     presentation_concepts:
     - hija
@@ -41,54 +41,23 @@ lessons:
     annotated_text: '[La pareja](concept:pareja).'
   - type: utterance
     id: ex_284c0e28
-    annotated_text: '[Mi](concept:pos-mi) [hija](concept:hija). [Mi](concept:pos-mi) [pareja](concept:pareja).'
-- type: role_play
-  role_play:
-    title: Una foto de la fiesta
-    setting: You are showing a photograph from a family celebration. Tell a friend which person is your grandmother and point out one other relative.
-    character_name: Marcos
-    character_role: friend
-    partner_instructions: Ask about one person in the photo at a time. Use ¿Quién? if the learner starts with a name and wait for the relationship.
-    register: informal
-    opening_question: Hola.
-    annotated_text: '[Hola.](concept:hola)'
-    goals:
-    - Identify two family members.
-    - Clarify one of the identities if asked.
-    example_scenario:
-      id: S-RP-IDENTIFY-TWO-RELATIVES-AT-A-CELEBRATION
-      title: ''
-      setting: You are showing a photograph from a family celebration. Tell a friend which person is your grandmother and point out one other relative.
-      turns:
-      - role: interlocutor
-        text: Hola.
-        annotated_text: '[Hola.](concept:hola)'
-        concept_occurrences: []
-      - role: learner
-        expect: Hola. ¿Qué tal?
-        expect_annotated_text: '[Hola.](concept:hola) [¿Qué tal?](concept:que-tal)'
-        concept_occurrences: []
-      - role: interlocutor
-        text: ¿Ella?
-        annotated_text: ¿[Ella](concept:pron-ella)?
-        concept_occurrences: []
-      - role: learner
-        expect: Mi abuela. Mi abuelo.
-        expect_annotated_text: Mi [abuela](concept:abuela). Mi [abuelo](concept:abuelo).
-        concept_occurrences: []
-        achieved_goals:
-        - Identify two family members.
-      - role: interlocutor
-        text: ¿Tu tía?
-        annotated_text: ¿Tu [tía](concept:tia)?
-        concept_occurrences: []
-      - role: learner
-        expect: Sí. Mi tía.
-        expect_annotated_text: '[Sí](concept:afirm-si). Mi [tía](concept:tia).'
-        concept_occurrences: []
-        achieved_goals:
-        - Clarify one of the identities if asked.
-      - role: interlocutor
-        text: Muchas gracias.
-        annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
-        concept_occurrences: []
+    annotated_text: '[Mi [hija](concept:hija)](concept:pos-mi).'
+  - type: utterance
+    id: ex_use_49_5
+    annotated_text: ¿[Tu [pareja](concept:pareja)](concept:pos-tu)?
+  - type: utterance
+    id: ex_use_49_6
+    annotated_text: ¿[Mi [tío](concept:tio)](concept:pos-mi)?
+- type: perform
+  scenario:
+    id: S-RP-IDENTIFY-TWO-RELATIVES-AT-A-CELEBRATION
+    setting: Show a friend a family photo. Your grandmother and aunt are standing together. Your friend points to your grandmother first.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[Tu [tía](concept:tia)](concept:pos-tu)?
+    - role: learner
+      expect_annotated_text: '[No](concept:neg-no). [Mi [abuela](concept:abuela)](concept:pos-mi).'
+    - role: interlocutor
+      annotated_text: ¿[Ella](concept:pron-ella)?
+    - role: learner
+      expect_annotated_text: '[Sí](concept:afirm-si). [Mi [tía](concept:tia)](concept:pos-mi).'

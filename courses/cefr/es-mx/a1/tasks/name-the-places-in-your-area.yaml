@@ -1,5 +1,5 @@
 task: name-the-places-in-your-area
-outcome: Identify where you live using a city or neighborhood and ask about another part of town.
+outcome: Name your home city and ask for directions to the city center.
 level_outcome_refs:
 - exchange-basic-personal-information
 - describe-familiar-people-and-places
@@ -38,64 +38,31 @@ lessons:
     presentation_concepts:
     - casa-vivienda
     id: ex_6a40515a
-    explanation: Casa specifically names a house or home, and mundo is the world.
+    explanation: Casa means house or home.
     annotated_text: '[La casa](concept:casa-vivienda).'
   - type: presentation
     presentation_concepts:
     - mundo
     id: ex_917901e9
-    explanation: Casa specifically names a house or home, and mundo is the world.
+    explanation: El mundo means the world.
     annotated_text: '[El mundo](concept:mundo).'
   - type: utterance
     id: ex_f607caa5
-    annotated_text: ¿[El lugar](concept:lugar)?
-- type: role_play
-  role_play:
-    title: Mi colonia
-    setting: At a class meetup someone asks if you live in the city center. Give the city or neighborhood you want to mention and ask one simple location question.
-    character_name: Celia
-    character_role: classmate
-    partner_instructions: Ask for the learner’s city and whether they live near the center. Use short turns and accept an invented place.
-    register: informal
-    opening_question: Hola.
-    annotated_text: '[Hola.](concept:hola)'
-    goals:
-    - Name a city or neighborhood.
-    - Ask or check where one area is.
-    example_scenario:
-      id: S-RP-NAME-THE-PLACES-IN-YOUR-AREA
-      title: ''
-      setting: At a class meetup someone asks if you live in the city center. Give the city or neighborhood you want to mention and ask one simple location question.
-      turns:
-      - role: interlocutor
-        text: Hola.
-        annotated_text: '[Hola.](concept:hola)'
-        concept_occurrences: []
-      - role: learner
-        expect: Hola. ¿De dónde eres?
-        expect_annotated_text: '[Hola.](concept:hola) [¿De dónde eres?](concept:de-donde-eres)'
-        concept_occurrences: []
-      - role: interlocutor
-        text: Soy de Oaxaca. ¿De dónde eres?
-        annotated_text: '[Soy](concept:ser) de [Oaxaca](concept:oaxaca-toponimo). [¿De dónde eres?](concept:de-donde-eres)'
-        concept_occurrences: []
-      - role: learner
-        expect: Soy de Puebla. Mi barrio.
-        expect_annotated_text: '[Soy](concept:ser) de [Puebla](concept:puebla-toponimo). Mi [barrio](concept:barrio).'
-        concept_occurrences: []
-        achieved_goals:
-        - Name a city or neighborhood.
-      - role: interlocutor
-        text: ¿El centro?
-        annotated_text: ¿[El centro](concept:centro)?
-        concept_occurrences: []
-      - role: learner
-        expect: ¿Dónde está el centro?
-        expect_annotated_text: ¿Dónde está [el centro](concept:centro)?
-        concept_occurrences: []
-        achieved_goals:
-        - Ask or check where one area is.
-      - role: interlocutor
-        text: Está cerca.
-        annotated_text: '[Está [cerca](concept:cerca)](concept:esta-adverbio-locativo).'
-        concept_occurrences: []
+    annotated_text: ¿[Dónde está [la [casa](concept:casa-vivienda)](concept:articulo-def-la)](concept:donde-esta-referente)?
+- type: perform
+  scenario:
+    id: S-RP-NAME-THE-PLACES-IN-YOUR-AREA
+    setting: A new classmate asks where you’re from. You’re from Puebla and new to this neighborhood. Find out where the city center is.
+    turns:
+    - role: interlocutor
+      annotated_text: '[¿De dónde eres?](concept:de-donde-eres)'
+    - role: learner
+      expect_annotated_text: '[Soy de [Puebla](concept:puebla-toponimo)](concept:soy-de-origen). ¿[Dónde está [el [centro](concept:centro)](concept:articulo-def-el)](concept:donde-esta-referente)?'
+    - role: interlocutor
+      annotated_text: '[Está [cerca](concept:cerca)](concept:esta-adverbio-locativo).'
+    - role: learner
+      expect_annotated_text: '[¿Por dónde me voy?](concept:por-donde-me-voy)'
+    - role: interlocutor
+      annotated_text: '[Siga derecho.](concept:siga-derecho) [Hasta la esquina.](concept:hasta-la-esquina)'
+    - role: learner
+      expect_annotated_text: '[Gracias.](concept:gracias)'

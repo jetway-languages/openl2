@@ -6,7 +6,7 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: ¿El documento? ¿Es correcto?
+  title: ¿Mi pasaporte?
   concepts:
   - formulario
   - identificacion
@@ -31,54 +31,25 @@ lessons:
     annotated_text: '[La firma](concept:firma). [El documento](concept:documento).'
   - type: utterance
     id: ex_a3c7be71
-    annotated_text: ¿[El documento](concept:documento)?
-- type: role_play
-  role_play:
-    title: El documento para inscribirse
-    setting: At reception you are asked to show an ID and fill in a form. Check what they are asking for before handing anything over.
-    character_name: Lorenzo
-    character_role: reception clerk
-    partner_instructions: Ask for an identification document and then indicate the form. Use either the short name or the fuller term. Accept a direct check of the requested item.
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Identify which document the clerk asks for.
-    - Point out a form or ask if the selected document is correct.
-    example_scenario:
-      id: S-RP-CHECK-WHICH-DOCUMENT-TO-SHOW
-      title: ''
-      setting: At reception you are asked to show an ID and fill in a form. Check what they are asking for before handing anything over.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-        concept_occurrences: []
-      - role: learner
-        expect: Buenos días. ¿El documento?
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias) ¿[El documento](concept:documento)?'
-        concept_occurrences: []
-      - role: interlocutor
-        text: Su pasaporte, por favor.
-        annotated_text: Su [pasaporte](concept:pasaporte), por favor.
-        concept_occurrences: []
-      - role: learner
-        expect: Mi pasaporte. ¿Es correcto?
-        expect_annotated_text: Mi [pasaporte](concept:pasaporte). [¿Es correcto?](concept:es-correcto)
-        concept_occurrences: []
-        achieved_goals:
-        - Identify which document the clerk asks for.
-      - role: interlocutor
-        text: Sí. Este formulario, por favor.
-        annotated_text: '[Sí](concept:afirm-si). Este [formulario](concept:formulario), por favor.'
-        concept_occurrences: []
-      - role: learner
-        expect: Este formulario. ¿Es correcto?
-        expect_annotated_text: Este [formulario](concept:formulario). [¿Es correcto?](concept:es-correcto)
-        concept_occurrences: []
-        achieved_goals:
-        - Point out a form or ask if the selected document is correct.
-      - role: interlocutor
-        text: Sí. Muchas gracias.
-        annotated_text: '[Sí](concept:afirm-si). [Muchas gracias.](concept:muchas-gracias)'
-        concept_occurrences: []
+    annotated_text: ¿[Este [documento](concept:documento)](concept:dem-este)?
+  - type: utterance
+    id: ex_use_37_3
+    annotated_text: ¿[Dónde está [el [formulario](concept:formulario)](concept:articulo-def-el)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_37_4
+    annotated_text: '[[Su [identificación](concept:identificacion)](concept:pos-su), por favor](concept:pedido-nominal-por-favor).'
+- type: perform
+  scenario:
+    id: S-RP-CHECK-WHICH-DOCUMENT-TO-SHOW
+    setting: At registration you have your passport and a blank form. Check if the passport will do and where to sign.
+    turns:
+    - role: interlocutor
+      annotated_text: '[[Su [identificación](concept:identificacion)](concept:pos-su), por favor](concept:pedido-nominal-por-favor).'
+    - role: learner
+      expect_annotated_text: ¿[Mi [pasaporte](concept:pasaporte)](concept:pos-mi)?
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si). [[Su [firma](concept:firma)](concept:pos-su), por favor](concept:pedido-nominal-por-favor).'
+    - role: learner
+      expect_annotated_text: ¿[Aquí](concept:aqui)?
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si). [Muchas gracias.](concept:muchas-gracias)'

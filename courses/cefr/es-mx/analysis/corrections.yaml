@@ -1,119 +1,23 @@
 - schema_version: 1
   address:
     level: a1
-    task_id: buy-a-quick-lunch-at-a-market
-    lesson_type: core
-    exercise_id: ex_num80_90_utt
-    lesson_name: ''
-    field: annotated_text
-  language: es-mx
-  analysis:
-    text: ¿Cuánto es? Ochenta.
-    tokens:
-    - text: ¿
-      start: 0
-      end: 1
-      lemma: ¿
-      pos: PUNCT
-      tag: fia
-      morphology:
-        PunctSide: Ini
-        PunctType: Qest
-      like_num: false
-      dependency: punct
-      head_start: 1
-    - text: Cuánto
-      start: 1
-      end: 7
-      lemma: cuánto
-      pos: PRON
-      tag: pt0cs000
-      morphology:
-        Number: Sing
-        PronType: Int
-      like_num: false
-      dependency: root
-      head_start: 1
-    - text: es
-      start: 8
-      end: 10
-      lemma: ser
-      pos: AUX
-      tag: vsip3s0
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '3'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: cop
-      head_start: 1
-    - text: '?'
-      start: 10
-      end: 11
-      lemma: '?'
-      pos: PUNCT
-      tag: fit
-      morphology:
-        PunctSide: Fin
-        PunctType: Qest
-      like_num: false
-      dependency: punct
-      head_start: 1
-    - text: Ochenta
-      start: 12
-      end: 19
-      lemma: ochenta
-      pos: NOUN
-      tag: ncfp000
-      morphology:
-        Number: Plur
-      like_num: false
-      dependency: root
-      head_start: 12
-    - text: .
-      start: 19
-      end: 20
-      lemma: .
-      pos: PUNCT
-      tag: fp
-      morphology:
-        PunctType: Peri
-      like_num: false
-      dependency: root
-      head_start: 19
-    provenance: stanza:es:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-es
-      model_version: 1.15.1
-      config_digest: 6bdaee98c1777e0dc7b4a54be81a3b767493a50ee3b8b4374eb29b062b0f88d4
-      adapter_version: '1'
-  reason: Fix Stanza cross-sentence dependency parse
-  baseline_revision: 86c481b9eefc6c1d3f54b073d1b37da226008bc0db68c41b409d91599a1049b0
-- schema_version: 1
-  address:
-    level: a1
-    task_id: buy-a-quick-lunch-at-a-market
+    task_id: ask-who-works-or-studies-together
     lesson_type: perform
     exercise_id: ''
     lesson_name: ''
-    field: annotated_text
-    turn_index: 6
+    field: expect_annotated_text
+    turn_index: 3
   language: es-mx
   analysis:
-    text: No. Ochenta.
+    text: Sí. Nosotros estudiamos.
     tokens:
-    - text: 'No'
+    - text: Sí
       start: 0
       end: 2
-      lemma: 'no'
-      pos: ADV
-      tag: rn
-      morphology:
-        Polarity: Neg
+      lemma: sí
+      pos: INTJ
+      tag: rg
+      morphology: {}
       like_num: false
       dependency: root
       head_start: 0
@@ -128,27 +32,47 @@
       like_num: false
       dependency: punct
       head_start: 0
-    - text: Ochenta
+    - text: Nosotros
       start: 4
-      end: 11
-      lemma: Ochenta
-      pos: PROPN
-      tag: np00000
-      morphology: {}
+      end: 12
+      lemma: yo
+      pos: PRON
+      tag: pp1mp000
+      morphology:
+        Case: Acc,Nom
+        Gender: Masc
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: nsubj
+      head_start: 13
+    - text: estudiamos
+      start: 13
+      end: 23
+      lemma: estudiar
+      pos: VERB
+      tag: vmip1p0
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 4
+      head_start: 13
     - text: .
-      start: 11
-      end: 12
+      start: 23
+      end: 24
       lemma: .
       pos: PUNCT
       tag: fp
       morphology:
         PunctType: Peri
       like_num: false
-      dependency: root
-      head_start: 11
+      dependency: punct
+      head_start: 13
     provenance: stanza:es:1.15.1
     analyzer:
       engine: stanza
@@ -157,8 +81,9 @@
       model_version: 1.15.1
       config_digest: 6bdaee98c1777e0dc7b4a54be81a3b767493a50ee3b8b4374eb29b062b0f88d4
       adapter_version: '1'
-  reason: Fix Stanza cross-sentence dependency parse
-  baseline_revision: e8f56cf909c1fc506e5ee12f8c4afdc58f417a2ebe208b47857f828ac982db4c
+  reason: The group is answering a question about their current studies. Estudiamos
+    here is present indicative.
+  baseline_revision: 31bb4b247484969f7e12696f5aedf8e1eb1dee85527d9af153b0ba62499820eb
 - schema_version: 1
   address:
     level: a1
@@ -723,146 +648,6 @@
   reason: The digits in a phone number or code are separately enunciated cardinal
     numbers. They form a series, with no apposition or modification of a noun.
   baseline_revision: 20b74ae58f30050258e3239834ec69fc3da7386b0374a8be4957e1996916a218
-- schema_version: 1
-  address:
-    level: a1
-    task_id: check-which-event-you-are-going-to
-    lesson_type: role_play
-    exercise_id: ''
-    lesson_name: ''
-    field: expect_annotated_text
-    block_id: example_turn:1
-  language: es-mx
-  analysis:
-    text: Hola. ¿La fiesta? ¿El jueves?
-    tokens:
-    - text: Hola
-      start: 0
-      end: 4
-      lemma: hola
-      pos: INTJ
-      morphology: {}
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: .
-      start: 4
-      end: 5
-      lemma: .
-      pos: PUNCT
-      tag: fp
-      morphology:
-        PunctType: Peri
-      like_num: false
-      dependency: punct
-      head_start: 0
-    - text: ¿
-      start: 6
-      end: 7
-      lemma: ¿
-      pos: PUNCT
-      tag: fia
-      morphology:
-        PunctSide: Ini
-        PunctType: Qest
-      like_num: false
-      dependency: punct
-      head_start: 10
-    - text: La
-      start: 7
-      end: 9
-      lemma: el
-      pos: DET
-      tag: da0fs0
-      morphology:
-        Definite: Def
-        Gender: Fem
-        Number: Sing
-        PronType: Art
-      like_num: false
-      dependency: det
-      head_start: 10
-    - text: fiesta
-      start: 10
-      end: 16
-      lemma: fiesta
-      pos: NOUN
-      tag: ncfs000
-      morphology:
-        Gender: Fem
-        Number: Sing
-      like_num: false
-      dependency: root
-      head_start: 10
-    - text: '?'
-      start: 16
-      end: 17
-      lemma: '?'
-      pos: PUNCT
-      tag: fit
-      morphology:
-        PunctSide: Fin
-        PunctType: Qest
-      like_num: false
-      dependency: punct
-      head_start: 10
-    - text: ¿
-      start: 18
-      end: 19
-      lemma: ¿
-      pos: PUNCT
-      tag: fia
-      morphology:
-        PunctSide: Ini
-        PunctType: Qest
-      like_num: false
-      dependency: punct
-      head_start: 22
-    - text: El
-      start: 19
-      end: 21
-      lemma: el
-      pos: DET
-      tag: da0ms0
-      morphology:
-        Definite: Def
-        Gender: Masc
-        Number: Sing
-        PronType: Art
-      like_num: false
-      dependency: det
-      head_start: 22
-    - text: jueves
-      start: 22
-      end: 28
-      lemma: jueves
-      pos: NOUN
-      morphology: {}
-      like_num: false
-      dependency: root
-      head_start: 22
-    - text: '?'
-      start: 28
-      end: 29
-      lemma: '?'
-      pos: PUNCT
-      tag: fit
-      morphology:
-        PunctSide: Fin
-        PunctType: Qest
-      like_num: false
-      dependency: punct
-      head_start: 22
-    provenance: stanza:es:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-es
-      model_version: 1.15.1
-      config_digest: 6bdaee98c1777e0dc7b4a54be81a3b767493a50ee3b8b4374eb29b062b0f88d4
-      adapter_version: '1'
-  reason: Fix Stanza cross-sentence dependency parse
-  baseline_revision: 7b13c83da12deb77bf38ba16694eb09c507d0aa752e7eb5cf58cb63737a3c441
 - schema_version: 1
   address:
     level: a1
@@ -1490,14 +1275,14 @@
 - schema_version: 1
   address:
     level: a1
-    task_id: order-a-nonalcoholic-drink-with-a-meal
+    task_id: identify-a-room-in-an-apartment
     lesson_type: core
-    exercise_id: ex_num12_utt
+    exercise_id: ex_use_33_4
     lesson_name: ''
     field: annotated_text
   language: es-mx
   analysis:
-    text: ¿Cuánto cuesta? Doce.
+    text: ¿Dónde está el cuarto?
     tokens:
     - text: ¿
       start: 0
@@ -1510,23 +1295,22 @@
         PunctType: Qest
       like_num: false
       dependency: punct
-      head_start: 8
-    - text: Cuánto
+      head_start: 7
+    - text: Dónde
       start: 1
-      end: 7
-      lemma: cuánto
-      pos: PRON
-      tag: pt0cs000
+      end: 6
+      lemma: dónde
+      pos: ADV
+      tag: pt000000
       morphology:
-        Number: Sing
         PronType: Int
       like_num: false
-      dependency: obj
-      head_start: 8
-    - text: cuesta
-      start: 8
-      end: 14
-      lemma: costar
+      dependency: advmod
+      head_start: 7
+    - text: está
+      start: 7
+      end: 11
+      lemma: estar
       pos: VERB
       tag: vmip3s0
       morphology:
@@ -1537,10 +1321,36 @@
         VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 8
+      head_start: 7
+    - text: el
+      start: 12
+      end: 14
+      lemma: el
+      pos: DET
+      tag: da0ms0
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 15
+    - text: cuarto
+      start: 15
+      end: 21
+      lemma: cuarto
+      pos: NOUN
+      tag: ncms000
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: nsubj
+      head_start: 7
     - text: '?'
-      start: 14
-      end: 15
+      start: 21
+      end: 22
       lemma: '?'
       pos: PUNCT
       tag: fit
@@ -1549,31 +1359,7 @@
         PunctType: Qest
       like_num: false
       dependency: punct
-      head_start: 8
-    - text: Doce
-      start: 16
-      end: 20
-      lemma: doce
-      pos: NUM
-      tag: pn0cp000
-      morphology:
-        NumForm: Word
-        NumType: Card
-        Number: Plur
-      like_num: true
-      dependency: root
-      head_start: 16
-    - text: .
-      start: 20
-      end: 21
-      lemma: .
-      pos: PUNCT
-      tag: fp
-      morphology:
-        PunctType: Peri
-      like_num: false
-      dependency: root
-      head_start: 20
+      head_start: 7
     provenance: stanza:es:1.15.1
     analyzer:
       engine: stanza
@@ -1582,8 +1368,108 @@
       model_version: 1.15.1
       config_digest: 6bdaee98c1777e0dc7b4a54be81a3b767493a50ee3b8b4374eb29b062b0f88d4
       adapter_version: '1'
-  reason: Fix Stanza cross-sentence dependency parse
-  baseline_revision: c6310bb032d1bc7d44c90f76a8b06970e9e51f3505a82e6366f0daaf67fb4f40
+  reason: The host is showing a room in the apartment. Cuarto is the masculine singular
+    noun meaning room.
+  baseline_revision: 10c67d46d9b4300de2c6ee4fe6c706646bcf4a21869f850f22f65dcd259ebbf9
+- schema_version: 1
+  address:
+    level: a1
+    task_id: locate-a-place-to-eat
+    lesson_type: core
+    exercise_id: ex_use_36_3
+    lesson_name: ''
+    field: annotated_text
+  language: es-mx
+  analysis:
+    text: ¿Dónde está el restaurante?
+    tokens:
+    - text: ¿
+      start: 0
+      end: 1
+      lemma: ¿
+      pos: PUNCT
+      tag: fia
+      morphology:
+        PunctSide: Ini
+        PunctType: Qest
+      like_num: false
+      dependency: punct
+      head_start: 7
+    - text: Dónde
+      start: 1
+      end: 6
+      lemma: dónde
+      pos: ADV
+      tag: pt000000
+      morphology:
+        PronType: Int
+      like_num: false
+      dependency: advmod
+      head_start: 7
+    - text: está
+      start: 7
+      end: 11
+      lemma: estar
+      pos: VERB
+      tag: vmip3s0
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 7
+    - text: el
+      start: 12
+      end: 14
+      lemma: el
+      pos: DET
+      tag: da0ms0
+      morphology:
+        Definite: Def
+        Gender: Masc
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 15
+    - text: restaurante
+      start: 15
+      end: 26
+      lemma: restaurante
+      pos: NOUN
+      tag: ncms000
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: nsubj
+      head_start: 7
+    - text: '?'
+      start: 26
+      end: 27
+      lemma: '?'
+      pos: PUNCT
+      tag: fit
+      morphology:
+        PunctSide: Fin
+        PunctType: Qest
+      like_num: false
+      dependency: punct
+      head_start: 7
+    provenance: stanza:es:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-es
+      model_version: 1.15.1
+      config_digest: 6bdaee98c1777e0dc7b4a54be81a3b767493a50ee3b8b4374eb29b062b0f88d4
+      adapter_version: '1'
+  reason: Restaurante is masculine in this question, as shown by the definite article
+    el.
+  baseline_revision: f5cecd9b6bfc185d8be019610d69046a6e0d7d3215c3fb62340ec3c1b75f584d
 - schema_version: 1
   address:
     level: a1

@@ -1,5 +1,5 @@
 task: tell-whose-books-are-on-the-table
-outcome: Say whether a book belongs to you, a friend, or someone else and distinguish one book from several.
+outcome: Distinguish your own books from a friend’s book.
 level_outcome_refs:
 - describe-familiar-people-and-places
 register: informal
@@ -39,15 +39,18 @@ lessons:
     id: ex_8b1afe39
     explanation: Goma is an eraser in this context.
     annotated_text: '[La goma](concept:goma-borrar).'
+  - type: utterance
+    id: ex_use_31_5
+    annotated_text: ¿[Dónde está [mi [goma](concept:goma-borrar)](concept:pos-mi)](concept:donde-esta-referente)?
 - type: perform
   scenario:
-    setting: You and a friend are sorting books after class. A single book is your friend's and a stack is yours. When your friend shows you another single book, say that it belongs to Ana.
+    setting: Your friend has picked up your stack of books by mistake. The single book is theirs. Sort out which books belong to whom.
     turns:
     - role: interlocutor
-      annotated_text: ¿[Mi [libro](concept:libro)](concept:pos-mi)?
+      annotated_text: ¿[Mis [libros](concept:libro)](concept:pos-mis)?
     - role: learner
-      expect_annotated_text: '[Tu [libro](concept:libro)](concept:pos-tu). [Mis [libros](concept:libro)](concept:pos-mis).'
+      expect_annotated_text: '[No](concept:neg-no). [Mis [libros](concept:libro)](concept:pos-mis).'
     - role: interlocutor
-      annotated_text: ¿[Ana](concept:name-ana)?
+      annotated_text: ¿[Este [libro](concept:libro)](concept:dem-este)?
     - role: learner
-      expect_annotated_text: '[Su [libro](concept:libro)](concept:pos-su).'
+      expect_annotated_text: '[Sí](concept:afirm-si). [Tu [libro](concept:libro)](concept:pos-tu).'

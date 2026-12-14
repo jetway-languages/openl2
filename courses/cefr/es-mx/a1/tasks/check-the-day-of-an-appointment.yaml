@@ -20,7 +20,10 @@ lessons:
     annotated_text: '[El martes](concept:martes). [El miércoles](concept:miercoles).'
   - type: utterance
     id: ex_5cbb490a
-    annotated_text: '[Martes](concept:martes). [¿Es correcto?](concept:es-correcto)'
+    annotated_text: '[El martes](concept:martes) [a las [dos](concept:numero-2)](concept:a-las-hora).'
+  - type: utterance
+    id: ex_use_50_2
+    annotated_text: ¿[El miércoles](concept:miercoles)? [¿A qué hora?](concept:a-que-hora)
 - type: listening
   name: hear-the-confirmed-day
   title: Una cita
@@ -49,53 +52,16 @@ lessons:
     - Monday
     - Tuesday
     - Wednesday
-- type: role_play
-  role_play:
-    title: El día de la cita
-    setting: You have to confirm a visit planned for Tuesday or Wednesday. Ask which day is correct before writing it down.
-    character_name: Beatriz
-    character_role: receptionist
-    partner_instructions: Offer Tuesday or Wednesday. If the learner asks again, repeat one day slowly. Confirm the agreed day in the final turn.
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Identify the offered weekdays.
-    - Repeat or write the day you choose.
-    example_scenario:
-      id: S-RP-CHECK-THE-DAY-OF-AN-APPOINTMENT
-      title: ''
-      setting: You have to confirm a visit planned for Tuesday or Wednesday. Ask which day is correct before writing it down.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-        concept_occurrences: []
-      - role: learner
-        expect: Buenos días.
-        expect_annotated_text: '[Buenos días.](concept:buenos-dias)'
-        concept_occurrences: []
-      - role: interlocutor
-        text: El martes. El miércoles.
-        annotated_text: '[El martes](concept:martes). [El miércoles](concept:miercoles).'
-        concept_occurrences: []
-      - role: learner
-        expect: El martes. El miércoles.
-        expect_annotated_text: '[El martes](concept:martes). [El miércoles](concept:miercoles).'
-        concept_occurrences: []
-        achieved_goals:
-        - Identify the offered weekdays.
-      - role: interlocutor
-        text: ¿Cuál de los dos?
-        annotated_text: '[¿Cuál de los dos?](concept:cual)'
-        concept_occurrences: []
-      - role: learner
-        expect: El miércoles.
-        expect_annotated_text: '[El miércoles](concept:miercoles).'
-        concept_occurrences: []
-        achieved_goals:
-        - Repeat or write the day you choose.
-      - role: interlocutor
-        text: El miércoles. Muchas gracias.
-        annotated_text: '[El miércoles](concept:miercoles). [Muchas gracias.](concept:muchas-gracias)'
-        concept_occurrences: []
+- type: perform
+  scenario:
+    id: S-RP-CHECK-THE-DAY-OF-AN-APPOINTMENT
+    setting: The receptionist offers you an appointment on Tuesday or Wednesday. Only Wednesday works. Choose it and check the time.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[El martes](concept:martes)?
+    - role: learner
+      expect_annotated_text: '[No](concept:neg-no). [[El miércoles](concept:miercoles), por favor](concept:pedido-nominal-por-favor).'
+    - role: interlocutor
+      annotated_text: ¿[A las [dos](concept:numero-2)](concept:a-las-hora)?
+    - role: learner
+      expect_annotated_text: '[Sí](concept:afirm-si). [Muchas gracias.](concept:muchas-gracias)'

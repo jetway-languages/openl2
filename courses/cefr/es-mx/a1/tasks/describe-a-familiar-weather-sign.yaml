@@ -23,7 +23,13 @@ lessons:
     annotated_text: '[El sol](concept:sol). [La nube](concept:nube). [El viento](concept:viento). [La noche](concept:noche).'
   - type: utterance
     id: ex_9c8196b0
-    annotated_text: '[El sol](concept:sol). [La nube](concept:nube).'
+    annotated_text: '[Hay [viento](concept:viento)](concept:hay-referente).'
+  - type: utterance
+    id: ex_use_59_2
+    annotated_text: ¿[Hay [sol](concept:sol)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_59_3
+    annotated_text: ¿[Una [nube](concept:nube)](concept:articulo-ind-una)?
 - type: reading
   name: read-a-weather-card
   title: El tiempo
@@ -52,48 +58,16 @@ lessons:
       concept_occurrences: []
     - text: Wind
       concept_occurrences: []
-- type: role_play
-  role_play:
-    title: El pronóstico
-    setting: A friend wants to go out. They ask you to check the short forecast and tell them which condition it mentions.
-    character_name: Teresa
-    character_role: friend
-    partner_instructions: Ask what one part of the forecast says. Offer a choice between two already practiced weather words if the learner asks. Once the learner relays the forecast, say whether you will stay in or go out.
-    register: neutral
-    opening_question: Hola.
-    annotated_text: '[Hola.](concept:hola)'
-    goals:
-    - Identify one weather condition in the forecast.
-    - Pass that detail to your friend.
-    example_scenario:
-      id: S-RP-DESCRIBE-A-FAMILIAR-WEATHER-SIGN
-      title: ''
-      setting: A friend wants to go out. They ask you to check the short forecast and tell them which condition it mentions.
-      turns:
-      - role: interlocutor
-        text: Hola.
-        annotated_text: '[Hola.](concept:hola)'
-        concept_occurrences: []
-      - role: learner
-        expect: Hola. ¿Qué tal?
-        expect_annotated_text: '[Hola.](concept:hola) [¿Qué tal?](concept:que-tal)'
-        concept_occurrences: []
-      - role: interlocutor
-        text: ¿Hay sol?
-        annotated_text: ¿Hay [sol](concept:sol)?
-        concept_occurrences: []
-      - role: learner
-        expect: No. Hay viento.
-        expect_annotated_text: '[No](concept:neg-no). Hay [viento](concept:viento).'
-        concept_occurrences: []
-        achieved_goals:
-        - Identify one weather condition in the forecast.
-        - Pass that detail to your friend.
-      - role: interlocutor
-        text: La casa. Esta noche.
-        annotated_text: '[La casa](concept:casa-vivienda). Esta [noche](concept:noche).'
-        concept_occurrences: []
-      - role: learner
-        expect: Sí. Hasta luego.
-        expect_annotated_text: '[Sí](concept:afirm-si). [Hasta luego.](concept:hasta-luego)'
-        concept_occurrences: []
+- type: perform
+  scenario:
+    id: S-RP-DESCRIBE-A-FAMILIAR-WEATHER-SIGN
+    setting: You and a friend are choosing when to go out. Check the forecast and tell them what to expect at night.
+    turns:
+    - role: interlocutor
+      annotated_text: ¿[Hay [sol](concept:sol)](concept:hay-referente)?
+    - role: learner
+      expect_annotated_text: '[Sí](concept:afirm-si).'
+    - role: interlocutor
+      annotated_text: ¿[Esta [noche](concept:noche)](concept:dem-esta)?
+    - role: learner
+      expect_annotated_text: '[No](concept:neg-no). [Hay [viento](concept:viento)](concept:hay-referente).'

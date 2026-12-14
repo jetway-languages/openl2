@@ -24,45 +24,26 @@ lessons:
   - type: utterance
     id: ex_724d50ee
     annotated_text: ¿[Dónde está [la [parada](concept:parada-transporte)](concept:articulo-def-la)](concept:donde-esta-referente)?
-- type: role_play
-  role_play:
-    title: ¿Dónde está la parada?
-    setting: You need to find the bus stop before you cross a large street. Ask about the stop and check which corner the person means.
-    character_name: Nuria
-    character_role: local resident
-    partner_instructions: Give one clue using a corner or traffic light. If needed, clarify whether it is on this block or the next one.
-    register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
-    goals:
-    - Ask where the stop is.
-    - Check the landmark or corner.
-    example_scenario:
-      id: S-RP-ASK-ABOUT-STOPS-AND-LANDMARKS
-      setting: You need to find the bus stop before you cross a large street. Ask about the stop and check which corner the person means.
-      turns:
-      - role: interlocutor
-        text: Buenos días.
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
-      - role: learner
-        expect: Disculpe. ¿Dónde está la parada?
-        expect_annotated_text: '[Disculpe.](concept:disculpe) ¿Dónde está [la parada](concept:parada-transporte)?'
-        achieved_goals:
-        - Ask where the stop is.
-      - role: interlocutor
-        text: Siga derecho. Hasta la esquina.
-        annotated_text: '[Siga derecho.](concept:siga-derecho) [Hasta la esquina.](concept:hasta-la-esquina)'
-      - role: learner
-        expect: ¿Dónde está el semáforo?
-        expect_annotated_text: ¿Dónde está [el semáforo](concept:semaforo)?
-        achieved_goals:
-        - Check the landmark or corner.
-      - role: interlocutor
-        text: Está aquí. Esta cuadra.
-        annotated_text: '[Está [aquí](concept:aqui)](concept:esta-adverbio-locativo). [Esta [cuadra](concept:cuadra)](concept:dem-esta).'
-      - role: learner
-        expect: Muchas gracias.
-        expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
-      - role: interlocutor
-        text: De nada. Hasta luego.
-        annotated_text: '[De nada.](concept:de-nada) [Hasta luego.](concept:hasta-luego)'
+  - type: utterance
+    id: ex_use_43_2
+    annotated_text: ¿[Dónde está [el [semáforo](concept:semaforo)](concept:articulo-def-el)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_43_3
+    annotated_text: ¿[Esta [cuadra](concept:cuadra)](concept:dem-esta)?
+- type: perform
+  scenario:
+    id: S-RP-ASK-ABOUT-STOPS-AND-LANDMARKS
+    setting: You’re looking for the bus stop. You see traffic lights ahead. Check if that’s the corner you need.
+    turns:
+    - role: interlocutor
+      annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: '[Disculpe.](concept:disculpe) ¿[Dónde está [la [parada](concept:parada-transporte)](concept:articulo-def-la)](concept:donde-esta-referente)?'
+    - role: interlocutor
+      annotated_text: '[Siga derecho.](concept:siga-derecho) [Hasta la esquina.](concept:hasta-la-esquina)'
+    - role: learner
+      expect_annotated_text: ¿[El [semáforo](concept:semaforo)](concept:articulo-def-el)?
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si). [A la derecha.](concept:a-la-derecha)'
+    - role: learner
+      expect_annotated_text: '[Muchas gracias.](concept:muchas-gracias)'

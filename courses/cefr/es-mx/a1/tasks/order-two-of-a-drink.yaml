@@ -32,12 +32,19 @@ lessons:
   - type: utterance
     id: ex_8012727b
     annotated_text: ¿[Hay [[tres](concept:numero-3) [tazas](concept:taza)](concept:cardinal-nombre-plural)](concept:hay-referente)?
+  - type: utterance
+    id: ex_use_41_4
+    annotated_text: ¿[Hay [una [botella](concept:botella)](concept:articulo-ind-una)](concept:hay-referente)?
 - type: perform
   scenario:
-    setting: You are buying drinks for yourself and a friend. Ask for two juices; if they are not available, check whether the stall has cups you can share.
+    setting: You’re buying drinks for yourself and a friend. You need two glasses. Check whether they have enough and order two juices.
     turns:
     - role: interlocutor
       annotated_text: '[Buenos días.](concept:buenos-dias)'
+    - role: learner
+      expect_annotated_text: ¿[Hay [[dos](concept:numero-2) [vasos](concept:vaso)](concept:cardinal-nombre-plural)](concept:hay-referente)?
+    - role: interlocutor
+      annotated_text: '[Sí](concept:afirm-si).'
     - role: learner
       expect_annotated_text: '[[[Dos](concept:numero-2) [jugos](concept:jugo-bebida)](concept:cardinal-nombre-plural), por favor](concept:pedido-nominal-por-favor).'
     - role: interlocutor
