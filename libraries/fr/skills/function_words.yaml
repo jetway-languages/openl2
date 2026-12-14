@@ -43,20 +43,10 @@ concept_sets:
     noun: <NOUN|PROPN|ADJ>
   - id: fr-article-elide
     text: l’
-    sense: article défini singulier élidé devant une voyelle ou un h muet, pour un
-      nom masculin ou féminin déjà identifié
+    sense: article défini singulier élidé devant une voyelle ou un h muet, pour un nom masculin ou féminin déjà identifié
     construction: fr.det-noun
     det: l'/l’
     noun: <NOUN|PROPN|ADJ>
-- name: Mots interrogatifs
-  kind: skill
-  skill:
-    type: function_words
-    name: Mots interrogatifs
-  concepts:
-  - id: ou
-    text: où
-    sense: demande le lieu dans une question directe
 - name: Pronoms sujets
   kind: skill
   skill:
@@ -95,29 +85,25 @@ concept_sets:
   concepts:
   - id: dans
     text: dans <lieu>
-    sense: situe une personne ou une chose à l’intérieur du lieu nommé ; le complément
-      garde son déterminant
+    sense: situe une personne ou une chose à l’intérieur du lieu nommé ; le complément garde son déterminant
     construction: fr.prep-place
     prep: dans
     place: <NOUN|PROPN>
   - id: sur
     text: sur <support>
-    sense: situe une chose au contact du dessus du support nommé ; le complément garde
-      son déterminant
+    sense: situe une chose au contact du dessus du support nommé ; le complément garde son déterminant
     construction: fr.prep-place
     prep: sur
     place: <NOUN|PROPN>
   - id: a
     text: à <ville>
-    sense: situe une personne, une activité ou un événement dans une ville nommée
-      sans article
+    sense: situe une personne, une activité ou un événement dans une ville nommée sans article
     construction: fr.prep-place
     prep: à
     place: <PROPN|NOUN>
   - id: fr-pres-lieu
     text: près de <lieu>
-    sense: situe une personne, une chose ou un lieu à faible distance d'un repère
-      nommé ; le complément conserve son déterminant
+    sense: situe une personne, une chose ou un lieu à faible distance d'un repère nommé ; le complément conserve son déterminant
     pattern:
       any_of:
       - pres -[obl:arg|obl|nmod]-> place; place -[case]-> de; pres << de; de << place
@@ -125,7 +111,9 @@ concept_sets:
     pres: près
     de: de/d'/du/des
     place: <NOUN|PROPN>
-    practice: [pres, de]
+    practice:
+    - pres
+    - de
     slots:
       lieu: place
 - name: Possessifs singuliers
@@ -136,8 +124,7 @@ concept_sets:
   concepts:
   - id: mon
     text: mon
-    sense: détermine un nom masculin singulier ou un nom féminin singulier commençant
-      par une voyelle ou un h muet, lié à la personne qui parle
+    sense: détermine un nom masculin singulier ou un nom féminin singulier commençant par une voyelle ou un h muet, lié à la personne qui parle
     construction: fr.det-noun
     det: mon
     noun: <NOUN|PROPN>
@@ -170,28 +157,27 @@ concept_sets:
   concepts:
   - id: fr-avec-accompagnement
     text: avec <nom>
-    sense: introduit ce qui accompagne l'élément nommé ; le complément est un groupe
-      nominal avec son déterminant approprié
+    sense: introduit ce qui accompagne l'élément nommé ; le complément est un groupe nominal avec son déterminant approprié
     pattern: noun -[case]-> prep; prep << noun
     prep: avec
     noun: <NOUN|PROPN|PRON>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       nom: noun
   - id: fr-sans-ingredient
     text: sans <nom>
-    sense: exclut un ingrédient non spécifié ; le nom de l'ingrédient s'emploie sans
-      article dans cet usage
+    sense: exclut un ingrédient non spécifié ; le nom de l'ingrédient s'emploie sans article dans cet usage
     pattern: noun -[case]-> prep; prep << noun
     prep: sans
     noun: <NOUN|PROPN>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       nom: noun
   - id: fr-pour-ville-destination
     text: pour <ville>
-    sense: indique la ville de destination d'un transport, d'un trajet ou d'un titre
-      de transport ; le nom de ville s'emploie sans article
+    sense: indique la ville de destination d'un transport, d'un trajet ou d'un titre de transport ; le nom de ville s'emploie sans article
     construction: fr.prep-place
     prep: pour
     place: <PROPN|NOUN>
@@ -203,8 +189,7 @@ concept_sets:
   concepts:
   - id: fr-pour-personne
     text: pour <personne>
-    sense: désigne la personne à qui le message est destiné ; nom propre ou groupe
-      nominal désignant une personne, ou pronom personnel disjoint après pour
+    sense: désigne la personne à qui le message est destiné ; nom propre ou groupe nominal désignant une personne, ou pronom personnel disjoint après pour
     construction: fr.prep-person
     prep: pour
 - name: Choisir le déterminant interrogatif
@@ -245,14 +230,15 @@ concept_sets:
   concepts:
   - id: fr-nom-de-type
     text: <nom> de <type>
-    sense: précise le type ou la fonction d'un nom par un second nom sans article
-      ; le premier groupe nominal garde son déterminant, et les deux noms doivent
-      former une association usuelle ; ce patron ne désigne pas un possesseur
+    sense: précise le type ou la fonction d'un nom par un second nom sans article ; le premier groupe nominal garde son déterminant, et les deux noms doivent former une association usuelle ; ce patron ne désigne pas un possesseur
     pattern: head -[nmod]-> mod; mod -[case]-> de; head << de; de << mod
     head: <NOUN>
     de: de/d'
     mod: <NOUN>
-    practice: [head, de, mod]
+    practice:
+    - head
+    - de
+    - mod
     slots:
       nom: head
       type: mod
@@ -268,7 +254,8 @@ concept_sets:
     pattern: dur -[case]-> prep; prep << dur
     prep: pour
     dur: <NOUN|NUM>
-    practice: [prep]
+    practice:
+    - prep
     slots:
       durée: dur
 - name: Articles partitifs
@@ -279,20 +266,17 @@ concept_sets:
   concepts:
   - id: fr-partitif-du
     text: du <nom masculin non comptable>
-    sense: détermine une quantité non précisée d’un nom masculin employé comme non
-      comptable, sans son article de citation, devant consonne ou h aspiré ; du est
-      partitif ici, non la contraction de de et le
+    sense: détermine une quantité non précisée d’un nom masculin employé comme non comptable, sans son article de citation, devant consonne ou h aspiré ; du est partitif ici, non la contraction de de et le
     pattern: noun -[case|det]-> du; du << noun
     du: du
     noun: <NOUN>
-    practice: [du]
+    practice:
+    - du
     slots:
       nom masculin non comptable: noun
   - id: fr-partitif-de-la
     text: de la <nom féminin non comptable>
-    sense: détermine une quantité non précisée d’un nom féminin employé comme non
-      comptable, sans son article de citation, devant consonne ou h aspiré ; distinct
-      de la référence définie ou générale avec la
+    sense: détermine une quantité non précisée d’un nom féminin employé comme non comptable, sans son article de citation, devant consonne ou h aspiré ; distinct de la référence définie ou générale avec la
     pattern:
       any_of:
       - noun -[case|det]-> de; noun -[det]-> la; de << la; la << noun
@@ -300,14 +284,14 @@ concept_sets:
     de: de
     la: la
     noun: <NOUN>
-    practice: [de, la]
+    practice:
+    - de
+    - la
     slots:
       nom féminin non comptable: noun
   - id: fr-partitif-de-l
     text: de l'<nom non comptable commençant par voyelle>
-    sense: détermine une quantité non précisée d’un nom non comptable commençant par
-      une voyelle, sans son article de citation; de l’ remplace du ou de la devant
-      cette voyelle
+    sense: détermine une quantité non précisée d’un nom non comptable commençant par une voyelle, sans son article de citation; de l’ remplace du ou de la devant cette voyelle
     pattern:
       any_of:
       - noun -[case|det]-> de; noun -[det]-> l; de << l; l << noun
@@ -315,7 +299,9 @@ concept_sets:
     de: de
     l: l'
     noun: <NOUN>
-    practice: [de, l]
+    practice:
+    - de
+    - l
     slots:
       nom non comptable commençant par voyelle: noun
 - name: Articles contractés
@@ -326,26 +312,22 @@ concept_sets:
   concepts:
   - id: fr-contraction-au
     text: au
-    sense: contraction obligatoire de à et le devant un nom masculin singulier dont
-      l’article défini est le
+    sense: contraction obligatoire de à et le devant un nom masculin singulier dont l’article défini est le
     construction: fr.contracted-prep-noun
     prep: au
   - id: fr-contraction-aux
     text: aux
-    sense: contraction obligatoire de à et les devant un nom pluriel déterminé par
-      l’article défini les
+    sense: contraction obligatoire de à et les devant un nom pluriel déterminé par l’article défini les
     construction: fr.contracted-prep-noun
     prep: aux
   - id: fr-contraction-du
     text: du
-    sense: contraction obligatoire de de et le devant un nom masculin singulier déterminé
-      par le; distinct du partitif de quantité non précisée
+    sense: contraction obligatoire de de et le devant un nom masculin singulier déterminé par le; distinct du partitif de quantité non précisée
     construction: fr.contracted-prep-noun
     prep: du
   - id: fr-contraction-des
     text: des
-    sense: contraction obligatoire de de et les devant un nom pluriel déterminé par
-      les; distinct du déterminant indéfini pluriel des
+    sense: contraction obligatoire de de et les devant un nom pluriel déterminé par les; distinct du déterminant indéfini pluriel des
     construction: fr.contracted-prep-noun
     prep: des
 - name: Déterminant de quantité nulle sous négation
@@ -356,14 +338,12 @@ concept_sets:
   concepts:
   - id: fr-de-negatif
     text: de/d' <nom>
-    sense: déterminant de quantité nulle devant un nom complément d’objet direct sous
-      négation totale ; remplace un, une, des ou un déterminant partitif dans le cas
-      ordinaire ; de s’élide en d’ devant voyelle ou h muet ; ne remplace pas un article
-      défini de référence générale et ne s’applique pas après être
+    sense: déterminant de quantité nulle devant un nom complément d’objet direct sous négation totale ; remplace un, une, des ou un déterminant partitif dans le cas ordinaire ; de s’élide en d’ devant voyelle ou h muet ; ne remplace pas un article défini de référence générale et ne s’applique pas après être
     pattern: noun -[det|case]-> de; de << noun
     de: de/d'
     noun: <NOUN>
-    practice: [de]
+    practice:
+    - de
     slots:
       nom: noun
 - name: Pronoms toniques
@@ -374,12 +354,10 @@ concept_sets:
   concepts:
   - id: fr-tonique-moi
     text: moi
-    sense: pronom personnel disjoint de première personne du singulier, désignant
-      la personne qui parle après une préposition
+    sense: pronom personnel disjoint de première personne du singulier, désignant la personne qui parle après une préposition
   - id: fr-tonique-toi
     text: toi
-    sense: pronom personnel disjoint de deuxième personne du singulier, désignant
-      après une préposition une seule personne à qui l’on parle familièrement
+    sense: pronom personnel disjoint de deuxième personne du singulier, désignant après une préposition une seule personne à qui l’on parle familièrement
 - name: Domicile d'une personne
   kind: skill
   skill:
@@ -388,8 +366,7 @@ concept_sets:
   concepts:
   - id: fr-chez-personne
     text: chez <personne>
-    sense: situe le lieu au domicile de la personne désignée ; nom propre ou groupe
-      nominal désignant une personne, ou pronom personnel disjoint après chez
+    sense: situe le lieu au domicile de la personne désignée ; nom propre ou groupe nominal désignant une personne, ou pronom personnel disjoint après chez
     construction: fr.prep-person
     prep: chez
 - name: Provenance d'un message
@@ -400,17 +377,18 @@ concept_sets:
   concepts:
   - id: fr-de-la-part-personne
     text: de la part de <personne>
-    sense: désigne la personne à l’origine du message transmis ; le complément est
-      un nom propre ou un groupe nominal désignant cette personne ; le dernier de
-      devient d’ devant une voyelle
-    pattern: part -[case]-> de1; part -[det]-> la; person -[case]-> de2; part -[nmod]->
-      person; de1 << la; la << part; part << de2; de2 << person
+    sense: désigne la personne à l’origine du message transmis ; le complément est un nom propre ou un groupe nominal désignant cette personne ; le dernier de devient d’ devant une voyelle
+    pattern: part -[case]-> de1; part -[det]-> la; person -[case]-> de2; part -[nmod]-> person; de1 << la; la << part; part << de2; de2 << person
     de1: de
     la: la
     part: part
     de2: de/d'
     person: <PROPN|NOUN>
-    practice: [de1, la, part, de2]
+    practice:
+    - de1
+    - la
+    - part
+    - de2
     slots:
       personne: person
 - name: Destination avec à
@@ -421,8 +399,7 @@ concept_sets:
   concepts:
   - id: fr-a-ville-destination
     text: à <ville de destination>
-    sense: indique la ville vers laquelle une personne se déplace; ville nommée sans
-      article
+    sense: indique la ville vers laquelle une personne se déplace; ville nommée sans article
     construction: fr.prep-place
     prep: à
     place: <PROPN>
@@ -433,16 +410,15 @@ concept_sets:
     name: Omettre l’article devant une profession attribut
   concepts:
   - id: fr-profession-sans-article
-    sense: nom de profession ou de statut d’études employé sans déterminant après
-      une forme personnelle d’être pour classer le sujet ; nom non modifié, accordé
-      au référent ; hors identification avec c’est et hors noms accompagnés d’un adjectif
-      évaluatif
+    sense: nom de profession ou de statut d’études employé sans déterminant après une forme personnelle d’être pour classer le sujet ; nom non modifié, accordé au référent ; hors identification avec c’est et hors noms accompagnés d’un adjectif évaluatif
     pattern: prof -[cop]-> be; ! prof -[det]-> _
     prof: <NOUN|ADJ>
     be: <AUX>
     text: profession sans article
     display_text: être <profession>
-    practice: [be, prof]
+    practice:
+    - be
+    - prof
     slots:
       profession: prof
 - name: Désigner avec ce cet cette et ces
@@ -453,15 +429,13 @@ concept_sets:
   concepts:
   - id: fr-dem-ce
     text: ce <nom masculin>
-    sense: désigner un référent masculin singulier devant un nom commençant par consonne
-      prononcée ou h aspiré, sans autre déterminant
+    sense: désigner un référent masculin singulier devant un nom commençant par consonne prononcée ou h aspiré, sans autre déterminant
     construction: fr.det-noun
     det: ce
     noun: <NOUN|PROPN>
   - id: fr-dem-cet
     text: cet <nom masculin>
-    sense: désigner un référent masculin singulier devant un nom commençant par voyelle
-      ou h muet, sans autre déterminant
+    sense: désigner un référent masculin singulier devant un nom commençant par voyelle ou h muet, sans autre déterminant
     construction: fr.det-noun
     det: cet
     noun: <NOUN|PROPN>
@@ -473,8 +447,7 @@ concept_sets:
     noun: <NOUN|PROPN>
   - id: fr-dem-ces
     text: ces <nom pluriel>
-    sense: désigner plusieurs référents avec un nom pluriel de l’un ou l’autre genre,
-      sans autre déterminant
+    sense: désigner plusieurs référents avec un nom pluriel de l’un ou l’autre genre, sans autre déterminant
     construction: fr.det-noun
     det: ces
     noun: <NOUN|PROPN>
@@ -486,43 +459,37 @@ concept_sets:
   concepts:
   - id: fr-poss-notre
     text: notre <nom>
-    sense: déterminer un nom singulier masculin ou féminin lié au groupe incluant
-      la personne qui parle, sans autre déterminant
+    sense: déterminer un nom singulier masculin ou féminin lié au groupe incluant la personne qui parle, sans autre déterminant
     construction: fr.det-noun
     det: notre
     noun: <NOUN|PROPN>
   - id: fr-poss-nos
     text: nos <nom pluriel>
-    sense: déterminer un nom pluriel lié au groupe incluant la personne qui parle,
-      sans autre déterminant
+    sense: déterminer un nom pluriel lié au groupe incluant la personne qui parle, sans autre déterminant
     construction: fr.det-noun
     det: nos
     noun: <NOUN|PROPN>
   - id: fr-poss-votre
     text: votre <nom>
-    sense: déterminer un nom singulier masculin ou féminin lié à plusieurs destinataires
-      ou à une personne vouvoyée, sans autre déterminant
+    sense: déterminer un nom singulier masculin ou féminin lié à plusieurs destinataires ou à une personne vouvoyée, sans autre déterminant
     construction: fr.det-noun
     det: votre
     noun: <NOUN|PROPN>
   - id: fr-poss-vos
     text: vos <nom pluriel>
-    sense: déterminer un nom pluriel lié à plusieurs destinataires ou à une personne
-      vouvoyée, sans autre déterminant
+    sense: déterminer un nom pluriel lié à plusieurs destinataires ou à une personne vouvoyée, sans autre déterminant
     construction: fr.det-noun
     det: vos
     noun: <NOUN|PROPN>
   - id: fr-poss-leur
     text: leur <nom>
-    sense: déterminer un nom singulier masculin ou féminin lié à plusieurs personnes
-      autres que le locuteur et le destinataire, sans autre déterminant
+    sense: déterminer un nom singulier masculin ou féminin lié à plusieurs personnes autres que le locuteur et le destinataire, sans autre déterminant
     construction: fr.det-noun
     det: leur
     noun: <NOUN|PROPN>
   - id: fr-poss-leurs
     text: leurs <nom pluriel>
-    sense: déterminer un nom pluriel lié à plusieurs personnes autres que le locuteur
-      et le destinataire, sans autre déterminant
+    sense: déterminer un nom pluriel lié à plusieurs personnes autres que le locuteur et le destinataire, sans autre déterminant
     construction: fr.det-noun
     det: leurs
     noun: <NOUN|PROPN>
@@ -534,12 +501,13 @@ concept_sets:
   concepts:
   - id: fr-l-autre
     text: l’autre
-    sense: désigner l’autre élément singulier d’une paire déjà connue, sans répéter
-      le nom ; masculin ou féminin
+    sense: désigner l’autre élément singulier d’une paire déjà connue, sans répéter le nom ; masculin ou féminin
     pattern: autre -[det]-> l; l << autre
     l: l'
     autre: autre
-    practice: [l, autre]
+    practice:
+    - l
+    - autre
 - name: Préciser une quantité indéfinie
   kind: skill
   skill:
@@ -548,55 +516,48 @@ concept_sets:
   concepts:
   - id: fr-quant-quelques
     text: quelques <nom pluriel>
-    sense: déterminer un petit nombre non précisé d’éléments comptables, avec un nom
-      pluriel sans autre déterminant
+    sense: déterminer un petit nombre non précisé d’éléments comptables, avec un nom pluriel sans autre déterminant
     construction: fr.det-noun
     det: quelques
     noun: <NOUN>
   - id: fr-quant-plusieurs
     text: plusieurs <nom pluriel>
-    sense: déterminer un nombre non précisé supérieur à un d’éléments comptables,
-      avec un nom pluriel sans autre déterminant
+    sense: déterminer un nombre non précisé supérieur à un d’éléments comptables, avec un nom pluriel sans autre déterminant
     construction: fr.det-noun
     det: plusieurs
     noun: <NOUN>
   - id: fr-quant-assez
     text: assez de <nom>
-    sense: déterminer une quantité suffisante pour le besoin considéré ; nom non comptable
-      ou nom pluriel comptable sans article ; de devient d’ devant voyelle
+    sense: déterminer une quantité suffisante pour le besoin considéré ; nom non comptable ou nom pluriel comptable sans article ; de devient d’ devant voyelle
     construction: fr.quantifier-de-noun
     quant: assez
   - id: fr-quant-trop
     text: trop de <nom>
-    sense: déterminer une quantité supérieure à ce qui convient ; nom non comptable
-      ou nom pluriel comptable sans article ; de devient d’ devant voyelle
+    sense: déterminer une quantité supérieure à ce qui convient ; nom non comptable ou nom pluriel comptable sans article ; de devient d’ devant voyelle
     construction: fr.quantifier-de-noun
     quant: trop
   - id: fr-quant-un-peu
     text: un peu de <nom>
-    sense: déterminer une petite quantité de matière ou de substance exprimée par
-      un nom non comptable sans article ; de devient d’ devant voyelle
+    sense: déterminer une petite quantité de matière ou de substance exprimée par un nom non comptable sans article ; de devient d’ devant voyelle
     decomposition: '[un peu](concept:fr-un-peu) de <nom>'
     pattern:
       any_of:
-      - peu -[det]-> un; peu -[nmod|obl:arg]-> noun; noun -[case]-> de; un << peu;
-        peu << de; de << noun
-      - noun -[advmod|det]-> peu; peu -[det|fixed]-> un; noun -[case|det]-> de; un
-        << peu; peu << de; de << noun
-      - un -[fixed]-> peu; un -[obl:arg|nmod]-> noun; noun -[case]-> de; un << peu;
-        peu << de; de << noun
+      - peu -[det]-> un; peu -[nmod|obl:arg]-> noun; noun -[case]-> de; un << peu; peu << de; de << noun
+      - noun -[advmod|det]-> peu; peu -[det|fixed]-> un; noun -[case|det]-> de; un << peu; peu << de; de << noun
+      - un -[fixed]-> peu; un -[obl:arg|nmod]-> noun; noun -[case]-> de; un << peu; peu << de; de << noun
     un: un
     peu: peu
     de: de/d'
     noun: <NOUN>
-    practice: [un, peu, de]
+    practice:
+    - un
+    - peu
+    - de
     slots:
       nom: noun
   - id: fr-quant-beaucoup
     text: beaucoup de <nom>
-    sense: déterminer une grande quantité de matière ou un grand nombre d’éléments
-      ; nom non comptable ou nom pluriel comptable sans article ; de devient d’ devant
-      voyelle
+    sense: déterminer une grande quantité de matière ou un grand nombre d’éléments ; nom non comptable ou nom pluriel comptable sans article ; de devient d’ devant voyelle
     decomposition: '[beaucoup](concept:fr-beaucoup) de <nom>'
     construction: fr.quantifier-de-noun
     quant: beaucoup
@@ -608,46 +569,50 @@ concept_sets:
   concepts:
   - id: fr-tout-ms
     text: tout le <nom masculin>
-    sense: déterminer la totalité d’un référent masculin singulier ; nom sans autre
-      article ; hors emploi adverbial
+    sense: déterminer la totalité d’un référent masculin singulier ; nom sans autre article ; hors emploi adverbial
     pattern: noun -[amod|det]-> tout; noun -[det]-> le; tout << le; le << noun
     tout: tout
     le: le/l'
     noun: <NOUN>
-    practice: [tout, le]
+    practice:
+    - tout
+    - le
     slots:
       nom masculin: noun
   - id: fr-tout-fs
     text: toute la <nom féminin>
-    sense: déterminer la totalité d’un référent féminin singulier ; nom sans autre
-      article ; hors emploi adverbial
+    sense: déterminer la totalité d’un référent féminin singulier ; nom sans autre article ; hors emploi adverbial
     pattern: noun -[amod|det]-> tout; noun -[det]-> la; tout << la; la << noun
     tout: toute
     la: la/l'
     noun: <NOUN>
-    practice: [tout, la]
+    practice:
+    - tout
+    - la
     slots:
       nom féminin: noun
   - id: fr-tout-mp
     text: tous les <nom masculin pluriel>
-    sense: déterminer tous les éléments d’un ensemble masculin ou mixte ; nom pluriel
-      sans autre article ; s de tous muet devant les
+    sense: déterminer tous les éléments d’un ensemble masculin ou mixte ; nom pluriel sans autre article ; s de tous muet devant les
     pattern: noun -[amod|det]-> tout; noun -[det]-> les; tout << les; les << noun
     tout: tous
     les: les
     noun: <NOUN>
-    practice: [tout, les]
+    practice:
+    - tout
+    - les
     slots:
       nom masculin pluriel: noun
   - id: fr-tout-fp
     text: toutes les <nom féminin pluriel>
-    sense: déterminer tous les éléments d’un ensemble féminin ; nom pluriel sans autre
-      article
+    sense: déterminer tous les éléments d’un ensemble féminin ; nom pluriel sans autre article
     pattern: noun -[amod|det]-> tout; noun -[det]-> les; tout << les; les << noun
     tout: toutes
     les: les
     noun: <NOUN>
-    practice: [tout, les]
+    practice:
+    - tout
+    - les
     slots:
       nom féminin pluriel: noun
 - name: On pour désigner notre groupe
@@ -658,8 +623,7 @@ concept_sets:
   concepts:
   - id: fr-on-nous
     text: 'on'
-    sense: désigne le groupe qui inclut la personne qui parle, à la place de nous
-      dans la conversation ; conserve un verbe à la troisième personne du singulier
+    sense: désigne le groupe qui inclut la personne qui parle, à la place de nous dans la conversation ; conserve un verbe à la troisième personne du singulier
 - name: S’exclamer avec quel
   kind: skill
   skill:
@@ -668,9 +632,7 @@ concept_sets:
   concepts:
   - id: fr-quel-exclamation
     text: quel/quelle <nom> !
-    sense: exprimer une réaction vive devant un nom singulier ; quel devant nom masculin,
-      quelle devant nom féminin ; nom accompagné d’un adjectif déjà accordé si nécessaire
-      ; sans autre déterminant ; il ne s’agit pas d’une question
+    sense: exprimer une réaction vive devant un nom singulier ; quel devant nom masculin, quelle devant nom féminin ; nom accompagné d’un adjectif déjà accordé si nécessaire ; sans autre déterminant ; il ne s’agit pas d’une question
     construction: fr.det-noun
     det: quel/quelle/quels/quelles
     noun: <NOUN|PROPN>
@@ -679,14 +641,11 @@ concept_sets:
   skill:
     type: function_words
     name: Distinguer plus rien personne et jamais sous négation
-    description: 'Choisir la négation selon le sens : ne plus pour une cessation,
-      ne rien pour aucun objet, ne personne pour aucun objet humain, ne jamais pour
-      aucune occurrence. Les usages sujet et les temps composés sont traités séparément.'
+    description: 'Choisir la négation selon le sens : ne plus pour une cessation, ne rien pour aucun objet, ne personne pour aucun objet humain, ne jamais pour aucune occurrence. Les usages sujet et les temps composés sont traités séparément.'
   concepts:
   - id: fr-neg-plus
     text: ne <verbe conjugué> plus
-    sense: 'cessation d’une situation antérieure : ne plus, sans ajout de pas ; ne
-      s’élide devant voyelle ou h muet'
+    sense: 'cessation d’une situation antérieure : ne plus, sans ajout de pas ; ne s’élide devant voyelle ou h muet'
     pattern:
       any_of:
       - verb -[advmod]-> ne; verb -[advmod]-> plus; ne << verb; verb << plus
@@ -695,40 +654,41 @@ concept_sets:
     verb: <VERB|AUX>
     pred: <NOUN|PROPN|ADJ|ADV|VERB>
     plus: plus
-    practice: [ne, plus]
+    practice:
+    - ne
+    - plus
     slots:
       verbe conjugué: verb
   - id: fr-neg-rien
     text: ne <verbe conjugué> rien
-    sense: 'absence de tout objet ou contenu de l’action : rien complément d’objet,
-      sans ajout de pas ; ne s’élide devant voyelle ou h muet'
+    sense: 'absence de tout objet ou contenu de l’action : rien complément d’objet, sans ajout de pas ; ne s’élide devant voyelle ou h muet'
     pattern:
       any_of:
-      - verb -[advmod]-> ne; verb -[obj|obl:arg|advmod]-> rien; ne << verb; verb <<
-        rien
+      - verb -[advmod]-> ne; verb -[obj|obl:arg|advmod]-> rien; ne << verb; verb << rien
       - verb -[advmod]-> ne; verb -[obj|obl:arg|advmod]-> rien; ne << rien
     ne: ne/n'
     verb: <VERB|AUX>
     rien: rien
-    practice: [ne, rien]
+    practice:
+    - ne
+    - rien
     slots:
       verbe conjugué: verb
   - id: fr-neg-personne
     text: ne <verbe conjugué> personne
-    sense: 'absence de toute personne comme objet de l’action : personne complément
-      d’objet, sans ajout de pas ; ne s’élide devant voyelle ou h muet'
-    pattern: verb -[advmod]-> ne; verb -[obj|obl:arg|iobj]-> personne; ne << verb;
-      verb << personne
+    sense: 'absence de toute personne comme objet de l’action : personne complément d’objet, sans ajout de pas ; ne s’élide devant voyelle ou h muet'
+    pattern: verb -[advmod]-> ne; verb -[obj|obl:arg|iobj]-> personne; ne << verb; verb << personne
     ne: ne/n'
     verb: <VERB|AUX>
     personne: personne
-    practice: [ne, personne]
+    practice:
+    - ne
+    - personne
     slots:
       verbe conjugué: verb
   - id: fr-neg-jamais
     text: ne <verbe conjugué> jamais
-    sense: 'absence de l’action à toute occasion dans le cadre considéré : jamais,
-      sans ajout de pas ; ne s’élide devant voyelle ou h muet'
+    sense: 'absence de l’action à toute occasion dans le cadre considéré : jamais, sans ajout de pas ; ne s’élide devant voyelle ou h muet'
     pattern:
       any_of:
       - verb -[advmod]-> ne; verb -[advmod]-> jamais; ne << verb; verb << jamais
@@ -737,7 +697,9 @@ concept_sets:
     verb: <VERB|AUX>
     pred: <NOUN|PROPN|ADJ|ADV|VERB>
     jamais: jamais
-    practice: [ne, jamais]
+    practice:
+    - ne
+    - jamais
     slots:
       verbe conjugué: verb
 - name: Interroger sur une durée
@@ -748,18 +710,18 @@ concept_sets:
   concepts:
   - id: fr-combien-de-temps
     text: combien de temps
-    sense: demande la durée d’une activité ou d’un état ; dans les questions orales
-      sélectionnées, le groupe suit le verbe et ses compléments éventuels
+    sense: demande la durée d’une activité ou d’un état ; dans les questions orales sélectionnées, le groupe suit le verbe et ses compléments éventuels
     pattern:
       any_of:
-      - combien -[obl:arg|nmod]-> temps; temps -[case]-> de; combien << de; de <<
-        temps
-      - temps -[advmod|det]-> combien; temps -[case|det]-> de; combien << de; de <<
-        temps
+      - combien -[obl:arg|nmod]-> temps; temps -[case]-> de; combien << de; de << temps
+      - temps -[advmod|det]-> combien; temps -[case|det]-> de; combien << de; de << temps
     combien: combien
     de: de
     temps: temps
-    practice: [combien, de, temps]
+    practice:
+    - combien
+    - de
+    - temps
 - name: Désigner un destinataire avec à
   kind: skill
   skill:
@@ -779,26 +741,22 @@ concept_sets:
   concepts:
   - id: fr-objet-le
     text: le
-    sense: pronom clitique qui reprend un complément direct masculin singulier identifié
-      ; sans nom après le pronom ; forme devant une consonne
+    sense: pronom clitique qui reprend un complément direct masculin singulier identifié ; sans nom après le pronom ; forme devant une consonne
     construction: fr.direct-object-clitic
     pron: le
   - id: fr-objet-la
     text: la
-    sense: pronom clitique qui reprend un complément direct féminin singulier identifié
-      ; sans nom après le pronom ; forme devant une consonne
+    sense: pronom clitique qui reprend un complément direct féminin singulier identifié ; sans nom après le pronom ; forme devant une consonne
     construction: fr.direct-object-clitic
     pron: la
   - id: fr-objet-elide
     text: l’
-    sense: forme élidée du pronom complément direct le ou la devant une voyelle ou
-      un h muet ; reprend un référent identifié singulier masculin ou féminin
+    sense: forme élidée du pronom complément direct le ou la devant une voyelle ou un h muet ; reprend un référent identifié singulier masculin ou féminin
     construction: fr.direct-object-clitic
     pron: l'
   - id: fr-objet-les
     text: les
-    sense: pronom clitique qui reprend un complément direct pluriel identifié, masculin
-      ou féminin ; sans nom après le pronom
+    sense: pronom clitique qui reprend un complément direct pluriel identifié, masculin ou féminin ; sans nom après le pronom
     construction: fr.direct-object-clitic
     pron: les
 - name: Reprendre une personne par un pronom complément
@@ -809,42 +767,38 @@ concept_sets:
   concepts:
   - id: fr-objet-lui
     text: lui
-    sense: pronom complément indirect qui reprend à et une seule personne destinataire,
-      masculine ou féminine
+    sense: pronom complément indirect qui reprend à et une seule personne destinataire, masculine ou féminine
     pattern: verb -[iobj|obl:arg]-> pron; pron << verb
     pron: lui
     verb: <VERB>
-    practice: [pron]
+    practice:
+    - pron
   - id: fr-objet-leur
     text: leur
-    sense: pronom complément indirect qui reprend à et plusieurs personnes destinataires
-      ; ne prend pas de s
+    sense: pronom complément indirect qui reprend à et plusieurs personnes destinataires ; ne prend pas de s
     pattern: verb -[iobj|obl:arg]-> pron; pron << verb
     pron: leur
     verb: <VERB>
-    practice: [pron]
+    practice:
+    - pron
   - id: fr-objet-me
     text: me
-    sense: pronom complément direct ou indirect désignant le locuteur, distinct du
-      sujet de la proposition ; ici devant consonne
+    sense: pronom complément direct ou indirect désignant le locuteur, distinct du sujet de la proposition ; ici devant consonne
     construction: fr.object-clitic
     pron: me/m'
   - id: fr-objet-te
     text: te
-    sense: pronom complément direct ou indirect désignant un destinataire familier
-      unique, distinct du sujet de la proposition ; ici devant consonne
+    sense: pronom complément direct ou indirect désignant un destinataire familier unique, distinct du sujet de la proposition ; ici devant consonne
     construction: fr.object-clitic
     pron: te/t'
   - id: fr-objet-nous
     text: nous
-    sense: pronom complément direct ou indirect désignant le groupe qui inclut le
-      locuteur, distinct du sujet de la proposition
+    sense: pronom complément direct ou indirect désignant le groupe qui inclut le locuteur, distinct du sujet de la proposition
     construction: fr.object-clitic
     pron: nous
   - id: fr-objet-vous
     text: vous
-    sense: pronom complément direct ou indirect désignant plusieurs interlocuteurs
-      ou un interlocuteur vouvoyé, distinct du sujet de la proposition
+    sense: pronom complément direct ou indirect désignant plusieurs interlocuteurs ou un interlocuteur vouvoyé, distinct du sujet de la proposition
     construction: fr.object-clitic
     pron: vous
 - name: Choisir y ou en selon le complément repris
@@ -855,16 +809,15 @@ concept_sets:
   concepts:
   - id: fr-pronom-y-lieu
     text: y
-    sense: pronom clitique qui reprend un lieu déjà mentionné comme localisation ou
-      destination ; hors référence à une personne
+    sense: pronom clitique qui reprend un lieu déjà mentionné comme localisation ou destination ; hors référence à une personne
     pattern: verb -[obl:mod|obl:arg|iobj|advmod|expl:comp]-> y; y << verb
     y: y
     verb: <VERB>
-    practice: ["y"]
+    practice:
+    - y
   - id: fr-pronom-en-compte
     text: en
-    sense: pronom clitique qui reprend un nom comptable dans une expression de quantité
-      ; conserver le nombre après le verbe sans répéter le nom
+    sense: pronom clitique qui reprend un nom comptable dans une expression de quantité ; conserver le nombre après le verbe sans répéter le nom
     pattern:
       any_of:
       - verb -[iobj|obj|obl:arg|obl:mod|expl:comp|nmod|det]-> en; en << verb
@@ -872,16 +825,16 @@ concept_sets:
     en: en
     verb: <VERB>
     qty: <NUM|NOUN|PRON>
-    practice: [en]
+    practice:
+    - en
   - id: fr-pronom-en-masse
     text: en
-    sense: pronom clitique qui reprend une matière ou une quantité non comptée déjà
-      mentionnée ; conserver un peu ou beaucoup après le verbe dans les emplois sélectionnés
-      sans répéter le nom
+    sense: pronom clitique qui reprend une matière ou une quantité non comptée déjà mentionnée ; conserver un peu ou beaucoup après le verbe dans les emplois sélectionnés sans répéter le nom
     pattern: verb -[iobj|obj|obl:arg|obl:mod|expl:comp|nmod|det]-> en; en << verb
     en: en
     verb: <VERB>
-    practice: [en]
+    practice:
+    - en
 - name: Désigner chaque occurrence d’une série
   kind: skill
   skill:
@@ -890,8 +843,7 @@ concept_sets:
   concepts:
   - id: fr-chaque
     text: chaque <nom singulier>
-    sense: désigne séparément tous les éléments ou toutes les occurrences d’une série
-      ; le nom reste singulier
+    sense: désigne séparément tous les éléments ou toutes les occurrences d’une série ; le nom reste singulier
     construction: fr.det-noun
     det: chaque
     noun: <NOUN>
@@ -903,8 +855,7 @@ concept_sets:
   concepts:
   - id: fr-temps-depuis
     text: depuis <point de départ ou durée>
-    sense: situe le début ou la durée écoulée d’une situation qui continue au moment
-      présent
+    sense: situe le début ou la durée écoulée d’une situation qui continue au moment présent
     construction: fr.prep-time
     prep: depuis
     t: <NOUN|NUM|PROPN|ADV>
@@ -922,18 +873,19 @@ concept_sets:
     t: <NOUN|NUM>
   - id: fr-temps-il-y-a
     text: il y a <durée>
-    sense: situe un événement passé à une distance temporelle avant maintenant ; groupe
-      de temps, distinct du présentatif existentiel il y a
+    sense: situe un événement passé à une distance temporelle avant maintenant ; groupe de temps, distinct du présentatif existentiel il y a
     pattern:
       any_of:
       - t -[case]-> il; il -[fixed]-> y; il -[fixed]-> a; il << y; y << a; a << t
-      - a -[expl:subj]-> il; a -[expl:comp]-> y; a -[obj]-> t; il << y; y << a; a
-        << t
+      - a -[expl:subj]-> il; a -[expl:comp]-> y; a -[obj]-> t; il << y; y << a; a << t
     il: il
     y: y
     a: a
     t: <NOUN, lemma=an|mois|semaine|jour|heure|minute>
-    practice: [il, "y", a]
+    practice:
+    - il
+    - y
+    - a
     slots:
       durée: t
 - name: Choisir la préposition d’un pays
@@ -944,43 +896,37 @@ concept_sets:
   concepts:
   - id: fr-pays-en
     text: en <pays féminin>
-    sense: situe une présence ou une destination dans un pays féminin ou commençant
-      par une voyelle, sans article
+    sense: situe une présence ou une destination dans un pays féminin ou commençant par une voyelle, sans article
     construction: fr.prep-place
     prep: en
     place: <PROPN>
   - id: fr-pays-au
     text: au <pays masculin>
-    sense: situe une présence ou une destination dans un pays masculin commençant
-      par une consonne ; au remplace à et le
+    sense: situe une présence ou une destination dans un pays masculin commençant par une consonne ; au remplace à et le
     decomposition: '[au](concept:fr-contraction-au) <pays masculin>'
     construction: fr.contracted-prep-place
     prep: au
   - id: fr-pays-aux
     text: aux <pays pluriel>
-    sense: situe une présence ou une destination dans un pays au nom pluriel ; aux
-      remplace à et les
+    sense: situe une présence ou une destination dans un pays au nom pluriel ; aux remplace à et les
     decomposition: '[aux](concept:fr-contraction-aux) <pays pluriel>'
     construction: fr.contracted-prep-place
     prep: aux
   - id: fr-pays-de
     text: de <pays féminin>
-    sense: indique le pays d’origine ou de départ pour un pays féminin ou commençant
-      par une voyelle, sans article ; de devient d’ devant une voyelle
+    sense: indique le pays d’origine ou de départ pour un pays féminin ou commençant par une voyelle, sans article ; de devient d’ devant une voyelle
     construction: fr.prep-place
     prep: de/d'
     place: <PROPN>
   - id: fr-pays-du
     text: du <pays masculin>
-    sense: indique le pays d’origine ou de départ pour un pays masculin commençant
-      par une consonne ; du remplace de et le
+    sense: indique le pays d’origine ou de départ pour un pays masculin commençant par une consonne ; du remplace de et le
     decomposition: '[du](concept:fr-contraction-du) <pays masculin>'
     construction: fr.contracted-prep-place
     prep: du
   - id: fr-pays-des
     text: des <pays pluriel>
-    sense: indique le pays d’origine ou de départ pour un pays au nom pluriel ; des
-      remplace de et les, sans valeur de quantité indéfinie
+    sense: indique le pays d’origine ou de départ pour un pays au nom pluriel ; des remplace de et les, sans valeur de quantité indéfinie
     decomposition: '[des](concept:fr-contraction-des) <pays pluriel>'
     construction: fr.contracted-prep-place
     prep: des
@@ -992,32 +938,30 @@ concept_sets:
   concepts:
   - id: fr-a-cause-de
     text: à cause de <cause nominale>
-    sense: introduit la cause, souvent défavorable, sous forme d’un nom ou groupe
-      nominal déterminé ; conserver de la ou contracter de et le en du, de et les
-      en des
+    sense: introduit la cause, souvent défavorable, sous forme d’un nom ou groupe nominal déterminé ; conserver de la ou contracter de et le en du, de et les en des
     pattern:
       any_of:
-      - a -[fixed]-> c; a -[obl:arg|nmod]-> cause; cause -[case]-> de; a << c; c <<
-        de; de << cause
-      - cause -[case]-> a; a -[fixed]-> c; a -[fixed]-> de; a << c; c << de; de <<
-        cause
-      - c -[case]-> a; c -[nmod]-> cause; cause -[case]-> de; a << c; c << de; de
-        << cause
+      - a -[fixed]-> c; a -[obl:arg|nmod]-> cause; cause -[case]-> de; a << c; c << de; de << cause
+      - cause -[case]-> a; a -[fixed]-> c; a -[fixed]-> de; a << c; c << de; de << cause
+      - c -[case]-> a; c -[nmod]-> cause; cause -[case]-> de; a << c; c << de; de << cause
     a: à
     c: cause
     de: de/d'/du/des
     cause: <NOUN|PROPN|PRON>
-    practice: [a, c, de]
+    practice:
+    - a
+    - c
+    - de
     slots:
       cause nominale: cause
   - id: fr-pour-but
     text: pour <action>
-    sense: introduit le but de l’action principale au moyen d’un infinitif de même
-      sujet
+    sense: introduit le but de l’action principale au moyen d’un infinitif de même sujet
     pattern: action -[mark|case]-> pour; pour << action
     pour: pour
     action: <VERB, VerbForm=Inf>
-    practice: [pour]
+    practice:
+    - pour
     slots:
       action: action
 - name: Choisir un pronom possessif selon le possesseur et l’objet
@@ -1025,93 +969,81 @@ concept_sets:
   skill:
     type: function_words
     name: Choisir un pronom possessif selon le possesseur et l’objet
-    description: Choisir une forme possessive nominale qui remplace un nom déjà identifié
-      ; accord avec l’objet possédé et choix de série selon le possesseur.
+    description: Choisir une forme possessive nominale qui remplace un nom déjà identifié ; accord avec l’objet possédé et choix de série selon le possesseur.
   concepts:
   - id: fr-posspro-mine-ms
     text: le mien
-    sense: remplace un nom masculin singulier déjà identifié ; le possesseur est la
-      personne qui parle
+    sense: remplace un nom masculin singulier déjà identifié ; le possesseur est la personne qui parle
     decomposition: '[le](concept:fr-article-le) mien'
     construction: fr.det-pronoun
     art: le
     pro: mien
   - id: fr-posspro-mine-fs
     text: la mienne
-    sense: remplace un nom féminin singulier déjà identifié ; le possesseur est la
-      personne qui parle
+    sense: remplace un nom féminin singulier déjà identifié ; le possesseur est la personne qui parle
     decomposition: '[la](concept:fr-article-la) mienne'
     construction: fr.det-pronoun
     art: la
     pro: mienne
   - id: fr-posspro-mine-mp
     text: les miens
-    sense: remplace un nom masculin pluriel déjà identifié ; le possesseur est la
-      personne qui parle
+    sense: remplace un nom masculin pluriel déjà identifié ; le possesseur est la personne qui parle
     decomposition: '[les](concept:fr-article-les) miens'
     construction: fr.det-pronoun
     art: les
     pro: miens
   - id: fr-posspro-mine-fp
     text: les miennes
-    sense: remplace un nom féminin pluriel déjà identifié ; le possesseur est la personne
-      qui parle
+    sense: remplace un nom féminin pluriel déjà identifié ; le possesseur est la personne qui parle
     decomposition: '[les](concept:fr-article-les) miennes'
     construction: fr.det-pronoun
     art: les
     pro: miennes
   - id: fr-posspro-vous-ms
     text: le vôtre
-    sense: remplace un nom masculin singulier déjà identifié ; le possesseur est la
-      ou les personnes vouvoyées
+    sense: remplace un nom masculin singulier déjà identifié ; le possesseur est la ou les personnes vouvoyées
     decomposition: '[le](concept:fr-article-le) vôtre'
     construction: fr.det-pronoun
     art: le
     pro: vôtre
   - id: fr-posspro-vous-fs
     text: la vôtre
-    sense: remplace un nom féminin singulier déjà identifié ; le possesseur est la
-      ou les personnes vouvoyées
+    sense: remplace un nom féminin singulier déjà identifié ; le possesseur est la ou les personnes vouvoyées
     decomposition: '[la](concept:fr-article-la) vôtre'
     construction: fr.det-pronoun
     art: la
     pro: vôtre
   - id: fr-posspro-vous-pl
     text: les vôtres
-    sense: remplace un nom pluriel de l’un ou l’autre genre déjà identifié ; le possesseur
-      est la ou les personnes vouvoyées
+    sense: remplace un nom pluriel de l’un ou l’autre genre déjà identifié ; le possesseur est la ou les personnes vouvoyées
     decomposition: '[les](concept:fr-article-les) vôtres'
     construction: fr.det-pronoun
     art: les
     pro: vôtres
   - id: fr-posspro-tu-ms
     text: le tien
-    sense: remplace un nom masculin singulier déjà identifié ; le possesseur est la
-      personne tutoyée
+    sense: remplace un nom masculin singulier déjà identifié ; le possesseur est la personne tutoyée
     decomposition: '[le](concept:fr-article-le) tien'
     construction: fr.det-pronoun
     art: le
     pro: tien
   - id: fr-posspro-tu-fs
     text: la tienne
-    sense: remplace un nom féminin singulier déjà identifié ; le possesseur est la
-      personne tutoyée
+    sense: remplace un nom féminin singulier déjà identifié ; le possesseur est la personne tutoyée
     decomposition: '[la](concept:fr-article-la) tienne'
     construction: fr.det-pronoun
     art: la
     pro: tienne
   - id: fr-posspro-tu-mp
     text: les tiens
-    sense: remplace un nom masculin pluriel déjà identifié ; le possesseur est la
-      personne tutoyée
+    sense: remplace un nom masculin pluriel déjà identifié ; le possesseur est la personne tutoyée
     decomposition: '[les](concept:fr-article-les) tiens'
     construction: fr.det-pronoun
     art: les
     pro: tiens
   - id: fr-posspro-tu-fp
     text: les tiennes
-    sense: remplace un nom féminin pluriel déjà identifié ; le possesseur est la personne
-      tutoyée
+    sense: remplace un nom féminin pluriel déjà identifié ; le possesseur est la personne tutoyée
     decomposition: '[les](concept:fr-article-les) tiennes'
     construction: fr.det-pronoun
     art: les
@@ -1124,9 +1056,18 @@ concept_sets:
   concepts:
   - id: fr-on-generique
     text: 'on'
-    sense: désigne les gens en général dans une pratique ou une règle, sans identifier
-      le groupe du locuteur ; sélectionne la troisième personne du singulier
+    sense: désigne les gens en général dans une pratique ou une règle, sans identifier le groupe du locuteur ; sélectionne la troisième personne du singulier
   - id: fr-on-indefini
     text: 'on'
-    sense: désigne une personne non identifiée qui accomplit une action particulière
-      ; sélectionne la troisième personne du singulier
+    sense: désigne une personne non identifiée qui accomplit une action particulière ; sélectionne la troisième personne du singulier
+- name: Demander le lieu avec où
+  kind: skill
+  skill:
+    type: function_words
+    name: Demander le lieu avec où
+  concepts:
+  - id: ou
+    text: où
+    sense: demande le lieu dans une question directe
+    aliases:
+    - mots-interrogatifs-6791f7c225.ou

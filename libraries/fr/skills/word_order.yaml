@@ -4,18 +4,18 @@ concept_sets:
   skill:
     type: word_order
     name: Placer un adverbe de fréquence après un verbe simple
-    description: Placer souvent après un verbe au présent simple, indépendamment du choix lexical et de
-      la personne; autres adverbes et temps hors de cette portée.
+    description: Placer souvent après un verbe au présent simple, indépendamment du choix lexical et de la personne; autres adverbes et temps hors de cette portée.
   concepts:
   - id: fr-ordre-souvent
     text: <verbe conjugué> souvent
-    sense: placer souvent immédiatement après le verbe conjugué au présent dans une proposition affirmative;
-      le verbe est déjà choisi et accordé avec son sujet
+    sense: placer souvent immédiatement après le verbe conjugué au présent dans une proposition affirmative; le verbe est déjà choisi et accordé avec son sujet
     decomposition: <verbe conjugué> [souvent](concept:fr-souvent)
     pattern: verb -[advmod]-> adv; verb << adv
     verb: <VERB, VerbForm=Fin>
     adv: souvent
-    practice: [verb, adv]
+    practice:
+    - verb
+    - adv
     slots:
       verbe conjugué: verb
 - name: Place de l'adjectif
@@ -23,31 +23,34 @@ concept_sets:
   skill:
     type: word_order
     name: Place de l'adjectif
-  description: Placement ordinaire des adjectifs ; le nom et la forme accordée de l’adjectif sont déjà
-    choisis. Portées expressives et poétiques exclues.
+  description: Placement ordinaire des adjectifs ; le nom et la forme accordée de l’adjectif sont déjà choisis. Portées expressives et poétiques exclues.
   concepts:
   - id: fr-adj-apres-nom
+    text: <nom> <adjectif>
     sense: ordre ordinaire du nom suivi d’un adjectif descriptif ; accord de l’adjectif choisi séparément
     pattern: noun -[amod]-> adj; noun << adj
-    noun: <NOUN|PROPN>
-    adj: <ADJ>
-    text: adj apres nom
-    display_text: <nom> <adjectif>
-    practice: [noun, adj]
+    practice:
+    - noun
+    - adj
     slots:
       nom: noun
       adjectif: adj
+    noun: <NOUN|PROPN>
+    adj: <ADJ>
+    display_text: <nom> <adjectif>
   - id: fr-adj-avant-nom
+    text: <adjectif> <nom>
     sense: ordre ordinaire d’un adjectif antéposé courant, déjà accordé, avant le nom ; sans portée expressive
     pattern: noun -[amod]-> adj; adj << noun
-    noun: <NOUN|PROPN>
-    adj: <ADJ>
-    text: adj avant nom
-    display_text: <adjectif> <nom>
-    practice: [adj, noun]
+    practice:
+    - adj
+    - noun
     slots:
       adjectif: adj
       nom: noun
+    noun: <NOUN|PROPN>
+    adj: <ADJ>
+    display_text: <adjectif> <nom>
 - name: Placer un seul pronom complément avant son verbe
   kind: skill
   skill:
@@ -55,32 +58,53 @@ concept_sets:
     name: Placer un seul pronom complément avant son verbe
   concepts:
   - id: fr-objet-place-fini
-    sense: place un seul pronom complément avant le verbe simple conjugué dont il dépend, dans une phrase
-      affirmative ; le sujet reste avant ce groupe ; hors impératif
+    text: <pronom objet> <verbe conjugué>
+    sense: place un seul pronom complément avant le verbe simple conjugué dont il dépend, dans une phrase affirmative ; le sujet reste avant ce groupe ; hors impératif
     pattern:
       any_of:
-      - verb -[obj|iobj|obl:arg|obl:mod|expl:comp]-> pron; pron << verb; ! verb -[expl:pv|expl:pass]->
-        _
+      - verb -[obj|iobj|obl:arg|obl:mod|expl:comp]-> pron; pron << verb; ! verb -[expl:pv|expl:pass]-> _
       - verb -[obj]-> qty; qty -[nmod]-> pron; pron << verb; ! verb -[expl:pv|expl:pass]-> _
-    pron: le/la/l'/les/lui/leur/me/m'/te/t'/nous/vous/y/en
-    verb: <VERB, VerbForm=Fin>
-    qty: <NUM|NOUN|PRON>
-    text: objet place fini
-    display_text: <pronom objet> <verbe conjugué>
-    practice: [pron, verb]
+    practice:
+    - pron
+    - verb
     slots:
       pronom objet: pron
       verbe conjugué: verb
-  - id: fr-objet-place-infinitif
-    sense: place un seul pronom complément immédiatement avant l’infinitif dont il dépend après une forme
-      de aller au futur proche ou de pouvoir ; le pronom ne précède pas ces verbes introducteurs
-    pattern: verb -[obj|iobj|obl:arg|obl:mod|expl:comp]-> pron; pron << verb; ! verb -[expl:pv|expl:pass]->
-      _
     pron: le/la/l'/les/lui/leur/me/m'/te/t'/nous/vous/y/en
-    verb: <VERB, VerbForm=Inf>
-    text: objet place infinitif
-    display_text: <pronom objet> <infinitif>
-    practice: [pron, verb]
+    verb: <VERB, VerbForm=Fin>
+    qty: <NUM|NOUN|PRON>
+    display_text: <pronom objet> <verbe conjugué>
+  - id: fr-objet-place-infinitif
+    text: <pronom objet> <infinitif>
+    sense: place un seul pronom complément immédiatement avant l’infinitif dont il dépend après une forme de aller au futur proche ou de pouvoir ; le pronom ne précède pas ces verbes introducteurs
+    pattern: verb -[obj|iobj|obl:arg|obl:mod|expl:comp]-> pron; pron << verb; ! verb -[expl:pv|expl:pass]-> _
+    practice:
+    - pron
+    - verb
     slots:
       pronom objet: pron
       infinitif: verb
+    pron: le/la/l'/les/lui/leur/me/m'/te/t'/nous/vous/y/en
+    verb: <VERB, VerbForm=Inf>
+    display_text: <pronom objet> <infinitif>
+- name: Placer un complément ou détacher un groupe en tête de phrase
+  kind: skill
+  skill:
+    type: word_order
+    name: Placer un complément ou détacher un groupe en tête de phrase
+  concepts:
+  - id: fr-verbe-complement
+    text: <verbe> <complément>
+    sense: placer une précision après le mot que cette précision complète ou en tête de phrase pour indiquer le thème ou le cadre
+    aliases:
+    - placer-un-complément-après-le-verbe-3f87a43faf.fr-verbe-complement
+    pattern: verb -[obj|obl:arg|obl:mod|obl|xcomp|advmod|advcl|dislocated:subj|dislocated|nmod]-> arg
+    practice:
+    - verb
+    - arg
+    slots:
+      verbe: verb
+      complément: arg
+    verb: <VERB|AUX|ADJ|NOUN|ADV>
+    arg: <NOUN|PROPN|PRON|NUM|ADJ|ADV|VERB|DET|ADP>
+    display_text: <verbe> <complément>

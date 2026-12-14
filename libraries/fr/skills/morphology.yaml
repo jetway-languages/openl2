@@ -4,31 +4,25 @@ concept_sets:
   skill:
     type: morphology
     name: Impératif affirmatif
-    description: Donner une consigne ou proposer une action commune avec les formes
-      tu, nous et vous des verbes réguliers en -er à radical inchangé; sans sujet
-      exprimé ni pronom attaché.
+    description: Donner une consigne ou proposer une action commune avec les formes tu, nous et vous des verbes réguliers en -er à radical inchangé; sans sujet exprimé ni pronom attaché.
   concepts:
   - id: fr-imperatif-er-tu
-    sense: impératif affirmatif adressé à une seule personne tutoyée; radical sans
-      -er puis -e, sans sujet ni s final, hors pronoms attachés y/en
+    text: <radical en -er>-e
+    sense: impératif affirmatif adressé à une seule personne tutoyée; radical sans -er puis -e, sans sujet ni s final, hors pronoms attachés y/en
     construction: fr.imperative-verb
     verb: <VERB, VerbForm=Fin, Number=Sing>
-    text: imperatif er tu
     display_text: <radical en -er>-e
   - id: fr-imperatif-er-vous
-    sense: impératif affirmatif adressé à plusieurs personnes ou à une personne vouvoyée;
-      radical sans -er puis -ez, sans sujet exprimé
+    text: <radical en -er>-ez
+    sense: impératif affirmatif adressé à plusieurs personnes ou à une personne vouvoyée; radical sans -er puis -ez, sans sujet exprimé
     construction: fr.imperative-verb
     verb: <VERB, VerbForm=Fin, Number=Plur>
-    text: imperatif er vous
     display_text: <radical en -er>-ez
   - id: fr-imperatif-er-nous
-    sense: impératif proposant une action au groupe qui inclut le locuteur ; radical
-      sans -er puis -ons, sans sujet nous exprimé ; verbes réguliers à radical inchangé,
-      hors pronoms attachés
+    text: <radical en -er>-ons
+    sense: impératif proposant une action au groupe qui inclut le locuteur ; radical sans -er puis -ons, sans sujet nous exprimé ; verbes réguliers à radical inchangé, hors pronoms attachés
     construction: fr.imperative-verb
     verb: <VERB, VerbForm=Fin, Person=1, Number=Plur>
-    text: imperatif er nous
     display_text: <radical en -er>-ons
 - name: Avoir au présent
   kind: skill
@@ -63,8 +57,7 @@ concept_sets:
     verb: avons
   - id: fr-avoir-vous
     text: vous avez
-    sense: forme du présent avec vous, pour plusieurs interlocuteurs ou une personne
-      vouvoyée
+    sense: forme du présent avec vous, pour plusieurs interlocuteurs ou une personne vouvoyée
     decomposition: '[vous](concept:fr-sujet-vous) avez'
     construction: fr.subject-avoir
     subject: vous
@@ -81,13 +74,11 @@ concept_sets:
   skill:
     type: morphology
     name: Présent des verbes en -ger
-  description: Présent des verbes en -ger avec insertion de e devant -ons pour conserver
-    le son de g.
+  description: Présent des verbes en -ger avec insertion de e devant -ons pour conserver le son de g.
   concepts:
   - id: fr-ger-je
     text: je <verbe en -ger>
-    sense: première personne du singulier devant consonne ; radical obtenu en retirant
-      -er
+    sense: première personne du singulier devant consonne ; radical obtenu en retirant -er
     decomposition: '[je](concept:je) <verbe en -ger>'
     construction: fr.subject-simple-verb
     subject: <PRON, Person=1, Number=Sing>
@@ -108,8 +99,7 @@ concept_sets:
     verb: <VERB, lemma_ends=ger, Mood=Ind, Tense=Pres, Person=3, Number=Sing>
   - id: fr-ger-nous
     text: nous <verbe en -ger>
-    sense: première personne du pluriel ; radical obtenu en retirant -er, puis ajout
-      de -eons pour conserver le son de g
+    sense: première personne du pluriel ; radical obtenu en retirant -er, puis ajout de -eons pour conserver le son de g
     decomposition: '[nous](concept:fr-sujet-nous) <verbe en -ger>'
     construction: fr.subject-simple-verb
     subject: <PRON, Person=1, Number=Plur>
@@ -121,8 +111,7 @@ concept_sets:
       - Nous parlons ensemble.
   - id: fr-ger-vous
     text: vous <verbe en -ger>
-    sense: deuxième personne du pluriel ou vouvoiement ; radical obtenu en retirant
-      -er
+    sense: deuxième personne du pluriel ou vouvoiement ; radical obtenu en retirant -er
     decomposition: '[vous](concept:fr-sujet-vous) <verbe en -ger>'
     construction: fr.subject-simple-verb
     subject: <PRON, Person=2, Number=Plur>
@@ -130,8 +119,7 @@ concept_sets:
   - id: fr-ger-ils
     text: ils/elles <verbe en -ger>
     sense: troisième personne du pluriel ; radical obtenu en retirant -er
-    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <verbe
-      en -ger>'
+    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <verbe en -ger>'
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     verb: <VERB, lemma_ends=ger, Mood=Ind, Tense=Pres, Person=3, Number=Plur>
@@ -202,16 +190,16 @@ concept_sets:
       any_of:
       - be -[nsubj]-> subject; subject << be
       - be -[nsubj]-> subject; be << subject
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]->
-        be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]->
-        be; be << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
       - predicate -[cop]-> be; be -[nsubj]-> subject; subject << be
       - predicate -[cop|aux|aux:tense|aux:pass]-> be
     subject: <NOUN|PROPN|PRON|ADJ, effective_person=3, effective_number=Sing>
     be: est
     predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
-    practice: [subject, be]
+    practice:
+    - subject
+    - be
   - id: fr-etre-nous
     text: nous sommes
     sense: forme du présent de être avec nous, à la première personne du pluriel
@@ -221,30 +209,28 @@ concept_sets:
     be: sommes
   - id: fr-etre-vous
     text: vous êtes
-    sense: forme du présent de être avec vous, pour plusieurs personnes ou une personne
-      vouvoyée
+    sense: forme du présent de être avec vous, pour plusieurs personnes ou une personne vouvoyée
     decomposition: '[vous](concept:fr-sujet-vous) êtes'
     construction: fr.subject-etre
     subject: vous
     be: êtes
   - id: fr-etre-ils
     text: ils/elles sont
-    sense: forme du présent de être avec ils ou elles, à la troisième personne du
-      pluriel
+    sense: forme du présent de être avec ils ou elles, à la troisième personne du pluriel
     decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) sont'
     pattern:
       any_of:
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]->
-        be; subject << be
-      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]->
-        be; be << subject
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; subject << be
+      - predicate -[nsubj|nsubj:pass]-> subject; predicate -[cop|aux|aux:tense|aux:pass]-> be; be << subject
       - predicate -[cop]-> be; be -[nsubj]-> subject; subject << be
       - be -[nsubj]-> subject; subject << be
       - be -[nsubj]-> subject; be << subject
     subject: <NOUN|PROPN|PRON|ADJ, effective_person=3, effective_number=Plur>
     be: sont
     predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
-    practice: [subject, be]
+    practice:
+    - subject
+    - be
 - name: Partir au présent
   kind: skill
   skill:
@@ -297,43 +283,37 @@ concept_sets:
   concepts:
   - id: fr-prendre-je
     text: je prends
-    sense: forme de prendre au présent de l’indicatif avec je, à la première personne
-      du singulier
+    sense: forme de prendre au présent de l’indicatif avec je, à la première personne du singulier
     construction: fr.subject-simple-verb
     subject: je/j'
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma=prendre>
   - id: fr-prendre-2s
     text: tu prends
-    sense: forme de prendre au présent à la personne 2s ; le sens lexical dépend du
-      complément préparé
+    sense: forme de prendre au présent à la personne 2s ; le sens lexical dépend du complément préparé
     construction: fr.subject-simple-verb
     subject: tu
     verb: prends
   - id: fr-prendre-3s
     text: il/elle/on prend
-    sense: forme de prendre au présent à la personne 3s ; le sens lexical dépend du
-      complément préparé
+    sense: forme de prendre au présent à la personne 3s ; le sens lexical dépend du complément préparé
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: prend
   - id: fr-prendre-1p
     text: nous prenons
-    sense: forme de prendre au présent à la personne 1p ; le sens lexical dépend du
-      complément préparé
+    sense: forme de prendre au présent à la personne 1p ; le sens lexical dépend du complément préparé
     construction: fr.subject-simple-verb
     subject: nous
     verb: prenons
   - id: fr-prendre-2p
     text: vous prenez
-    sense: forme de prendre au présent à la personne 2p ; le sens lexical dépend du
-      complément préparé
+    sense: forme de prendre au présent à la personne 2p ; le sens lexical dépend du complément préparé
     construction: fr.subject-simple-verb
     subject: vous
     verb: prenez
   - id: fr-prendre-3p
     text: ils/elles prennent
-    sense: forme de prendre au présent à la personne 3p ; le sens lexical dépend du
-      complément préparé
+    sense: forme de prendre au présent à la personne 3p ; le sens lexical dépend du complément préparé
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     verb: prennent
@@ -342,50 +322,52 @@ concept_sets:
   skill:
     type: morphology
     name: Pleuvoir au présent impersonnel
-    description: Employer la forme présente il pleut du verbe pleuvoir pour la pluie
-      ; le sujet il est impersonnel et ne renvoie à aucune personne.
+    description: Employer la forme présente il pleut du verbe pleuvoir pour la pluie ; le sujet il est impersonnel et ne renvoie à aucune personne.
   concepts:
   - id: fr-il-pleut
     text: il pleut
-    sense: forme impersonnelle du présent de pleuvoir ; il est un sujet sans référent
-      personnel
+    sense: forme impersonnelle du présent de pleuvoir ; il est un sujet sans référent personnel
     realizes_concept: fr-pleuvoir
     pattern: verb -[expl:subj|nsubj]-> il; il << verb
     il: il
     verb: pleut
-    practice: [il, verb]
+    practice:
+    - il
+    - verb
 - name: Se lever au présent
   kind: skill
   skill:
     type: morphology
     name: Se lever au présent
-    description: Employer les formes présentes de se lever en conservant le sujet,
-      le pronom réfléchi et la forme verbale correspondants.
+    description: Employer les formes présentes de se lever en conservant le sujet, le pronom réfléchi et la forme verbale correspondants.
   concepts:
   - id: fr-se-lever-je
     text: je me lève
     sense: forme de se lever au présent avec je
     decomposition: '[je](concept:je) [me lève](concept:fr-se-lever)'
-    pattern: verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl;
-      refl << verb
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl; refl << verb
     subj: je
     refl: me
     verb: lève
-    practice: [subj, refl, verb]
+    practice:
+    - subj
+    - refl
+    - verb
   - id: fr-se-lever-tu
     text: tu te lèves
     sense: forme de se lever au présent avec tu
     decomposition: '[tu](concept:tu) [te lèves](concept:fr-se-lever)'
-    pattern: verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl;
-      refl << verb
+    pattern: verb -[nsubj]-> subj; verb -[expl:pv|obj|iobj]-> refl; subj << refl; refl << verb
     subj: tu
     refl: te
     verb: lèves
-    practice: [subj, refl, verb]
+    practice:
+    - subj
+    - refl
+    - verb
   - id: fr-se-lever-3s
     text: il/elle/on se lève
-    sense: forme du présent de se lever à la personne 3s, avec le pronom réfléchi
-      correspondant
+    sense: forme du présent de se lever à la personne 3s, avec le pronom réfléchi correspondant
     decomposition: il/elle/on [se lève](concept:fr-se-lever)
     construction: fr.reflexive-simple-verb
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
@@ -393,8 +375,7 @@ concept_sets:
     verb: lève
   - id: fr-se-lever-1p
     text: nous nous levons
-    sense: forme du présent de se lever à la personne 1p, avec le pronom réfléchi
-      correspondant
+    sense: forme du présent de se lever à la personne 1p, avec le pronom réfléchi correspondant
     decomposition: nous [nous levons](concept:fr-se-lever)
     construction: fr.reflexive-simple-verb
     subj: nous
@@ -402,8 +383,7 @@ concept_sets:
     verb: levons
   - id: fr-se-lever-2p
     text: vous vous levez
-    sense: forme du présent de se lever à la personne 2p, avec le pronom réfléchi
-      correspondant
+    sense: forme du présent de se lever à la personne 2p, avec le pronom réfléchi correspondant
     decomposition: vous [vous levez](concept:fr-se-lever)
     construction: fr.reflexive-simple-verb
     subj: vous
@@ -411,8 +391,7 @@ concept_sets:
     verb: levez
   - id: fr-se-lever-3p
     text: ils/elles se lèvent
-    sense: forme du présent de se lever à la personne 3p, avec le pronom réfléchi
-      correspondant
+    sense: forme du présent de se lever à la personne 3p, avec le pronom réfléchi correspondant
     decomposition: ils/elles [se lèvent](concept:fr-se-lever)
     construction: fr.reflexive-simple-verb
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
@@ -438,8 +417,7 @@ concept_sets:
     verb: lis
   - id: fr-lire-troisieme
     text: il/elle/on lit
-    sense: forme de lire au présent avec il, elle ou on, à la troisième personne du
-      singulier
+    sense: forme de lire au présent avec il, elle ou on, à la troisième personne du singulier
     decomposition: '[il](concept:il)/[elle](concept:elle)/on lit'
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
@@ -452,15 +430,13 @@ concept_sets:
     verb: lisons
   - id: fr-lire-vous
     text: vous lisez
-    sense: forme de lire au présent avec vous, pour plusieurs personnes ou une personne
-      vouvoyée
+    sense: forme de lire au présent avec vous, pour plusieurs personnes ou une personne vouvoyée
     construction: fr.subject-simple-verb
     subject: vous
     verb: lisez
   - id: fr-lire-ils
     text: ils/elles lisent
-    sense: forme de lire au présent avec ils ou elles, à la troisième personne du
-      pluriel
+    sense: forme de lire au présent avec ils ou elles, à la troisième personne du pluriel
     decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) lisent'
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
@@ -489,8 +465,7 @@ concept_sets:
     verb: appelles
   - id: vous-vous-appelez
     text: vous vous appelez
-    sense: forme de s’appeler au présent avec vous ; ici une personne à qui on s’adresse
-      poliment
+    sense: forme de s’appeler au présent avec vous ; ici une personne à qui on s’adresse poliment
     decomposition: '[vous](concept:fr-sujet-vous) [vous appelez](concept:fr-sappeler-nom)'
     construction: fr.reflexive-s-appeler
     subj: vous
@@ -501,23 +476,18 @@ concept_sets:
   skill:
     type: morphology
     name: Verbes réguliers en -er au présent
-  description: Présent des verbes en -er à radical invariant, comme travailler et
-    habiter. Exclut aller, les verbes pronominaux et les alternances orthographiques
-    ou de radical.
+  description: Présent des verbes en -er à radical invariant, comme travailler et habiter. Exclut aller, les verbes pronominaux et les alternances orthographiques ou de radical.
   concepts:
   - id: fr-present-je
     text: je <verbe en -er>
-    sense: première personne du singulier avec le pronom je non élidé devant une consonne
-      prononcée, notamment ne intercalé avant le verbe ; radical invariant obtenu
-      en retirant -er
+    sense: première personne du singulier avec le pronom je non élidé devant une consonne prononcée, notamment ne intercalé avant le verbe ; radical invariant obtenu en retirant -er
     decomposition: '[je](concept:je) <verbe en -er>'
     construction: fr.subject-simple-verb
     subject: je/j'
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
   - id: fr-present-je-elide
     text: j'<verbe en -er>
-    sense: première personne du singulier devant voyelle ou h muet, radical invariant
-      obtenu en retirant -er ; élision de je
+    sense: première personne du singulier devant voyelle ou h muet, radical invariant obtenu en retirant -er ; élision de je
     construction: fr.subject-simple-verb
     subject: j'
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
@@ -530,8 +500,7 @@ concept_sets:
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing>
   - id: fr-present-troisieme
     text: il/elle/on <verbe en -er>
-    sense: troisième personne du singulier ; radical invariant obtenu en retirant
-      -er
+    sense: troisième personne du singulier ; radical invariant obtenu en retirant -er
     decomposition: '[il](concept:il)/[elle](concept:elle)/on <verbe en -er>'
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
@@ -545,8 +514,7 @@ concept_sets:
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur>
   - id: fr-present-vous
     text: vous <verbe en -er>
-    sense: deuxième personne du pluriel ou vouvoiement ; radical invariant obtenu
-      en retirant -er
+    sense: deuxième personne du pluriel ou vouvoiement ; radical invariant obtenu en retirant -er
     decomposition: '[vous](concept:fr-sujet-vous) <verbe en -er>'
     construction: fr.subject-simple-verb
     subject: vous
@@ -554,8 +522,7 @@ concept_sets:
   - id: fr-present-ils
     text: ils/elles <verbe en -er>
     sense: troisième personne du pluriel ; radical invariant obtenu en retirant -er
-    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <verbe
-      en -er>'
+    decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <verbe en -er>'
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur>
@@ -566,54 +533,53 @@ concept_sets:
     name: Accord de l'adjectif
   concepts:
   - id: fr-adjectif-ms
-    sense: forme masculine singulière inchangée d'un adjectif régulier dont le féminin
-      ajoute e, pour qualifier un référent masculin singulier
+    text: <adjectif au masculin singulier>
+    sense: forme masculine singulière inchangée d'un adjectif régulier dont le féminin ajoute e, pour qualifier un référent masculin singulier
     pattern:
       any_of:
       - noun -[amod|nmod]-> adj
       - adj -[nsubj]-> noun
       - verb -[advcl]-> adj
+    practice:
+    - adj
     adj: <ADJ, Gender=Masc, Number=Sing>
     noun: <NOUN|PROPN|PRON>
     verb: <VERB|AUX>
-    text: adjectif ms
-    practice: [adj]
   - id: fr-adjectif-fs-e
-    sense: forme féminine singulière obtenue par ajout de e à la forme masculine,
-      pour qualifier un référent féminin singulier
+    text: <adjectif masculin singulier> + e
+    sense: forme féminine singulière obtenue par ajout de e à la forme masculine, pour qualifier un référent féminin singulier
     pattern:
       any_of:
       - noun -[amod|nmod]-> adj
       - adj -[nsubj]-> noun
       - verb -[advcl]-> adj
+    practice:
+    - adj
     adj: <ADJ, Gender=Fem, Number=Sing>
     noun: <NOUN|PROPN|PRON>
     verb: <VERB|AUX>
-    text: adjectif fs e
-    practice: [adj]
   - id: fr-adjectif-mp-s
-    sense: forme masculine plurielle obtenue par ajout de s à la forme masculine singulière
-      de cet adjectif régulier, qui ne se termine pas déjà par s ou x, pour qualifier
-      plusieurs référents masculins ou un groupe mixte
+    text: <adjectif masculin singulier> + s
+    sense: forme masculine plurielle obtenue par ajout de s à la forme masculine singulière de cet adjectif régulier, qui ne se termine pas déjà par s ou x, pour qualifier plusieurs référents masculins ou un groupe mixte
     pattern:
       any_of:
       - noun -[amod]-> adj
       - adj -[nsubj]-> noun
+    practice:
+    - adj
     adj: <ADJ, Gender=Masc, Number=Plur>
     noun: <NOUN|PROPN|PRON>
-    text: adjectif mp s
-    practice: [adj]
   - id: fr-adjectif-fp-es
-    sense: forme féminine plurielle obtenue par ajout de es à la forme masculine singulière
-      de cet adjectif régulier, pour qualifier plusieurs référents féminins
+    text: <adjectif masculin singulier> + es
+    sense: forme féminine plurielle obtenue par ajout de es à la forme masculine singulière de cet adjectif régulier, pour qualifier plusieurs référents féminins
     pattern:
       any_of:
       - noun -[amod]-> adj
       - adj -[nsubj]-> noun
+    practice:
+    - adj
     adj: <ADJ, Gender=Fem, Number=Plur>
     noun: <NOUN|PROPN|PRON>
-    text: adjectif fp es
-    practice: [adj]
 - name: Venir au présent
   kind: skill
   skill:
@@ -622,15 +588,13 @@ concept_sets:
   concepts:
   - id: fr-venir-je
     text: je viens
-    sense: forme de venir au présent de l’indicatif avec je, à la première personne
-      du singulier
+    sense: forme de venir au présent de l’indicatif avec je, à la première personne du singulier
     construction: fr.subject-simple-verb
     subject: je
     verb: viens
   - id: fr-venir-tu
     text: tu viens
-    sense: forme de venir au présent de l’indicatif avec tu, à la deuxième personne
-      du singulier
+    sense: forme de venir au présent de l’indicatif avec tu, à la deuxième personne du singulier
     construction: fr.subject-simple-verb
     subject: tu
     verb: viens
@@ -666,15 +630,13 @@ concept_sets:
   concepts:
   - id: fr-pouvoir-je
     text: je peux
-    sense: forme de pouvoir au présent de l’indicatif avec je, à la première personne
-      du singulier
+    sense: forme de pouvoir au présent de l’indicatif avec je, à la première personne du singulier
     construction: fr.subject-modal
     subject: je
     verb: peux
   - id: fr-pouvoir-tu
     text: tu peux
-    sense: forme de pouvoir au présent de l’indicatif avec tu, à la deuxième personne
-      du singulier
+    sense: forme de pouvoir au présent de l’indicatif avec tu, à la deuxième personne du singulier
     construction: fr.subject-modal
     subject: tu
     verb: peux
@@ -710,15 +672,13 @@ concept_sets:
   concepts:
   - id: fr-savoir-je
     text: je sais
-    sense: forme de savoir au présent de l’indicatif avec je, à la première personne
-      du singulier
+    sense: forme de savoir au présent de l’indicatif avec je, à la première personne du singulier
     construction: fr.subject-modal
     subject: je
     verb: sais
   - id: fr-savoir-tu
     text: tu sais
-    sense: forme de savoir au présent de l’indicatif avec tu, à la deuxième personne
-      du singulier
+    sense: forme de savoir au présent de l’indicatif avec tu, à la deuxième personne du singulier
     construction: fr.subject-modal
     subject: tu
     verb: sais
@@ -755,17 +715,16 @@ concept_sets:
   skill:
     type: morphology
     name: Pluriel régulier des noms
-  description: Pluriel écrit par ajout de -s au nom singulier sans déterminant. Hors
-    noms invariables et pluriels exceptionnels.
+  description: Pluriel écrit par ajout de -s au nom singulier sans déterminant. Hors noms invariables et pluriels exceptionnels.
   concepts:
   - id: fr-nom-pluriel-s
-    sense: forme écrite plurielle obtenue en ajoutant -s au nom singulier de la classe
-      régulière ; sans article dans le radical, -s final muet
+    text: <nom singulier> + s
+    sense: forme écrite plurielle obtenue en ajoutant -s au nom singulier de la classe régulière ; sans article dans le radical, -s final muet
     pattern: noun -[det|nummod|case]-> mod
-    noun: <NOUN, Number=Plur>
+    practice:
+    - noun
+    noun: <NOUN, Number=Plur, form_ends=s>
     mod: <DET|NUM|ADP>
-    text: nom pluriel s
-    practice: [noun]
 - name: Aller au présent
   kind: skill
   skill:
@@ -823,40 +782,35 @@ concept_sets:
     verb: vais
   - id: fr-futur-proche-tu
     text: tu vas <verbe à l'infinitif>
-    sense: action envisagée à venir du destinataire familier, avec aller au présent
-      et un infinitif
+    sense: action envisagée à venir du destinataire familier, avec aller au présent et un infinitif
     decomposition: '[tu vas](concept:fr-aller-tu) <verbe à l''infinitif>'
     construction: fr.futur-proche
     subj: tu
     verb: vas
   - id: fr-near-3s
     text: il/elle/on va <verbe à l'infinitif>
-    sense: action envisagée à venir, personne 3s ; aller au présent suivi de l’infinitif,
-      sans sens de déplacement nécessaire
+    sense: action envisagée à venir, personne 3s ; aller au présent suivi de l’infinitif, sans sens de déplacement nécessaire
     decomposition: '[il/elle/on va](concept:fr-aller-3s) <verbe à l''infinitif>'
     construction: fr.futur-proche
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: va
   - id: fr-near-1p
     text: nous allons <verbe à l'infinitif>
-    sense: action envisagée à venir, personne 1p ; aller au présent suivi de l’infinitif,
-      sans sens de déplacement nécessaire
+    sense: action envisagée à venir, personne 1p ; aller au présent suivi de l’infinitif, sans sens de déplacement nécessaire
     decomposition: '[nous allons](concept:fr-aller-1p) <verbe à l''infinitif>'
     construction: fr.futur-proche
     subj: nous
     verb: allons
   - id: fr-near-2p
     text: vous allez <verbe à l'infinitif>
-    sense: action envisagée à venir, personne 2p ; aller au présent suivi de l’infinitif,
-      sans sens de déplacement nécessaire
+    sense: action envisagée à venir, personne 2p ; aller au présent suivi de l’infinitif, sans sens de déplacement nécessaire
     decomposition: '[vous allez](concept:fr-aller-2p) <verbe à l''infinitif>'
     construction: fr.futur-proche
     subj: vous
     verb: allez
   - id: fr-near-3p
     text: ils/elles vont <verbe à l'infinitif>
-    sense: action envisagée à venir, personne 3p ; aller au présent suivi de l’infinitif,
-      sans sens de déplacement nécessaire
+    sense: action envisagée à venir, personne 3p ; aller au présent suivi de l’infinitif, sans sens de déplacement nécessaire
     decomposition: '[ils/elles vont](concept:fr-aller-3p) <verbe à l''infinitif>'
     construction: fr.futur-proche
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
@@ -888,77 +842,72 @@ concept_sets:
     name: Participe passé régulier en -é
   concepts:
   - id: fr-participe-er-e
-    sense: forme de base du participe passé régulier obtenue en retirant -er à l’infinitif
-      puis en ajoutant -é ; le choix de l’auxiliaire et les marques d’accord sont
-      des opérations distinctes
+    text: <radical du verbe en -er>é
+    sense: forme de base du participe passé régulier obtenue en retirant -er à l’infinitif puis en ajoutant -é ; le choix de l’auxiliaire et les marques d’accord sont des opérations distinctes
     pattern: participle -[aux:tense|aux|aux:pass]-> auxiliary
-    participle: <VERB, VerbForm=Part>
+    practice:
+    - participle
+    participle: <VERB, VerbForm=Part, lemma_ends=er, form_ends=é|ée|és|ées>
     auxiliary: <AUX, VerbForm=Fin>
-    text: participe er e
-    practice: [participle]
 - name: Passé composé avec avoir
   kind: skill
   skill:
     type: morphology
     name: Passé composé avec avoir
-    description: Passé composé avec auxiliaire avoir accordé à la personne et participe
-      passé, sans complément direct antéposé.
+    description: Passé composé avec auxiliaire avoir accordé à la personne et participe passé, sans complément direct antéposé.
   concepts:
   - id: fr-passe-compose-je
     text: j'ai <participe passé avec avoir>
-    sense: passé composé avec je; auxiliaire ai et participe passé du verbe sélectionné
-      à auxiliaire avoir, sans complément direct antéposé
+    sense: passé composé avec je; auxiliaire ai et participe passé du verbe à auxiliaire avoir, sans complément direct antéposé
     decomposition: '[j''ai](concept:j-ai) <participe passé avec avoir>'
-    pattern: participle -[nsubj]-> subj; participle -[aux:tense|aux]-> aux; subj <<
-      aux; aux << participle
+    pattern: participle -[nsubj]-> subj; participle -[aux:tense|aux]-> aux; subj << aux; aux << participle
+    practice:
+    - subj
+    - aux
+    - participle
+    slots:
+      participe passé avec avoir: participle
     subj: j'/je
     aux: ai
     participle: <VERB, VerbForm=Part>
-    practice: [subj, aux, participle]
-    slots:
-      participe passé avec avoir: participle
   - id: fr-passe-compose-tu
     text: tu as <participe passé avec avoir>
-    sense: passé composé avec tu; auxiliaire as et participe passé du verbe sélectionné
-      à auxiliaire avoir, sans complément direct antéposé
+    sense: passé composé avec tu; auxiliaire as et participe passé du verbe à auxiliaire avoir, sans complément direct antéposé
     decomposition: '[tu as](concept:tu-as) <participe passé avec avoir>'
-    pattern: participle -[nsubj]-> subj; participle -[aux:tense|aux]-> aux; subj <<
-      aux; aux << participle
+    pattern: participle -[nsubj]-> subj; participle -[aux:tense|aux]-> aux; subj << aux; aux << participle
+    practice:
+    - subj
+    - aux
+    - participle
+    slots:
+      participe passé avec avoir: participle
     subj: tu
     aux: as
     participle: <VERB, VerbForm=Part>
-    practice: [subj, aux, participle]
-    slots:
-      participe passé avec avoir: participle
   - id: fr-pc-avoir-3s
     text: il/elle/on a <participe passé avec avoir>
-    sense: passé composé, personne 3s ; auxiliaire avoir et participe du verbe sélectionné
-      ; sans complément direct antéposé
-    decomposition: '[il/elle/on a](concept:fr-avoir-troisieme) <participe passé avec
-      avoir>'
+    sense: passé composé, personne 3s ; auxiliaire avoir et participe du verbe ; sans complément direct antéposé
+    decomposition: '[il/elle/on a](concept:fr-avoir-troisieme) <participe passé avec avoir>'
     construction: fr.subject-aux-participle
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     aux: a
   - id: fr-pc-avoir-1p
     text: nous avons <participe passé avec avoir>
-    sense: passé composé, personne 1p ; auxiliaire avoir et participe du verbe sélectionné
-      ; sans complément direct antéposé
+    sense: passé composé, personne 1p ; auxiliaire avoir et participe du verbe ; sans complément direct antéposé
     decomposition: '[nous avons](concept:fr-avoir-nous) <participe passé avec avoir>'
     construction: fr.subject-aux-participle
     subj: nous
     aux: avons
   - id: fr-pc-avoir-2p
     text: vous avez <participe passé avec avoir>
-    sense: passé composé, personne 2p ; auxiliaire avoir et participe du verbe sélectionné
-      ; sans complément direct antéposé
+    sense: passé composé, personne 2p ; auxiliaire avoir et participe du verbe ; sans complément direct antéposé
     decomposition: '[vous avez](concept:fr-avoir-vous) <participe passé avec avoir>'
     construction: fr.subject-aux-participle
     subj: vous
     aux: avez
   - id: fr-pc-avoir-3p
     text: ils/elles ont <participe passé avec avoir>
-    sense: passé composé, personne 3p ; auxiliaire avoir et participe du verbe sélectionné
-      ; sans complément direct antéposé
+    sense: passé composé, personne 3p ; auxiliaire avoir et participe du verbe ; sans complément direct antéposé
     decomposition: '[ils/elles ont](concept:fr-avoir-ils) <participe passé avec avoir>'
     construction: fr.subject-aux-participle
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
@@ -970,11 +919,11 @@ concept_sets:
     name: Attendre au présent
   concepts:
   - id: fr-attendre-1s
+    text: j’attends
     sense: forme d’attendre au présent avec la première personne du singulier
     construction: fr.subject-simple-verb
     subject: je/j'
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma=attendre>
-    text: attendre 1s
   - id: fr-attendre-2s
     text: tu attends
     sense: forme d’attendre au présent avec la deuxième personne du singulier
@@ -1018,48 +967,42 @@ concept_sets:
   concepts:
   - id: fr-prog-1s
     text: je suis en train de <action>
-    sense: présente l’action du locuteur comme en cours au moment présent ; action
-      à l’infinitif ; de devient d’ devant une voyelle
+    sense: présente l’action du locuteur comme en cours au moment présent ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[je suis](concept:je-suis) en train de <action>'
     construction: fr.en-train-de
     subj: je
     be: suis
   - id: fr-prog-2s
     text: tu es en train de <action>
-    sense: présente l’action de l’interlocuteur tutoyé comme en cours au moment présent
-      ; action à l’infinitif ; de devient d’ devant une voyelle
+    sense: présente l’action de l’interlocuteur tutoyé comme en cours au moment présent ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[tu es](concept:tu-es) en train de <action>'
     construction: fr.en-train-de
     subj: tu
     be: es
   - id: fr-prog-3s
     text: il/elle/on est en train de <action>
-    sense: présente l’action comme en cours au moment présent ; personne 3s ; action
-      à l’infinitif ; de devient d’ devant une voyelle
+    sense: présente l’action comme en cours au moment présent ; personne 3s ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[il/elle/on est](concept:fr-etre-troisieme) en train de <action>'
     construction: fr.en-train-de
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     be: est
   - id: fr-prog-1p
     text: nous sommes en train de <action>
-    sense: présente l’action comme en cours au moment présent ; personne 1p ; action
-      à l’infinitif ; de devient d’ devant une voyelle
+    sense: présente l’action comme en cours au moment présent ; personne 1p ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[nous sommes](concept:fr-etre-nous) en train de <action>'
     construction: fr.en-train-de
     subj: nous
     be: sommes
   - id: fr-prog-2p
     text: vous êtes en train de <action>
-    sense: présente l’action comme en cours au moment présent ; personne 2p ; action
-      à l’infinitif ; de devient d’ devant une voyelle
+    sense: présente l’action comme en cours au moment présent ; personne 2p ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[vous êtes](concept:fr-etre-vous) en train de <action>'
     construction: fr.en-train-de
     subj: vous
     be: êtes
   - id: fr-prog-3p
     text: ils/elles sont en train de <action>
-    sense: présente l’action comme en cours au moment présent ; personne 3p ; action
-      à l’infinitif ; de devient d’ devant une voyelle
+    sense: présente l’action comme en cours au moment présent ; personne 3p ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[ils/elles sont](concept:fr-etre-ils) en train de <action>'
     construction: fr.en-train-de
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
@@ -1072,54 +1015,42 @@ concept_sets:
   concepts:
   - id: fr-recent-1s
     text: je viens de <action>
-    sense: présente l’action du locuteur comme accomplie très peu de temps auparavant
-      ; action à l’infinitif ; de devient d’ devant une voyelle ; ne décrit pas un
-      déplacement ni une origine
+    sense: présente l’action du locuteur comme accomplie très peu de temps auparavant ; action à l’infinitif ; de devient d’ devant une voyelle ; ne décrit pas un déplacement ni une origine
     decomposition: '[je viens](concept:fr-venir-je) de <action>'
     construction: fr.venir-de
     subj: je
     verb: viens
   - id: fr-recent-2s
     text: tu viens de <action>
-    sense: présente l’action de l’interlocuteur tutoyé comme accomplie très peu de
-      temps auparavant ; action à l’infinitif ; de devient d’ devant une voyelle ;
-      ne décrit pas un déplacement ni une origine
+    sense: présente l’action de l’interlocuteur tutoyé comme accomplie très peu de temps auparavant ; action à l’infinitif ; de devient d’ devant une voyelle ; ne décrit pas un déplacement ni une origine
     decomposition: '[tu viens](concept:fr-venir-tu) de <action>'
     construction: fr.venir-de
     subj: tu
     verb: viens
   - id: fr-recent-3s
     text: il/elle/on vient de <action>
-    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens
-      de déplacement ni d’origine ; personne 3s ; action à l’infinitif ; de devient
-      d’ devant une voyelle
+    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens de déplacement ni d’origine ; personne 3s ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[il/elle/on vient](concept:fr-venir-3s) de <action>'
     construction: fr.venir-de
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: vient
   - id: fr-recent-1p
     text: nous venons de <action>
-    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens
-      de déplacement ni d’origine ; personne 1p ; action à l’infinitif ; de devient
-      d’ devant une voyelle
+    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens de déplacement ni d’origine ; personne 1p ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[nous venons](concept:fr-venir-1p) de <action>'
     construction: fr.venir-de
     subj: nous
     verb: venons
   - id: fr-recent-2p
     text: vous venez de <action>
-    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens
-      de déplacement ni d’origine ; personne 2p ; action à l’infinitif ; de devient
-      d’ devant une voyelle
+    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens de déplacement ni d’origine ; personne 2p ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[vous venez](concept:fr-venir-2p) de <action>'
     construction: fr.venir-de
     subj: vous
     verb: venez
   - id: fr-recent-3p
     text: ils/elles viennent de <action>
-    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens
-      de déplacement ni d’origine ; personne 3p ; action à l’infinitif ; de devient
-      d’ devant une voyelle
+    sense: présente l’action comme accomplie très peu de temps auparavant, sans sens de déplacement ni d’origine ; personne 3p ; action à l’infinitif ; de devient d’ devant une voyelle
     decomposition: '[ils/elles viennent](concept:fr-venir-3p) de <action>'
     construction: fr.venir-de
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
@@ -1129,60 +1060,46 @@ concept_sets:
   skill:
     type: morphology
     name: Conjuguer les verbes pronominaux réguliers au présent
-  description: Personnes distinctes ; radical obtenu en retirant se et -er de se préparer
-    ou se reposer ; exclut les alternances de se lever et les verbes à élision du
-    pronom réfléchi.
+  description: Personnes distinctes ; radical obtenu en retirant se et -er de se préparer ou se reposer ; exclut les alternances de se lever et les verbes à élision du pronom réfléchi.
   concepts:
   - id: fr-reflexif-1s
     text: je me <radical pronominal régulier>e
-    sense: forme pronominale régulière au présent à la personne 1s ; sujet et pronom
-      réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se
-      ni -er ; terminaison -e
+    sense: forme pronominale régulière au présent à la personne 1s ; sujet et pronom réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -e
     construction: fr.reflexive-simple-verb
     subj: je
     refl: me/m'
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
   - id: fr-reflexif-2s
     text: tu te <radical pronominal régulier>es
-    sense: forme pronominale régulière au présent à la personne 2s ; sujet et pronom
-      réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se
-      ni -er ; terminaison -es
+    sense: forme pronominale régulière au présent à la personne 2s ; sujet et pronom réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -es
     construction: fr.reflexive-simple-verb
     subj: tu
     refl: te/t'
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing>
   - id: fr-reflexif-3s
     text: il/elle/on se <radical pronominal régulier>e
-    sense: forme pronominale régulière au présent à la personne 3s ; sujet et pronom
-      réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se
-      ni -er ; terminaison -e
+    sense: forme pronominale régulière au présent à la personne 3s ; sujet et pronom réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -e
     construction: fr.reflexive-simple-verb
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     refl: se/s'
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
   - id: fr-reflexif-1p
     text: nous nous <radical pronominal régulier>ons
-    sense: forme pronominale régulière au présent à la personne 1p ; sujet et pronom
-      réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se
-      ni -er ; terminaison -ons
+    sense: forme pronominale régulière au présent à la personne 1p ; sujet et pronom réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -ons
     construction: fr.reflexive-simple-verb
     subj: nous
     refl: nous
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur>
   - id: fr-reflexif-2p
     text: vous vous <radical pronominal régulier>ez
-    sense: forme pronominale régulière au présent à la personne 2p ; sujet et pronom
-      réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se
-      ni -er ; terminaison -ez
+    sense: forme pronominale régulière au présent à la personne 2p ; sujet et pronom réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -ez
     construction: fr.reflexive-simple-verb
     subj: vous
     refl: vous
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur>
   - id: fr-reflexif-3p
     text: ils/elles se <radical pronominal régulier>ent
-    sense: forme pronominale régulière au présent à la personne 3p ; sujet et pronom
-      réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se
-      ni -er ; terminaison -ent
+    sense: forme pronominale régulière au présent à la personne 3p ; sujet et pronom réfléchi concordent ; radical invariant de se préparer ou se reposer, sans se ni -er ; terminaison -ent
     construction: fr.reflexive-simple-verb
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     refl: se/s'
@@ -1240,51 +1157,44 @@ concept_sets:
   skill:
     type: morphology
     name: Verbes réguliers en -ir au présent
-  description: 'Classe de finir et choisir : radical sans -ir, puis -is/-is/-it/-issons/-issez/-issent
-    ; exclut venir, partir, sortir et les autres classes en -ir.'
+  description: 'Classe de finir et choisir : radical sans -ir, puis -is/-is/-it/-issons/-issez/-issent ; exclut venir, partir, sortir et les autres classes en -ir.'
   concepts:
   - id: fr-ir-1s
-    sense: présent à la personne 1s de la classe régulière de finir et choisir ; radical
-      sans -ir puis -is
+    text: je <radical de type finir>is
+    sense: présent à la personne 1s de la classe régulière de finir et choisir ; radical sans -ir puis -is
     construction: fr.subject-simple-verb
     subject: je
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
-    text: ir 1s
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, form_from_lemma=-ir:+is>
   - id: fr-ir-2s
-    sense: présent à la personne 2s de la classe régulière de finir et choisir ; radical
-      sans -ir puis -is
+    text: tu <radical de type finir>is
+    sense: présent à la personne 2s de la classe régulière de finir et choisir ; radical sans -ir puis -is
     construction: fr.subject-simple-verb
     subject: tu
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
-    text: ir 2s
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing, form_from_lemma=-ir:+is>
   - id: fr-ir-3s
-    sense: présent à la personne 3s de la classe régulière de finir et choisir ; radical
-      sans -ir puis -it
+    text: il/elle/on <radical de type finir>it
+    sense: présent à la personne 3s de la classe régulière de finir et choisir ; radical sans -ir puis -it
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
-    text: ir 3s
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, form_from_lemma=-ir:+it>
   - id: fr-ir-1p
-    sense: présent à la personne 1p de la classe régulière de finir et choisir ; radical
-      sans -ir puis -issons
+    text: nous <radical de type finir>issons
+    sense: présent à la personne 1p de la classe régulière de finir et choisir ; radical sans -ir puis -issons
     construction: fr.subject-simple-verb
     subject: nous
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
-    text: ir 1p
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur, form_from_lemma=-ir:+issons>
   - id: fr-ir-2p
-    sense: présent à la personne 2p de la classe régulière de finir et choisir ; radical
-      sans -ir puis -issez
+    text: vous <radical de type finir>issez
+    sense: présent à la personne 2p de la classe régulière de finir et choisir ; radical sans -ir puis -issez
     construction: fr.subject-simple-verb
     subject: vous
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
-    text: ir 2p
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur, form_from_lemma=-ir:+issez>
   - id: fr-ir-3p
-    sense: présent à la personne 3p de la classe régulière de finir et choisir ; radical
-      sans -ir puis -issent
+    text: ils/elles <radical de type finir>issent
+    sense: présent à la personne 3p de la classe régulière de finir et choisir ; radical sans -ir puis -issent
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur, lemma=finir|choisir|remplir|réussir|grandir|réfléchir>
-    text: ir 3p
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur, form_from_lemma=-ir:+issent>
 - name: Accorder beau et nouveau
   kind: skill
   skill:
@@ -1312,14 +1222,12 @@ concept_sets:
     adj: nouveaux
     text: nouveaux
   - id: fr-bel
-    sense: masculin singulier de beau immédiatement avant un nom commençant par voyelle
-      ou h muet
+    sense: masculin singulier de beau immédiatement avant un nom commençant par voyelle ou h muet
     construction: fr.adjective-agreement
     adj: bel
     text: bel
   - id: fr-nouvel
-    sense: masculin singulier de nouveau immédiatement avant un nom commençant par
-      voyelle ou h muet
+    sense: masculin singulier de nouveau immédiatement avant un nom commençant par voyelle ou h muet
     construction: fr.adjective-agreement
     adj: nouvel
     text: nouvel
@@ -1330,29 +1238,29 @@ concept_sets:
     name: Accorder les adjectifs déjà terminés par e
   concepts:
   - id: fr-adj-e-feminin
-    sense: forme féminine singulière inchangée d’un adjectif sélectionné terminé par
-      e ; aucun e supplémentaire
+    text: <adjectif en -e> au féminin
+    sense: forme féminine singulière inchangée d’un adjectif terminé par e ; aucun e supplémentaire
     pattern:
       any_of:
       - noun -[amod|nmod]-> adj
       - adj -[nsubj]-> noun
+    practice:
+    - adj
     adj: <ADJ, Gender=Fem, Number=Sing>
     noun: <NOUN|PROPN|PRON>
-    text: adj e feminin
-    practice: [adj]
   - id: fr-adj-e-pluriel
-    sense: forme plurielle par ajout de s à rouge, calme, belle ou nouvelle ; conserver
-      le genre de la forme singulière choisie
+    text: <adjectif en -e> + s
+    sense: forme plurielle par ajout de s à rouge, calme, belle ou nouvelle ; conserver le genre de la forme singulière choisie
     pattern:
       any_of:
       - noun -[amod]-> adj
       - adj -[nsubj]-> noun
       - head -[conj]-> adj
+    practice:
+    - adj
     adj: <ADJ, Number=Plur>
     noun: <NOUN|PROPN|PRON>
     head: <ADJ>
-    text: adj e pluriel
-    practice: [adj]
 - name: Accorder cher au féminin
   kind: skill
   skill:
@@ -1360,10 +1268,10 @@ concept_sets:
     name: Accorder cher au féminin
   concepts:
   - id: fr-chere
-    sense: féminin singulier de cher au sens de prix élevé
+    text: chère/chères
+    sense: forme féminine de cher au singulier ou au pluriel, pour un prix élevé
     construction: fr.adjective-agreement
     adj: chère/chères
-    text: chere
 - name: Acheter au présent
   kind: skill
   skill:
@@ -1371,11 +1279,11 @@ concept_sets:
     name: Acheter au présent
   concepts:
   - id: fr-acheter-1s
+    text: j’achète
     sense: forme d’acheter au présent à la personne 1s
     construction: fr.subject-simple-verb
     subject: je/j'
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, lemma=acheter>
-    text: acheter 1s
   - id: fr-acheter-2s
     text: tu achètes
     sense: forme d’acheter au présent à la personne 2s
@@ -1418,140 +1326,117 @@ concept_sets:
     name: Employer les participes passés irréguliers
   concepts:
   - id: fr-pp-fait
+    text: fait
     sense: participe passé de faire pour une activité accomplie ou quelque chose produit
     construction: fr.aux-participle
     part: fait/faite/faits/faites
     aux: <AUX>
-    text: pp fait
   - id: fr-pp-pris
-    sense: participe passé de prendre ; emplois préparés de transport et de prise
-      d’un objet
+    text: pris
+    sense: participe passé de prendre ; emplois de transport et de prise d’un objet
     construction: fr.aux-participle
     part: pris/prise/prises
     aux: <AUX>
-    text: pp pris
   - id: fr-pp-vu
+    text: vu
     sense: participe passé de voir au sens de perception visuelle
     construction: fr.aux-participle
     part: vu/vue/vus/vues
     aux: <AUX>
-    text: pp vu
   - id: fr-pp-lu
+    text: lu
     sense: participe passé de lire un texte
     construction: fr.aux-participle
     part: lu/lue/lus/lues
     aux: <AUX>
-    text: pp lu
   - id: fr-pp-eu
-    sense: participe passé d’avoir au sens de possession ou de disponibilité d’un
-      bien
+    text: eu
+    sense: participe passé d’avoir au sens de possession ou de disponibilité d’un bien
     construction: fr.aux-participle
     part: eu/eue/eus/eues
     aux: <AUX>
-    text: pp eu
   - id: fr-pp-ete
+    text: été
     sense: participe passé d’être, avec les sens de localisation ou d’état déjà préparés
     construction: fr.aux-participle
     part: été
     aux: <AUX>
-    text: pp ete
 - name: Accorder le participe passé avec le sujet
   kind: skill
   skill:
     type: morphology
     name: Accorder le participe passé avec le sujet
-    description: Choisir la forme masculine ou féminine, singulière ou plurielle du
-      participe passé pour les emplois sélectionnés avec être. Le participe de base
-      et le choix lexical de l’auxiliaire sont préparés séparément.
+    description: Choisir la forme masculine ou féminine, singulière ou plurielle du participe passé pour les emplois sélectionnés avec être. Le participe de base et le choix lexical de l’auxiliaire sont préparés séparément.
   concepts:
   - id: fr-accord-pp-ms
-    sense: accord du participe passé avec le sujet masculin singulier, sans ajout
-      à la forme de base ; emplois à auxiliaire être sélectionnés, sans généralisation
-      aux participes avec avoir
+    text: <participe passé> au masculin singulier
+    sense: accord du participe passé avec le sujet masculin singulier, sans ajout à la forme de base ; emplois à auxiliaire être, sans généralisation aux participes avec avoir
     construction: fr.aux-participle
     part: <VERB, VerbForm=Part, Gender=Masc, Number=Sing>
     aux: <AUX, lemma=être>
-    text: accord pp ms
   - id: fr-accord-pp-fs
-    sense: accord du participe passé avec le sujet féminin singulier, avec -e ajouté
-      à la forme de base ; emplois à auxiliaire être sélectionnés, sans généralisation
-      aux participes avec avoir
+    text: <participe passé> + e
+    sense: accord du participe passé avec le sujet féminin singulier, avec -e ajouté à la forme de base ; emplois à auxiliaire être, sans généralisation aux participes avec avoir
     construction: fr.aux-participle
     part: <VERB, VerbForm=Part, Gender=Fem, Number=Sing>
     aux: <AUX, lemma=être>
-    text: accord pp fs
   - id: fr-accord-pp-mp
-    sense: accord du participe passé avec le sujet masculin ou mixte pluriel, avec
-      -s ajouté à la forme de base ; emplois à auxiliaire être sélectionnés, sans
-      généralisation aux participes avec avoir
+    text: <participe passé> + s
+    sense: accord du participe passé avec le sujet masculin ou mixte pluriel, avec -s ajouté à la forme de base ; emplois à auxiliaire être, sans généralisation aux participes avec avoir
     construction: fr.aux-participle
     part: <VERB, VerbForm=Part, Gender=Masc, Number=Plur>
     aux: <AUX, lemma=être>
-    text: accord pp mp
   - id: fr-accord-pp-fp
-    sense: accord du participe passé avec le sujet féminin pluriel, avec -es ajouté
-      à la forme de base ; emplois à auxiliaire être sélectionnés, sans généralisation
-      aux participes avec avoir
+    text: <participe passé> + es
+    sense: accord du participe passé avec le sujet féminin pluriel, avec -es ajouté à la forme de base ; emplois à auxiliaire être, sans généralisation aux participes avec avoir
     construction: fr.aux-participle
     part: <VERB, VerbForm=Part, Gender=Fem, Number=Plur>
     aux: <AUX, lemma=être>
-    text: accord pp fp
 - name: Passé composé avec être
   kind: skill
   skill:
     type: morphology
     name: Passé composé avec être
-    description: Former le passé composé avec être au présent et le participe accordé
-      avec le sujet, pour les emplois intransitifs sélectionnés. Pas de règle générale
-      pour tous les verbes de mouvement.
+    description: Former le passé composé avec être au présent et le participe accordé avec le sujet, pour les emplois intransitifs sélectionnés. Pas de règle générale pour tous les verbes de mouvement.
   concepts:
   - id: fr-pc-etre-3s
     text: il/elle/on est <participe accordé avec être>
-    sense: passé composé avec auxiliaire être à la troisième personne du singulier
-      et participe accordé au référent du sujet ; on=nous reçoit ensuite un enseignement
-      distinct
-    decomposition: '[il/elle/on est](concept:fr-etre-troisieme) <participe accordé
-      avec être>'
+    sense: passé composé avec auxiliaire être à la troisième personne du singulier et participe accordé au référent du sujet
+    decomposition: '[il/elle/on est](concept:fr-etre-troisieme) <participe accordé avec être>'
     construction: fr.subject-aux-participle
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     aux: est
   - id: fr-pc-etre-3p
     text: ils/elles sont <participe accordé avec être>
-    sense: passé composé avec auxiliaire être à la troisième personne du pluriel et
-      participe accordé au sujet
-    decomposition: '[ils/elles sont](concept:fr-etre-ils) <participe accordé avec
-      être>'
+    sense: passé composé avec auxiliaire être à la troisième personne du pluriel et participe accordé au sujet
+    decomposition: '[ils/elles sont](concept:fr-etre-ils) <participe accordé avec être>'
     construction: fr.subject-aux-participle
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     aux: sont
   - id: fr-pc-etre-1s
     text: je suis <participe accordé avec être>
-    sense: passé composé avec être au présent à la personne 1s ; participe accordé
-      au référent du sujet pour les emplois intransitifs sélectionnés
+    sense: passé composé avec être au présent à la personne 1s ; participe accordé au référent du sujet pour les emplois intransitifs
     decomposition: '[je suis](concept:je-suis) <participe accordé avec être>'
     construction: fr.subject-aux-participle
     subj: je
     aux: suis
   - id: fr-pc-etre-2s
     text: tu es <participe accordé avec être>
-    sense: passé composé avec être au présent à la personne 2s ; participe accordé
-      au référent du sujet pour les emplois intransitifs sélectionnés
+    sense: passé composé avec être au présent à la personne 2s ; participe accordé au référent du sujet pour les emplois intransitifs
     decomposition: '[tu es](concept:tu-es) <participe accordé avec être>'
     construction: fr.subject-aux-participle
     subj: tu
     aux: es
   - id: fr-pc-etre-1p
     text: nous sommes <participe accordé avec être>
-    sense: passé composé avec être au présent à la personne 1p ; participe accordé
-      au référent du sujet pour les emplois intransitifs sélectionnés
+    sense: passé composé avec être au présent à la personne 1p ; participe accordé au référent du sujet pour les emplois intransitifs
     decomposition: '[nous sommes](concept:fr-etre-nous) <participe accordé avec être>'
     construction: fr.subject-aux-participle
     subj: nous
     aux: sommes
   - id: fr-pc-etre-2p
     text: vous êtes <participe accordé avec être>
-    sense: passé composé avec être au présent à la personne 2p ; participe accordé
-      au référent du sujet pour les emplois intransitifs sélectionnés
+    sense: passé composé avec être au présent à la personne 2p ; participe accordé au référent du sujet pour les emplois intransitifs
     decomposition: '[vous êtes](concept:fr-etre-vous) <participe accordé avec être>'
     construction: fr.subject-aux-participle
     subj: vous
@@ -1564,48 +1449,42 @@ concept_sets:
   concepts:
   - id: fr-sortir-1s
     text: je sors
-    sense: forme de sortir au présent à la personne 1s ; emploi intransitif préparé
-      de passage vers l’extérieur
+    sense: forme de sortir au présent à la personne 1s ; emploi intransitif préparé de passage vers l’extérieur
     decomposition: je [sors](concept:fr-sortir-intransitif)
     construction: fr.subject-simple-verb
     subject: je
     verb: sors
   - id: fr-sortir-2s
     text: tu sors
-    sense: forme de sortir au présent à la personne 2s ; emploi intransitif préparé
-      de passage vers l’extérieur
+    sense: forme de sortir au présent à la personne 2s ; emploi intransitif préparé de passage vers l’extérieur
     decomposition: tu [sors](concept:fr-sortir-intransitif)
     construction: fr.subject-simple-verb
     subject: tu
     verb: sors
   - id: fr-sortir-3s
     text: il/elle/on sort
-    sense: forme de sortir au présent à la personne 3s ; emploi intransitif préparé
-      de passage vers l’extérieur
+    sense: forme de sortir au présent à la personne 3s ; emploi intransitif préparé de passage vers l’extérieur
     decomposition: il/elle/on [sort](concept:fr-sortir-intransitif)
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: sort
   - id: fr-sortir-1p
     text: nous sortons
-    sense: forme de sortir au présent à la personne 1p ; emploi intransitif préparé
-      de passage vers l’extérieur
+    sense: forme de sortir au présent à la personne 1p ; emploi intransitif préparé de passage vers l’extérieur
     decomposition: nous [sortons](concept:fr-sortir-intransitif)
     construction: fr.subject-simple-verb
     subject: nous
     verb: sortons
   - id: fr-sortir-2p
     text: vous sortez
-    sense: forme de sortir au présent à la personne 2p ; emploi intransitif préparé
-      de passage vers l’extérieur
+    sense: forme de sortir au présent à la personne 2p ; emploi intransitif préparé de passage vers l’extérieur
     decomposition: vous [sortez](concept:fr-sortir-intransitif)
     construction: fr.subject-simple-verb
     subject: vous
     verb: sortez
   - id: fr-sortir-3p
     text: ils/elles sortent
-    sense: forme de sortir au présent à la personne 3p ; emploi intransitif préparé
-      de passage vers l’extérieur
+    sense: forme de sortir au présent à la personne 3p ; emploi intransitif préparé de passage vers l’extérieur
     decomposition: ils/elles [sortent](concept:fr-sortir-intransitif)
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
@@ -1615,23 +1494,18 @@ concept_sets:
   skill:
     type: morphology
     name: Accorder le participe avec le référent de vous et on
-    description: Dans les emplois sélectionnés avec être, accorder le participe selon
-      la personne ou le groupe réellement désigné par vous de politesse ou on au sens
-      de nous, tout en conservant êtes ou est.
+    description: Dans les emplois sélectionnés avec être, accorder le participe selon la personne ou le groupe réellement désigné par vous de politesse ou on au sens de nous, tout en conservant êtes ou est.
   concepts:
   - id: fr-accord-pp-vous-reference
     text: vous êtes <participe accordé avec être>
-    sense: accord du participe selon le genre et le nombre de la personne réelle désignée
-      par vous ; avec le vous de politesse singulier, participe singulier malgré êtes
+    sense: accord du participe selon le genre et le nombre de la personne réelle désignée par vous ; avec le vous de politesse singulier, participe singulier malgré êtes
     decomposition: '[vous êtes](concept:fr-etre-vous) <participe accordé avec être>'
     construction: fr.subject-aux-participle
     subj: vous
     aux: êtes
   - id: fr-accord-pp-on-reference
     text: on est <participe accordé avec être>
-    sense: accord du participe au pluriel selon le groupe identifié par on au sens
-      de nous ; masculin pour un groupe masculin ou mixte, féminin pour un groupe
-      de femmes ; l’auxiliaire reste est
+    sense: accord du participe au pluriel selon le groupe identifié par on au sens de nous ; masculin pour un groupe masculin ou mixte, féminin pour un groupe de femmes ; l’auxiliaire reste est
     decomposition: '[on est](concept:fr-etre-troisieme) <participe accordé avec être>'
     construction: fr.subject-aux-participle
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
@@ -1643,79 +1517,62 @@ concept_sets:
     name: Former les participes irréguliers des déplacements
   concepts:
   - id: fr-pp-parti
-    sense: forme de base du participe passé de partir, sans marque d’accord ajoutée
-      ; auxiliaire être dans le sens de quitter un lieu
+    text: parti
+    sense: forme de base du participe passé de partir, sans marque d’accord ajoutée ; auxiliaire être dans le sens de quitter un lieu
     construction: fr.aux-participle
     part: parti/partie/partis/parties
     aux: <AUX>
-    text: pp parti
   - id: fr-pp-sorti
-    sense: forme de base du participe passé de sortir, sans marque d’accord ajoutée
-      ; auxiliaire être dans l’emploi intransitif de passage vers l’extérieur
+    text: sorti
+    sense: forme de base du participe passé de sortir, sans marque d’accord ajoutée ; auxiliaire être dans l’emploi intransitif de passage vers l’extérieur
     construction: fr.aux-participle
     part: sorti/sortie/sortis/sorties
     aux: <AUX>
-    text: pp sorti
 - name: Former le passé composé pronominal
   kind: skill
   skill:
     type: morphology
     name: Former le passé composé pronominal
-    description: Former le passé composé de se lever et se préparer dans leurs emplois
-      sans complément d’objet direct suivant, avec le pronom réfléchi, être et le
-      participe accordé au sujet. L’accord n’est pas généralisé à tous les verbes
-      pronominaux.
+    description: Former le passé composé de se lever et se préparer dans leurs emplois sans complément d’objet direct suivant, avec le pronom réfléchi, être et le participe accordé au sujet. L’accord n’est pas généralisé à tous les verbes pronominaux.
   concepts:
   - id: fr-reflexif-pc-1s
     text: je me suis <participe pronominal accordé>
-    sense: passé composé d’un verbe pronominal à la personne 1s ; se lever et se préparer,
-      sans complément d’objet direct suivant ; auxiliaire être et participe accordé
-      au sujet dans ces emplois
+    sense: passé composé d’un verbe pronominal à la personne 1s ; se lever et se préparer, sans complément d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
     construction: fr.reflexive-passe-compose
     subj: je
     refl: me/m'
     aux: suis
   - id: fr-reflexif-pc-2s
     text: tu t’es <participe pronominal accordé>
-    sense: passé composé d’un verbe pronominal à la personne 2s ; se lever et se préparer,
-      sans complément d’objet direct suivant ; auxiliaire être et participe accordé
-      au sujet dans ces emplois
+    sense: passé composé d’un verbe pronominal à la personne 2s ; se lever et se préparer, sans complément d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
     construction: fr.reflexive-passe-compose
     subj: tu
     refl: te/t'
     aux: es
   - id: fr-reflexif-pc-3s
     text: il/elle/on s’est <participe pronominal accordé>
-    sense: passé composé d’un verbe pronominal à la personne 3s ; se lever et se préparer,
-      sans complément d’objet direct suivant ; auxiliaire être et participe accordé
-      au sujet dans ces emplois
+    sense: passé composé d’un verbe pronominal à la personne 3s ; se lever et se préparer, sans complément d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
     construction: fr.reflexive-passe-compose
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     refl: se/s'
     aux: est
   - id: fr-reflexif-pc-1p
     text: nous nous sommes <participe pronominal accordé>
-    sense: passé composé d’un verbe pronominal à la personne 1p ; se lever et se préparer,
-      sans complément d’objet direct suivant ; auxiliaire être et participe accordé
-      au sujet dans ces emplois
+    sense: passé composé d’un verbe pronominal à la personne 1p ; se lever et se préparer, sans complément d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
     construction: fr.reflexive-passe-compose
     subj: nous
     refl: nous
     aux: sommes
   - id: fr-reflexif-pc-2p
     text: vous vous êtes <participe pronominal accordé>
-    sense: passé composé d’un verbe pronominal à la personne 2p ; se lever et se préparer,
-      sans complément d’objet direct suivant ; auxiliaire être et participe accordé
-      au sujet dans ces emplois
+    sense: passé composé d’un verbe pronominal à la personne 2p ; se lever et se préparer, sans complément d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
     construction: fr.reflexive-passe-compose
     subj: vous
     refl: vous
     aux: êtes
   - id: fr-reflexif-pc-3p
     text: ils/elles se sont <participe pronominal accordé>
-    sense: passé composé d’un verbe pronominal à la personne 3p ; se lever et se préparer,
-      sans complément d’objet direct suivant ; auxiliaire être et participe accordé
-      au sujet dans ces emplois
+    sense: passé composé d’un verbe pronominal à la personne 3p ; se lever et se préparer, sans complément d’objet direct suivant ; auxiliaire être et participe accordé au sujet dans ces emplois
     construction: fr.reflexive-passe-compose
     subj: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     refl: se/s'
@@ -1745,49 +1602,41 @@ concept_sets:
   skill:
     type: morphology
     name: Employer être à l’imparfait
-    description: Choisir les six formes d’être à l’imparfait pour décrire une situation
-      passée ; distinguer une description de fond d’une période présentée globalement
-      au passé composé.
+    description: Choisir les six formes d’être à l’imparfait pour décrire une situation passée ; distinguer une description de fond d’une période présentée globalement au passé composé.
   concepts:
   - id: fr-etre-imparfait-1s
     text: j’étais
-    sense: forme d’être à l’imparfait à la personne 1s ; décrire une situation ou
-      un état à un moment passé, sans le présenter comme un événement achevé
+    sense: forme d’être à l’imparfait à la personne 1s ; décrire une situation ou un état à un moment passé, sans le présenter comme un événement achevé
     construction: fr.subject-etre
     subject: je/j'
     be: étais
   - id: fr-etre-imparfait-2s
     text: tu étais
-    sense: forme d’être à l’imparfait à la personne 2s ; décrire une situation ou
-      un état à un moment passé, sans le présenter comme un événement achevé
+    sense: forme d’être à l’imparfait à la personne 2s ; décrire une situation ou un état à un moment passé, sans le présenter comme un événement achevé
     construction: fr.subject-etre
     subject: tu
     be: étais
   - id: fr-etre-imparfait-3s
     text: il/elle/on était
-    sense: forme d’être à l’imparfait à la personne 3s ; décrire une situation ou
-      un état à un moment passé, sans le présenter comme un événement achevé
+    sense: forme d’être à l’imparfait à la personne 3s ; décrire une situation ou un état à un moment passé, sans le présenter comme un événement achevé
     construction: fr.subject-etre
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     be: était
   - id: fr-etre-imparfait-1p
     text: nous étions
-    sense: forme d’être à l’imparfait à la personne 1p ; décrire une situation ou
-      un état à un moment passé, sans le présenter comme un événement achevé
+    sense: forme d’être à l’imparfait à la personne 1p ; décrire une situation ou un état à un moment passé, sans le présenter comme un événement achevé
     construction: fr.subject-etre
     subject: nous
     be: étions
   - id: fr-etre-imparfait-2p
     text: vous étiez
-    sense: forme d’être à l’imparfait à la personne 2p ; décrire une situation ou
-      un état à un moment passé, sans le présenter comme un événement achevé
+    sense: forme d’être à l’imparfait à la personne 2p ; décrire une situation ou un état à un moment passé, sans le présenter comme un événement achevé
     construction: fr.subject-etre
     subject: vous
     be: étiez
   - id: fr-etre-imparfait-3p
     text: ils/elles étaient
-    sense: forme d’être à l’imparfait à la personne 3p ; décrire une situation ou
-      un état à un moment passé, sans le présenter comme un événement achevé
+    sense: forme d’être à l’imparfait à la personne 3p ; décrire une situation ou un état à un moment passé, sans le présenter comme un événement achevé
     construction: fr.subject-etre
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     be: étaient
@@ -1796,57 +1645,47 @@ concept_sets:
   skill:
     type: morphology
     name: Former l’imparfait à partir du présent
-    description: Retirer -ons à la forme nous du présent, puis ajouter la terminaison
-      d’imparfait de chaque personne. Être et les changements orthographiques de -ger/-cer
-      ne relèvent pas de ce modèle régulier.
+    description: Retirer -ons à la forme nous du présent, puis ajouter la terminaison d’imparfait de chaque personne. Être et les changements orthographiques de -ger/-cer ne relèvent pas de ce modèle régulier.
   concepts:
   - id: fr-imparfait-1s
     text: je <radical imparfait consonantique>ais
-    sense: imparfait à la personne 1s ; radical du nous présent sans -ons et terminaison
-      indiquée ; décrire une habitude ou une situation passée
+    sense: imparfait à la personne 1s ; radical du nous présent sans -ons et terminaison indiquée ; décrire une habitude ou une situation passée
     construction: fr.subject-simple-verb
     subject: je
     verb: <VERB, VerbForm=Fin, Tense=Imp, Person=1, Number=Sing>
   - id: fr-imparfait-1e
     text: j’<radical imparfait élidé>ais
-    sense: imparfait à la personne 1s avec élision de je devant voyelle ou h muet
-      ; radical du nous présent sans -ons et terminaison indiquée ; décrire une habitude
-      ou une situation passée
+    sense: imparfait à la personne 1s avec élision de je devant voyelle ou h muet ; radical du nous présent sans -ons et terminaison indiquée ; décrire une habitude ou une situation passée
     construction: fr.subject-simple-verb
     subject: j'
     verb: <VERB, VerbForm=Fin, Tense=Imp, Person=1, Number=Sing>
   - id: fr-imparfait-2s
     text: tu <radical imparfait régulier>ais
-    sense: imparfait à la personne 2s ; radical du nous présent sans -ons et terminaison
-      indiquée ; décrire une habitude ou une situation passée
+    sense: imparfait à la personne 2s ; radical du nous présent sans -ons et terminaison indiquée ; décrire une habitude ou une situation passée
     construction: fr.subject-simple-verb
     subject: tu
     verb: <VERB, VerbForm=Fin, Tense=Imp, Person=2, Number=Sing>
   - id: fr-imparfait-3s
     text: il/elle/on <radical imparfait régulier>ait
-    sense: imparfait à la personne 3s ; radical du nous présent sans -ons et terminaison
-      indiquée ; décrire une habitude ou une situation passée
+    sense: imparfait à la personne 3s ; radical du nous présent sans -ons et terminaison indiquée ; décrire une habitude ou une situation passée
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: <VERB, VerbForm=Fin, Tense=Imp, Person=3, Number=Sing>
   - id: fr-imparfait-1p
     text: nous <radical imparfait régulier>ions
-    sense: imparfait à la personne 1p ; radical du nous présent sans -ons et terminaison
-      indiquée ; décrire une habitude ou une situation passée
+    sense: imparfait à la personne 1p ; radical du nous présent sans -ons et terminaison indiquée ; décrire une habitude ou une situation passée
     construction: fr.subject-simple-verb
     subject: nous
     verb: <VERB, VerbForm=Fin, Tense=Imp, Person=1, Number=Plur>
   - id: fr-imparfait-2p
     text: vous <radical imparfait régulier>iez
-    sense: imparfait à la personne 2p ; radical du nous présent sans -ons et terminaison
-      indiquée ; décrire une habitude ou une situation passée
+    sense: imparfait à la personne 2p ; radical du nous présent sans -ons et terminaison indiquée ; décrire une habitude ou une situation passée
     construction: fr.subject-simple-verb
     subject: vous
     verb: <VERB, VerbForm=Fin, Tense=Imp, Person=2, Number=Plur>
   - id: fr-imparfait-3p
     text: ils/elles <radical imparfait régulier>aient
-    sense: imparfait à la personne 3p ; radical du nous présent sans -ons et terminaison
-      indiquée ; décrire une habitude ou une situation passée
+    sense: imparfait à la personne 3p ; radical du nous présent sans -ons et terminaison indiquée ; décrire une habitude ou une situation passée
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     verb: <VERB, VerbForm=Fin, Tense=Imp, Person=3, Number=Plur>
@@ -1855,25 +1694,23 @@ concept_sets:
   skill:
     type: morphology
     name: Choisir entre imparfait et passé composé
-    description: 'Sélectionner une forme passée déjà préparée selon le point de vue
-      du récit : cadre ou habitude à l’imparfait, événement présenté comme accompli
-      au passé composé. La durée et le mot quand ne décident pas mécaniquement du
-      temps.'
+    description: 'Sélectionner une forme passée déjà préparée selon le point de vue du récit : cadre ou habitude à l’imparfait, événement présenté comme accompli au passé composé. La durée et le mot quand ne décident pas mécaniquement du temps.'
   concepts:
   - id: fr-passe-choix-recit
-    sense: choisir l’imparfait pour présenter un cadre ou une habitude passée, ou
-      le passé composé pour présenter un événement accompli dans le récit ; la durée
-      seule ne détermine pas le choix
+    text: <verbe à l’imparfait> ou <verbe au passé composé>
+    sense: choisir l’imparfait pour présenter un cadre ou une habitude passée, ou le passé composé pour présenter un événement accompli dans le récit ; la durée seule ne détermine pas le choix
     pattern:
       any_of:
       - imp -[nsubj]-> subj
       - part -[aux:tense|aux]-> aux
+    practice:
+    - imp
+    - aux
+    - part
     imp: <VERB|AUX, Tense=Imp>
     part: <VERB, VerbForm=Part>
     subj: <NOUN|PROPN|PRON>
     aux: <AUX>
-    text: passe choix recit
-    practice: [imp, aux, part]
 - name: Écrire au présent
   kind: skill
   skill:
@@ -1977,17 +1814,15 @@ concept_sets:
     name: Prendre à l’impératif
   concepts:
   - id: fr-imperatif-prendre-tu
-    sense: forme impérative de prendre adressée à une seule personne tutoyée, sans
-      sujet exprimé
+    text: prends
+    sense: forme impérative de prendre adressée à une seule personne tutoyée, sans sujet exprimé
     construction: fr.imperative-verb
     verb: prends
-    text: imperatif prendre tu
   - id: fr-imperatif-prendre-vous
-    sense: forme impérative de prendre adressée à plusieurs personnes ou une personne
-      vouvoyée, sans sujet exprimé
+    text: prenez
+    sense: forme impérative de prendre adressée à plusieurs personnes ou une personne vouvoyée, sans sujet exprimé
     construction: fr.imperative-verb
     verb: prenez
-    text: imperatif prendre vous
 - name: Faire à l’impératif
   kind: skill
   skill:
@@ -1995,17 +1830,15 @@ concept_sets:
     name: Faire à l’impératif
   concepts:
   - id: fr-imperatif-faire-tu
-    sense: forme impérative de faire adressée à une seule personne tutoyée, sans sujet
-      exprimé
+    text: fais
+    sense: forme impérative de faire adressée à une seule personne tutoyée, sans sujet exprimé
     construction: fr.imperative-verb
     verb: fais
-    text: imperatif faire tu
   - id: fr-imperatif-faire-vous
-    sense: forme impérative de faire adressée à plusieurs personnes ou une personne
-      vouvoyée, sans sujet exprimé
+    text: faites
+    sense: forme impérative de faire adressée à plusieurs personnes ou une personne vouvoyée, sans sujet exprimé
     construction: fr.imperative-verb
     verb: faites
-    text: imperatif faire vous
 - name: Venir à l’impératif
   kind: skill
   skill:
@@ -2013,17 +1846,15 @@ concept_sets:
     name: Venir à l’impératif
   concepts:
   - id: fr-imperatif-venir-tu
-    sense: forme impérative de venir adressée à une seule personne tutoyée, sans sujet
-      exprimé
+    text: viens
+    sense: forme impérative de venir adressée à une seule personne tutoyée, sans sujet exprimé
     construction: fr.imperative-verb
     verb: viens
-    text: imperatif venir tu
   - id: fr-imperatif-venir-vous
-    sense: forme impérative de venir adressée à plusieurs personnes ou une personne
-      vouvoyée, sans sujet exprimé
+    text: venez
+    sense: forme impérative de venir adressée à plusieurs personnes ou une personne vouvoyée, sans sujet exprimé
     construction: fr.imperative-verb
     verb: venez
-    text: imperatif venir vous
 - name: Former et accorder meilleur
   kind: skill
   skill:
@@ -2031,29 +1862,25 @@ concept_sets:
     name: Former et accorder meilleur
   concepts:
   - id: fr-meilleur-ms
-    sense: comparatif de supériorité de bon, masculin singulier ; décrit la qualité
-      du nom avec lequel il s’accorde
+    text: meilleur
+    sense: comparatif de supériorité de bon, masculin singulier ; décrit la qualité du nom avec lequel il s’accorde
     construction: fr.adjective-agreement
     adj: meilleur
-    text: meilleur ms
   - id: fr-meilleur-fs
-    sense: comparatif de supériorité de bon, féminin singulier ; décrit la qualité
-      du nom avec lequel il s’accorde
+    text: meilleure
+    sense: comparatif de supériorité de bon, féminin singulier ; décrit la qualité du nom avec lequel il s’accorde
     construction: fr.adjective-agreement
     adj: meilleure
-    text: meilleur fs
   - id: fr-meilleur-mp
-    sense: comparatif de supériorité de bon, masculin pluriel ; décrit la qualité
-      du nom avec lequel il s’accorde
+    text: meilleurs
+    sense: comparatif de supériorité de bon, masculin pluriel ; décrit la qualité du nom avec lequel il s’accorde
     construction: fr.adjective-agreement
     adj: meilleurs
-    text: meilleur mp
   - id: fr-meilleur-fp
-    sense: comparatif de supériorité de bon, féminin pluriel ; décrit la qualité du
-      nom avec lequel il s’accorde
+    text: meilleures
+    sense: comparatif de supériorité de bon, féminin pluriel ; décrit la qualité du nom avec lequel il s’accorde
     construction: fr.adjective-agreement
     adj: meilleures
-    text: meilleur fp
 - name: Former le comparatif de bien
   kind: skill
   skill:
@@ -2062,13 +1889,13 @@ concept_sets:
   concepts:
   - id: fr-mieux
     text: mieux
-    sense: comparatif de supériorité de bien ; décrit une manière plus satisfaisante
-      d’accomplir l’action et reste invariable
+    sense: comparatif de supériorité de bien ; décrit une manière plus satisfaisante d’accomplir l’action et reste invariable
     decomposition: '[mieux](concept:fr-bien-maniere)'
     pattern: verb -[advmod]-> mieux
     mieux: mieux
     verb: <VERB|AUX|ADJ>
-    practice: [mieux]
+    practice:
+    - mieux
 - name: Devoir au présent
   kind: skill
   skill:
@@ -2125,57 +1952,43 @@ concept_sets:
   concepts:
   - id: fr-futur-regulier-1s
     text: je <infinitif futur consonantique>ai
-    sense: forme du futur simple à la personne 1s ; conserver l’infinitif complet
-      de travailler, parler, habiter ou écouter puis ajouter la terminaison ; seules
-      ces bases régulières sont sélectionnées
+    sense: former le futur simple régulier en ajoutant -ai à l’infinitif
     construction: fr.subject-simple-verb
     subject: je
     verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing>
   - id: fr-futur-regulier-1e
     text: j’<infinitif futur à élision>ai
-    sense: forme du futur simple à la personne 1s avec élision devant voyelle ou h
-      muet ; conserver l’infinitif complet de travailler, parler, habiter ou écouter
-      puis ajouter la terminaison ; seules ces bases régulières sont sélectionnées
+    sense: former le futur simple régulier en ajoutant -ai à l’infinitif en élidant je devant une voyelle ou un h muet
     construction: fr.subject-simple-verb
     subject: j'
     verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing>
   - id: fr-futur-regulier-2s
     text: tu <infinitif futur régulier>as
-    sense: forme du futur simple à la personne 2s ; conserver l’infinitif complet
-      de travailler, parler, habiter ou écouter puis ajouter la terminaison ; seules
-      ces bases régulières sont sélectionnées
+    sense: former le futur simple régulier en ajoutant -as à l’infinitif
     construction: fr.subject-simple-verb
     subject: tu
     verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Sing>
   - id: fr-futur-regulier-3s
     text: il/elle/on <infinitif futur régulier>a
-    sense: forme du futur simple à la personne 3s ; conserver l’infinitif complet
-      de travailler, parler, habiter ou écouter puis ajouter la terminaison ; seules
-      ces bases régulières sont sélectionnées
+    sense: former le futur simple régulier en ajoutant -a à l’infinitif
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Sing>
   - id: fr-futur-regulier-1p
     text: nous <infinitif futur régulier>ons
-    sense: forme du futur simple à la personne 1p ; conserver l’infinitif complet
-      de travailler, parler, habiter ou écouter puis ajouter la terminaison ; seules
-      ces bases régulières sont sélectionnées
+    sense: former le futur simple régulier en ajoutant -ons à l’infinitif
     construction: fr.subject-simple-verb
     subject: nous
     verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Plur>
   - id: fr-futur-regulier-2p
     text: vous <infinitif futur régulier>ez
-    sense: forme du futur simple à la personne 2p ; conserver l’infinitif complet
-      de travailler, parler, habiter ou écouter puis ajouter la terminaison ; seules
-      ces bases régulières sont sélectionnées
+    sense: former le futur simple régulier en ajoutant -ez à l’infinitif
     construction: fr.subject-simple-verb
     subject: vous
     verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Plur>
   - id: fr-futur-regulier-3p
     text: ils/elles <infinitif futur régulier>ont
-    sense: forme du futur simple à la personne 3p ; conserver l’infinitif complet
-      de travailler, parler, habiter ou écouter puis ajouter la terminaison ; seules
-      ces bases régulières sont sélectionnées
+    sense: former le futur simple régulier en ajoutant -ont à l’infinitif
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Plur>
@@ -2413,133 +2226,46 @@ concept_sets:
     construction: fr.subject-simple-verb
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
     verb: viendront
-- name: Plus-que-parfait et antériorité
-  kind: skill
-  skill:
-    type: morphology
-    name: Plus-que-parfait et antériorité
-    description: Exprimer une action antérieure à un moment passé avec le plus-que-parfait
-      et enchaîner deux actions du même sujet avec avant de et après avoir ou être.
-  concepts:
-  - id: fr-b1-plus-que-parfait-avoir
-    text: <sujet> avais/avait/avions <participe passé>
-    sense: situer un fait accompli avant un autre moment du passé avec l'auxiliaire
-      avoir à l'imparfait et le participe passé
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avais_a; subj << avais_a; avais_a
-        << verb
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avait_a; subj << avait_a; avait_a
-        << verb
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avions_a; subj << avions_a;
-        avions_a << verb
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> aviez_a; subj << aviez_a; aviez_a
-        << verb
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avaient_a; subj << avaient_a;
-        avaient_a << verb
-    subj: <NOUN|PROPN|PRON>
-    avais_a: avais
-    avait_a: avait
-    avions_a: avions
-    aviez_a: aviez
-    avaient_a: avaient
-    verb: <VERB, VerbForm=Part>
-    practice: [subj, avais_a, avait_a, avions_a, aviez_a, avaient_a, verb]
-    slots:
-      sujet: subj
-      participe passé: verb
-  - id: fr-b1-plus-que-parfait-etre
-    text: <sujet> étais/était/étaient <participe passé>
-    sense: situer un déplacement ou changement d'état antérieur dans le passé avec
-      l'auxiliaire être à l'imparfait et le participe passé accordé
-    pattern:
-      any_of:
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etais_a; subj << etais_a; etais_a
-        << verb
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etait_a; subj << etait_a; etait_a
-        << verb
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etions_a; subj << etions_a;
-        etions_a << verb
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etiez_a; subj << etiez_a; etiez_a
-        << verb
-      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etaient_a; subj << etaient_a;
-        etaient_a << verb
-    subj: <NOUN|PROPN|PRON>
-    etais_a: étais
-    etait_a: était
-    etions_a: étions
-    etiez_a: étiez
-    etaient_a: étaient
-    verb: <VERB, VerbForm=Part>
-    practice: [subj, etais_a, etait_a, etions_a, etiez_a, etaient_a, verb]
-    slots:
-      sujet: subj
-      participe passé: verb
-  - id: fr-b1-apres-avoir-etre-infinitif
-    text: après avoir/être <participe passé>
-    sense: situer une action après l'accomplissement d'une première action du même
-      sujet avec après suivi de l'infinitif passé
-    pattern:
-      any_of:
-      - main -[advcl]-> verb; verb -[mark]-> apres_w; verb -[aux:tense|aux]-> avoir_w;
-        apres_w << avoir_w; avoir_w << verb
-      - main -[advcl]-> verb; verb -[mark]-> apres_w; verb -[aux:tense|aux]-> etre_w;
-        apres_w << etre_w; etre_w << verb
-    main: <VERB|AUX|ADJ|NOUN>
-    apres_w: après
-    avoir_w: avoir
-    etre_w: être
-    verb: <VERB, VerbForm=Part>
-    practice: [apres_w, avoir_w, etre_w, verb]
-    slots:
-      participe passé: verb
 - name: Former le subjonctif présent des verbes à un seul radical
   kind: skill
   skill:
     type: morphology
     name: Former le subjonctif présent des verbes à un seul radical
-  description: Former les six personnes des verbes dont le radical reste stable au
-    subjonctif présent.
+  description: Former les six personnes des verbes dont le radical reste stable au subjonctif présent.
   concepts:
   - id: subj-regular-je
     text: je <radical>e
-    sense: première personne du singulier au subjonctif présent d'un verbe à un seul
-      radical
+    sense: première personne du singulier au subjonctif présent d'un verbe à un seul radical
     construction: fr.subject-verb-preposed
     subj: <PRON, lemma=je>
     verb: <VERB, Mood=Sub, Person=1, Number=Sing, lemma_regex!=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer|être|avoir|faire|pouvoir|savoir|aller|vouloir|valoir|falloir)$/>
   - id: subj-regular-tu
     text: tu <radical>es
-    sense: deuxième personne du singulier au subjonctif présent d'un verbe à un seul
-      radical
+    sense: deuxième personne du singulier au subjonctif présent d'un verbe à un seul radical
     construction: fr.subject-verb-preposed
     subj: <PRON, lemma=tu>
     verb: <VERB, Mood=Sub, Person=2, Number=Sing, lemma_regex!=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer|être|avoir|faire|pouvoir|savoir|aller|vouloir|valoir|falloir)$/>
   - id: subj-regular-il
     text: il/elle/on <radical>e
-    sense: troisième personne du singulier au subjonctif présent d'un verbe à un seul
-      radical
+    sense: troisième personne du singulier au subjonctif présent d'un verbe à un seul radical
     construction: fr.subject-verb-preposed
     subj: <PRON|NOUN|PROPN>
     verb: <VERB, Mood=Sub, Person=3, Number=Sing, lemma_regex!=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer|être|avoir|faire|pouvoir|savoir|aller|vouloir|valoir|falloir)$/>
   - id: subj-regular-nous
     text: nous <radical>ions
-    sense: première personne du pluriel au subjonctif présent d'un verbe à un seul
-      radical
+    sense: première personne du pluriel au subjonctif présent d'un verbe à un seul radical
     construction: fr.subject-verb-preposed
     subj: <PRON, lemma=nous>
     verb: <VERB, Mood=Sub, Person=1, Number=Plur, lemma_regex!=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer|être|avoir|faire|pouvoir|savoir|aller|vouloir|valoir|falloir)$/>
   - id: subj-regular-vous
     text: vous <radical>iez
-    sense: deuxième personne du pluriel au subjonctif présent d'un verbe à un seul
-      radical
+    sense: deuxième personne du pluriel au subjonctif présent d'un verbe à un seul radical
     construction: fr.subject-verb-preposed
     subj: <PRON, lemma=vous>
     verb: <VERB, Mood=Sub, Person=2, Number=Plur, lemma_regex!=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer|être|avoir|faire|pouvoir|savoir|aller|vouloir|valoir|falloir)$/>
   - id: subj-regular-ils
     text: ils/elles <radical>ent
-    sense: troisième personne du pluriel au subjonctif présent d'un verbe à un seul
-      radical
+    sense: troisième personne du pluriel au subjonctif présent d'un verbe à un seul radical
     construction: fr.subject-verb-preposed
     subj: <PRON|NOUN|PROPN>
     verb: <VERB, Mood=Sub, Person=3, Number=Plur, lemma_regex!=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer|être|avoir|faire|pouvoir|savoir|aller|vouloir|valoir|falloir)$/>
@@ -2548,27 +2274,23 @@ concept_sets:
   skill:
     type: morphology
     name: Former le subjonctif présent des verbes à deux radicaux
-  description: Prendre le radical de ils au présent pour je, tu, il/elle/on et ils/elles,
-    mais celui de nous au présent pour nous et vous.
+  description: Prendre le radical de ils au présent pour je, tu, il/elle/on et ils/elles, mais celui de nous au présent pour nous et vous.
   concepts:
   - id: subj-two-je
     text: je <radical d'ils>e
-    sense: première personne du singulier au subjonctif présent d'un verbe à deux
-      radicaux
+    sense: première personne du singulier au subjonctif présent d'un verbe à deux radicaux
     construction: fr.subject-verb-preposed
     subj: <PRON, lemma=je>
     verb: <VERB, Mood=Sub, Person=1, Number=Sing, lemma_regex=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer)$/>
   - id: subj-two-tu
     text: tu <radical d'ils>es
-    sense: deuxième personne du singulier au subjonctif présent d'un verbe à deux
-      radicaux
+    sense: deuxième personne du singulier au subjonctif présent d'un verbe à deux radicaux
     construction: fr.subject-verb-preposed
     subj: <PRON, lemma=tu>
     verb: <VERB, Mood=Sub, Person=2, Number=Sing, lemma_regex=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer)$/>
   - id: subj-two-il
     text: il/elle/on <radical d'ils>e
-    sense: troisième personne du singulier au subjonctif présent d'un verbe à deux
-      radicaux
+    sense: troisième personne du singulier au subjonctif présent d'un verbe à deux radicaux
     construction: fr.subject-verb-preposed
     subj: <PRON|NOUN|PROPN>
     verb: <VERB, Mood=Sub, Person=3, Number=Sing, lemma_regex=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer)$/>
@@ -2734,3 +2456,89 @@ concept_sets:
     construction: fr.subject-verb-preposed
     subj: <PRON|NOUN|PROPN>
     verb: <VERB|AUX, lemma=pouvoir, Mood=Sub, Person=3, Number=Plur>
+- name: Former le conditionnel présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Former le conditionnel présent
+  concepts:
+  - id: fr-b1-conditionnel-present
+    text: <sujet> <verbe au conditionnel présent>
+    sense: exprimer un souhait poli ou une action envisagée à l'aide du conditionnel présent
+    pattern: verb -[nsubj]-> subj; subj << verb; ! verb -[mark]-> _
+    subj: <NOUN|PROPN|PRON>
+    verb: <VERB, Mood=Cnd, Tense=Pres, VerbForm=Fin>
+    practice:
+    - subj
+    - verb
+    slots:
+      sujet: subj
+      verbe au conditionnel présent: verb
+    aliases:
+    - conditionnel-présent-et-hypothèses-6aadd31905.fr-b1-conditionnel-present
+- name: Former le plus-que-parfait avec avoir ou être
+  kind: skill
+  skill:
+    type: morphology
+    name: Former le plus-que-parfait avec avoir ou être
+  concepts:
+  - id: fr-b1-plus-que-parfait-avoir
+    text: <sujet> avais/avait/avions <participe passé>
+    sense: situer un fait accompli avant un autre moment du passé avec l'auxiliaire avoir à l'imparfait et le participe passé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avais_a; subj << avais_a; avais_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avait_a; subj << avait_a; avait_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avions_a; subj << avions_a; avions_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> aviez_a; subj << aviez_a; aviez_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> avaient_a; subj << avaient_a; avaient_a << verb
+    subj: <NOUN|PROPN|PRON>
+    avais_a: avais
+    avait_a: avait
+    avions_a: avions
+    aviez_a: aviez
+    avaient_a: avaient
+    verb: <VERB, VerbForm=Part>
+    practice:
+    - subj
+    - avais_a
+    - avait_a
+    - avions_a
+    - aviez_a
+    - avaient_a
+    - verb
+    slots:
+      sujet: subj
+      participe passé: verb
+    aliases:
+    - plus-que-parfait-et-antériorité-511fe7998a.fr-b1-plus-que-parfait-avoir
+  - id: fr-b1-plus-que-parfait-etre
+    text: <sujet> étais/était/étaient <participe passé>
+    sense: situer un déplacement ou changement d'état antérieur dans le passé avec l'auxiliaire être à l'imparfait et le participe passé accordé
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etais_a; subj << etais_a; etais_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etait_a; subj << etait_a; etait_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etions_a; subj << etions_a; etions_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etiez_a; subj << etiez_a; etiez_a << verb
+      - verb -[nsubj]-> subj; verb -[aux:tense|aux]-> etaient_a; subj << etaient_a; etaient_a << verb
+    subj: <NOUN|PROPN|PRON>
+    etais_a: étais
+    etait_a: était
+    etions_a: étions
+    etiez_a: étiez
+    etaient_a: étaient
+    verb: <VERB, VerbForm=Part>
+    practice:
+    - subj
+    - etais_a
+    - etait_a
+    - etions_a
+    - etiez_a
+    - etaient_a
+    - verb
+    slots:
+      sujet: subj
+      participe passé: verb
+    aliases:
+    - plus-que-parfait-et-antériorité-511fe7998a.fr-b1-plus-que-parfait-etre
