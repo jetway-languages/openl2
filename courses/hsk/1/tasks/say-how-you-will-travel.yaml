@@ -28,10 +28,6 @@ lessons:
     text: 我们坐出租车。
     annotated_text: '[我们](concept:我们)[坐](concept:坐)[出租车](concept:出租车)。'
   - type: utterance
-    id: ex_1d7b71c9
-    text: 我喜欢坐飞机。
-    annotated_text: '[我](concept:我)[喜欢](concept:喜欢)[坐](concept:坐)[飞机](concept:飞机)。'
-  - type: utterance
     id: ex_5cbc19a8
     text: 我们可以坐火车去北京。
     annotated_text: '[我们](concept:我们)[可以[坐](concept:坐)[火车](concept:火车)[去](concept:去)[北京](concept:北京)](concept:zh-concept-16)。'
@@ -50,14 +46,6 @@ lessons:
     text: 我现在能去北京了。
     annotated_text: '[[我](concept:我)[现在](concept:现在)[能[去](concept:去)[北京](concept:北京)](concept:zh-concept-15)了](concept:zh-concept-5)。'
   - type: utterance
-    id: ex_hsk1_travel_air
-    text: 我坐飞机去。
-    annotated_text: '[我](concept:我)[坐](concept:坐)[飞机](concept:飞机)[去](concept:去)。'
-  - type: utterance
-    id: ex_hsk1_travel_rail
-    text: 可以坐火车。
-    annotated_text: '[可以[坐](concept:坐)[火车](concept:火车)](concept:zh-concept-16)。'
-  - type: utterance
     id: ex_hsk1_travel_taxi
     text: 明天我坐出租车。
     annotated_text: '[明天](concept:明天)[我](concept:我)[坐](concept:坐)[出租车](concept:出租车)。'
@@ -69,6 +57,12 @@ lessons:
     id: ex_hsk1_come_tomorrow
     text: 我明天来。
     annotated_text: '[我](concept:我)[明天](concept:明天)[来](concept:来)。'
+  - type: utterance
+    id: ex_1f0bf7b55d5d
+    annotated_text: '[你](concept:你)[明天](concept:明天)[能[来](concept:来)](concept:zh-concept-15)[吗](concept:吗)？'
+  - type: utterance
+    id: ex_be37231ed3d3
+    annotated_text: '[[我](concept:我)[现在](concept:现在)[能[坐](concept:坐)[火车](concept:火车)[去](concept:去)[上海](concept:shanghai-city)](concept:zh-concept-15)了](concept:zh-concept-5)。'
 - type: perform
   modalities:
   - listening_speaking
@@ -100,3 +94,36 @@ lessons:
     - role: learner
       expect: 我明天来。
       expect_annotated_text: '[我](concept:我)[明天](concept:明天)[来](concept:来)。'
+- type: listening
+  name: train-or-plane
+  title: 去上海
+  introduction: Listen for how each person will get to Shanghai.
+  speakers:
+  - id: a
+    name: 李月
+    voice_gender: female
+  - id: b
+    name: 王明
+    voice_gender: male
+  cues:
+  - id: train-or-plane-1
+    speaker: a
+    annotated_text: '[我](concept:我)[明天](concept:明天)[坐](concept:坐)[火车](concept:火车)[去](concept:去)[上海](concept:shanghai-city)。[[你](concept:你)呢](concept:zh-concept-2)？'
+  - id: train-or-plane-2
+    speaker: b
+    annotated_text: '[我](concept:我)[也](concept:也)[去](concept:去)[上海](concept:shanghai-city)。[我](concept:我)[坐](concept:坐)[飞机](concept:飞机)[去](concept:去)。'
+  - id: train-or-plane-3
+    speaker: a
+    annotated_text: '[你](concept:你)[上午](concept:上午)[去](concept:去)[吗](concept:吗)？'
+  - id: train-or-plane-4
+    speaker: b
+    annotated_text: '[不](concept:不)，[我](concept:我)[下午](concept:下午)[去](concept:去)。'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: How will the first speaker travel?
+    reference_answer: By train.
+  - question_language: instruction
+    response_language: instruction
+    question: When will the person taking the plane leave?
+    reference_answer: In the afternoon.

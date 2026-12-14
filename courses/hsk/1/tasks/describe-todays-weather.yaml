@@ -2,6 +2,7 @@ task: hsk.1.zh-cn.describe-todays-weather
 outcome: describe local weather and ask about the weather in another city
 level_outcome_refs:
 - weather
+- supported-everyday-reading
 register: informal
 lessons:
 - type: core
@@ -51,8 +52,7 @@ lessons:
     annotated_text: '[今天](concept:今天)[很[冷](concept:冷)](concept:zh-concept-21)。'
   - type: utterance
     id: ex_hsk1_weather_rain
-    text: 下雨。
-    annotated_text: '[下雨](concept:下雨)。'
+    annotated_text: '[明天](concept:明天)[上海](concept:shanghai-city)[下雨](concept:下雨)[吗](concept:吗)？'
   - type: utterance
     id: ex_hsk1_weather_question
     text: 上海天气怎么样？
@@ -66,26 +66,41 @@ lessons:
   - listening_speaking
   scenario:
     title: 打电话聊天气
-    setting: You are in Beijing, speaking to a friend in Shanghai about the weather.
+    setting: You’re in Beijing. It’s hot and raining. A friend in Shanghai calls. Find out what the weather is like there.
     turns:
     - role: partner
-      text: 北京天气怎么样？
       annotated_text: '[[北京](concept:北京)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
     - role: learner
-      expect: 北京很热，还下雨。
-      expect_annotated_text: '[北京](concept:北京)[很[热](concept:热)](concept:zh-concept-21)，[还](concept:还)[下雨](concept:下雨)。'
+      expect_annotated_text: '[北京](concept:北京)[很[热](concept:热)](concept:zh-concept-21)，[还](concept:还)[下雨](concept:下雨)。[[上海](concept:shanghai-city)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
     - role: partner
-      text: 上海不下雨。
-      annotated_text: '[上海](concept:shanghai-city)[不](concept:不)[下雨](concept:下雨)。'
-    - role: learner
-      expect: 上海天气怎么样？
-      expect_annotated_text: '[[上海](concept:shanghai-city)[天气](concept:天气)怎么样](concept:zh-concept-24)？'
-    - role: partner
-      text: 上海很冷。
       annotated_text: '[上海](concept:shanghai-city)[很[冷](concept:冷)](concept:zh-concept-21)。'
     - role: learner
-      expect: 你现在冷吗？
-      expect_annotated_text: '[你](concept:你)[现在](concept:现在)[冷](concept:冷)[吗](concept:吗)？'
+      expect_annotated_text: '[上海](concept:shanghai-city)[也](concept:也)[下雨](concept:下雨)[吗](concept:吗)？'
     - role: partner
-      text: 我现在不冷。
-      annotated_text: '[我](concept:我)[现在](concept:现在)[不](concept:不)[冷](concept:冷)。'
+      annotated_text: '[不](concept:不)[下雨](concept:下雨)。'
+- type: reading
+  name: weather-message
+  title: 两地天气
+  instructions: Read this short forecast to decide which city will get rain.
+  passage:
+    annotated_text: '[明天](concept:明天)：[北京](concept:北京)，[上午](concept:上午)[冷](concept:冷)，[下午](concept:下午)[下雨](concept:下雨)。[上海](concept:shanghai-city)，[上午](concept:上午)[下雨](concept:下雨)，[下午](concept:下午)[不](concept:不)[下雨](concept:下雨)。'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: weather-message-1
+    question:
+      text: Where is rain expected in the morning?
+      concept_occurrences: []
+    reference_answer:
+      text: Shanghai.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: weather-message-2
+    question:
+      text: When is it expected to rain in Beijing?
+      concept_occurrences: []
+    reference_answer:
+      text: In the afternoon.
+      concept_occurrences: []

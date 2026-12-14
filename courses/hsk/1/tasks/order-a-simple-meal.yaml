@@ -1,5 +1,5 @@
 task: hsk.1.zh-cn.order-a-simple-meal
-outcome: order a simple meal and state a food preference
+outcome: check where you can eat and order breakfast
 level_outcome_refs:
 - food-and-meals
 register: informal
@@ -25,19 +25,16 @@ lessons:
     annotated_text: '[我](concept:我)[要[一](concept:一)[个](concept:个)[鸡蛋](concept:鸡蛋)](concept:zh-concept-13)。'
   - type: utterance
     id: ex_eef7ec14
-    text: 我喜欢喝牛奶。
-    annotated_text: '[我](concept:我)[喜欢](concept:喜欢)[喝](concept:喝)[牛奶](concept:牛奶)。'
+    annotated_text: '[你](concept:你)[喜欢](concept:喜欢)[吃](concept:吃)[什么](concept:什么)[菜](concept:菜)？'
   - type: utterance
     id: ex_de619830
-    text: 一个鸡蛋。
-    annotated_text: '[一](concept:一)[个](concept:个)[鸡蛋](concept:鸡蛋)。'
+    annotated_text: '[你](concept:你)[要[鸡蛋](concept:鸡蛋)](concept:zh-concept-13)[吗](concept:吗)？'
   - type: presentation
     presentation_concepts:
     - zh-concept-16
     id: ex_hsk1_permission_eat
-    explanation: '`可以` says an action is allowed or possible. `可以喝水` means “you can drink water.”'
-    text: 可以喝水。
-    annotated_text: '[可以[喝](concept:喝)[水](concept:水)](concept:zh-concept-16)。'
+    explanation: '`可以` before an action asks for permission or checks what is possible. `我可以在这儿吃饭吗？` asks if you can eat here.'
+    annotated_text: '[我](concept:我)[可以[在[这儿](concept:这儿)](concept:zh-concept-7)[吃](concept:吃)[饭](concept:饭)](concept:zh-concept-16)[吗](concept:吗)？'
   - type: utterance
     id: ex_a7ebd8e1
     text: 我们吃饭。
@@ -54,35 +51,34 @@ lessons:
     id: ex_7331dd05
     text: 我吃米饭。
     annotated_text: '[我](concept:我)[吃](concept:吃)[米饭](concept:米饭)。'
+  - type: utterance
+    id: ex_29c7922d9a17
+    annotated_text: '[我](concept:我)[可以[要[一](concept:一)[个](concept:个)[苹果](concept:苹果)](concept:zh-concept-13)](concept:zh-concept-16)[吗](concept:吗)？'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
-    title: 点早饭
-    setting: At a small breakfast shop, ask for milk and an egg, then add water.
+    title: 吃早饭
+    setting: Ask if you can have breakfast here. Order milk and one egg.
     turns:
     - role: server
-      text: 你想喝什么？
-      annotated_text: '[你](concept:你)[想[喝](concept:喝)[什么](concept:什么)](concept:zh-concept-12)？'
+      annotated_text: '[[你](concept:你)好](concept:hsk-greeting)！'
     - role: learner
-      expect: 我可以喝牛奶吗？
-      expect_annotated_text: '[我](concept:我)[可以[喝](concept:喝)[牛奶](concept:牛奶)](concept:zh-concept-16)[吗](concept:吗)？'
+      expect_annotated_text: '[我](concept:我)[可以[在[这儿](concept:这儿)](concept:zh-concept-7)[吃](concept:吃)[饭](concept:饭)](concept:zh-concept-16)[吗](concept:吗)？'
     - role: server
-      text: 可以喝牛奶。你想吃什么？
-      annotated_text: '[可以[喝](concept:喝)[牛奶](concept:牛奶)](concept:zh-concept-16)。[你](concept:你)[想[吃](concept:吃)[什么](concept:什么)](concept:zh-concept-12)？'
+      annotated_text: '[可以[在[这儿](concept:这儿)](concept:zh-concept-7)[吃](concept:吃)](concept:zh-concept-16)。[你](concept:你)[想[喝](concept:喝)[什么](concept:什么)](concept:zh-concept-12)？'
     - role: learner
-      expect: 我喜欢鸡蛋。我要一个鸡蛋。
-      expect_annotated_text: '[我](concept:我)[喜欢](concept:喜欢)[鸡蛋](concept:鸡蛋)。[我](concept:我)[要[一](concept:一)[个](concept:个)[鸡蛋](concept:鸡蛋)](concept:zh-concept-13)。'
+      expect_annotated_text: '[我](concept:我)[要[牛奶](concept:牛奶)](concept:zh-concept-13)。'
     - role: server
-      text: 你还想喝什么？
-      annotated_text: '[你](concept:你)[还](concept:还)[想[喝](concept:喝)[什么](concept:什么)](concept:zh-concept-12)？'
+      annotated_text: '[吃](concept:吃)[什么](concept:什么)？'
     - role: learner
-      expect: 请给我水。
-      expect_annotated_text: '[请](concept:请)[给](concept:给-交付)[我](concept:我)[水](concept:水)。'
+      expect_annotated_text: '[请](concept:请)[给](concept:给-交付)[我](concept:我)[一](concept:一)[个](concept:个)[鸡蛋](concept:鸡蛋)。'
+    - role: server
+      annotated_text: '[好](concept:好-2)。'
 - type: listening
   name: cafe-meal-order
   title: 在饭店点菜
-  introduction: Listen to a short exchange at a small restaurant. Notice what the customer asks to drink and eat.
+  introduction: Listen to a customer ordering lunch. What will the server bring?
   speakers:
   - id: server
     name: 服务员
@@ -93,26 +89,22 @@ lessons:
   cues:
   - id: hsk1-meal-listen-1
     speaker: server
-    text: 你好！你想喝什么？
     annotated_text: '[[你](concept:你)好](concept:hsk-greeting)！[你](concept:你)[想[喝](concept:喝)[什么](concept:什么)](concept:zh-concept-12)？'
   - id: hsk1-meal-listen-2
     speaker: customer
-    text: 我可以喝牛奶吗？
-    annotated_text: '[我](concept:我)[可以[喝](concept:喝)[牛奶](concept:牛奶)](concept:zh-concept-16)[吗](concept:吗)？'
+    annotated_text: '[请](concept:请)[给](concept:给-交付)[我](concept:我)[水](concept:水)。'
   - id: hsk1-meal-listen-3
     speaker: server
-    text: 好，你想吃什么？
-    annotated_text: '[好](concept:好-2)，[你](concept:你)[想[吃](concept:吃)[什么](concept:什么)](concept:zh-concept-12)？'
+    annotated_text: '[好](concept:好-2)。[你](concept:你)[想[吃](concept:吃)[什么](concept:什么)](concept:zh-concept-12)？'
   - id: hsk1-meal-listen-4
     speaker: customer
-    text: 我喜欢鸡蛋，我要一个鸡蛋。
-    annotated_text: '[我](concept:我)[喜欢](concept:喜欢)[鸡蛋](concept:鸡蛋)，[我](concept:我)[要[一](concept:一)[个](concept:个)[鸡蛋](concept:鸡蛋)](concept:zh-concept-13)。'
+    annotated_text: '[我](concept:我)[要[[米饭](concept:米饭)和[鸡蛋](concept:鸡蛋)](concept:zh-concept-4)](concept:zh-concept-13)。'
   comprehension_questions:
   - question_language: instruction
     response_language: instruction
-    question: What does Wang Ming ask to drink?
-    reference_answer: Milk.
+    question: What drink does the customer ask for?
+    reference_answer: Water.
   - question_language: instruction
     response_language: instruction
-    question: What does he order to eat?
-    reference_answer: One egg.
+    question: Which two foods does the customer order?
+    reference_answer: Rice and eggs.

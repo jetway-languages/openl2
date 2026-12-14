@@ -2,6 +2,7 @@ task: hsk.1.zh-cn.describe-positions-and-nearby-places
 outcome: describe where objects and places are located relative to each other
 level_outcome_refs:
 - places-and-surroundings
+- supported-everyday-reading
 register: informal
 lessons:
 - type: core
@@ -39,24 +40,46 @@ lessons:
     annotated_text: '[手机](concept:手机)[在[外边](concept:外边)](concept:zh-concept-7)。'
   - type: utterance
     id: ex_7d03bdd4
-    text: 在桌子下。
-    annotated_text: '[在[桌子](concept:桌子)[下](concept:下)](concept:zh-concept-7)。'
+    annotated_text: '[[我](concept:我)的[杯子](concept:杯子)](concept:zh-concept-10)[在[桌子](concept:桌子)[下](concept:下)](concept:zh-concept-7)。'
+  - type: utterance
+    id: ex_025569dab570
+    annotated_text: '[电脑](concept:电脑)[在[房间](concept:房间)[里](concept:里)](concept:zh-concept-7)。'
+  - type: utterance
+    id: ex_44d78ab757f8
+    annotated_text: '[商店](concept:商店)[在[饭店](concept:饭店)[前](concept:前)[边](concept:边)](concept:zh-concept-7)[吗](concept:吗)？'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: 在里边还是外边
-    setting: Ask and say whether an item or person is inside, outside, in front, or behind.
+    setting: Meet a friend outside a restaurant. You’re in front, and there’s a shop behind it. If your friend is by the shop, offer to go there.
     turns:
     - role: friend
-      text: 房间里有我杯子吗？
-      annotated_text: '[房间](concept:房间)[里](concept:里)[有](concept:有)[我](concept:我)[杯子](concept:杯子)[吗](concept:吗)？'
+      annotated_text: '[你](concept:你)[在[饭店](concept:饭店)[里](concept:里)](concept:zh-concept-7)[吗](concept:吗)？'
     - role: learner
-      expect: 房间里有，外边没有。
-      expect_annotated_text: '[房间](concept:房间)[里](concept:里)[有](concept:有)，[外边](concept:外边)[没有](concept:没有)。'
+      expect_annotated_text: '[我](concept:我)[在[外边](concept:外边)](concept:zh-concept-7)，[在[饭店](concept:饭店)[前](concept:前)[边](concept:边)](concept:zh-concept-7)。[[你](concept:你)呢](concept:zh-concept-2)？'
     - role: friend
-      text: 你在房间里吗？
-      annotated_text: '[你](concept:你)[在[房间](concept:房间)[里](concept:里)](concept:zh-concept-7)[吗](concept:吗)？'
+      annotated_text: '[我](concept:我)[在[饭店](concept:饭店)[后](concept:后)[边](concept:边)](concept:zh-concept-7)。'
     - role: learner
-      expect: 我在外边，商店在饭店后边。
-      expect_annotated_text: '[我](concept:我)[在[外边](concept:外边)](concept:zh-concept-7)，[商店](concept:商店)[在[饭店](concept:饭店)[后](concept:后)[边](concept:边)](concept:zh-concept-7)。'
+      expect_annotated_text: '[商店](concept:商店)[也](concept:也)[在[那边](concept:那边)](concept:zh-concept-7)[吗](concept:吗)？'
+    - role: friend
+      annotated_text: '[是](concept:是)。'
+    - role: learner
+      expect_annotated_text: '[我](concept:我)[去](concept:去)[商店](concept:商店)。'
+- type: reading
+  name: shop-sign
+  title: 商店的位置
+  instructions: Read the directions on a sign to find the shop.
+  passage:
+    annotated_text: '[饭店](concept:饭店)[在[这边](concept:这边)](concept:zh-concept-7)。[商店](concept:商店)[在[饭店](concept:饭店)[后](concept:后)[边](concept:边)](concept:zh-concept-7)。'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: shop-sign-1
+    question:
+      text: You are standing in front of the restaurant. Where is the shop?
+      concept_occurrences: []
+    reference_answer:
+      text: Behind the restaurant.
+      concept_occurrences: []

@@ -1,7 +1,8 @@
 task: hsk.1.zh-cn.introduce-self-and-home-country
-outcome: introduce yourself by name and nationality, and identify a classmate's nationality
+outcome: introduce yourself and ask where a classmate is from
 level_outcome_refs:
 - personal-information
+- supported-everyday-reading
 register: informal
 lessons:
 - type: core
@@ -18,6 +19,13 @@ lessons:
   - type: utterance
     id: ex_385ca38d
     annotated_text: '[[我](concept:我)的[名字](concept:名字)](concept:zh-concept-10)[是](concept:是)[王明](concept:王明)。'
+  - type: presentation
+    presentation_concepts:
+    - 中国
+    - 人
+    id: ex_20212581943f
+    explanation: In `中国人`, `中国` means “China” and `人` means “person.” Together they describe someone from China.
+    annotated_text: '[李月](concept:李月)[是](concept:是)[中国](concept:中国)[人](concept:人)。'
   - type: utterance
     id: ex_674c9c34
     annotated_text: '[我](concept:我)[是](concept:是)[中国](concept:中国)[人](concept:人)。'
@@ -27,7 +35,7 @@ lessons:
     - 国
     - zh-mingci-xiushi
     id: ex_577a8669
-    explanation: '`哪` asks “which.” `国` means “country,” so `哪国人` asks which country someone is from.'
+    explanation: '`哪国人` asks where someone is from. Put the country before `人` (person), as in `中国人` (Chinese). Replace the country with `哪国` (which country) to ask the question.'
     annotated_text: '[你](concept:你)[是](concept:是)[哪](concept:哪)[国](concept:国)[人](concept:人)？'
   - type: presentation
     presentation_concepts:
@@ -35,26 +43,56 @@ lessons:
     id: ex_hsk1_she_nationality_recall
     explanation: '`她` means “she” (`tā`).'
     annotated_text: '[她](concept:她)[是](concept:是)[中国](concept:中国)[人](concept:人)。'
+  - type: utterance
+    id: ex_6b57ba6e6f74
+    annotated_text: '[她](concept:她)[是](concept:是)[哪](concept:哪)[国](concept:国)[人](concept:人)？'
+  - type: utterance
+    id: ex_53444d197a42
+    annotated_text: '[[她](concept:她)的[名字](concept:名字)](concept:zh-concept-10)[是](concept:是)[李月](concept:李月)。'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: 介绍名字和国籍
-    setting: You are Wang Ming, a student from China. You meet Li Wen and show a photo of your female classmate, who is also from China.
+    setting: You’re Wang Ming from China. Introduce yourself to Li Wen. Find out where Li Yue, a classmate in a photo, comes from.
     turns:
     - role: classmate
       annotated_text: '[我](concept:我)[叫](concept:叫)[李文](concept:李文)，[[你](concept:你)呢](concept:zh-concept-2)？'
     - role: learner
-      expect_annotated_text: '[[我](concept:我)的[名字](concept:名字)](concept:zh-concept-10)[是](concept:是)[王明](concept:王明)。'
+      expect_annotated_text: '[我](concept:我)[叫](concept:叫)[王明](concept:王明)。'
     - role: classmate
       annotated_text: '[你](concept:你)[是](concept:是)[哪](concept:哪)[国](concept:国)[人](concept:人)？'
     - role: learner
       expect_annotated_text: '[我](concept:我)[是](concept:是)[中国](concept:中国)[人](concept:人)。'
     - role: classmate
-      annotated_text: '[[她](concept:她)呢](concept:zh-concept-2)？'
+      annotated_text: '[这](concept:这)[是](concept:是)[[我](concept:我)的[同学](concept:同学)](concept:zh-concept-10)[李月](concept:李月)。'
     - role: learner
-      expect_annotated_text: '[她](concept:她)[是](concept:是)[中国](concept:中国)[人](concept:人)。'
+      expect_annotated_text: '[她](concept:她)[是](concept:是)[哪](concept:哪)[国](concept:国)[人](concept:人)？'
     - role: classmate
-      annotated_text: '[很高兴认识你](concept:很高兴认识你)。'
-    - role: learner
-      expect_annotated_text: '[很高兴认识你](concept:很高兴认识你)。'
+      annotated_text: '[她](concept:她)[也](concept:也)[是](concept:是)[中国](concept:中国)[人](concept:人)。'
+- type: reading
+  name: class-card
+  title: 新同学
+  instructions: Read the short profile. Find out who is introducing herself and who her friend is.
+  passage:
+    annotated_text: '[我](concept:我)[叫](concept:叫)[李月](concept:李月)。[我](concept:我)[是](concept:是)[中国](concept:中国)[人](concept:人)。[王明](concept:王明)[是](concept:是)[[我](concept:我)的[朋友](concept:朋友)](concept:zh-concept-10)。'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: class-card-1
+    question:
+      text: Who wrote the profile?
+      concept_occurrences: []
+    reference_answer:
+      text: Li Yue.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: class-card-2
+    question:
+      text: How does she describe Wang Ming?
+      concept_occurrences: []
+    reference_answer:
+      text: He is her friend.
+      concept_occurrences: []

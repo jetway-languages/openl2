@@ -1,11 +1,11 @@
 task: hsk.1.zh-cn.talk-about-times-of-day
-outcome: ask and say what part of the day it is and when you are free
+outcome: agree on a time of day to meet a classmate
 level_outcome_refs:
 - event-information
 register: informal
 lessons:
 - type: core
-  title: 练习：上午
+  title: 明天上午你有时间吗？
   concepts:
   - 上午
   - 中午
@@ -19,7 +19,7 @@ lessons:
     presentation_concepts:
     - 上午
     id: ex_abea2491
-    explanation: '`早上` (early morning), `上午` (late morning), `中午` (noon), `下午` (afternoon), and `晚上` (evening) name the parts of the day.'
+    explanation: '`上午` means the morning before noon. `早上` usually refers to the early morning. Put either one before the activity or clock time.'
     annotated_text: '[上午](concept:上午)[我](concept:我)[有](concept:有)[时间](concept:时间)。'
   - type: utterance
     id: ex_f3ecdc41
@@ -32,30 +32,70 @@ lessons:
     - 现在
     - 晚
     id: ex_f4d0ab7a
-    explanation: '`现在` means "now" and `晚` means "late".'
+    explanation: '`现在` means “now.” Use `晚` for “late” and `晚上` for “evening.”'
     annotated_text: '[现在](concept:现在)[很[晚](concept:晚)](concept:zh-concept-21)。'
   - type: utterance
     id: ex_5b88db24
-    annotated_text: '[晚上](concept:晚上)[我](concept:我)[有](concept:有)[时间](concept:时间)。'
+    annotated_text: '[今天](concept:今天)[晚上](concept:晚上)[见](concept:见)！'
   - type: utterance
     id: ex_0758c219
-    annotated_text: '[早上](concept:早上)[我](concept:我)[有](concept:有)[时间](concept:时间)。'
+    annotated_text: '[明天](concept:明天)[早上](concept:早上)[见](concept:见)。'
+  - type: utterance
+    id: ex_622fafc8fce9
+    annotated_text: '[现在](concept:现在)[[三](concept:三)点](concept:zh-concept)[吗](concept:吗)？'
+  - type: utterance
+    id: ex_12f9b61d7392
+    annotated_text: '[明天](concept:明天)[上午](concept:上午)[你](concept:你)[有](concept:有)[时间](concept:时间)[吗](concept:吗)？'
+  - type: utterance
+    id: ex_b0950809e124
+    annotated_text: '[现在](concept:现在)[不](concept:不)[晚](concept:晚)。'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
-    title: 什么时候忙
-    setting: Ask a classmate whether they are busy in the morning or evening.
+    title: 明天见面
+    setting: Your classmate wants to meet. It’s late now. You’re free tomorrow morning and can meet at noon.
     turns:
     - role: friend
-      text: 你现在有时间吗？
       annotated_text: '[你](concept:你)[现在](concept:现在)[有](concept:有)[时间](concept:时间)[吗](concept:吗)？'
     - role: learner
-      expect: 现在很晚，我上午有时间。
-      expect_annotated_text: '[现在](concept:现在)[很[晚](concept:晚)](concept:zh-concept-21)，[我](concept:我)[上午](concept:上午)[有](concept:有)[时间](concept:时间)。'
+      expect_annotated_text: '[现在](concept:现在)[很[晚](concept:晚)](concept:zh-concept-21)。[明天](concept:明天)[上午](concept:上午)[你](concept:你)[有](concept:有)[时间](concept:时间)[吗](concept:吗)？'
     - role: friend
-      text: 你下午有时间吗？
-      annotated_text: '[你](concept:你)[下午](concept:下午)[有](concept:有)[时间](concept:时间)[吗](concept:吗)？'
+      annotated_text: '[明天](concept:明天)[上午](concept:上午)？[我](concept:我)[中午](concept:中午)[有](concept:有)[时间](concept:时间)。'
     - role: learner
-      expect: 我下午有时间，晚上也有时间。
-      expect_annotated_text: '[我](concept:我)[下午](concept:下午)[有](concept:有)[时间](concept:时间)，[晚上](concept:晚上)[也](concept:也)[有](concept:有)[时间](concept:时间)。'
+      expect_annotated_text: '[中午](concept:中午)[见](concept:见)！'
+    - role: friend
+      annotated_text: '[明天](concept:明天)[见](concept:见)！'
+- type: listening
+  name: meet-tomorrow
+  title: 约时间
+  introduction: Listen for the time both classmates agree to meet.
+  speakers:
+  - id: a
+    name: 李月
+    voice_gender: female
+  - id: b
+    name: 王明
+    voice_gender: male
+  cues:
+  - id: meet-tomorrow-1
+    speaker: a
+    annotated_text: '[今天](concept:今天)[下午](concept:下午)[你](concept:你)[有](concept:有)[时间](concept:时间)[吗](concept:吗)？'
+  - id: meet-tomorrow-2
+    speaker: b
+    annotated_text: '[我](concept:我)[明天](concept:明天)[有](concept:有)[时间](concept:时间)。'
+  - id: meet-tomorrow-3
+    speaker: a
+    annotated_text: '[明天](concept:明天)[[三](concept:三)点](concept:zh-concept)？'
+  - id: meet-tomorrow-4
+    speaker: b
+    annotated_text: '[明天](concept:明天)[下午](concept:下午)[[三](concept:三)点](concept:zh-concept)[见](concept:见)！'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Which day do they agree on?
+    reference_answer: Tomorrow.
+  - question_language: instruction
+    response_language: instruction
+    question: At what time?
+    reference_answer: Three in the afternoon.

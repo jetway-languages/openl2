@@ -1,0 +1,94 @@
+task: hsk.1.zh-cn.compare-prices-in-yuan
+outcome: ask a seller about two prices and choose a phone within budget
+level_outcome_refs:
+- shopping
+- item-information
+- supported-everyday-reading
+register: informal
+lessons:
+- type: core
+  title: 你们卖电脑吗？
+  concepts:
+  - 百
+  - 千
+  - 元
+  - 卖
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - 千
+    - 元
+    id: ex_d4983620a7c5
+    explanation: '`千` means “thousand.” Prices are written in `元` (yuan). In conversation you can say `块` for the same amount.'
+    annotated_text: '[这个](concept:这个)[手机](concept:手机)[一](concept:一)[千](concept:千)[元](concept:元)。'
+  - type: presentation
+    presentation_concepts:
+    - 百
+    id: ex_926e2a1b0fb7
+    explanation: Put a number before `百` (hundred). `五百元` is 500 yuan.
+    annotated_text: '[那个](concept:那个)[手机](concept:手机)[五](concept:五)[百](concept:百)[元](concept:元)。'
+  - type: presentation
+    presentation_concepts:
+    - 卖
+    id: ex_f808e33e78ba
+    explanation: The shop sells (`卖`, mài) and the customer buys (`买`, mǎi). The tone changes the meaning.
+    annotated_text: '[你们](concept:你们)[卖](concept:卖)[电脑](concept:电脑)[吗](concept:吗)？'
+  - type: utterance
+    id: ex_a16b3deb66cf
+    annotated_text: '[你们](concept:你们)[卖](concept:卖)[手机](concept:手机)[吗](concept:吗)？'
+  - type: utterance
+    id: ex_42de065c3828
+    annotated_text: '[这](concept:这)[本](concept:本)[书](concept:书)[一](concept:一)[百](concept:百)[元](concept:元)。'
+  - type: utterance
+    id: ex_1f2b17e1e589
+    annotated_text: '[这个](concept:这个)[电脑](concept:电脑)[三](concept:三)[千](concept:千)[块](concept:块)[钱](concept:钱)。'
+  - type: utterance
+    id: ex_f1667d882a0d
+    annotated_text: '[这个](concept:这个)[手机](concept:手机)[一](concept:一)[千](concept:千)[五](concept:五)[百](concept:百)[元](concept:元)。'
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: 买手机
+    setting: You want a phone for under a thousand yuan. Check what the shop sells and ask about another phone if the first is too expensive.
+    turns:
+    - role: learner
+      expect_annotated_text: '[[您](concept:您)好](concept:hsk-greeting)！[你们](concept:你们)[卖](concept:卖)[手机](concept:手机)[吗](concept:吗)？'
+    - role: clerk
+      annotated_text: '[卖](concept:卖)。[你](concept:你)[想[买](concept:买)[哪个](concept:哪个)](concept:zh-concept-12)？'
+    - role: learner
+      expect_annotated_text: '[这个](concept:这个)[多少](concept:多少)[钱](concept:钱)？'
+    - role: clerk
+      annotated_text: '[一](concept:一)[千](concept:千)[五](concept:五)[百](concept:百)[块](concept:块)。'
+    - role: learner
+      expect_annotated_text: '[太[贵](concept:贵)](concept:zh-concept-20)。[[那个](concept:那个)呢](concept:zh-concept-2)？'
+    - role: clerk
+      annotated_text: '[那个](concept:那个)[九](concept:九)[百](concept:百)[块](concept:块)。'
+    - role: learner
+      expect_annotated_text: '[好](concept:好-2)，[我](concept:我)[买](concept:买)[那个](concept:那个)。'
+- type: reading
+  name: price-card
+  title: 商店的价目表
+  instructions: Read the shop’s price list. Check what a friend can buy for 500 yuan.
+  passage:
+    annotated_text: '[手机](concept:手机)：[五](concept:五)[百](concept:百)[元](concept:元)。[电脑](concept:电脑)：[三](concept:三)[千](concept:千)[元](concept:元)。[杯子](concept:杯子)：[十](concept:十)[五](concept:五)[元](concept:元)。'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: price-card-1
+    question:
+      text: Which item costs exactly 500 yuan?
+      concept_occurrences: []
+    reference_answer:
+      text: The phone.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: price-card-2
+    question:
+      text: What is the price of the computer?
+      concept_occurrences: []
+    reference_answer:
+      text: 3,000 yuan.
+      concept_occurrences: []
