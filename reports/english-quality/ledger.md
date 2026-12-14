@@ -6,25 +6,63 @@ The outcome tables below use current positions. Retired rows point to
 the material that replaced them. Earlier batch notes record the decisions
 as they happened, including issues resolved in later batches.
 
-## Review status after the cloze preview change
+## A1 and A2 after the cloze preview change
 
-The judgments below predate the distinction between authored spans,
-inferred spans and projected blanks. The new walkthrough and target-fit
-rules change audit revisions. I confirmed the first English A1 task is
-stale and left the saved judgments intact. Rendering all 877 A1 Core
-exercises found 77 with a projected blank. During the next review, check
-which form the learner has to supply given a short French meaning cue.
-A projection alone cannot establish that a generated exercise works.
+The new preview in `5a785b8` changed how reviewers see a blank. I rendered
+all 182 tasks and 12 packs again. I compared them with the walkthroughs
+from the previous review, including the learner prompts, explanations,
+partner instructions and examples. The source material was unchanged.
+I checked the exchanges against their goals and the blanks against the
+intended decisions. All 3,547 annotation reviews had current analysis and
+no validation issues. The 194 new judgments match their saved revisions.
 
-## Follow-up on independent recall
+| What I checked | A1 | A2 |
+| --- | ---: | ---: |
+| Core and pack exercises | 893 | 1,375 |
+| Exercises with at least one projected blank | 77 | 158 |
+| Targets checked with an authored span | 384 | 483 |
+| Targets checked with an inferred span | 128 | 118 |
+| Targets checked with a projected blank | 31 | 53 |
 
-The original register and verification below describe the earlier walkthroughs.
+The last three rows count one candidate per target. The register shows
+which words I hid in brackets and the French cue I tried for all 84
+projections. The other trials cover short replies, word order and prompts
+that admit several answers. These are review notes. An application still
+chooses the actual blank, hint and acceptable answers.
+
+- A1 task 69 separates the price question from the plural verb. Hiding
+  *are* checks agreement. Hiding *are those blue shirts* after *How much*
+  also makes the learner put the verb before the subject.
+- A1 task 74 gives away *will* in the first half of a two-sentence
+  example. Separate utterances let the learner supply *will bring* or
+  *will eat*. In task 81, hiding the entire question “Are you working?”
+  leaves no context. “Where _____?” keeps the question word and elicits
+  *are you working*.
+- In A2 task 55, “Next to the library _____ the station” supplies the
+  order. Hide *is the station* to check whether the learner can name
+  the place after the verb. In task 66, both *which* and *that* work in
+  “the keys _____ open this door.” In task 67, English can also omit
+  the relative pronoun in “the room you visited.” Accept the alternatives
+  or specify the form being practised.
+- Twenty-one examples without local hint inputs revisit earlier targets.
+  For example, A2 task 77 uses *for six months* after task 50 practises
+  *for* with a duration. Task 84 uses *ten minutes to buy the tickets*
+  after task 18 practises *a book to read*. The earlier exercises and
+  the new local targets each have their own recall candidates.
+
+The review found a workable cloze for each of the 1,197 targets. The
+five short A1 replies still require a meaning cue or a partner turn.
+The register now includes those cues and counts the extra practice in
+A2 tasks 15 and 52. No lesson edits were needed. The [B1 ledger](b1-ledger.md)
+tracks work since the earlier review below.
+
+## Earlier review at `13d75bf`
+
 I reviewed the 182 A1 and A2 tasks and 12 vocabulary packs again with
 the revised renderer and audit rules. Each received a new judgment.
 
-The new review started at `13d75bf`. I checked all 12 B1 tasks and four
-packs against their rendered prompts, answers, examples and partner
-instructions. Gemini Neon also reviewed the walkthroughs. In Core, I
+I checked all 12 B1 tasks and four packs against their rendered prompts,
+answers, examples and partner instructions. Gemini Neon also reviewed the walkthroughs. In Core, I
 corrected three uses of the verb *drink* tagged as a beverage, gave the
 wait at the station a duration and corrected the cold-room example, the
 French causative note and two collocations. The new B1 judgments record
