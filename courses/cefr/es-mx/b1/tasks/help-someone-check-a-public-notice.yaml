@@ -32,6 +32,21 @@ lessons:
   - type: utterance
     id: ex_78ba925b
     annotated_text: ¿[La [cita](concept:cita)](concept:articulo-def-la)? [¿Me lo puede confirmar?](concept:me-puede-confirmar)
+  - type: utterance
+    id: ex_use_17_3
+    annotated_text: ¿[Dónde está [la [sucursal](concept:sucursal)](concept:articulo-def-la)](concept:donde-esta-referente)?
+  - type: utterance
+    id: ex_use_17_4
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [revisar](concept:revisar)](concept:necesitar-infinitivo) [el reglamento](concept:reglamento).'
+  - type: utterance
+    id: ex_use_17_5
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [confirmar](concept:confirmar)](concept:necesitar-infinitivo) [el trámite](concept:tramite).'
+  - type: utterance
+    id: ex_use_17_6
+    annotated_text: '[La publicidad](concept:publicidad) [no](concept:neg-no) [[es](concept:ser)](concept:es-presente) [clara](concept:claro-entendible).'
+  - type: utterance
+    id: ex_use_17_7
+    annotated_text: ¿[Puede](concept:poder) [confirmar](concept:confirmar) [la información](concept:informacion)?
 - type: reading
   name: verify-a-message-about-a-service
   title: ¿A qué sucursal se refiere?
@@ -86,34 +101,49 @@ lessons:
 - type: role_play
   role_play:
     title: Un aviso por verificar
-    setting: A neighbor found an unsigned message saying a service now requires an appointment. Clarify where to verify that information and tell them what the rule means.
+    setting: Your neighbor received an unsigned message about appointments. Compare it with the posted notice you just read. Use the branch name to explain where the appointment rule applies.
     character_name: Ana
     character_role: community center attendee
-    partner_instructions: Explain that the rule applies only to one branch. Distinguish a verified notice from an unsigned message and ask the learner to relay the distinction.
+    partner_instructions: You need to complete the procedure in Puebla. Mention the unsigned message and ask what the branch itself says. Check that the learner distinguishes the source and location before you make an appointment.
     register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    opening_question: Hay un mensaje. ¿Necesito una cita?
+    annotated_text: '[Hay [un [mensaje](concept:mensaje)](concept:articulo-ind-un)](concept:hay-referente). ¿[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [una [cita](concept:cita)](concept:articulo-ind-una)](concept:accion-objeto-directo)?'
     goals:
     - Distinguish the notice from the source that can confirm it.
     - Explain the rule and how it applies in this case.
     example_scenario:
-      setting: A neighbor found an unsigned message saying a service now requires an appointment. Clarify where to verify that information and tell them what the rule means.
+      title: ''
+      setting: Your neighbor received an unsigned message about appointments. Compare it with the posted notice you just read. Use the branch name to explain where the appointment rule applies.
       turns:
       - role: interlocutor
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
+        text: Hay un mensaje. ¿Necesito una cita?
+        annotated_text: '[Hay [un [mensaje](concept:mensaje)](concept:articulo-ind-un)](concept:hay-referente). ¿[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [una [cita](concept:cita)](concept:articulo-ind-una)](concept:accion-objeto-directo)?'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: Hay un [mensaje](concept:mensaje). [Necesito](concept:necesitar) [confirmar](concept:confirmar) [el aviso](concept:aviso).
+        expect: ¿Puebla?
+        expect_annotated_text: ¿[Puebla](concept:puebla-toponimo)?
+        concept_occurrences: []
+      - role: interlocutor
+        text: Sí. ¿Es correcto?
+        annotated_text: '[Sí](concept:afirm-si). [¿Es correcto?](concept:es-correcto)'
+        concept_occurrences: []
+      - role: learner
+        expect: El mensaje no confirma la sucursal. El aviso confirma la sucursal.
+        expect_annotated_text: '[El mensaje](concept:mensaje) [no](concept:neg-no) [confirma](concept:confirmar) [la sucursal](concept:sucursal). [El [aviso](concept:aviso)](concept:articulo-def-el) [confirma](concept:confirmar) [la sucursal](concept:sucursal).'
+        concept_occurrences: []
         achieved_goals:
         - Distinguish the notice from the source that can confirm it.
       - role: interlocutor
-        annotated_text: '[Tiene sentido.](concept:tiene-sentido) ¿[El reglamento](concept:reglamento)?'
+        text: ¿Necesito una cita?
+        annotated_text: ¿[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [una [cita](concept:cita)](concept:articulo-ind-una)](concept:accion-objeto-directo)?
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[El aviso](concept:aviso) [confirma](concept:confirmar) [la cita](concept:cita). [Sucursal](concept:sucursal): [Puebla](concept:puebla-toponimo).'
+        expect: Sí. Necesita una cita.
+        expect_annotated_text: '[Sí](concept:afirm-si). [[Necesita](concept:necesitar)](concept:presente-ar-tercera-singular) [una [cita](concept:cita)](concept:articulo-ind-una).'
+        concept_occurrences: []
         achieved_goals:
         - Explain the rule and how it applies in this case.
       - role: interlocutor
-        annotated_text: '[Por lo que entiendo](concept:por-lo-que-entiendo), [el trámite](concept:tramite) [necesita](concept:necesitar) [cita](concept:cita). [¿Es correcto?](concept:es-correcto)'
-      - role: learner
-        expect_annotated_text: '[El reglamento](concept:reglamento) [confirma](concept:confirmar) [el trámite](concept:tramite). [Podemos](concept:poder) [revisar](concept:revisar) [la información](concept:informacion).'
-      - role: interlocutor
-        annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar) [Que le vaya bien.](concept:que-le-vaya-bien)'
+        text: Muchas gracias.
+        annotated_text: '[Muchas gracias.](concept:muchas-gracias)'
+        concept_occurrences: []

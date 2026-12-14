@@ -45,40 +45,69 @@ lessons:
   - type: utterance
     id: ex_ea2fe0d8
     annotated_text: '[Perdón.](concept:perdon) [¿Con quién puedo hablar?](concept:con-quien-puedo-hablar)'
+  - type: utterance
+    id: ex_use_1_6
+    annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [un [reembolso](concept:reembolso)](concept:articulo-ind-un)](concept:accion-objeto-directo).'
+  - type: utterance
+    id: ex_use_1_7
+    annotated_text: '[Una disculpa.](concept:una-disculpa) ¿[Puede](concept:poder) [mostrar](concept:mostrar) [el comprobante](concept:comprobante)?'
 - type: role_play
   role_play:
     title: Un problema sin resolver
-    setting: The small appliance you bought yesterday has never worked. The store has already declined an exchange. You have the receipt and need another way to resolve the problem.
+    setting: The small appliance you bought yesterday has never worked. You have your receipt. Try to arrange an exchange and find out what else the store can do.
     character_name: Mariana
     character_role: service desk employee
-    partner_instructions: Ask what happened and, once the learner tells you, ask for the receipt. You can record a complaint but only the supervisor can approve a refund. Give that information when the learner asks what else they can do, and offer to call the supervisor this afternoon. Agree on how they will follow up.
+    partner_instructions: You cannot offer an exchange. Ask to see the receipt. Only the supervisor can authorize a refund. Offer to call this afternoon and agree on how to let the customer know.
     register: formal
-    opening_question: Buenos días.
-    annotated_text: '[Buenos días.](concept:buenos-dias)'
+    opening_question: Buenos días. ¿Qué pasó?
+    annotated_text: '[Buenos días.](concept:buenos-dias) [¿Qué pasó?](concept:que-paso)'
     goals:
-    - Describe the fault and mention the earlier exchange request.
+    - Describe the fault and ask for an exchange.
     - Find out whether a refund is possible and who can approve it.
-    - Agree on the next step.
+    - Agree on a way to follow up.
     example_scenario:
-      setting: The small appliance you bought yesterday has never worked. The store has already declined an exchange. You have the receipt and need another way to resolve the problem.
+      title: ''
+      setting: The small appliance you bought yesterday has never worked. You have your receipt. Try to arrange an exchange and find out what else the store can do.
       turns:
       - role: interlocutor
-        annotated_text: '[Buenos días.](concept:buenos-dias)'
+        text: Buenos días. ¿Qué pasó?
+        annotated_text: '[Buenos días.](concept:buenos-dias) [¿Qué pasó?](concept:que-paso)'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[No funciona.](concept:no-funciona) [¿Se puede cambiar?](concept:se-puede-cambiar)'
-        achieved_goals:
-        - Describe the fault and mention the earlier exchange request.
+        expect: No funciona.
+        expect_annotated_text: '[No funciona.](concept:no-funciona)'
+        concept_occurrences: []
       - role: interlocutor
+        text: Una disculpa. ¿Puede mostrar el comprobante?
         annotated_text: '[Una disculpa.](concept:una-disculpa) ¿[Puede](concept:poder) [mostrar](concept:mostrar) [el comprobante](concept:comprobante)?'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Aquí tiene.](concept:aqui-tiene) [Necesito](concept:necesitar) [un](concept:numero-1) [reembolso](concept:reembolso): [¿con quién puedo hablar?](concept:con-quien-puedo-hablar)'
+        expect: Aquí tiene. ¿Se puede cambiar?
+        expect_annotated_text: '[Aquí tiene.](concept:aqui-tiene) [¿Se puede cambiar?](concept:se-puede-cambiar)'
+        concept_occurrences: []
+        achieved_goals:
+        - Describe the fault and ask for an exchange.
+      - role: interlocutor
+        text: No.
+        annotated_text: '[No](concept:neg-no).'
+        concept_occurrences: []
+      - role: learner
+        expect: Necesito un reembolso. ¿Con quién puedo hablar?
+        expect_annotated_text: '[[[Necesito](concept:necesitar)](concept:presente-ar-primera-singular) [un [reembolso](concept:reembolso)](concept:articulo-ind-un)](concept:accion-objeto-directo). [¿Con quién puedo hablar?](concept:con-quien-puedo-hablar)'
+        concept_occurrences: []
         achieved_goals:
         - Find out whether a refund is possible and who can approve it.
       - role: interlocutor
-        annotated_text: '[Puedo](concept:puedo-presente) [revisar](concept:revisar) [el problema](concept:problema). [Hoy](concept:hoy) [el supervisor](concept:supervisor) [confirma](concept:confirmar) [el reembolso](concept:reembolso).'
+        text: El supervisor confirma el reembolso. Puedo llamar hoy.
+        annotated_text: '[El supervisor](concept:supervisor) [confirma](concept:confirmar) [el reembolso](concept:reembolso). [[[Puedo](concept:poder)](concept:puedo-presente) [llamar](concept:llamar-telefono)](concept:poder-infinitivo) [hoy](concept:hoy).'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[De acuerdo.](concept:de-acuerdo) [¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
+        expect: Gracias. ¿Me manda un mensaje?
+        expect_annotated_text: '[Gracias.](concept:gracias) [¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
+        concept_occurrences: []
         achieved_goals:
-        - Agree on the next step.
+        - Agree on a way to follow up.
       - role: interlocutor
-        annotated_text: '[Le paso el mensaje.](concept:le-paso-el-mensaje) [Que le vaya bien.](concept:que-le-vaya-bien)'
+        text: De acuerdo.
+        annotated_text: '[De acuerdo.](concept:de-acuerdo)'
+        concept_occurrences: []

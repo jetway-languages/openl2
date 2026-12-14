@@ -1,5 +1,5 @@
 task: check-what-a-neighbor-asked
-outcome: Relay a neighbor's question and distinguish the information they asked for from what has been confirmed.
+outcome: Report two questions to a neighbor, distinguish a confirmed time from an open question and relay a request.
 level_outcome_refs:
 - report-and-clarify-what-was-said
 register: informal
@@ -31,41 +31,60 @@ lessons:
 - type: role_play
   role_play:
     title: Lo que falta confirmar
-    setting: Ana is helping you coordinate a visit from a repair technician. Tell her what you asked the building manager, including one open question and one yes-or-no question.
+    setting: Ana is arranging a repair visit with you. Carlos, the building manager, gave you a time for the technician but could not confirm whether the owner will come too. He asked the two of you to call back. Tell Ana what you asked and what to do next.
     character_name: Ana
     character_role: neighbor helping coordinate a repair visit
-    partner_instructions: Ask the learner to repeat the reported question if they jump straight to the answer. Then check which information remains open.
-    opening_question: ¿Qué pasó?
-    annotated_text: '[¿Qué pasó?](concept:que-paso)'
+    partner_instructions: Ask what the learner found out about the visit and whether the owner will be there. Ask what to do next. Offer to follow up once you understand the manager’s request.
+    opening_question: ¿La administración confirma la cita?
+    annotated_text: ¿[La administración](concept:administracion) [confirma](concept:confirmar) [la [cita](concept:cita)](concept:articulo-def-la)?
     goals:
-    - Relay a question about when or where something would happen.
-    - Relay a yes-or-no question and say whether you received an answer.
+    - Relay a question about the technician and the confirmed time.
+    - Report a yes-or-no question and make clear what is still uncertain.
+    - Pass on the manager’s request and agree who will act.
     example_scenario:
       id: example_dialogue
       title: Lo que falta confirmar
+      setting: Ana is arranging a repair visit with you. Carlos, the building manager, gave you a time for the technician but could not confirm whether the owner will come too. He asked the two of you to call back. Tell Ana what you asked and what to do next.
       turns:
       - role: interlocutor
-        annotated_text: '[¿Qué pasó?](concept:que-paso)'
+        text: ¿La administración confirma la cita?
+        annotated_text: ¿[La administración](concept:administracion) [confirma](concept:confirmar) [la [cita](concept:cita)](concept:articulo-def-la)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Pregunté cuándo llegaba](concept:pregunta-indirecta-interrogativo).'
+        expect: Sí. Pregunté cuándo llegaba.
+        expect_annotated_text: '[Sí](concept:afirm-si). [Pregunté cuándo llegaba](concept:pregunta-indirecta-interrogativo).'
+        concept_occurrences: []
+      - role: interlocutor
+        text: ¿A qué hora?
+        annotated_text: '[¿A qué hora?](concept:a-que-hora)'
+        concept_occurrences: []
+      - role: learner
+        expect: A las cuatro. Pregunté si venía el propietario.
+        expect_annotated_text: '[A las [cuatro](concept:numero-4)](concept:a-las-hora). [Pregunté si venía](concept:preguntar-si-reporte) [el propietario](concept:propietario).'
         concept_occurrences: []
         achieved_goals:
-        - Relay a question about when or where something would happen.
+        - Relay a question about the technician and the confirmed time.
       - role: interlocutor
-        annotated_text: '[Tiene sentido.](concept:tiene-sentido) [¿Qué pasó?](concept:que-paso)'
+        text: ¿Puede confirmar?
+        annotated_text: ¿[Puede](concept:poder) [confirmar](concept:confirmar)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Pregunté si funcionaba](concept:preguntar-si-reporte). [Todavía no.](concept:todavia-no)'
+        expect: Todavía no puedo confirmar.
+        expect_annotated_text: '[Todavía](concept:todavia) [no](concept:neg-no) [[[puedo](concept:poder)](concept:puedo-presente) [confirmar](concept:confirmar)](concept:poder-infinitivo).'
         concept_occurrences: []
         achieved_goals:
-        - Relay a yes-or-no question and say whether you received an answer.
+        - Report a yes-or-no question and make clear what is still uncertain.
       - role: interlocutor
-        annotated_text: '[Por lo que entiendo](concept:por-lo-que-entiendo), [todavía no.](concept:todavia-no) [¿Me manda un mensaje?](concept:me-manda-un-mensaje)'
+        text: ¿Qué podemos hacer?
+        annotated_text: '[¿Qué podemos hacer?](concept:que-podemos-hacer)'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[De acuerdo.](concept:de-acuerdo) [Te aviso.](concept:te-aviso)'
+        expect: Carlos pide que llamemos.
+        expect_annotated_text: '[[Carlos](concept:name-carlos) [[pide](concept:pedir) que [[llamemos](concept:llamar-telefono)](concept:subj-presente-ar-primera-plural)](concept:peticion-que-subjuntivo)](concept:sujeto-expreso-verbo).'
         concept_occurrences: []
+        achieved_goals:
+        - Pass on the manager’s request and agree who will act.
       - role: interlocutor
-        annotated_text: '[Gracias por avisar.](concept:gracias-por-avisar)'
+        text: De acuerdo. Puedo llamar.
+        annotated_text: '[De acuerdo.](concept:de-acuerdo) [[[Puedo](concept:poder)](concept:puedo-presente) [llamar](concept:llamar-telefono)](concept:poder-infinitivo).'
         concept_occurrences: []
