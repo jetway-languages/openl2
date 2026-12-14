@@ -828,3 +828,35 @@ def test_projected_blank_preserves_inflection_within_the_annotated_form(tmp_path
     )
     opportunity, = recall_opportunities(exercise, ctx)
     assert (opportunity.answer, opportunity.prompt, opportunity.blank_source) == (answer, prompt, "projected")
+
+
+@pytest.mark.parametrize(
+    ("dependency", "head", "expected"),
+    [("fixed", 2, "にとって"), ("fixed", 0, "にとっ"), ("mark", 2, "にとっ")],
+)
+def test_fixed_ending_must_belong_to_the_match(tmp_path, dependency, head, expected) -> None:
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "sample", "language": "ja-jp", "stable_ids": True,
+        "concept_sets": [{
+            "name": "Perspective", "kind": "skill",
+            "skill": {"name": "Perspective", "type": "construction"},
+            "concepts": [{
+                "id": "viewpoint", "text": "名詞＋にとって",
+                "pattern": "prep -[fixed]-> verb",
+                "prep": "に", "verb": "とっ", "practice": ["prep", "verb"],
+            }],
+        }],
+    }).compile()
+    store = AnalysisStore(tmp_path)
+    store.save_prediction("ja-jp", LinguisticAnalysis(text="会社にとって", tokens=[
+        AnalysisToken(text="会社", pos="NOUN", start=0, end=2, dependency="root", head_start=0),
+        AnalysisToken(text="に", pos="ADP", start=2, end=3, dependency="case", head_start=0),
+        AnalysisToken(text="とっ", pos="VERB", start=3, end=5, dependency="fixed", head_start=2),
+        AnalysisToken(text="て", pos="SCONJ", start=5, end=6, dependency=dependency, head_start=head),
+    ]))
+    exercise = UtteranceExercise(type="utterance", annotated_text="会社[にとって](concept:viewpoint)")
+    ctx = build_exercise_preview_context(
+        [{"ref": "concept:viewpoint"}], [exercise], inventory=inventory, analysis_store=store,
+    )
+    opportunity, = recall_opportunities(exercise, ctx)
+    assert opportunity.answer == expected

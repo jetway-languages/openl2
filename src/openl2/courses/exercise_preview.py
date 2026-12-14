@@ -461,22 +461,22 @@ def _render_segmented_cloze(plain_text: str, segments: Sequence[tuple[int, int]]
     return "".join(cloze_chunks), " / ".join(answer_chunks)
 
 
-def _include_bound_auxiliaries(
+def _include_bound_endings(
     segments: list[tuple[int, int]], analysis: LinguisticAnalysis,
     span: tuple[int, int], heads: set[int],
 ) -> list[tuple[int, int]]:
-    """Keep inflection inside an annotated form, e.g. the た in 高くなかった."""
+    """Keep bound inflections and fixed expressions inside their authored span."""
     # Practice roles can leave the stem visible (読ん in 読んでいます).
-    # Include only contiguous auxiliaries attached to this match. A separate
-    # annotation, intervening space or different predicate ends the chain.
-    tails = {end for start, end in segments if span[0] <= start < end < span[1]}
+    # A role may also stop mid-expression (にとっ in にとって). Follow only
+    # adjacent dependents of this match, never past the authored end.
+    tails = {end for _, end in segments if span[0] < end < span[1]}
     if not tails:
         return segments
     extra = []
     for token in analysis.tokens:
         if (
             token.start in tails and token.end <= span[1]
-            and token.pos == "AUX" and token.dependency in {"aux", "fixed"}
+            and (token.dependency == "fixed" or (token.pos == "AUX" and token.dependency == "aux"))
             and token.head_start in heads
         ):
             extra.append((token.start, token.end))
@@ -523,7 +523,7 @@ def resolve_practice_segments_for_ref(
         chosen = [b for b in match.bindings if b.role in practice_roles] or match.bindings
         segments = _merge_adjacent_segments(plain_text, [(b.start, b.end) for b in chosen])
         if hint_span is not None:
-            segments = _include_bound_auxiliaries(segments, analysis, hint_span, {b.start for b in match.bindings})
+            segments = _include_bound_endings(segments, analysis, hint_span, {b.start for b in match.bindings})
         if not _span_covered_by_competing_explicit_annotation(segments, resolved_ref, competing_spans, context):
             return segments
     return []
