@@ -106,45 +106,59 @@ lessons:
   - id: cue-9
     speaker: speaker
     annotated_text: '[[Kun je](concept:kunnen-jij-inversie)](concept:nl-concept) [de koffer](concept:travel-suitcase) [bij [de receptie](concept:de-receptie)](concept:location-bij) [afhalen](concept:parcel-collect)?'
+  - id: c-extra-5-10
+    speaker: speaker
+    annotated_text: '[De koffer](concept:travel-suitcase) wordt [om [drie](concept:drie) uur](concept:om-uur) [bij [de receptie](concept:de-receptie)](concept:location-bij) van [het kantoor](concept:nl-lex-het-kantoor) [bezorgd](concept:parcel-deliver).'
+  - id: c-extra-5-11
+    speaker: speaker
+    annotated_text: '[Ik heb [Anna](concept:name-anna) [al](concept:already-al) [ge[bel](concept:bellen)d](concept:participle-d)](concept:ik-heb-2), maar [zij heeft](concept:hebben-third) geen [tijd](concept:available-time).'
+  - id: c-extra-5-12
+    speaker: speaker
+    annotated_text: '[[Kun je](concept:kunnen-jij-inversie)](concept:nl-concept) [mij](concept:object-me-mij) [bellen](concept:bellen) zodra [je](concept:subject-jij-je) [de koffer](concept:travel-suitcase) [hebt](concept:hebben-possession)?'
   comprehension_questions:
   - question_language: instruction
     response_language: instruction
-    question: What had happened before Thomas reached the station?
-    reference_answer: His train had left.
+    question: Why did Thomas miss his train?
+    reference_answer: It had already left when he reached the station at eight.
   - question_language: instruction
     response_language: instruction
-    question: Where was the suitcase at that point?
-    reference_answer: At the hotel reception.
+    question: What was still at the hotel?
+    reference_answer: His suitcase.
   - question_language: instruction
     response_language: instruction
-    question: What has Thomas arranged?
-    reference_answer: Delivery of the suitcase tomorrow.
+    question: What has Thomas asked the hotel to arrange?
+    reference_answer: Delivery to the office reception at three tomorrow.
   - question_language: instruction
     response_language: instruction
-    question: Why does he need help tomorrow?
-    reference_answer: He has to work and needs someone to collect it.
+    question: Why can neither Thomas nor Anna collect it?
+    reference_answer: Thomas has to work and Anna has no time.
+  - question_language: instruction
+    response_language: instruction
+    question: When should you call him?
+    reference_answer: As soon as you have the suitcase.
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
     title: De koffer afhalen
-    setting: Thomas needs help with the suitcase in his message. Check what went wrong and make arrangements to collect the suitcase for him tomorrow. You are free after four.
+    setting: Thomas needs help with the suitcase in his message. You can get to the office from four tomorrow. Call Bram at reception to arrange collection. Be ready to change the time.
     character_name: Bram
     character_role: a colleague who spoke to Thomas
-    partner_instructions: Ask what happened at the station. You know the suitcase will be delivered to the office reception at three. Ask when it can be collected and who will tell Thomas. Accept an alternative that works.
+    partner_instructions: Check why Thomas missed the train. You expect his suitcase at the office at three. After the learner suggests a time, explain that you have just heard the delivery is delayed until five. Accept a collection after five, then agree who will contact Thomas.
     character_gender: male
     register: informal
     opening_question: Thomas was om acht uur bij het station. Klopt dat?
     annotated_text: '[Thomas](concept:name-thomas) [was](concept:zijn-location) [om [acht](concept:acht) uur](concept:om-uur) [bij [het station](concept:het-station)](concept:location-bij). [Klopt dat](concept:klopt-dat)?'
     goals:
     - Explain what had already happened when Thomas reached the station.
-    - Check the delivery arrangement.
-    - Offer a collection time and agree who will tell Thomas.
+    - Offer a time that fits the original delivery.
+    - Work out a new collection time when Bram gives you an update.
+    - Agree who will tell Thomas.
     example_scenario:
       id: example_dialogue
       title: De koffer afhalen
-      setting: Thomas needs help with the suitcase in his message. Check what went wrong and make arrangements to collect the suitcase for him tomorrow. You are free after four.
+      setting: Thomas needs help with the suitcase in his message. You can get to the office from four tomorrow. Call Bram at reception to arrange collection. Be ready to change the time.
       turns:
       - role: interlocutor
         text: Thomas was om acht uur bij het station. Klopt dat?
@@ -161,11 +175,21 @@ lessons:
         annotated_text: '[De koffer](concept:travel-suitcase) wordt [morgen](concept:relative-tomorrow) [om [drie](concept:drie) uur](concept:om-uur) [bezorgd](concept:parcel-deliver).'
         concept_occurrences: []
       - role: learner
-        expect: Ik kan de koffer om vijf uur afhalen.
-        expect_annotated_text: '[Ik kan](concept:kunnen-ik) [de koffer](concept:travel-suitcase) [om [vijf](concept:vijf) [uur](concept:nl-lex-het-uur)](concept:om-uur) [afhalen](concept:parcel-collect).'
+        expect: Ik kan de koffer om vier uur afhalen.
+        expect_annotated_text: '[Ik kan](concept:kunnen-ik) [de koffer](concept:travel-suitcase) [om [vier](concept:vier) uur](concept:om-uur) [afhalen](concept:parcel-collect).'
         concept_occurrences: []
         achieved_goals:
-        - Check the delivery arrangement.
+        - Offer a time that fits the original delivery.
+      - role: interlocutor
+        text: De koffer wordt nu om vijf uur bezorgd.
+        annotated_text: '[De koffer](concept:travel-suitcase) wordt [nu](concept:time-now) [om [vijf](concept:vijf) [uur](concept:nl-lex-het-uur)](concept:om-uur) [bezorgd](concept:parcel-deliver).'
+        concept_occurrences: []
+      - role: learner
+        expect: Ik kan de koffer om zes uur afhalen.
+        expect_annotated_text: '[Ik kan](concept:kunnen-ik) [de koffer](concept:travel-suitcase) [om [zes](concept:zes) uur](concept:om-uur) [afhalen](concept:parcel-collect).'
+        concept_occurrences: []
+        achieved_goals:
+        - Work out a new collection time when Bram gives you an update.
       - role: interlocutor
         text: Kun je Thomas bellen?
         annotated_text: '[Kun](concept:kunnen-possibility) [je](concept:subject-jij-je) [Thomas](concept:name-thomas) [bellen](concept:bellen)?'
@@ -175,10 +199,10 @@ lessons:
         expect_annotated_text: '[Ik [bel](concept:bellen)](concept:ik) [Thomas](concept:name-thomas) zodra [ik](concept:subject-ik) [de koffer](concept:travel-suitcase) [heb](concept:hebben-possession).'
         concept_occurrences: []
         achieved_goals:
-        - Offer a collection time and agree who will tell Thomas.
+        - Agree who will tell Thomas.
 - type: writing
   name: een-verslag-voor-thomas
   title: Een update voor Thomas
-  prompt: Write Thomas a short message in Dutch about the arrangement. Begin with what had already happened when he arrived at the station. Explain what you have arranged with Bram and how Thomas will know when the suitcase is ready.
+  prompt: Thomas still expects his suitcase to arrive at three. Write him a message in Dutch. Explain what Bram told you, when you can collect the suitcase and how Thomas will know you have it. Distinguish the delivery from your own arrival.
   support_blocks: []
   estimated_minutes: 5

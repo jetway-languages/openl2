@@ -1,5 +1,5 @@
 task: cefr.b1.nl.zaken-en-vragen-verduidelijken
-outcome: identify the right train and relay another traveller’s question at the station
+outcome: relay a traveller’s question and choose a new route after a delay
 level_outcome_refs:
 - handle-routine-travel-situations
 - enter-familiar-conversation
@@ -76,10 +76,10 @@ lessons:
   - reading_writing
   role_play:
     title: Welke trein gaat naar Utrecht?
-    setting: Anna is travelling to Utrecht. She needs to leave before nine but cannot find the right train. Ask the station clerk what she needs to know and decide whether she can make the trip.
+    setting: Anna needs to leave for Utrecht before nine. An earlier message said the train would leave at half past eight. Check the current departure time with a clerk and decide whether she should take the train or the bus.
     character_name: Sanne
     character_role: an information clerk at the station
-    partner_instructions: Use u. Two trains leave before nine. One goes to Amsterdam at eight, the other to Utrecht at half past eight. The Utrecht train has no delay. Ask a follow-up if the destination is unclear.
+    partner_instructions: Use u. You initially give the scheduled time of half past eight. When asked about a delay, check the new departure time and explain that the train now leaves at nine. Offer a bus at a quarter to nine if the learner needs to leave earlier. The bus leaves from the station. Accept another solution if it meets Anna’s deadline.
     character_gender: female
     register: formal
     opening_question: Kan ik u helpen?
@@ -87,11 +87,12 @@ lessons:
     goals:
     - Explain which train Anna needs.
     - Ask when it leaves and check for a delay.
-    - Decide whether the departure time suits Anna.
+    - Choose a way to leave before nine and explain your decision.
+    - Check where Anna should go.
     example_scenario:
       id: example_dialogue
       title: Welke trein gaat naar Utrecht?
-      setting: Anna is travelling to Utrecht. She needs to leave before nine but cannot find the right train. Ask the station clerk what she needs to know and decide whether she can make the trip.
+      setting: Anna needs to leave for Utrecht before nine. An earlier message said the train would leave at half past eight. Check the current departure time with a clerk and decide whether she should take the train or the bus.
       turns:
       - role: interlocutor
         text: Kan ik u helpen?
@@ -114,18 +115,32 @@ lessons:
         achieved_goals:
         - Ask when it leaves and check for a delay.
       - role: interlocutor
-        text: Nee, de trein heeft geen vertraging.
-        annotated_text: '[Nee](concept:nee), [de trein](concept:de-trein) [heeft](concept:hebben-possession) geen [vertraging](concept:arrival-delay).'
+        text: Ja, de trein vertrekt nu om negen uur. De bus vertrekt om kwart voor negen.
+        annotated_text: '[Ja](concept:ja), [de trein](concept:de-trein) [vertrekt](concept:vertrekken) [nu](concept:time-now) [om [negen](concept:negen) uur](concept:om-uur). [[De bus](concept:de-bus) [vertrek](concept:vertrekken)t](concept:t) om kwart voor [negen](concept:negen).'
         concept_occurrences: []
       - role: learner
-        expect: Dat komt goed uit. Dank u wel.
-        expect_annotated_text: '[Dat komt goed uit.](concept:timing-convenient) [Dank u wel](concept:dank-u-wel).'
+        expect: Om negen uur kan Anna niet vertrekken. Zij kan de bus nemen.
+        expect_annotated_text: '[Om [negen](concept:negen) uur](concept:om-uur) [kan](concept:kunnen-possibility) [Anna](concept:name-anna) niet [vertrekken](concept:vertrekken). [Zij](concept:zij) [kan](concept:kunnen-possibility) [de bus](concept:de-bus) [nemen](concept:nl-lex-nemen).'
         concept_occurrences: []
         achieved_goals:
-        - Decide whether the departure time suits Anna.
+        - Choose a way to leave before nine and explain your decision.
+      - role: interlocutor
+        text: Prima.
+        annotated_text: '[Prima](concept:prima).'
+        concept_occurrences: []
+      - role: learner
+        expect: Vertrekt de bus bij het station?
+        expect_annotated_text: '[[Vertrekt](concept:vertrekken) [de bus](concept:de-bus)](concept:nl-concept) [bij [het station](concept:het-station)](concept:location-bij)?'
+        concept_occurrences: []
+        achieved_goals:
+        - Check where Anna should go.
+      - role: interlocutor
+        text: Ja, bij het station.
+        annotated_text: '[Ja](concept:ja), [bij [het station](concept:het-station)](concept:location-bij).'
+        concept_occurrences: []
 - type: writing
   name: trein-naar-utrecht
-  title: De juiste trein
-  prompt: Text Anna in Dutch. Identify her train, give its departure time and explain whether she can leave before nine. Include what you learned about the delay.
+  title: De reis naar Utrecht
+  prompt: Anna sees the original departure time in her message. Text her in Dutch. Describe what changed, compare the two options and tell her which departure and meeting point you recommend.
   support_blocks: []
   estimated_minutes: 4
