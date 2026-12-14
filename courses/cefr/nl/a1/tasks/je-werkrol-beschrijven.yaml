@@ -73,49 +73,29 @@ lessons:
     annotated_text: '[Om [elf](concept:elf) uur](concept:om-uur).'
   - type: utterance
     id: work-role-cook-practice
-    text: Ik werk als kok om acht uur.
-    annotated_text: Ik [werk](concept:werken) als [kok](concept:role-kok) [om [acht](concept:acht) uur](concept:om-uur).
+    annotated_text: Ik [ben](concept:zijn-copula) [Anna](concept:name-anna). Ik [werk](concept:werken) als [kok](concept:role-kok).
     concept_occurrences:
-    - concept_ref: ik
+    - concept_ref: zijn-ik
       segments:
       - start: 0
-        end: 7
+        end: 6
+        text: Ik ben
+    - concept_ref: ik
+      segments:
+      - start: 13
+        end: 20
         text: Ik werk
     - concept_ref: work-as-role
       segments:
-      - start: 3
-        end: 15
+      - start: 16
+        end: 28
         text: werk als kok
   - type: utterance
     id: work-role-teacher-practice
-    text: Ik werk als docent om tien uur.
-    annotated_text: Ik [werk](concept:werken) als [docent](concept:role-docent) [om [tien](concept:tien) uur](concept:om-uur).
-    concept_occurrences:
-    - concept_ref: ik
-      segments:
-      - start: 0
-        end: 7
-        text: Ik werk
-    - concept_ref: work-as-role
-      segments:
-      - start: 3
-        end: 18
-        text: werk als docent
+    annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [met [de trein](concept:de-trein)](concept:met-2) [om [tien](concept:tien) uur](concept:om-uur).'
   - type: utterance
     id: work-role-cook-eleven
-    text: Ik werk als kok om elf uur.
-    annotated_text: Ik [werk](concept:werken) als [kok](concept:role-kok) [om [elf](concept:elf) uur](concept:om-uur).
-    concept_occurrences:
-    - concept_ref: ik
-      segments:
-      - start: 0
-        end: 7
-        text: Ik werk
-    - concept_ref: work-as-role
-      segments:
-      - start: 3
-        end: 15
-        text: werk als kok
+    annotated_text: '[Ik [werk](concept:werken)](concept:ik) [om [elf](concept:elf) uur](concept:om-uur).'
 - type: perform
   modalities:
   - listening_speaking
@@ -123,11 +103,21 @@ lessons:
   scenario:
     id: exchange-work-roles
     title: Werk en werktijd
-    setting: You meet a teacher at a summer school. You work as a cook on the eleven o’clock shift. Correct the time if the teacher has it wrong.
+    setting: At summer school, you meet a teacher. You work as a cook on the eleven o’clock shift. Compare your jobs and start times.
     turns:
     - role: guest
-      text: Wat doe je voor werk?
-      annotated_text: '[Wat doe je voor werk](concept:ask-job)?'
+      annotated_text: Ik [ben](concept:zijn-copula) [docent](concept:role-docent). [Wat doe je voor werk](concept:ask-job)?
+      concept_occurrences:
+      - concept_ref: zijn-ik
+        segments:
+        - start: 0
+          end: 6
+          text: Ik ben
+      - concept_ref: zijn-role
+        segments:
+        - start: 3
+          end: 13
+          text: ben docent
     - role: learner
       expect: Ik werk als kok.
       expect_annotated_text: Ik [werk](concept:werken) als [kok](concept:role-kok).
@@ -143,36 +133,10 @@ lessons:
           end: 15
           text: werk als kok
     - role: guest
-      text: Om tien uur?
-      annotated_text: '[Om [tien](concept:tien) uur](concept:om-uur)?'
+      annotated_text: '[Ik [werk](concept:werken)](concept:ik) [om [tien](concept:tien) uur](concept:om-uur). [Jij](concept:subject-jij-je)?'
     - role: learner
-      expect: Nee. Ik werk als kok om elf uur.
-      expect_annotated_text: '[Nee](concept:nee). Ik [werk](concept:werken) als [kok](concept:role-kok) [om [elf](concept:elf) uur](concept:om-uur).'
-      concept_occurrences:
-      - concept_ref: ik
-        segments:
-        - start: 5
-          end: 12
-          text: Ik werk
-      - concept_ref: work-as-role
-        segments:
-        - start: 8
-          end: 20
-          text: werk als kok
+      expect_annotated_text: '[Om [elf](concept:elf) uur](concept:om-uur).'
     - role: guest
-      text: Ik werk als docent om tien uur.
-      annotated_text: Ik [werk](concept:werken) als [docent](concept:role-docent) [om [tien](concept:tien) uur](concept:om-uur).
-      concept_occurrences:
-      - concept_ref: ik
-        segments:
-        - start: 0
-          end: 7
-          text: Ik werk
-      - concept_ref: work-as-role
-        segments:
-        - start: 3
-          end: 18
-          text: werk als docent
+      annotated_text: '[Prima](concept:prima). [Tot ziens](concept:tot-ziens).'
     - role: learner
-      expect: Leuk je te ontmoeten.
-      expect_annotated_text: '[Leuk je te ontmoeten](concept:leuk-je-te-ontmoeten).'
+      expect_annotated_text: '[Tot ziens](concept:tot-ziens).'
