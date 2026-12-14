@@ -1,0 +1,179 @@
+"""Analyzer evidence for lexical forms is narrower than a grammar license."""
+
+import pytest
+
+from openl2.courses.inventory_models import CourseInventoryAuthoringSource
+from openl2.courses.linguistic_analysis import LinguisticAnalysis
+from partial_inventory import validate_template
+
+
+def inventory(language, citation, pos, *, frame=None):
+    groups = [
+        {
+            "name": "Words",
+            "kind": "lexical",
+            "concepts": [
+                {"id": "word", "text": citation, "sense": "test", "pos": pos},
+            ],
+        }
+    ]
+    if frame:
+        groups.append({"name": "Inflection", "kind": "skill", "skill": {"type": "morphology"}, "concepts": [{"id": "form", "text": frame}]})
+    return CourseInventoryAuthoringSource.model_validate({"course": "test", "language": language, "concept_sets": groups}).compile()
+
+
+def checked(source, markup, text, *facts):
+    tokens = []
+    cursor = 0
+    for data in facts:
+        start = text.index(data["text"], cursor)
+        cursor = start + len(data["text"])
+        tokens.append({"start": start, "end": cursor, **data})
+    analysis = LinguisticAnalysis(text=text, tokens=tokens)
+    result = validate_template(source, markup, analysis=analysis)
+    return "word_form_unchecked" not in {issue.code for issue in result.unchecked_checks}
+
+
+@pytest.mark.parametrize(
+    "language,lemma,surface,features",
+    [
+        ("it", "aperto", "aperta", {"Gender": "Fem", "Number": "Sing"}),
+        ("it", "piccolo", "piccole", {"Gender": "Fem", "Number": "Plur"}),
+        ("it", "alto", "alti", {"Gender": "Masc", "Number": "Plur"}),
+        ("it", "gentile", "gentili", {"Number": "Plur"}),
+        ("de", "klein", "kleines", {"Case": "Acc", "Degree": "Pos", "Gender": "Neut", "Number": "Sing"}),
+        ("de", "groß", "großen", {"Case": "Dat", "Degree": "Pos", "Gender": "Masc", "Number": "Sing"}),
+        ("nl-nl", "groot", "grote", {"Degree": "Pos"}),
+        ("nl-nl", "snel", "snelle", {"Degree": "Pos"}),
+        ("nl-nl", "klein", "kleine", {"Degree": "Pos"}),
+    ],
+)
+def test_adjective_needs_lemma_spelling_and_agreement_evidence(language, lemma, surface, features):
+    source = inventory(language, lemma, "adjective")
+    token = {
+        "text": surface,
+        "pos": "ADJ",
+        "lemma": lemma,
+        "morphology": features,
+        "dependency": "amod",
+        "tag": "ADJ|prenom|basis|met-e|stan",
+    }
+    markup = f"[{surface}](concept:word)"
+    assert checked(source, markup, surface, token)
+    assert not checked(source, markup, surface, dict(token, lemma="other"))
+    assert not checked(source, markup, surface, dict(token, morphology={}))
+    assert not checked(source, markup, surface, dict(token, pos="NOUN"))
+    assert not checked(source, f"[{surface}x](concept:word)", surface + "x", dict(token, text=surface + "x"))
+    if language.startswith("nl"):
+        assert not checked(source, markup, surface, dict(token, tag="ADJ|vrij|basis|zonder"))
+    if language == "de":
+        assert not checked(source, markup, surface, dict(token, dependency="root"))
+    if language == "it" and lemma.endswith("o"):
+        wrong = features | {"Gender": "Masc" if features["Gender"] == "Fem" else "Fem"}
+        assert not checked(source, markup, surface, dict(token, morphology=wrong))
+
+
+@pytest.mark.parametrize(
+    "language,citation,lemma,surface,features",
+    [
+        ("it", "l’amico", "amico", "amica", {"Gender": "Fem", "Number": "Sing"}),
+        ("de", "der Regen", "Regen", "Regens", {"Gender": "Masc", "Case": "Gen", "Number": "Sing"}),
+        ("de", "der Student", "Student", "Studenten", {"Gender": "Masc", "Case": "Dat", "Number": "Sing"}),
+        ("de", "der Kollege", "Kollege", "Kollegen", {"Gender": "Masc", "Case": "Acc", "Number": "Sing"}),
+    ],
+)
+def test_declined_noun_requires_a_matching_case_or_gender(language, citation, lemma, surface, features):
+    token = {"text": surface, "pos": "NOUN", "lemma": lemma, "morphology": features}
+    source = inventory(language, citation, "noun")
+    markup = f"[{surface}](concept:word)"
+    assert checked(source, markup, surface, token)
+    wrong = features | ({"Gender": "Masc"} if language == "it" else {"Case": "Nom"})
+    assert not checked(source, markup, surface, dict(token, morphology=wrong))
+
+
+@pytest.mark.parametrize(
+    "lemma,word,stem,features",
+    [
+        ("werken", "werkt", "werk", {"VerbForm": "Fin", "Number": "Sing", "Tense": "Pres"}),
+        ("wonen", "woonden", "woon", {"VerbForm": "Fin", "Number": "Plur", "Tense": "Past"}),
+        ("koken", "gekookt", "kook", {"VerbForm": "Part"}),
+        ("bellen", "gebeld", "bel", {"VerbForm": "Part"}),
+        ("bellen", "opgebeld", "bel", {"VerbForm": "Part"}),
+        ("vertellen", "verteld", "vertel", {"VerbForm": "Part"}),
+        ("antwoorden", "geantwoord", "antwoord", {"VerbForm": "Part"}),
+    ],
+)
+def test_annotated_dutch_stem_requires_the_right_verb_form_and_morphology_frame(lemma, word, stem, features):
+    source = inventory("nl-nl", lemma, "verb", frame=word.replace(stem, "<Words>"))
+    token = {"text": word, "lemma": "opbellen" if word == "opgebeld" else lemma, "pos": "VERB", "morphology": features}
+    inner = word.replace(stem, f"[{stem}](concept:word)")
+    markup = f"[{inner}](concept:form)"
+    assert checked(source, markup, word, token)
+    assert not checked(source, inner, word, token)
+    assert not checked(source, markup, word, dict(token, lemma="kijken"))
+    assert not checked(source, markup, word, dict(token, morphology={}))
+    assert not checked(source, markup, word, dict(token, pos="NOUN"))
+
+
+def test_arbitrary_substring_or_wrong_suffix_is_not_a_dutch_stem():
+    token = {"text": "gewerkt", "lemma": "werken", "pos": "VERB", "morphology": {"VerbForm": "Part"}}
+    for frame, word, markup in [
+        ("gew<Words>t", "gewerkt", "gew[erk](concept:word)t"),
+        ("ge<Words>d", "gewerkd", "ge[werk](concept:word)d"),
+    ]:
+        source = inventory("nl-nl", "werken", "verb", frame=frame)
+        assert not checked(source, f"[{markup}](concept:form)", word, dict(token, text=word))
+
+
+def test_german_dative_plural_needs_the_external_n_and_plural_facts():
+    source = inventory("de", "der Tag", "noun", frame="<Words>n")
+    token = {"text": "Tagen", "lemma": "Tag", "pos": "NOUN", "morphology": {"Number": "Plur", "Case": "Dat"}}
+    markup = "[[Tage](concept:word)n](concept:form)"
+    assert checked(source, markup, "Tagen", token)
+    assert not checked(source, markup, "Tagen", dict(token, morphology={"Number": "Sing", "Case": "Dat"}))
+    assert not checked(source, markup, "Tagen", dict(token, morphology={"Number": "Plur", "Case": "Acc"}))
+
+
+@pytest.mark.parametrize(
+    "language,lemma,verb,particle,head_lemma",
+    [
+        ("nl-nl", "opengaan", "gaat", "open", "gaan"),
+        ("de", "ankommen", "kommt", "an", "ankommen"),
+    ],
+)
+def test_separated_verb_needs_both_marked_spans_and_attached_particle(language, lemma, verb, particle, head_lemma):
+    source = inventory(language, lemma, "verb")
+    text = f"{verb} {particle}"
+    markup = f"[{verb}](concept:word) [{particle}](concept:word)"
+    head = {"text": verb, "lemma": head_lemma, "pos": "VERB", "morphology": {"VerbForm": "Fin"}, "dependency": "root", "head_start": 0}
+    tail = {"text": particle, "lemma": particle, "pos": "ADP", "dependency": "compound:prt", "head_start": 0}
+    assert checked(source, markup, text, head, tail)
+    assert not checked(source, markup, text, head, dict(tail, dependency="obl"))
+    assert not checked(source, markup, text, dict(head, morphology={}), tail)
+    assert not checked(source, markup, text, dict(head, lemma="laufen"), tail)
+    assert not checked(source, f"{verb} [{particle}](concept:word)", text, head, tail)
+
+
+@pytest.mark.parametrize(
+    "language,citation,verb,lemma,other,analysis,markup",
+    [
+        (
+            "de",
+            "sich interessieren",
+            "interessiere",
+            "interessieren",
+            "mich",
+            {"pos": "PRON", "dependency": "obj", "morphology": {"Reflex": "Yes"}},
+            "[interessiere](concept:word) mich",
+        ),
+        ("it", "avere bisogno", "Ho", "avere", "bisogno", {"pos": "NOUN", "dependency": "obj"}, "[Ho bisogno](concept:word)"),
+    ],
+)
+def test_phrase_with_inflected_head_needs_attached_complement(language, citation, verb, lemma, other, analysis, markup):
+    source = inventory(language, citation, "verb")
+    text = f"{verb} {other}"
+    head = {"text": verb, "lemma": lemma, "pos": "VERB", "morphology": {"VerbForm": "Fin"}, "dependency": "root", "head_start": 0}
+    tail = dict(text=other, head_start=0, **analysis)
+    assert checked(source, markup, text, head, tail)
+    assert not checked(source, markup, text, head, dict(tail, dependency="amod"))
+    assert not checked(source, markup, text, dict(head, morphology={}), tail)

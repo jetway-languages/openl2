@@ -61,6 +61,7 @@ from .surface_alignment import (
     surface_space_boundaries,
 )
 from .task_material_text import parse_annotated_text, render_nodes
+from .word_form_evidence import annotated_stem_evidence, declension_evidence, separable_evidence, verb_phrase_evidence
 
 
 class AnnotationIssue(BaseModel):
@@ -582,12 +583,14 @@ def validate_annotation(
     return result
 
 
-def _has_inflection_evidence(token: AnalysisToken, lemmas: Collection[str], pos: str | None) -> bool:
+def _has_inflection_evidence(token: AnalysisToken, lemmas: Collection[str], pos: str | None, language: str = "") -> bool:
     """A lemma identifies the lexeme. A form feature must also explain the change."""
     if not token.lemma or literal_key(token.lemma) not in lemmas:
         return False
     if pos and POS.get(token.pos) != pos and not (token.pos == "AUX" and pos == "auxiliary"):
         return False
+    if language in {"nl", "de", "it"} and declension_evidence(token, language):
+        return True
     if token.pos == "NOUN":
         return token.morphology.get("Number") == "Plur"
     if token.pos in {"VERB", "AUX"}:
@@ -644,7 +647,25 @@ def _validate_annotation(
     component_chart = _component_chart
     joined_boundaries = surface_space_boundaries(analysis, language=inventory.language, text=plain)
 
+    language = inventory.language.split("-")[0]
     compound_spans = None
+
+    def split_verb_checked(fact, ref, lemmas):
+        # A parser's particle relation is only evidence for this reading if
+        # both ends explicitly select the same lexical Concept.
+        selected = set()
+        for a, b, part in annotation_spans(nodes):
+            try:
+                if graph.resolve_ref(part.ref) == ref:
+                    selected.add((a, b))
+            except ValueError:
+                continue
+        for tok in doc:
+            if (tok.idx, tok.idx + len(tok.text)) not in selected:
+                continue
+            if separable_evidence(fact.data, tok.data, lemmas) or separable_evidence(tok.data, fact.data, lemmas):
+                return True
+        return False
 
     def matched_compounds():
         """Index the matched span and its head evidence separately from the grammar license."""
@@ -1121,8 +1142,16 @@ def _validate_annotation(
                                             and literal(citation[1], surface[right - start:].lstrip())):
                                         form_checked = True
                                     continue
-                                if len(surface_tokens) == 1 and fact is not None:
-                                    form_checked = _has_inflection_evidence(fact.data, alternatives, getattr(concept, "pos", None))
+                                if len(surface_tokens) == 1:
+                                    pos = getattr(concept, "pos", None)
+                                    if fact is not None:
+                                        form_checked = _has_inflection_evidence(fact.data, alternatives, pos, language)
+                                        if not form_checked and language in {"de", "nl"} and pos == "verb":
+                                            form_checked = split_verb_checked(fact, ref, alternatives)
+                                    elif language in {"de", "nl"} and any(skill_types.get(a) == "morphology" for a in ancestors):
+                                        form_checked = any(
+                                            annotated_stem_evidence(t.data, language, alternatives, left, right, pos) for t in doc
+                                        )
                                 if (literal_key(expected_token.text) != literal_key(realized.text) and fact is not None
                                         and fact.data.lemma and literal_key(fact.lemma_) != literal_key(expected_token.text)):
                                     # German/Dutch separable verbs: Stanza may lemmatize the finite stem without
@@ -1143,6 +1172,9 @@ def _validate_annotation(
                                     if not has_separable_prt:
                                         issue("lexical_lemma_mismatch", ref)
                                         break
+                    if (not form_checked and analysis and language in {"de", "it"}
+                            and getattr(concept, "pos", None) == "verb" and " " in concept.text):
+                        form_checked = verb_phrase_evidence(analysis.tokens, language, concept.text, start, start + len(surface))
                     if not form_checked:
                         unchecked.append(UncheckedCheck(code="word_form_unchecked", message=f"{ref}: lexical realization {surface!r} is supplied by annotation", concept_ref=ref))
                     citation_for_plural = lexical_citation_head(concept.text, inventory.language, getattr(concept, "pos", None))
