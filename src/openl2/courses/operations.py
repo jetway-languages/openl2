@@ -1441,7 +1441,7 @@ class SetRefactorTextAnalysisOp(Operation):
     def describe(self):
         return f"set_refactor_text_analysis: {self.address.pack_id or self.address.task_id}/{self.address.exercise_id or self.address.lesson_type}"
 
-    def _context(self, course):
+    def _source_session(self, course):
         # Analysis edits do not change source. Share source-derived lookup data
         # across a batch, but resolve saved evidence afresh for every location.
         source = sha256()
@@ -1459,28 +1459,102 @@ class SetRefactorTextAnalysisOp(Operation):
         if cached is None or cached[0] != key:
             cached = (key, text_context_session(course, course.focus, include_preparation=False))
             course._refactor_analysis_context = cached
-        return text_context(course, self.address, _session=cached[1])
+        return cached[1]
 
-    def validate(self, course):
+    def _correction(self, course, session=None):
         if not self.reason.strip():
-            return ["An analysis correction requires a reason"]
+            raise OperationError("An analysis correction requires a reason")
         if self.address.level != course.focus:
-            return ["Text location level differs from the refactor level"]
+            raise OperationError("Text location level differs from the refactor level")
         try:
-            material = self._context(course)
+            material = text_context(course, self.address, _session=session or self._source_session(course))
         except (ValueError, KeyError, FileNotFoundError) as error:
-            return [str(error)]
-        return [] if material.text == self.analysis.text else ["Analysis text differs from proposed text"]
-
-    def apply(self, course):
-        errors = self.validate(course)
-        if errors:
-            raise OperationError("; ".join(errors))
-        material = self._context(course)
-        return AnalysisStore(course.course_dir).save_correction(CorrectionRecord(
+            raise OperationError(str(error)) from error
+        if material.text != self.analysis.text:
+            raise OperationError("Analysis text differs from proposed text")
+        return CorrectionRecord(
             address=self.address, language=course.focus_view.context().language, analysis=self.analysis,
             reason=self.reason, baseline_revision=material.linguistic_analysis.analysis_revision,
-        ))
+        )
+
+    def validate(self, course):
+        try:
+            self._correction(course)
+        except OperationError as error:
+            return [str(error)]
+        return []
+
+    def apply(self, course):
+        return AnalysisStore(course.course_dir).save_correction(self._correction(course))
+
+
+@dataclass(frozen=True)
+class SetRefactorTextAnalysesOp(Operation):
+    """Execute consecutive edits to distinct locations against one unchanged source.
+
+    A second edit of the same location needs the first edit's saved revision.
+    Source edits likewise end the run, so the next lookup sees the new text.
+    """
+
+    op: ClassVar[str] = "set_refactor_text_analyses"
+    edits: tuple[SetRefactorTextAnalysisOp, ...]
+
+    def __post_init__(self):
+        if not self.edits or len({edit.address for edit in self.edits}) != len(self.edits):
+            raise ValueError("An analysis run needs distinct text locations")
+
+    @property
+    def task_ids(self):
+        return tuple(edit.task_id for edit in self.edits if edit.task_id)
+
+    def to_args(self):
+        return {"edits": [edit.to_args() for edit in self.edits]}
+
+    @classmethod
+    def from_args(cls, args):
+        return cls(tuple(SetRefactorTextAnalysisOp.from_args(edit) for edit in args["edits"]))
+
+    def describe(self):
+        return "; ".join(edit.describe() for edit in self.edits)
+
+    def _corrections(self, course) -> tuple[CorrectionRecord, ...]:
+        session = self.edits[0]._source_session(course)
+        return tuple(edit._correction(course, session) for edit in self.edits)
+
+    def validate(self, course):
+        try:
+            self._corrections(course)
+        except OperationError as error:
+            return [str(error)]
+        return []
+
+    def apply(self, course):
+        return AnalysisStore(course.course_dir).save_corrections(self._corrections(course))
+
+
+def group_refactor_analyses(operations: list[Operation]) -> list[Operation]:
+    """Group for execution only. Keep the original operations for preview tokens and reports."""
+    grouped: list[Operation] = []
+    pending: list[SetRefactorTextAnalysisOp] = []
+    addresses: set[TextLocation] = set()
+
+    def flush():
+        if pending:
+            grouped.append(pending[0] if len(pending) == 1 else SetRefactorTextAnalysesOp(tuple(pending)))
+            pending.clear()
+            addresses.clear()
+
+    for operation in operations:
+        if not isinstance(operation, SetRefactorTextAnalysisOp):
+            flush()
+            grouped.append(operation)
+            continue
+        if operation.address in addresses:
+            flush()
+        pending.append(operation)
+        addresses.add(operation.address)
+    flush()
+    return grouped
 
 
 @dataclass(frozen=True)

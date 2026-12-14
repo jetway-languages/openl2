@@ -328,15 +328,22 @@ class AnalysisStore:
         del records[(language, text)]
         return self._write_predictions(records)
 
-    def save_correction(self, record: CorrectionRecord) -> list[Path]:
+    def save_corrections(self, updates: Iterable[CorrectionRecord]) -> list[Path]:
+        """Merge reviewed facts and write the ordered file once, after all records are ready."""
         records = dict(self._load_yaml_records(self.corrections_path, CorrectionRecord))
-        previous = records.get(record.address)
-        if previous and previous.model_dump(
-            exclude={"baseline_revision"}
-        ) == record.model_dump(exclude={"baseline_revision"}):
-            return []
-        records[record.address] = record
-        return self._write_yaml_records(self.corrections_path, records)
+        dirty = False
+        for record in updates:
+            previous = records.get(record.address)
+            if previous and previous.model_dump(
+                exclude={"baseline_revision"}
+            ) == record.model_dump(exclude={"baseline_revision"}):
+                continue
+            records[record.address] = record
+            dirty = True
+        return self._write_yaml_records(self.corrections_path, records) if dirty else []
+
+    def save_correction(self, record: CorrectionRecord) -> list[Path]:
+        return self.save_corrections((record,))
 
     def save_selection(self, record: SelectionRecord) -> list[Path]:
         records = dict(self._load_yaml_records(self.selections_path, SelectionRecord))

@@ -119,6 +119,7 @@ from openl2.courses.operations import (
     SetExerciseSourceOp,
     SetIntegrativeLessonModalitiesOp,
     SetLevelOutcomesOp,
+    SetRefactorTextAnalysesOp,
     SetRefactorTextAnalysisOp,
     SetTaskLevelOutcomesOp,
     SetTaskOutcomeOp,
@@ -128,6 +129,7 @@ from openl2.courses.operations import (
     UpdateLessonTargetsOp,
     UpdateLevelCriteriaOp,
     UpsertVocabPackOp,
+    group_refactor_analyses,
 )
 from openl2.courses.repository import LevelRepository, write_yaml_atomic
 from openl2.courses.target_authoring import (
@@ -1198,6 +1200,10 @@ def _record_task_operation(
     affected_checks: audit_checks.AuditCheckIds | None = None,
 ) -> task_refactors.TaskRefactorSession:
     operation_name = str(getattr(operation, "op", "") or "")
+    operation_count = 1
+    if isinstance(operation, SetRefactorTextAnalysesOp):
+        operation_name = SetRefactorTextAnalysisOp.op
+        operation_count = len(operation.edits)
     if operation_name not in task_refactors.TASK_OPERATION_NAMES:
         raise ValueError(f"Operation '{operation_name}' is not allowed in a task refactor")
     current = _task_refactor_session(course, session.refactor_id)
@@ -1211,6 +1217,7 @@ def _record_task_operation(
         course.course_dir,
         current,
         operation_name=operation_name,
+        operation_count=operation_count,
         task_ids=_task_ids_for_operation(operation),
         affected_checks=affected_checks,
     )
@@ -1302,6 +1309,7 @@ def _apply_operations(
                 "ok": False,
                 "validation_errors": [f"Operation(s) not allowed in a task refactor: {', '.join(unsupported)}"],
             }
+    operations = group_refactor_analyses(operations)
     with course.scratch() as scratch:
         for operation in operations:
             preflight = operation.validate(scratch)
@@ -1329,7 +1337,7 @@ def _apply_operations(
     analysis_context = None
     for operation in operations:
         fresh_course = _refresh_workspace(course)
-        if isinstance(operation, SetRefactorTextAnalysisOp):
+        if isinstance(operation, (SetRefactorTextAnalysisOp, SetRefactorTextAnalysesOp)):
             fresh_course._refactor_analysis_context = analysis_context
         preflight = operation.validate(fresh_course)
         if preflight:
@@ -1343,7 +1351,7 @@ def _apply_operations(
         )
         try:
             changed.extend(operation.apply(fresh_course))
-            if isinstance(operation, SetRefactorTextAnalysisOp):
+            if isinstance(operation, (SetRefactorTextAnalysisOp, SetRefactorTextAnalysesOp)):
                 analysis_context = fresh_course._refactor_analysis_context
         except ValidationError as exc:
             payload = {**context, **_validation_error_response(exc), "applied": summaries}
@@ -6579,7 +6587,7 @@ def _apply_refactor_batch(
     affected_checks: audit_checks.AuditCheckIds = {}
     affected_task_ids: set[str] = set()
     with workspace.scratch() as scratch:
-        for operation in compiled:
+        for operation in group_refactor_analyses(compiled):
             preflight = operation.validate(scratch)
             if preflight:
                 return {

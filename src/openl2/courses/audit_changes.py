@@ -230,6 +230,11 @@ def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") ->
         task_ids.update(str(task_id).strip() for task_id in getattr(operation, "task_ids", ()) if str(task_id).strip())
 
     checks: audit_checks.AuditCheckIds = {}
+    if op == "set_refactor_text_analyses":
+        for edit in getattr(operation, "edits", ()):
+            for scope, ids in operation_audit_checks(course, edit).items():
+                checks.setdefault(scope, set()).update(ids)
+        return checks
     if op in {"save_material_analysis", "set_refactor_text_analysis"}:
         address = operation.address
         if operation.prediction:
