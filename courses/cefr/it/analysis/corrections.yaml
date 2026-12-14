@@ -12495,18 +12495,39 @@
   address:
     level: a2
     task_id: cefr.a2.it.a-contrazioni
-    lesson_type: role_play
+    lesson_type: perform
     exercise_id: ''
     lesson_name: ''
-    field: annotated_text
-    block_id: example_turn:2
+    field: expect_annotated_text
+    turn_index: 1
   language: it
   analysis:
-    text: Sono all’entrata. Dove sono gli studenti?
+    text: Sì, sono all’entrata.
     tokens:
-    - text: Sono
+    - text: Sì
       start: 0
-      end: 4
+      end: 2
+      lemma: sì
+      pos: INTJ
+      tag: I
+      morphology:
+        Polarity: Pos
+      like_num: false
+      dependency: discourse
+      head_start: 13
+    - text: ','
+      start: 2
+      end: 3
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: sono
+      start: 4
+      end: 8
       lemma: essere
       pos: AUX
       tag: VA
@@ -12518,20 +12539,20 @@
         VerbForm: Fin
       like_num: false
       dependency: cop
-      head_start: 9
+      head_start: 13
     - text: all’
-      start: 5
-      end: 9
+      start: 9
+      end: 13
       lemma: a
       pos: ADP
       tag: E
       morphology: {}
       like_num: false
       dependency: case
-      head_start: 9
+      head_start: 13
     - text: entrata
-      start: 9
-      end: 16
+      start: 13
+      end: 20
       lemma: entrata
       pos: NOUN
       tag: S
@@ -12540,78 +12561,17 @@
         Number: Sing
       like_num: false
       dependency: root
-      head_start: 9
+      head_start: 13
     - text: .
-      start: 16
-      end: 17
+      start: 20
+      end: 21
       lemma: .
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 9
-    - text: Dove
-      start: 18
-      end: 22
-      lemma: dove
-      pos: ADV
-      tag: B
-      morphology: {}
-      like_num: false
-      dependency: root
-      head_start: 18
-    - text: sono
-      start: 23
-      end: 27
-      lemma: essere
-      pos: AUX
-      tag: VA
-      morphology:
-        Mood: Ind
-        Number: Plur
-        Person: '3'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: cop
-      head_start: 18
-    - text: gli
-      start: 28
-      end: 31
-      lemma: il
-      pos: DET
-      tag: RD
-      morphology:
-        Definite: Def
-        Gender: Masc
-        Number: Plur
-        PronType: Art
-      like_num: false
-      dependency: det
-      head_start: 32
-    - text: studenti
-      start: 32
-      end: 40
-      lemma: studente
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Masc
-        Number: Plur
-      like_num: false
-      dependency: nsubj
-      head_start: 18
-    - text: '?'
-      start: 40
-      end: 41
-      lemma: '?'
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 18
+      head_start: 13
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -12620,145 +12580,116 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Fix Stanza Person/Number mis-tag on 1sg sono-singolare
+  reason: The speaker gives their own location. The first-person singular verb is
+    sono.
+  baseline_revision: a423cbab4960460db1a615d7eaaef3a84a8bfc673c661bf46f0beca0db53439f
 - schema_version: 1
   address:
     level: a2
-    task_id: cefr.a2.it.chiarire-chi-parla
-    lesson_type: core
-    exercise_id: IT2-01-06
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Voi abitate a Roma.
-    tokens:
-    - text: Voi
-      start: 0
-      end: 3
-      lemma: voi
-      pos: PRON
-      tag: PE
-      morphology:
-        Number: Plur
-        Person: '2'
-        PronType: Prs
-      like_num: false
-      dependency: nsubj
-      head_start: 4
-    - text: abitate
-      start: 4
-      end: 11
-      lemma: abitare
-      pos: VERB
-      tag: V
-      morphology:
-        Mood: Ind
-        Number: Plur
-        Person: '2'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 4
-    - text: a
-      start: 12
-      end: 13
-      lemma: a
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 14
-    - text: Roma
-      start: 14
-      end: 18
-      lemma: Roma
-      pos: PROPN
-      tag: SP
-      morphology: {}
-      like_num: false
-      dependency: obl
-      head_start: 4
-    - text: .
-      start: 18
-      end: 19
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 4
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'abitate' (abitare 2pl pres) as past participle
-  baseline_revision: 4dffea23e36c05dec283e2d431154fc37f4088af84ed7bc0828048a8757847b7
-- schema_version: 1
-  address:
-    level: a2
-    task_id: cefr.a2.it.chiarire-chi-parla
+    task_id: cefr.a2.it.capire-e-finire
     lesson_type: perform
     exercise_id: ''
     lesson_name: ''
     field: annotated_text
-    turn_index: 2
+    turn_index: 6
   language: it
   analysis:
-    text: Abitate a Roma?
+    text: Alle sei. Ci vediamo alle sette?
     tokens:
-    - text: Abitate
+    - text: Alle
       start: 0
-      end: 7
-      lemma: abitare
+      end: 4
+      lemma: a
+      pos: ADP
+      tag: E
+      morphology:
+        Definite: Def
+        Number: Plur
+        Gender: Fem
+      like_num: false
+      dependency: case
+      head_start: 5
+    - text: sei
+      start: 5
+      end: 8
+      lemma: sei
+      pos: NUM
+      tag: N
+      morphology:
+        NumType: Card
+      like_num: true
+      dependency: root
+      head_start: 5
+    - text: .
+      start: 8
+      end: 9
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    - text: Ci
+      start: 10
+      end: 12
+      lemma: ci
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Plur
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: expl
+      head_start: 13
+    - text: vediamo
+      start: 13
+      end: 20
+      lemma: vedere
       pos: VERB
       tag: V
       morphology:
         Mood: Ind
         Number: Plur
-        Person: '2'
+        Person: '1'
         Tense: Pres
         VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 0
-    - text: a
-      start: 8
-      end: 9
+      head_start: 13
+    - text: alle
+      start: 21
+      end: 25
       lemma: a
       pos: ADP
       tag: E
       morphology: {}
       like_num: false
       dependency: case
-      head_start: 10
-    - text: Roma
-      start: 10
-      end: 14
-      lemma: Roma
-      pos: PROPN
-      tag: SP
-      morphology: {}
-      like_num: false
+      head_start: 26
+    - text: sette
+      start: 26
+      end: 31
+      lemma: sette
+      pos: NUM
+      tag: N
+      morphology:
+        NumType: Card
+      like_num: true
       dependency: obl
-      head_start: 0
+      head_start: 13
     - text: '?'
-      start: 14
-      end: 15
+      start: 31
+      end: 32
       lemma: '?'
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 0
+      head_start: 13
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -12767,8 +12698,9 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Stanza mistags verb 'abitate' (abitare 2pl pres) as past participle
-  baseline_revision: fa8b44889238174704ee047c47a547bcf98e42cf01173744f0817c055a098813
+  reason: The first sentence is a short time answer. Alle is a contracted preposition
+    before the numeral sei.
+  baseline_revision: 253cae0df3a6b9db55b374c4f73c5717e17b957009131c2e06b2fc4f830b48d5
 - schema_version: 1
   address:
     level: a2
@@ -13141,6 +13073,117 @@
       adapter_version: '1'
   reason: Fix Stanza parse of 'confermo' -> VERB/confermare
   baseline_revision: 7fbc14231c47fe90fe741fd17b4d94cafe7fd9a24ae6e3adb15bbf2e7a27316b
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.it.confermare-dove-ci-vediamo
+    lesson_type: role_play
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    block_id: example_turn:1
+  language: it
+  analysis:
+    text: Lunedì lavoro. Spostiamo l’appuntamento?
+    tokens:
+    - text: Lunedì
+      start: 0
+      end: 6
+      lemma: lunedì
+      pos: NOUN
+      tag: S
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obl
+      head_start: 7
+    - text: lavoro
+      start: 7
+      end: 13
+      lemma: lavorare
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Sing
+        Person: '1'
+      like_num: false
+      dependency: root
+      head_start: 7
+    - text: .
+      start: 13
+      end: 14
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 7
+    - text: Spostiamo
+      start: 15
+      end: 24
+      lemma: spostare
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Plur
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 15
+    - text: l’
+      start: 25
+      end: 27
+      lemma: il
+      pos: DET
+      tag: RD
+      morphology:
+        Definite: Def
+        Number: Sing
+        PronType: Art
+      like_num: false
+      dependency: det
+      head_start: 27
+    - text: appuntamento
+      start: 27
+      end: 39
+      lemma: appuntamento
+      pos: NOUN
+      tag: S
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: obj
+      head_start: 15
+    - text: '?'
+      start: 39
+      end: 40
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 15
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker is working on Monday. Lavoro is a first-person present verb
+    with a time complement.
+  baseline_revision: cfdb2859f6962ebfe760592dfaac59158477f76fd106e4825cd0709b32782284
 - schema_version: 1
   address:
     level: a2
@@ -14342,6 +14385,196 @@
 - schema_version: 1
   address:
     level: a2
+    task_id: cefr.a2.it.distf
+    lesson_type: core
+    exercise_id: IT2-12-04
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Quell’entrata è chiusa.
+    tokens:
+    - text: Quell’
+      start: 0
+      end: 6
+      lemma: quello
+      pos: DET
+      tag: DD
+      morphology:
+        Number: Sing
+        PronType: Dem
+      like_num: false
+      dependency: det
+      head_start: 6
+    - text: entrata
+      start: 6
+      end: 13
+      lemma: entrata
+      pos: NOUN
+      tag: S
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: nsubj
+      head_start: 16
+    - text: è
+      start: 14
+      end: 15
+      lemma: essere
+      pos: AUX
+      tag: VA
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 16
+    - text: chiusa
+      start: 16
+      end: 22
+      lemma: chiuso
+      pos: ADJ
+      tag: A
+      morphology:
+        Number: Sing
+        Gender: Fem
+      like_num: false
+      dependency: root
+      head_start: 16
+    - text: .
+      start: 22
+      end: 23
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 16
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The entrance is currently closed. Chiusa is the feminine singular adjective
+    agreeing with entrata.
+  baseline_revision: 3bcd7722ff5ad67249c50abc6b25a52012722b93f07de6ce76d6ea474eb1afe3
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.it.distf
+    lesson_type: perform
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    turn_index: 3
+  language: it
+  analysis:
+    text: No, quell’entrata è chiusa.
+    tokens:
+    - text: 'No'
+      start: 0
+      end: 2
+      lemma: 'No'
+      pos: INTJ
+      tag: I
+      morphology:
+        Polarity: Neg
+      like_num: false
+      dependency: discourse
+      head_start: 20
+    - text: ','
+      start: 2
+      end: 3
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: quell’
+      start: 4
+      end: 10
+      lemma: quello
+      pos: DET
+      tag: DD
+      morphology:
+        Number: Sing
+        PronType: Dem
+      like_num: false
+      dependency: det
+      head_start: 10
+    - text: entrata
+      start: 10
+      end: 17
+      lemma: entrata
+      pos: NOUN
+      tag: S
+      morphology:
+        Gender: Fem
+        Number: Sing
+      like_num: false
+      dependency: nsubj
+      head_start: 20
+    - text: è
+      start: 18
+      end: 19
+      lemma: essere
+      pos: AUX
+      tag: VA
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 20
+    - text: chiusa
+      start: 20
+      end: 26
+      lemma: chiuso
+      pos: ADJ
+      tag: A
+      morphology:
+        Number: Sing
+        Gender: Fem
+      like_num: false
+      dependency: root
+      head_start: 20
+    - text: .
+      start: 26
+      end: 27
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 20
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The entrance is currently closed. Chiusa is the feminine singular adjective
+    agreeing with entrata.
+  baseline_revision: 6aa662ffdfd4211075dc4e7001eec621e1d692c91e13b5c4b80257b3cc2a9c2a
+- schema_version: 1
+  address:
+    level: a2
     task_id: cefr.a2.it.in-contrazioni
     lesson_type: core
     exercise_id: IT2-18-01
@@ -14349,20 +14582,20 @@
     field: annotated_text
   language: it
   analysis:
-    text: Lavoro in una casa.
+    text: Lavoro in un bar.
     tokens:
     - text: Lavoro
       start: 0
       end: 6
       lemma: lavorare
       pos: VERB
-      tag: S
+      tag: V
       morphology:
+        VerbForm: Fin
         Mood: Ind
+        Tense: Pres
         Number: Sing
         Person: '1'
-        Tense: Pres
-        VerbForm: Fin
       like_num: false
       dependency: root
       head_start: 0
@@ -14375,375 +14608,31 @@
       morphology: {}
       like_num: false
       dependency: case
-      head_start: 14
-    - text: una
+      head_start: 13
+    - text: un
       start: 10
-      end: 13
+      end: 12
       lemma: uno
       pos: DET
       tag: RI
       morphology:
         Definite: Ind
-        Gender: Fem
+        Gender: Masc
         Number: Sing
         PronType: Art
       like_num: false
       dependency: det
-      head_start: 14
-    - text: casa
-      start: 14
-      end: 18
-      lemma: casa
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Fem
-        Number: Sing
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 18
-      end: 19
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: 7ca32caf657823287a8842c9a0d0bd689a3bec892fbb043aec8cf4461eee3ece
-- schema_version: 1
-  address:
-    level: a2
-    task_id: cefr.a2.it.in-contrazioni
-    lesson_type: core
-    exercise_id: IT2-18-03
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Lavoro nel bar.
-    tokens:
-    - text: Lavoro
-      start: 0
-      end: 6
-      lemma: lavorare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: nel
-      start: 7
-      end: 10
-      lemma: in
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 11
-    - text: bar
-      start: 11
-      end: 14
-      lemma: bar
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Masc
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 14
-      end: 15
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: 4fc43a3d07562704d7722276b9bfcf56453207ad63cc44d8a5706db3325ac1f5
-- schema_version: 1
-  address:
-    level: a2
-    task_id: cefr.a2.it.in-contrazioni
-    lesson_type: core
-    exercise_id: IT2-18-05
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Lavoro nella casa.
-    tokens:
-    - text: Lavoro
-      start: 0
-      end: 6
-      lemma: lavorare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: nella
-      start: 7
-      end: 12
-      lemma: in
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
       head_start: 13
-    - text: casa
-      start: 13
-      end: 17
-      lemma: casa
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Fem
-        Number: Sing
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 17
-      end: 18
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: a3f6a37fe00f20d18779b8d0e333a3d3ad98fe282a17eac940987388638ee21e
-- schema_version: 1
-  address:
-    level: a2
-    task_id: cefr.a2.it.in-contrazioni
-    lesson_type: core
-    exercise_id: IT2-18-06
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Lavoro nella scuola.
-    tokens:
-    - text: Lavoro
-      start: 0
-      end: 6
-      lemma: lavorare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: nella
-      start: 7
-      end: 12
-      lemma: in
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 13
-    - text: scuola
-      start: 13
-      end: 19
-      lemma: scuola
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Fem
-        Number: Sing
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 19
-      end: 20
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: e36ea04625a865aff243aeb8be39d7085f6bbbe842de81f9026124ffd2937af1
-- schema_version: 1
-  address:
-    level: a2
-    task_id: cefr.a2.it.in-contrazioni
-    lesson_type: core
-    exercise_id: IT2-18-07
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Lavoro nei bar.
-    tokens:
-    - text: Lavoro
-      start: 0
-      end: 6
-      lemma: lavorare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: nei
-      start: 7
-      end: 10
-      lemma: in
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 11
     - text: bar
-      start: 11
-      end: 14
-      lemma: bar
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Masc
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 14
-      end: 15
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: 720785a6b965e968c3fabaecbbbf44fdc9319b0299d1bfd0223f597686c6a49f
-- schema_version: 1
-  address:
-    level: a2
-    task_id: cefr.a2.it.in-contrazioni
-    lesson_type: core
-    exercise_id: IT2-18-08
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Lavoro nei bagni.
-    tokens:
-    - text: Lavoro
-      start: 0
-      end: 6
-      lemma: lavorare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: nei
-      start: 7
-      end: 10
-      lemma: in
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 11
-    - text: bagni
-      start: 11
+      start: 13
       end: 16
-      lemma: bagno
+      lemma: bar
       pos: NOUN
       tag: S
       morphology:
         Gender: Masc
-        Number: Plur
       like_num: false
-      dependency: nmod
+      dependency: obl
       head_start: 0
     - text: .
       start: 16
@@ -14763,146 +14652,9 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: 3ba017e3550df1ff8b0bfb6d5e97315e9458f820709875428dc54604e2ff9054
-- schema_version: 1
-  address:
-    level: a2
-    task_id: cefr.a2.it.in-contrazioni
-    lesson_type: core
-    exercise_id: IT2-18-09
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Lavoro nelle case.
-    tokens:
-    - text: Lavoro
-      start: 0
-      end: 6
-      lemma: lavorare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: nelle
-      start: 7
-      end: 12
-      lemma: in
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 13
-    - text: case
-      start: 13
-      end: 17
-      lemma: casa
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Fem
-        Number: Plur
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 17
-      end: 18
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: ba9c304518acc3de96a56317962d0d5d5fc917c8fed758fa7b0015f43332e99c
-- schema_version: 1
-  address:
-    level: a2
-    task_id: cefr.a2.it.in-contrazioni
-    lesson_type: core
-    exercise_id: IT2-18-10
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: Lavoro nelle scuole.
-    tokens:
-    - text: Lavoro
-      start: 0
-      end: 6
-      lemma: lavorare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: nelle
-      start: 7
-      end: 12
-      lemma: in
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 13
-    - text: scuole
-      start: 13
-      end: 19
-      lemma: scuola
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Fem
-        Number: Plur
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 19
-      end: 20
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: 08a1c2e294912b1b5d33374e7a80b0c80e75a578481ae821e2a37e47f13ed3d2
+  reason: The speaker says they work in a café. Lavoro is the first-person verb with
+    a place complement.
+  baseline_revision: ad50c271a6108f0f26980876be993cfbb5aee229d1e31b46475d7de1207a9f13
 - schema_version: 1
   address:
     level: a2
@@ -16519,11 +16271,21 @@
     field: annotated_text
   language: it
   analysis:
-    text: Sono da Luca.
+    text: Oggi sono da Anna.
     tokens:
-    - text: Sono
+    - text: Oggi
       start: 0
       end: 4
+      lemma: oggi
+      pos: ADV
+      tag: B
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 13
+    - text: sono
+      start: 5
+      end: 9
       lemma: essere
       pos: AUX
       tag: VA
@@ -16535,37 +16297,37 @@
         VerbForm: Fin
       like_num: false
       dependency: cop
-      head_start: 8
+      head_start: 13
     - text: da
-      start: 5
-      end: 7
+      start: 10
+      end: 12
       lemma: da
       pos: ADP
       tag: E
       morphology: {}
       like_num: false
       dependency: case
-      head_start: 8
-    - text: Luca
-      start: 8
-      end: 12
-      lemma: Luca
+      head_start: 13
+    - text: Anna
+      start: 13
+      end: 17
+      lemma: Anna
       pos: PROPN
       tag: SP
       morphology: {}
       like_num: false
       dependency: root
-      head_start: 8
+      head_start: 13
     - text: .
-      start: 12
-      end: 13
+      start: 17
+      end: 18
       lemma: .
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 8
+      head_start: 13
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -16574,7 +16336,9 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Fix Stanza Person/Number mis-tag on 1sg sono-singolare
+  reason: The speaker gives their own location. The first-person singular verb is
+    sono.
+  baseline_revision: 3abf3df7510b79884ef405007905df788f415d159fb7c1e7d54124895c67166b
 - schema_version: 1
   address:
     level: a2
@@ -17565,6 +17329,123 @@
   address:
     level: a2
     task_id: cefr.a2.it.sap-in-gruppo
+    lesson_type: core
+    exercise_id: IT2-06-05
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Sapete cucinare?
+    tokens:
+    - text: Sapete
+      start: 0
+      end: 6
+      lemma: sapere
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Plur
+        Person: '2'
+      like_num: false
+      dependency: root
+      head_start: 0
+    - text: cucinare
+      start: 7
+      end: 15
+      lemma: cucinare
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Inf
+      like_num: false
+      dependency: ccomp
+      head_start: 0
+    - text: '?'
+      start: 15
+      end: 16
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: Sapete asks several people about their ability to cook. Its infinitive is
+    sapere.
+  baseline_revision: 577f2504f1f693a75de692e44f0beb171645d16d1fce788abe26c15ea1bece4f
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.it.sap-in-gruppo
+    lesson_type: core
+    exercise_id: ex_use_6_8
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Cuciniamo insieme?
+    tokens:
+    - text: Cuciniamo
+      start: 0
+      end: 9
+      lemma: cucinare
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Plur
+        Person: '1'
+      like_num: false
+      dependency: root
+      head_start: 0
+    - text: insieme
+      start: 10
+      end: 17
+      lemma: insieme
+      pos: ADV
+      tag: B
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 0
+    - text: '?'
+      start: 17
+      end: 18
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: This suggestion is to cook together. Cuciniamo is the first-person plural
+    of cucinare.
+  baseline_revision: 2500fdec8d4f669684ad9dae6079aa2caa381989a9f914fcc9e96f45dacef56b
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.it.sap-in-gruppo
     lesson_type: perform
     exercise_id: ''
     lesson_name: ''
@@ -17620,6 +17501,65 @@
       adapter_version: '1'
   reason: Fix Stanza parse of 'sapete' -> VERB/sapere
   baseline_revision: 577f2504f1f693a75de692e44f0beb171645d16d1fce788abe26c15ea1bece4f
+- schema_version: 1
+  address:
+    level: a2
+    task_id: cefr.a2.it.sap-in-gruppo
+    lesson_type: perform
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    turn_index: 5
+  language: it
+  analysis:
+    text: Cuciniamo insieme?
+    tokens:
+    - text: Cuciniamo
+      start: 0
+      end: 9
+      lemma: cucinare
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Plur
+        Person: '1'
+      like_num: false
+      dependency: root
+      head_start: 0
+    - text: insieme
+      start: 10
+      end: 17
+      lemma: insieme
+      pos: ADV
+      tag: B
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 0
+    - text: '?'
+      start: 17
+      end: 18
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: This suggestion is to cook together. Cuciniamo is the first-person plural
+    of cucinare.
+  baseline_revision: 2500fdec8d4f669684ad9dae6079aa2caa381989a9f914fcc9e96f45dacef56b
 - schema_version: 1
   address:
     level: a2
