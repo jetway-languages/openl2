@@ -1,38 +1,104 @@
-# JLPT Grammar Spine (N5–N1)
+# Japanese grammar in the JLPT course
 
-Maps the grammatical progression across `n5` → `n1` to canonical Skill Concept IDs in `libraries/ja-jp/skills/*.yaml`, cross-referenced with OpenJLPT (CC BY-SA 4.0) and the Japan Foundation JF Standard.
+The examples below follow a few patterns from their first Core lesson to
+a later task. Task numbers refer to each level’s `tasks.yaml`. The
+[Japanese skill files](../../libraries/ja-jp/skills/) give the full definitions.
 
-## N5 (`0–20` · CEFR A1)
+## N5 · Where is it? What happens there?
 
-- **Core syntax & noun modification:** `ja-sov-core` (SOV word order & predicate attachment), `ja-noun-mod` (`NのN`, `Adj+N`, demonstratives, numerals), `ja-i-adj-conj` (い-adjective conjugation)
-- **Polite morphology & te-form:** `ja-copula-desu` (`〜です / でした / ではありません`), `ja-verb-masu` (`〜ます / ました / ません / ましょう`), `ja-verb-te-form` (`て形`)
-- **Core particles:** `ja-part-wa` (`は`), `ja-part-ga` (`が`), `ja-part-o` (`を`), `ja-part-ni` (`に`), `ja-part-de` (`で`), `ja-part-e` (`へ`), `ja-part-no` (`の`), `ja-part-mo` (`も`), `ja-part-to` (`と`), `ja-part-kara` (`から`), `ja-part-made` (`まで`), `ja-part-ya` (`や`)
-- **Sentence-final particles:** `ja-part-ka` (`か`), `ja-part-ne` (`ね`), `ja-part-yo` (`よ`)
-- **Pronouns, demonstratives & interrogatives:** `ja-pron-watashi`, `ja-pron-watashitachi`, `ja-pron-anata`, `ja-pron-kare`, `ja-pron-kanojo`, `ja-dem-kore/sore/are`, `ja-dem-kono/sono/ano/dono`, `ja-dem-koko/soko/asoko`, `ja-interrog-nani/dare/doko/itsu/dore/ikura/doushite/dou`
-- **Core constructions & aspect:** `ja-constr-tai` (`〜たい`), `ja-constr-te-kudasai` (`〜てください`), `ja-te-iru` (`〜ている`), `ja-link-kara` (`〜から`), `ja-link-kedo-ga` (`〜けど／が`)
+In [task 7](n5/tasks/ask-directions-and-nearby-places.yaml), the library
+appears in two answers.
 
-## N4 (`20–35` · CEFR A2)
+| Japanese | What the listener learns |
+| --- | --- |
+| 図書館は駅の前にあります。 | Where the library is. に marks its location. |
+| 図書館で日本語を勉強します。 | Where someone studies Japanese. で marks the place of the activity. |
 
-- **Plain & connecting morphology:** `ja-copula-da` (`〜だ`), `ja-neg-nai` (`〜ない`), `ja-past-ta` (`〜た`), `ja-verb-potential` (potential), `ja-verb-volitional` (`〜よう／〜おう`), `ja-verb-imperative` (imperative)
-- **Conditionals & comparison:** `ja-part-yori` (`より`), `ja-cond-tara` (`〜たら`), `ja-cond-ba` (`〜ば`), `ja-cond-nara` (`〜なら`), `ja-cond-to` (`〜と`)
-- **Permission, prohibition, obligation, advice, experience, ability & evaluation:** `ja-constr-temo-ii` (`〜てもいい`), `ja-constr-tewa-ikenai` (`〜てはいけない`), `ja-constr-naide-kudasai` (`〜ないでください`), `ja-constr-nakereba-naranai` (`〜なければならない`), `ja-constr-nakutemo-ii` (`〜なくてもいい`), `ja-constr-koto-ga-dekiru` (`〜ことができる`), `ja-constr-koto-ga-aru` (`〜ことがある`), `ja-constr-hou-ga-ii` (`〜ほうがいい`), `ja-constr-tsumori` (`〜つもりだ`), `ja-constr-ndesu` (`〜んです`), `ja-constr-to-omou` (`〜と思う`), `ja-constr-sugiru` (`〜すぎる`), `ja-constr-yasui-nikui` (`〜やすい／にくい`), `ja-constr-kamoshirenai` (`〜かもしれない`), `ja-constr-deshou` (`〜でしょう`)
-- **Aspect & clause linking:** `ja-te-aru` (`〜てある`), `ja-te-oku` (`〜ておく`), `ja-te-miru` (`〜てみる`), `ja-te-shimau` (`〜てしまう`), `ja-link-node` (`〜ので`), `ja-link-toki` (`〜とき`), `ja-link-mae-ato` (`〜前に／〜あとで`), `ja-link-te-kara` (`〜てから`), `ja-link-tari` (`〜たり〜たりする`), `ja-link-temo` (`〜ても`), `ja-relative-clause` (modifying clauses), `ja-nominalizer-no-koto` (`〜の／こと`)
+A classmate in [task 9](n5/tasks/read-books-at-home-and-tonight.yaml)
+wants to meet at the library. Say where you’ll read this afternoon
+(午後は家で新しい本を読みます), then where you’ll study this evening.
 
-## N3 (`35–55` · CEFR High A2–B1)
+[Task 17](n5/tasks/share-breakfast-jobs.yaml) pairs 食べる → 食べます with
+飲む → 飲みます. Try the same change with 見る and 読む before offering
+to wash the apples (私はりんごを洗います).
 
-- **Voice & giving/receiving:** `ja-passive` (`〜れる／られる`), `ja-causative` (`〜せる／させる`), `ja-causative-passive` (`〜させられる`), `ja-te-ageru-kureru-morau` (`〜てあげる／くれる／もらう`)
-- **Clause linkers & limiting particles:** `ja-part-dake` (`だけ`), `ja-link-noni` (`〜のに`), `ja-link-nagara` (`〜ながら`), `ja-link-aida-uchini` (`〜間に／〜うちに`), `ja-link-mama-zuni` (`〜まま／〜ずに`), `ja-link-shi` (`〜し`), `ja-link-ippou-de` (`〜一方で`), `ja-link-tame` (`〜ために`)
-- **Conjecture, change, decisions, obligation & cause:** `ja-constr-souda` (`〜そうだ`), `ja-constr-youda-rashii` (`〜ようだ／らしい`), `ja-constr-hazu-da` (`〜はずだ`), `ja-constr-ni-chigainai` (`〜に違いない`), `ja-constr-ni-yoruto` (`〜によると`), `ja-constr-you-ni-naru-suru` (`〜ようになる／ようにする`), `ja-constr-koto-ni-suru-naru` (`〜ことにする／ことになる`), `ja-constr-okage-sei` (`〜おかげで／せいで`), `ja-constr-wake-dewa-nai` (`〜わけではない／とは限らない`), `ja-constr-koto-wa-nai` (`〜ことはない`), `ja-constr-wake-niwa-ikanai` (`〜わけにはいかない`)
-- **Compound particles:** `ja-constr-ni-tsuite` (`〜について`), `ja-constr-ni-taishite` (`〜に対して`), `ja-constr-ni-yotte` (`〜によって`)
+In [task 20](n5/tasks/choose-a-place-after-a-film.yaml), compare 有名です
+with 有名な店. The adjective takes な before a noun. In
+[task 34](n5/tasks/describe-clean-quiet-rooms-and-cold-days.yaml), use the
+same pattern to ask for a quiet room (静かな部屋をお願いします).
 
-## N2 (`55–75` · CEFR High B1–B2)
+## N4 · What does the rule allow?
 
-- **Business keigo:** `ja-keigo-sonkeigo` (`お〜になる`), `ja-keigo-kenjougo` (`お〜する／いたす`)
-- **Aspect & limiting particles:** `ja-te-iku-kuru` (`〜ていく／くる`), `ja-part-shika` (`しか`), `ja-part-bakari` (`ばかり`), `ja-part-hodo` (`ほど`)
-- **Formal connectors & constructions:** `ja-constr-ni-totte` (`〜にとって`), `ja-constr-ni-motozuite` (`〜に基づいて`), `ja-constr-ni-watatte` (`〜にわたって`), `ja-constr-o-kikkake-ni` (`〜をきっかけに`), `ja-constr-kaneru` (`〜かねる`), `ja-constr-zuni-wa-irarenai` (`〜ずにはいられない`), `ja-constr-dokoroka` (`〜どころか／ばかりでなく`), `ja-constr-shidai` (`〜次第`), `ja-constr-o-hajime` (`〜をはじめ／をもとに／を通じて`), `ja-link-ni-tsurete` (`〜につれて／にしたがって`), `ja-link-ni-mo-kakawarazu` (`〜にもかかわらず`)
+[Task 1](n4/tasks/make-requests-and-check-rules.yaml) returns to the library.
+Permission depends on where you stand. What changes in the last question?
 
-## N1 (`75–92` · CEFR High B2–C1)
+> **Visitor** すみません。ここで写真を撮ってもいいですか。
+>
+> **Librarian** ここでは写真を撮ってはいけません。
+>
+> **Visitor** 図書館の前はいいですか。
 
-- **Emphatic particles:** `ja-part-koso` (`こそ`), `ja-part-sae` (`さえ`)
-- **Formal & written-register linkers:** `ja-link-mono-no` (`〜ものの`), `ja-link-tsutsumo` (`〜つつも`), `ja-link-kara-ni-wa` (`〜からには／以上は`), `ja-link-ni-atatte` (`〜にあたって／に際して`), `ja-link-o-motte` (`〜をもって`)
-- **Advanced editorial & literary constructions:** `ja-constr-zaru-o-enai` (`〜ざるを得ない`), `ja-constr-o-yogi-naku` (`〜を余儀なくされる`), `ja-constr-kanenai` (`〜かねない`), `ja-constr-ni-hoka-naranai` (`〜にほかならない`), `ja-constr-o-fumaete` (`〜を踏まえて／をめぐって`), `ja-constr-o-towazu` (`〜を問わず／に至っては`), `ja-constr-kiwamarinai` (`〜極まりない／に堪えない`)
+図書館の前は asks about the area in front of the library. The librarian
+already knows the visitor wants to take a photo.
+
+In [task 5](n4/tasks/compare-options-and-plan-a-trip.yaml), the other
+traveller’s flight arrives after the proposed train leaves. Agree on a
+later train, then offer to buy the tickets in advance (私が買っておきます)
+and say when you’ll get in touch (空港に着いたら連絡します).
+
+## N3 · How sure are you?
+
+In [task 8](n3/tasks/make-inferences-from-evidence.yaml), a colleague asks
+about a meeting and some missing documents.
+
+- 午後に変更になったそうです。 You heard about the new time from Tanaka.
+- もう届いているはずです。 You expect the documents to have arrived because you sent them yesterday.
+- 間違えたようです。 Your colleague received last week’s file. Offer to check and send the right one.
+
+[Task 26](n3/tasks/report-news-and-draw-strong-conclusions.yaml) puts that
+distinction to work in a newsroom. An article reports a discussion about
+better lighting. A reader is certain work will start next month. Which
+claim can the editor attribute to the article with によると?
+
+## N2 · Whose action is it?
+
+In [task 1](n2/tasks/handle-business-requests-and-keigo.yaml), お読みになりましたか
+asks about a manager’s action respectfully. ご報告いたします describes
+what the speaker will do for the client. The client needs figures now.
+Find out which part of the report they can use before the full document
+is ready.
+
+In [task 10](n2/tasks/decline-requests-and-submit-formal-proposals.yaml),
+お受けいたしかねます politely declines an earlier delivery date. Ask how
+many items the client needs by Friday (金曜日までにいくつ必要でしょうか).
+The answer lets you propose a split delivery and confirm both dates in writing.
+
+## N1 · How far does the evidence go?
+
+Notice how the ending of a statement changes with the setting.
+
+| Setting | Example | Form |
+| --- | --- | --- |
+| [N5 task 1](n5/tasks/introduce-yourself-and-nationality.yaml) · meeting a classmate | 私は学生です。 | Polite です |
+| [N4 task 22](n4/tasks/check-a-room-booking-threshold.yaml) · checking group size | 十人で十分です。 → 十人で十分だ。 | Polite です and plain だ |
+| [N1 task 1](n1/tasks/critique-editorials-and-public-policy.yaml) · discussing an editorial | 問題は地域による差である。 | Formal written である |
+
+The ending in [task 3](n1/tasks/weigh-tradeoffs-and-necessity.yaml) sounds
+close to the N2 refusal. Here 帰れなくなりかねない warns that people
+working late might be unable to get home if the last bus is cut. Which
+nights should the committee keep the bus running?
+
+The last assignment also calls for a distinction practised in
+[N3 task 1](n3/tasks/share-opinions-and-discuss-problems.yaml). A resident
+can support closing a park at night and still say 八時がいいわけではありません。
+In [N1 task 20](n1/tasks/decide-what-a-news-report-can-claim.yaml), the survey
+says 二回とも同じ人に尋ねたわけではない。 The count of monthly digital
+borrowers rose from 100 to 110 among respondents. The samples differed.
+Could you defend a headline claiming ten people started reading?
+
+## Finding a pattern in the source
+
+Look up `ja-constr-kaneru` and `ja-constr-kanenai` in
+[construction.yaml](../../libraries/ja-jp/skills/construction.yaml).
+Each task’s Core `concepts` list identifies what it teaches. The same ID
+can appear in later examples when a learner needs the pattern again.
