@@ -1,5 +1,5 @@
 task: check-which-event-you-are-going-to
-outcome: Recognize basic event words and check which event someone is asking about.
+outcome: Check which event a friend means and give its starting time.
 level_outcome_refs:
 - navigate-places-and-times
 - say-what-you-do-or-like
@@ -40,9 +40,6 @@ lessons:
     id: ex_bec38f0c_3
     explanation: A juego is a game. This is the more general word.
     annotated_text: '[El juego](concept:juego).'
-  - type: utterance
-    id: ex_df43a590
-    annotated_text: ¿[El [cumpleaños](concept:cumpleanos)](concept:articulo-def-el)?
   - type: presentation
     presentation_concepts:
     - jueves
@@ -50,15 +47,18 @@ lessons:
     id: ex_jue_dom_pres
     explanation: Jueves is Thursday and domingo is Sunday, useful for checking when a party or match happens.
     annotated_text: '[El jueves](concept:jueves). [El domingo](concept:domingo).'
-  - type: utterance
-    id: ex_jue_dom_utt
-    annotated_text: ¿[El jueves](concept:jueves) [a las [cinco](concept:numero-5)](concept:a-las-hora)?
   - type: presentation
     presentation_concepts:
     - mes-julio
     id: ex_vp_mes_pv2_1
     explanation: Julio means July. Listen for the l in the second syllable.
     annotated_text: '[Julio](concept:mes-julio).'
+  - type: utterance
+    id: ex_df43a590
+    annotated_text: ¿[El [cumpleaños](concept:cumpleanos)](concept:articulo-def-el)?
+  - type: utterance
+    id: ex_jue_dom_utt
+    annotated_text: ¿[El jueves](concept:jueves) [a las [cinco](concept:numero-5)](concept:a-las-hora)?
   - type: utterance
     id: ex_vp_mes_pv_utt
     annotated_text: ¿[Junio](concept:mes-junio)? [No](concept:neg-no). [Julio](concept:mes-julio).
@@ -68,18 +68,24 @@ lessons:
   - type: utterance
     id: ex_check_58_0
     annotated_text: '[Julio](concept:mes-julio). [El jueves](concept:jueves) [a las [cinco](concept:numero-5)](concept:a-las-hora).'
+  - type: utterance
+    id: a1-practice-58-12
+    annotated_text: ¿[La [fiesta](concept:fiesta)](concept:articulo-def-la)? [¿A qué hora?](concept:a-que-hora)
+  - type: utterance
+    id: a1-practice-58-13
+    annotated_text: ¿[El [partido](concept:partido)](concept:articulo-def-el)? [El domingo](concept:domingo).
 - type: perform
   scenario:
     id: S-RP-CHECK-WHICH-EVENT-YOU-ARE-GOING-TO
-    setting: You’ve been invited to a birthday party on Thursday. A friend also mentioned a game. Check which event is on Sunday and at what time.
+    setting: You’ve been invited to a birthday party on Thursday and a game on Sunday. A friend asks about Sunday. Check which event they mean, then give the time, five o’clock.
     turns:
     - role: interlocutor
-      annotated_text: ¿[El domingo](concept:domingo)?
+      annotated_text: ¿[El domingo](concept:domingo)? [¿A qué hora?](concept:a-que-hora)
     - role: learner
       expect_annotated_text: ¿[La [fiesta](concept:fiesta)](concept:articulo-def-la)?
     - role: interlocutor
       annotated_text: '[No](concept:neg-no). [El [partido](concept:partido)](concept:articulo-def-el).'
     - role: learner
-      expect_annotated_text: '[¿A qué hora?](concept:a-que-hora)'
+      expect_annotated_text: '[A las [cinco](concept:numero-5)](concept:a-las-hora).'
     - role: interlocutor
-      annotated_text: '[A las [cinco](concept:numero-5)](concept:a-las-hora).'
+      annotated_text: '[Gracias.](concept:gracias)'

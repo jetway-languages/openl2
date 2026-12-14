@@ -1,12 +1,12 @@
 task: point-to-a-body-part-when-asked
-outcome: Identify a familiar body part in a simple question.
+outcome: Answer a simple question about where something hurts and correct a misunderstanding.
 level_outcome_refs:
 - describe-familiar-people-and-places
 - understand-basic-practical-information
 register: formal
 lessons:
 - type: core
-  title: ¿La mano?
+  title: Me duele la mano.
   concepts:
   - cabeza
   - estomago
@@ -14,7 +14,7 @@ lessons:
   - pie
   - es-lex-la-cara
   - es-lex-el-corazon
-  - es-lex-el-ojo
+  - doler-singular
   exercises:
   - type: presentation
     presentation_concepts:
@@ -40,9 +40,12 @@ lessons:
     id: ex_0a02a75f_3
     explanation: Pie means foot. Pronounce it as one syllable.
     annotated_text: '[El pie](concept:pie).'
-  - type: utterance
-    id: ex_61e1e638
-    annotated_text: ¿[La [mano](concept:mano)](concept:articulo-def-la)?
+  - type: presentation
+    presentation_concepts:
+    - doler-singular
+    id: a1-practice-69-12
+    explanation: Me duele la cabeza means “My head hurts.” Use el or la before the body part. Change me to te to ask about someone else.
+    annotated_text: '[[Me](concept:obj-ind-me) duele [la [cabeza](concept:cabeza)](concept:articulo-def-la)](concept:doler-singular).'
   - type: presentation
     presentation_concepts:
     - es-lex-la-cara
@@ -51,41 +54,36 @@ lessons:
     explanation: La cara is the face and el corazón is the heart.
     annotated_text: '[La cara](concept:es-lex-la-cara). [El corazón](concept:es-lex-el-corazon).'
   - type: utterance
+    id: ex_61e1e638
+    annotated_text: ¿[[Te](concept:obj-ind-te) duele [la [mano](concept:mano)](concept:articulo-def-la)](concept:doler-singular)?
+  - type: utterance
     id: ex_cara_corazon_utt
-    annotated_text: ¿[El [corazón](concept:es-lex-el-corazon)](concept:articulo-def-el)?
+    annotated_text: '[El [corazón](concept:es-lex-el-corazon)](concept:articulo-def-el). [¿Cómo se escribe?](concept:como-se-escribe)'
   - type: utterance
     id: ex_use_69_4
-    annotated_text: ¿[Mi [cabeza](concept:cabeza)](concept:pos-mi)?
+    annotated_text: ¿[[Te](concept:obj-ind-te) duele [la [cabeza](concept:cabeza)](concept:articulo-def-la)](concept:doler-singular)?
   - type: utterance
     id: ex_use_69_5
-    annotated_text: ¿[Mi [pie](concept:pie)](concept:pos-mi)?
-  - type: presentation
-    presentation_concepts:
-    - es-lex-el-ojo
-    id: ES-A1-HABLAR_DE_IDEAS_GRUPOS-C-11
-    explanation: Ojo means eye. Use el ojo for one eye and los ojos for both.
-    annotated_text: '[El [ojo](concept:es-lex-el-ojo)](concept:articulo-def-el).'
-  - type: utterance
-    id: ES-A1-HABLAR_DE_IDEAS_GRUPOS-C-12
-    annotated_text: ¿[Mi [ojo](concept:es-lex-el-ojo)](concept:pos-mi)?
+    annotated_text: '[[Me](concept:obj-ind-me) duele [el [pie](concept:pie)](concept:articulo-def-el)](concept:doler-singular).'
   - type: utterance
     id: ex_use_69_11
-    annotated_text: ¿[Mi [estómago](concept:estomago)](concept:pos-mi)?
+    annotated_text: '[[Me](concept:obj-ind-me) duele [el [estómago](concept:estomago)](concept:articulo-def-el)](concept:doler-singular).'
   - type: utterance
     id: ex_use_69_12
-    annotated_text: ¿[Mi [cara](concept:es-lex-la-cara)](concept:pos-mi)?
+    annotated_text: '[[Me](concept:obj-ind-me) duele [la [cara](concept:es-lex-la-cara)](concept:articulo-def-la)](concept:doler-singular).'
+  - type: utterance
+    id: a1-practice-69-13
+    annotated_text: '[[Me](concept:obj-ind-me) duele [la [mano](concept:mano)](concept:articulo-def-la)](concept:doler-singular).'
 - type: perform
   scenario:
     id: S-RP-POINT-TO-A-BODY-PART-WHEN-ASKED
-    setting: Your teacher shows you two pictures, a hand and a foot. Ask her to repeat the first word, then check what to call the second picture.
+    setting: You fell while playing a game. A friend thinks you hurt your foot. Tell them it’s your hand and answer a follow-up question.
     turns:
     - role: interlocutor
-      annotated_text: '[La [mano](concept:mano)](concept:articulo-def-la).'
+      annotated_text: ¿[[Te](concept:obj-ind-te) duele [el [pie](concept:pie)](concept:articulo-def-el)](concept:doler-singular)?
     - role: learner
-      expect_annotated_text: '[¿Me lo repite, por favor?](concept:repita)'
+      expect_annotated_text: '[No](concept:neg-no). [[Me](concept:obj-ind-me) duele [la [mano](concept:mano)](concept:articulo-def-la)](concept:doler-singular).'
     - role: interlocutor
-      annotated_text: '[La [mano](concept:mano)](concept:articulo-def-la).'
+      annotated_text: ¿[[Te](concept:obj-ind-te) duele [la [cabeza](concept:cabeza)](concept:articulo-def-la)](concept:doler-singular)?
     - role: learner
-      expect_annotated_text: ¿[El [pie](concept:pie)](concept:articulo-def-el)?
-    - role: interlocutor
-      annotated_text: '[Sí](concept:afirm-si).'
+      expect_annotated_text: '[No](concept:neg-no). [Gracias.](concept:gracias)'
