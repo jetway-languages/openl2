@@ -1165,7 +1165,9 @@ def _validate_annotation(
                                 if len(surface_tokens) == 1:
                                     pos = getattr(concept, "pos", None)
                                     if fact is not None:
-                                        variant_lemma = language == "ja" and japanese_inflection(fact.data, expected_text, pos)
+                                        if language == "ja":
+                                            following = doc[fact.i + 1].data if fact.i + 1 < len(doc) else None
+                                            variant_lemma = japanese_inflection(fact.data, expected_text, pos, following)
                                         if language == "es" and pos == "verb" and expected_text.lower().endswith("se"):
                                             variant_lemma = spanish_pronominal_evidence(fact.data, expected_text, analysis.tokens)
                                         form_checked = variant_lemma or _has_inflection_evidence(fact.data, alternatives, pos, language)

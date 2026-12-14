@@ -832,3 +832,51 @@ def test_japanese_inflected_head_requires_lemma_surface_and_class(citation, form
         assert not any(issue.code == "lexical_lemma_mismatch" for issue in result.issues)
     elif lemma != citation:
         assert any(issue.code == "lexical_lemma_mismatch" for issue in result.issues)
+
+
+@pytest.mark.parametrize(
+    "citation,stem,lemma,following,expected",
+    [
+        ("いらっしゃる", "いらっしゃい", "いらっしゃる", "ます", True),
+        ("おっしゃる", "おっしゃい", "おっしゃる", "まし", True),
+        ("なさる", "なさい", "為さる", "ませ", True),
+        ("楽しい", "楽し", "楽しい", "そう", True),
+        ("楽しむ", "楽し", "楽しい", "そう", False),
+        ("楽しい", "楽し", "楽しい", "ます", False),
+        ("いい", "よ", "良い", "そう", False),
+        ("なさる", "なさい", "為さる", "そう", False),
+        ("帰る", "帰い", "帰る", "ます", False),
+        ("おっしゃる", "おっしゃい", "絞る", "ます", False),
+    ],
+)
+def test_japanese_stem_with_attached_auxiliary(citation, stem, lemma, following, expected):
+    adjective = citation.endswith("い")
+    inv = CourseInventoryAuthoringSource(
+        course="demo-ja",
+        language="ja-jp",
+        concept_sets=[{
+            "name": "Lexicon",
+            "kind": "lexical",
+            "concepts": [{"id": "word", "text": citation, "pos": "adjective" if adjective else "verb", "sense": "test"}],
+        }],
+    ).compile()
+    head = AnalysisToken(
+        text=stem, start=0, end=len(stem), lemma=lemma, pos="ADJ" if adjective else "VERB",
+        tag="形容詞-一般-形容詞" if adjective else "動詞-非自立可能-五段-ラ行", dependency="root", head_start=0,
+    )
+    aux = AnalysisToken(
+        text=following, start=len(stem), end=len(stem + following), lemma="そう" if following == "そう" else "ます",
+        pos="AUX", dependency="aux", head_start=0, tag="形状詞-助動詞語幹" if following == "そう" else "助動詞-助動詞-マス",
+    )
+
+    def checked(tokens, suffix):
+        analysis = LinguisticAnalysis(text=stem + suffix, tokens=tokens)
+        result = validate_annotation(inv, f"[{stem}](concept:word){suffix}", analysis=analysis, validation_closure="open")
+        return not any(check.code == "word_form_unchecked" for check in result.unchecked_checks)
+
+    assert checked([head, aux], following) == expected
+    assert not checked([head], "")
+    if following == "そう":
+        assert not checked([head, aux.model_copy(update={"tag": "名詞-助動詞語幹"})], following)
+    assert not checked([head, aux.model_copy(update={"head_start": len(stem)})], following)
+    assert not checked([head, aux.model_copy(update={"dependency": "advmod", "pos": "ADV"})], following)

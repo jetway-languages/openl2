@@ -10,6 +10,7 @@ _VARIANTS = {
     "いる": "居る",
     "出かける": "出掛ける",
     "くださる": "下さる",
+    "なさる": "為さる",
     "はく": "履く",
     "いい": "良い",
     "閉じる": "閉ずる",
@@ -29,14 +30,28 @@ _GODAN = {
 }
 
 
-def japanese_inflection(token: AnalysisToken, citation: str, pos: str | None) -> bool:
+def japanese_inflection(
+    token: AnalysisToken, citation: str, pos: str | None, following: AnalysisToken | None = None,
+) -> bool:
     """Check one complete analyzer token, including any stem before an auxiliary."""
     if not token.tag or not token.lemma or not citation:
         return False
     if token.lemma not in (citation, _VARIANTS.get(citation)):
         return False
+    if following is not None and (
+        following.start != token.end or following.pos != "AUX"
+        or following.dependency != "aux" or following.head_start != token.start
+    ):
+        following = None
     if pos == "adjective" and token.pos == "ADJ" and token.tag.startswith("形容詞-"):
         stem = "よ" if citation == "いい" else citation[:-1]
+        # Appearance そう takes the stem (楽しそう). Hearsay そう follows
+        # a complete predicate (楽しいそう) and has a different UniDic tag.
+        if (
+            following is not None and following.lemma == following.text == "そう"
+            and following.tag == "形状詞-助動詞語幹" and token.text == stem
+        ):
+            return citation.endswith("い") and not citation.endswith("いい") and citation not in {"よい", "良い", "ない", "無い"}
         return citation.endswith("い") and token.text in {stem + suffix for suffix in ("く", "かっ", "けれ")}
     if pos != "verb" or token.pos not in {"VERB", "AUX"} or not token.tag.startswith("動詞-"):
         return False
@@ -58,5 +73,9 @@ def japanese_inflection(token: AnalysisToken, citation: str, pos: str | None) ->
         endings = "きっかけこ"
     elif citation == "くださる":
         endings += "い"
+    elif citation in {"いらっしゃる", "おっしゃる", "なさる"}:
+        # The special i-stem here precedes polite ます, including its inflections.
+        if following is not None and following.lemma == "ます" and following.text in {"ます", "まし", "ませ", "ますれ"}:
+            endings += "い"
     stem = "履" if citation == "はく" and token.lemma == "履く" else citation[:-1]
     return len(form) == len(stem) + 1 and form.startswith(stem) and form[-1] in endings
