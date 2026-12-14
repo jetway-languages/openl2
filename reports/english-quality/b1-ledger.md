@@ -103,3 +103,17 @@ The final checks used the OpenL2 walkthroughs under `.openl2/english-b1/final`.
 The recheck covered 638 current records relevant to B1. I submitted 128 fresh judgments including the 12 task walkthroughs, the three packs, the level, the course and 111 inventory checks. All 20 original findings are closed. The five shared Skill warnings above are new. The retired pack’s old record was removed after checking that all four targets and eight exercises now belong to Core lessons.
 
 All 90 target IDs and 180 exercise occurrences survive the move. Four exercise ID strings were already shared across different lessons. References need the owning task or pack together with the exercise ID.
+
+## Strict validation
+
+At `502cd31`, `openl2 validate courses/cefr/en --require-audit` reported 194 errors and five warnings. Every error was a stale walkthrough from a lower level. B1 had zero errors. All five warnings were the shared Skill findings described above. The task audit and exercise review test files passed all 36 tests.
+
+| Level | Stale tasks | Stale packs |
+| --- | ---: | ---: |
+| A1 | 88 | 2 |
+| A2 | 94 | 10 |
+| B1 | 0 | 0 |
+
+The last A1 and A2 walkthrough judgments were saved in `80d6ac4`. The next commit, `5a785b8`, changed the exercise preview and both the lesson and exercise review rules. OpenL2 includes the rendered walkthrough and applicable rules in the review revision. This B1 pass began at that newer commit. I verified that the 194 earlier records and the A1 and A2 course files still match `80d6ac4`.
+
+Whole-track strict validation will need a separate review of those 194 walkthroughs using the revised renderer. The B1 audit left their original judgments in place.
