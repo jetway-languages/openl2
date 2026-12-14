@@ -6,6 +6,8 @@ from .linguistic_analysis import AnalysisToken
 # Each exception still requires the surface stem and the inflection class.
 _VARIANTS = {
     "する": "為る",
+    "できる": "出来る",
+    "気づく": "気付く",
     "ある": "有る",
     "いる": "居る",
     "なる": "成る",
@@ -17,6 +19,7 @@ _VARIANTS = {
     "いい": "良い",
     "閉じる": "閉ずる",
     "投じる": "投ずる",
+    "生じる": "生ずる",
     "講じる": "講ずる",
 }
 _GODAN = {
