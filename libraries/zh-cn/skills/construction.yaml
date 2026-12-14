@@ -42,7 +42,8 @@ concept_sets:
     num: <NUM>
     dian: 点
     sense: 用数词加点表示钟表上的整点时间
-    practice: [dian]
+    practice:
+    - dian
     slots:
       数字: num
   - id: 几点
@@ -74,7 +75,8 @@ concept_sets:
       - part -[nsubj|obj|csubj|xcomp|ccomp|advcl]-> head; head << part
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|PART>
     part: 呢
-    practice: [part]
+    practice:
+    - part
     slots:
       话题: head
 - name: 表达领属关系
@@ -89,13 +91,13 @@ concept_sets:
     sense: 表示事物的拥有者或人与人之间的关联
     pattern:
       any_of:
-      - item -[det|nmod|nmod:poss|amod]-> owner; owner -[case|mark|mark:rel]-> de; owner << de; de <<
-        item
+      - item -[det|nmod|nmod:poss|amod]-> owner; owner -[case|mark|mark:rel]-> de; owner << de; de << item
       - item -[det|nmod|nmod:poss|amod]-> owner; item -[case|mark]-> de; owner << de; de << item
     owner: <PRON|NOUN|PROPN>
     de: 的
     item: <NOUN|PROPN|PRON|ADJ|PART>
-    practice: [de]
+    practice:
+    - de
     slots:
       所属者: owner
       事物或关系: item
@@ -109,7 +111,8 @@ concept_sets:
     owner: <PRON|NOUN|PROPN>
     de: 的
     head: <VERB|AUX|NOUN|ADJ>
-    practice: [de]
+    practice:
+    - de
     slots:
       所属者: owner
   - id: hsk1-pronoun-kinship
@@ -118,7 +121,9 @@ concept_sets:
     pattern: noun -[det|nmod|nmod:poss|compound]-> pron; pron << noun
     pron: <PRON>
     noun: 爸爸/妈妈/哥哥/姐姐/弟弟/妹妹/家/儿子/女儿/丈夫/妻子/爷爷/奶奶/家人
-    practice: [pron, noun]
+    practice:
+    - pron
+    - noun
     slots:
       人称代词: pron
       亲属称谓: noun
@@ -143,13 +148,13 @@ concept_sets:
     sense: 引出对动作表现或完成质量的评价
     pattern:
       any_of:
-      - verb -[compound:ext|mark|advmod|aux]-> de; verb -[xcomp|ccomp|advcl|advmod|obj]-> eval; verb <<
-        de; de << eval
+      - verb -[compound:ext|mark|advmod|aux]-> de; verb -[xcomp|ccomp|advcl|advmod|obj]-> eval; verb << de; de << eval
       - eval -[mark|case]-> de; verb -[xcomp|advcl]-> eval; verb << de; de << eval
     verb: <VERB|ADJ>
     de: 得
     eval: <ADJ|VERB|ADV>
-    practice: [de]
+    practice:
+    - de
     slots:
       动作: verb
       评价: eval
@@ -170,7 +175,8 @@ concept_sets:
     bi: 比
     std: <NOUN|PROPN|PRON|NUM|VERB>
     res: <ADJ|VERB>
-    practice: [bi]
+    practice:
+    - bi
     slots:
       比较标准: std
       比较结果: res
@@ -191,7 +197,8 @@ concept_sets:
     rang: 让
     actor: <NOUN|PROPN|PRON>
     verb: <VERB|ADJ>
-    practice: [rang]
+    practice:
+    - rang
     slots:
       行动者: actor
       动作: verb
@@ -208,7 +215,8 @@ concept_sets:
     pattern: adj -[mark|mark:rel|case|discourse]-> de; adj << de
     adj: <ADJ|VERB|NOUN>
     de: 的
-    practice: [de]
+    practice:
+    - de
     slots:
       形容词: adj
 - name: 用形容词修饰名词
@@ -225,13 +233,13 @@ concept_sets:
       any_of:
       - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[mark|mark:rel|case]-> de; adj << de; de << noun
       - noun -[amod|acl|acl:relcl|nmod]-> adj; noun -[case|mark]-> de; adj << de; de << noun
-      - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[advmod]-> mod; mod -[mark|mark:rel|case]-> de; adj
-        << de; de << noun
+      - noun -[amod|acl|acl:relcl|nmod]-> adj; adj -[advmod]-> mod; mod -[mark|mark:rel|case]-> de; adj << de; de << noun
     adj: <ADJ|VERB|NOUN>
     mod: <ADV>
     de: 的
     noun: <NOUN|PROPN|PART>
-    practice: [de]
+    practice:
+    - de
     slots:
       形容词: adj
       名词: noun
@@ -250,7 +258,9 @@ concept_sets:
     a: <VERB|ADJ>
     y2: 越
     b: <VERB|ADJ>
-    practice: [y1, y2]
+    practice:
+    - y1
+    - y2
     slots:
       变化: a
       程度: b
@@ -271,7 +281,8 @@ concept_sets:
     ba: 把
     obj: <NOUN|PROPN|PRON|PART>
     verb: <VERB>
-    practice: [ba]
+    practice:
+    - ba
     slots:
       对象: obj
       处置动作: verb
@@ -285,12 +296,12 @@ concept_sets:
   - id: zh-concept-73
     text: <受事>被<动作>
     sense: 以受影响的人或事物为主语，不说明动作发出者
-    pattern: verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux|case|mark]-> bei; pat << bei; bei <<
-      verb
+    pattern: verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux|case|mark]-> bei; pat << bei; bei << verb
     pat: <NOUN|PROPN|PRON|PART>
     bei: 被
     verb: <VERB>
-    practice: [bei]
+    practice:
+    - bei
     slots:
       受事: pat
       动作: verb
@@ -299,15 +310,14 @@ concept_sets:
     sense: 以受影响的人或事物为主语，并说明动作发出者
     pattern:
       any_of:
-      - verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux]-> bei; verb -[obl:agent|obl]-> ag; pat <<
-        bei; bei << ag; ag << verb
-      - verb -[nsubj:pass|nsubj]-> pat; ag -[case]-> bei; verb -[obl:agent|obl]-> ag; pat << bei; bei
-        << ag; ag << verb
+      - verb -[nsubj:pass|nsubj]-> pat; verb -[aux:pass|aux]-> bei; verb -[obl:agent|obl]-> ag; pat << bei; bei << ag; ag << verb
+      - verb -[nsubj:pass|nsubj]-> pat; ag -[case]-> bei; verb -[obl:agent|obl]-> ag; pat << bei; bei << ag; ag << verb
     pat: <NOUN|PROPN|PRON|PART>
     bei: 被
     ag: <NOUN|PROPN|PRON|PART>
     verb: <VERB>
-    practice: [bei]
+    practice:
+    - bei
     slots:
       受事: pat
       施事: ag
@@ -328,6 +338,27 @@ concept_sets:
       - subj -[amod|advmod|compound]-> hao; subj << hao
     subj: <PRON|NOUN|PROPN>
     hao: 好
-    practice: [hao]
+    practice:
+    - hao
     slots:
       问候对象: subj
+- name: 在动词后说明接收者
+  kind: skill
+  skill:
+    type: construction
+    name: 在动词后说明接收者
+    description: 在发、还、借、传达等动词后用“给”引出接收者，如“把照片发给我”“把书还给她”。在“给我打电话”里，“给我”在动作前面。在“请给我一本书”里，“给”本身是动词。
+  concepts:
+  - id: verb-gei-recipient
+    text: <动作>给<接收者>
+    sense: 在表示传递的动词后说明谁收到东西或信息
+    pattern: verb -[mark]-> gei; verb -[iobj|obj]-> recipient; verb << gei; gei << recipient
+    practice:
+    - gei
+    slots:
+      动作: verb
+      接收者: recipient
+    explicit_annotation_required: true
+    verb: <VERB>
+    gei: 给
+    recipient: <NOUN|PROPN|PRON>
