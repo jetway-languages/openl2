@@ -421,6 +421,7 @@ def resolve_practice_segments_for_ref(
     context: ExercisePreviewContext | None,
     *,
     hint_span: tuple[int, int] | None = None,
+    competing_spans: Sequence[tuple[int, int, str, str, str]] = (),
 ) -> list[tuple[int, int]]:
     """Return character spans for a UD Skill Concept’s practice roles when analysis is available."""
     if context is None or context.analysis_store is None:
@@ -443,24 +444,17 @@ def resolve_practice_segments_for_ref(
         )
     except ValueError:
         return []
-    if not matches:
-        return []
     practice_roles = set(getattr(definition, "practice", ()) or ())
-    match = matches[0]
-    if hint_span is not None:
-        h_start, h_end = hint_span
-        for cand in matches:
-            cand_start = min(b.start for b in cand.bindings)
-            cand_end = max(b.end for b in cand.bindings)
-            if cand_end > h_start and cand_start < h_end:
-                match = cand
-                break
-        else:
-            return []
-    chosen_bindings = [b for b in match.bindings if b.role in practice_roles] if practice_roles else list(match.bindings)
-    if not chosen_bindings:
-        chosen_bindings = list(match.bindings)
-    return _merge_adjacent_segments(plain_text, [(b.start, b.end) for b in chosen_bindings])
+    for match in matches:
+        if hint_span is not None:
+            start, end = hint_span
+            if max(b.end for b in match.bindings) <= start or min(b.start for b in match.bindings) >= end:
+                continue
+        chosen = [b for b in match.bindings if b.role in practice_roles] or match.bindings
+        segments = _merge_adjacent_segments(plain_text, [(b.start, b.end) for b in chosen])
+        if not _span_covered_by_competing_explicit_annotation(segments, resolved_ref, competing_spans, context):
+            return segments
+    return []
 
 
 def _expand_decompositions(refs: set[str], decomposition_children: dict[str, frozenset[str]]) -> set[str]:
@@ -500,6 +494,12 @@ def _span_covered_by_competing_explicit_annotation(
             # covering 'in' of unbracketed 'in-time-period', or [It is](concept:present-be-third-person) covering 'is').
             if context is not None and s_start <= p_start and s_end >= p_end:
                 s_info = context.catalog.get(s_ref) or {}
+                # A formula can contain a verb or a pronoun without providing
+                # independent practice of the grammar inside it.
+                if s_info.get("kind") == "communicative_expression" and all(
+                    s_start <= start and end <= s_end for start, end in practice_segs
+                ):
+                    return True
                 s_sk = s_info.get("skill")
                 s_skill = str(s_sk.get("key") or s_sk.get("name") or "") if isinstance(s_sk, dict) else ""
                 if s_info.get("kind") == "skill" and (s_skill == target_skill or s_ref in context.skill_definitions):
@@ -513,37 +513,13 @@ def _matched_focus_ud_refs(
     *,
     explicit_spans: Sequence[tuple[int, int, str, str, str]] = (),
 ) -> set[str]:
-    if context is None or context.analysis_store is None or not plain_text:
+    if context is None or not plain_text:
         return set()
-    resolution = context.analysis_store.resolve(context.language, plain_text)
-    if resolution.analysis is None:
-        return set()
-    matched: set[str] = set()
-    for ref in context.focus_targets:
-        if ref not in context.ud_pattern_refs:
-            continue
-        definition = context.skill_definitions.get(ref)
-        if definition is None or not getattr(definition, "pattern", None):
-            continue
-        try:
-            matches = match_dependencies(ref, definition, None, resolution.analysis, None, set(), language=context.language)
-        except ValueError:
-            continue
-        if not matches:
-            continue
-        if explicit_spans:
-            practice_roles = set(getattr(definition, "practice", ()) or ())
-            kept = False
-            for m in matches:
-                chosen = [b for b in m.bindings if b.role in practice_roles] if practice_roles else list(m.bindings)
-                segs = _merge_adjacent_segments(plain_text, [(b.start, b.end) for b in (chosen or m.bindings)])
-                if not _span_covered_by_competing_explicit_annotation(segs, ref, explicit_spans, context):
-                    kept = True
-                    break
-            if not kept:
-                continue
-        matched.add(ref)
-    return matched
+    return {
+        ref for ref in context.focus_targets
+        if ref in context.ud_pattern_refs
+        and resolve_practice_segments_for_ref(plain_text, ref, context, competing_spans=explicit_spans)
+    }
 
 
 def recall_opportunities(
@@ -582,13 +558,12 @@ def recall_opportunities(
         for ref in targets:
             if ref not in selected or ref in found or ref not in context.ud_pattern_refs:
                 continue
-            segments = resolve_practice_segments_for_ref(text, ref, context)
             # A declared presentation target can overlap a different construction
             # (e.g. adverb placement inside the present perfect).
-            if segments and (
-                exercise.type == "presentation"
-                or not _span_covered_by_competing_explicit_annotation(segments, ref, explicit, context)
-            ):
+            segments = resolve_practice_segments_for_ref(
+                text, ref, context, competing_spans=() if exercise.type == "presentation" else explicit,
+            )
+            if segments:
                 candidates.append((ref, tuple(segments), "analysis"))
 
     analysis = context.analysis_store.resolve(context.language, text).analysis if context and context.analysis_store else None

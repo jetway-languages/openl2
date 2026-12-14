@@ -6,6 +6,7 @@ import pytest
 
 from openl2.courses.exercise_preview import (
     REVIEW_BOUNDARY,
+    ExercisePreviewContext,
     build_exercise_preview_context,
     preview_exercise,
     preview_task_walkthrough,
@@ -550,3 +551,27 @@ def test_unspaced_predicate_with_inferred_practice_roles(monkeypatch) -> None:
     monkeypatch.setattr("openl2.courses.exercise_preview.resolve_practice_segments_for_ref", lambda *_a, **_kw: [(1, 2)])
     option, = recall_opportunities(exercise, None)
     assert (option.prompt, option.answer, option.blank_source) == ("我_____去。", "想", "inferred")
+
+
+def test_inferred_practice_skips_a_formula_and_finds_a_later_use(monkeypatch) -> None:
+    ref = "concept:clause.subject"
+    ctx = ExercisePreviewContext(
+        focus_targets={ref: {"text": "subject", "skill": {"type": "syntax"}}},
+        ud_pattern_refs=frozenset({ref}),
+        catalog={"concept:introduction": {"kind": "communicative_expression"}},
+        skill_definitions={ref: SimpleNamespace(pattern="verb -[nsubj]-> subject", practice=["subject"])},
+        analysis_store=SimpleNamespace(resolve=lambda *_: SimpleNamespace(analysis=SimpleNamespace(tokens=[]))),
+    )
+    utterance = UtteranceExercise(type="utterance", annotated_text="[I see](concept:introduction). I agree.")
+    matches = [SimpleNamespace(bindings=[SimpleNamespace(role="subject", start=0, end=1)])]
+    monkeypatch.setattr("openl2.courses.exercise_preview.match_dependencies", lambda *_a, **_kw: matches)
+
+    assert not recall_opportunities(utterance, ctx)
+    matches.append(SimpleNamespace(bindings=[SimpleNamespace(role="subject", start=7, end=8)]))
+    option, = recall_opportunities(utterance, ctx)
+    assert (option.source, option.prompt) == ("analysis", "I see. _____ agree.")
+
+    # The author can still explicitly teach part of a formula.
+    annotated = UtteranceExercise(type="utterance", annotated_text="[[I](concept:clause.subject) see](concept:introduction).")
+    option, = recall_opportunities(annotated, ctx)
+    assert (option.source, option.prompt) == ("annotation", "_____ see.")
