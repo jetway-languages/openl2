@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
+from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result, vocab_pack_check_id
 from openl2.courses.cli import app
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
@@ -335,3 +336,43 @@ exercises:
     assert result.exit_code == (0 if word == "bread" and with_facts else 1)
     if result.exit_code:
         assert "bakery/loaf" in result.output
+
+
+def test_open_pack_check_counts_exact_reviewed_background_until_edit(tmp_path: Path) -> None:
+    level = _make_course_with_packs(tmp_path)
+    metadata = level.parent / "course.yaml"
+    metadata.write_text(metadata.read_text() + "validation: {closure: open}\n")
+    _write_yaml(level / "vocab_packs.yaml", "vocab_packs: [bakery]")
+    path = level / "vocab_packs" / "bakery.yaml"
+    _write_yaml(path, """pack: bakery
+title: Bakery
+category: topical
+topic: Shopping
+after_task: order-drink
+concepts: [bread]
+exercises:
+- type: utterance
+  id: loaf
+  annotated_text: 'More [bread](concept:bread)'
+  analysis:
+    text: More bread
+    tokens:
+    - {text: More, start: 0, end: 4, lemma: more, pos: ADJ, dependency: amod, head_start: 5}
+    - {text: bread, start: 5, end: 10, lemma: bread, pos: NOUN, dependency: root, head_start: 5}
+""")
+
+    def verify():
+        return CliRunner().invoke(app, ["level", "check-pack-annotations", str(level)])
+
+    before = verify()
+    assert before.exit_code == 1 and "uncovered_text" in before.output, (before.output, before.exception)
+    course = CourseWorkspace(level.parent, focus="a1")
+    check = prepare_audit_check(course, vocab_pack_check_id("a1", "bakery"))
+    submit_audit_result(course, AuditCheckResult(
+        check_id=check.check_id, expected_revision=check.revision, reviewed_background=check.content.context["open_background"],
+    ))
+    after = verify()
+    assert after.exit_code == 0 and "1 incidental" in after.output, (after.output, after.exception)
+    path.write_text(path.read_text().replace("More", "Some").replace("lemma: more", "lemma: some"))
+    stale = verify()
+    assert stale.exit_code == 1 and "uncovered_text" in stale.output, (stale.output, stale.exception)

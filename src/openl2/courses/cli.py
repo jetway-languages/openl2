@@ -24,6 +24,7 @@ from .consistency import validate_consistency
 from .context import LevelContext, resolve_course_contexts, resolve_course_root, resolve_level_context
 from .course_duplicates import validate_level_duplicates_across_course
 from .course_progress import course_progress
+from .course_project import OPEN_CLOSURE
 from .course_rulebook import load_course_rulebook
 from .inventory_layout import plan_level_migration, teaching_placements
 from .inventory_storage import load_inventory
@@ -1321,14 +1322,36 @@ def level_composition(path: Path, require_connected: bool = False, task: list[st
         raise typer.Exit(1)
 
 
+def _reviewed_pack_background(context: LevelContext) -> set[tuple[str, str, int, int, str]]:
+    """Recover exact spans only from current, explicit reviews of open packs."""
+    if context.validation_closure != OPEN_CLOSURE:
+        return set()
+    course = CourseWorkspace(resolve_course_root(context.level_dir), focus=context.level)
+    counts = {row["check_id"]: row.get("reviewed_background_count") for row in audit_checks.load_check_records(course.course_dir)}
+    ids = [
+        key for key in audit_checks.check_ids_for_scope(course, "vocab_pack", levels=[context.level])
+        if counts.get(key)
+    ]
+    reviewed = set()
+    for check in audit_checks.prepare_audit_checks(course, ids):
+        spans = check.content.context.get("open_background", ())
+        if check.status == "clean" and len(spans) == counts[check.check_id]:
+            reviewed.update(
+                (check.check_id, span["material"], span["start"], span["end"], span["text"]) for span in spans
+            )
+    return reviewed
+
+
 @level_app.command("check-pack-annotations")
 def level_check_pack_annotations(path: Path) -> None:
     """Check each optional vocabulary exercise against saved linguistic evidence."""
     context = resolve_level_context(path)
     store = AnalysisStore(resolve_course_root(path))
     grammar = PreparationSession(context.target_inventory, context.level).matcher
-    checked = failed = 0
+    reviewed = _reviewed_pack_background(context)
+    checked = failed = background = 0
     for pack in LevelRepository(context.level_dir).load_level_vocab_packs().packs:
+        check_id = audit_checks.vocab_pack_check_id(context.level, pack.pack_id)
         for index, exercise in enumerate(pack.document.exercises, 1):
             checked += 1
             label = f"{pack.pack_id}/{exercise.id or index}"
@@ -1347,13 +1370,21 @@ def level_check_pack_annotations(path: Path) -> None:
                         analysis=facts.analysis, concept_occurrences=tuple(exercise.concept_occurrences),
                         _matcher=grammar.with_analyzer(TextAnalyzer(context.language, [facts.analysis])),
                     )
-                    problems.extend(f"{issue.code} {issue.message}" for issue in result.issues)
+                    for issue in result.issues:
+                        key = (check_id, exercise.id, issue.start, issue.end, issue.message)
+                        if issue.code == "uncovered_text" and key in reviewed:
+                            background += 1
+                        else:
+                            problems.append(f"{issue.code} {issue.message}")
                     problems.extend(result.unchecked)
             if problems:
                 failed += 1
                 typer.echo(f"{label}  {pair.plain_text}")
                 for problem in problems:
                     typer.echo(f"  {problem}")
+    if background:
+        noun = "span" if background == 1 else "spans"
+        typer.echo(f"{background} incidental {noun} covered by current open-course reviews.")
     typer.echo(f"Checked {checked} vocabulary exercises. {failed} need review.")
     if failed:
         raise typer.Exit(1)

@@ -44,8 +44,25 @@ When [reviewing the whole level](choosing-integrative-lessons.md#reviewing-the-w
   ```
 - **From an AI agent (MCP — full review loop):**
   1. Call `prepare_audit_checks` to fetch material, applicable rules, `check_id`, and `revision`.
-  2. Call `submit_audit_results` to record findings (an empty findings list records a clean review).
+  2. Call `submit_audit_results` to record findings. Submit an empty list of findings for a clean review.
   3. Any subsequent edit to a Concept, Lesson, or Exercise automatically marks only the affected checks stale.
+
+### Incidental language in an open course
+
+An open course may use words outside the teaching inventory. A Japanese
+example might teach a new noun in a familiar request. Read the entire
+sentence and try the blank. Can the learner tell what to do without looking
+up the surrounding words? If a reply depends on knowing a word from an
+optional pack, teach it in a required lesson or rewrite the exchange.
+
+The audit keeps each gap in `annotation_reviews`. For an open course,
+`context.open_background` lists the material key, character offsets and
+text of potential background spans. Check each one in context. Repair
+missing targets and report any unresolved issue. For a clean result, include
+the exact spans you reviewed in `reviewed_background`. The submission must
+match the current walkthrough. A stale analysis, a missing prerequisite or
+a faulty annotation still blocks a clean result. Strict courses require full
+coverage.
 
 ## Checking vocabulary pack sentences
 
@@ -53,6 +70,7 @@ Run `openl2 level check-pack-annotations courses/cefr/en/a2` on the level
 you’re reviewing. This read-only check uses the saved analysis for each
 exercise and reports the pack, exercise and sentence when a check fails
 or the evidence is incomplete. It exits with a nonzero status in either case.
+The check counts incidental spans with a current open-course review separately.
 
 The pack walkthrough includes linguistic evidence for each exercise with
 a stable ID in `context.annotation_reviews`. To correct a reading in just one

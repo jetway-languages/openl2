@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal
@@ -21,7 +22,7 @@ from openl2.courses.json_types import JsonValue
 from .analysis_store import AnalysisStore, TextLocation, address_for_material
 from .concept_authoring_rules import ResolvedConceptAuthoringRules, load_concept_authoring_rules
 from .concept_review import InclusionReason, select_review_inventory
-from .course_project import find_course_root, load_course_metadata
+from .course_project import OPEN_CLOSURE, find_course_root, load_course_metadata
 from .course_rulebook import CourseRule, RuleObject, RuleScope, load_course_rulebook
 from .derivation_validation import material_fields
 from .exercise_preview import (
@@ -142,12 +143,27 @@ class AuditFindingSubmission(BaseModel):
     evidence: dict[str, JsonValue] = Field(default_factory=dict)
 
 
+class BackgroundSpan(BaseModel):
+    """Unselected language in an open course, located in one reviewed sentence."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    material: str = Field(min_length=1)
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    text: str = Field(min_length=1)
+
+
 class AuditCheckResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     check_id: str = Field(min_length=1)
     expected_revision: str = Field(min_length=1)
     findings: list[AuditFindingSubmission] = Field(default_factory=list)
+    reviewed_background: list[BackgroundSpan] = Field(
+        default_factory=list,
+        description="For clean open-course results only, confirm each incidental span after checking the sentence.",
+    )
 
 
 class AuditResultRevision(BaseModel):
@@ -827,6 +843,25 @@ def _annotation_reviews(course, level, task, lessons, *, session=None):
     return reviews
 
 
+def _background_spans(reviews: dict) -> list[dict]:
+    """Keep all diagnostics. Only uncovered text outside selected targets is reviewable."""
+    spans: list[dict] = []
+    for key, review in reviews.items():
+        if review.get("selection") != "authored":
+            continue
+        # Pack focus stores IDs, while prepared task focus uses qualified refs.
+        selected = {ref.removeprefix("concept:") for ref in review.get("concepts", {})}
+        if any(ref.removeprefix("concept:") not in selected for ref in review.get("focus", ())):
+            continue
+        for issue in review.get("validation_issues", ()):
+            if issue.get("code") != "uncovered_text":
+                continue
+            start, end, text = issue.get("start"), issue.get("end"), issue["message"]
+            if isinstance(start, int) and isinstance(end, int) and end - start == len(text) and text:
+                spans.append(BackgroundSpan(material=key, start=start, end=end, text=text).model_dump())
+    return spans
+
+
 def _content_for_check(
     course: CourseWorkspace,
     check_id: str,
@@ -1212,6 +1247,10 @@ def prepare_audit_check(
         concept_objects_by_ref=_concept_objects_by_ref,
         material_sessions=_material_sessions,
     )
+    reviews = content.context.get("annotation_reviews")
+    if isinstance(reviews, dict) and course.focus_view.context().validation_closure == OPEN_CLOSURE:
+        if background := _background_spans(reviews):
+            content = content.model_copy(update={"context": {**content.context, "open_background": background}})
     instruction_language = course.instruction_language if _instruction_language is None else _instruction_language
     content = content.model_copy(update={"instruction_language": instruction_language})
     if scope in {"course", "task"}:
@@ -1321,10 +1360,21 @@ def _validated_submission(
     related = prepared.content.context.get("annotation_reviews")
     if isinstance(related, dict):
         annotations.extend(related.values())
-    if not result.findings and any(isinstance(annotation, dict) and (
-        annotation.get("validation_issues") or annotation.get("facts_status") == "stale"
-    ) for annotation in annotations):
-        raise ValueError("A clean review requires a valid selected annotation and no stale fact corrections")
+    # Acknowledgements are per field and span. The revision binds the text to
+    # its sentence, analysis, target definitions, preparation and closure mode.
+    background = [BackgroundSpan.model_validate(span) for span in prepared.content.context.get("open_background", ())]
+    acknowledged = result.reviewed_background
+    if acknowledged and (result.findings or Counter(acknowledged) != Counter(background)):
+        raise ValueError("Reviewed background must match every open-course span in a clean review")
+    if not result.findings:
+        issues = [issue for annotation in annotations if isinstance(annotation, dict)
+                  for issue in annotation.get("validation_issues", ())]
+        if (
+            any(isinstance(a, dict) and a.get("facts_status") == "stale" for a in annotations)
+            or len(issues) != len(acknowledged)
+            or any(issue.get("code") != "uncovered_text" for issue in issues)
+        ):
+            raise ValueError("A clean review requires a valid selected annotation and no stale fact corrections")
 
     rulebook = load_course_rulebook()
     rules = {rule.id: rulebook.rule(rule.id) for rule in prepared.rules}
@@ -1399,6 +1449,7 @@ def submit_audit_results(course: CourseWorkspace, results: Iterable[AuditCheckRe
                 "revision": prepared.revision,
                 "audited_at": audited_at,
                 "finding_count": len(fresh_findings),
+                **({"reviewed_background_count": len(result.reviewed_background)} if result.reviewed_background else {}),
             }
         )
         responses.append(
@@ -1720,6 +1771,7 @@ def clear_audit_state(course_dir: Path) -> list[Path]:
 
 __all__ = [
     "AuditCheckResult",
+    "BackgroundSpan",
     "AuditCheckIds",
     "AuditClearSummary",
     "AuditFindingSubmission",

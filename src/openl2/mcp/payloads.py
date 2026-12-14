@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from openl2.courses.analysis_store import TextLocation
 from openl2.courses.annotation_validation import AnnotationIssue
+from openl2.courses.audit_checks import BackgroundSpan
 from openl2.courses.check_findings import CheckFinding, UncheckedCheck
 from openl2.courses.concept_occurrences import ConceptOccurrence as MaterialConceptOccurrence
 from openl2.courses.concept_proposals import ConceptSuggestionResult
@@ -1166,6 +1167,7 @@ class AuditAnnotationReview(WireModel):
 
 
 class AuditContext(WireModel):
+    open_background: list[BackgroundSpan] | None = None
     exercise_source: Literal["course", "runtime"] | None = None
     practice_alternatives: list[AuditPracticeAlternative] | None = None
     level: str | None = None

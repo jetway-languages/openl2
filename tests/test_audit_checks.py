@@ -942,3 +942,52 @@ def test_course_health_preserves_prior_level_teaching_for_synthetic_audit_paths(
     health = check_course_health("closure", level="a2", track="en")
     assert health["validation_summary"]["ERROR"] == 0
     assert health["audit_debt"]["not_checked_count"] > 0
+
+
+@pytest.mark.parametrize("scope", ["task", "vocab_pack"])
+def test_open_background_needs_exact_explicit_review_and_cannot_hide_errors(tmp_path: Path, scope: str) -> None:
+    course = _course(tmp_path)
+    metadata = course.course_dir.parent / "course.yaml"
+    metadata.write_text(metadata.read_text() + "validation: {closure: open}\n")
+    check_id = task_check_id("a1", "cefr.a1.en.greet") if scope == "task" else vocab_pack_check_id("a1", "extra-words")
+    path = course.course_dir / "a1" / ("tasks/greet.yaml" if scope == "task" else "vocab_packs/extra-words.yaml")
+    path.write_text(path.read_text().replace("text: I am.", "text: Today I am here.")
+                    .replace("[I am](concept:hello).", "Today [I am](concept:hello) here."))
+    course = CourseWorkspace(course.course_dir, focus="a1")
+    check = prepare_audit_check(course, check_id)
+    background = check.content.context["open_background"]
+    assert [span["text"].strip(" .") for span in background] == ["Today", "here"]
+    review = check.content.context["annotation_reviews"][background[0]["material"]]
+    assert [issue["code"] for issue in review["validation_issues"]] == ["uncovered_text"] * 2
+
+    def result(spans):
+        return AuditCheckResult(check_id=check_id, expected_revision=check.revision, reviewed_background=spans)
+
+    with pytest.raises(ValueError, match="valid selected annotation"):
+        submit_audit_result(course, result([]))
+    for spans in (background[:-1], [background[0]] * 2, [dict(background[0], start=2), background[1]],
+                  [dict(background[0], material="other"), background[1]], [dict(background[0], text="wrong"), background[1]]):
+        with pytest.raises(ValueError, match="every open-course span"):
+            submit_audit_result(course, result(spans))
+
+    def invalid(modification):
+        damaged = check.model_copy(deep=True)
+        damaged.content.context["annotation_reviews"][background[0]["material"]].update(modification)
+        with pytest.raises(ValueError, match="valid selected annotation"):
+            audit_checks_module._validated_submission(course, result(background), timestamp="now", prepared=damaged)
+
+    invalid({"facts_status": "stale"})
+    invalid({"validation_issues": [{"code": "unprepared_concept"}, {"code": "uncovered_text"}]})
+    submit_audit_result(course, result(list(reversed(background))))
+    assert load_check_records(course.course_dir)[0]["reviewed_background_count"] == 2
+    assert prepare_audit_check(course, check_id).status == "clean"
+    metadata.write_text(metadata.read_text().replace("closure: open", "closure: strict"))
+    strict_course = CourseWorkspace(course.course_dir, focus="a1")
+    strict = prepare_audit_check(strict_course, check_id)
+    assert "open_background" not in strict.content.context and strict.status == "stale"
+    with pytest.raises(ValueError, match="stale"):
+        submit_audit_result(strict_course, result(background))
+    with pytest.raises(ValueError, match="every open-course span"):
+        submit_audit_result(strict_course, AuditCheckResult(
+            check_id=check_id, expected_revision=strict.revision, reviewed_background=background,
+        ))
