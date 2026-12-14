@@ -1,16 +1,17 @@
 task: cefr.a1.nl.een-kleine-bestelling-bevestigen
-outcome: order a single drink, check a price, suggest a possible alternative, and respond positively
+outcome: ask for a drink, decline an expensive option and confirm the price of an alternative
 level_outcome_refs:
 - understand-short-direct-speech
 - exchange-concrete-information
 - handle-basic-service-transaction
 lessons:
 - type: core
-  title: Koffie of misschien water?
+  title: Ja, heel graag!
   concepts:
   - een
   - acht
   - nl-lex-misschien
+  - graag
   - nl-lex-heel
   exercises:
   - type: presentation
@@ -35,18 +36,30 @@ lessons:
     annotated_text: '[Misschien](concept:nl-lex-misschien) [water](concept:het-water)?'
   - type: presentation
     presentation_concepts:
+    - graag
+    id: accept-a-drink
+    explanation: '`Ja, graag` means “Yes, please.” Use it when someone offers you something. You’ve heard `graag` in `Ik wil graag koffie`.'
+    annotated_text: '[Ja](concept:ja), [graag](concept:graag).'
+  - type: presentation
+    presentation_concepts:
     - nl-lex-heel
     id: NL006A-EX004
-    explanation: '`Heel` means “very” before an adjective such as `goed`.'
-    text: Heel goed!
-    annotated_text: '[Heel](concept:nl-lex-heel) [goed](concept:goed)!'
+    explanation: Add `heel` (“very”) to make your answer more enthusiastic. `Heel graag!` means “I’d love that!”
+    text: Ja, heel graag!
+    annotated_text: '[Ja](concept:ja), [heel](concept:nl-lex-heel) [graag](concept:graag)!'
   - type: utterance
     id: NL006A-EX005
     text: Acht euro? Misschien water.
     annotated_text: '[Acht](concept:acht) [euro](concept:de-euro)? [Misschien](concept:nl-lex-misschien) [water](concept:het-water).'
   - type: utterance
     id: NL006A-EX006
-    annotated_text: '[Ja](concept:ja), [één](concept:een) [euro](concept:de-euro). [Heel](concept:nl-lex-heel) [goed](concept:goed)!'
+    annotated_text: '[Ja](concept:ja), [één](concept:een) [euro](concept:de-euro).'
+  - type: utterance
+    id: choose-water-politely
+    annotated_text: '[Graag](concept:graag), [dank u wel](concept:dank-u-wel).'
+  - type: utterance
+    id: accept-coffee
+    annotated_text: '[Koffie](concept:de-koffie)? [Heel](concept:nl-lex-heel) [graag](concept:graag)!'
 - type: perform
   modalities:
   - listening_speaking
@@ -54,17 +67,21 @@ lessons:
   scenario:
     id: NL006A-SC001
     title: Even kiezen aan de bar
-    setting: You have two euros at an airport café. Ask for coffee. If it costs too much, point to a bottle of water, check the price and pay for a drink.
+    setting: You have two euros left at an airport café. Ask for coffee. If it costs too much, turn it down politely. Check the price of the drink the server offers before you pay.
     turns:
     - role: learner
       expect_annotated_text: '[Ik wil graag [koffie](concept:de-koffie)](concept:ik-wil-graag), [alstublieft](concept:alstublieft).'
     - role: server
       annotated_text: '[Acht](concept:acht) [euro](concept:de-euro).'
     - role: learner
-      expect_annotated_text: '[Acht](concept:acht) [euro](concept:de-euro)? [Misschien](concept:nl-lex-misschien) [water](concept:het-water). [Hoeveel kost dit](concept:hoeveel kost dit)?'
+      expect_annotated_text: '[Acht](concept:acht) [euro](concept:de-euro)? [Nee](concept:nee), [dank u wel](concept:dank-u-wel).'
     - role: server
-      annotated_text: '[Water](concept:het-water), [één](concept:een) [euro](concept:de-euro).'
+      annotated_text: '[Misschien](concept:nl-lex-misschien) [water](concept:het-water)?'
     - role: learner
-      expect_annotated_text: '[Heel](concept:nl-lex-heel) [goed](concept:goed). [Hier alstublieft](concept:hier-alstublieft).'
+      expect_annotated_text: '[Hoeveel kost dit](concept:hoeveel kost dit)?'
+    - role: server
+      annotated_text: '[Eén](concept:een) [euro](concept:de-euro).'
+    - role: learner
+      expect_annotated_text: '[Ja](concept:ja), [heel](concept:nl-lex-heel) [graag](concept:graag)! [Hier alstublieft](concept:hier-alstublieft).'
     - role: server
       annotated_text: '[Dank u wel](concept:dank-u-wel).'
