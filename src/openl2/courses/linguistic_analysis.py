@@ -491,7 +491,7 @@ def _stanza_doc_to_analysis(text: str, doc, *, lang_code: str, engine_version: s
                 "model": f"stanza-{lang_code}",
                 "model_version": engine_version,
                 "config_digest": config_digest,
-                "adapter_version": "2" if lang_code in {"zh", "zh-hans", "zh-hant"} else "1",
+                "adapter_version": "3" if lang_code in {"zh", "zh-hans", "zh-hant"} else "1",
             },
             "tokens": tokens,
         }
@@ -674,7 +674,7 @@ _ZH_MODAL_ADV_BLOCKLIST = frozenset({
     "能够", "能力", "可能", "只能", "不能", "才能",
     "想法", "想念", "理想", "思想", "梦想",
     "也许", "也是",
-    "还是", "还有", "还没", "还行", "归还",
+    "还是", "还有", "还没", "还行", "归还", "还给",
 })
 _ZH_SPLIT_2_EXACT: dict[str, tuple[str, str, str, str, str, str | None]] = {
     "你好": ("你", "PRON", "nsubj", "好", "ADJ", None),
@@ -735,8 +735,40 @@ def _zh_compound_nouns(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
     ]})
 
 
+# A learner can distinguish 找 (look for) from 找到 (find), and 给 in
+# 发给你 from the main verb in 给你一本书. Keep lexical units such as 收到,
+# 迟到 and 供给 intact. The split preserves every incoming arc to the verb.
+_ZH_RESULT_VERBS = frozenset({"找到", "看到", "听到", "见到", "拿到", "买到", "借到"})
+# In 还给, 还 may mean “return” or “also”. Leave a fused reading to
+# contextual review rather than treating the first character as an adverb.
+_ZH_RECIPIENT_COMPOUNDS = frozenset({"发给", "借给", "传达给", "传授给", "反馈给"})
+
+
+def _zh_verb_complements(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
+    """Expose a productive complement while keeping the verb at the same offset."""
+    tokens: list[AnalysisToken] = []
+    for index, word in enumerate(analysis.tokens):
+        split = word.text in _ZH_RESULT_VERBS
+        if word.text in _ZH_RECIPIENT_COMPOUNDS and index + 1 < len(analysis.tokens):
+            recipient = analysis.tokens[index + 1]
+            split = (
+                recipient.start == word.end and recipient.head_start == word.start
+                and recipient.dependency in {"iobj", "obj"} and recipient.pos in {"NOUN", "PROPN", "PRON"}
+            )
+        if split and word.pos == "VERB":
+            stem, marker = word.text[:-1], word.text[-1]
+            tokens.append(word.model_copy(update={"text": stem, "lemma": stem, "end": word.end - 1}))
+            tokens.append(AnalysisToken(
+                text=marker, start=word.end - 1, end=word.end, lemma=marker, pos="VERB",
+                tag="VV", dependency="mark", head_start=word.start,
+            ))
+        else:
+            tokens.append(word)
+    return analysis if len(tokens) == len(analysis.tokens) else analysis.model_copy(update={"tokens": tokens})
+
+
 def _postprocess_zh_analysis(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
-    """Fix Stanza zh-hans GSD word boundaries and coverb 给 POS/dep."""
+    """Recover productive Mandarin constructions and preserve established lexical units."""
     toks = list(analysis.tokens)
     new_toks: list[AnalysisToken] = []
     changed = False
@@ -837,6 +869,14 @@ def _postprocess_zh_analysis(analysis: LinguisticAnalysis) -> LinguisticAnalysis
     # Convert coverb 给 (+ recipient + verb) to canonical UD v2 ADP/case
     for i, t in enumerate(new_toks):
         if t.text == "给" and t.pos == "VERB" and i + 2 < len(new_toks):
+            # A following verb can start another action (发给你看看). A
+            # marker attached to the previous transfer verb belongs with it.
+            if (
+                i and t.dependency == "mark" and t.head_start == new_toks[i - 1].start
+                and new_toks[i - 1].pos == "VERB" and new_toks[i - 1].end == t.start
+                and (new_toks[i - 1].text == "还" or new_toks[i - 1].text + "给" in _ZH_RECIPIENT_COMPOUNDS)
+            ):
+                continue
             obj = new_toks[i + 1]
             nxt_v_idx = next(
                 (k for k in range(i + 2, min(len(new_toks), i + 4)) if new_toks[k].pos == "VERB"),
@@ -859,7 +899,7 @@ def _postprocess_zh_analysis(analysis: LinguisticAnalysis) -> LinguisticAnalysis
                 changed = True
 
     if not changed:
-        return _zh_compound_nouns(analysis)
+        return _zh_verb_complements(_zh_compound_nouns(analysis))
     valid_starts = {t.start for t in new_toks}
     fixed_toks: list[AnalysisToken] = []
     for t in new_toks:
@@ -870,7 +910,7 @@ def _postprocess_zh_analysis(analysis: LinguisticAnalysis) -> LinguisticAnalysis
         if hs is not None and hs not in valid_starts:
             hs = hs + 1 if (hs + 1) in valid_starts else new_toks[0].start
         fixed_toks.append(t.model_copy(update={"head_start": hs}) if hs != t.head_start else t)
-    return _zh_compound_nouns(analysis.model_copy(update={"tokens": fixed_toks}))
+    return _zh_verb_complements(_zh_compound_nouns(analysis.model_copy(update={"tokens": fixed_toks})))
 
 
 _LA_PUNCT_CHARS = frozenset(".!?,;:")

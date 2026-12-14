@@ -210,3 +210,71 @@ def test_noun_join_also_sees_a_newly_split_sentence_particle():
     result = _postprocess_zh_analysis(raw)
     assert [(t.text, t.head_start) for t in result.tokens] == [("坐", 0), ("高铁", 0), ("吧", 1), ("。", 0)]
     assert _postprocess_zh_analysis(result) == result
+
+
+@pytest.mark.parametrize("word", ["找到", "看到", "听到", "见到", "拿到", "买到", "借到"])
+def test_result_complement_keeps_root_dependents_and_offsets(word):
+    raw = LinguisticAnalysis.model_validate({
+        "text": f"我{word}了。",
+        "tokens": [
+            {"text": "我", "start": 0, "end": 1, "pos": "PRON", "dependency": "nsubj", "head_start": 1},
+            {"text": word, "start": 1, "end": 3, "pos": "VERB", "dependency": "root", "head_start": 1},
+            {"text": "了", "start": 3, "end": 4, "pos": "PART", "dependency": "discourse", "head_start": 1},
+            {"text": "。", "start": 4, "end": 5, "pos": "PUNCT", "dependency": "punct", "head_start": 1},
+        ],
+    })
+    result = _postprocess_zh_analysis(raw)
+    assert [(t.text, t.start, t.end, t.head_start) for t in result.tokens] == [
+        ("我", 0, 1, 1), (word[0], 1, 2, 1), ("到", 2, 3, 1), ("了", 3, 4, 1), ("。", 4, 5, 1),
+    ]
+    assert [(t.lemma, t.dependency) for t in result.tokens[1:3]] == [(word[0], "root"), ("到", "mark")]
+    assert _postprocess_zh_analysis(result) == result
+
+
+@pytest.mark.parametrize("word", ["发给", "借给", "传达给", "传授给", "反馈给"])
+def test_recipient_stays_with_transfer_when_another_verb_follows(word):
+    j = len(word)
+    raw = LinguisticAnalysis.model_validate({
+        "text": f"{word}你看",
+        "tokens": [
+            {"text": word, "start": 0, "end": j, "pos": "VERB", "dependency": "root", "head_start": 0},
+            {"text": "你", "start": j, "end": j + 1, "pos": "PRON", "dependency": "iobj", "head_start": 0},
+            {"text": "看", "start": j + 1, "end": j + 2, "pos": "VERB", "dependency": "xcomp", "head_start": 0},
+        ],
+    })
+    result = _postprocess_zh_analysis(raw)
+    assert [(t.text, t.head_start, t.dependency) for t in result.tokens] == [
+        (word[:-1], 0, "root"), ("给", 0, "mark"), ("你", 0, "iobj"), ("看", 0, "xcomp"),
+    ]
+    assert _postprocess_zh_analysis(result) == result
+
+
+@pytest.mark.parametrize(("word", "pos", "dependency"), [
+    ("收到", "VERB", "obj"), ("迟到", "VERB", "obj"), ("供给", "VERB", "obj"),
+    ("还给", "VERB", "iobj"), ("看到", "PROPN", "obj"), ("发给", "VERB", "nsubj"), ("借给", "NOUN", "obj"),
+])
+def test_compound_verb_boundaries_need_lexical_and_syntactic_evidence(word, pos, dependency):
+    raw = LinguisticAnalysis.model_validate({
+        "text": f"{word}他",
+        "tokens": [
+            {"text": word, "start": 0, "end": 2, "pos": pos, "dependency": "root", "head_start": 0},
+            {"text": "他", "start": 2, "end": 3, "pos": "PRON", "dependency": dependency, "head_start": 0},
+        ],
+    })
+    assert _postprocess_zh_analysis(raw) == raw
+
+
+def test_preverbal_gei_still_marks_the_recipient_of_a_call():
+    raw = LinguisticAnalysis.model_validate({
+        "text": "给你打电话",
+        "tokens": [
+            {"text": "给", "start": 0, "end": 1, "pos": "VERB", "dependency": "root", "head_start": 0},
+            {"text": "你", "start": 1, "end": 2, "pos": "PRON", "dependency": "obj", "head_start": 0},
+            {"text": "打", "start": 2, "end": 3, "pos": "VERB", "dependency": "xcomp", "head_start": 0},
+            {"text": "电话", "start": 3, "end": 5, "pos": "NOUN", "dependency": "obj", "head_start": 2},
+        ],
+    })
+    result = _postprocess_zh_analysis(raw)
+    assert [(t.text, t.head_start, t.dependency) for t in result.tokens] == [
+        ("给", 1, "case"), ("你", 2, "obl"), ("打", 2, "root"), ("电话", 2, "obj"),
+    ]
