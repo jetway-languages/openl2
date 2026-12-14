@@ -1,7 +1,8 @@
 task: cefr.a1.nl.de-dag-bevestigen
-outcome: confirm the current day, arrange the next day's meeting time and close the exchange
+outcome: confirm the day, arrange a meeting tomorrow and close the exchange
 level_outcome_refs:
 - exchange-concrete-information
+- coordinate-simple-plan
 register: informal
 lessons:
 - type: core
@@ -44,8 +45,19 @@ lessons:
     annotated_text: '[Tot morgen](concept:tot-morgen).'
   - type: utterance
     id: tomorrow-short-answer
-    text: Morgen.
-    annotated_text: '[Morgen](concept:relative-tomorrow).'
+    annotated_text: '[Morgen](concept:relative-tomorrow) [om [tien](concept:tien) uur](concept:om-uur)?'
+  - type: utterance
+    id: a1-practice-43-6
+    annotated_text: '[Sorry](concept:sorry), [welke dag is het](concept:welke dag is het)?'
+  - type: utterance
+    id: a1-practice-43-7
+    annotated_text: '[Het is [maandag](concept:day-monday)](concept:current-calendar-day). [Klopt dat](concept:klopt-dat)?'
+  - type: utterance
+    id: a1-practice-43-8
+    annotated_text: '[Nee](concept:nee), [het is [dinsdag](concept:day-tuesday)](concept:current-calendar-day).'
+  - type: utterance
+    id: a1-practice-43-9
+    annotated_text: '[Tot morgen](concept:tot-morgen), [Anna](concept:name-anna).'
 - type: perform
   modalities:
   - listening_speaking
@@ -53,23 +65,17 @@ lessons:
   scenario:
     id: NL018-SC001
     title: Een afspraak voor morgen
-    setting: After class, confirm that today is Tuesday, arrange to meet tomorrow at ten instead of eight, then say goodbye.
+    setting: It is Monday. A classmate wants to meet tomorrow at eight, but you work at eight. Suggest ten.
     turns:
     - role: classmate
-      text: Welke dag is het?
       annotated_text: '[Welke dag is het](concept:welke dag is het)?'
     - role: learner
-      expect: Het is dinsdag.
-      expect_annotated_text: '[Het is [dinsdag](concept:day-tuesday)](concept:current-calendar-day).'
+      expect_annotated_text: '[Het is [maandag](concept:day-monday)](concept:current-calendar-day).'
     - role: classmate
-      text: Morgen om acht uur?
       annotated_text: '[Morgen](concept:relative-tomorrow) [om [acht](concept:acht) uur](concept:om-uur)?'
     - role: learner
-      expect: Om tien uur.
-      expect_annotated_text: '[Om [tien](concept:tien) uur](concept:om-uur).'
+      expect_annotated_text: '[Ik [werk](concept:werken)](concept:ik) [om [acht](concept:acht) uur](concept:om-uur). [Om [tien](concept:tien) uur](concept:om-uur)?'
     - role: classmate
-      text: Tot morgen.
-      annotated_text: '[Tot morgen](concept:tot-morgen).'
+      annotated_text: '[Ja](concept:ja), [tot morgen](concept:tot-morgen).'
     - role: learner
-      expect: Tot morgen.
       expect_annotated_text: '[Tot morgen](concept:tot-morgen).'

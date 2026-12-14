@@ -6,12 +6,14 @@ level_outcome_refs:
 lessons:
 - type: core
   title: Ik heb gewerkt.
-  introduction: Tell a friend about completed activities. Start with the known verbs werken and koken, form gewerkt and gekookt, then combine them with ik heb. Use gisteren or vandaag to locate the activity. This first past-time bridge uses only these two verbs and the first-person form.
+  introduction: Tell a friend what you did yesterday and earlier today. Say the time between `heb` and the past participle.
   concepts:
   - get
   - ik-heb-2
   - relative-yesterday
   - relative-today
+  - de-groente
+  - de-pasta
   exercises:
   - type: presentation
     presentation_concepts:
@@ -95,6 +97,24 @@ lessons:
       - start: 15
         end: 22
         text: gewerkt
+  - type: presentation
+    presentation_concepts:
+    - de-groente
+    id: a1-practice-42-9
+    explanation: '`Groente` means vegetables. You can use it in the singular for vegetables as a group.'
+    annotated_text: '[Ik [kook](concept:koken)](concept:ik) [groente](concept:de-groente).'
+  - type: presentation
+    presentation_concepts:
+    - de-pasta
+    id: a1-practice-42-10
+    explanation: '`Pasta` means pasta. Say `Ik kook pasta` when that’s what you’re cooking.'
+    annotated_text: '[Ik [kook](concept:koken)](concept:ik) [pasta](concept:de-pasta).'
+  - type: utterance
+    id: a1-practice-42-11
+    annotated_text: '[Ik wil graag [pasta](concept:de-pasta)](concept:ik-wil-graag).'
+  - type: utterance
+    id: a1-practice-42-12
+    annotated_text: '[Ik wil graag [groente](concept:de-groente)](concept:ik-wil-graag).'
 - type: perform
   modalities:
   - listening_speaking
@@ -102,23 +122,39 @@ lessons:
   scenario:
     id: completed-activities-two-days
     title: Gisteren en vandaag
-    setting: Tell a friend about yesterday and today. You worked in Amsterdam yesterday and cooked today. Clarify where you worked when the friend guesses a village.
+    setting: You worked in Amsterdam yesterday. Today you cooked pasta. Your friend is catching up with you.
     turns:
     - role: friend
-      text: Gisteren?
-      annotated_text: '[Gisteren](concept:relative-yesterday)?'
+      annotated_text: '[Gisteren](concept:relative-yesterday) [ge[werk](concept:werken)t](concept:get)?'
     - role: learner
-      expect: Ik heb gewerkt.
-      expect_annotated_text: '[Ik heb [ge[werk](concept:werken)t](concept:get)](concept:ik-heb-2).'
+      expect_annotated_text: Ik heb [gisteren](concept:relative-yesterday) [ge[werk](concept:werken)t](concept:get).
+      concept_occurrences:
+      - concept_ref: ik-heb-2
+        segments:
+        - start: 0
+          end: 6
+          text: Ik heb
+        - start: 16
+          end: 23
+          text: gewerkt
     - role: friend
-      text: In een dorp?
-      annotated_text: '[In [een [dorp](concept:het-dorp)](concept:een-2)](concept:in)?'
+      annotated_text: '[In [Utrecht](concept:city-utrecht)](concept:in)?'
     - role: learner
-      expect: In Amsterdam.
-      expect_annotated_text: '[In [Amsterdam](concept:city-amsterdam)](concept:in).'
+      expect_annotated_text: '[Nee](concept:nee), [in [Amsterdam](concept:city-amsterdam)](concept:in).'
     - role: friend
-      text: Vandaag?
       annotated_text: '[Vandaag](concept:relative-today)?'
     - role: learner
-      expect: Ik heb gekookt.
-      expect_annotated_text: '[Ik heb [ge[kook](concept:koken)t](concept:get)](concept:ik-heb-2).'
+      expect_annotated_text: Ik heb [vandaag](concept:relative-today) [ge[kook](concept:koken)t](concept:get).
+      concept_occurrences:
+      - concept_ref: ik-heb-2
+        segments:
+        - start: 0
+          end: 6
+          text: Ik heb
+        - start: 15
+          end: 22
+          text: gekookt
+    - role: friend
+      annotated_text: '[Groente](concept:de-groente)?'
+    - role: learner
+      expect_annotated_text: '[Nee](concept:nee), [pasta](concept:de-pasta).'

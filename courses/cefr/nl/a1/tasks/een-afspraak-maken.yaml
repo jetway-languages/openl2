@@ -8,6 +8,7 @@ register: informal
 lessons:
 - type: core
   title: Heb je morgen tijd?
+  introduction: Find a day and time when you can both meet. If the first suggestion doesn’t work, offer another time.
   concepts:
   - heb-je-tijd
   - zullen-we
@@ -54,18 +55,30 @@ lessons:
     id: propose-cooking
     text: Zullen we koken?
     annotated_text: '[Zullen we [koken](concept:koken)](concept:zullen-we)?'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - woensdag
     id: ex_d96a6506
+    explanation: '`Woensdag` is Wednesday. Put it before `tijd` to ask if somebody is free then.'
     text: Heb je woensdag tijd?
     annotated_text: '[Heb je [woensdag](concept:woensdag) tijd](concept:heb-je-tijd)?'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - donderdag
     id: ex_8fe9652e
+    explanation: '`Donderdag` is Thursday. Dutch writes the names of weekdays in lowercase within a sentence.'
     text: Heb je donderdag tijd?
     annotated_text: '[Heb je [donderdag](concept:donderdag) tijd](concept:heb-je-tijd)?'
   - type: utterance
     id: ex_53da86fe
     text: Heb je woensdag of donderdag tijd?
     annotated_text: '[Heb je [[woensdag](concept:woensdag) of [donderdag](concept:donderdag)](concept:of) tijd](concept:heb-je-tijd)?'
+  - type: utterance
+    id: a1-practice-59-10
+    annotated_text: '[Ja, dat kan.](concept:ja-dat-kan) [Tot morgen](concept:tot-morgen).'
+  - type: utterance
+    id: a1-practice-59-11
+    annotated_text: '[Nee, dan kan ik niet.](concept:Nee, dan kan ik niet.) [Ik [werk](concept:werken)](concept:ik) [om [acht](concept:acht) uur](concept:om-uur).'
 - type: listening
   name: choose-the-agreed-time
   title: Twee vrienden
@@ -121,23 +134,17 @@ lessons:
   - reading_writing
   scenario:
     title: Een afspraak met een vriend
-    setting: You and a friend arrange a time to meet tomorrow. You cannot meet at one.
+    setting: Tomorrow is Wednesday. Ask a friend if they are free then. You work at one, but you could meet at two.
     turns:
     - role: learner
-      expect: Heb je morgen tijd?
-      expect_annotated_text: '[Heb je [morgen](concept:relative-tomorrow) tijd](concept:heb-je-tijd)?'
+      expect_annotated_text: '[Heb je [woensdag](concept:woensdag) tijd](concept:heb-je-tijd)?'
     - role: friend
-      text: Ja, dat kan. Zullen we om één uur afspreken?
-      annotated_text: '[Ja, dat kan.](concept:ja-dat-kan) [Zullen we [om [één](concept:een) uur](concept:om-uur) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
+      annotated_text: '[Zullen we [om [één](concept:een) uur](concept:om-uur) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
     - role: learner
-      expect: Nee. Zullen we om twee uur afspreken?
-      expect_annotated_text: '[Nee](concept:nee). [Zullen we [om [twee](concept:twee) uur](concept:om-uur) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
+      expect_annotated_text: '[Nee, dan kan ik niet.](concept:Nee, dan kan ik niet.) [Zullen we [om [twee](concept:twee) uur](concept:om-uur) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
     - role: friend
-      text: Ja, dat kan.
       annotated_text: '[Ja, dat kan.](concept:ja-dat-kan)'
     - role: learner
-      expect: Tot morgen.
       expect_annotated_text: '[Tot morgen](concept:tot-morgen).'
     - role: friend
-      text: Tot morgen.
       annotated_text: '[Tot morgen](concept:tot-morgen).'

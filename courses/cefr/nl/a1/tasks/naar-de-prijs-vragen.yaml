@@ -20,14 +20,30 @@ lessons:
     explanation: '`Hoeveel kost dit?` means “How much does this cost?” Use `dit` for the item you are pointing to or holding.'
     text: Hoeveel kost dit?
     annotated_text: '[Hoeveel kost dit](concept:hoeveel kost dit)?'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - twee
+    - de-euro
     id: two-euros
+    explanation: '`Twee` is two. Say `twee euro` for €2. With a price, `euro` stays singular.'
     text: Twee euro.
     annotated_text: '[Twee](concept:twee) [euro](concept:de-euro).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - twintig
     id: NL004-EX003
+    explanation: '`Twintig euro` is €20. Listen for the last syllable of `twintig` to distinguish it from `twee`.'
     text: Twintig euro.
     annotated_text: '[Twintig](concept:twintig) [euro](concept:de-euro).'
+  - type: utterance
+    id: a1-practice-5-4
+    annotated_text: '[Hallo](concept:hallo). [Hoeveel kost dit](concept:hoeveel kost dit)?'
+  - type: utterance
+    id: a1-practice-5-5
+    annotated_text: '[Twee](concept:twee) [euro](concept:de-euro)? [Dank u wel](concept:dank-u-wel).'
+  - type: utterance
+    id: a1-practice-5-6
+    annotated_text: '[Twintig](concept:twintig) [euro](concept:de-euro). [Hier alstublieft](concept:hier-alstublieft).'
 - type: perform
   modalities:
   - listening_speaking
@@ -35,26 +51,19 @@ lessons:
   scenario:
     id: NL004-SC001
     title: Een kleine aankoop
-    setting: You ask the price of an item and pay for it.
+    setting: At a market stall, point to a bag, ask the price and pay in cash.
     turns:
     - role: seller
-      text: Hallo.
       annotated_text: '[Hallo](concept:hallo).'
     - role: learner
-      expect: Hallo. Hoeveel kost dit?
       expect_annotated_text: '[Hallo](concept:hallo). [Hoeveel kost dit](concept:hoeveel kost dit)?'
     - role: seller
-      text: Twintig euro.
       annotated_text: '[Twintig](concept:twintig) [euro](concept:de-euro).'
     - role: learner
-      expect: Twee euro?
-      expect_annotated_text: '[Twee](concept:twee) [euro](concept:de-euro)?'
+      expect_annotated_text: '[Twintig](concept:twintig) [euro](concept:de-euro)?'
     - role: seller
-      text: Nee, twintig euro.
-      annotated_text: '[Nee](concept:nee), [twintig](concept:twintig) [euro](concept:de-euro).'
+      annotated_text: '[Ja](concept:ja).'
     - role: learner
-      expect: Twintig euro. Hier alstublieft.
-      expect_annotated_text: '[Twintig](concept:twintig) [euro](concept:de-euro). [Hier alstublieft](concept:hier-alstublieft).'
+      expect_annotated_text: '[Hier alstublieft](concept:hier-alstublieft).'
     - role: seller
-      text: Dank u wel.
       annotated_text: '[Dank u wel](concept:dank-u-wel).'

@@ -42,8 +42,11 @@ lessons:
     explanation: '`Waar kom je vandaan?` means “Where are you from?” Learn `waar ... vandaan` together: they ask about someone’s origin.'
     text: Waar kom je vandaan?
     annotated_text: '[Waar kom je vandaan](concept:waar kom je vandaan)?'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - belgie
     id: NL010-EX003
+    explanation: '`België` means Belgium. `Ik kom uit België` means “I’m from Belgium.” The dots on `ë` mark a separate syllable.'
     text: Ik kom uit België.
     annotated_text: Ik [kom](concept:komen-origin) uit [België](concept:belgie).
     concept_occurrences:
@@ -65,7 +68,7 @@ lessons:
     presentation_concepts:
     - komen-uit-origin
     id: origin-city-transfer
-    explanation: 'At the same introduction, you can give your home city rather than your country: `Ik kom uit Amsterdam` (“I’m from Amsterdam”). Reuse ik kom and the selecting phrase komen uit. Amsterdam is your place of origin here, not today''s destination or arrival point.'
+    explanation: You can also name a city after `uit`. `Ik kom uit Amsterdam` means “I’m from Amsterdam.”
     text: Ik kom uit Amsterdam.
     annotated_text: Ik [kom](concept:komen-origin) uit [Amsterdam](concept:city-amsterdam).
     concept_occurrences:
@@ -79,6 +82,26 @@ lessons:
       - start: 3
         end: 20
         text: kom uit Amsterdam
+  - type: utterance
+    id: a1-practice-15-6
+    annotated_text: '[Hoi](concept:hoi), [waar kom je vandaan](concept:waar kom je vandaan)?'
+  - type: utterance
+    id: a1-practice-15-7
+    annotated_text: '[Nederland](concept:nederland)?'
+  - type: utterance
+    id: a1-practice-15-8
+    annotated_text: Ik [kom](concept:komen-origin) uit [Utrecht](concept:city-utrecht).
+    concept_occurrences:
+    - concept_ref: komen-ik
+      segments:
+      - start: 0
+        end: 6
+        text: Ik kom
+    - concept_ref: komen-uit-origin
+      segments:
+      - start: 3
+        end: 18
+        text: kom uit Utrecht
 - type: perform
   modalities:
   - listening_speaking
@@ -86,14 +109,12 @@ lessons:
   scenario:
     id: NL010-SC001
     title: Een ontmoeting voor de rondleiding
-    setting: You meet another traveler before a tour. For this practice, you are from Belgium.
+    setting: You meet Anna before a tour. Tell her you are from Belgium and ask where she is from.
     turns:
     - role: traveler
-      text: Hallo. Waar kom je vandaan?
-      annotated_text: '[Hallo](concept:hallo). [Waar kom je vandaan](concept:waar kom je vandaan)?'
+      annotated_text: '[Hoi](concept:hoi), [ik heet [Anna](concept:name-anna)](concept:ik-heet). [Waar kom je vandaan](concept:waar kom je vandaan)?'
     - role: learner
-      expect: Ik kom uit België.
-      expect_annotated_text: Ik [kom](concept:komen-origin) uit [België](concept:belgie).
+      expect_annotated_text: Ik [kom](concept:komen-origin) uit [België](concept:belgie). [Waar kom je vandaan](concept:waar kom je vandaan)?
       concept_occurrences:
       - concept_ref: komen-ik
         segments:
@@ -106,13 +127,6 @@ lessons:
           end: 17
           text: kom uit België
     - role: traveler
-      text: Leuk je te ontmoeten.
-      annotated_text: '[Leuk je te ontmoeten](concept:leuk-je-te-ontmoeten).'
-    - role: learner
-      expect: Waar kom je vandaan?
-      expect_annotated_text: '[Waar kom je vandaan](concept:waar kom je vandaan)?'
-    - role: traveler
-      text: Ik kom uit Nederland.
       annotated_text: Ik [kom](concept:komen-origin) uit [Nederland](concept:nederland).
       concept_occurrences:
       - concept_ref: komen-ik
@@ -126,5 +140,4 @@ lessons:
           end: 20
           text: kom uit Nederland
     - role: learner
-      expect: Leuk je te ontmoeten.
-      expect_annotated_text: '[Leuk je te ontmoeten](concept:leuk-je-te-ontmoeten).'
+      expect_annotated_text: '[Leuk je te ontmoeten](concept:leuk-je-te-ontmoeten), [Anna](concept:name-anna).'

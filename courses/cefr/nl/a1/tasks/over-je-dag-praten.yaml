@@ -7,7 +7,7 @@ register: informal
 lessons:
 - type: core
   title: Ik ontbijt om zeven uur.
-  introduction: Describe breakfast, sleep and work times with familiar first-person forms. Ask a clock time with hoe laat, then place the prepared verb before its subject. Keep the question word, verb form and question order as separate choices.
+  introduction: Ask `Hoe laat ...?` when you need a clock time. In the answer, place `om` before the hour.
   concepts:
   - ontbijten
   - slapen
@@ -79,10 +79,19 @@ lessons:
     id: daily-breakfast
     text: Ik ontbijt elke dag.
     annotated_text: '[Ik [ontbijt](concept:ontbijten)](concept:ik) [elke dag](concept:elke-dag).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - twaalf
     id: work-twelve-time
+    explanation: '`Twaalf` is twelve. `Ik slaap om twaalf uur` says you’re asleep at twelve.'
     text: Ik slaap om twaalf uur.
     annotated_text: '[Ik [slaap](concept:slapen)](concept:ik) [om [twaalf](concept:twaalf) uur](concept:om-uur).'
+  - type: utterance
+    id: a1-practice-28-9
+    annotated_text: '[Ik [werk](concept:werken)](concept:ik) [om [twaalf](concept:twaalf) uur](concept:om-uur).'
+  - type: utterance
+    id: a1-practice-28-10
+    annotated_text: '[Ik [slaap](concept:slapen)](concept:ik) [om [elf](concept:elf) uur](concept:om-uur).'
 - type: listening
   name: morning-routine
   title: Een werkdag van een huisgenoot
@@ -115,29 +124,43 @@ lessons:
   - reading_writing
   scenario:
     title: Onze ochtend
-    setting: A housemate asks about your regular breakfast and work times to plan use of the kitchen.
+    setting: Your housemate wants to plan use of the kitchen. Tell them you eat breakfast at seven, then ask what time they work. You start at eight every day.
     turns:
     - role: housemate
-      text: Hoe laat ontbijt je?
-      annotated_text: '[[Hoe laat](concept:question-clock-time) [ontbijt](concept:ontbijten) [je](concept:subject-jij-je)?](concept:wh-question-order)'
+      annotated_text: '[Hoe laat](concept:question-clock-time) [ontbijt](concept:ontbijten) [je](concept:subject-jij-je)?'
+      concept_occurrences:
+      - concept_ref: regular-present-jij-inversie
+        segments:
+        - start: 9
+          end: 19
+          text: ontbijt je
+      - concept_ref: wh-question-order
+        segments:
+        - start: 0
+          end: 20
+          text: Hoe laat ontbijt je?
     - role: learner
-      expect: Ik ontbijt om zeven uur.
       expect_annotated_text: '[Ik [ontbijt](concept:ontbijten)](concept:ik) [om [zeven](concept:zeven) uur](concept:om-uur).'
     - role: housemate
-      text: Ik ontbijt om acht uur.
       annotated_text: '[Ik [ontbijt](concept:ontbijten)](concept:ik) [om [acht](concept:acht) uur](concept:om-uur).'
     - role: learner
-      expect: Hoe laat werk je?
-      expect_annotated_text: '[[Hoe laat](concept:question-clock-time) [werk](concept:werken) [je](concept:subject-jij-je)?](concept:wh-question-order)'
+      expect_annotated_text: '[Hoe laat](concept:question-clock-time) [werk](concept:werken) [je](concept:subject-jij-je)?'
+      concept_occurrences:
+      - concept_ref: regular-present-jij-inversie
+        segments:
+        - start: 9
+          end: 16
+          text: werk je
+      - concept_ref: wh-question-order
+        segments:
+        - start: 0
+          end: 17
+          text: Hoe laat werk je?
     - role: housemate
-      text: Ik slaap om twaalf uur.
-      annotated_text: '[Ik [slaap](concept:slapen)](concept:ik) [om [twaalf](concept:twaalf) uur](concept:om-uur).'
+      annotated_text: '[Ik [werk](concept:werken)](concept:ik) [om [tien](concept:tien) uur](concept:om-uur). [[[Werk](concept:werken) je](concept:regular-present-jij-inversie)](concept:nl-concept) [om [acht](concept:acht) uur](concept:om-uur)?'
     - role: learner
-      expect: Ik werk om acht uur.
       expect_annotated_text: '[Ik [werk](concept:werken)](concept:ik) [om [acht](concept:acht) uur](concept:om-uur).'
     - role: housemate
-      text: Elke dag?
       annotated_text: '[Elke dag](concept:elke-dag)?'
     - role: learner
-      expect: Ja. Elke dag.
       expect_annotated_text: '[Ja](concept:ja). [Elke dag](concept:elke-dag).'

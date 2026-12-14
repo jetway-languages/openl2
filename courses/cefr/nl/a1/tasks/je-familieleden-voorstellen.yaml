@@ -6,7 +6,7 @@ level_outcome_refs:
 lessons:
 - type: core
   title: Dit is mijn moeder.
-  introduction: 'Use mijn to identify your own family member. Then extend the conversation: de moeder means mother, de vader father, de zoon son and de dochter daughter. De partner here means a romantic or life partner, whether married or unmarried.'
+  introduction: Imagine showing a family photo to a friend. Say who each person is and give a name when your friend asks.
   concepts:
   - mijn
   - de-moeder
@@ -23,30 +23,40 @@ lessons:
     explanation: '`Mijn` means “my”. It replaces `de` or `het` before a person or thing associated with you. Reuse `dit is` to introduce your own family member: `dit is mijn broer`.'
     text: Dit is mijn broer.
     annotated_text: '[Dit is [mijn [broer](concept:de-broer)](concept:mijn)](concept:dit-is).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - de-moeder
     id: ex_d77fb19a
+    explanation: '`De moeder` means mother. Say `mijn moeder` for “my mother.”'
     text: Dit is mijn moeder.
     annotated_text: '[Dit is [mijn [moeder](concept:de-moeder)](concept:mijn)](concept:dit-is).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - de-vader
     id: ex_643b80da
+    explanation: '`De vader` means father. Say `mijn vader` for “my father.”'
     text: Dit is mijn vader.
     annotated_text: '[Dit is [mijn [vader](concept:de-vader)](concept:mijn)](concept:dit-is).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - de-zoon
     id: ex_20f59ee8
+    explanation: '`De zoon` means son. Say `mijn zoon` for “my son.”'
     text: Dit is mijn zoon.
     annotated_text: '[Dit is [mijn [zoon](concept:de-zoon)](concept:mijn)](concept:dit-is).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - de-dochter
     id: ex_beca3646
+    explanation: '`De dochter` means daughter. Say `mijn dochter` for “my daughter.”'
     text: Dit is mijn dochter.
     annotated_text: '[Dit is [mijn [dochter](concept:de-dochter)](concept:mijn)](concept:dit-is).'
   - type: utterance
     id: ex_aef755de
-    text: Dit is mijn vader. Dit is mijn zoon.
-    annotated_text: '[Dit is [mijn [vader](concept:de-vader)](concept:mijn)](concept:dit-is). [Dit is [mijn [zoon](concept:de-zoon)](concept:mijn)](concept:dit-is).'
+    annotated_text: '[Dit is [mijn [vader](concept:de-vader)](concept:mijn)](concept:dit-is). [Hij [heet](concept:person-be-called)](concept:regular-present-derde-final-t) [Thomas](concept:name-thomas).'
   - type: utterance
     id: ex_0e2e04ee
-    text: Dit is mijn dochter. Dit is mijn vader.
-    annotated_text: '[Dit is [mijn [dochter](concept:de-dochter)](concept:mijn)](concept:dit-is). [Dit is [mijn [vader](concept:de-vader)](concept:mijn)](concept:dit-is).'
+    annotated_text: '[Dit is [mijn [dochter](concept:de-dochter)](concept:mijn)](concept:dit-is). [Zij [heet](concept:person-be-called)](concept:regular-present-derde-final-t) [Anna](concept:name-anna).'
   - type: presentation
     presentation_concepts:
     - family-child
@@ -61,6 +71,18 @@ lessons:
     explanation: '`De partner` here means your romantic or life partner. It does not specify gender or whether you are married. Use `mijn partner` to introduce that relationship; this target is not a business partner or an activity partner.'
     text: Dit is mijn partner.
     annotated_text: '[Dit is [mijn [partner](concept:romantic-life-partner)](concept:mijn)](concept:dit-is).'
+  - type: utterance
+    id: a1-practice-22-10
+    annotated_text: '[Mijn [moeder](concept:de-moeder)](concept:mijn) [is](concept:zijn-copula) [docent](concept:role-docent).'
+  - type: utterance
+    id: a1-practice-22-11
+    annotated_text: '[Mijn [zoon](concept:de-zoon)](concept:mijn) [is](concept:zijn-copula) [student](concept:role-student).'
+  - type: utterance
+    id: a1-practice-22-12
+    annotated_text: '[Dit is [mijn [partner](concept:romantic-life-partner)](concept:mijn)](concept:dit-is). [Hij](concept:hij) [is](concept:zijn-copula) [kok](concept:role-kok).'
+  - type: utterance
+    id: a1-practice-22-13
+    annotated_text: '[Dit is [mijn [kind](concept:family-child)](concept:mijn)](concept:dit-is). [Zij [heet](concept:person-be-called)](concept:regular-present-derde-final-t) [Anna](concept:name-anna).'
 - type: perform
   modalities:
   - listening_speaking
@@ -68,29 +90,17 @@ lessons:
   scenario:
     id: identify-family-in-photo
     title: Mijn familie op de foto
-    setting: 'Show a friend your family photo: your mother, father, daughter and romantic or life partner. Identify each person as the friend points to them.'
+    setting: A friend is looking at your family photo. Introduce your partner Thomas, your mother and your son. Correct a mistaken guess about your son.
     turns:
     - role: friend
-      text: Wie is dit?
       annotated_text: '[Wie is dit](concept:wie is dit)?'
     - role: learner
-      expect: Dit is mijn moeder.
+      expect_annotated_text: '[Dit is [mijn [partner](concept:romantic-life-partner)](concept:mijn)](concept:dit-is). [Hij [heet](concept:person-be-called)](concept:regular-present-derde-final-t) [Thomas](concept:name-thomas).'
+    - role: friend
+      annotated_text: '[Wie is dit](concept:wie is dit)?'
+    - role: learner
       expect_annotated_text: '[Dit is [mijn [moeder](concept:de-moeder)](concept:mijn)](concept:dit-is).'
     - role: friend
-      text: Wie is dit?
-      annotated_text: '[Wie is dit](concept:wie is dit)?'
+      annotated_text: '[Een [broer](concept:de-broer)](concept:een-2)?'
     - role: learner
-      expect: Dit is mijn vader.
-      expect_annotated_text: '[Dit is [mijn [vader](concept:de-vader)](concept:mijn)](concept:dit-is).'
-    - role: friend
-      text: Wie is dit?
-      annotated_text: '[Wie is dit](concept:wie is dit)?'
-    - role: learner
-      expect: Dit is mijn dochter.
-      expect_annotated_text: '[Dit is [mijn [dochter](concept:de-dochter)](concept:mijn)](concept:dit-is).'
-    - role: friend
-      text: Wie is dit?
-      annotated_text: '[Wie is dit](concept:wie is dit)?'
-    - role: learner
-      expect: Dit is mijn partner.
-      expect_annotated_text: '[Dit is [mijn [partner](concept:romantic-life-partner)](concept:mijn)](concept:dit-is).'
+      expect_annotated_text: '[Nee](concept:nee), [dit is [mijn [zoon](concept:de-zoon)](concept:mijn)](concept:dit-is).'

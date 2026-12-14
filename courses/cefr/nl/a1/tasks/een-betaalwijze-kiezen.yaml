@@ -6,7 +6,7 @@ register: formal
 lessons:
 - type: core
   title: Kan ik met pin betalen?
-  introduction: Ask which payment method is possible, choose card or cash and request a receipt. Reuse the prepared verb-form and question operations with payment vocabulary.
+  introduction: If a shop only takes cash, listen for `contant`. Ask for a receipt before leaving.
   concepts:
   - payment-pay
   - payment-card
@@ -61,49 +61,50 @@ lessons:
     explanation: '`De bon` is the receipt showing your purchase and payment. Reuse the prepared polite request for an object: `Mag ik de bon?` Ask after paying.'
     text: Mag ik de bon?
     annotated_text: '[Mag ik [de bon](concept:de-bon)?](concept:mag-ik)'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - het-boek
     id: ex_ec47d03d
+    explanation: '`Het boek` means book. Use `een boek` when asking if a shop has one.'
     text: Hebt u een boek?
     annotated_text: '[Hebt u [een [boek](concept:het-boek)](concept:een-2)?](concept:polite-availability)'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - de-krant
     id: ex_36b95ed5
+    explanation: '`De krant` means newspaper. At a shop you can ask `Hebt u een krant?`.'
     text: Hebt u een krant?
     annotated_text: '[Hebt u [een [krant](concept:de-krant)](concept:een-2)?](concept:polite-availability)'
+  - type: utterance
+    id: a1-practice-52-8
+    annotated_text: '[Ik](concept:subject-ik) [betaal](concept:payment-pay) [met pin](concept:payment-card). [Mag ik [de bon](concept:de-bon)?](concept:mag-ik)'
+  - type: utterance
+    id: a1-practice-52-9
+    annotated_text: '[Ik wil graag [een [boek](concept:het-boek)](concept:een-2)](concept:ik-wil-graag).'
+  - type: utterance
+    id: a1-practice-52-10
+    annotated_text: '[De krant](concept:de-krant), [alstublieft](concept:alstublieft).'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Betalen bij de kassa
-    setting: At a shop checkout, find out which payment method is available.
+    setting: You are buying a newspaper. Try to pay by card. If that is impossible, use cash and ask for a receipt.
     turns:
     - role: cashier
-      text: Tien euro.
-      annotated_text: '[Tien](concept:tien) [euro](concept:de-euro).'
+      annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
     - role: learner
-      expect: Kan ik met pin betalen?
+      expect_annotated_text: '[De krant](concept:de-krant), [alstublieft](concept:alstublieft).'
+    - role: cashier
+      annotated_text: '[Twee](concept:twee) [euro](concept:de-euro).'
+    - role: learner
       expect_annotated_text: '[[Kan](concept:kunnen-possibility) [ik](concept:subject-ik)](concept:nl-concept) [met pin](concept:payment-card) [betalen](concept:payment-pay)?'
     - role: cashier
-      text: Nee.
-      annotated_text: '[Nee](concept:nee).'
+      annotated_text: '[Nee](concept:nee), [sorry](concept:sorry).'
     - role: learner
-      expect: Ik betaal contant.
-      expect_annotated_text: '[Ik](concept:subject-ik) [betaal](concept:payment-pay) [contant](concept:payment-cash).'
-      concept_occurrences:
-      - concept_ref: ik
-        segments:
-        - start: 0
-          end: 9
-          text: Ik betaal
+      expect_annotated_text: '[Geen probleem](concept:geen-probleem). [Ik](concept:subject-ik) [betaal](concept:payment-pay) [contant](concept:payment-cash). [Mag ik [de bon](concept:de-bon)?](concept:mag-ik)'
     - role: cashier
-      text: Dank u wel.
-      annotated_text: '[Dank u wel](concept:dank-u-wel).'
+      annotated_text: '[Natuurlijk](concept:natuurlijk). [Hier alstublieft](concept:hier-alstublieft).'
     - role: learner
-      expect: Mag ik de bon?
-      expect_annotated_text: '[Mag ik [de bon](concept:de-bon)?](concept:mag-ik)'
-    - role: cashier
-      text: Hier alstublieft.
-      annotated_text: '[Hier alstublieft](concept:hier-alstublieft).'
-    - role: learner
-      expect: Dank u wel.
       expect_annotated_text: '[Dank u wel](concept:dank-u-wel).'

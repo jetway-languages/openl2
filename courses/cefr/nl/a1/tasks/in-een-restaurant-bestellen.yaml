@@ -2,6 +2,7 @@ task: cefr.a1.nl.in-een-restaurant-bestellen
 outcome: ask for a table and menu, order a familiar item, and request the bill
 level_outcome_refs:
 - handle-basic-service-transaction
+- understand-short-functional-text
 register: formal
 lessons:
 - type: core
@@ -61,10 +62,28 @@ lessons:
     id: omit-ingredient-short-request
     text: Zonder kaas, alstublieft.
     annotated_text: '[Zonder [kaas](concept:de-kaas)](concept:zonder), [alstublieft](concept:alstublieft).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - het-brood
     id: ex_b4e62909
+    explanation: '`Het brood` means bread. When asking for some, leave out the article and say `Ik wil graag brood`.'
     text: Ik wil graag brood.
     annotated_text: '[Ik wil graag [brood](concept:het-brood)](concept:ik-wil-graag).'
+  - type: utterance
+    id: a1-practice-51-9
+    annotated_text: '[Hebt u [een [tafel](concept:restaurant-table)](concept:een-2) [voor [drie](concept:drie) personen](concept:voor-personen)?](concept:polite-availability)'
+  - type: utterance
+    id: a1-practice-51-10
+    annotated_text: '[De menukaart](concept:de-menukaart), [alstublieft](concept:alstublieft).'
+  - type: utterance
+    id: a1-practice-51-11
+    annotated_text: '[Pardon](concept:pardon). [De rekening, alstublieft.](concept:de-rekening-alstublieft)'
+  - type: utterance
+    id: a1-practice-51-12
+    annotated_text: '[Pizza](concept:de-pizza), [alstublieft](concept:alstublieft).'
+  - type: utterance
+    id: a1-practice-51-13
+    annotated_text: '[Brood](concept:het-brood) [zonder [kaas](concept:de-kaas)](concept:zonder).'
 - type: perform
   modalities:
   - listening_speaking
@@ -103,3 +122,35 @@ lessons:
     - role: learner
       expect: Dank u wel.
       expect_annotated_text: '[Dank u wel](concept:dank-u-wel).'
+- type: reading
+  name: lunchkaart
+  title: De lunchkaart
+  instructions: You have five euros. Check the menu to decide what you can afford.
+  passage:
+    annotated_text: '[Soep](concept:de-soep) — [drie](concept:drie) [euro](concept:de-euro).
+
+      [Brood](concept:het-brood) — [twee](concept:twee) [euro](concept:de-euro).
+
+      [Pizza](concept:de-pizza) — [zeven](concept:zeven) [euro](concept:de-euro).
+
+      [Thee](concept:de-thee) — [één](concept:een) [euro](concept:de-euro).'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: lunchkaart-1
+    question:
+      text: Can you buy both soup and bread? How much would that cost?
+      concept_occurrences: []
+    reference_answer:
+      text: Yes, five euros.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: lunchkaart-2
+    question:
+      text: A friend wants pizza and tea. How much will they pay?
+      concept_occurrences: []
+    reference_answer:
+      text: Eight euros.
+      concept_occurrences: []

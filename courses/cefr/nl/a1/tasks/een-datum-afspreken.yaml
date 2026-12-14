@@ -8,6 +8,7 @@ register: informal
 lessons:
 - type: core
   title: Het is veertien januari.
+  introduction: Ask when a friend’s birthday is. A date starts with the day number. Say the month straight after it.
   concepts:
   - welke-datum-is-het
   - calendar-date-order
@@ -65,36 +66,41 @@ lessons:
     id: another-meeting-date
     text: Zullen we op acht januari afspreken?
     annotated_text: '[Zullen we [op [[acht](concept:acht) [januari](concept:januari)](concept:calendar-date-order)](concept:on-calendar-date) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - februari
     id: month-februari
+    explanation: '`Februari` means February. Within a sentence, month names start with a lowercase letter.'
     text: Ik ben jarig op vijf februari.
     annotated_text: '[Ik ben jarig op [vijf](concept:vijf) [februari](concept:februari).](concept:ik-ben-jarig-op)'
+  - type: utterance
+    id: a1-practice-61-10
+    annotated_text: '[Sorry](concept:sorry), [welke datum is het?](concept:welke-datum-is-het)'
+  - type: utterance
+    id: a1-practice-61-11
+    annotated_text: '[Anna](concept:name-anna), [wanneer ben je jarig?](concept:wanneer-ben-je-jarig)'
+  - type: utterance
+    id: a1-practice-61-12
+    annotated_text: '[Het is [[vijf](concept:vijf) [februari](concept:februari)](concept:calendar-date-order)](concept:current-calendar-day).'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Afspreken rond een verjaardag
-    setting: Today is 14 January. Your birthday is tomorrow, but you are free to meet your friend on 16 January. Arrange a suitable date.
+    setting: Today is 14 January. Your birthday is 5 February. You can celebrate with your friend on 8 February. Ask your friend when their birthday is too.
     turns:
     - role: friend
-      text: Welke datum is het?
       annotated_text: '[Welke datum is het?](concept:welke-datum-is-het)'
     - role: learner
-      expect: Het is veertien januari.
       expect_annotated_text: '[Het is [[veertien](concept:veertien) [januari](concept:januari)](concept:calendar-date-order)](concept:current-calendar-day).'
     - role: friend
-      text: Wanneer ben je jarig?
       annotated_text: '[Wanneer ben je jarig?](concept:wanneer-ben-je-jarig)'
     - role: learner
-      expect: Ik ben jarig op vijftien januari.
-      expect_annotated_text: '[Ik ben jarig op [vijftien](concept:vijftien) [januari](concept:januari).](concept:ik-ben-jarig-op)'
+      expect_annotated_text: '[Ik ben jarig op [vijf](concept:vijf) [februari](concept:februari).](concept:ik-ben-jarig-op) [Wanneer ben je jarig?](concept:wanneer-ben-je-jarig)'
     - role: friend
-      text: Zullen we op vijftien januari afspreken?
-      annotated_text: '[Zullen we [op [[vijftien](concept:vijftien) [januari](concept:januari)](concept:calendar-date-order)](concept:on-calendar-date) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
+      annotated_text: '[Op [[zestien](concept:zestien) [januari](concept:januari)](concept:calendar-date-order)](concept:on-calendar-date).'
     - role: learner
-      expect: Nee. Zullen we op zestien januari afspreken?
-      expect_annotated_text: '[Nee](concept:nee). [Zullen we [op [[zestien](concept:zestien) [januari](concept:januari)](concept:calendar-date-order)](concept:on-calendar-date) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
+      expect_annotated_text: '[Zullen we [op [[acht](concept:acht) [februari](concept:februari)](concept:calendar-date-order)](concept:on-calendar-date) [afspreken](concept:meeting-arrange)](concept:zullen-we)?'
     - role: friend
-      text: Ja, dat kan.
       annotated_text: '[Ja, dat kan.](concept:ja-dat-kan)'

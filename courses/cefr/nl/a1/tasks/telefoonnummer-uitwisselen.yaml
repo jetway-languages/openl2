@@ -7,7 +7,7 @@ register: informal
 lessons:
 - type: core
   title: Wat is het telefoonnummer?
-  introduction: A contact detail has a field, such as `het telefoonnummer`, and a value. Ask `Wat is het telefoonnummer?` when it is clear whose number belongs in the field. To give your own number, use `Mijn telefoonnummer is ...`; `mijn` means “my” and replaces `het` in this answer.
+  introduction: When someone reads a number back, listen especially to the ending. If a digit is wrong, give the correct pair.
   concepts:
   - het-telefoonnummer
   - wat-is
@@ -34,8 +34,7 @@ lessons:
     annotated_text: '[Mijn [telefoonnummer](concept:het-telefoonnummer) is [nul](concept:nul) [zes](concept:zes), [één](concept:een) [twee](concept:twee) [drie](concept:drie) [vier](concept:vier), [vijf](concept:vijf) [zes](concept:zes) [zeven](concept:zeven) [acht](concept:acht).](concept:mijn-is)'
   - type: utterance
     id: NL011-EX003
-    text: nul zes, acht zeven zes vijf, vier drie twee negen.
-    annotated_text: '[nul](concept:nul) [zes](concept:zes), [acht](concept:acht) [zeven](concept:zeven) [zes](concept:zes) [vijf](concept:vijf), [vier](concept:vier) [drie](concept:drie) [twee](concept:twee) [negen](concept:negen).'
+    annotated_text: '[Mijn [telefoonnummer](concept:het-telefoonnummer) is [nul](concept:nul) [zes](concept:zes), [acht](concept:acht) [zeven](concept:zeven) [zes](concept:zes) [vijf](concept:vijf), [vier](concept:vier) [drie](concept:drie) [twee](concept:twee) [negen](concept:negen).](concept:mijn-is)'
   - type: presentation
     presentation_concepts:
     - klopt-dat
@@ -48,7 +47,7 @@ lessons:
     - digit-noun
     - ordinal-last
     id: check-the-final-digit
-    explanation: '`Het cijfer` is one digit in a number. `Laatste` means “last” in a sequence: after it, there is no next digit. Keep `het` before `laatste cijfer`. Reuse the prepared question for a single information value: `Wat is het laatste cijfer?` For a number ending in `zeven acht`, the last digit is `acht`, not `zeven`. This checks just the unclear end of the number.'
+    explanation: '`Het cijfer` is one digit. Ask `Wat is het laatste cijfer?` for just the last digit of a number.'
     text: Wat is het laatste cijfer?
     annotated_text: '[Wat is het [laatste](concept:ordinal-last) [cijfer](concept:digit-noun)?](concept:wat-is)'
     concept_occurrences:
@@ -80,43 +79,35 @@ lessons:
     explanation: '`Dat klopt niet` means “That is not correct”. Follow it with the corrected detail when someone reads your number back incorrectly.'
     text: Dat klopt niet. Zeven acht.
     annotated_text: '[Dat klopt niet.](concept:dat-klopt-niet) [Zeven](concept:zeven) [acht](concept:acht).'
+  - type: utterance
+    id: a1-practice-16-8
+    annotated_text: '[Zeven](concept:zeven) [negen](concept:negen). [Klopt dat](concept:klopt-dat)?'
+  - type: utterance
+    id: a1-practice-16-9
+    annotated_text: '[Dat klopt niet.](concept:dat-klopt-niet) [Twee](concept:twee) [negen](concept:negen).'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Onze telefoonnummers
-    setting: You and a colleague are checking each other's contact entries for a team form. First the colleague points to the phone-number field in your entry; your fictional number is 06 1234 5678. Correct a misheard ending. Then point to the same field in the colleague's entry and ask for that number. Check its final digit.
+    setting: At a club desk, give the fictional number 06 1234 5678. Check the last two digits when the organiser reads them back. Then ask for the club number and check its last digit.
     turns:
     - role: colleague
-      text: Wat is het telefoonnummer?
       annotated_text: '[Wat is [het telefoonnummer](concept:het-telefoonnummer)?](concept:wat-is)'
     - role: learner
-      expect: Mijn telefoonnummer is nul zes, één twee drie vier, vijf zes zeven acht.
       expect_annotated_text: '[Mijn [telefoonnummer](concept:het-telefoonnummer) is [nul](concept:nul) [zes](concept:zes), [één](concept:een) [twee](concept:twee) [drie](concept:drie) [vier](concept:vier), [vijf](concept:vijf) [zes](concept:zes) [zeven](concept:zeven) [acht](concept:acht).](concept:mijn-is)'
     - role: colleague
-      text: nul zes, één twee drie vier, vijf zes zeven negen?
-      annotated_text: '[nul](concept:nul) [zes](concept:zes), [één](concept:een) [twee](concept:twee) [drie](concept:drie) [vier](concept:vier), [vijf](concept:vijf) [zes](concept:zes) [zeven](concept:zeven) [negen](concept:negen)?'
+      annotated_text: '[Zeven](concept:zeven) [negen](concept:negen)?'
     - role: learner
-      expect: Dat klopt niet. Zeven acht.
       expect_annotated_text: '[Dat klopt niet.](concept:dat-klopt-niet) [Zeven](concept:zeven) [acht](concept:acht).'
     - role: colleague
-      text: nul zes, één twee drie vier, vijf zes zeven acht. Klopt dat?
-      annotated_text: '[nul](concept:nul) [zes](concept:zes), [één](concept:een) [twee](concept:twee) [drie](concept:drie) [vier](concept:vier), [vijf](concept:vijf) [zes](concept:zes) [zeven](concept:zeven) [acht](concept:acht). [Klopt dat](concept:klopt-dat)?'
+      annotated_text: '[Zeven](concept:zeven) [acht](concept:acht). [Dank je](concept:dank je).'
     - role: learner
-      expect: Ja.
-      expect_annotated_text: '[Ja](concept:ja).'
-    - role: colleague
-      text: Dank je.
-      annotated_text: '[Dank je](concept:dank je).'
-    - role: learner
-      expect: Wat is het telefoonnummer?
       expect_annotated_text: '[Wat is [het telefoonnummer](concept:het-telefoonnummer)?](concept:wat-is)'
     - role: colleague
-      text: nul zes, acht zeven zes vijf, vier drie twee negen.
-      annotated_text: '[nul](concept:nul) [zes](concept:zes), [acht](concept:acht) [zeven](concept:zeven) [zes](concept:zes) [vijf](concept:vijf), [vier](concept:vier) [drie](concept:drie) [twee](concept:twee) [negen](concept:negen).'
+      annotated_text: '[Nul](concept:nul) [zes](concept:zes), [acht](concept:acht) [zeven](concept:zeven) [zes](concept:zes) [vijf](concept:vijf), [vier](concept:vier) [drie](concept:drie) [twee](concept:twee) [negen](concept:negen).'
     - role: learner
-      expect: Wat is het laatste cijfer?
       expect_annotated_text: '[Wat is het [laatste](concept:ordinal-last) [cijfer](concept:digit-noun)?](concept:wat-is)'
       concept_occurrences:
       - concept_ref: digit-noun
@@ -128,11 +119,8 @@ lessons:
           end: 25
           text: cijfer
     - role: colleague
-      text: Negen.
       annotated_text: '[Negen](concept:negen).'
     - role: learner
-      expect: nul zes, acht zeven zes vijf, vier drie twee negen. Klopt dat?
-      expect_annotated_text: '[nul](concept:nul) [zes](concept:zes), [acht](concept:acht) [zeven](concept:zeven) [zes](concept:zes) [vijf](concept:vijf), [vier](concept:vier) [drie](concept:drie) [twee](concept:twee) [negen](concept:negen). [Klopt dat](concept:klopt-dat)?'
+      expect_annotated_text: '[Twee](concept:twee) [negen](concept:negen). [Klopt dat](concept:klopt-dat)?'
     - role: colleague
-      text: Ja.
       annotated_text: '[Ja](concept:ja).'

@@ -2,6 +2,7 @@ task: cefr.a1.nl.zeggen-hoe-je-reist
 outcome: exchange familiar means of transport with a colleague and close the encounter
 level_outcome_refs:
 - produce-short-personal-description
+- understand-short-functional-text
 lessons:
 - type: core
   title: Ik ga met de trein.
@@ -21,12 +22,18 @@ lessons:
     explanation: 'Use `met` plus the transport noun to say how someone travels. Keep its article: `met de trein`, `met de bus`, `met de fiets`. This transport phrase also works with other people and suitable movement verbs. Reuse the prepared `ik ga`; the transport choice does not change its conjugation.'
     text: Ik ga met de trein.
     annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [met [de trein](concept:de-trein)](concept:met-2).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - de-bus
     id: NL008-EX002
+    explanation: '`De bus` means the bus. `Ik ga met de bus` means “I’m taking the bus.”'
     text: Ik ga met de bus.
     annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [met [de bus](concept:de-bus)](concept:met-2).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - de-fiets
     id: NL008-EX003
+    explanation: '`De fiets` means the bicycle. `Met de fiets` means by bike.'
     text: Ik ga met de fiets.
     annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [met [de fiets](concept:de-fiets)](concept:met-2).'
   - type: utterance
@@ -39,14 +46,29 @@ lessons:
       - start: 0
         end: 5
         text: Ga je
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - vier
     id: bus-at-four
+    explanation: '`Vier` is four. `Om vier uur` gives the time you will take the bus.'
     text: Ik ga met de bus om vier uur.
     annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [met [de bus](concept:de-bus)](concept:met-2) [om [vier](concept:vier) uur](concept:om-uur).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - zes
     id: train-at-six
+    explanation: '`Zes` is six. Put the time after the way you travel, as in `met de trein om zes uur`.'
     text: Ik ga met de trein om zes uur.
     annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [met [de trein](concept:de-trein)](concept:met-2) [om [zes](concept:zes) uur](concept:om-uur).'
+  - type: utterance
+    id: a1-practice-12-7
+    annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [met [de fiets](concept:de-fiets)](concept:met-2) [om [zes](concept:zes) uur](concept:om-uur).'
+  - type: utterance
+    id: a1-practice-12-8
+    annotated_text: '[Ik [ga](concept:gaan)](concept:gaan-ik) [met [de trein](concept:de-trein)](concept:met-2) [om [vier](concept:vier) uur](concept:om-uur).'
+  - type: utterance
+    id: a1-practice-12-9
+    annotated_text: '[[Ga](concept:gaan) [je](concept:subject-jij-je)](concept:nl-concept) [met [de bus](concept:de-bus)](concept:met-2)?'
 - type: perform
   modalities:
   - listening_speaking
@@ -54,23 +76,47 @@ lessons:
   scenario:
     id: NL008-SC001
     title: Op weg
-    setting: Tell a colleague you are taking the bus, find out whether the colleague is cycling, then close the encounter.
+    setting: Your bike has a flat tire. Tell a colleague that you are taking the four o’clock bus. Find out if your colleague is going by bike.
     turns:
     - role: colleague
-      text: Ga je met de fiets?
       annotated_text: '[[Ga](concept:gaan) [je](concept:subject-jij-je)](concept:nl-concept) [met [de fiets](concept:de-fiets)](concept:met-2)?'
+      concept_occurrences:
+      - concept_ref: gaan-jij-inversie
+        segments:
+        - start: 0
+          end: 5
+          text: Ga je
     - role: learner
-      expect: Nee. Ik ga met de bus om vier uur.
-      expect_annotated_text: '[Nee](concept:nee). [Ik [ga](concept:gaan)](concept:gaan-ik) [met [de bus](concept:de-bus)](concept:met-2) [om [vier](concept:vier) uur](concept:om-uur).'
+      expect_annotated_text: '[Nee](concept:nee). [Ik [ga](concept:gaan)](concept:gaan-ik) [met [de bus](concept:de-bus)](concept:met-2) [om [vier](concept:vier) uur](concept:om-uur). [[Ga](concept:gaan) [jij](concept:subject-jij-je)](concept:nl-concept) [met [de fiets](concept:de-fiets)](concept:met-2)?'
     - role: colleague
-      text: Oké.
-      annotated_text: '[Oké](concept:oké).'
+      annotated_text: '[Nee](concept:nee), [ik [ga](concept:gaan)](concept:gaan-ik) [met [de trein](concept:de-trein)](concept:met-2) [om [zes](concept:zes) uur](concept:om-uur).'
     - role: learner
-      expect: Ga je met de trein om zes uur?
-      expect_annotated_text: '[[Ga](concept:gaan) [je](concept:subject-jij-je)](concept:nl-concept) [met [de trein](concept:de-trein)](concept:met-2) [om [zes](concept:zes) uur](concept:om-uur)?'
-    - role: colleague
-      text: Ja. Tot ziens.
-      annotated_text: '[Ja](concept:ja). [Tot ziens](concept:tot-ziens).'
-    - role: learner
-      expect: Tot ziens.
-      expect_annotated_text: '[Tot ziens](concept:tot-ziens).'
+      expect_annotated_text: '[Tot ziens](concept:tot-ziens)!'
+- type: reading
+  name: dienstregeling
+  title: Met de trein of met de bus?
+  instructions: Read the two departures on a small station notice. Decide how to travel.
+  passage:
+    annotated_text: '[De bus](concept:de-bus) — [om [vier](concept:vier) uur](concept:om-uur)
+
+      [De trein](concept:de-trein) — [om [zes](concept:zes) uur](concept:om-uur)'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: dienstregeling-1
+    question:
+      text: Which service leaves first?
+      concept_occurrences: []
+    reference_answer:
+      text: The bus.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: dienstregeling-2
+    question:
+      text: You can leave only after five. Which service can you take, and when?
+      concept_occurrences: []
+    reference_answer:
+      text: The train at six.
+      concept_occurrences: []

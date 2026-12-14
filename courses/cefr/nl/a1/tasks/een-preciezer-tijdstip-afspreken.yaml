@@ -7,6 +7,7 @@ register: informal
 lessons:
 - type: core
   title: Om half drie.
+  introduction: Agree on a meeting time. Listen for the hour that follows `half` and for the difference between `voor` and `over`.
   concepts:
   - half
   - kwart-over
@@ -60,12 +61,18 @@ lessons:
     id: at-quarter-past-eight
     text: Om kwart over acht.
     annotated_text: '[Om [kwart over [acht](concept:acht)](concept:kwart-over)](concept:om).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - vrijdag
     id: ex_d2cc6847
+    explanation: '`Vrijdag` means Friday. Ask `Heb je vrijdag tijd?` when you’d like to meet that day.'
     text: Heb je vrijdag tijd?
     annotated_text: '[Heb je [vrijdag](concept:vrijdag) tijd](concept:heb-je-tijd)?'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - zaterdag
     id: ex_16522f1d
+    explanation: '`Zaterdag` means Saturday. Listen for the extra syllable compared with `vrijdag`.'
     text: Heb je zaterdag tijd?
     annotated_text: '[Heb je [zaterdag](concept:zaterdag) tijd](concept:heb-je-tijd)?'
   - type: utterance
@@ -95,32 +102,19 @@ lessons:
   - reading_writing
   scenario:
     title: Een geschikt tijdstip
-    setting: You arrange tomorrow's meeting with a friend. You suggest 2:30; your friend can meet at 2:45 instead.
+    setting: It is Thursday. Suggest meeting on Friday at 2:30. Saturday also works if your friend proposes a different time. Check the new day and time.
     turns:
     - role: learner
-      expect: Heb je vrijdag tijd?
       expect_annotated_text: '[Heb je [vrijdag](concept:vrijdag) tijd](concept:heb-je-tijd)?'
     - role: friend
-      text: Ja, dat kan.
-      annotated_text: '[Ja, dat kan.](concept:ja-dat-kan)'
-    - role: learner
-      expect: Om half drie?
-      expect_annotated_text: '[Om [half [drie](concept:drie)](concept:half)](concept:om)?'
-    - role: friend
-      text: Nee, dan kan ik niet. Zaterdag om kwart voor drie?
-      annotated_text: '[Nee, dan kan ik niet.](concept:Nee, dan kan ik niet.) [Zaterdag](concept:zaterdag) [om [kwart voor [drie](concept:drie)](concept:kwart-voor)](concept:om)?'
-    - role: learner
-      expect: Om kwart voor drie?
-      expect_annotated_text: '[Om [kwart voor [drie](concept:drie)](concept:kwart-voor)](concept:om)?'
-    - role: friend
-      text: Ja.
       annotated_text: '[Ja](concept:ja).'
     - role: learner
-      expect: Ja, dat kan.
-      expect_annotated_text: '[Ja, dat kan.](concept:ja-dat-kan)'
+      expect_annotated_text: '[Om [half [drie](concept:drie)](concept:half)](concept:om)?'
     - role: friend
-      text: Tot morgen.
-      annotated_text: '[Tot morgen](concept:tot-morgen).'
+      annotated_text: '[Nee, dan kan ik niet.](concept:Nee, dan kan ik niet.) [Zaterdag](concept:zaterdag) [om [kwart voor [drie](concept:drie)](concept:kwart-voor)](concept:om)?'
     - role: learner
-      expect: Tot morgen.
-      expect_annotated_text: '[Tot morgen](concept:tot-morgen).'
+      expect_annotated_text: '[Zaterdag](concept:zaterdag) [om [kwart voor [drie](concept:drie)](concept:kwart-voor)](concept:om)?'
+    - role: friend
+      annotated_text: '[Ja](concept:ja).'
+    - role: learner
+      expect_annotated_text: '[Ja, dat kan.](concept:ja-dat-kan)'

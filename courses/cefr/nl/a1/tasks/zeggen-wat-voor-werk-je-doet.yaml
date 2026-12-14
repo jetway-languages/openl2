@@ -7,7 +7,7 @@ register: informal
 lessons:
 - type: core
   title: Wat doe je voor werk?
-  introduction: You have met is in familiar expressions about places, time and contact details. Now learn the linking verb zijn and its first-person form ik ben, then use it to name an occupation or role.
+  introduction: At an introduction, you can put either your name or your occupation after `ik ben`.
   concepts:
   - zijn-copula
   - zijn-ik
@@ -29,7 +29,7 @@ lessons:
     - zijn-copula
     - zijn-ik
     id: copula-first-person-identity
-    explanation: 'You already use `ik heet Anna` to give your name. `Ik ben Anna` identifies you as Anna. `Zijn` is the linking verb “be”: it connects a person with an identity, role or description. For yourself, learn the exact form `ik ben`; ben is not made by adding an ending to zijn. The name stays separate from the verb form.'
+    explanation: '`Ik ben Anna` means “I’m Anna.” With `ik`, the verb `zijn` (“to be”) takes the form `ben`.'
     text: Ik ben Anna.
     annotated_text: Ik [ben](concept:zijn-copula) [Anna](concept:name-anna).
     concept_occurrences:
@@ -43,7 +43,7 @@ lessons:
     - zijn-role
     - role-student
     id: NL013-EX002
-    explanation: '`De student` means “student”. Reuse ik ben and put the unmodified role student after it: `Ik ben student`. In this simple role description Dutch normally has no article; the role and the first-person form are separate choices.'
+    explanation: '`De student` means student. In `Ik ben student` (“I’m a student”), Dutch leaves out the article before the occupation.'
     text: Ik ben student.
     annotated_text: Ik [ben](concept:zijn-copula) [student](concept:role-student).
     concept_occurrences:
@@ -62,7 +62,7 @@ lessons:
     - zijn-role
     - role-docent
     id: NL013-EX003
-    explanation: '`De docent` means “teacher”. Reuse the same bare-role construction with another occupation: `Ik ben docent`. The selected form remains ik ben; the changed role follows without an article.'
+    explanation: '`De docent` means teacher. Say `Ik ben docent` to tell someone you teach.'
     text: Ik ben docent.
     annotated_text: Ik [ben](concept:zijn-copula) [docent](concept:role-docent).
     concept_occurrences:
@@ -80,9 +80,45 @@ lessons:
     presentation_concepts:
     - wat-doet
     id: ask-another-persons-work
-    explanation: In a conversation about jobs, `Wat doet Thomas?` asks what Thomas does for work. Put the named person after wat doet. This asks about someone else; `Wat doe je voor werk?` addresses the person you are speaking to. Both are prepared occupational questions here, not questions about every activity.
+    explanation: When you’re discussing jobs, ask `Wat doet Thomas?` to find out what Thomas does. Use `doet` before the name.
     text: Wat doet Thomas?
     annotated_text: '[Wat doet [Thomas](concept:name-thomas)](concept:wat-doet)?'
+  - type: utterance
+    id: a1-practice-17-6
+    annotated_text: '[Hoi](concept:hoi). Ik [ben](concept:zijn-copula) [Anna](concept:name-anna). Ik [ben](concept:zijn-copula) [student](concept:role-student).'
+    concept_occurrences:
+    - concept_ref: zijn-ik
+      segments:
+      - start: 5
+        end: 11
+        text: Ik ben
+    - concept_ref: zijn-ik
+      segments:
+      - start: 18
+        end: 24
+        text: Ik ben
+    - concept_ref: zijn-role
+      segments:
+      - start: 21
+        end: 32
+        text: ben student
+  - type: utterance
+    id: a1-practice-17-7
+    annotated_text: Ik [ben](concept:zijn-copula) [docent](concept:role-docent). [Wat doe je voor werk](concept:ask-job)?
+    concept_occurrences:
+    - concept_ref: zijn-ik
+      segments:
+      - start: 0
+        end: 6
+        text: Ik ben
+    - concept_ref: zijn-role
+      segments:
+      - start: 3
+        end: 13
+        text: ben docent
+  - type: utterance
+    id: a1-practice-17-8
+    annotated_text: '[Wat doet [Anna](concept:name-anna)](concept:wat-doet)?'
 - type: perform
   modalities:
   - listening_speaking
@@ -90,16 +126,13 @@ lessons:
   scenario:
     id: NL013-SC001
     title: Een gesprek over werk
-    setting: You meet someone at an informal event. For this practice, you are a teacher.
+    setting: You are teaching at a summer school. A new arrival introduces himself. Ask what he does, then share your own role.
     turns:
     - role: guest
-      text: Hallo.
-      annotated_text: '[Hallo](concept:hallo).'
+      annotated_text: '[Hoi](concept:hoi), [ik heet [Thomas](concept:name-thomas)](concept:ik-heet).'
     - role: learner
-      expect: Wat doe je voor werk?
-      expect_annotated_text: '[Wat doe je voor werk](concept:ask-job)?'
+      expect_annotated_text: '[Hoi](concept:hoi), [Thomas](concept:name-thomas). [Wat doe je voor werk](concept:ask-job)?'
     - role: guest
-      text: Ik ben student. Wat doe je voor werk?
       annotated_text: Ik [ben](concept:zijn-copula) [student](concept:role-student). [Wat doe je voor werk](concept:ask-job)?
       concept_occurrences:
       - concept_ref: zijn-ik
@@ -113,7 +146,6 @@ lessons:
           end: 14
           text: ben student
     - role: learner
-      expect: Ik ben docent.
       expect_annotated_text: Ik [ben](concept:zijn-copula) [docent](concept:role-docent).
       concept_occurrences:
       - concept_ref: zijn-ik
@@ -127,8 +159,4 @@ lessons:
           end: 13
           text: ben docent
     - role: guest
-      text: Leuk je te ontmoeten.
-      annotated_text: '[Leuk je te ontmoeten](concept:leuk-je-te-ontmoeten).'
-    - role: learner
-      expect: Leuk je te ontmoeten.
-      expect_annotated_text: '[Leuk je te ontmoeten](concept:leuk-je-te-ontmoeten).'
+      annotated_text: '[Leuk je te ontmoeten](concept:leuk-je-te-ontmoeten)!'

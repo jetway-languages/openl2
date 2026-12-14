@@ -6,7 +6,7 @@ register: formal
 lessons:
 - type: core
   title: Ik wil graag een kamer.
-  introduction: Reuse the contact-field question and surname answer at reception. The receptionist points to the surname field in your check-in entry. The practice surname is Bos.
+  introduction: At reception, ask for a room for tonight. Listen for your room number before you ask for the key.
   concepts:
   - de-kamer
   - vannacht
@@ -49,43 +49,56 @@ lessons:
     id: formal-surname-check
     text: Wat is de achternaam?
     annotated_text: '[Wat is [de achternaam](concept:registration-last-name)?](concept:wat-is)'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - vijftien
     id: hotel-room-fifteen
+    explanation: '`Vijftien` means fifteen. Use `kamer vijftien` for room 15.'
     text: Kamer vijftien, alstublieft.
     annotated_text: '[Kamer](concept:de-kamer) [vijftien](concept:vijftien), [alstublieft](concept:alstublieft).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - zestien
     id: hotel-room-sixteen
+    explanation: '`Zestien` means sixteen. Compare `zes` (6) and `zestien` (16).'
     text: Nummer zestien. Hier alstublieft.
     annotated_text: '[Nummer](concept:het-nummer) [zestien](concept:zestien). [Hier alstublieft](concept:hier-alstublieft).'
+  - type: utterance
+    id: a1-practice-46-8
+    annotated_text: '[Ik wil graag [een [kamer](concept:de-kamer)](concept:een-2)](concept:ik-wil-graag) [voor [vannacht](concept:vannacht)](concept:voor).'
+  - type: utterance
+    id: a1-practice-46-9
+    annotated_text: '[Mag ik [het paspoort](concept:object-passport)?](concept:mag-ik)'
+  - type: utterance
+    id: a1-practice-46-10
+    annotated_text: '[[Het paspoort](concept:object-passport) graag](concept:graag-2).'
+  - type: utterance
+    id: a1-practice-46-11
+    annotated_text: '[Kamer](concept:de-kamer) [zestien](concept:zestien)?'
+  - type: utterance
+    id: a1-practice-46-12
+    annotated_text: '[Nummer](concept:het-nummer) [vijftien](concept:vijftien).'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Bij de hotelreceptie
-    setting: At a small hotel, ask for a room for tonight. Give the practice surname Bos for the check-in entry, then request the key.
+    setting: At a small hotel, ask for a room for tonight. Give the surname Bos, check your room number and ask for the key.
     turns:
     - role: receptionist
-      text: Kan ik u helpen?
       annotated_text: '[Kan ik u helpen](concept:kan ik u helpen)?'
     - role: learner
-      expect: Ik wil graag een kamer, voor vannacht.
-      expect_annotated_text: '[Ik wil graag [een [kamer](concept:de-kamer)](concept:een-2)](concept:ik-wil-graag), [voor [vannacht](concept:vannacht)](concept:voor).'
+      expect_annotated_text: '[Ik wil graag [een [kamer](concept:de-kamer)](concept:een-2)](concept:ik-wil-graag) [voor [vannacht](concept:vannacht)](concept:voor).'
     - role: receptionist
-      text: Wat is de achternaam?
       annotated_text: '[Wat is [de achternaam](concept:registration-last-name)?](concept:wat-is)'
     - role: learner
-      expect: Mijn achternaam is Bos.
       expect_annotated_text: '[Mijn [achternaam](concept:registration-last-name) is [Bos](concept:Bos).](concept:mijn-is)'
     - role: receptionist
-      text: Ja, kamer vijftien. Dank u wel.
-      annotated_text: '[Ja](concept:ja), [kamer](concept:de-kamer) [vijftien](concept:vijftien). [Dank u wel](concept:dank-u-wel).'
+      annotated_text: '[Kamer](concept:de-kamer) [vijftien](concept:vijftien).'
     - role: learner
-      expect: Mag ik de sleutel?
-      expect_annotated_text: '[Mag ik [de sleutel](concept:object-key)?](concept:mag-ik)'
+      expect_annotated_text: '[Kamer](concept:de-kamer) [vijftien](concept:vijftien). [Mag ik [de sleutel](concept:object-key)?](concept:mag-ik)'
     - role: receptionist
-      text: Natuurlijk, nummer zestien, hier alstublieft.
-      annotated_text: '[Natuurlijk](concept:natuurlijk), [nummer](concept:het-nummer) [zestien](concept:zestien), [hier alstublieft](concept:hier-alstublieft).'
+      annotated_text: '[Natuurlijk](concept:natuurlijk). [Hier alstublieft](concept:hier-alstublieft).'
     - role: learner
-      expect: Dank u wel.
       expect_annotated_text: '[Dank u wel](concept:dank-u-wel).'

@@ -4,6 +4,7 @@ level_outcome_refs:
 - exchange-basic-personal-information
 - write-basic-information-or-message
 - repair-understanding
+- understand-short-functional-text
 register: informal
 lessons:
 - type: core
@@ -54,8 +55,7 @@ lessons:
     annotated_text: '[Wat is [de postcode](concept:de-postcode)?](concept:wat-is)'
   - type: utterance
     id: correct-number
-    text: Dat klopt niet. drieëntwintig.
-    annotated_text: '[Dat klopt niet.](concept:dat-klopt-niet) [[drie](concept:drie)ën[twintig](concept:twintig)](concept:en-2).'
+    annotated_text: '[Dat klopt niet.](concept:dat-klopt-niet) [[Drie](concept:drie)ën[twintig](concept:twintig)](concept:en-2).'
   - type: utterance
     id: alternative-house-number
     text: Mijn adres is Parkstraat vierendertig.
@@ -64,21 +64,39 @@ lessons:
     id: show-postcode-field
     text: Hier alstublieft.
     annotated_text: '[Hier alstublieft](concept:hier-alstublieft).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - dertien
     id: house-number-thirteen
+    explanation: '`Dertien` is thirteen. In an address it comes after the street name.'
     text: Mijn adres is Parkstraat dertien.
     annotated_text: '[Mijn [adres](concept:het-adres) is [Parkstraat](concept:Parkstraat) [dertien](concept:dertien).](concept:mijn-is)'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - veertien
     id: house-number-fourteen
+    explanation: '`Veertien` means fourteen. Listen for `veer-` at the start to tell it apart from `dertien`.'
     text: Dat klopt niet. Veertien.
     annotated_text: '[Dat klopt niet.](concept:dat-klopt-niet) [Veertien](concept:veertien).'
+  - type: utterance
+    id: a1-practice-33-11
+    annotated_text: '[Is dit [de straat](concept:de-straat)?](concept:is-dit)'
+  - type: utterance
+    id: a1-practice-33-12
+    annotated_text: '[Is dit [de postcode](concept:de-postcode)?](concept:is-dit)'
+  - type: utterance
+    id: a1-practice-33-13
+    annotated_text: '[Het nummer](concept:het-nummer)? [Dertien](concept:dertien).'
+  - type: utterance
+    id: a1-practice-33-14
+    annotated_text: '[Mijn [adres](concept:het-adres) is [Parkstraat](concept:Parkstraat) [veertien](concept:veertien).](concept:mijn-is)'
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Het adres op de clublijst
-    setting: A club organiser checks your registration entry. Your fictional street address is Parkstraat drieëntwintig. Correct the transposed house number. Your postcode is already printed on the form; hand over the form when asked for it. Give your surname Bos without spelling it.
+    setting: At the club desk, give the address Parkstraat 14 and correct the house number if necessary. The postal code is printed on your form, so hand it over when asked. Your surname is Bos.
     turns:
     - role: organiser
       text: Wat is het adres?
@@ -107,3 +125,40 @@ lessons:
     - role: organiser
       text: Dank je.
       annotated_text: '[Dank je](concept:dank je).'
+- type: reading
+  name: postkaart
+  title: Twee adressen
+  instructions: Two members left address cards at the desk. Read them so that you can match each person with the right entry.
+  passage:
+    annotated_text: '[Anna](concept:name-anna) [Bos](concept:Bos)
+
+      [Parkstraat](concept:Parkstraat) [veertien](concept:veertien)
+
+      [Amsterdam](concept:city-amsterdam)
+
+
+      [Thomas](concept:name-thomas) [Bos](concept:Bos)
+
+      [Parkstraat](concept:Parkstraat) [dertien](concept:dertien)
+
+      [Utrecht](concept:city-utrecht)'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: postkaart-1
+    question:
+      text: Which city should appear on the envelope for Thomas?
+      concept_occurrences: []
+    reference_answer:
+      text: Utrecht.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: postkaart-2
+    question:
+      text: What house number should you use for Anna?
+      concept_occurrences: []
+    reference_answer:
+      text: '14.'
+      concept_occurrences: []
