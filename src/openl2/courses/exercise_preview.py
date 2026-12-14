@@ -575,7 +575,7 @@ def recall_opportunities(
         practice = resolve_practice_segments_for_ref(
             text, ref, context, hint_span=(ranges[0][0], ranges[-1][1])
         ) if len(ranges) == 1 else []
-        candidates.append((ref, practice or ranges, source))
+        candidates.append((ref, tuple(practice) or ranges, source))
     if context and selected:
         explicit = _collect_positioned_spans(nodes, resolve)[1]
         found = {ref for ref, _, _ in candidates}
@@ -589,7 +589,7 @@ def recall_opportunities(
                 exercise.type == "presentation"
                 or not _span_covered_by_competing_explicit_annotation(segments, ref, explicit, context)
             ):
-                candidates.append((ref, segments, "analysis"))
+                candidates.append((ref, tuple(segments), "analysis"))
 
     analysis = context.analysis_store.resolve(context.language, text).analysis if context and context.analysis_store else None
     # Tokenizers may group adjacent words in unspaced text (e.g. 考汉 in 考汉语).

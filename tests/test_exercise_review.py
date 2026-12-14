@@ -543,3 +543,10 @@ def test_repeat_in_unspaced_script_requires_a_separate_realization() -> None:
     embedded = UtteranceExercise(type="utterance", annotated_text="[はじめまして](concept:greet)。私[は](concept:topic)学生です。")
     assert all(option.visible_answer for option in recall_opportunities(repeated, None))
     assert not any(option.visible_answer for option in recall_opportunities(embedded, None))
+
+
+def test_unspaced_predicate_with_inferred_practice_roles(monkeypatch) -> None:
+    exercise = UtteranceExercise(type="utterance", annotated_text="[我想去](concept:want)。")
+    monkeypatch.setattr("openl2.courses.exercise_preview.resolve_practice_segments_for_ref", lambda *_a, **_kw: [(1, 2)])
+    option, = recall_opportunities(exercise, None)
+    assert (option.prompt, option.answer, option.blank_source) == ("我_____去。", "想", "inferred")
