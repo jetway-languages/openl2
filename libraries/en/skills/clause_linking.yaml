@@ -570,17 +570,22 @@ concept_sets:
       past participle: verb
   - id: reported-speech-said-told
     text: <subject> said that <past clause>
-    sense: report what someone stated using said/told with a content clause
-    pattern: say -[nsubj]-> speaker; say -[ccomp]-> reported; say << reported
-    speaker: <NOUN|PROPN|PRON>
-    say: <VERB, lemma=say|tell, Tense=Past>
-    reported: <VERB|AUX|ADJ|NOUN>
+    sense: report a past situation using said or told followed by a clause in the past tense
+    pattern:
+      any_of:
+      - say -[nsubj]-> speaker; say -[ccomp]-> reported; say << reported; reported.Tense == say.Tense; reported.VerbForm == say.VerbForm
+      - say -[nsubj]-> speaker; say -[ccomp]-> reported; say << reported; reported -[cop|aux|aux:pass]-> past_aux
     practice:
     - say
     - reported
+    - past_aux
     slots:
       subject: speaker
       past clause: reported
+    speaker: <NOUN|PROPN|PRON>
+    say: <VERB, lemma=say|tell, Tense=Past, VerbForm=Fin>
+    reported: <VERB|AUX|ADJ|NOUN>
+    past_aux: <AUX, Tense=Past, VerbForm=Fin>
   - id: reported-request-told-asked-to
     text: <subject> asked/told <person> to <verb>
     sense: report a request or instruction using asked/told + object + to-infinitive

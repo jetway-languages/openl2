@@ -87,6 +87,38 @@ def english_patterns(english_graph):
     return matches
 
 
+@pytest.mark.parametrize("simple, tense", [(True, "Past"), (True, "Pres"), (False, "Past"), (False, "Pres")])
+def test_reported_past_requires_past_in_the_content_clause(english_patterns, simple, tense):
+    finite = {"Tense": tense, "VerbForm": "Fin"}
+    past = tense == "Past"
+    clause = [
+        ("worked" if past else "works", "work", "VERB", finite, "ccomp", 1),
+    ] if simple else [
+        ("was" if past else "is", "be", "AUX", finite, "cop", 5),
+        ("busy", "busy", "ADJ", {}, "ccomp", 1),
+    ]
+    tokens = [
+        ("She", "she", "PRON", {}, "nsubj", 1),
+        ("said", "say", "VERB", {"Tense": "Past", "VerbForm": "Fin"}, "root", 1),
+        ("that", "that", "SCONJ", {}, "mark", 4 if simple else 5),
+        ("he", "he", "PRON", {}, "nsubj", 4 if simple else 5),
+        *clause,
+    ]
+    analysis = _ud_sentence(" ".join(t[0] for t in tokens), tokens)
+    assert bool(english_patterns(analysis, "reported-speech-said-told")) is past
+
+
+def test_reported_past_checks_the_auxiliary_not_the_participle(english_patterns):
+    analysis = _ud_sentence("She said he has left", [
+        ("She", "she", "PRON", {}, "nsubj", 1),
+        ("said", "say", "VERB", {"Tense": "Past", "VerbForm": "Fin"}, "root", 1),
+        ("he", "he", "PRON", {}, "nsubj", 4),
+        ("has", "have", "AUX", {"Tense": "Pres", "VerbForm": "Fin"}, "aux", 4),
+        ("left", "leave", "VERB", {"Tense": "Past", "VerbForm": "Part"}, "ccomp", 1),
+    ])
+    assert not english_patterns(analysis, "reported-speech-said-told")
+
+
 @pytest.mark.parametrize("condition_first", [True, False])
 def test_second_conditional_distinguishes_clause_order(english_patterns, condition_first):
     condition = [
