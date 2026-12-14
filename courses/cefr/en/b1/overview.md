@@ -12,10 +12,11 @@ Ben wants to study in London. His last class finishes at four and he needs
 to get to a hospital appointment at five every Friday. Could he make it?
 
 In [Task 12](tasks/discuss-education-health-and-development.yaml) the
-learner reads Ben’s message. It rules out the bus but leaves the train
-journey open. Ben has looked up the train. The learner has to ask about
-the trip, including the walk from the station. The train gets in ten
-minutes before five. The walk takes twenty minutes.
+learner reads Ben’s message. It rules out the bus, so Ben promises to
+call the university about the train. By the time the two speak, he’s
+made the call. The learner has to ask about the trip, including the walk
+from the station. The train gets in ten minutes before five. The walk
+takes twenty minutes.
 
 Keep those facts with Ben until the learner asks. Now the learner can
 explain why the local university would work better. If the walk took five
