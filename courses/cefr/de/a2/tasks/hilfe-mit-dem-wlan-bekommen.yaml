@@ -83,33 +83,43 @@ lessons:
     character_gender: female
     register: formal
     opening_question: Kann ich Ihnen helfen?
+    annotated_text: '[Kann ich Ihnen helfen](concept:kann ich Ihnen helfen)?'
     goals:
     - Ask for the network and password and check the details.
     - Report that the connection does not work after entering the details.
     - Respond to the two simple help steps and confirm the result.
     example_scenario:
       id: S-RP-HILFE-MIT-DEM-WLAN-BEKOMMEN
+      title: ''
       setting: At your accommodation, the guest network and password are provided on a welcome card. Your first connection attempt fails. Ask the host for help, follow the two short instructions, and say whether the connection works.
       turns:
       - role: interlocutor
         annotated_text: '[Kann ich Ihnen helfen](concept:kann ich Ihnen helfen)?'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Ich](concept:ich) [brauche](concept:brauchen) [das Netzwerk](concept:de2-netzwerk) und [das Passwort](concept:de2-passwort).'
+        concept_occurrences: []
         achieved_goals:
         - Ask for the network and password and check the details.
       - role: interlocutor
-        annotated_text: '[Bitte](concept:bitte-hoeflich) [das Passwort](concept:de2-passwort) [eingeben](concept:de2-eingeben).'
+        annotated_text: '[Hier](concept:de2-hier), [bitte](concept:bitte-hoeflich). [Bitte](concept:bitte-hoeflich) [das Passwort](concept:de2-passwort) [eingeben](concept:de2-eingeben).'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Ich](concept:ich) [prüfe](concept:de2-pruefen) [das Passwort](concept:de2-passwort). [Das WLAN](concept:de2-wlan) [funktioniert](concept:de2-funktionieren) [heute](concept:heute) nicht.'
+        concept_occurrences: []
         achieved_goals:
         - Report that the connection does not work after entering the details.
       - role: interlocutor
         annotated_text: '[Bitte](concept:bitte-hoeflich) [das WLAN](concept:de2-wlan) [ausschalten](concept:de2-ausschalten).'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Gut](concept:de2-gut).'
+        concept_occurrences: []
       - role: interlocutor
         annotated_text: '[Bitte](concept:bitte-hoeflich) [das WLAN](concept:de2-wlan) [einschalten](concept:de2-einschalten).'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Das WLAN](concept:de2-wlan) [funktioniert](concept:de2-funktionieren). [Danke](concept:danke).'
+        concept_occurrences: []
         achieved_goals:
         - Respond to the two simple help steps and confirm the result.

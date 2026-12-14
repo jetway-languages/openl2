@@ -62,35 +62,43 @@ lessons:
     partner_instructions: 'Ask what the learner does for work. Anna is a cook and Lukas is a salesperson: use Köchin for Anna and Verkäufer for Lukas. Give each occupation when asked; do not decide for the learner which person matches their own work. Both people are available at eleven. When the learner explains the time conflict, say Anna can also meet at twelve and Lukas at ten. Accept the corresponding choice and confirm person and time. If all constraints are volunteered early, go straight to the relevant option. Use familiar occupation, name and time language, with no hiring process, credentials or invented misunderstanding. Accept either cooking or sales and any natural wording.'
     register: formal
     opening_question: Was machen Sie beruflich?
+    annotated_text: '[Was machen Sie beruflich](concept:was machen Sie beruflich)?'
     goals:
     - State your own occupation and ask about the available people.
     - Choose a person whose work matches yours.
     - Explain the time constraint and confirm a suitable person and time.
     example_scenario:
       id: S-RP-EINE-PERSON-MIT-PASSENDEM-BERUF-FINDEN
+      title: ''
       setting: At a local work meetup, you want to speak with someone who does the same work as you. Choose a cooking or sales role for this situation. You can stay at ten or return at twelve, but you cannot meet at eleven. Ask the host about Anna and Lukas and arrange a suitable conversation.
       turns:
       - role: interlocutor
         annotated_text: '[Was machen Sie beruflich](concept:was machen Sie beruflich)?'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Ich](concept:ich) [arbeite](concept:arbeiten) als [Köchin](concept:de2-koechin). [Was](concept:was) [arbeitet](concept:arbeiten) [Anna](concept:Anna)?'
+        expect_annotated_text: '[Ich](concept:ich) [[arbeite](concept:arbeiten) als [Köchin](concept:de2-koechin)](concept:arbeiten-als-beruf). [Was macht [Anna](concept:Anna) beruflich](concept:was-macht-person-beruflich-d3ab954b42)?'
+        concept_occurrences: []
         achieved_goals:
         - State your own occupation and ask about the available people.
       - role: interlocutor
         annotated_text: '[Anna](concept:Anna) [arbeitet](concept:arbeiten) als [Köchin](concept:de2-koechin). [Lukas](concept:Lukas) [arbeitet](concept:arbeiten) als [Verkäufer](concept:de2-verkaeufer).'
+        concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Ich](concept:ich) [möchte](concept:moegen-vorliebe) mit [Anna](concept:Anna) [sprechen](concept:sprechen).'
+        expect_annotated_text: '[Ich möchte](concept:ich-möchte) mit [Anna](concept:Anna) [sprechen](concept:sprechen).'
+        concept_occurrences: []
         achieved_goals:
         - Choose a person whose work matches yours.
       - role: interlocutor
         annotated_text: '[Anna](concept:Anna) [hat](concept:haben) um [elf](concept:elf) Uhr [Zeit](concept:de2-zeit).'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: Um [elf](concept:elf) Uhr [habe](concept:haben) [ich](concept:ich) keine [Zeit](concept:de2-zeit). [Hat](concept:haben) [Anna](concept:Anna) um [zwölf](concept:zwölf) Uhr [Zeit](concept:de2-zeit)?
+        concept_occurrences: []
       - role: interlocutor
-        annotated_text: '[Anna](concept:Anna) [hat](concept:haben) um [zwölf](concept:zwölf) Uhr [Zeit](concept:de2-zeit).'
+        annotated_text: '[Ja](concept:ja-antwort). Um [zwölf](concept:zwölf) Uhr.'
+        concept_occurrences: []
       - role: learner
         expect_annotated_text: '[Einverstanden.](concept:de2-einverstanden) [Ich](concept:ich) [spreche](concept:sprechen) um [zwölf](concept:zwölf) Uhr mit [Anna](concept:Anna).'
+        concept_occurrences: []
         achieved_goals:
         - Explain the time constraint and confirm a suitable person and time.
-      - role: interlocutor
-        annotated_text: '[Gern](concept:gern-mit-freude), um [zwölf](concept:zwölf) Uhr mit [Anna](concept:Anna).'
