@@ -491,7 +491,7 @@ def _stanza_doc_to_analysis(text: str, doc, *, lang_code: str, engine_version: s
                 "model": f"stanza-{lang_code}",
                 "model_version": engine_version,
                 "config_digest": config_digest,
-                "adapter_version": "1",
+                "adapter_version": "2" if lang_code in {"zh", "zh-hans", "zh-hant"} else "1",
             },
             "tokens": tokens,
         }
@@ -694,9 +694,49 @@ _ZH_DE_ADJS = frozenset("快慢好多少早晚高远近")
 _ZH_FINAL_PARTS = frozenset("吧呢吗啊")
 _ZH_FINAL_PART_BLOCKLIST = frozenset({"酒吧", "喇叭", "干嘛", "妈妈", "好吗", "是吗"})
 
+# GSD can make a nominal suffix the head of a word, e.g. 办公/VERB + 室/PART.
+# Join only established nouns. The same dependency occurs in productive
+# phrases such as 我 + 家, where a learner needs both words.
+_ZH_COMPOUND_NOUNS = frozenset({
+    "图书馆", "博物馆", "体育馆", "电影院", "动物园", "办公室", "洗手间", "卫生间",
+    "自行车", "出租车", "公交车", "洗衣机", "银行卡", "信用卡", "矿泉水", "方便面",
+    "汉语", "中文", "汉字", "课文", "笔记本", "电子书", "学校", "学期", "工作日",
+    "大学生", "中学生", "小学生", "留学生", "老师", "志愿者", "负责人", "服务员",
+    "运动员", "运动会", "羽毛球", "小孩儿", "小朋友", "小时候", "大熊猫", "高铁",
+})
+
+
+def _zh_compound_nouns(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
+    """Restore lexical nouns when the parser explicitly links their two parts."""
+    tokens: list[AnalysisToken] = []
+    moved: dict[int, int] = {}
+    for head in analysis.tokens:
+        if tokens and tokens[-1].end == head.start and tokens[-1].head_start == head.start:
+            stem = tokens[-1]
+            suffix = head.tag == "SFN" and head.pos == "PART" and stem.dependency == "compound"
+            prefix = (
+                stem.tag == "PFA" and stem.pos == "PART" and stem.dependency == "case"
+                and (head.pos == "NOUN" or head.tag == "SFN")
+            )
+            word = stem.text + head.text
+            if (suffix or prefix) and word in _ZH_COMPOUND_NOUNS and head.head_start != stem.start:
+                moved[head.start] = stem.start
+                tokens[-1] = AnalysisToken(
+                    text=word, lemma=word, start=stem.start, end=head.end, pos="NOUN", tag="NN",
+                    dependency=head.dependency, head_start=head.head_start,
+                )
+                continue
+        tokens.append(head)
+    if not moved:
+        return analysis
+    return analysis.model_copy(update={"tokens": [
+        t.model_copy(update={"head_start": moved[t.head_start]}) if t.head_start in moved else t
+        for t in tokens
+    ]})
+
 
 def _postprocess_zh_analysis(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
-    """Fix systematic Stanza zh-hans GSD over-merges and coverb 给 POS/dep."""
+    """Fix Stanza zh-hans GSD word boundaries and coverb 给 POS/dep."""
     toks = list(analysis.tokens)
     new_toks: list[AnalysisToken] = []
     changed = False
@@ -819,7 +859,7 @@ def _postprocess_zh_analysis(analysis: LinguisticAnalysis) -> LinguisticAnalysis
                 changed = True
 
     if not changed:
-        return analysis
+        return _zh_compound_nouns(analysis)
     valid_starts = {t.start for t in new_toks}
     fixed_toks: list[AnalysisToken] = []
     for t in new_toks:
@@ -830,7 +870,7 @@ def _postprocess_zh_analysis(analysis: LinguisticAnalysis) -> LinguisticAnalysis
         if hs is not None and hs not in valid_starts:
             hs = hs + 1 if (hs + 1) in valid_starts else new_toks[0].start
         fixed_toks.append(t.model_copy(update={"head_start": hs}) if hs != t.head_start else t)
-    return analysis.model_copy(update={"tokens": fixed_toks})
+    return _zh_compound_nouns(analysis.model_copy(update={"tokens": fixed_toks}))
 
 
 _LA_PUNCT_CHARS = frozenset(".!?,;:")

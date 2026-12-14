@@ -136,3 +136,77 @@ def test_merged_greeting_preserves_pronoun_and_repoints_punctuation(pronoun):
         (pronoun, "PRON", "nsubj", 1), ("好", "ADJ", "root", 1), ("！", "PUNCT", "punct", 1),
     ]
     assert _postprocess_zh_analysis(analysis) == analysis
+
+
+def test_compound_nouns_keep_sentence_and_external_heads():
+    split = LinguisticAnalysis.model_validate({
+        "text": "办公室在图书馆。",
+        "tokens": [
+            {"text": "办公", "start": 0, "end": 2, "pos": "VERB", "dependency": "compound", "head_start": 2},
+            {"text": "室", "start": 2, "end": 3, "pos": "PART", "tag": "SFN", "dependency": "nsubj", "head_start": 3},
+            {"text": "在", "start": 3, "end": 4, "pos": "VERB", "dependency": "root", "head_start": 3},
+            {"text": "图书", "start": 4, "end": 6, "pos": "NOUN", "dependency": "compound", "head_start": 6},
+            {"text": "馆", "start": 6, "end": 7, "pos": "PART", "tag": "SFN", "dependency": "obj", "head_start": 3},
+            {"text": "。", "start": 7, "end": 8, "pos": "PUNCT", "dependency": "punct", "head_start": 3},
+        ],
+    })
+    analysis = _postprocess_zh_analysis(split)
+    assert [(t.text, t.pos, t.dependency, t.head_start) for t in analysis.tokens] == [
+        ("办公室", "NOUN", "nsubj", 3), ("在", "VERB", "root", 3),
+        ("图书馆", "NOUN", "obj", 3), ("。", "PUNCT", "punct", 3),
+    ]
+    assert analysis.tokens[0].lemma == "办公室"
+    assert split.tokens[1].text == "室"
+    assert LinguisticAnalysis.model_validate(analysis.model_dump()) == analysis
+    assert _postprocess_zh_analysis(analysis) == analysis
+
+
+def test_noun_prefix_restores_root_and_redirects_dependents():
+    split = LinguisticAnalysis.model_validate({
+        "text": "我的老师。",
+        "tokens": [
+            {"text": "我", "start": 0, "end": 1, "pos": "PRON", "dependency": "nmod", "head_start": 3},
+            {"text": "的", "start": 1, "end": 2, "pos": "PART", "dependency": "case", "head_start": 0},
+            {"text": "老", "start": 2, "end": 3, "pos": "PART", "tag": "PFA", "dependency": "case", "head_start": 3},
+            {"text": "师", "start": 3, "end": 4, "pos": "PART", "tag": "SFN", "dependency": "root", "head_start": 3},
+            {"text": "。", "start": 4, "end": 5, "pos": "PUNCT", "dependency": "punct", "head_start": 3},
+        ],
+    })
+    result = _postprocess_zh_analysis(split)
+    assert [(t.text, t.head_start) for t in result.tokens] == [("我", 2), ("的", 0), ("老师", 2), ("。", 2)]
+    assert result.tokens[2].pos == "NOUN"
+    assert result.tokens[2].dependency == "root"
+
+
+@pytest.mark.parametrize("left, gap, right, relation, tag", [
+    ("我", "", "家", "compound", "SFN"),
+    ("银行", " ", "卡", "compound", "SFN"),
+    ("银行", "", "卡", "nsubj", "SFN"),
+    ("图书", "", "馆", "compound", "UH"),
+])
+def test_compound_evidence_requires_a_linked_adjacent_noun(left, gap, right, relation, tag):
+    text = left + gap + right
+    j = len(left + gap)
+    original = LinguisticAnalysis.model_validate({
+        "text": text,
+        "tokens": [
+            {"text": left, "start": 0, "end": len(left), "pos": "NOUN", "dependency": relation, "head_start": j},
+            {"text": right, "start": j, "end": len(text), "pos": "PART", "tag": tag, "dependency": "root", "head_start": j},
+        ],
+    })
+    assert _postprocess_zh_analysis(original) == original
+
+
+def test_noun_join_also_sees_a_newly_split_sentence_particle():
+    raw = LinguisticAnalysis.model_validate({
+        "text": "坐高铁吧。",
+        "tokens": [
+            {"text": "坐", "start": 0, "end": 1, "pos": "VERB", "dependency": "root", "head_start": 0},
+            {"text": "高", "start": 1, "end": 2, "pos": "PART", "tag": "PFA", "dependency": "case", "head_start": 2},
+            {"text": "铁吧", "start": 2, "end": 4, "pos": "NOUN", "dependency": "obj", "head_start": 0},
+            {"text": "。", "start": 4, "end": 5, "pos": "PUNCT", "dependency": "punct", "head_start": 0},
+        ],
+    })
+    result = _postprocess_zh_analysis(raw)
+    assert [(t.text, t.head_start) for t in result.tokens] == [("坐", 0), ("高铁", 0), ("吧", 1), ("。", 0)]
+    assert _postprocess_zh_analysis(result) == result
