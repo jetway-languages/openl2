@@ -7,6 +7,7 @@ concept_sets:
     description: 连接汉语基本句型中的主语、系动词、助动词、宾语及连动分句。
   concepts:
   - id: zh-zhuwei-bin
+    text: <主语><谓语><宾语>
     sense: 连接汉语基本句型中的主语、系动词、助动词、宾语及连动分句
     pattern:
       any_of:
@@ -14,6 +15,18 @@ concept_sets:
       - pred -[cop|aux]-> aux
       - verb -[obj|iobj|obl]-> arg
       - head -[advcl|xcomp|ccomp|conj|appos|compound|mark]-> dep
+    practice:
+    - subj
+    - pred
+    - aux
+    - verb
+    - arg
+    - head
+    - dep
+    slots:
+      主语: subj
+      谓语: pred
+      宾语: arg
     pred: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|PART|ADP>
     subj: <NOUN|PROPN|PRON|VERB|ADJ|NUM|DET|ADV|PART>
     aux: <AUX|VERB|PART|ADV>
@@ -21,12 +34,6 @@ concept_sets:
     arg: <NOUN|PROPN|PRON|VERB|ADJ|ADV|NUM|DET|PART>
     head: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|PART|INTJ|ADP>
     dep: <VERB|AUX|ADJ|NOUN|PROPN|PRON|ADV|NUM|PART|DET|ADP|SCONJ>
-    text: <主语> <谓语> <宾语>
-    practice: [subj, pred, aux, verb, arg, head, dep]
-    slots:
-      主语: subj
-      谓语: pred
-      宾语: arg
 - name: 汉语定语、数量与时间修饰
   kind: skill
   skill:
@@ -35,20 +42,24 @@ concept_sets:
     description: 连接汉语中的指示词、数量词、时间状语与名词定语修饰成分。
   concepts:
   - id: zh-mingci-xiushi
+    text: <定语><名词>
     sense: 连接汉语中的指示词、数量词、时间状语与名词定语修饰成分
     pattern:
       any_of:
       - noun -[det|nummod|clf|nmod|nmod:tmod|amod|acl|case]-> mod
       - head -[advmod|mark:adv]-> adv
+    practice:
+    - mod
+    - noun
+    - adv
+    - head
+    slots:
+      定语: mod
+      名词: noun
     noun: <NOUN|PROPN|PRON|VERB|AUX|ADJ|NUM|ADV|DET|PART>
     mod: <DET|NUM|NOUN|PROPN|PRON|VERB|AUX|ADJ|ADV|ADP|PART>
     head: <VERB|AUX|ADJ|NOUN|ADV|NUM>
     adv: <ADV|PART|ADJ|NOUN|SCONJ|ADP, lemma!=不>
-    text: <定语> <名词>
-    practice: [mod, noun, adv, head]
-    slots:
-      定语: mod
-      名词: noun
 - name: 吗疑问句
   kind: skill
   skill:
@@ -75,7 +86,8 @@ concept_sets:
     cl: <VERB|ADJ|NOUN|PROPN>
     de: 的
     noun: <NOUN|PROPN|PART>
-    practice: [de]
+    practice:
+    - de
     slots:
       动作或情况: cl
       名词: noun
