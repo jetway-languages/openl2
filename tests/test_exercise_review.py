@@ -655,6 +655,65 @@ def test_check_retrieval_order_per_target_and_prefer_a_later_prompt() -> None:
     assert "Practice `early` · `Do you _____ at noon?`" in review
 
 
+@pytest.mark.parametrize("extra_example", [False, True])
+def test_walkthrough_separates_word_recall_from_recall_of_its_plural(extra_example) -> None:
+    examples = [
+        {"type": "presentation", "id": "p", "presentation_concepts": ["dollar", "plural"],
+         "annotated_text": "Three [[dollars](concept:dollar)](concept:plural).", "explanation": "Count dollars."},
+        {"type": "utterance", "id": "both",
+         "annotated_text": "It costs two [[dollars](concept:dollar)](concept:plural)."},
+        {"type": "utterance", "id": "echo", "annotated_text": "Three [dollars](concept:plural)?"},
+    ]
+    if extra_example:
+        examples.append({"type": "utterance", "id": "one", "annotated_text": "One [dollar](concept:dollar), please."})
+    doc = TaskDocument.model_validate({
+        "task": "pay", "outcome": "Pay for a ticket.",
+        "lessons": [{"type": "core", "title": "Prices", "concepts": ["dollar", "plural"], "exercises": examples}],
+    })
+    targets = [{"ref": "concept:dollar", "text": "dollar"}, {"ref": "concept:plural", "text": "noun-s"}]
+    blind, _, key = preview_task_walkthrough(doc, targets).partition("**Targets (")
+    assert "2 practice (1 transfer)" in key
+    assert "Practice `echo`" not in key
+    assert blind.count("It costs two _____.") == 1
+    if extra_example:
+        assert "One _____, please." in blind and "Practice `one`" in key
+        assert "Shared practice blank" not in key
+    else:
+        assert "Shared practice blank" in key
+        assert "One _____, please." not in blind
+
+
+def test_punctuation_alone_does_not_establish_transfer() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "directions", "outcome": "Confirm directions.",
+        "lessons": [{"type": "core", "title": "Directions", "concepts": ["left"], "exercises": [
+            {"type": "presentation", "id": "p", "presentation_concepts": ["left"],
+             "annotated_text": "Then [left](concept:left).", "explanation": "Turn left."},
+            {"type": "utterance", "id": "question", "annotated_text": "Then [left](concept:left)?"},
+        ]}],
+    })
+    review = preview_task_walkthrough(doc, [{"ref": "concept:left", "text": "left"}])
+    assert "1 practice utterance (0 transfer)" in review
+    assert "Practice `question`" in review
+
+
+def test_distinct_prompts_can_require_reassigning_the_first_example() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "wait", "outcome": "Give short instructions.",
+        "lessons": [{"type": "core", "title": "Wait", "concepts": ["stay", "command", "base"], "exercises": [
+            {"type": "presentation", "id": "p", "presentation_concepts": ["stay", "command", "base"],
+             "annotated_text": "[[[Stay](concept:stay)](concept:base)](concept:command) there.", "explanation": "Give an instruction."},
+            {"type": "utterance", "id": "all", "annotated_text": "[[[Stay](concept:stay)](concept:base)](concept:command) here."},
+            {"type": "utterance", "id": "word", "annotated_text": "We [stay](concept:stay) overnight."},
+            {"type": "utterance", "id": "two", "annotated_text": "[[Wait](concept:base)](concept:command) outside."},
+        ]}],
+    })
+    targets = [{"ref": f"concept:{key}", "text": key} for key in ("stay", "base", "command")]
+    review = preview_task_walkthrough(doc, targets)
+    assert "Shared practice blank" not in review
+    assert all(f"Practice `{key}`" in review for key in ("all", "word", "two"))
+
+
 def test_unspaced_predicate_with_inferred_practice_roles(monkeypatch) -> None:
     exercise = UtteranceExercise(type="utterance", annotated_text="[我想去](concept:want)。")
     monkeypatch.setattr("openl2.courses.exercise_preview.resolve_practice_segments_for_ref", lambda *_a, **_kw: [(1, 2)])
@@ -741,7 +800,7 @@ def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path
         "pack": doc.task, "title": "Agreement", "topic": "Agreeing", "category": "topical",
         "after_task": doc.task, "concepts": [{"ref": ref}], "exercises": doc.lessons[0].exercises,
     })
-    kwargs = dict(level="a1", inventory=inventory, analysis_store=store)
+    kwargs = {"level": "a1", "inventory": inventory, "analysis_store": store}
     assert "I _____." not in preview_vocab_pack_walkthrough(pack, targets, **kwargs)
     store.save_correction(CorrectionRecord(
         language="en", address=TextLocation.for_pack("a1", pack.pack, "original"),

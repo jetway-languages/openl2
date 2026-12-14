@@ -96,6 +96,25 @@ another example after the introduction. In a lesson about shop hours,
 for instance, teach *treize* before asking learners to recall it in
 *Le café est ouvert de huit heures et demie à _____ heures.*
 
+## Check each target separately
+
+In *It costs two _____*, answering *dollars* uses the word and its plural
+ending together. Can the learner also retrieve *dollar* in *One _____,
+please*? Can they form a plural with another noun? Give each target a
+practice example that works when it comes up on its own for review.
+
+The walkthrough looks for a different prompt and answer pair for each
+target in a task or pack. **Shared practice blank** means the available
+examples left at least two targets competing for the same recall prompt.
+Check the words the learner has to supply. A word and a suffix can both
+have useful blanks in the same sentence, as in *你住哪间_____？* (屋子)
+and *你住哪间屋_____？* (子). The learner needs to know what the blank
+asks for in each case. Check the proposed meaning cue as well.
+
+Repeating *Then left* as *Then left?* can teach someone to confirm
+directions. The walkthrough counts it as practice. For evidence of
+transfer, look for different wording, such as *Turn left at the bank*.
+
 ## When a word appears twice
 
 Try both the phrase and the individual word. In *Vous vous appelez Thomas ?*,

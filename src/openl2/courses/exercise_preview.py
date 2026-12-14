@@ -7,6 +7,7 @@ that the source does not define remain unspecified.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from dataclasses import field as dc_field
@@ -1077,6 +1078,65 @@ def _collect_integrative_coverage(
     )
 
 
+_RecallExample = tuple[TaskExercise, str, RecallOpportunity]
+
+
+def _recall_words(text: str) -> str:
+    """Keep the blank and the words. A change of punctuation can just be an echo."""
+    return re.sub(r"[^\w]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
+
+
+def _practice_examples(
+    evidence: dict[str, list[_RecallExample]],
+    intro_texts: dict[str, set[str]],
+    before_intro: dict[str, list[str]],
+) -> tuple[dict[str, _RecallExample], set[str]]:
+    """Choose a distinct transfer prompt and answer per target where possible."""
+    selected: dict[str, _RecallExample] = {}
+    choices: dict[str, dict[tuple[str, str], _RecallExample]] = {}
+
+    def limitations(row: _RecallExample) -> tuple[bool, ...]:
+        exercise, key, option = row
+        words = _recall_words(_plain(exercise.text, exercise.annotated_text))
+        return (
+            exercise.type == "presentation", key in before_intro.get(option.ref, []),
+            words in intro_texts.get(option.ref, set()), option.visible_answer,
+            option.whole_response, option.written_cue,
+        )
+
+    for ref, options in evidence.items():
+        ranked = [(limitations(row), row) for row in options]
+        ranked.sort(key=lambda pair: (pair[0], pair[1][2].source == "analysis"))
+        selected[ref] = ranked[0][1]
+        for risks, row in ranked:
+            if any(risks):
+                break
+            option = row[2]
+            blank = (_recall_words(option.prompt), _recall_words(option.answer))
+            choices.setdefault(ref, {}).setdefault(blank, row)
+
+    # A single "two _____" → "dollars" can stand for the noun or the plural.
+    # Reassign an earlier example if another target needs its only usable blank.
+    owners: dict[tuple[str, str], str] = {}
+
+    def assign(ref: str, seen: set[tuple[str, str]]) -> bool:
+        for blank in sorted(choices[ref], key=owners.__contains__):
+            if blank in seen:
+                continue
+            seen.add(blank)
+            if blank not in owners or assign(owners[blank], seen):
+                owners[blank] = ref
+                selected[ref] = choices[ref][blank]
+                return True
+        return False
+
+    shared = set()
+    for ref in sorted(choices, key=lambda k: len(choices[k])):
+        if not assign(ref, set()):
+            shared.add(ref)
+    return selected, shared
+
+
 def _format_surface_coverage_section(
     targets: Sequence[dict[str, Any]],
     exercises: Sequence[TaskExercise],
@@ -1090,11 +1150,11 @@ def _format_surface_coverage_section(
     intro_texts: dict[str, set[str]] = {}
     distinct_utterance_texts: dict[str, set[str]] = {}
     before_intro: dict[str, list[str]] = {}
-    evidence: dict[str, list[tuple[TaskExercise, str, RecallOpportunity]]] = {}
+    evidence: dict[str, list[_RecallExample]] = {}
     answers: dict[str, set[str]] = {}
     missing: dict[str, list[str]] = {}
     for index, exercise in enumerate(exercises):
-        plain = _plain(exercise.text, exercise.annotated_text).strip().casefold()
+        plain = _recall_words(_plain(exercise.text, exercise.annotated_text))
         options = recall_opportunities(exercise, context)
         key = exercise.id or str(index + 1)
         # An example can introduce a word even when another copy gives away
@@ -1121,6 +1181,7 @@ def _format_surface_coverage_section(
 
     lines: list[str] = []
     prompts: list[str] = []
+    selected, shared = _practice_examples(evidence, intro_texts, before_intro)
     for target in targets:
         raw_ref = str(target.get("ref") or "")
         resolved = resolve_ref(raw_ref) if raw_ref else ""
@@ -1157,7 +1218,9 @@ def _format_surface_coverage_section(
                     flags.append("0 integrative uses")
 
         if utterances and not transfer_count:
-            flags.append("practice repeats intro verbatim (0 transfer utterances)")
+            flags.append("practice repeats the words of the introduction (0 transfer utterances)")
+        if resolved in shared:
+            flags.append("Shared practice blank. Check whether each target has a separate recall opportunity")
         early = before_intro.get(resolved, []) if intros else []
         if early:
             flags.append("practice before introduction in " + ", ".join(f"`{key}`" for key in early))
@@ -1165,19 +1228,10 @@ def _format_surface_coverage_section(
         lines.append(f"- `{label}`: {' · '.join(parts)}{note}")
         if resolved in missing:
             lines.append(f"  - Missing target span in presentation {', '.join(missing[resolved])}.")
-        options = evidence.get(resolved, [])
-        if not options:
+        if resolved not in selected:
             lines.append("  - No independent cloze found. Check the target span and any required runtime generation.")
             continue
-        # Show the fresh practice counted above even when an introduction has
-        # a more explicit target link. Keep the source visible for reviewers.
-        introductions = intro_texts.get(resolved, set())
-        exercise, key, example = min(options, key=lambda row: (
-            row[0].type == "presentation",
-            row[1] in early,
-            _plain(row[0].text, row[0].annotated_text).strip().casefold() in introductions,
-            row[2].visible_answer, row[2].whole_response, row[2].written_cue, row[2].source == "analysis",
-        ))
+        exercise, key, example = selected[resolved]
         origin = "Reuse presentation" if exercise.type == "presentation" else "Practice"
         if example.variable_answer:
             # Use the same proposed mask as the exercise. Do not treat it as
