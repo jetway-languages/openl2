@@ -1,15 +1,19 @@
 from __future__ import annotations
+
+import csv
 import json
+import re
 from pathlib import Path
 
 from typer.testing import CliRunner
 
+from openl2.courses.analysis_store import AnalysisStore, CorrectionRecord, TextLocation
 from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result, task_check_id
 from openl2.courses.cli import app
 from openl2.courses.course_project import init_course, load_course_metadata
 from openl2.courses.libraries import init_library, library_summary, validate_library
+from openl2.courses.linguistic_analysis import LinguisticAnalysis
 from openl2.courses.workspace import CourseWorkspace
-from openl2.plugins.jetway.sync import JetwayCoursePublishResult, JetwayCourseRegistrationResult
 
 runner = CliRunner()
 
@@ -143,6 +147,82 @@ lessons:
 """,
     )
     return root
+
+
+def _greeting_analysis(text: str, *, split: bool = False) -> LinguisticAnalysis:
+    marks = []
+    for match in re.finditer(r"\w+|[^\w\s]", text):
+        token = match[0]
+        data = {"text": token, "start": match.start(), "end": match.end(), "pos": "X"}
+        if token == "See":
+            data.update(lemma="see", pos="VERB", morphology={"VerbForm": "Fin", "Mood": "Imp"})
+        if split and token == "Hello":
+            marks.extend([
+                {"text": "He", "start": 0, "end": 2, "pos": "PRON"},
+                {"text": "llo", "start": 2, "end": 5, "pos": "X"},
+            ])
+        else:
+            marks.append(data)
+    return LinguisticAnalysis(text=text, tokens=marks)
+
+
+def test_word_forms_uses_field_corrections_and_counts_tasks_turns_and_packs(tmp_path):
+    track = _target_course(tmp_path) / "en"
+    level = track / "a1"
+    _write(level / "vocab_packs.yaml", "vocab_packs: [practice]\n")
+    _write(level / "vocab_packs/practice.yaml", """pack: practice
+title: Greetings
+topic: Everyday greetings
+category: topical
+after_task: sample.a1.en.greet
+concepts: [goodbye]
+exercises:
+- id: pack-goodbye
+  type: utterance
+  annotated_text: '[See you later](concept:goodbye).'
+""")
+    store = AnalysisStore(track)
+    texts = ["Hello.", "Good morning.", "How are you?", "See you later.", "Good morning!", "Hello!"]
+    store.save_predictions("en", [_greeting_analysis(t) for t in texts])
+    # Only the pack uses this alternative reading. A sentence-wide scan of predictions would miss it.
+    other = _greeting_analysis("See you later.")
+    other.tokens[0].morphology = {"Mood": "Ind"}
+    store.save_correction(CorrectionRecord(
+        address=TextLocation.for_pack("a1", "practice", "pack-goodbye"),
+        language="en", analysis=other, reason="Distinct reading for this field",
+    ))
+    before = {p: p.read_bytes() for p in track.rglob("*") if p.is_file()}
+    args = ["course", "word-forms", str(level), "--word", "see", "--pos", "AUX", "--pos", "VERB"]
+    grouped = runner.invoke(app, args)
+    assert grouped.exit_code == 0, grouped.output
+    rows = list(csv.DictReader(grouped.stdout.splitlines(), delimiter="\t"))
+    assert {(r["features"], r["count"], r["source"]) for r in rows} == {
+        ("Mood=Ind", "1", "correction"), ("Mood=Imp,VerbForm=Fin", "2", "prediction")
+    }
+    assert {r["context"] for r in rows} == {"[See] you later."}
+    every = runner.invoke(app, ["course", "word-forms", str(track), "--word", "see", "--all-examples"])
+    assert every.exit_code == 0, every.output
+    assert {r["material"] for r in csv.DictReader(every.stdout.splitlines(), delimiter="\t")} == {
+        "goodbye-presentation", "role_play:example_turn:3:expect_annotated_text", "pack-goodbye",
+    }
+    assert before == {p: p.read_bytes() for p in track.rglob("*") if p.is_file()}
+
+
+def test_word_forms_surfaces_missing_evidence_and_respects_token_boundaries(tmp_path):
+    track = _target_course(tmp_path) / "en"
+    AnalysisStore(track).save_predictions("en", [
+        _greeting_analysis("Hello.", split=True),
+        _greeting_analysis("Good morning!"),
+        LinguisticAnalysis(text="Hello!", tokens=[{"text": "Hello!", "start": 0, "end": 6, "pos": "PROPN"}]),
+    ])
+    result = runner.invoke(app, ["course", "word-forms", str(track), "--boundaries", "--word", "Hello"])
+    assert result.exit_code == 1, result.output
+    assert "goodbye-presentation\tunavailable" in result.stderr
+    assert "role_play:opening_question:annotated_text\tunavailable" not in result.stderr
+    rows = list(csv.DictReader(result.stdout.splitlines(), delimiter="\t"))
+    assert {(r["form"], r["pos"], r["context"]) for r in rows} == {
+        ("He|llo", "PRON|X", "[Hello]."), ("Hello!", "PROPN", "[Hello!]"),
+    }
 
 
 def test_validate_accepts_target_course_and_enforces_require_audit(tmp_path: Path) -> None:

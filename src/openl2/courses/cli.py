@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import sys
 from collections import Counter
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -44,6 +45,7 @@ from .task_material_text import resolve_task_material_text_fields
 from .task_validation import validate_task_files
 from .text_context import text_context
 from .validators import REGISTRY, run_validators
+from .word_form_review import review_word_forms
 from .workspace import CourseWorkspace
 
 app = typer.Typer(help="OpenL2 CLI for language libraries, courses, validation, and publishing.")
@@ -1423,6 +1425,29 @@ def level_annotation_candidates(path: Path, address_file: Path, offset: int = 0,
         "review_status": check.status, "review_revision": check.revision,
         "candidate_count": total, "returned_candidate_count": len(proposals.candidates), "offset": offset, "next_offset": offset + limit if offset + limit < total else None,
         "proposals": proposals.model_dump(mode="json")}, indent=2))
+
+
+@course_app.command("word-forms")
+def course_word_forms_command(
+    path: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="Course track or level directory.")],
+    pos: Annotated[list[str] | None, typer.Option("--pos", help="Select a part of speech, e.g. VERB. Repeat for others.")] = None,
+    word: Annotated[list[str] | None, typer.Option("--word", help="Select a surface form, ignoring case. Repeat for others.")] = None,
+    boundaries: Annotated[bool, typer.Option("--boundaries", help="Inspect split words and attached punctuation in space-delimited text.")] = False,
+    all_examples: Annotated[bool, typer.Option("--all-examples", help="Show all occurrences instead of one per reading.")] = False,
+) -> None:
+    """Compare selected linguistic analyses in tasks and vocabulary packs as TSV."""
+    root = resolve_course_root(path)
+    course = CourseWorkspace(root, cache_contexts=True)
+    levels = None
+    if path.resolve() != root.resolve():
+        levels = [level for level in course.level_names if course.level(level).level_dir.resolve() == path.resolve()]
+        if not levels:
+            raise typer.BadParameter("Choose a course track or level directory.")
+    missing = review_word_forms(
+        course, levels, sys.stdout, sys.stderr, pos=pos or (), words=word or (), boundaries=boundaries, all_examples=all_examples
+    )
+    if missing:
+        raise typer.Exit(1)
 
 
 @course_app.command("progress")

@@ -64,6 +64,43 @@ match the current walkthrough. A stale analysis, a missing prerequisite or
 a faulty annotation still blocks a clean result. Strict courses require full
 coverage.
 
+## Compare the same word across lessons
+
+A sentence can sound right and still carry the wrong analysis. In *Nous
+attendons le bus*, for instance, a future-tense label would be wrong. A
+single consistent label across all the examples could still be wrong.
+
+Run the following checks on a level or on the whole language track. The
+report uses the saved readings and any corrections selected for individual
+exercises, turns, cues and passages. It includes optional vocabulary packs.
+
+```bash
+openl2 course word-forms courses/cefr/fr --pos VERB --pos AUX > verbs.tsv
+openl2 course word-forms courses/cefr/fr --word attendons --all-examples
+openl2 course word-forms courses/cefr/it/a1 --boundaries
+```
+
+1. Read the form, lemma, part of speech and grammatical features together.
+   Check each verb against its subject and the time of the action. Look at
+   questions and commands side by side. *Ga je mee?* asks a question even
+   though *Ga!* is a command.
+2. Each row gives a count and one example for that reading. Use
+   `--all-examples` to inspect every occurrence. Drop the part-of-speech
+   filter when looking up a particular word. A greeting may have been
+   mistaken for a name or a verb. Each occurrence identifies its task or
+   pack, the material key in the walkthrough and the character offset.
+3. In languages that separate words with spaces, `--boundaries` highlights
+   splits such as `Ha|i` in Italian *Hai tempo oggi?* and tokens that include
+   punctuation, such as `Hoi.` in Dutch. Check legitimate clitics,
+   hyphenated words and abbreviations before making a correction.
+4. Correct the affected fields, rerender the exercises and check what the
+   learner must supply. Look at other uses of the same surface form before
+   changing a shared prediction.
+
+The report flags missing or stale evidence and exits with a nonzero
+status in those cases. It neither runs a new analysis nor approves a
+walkthrough. A complete report still needs linguistic review.
+
 ## Checking vocabulary pack sentences
 
 Run `openl2 level check-pack-annotations courses/cefr/en/a2` on the level

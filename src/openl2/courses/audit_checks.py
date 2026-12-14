@@ -830,24 +830,24 @@ def _task_walkthrough_objects(
     return objects
 
 
-def _annotation_reviews(course, level, task, lessons, *, session=None):
-    session = session or text_context_session(course, level)
-    reviews = {
-        exercise_audit_key(lesson, index, exercise): text_review_context(course, TextLocation(
-            level=level, task_id=task.task, lesson_type=lesson.type,
-            lesson_name=getattr(lesson, "name", ""), exercise_id=exercise.id or exercise_audit_key(lesson, index, exercise)), _session=session)
-        for lesson in lessons if lesson.type == "core"
-        for index, exercise in enumerate(lesson.exercises)
-    }
-    for lesson in lessons:
+def task_review_locations(level: str, task: TaskDocument) -> Iterable[tuple[str, TextLocation]]:
+    """Share the walkthrough's material keys with cross-task linguistic review."""
+    for lesson in task.lessons:
+        if lesson.type != "core":
+            continue
+        for index, exercise in enumerate(lesson.exercises):
+            key = exercise_audit_key(lesson, index, exercise)
+            yield key, TextLocation(
+                level=level, task_id=task.task, lesson_type=lesson.type, lesson_name=getattr(lesson, "name", ""), exercise_id=key
+            )
+    for lesson in task.lessons:
         if lesson.type not in {"perform", "listening", "reading", "writing", "role_play"}:
             continue
         payload = lesson.model_dump(mode="json", exclude_none=True)
         for field, _, container in material_fields(payload, include_unannotated_opening=True):
             address = address_for_material(level, task.task, payload, field, container)
             key = f"{lesson_audit_key(lesson)}:{address.cue_id or address.block_id or address.turn_index}:{field}"
-            reviews[key] = text_review_context(course, address, _session=session)
-    return reviews
+            yield key, address
 
 
 def _background_spans(reviews: dict) -> list[dict]:
@@ -974,6 +974,7 @@ def _content_for_check(
     if kind == "task" and len(parts) == 3:
         level, task_id = _decode(parts[1]), _decode(parts[2])
         task = document(level, task_id)
+        session = material_session(level)
         analysis_store = AnalysisStore(course.course_dir)
         return "task", AuditCheckContent(
             language=language,
@@ -981,7 +982,10 @@ def _content_for_check(
             context={
                 "level": level,
                 "level_criteria": LevelRepository(course.levels[level].level_dir).load_exit_criteria(),
-                "annotation_reviews": _annotation_reviews(course, level, task, task.lessons, session=material_session(level)),
+                "annotation_reviews": {
+                    key: text_review_context(course, address, _session=session)
+                    for key, address in task_review_locations(level, task)
+                },
             },
         )
 
@@ -1810,6 +1814,7 @@ __all__ = [
     "submit_audit_result",
     "submit_audit_results",
     "task_check_id",
+    "task_review_locations",
     "upsert_override",
     "vocab_pack_check_id",
 ]
