@@ -225,6 +225,63 @@ def test_word_forms_surfaces_missing_evidence_and_respects_token_boundaries(tmp_
     }
 
 
+def test_word_senses_compares_nested_forms_across_turns_and_packs_without_predictions(tmp_path):
+    track = _target_course(tmp_path) / "en"
+    level = track / "a1"
+    concepts = track / "concepts.yaml"
+    _write(concepts, concepts.read_text() + """- name: Speech
+  kind: lexical
+  concepts:
+  - id: hello-noun
+    text: hello
+    pos: noun
+    sense: an instance of a greeting
+  - id: see
+    text: see
+    pos: verb
+    sense: meet someone
+""")
+    _write(level / "vocab_packs.yaml", "vocab_packs: [practice]\n")
+    _write(level / "vocab_packs/practice.yaml", """pack: practice
+title: Greetings
+topic: Greetings
+category: topical
+after_task: sample.a1.en.greet
+concepts: [hello-noun]
+exercises:
+- id: pack-hello
+  type: utterance
+  annotated_text: 'A short [hello](concept:hello-noun).'
+""")
+    task = level / "tasks" / "greet.yaml"
+    _write(task, task.read_text().replace(
+        "'[See you later](concept:goodbye).'", "'[[See](concept:see) you later](concept:goodbye).'"
+    ))
+    before = {p: p.read_bytes() for p in track.rglob("*") if p.is_file()}
+    result = runner.invoke(app, ["course", "word-senses", str(track)])
+    assert result.exit_code == 0, result.output
+    rows = list(csv.DictReader(result.stdout.splitlines(), delimiter="\t"))
+    assert len(rows) == 3
+    assert {(r["form"], r["sense"], r["count"], r["start"]) for r in rows} == {
+        ("Hello", "greet someone", "2", "0"), ("hello", "an instance of a greeting", "1", "8"),
+    }
+    assert any(r["material"] == "pack-hello" and r["context"] == "A short [hello]." for r in rows)
+    assert any(r["material"] == "role_play:example_turn:2:annotated_text" for r in rows)
+    one = runner.invoke(app, ["course", "word-senses", str(level), "--word", "SEE", "--word", "see you later"])
+    assert one.exit_code == 0, one.output
+    selected = list(csv.DictReader(one.stdout.splitlines(), delimiter="\t"))
+    assert {r["context"] for r in selected} == {"[See] you later.", "[See you later]."}
+    every = runner.invoke(app, ["course", "word-senses", str(level), "--all"])
+    assert every.exit_code == 0, every.output
+    assert "Good morning" in every.stdout and "how are you?" in every.stdout.lower()
+    assert before == {p: p.read_bytes() for p in track.rglob("*") if p.is_file()}
+
+    _write(task, task.read_text().replace("concept:see)", "concept:missing-sense)"))
+    unresolved = runner.invoke(app, ["course", "word-senses", str(level)])
+    assert unresolved.exit_code == 1
+    assert "concept:missing-sense" in unresolved.stderr
+
+
 def test_validate_accepts_target_course_and_enforces_require_audit(tmp_path: Path) -> None:
     course = _target_course(tmp_path)
 

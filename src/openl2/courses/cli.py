@@ -45,7 +45,7 @@ from .task_material_text import resolve_task_material_text_fields
 from .task_validation import validate_task_files
 from .text_context import text_context
 from .validators import REGISTRY, run_validators
-from .word_form_review import review_word_forms
+from .word_form_review import review_word_forms, review_word_senses
 from .workspace import CourseWorkspace
 
 app = typer.Typer(help="OpenL2 CLI for language libraries, courses, validation, and publishing.")
@@ -1427,6 +1427,34 @@ def level_annotation_candidates(path: Path, address_file: Path, offset: int = 0,
         "proposals": proposals.model_dump(mode="json")}, indent=2))
 
 
+def _review_scope(path: Path) -> tuple[CourseWorkspace, list[str] | None]:
+    root = resolve_course_root(path)
+    course = CourseWorkspace(root, cache_contexts=True)
+    if path.resolve() == root.resolve():
+        return course, None
+    for level in course.level_names:
+        if course.level(level).level_dir.resolve() == path.resolve():
+            return course, [level]
+    raise typer.BadParameter("Choose a course track or level directory.")
+
+
+@course_app.command("word-senses")
+def course_word_senses_command(
+    path: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="Course track or level directory.")],
+    word: Annotated[list[str] | None, typer.Option("--word", help="Select a surface form, ignoring case. Repeat for others.")] = None,
+    include_single: Annotated[bool, typer.Option("--all", help="Also show forms with one assigned meaning.")] = False,
+) -> None:
+    """Compare annotations where one spelling has several lexical meanings. Output TSV."""
+    try:
+        course, levels = _review_scope(path)
+        missing = review_word_senses(course, levels, sys.stdout, sys.stderr, words=word or (), include_single=include_single)
+    except ValueError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from exc
+    if missing:
+        raise typer.Exit(1)
+
+
 @course_app.command("word-forms")
 def course_word_forms_command(
     path: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="Course track or level directory.")],
@@ -1436,13 +1464,7 @@ def course_word_forms_command(
     all_examples: Annotated[bool, typer.Option("--all-examples", help="Show all occurrences instead of one per reading.")] = False,
 ) -> None:
     """Compare selected linguistic analyses in tasks and vocabulary packs as TSV."""
-    root = resolve_course_root(path)
-    course = CourseWorkspace(root, cache_contexts=True)
-    levels = None
-    if path.resolve() != root.resolve():
-        levels = [level for level in course.level_names if course.level(level).level_dir.resolve() == path.resolve()]
-        if not levels:
-            raise typer.BadParameter("Choose a course track or level directory.")
+    course, levels = _review_scope(path)
     missing = review_word_forms(
         course, levels, sys.stdout, sys.stderr, pos=pos or (), words=word or (), boundaries=boundaries, all_examples=all_examples
     )

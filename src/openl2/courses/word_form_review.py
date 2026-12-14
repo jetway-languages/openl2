@@ -1,4 +1,4 @@
-"""Read the same selected facts as the walkthrough, grouped across material."""
+"""Compare walkthrough readings and authored meanings across lessons."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from collections.abc import Iterable, Iterator, Sequence
 from typing import NamedTuple, TextIO
 
 from .analysis_store import TextLocation
+from .annotation_syntax import annotation_spans, parse_annotated_text, render_nodes
 from .audit_checks import task_review_locations
 from .linguistic_analysis import AnalysisToken
 from .text_context import TextContextSession, text_context, text_context_session
@@ -22,7 +23,6 @@ class Reading(NamedTuple):
 
 
 class Example(NamedTuple):
-    source: str
     level: str
     owner: str
     material: str
@@ -86,6 +86,61 @@ def _context(text: str, start: int, end: int) -> str:
     return " ".join(f"{left}[{text[start:end]}]{right}".split())
 
 
+def review_word_senses(
+    course: CourseWorkspace,
+    levels: Iterable[str] | None,
+    output: TextIO,
+    diagnostics: TextIO,
+    *,
+    words: Sequence[str] = (),
+    include_single: bool = False,
+) -> int:
+    """Compare authored meanings of the same surface, independent of parser token boundaries."""
+    wanted = {w.casefold() for w in words}
+    groups: dict[str, dict[str, list[tuple[str, str | None, Example]]]] = defaultdict(lambda: defaultdict(list))
+    missing = 0
+    for level in course.level_names if levels is None else levels:
+        session = text_context_session(course, level, include_preparation=False)
+        resolver = session.context.concept_resolver
+        for key, address in _locations(session):
+            owner = address.pack_id or address.task_id
+            if address.pack_id and not address.exercise_id:
+                print(level, owner, key, "missing exercise ID", sep="\t", file=diagnostics)
+                missing += 1
+                continue
+            ctx = text_context(course, address, _session=session)
+            marked = ctx.content.get(address.field)
+            if not marked:
+                continue
+            nodes = parse_annotated_text(marked)
+            if render_nodes(nodes) != ctx.text:
+                print(level, owner, key, "annotation text differs", sep="\t", file=diagnostics)
+                missing += 1
+                continue
+            for start, end, node in annotation_spans(nodes):
+                surface = ctx.text[start:end].casefold()
+                if wanted and surface not in wanted:
+                    continue
+                candidates = resolver.matching_candidates(node.ref)
+                if len(candidates) != 1:
+                    print(level, owner, key, start, "unresolved", node.ref, sep="\t", file=diagnostics)
+                    missing += 1
+                    continue
+                concept = candidates[0]
+                if concept.kind in {"lexical", "communicative_expression"}:
+                    example = Example(level, owner, key, start, _context(ctx.text, start, end))
+                    groups[surface][concept.ref].append((ctx.text[start:end], concept.sense, example))
+    writer = csv.writer(output, delimiter="\t", lineterminator="\n")
+    writer.writerow(("form", "concept", "sense", "count", *Example._fields))
+    for _, senses in sorted(groups.items()):
+        if not (wanted or include_single) and len(senses) < 2:
+            continue
+        for ref, uses in sorted(senses.items()):
+            for form, sense, example in uses:
+                writer.writerow((form, ref, sense, len(uses), *example))
+    return missing
+
+
 def review_word_forms(
     course: CourseWorkspace,
     levels: Iterable[str] | None,
@@ -100,7 +155,7 @@ def review_word_forms(
     """Return the number of fields missing current evidence. Readings need human review."""
     positions = {p.upper() for p in pos}
     wanted = {w.lower() for w in words}
-    examples: dict[Reading, list[Example]] = defaultdict(list)
+    examples: dict[Reading, list[tuple[str, Example]]] = defaultdict(list)
     missing = fields = 0
     for level in course.level_names if levels is None else levels:
         session = text_context_session(course, level, include_preparation=False)
@@ -125,12 +180,12 @@ def review_word_forms(
                         continue
                 start, end = group[0].start, group[-1].end
                 context = _context(facts.analysis.text, start, end)
-                examples[_reading(group)].append(Example(facts.source, level, owner, key, start, context))
+                examples[_reading(group)].append((facts.source, Example(level, owner, key, start, context)))
     writer = csv.writer(output, delimiter="\t", lineterminator="\n")
-    writer.writerow((*Reading._fields, "count", *Example._fields))
+    writer.writerow((*Reading._fields, "count", "source", *Example._fields))
     for reading, uses in sorted(examples.items(), key=lambda pair: (pair[0].form.lower(), pair[0])):
-        for use in uses if all_examples else uses[:1]:
-            writer.writerow((*reading, len(uses), *use))
+        for source, use in uses if all_examples else uses[:1]:
+            writer.writerow((*reading, len(uses), source, *use))
     count = sum(map(len, examples.values()))
     print(f"Fields {fields} · missing or stale {missing} · readings {len(examples)} · occurrences {count}", file=diagnostics)
     return missing

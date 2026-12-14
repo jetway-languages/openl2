@@ -101,6 +101,33 @@ The report flags missing or stale evidence and exits with a nonzero
 status in those cases. It neither runs a new analysis nor approves a
 walkthrough. A complete report still needs linguistic review.
 
+### Check which meaning the learner gets
+
+In 我得了七十分, the speaker scored 70 points. In 七点十分, the same
+character 分 means minutes. A blank can have the right answer in both
+sentences even if the second example sends the learner to the wrong
+meaning for review.
+
+```bash
+openl2 course word-senses courses/hsk > senses.tsv
+openl2 course word-senses courses/hsk --word 分 --word 好
+openl2 course word-senses courses/cefr/en/a2 --all > english-a2.tsv
+```
+
+The first command groups spellings linked to more than one lexical Concept
+or communicative expression. Each row shows the assigned meaning, the
+number of uses of that spelling with that Concept, and one occurrence in
+context. Read down the rows for a meaning. Does it fit every example,
+including partner turns and packs? Check multiword expressions and the
+words marked inside them separately.
+
+Use `--word` for a particular written form, ignoring case, or `--all` to
+include forms with just one assigned meaning. A course can use the same
+Concept everywhere and still need a second sense. These commands follow
+authored annotations. They cannot find a missing annotation by themselves.
+If a later meaning is needed early, check when the learner first practises
+it and give it a recall prompt of its own.
+
 ## Checking vocabulary pack sentences
 
 Run `openl2 level check-pack-annotations courses/cefr/en/a2` on the level
