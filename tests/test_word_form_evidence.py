@@ -8,13 +8,13 @@ from openl2.courses.linguistic_analysis import LinguisticAnalysis
 from partial_inventory import validate_template
 
 
-def inventory(language, citation, pos, *, frame=None):
+def inventory(language, citation, pos, *, frame=None, features=None):
     groups = [
         {
             "name": "Words",
             "kind": "lexical",
             "concepts": [
-                {"id": "word", "text": citation, "sense": "test", "pos": pos},
+                {"id": "word", "text": citation, "sense": "test", "pos": pos, "features": features or {}},
             ],
         }
     ]
@@ -281,3 +281,38 @@ def test_italian_compound_cardinal_rejects_unlicensed_spelling(citation, prefix,
     token = {"text": text, "lemma": text, "pos": "NUM", "morphology": {"NumType": "Card"}}
     markup = f"[{prefix}[{stem}](concept:word){suffix}](concept:form)"
     assert not checked(source, markup, text, token)
+
+
+@pytest.mark.parametrize("mark", ["’", "'"])
+def test_elided_italian_decade_requires_the_analyzed_age_phrase(mark):
+    source = inventory("it", "venti", None, features={"closed_class": "cardinal_number"})
+    numeral = dict(text="vent" + mark, pos="NUM", lemma="venti", dependency="nummod",
+                   head_start=5, morphology={"NumType": "Card"})
+    years = dict(text="anni", pos="NOUN", lemma="anno", morphology={"Number": "Plur"})
+    text = numeral["text"] + "anni"
+    markup = f"[vent](concept:word){mark}anni"
+    assert checked(source, markup, text, numeral, years)
+    assert not checked(source, markup, text, dict(numeral, lemma="vento"), years)
+    assert not checked(source, markup, text, dict(numeral, head_start=0), years)
+    assert not checked(source, markup, text, dict(numeral, morphology={}), years)
+    assert not checked(source, markup, text, numeral, dict(years, lemma="altro"))
+    assert not checked(inventory("it", "venti", None), markup, text, numeral, years)
+
+
+@pytest.mark.parametrize("form,lemma,pos,dep", [
+    ("l’", "il", "DET", "det"), ("all'", "a", "ADP", "case"), ("dall’", "da", "ADP", "case"),
+])
+def test_feminine_italian_one_requires_an_attached_hour_marker(form, lemma, pos, dep):
+    source = inventory("it", "uno", None, features={"closed_class": "cardinal_number"})
+    marker = dict(text=form, lemma=lemma, pos=pos, dependency=dep, head_start=len(form))
+    numeral = dict(text="una", lemma="uno", pos="PRON", morphology={"Gender": "Fem", "Number": "Sing"})
+    markup = form + "[una](concept:word)"
+    text = form + "una"
+    assert checked(source, markup, text, marker, numeral)
+    assert checked(source, markup, text, marker, dict(numeral, pos="NUM", morphology={"NumType": "Card"}))
+    assert not checked(source, markup, text, marker, dict(numeral, pos="DET"))
+    assert not checked(source, markup, text, dict(marker, head_start=0), numeral)
+    assert not checked(source, markup, text, marker, dict(numeral, morphology={}))
+    assert not checked(source, "[una](concept:word)", "una", numeral)
+    assert checked(source, "[una](concept:word)", "una", dict(numeral, pos="NUM", morphology={"NumType": "Card"}))
+    assert not checked(source, "[una](concept:word)", "una", dict(numeral, pos="NUM", morphology={"NumType": "Ord"}))

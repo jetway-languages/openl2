@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
 
 from .linguistic_analysis import AnalysisToken
 
@@ -69,6 +69,53 @@ def _dutch_verb_stem(infinitive: str) -> str:
 
 
 _ITALIAN_TENS = ("venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta")
+
+
+def italian_cardinal_evidence(
+    tokens: Sequence[AnalysisToken], lemmas: Collection[str], left: int, right: int
+) -> bool:
+    """Check an elided decade before anni or feminine uno in an hour expression."""
+    for i, token in enumerate(tokens):
+        if token.start != left:
+            continue
+        lemma = (token.lemma or "").lower()
+        if lemma not in lemmas:
+            return False
+        word = token.text.lower().replace("’", "'")
+        cardinal = token.pos == "NUM" and token.morphology.get("NumType") == "Card"
+        if lemma in _ITALIAN_TENS and word == lemma[:-1] + "'" and right == token.end - 1:
+            if not cardinal or token.dependency != "nummod" or i + 1 == len(tokens):
+                return False
+            years = tokens[i + 1]
+            return (
+                token.end == years.start == token.head_start
+                and years.text.lower() == "anni"
+                and years.lemma == "anno"
+                and years.pos == "NOUN"
+                and years.morphology.get("Number") == "Plur"
+            )
+        if lemma != "uno" or word != "una" or token.end != right:
+            return False
+        # A projected occurrence such as "una e mezza" can lose the article.
+        # Require a local marker for a pronominal reading. A tagged cardinal stands alone.
+        if cardinal:
+            return True
+        if not i:
+            return False
+        feminine = (
+            token.pos == "PRON"
+            and token.morphology.get("Gender") == "Fem"
+            and token.morphology.get("Number") == "Sing"
+        )
+        marker = tokens[i - 1]
+        if not feminine or marker.end != left or marker.head_start != left:
+            return False
+        return (marker.text.lower().replace("’", "'"), marker.lemma, marker.pos, marker.dependency) in {
+            ("l'", "il", "DET", "det"),
+            ("all'", "a", "ADP", "case"),
+            ("dall'", "da", "ADP", "case"),
+        }
+    return False
 
 
 def _italian_cardinal_stem(

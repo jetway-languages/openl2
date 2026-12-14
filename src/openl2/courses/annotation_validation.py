@@ -62,7 +62,7 @@ from .surface_alignment import (
     surface_space_boundaries,
 )
 from .task_material_text import parse_annotated_text, render_nodes
-from .word_form_evidence import annotated_stem_evidence, declension_evidence, separable_evidence, verb_phrase_evidence
+from .word_form_evidence import annotated_stem_evidence, declension_evidence, italian_cardinal_evidence, separable_evidence, verb_phrase_evidence
 
 
 class AnnotationIssue(BaseModel):
@@ -1159,6 +1159,9 @@ def _validate_annotation(
                                         form_checked = any(
                                             annotated_stem_evidence(t.data, language, alternatives, left, right, pos) for t in doc
                                         )
+                                    if (not form_checked and language == "it" and pos is None
+                                            and getattr(concept, "features", {}).get("closed_class") == "cardinal_number"):
+                                        form_checked = italian_cardinal_evidence(analysis.tokens, alternatives, left, right)
                                 if (not japanese_form and literal_key(expected_token.text) != literal_key(realized.text)
                                         and fact is not None
                                         and fact.data.lemma and literal_key(fact.lemma_) != literal_key(expected_token.text)):
