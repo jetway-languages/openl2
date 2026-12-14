@@ -789,3 +789,42 @@ def test_authored_copy_still_shows_warning_but_does_not_count_as_practice() -> N
     })
     md = preview_task_walkthrough(doc, [{"ref": "concept:box", "text": "box"}])
     assert "answer also visible" in md and "0 authored practice" in md and "No independent cloze" in md
+
+
+@pytest.mark.parametrize(
+    ("marked", "answer", "prompt"),
+    [
+        ("本を[読んでいました](concept:progressive)。", "でいました", "本を読ん_____。"),
+        ("本を読ん[でい](concept:progressive)ました。", "でい", "本を読ん_____ました。"),
+    ],
+)
+def test_projected_blank_preserves_inflection_within_the_annotated_form(tmp_path, marked, answer, prompt) -> None:
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "sample", "language": "ja-jp", "stable_ids": True,
+        "concept_sets": [{
+            "name": "Aspect", "kind": "skill",
+            "skill": {"name": "Aspect", "type": "syntax"},
+            "concepts": [{
+                "id": "progressive", "text": "動詞て形＋いる",
+                "pattern": "verb -[mark]-> te; te -[fixed]-> iru",
+                "verb": "<VERB>", "te": "て/で", "iru": "いる/い", "practice": ["te", "iru"],
+            }],
+        }],
+    }).compile()
+    store = AnalysisStore(tmp_path)
+    store.save_prediction("ja-jp", LinguisticAnalysis(text="本を読んでいました。", tokens=[
+        AnalysisToken(text="本", pos="NOUN", start=0, end=1, dependency="obj", head_start=2),
+        AnalysisToken(text="を", pos="ADP", start=1, end=2, dependency="case", head_start=0),
+        AnalysisToken(text="読ん", pos="VERB", start=2, end=4, dependency="root", head_start=2),
+        AnalysisToken(text="で", pos="SCONJ", start=4, end=5, dependency="mark", head_start=2),
+        AnalysisToken(text="い", pos="VERB", start=5, end=6, dependency="fixed", head_start=4),
+        AnalysisToken(text="まし", pos="AUX", start=6, end=8, dependency="aux", head_start=2),
+        AnalysisToken(text="た", pos="AUX", start=8, end=9, dependency="aux", head_start=2),
+        AnalysisToken(text="。", pos="PUNCT", start=9, end=10, dependency="punct", head_start=2),
+    ]))
+    exercise = UtteranceExercise(type="utterance", annotated_text=marked)
+    ctx = build_exercise_preview_context(
+        [{"ref": "concept:progressive"}], [exercise], inventory=inventory, analysis_store=store,
+    )
+    opportunity, = recall_opportunities(exercise, ctx)
+    assert (opportunity.answer, opportunity.prompt, opportunity.blank_source) == (answer, prompt, "projected")
