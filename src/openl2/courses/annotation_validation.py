@@ -552,6 +552,7 @@ def validate_annotation(
     concept_occurrences: tuple[ConceptOccurrence, ...] = (),
     _realization_context: tuple[str, ...] = (),
     _root_expected: tuple[str, ...] = (),
+    _reflexive_heads: tuple[tuple[int, int], ...] = (),
     _logical_analysis: bool = False,
     _context_fingerprint: str | None = None,
     _fragment: bool = False,
@@ -568,6 +569,8 @@ def validate_annotation(
     key = fingerprint([compiler_revision(), matcher.cache_namespace, annotated_text, matcher_context,
                        _context_fingerprint or validation_context(analysis, prepared, required, previously_taught, concept_occurrences),
                        _preparation_only, _realization_context, _root_expected, _logical_analysis, check_dependencies]) if cacheable else None
+    if cacheable and _reflexive_heads:
+        key = fingerprint([key, _reflexive_heads])
     cached = matcher.compiler_cache.get("validation", key) if cacheable else None
     if cached is not None:
         return AnnotationCandidate.model_validate(cached)
@@ -576,7 +579,7 @@ def validate_annotation(
         previously_taught=previously_taught, _matcher=matcher, _component_chart=_component_chart,
         _preparation_only=_preparation_only, concept_occurrences=concept_occurrences,
         _realization_context=_realization_context, _root_expected=_root_expected, _logical_analysis=_logical_analysis,
-        _check_dependencies=check_dependencies, _fragment=_fragment,
+        _check_dependencies=check_dependencies, _fragment=_fragment, _reflexive_heads=_reflexive_heads,
     )
     if cacheable:
         matcher.compiler_cache.put("validation", key, result.model_dump(mode="json"))
@@ -615,6 +618,7 @@ def _validate_annotation(
     concept_occurrences: tuple[ConceptOccurrence, ...] = (),
     _realization_context: tuple[str, ...] = (),
     _root_expected: tuple[str, ...] = (),
+    _reflexive_heads: tuple[tuple[int, int], ...] = (),
     _logical_analysis: bool = False,
     _check_dependencies: bool = False,
     _fragment: bool = False,
@@ -1174,7 +1178,10 @@ def _validate_annotation(
                                         break
                     if (not form_checked and analysis and language in {"de", "it"}
                             and getattr(concept, "pos", None) == "verb" and " " in concept.text):
-                        form_checked = verb_phrase_evidence(analysis.tokens, language, concept.text, start, start + len(surface))
+                        form_checked = verb_phrase_evidence(
+                            analysis.tokens, language, concept.text, start, start + len(surface),
+                            projected_reflexive=(start, start + len(surface)) in _reflexive_heads,
+                        )
                     if not form_checked:
                         unchecked.append(UncheckedCheck(code="word_form_unchecked", message=f"{ref}: lexical realization {surface!r} is supplied by annotation", concept_ref=ref))
                     citation_for_plural = lexical_citation_head(concept.text, inventory.language, getattr(concept, "pos", None))
@@ -1675,11 +1682,25 @@ def _validate_annotation(
                 if any(graph.resolve_ref(part.ref) == ref and all(a <= segment.start and segment.end <= b for segment in occurrence.segments)
                        for a, b, part in annotation_spans(nodes)):
                     scoped_context.append(ref)
+            # A person/number occurrence such as “Ich interessiere” can end
+            # before the reflexive pronoun. Carry only the exact finite head's
+            # observed relation, never a license for a different token or use.
+            reflexive_heads = ()
+            if language == "de" and analysis and projected:
+                reflexive_heads = tuple(
+                    (head.start, head.end)
+                    for head in projected.tokens
+                    if head.pos == "VERB" and head.lemma
+                    if len(ranges := surface.source_ranges(head.start, head.end)) == 1 and verb_phrase_evidence(
+                        analysis.tokens, language, "sich " + head.lemma, *ranges[0],
+                    )
+                )
             outcome = validate_annotation(
                 inventory, render_annotated_nodes([selected]), level=level, analysis=projected,
                 prepared=prepared, previously_taught=previously_taught,
                 _matcher=matcher.with_analyzer(TextAnalyzer(inventory.language, [projected] if projected else [])),
                 _fragment=True, _preparation_only=_preparation_only, _realization_context=tuple(scoped_context),
+                _reflexive_heads=reflexive_heads,
             )
             if not outcome.issues:
                 covered_by_occurrences.update(occurrence_coverage(selected, surface, normalizer.catalog))

@@ -2,6 +2,7 @@
 
 import pytest
 
+from openl2.courses.concept_occurrences import ConceptOccurrence
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
 from partial_inventory import validate_template
@@ -177,3 +178,63 @@ def test_phrase_with_inflected_head_needs_attached_complement(language, citation
     assert checked(source, markup, text, head, tail)
     assert not checked(source, markup, text, head, dict(tail, dependency="amod"))
     assert not checked(source, markup, text, dict(head, morphology={}), tail)
+
+
+def test_projected_morphology_keeps_only_its_own_attached_reflexive():
+    source = inventory("de", "sich interessieren", "verb", frame="Ich <Words>")
+    occurrence = ConceptOccurrence.model_validate(
+        {
+            "concept_ref": "concept:form",
+            "segments": [{"start": 0, "end": 16, "text": "Ich interessiere"}],
+        }
+    )
+    analysis = LinguisticAnalysis.model_validate(
+        {
+            "text": "Ich interessiere mich",
+            "tokens": [
+                {"text": "Ich", "start": 0, "end": 3, "pos": "PRON", "head_start": 4, "dependency": "nsubj"},
+                {
+                    "text": "interessiere",
+                    "start": 4,
+                    "end": 16,
+                    "pos": "VERB",
+                    "lemma": "interessieren",
+                    "morphology": {"VerbForm": "Fin"},
+                    "head_start": 4,
+                    "dependency": "root",
+                },
+                {
+                    "text": "mich",
+                    "start": 17,
+                    "end": 21,
+                    "pos": "PRON",
+                    "morphology": {"Reflex": "Yes"},
+                    "head_start": 4,
+                    "dependency": "obj",
+                },
+            ],
+        }
+    )
+
+    def verify(head_start):
+        analysis.tokens[2].head_start = head_start
+        result = validate_template(source, "Ich [interessiere](concept:word) mich", analysis=analysis, concept_occurrences=(occurrence,))
+        assert not any(issue.code == "invalid_occurrence" for issue in result.issues), result.issues
+        return [check.code for check in result.unchecked_checks]
+
+    assert "word_form_unchecked" not in verify(4)
+    assert "word_form_unchecked" in verify(0)
+    assert "word_form_unchecked" not in verify(4)
+
+
+def test_german_one_stem_needs_a_compound_cardinal():
+    source = inventory("de", "eins", None, frame="<Words>unddreißig")
+    token = {"text": "einunddreißig", "lemma": "einunddreißig", "pos": "NUM", "morphology": {"NumType": "Card"}}
+    markup = "[[ein](concept:word)unddreißig](concept:form)"
+    assert checked(source, markup, token["text"], token)
+    assert not checked(source, markup, token["text"], dict(token, lemma="ein"))
+    assert not checked(source, markup, token["text"], dict(token, morphology={"NumType": "Ord"}))
+    assert not checked(source, "[ein](concept:word)unddreißig", token["text"], token)
+    other = "einundvier"
+    source = inventory("de", "eins", None, frame="<Words>undvier")
+    assert not checked(source, markup.replace("dreißig", "vier"), other, dict(token, lemma=other, text=other))

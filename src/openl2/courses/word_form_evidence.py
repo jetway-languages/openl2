@@ -82,6 +82,16 @@ def annotated_stem_evidence(
     lemma, word = token.lemma.lower(), token.text.lower()
     prefix, stem, suffix = word[: left - token.start], word[left - token.start : right - token.start], word[right - token.start :]
     morph = token.morphology
+    if language == "de" and token.pos == "NUM" and pos is None:
+        # A cardinal eins loses its final s before und + tens, e.g. einunddreißig.
+        return (
+            "eins" in lemmas
+            and morph.get("NumType") == "Card"
+            and word == lemma
+            and not prefix
+            and stem == "ein"
+            and re.fullmatch(r"und(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)", suffix) is not None
+        )
     if language == "de" and token.pos == "NOUN" and pos in {None, "noun"}:
         return (
             lemma.casefold() in lemmas
@@ -140,13 +150,15 @@ def verb_phrase_evidence(
     citation: str,
     start: int,
     end: int,
+    *,
+    projected_reflexive: bool = False,
 ) -> bool:
     """Verify a finite verb and its attested reflexive or fixed object."""
     head = next((t for t in tokens if t.start == start), None)
     if not (head and head.pos == "VERB" and head.lemma and head.morphology.get("VerbForm") == "Fin"):
         return False
     if language == "de" and head.end == end and citation.casefold() == "sich " + head.lemma.casefold():
-        return any(
+        return projected_reflexive or any(
             t.head_start == head.start
             and t.pos == "PRON"
             and t.morphology.get("Reflex") == "Yes"
