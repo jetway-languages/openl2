@@ -92,67 +92,46 @@ concept_sets:
       Subjekt: subj
       Infinitiv: action
   - id: de3-konj2-haette-waere
-    text: <Subjekt> hätte oder wäre <Ergänzung>
-    sense: hypothetischen Besitz oder Zustand mit den Konjunktiv-II-Formen von haben und sein ausdrücken
+    text: <Subjekt> hätte <Ergänzung>
+    sense: mit hätte eine Möglichkeit oder einen Wunsch ausdrücken
     pattern:
       any_of:
       - haette_v -[nsubj]-> subj; haette_v -[obj|obl]-> comp
       - haettest_v -[nsubj]-> subj; haettest_v -[obj|obl]-> comp
       - haetten_v -[nsubj]-> subj; haetten_v -[obj|obl]-> comp
-      - pred -[nsubj]-> subj; pred -[cop]-> waere_v
-      - pred -[nsubj]-> subj; pred -[cop]-> waerst_v
-      - pred -[nsubj]-> subj; pred -[cop]-> waeren_v
-      - waere_v -[nsubj]-> subj; waere_v -[obl|advmod]-> comp
-      - waeren_v -[nsubj]-> subj; waeren_v -[obl|advmod]-> comp
-    subj: <NOUN|PROPN|PRON>
-    haette_v: hätte
-    haettest_v: hättest
-    haetten_v: hätten
-    waere_v: wäre
-    waerst_v: wärst
-    waeren_v: wären
-    comp: <NOUN|PROPN|PRON|ADV|ADJ>
-    pred: <ADJ|NOUN|PROPN|ADV>
     practice:
     - haette_v
     - haettest_v
     - haetten_v
-    - waere_v
-    - waerst_v
-    - waeren_v
     slots:
       Subjekt: subj
       Ergänzung: comp
+    subj: <NOUN|PROPN|PRON>
+    haette_v: hätte
+    haettest_v: hättest
+    haetten_v: hätten
+    comp: <NOUN|PROPN|PRON|ADV|ADJ>
   - id: de3-konj2-koennte-sollte
-    text: <Subjekt> könnte oder sollte <Infinitiv>
-    sense: einen höflichen Vorschlag oder Ratschlag mit könnte oder sollte und Infinitiv formulieren
+    text: <Subjekt> könnte <Infinitiv>
+    sense: mit könnte eine Möglichkeit vorschlagen
     pattern:
       any_of:
       - action -[nsubj|iobj]-> subj; action -[aux]-> koennte_v; koennte_v << action
       - action -[nsubj|iobj]-> subj; action -[aux]-> koenntest_v; koenntest_v << action
       - action -[nsubj|iobj]-> subj; action -[aux]-> koennten_v; koennten_v << action
-      - action -[nsubj|iobj]-> subj; action -[aux]-> sollte_v; sollte_v << action
-      - action -[nsubj|iobj]-> subj; action -[aux]-> solltest_v; solltest_v << action
-      - action -[nsubj|iobj]-> subj; action -[aux]-> sollten_v; sollten_v << action
-    subj: <NOUN|PROPN|PRON>
-    koennte_v: könnte
-    koenntest_v: könntest
-    koennten_v: könnten
-    sollte_v: sollte
-    solltest_v: solltest
-    sollten_v: sollten
-    action: <VERB, VerbForm=Inf>
     practice:
     - koennte_v
     - koenntest_v
     - koennten_v
-    - sollte_v
-    - solltest_v
-    - sollten_v
     - action
     slots:
       Subjekt: subj
       Infinitiv: action
+    subj: <NOUN|PROPN|PRON>
+    koennte_v: könnte
+    koenntest_v: könntest
+    koennten_v: könnten
+    action: <VERB, VerbForm=Inf>
   - id: de3-konj2-wenn-clause
     text: wenn <Konjunktiv II>, würde oder könnte <Infinitiv>
     sense: eine gedachte Bedingung mit wenn im Konjunktiv II mit einem hypothetischen Hauptsatz verbinden
@@ -162,21 +141,63 @@ concept_sets:
       - main -[advcl]-> cond; cond -[mark]-> wenn_c; main -[cop]-> waere_v
       - main -[advcl]-> cond_pred; cond_pred -[mark]-> wenn_c; cond_pred -[cop]-> cond; main -[aux]-> main_aux
       - main -[advcl]-> cond_pred; cond_pred -[mark]-> wenn_c; cond_pred -[cop]-> cond; main -[cop]-> waere_v
+    practice:
+    - cond
+    - main_aux
+    - waere_v
+    slots:
+      Konjunktiv II: cond
+      Infinitiv: main
     wenn_c: wenn
     cond: <VERB|AUX, Mood=Sub>
     cond_pred: <ADJ|NOUN|PROPN>
     main_aux: würde/würdest/würden/könnte/könntest/könnten
     waere_v: wäre/wärst/wären
     main: <VERB|AUX|ADJ|NOUN>
+  - id: de3-konj2-waere
+    text: <Subjekt> wäre <Ergänzung>
+    sense: mit wäre eine mögliche Lage oder Eigenschaft beschreiben
+    pattern:
+      any_of:
+      - pred -[nsubj]-> subj; pred -[cop]-> waere_v
+      - pred -[nsubj]-> subj; pred -[cop]-> waerst_v
+      - pred -[nsubj]-> subj; pred -[cop]-> waeren_v
+      - waere_v -[nsubj]-> subj; waere_v -[obl|advmod]-> comp
+      - waeren_v -[nsubj]-> subj; waeren_v -[obl|advmod]-> comp
     practice:
-    - wenn_c
-    - cond
-    - main_aux
     - waere_v
-    - main
+    - waerst_v
+    - waeren_v
     slots:
-      Konjunktiv II: cond
-      Infinitiv: main
+      Subjekt: subj
+      Ergänzung: comp
+    subj: <NOUN|PROPN|PRON>
+    waere_v: wäre
+    waerst_v: wärst
+    waeren_v: wären
+    comp: <NOUN|PROPN|PRON|ADV|ADJ>
+    pred: <ADJ|NOUN|PROPN|ADV>
+  - id: de3-konj2-sollte-rat
+    text: <Subjekt> sollte <Infinitiv>
+    sense: mit sollte jemandem zu einer Handlung raten
+    pattern:
+      any_of:
+      - action -[nsubj|iobj]-> subj; action -[aux]-> sollte_v; sollte_v << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> solltest_v; solltest_v << action
+      - action -[nsubj|iobj]-> subj; action -[aux]-> sollten_v; sollten_v << action
+    practice:
+    - sollte_v
+    - solltest_v
+    - sollten_v
+    - action
+    slots:
+      Subjekt: subj
+      Infinitiv: action
+    subj: <NOUN|PROPN|PRON>
+    sollte_v: sollte
+    solltest_v: solltest
+    sollten_v: sollten
+    action: <VERB, VerbForm=Inf>
 - name: Passiv im Präteritum, Modalpassiv und Agens mit von
   kind: skill
   skill:
@@ -250,23 +271,25 @@ concept_sets:
     sense: die handelnde Person oder Ursache in einem Passivsatz mit von und Dativ nennen
     pattern:
       any_of:
+      - action -[aux:pass]-> aux_v; action -[obl:agent|obl]-> agent; agent -[case]-> von_p; von_p << agent; agent -[det]-> article; von_p << article; article << agent
       - action -[aux:pass]-> aux_v; action -[obl:agent|obl]-> agent; agent -[case]-> von_p; von_p << agent
+    practice:
+    - von_p
+    - article
+    slots:
+      Passiv: action
+      Agens im Dativ: agent
     aux_v: <AUX, lemma=werden>
     von_p: von
     agent: <NOUN|PROPN|PRON>
     action: <VERB, VerbForm=Part>
-    practice:
-    - von_p
-    - agent
-    slots:
-      Passiv: action
-      Agens im Dativ: agent
-- name: Plusquamperfekt, zweiteilige Konnektoren und Genitivpräpositionen
+    article: der/dem/den/einem/einer
+- name: Vorvergangenheit im Plusquamperfekt
   kind: skill
   skill:
     type: syntax
-    name: Plusquamperfekt, zweiteilige Konnektoren und Genitivpräpositionen
-    description: Vorzeitige Ereignisse im Plusquamperfekt ausdrücken, parallele Satzteile mit nicht nur … sondern auch, weder … noch oder sowohl … als auch verbinden sowie Grund oder Gegensatz mit wegen und trotz plus Genitiv angeben.
+    name: Vorvergangenheit im Plusquamperfekt
+    description: Eine Handlung mit hatte oder war und einem Partizip zeitlich vor einem anderen Ereignis der Vergangenheit einordnen.
   concepts:
   - id: de3-plusquamperfekt
     text: <Subjekt> hatte oder war <Partizip II>
@@ -298,6 +321,15 @@ concept_sets:
     slots:
       Subjekt: subj
       Partizip II: action
+    aliases:
+    - plusquamperfekt-zweiteilige-konnektoren-und-genitivpräpositionen-ce21e2e6f3.de3-plusquamperfekt
+- name: Zweiteilige Konnektoren
+  kind: skill
+  skill:
+    type: syntax
+    name: Zweiteilige Konnektoren
+    description: Zwei Satzteile besonders hervorheben und angeben, ob beides oder keines von beiden zutrifft.
+  concepts:
   - id: de3-konnektor-nicht-nur-sondern-auch
     text: nicht nur <Teil 1>, sondern auch <Teil 2>
     sense: einen zweiten parallelen Satzteil mit nicht nur … sondern auch hervorhebend hinzufügen
@@ -305,6 +337,14 @@ concept_sets:
       any_of:
       - verb -[advmod]-> nicht_p; verb -[advmod]-> nur_a; first -[conj]-> second; second -[cc]-> sondern_c; second -[advmod]-> auch_a; nicht_p << nur_a; nur_a << first; first << sondern_c; sondern_c << auch_a; auch_a << second
       - first -[advmod]-> nicht_p; first -[advmod]-> nur_a; first -[conj]-> second; second -[cc]-> sondern_c; second -[advmod]-> auch_a; nicht_p << nur_a; nur_a << first; first << sondern_c; sondern_c << auch_a; auch_a << second
+    practice:
+    - nicht_p
+    - nur_a
+    - sondern_c
+    - auch_a
+    slots:
+      Teil 1: first
+      Teil 2: second
     verb: <VERB|AUX>
     nicht_p: nicht
     nur_a: nur
@@ -312,59 +352,84 @@ concept_sets:
     sondern_c: sondern
     auch_a: auch
     second: <NOUN|PROPN|ADJ|ADV|VERB>
-    practice:
-    - nicht_p
-    - nur_a
-    - first
-    - sondern_c
-    - auch_a
-    - second
-    slots:
-      Teil 1: first
-      Teil 2: second
+    aliases:
+    - plusquamperfekt-zweiteilige-konnektoren-und-genitivpräpositionen-ce21e2e6f3.de3-konnektor-nicht-nur-sondern-auch
   - id: de3-konnektor-weder-noch-sowohl
-    text: weder ... noch oder sowohl ... als auch
-    sense: zwei parallele Satzteile mit weder … noch ausschließen oder mit sowohl … als auch gemeinsam verbinden
+    text: weder ... noch
+    sense: mit weder … noch zwei Möglichkeiten ausschließen
     pattern:
       any_of:
       - verb -[obl|obj|nsubj]-> first; first -[cc]-> weder_c; verb -[advmod|cc]-> noch_c; verb -[obj|obl|conj]-> second; weder_c << first; first << noch_c; noch_c << second
       - first -[cc]-> weder_c; first -[conj]-> second; second -[cc|advmod]-> noch_c; weder_c << first; first << noch_c; noch_c << second
-      - first -[cc]-> sowohl_c; first -[conj]-> second; second -[cc]-> als_c; second -[advmod]-> auch_a; sowohl_c << first; first << als_c; als_c << auch_a; auch_a << second
+    practice:
+    - weder_c
+    - noch_c
     verb: <VERB|AUX>
     weder_c: weder
     noch_c: noch
+    first: <NOUN|PROPN|ADJ|ADV|VERB>
+    second: <NOUN|PROPN|ADJ|ADV|VERB>
+    aliases:
+    - plusquamperfekt-zweiteilige-konnektoren-und-genitivpräpositionen-ce21e2e6f3.de3-konnektor-weder-noch-sowohl
+  - id: de3-konnektor-sowohl-als-auch
+    text: sowohl ... als auch
+    sense: mit sowohl … als auch betonen, dass beides zutrifft
+    pattern:
+      any_of:
+      - first -[cc]-> sowohl_c; first -[conj]-> second; second -[cc]-> als_c; second -[advmod]-> auch_a; sowohl_c << first; first << als_c; als_c << auch_a; auch_a << second
+    practice:
+    - sowohl_c
+    - als_c
+    - auch_a
     sowohl_c: sowohl
     als_c: als
     auch_a: auch
     first: <NOUN|PROPN|ADJ|ADV|VERB>
     second: <NOUN|PROPN|ADJ|ADV|VERB>
-    practice:
-    - weder_c
-    - noch_c
-    - sowohl_c
-    - als_c
-    - auch_a
-    - first
-    - second
+    aliases:
+    - plusquamperfekt-zweiteilige-konnektoren-und-genitivpräpositionen-ce21e2e6f3.de3-konnektor-sowohl-als-auch
+- name: Genitiv nach wegen und trotz
+  kind: skill
+  skill:
+    type: syntax
+    name: Genitiv nach wegen und trotz
+    description: Einen Grund oder ein Hindernis mit einer Nominalgruppe im Genitiv angeben.
+  concepts:
   - id: de3-praep-genitiv-wegen-trotz
-    text: wegen oder trotz <Genitiv>
-    sense: einen Grund mit wegen oder einen Gegengrund mit trotz und nachfolgender Nominalgruppe im Genitiv ausdrücken
+    text: wegen <Genitiv>
+    sense: mit wegen und dem Genitiv einen Grund nennen
     pattern:
       any_of:
       - noun -[case]-> wegen_p; noun -[det]-> det_des; wegen_p << det_des; det_des << noun
       - noun -[case]-> wegen_p; noun -[det]-> det_der; wegen_p << det_der; det_der << noun
+    practice:
+    - wegen_p
+    - det_des
+    - det_der
+    slots:
+      Genitiv: noun
+    wegen_p: wegen
+    det_des: des
+    det_der: der
+    noun: <NOUN, Case=Gen>
+    aliases:
+    - plusquamperfekt-zweiteilige-konnektoren-und-genitivpräpositionen-ce21e2e6f3.de3-praep-genitiv-wegen-trotz
+  - id: de3-praep-genitiv-trotz
+    text: trotz <Genitiv>
+    sense: mit trotz und dem Genitiv ein Hindernis nennen, das eine Handlung nicht verhindert
+    pattern:
+      any_of:
       - noun -[case]-> trotz_p; noun -[det]-> det_des; trotz_p << det_des; det_des << noun
       - noun -[case]-> trotz_p; noun -[det]-> det_der; trotz_p << det_der; det_der << noun
-    wegen_p: wegen
+    practice:
+    - trotz_p
+    - det_des
+    - det_der
+    slots:
+      Genitiv: noun
     trotz_p: trotz
     det_des: des
     det_der: der
     noun: <NOUN, Case=Gen>
-    practice:
-    - wegen_p
-    - trotz_p
-    - det_des
-    - det_der
-    - noun
-    slots:
-      Genitiv: noun
+    aliases:
+    - plusquamperfekt-zweiteilige-konnektoren-und-genitivpräpositionen-ce21e2e6f3.de3-praep-genitiv-trotz

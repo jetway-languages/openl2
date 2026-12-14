@@ -163,19 +163,18 @@ concept_sets:
       - head -[acl:relcl]-> verb; verb -[nsubj]-> rel_der; head << rel_der; rel_der << verb
       - head -[acl:relcl]-> verb; verb -[nsubj]-> rel_die; head << rel_die; rel_die << verb
       - head -[acl:relcl]-> verb; verb -[nsubj]-> rel_das; head << rel_das; rel_das << verb
+    practice:
+    - rel_der
+    - rel_die
+    - rel_das
+    slots:
+      Nomen: head
+      Verb am Ende: verb
     head: <NOUN|PROPN>
     rel_der: der
     rel_die: die
     rel_das: das
     verb: <VERB|AUX, VerbForm=Fin>
-    practice:
-    - rel_der
-    - rel_die
-    - rel_das
-    - verb
-    slots:
-      Nomen: head
-      Verb am Ende: verb
   - id: de3-relativsatz-akk
     text: <Nomen>, den oder die oder das <Subjekt> <Verb am Ende>
     sense: ein Nomen mit einem Relativpronomen im Akkusativ als direktem Objekt des Relativsatzes näher beschreiben
@@ -184,21 +183,20 @@ concept_sets:
       - head -[acl:relcl]-> verb; verb -[obj]-> rel_den; verb -[nsubj]-> subj; head << rel_den; rel_den << subj; subj << verb
       - head -[acl:relcl]-> verb; verb -[obj]-> rel_die; verb -[nsubj]-> subj; head << rel_die; rel_die << subj; subj << verb
       - head -[acl:relcl]-> verb; verb -[obj]-> rel_das; verb -[nsubj]-> subj; head << rel_das; rel_das << subj; subj << verb
+    practice:
+    - rel_den
+    - rel_die
+    - rel_das
+    slots:
+      Nomen: head
+      Subjekt: subj
+      Verb am Ende: verb
     head: <NOUN|PROPN>
     rel_den: den
     rel_die: die
     rel_das: das
     subj: <NOUN|PROPN|PRON>
     verb: <VERB|AUX>
-    practice:
-    - rel_den
-    - rel_die
-    - rel_das
-    - verb
-    slots:
-      Nomen: head
-      Subjekt: subj
-      Verb am Ende: verb
   - id: de3-relativsatz-dat
     text: <Nomen>, dem oder der oder denen <Subjekt> <Verb am Ende>
     sense: ein Nomen mit einem Relativpronomen im Dativ als Dativobjekt des Relativsatzes näher beschreiben
@@ -207,21 +205,20 @@ concept_sets:
       - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_dem; verb -[nsubj]-> subj; head << rel_dem; rel_dem << subj; subj << verb
       - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_der; verb -[nsubj]-> subj; head << rel_der; rel_der << subj; subj << verb
       - head -[acl:relcl]-> verb; verb -[obl:arg|iobj|obj]-> rel_denen; verb -[nsubj]-> subj; head << rel_denen; rel_denen << subj; subj << verb
+    practice:
+    - rel_dem
+    - rel_der
+    - rel_denen
+    slots:
+      Nomen: head
+      Subjekt: subj
+      Verb am Ende: verb
     head: <NOUN|PROPN>
     rel_dem: dem
     rel_der: der
     rel_denen: denen
     subj: <NOUN|PROPN|PRON>
     verb: <VERB|AUX>
-    practice:
-    - rel_dem
-    - rel_der
-    - rel_denen
-    - verb
-    slots:
-      Nomen: head
-      Subjekt: subj
-      Verb am Ende: verb
   - id: de3-relativsatz-praep
     text: <Nomen>, <Präposition> <Relativpronomen> <Subjekt> <Verb am Ende>
     sense: einen Relativsatz mit einer Präposition und dem passenden Relativpronomen im geforderten Kasus einleiten
@@ -237,6 +234,20 @@ concept_sets:
       - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_die; rel_die -[case]-> in_p; head << in_p; in_p << rel_die; rel_die << verb
       - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_das; rel_das -[case]-> in_p; head << in_p; in_p << rel_das; rel_das << verb
       - head -[acl:relcl]-> verb; verb -[obl|obl:arg]-> rel_denen; rel_denen -[case]-> mit_p; head << mit_p; mit_p << rel_denen; rel_denen << verb
+    practice:
+    - in_p
+    - mit_p
+    - auf_p
+    - von_p
+    - rel_dem
+    - rel_der
+    - rel_den
+    - rel_die
+    - rel_das
+    - rel_denen
+    slots:
+      Nomen: head
+      Verb am Ende: verb
     head: <NOUN|PROPN>
     in_p: in
     mit_p: mit
@@ -249,21 +260,6 @@ concept_sets:
     rel_das: das
     rel_denen: denen
     verb: <VERB|AUX>
-    practice:
-    - in_p
-    - mit_p
-    - auf_p
-    - von_p
-    - rel_dem
-    - rel_der
-    - rel_den
-    - rel_die
-    - rel_das
-    - rel_denen
-    - verb
-    slots:
-      Nomen: head
-      Verb am Ende: verb
 - name: Infinitivsätze mit um zu, ohne zu, statt zu und zu plus Infinitiv
   kind: skill
   skill:
@@ -339,79 +335,6 @@ concept_sets:
     slots:
       Hauptsatz: head
       Infinitiv: inf
-- name: Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
-  kind: skill
-  skill:
-    type: clause_linking
-    name: Nebensätze für Gegensatz, Zeit, Zweck, Bedingung und Folge
-    description: Sätze mit den unterordnenden Konjunktionen obwohl, während, bevor, nachdem, sobald, damit, falls und sodass mit Verbendstellung verbinden.
-  concepts:
-  - id: de3-nebensatz-obwohl
-    text: obwohl <Nebensatz mit Verb am Ende>
-    sense: einen Gegensatz oder eine unerwartete Tatsache mit obwohl und Verbendstellung einleiten
-    pattern: main -[advcl]-> sub; sub -[mark]-> obwohl_c; obwohl_c << sub
-    main: <VERB|AUX|ADJ|NOUN>
-    obwohl_c: obwohl
-    sub: <VERB|AUX|ADJ|NOUN>
-    practice:
-    - obwohl_c
-    - sub
-    slots:
-      Nebensatz mit Verb am Ende: sub
-  - id: de3-nebensatz-waehrend-bevor
-    text: während oder bevor <Nebensatz mit Verb am Ende>
-    sense: gleichzeitige oder vorausgehende Ereignisse mit während oder bevor und Verbendstellung verbinden
-    pattern:
-      any_of:
-      - main -[advcl]-> sub; sub -[mark]-> waehrend_c; waehrend_c << sub
-      - main -[advcl]-> sub; sub -[mark]-> bevor_c; bevor_c << sub
-    main: <VERB|AUX|ADJ|NOUN>
-    waehrend_c: während
-    bevor_c: bevor
-    sub: <VERB|AUX|ADJ|NOUN>
-    practice:
-    - waehrend_c
-    - bevor_c
-    - sub
-    slots:
-      Nebensatz mit Verb am Ende: sub
-  - id: de3-nebensatz-nachdem-sobald
-    text: nachdem oder sobald <Nebensatz mit Verb am Ende>
-    sense: eine abgeschlossene Vorhandlung oder einen unmittelbaren Auslöser mit nachdem oder sobald und Verbendstellung verbinden
-    pattern:
-      any_of:
-      - main -[advcl]-> sub; sub -[mark]-> nachdem_c; nachdem_c << sub
-      - main -[advcl]-> sub; sub -[mark]-> sobald_c; sobald_c << sub
-    main: <VERB|AUX|ADJ|NOUN>
-    nachdem_c: nachdem
-    sobald_c: sobald
-    sub: <VERB|AUX|ADJ|NOUN>
-    practice:
-    - nachdem_c
-    - sobald_c
-    - sub
-    slots:
-      Nebensatz mit Verb am Ende: sub
-  - id: de3-nebensatz-damit-falls-sodass
-    text: damit oder falls oder sodass <Nebensatz mit Verb am Ende>
-    sense: einen Zweck mit damit, eine offene Bedingung mit falls oder eine Folge mit sodass und Verbendstellung ausdrücken
-    pattern:
-      any_of:
-      - main -[advcl|ccomp]-> sub; sub -[mark]-> damit_c; damit_c << sub
-      - main -[advcl|ccomp]-> sub; sub -[mark]-> falls_c; falls_c << sub
-      - main -[advcl|ccomp]-> sub; sub -[mark]-> sodass_c; sodass_c << sub
-    main: <VERB|AUX|ADJ|NOUN>
-    damit_c: damit
-    falls_c: falls
-    sodass_c: sodass
-    sub: <VERB|AUX|ADJ|NOUN>
-    practice:
-    - damit_c
-    - falls_c
-    - sodass_c
-    - sub
-    slots:
-      Nebensatz mit Verb am Ende: sub
 - name: Relativsätze im Nominativ und Akkusativ
   kind: skill
   skill:
@@ -460,3 +383,142 @@ concept_sets:
     text: <Nomen>, denen <Subjekt> <Verb>
     construction: de.relcl-dat
     rel: <PRON, PronType=Rel, Case=Dat, Number=Plur>
+- name: Zeitliche Beziehungen im Nebensatz
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Zeitliche Beziehungen im Nebensatz
+    description: Gleichzeitigkeit und zeitliche Abfolge durch einen Nebensatz mit Verbendstellung ausdrücken.
+  concepts:
+  - id: de3-nebensatz-waehrend-bevor
+    text: während <Nebensatz mit Verb am Ende>
+    sense: zwei gleichzeitige Handlungen mit während verbinden
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> waehrend_c; waehrend_c << sub
+    practice:
+    - waehrend_c
+    slots:
+      Nebensatz mit Verb am Ende: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    waehrend_c: während
+    sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-waehrend-bevor
+  - id: de3-nebensatz-bevor
+    text: bevor <Nebensatz mit Verb am Ende>
+    sense: mit bevor ausdrücken, was vor einer zweiten Handlung geschieht
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> bevor_c; bevor_c << sub
+    practice:
+    - bevor_c
+    slots:
+      Nebensatz mit Verb am Ende: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    bevor_c: bevor
+    sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-bevor
+  - id: de3-nebensatz-nachdem-sobald
+    text: nachdem <Nebensatz mit Verb am Ende>
+    sense: mit nachdem ein bereits abgeschlossenes Ereignis nennen
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> nachdem_c; nachdem_c << sub
+    practice:
+    - nachdem_c
+    slots:
+      Nebensatz mit Verb am Ende: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    nachdem_c: nachdem
+    sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-nachdem-sobald
+  - id: de3-nebensatz-sobald
+    text: sobald <Nebensatz mit Verb am Ende>
+    sense: mit sobald ausdrücken, wann eine Handlung unmittelbar folgt
+    pattern:
+      any_of:
+      - main -[advcl]-> sub; sub -[mark]-> sobald_c; sobald_c << sub
+    practice:
+    - sobald_c
+    slots:
+      Nebensatz mit Verb am Ende: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    sobald_c: sobald
+    sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-sobald
+- name: Zweck und Folge im Nebensatz
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Zweck und Folge im Nebensatz
+    description: Mit damit einen beabsichtigten Zweck und mit sodass eine tatsächliche Folge benennen.
+  concepts:
+  - id: de3-nebensatz-damit-falls-sodass
+    text: damit <Nebensatz mit Verb am Ende>
+    sense: mit damit den Zweck einer Handlung ausdrücken
+    pattern:
+      any_of:
+      - main -[advcl|ccomp]-> sub; sub -[mark]-> damit_c; damit_c << sub
+    practice:
+    - damit_c
+    slots:
+      Nebensatz mit Verb am Ende: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    damit_c: damit
+    sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-damit-falls-sodass
+  - id: de3-nebensatz-sodass
+    text: sodass <Nebensatz mit Verb am Ende>
+    sense: mit sodass eine tatsächliche Folge benennen
+    pattern:
+      any_of:
+      - main -[advcl|ccomp]-> sub; sub -[mark]-> sodass_c; sodass_c << sub
+    practice:
+    - sodass_c
+    slots:
+      Nebensatz mit Verb am Ende: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    sodass_c: sodass
+    sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-sodass
+- name: Bedingung und Einräumung im Nebensatz
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Bedingung und Einräumung im Nebensatz
+    description: Mit falls eine Bedingung und mit obwohl einen wirkungslosen Gegengrund ausdrücken.
+  concepts:
+  - id: de3-nebensatz-falls
+    text: falls <Nebensatz mit Verb am Ende>
+    sense: mit falls eine mögliche Bedingung nennen
+    pattern:
+      any_of:
+      - main -[advcl|ccomp]-> sub; sub -[mark]-> falls_c; falls_c << sub
+    practice:
+    - falls_c
+    slots:
+      Nebensatz mit Verb am Ende: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    falls_c: falls
+    sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-falls
+  - id: de3-nebensatz-obwohl
+    text: obwohl <Nebensatz mit Verb am Ende>
+    sense: einen Gegensatz oder eine unerwartete Tatsache mit obwohl und Verbendstellung einleiten
+    pattern: main -[advcl]-> sub; sub -[mark]-> obwohl_c; obwohl_c << sub
+    practice:
+    - obwohl_c
+    slots:
+      Nebensatz mit Verb am Ende: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    obwohl_c: obwohl
+    sub: <VERB|AUX|ADJ|NOUN>
+    aliases:
+    - nebensätze-für-gegensatz-zeit-zweck-bedingung-und-folge-8d5d95d513.de3-nebensatz-obwohl
