@@ -12,7 +12,8 @@ concept_sets:
     pattern: accion -[advmod|obl:tmod]-> dia; dia << accion
     accion: <VERB, VerbForm=Fin>
     dia: ayer/hoy/mañana
-    practice: [dia]
+    practice:
+    - dia
     slots:
       día relativo: dia
       oración: accion
@@ -30,7 +31,8 @@ concept_sets:
     pattern: accion -[advmod]-> orden
     accion: <VERB, VerbForm=Fin|Inf>
     orden: primero
-    practice: [orden]
+    practice:
+    - orden
     slots:
       oración: accion
   - id: despues-accion
@@ -40,7 +42,8 @@ concept_sets:
     pattern: accion -[advmod]-> orden
     accion: <VERB, VerbForm=Fin|Inf>
     orden: después/luego
-    practice: [orden]
+    practice:
+    - orden
     slots:
       oración: accion
 - name: Vincular el sujeto explícito con su acción
@@ -56,7 +59,9 @@ concept_sets:
     pattern: verbo -[nsubj]-> sujeto; sujeto << verbo
     verbo: <VERB, Mood=Ind, VerbForm=Fin>
     sujeto: <NOUN|PROPN|PRON>
-    practice: [sujeto, verbo]
+    practice:
+    - sujeto
+    - verbo
     slots:
       sujeto: sujeto
       verbo en indicativo: verbo
@@ -74,7 +79,10 @@ concept_sets:
     verbo: <VERB, lemma=trabajar|vivir|estudiar|comer|cenar|desayunar|comprar|reunirse>
     lugar: <NOUN|PROPN>
     prep: en
-    practice: [verbo, prep, lugar]
+    practice:
+    - verbo
+    - prep
+    - lugar
     slots:
       verbo: verbo
       lugar: lugar
@@ -91,7 +99,9 @@ concept_sets:
     pattern: verbo -[nsubj]-> sujeto; sujeto << verbo
     verbo: <VERB, Mood=Cnd, VerbForm=Fin>
     sujeto: <PRON|NOUN|PROPN>
-    practice: [sujeto, verbo]
+    practice:
+    - sujeto
+    - verbo
     slots:
       sujeto: sujeto
       verbo en condicional: verbo
@@ -106,12 +116,14 @@ concept_sets:
     text: <verbo> <objeto directo>
     sense: Identifica el sustantivo que recibe directamente la acción del verbo
     pattern: verbo -[obj]-> objeto; verbo << objeto
-    verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar>
-    objeto: <NOUN>
-    practice: [verbo, objeto]
+    practice:
+    - verbo
+    - objeto
     slots:
       verbo: verbo
       objeto directo: objeto
+    verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar|abrir|acomodar|acordar|apagar|apoyar|aprender|buscar|cambiar|cancelar|cerrar|cobrar|compartir|comprobar|conocer|conservar|contar|cortar|cruzar|devolver|elegir|encontrar|entender|enviar|estudiar|evitar|explicar|guardar|hacer|leer|limpiar|mandar|mezclar|olvidar|perder|practicar|prender|preparar|prestar|prometer|proponer|recibir|recordar|repartir|reprogramar|reservar|ver|tomar|usar|esperar|mejorar|organizar>
+    objeto: <NOUN>
 - name: Relacionar una actividad con su hora
   kind: skill
   skill:
@@ -122,13 +134,16 @@ concept_sets:
   - id: accion-a-hora
     text: <actividad> a <hora>
     sense: Sitúa una acción o acontecimiento en la hora indicada
-    pattern: accion -[obl|obj|advmod|nmod]-> hora; hora -[case]-> enlace; hora -[det]-> articulo; accion
-      << enlace; enlace << articulo; articulo << hora
+    pattern: accion -[obl|obj|advmod|nmod]-> hora; hora -[case]-> enlace; hora -[det]-> articulo; accion << enlace; enlace << articulo; articulo << hora
     accion: <VERB|AUX>
     hora: <NUM|PRON, lemma=uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintiuna|veintidós|veintitrés|veinticuatro>
     enlace: a
     articulo: la/las
-    practice: [accion, enlace, articulo, hora]
+    practice:
+    - accion
+    - enlace
+    - articulo
+    - hora
     slots:
       actividad: accion
       hora: hora
