@@ -1152,7 +1152,7 @@ def _validate_annotation(
                                         form_checked = _has_inflection_evidence(fact.data, alternatives, pos, language)
                                         if not form_checked and language in {"de", "nl"} and pos == "verb":
                                             form_checked = split_verb_checked(fact, ref, alternatives)
-                                    elif language in {"de", "nl"} and any(skill_types.get(a) == "morphology" for a in ancestors):
+                                    elif language in {"de", "nl", "it"} and any(skill_types.get(a) == "morphology" for a in ancestors):
                                         form_checked = any(
                                             annotated_stem_evidence(t.data, language, alternatives, left, right, pos) for t in doc
                                         )

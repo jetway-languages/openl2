@@ -238,3 +238,46 @@ def test_german_one_stem_needs_a_compound_cardinal():
     other = "einundvier"
     source = inventory("de", "eins", None, frame="<Words>undvier")
     assert not checked(source, markup.replace("dreißig", "vier"), other, dict(token, lemma=other, text=other))
+
+
+@pytest.mark.parametrize(
+    "citation,prefix,stem,suffix,lemma",
+    [
+        ("venti", "", "vent", "otto", "ventotto"),
+        ("venti", "", "vent", "un", "ventuno"),
+        ("uno", "vent", "un", "", "ventuno"),
+        ("settanta", "millenovecento", "settant", "otto", "millenovecentosettantotto"),
+        ("millenovecento", "", "millenovecent", "ottantadue", "millenovecentottantadue"),
+        ("tre", "trenta", "tré", "", "trentatré"),
+        ("tre", "duemila", "tré", "", "duemilatré"),
+    ],
+)
+def test_italian_compound_cardinal_has_local_form_and_lemma_evidence(citation, prefix, stem, suffix, lemma):
+    source = inventory("it", citation, None, frame=f"{prefix}<Words>{suffix}")
+    text = prefix + stem + suffix
+    token = {"text": text, "lemma": lemma, "pos": "NUM", "morphology": {"NumType": "Card"}}
+    markup = f"{prefix}[{stem}](concept:word){suffix}"
+    wrapped = f"[{markup}](concept:form)"
+    assert checked(source, wrapped, text, token)
+    assert not checked(source, markup, text, token)
+    assert not checked(source, wrapped, text, dict(token, lemma="nove"))
+    assert not checked(source, wrapped, text, dict(token, morphology={}))
+    assert not checked(source, wrapped, text, dict(token, pos="NOUN"))
+
+
+@pytest.mark.parametrize(
+    "citation,prefix,stem,suffix",
+    [
+        ("venti", "", "vent", "due"),
+        ("venti", "", "vent", "’"),
+        ("trenta", "", "vent", "uno"),
+        ("tre", "vent", "tré", ""),
+        ("millenovecento", "", "millenovecent", "settantadue"),
+    ],
+)
+def test_italian_compound_cardinal_rejects_unlicensed_spelling(citation, prefix, stem, suffix):
+    source = inventory("it", citation, None, frame=f"{prefix}<Words>{suffix}")
+    text = prefix + stem + suffix
+    token = {"text": text, "lemma": text, "pos": "NUM", "morphology": {"NumType": "Card"}}
+    markup = f"[{prefix}[{stem}](concept:word){suffix}](concept:form)"
+    assert not checked(source, markup, text, token)

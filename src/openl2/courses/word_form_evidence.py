@@ -68,6 +68,38 @@ def _dutch_verb_stem(infinitive: str) -> str:
     return stem
 
 
+_ITALIAN_TENS = ("venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta")
+
+
+def _italian_cardinal_stem(
+    lemmas: Collection[str], lemma: str, prefix: str, stem: str, suffix: str
+) -> bool:
+    """Check one changed segment in a single analyzed Italian cardinal."""
+    word = prefix + stem + suffix
+    # In ventun anni the numeral can be shortened, with lemma ventuno.
+    if lemma != word and not (word.endswith("un") and lemma == word + "o"):
+        return False
+    if stem == "millenovecent":
+        # The final -o of cento elides before ottanta in years such as 1982.
+        return (
+            not prefix
+            and "millenovecento" in lemmas
+            and re.fullmatch(r"ottant(?:uno|otto|a(?:due|tré|quattro|cinque|sei|sette|nove)?)", suffix) is not None
+        )
+    if not suffix and stem == "tré" and "tre" in lemmas and prefix in {"duemila", "millenovecento"}:
+        return True
+    for ten in _ITALIAN_TENS:
+        # The form of a decade inside a year obeys the same rules.
+        for base in ("", "duemila", "millenovecent" if ten == "ottanta" else "millenovecento"):
+            if stem == "tré" and not suffix and "tre" in lemmas and prefix == base + ten:
+                return True
+            if stem == "un" and not suffix and "uno" in lemmas and prefix == base + ten[:-1] and lemma == word + "o":
+                return True
+            if stem == ten[:-1] and ten in lemmas and prefix == base:
+                return suffix in {"uno", "otto"} or (suffix == "un" and lemma == word + "o")
+    return False
+
+
 def annotated_stem_evidence(
     token: AnalysisToken,
     language: str,
@@ -82,6 +114,8 @@ def annotated_stem_evidence(
     lemma, word = token.lemma.lower(), token.text.lower()
     prefix, stem, suffix = word[: left - token.start], word[left - token.start : right - token.start], word[right - token.start :]
     morph = token.morphology
+    if language == "it" and token.pos == "NUM" and pos is None and morph.get("NumType") == "Card":
+        return _italian_cardinal_stem(lemmas, lemma, prefix, stem, suffix)
     if language == "de" and token.pos == "NUM" and pos is None:
         # A cardinal eins loses its final s before und + tens, e.g. einunddreißig.
         return (
