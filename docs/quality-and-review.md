@@ -111,6 +111,13 @@ have useful blanks in the same sentence, as in *你住哪间_____？* (屋子)
 and *你住哪间屋_____？* (子). The learner needs to know what the blank
 asks for in each case. Check the proposed meaning cue as well.
 
+Read the examples in order. A learner who sees *I lost my card* while
+learning *lost* may still be waiting to learn *card*. The walkthrough
+points to earlier presentations that use the target as context. An
+example can make sense before every part has been explained. If the
+meaning hinges on the unfamiliar word, teach it first or use a familiar
+object in the example.
+
 Repeating *Then left* as *Then left?* can teach someone to confirm
 directions. The walkthrough counts it as practice. For evidence of
 transfer, look for different wording, such as *Turn left at the bank*.
@@ -146,6 +153,11 @@ learner a chance to understand it. A `perform_reply` asks the learner to
 produce it. An `illustrative_reply` shows one route through a Role Play.
 Check the goals and partner instructions to see whether a learner could
 finish without asking.
+
+Look for `writing_support` when a learner reads a message before replying.
+`reading_question` includes the question and any answer choices in the
+target language. Both show input. A word that appears only in a reference
+answer earns no entry in this index.
 
 This index follows explicit annotations. A Core utterance can contain a
 word outside the blank. A recording or passage can contain it without

@@ -636,6 +636,29 @@ def test_prefer_a_fresh_prompt_to_a_kanji_cue_with_a_different_reading() -> None
     assert "same characters" in key
 
 
+def test_earlier_model_is_neither_an_introduction_nor_a_retrieval_attempt() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "bank", "outcome": "Report a lost card.",
+        "lessons": [{"type": "core", "title": "At the bank", "concepts": ["lost", "card"], "exercises": [
+            {"type": "presentation", "id": "report", "presentation_concepts": ["lost"],
+             "annotated_text": "I [lost](concept:lost) my [card](concept:card).", "explanation": "You no longer have it."},
+            {"type": "presentation", "id": "identify", "presentation_concepts": ["card"],
+             "annotated_text": "This is my [card](concept:card).", "explanation": "You can pay with this."},
+            {"type": "utterance", "id": "later", "annotated_text": "Have you seen my [card](concept:card)?"},
+        ]}],
+    })
+    targets = [{"ref": f"concept:{w}", "text": w} for w in ("lost", "card")]
+    review = preview_task_walkthrough(doc, targets)
+    assert review.count("Used before its introduction") == 1
+    assert "Used before its introduction in presentation `report`" in review
+    assert "`card`: 1 intro · 1 practice (1 transfer)" in review
+    assert "practice before introduction" not in review
+    assert "Practice `later` · `Have you seen my _____?`" in review
+    exercises = doc.lessons[0].exercises
+    exercises[0], exercises[1] = exercises[1], exercises[0]
+    assert "Used before its introduction" not in preview_task_walkthrough(doc, targets)
+
+
 def test_check_retrieval_order_per_target_and_prefer_a_later_prompt() -> None:
     doc = TaskDocument.model_validate({
         "task": "read", "outcome": "Ask about opening hours.",

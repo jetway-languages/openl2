@@ -1150,6 +1150,7 @@ def _format_surface_coverage_section(
     intro_texts: dict[str, set[str]] = {}
     distinct_utterance_texts: dict[str, set[str]] = {}
     before_intro: dict[str, list[str]] = {}
+    earlier_models: dict[str, list[str]] = {}
     evidence: dict[str, list[_RecallExample]] = {}
     answers: dict[str, set[str]] = {}
     missing: dict[str, list[str]] = {}
@@ -1161,8 +1162,17 @@ def _format_surface_coverage_section(
         # the answer. Such prompts cannot prove independent retrieval.
         present = {o.ref for o in options}
         if exercise.type == "presentation":
-            for ref in {resolve_ref(raw) for raw in exercise.presentation_concepts} - present:
+            declared = {resolve_ref(raw) for raw in exercise.presentation_concepts}
+            for ref in declared - present:
                 missing.setdefault(ref, []).append(key)
+            # A model can use a second target as context. It can be helpful
+            # to show a phrase before explaining its parts, but the author
+            # should check what the learner needs to understand it.
+            modeled = _resolved_refs_in_annotated(exercise.annotated_text, resolve_ref)
+            modeled.update(resolve_ref(item.concept_ref) for item in exercise.concept_occurrences or ())
+            for ref in modeled - declared:
+                if ref in context.focus_targets and ref not in intro_counts:
+                    earlier_models.setdefault(ref, []).append(key)
         usable = [o for o in options if o.variable_answer or not o.visible_answer]
         refs = present if exercise.type == "presentation" else {o.ref for o in usable}
         for option in usable:
@@ -1226,6 +1236,9 @@ def _format_surface_coverage_section(
             flags.append("practice before introduction in " + ", ".join(f"`{key}`" for key in early))
         note = " — ⚠️ " + ", ".join(flags) if flags else ""
         lines.append(f"- `{label}`: {' · '.join(parts)}{note}")
+        if intros and resolved in earlier_models:
+            models = ", ".join(f"`{key}`" for key in earlier_models[resolved])
+            lines.append(f"  - Used before its introduction in presentation {models}. Can the learner follow the example?")
         if resolved in missing:
             lines.append(f"  - Missing target span in presentation {', '.join(missing[resolved])}.")
         if resolved not in selected:

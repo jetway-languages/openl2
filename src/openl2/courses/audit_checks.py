@@ -443,8 +443,15 @@ def _practice_mentions(document: TaskDocument, target_ids: dict[str, int]) -> di
                         record("illustrative_reply", turn.model_dump(exclude_none=True))
         elif lesson.type == "reading":
             record("passage", lesson.passage.model_dump(exclude_none=True))
+            for question in lesson.questions:
+                if question.question_language == "target":
+                    record("reading_question", question.question.model_dump(exclude_none=True))
+                if question.choices_language == "target":
+                    record("reading_question", [choice.model_dump(exclude_none=True) for choice in question.choices])
         elif lesson.type == "listening":
             record("recording", [cue.model_dump(exclude_none=True) for cue in lesson.cues])
+        elif lesson.type == "writing":
+            record("writing_support", [block.model_dump(exclude_none=True) for block in lesson.support_blocks])
     return {key: sorted(ids) for key, ids in mentions.items()}
 
 

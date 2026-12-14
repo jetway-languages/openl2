@@ -495,6 +495,35 @@ def test_level_review_tracks_what_learners_see_and_must_supply(tmp_path: Path) -
     assert prepare_audit_check(course, level_id).revision != prepared.revision
 
 
+@pytest.mark.parametrize("source", ["answer", "question", "choice"])
+def test_course_review_indexes_written_input_separately_from_answers(tmp_path: Path, source: str) -> None:
+    course = _course(tmp_path)
+    path = course.focus_level_dir / "tasks" / "greet.yaml"
+    doc = yaml.safe_load(path.read_text())
+    answer = {"annotated_text": "[I am](concept:hello) outside."}
+    question = {
+        "id": "where", "question_language": "target", "response_language": "target",
+        "question": {"text": "Where is Sam? Reply as Sam."}, "reference_answer": answer,
+    }
+    if source == "question":
+        question["question"] = {"annotated_text": "Finish Sam’s message. ‘[I am](concept:hello) …’"}
+    if source == "choice":
+        question.update(response_format="multiple_choice", choices=[answer.copy(), {"text": "I am inside."}])
+    doc["lessons"].extend([
+        {"type": "reading", "name": "read-note", "title": "Note", "instructions": "Find Sam.",
+         "passage": {"text": "Sam is waiting outside."}, "questions": [question]},
+        {"type": "writing", "name": "reply", "title": "Reply", "estimated_minutes": 3,
+         "prompt": "Reply to Sam. Say where to meet.",
+         "support_blocks": [{"id": "message", "annotated_text": "[I am](concept:hello) outside."}]},
+    ])
+    path.write_text(yaml.safe_dump(doc, sort_keys=False))
+    check = prepare_audit_check(course, audit_checks_module.course_check_id())
+    expected = {"writing_support": [1]}
+    if source != "answer":
+        expected["reading_question"] = [1]
+    assert check.content.context["tasks"][0]["practice_mentions"] == expected
+
+
 def test_level_review_uses_role_play_goals_instead_of_example_answers(tmp_path: Path) -> None:
     course = _course(tmp_path)
     path = course.focus_level_dir / "tasks" / "greet.yaml"
