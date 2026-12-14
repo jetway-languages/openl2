@@ -7,8 +7,7 @@ concept_sets:
   concepts:
   - id: sono-le
     text: sono le <ora plurale>
-    sense: indica l’ora con accordo plurale nelle espressioni con le, nel sistema
-      a dodici ore
+    sense: indica l’ora con accordo plurale nelle espressioni con le, nel sistema a dodici ore
     pattern:
       any_of:
       - ora -[cop]-> sono; ora -[det]-> le; sono << le; le << ora
@@ -16,7 +15,9 @@ concept_sets:
     sono: sono
     le: le
     ora: <NUM|NOUN>
-    practice: [sono, le]
+    practice:
+    - sono
+    - le
     slots:
       ora plurale: ora
   - id: e-luna
@@ -26,16 +27,20 @@ concept_sets:
     e: <AUX|VERB, lemma=essere>
     l: l'/l’
     una: una
-    practice: [e, l, una]
+    practice:
+    - e
+    - l
+    - una
   - id: mezza
     text: <numero ora> e mezza
-    sense: indica trenta minuti dopo l’ora nominata; anche e mezzo è una variante
-      corretta
+    sense: indica trenta minuti dopo l’ora nominata; anche e mezzo è una variante corretta
     pattern: ora -[conj]-> mezza; mezza -[cc]-> e; ora << e; e << mezza
     ora: <NUM|NOUN>
     e: e
     mezza: mezza/mezzo
-    practice: [e, mezza]
+    practice:
+    - e
+    - mezza
     slots:
       numero ora: ora
 - name: Necessità con avere bisogno
@@ -46,30 +51,33 @@ concept_sets:
   concepts:
   - id: ho-bisogno
     text: avere bisogno di <gruppo nominale>
-    sense: specificare la cosa o la persona necessaria con di e un gruppo nominale;
-      la persona è espressa dalla forma di avere
+    sense: specificare la cosa o la persona necessaria con di e un gruppo nominale; la persona è espressa dalla forma di avere
     decomposition: '[avere bisogno](concept:avere-bisogno) di <gruppo nominale>'
-    pattern: verb -[obj]-> bisogno; bisogno -[nmod]-> item; item -[case]-> di; verb
-      << bisogno; bisogno << di; di << item
+    pattern: verb -[obj]-> bisogno; bisogno -[nmod]-> item; item -[case]-> di; verb << bisogno; bisogno << di; di << item
     verb: <VERB, lemma=avere, VerbForm=Fin|Inf>
     bisogno: bisogno
     di: di/del/della/dell'/dei/degli/delle
     item: <NOUN|PROPN|PRON>
-    practice: [verb, bisogno, di]
+    practice:
+    - verb
+    - bisogno
+    - di
     slots:
       gruppo nominale: item
   - id: bisogno-infinito
     text: avere bisogno di <infinito>
-    sense: esprimere la necessità di compiere un’azione, con lo stesso soggetto per
-      avere bisogno e l’infinito
+    sense: esprimere la necessità di compiere un’azione, con lo stesso soggetto per avere bisogno e l’infinito
     decomposition: '[avere bisogno](concept:avere-bisogno) di <infinito>'
-    pattern: verb -[obj]-> bisogno; bisogno -[acl]-> inf; inf -[mark]-> di; verb <<
-      bisogno; bisogno << di; di << inf
+    pattern: verb -[obj]-> bisogno; bisogno -[acl]-> inf; inf -[mark]-> di; verb << bisogno; bisogno << di; di << inf
     verb: <VERB, lemma=avere, VerbForm=Fin|Inf>
     bisogno: bisogno
     di: di
     inf: <VERB, VerbForm=Inf>
-    practice: [verb, bisogno, di, inf]
+    practice:
+    - verb
+    - bisogno
+    - di
+    - inf
     slots:
       infinito: inf
 - name: Divieto con vietato
@@ -80,15 +88,16 @@ concept_sets:
   concepts:
   - id: vietato
     text: vietato <infinito>
-    sense: formula di divieto che indica con un infinito l’azione non consentita,
-      spesso senza è nei cartelli
+    sense: formula di divieto che indica con un infinito l’azione non consentita, spesso senza è nei cartelli
     pattern:
       any_of:
       - vietato -[csubj|xcomp|ccomp|obl]-> inf; vietato << inf
       - inf -[amod|advmod]-> vietato; vietato << inf
     vietato: vietato
     inf: <VERB, VerbForm=Inf>
-    practice: [vietato, inf]
+    practice:
+    - vietato
+    - inf
     slots:
       infinito: inf
 - name: Tempo atmosferico con fare
@@ -106,7 +115,9 @@ concept_sets:
       - temp -[cop]-> verb; verb < temp
     verb: fa
     temp: caldo
-    practice: [verb, temp]
+    practice:
+    - verb
+    - temp
   - id: fa-freddo
     text: fa freddo
     sense: esprime temperatura bassa nell’ambiente
@@ -116,7 +127,9 @@ concept_sets:
       - temp -[cop]-> verb; verb < temp
     verb: fa
     temp: freddo
-    practice: [verb, temp]
+    practice:
+    - verb
+    - temp
 - name: Capacità con sapere
   kind: skill
   skill:
@@ -125,8 +138,7 @@ concept_sets:
   concepts:
   - id: sapere-infinito
     text: sapere <infinito>
-    sense: collega sapere a un’azione all’infinito, senza preposizione, per esprimere
-      un’abilità dello stesso soggetto
+    sense: collega sapere a un’azione all’infinito, senza preposizione, per esprimere un’abilità dello stesso soggetto
     decomposition: '[sapere](concept:sapere-capacita) <infinito>'
     construction: it.modal-infinitive
     modal: <AUX|VERB, lemma=sapere>
@@ -138,8 +150,7 @@ concept_sets:
   concepts:
   - id: volere-infinito
     text: volere <infinito>
-    sense: esprimere il desiderio di compiere un’azione con lo stesso soggetto e l’infinito
-      diretto senza preposizione
+    sense: esprimere il desiderio di compiere un’azione con lo stesso soggetto e l’infinito diretto senza preposizione
     decomposition: '[volere](concept:volere) <infinito>'
     construction: it.modal-infinitive
     modal: <AUX|VERB, lemma=volere>
@@ -151,8 +162,7 @@ concept_sets:
   concepts:
   - id: it2-potinf
     text: potere <infinito>
-    sense: regge direttamente l’infinito senza preposizione; lo stesso soggetto ha
-      la possibilità o il permesso di compiere l’azione
+    sense: regge direttamente l’infinito senza preposizione; lo stesso soggetto ha la possibilità o il permesso di compiere l’azione
     decomposition: '[potere](concept:it2-potere) <infinito>'
     construction: it.modal-infinitive
     modal: <AUX|VERB, lemma=potere>
@@ -164,8 +174,7 @@ concept_sets:
   concepts:
   - id: it2-dovinf
     text: dovere <infinito>
-    sense: regge direttamente l’infinito senza preposizione; lo stesso soggetto ha
-      l’obbligo o la necessità di compiere l’azione
+    sense: regge direttamente l’infinito senza preposizione; lo stesso soggetto ha l’obbligo o la necessità di compiere l’azione
     decomposition: '[dovere](concept:it2-dovere) <infinito>'
     construction: it.modal-infinitive
     modal: <AUX|VERB, lemma=dovere>
@@ -179,13 +188,14 @@ concept_sets:
     text: mandare <messaggio> a <persona>
     sense: indica il messaggio inviato e introduce con a la persona che lo riceve
     decomposition: '[mandare](concept:it2-mandare) <messaggio> a <persona>'
-    pattern: verb -[obj]-> msg; verb -[obl|iobj]-> rec; rec -[case]-> a; verb << msg;
-      msg << a; a << rec
+    pattern: verb -[obj]-> msg; verb -[obl|iobj]-> rec; rec -[case]-> a; verb << msg; msg << a; a << rec
     verb: <VERB, lemma=mandare>
     msg: <NOUN|PRON>
     a: a/al/alla/all'/all’/ai/agli/alle
     rec: <PROPN|NOUN|PRON>
-    practice: [verb, a]
+    practice:
+    - verb
+    - a
     slots:
       messaggio: msg
       persona: rec
@@ -197,14 +207,15 @@ concept_sets:
   concepts:
   - id: it2-telefonarea
     text: telefonare a <persona>
-    sense: introduce con a la persona contattata per telefono; con chiamare la stessa
-      persona è oggetto diretto senza a
+    sense: introduce con a la persona contattata per telefono; con chiamare la stessa persona è oggetto diretto senza a
     decomposition: '[telefonare](concept:it2-telefonare) a <persona>'
     pattern: verb -[obl|iobj]-> rec; rec -[case]-> a; verb << a; a << rec
     verb: <VERB, lemma=telefonare>
     a: a/al/alla/all'/all’/ai/agli/alle
     rec: <PROPN|NOUN|PRON>
-    practice: [verb, a]
+    practice:
+    - verb
+    - a
     slots:
       persona: rec
 - name: Confrontare qualità
@@ -216,26 +227,30 @@ concept_sets:
   - id: it2-compmore
     text: più <aggettivo> di <termine di paragone>
     sense: confronto di maggioranza relativo alla qualità espressa dall’aggettivo
-    pattern: adj -[advmod]-> piu; adj -[obl|nmod|advcl]-> term; term -[case|mark]->
-      di; piu << adj; adj << di; di << term
+    pattern: adj -[advmod]-> piu; adj -[obl|nmod|advcl]-> term; term -[case|mark]-> di; piu << adj; adj << di; di << term
     piu: più
     adj: <ADJ|ADV>
     di: di/del/dello/della/dell'/dell’/dei/degli/delle
     term: <NOUN|PROPN|PRON|ADJ>
-    practice: [piu, adj, di]
+    practice:
+    - piu
+    - adj
+    - di
     slots:
       aggettivo: adj
       termine di paragone: term
   - id: it2-compless
     text: meno <aggettivo> di <termine di paragone>
     sense: confronto di minoranza relativo alla qualità espressa dall’aggettivo
-    pattern: adj -[advmod]-> meno; adj -[obl|nmod|advcl]-> term; term -[case|mark]->
-      di; meno << adj; adj << di; di << term
+    pattern: adj -[advmod]-> meno; adj -[obl|nmod|advcl]-> term; term -[case|mark]-> di; meno << adj; adj << di; di << term
     meno: meno
     adj: <ADJ|ADV>
     di: di/del/dello/della/dell'/dell’/dei/degli/delle
     term: <NOUN|PROPN|PRON|ADJ>
-    practice: [meno, adj, di]
+    practice:
+    - meno
+    - adj
+    - di
     slots:
       aggettivo: adj
       termine di paragone: term
@@ -248,12 +263,54 @@ concept_sets:
   - id: it2-goinf
     text: <forma di andare> a <infinito>
     sense: esprime uno spostamento per svolgere l’attività indicata
-    pattern: verb -[xcomp|ccomp|advcl]-> inf; inf -[mark|case]-> a; verb << a; a <<
-      inf
+    pattern: verb -[xcomp|ccomp|advcl]-> inf; inf -[mark|case]-> a; verb << a; a << inf
     verb: <VERB, lemma=andare>
     a: a
     inf: <VERB, VerbForm=Inf>
-    practice: [verb, a, inf]
+    practice:
+    - verb
+    - a
+    - inf
     slots:
       forma di andare: verb
       infinito: inf
+- name: Riuscire a fare qualcosa
+  kind: skill
+  skill:
+    type: construction
+    name: Riuscire a fare qualcosa
+  concepts:
+  - id: it-riuscire-a
+    text: <forma di riuscire> a <infinito>
+    sense: esprime il raggiungimento di un risultato nonostante una difficoltà
+    pattern: verb -[xcomp|ccomp|advcl]-> inf; inf -[mark|case]-> a; verb << a; a << inf
+    practice:
+    - verb
+    - a
+    - inf
+    slots:
+      forma di riuscire: verb
+      infinito: inf
+    verb: <VERB, lemma=riuscire>
+    a: a
+    inf: <VERB, VerbForm=Inf>
+- name: Chiedere di specificare il tipo
+  kind: skill
+  skill:
+    type: construction
+    name: Chiedere di specificare il tipo
+  concepts:
+  - id: it-che-tipo-di
+    text: che tipo di <nome>
+    sense: chiede quale categoria o varietà di qualcosa interessa a una persona
+    pattern: tipo -[det]-> che; tipo -[nmod]-> item; item -[case]-> di; che << tipo; tipo << di; di << item
+    practice:
+    - che
+    - tipo
+    - di
+    slots:
+      nome: item
+    che: che
+    tipo: tipo
+    di: di
+    item: <NOUN>
