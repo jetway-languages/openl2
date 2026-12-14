@@ -923,3 +923,41 @@ def test_japanese_stem_with_attached_auxiliary(citation, stem, lemma, following,
         assert not checked([head, aux.model_copy(update={"tag": "名詞-助動詞語幹"})], following)
     assert not checked([head, aux.model_copy(update={"head_start": len(stem)})], following)
     assert not checked([head, aux.model_copy(update={"dependency": "advmod", "pos": "ADV"})], following)
+
+
+def test_japanese_adjective_stem_before_sugiru_needs_attached_suffix():
+    inv = CourseInventoryAuthoringSource(
+        course="demo-ja",
+        language="ja-jp",
+        concept_sets=[{
+            "name": "Lexicon",
+            "kind": "lexical",
+            "concepts": [{"id": "hard", "text": "難しい", "pos": "adjective", "sense": "difficult"}],
+        }],
+    ).compile()
+    head = AnalysisToken(
+        text="難し", start=0, end=2, lemma="難しい", pos="ADJ", tag="形容詞-一般-形容詞",
+        dependency="root", head_start=0,
+    )
+    degree = AnalysisToken(
+        text="すぎ", start=2, end=4, lemma="過ぎる", pos="VERB", tag="動詞-非自立可能-上一段-ガ行",
+        dependency="advcl", head_start=0,
+    )
+    polite = AnalysisToken(
+        text="ます", start=4, end=6, lemma="ます", pos="AUX", tag="助動詞-助動詞-マス",
+        dependency="aux", head_start=2,
+    )
+
+    def checked(adjective=head, suffix=degree):
+        analysis = LinguisticAnalysis(text="難しすぎます", tokens=[adjective, suffix, polite])
+        result = validate_annotation(inv, "[難し](concept:hard)すぎます", analysis=analysis, validation_closure="open")
+        # The fixture only annotates the adjective. Its ending remains open text.
+        issues = [(issue.code, issue.start, issue.end) for issue in result.issues]
+        return issues == [("uncovered_text", 2, 6)] and not result.unchecked_checks
+
+    assert checked()
+    assert not checked(adjective=head.model_copy(update={"lemma": "楽しい"}))
+    assert not checked(suffix=degree.model_copy(update={"lemma": "杉"}))
+    assert not checked(suffix=degree.model_copy(update={"head_start": 2}))
+    assert not checked(suffix=degree.model_copy(update={"dependency": "obl"}))
+    assert not checked(suffix=degree.model_copy(update={"tag": "動詞-一般-上一段-ガ行"}))

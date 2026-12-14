@@ -50,10 +50,19 @@ def japanese_inflection(
             citation == token.lemma == "子供" and token.text == "子ども"
             and token.pos == "NOUN" and token.tag == "名詞-普通名詞-一般"
         )
-    if following is not None and (
-        following.start != token.end or following.pos != "AUX"
-        or following.dependency != "aux" or following.head_start != token.start
+    if following is not None and (following.start != token.end or following.head_start != token.start):
+        following = None
+    # In 難しすぎます the adjective loses い before the bound verb すぎる.
+    # A matching lemma by itself cannot license the shortened adjective.
+    if (
+        pos == "adjective" and token.pos == "ADJ" and token.tag.startswith("形容詞-")
+        and citation.endswith("い") and citation != "いい" and token.text == citation[:-1]
+        and following is not None and following.pos == "VERB" and following.dependency == "advcl"
+        and following.tag == "動詞-非自立可能-上一段-ガ行"
+        and following.lemma in {"過ぎる", "すぎる"} and following.text in {"すぎ", "すぎる", "過ぎ", "過ぎる"}
     ):
+        return True
+    if following is not None and (following.pos != "AUX" or following.dependency != "aux"):
         following = None
     if pos == "adjective" and token.pos == "ADJ" and token.tag.startswith("形容詞-"):
         stem = "よ" if citation == "いい" else citation[:-1]
@@ -85,9 +94,11 @@ def japanese_inflection(
         endings = "きっかけこ"
     elif citation == "くださる":
         endings += "い"
-    elif citation in {"いらっしゃる", "おっしゃる", "なさる"}:
+    elif (
+        citation in {"いらっしゃる", "おっしゃる", "なさる"} and following is not None
+        and following.lemma == "ます" and following.text in {"ます", "まし", "ませ", "ますれ"}
+    ):
         # The special i-stem here precedes polite ます, including its inflections.
-        if following is not None and following.lemma == "ます" and following.text in {"ます", "まし", "ませ", "ますれ"}:
-            endings += "い"
+        endings += "い"
     stem = "履" if citation == "はく" and token.lemma == "履く" else citation[:-1]
     return len(form) == len(stem) + 1 and form.startswith(stem) and form[-1] in endings
