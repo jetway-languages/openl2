@@ -1,7 +1,8 @@
 task: explain-what-started-stopped-or-continued
-outcome: Reconstruct how someone's routine changed and which activities continued.
+outcome: Explain how two routines have changed and use the commitments that remain to arrange a study session.
 level_outcome_refs:
 - tell-a-connected-story
+- negotiate-changes-and-conditions
 register: informal
 lessons:
 - type: core
@@ -28,7 +29,7 @@ lessons:
     annotated_text: '[Dejé de trabajar](concept:dejar-de) [ayer](concept:ayer).'
   - type: utterance
     id: ex_f0a8dacd
-    annotated_text: '[Mi [amigo](concept:amigo)](concept:pos-mi) [dejó de hablar](concept:dejar-de).'
+    annotated_text: '[[Llegó](concept:llegar)](concept:preterito-ar-tercera-singular) [el [jefe](concept:es-lex-el-jefe)](concept:articulo-def-el). [Mi [amigo](concept:amigo)](concept:pos-mi) [dejó de hablar](concept:dejar-de).'
   - type: presentation
     presentation_concepts:
     - seguir-gerundio
@@ -44,40 +45,89 @@ lessons:
   - type: utterance
     id: b1-practice-22-8
     annotated_text: '[Aunque [empezó a llover](concept:empezar-a), [seguí caminando](concept:seguir-gerundio)](concept:aunque-obstaculo).'
+- type: listening
+  name: an-evening-class
+  title: ¿Podemos estudiar el jueves?
+  introduction: Luz wants to study with you. Listen for the change in her routine and the time she suggests for meeting.
+  speakers:
+  - id: speaker
+    name: Luz
+    voice_gender: female
+  cues:
+  - id: cue-1
+    speaker: speaker
+    annotated_text: '[Hola.](concept:hola) [Dejé de trabajar](concept:dejar-de) en [la [tienda](concept:tienda)](concept:articulo-def-la).'
+  - id: cue-2
+    speaker: speaker
+    annotated_text: '[Empecé a estudiar](concept:empezar-a). [El jueves](concept:jueves) [[estoy](concept:estar-estado)](concept:estoy-presente) [libre](concept:libre-disponible). [Sigo trabajando](concept:seguir-gerundio) [el viernes](concept:viernes).'
+  - id: cue-3
+    speaker: speaker
+    annotated_text: ¿[[[Puedes](concept:poder)](concept:puedes-presente) [estudiar](concept:estudiar)](concept:poder-infinitivo) [el jueves](concept:jueves) [a las [cuatro](concept:numero-4)](concept:a-las-hora)? [¿Qué te parece?](concept:que-te-parece)
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Is Luz still working at the store? What did she take up instead?
+    reference_answer: No. She stopped working at the store and took up studying.
+  - question_language: instruction
+    response_language: instruction
+    question: When does Luz suggest meeting?
+    reference_answer: At four on Thursday.
+  - question_language: instruction
+    response_language: instruction
+    question: A friend suggests Friday instead. What would you check before agreeing?
+    reference_answer: Luz still works on Friday, so check her availability first.
 - type: role_play
+  modalities:
+  - listening_speaking
+  - reading_writing
   role_play:
-    title: La rutina de la semana
-    setting: You stopped working for a while. During your break you started a new outdoor activity. Tell a friend whether the rain interrupted it.
-    character_name: Ana
-    character_role: friend who wants to understand your new routine
-    partner_instructions: Ask what changed in the learner’s routine and how they used the time. Ask whether it started raining and find out what they did next.
-    opening_question: ¿Qué pasó? ¿Trabajaste ayer?
-    annotated_text: '[¿Qué pasó?](concept:que-paso) ¿[[Trabajaste](concept:trabajar)](concept:preterito-ar-segunda-singular) [ayer](concept:ayer)?'
+    title: ¿Qué día podemos estudiar?
+    setting: You received Luz’s invitation. You have started a course and given up a regular activity. You still work on Thursday afternoon. Call her to find a way to study together. Choose the details of your new routine.
+    character_name: Luz
+    character_role: classmate who sent the invitation
+    partner_instructions: You are free on Thursday. Suggest four, then ask if your friend can make that time. You work Friday afternoon. If they cannot make four, check which activity still takes up that time and look for another time on Thursday.
+    opening_question: ¿El jueves a las cuatro?
+    annotated_text: ¿[El jueves](concept:jueves) [a las [cuatro](concept:numero-4)](concept:a-las-hora)?
     goals:
-    - Explain what you started doing and what you stopped doing.
-    - Tell your friend one thing you kept doing.
+    - Explain one activity you started and one you stopped.
+    - Explain what still takes up Thursday afternoon.
+    - Offer a time that works with both schedules.
     example_scenario:
       id: example_dialogue
-      title: La rutina de la semana
-      setting: You stopped working for a while. During your break you started a new outdoor activity. Tell a friend whether the rain interrupted it.
+      title: ¿Qué día podemos estudiar?
+      setting: You received Luz’s invitation. You have started a course and given up a regular activity. You still work on Thursday afternoon. Call her to find a way to study together. Choose the details of your new routine.
       turns:
       - role: interlocutor
-        text: ¿Qué pasó? ¿Trabajaste ayer?
-        annotated_text: '[¿Qué pasó?](concept:que-paso) ¿[[Trabajaste](concept:trabajar)](concept:preterito-ar-segunda-singular) [ayer](concept:ayer)?'
+        text: ¿El jueves a las cuatro?
+        annotated_text: ¿[El jueves](concept:jueves) [a las [cuatro](concept:numero-4)](concept:a-las-hora)?
         concept_occurrences: []
       - role: learner
-        expect: Dejé de trabajar ayer. Empecé a caminar.
-        expect_annotated_text: '[Dejé de trabajar](concept:dejar-de) [ayer](concept:ayer). [Empecé a caminar](concept:empezar-a).'
+        expect: Empecé a estudiar. Dejé de nadar.
+        expect_annotated_text: '[Empecé a estudiar](concept:empezar-a). [Dejé de nadar](concept:dejar-de).'
         concept_occurrences: []
         achieved_goals:
-        - Explain what you started doing and what you stopped doing.
+        - Explain one activity you started and one you stopped.
       - role: interlocutor
-        text: ¿Empezó a llover?
-        annotated_text: ¿[Empezó a llover](concept:empezar-a)?
+        text: ¿A las cuatro? ¿Qué te parece?
+        annotated_text: ¿[A las [cuatro](concept:numero-4)](concept:a-las-hora)? [¿Qué te parece?](concept:que-te-parece)
         concept_occurrences: []
       - role: learner
-        expect: Sí. Aunque empezó a llover, seguí caminando.
-        expect_annotated_text: '[Sí](concept:afirm-si). [Aunque [empezó a llover](concept:empezar-a), [seguí caminando](concept:seguir-gerundio)](concept:aunque-obstaculo).'
+        expect: No, sigo trabajando a las cuatro. Termino a las cinco.
+        expect_annotated_text: '[No](concept:neg-no), [sigo trabajando](concept:seguir-gerundio) [a las [cuatro](concept:numero-4)](concept:a-las-hora). [[Termino](concept:terminar)](concept:presente-ar-primera-singular) [a las [cinco](concept:numero-5)](concept:a-las-hora).'
         concept_occurrences: []
         achieved_goals:
-        - Tell your friend one thing you kept doing.
+        - Explain what still takes up Thursday afternoon.
+      - role: interlocutor
+        text: ¿El viernes?
+        annotated_text: ¿[El viernes](concept:viernes)?
+        concept_occurrences: []
+      - role: learner
+        expect: El viernes trabajas. ¿El jueves a las seis?
+        expect_annotated_text: '[El viernes](concept:viernes) [[trabajas](concept:trabajar)](concept:presente-ar-segunda-singular). ¿[El jueves](concept:jueves) [a las [seis](concept:numero-6)](concept:a-las-hora)?'
+        concept_occurrences: []
+        achieved_goals:
+        - Offer a time that works with both schedules.
+      - role: interlocutor
+        text: Me queda bien.
+        annotated_text: '[Me queda bien.](concept:me-queda-bien)'
+        concept_occurrences: []
