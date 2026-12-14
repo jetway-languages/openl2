@@ -78,9 +78,29 @@ give an introduction to B1. They do not establish mastery of the full level.
 I compared all 211 rendered tasks and packs with their audit walkthroughs.
 The annotation checks had current analysis and no outstanding issues.
 Separate pack checks covered 16 exercises in A1, 91 in A2 and 16 in B1.
-I renewed eight A1 judgments and the course progression judgment. The other
-206 entries for active tasks, packs and levels retained their reviewed
-revisions. All 1,222 Core targets had their declared prerequisites in place.
+
+The practice review renewed eight A1 judgments and the course progression
+judgment. A second review of the conversations changed four tasks.
+
+- A1 [task 7](../../courses/cefr/en/a1/tasks/ask-basic-price.yaml) takes
+  place at a noisy stand with just two drinks. The seller has a reason to
+  ask “Coffee or water?” and the learner has a reason to check the price.
+- In A2 [task 43](../../courses/cefr/en/a2/tasks/choose-and-share-jobs.yaml),
+  Alex offers to put the salad in a bowl and the plates on the table.
+  The learner cooks the rice. The example now assigns all three jobs.
+  The annotation for spoons on a table also matches the physical sense
+  of *on* taught in A1 task 86.
+- In A2 [task 53](../../courses/cefr/en/a2/tasks/follow-short-instructions.yaml),
+  Alex confirms the door is closed and gives the learner a chance to
+  explain the next step.
+- In B1 [task 9](../../courses/cefr/en/b1/tasks/discuss-media-information-and-sources.yaml),
+  Hannah has to leave by ten throughout the reading and conversation.
+  Learners can work out how long they have together without guessing
+  a travel time.
+
+The latest review renewed those four tasks and all three level judgments.
+The other 208 active register entries retained their reviewed revisions.
+All 1,222 Core targets had their declared prerequisites in place.
 
 `openl2 validate courses/cefr/en --require-audit` passed with 2,226 current
 checks and no open findings. The register includes five retired packs for

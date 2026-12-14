@@ -32,6 +32,11 @@ from the larger one.
 
 ### Using earlier language in a new decision
 
+- In [task 9](../../courses/cefr/en/b1/tasks/discuss-media-information-and-sources.yaml)
+  Hannah remembers an eight o’clock opening. The current notice says
+  nine and rules out the library café that morning. Her departure stays
+  at ten in both lessons. Working at the station first and waiting for
+  the library to open are both possible.
 - In task 13 a report promises everyone a two-dollar ticket. The school
   corrects the claim for the seven o’clock show. A learner who gives Tom
   the right adult price still needs to explain why the report was wrong
