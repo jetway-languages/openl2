@@ -508,6 +508,7 @@ def test_mixed_presentation_separates_projected_grammar_from_authored_recall() -
     blind, _, key = md.partition("**Targets (")
     assert "Comment _____ ?" in blind and blind.count("_____") == 1
     assert "Projected blank · `Comment tu t'appelles ?`" in key
+    assert "This projection hides every word" in key.partition("## Core")[0]
     assert "Full-utterance production" not in md and "whole response" not in md
     assert "No independent cloze" not in md
 
@@ -523,6 +524,36 @@ def test_projected_clause_link_does_not_create_a_shared_blank() -> None:
     assert "Projected blank" in md and "Authored span" in md
     assert "Shared blank" not in md
     assert md.count("blanked `dem`") == 1
+
+
+def test_projected_practice_mask_is_visible_before_the_answer_key() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "link", "outcome": "Introduce a reason.",
+        "lessons": [{"type": "core", "title": "A reason", "concepts": ["link"], "exercises": [
+            {"type": "presentation", "id": "p", "presentation_concepts": ["link"],
+             "annotated_text": "I stayed [because](concept:link) it rained.", "explanation": "Give a reason."},
+            {"type": "utterance", "id": "u1", "annotated_text": "[Because I was tired](concept:link)."},
+            {"type": "utterance", "id": "u2", "annotated_text": "She left [because](concept:link) it was late."},
+        ]}],
+    })
+    target = {"ref": "concept:link", "text": "because", "skill": {"type": "clause_linking"}}
+    blind, _, key = preview_task_walkthrough(doc, [target]).partition("**Targets (")
+    assert "She left _____ it was late." in blind and "because" not in blind
+    assert "Practice `u2` · Projected blank · `She left _____ it was late.` → `because`" in key
+    assert "Which words would you hide" not in key
+
+
+def test_projection_with_a_visible_answer_is_flagged_and_kept_out_of_blind_review() -> None:
+    doc = TaskDocument.model_validate({
+        "task": "reason", "outcome": "Give a reason.",
+        "lessons": [{"type": "core", "title": "Reasons", "concepts": ["link"], "exercises": [
+            {"type": "utterance", "id": "u", "annotated_text": "I came [because](concept:link) you did, because we agreed."},
+        ]}],
+    })
+    target = {"ref": "concept:link", "text": "because", "skill": {"type": "clause_linking"}}
+    blind, _, key = preview_task_walkthrough(doc, [target]).partition("**Targets (")
+    assert "_____" not in blind
+    assert "This projection leaves the answer visible" in key.partition("## Core")[0]
 
 
 @pytest.mark.parametrize(
@@ -626,7 +657,9 @@ def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path
     md = preview_task_walkthrough(doc, targets, level="a1", inventory=inventory, analysis_store=store)
     assert "1 practice (1 transfer) · input: 0 · learner prod: 1" in md
     assert "Practice `corrected`" in md
-    assert md.count("I _____.") == 1
+    assert md.partition("**Targets (")[0].count("I _____.") == 1
+    assert "Practice `corrected` · Projected blank · `I _____.`" in md
+    assert md.partition("## Core")[2].count("I _____.") == 1
     other = preview_task_walkthrough(doc, targets, level="a2", inventory=inventory, analysis_store=store)
     assert "I _____." not in other
 
@@ -642,7 +675,9 @@ def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path
     ))
     pack_md = preview_vocab_pack_walkthrough(pack, targets, **kwargs)
     assert "Practice `original`" in pack_md
-    assert pack_md.count("I _____.") == 1
+    assert pack_md.partition("**Targets (")[0].count("I _____.") == 1
+    assert "Practice `original` · Projected blank · `I _____.`" in pack_md
+    assert pack_md.count("**Projected blank — reviewer only:**") == 1
     assert preview_task_walkthrough(doc, targets, **kwargs) == md
 
     # An explicit presentation and its verbatim echo must not obscure the

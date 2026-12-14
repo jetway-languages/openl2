@@ -1115,12 +1115,21 @@ def _format_surface_coverage_section(
         exercise, key, example = min(options, key=lambda row: (
             row[0].type == "presentation",
             _plain(row[0].text, row[0].annotated_text).strip().casefold() in introductions,
-            row[2].source == "analysis", row[2].visible_answer, row[2].whole_response,
+            row[2].visible_answer, row[2].whole_response, row[2].source == "analysis",
         ))
         origin = "Reuse presentation" if exercise.type == "presentation" else "Practice"
         if example.variable_answer:
-            sentence = _plain(exercise.text, exercise.annotated_text)
-            cue = f"Projected blank · `{sentence}`. Which words would you hide to test this target?"
+            # Use the same proposed mask as the exercise. Do not treat it as
+            # a fixed answer when comparing prompts shared by other targets.
+            if example.whole_response:
+                sentence = _plain(exercise.text, exercise.annotated_text)
+                cue = f"Projected blank · `{sentence}`. This projection hides every word. Try a smaller blank"
+            else:
+                cue = f"Projected blank · `{example.prompt}` → `{example.answer}`"
+                if example.visible_answer:
+                    cue += ". This projection leaves the answer visible"
+                elif example.prompt not in prompts:
+                    prompts.append(example.prompt)
         elif example.whole_response:
             cue = f"whole response `{example.answer}` needs a meaning cue or a partner turn"
         else:
