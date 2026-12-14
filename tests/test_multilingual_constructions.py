@@ -33,6 +33,8 @@ def test_french_question_literal_ignores_analyzer_hyphen_segmentation():
 @pytest.mark.parametrize("language,citation,sentence,head", [
     ("de", "die Lehrerin", "als Lehrerin", "Lehrerin"),
     ("fr", "le café", "un café", "café"),
+    ("es-mx", "el zapato", "un zapato", "zapato"),
+    ("fr", "l’eau", "une eau", "eau"),
 ])
 def test_nominal_article_omission_requires_an_explicit_bare_slot(language, citation, sentence, head):
     prefix = sentence.split()[0]
@@ -42,11 +44,34 @@ def test_nominal_article_omission_requires_an_explicit_bare_slot(language, citat
          "concepts": [{"id": "bare", "text": prefix + " <Noun, article=absent>"}, {"id": "full", "text": prefix + " <Noun>"}]},
     ])
     annotation = f"[{prefix} [{head}](concept:noun)](concept:bare)"
-    assert not validate_template(source, annotation).issues
+    result = validate_template(source, annotation)
+    assert not result.issues
+    assert "word_form_unchecked" not in {check.code for check in result.unchecked_checks}
+    assert "feature_unchecked" in {check.code for check in result.unchecked_checks}
     assert validate_template(source, f"[{head}](concept:noun)").issues
     assert validate_template(source, annotation.replace("concept:bare", "concept:full")).issues
     expected_ref = ProviderGraph(source).resolve_ref("bare")
     assert any(not c.issues and expected_ref in c.concept_refs for c in match_template(source, sentence).candidates)
+
+
+def test_substituted_article_checks_only_an_unchanged_citation_head():
+    source = inventory("fr", [
+        {"name": "Noun", "kind": "lexical", "concepts": [{"id": "book", "text": "un livre", "sense": "book", "pos": "noun"}]},
+        {"name": "Article", "kind": "skill", "skill": {"type": "function_words"}, "concepts": [{"id": "the", "text": "le"}]},
+    ])
+    analysis = LinguisticAnalysis.model_validate({"text": "Le livre", "tokens": [
+        {"text": "Le", "start": 0, "end": 2, "lemma": "le", "pos": "DET"},
+        {"text": "livre", "start": 3, "end": 8, "lemma": "livre", "pos": "NOUN"},
+    ]})
+    result = validate_template(source, "[[Le](concept:the) livre](concept:book)", analysis=analysis)
+    assert not result.issues
+    assert not result.unchecked_checks
+    unmarked = validate_template(source, "[Le livre](concept:book)", analysis=analysis)
+    assert "lexical_lemma_mismatch" in {issue.code for issue in unmarked.issues}
+
+    analysis.tokens[0].pos = None
+    unknown = validate_template(source, "[[Le](concept:the) livre](concept:book)", analysis=analysis)
+    assert "word_form_unchecked" in {check.code for check in unknown.unchecked_checks}
 
 
 def test_french_citation_noun_can_realize_a_licensed_regular_plural():
@@ -61,6 +86,9 @@ def test_french_citation_noun_can_realize_a_licensed_regular_plural():
     proposed = match_template(source, analysis.text, analysis=analysis)
     assert any(not c.issues and "plural" in c.annotated_text for c in proposed.candidates)
     assert validate_template(source, "[livres](concept:book)", analysis=analysis).issues
+    analysis.tokens[0].morphology.clear()
+    changed = validate_template(source, "[livres](concept:book)", analysis=analysis)
+    assert "word_form_unchecked" in {check.code for check in changed.unchecked_checks}
 
 
 def test_german_sharp_s_in_decomposition_preserves_the_literal_span():

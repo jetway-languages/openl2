@@ -1070,6 +1070,10 @@ def _validate_annotation(
                             )
                             issue("unlicensed_article_realization" if hidden_article else "lexical_span_mismatch",
                                   f"{ref}: expected a realization of {concept.text!r}, got {surface!r}", concept_ref=ref)
+                        elif omitted_article is not None and literal(citation[1], surface):
+                            # Only the citation article was removed. The noun itself
+                            # is an exact match, even without inflection evidence.
+                            form_checked = True
                         elif analysis:
                             # Compare each lexical part, using character offsets
                             # so analyzer tokenization cannot silently drop words.
@@ -1077,19 +1081,28 @@ def _validate_annotation(
                             # Collect child-annotated spans inside this lexical node (e.g. French
                             # '[[Mon](concept:mon) anniversaire](concept:un anniversaire)') so an explicitly
                             # substituted determiner is not compared against the dictionary citation article.
-                            child_det_starts: set[int] = set()
+                            child_det_ends: dict[int, int] = {}
                             if citation and any(not isinstance(ch, str) for ch in node.children):
                                 cpos = start
                                 for ch in node.children:
                                     if isinstance(ch, str):
                                         cpos += len(ch)
                                     else:
-                                        child_det_starts.add(cpos)
-                                        cpos += len(render_nodes(ch.children))
+                                        end = cpos + len(render_nodes(ch.children))
+                                        child_det_ends[cpos] = end
+                                        cpos = end
                             for tok_idx, (expected_token, realized) in enumerate(zip(expected_tokens, surface_tokens)):
-                                if tok_idx == 0 and citation and (start + realized.idx) in child_det_starts:
+                                left = start + realized.idx
+                                right = left + len(realized.text)
+                                fact = token_facts.get((left, right))
+                                if tok_idx == 0 and citation and left in child_det_ends:
+                                    # A separately annotated determiner can replace
+                                    # the citation article while leaving the head intact.
+                                    if (fact is not None and fact.pos_ == "DET"
+                                            and child_det_ends[left] == right
+                                            and literal(citation[1], surface[right - start:].lstrip())):
+                                        form_checked = True
                                     continue
-                                fact = token_facts.get((start + realized.idx, start + realized.idx + len(realized.text)))
                                 if len(surface_tokens) == 1 and fact is not None:
                                     form_checked = _has_inflection_evidence(fact.data, alternatives, getattr(concept, "pos", None))
                                 if (literal_key(expected_token.text) != literal_key(realized.text) and fact is not None
