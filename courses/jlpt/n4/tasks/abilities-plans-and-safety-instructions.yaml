@@ -1,5 +1,5 @@
 task: jlpt.n4.ja-jp.abilities-plans-and-safety-instructions
-outcome: Use a drill notice to correct a meeting place and decide what to take.
+outcome: Use a drill notice to correct a meeting place, explain a turn and decide what to take.
 level_outcome_refs:
 - abilities-plans-and-safety
 register: formal
@@ -67,9 +67,9 @@ lessons:
 - type: reading
   name: safety-drill-notice
   title: 明日の集合場所
-  instructions: You planned to meet at the station for a school safety drill. Check where to go, which road to avoid and whether you need water.
+  instructions: You planned to meet at the station for a school drill. Follow the new route, work out where to turn and check whether you need water.
   passage:
-    annotated_text: '[明日](concept:lex-ashita)[の](concept:ja-part-no)[朝](concept:lex-asa)、[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)[は](concept:ja-part-wa)[車](concept:lex-kuruma)[が](concept:ja-part-ga)[多い](concept:lex-ooi)[ので](concept:ja-link-node)、[危険](concept:lex-kiken)[です](concept:ja-copula-desu)。[駅](concept:lex-eki)[で](concept:ja-part-de)[は](concept:ja-part-wa)待た[ないでください](concept:ja-constr-naide-kudasai)。[九](concept:lex-kyuu)時[に](concept:ja-part-ni)[公園](concept:lex-kouen)[の](concept:ja-part-no)[門](concept:lex-mon)[に](concept:ja-part-ni)[来](concept:lex-kuru)[てください](concept:ja-constr-te-kudasai)。[学校](concept:lex-gakkou)[の](concept:ja-part-no)[前](concept:lex-mae)[の](concept:ja-part-no)[道](concept:lex-michi)[が](concept:ja-part-ga)[安全](concept:lex-anzen)[です](concept:ja-copula-desu)。[水](concept:lex-mizu)[は](concept:ja-part-wa)[公園](concept:lex-kouen)[に](concept:ja-part-ni)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)[ので](concept:ja-link-node)、[持っ](concept:lex-motsu)てこなくてもいい[です](concept:ja-copula-desu)。'
+    annotated_text: '[明日](concept:lex-ashita)[の](concept:ja-part-no)[朝](concept:lex-asa)、[駅](concept:lex-eki)[の](concept:ja-part-no)[前](concept:lex-mae)[は](concept:ja-part-wa)[車](concept:lex-kuruma)[が](concept:ja-part-ga)[多い](concept:lex-ooi)[ので](concept:ja-link-node)、[危険](concept:lex-kiken)[です](concept:ja-copula-desu)。[駅](concept:lex-eki)[で](concept:ja-part-de)[は](concept:ja-part-wa)待た[ないでください](concept:ja-constr-naide-kudasai)。[九](concept:lex-kyuu)時[に](concept:ja-part-ni)[公園](concept:lex-kouen)[の](concept:ja-part-no)[門](concept:lex-mon)[に](concept:ja-part-ni)[来](concept:lex-kuru)[てください](concept:ja-constr-te-kudasai)。[学校](concept:lex-gakkou)[の](concept:ja-part-no)[前](concept:lex-mae)[の](concept:ja-part-no)[道](concept:lex-michi)[が](concept:ja-part-ga)[安全](concept:lex-anzen)[です](concept:ja-copula-desu)。「[止まれ](concept:ja-verb-imperative)」の標識[で](concept:ja-part-de)[右](concept:lex-migi)[に](concept:ja-part-ni)[曲がっ](concept:lex-magaru)[てください](concept:ja-constr-te-kudasai)。[水](concept:lex-mizu)[は](concept:ja-part-wa)[公園](concept:lex-kouen)[に](concept:ja-part-ni)[あり](concept:lex-aru)[ます](concept:ja-verb-masu)[ので](concept:ja-link-node)、[持っ](concept:lex-motsu)てこなくてもいい[です](concept:ja-copula-desu)。'
     concept_occurrences: []
   questions:
   - question_language: instruction
@@ -99,12 +99,21 @@ lessons:
     reference_answer:
       text: No. Water is available at the park.
       concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: safety-drill-notice-q3-choice
+    question:
+      text: What should you do at the sign and which way should you turn?
+      concept_occurrences: []
+    reference_answer:
+      text: Stop, then turn right.
+      concept_occurrences: []
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: 駅の前で待ちますか
-    setting: Your classmate missed the notice. Correct their plan, give the meeting time and place and answer their question about water.
+    setting: Your classmate missed the notice. Correct the meeting place, give the time and tell them which way to turn at the stop sign. Answer their question about water.
     turns:
     - role: classmate
       text: 明日は駅の前ですね。
@@ -118,6 +127,10 @@ lessons:
     - role: learner
       expect: 朝九時です。
       expect_annotated_text: '[朝](concept:lex-asa)[九](concept:lex-kyuu)時[です](concept:ja-copula-desu)。'
+    - role: classmate
+      annotated_text: 「[止まれ](concept:ja-verb-imperative)」の標識[で](concept:ja-part-de)、[左](concept:lex-hidari)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。
+    - role: learner
+      expect_annotated_text: いいえ、[右](concept:lex-migi)[に](concept:ja-part-ni)[曲がっ](concept:lex-magaru)[てください](concept:ja-constr-te-kudasai)。
     - role: classmate
       text: 水は持っていきますか。
       annotated_text: '[水](concept:lex-mizu)[は](concept:ja-part-wa)持っていきます[か](concept:ja-part-ka)。'
