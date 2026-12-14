@@ -54,6 +54,15 @@ you’re reviewing. This read-only check uses the saved analysis for each
 exercise and reports the pack, exercise and sentence when a check fails
 or the evidence is incomplete. It exits with a nonzero status in either case.
 
+The pack walkthrough includes linguistic evidence for each exercise with
+a stable ID in `context.annotation_reviews`. To correct a reading in just one
+example, use `get_text_analysis_state` with the level, `lesson_type` set to
+`vocab_pack`, the full `pack_id` and the `exercise_id`. Save the reviewed
+analysis and your reason with `apply_text_analysis_correction`. To change
+the sentence and its analysis together, stage the pack edit first, then
+`prepare_refactor_analysis`, and preview both handles together. Read the
+resulting exercise again before renewing its audit.
+
 Check what the annotation actually claims. For example, “My brother has
 short hair” is natural English. A pattern that explicitly expects “he has”,
 “she has” or “it has” cannot account for “My brother has”. Check the other

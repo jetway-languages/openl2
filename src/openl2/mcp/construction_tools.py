@@ -323,7 +323,8 @@ def get_material_annotation_candidates(
         analysis = preview.analysis
         diagnostics.extend(preview.diagnostics)
     analysis = interpreted_analysis(inventory.language, analysis)
-    available = material.available_concept_refs if material else None
+    scheduled = material if material and not address.pack_id else None
+    available = scheduled.available_concept_refs if scheduled else None
     if material is None and teaching_context == "end_of_level":
         progress = build_session(course_progress)(workspace, through_level=workspace.focus)
         end_level = next(row for row in progress.levels if row.level == workspace.focus)
@@ -336,7 +337,7 @@ def get_material_annotation_candidates(
             text,
             level=workspace.focus, validation_closure=context.validation_closure,
             analysis=analysis,
-            prepared=material.available_concept_refs | material.presentation_target_refs if material else available,
+            prepared=scheduled.available_concept_refs | scheduled.presentation_target_refs if scheduled else available,
             required=material.presentation_target_refs if material else None,
             previously_taught=available,
             concept_occurrences=material.occurrences if material else (),
@@ -351,13 +352,13 @@ def get_material_annotation_candidates(
         reject_stale_analysis(result.proposals)
     if material:
         result.material_address = address
-        if address.lesson_type == "core":
+        if address.lesson_type in {"core", "vocab_pack"}:
             result.exercise = TypeAdapter(TaskExercise).validate_python(material.content)
         result.task_outcome = material.task_outcome
         result.lesson_title = material.lesson_title
         result.prepared = sorted(material.available_concept_refs)
         result.focus = sorted(material.presentation_target_refs)
-        result.teaching = material.teaching
+        result.teaching = scheduled.teaching if scheduled else None
         result.selected = AnalysisStore(workspace.course_dir).selection(address)
         result.authored_annotation = material.content.get(address.field)
         result.selection_receipt_current = bool(
@@ -526,6 +527,8 @@ def apply_choose_addressed_material_annotation(
     workspace = resolve_course(course, level, track=track)
     if address.level != workspace.focus:
         raise ValueError("Text location level differs from requested level")
+    if address.pack_id:
+        raise ValueError("Use prepare_refactor_vocab_packs for vocabulary exercise annotation edits")
     changed = workspace.apply(ChooseMaterialDerivationOp(
         task_id=address.task_id, lesson_type=address.lesson_type, exercise_id=address.exercise_id,
         annotated_text=annotated_text, expected_content_hash=expected_content_hash,

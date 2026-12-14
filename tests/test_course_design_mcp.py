@@ -85,6 +85,9 @@ from openl2.mcp.course_design import (
     validate_task_prerequisites,
 )
 from openl2.courses import audit_changes, audit_checks
+from openl2.courses.analysis_store import TextLocation
+from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
+from openl2.mcp.construction_tools import apply_text_analysis_correction, get_text_analysis_state
 from openl2.courses import task_material_annotation
 from openl2.courses.workspace import CourseWorkspace
 
@@ -311,7 +314,6 @@ def make_valid_level(tmp_path: Path) -> Path:
     # The vocabulary drill contains separate one-word utterances. Its source
     # analysis records each sentence root, so the publication fixture is closed.
     from openl2.courses.analysis_store import AnalysisStore
-    from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
     for words in (["Hello", "Hello"], ["Morning", "Afternoon"], ["Morning", "Afternoon", "Evening"]):
         surface = ". ".join(words) + "."
         tokens = []
@@ -6018,6 +6020,59 @@ def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: P
     assert result["ok"], result
     assert not pack_path.exists()
     assert yaml.safe_load((level_dir / "tasks.yaml").read_text())["tasks"][-1] == destination
+
+
+def test_pack_analysis_is_scoped_to_the_exercise_and_invalidates_its_audit(tmp_path: Path) -> None:
+    level = make_valid_level(tmp_path)
+    options = {"course": COURSE, "level": LEVEL, "track": TRACK}
+    pack = {
+        "pack": "times", "title": "Other times", "topic": "Times of day", "category": "topical",
+        "after_task": "cefr.a1.en.greet", "concepts": ["morning"],
+        "exercises": [
+            {"id": key, "type": "utterance", "annotated_text": "[Morning](concept:morning)."}
+            for key in ("first", "second")
+        ],
+    }
+    (level / "vocab_packs").mkdir(exist_ok=True)
+    (level / "vocab_packs" / "times.yaml").write_text(yaml.safe_dump(pack))
+    (level / "vocab_packs.yaml").write_text("vocab_packs: [times]\n")
+    ws = course_design._resolve_course(COURSE, LEVEL, track=TRACK)
+    address = TextLocation.for_pack(LEVEL, "times", "first")
+    before = get_text_analysis_state(**options, location=address)
+    assert before.text == "Morning."
+    check_id = audit_checks.vocab_pack_check_id(LEVEL, "times")
+    original = audit_checks.prepare_audit_check(ws, check_id)
+    analysis = LinguisticAnalysis(text="Morning.", tokens=[
+        AnalysisToken(text="Morning", lemma="morning", start=0, end=7, pos="NOUN", dependency="root", head_start=0),
+        AnalysisToken(text=".", start=7, end=8, pos="PUNCT", dependency="punct", head_start=0),
+    ])
+    op = {"op": "set_text_analysis", "location": address.model_dump(exclude_none=True),
+          "reason": "This example names a time of day.", "analysis": analysis.model_dump()}
+    batch = course_design.prepare_refactor_analysis(**options, operations=[op])
+    preview = course_design.apply_refactor_batch(**options, batch_ids=[batch["batch_id"]])
+    assert preview["ok"], preview
+    assert get_text_analysis_state(**options, location=address).facts == before.facts
+    result = course_design.apply_refactor_batch(
+        **options, batch_ids=[batch["batch_id"]], mode="apply", preview_token=preview["preview_token"],
+    )
+    assert result["ok"], result
+    after = get_text_analysis_state(**options, location=address)
+    assert after.facts.source == "correction"
+    assert after.facts.analysis == analysis
+    revised = audit_checks.prepare_audit_check(ws, check_id)
+    assert revised.revision != original.revision
+    reviews = revised.content.context["annotation_reviews"]
+    assert reviews["first"]["facts"][0]["lemma"] == "morning"
+    assert reviews["second"] == original.content.context["annotation_reviews"]["second"]
+    with pytest.raises(ValueError, match="missing or ambiguous"):
+        get_text_analysis_state(**options, location=TextLocation.for_pack(LEVEL, "times", "missing"))
+    with pytest.raises(ValueError, match="pack_id"):
+        TextLocation(level=LEVEL, task_id="greet", pack_id="times", lesson_type="core", exercise_id="first")
+    apply_text_analysis_correction(
+        **options, location=address, analysis=None, reason="Clear the reviewed example",
+        expected_content_hash=after.content_hash, expected_analysis_revision=after.facts.analysis_revision,
+    )
+    assert audit_checks.prepare_audit_check(ws, check_id).revision == original.revision
 
 
 def test_vocab_pack_edits_preserve_explicit_occurrences(tmp_path: Path) -> None:

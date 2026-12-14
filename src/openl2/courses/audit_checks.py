@@ -275,7 +275,7 @@ def _vocab_pack_object(
             "targets": targets,
             "exercises": [ex.model_dump(mode="json", exclude_none=True) for ex in pack.exercises],
         },
-        review_markdown=preview_vocab_pack_walkthrough(pack, targets, inventory=inventory, analysis_store=analysis_store),
+        review_markdown=preview_vocab_pack_walkthrough(pack, targets, inventory=inventory, analysis_store=analysis_store, level=level),
     )
 
 
@@ -945,16 +945,22 @@ def _content_for_check(
 
     if kind == "vocab_pack" and len(parts) == 3:
         level, pack_id = _decode(parts[1]), _decode(parts[2])
-        packs = _vocab_pack_documents(course, level)
+        session = material_session(level)
         try:
-            pack_doc = next(item for item in packs if item.pack == pack_id)
-        except StopIteration as exc:
+            pack_doc = session.packs[pack_id]
+        except KeyError as exc:
             raise KeyError(f"Unknown Vocab Pack {pack_id!r} in {level!r}") from exc
         analysis_store = AnalysisStore(course.course_dir)
         return "vocab_pack", AuditCheckContent(
             language=language,
             objects=[_vocab_pack_object(level, pack_doc, inventory, analysis_store=analysis_store)],
-            context={"level": level},
+            context={
+                "level": level,
+                "annotation_reviews": {
+                    ex.id: text_review_context(course, TextLocation.for_pack(level, pack_id, ex.id), _session=session)
+                    for ex in pack_doc.exercises if ex.id
+                },
+            },
         )
 
     raise KeyError(f"Unknown audit check {check_id!r}")

@@ -40,7 +40,8 @@ def _key(label: str, value) -> str:
 class TextLocation(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     level: str
-    task_id: str
+    task_id: str = ""
+    pack_id: str | None = Field(default=None, exclude_if=lambda value: value is None)
     lesson_type: str
     exercise_id: str = ""
     lesson_name: str = ""
@@ -48,6 +49,23 @@ class TextLocation(BaseModel):
     block_id: str | None = None
     cue_id: str | None = None
     turn_index: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def _material_owner(self) -> TextLocation:
+        if self.lesson_type == "vocab_pack":
+            if self.task_id or not (self.pack_id or "").strip() or self.lesson_name:
+                raise ValueError("Use a pack_id without a task or lesson name for a vocabulary exercise")
+            if self.field != "annotated_text" or any(
+                value is not None for value in (self.cue_id, self.block_id, self.turn_index)
+            ):
+                raise ValueError("Vocabulary packs use exercise_id and annotated_text")
+        elif self.pack_id is not None or not self.task_id.strip():
+            raise ValueError("Use a task_id without a pack_id for lesson material")
+        return self
+
+    @classmethod
+    def for_pack(cls, level: str, pack_id: str, exercise_id: str = "") -> TextLocation:
+        return cls(level=level, pack_id=pack_id, lesson_type="vocab_pack", exercise_id=exercise_id)
 
     def key(self) -> str:
         # Existing exercise sidecars retain their exact keys.
@@ -59,7 +77,7 @@ class TextLocation(BaseModel):
         if self.turn_index is not None:
             payload["turn_index"] = self.turn_index
         label = self.exercise_id or self.cue_id or self.block_id or ("turn-" + str(self.turn_index))
-        return _key(self.task_id + "-" + label, payload)
+        return _key((self.pack_id or self.task_id) + "-" + label, payload)
 
 
 def address_for_material(level, task_id, lesson, field, container, exercise_id="") -> TextLocation:
@@ -156,7 +174,7 @@ class AnalysisResolution(BaseModel):
 def _location_sort_key(loc: TextLocation) -> tuple:
     return (
         loc.level,
-        loc.task_id,
+        loc.pack_id or loc.task_id,
         loc.lesson_type,
         loc.lesson_name,
         loc.exercise_id,

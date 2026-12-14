@@ -1337,7 +1337,8 @@ def level_check_pack_annotations(path: Path) -> None:
             if not pair.annotated_text:
                 problems.append("Missing annotation")
             if not problems:
-                facts = store.resolve(context.language, pair.plain_text, legacy=exercise.analysis)
+                address = TextLocation.for_pack(context.level, pack.pack_id, exercise.id) if exercise.id else None
+                facts = store.resolve(context.language, pair.plain_text, address, legacy=exercise.analysis)
                 problems.extend(facts.diagnostics)
                 if facts.analysis:
                     result = validate_annotation(

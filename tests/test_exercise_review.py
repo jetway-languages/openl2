@@ -629,3 +629,18 @@ def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path
     assert md.count("I _____.") == 1
     other = preview_task_walkthrough(doc, targets, level="a2", inventory=inventory, analysis_store=store)
     assert "I _____." not in other
+
+    pack = VocabPackDocument.model_validate({
+        "pack": doc.task, "title": "Agreement", "topic": "Agreeing", "category": "topical",
+        "after_task": doc.task, "concepts": [{"ref": ref}], "exercises": doc.lessons[0].exercises,
+    })
+    kwargs = dict(level="a1", inventory=inventory, analysis_store=store)
+    assert "I _____." not in preview_vocab_pack_walkthrough(pack, targets, **kwargs)
+    store.save_correction(CorrectionRecord(
+        language="en", address=TextLocation.for_pack("a1", pack.pack, "original"),
+        analysis=correct, reason="The subject is a pronoun",
+    ))
+    pack_md = preview_vocab_pack_walkthrough(pack, targets, **kwargs)
+    assert "Practice `original`" in pack_md
+    assert pack_md.count("I _____.") == 1
+    assert preview_task_walkthrough(doc, targets, **kwargs) == md

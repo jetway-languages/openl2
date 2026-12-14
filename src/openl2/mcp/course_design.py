@@ -5815,7 +5815,9 @@ def _compile_refactor_batch_operations(
         elif isinstance(item, BatchSetTextAnalysisInput):
             if item.location.level != workspace.focus:
                 raise ValueError("Text location level differs from the refactor level")
-            location = item.location.model_copy(update={"task_id": canonical(item.location.task_id)})
+            location = item.location
+            if not location.pack_id:
+                location = location.model_copy(update={"task_id": canonical(location.task_id)})
             operations.append(SetRefactorTextAnalysisOp(location, item.analysis, item.reason))
         elif isinstance(item, BatchSetExerciseOccurrencesInput):
             address = batch_address(item.lesson)

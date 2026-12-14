@@ -192,6 +192,7 @@ def build_exercise_preview_context(
     language: str | None = None,
     level: str = "",
     task_id: str = "",
+    pack_id: str = "",
 ) -> ExercisePreviewContext:
     resolve_ref = _build_ref_resolver(inventory)
     catalog, ud_refs, skill_defs, decomp_children = _inventory_catalog(inventory, resolve_ref)
@@ -217,6 +218,11 @@ def build_exercise_preview_context(
             if ref not in explanations:
                 explanations[ref] = exercise.explanation
                 explanation_ids[ref] = ex_id
+    location = None
+    if level and pack_id:
+        location = TextLocation.for_pack(level, pack_id)
+    elif level and task_id:
+        location = TextLocation(level=level, task_id=task_id, lesson_type="core")
     return ExercisePreviewContext(
         focus_targets=focus_targets,
         catalog=catalog,
@@ -228,7 +234,7 @@ def build_exercise_preview_context(
         decomposition_children=decomp_children,
         analysis_store=analysis_store,
         language=resolved_lang,
-        location=TextLocation(level=level, task_id=task_id, lesson_type="core") if level and task_id else None,
+        location=location,
         resolve_ref=resolve_ref,
     )
 
@@ -1172,11 +1178,14 @@ def preview_vocab_pack_walkthrough(
     *,
     inventory: TargetCourseInventory | None = None,
     analysis_store: AnalysisStore | None = None,
+    level: str = "",
 ) -> str:
     """Render a complete learner-facing Vocab Pack walkthrough as Markdown."""
     context = build_exercise_preview_context(
         targets,
         pack.exercises,
+        level=level,
+        pack_id=pack.pack,
         inventory=inventory,
         analysis_store=analysis_store,
     )

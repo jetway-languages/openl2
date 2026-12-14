@@ -19,6 +19,7 @@ from .repository import LevelRepository
 from .task_files import TaskSource, task_document_payload
 from .task_material_text import parse_annotated_text, render_nodes
 from .teaching_plan import MaterialTeachingEvidence, MaterialTeachingState, exercise_source_key
+from .vocab_packs import VocabPackDocument
 
 
 @dataclass
@@ -52,6 +53,11 @@ class TextContextSession:
     provider_revisions: dict[str, str] = field(default_factory=dict)
     compiler_cache: CompilerCache | None = None
     include_preparation: bool = True
+
+    @cached_property
+    def packs(self) -> dict[str, VocabPackDocument]:
+        sources = LevelRepository(self.context.level_dir).load_level_vocab_packs()
+        return {source.pack_id: source.document for source in sources.packs}
 
     @cached_property
     def teaching_plans(self):
@@ -136,6 +142,22 @@ def text_context(course, address: TextLocation, *, _session=None, _include_prepa
     context = session.context
     if context.level != address.level:
         raise ValueError("Material address differs from inspection session level")
+    if address.pack_id is not None:
+        pack = session.packs.get(address.pack_id)
+        if pack is None:
+            raise ValueError(f"Unknown vocabulary pack {address.pack_id!r}")
+        matches = [e for e in pack.exercises if e.id and e.id == address.exercise_id]
+        if len(matches) != 1:
+            raise ValueError("Vocabulary exercise ID is missing or ambiguous")
+        item = matches[0]
+        text = item.text or render_nodes(parse_annotated_text(item.annotated_text or ""))
+        facts = AnalysisStore(course.course_dir).resolve(context.language, text, address, item.analysis)
+        focus = frozenset(item.presentation_concepts if item.type == "presentation" else ())
+        state = MaterialTeachingState(frozenset(), focus, focus)
+        return TextContext(
+            address, text, item.model_dump(mode="json", exclude_none=True), [], set(), set(focus),
+            facts, pack.topic, pack.title, state.evidence,
+        )
     source = session.sources.get(address.task_id)
     if source is None:
         raise ValueError("Unknown material task")
@@ -244,9 +266,11 @@ def text_review_context(course, address: TextLocation, *, _session=None) -> dict
             validation_closure=session.context.validation_closure,
             level=address.level,
             analysis=material.linguistic_analysis.analysis,
-            prepared=material.available_concept_refs | material.presentation_target_refs,
-            required=material.presentation_target_refs,
-            previously_taught=material.available_concept_refs,
+            # Packs are optional. Their availability is checked against the
+            # unlock task by the pack validator, outside the lesson schedule.
+            prepared=None if address.pack_id else material.available_concept_refs | material.presentation_target_refs,
+            required=None if address.pack_id else material.presentation_target_refs,
+            previously_taught=None if address.pack_id else material.available_concept_refs,
             concept_occurrences=material.occurrences,
             _matcher=session.matcher(material.linguistic_analysis),
         )
@@ -315,7 +339,7 @@ def text_review_context(course, address: TextLocation, *, _session=None) -> dict
         "unchecked": (result.unchecked if result else []) + material.linguistic_analysis.diagnostics,
         "validation_issues": validation_issues,
         "focus": sorted(material.presentation_target_refs),
-        "teaching": material.teaching.model_dump(mode="json"),
+        "teaching": None if address.pack_id else material.teaching.model_dump(mode="json"),
         "previously_taught": sorted(material.available_concept_refs & relevant_preparation),
         "concepts": concepts,
         "provider_sets": groups,

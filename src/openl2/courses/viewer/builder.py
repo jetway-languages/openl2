@@ -874,6 +874,7 @@ def build_snapshot(path: Path | str, *, include_validation=True, include_evidenc
                 [{"ref": target.ref} for target in vp_doc.concepts], vp_doc.exercises,
                 inventory=contexts[level_name].target_inventory,
                 analysis_store=analysis_store,
+                level=level_name, pack_id=vp_doc.pack,
             )
             vp_exercises = _material_exercise_nodes(
                 {

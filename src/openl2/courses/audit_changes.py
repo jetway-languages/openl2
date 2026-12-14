@@ -234,6 +234,9 @@ def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") ->
         address = operation.address
         if operation.prediction:
             checks["task"] = set(audit_checks.check_ids_for_scope(course, "task"))
+            checks["vocab_pack"] = set(audit_checks.check_ids_for_scope(course, "vocab_pack"))
+        elif address.pack_id:
+            checks = {"vocab_pack": {audit_checks.vocab_pack_check_id(address.level, address.pack_id)}}
         else:
             checks = {"task": {audit_checks.task_check_id(address.level, address.task_id)}}
         return checks

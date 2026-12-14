@@ -1439,7 +1439,7 @@ class SetRefactorTextAnalysisOp(Operation):
         return cls(TextLocation.model_validate(args["address"]), LinguisticAnalysis.model_validate(args["analysis"]), args["reason"])
 
     def describe(self):
-        return f"set_refactor_text_analysis: {self.address.task_id}/{self.address.exercise_id or self.address.lesson_type}"
+        return f"set_refactor_text_analysis: {self.address.pack_id or self.address.task_id}/{self.address.exercise_id or self.address.lesson_type}"
 
     def _context(self, course):
         # Analysis edits do not change source. Share source-derived lookup data
@@ -1516,7 +1516,7 @@ class SaveMaterialAnalysisOp(Operation):
         )
 
     def describe(self):
-        return f"save_material_analysis: {self.address.task_id}/{self.address.exercise_id}"
+        return f"save_material_analysis: {self.address.pack_id or self.address.task_id}/{self.address.exercise_id}"
 
     def _context(self, course):
         if course_authoring_content_hash(course.course_dir) != self.expected_content_hash:
