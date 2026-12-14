@@ -90,7 +90,8 @@ concept_sets:
     pattern: head -[case|mark|advmod]-> p
     head: <NOUN|PROPN|PRON|NUM|VERB|ADJ>
     p: だけ
-    practice: [p]
+    practice:
+    - p
   - id: ja-part-shika
     text: しか
     sense: 否定語と結びついてそれ以外にはないという限定を表す副助詞
@@ -102,14 +103,16 @@ concept_sets:
     head: <NOUN|PROPN|PRON|NUM>
     p: しか
     neg: ない/なかっ/なく/なけれ/ぬ/ず/ん
-    practice: [p]
+    practice:
+    - p
   - id: ja-part-bakari
     text: ばかり
     sense: そればかり繰り返すことや、動作直後であることを表す副助詞
     pattern: head -[case|mark|aux]-> p
     head: <NOUN|PROPN|PRON|VERB|NUM>
     p: ばかり
-    practice: [p]
+    practice:
+    - p
   - id: ja-part-hodo
     text: ほど
     sense: おおよその程度や比較の基準を示す副助詞
@@ -138,7 +141,12 @@ concept_sets:
   - id: ja-part-ka
     text: か
     sense: 文末に付いて疑問文を作る終助詞
-    construction: ja-jp.sentence-final-particle
+    pattern: pred -[mark|discourse]-> p
+    practice:
+    - p
+    slots:
+      predicate: pred
+    pred: <VERB|ADJ|NOUN|AUX|PROPN|PRON|NUM|ADV>
     p: か
   - id: ja-part-ne
     text: ね

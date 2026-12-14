@@ -10,12 +10,13 @@ concept_sets:
     text: 名詞・形容詞＋です
     sense: 名詞やな形容詞に付いて丁寧な断定を表す助動詞
     pattern: pred -[cop|aux]-> cop
-    pred: <NOUN|PROPN|PRON|ADJ|NUM>
-    cop: です/でし
-    display_text: <名詞・形容詞>です
-    practice: [cop]
+    practice:
+    - cop
     slots:
       名詞・形容詞: pred
+    pred: <NOUN|PROPN|PRON|ADJ|NUM|ADV>
+    cop: です/でし
+    display_text: <名詞・形容詞>です
   - id: ja-verb-masu
     text: 動詞連用形＋ます
     sense: 動詞に付いて丁寧な現在・未来・過去・否定を表す助動詞
@@ -49,7 +50,8 @@ concept_sets:
     pred: <NOUN|PROPN|PRON|ADJ>
     cop: だ/だっ/で/な
     display_text: <名詞・な形容詞>だ／である
-    practice: [cop]
+    practice:
+    - cop
     slots:
       名詞・な形容詞: pred
   - id: ja-neg-nai
@@ -59,7 +61,9 @@ concept_sets:
     head: <VERB|ADJ|AUX>
     neg: ない/なかっ/なく/なけれ/ぬ/ず/ん
     display_text: <動詞未然形・形容詞>ない
-    practice: [head, neg]
+    practice:
+    - head
+    - neg
     slots:
       動詞未然形・形容詞: head
   - id: ja-past-ta
@@ -69,7 +73,9 @@ concept_sets:
     head: <VERB|ADJ|AUX>
     past: た/だ
     display_text: <動詞・形容詞>た
-    practice: [head, past]
+    practice:
+    - head
+    - past
     slots:
       動詞・形容詞: head
   - id: ja-i-adj-conj
@@ -83,7 +89,10 @@ concept_sets:
     neg: ない/なかっ
     past: た
     display_text: <い形容詞語幹>くない／かった
-    practice: [adj, neg, past]
+    practice:
+    - adj
+    - neg
+    - past
     slots:
       い形容詞語幹: adj
   - id: ja-na-adj-mod
@@ -93,7 +102,9 @@ concept_sets:
     adj: <ADJ, adj_class=na_adj>
     na: な/だ
     noun: <NOUN|PROPN>
-    practice: [adj, na]
+    practice:
+    - adj
+    - na
     slots:
       名詞: noun
     examples:
@@ -115,7 +126,9 @@ concept_sets:
     verb: <VERB>
     te: て/で
     display_text: <動詞>て／で
-    practice: [verb, te]
+    practice:
+    - verb
+    - te
     slots:
       動詞: verb
   - id: ja-verb-potential
@@ -129,7 +142,9 @@ concept_sets:
     verb: <VERB|AUX>
     vol: う/よう
     display_text: <動詞>よう／おう
-    practice: [verb, vol]
+    practice:
+    - verb
+    - vol
     slots:
       動詞: verb
   - id: ja-verb-imperative
@@ -150,7 +165,9 @@ concept_sets:
     verb: <VERB>
     pas: れる/れ/られる/られ
     display_text: <動詞未然形>れる／られる
-    practice: [verb, pas]
+    practice:
+    - verb
+    - pas
     slots:
       動詞未然形: verb
   - id: ja-causative
@@ -160,7 +177,9 @@ concept_sets:
     verb: <VERB>
     caus: せる/せ/させる/させ
     display_text: <動詞未然形>せる／させる
-    practice: [verb, caus]
+    practice:
+    - verb
+    - caus
     slots:
       動詞未然形: verb
   - id: ja-causative-passive
@@ -171,7 +190,10 @@ concept_sets:
     caus: せ/させ
     pas: れる/れ/られる/られ
     display_text: <動詞未然形>させられる
-    practice: [verb, caus, pas]
+    practice:
+    - verb
+    - caus
+    - pas
     slots:
       動詞未然形: verb
 - name: 条件形（ば・たら・なら・と）
@@ -188,7 +210,9 @@ concept_sets:
     pred: <VERB|ADJ|NOUN>
     tara: たら/だら
     display_text: <動詞・形容詞・名詞>たら
-    practice: [pred, tara]
+    practice:
+    - pred
+    - tara
     slots:
       動詞・形容詞・名詞: pred
   - id: ja-cond-ba
@@ -198,7 +222,9 @@ concept_sets:
     pred: <VERB|ADJ>
     ba: ば
     display_text: <動詞仮定形・形容詞>ば
-    practice: [pred, ba]
+    practice:
+    - pred
+    - ba
     slots:
       動詞仮定形・形容詞: pred
   - id: ja-cond-nara
@@ -208,7 +234,8 @@ concept_sets:
     pred: <NOUN|VERB|ADJ>
     nara: なら
     display_text: <名詞・普通形>なら
-    practice: [nara]
+    practice:
+    - nara
     slots:
       名詞・普通形: pred
   - id: ja-cond-to
@@ -218,7 +245,8 @@ concept_sets:
     pred: <VERB|ADJ>
     to: と
     display_text: <節>と
-    practice: [to]
+    practice:
+    - to
     slots:
       節: pred
 - name: 敬語（尊敬語・謙譲語）
@@ -237,7 +265,11 @@ concept_sets:
     pref: お/ご
     ni: に
     display_text: お<動詞連用形>になる
-    practice: [pref, stem, ni, naru]
+    practice:
+    - pref
+    - stem
+    - ni
+    - naru
     slots:
       動詞連用形: stem
   - id: ja-keigo-kenjougo
@@ -254,6 +286,11 @@ concept_sets:
     suru: し/する/さ
     o_verb: お送り/お返し
     display_text: お<動詞連用形>する／いたす
-    practice: [pref, verb, suru, itasu, o_verb]
+    practice:
+    - pref
+    - verb
+    - suru
+    - itasu
+    - o_verb
     slots:
       動詞連用形: verb
