@@ -4,11 +4,11 @@ The sample starts at 5a785b8 with 12 tasks, four optional packs, 17 review packe
 
 The OpenL2 walkthroughs in `.openl2/english-b1/baseline` show a second problem. Several of the last four conversations force the speakers to say virtually every Core word. The training example asks whether a case is a better choice at a hotel. The lexical practice can carry the vocabulary. The partners need different reasons for wanting to hold the training in different places.
 
-## Review queue
+## Review plan
 
 - 1–3 and 11. Repair the bill explanation, event handoff, delayed train and training decision. Add a message for the team.
 - 4–8. Repair the two timelines, compare like rooms, let the visitor tell a story and give the late colleague a source to report.
-- 9–10 and 12. Check dates against a real notice, make the street restriction specific and compare hospital journeys.
+- 9–10 and 12. Check dates against a library notice, make the street restriction specific and compare hospital journeys.
 - Check the four packs against compulsory practice and move general verbs into relevant tasks.
 - Review the rendered revisions, check alternative decisions, verify saved records and run strict validation. Scope is the existing sample. Full B1 coverage remains unassessed.
 
@@ -22,7 +22,7 @@ The original HYP-8 and HYP-10 repeated dinner with almost interchangeable time l
 
 Checked tasks 4–8 in `.openl2/english-b1/v2/b1`. The conversation at the café now distinguishes working at home from arriving for coffee. The meeting update stays on a single preparation timeline. In the room comparison, choosing the larger room raises a practical question about the bags. An absent friend with two suitcases still needs advice, whichever room the partners choose. Nora can hear about a real or imagined destination and decide if she would enjoy it.
 
-The late colleague now needs information from a recorded message. The source distinguishes today’s list, tomorrow’s meeting and permission for both colleagues to work from home. The answer to the permission question illustrates “let us work” after a separate Core introduction and practice. Follow up the wording of the deduction about waiting in the final review.
+The late colleague now needs information from a recorded message. The source distinguishes today’s list, tomorrow’s meeting and permission for both colleagues to work from home. The answer to the permission question illustrates “let us work” after a separate Core introduction and practice. The final check below looks at the deduction about waiting.
 
 ## A2 handoff
 
@@ -34,7 +34,7 @@ The late colleague now needs information from a recorded message. The source dis
 | A2 90–92 interpret notices and pass on relevant details | 9 must distinguish Monday from Saturday and compare the new notice with an older source | 10 explains an exception to a restriction and negotiates a change |
 | A2 82 writes about an unexpected event | 4 distinguishes a former routine from this morning, 7 describes a stay and a surprise in a personal letter | 11 uses a previous experience to justify a practical recommendation |
 
-Both the voice and text route include fixed tasks. The recording, library notice and letters test different demands on the learner. On the text route a partner interaction can be completed without speaking. No course record shows which medium a learner chose or whether they mastered it.
+Both the voice and text routes include fixed tasks. The recording, library notice and letters test different demands on the learner. On the text route a partner interaction can be completed without speaking. No course record shows which medium a learner chose or whether they mastered it.
 
 ## Core and optional practice
 
@@ -86,3 +86,20 @@ These concerns belong to the shared inventory. The individual exercises have sta
 ## Later practice
 
 Nine changes bring the earlier forms into tasks 9–12 without adding new targets. A learner who has just learned *information* sees “I haven’t received the _____ yet.” That revisits *receive* and *yet* from 5. The example with Ben in 12 uses the conditional from 3 to compare journeys. “If you studied here, you could walk to the hospital in ten minutes.” The learner can make the same point with a simpler sentence.
+
+## A2 overlap and final practice checks
+
+The two levels both taught *before* and *after* with the *-ing* form. The sample now extends this to *without*. For ACT-2, “sans payer” gives a meaning cue for “He left the restaurant _____ the bill.” This also brings the restaurant bill from 1 back in 7.
+
+A2 taught how to relay a message that is still current. In B1, REP-5 explains why the meeting is now in the past. REP-6 in the new OpenL2 walkthrough asks for both *said* and *was late*. The old projection supplied *was* and asked only for *said* and *late*.
+
+The final checks used the OpenL2 walkthroughs under `.openl2/english-b1/final`.
+
+- The sample has 12 Core lessons, 12 open Role Plays, three writing tasks, a listening script for a manager’s message and a written notice. Tasks 8 and 9 provide the only dedicated examples of listening and reading respectively. Each of the eight level outcomes has an opportunity for practice. This sample alone cannot establish readiness to exit B1.
+- Every one of the 74 Core targets has an explicit link in both a presentation and a different utterance. The 74 practice sentences include 39 vocabulary items with authored blanks and 35 patterns with projected blanks. An especially important case for a later application check is BILL-6. The projected words *why* and *different* still leave the word order visible.
+- Of those 74 targets, 14 appear in a later Core utterance and another four appear in later dialogue examples or partner turns. This counts distinct IDs in the course review’s practice fields. Open answers, presentations and app-scheduled reviews are outside the count.
+- All 239 task annotation review entries had linguistic evidence and no unchecked items or issues. All 32 exercises across 16 optional targets passed the separate pack check. The combined total remains 180 exercises.
+
+The recheck covered 638 current records relevant to B1. I submitted 128 fresh judgments including the 12 task walkthroughs, the three packs, the level, the course and 111 inventory checks. All 20 original findings are closed. The five shared Skill warnings above are new. The retired pack’s old record was removed after checking that all four targets and eight exercises now belong to Core lessons.
+
+All 90 target IDs and 180 exercise occurrences survive the move. Four exercise ID strings were already shared across different lessons. References need the owning task or pack together with the exercise ID.
