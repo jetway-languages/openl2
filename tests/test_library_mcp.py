@@ -458,6 +458,33 @@ def _retirement_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tupl
     return shard, courses
 
 
+@pytest.mark.parametrize("manual_order", [True, False])
+def test_lexical_upserts_preserve_authored_order(tmp_path, monkeypatch, manual_order):
+    shard, _ = _retirement_fixture(tmp_path, monkeypatch)
+    group = load_yaml(shard)["concept_sets"][0]
+    if manual_order:
+        group["concepts"].reverse()
+        write_yaml_atomic(shard, {"concept_sets": [group]})
+    entries = group["concepts"]
+    revision = _run("inspect_library", {"language": "es-mx"})["revision"]
+    target = {"op": "upsert_concept", "shard": "lexicon/retirement.yaml", "concept_set": group["name"]}
+    addition = {"id": "oso-test", "text": "el oso", "sense": "Mamífero de gran tamaño", "pos": "noun"}
+    result = _run("apply_library_concepts", {
+        "language": "es-mx",
+        "expected_revision": revision,
+        "operations": [
+            {**target, **addition},
+            {**target, "id": "nutria-test", "text": "la nutria", "sense": "Mamífero de río", "pos": "noun"},
+        ],
+    })
+    assert result["ok"], result
+    concepts = load_yaml(shard)["concept_sets"][0]["concepts"]
+    expected = [c["id"] for c in entries]
+    expected.insert(2 if manual_order else 1, addition["id"])
+    assert [c["id"] for c in concepts] == expected
+    assert next(c for c in concepts if c["id"] == "nutria-test")["sense"] == "Mamífero de río"
+
+
 def test_retirement_preserves_siblings_and_prunes_only_empty_groups(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -7,6 +7,7 @@ import shutil
 import tempfile
 import threading
 import unicodedata
+from bisect import bisect_right
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
@@ -894,9 +895,17 @@ def apply_library_concepts(
                 concepts = target_group.setdefault("concepts", [])
                 omit_kind = target_group.get("kind") == op.kind or bool(target_group.get("skill"))
                 new_entry = _concept_dict_from_upsert(op, omit_kind=omit_kind)
-                concepts.append(new_entry)
+                offset = len(concepts)
                 if op.kind == "lexical":
-                    concepts.sort(key=lambda item: str(item.get("id") or "").casefold() if isinstance(item, dict) else "")
+                    # Respect manually grouped lexicons. Adding a sense must not
+                    # reorder unrelated entries or detach an update from its peers.
+                    if existing and existing[0] == rel and doc["concept_sets"][existing[1]] is target_group:
+                        offset = existing[2]
+                    else:
+                        ids = [str(item.get("id") or "").casefold() for item in concepts]
+                        if ids == sorted(ids):
+                            offset = bisect_right(ids, op.id.casefold())
+                concepts.insert(offset, new_entry)
                 dirty_shards.add(rel)
 
             elif isinstance(op, UpsertLibrarySkillOp):
