@@ -1,8 +1,9 @@
 task: cefr.b1.en.reflect-and-report-conversations
-outcome: reflect on past choices, make past deductions, and relay what someone said or asked
+outcome: relay a manager’s message, explain a delay and agree how to finish the work
 level_outcome_refs:
 - summarize-or-relay-familiar-information
 - enter-familiar-conversation
+- understand-clear-standard-speech
 lessons:
 - type: core
   title: We should have left early.
@@ -58,48 +59,76 @@ lessons:
   - type: utterance
     id: REP-10
     annotated_text: '[She](concept:subject-pronouns-she) [let [me](concept:object-pronouns-me) [check](concept:check)](concept:causative-let-make) [the [list](concept:list)](concept:the-noun).'
+- type: listening
+  name: manager-message
+  title: A message from your manager
+  introduction: Sam est encore dans le train. Écoutez le message de votre responsable pour pouvoir le lui résumer. Vous pouvez le réécouter.
+  speakers:
+  - id: manager
+    name: Manager
+    voice_gender: female
+  cues:
+  - id: message
+    speaker: manager
+    annotated_text: '[Hello](concept:hello). The [room](concept:room) is [ready](concept:ready) [for [the [meeting](concept:meeting)](concept:the-noun)](concept:for-occasion) [tomorrow](concept:tomorrow). [Please](concept:please) [finish](concept:finish) the [list](concept:list) [today](concept:today) and [send](concept:send) [it](concept:it-object-pronoun) [to [Sam](concept:sam-10c3415a35)](concept:to-transfer-recipient). [You](concept:you-subject-pronouns) and [Sam](concept:sam-10c3415a35) can [work](concept:work-verb) at [home](concept:home) [this](concept:this) [afternoon](concept:afternoon).'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Qu’est-ce qui est déjà prêt pour demain ?
+    reference_answer: La salle de réunion.
+  - question_language: instruction
+    response_language: instruction
+    question: Que faut-il faire aujourd’hui et à qui transmettre le résultat ?
+    reference_answer: Terminer la liste et l’envoyer à Sam.
+  - question_language: instruction
+    response_language: instruction
+    question: Où pouvez-vous travailler cet après-midi ?
+    reference_answer: Chez vous.
 - type: role_play
   modalities:
   - listening_speaking
   - reading_writing
   role_play:
-    title: Relaying a message after a delay
-    setting: Un collègue est arrivé en retard à la réunion. Expliquez-lui ce que la responsable a dit, ce qu’elle vous a demandé de faire, et faites une hypothèse sur ce qui s’est passé.
-    character_name: David
+    title: Sam missed the briefing
+    setting: Sam arrive en retard. Vous avez écouté le message de votre responsable. Transmettez-lui les consignes, vérifiez ce qu’il peut faire à distance et organisez la suite.
+    character_name: Sam
     character_role: colleague who arrived late
-    partner_instructions: Apologize for being late and ask what the manager said and asked the team to do. Ask whether you should have taken an earlier train.
-    opening_question: What did she say about the meeting?
-    annotated_text: What did [she](concept:subject-pronouns-she) [say](concept:say) about the [meeting](concept:meeting)?
+    partner_instructions: Apologize for being late. You waited at the station for an hour. Ask what the manager said. You need to work from home this afternoon, so ask whether she gave permission. She needs the list today, allows work from home and asked your colleague to send it to you. Let them report the message. Clarify any missing points, then offer to check the list. If they suggest a different division of work, agree how to finish today.
+    opening_question: Sorry, my train was late. I waited for an hour. What did she say?
+    annotated_text: '[Sorry](concept:sorry), my [train](concept:train) was [late](concept:late). I [waited](concept:wait) [for an [hour](concept:hour-duration)](concept:for-duration). [What](concept:what) did [she](concept:subject-pronouns-she) [say](concept:say)?'
     goals:
-    - Rapporter une parole ou une consigne avec « said that » ou « asked/told...to ».
-    - Exprimer un regret ou une déduction sur le passé avec « should have » ou « must/might have ».
+    - Réagissez au retard de Sam et rapportez le travail demandé.
+    - Précisez ce que la responsable autorise cet après-midi.
+    - Convenez de la prochaine étape pour terminer le travail.
     example_scenario:
       id: S-RP-REFLECT-AND-REPORT-CONVERSATIONS
       title: ''
-      setting: Un collègue est arrivé en retard à la réunion. Expliquez-lui ce que la responsable a dit, ce qu’elle vous a demandé de faire, et faites une hypothèse sur ce qui s’est passé.
+      setting: Sam arrive en retard. Vous avez écouté le message de votre responsable. Transmettez-lui les consignes, vérifiez ce qu’il peut faire à distance et organisez la suite.
       turns:
       - role: interlocutor
-        annotated_text: What did [she](concept:subject-pronouns-she) [say](concept:say) about the [meeting](concept:meeting)?
+        annotated_text: '[Sorry](concept:sorry), my [train](concept:train) was [late](concept:late). I [waited](concept:wait) [for an [hour](concept:hour-duration)](concept:for-duration). [What](concept:what) did [she](concept:subject-pronouns-she) [say](concept:say)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[[She](concept:subject-pronouns-she) [said](concept:say) that [[the [room](concept:room)](concept:the-noun) was](concept:past-be-singular-noun) [ready](concept:ready)](concept:reported-speech-said-told). [[She](concept:subject-pronouns-she) [[asked](concept:ask)](concept:verb-ed) [us](concept:object-pronouns-us) to [finish](concept:finish)](concept:reported-request-told-asked-to) [the [list](concept:list)](concept:the-noun) [today](concept:today).'
+        expect_annotated_text: '[[You](concept:you-subject-pronouns) must have [[waited](concept:wait)](concept:participle-regular-ed)](concept:modal-have-past-deduction) [a [[long](concept:long) [time](concept:time)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound). [[She](concept:subject-pronouns-she) [[asked](concept:ask)](concept:verb-ed) [us](concept:object-pronouns-us) to [finish](concept:finish)](concept:reported-request-told-asked-to) [the [list](concept:list)](concept:the-noun) [today](concept:today).'
         concept_occurrences: []
         achieved_goals:
-        - Rapporter une parole ou une consigne avec « said that » ou « asked/told...to ».
+        - Réagissez au retard de Sam et rapportez le travail demandé.
       - role: interlocutor
-        annotated_text: '[I](concept:subject-pronouns-i) am [sorry](concept:sorry), and [I](concept:subject-pronouns-i) should have [taken](concept:participle-taken) an [earlier](concept:early-time) [train](concept:train) [because](concept:because) my [bus](concept:bus) was [late](concept:late). [What do you think](concept:what do you think)?'
+        annotated_text: Can I [work](concept:work-verb) at [home](concept:home) [this](concept:this) [afternoon](concept:afternoon)?
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[Yes](concept:yes-reply), [[you](concept:you-subject-pronouns) should have [[left](concept:leave)](concept:participle-left)](concept:should-have-past-regret) [early](concept:early-time). [[You](concept:you-subject-pronouns) must have [[waited](concept:wait)](concept:participle-regular-ed)](concept:modal-have-past-deduction) [a [[long](concept:long) [time](concept:time)](concept:adjective-before-noun)](concept:a-noun-phrase-beginning-with-a-consonant-sound).'
+        expect_annotated_text: '[Yes](concept:yes-reply), [she](concept:subject-pronouns-she) will [let [us](concept:object-pronouns-us) [work](concept:work-verb)](concept:causative-let-make) at [home](concept:home).'
         concept_occurrences: []
         achieved_goals:
-        - Exprimer un regret ou une déduction sur le passé avec « should have » ou « must/might have ».
+        - Précisez ce que la responsable autorise cet après-midi.
       - role: interlocutor
-        annotated_text: '[Yes](concept:yes-reply), [I](concept:subject-pronouns-i) [[waited](concept:wait)](concept:verb-ed) [outside](concept:outside-everyday-reviewed). [Did [she](concept:subject-pronouns-she) [say](concept:say)](concept:did-subject-verb) [anything else](concept:anything-further-to-know)?'
+        annotated_text: Can you [send](concept:send) [me](concept:object-pronouns-me) the [list](concept:list)?
         concept_occurrences: []
       - role: learner
         expect_annotated_text: '[[She](concept:subject-pronouns-she) [told](concept:tell) [me](concept:object-pronouns-me) to [send](concept:send)](concept:reported-request-told-asked-to) [you](concept:you-object-pronouns) [the [list](concept:list)](concept:the-noun). [I will [send](concept:send) [it](concept:it-object-pronoun)](concept:i-will-verb) to [you](concept:you-object-pronouns) [now](concept:now).'
         concept_occurrences: []
+        achieved_goals:
+        - Convenez de la prochaine étape pour terminer le travail.
       - role: interlocutor
         annotated_text: '[Thank you](concept:thank-you). [I](concept:subject-pronouns-i) will [check](concept:check) the [list](concept:list) [now](concept:now).'
         concept_occurrences: []

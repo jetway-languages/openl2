@@ -17,3 +17,9 @@ The OpenL2 walkthroughs in `.openl2/english-b1/baseline` show a second problem. 
 Reviewed the revised walkthroughs in `.openl2/english-b1/v1/b1` against the first 4 affected tasks. No annotation issues or stale analyses surfaced in these packets. The ticket checker can take either job and is no longer asked about cleaning. The restaurant server can correct the lunch price even after a direct request. Two thirty is the cutoff for changing the meeting place. In training, paying more buys time together. Choosing the cheaper call instead requires a way for everyone to participate. Either branch gives the absent colleagues a date, a reason and a contact for each job.
 
 The original HYP-8 and HYP-10 repeated dinner with almost interchangeable time links. HYP-10 now asks for a call on arrival. With “une fois que” as a cue, the learner supplies the link while the present-tense arrival clause remains visible. This is a review of OpenL2’s projected blank.
+
+## Work, travel and reporting
+
+Checked tasks 4–8 in `.openl2/english-b1/v2/b1`. The conversation at the café now distinguishes working at home from arriving for coffee. The meeting update stays on a single preparation timeline. In the room comparison, choosing the larger room raises a practical question about the bags. An absent friend with two suitcases still needs advice, whichever room the partners choose. Nora can hear about a real or imagined destination and decide if she would enjoy it.
+
+The late colleague now needs information from a recorded message. The source distinguishes today’s list, tomorrow’s meeting and permission for both colleagues to work from home. The answer to the permission question illustrates “let us work” after a separate Core introduction and practice. Follow up the wording of the deduction about waiting in the final review.
