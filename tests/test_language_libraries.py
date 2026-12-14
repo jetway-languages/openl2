@@ -847,6 +847,37 @@ def test_japanese_inflected_head_requires_lemma_surface_and_class(citation, form
 
 
 @pytest.mark.parametrize(
+    "form,lemma,pos,tag,ok",
+    [
+        ("子ども", "子供", "NOUN", "名詞-普通名詞-一般", True),
+        ("子ども", "子供", "PROPN", "名詞-固有名詞-人名", False),
+        ("子ども", "子供", "NOUN", "名詞-固有名詞-人名", False),
+        ("子ども", "子供", "NOUN", None, False),
+        ("子ども", "子", "NOUN", "名詞-普通名詞-一般", False),
+        ("子犬", "子供", "NOUN", "名詞-普通名詞-一般", False),
+    ],
+)
+def test_japanese_mixed_script_noun_requires_exact_spelling_and_common_noun_analysis(form, lemma, pos, tag, ok):
+    inv = CourseInventoryAuthoringSource(
+        course="demo-ja",
+        language="ja-jp",
+        concept_sets=[{
+            "name": "People",
+            "kind": "lexical",
+            "concepts": [{"id": "child", "text": "子供", "pos": "noun", "sense": "年少の人"}],
+        }],
+    ).compile()
+    analysis = LinguisticAnalysis(
+        text=form,
+        tokens=[AnalysisToken(text=form, start=0, end=len(form), lemma=lemma, pos=pos, tag=tag)],
+    )
+    result = validate_annotation(inv, f"[{form}](concept:child)", analysis=analysis, validation_closure="open")
+    assert any(check.code == "word_form_unchecked" for check in result.unchecked_checks) != ok
+    if ok:
+        assert not result.issues
+
+
+@pytest.mark.parametrize(
     "citation,stem,lemma,following,expected",
     [
         ("いらっしゃる", "いらっしゃい", "いらっしゃる", "ます", True),

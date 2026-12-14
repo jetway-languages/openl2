@@ -1,4 +1,4 @@
-"""Japanese conjugated heads with a UniDic part of speech and inflection class."""
+"""Japanese spelling variants and conjugated heads supported by UniDic token evidence."""
 
 from .linguistic_analysis import AnalysisToken
 
@@ -43,6 +43,13 @@ def japanese_inflection(
         return False
     if token.lemma not in (citation, _VARIANTS.get(citation)):
         return False
+    if pos == "noun":
+        # UniDic normalizes this mixed spelling to 子供. A matching lemma
+        # alone cannot establish that an arbitrary noun is a spelling variant.
+        return (
+            citation == token.lemma == "子供" and token.text == "子ども"
+            and token.pos == "NOUN" and token.tag == "名詞-普通名詞-一般"
+        )
     if following is not None and (
         following.start != token.end or following.pos != "AUX"
         or following.dependency != "aux" or following.head_start != token.start
