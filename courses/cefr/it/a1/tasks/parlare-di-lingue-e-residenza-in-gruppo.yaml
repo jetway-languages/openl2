@@ -1,8 +1,9 @@
 task: cefr.a1.it.parlare-di-lingue-e-residenza-in-gruppo
-outcome: ask about other people's language and residence and give short information about your own group
+outcome: find out which language two people speak and say where your group lives
 level_outcome_refs:
 - exchange-basic-personal-information
 - produce-short-personal-description
+- understand-short-recorded-information
 register: informal
 lessons:
 - type: core
@@ -17,28 +18,28 @@ lessons:
     presentation_concepts:
     - presente-are-terza
     id: IT1-REG-P01
-    explanation: 'For one other person, remove `-are` and add `-a`: `parlare` gives `parla`, and `abitare` gives `abita`. This is the he/she form. Name the person when needed; once Anna is clear, `Parla italiano` is enough.'
+    explanation: For one other person, change `-are` to `-a`. Compare `Anna parla` and `Anna abita`. Once you know it’s Anna, `Parla italiano` is enough.
     text: Anna parla italiano.
     annotated_text: '[Anna](concept:nome-anna) [[parla](concept:parlare)](concept:presente-are-terza) [italiano](concept:italiano-lingua).'
   - type: presentation
     presentation_concepts:
     - presente-are-noi
     id: IT1-REG-P02
-    explanation: 'For yourself and at least one other person, remove `-are` and add `-iamo`: `parliamo`, `abitiamo`. This is the we form. The pronoun `noi` is normally omitted; imagine you are speaking for yourself and a friend.'
+    explanation: Use `-iamo` to speak for yourself and someone else. `Parliamo` means “we speak” and `abitiamo` means “we live”.
     text: Parliamo inglese.
     annotated_text: '[[Parliamo](concept:parlare)](concept:presente-are-noi) [inglese](concept:inglese).'
   - type: presentation
     presentation_concepts:
     - presente-are-voi
     id: IT1-REG-P03
-    explanation: 'When speaking to two or more people, remove `-are` and add `-ate`: `parlate`, `abitate`. Use `parli` for one familiar person and `parlate` for a group. The pronoun `voi` is normally omitted. Question intonation makes this a question.'
+    explanation: Address several people with `-ate`. Ask one friend `Parli italiano?` and a group `Parlate italiano?`.
     text: Parlate italiano?
     annotated_text: '[[Parlate](concept:parlare)](concept:presente-are-voi) [italiano](concept:italiano-lingua)?'
   - type: presentation
     presentation_concepts:
     - presente-are-loro
     id: IT1-REG-P04
-    explanation: 'For two or more other people, remove `-are` and add `-ano`: `parlano`, `abitano`. This is the they form. Once Anna and Luca are clear, `Parlano inglese` is enough; you do not need `loro`.'
+    explanation: When talking about several other people, replace `-are` with `-ano`. The stress stays on the first syllable in `parlano` and `abitano`.
     text: Anna e Luca parlano inglese.
     annotated_text: '[Anna](concept:nome-anna) [e](concept:e) [Luca](concept:nome-luca) [[parlano](concept:parlare)](concept:presente-are-loro) [inglese](concept:inglese).'
   - type: utterance
@@ -57,32 +58,52 @@ lessons:
     id: IT1-REG-U04
     text: Anna e Luca abitano a Milano.
     annotated_text: '[Anna](concept:nome-anna) [e](concept:e) [Luca](concept:nome-luca) [[abitano](concept:abitare)](concept:presente-are-loro) [a [Milano](concept:milano)](concept:a-citta).'
+- type: listening
+  name: messaggio-di-anna
+  title: Anna e Luca
+  introduction: Listen to two guests introduce themselves. Work out where they live now and which language each speaks.
+  speakers:
+  - id: v0
+    name: Anna
+    voice_gender: female
+  - id: v1
+    name: Luca
+    voice_gender: female
+  cues:
+  - id: cue-1
+    speaker: v0
+    annotated_text: '[Ciao](concept:ciao), [mi [chiamo](concept:chiamarsi)](concept:mi-chiamo) [Anna](concept:nome-anna). [Sono](concept:sono-singolare) [di [Roma](concept:roma)](concept:di-origine). [[Parlo](concept:parlare)](concept:presente-are-io) [inglese](concept:inglese) [e](concept:e) [italiano](concept:italiano-lingua).'
+  - id: cue-2
+    speaker: v1
+    annotated_text: '[Ciao](concept:ciao), [sono](concept:sono-singolare) [Luca](concept:nome-luca). [[Parlo](concept:parlare)](concept:presente-are-io) [un po’](concept:un-po) [inglese](concept:inglese). [Ora](concept:ora) [[abitiamo](concept:abitare)](concept:presente-are-noi) [a [Milano](concept:milano)](concept:a-citta).'
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Where does Anna come from?
+    reference_answer: Rome.
+  - question_language: instruction
+    response_language: instruction
+    question: Where do the two guests live now?
+    reference_answer: Milan.
+  - question_language: instruction
+    response_language: instruction
+    question: Who speaks only a little English?
+    reference_answer: Luca.
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
     title: Parlare di lingue e residenza in gruppo
-    setting: You and a friend meet two other guests. You and your friend speak English and a little Italian; the other guests speak English. After finding a shared language, ask whether both guests live in Rome, then ask where your mutual friends Luca and Maria live. The guests live in Milan; Luca and Maria live in Rome.
+    setting: You and a friend speak English and a little Italian. You both live in Milan. Find out whether two other guests speak English.
     turns:
     - role: partner
-      text: Parlate italiano?
       annotated_text: '[[Parlate](concept:parlare)](concept:presente-are-voi) [italiano](concept:italiano-lingua)?'
     - role: learner
-      expect: Parliamo un po’ italiano.
-      expect_annotated_text: '[[Parliamo](concept:parlare)](concept:presente-are-noi) [un po’](concept:un-po) [italiano](concept:italiano-lingua).'
+      expect_annotated_text: '[Un po’](concept:un-po). [[Parlate](concept:parlare)](concept:presente-are-voi) [inglese](concept:inglese)?'
     - role: partner
-      text: Parliamo inglese.
-      annotated_text: '[[Parliamo](concept:parlare)](concept:presente-are-noi) [inglese](concept:inglese).'
+      annotated_text: '[Sì](concept:si). [[Abitate](concept:abitare)](concept:presente-are-voi) [a [Roma](concept:roma)](concept:a-citta)?'
     - role: learner
-      expect: Abitate a Roma?
-      expect_annotated_text: '[[Abitate](concept:abitare)](concept:presente-are-voi) [a [Roma](concept:roma)](concept:a-citta)?'
+      expect_annotated_text: '[No](concept:no), [[abitiamo](concept:abitare)](concept:presente-are-noi) [a [Milano](concept:milano)](concept:a-citta).'
     - role: partner
-      text: Abitiamo a Milano.
-      annotated_text: '[[Abitiamo](concept:abitare)](concept:presente-are-noi) [a [Milano](concept:milano)](concept:a-citta).'
-    - role: learner
-      expect: E Luca e Maria?
-      expect_annotated_text: '[E](concept:e) [Luca](concept:nome-luca) [e](concept:e) [Maria](concept:nome-maria)?'
-    - role: partner
-      text: Abitano a Roma.
-      annotated_text: '[[Abitano](concept:abitare)](concept:presente-are-loro) [a [Roma](concept:roma)](concept:a-citta).'
+      annotated_text: '[A [Milano](concept:milano)](concept:a-citta)? [Anna](concept:nome-anna) [e](concept:e) [Luca](concept:nome-luca) [[abitano](concept:abitare)](concept:presente-are-loro) [a [Milano](concept:milano)](concept:a-citta)!'

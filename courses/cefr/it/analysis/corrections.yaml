@@ -1074,53 +1074,54 @@
     turn_index: 3
   language: it
   analysis:
-    text: Abiti a Roma?
+    text: Dove abiti ora?
     tokens:
-    - text: Abiti
+    - text: Dove
       start: 0
-      end: 5
+      end: 4
+      lemma: dove
+      pos: PRON
+      tag: PQ
+      morphology:
+        PronType: Int
+      like_num: false
+      dependency: obl
+      head_start: 5
+    - text: abiti
+      start: 5
+      end: 10
       lemma: abitare
       pos: VERB
-      tag: S
+      tag: V
       morphology:
+        VerbForm: Fin
         Mood: Ind
+        Tense: Pres
         Number: Sing
         Person: '2'
-        Tense: Pres
-        VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 0
-    - text: a
-      start: 6
-      end: 7
-      lemma: a
-      pos: ADP
-      tag: E
+      head_start: 5
+    - text: ora
+      start: 11
+      end: 14
+      lemma: ora
+      pos: ADV
+      tag: B
       morphology: {}
       like_num: false
-      dependency: case
-      head_start: 8
-    - text: Roma
-      start: 8
-      end: 12
-      lemma: Roma
-      pos: PROPN
-      tag: SP
-      morphology: {}
-      like_num: false
-      dependency: nmod
-      head_start: 0
+      dependency: advmod
+      head_start: 5
     - text: '?'
-      start: 12
-      end: 13
+      start: 14
+      end: 15
       lemma: '?'
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 0
+      head_start: 5
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -1129,27 +1130,62 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Stanza mistags verb 'abiti' (abitare 2sg) as NOUN 'abito'
-  baseline_revision: 1203a7500261de51b0aa6108dcee171dc20b80cac2e7058a69f34015ff3e1a0d
+  reason: The question addresses the listener directly. The finite verb takes a place
+    complement.
+  baseline_revision: be1cad3abad4e78968ebb638107e27fe78a48a2b6c9895d4ddd04d5cbd0e01e7
 - schema_version: 1
   address:
     level: a1
-    task_id: cefr.a1.it.chiedere-come-sta
+    task_id: cefr.a1.it.chiedere-di-ripetere
     lesson_type: perform
     exercise_id: ''
     lesson_name: ''
-    field: expect_annotated_text
-    turn_index: 5
+    field: annotated_text
+    turn_index: 0
   language: it
   analysis:
-    text: Sono di Milano.
+    text: Buongiorno, mi chiamo Paolo.
     tokens:
-    - text: Sono
+    - text: Buongiorno
       start: 0
-      end: 4
-      lemma: essere
-      pos: AUX
-      tag: VA
+      end: 10
+      lemma: buongiorno
+      pos: INTJ
+      tag: I
+      morphology: {}
+      like_num: false
+      dependency: discourse
+      head_start: 15
+    - text: ','
+      start: 10
+      end: 11
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: mi
+      start: 12
+      end: 14
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 15
+    - text: chiamo
+      start: 15
+      end: 21
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
       morphology:
         Mood: Ind
         Number: Sing
@@ -1157,38 +1193,28 @@
         Tense: Pres
         VerbForm: Fin
       like_num: false
-      dependency: cop
-      head_start: 8
-    - text: di
-      start: 5
-      end: 7
-      lemma: di
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 8
-    - text: Milano
-      start: 8
-      end: 14
-      lemma: Milano
+      dependency: root
+      head_start: 15
+    - text: Paolo
+      start: 22
+      end: 27
+      lemma: Paolo
       pos: PROPN
       tag: SP
       morphology: {}
       like_num: false
-      dependency: root
-      head_start: 8
+      dependency: nsubj
+      head_start: 15
     - text: .
-      start: 14
-      end: 15
+      start: 27
+      end: 28
       lemma: .
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 8
+      head_start: 15
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -1197,7 +1223,9 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Fix Stanza Person/Number mis-tag on 1sg sono-singolare
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: fc9694626203441e90f004409f1e1dcd31d84d9115f7d65d66aff752aa0036cc
 - schema_version: 1
   address:
     level: a1
@@ -3109,7 +3137,7 @@
     turn_index: 0
   language: it
   analysis:
-    text: Dove abiti?
+    text: Dove abiti ora?
     tokens:
     - text: Dove
       start: 0
@@ -3127,19 +3155,29 @@
       end: 10
       lemma: abitare
       pos: VERB
-      tag: S
+      tag: V
       morphology:
+        VerbForm: Fin
         Mood: Ind
+        Tense: Pres
         Number: Sing
         Person: '2'
-        Tense: Pres
-        VerbForm: Fin
       like_num: false
       dependency: root
       head_start: 5
+    - text: ora
+      start: 11
+      end: 14
+      lemma: ora
+      pos: ADV
+      tag: B
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 5
     - text: '?'
-      start: 10
-      end: 11
+      start: 14
+      end: 15
       lemma: '?'
       pos: PUNCT
       tag: FS
@@ -3155,78 +3193,9 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Stanza mistags verb 'abiti' (abitare 2sg) as NOUN 'abito'
-  baseline_revision: 94e09603fb210c7c5595ef17cc6d8b70746ef31f07c998571260872912ac6c45
-- schema_version: 1
-  address:
-    level: a1
-    task_id: cefr.a1.it.descrivere-la-casa
-    lesson_type: perform
-    exercise_id: ''
-    lesson_name: ''
-    field: expect_annotated_text
-    turn_index: 1
-  language: it
-  analysis:
-    text: Abito in centro.
-    tokens:
-    - text: Abito
-      start: 0
-      end: 5
-      lemma: abitare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: in
-      start: 6
-      end: 8
-      lemma: in
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 9
-    - text: centro
-      start: 9
-      end: 15
-      lemma: centro
-      pos: NOUN
-      tag: S
-      morphology:
-        Gender: Masc
-        Number: Sing
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 15
-      end: 16
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'abito' (abitare 1sg) as NOUN 'abito'
-  baseline_revision: 75c582f66d789e2be06a9da51c7f45f162a162fd44bdc63ea742cfd98b282321
+  reason: The question addresses the listener directly. The finite verb takes a place
+    complement.
+  baseline_revision: be1cad3abad4e78968ebb638107e27fe78a48a2b6c9895d4ddd04d5cbd0e01e7
 - schema_version: 1
   address:
     level: a1
@@ -3776,27 +3745,26 @@
   address:
     level: a1
     task_id: cefr.a1.it.dire-che-lavoro-fai
-    lesson_type: perform
-    exercise_id: ''
+    lesson_type: core
+    exercise_id: ex_use_22_15
     lesson_name: ''
-    field: expect_annotated_text
-    turn_index: 1
+    field: annotated_text
   language: it
   analysis:
-    text: Lavoro a scuola.
+    text: Lavori a scuola?
     tokens:
-    - text: Lavoro
+    - text: Lavori
       start: 0
       end: 6
       lemma: lavorare
       pos: VERB
-      tag: S
+      tag: V
       morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
         VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Sing
+        Person: '2'
       like_num: false
       dependency: root
       head_start: 0
@@ -3820,136 +3788,11 @@
         Gender: Fem
         Number: Sing
       like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 15
-      end: 16
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: dafd53c7c9e18eb9c55bb8d755d33b636973aa1b1a93c190f0afcc9353983e8a
-- schema_version: 1
-  address:
-    level: a1
-    task_id: cefr.a1.it.dire-che-lavoro-fai
-    lesson_type: perform
-    exercise_id: ''
-    lesson_name: ''
-    field: annotated_text
-    turn_index: 8
-  language: it
-  analysis:
-    text: Lavoro a Roma.
-    tokens:
-    - text: Lavoro
-      start: 0
-      end: 6
-      lemma: lavorare
-      pos: VERB
-      tag: S
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: a
-      start: 7
-      end: 8
-      lemma: a
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 9
-    - text: Roma
-      start: 9
-      end: 13
-      lemma: Roma
-      pos: PROPN
-      tag: SP
-      morphology: {}
-      like_num: false
-      dependency: nmod
-      head_start: 0
-    - text: .
-      start: 13
-      end: 14
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 0
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Stanza mistags verb 'lavoro' (lavorare 1sg) as NOUN 'lavoro'
-  baseline_revision: 64092fa42238b49946920ee2c7cd796ef55cad8d9c258e7370476364cde157b1
-- schema_version: 1
-  address:
-    level: a1
-    task_id: cefr.a1.it.dire-come-stanno-famiglia-e-amici
-    lesson_type: core
-    exercise_id: IT1-BEN-P03
-    lesson_name: ''
-    field: annotated_text
-  language: it
-  analysis:
-    text: State bene?
-    tokens:
-    - text: State
-      start: 0
-      end: 5
-      lemma: stare
-      pos: VERB
-      tag: V
-      morphology:
-        Mood: Ind
-        Number: Plur
-        Person: '2'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: root
-      head_start: 0
-    - text: bene
-      start: 6
-      end: 10
-      lemma: bene
-      pos: ADV
-      tag: B
-      morphology: {}
-      like_num: false
-      dependency: advmod
+      dependency: obl
       head_start: 0
     - text: '?'
-      start: 10
-      end: 11
+      start: 15
+      end: 16
       lemma: '?'
       pos: PUNCT
       tag: FS
@@ -3965,17 +3808,76 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Fix Stanza lemmatization of State -> stare
-  baseline_revision: 5a7de1e690c7dce21741ecb28cbf1d35125e0768150f805fd8ae29eddcc75913
+  reason: The question addresses the listener directly. The finite verb takes a place
+    complement.
+  baseline_revision: b28ceb01ea77a43afd2c3e2ab0b54db715d7409088863ac64bf46b89cd082962
 - schema_version: 1
   address:
     level: a1
-    task_id: cefr.a1.it.dire-come-stanno-famiglia-e-amici
+    task_id: cefr.a1.it.dire-che-lavoro-fai
     lesson_type: perform
     exercise_id: ''
     lesson_name: ''
     field: annotated_text
-    turn_index: 0
+    turn_index: 2
+  language: it
+  analysis:
+    text: Sono insegnante.
+    tokens:
+    - text: Sono
+      start: 0
+      end: 4
+      lemma: essere
+      pos: AUX
+      tag: VA
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 5
+    - text: insegnante
+      start: 5
+      end: 15
+      lemma: insegnante
+      pos: NOUN
+      tag: S
+      morphology:
+        Number: Sing
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: .
+      start: 15
+      end: 16
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker states a personal fact using first-person singular sono.
+  baseline_revision: 82f39df86dc89cdcd1c10e90455078e6407145f59f47f5d2fd375d6cf7113935
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-come-stanno-famiglia-e-amici
+    lesson_type: core
+    exercise_id: IT1-BEN-P03
+    lesson_name: ''
+    field: annotated_text
   language: it
   analysis:
     text: State bene?
@@ -4248,6 +4150,303 @@
   address:
     level: a1
     task_id: cefr.a1.it.dire-di-dove-sei
+    lesson_type: core
+    exercise_id: IT1-V01
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Mi chiamo Anna, sono di Milano.
+    tokens:
+    - text: Mi
+      start: 0
+      end: 2
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 3
+    - text: chiamo
+      start: 3
+      end: 9
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: Anna
+      start: 10
+      end: 14
+      lemma: Anna
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: ','
+      start: 14
+      end: 15
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 24
+    - text: sono
+      start: 16
+      end: 20
+      lemma: essere
+      pos: AUX
+      tag: VA
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 24
+    - text: di
+      start: 21
+      end: 23
+      lemma: di
+      pos: ADP
+      tag: E
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 24
+    - text: Milano
+      start: 24
+      end: 30
+      lemma: Milano
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: parataxis
+      head_start: 3
+    - text: .
+      start: 30
+      end: 31
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: ac4b751f28a7520370335bfa97985a9c589687c753514fae141c5405cefa4f2f
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-di-dove-sei
+    lesson_type: core
+    exercise_id: ex_use_3_9
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Sono Paolo, di Milano.
+    tokens:
+    - text: Sono
+      start: 0
+      end: 4
+      lemma: essere
+      pos: AUX
+      tag: VA
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 5
+    - text: Paolo
+      start: 5
+      end: 10
+      lemma: Paolo
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: root
+      head_start: 5
+    - text: ','
+      start: 10
+      end: 11
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    - text: di
+      start: 12
+      end: 14
+      lemma: di
+      pos: ADP
+      tag: E
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 15
+    - text: Milano
+      start: 15
+      end: 21
+      lemma: Milano
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nmod
+      head_start: 5
+    - text: .
+      start: 21
+      end: 22
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 5
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker states a personal fact using first-person singular sono.
+  baseline_revision: 0a4563b4156717dd6a570f76a0de87cc65ff38a763173b0abf6d1bad9f2105c5
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-di-dove-sei
+    lesson_type: perform
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    turn_index: 0
+  language: it
+  analysis:
+    text: Ciao, mi chiamo Anna.
+    tokens:
+    - text: Ciao
+      start: 0
+      end: 4
+      lemma: ciao
+      pos: INTJ
+      tag: I
+      morphology: {}
+      like_num: false
+      dependency: discourse
+      head_start: 9
+    - text: ','
+      start: 4
+      end: 5
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: mi
+      start: 6
+      end: 8
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 9
+    - text: chiamo
+      start: 9
+      end: 15
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 9
+    - text: Anna
+      start: 16
+      end: 20
+      lemma: Anna
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 9
+    - text: .
+      start: 20
+      end: 21
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 9
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: b8749046b7a48a3642e279ec2ec6d58f3f8dce2c941c32f5e0df3766e3083370
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-di-dove-sei
     lesson_type: perform
     exercise_id: ''
     lesson_name: ''
@@ -4255,7 +4454,102 @@
     turn_index: 1
   language: it
   analysis:
-    text: Sono di Milano.
+    text: Piacere, mi chiamo Luca.
+    tokens:
+    - text: Piacere
+      start: 0
+      end: 7
+      lemma: piacere
+      pos: NOUN
+      tag: S
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: discourse
+      head_start: 12
+    - text: ','
+      start: 7
+      end: 8
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: mi
+      start: 9
+      end: 11
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 12
+    - text: chiamo
+      start: 12
+      end: 18
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 12
+    - text: Luca
+      start: 19
+      end: 23
+      lemma: Luca
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 12
+    - text: .
+      start: 23
+      end: 24
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 12
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: 61783b9a8a2e75c4ddb0b6569d24c40cef5bcd96741939f81a0713473e5e0281
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-di-dove-sei
+    lesson_type: perform
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    turn_index: 3
+  language: it
+  analysis:
+    text: Sono di Milano. Di dove sei, Anna?
     tokens:
     - text: Sono
       start: 0
@@ -4302,123 +4596,72 @@
       like_num: false
       dependency: punct
       head_start: 8
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Fix Stanza Person/Number mis-tag on 1sg sono-singolare
-- schema_version: 1
-  address:
-    level: a1
-    task_id: cefr.a1.it.dire-di-dove-sei
-    lesson_type: perform
-    exercise_id: ''
-    lesson_name: ''
-    field: annotated_text
-    turn_index: 4
-  language: it
-  analysis:
-    text: Sono di Roma. Come ti chiami?
-    tokens:
-    - text: Sono
-      start: 0
-      end: 4
-      lemma: essere
-      pos: AUX
-      tag: VA
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: cop
-      head_start: 8
-    - text: di
-      start: 5
-      end: 7
+    - text: Di
+      start: 16
+      end: 18
       lemma: di
       pos: ADP
       tag: E
       morphology: {}
       like_num: false
       dependency: case
-      head_start: 8
-    - text: Roma
-      start: 8
-      end: 12
-      lemma: Roma
-      pos: PROPN
-      tag: SP
-      morphology: {}
-      like_num: false
-      dependency: root
-      head_start: 8
-    - text: .
-      start: 12
-      end: 13
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 8
-    - text: Come
-      start: 14
-      end: 18
-      lemma: come
+      head_start: 19
+    - text: dove
+      start: 19
+      end: 23
+      lemma: dove
       pos: PRON
       tag: PQ
       morphology:
         PronType: Int
       like_num: false
       dependency: obl
-      head_start: 22
-    - text: ti
-      start: 19
-      end: 21
-      lemma: ti
-      pos: PRON
-      tag: PC
-      morphology:
-        Clitic: 'Yes'
-        Number: Sing
-        Person: '2'
-        PronType: Prs
-      like_num: false
-      dependency: obj
-      head_start: 22
-    - text: chiami
-      start: 22
-      end: 28
-      lemma: chiamare
-      pos: VERB
-      tag: V
+      head_start: 24
+    - text: sei
+      start: 24
+      end: 27
+      lemma: essere
+      pos: AUX
+      tag: VA
       morphology:
         Mood: Ind
         Number: Sing
-        Person: '3'
+        Person: '2'
         Tense: Pres
         VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 22
+      head_start: 24
+    - text: ','
+      start: 27
+      end: 28
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 24
+    - text: Anna
+      start: 29
+      end: 33
+      lemma: Anna
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 24
     - text: '?'
-      start: 28
-      end: 29
+      start: 33
+      end: 34
       lemma: '?'
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 22
+      head_start: 24
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -4427,7 +4670,8 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Fix Stanza Person/Number mis-tag on 1sg sono-singolare
+  reason: The speaker states a personal fact using first-person singular sono.
+  baseline_revision: 8cf2304d8f7fd3ce40e41268034546abb46369e6f37bef90b2e5de46f11b3df4
 - schema_version: 1
   address:
     level: a1
@@ -4884,7 +5128,7 @@
     exercise_id: ''
     lesson_name: ''
     field: annotated_text
-    turn_index: 0
+    turn_index: 2
   language: it
   analysis:
     text: Abiti a Roma?
@@ -4894,13 +5138,13 @@
       end: 5
       lemma: abitare
       pos: VERB
-      tag: S
+      tag: V
       morphology:
+        VerbForm: Fin
         Mood: Ind
+        Tense: Pres
         Number: Sing
         Person: '2'
-        Tense: Pres
-        VerbForm: Fin
       like_num: false
       dependency: root
       head_start: 0
@@ -4922,7 +5166,7 @@
       tag: SP
       morphology: {}
       like_num: false
-      dependency: nmod
+      dependency: obl
       head_start: 0
     - text: '?'
       start: 12
@@ -4942,75 +5186,9 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Stanza mistags verb 'abiti' (abitare 2sg) as NOUN 'abito'
+  reason: The question addresses the listener directly. The finite verb takes a place
+    complement.
   baseline_revision: 1203a7500261de51b0aa6108dcee171dc20b80cac2e7058a69f34015ff3e1a0d
-- schema_version: 1
-  address:
-    level: a1
-    task_id: cefr.a1.it.dire-dove-abiti
-    lesson_type: perform
-    exercise_id: ''
-    lesson_name: ''
-    field: annotated_text
-    turn_index: 2
-  language: it
-  analysis:
-    text: Sono di Milano.
-    tokens:
-    - text: Sono
-      start: 0
-      end: 4
-      lemma: essere
-      pos: AUX
-      tag: VA
-      morphology:
-        Mood: Ind
-        Number: Sing
-        Person: '1'
-        Tense: Pres
-        VerbForm: Fin
-      like_num: false
-      dependency: cop
-      head_start: 8
-    - text: di
-      start: 5
-      end: 7
-      lemma: di
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 8
-    - text: Milano
-      start: 8
-      end: 14
-      lemma: Milano
-      pos: PROPN
-      tag: SP
-      morphology: {}
-      like_num: false
-      dependency: root
-      head_start: 8
-    - text: .
-      start: 14
-      end: 15
-      lemma: .
-      pos: PUNCT
-      tag: FS
-      morphology: {}
-      like_num: false
-      dependency: punct
-      head_start: 8
-    provenance: stanza:it:1.15.1
-    analyzer:
-      engine: stanza
-      engine_version: 1.15.1
-      model: stanza-it
-      model_version: 1.15.1
-      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
-      adapter_version: '1'
-  reason: Fix Stanza Person/Number mis-tag on 1sg sono-singolare
 - schema_version: 1
   address:
     level: a1
@@ -5022,11 +5200,87 @@
     turn_index: 3
   language: it
   analysis:
-    text: Dove abiti ora?
+    text: No, ora abito a Milano. Dove abiti?
     tokens:
-    - text: Dove
+    - text: 'No'
       start: 0
-      end: 4
+      end: 2
+      lemma: 'No'
+      pos: INTJ
+      tag: I
+      morphology:
+        Polarity: Neg
+      like_num: false
+      dependency: discourse
+      head_start: 8
+    - text: ','
+      start: 2
+      end: 3
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: ora
+      start: 4
+      end: 7
+      lemma: ora
+      pos: ADV
+      tag: B
+      morphology: {}
+      like_num: false
+      dependency: advmod
+      head_start: 8
+    - text: abito
+      start: 8
+      end: 13
+      lemma: abitare
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 8
+    - text: a
+      start: 14
+      end: 15
+      lemma: a
+      pos: ADP
+      tag: E
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 16
+    - text: Milano
+      start: 16
+      end: 22
+      lemma: Milano
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: obl
+      head_start: 8
+    - text: .
+      start: 22
+      end: 23
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 8
+    - text: Dove
+      start: 24
+      end: 28
       lemma: dove
       pos: PRON
       tag: PQ
@@ -5034,11 +5288,145 @@
         PronType: Int
       like_num: false
       dependency: obl
-      head_start: 5
+      head_start: 29
     - text: abiti
-      start: 5
-      end: 10
+      start: 29
+      end: 34
       lemma: abitare
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Sing
+        Person: '2'
+      like_num: false
+      dependency: root
+      head_start: 29
+    - text: '?'
+      start: 34
+      end: 35
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 29
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The question addresses the listener directly. The finite verb takes a place
+    complement.
+  baseline_revision: 93991b0cd518f5647c806b2cecc3d964b6cde2e4d889c1f89d1460d93d53328a
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-02-P01
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Mi chiamo Anna.
+    tokens:
+    - text: Mi
+      start: 0
+      end: 2
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 3
+    - text: chiamo
+      start: 3
+      end: 9
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: Anna
+      start: 10
+      end: 14
+      lemma: Anna
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: .
+      start: 14
+      end: 15
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: ab7a0d4e1b203988e8368609ee494d28b20251dcab78142a38227b587ff66d2e
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-02-P02
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Ti chiami Luca?
+    tokens:
+    - text: Ti
+      start: 0
+      end: 2
+      lemma: ti
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 3
+    - text: chiami
+      start: 3
+      end: 9
+      lemma: chiamarsi
       pos: VERB
       tag: V
       morphology:
@@ -5049,17 +5437,17 @@
         VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 5
-    - text: ora
-      start: 11
+      head_start: 3
+    - text: Luca
+      start: 10
       end: 14
-      lemma: ora
-      pos: ADV
-      tag: B
+      lemma: Luca
+      pos: PROPN
+      tag: SP
       morphology: {}
       like_num: false
-      dependency: advmod
-      head_start: 5
+      dependency: nsubj
+      head_start: 3
     - text: '?'
       start: 14
       end: 15
@@ -5069,7 +5457,7 @@
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 5
+      head_start: 3
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -5078,27 +5466,62 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Stanza mistags verb 'abiti' (abitare 2sg) as NOUN 'abito'
-  baseline_revision: be1cad3abad4e78968ebb638107e27fe78a48a2b6c9895d4ddd04d5cbd0e01e7
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: 601f4ab846bdf529f92c0ba31fdae96fd2c49ecc1c6ebcb360534959900d2863
 - schema_version: 1
   address:
     level: a1
-    task_id: cefr.a1.it.dire-dove-abiti
-    lesson_type: perform
-    exercise_id: ''
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-02-P05
     lesson_name: ''
-    field: expect_annotated_text
-    turn_index: 5
+    field: annotated_text
   language: it
   analysis:
-    text: Sono di Roma.
+    text: No, mi chiamo Anna.
     tokens:
-    - text: Sono
+    - text: 'No'
       start: 0
-      end: 4
-      lemma: essere
-      pos: AUX
-      tag: VA
+      end: 2
+      lemma: 'No'
+      pos: INTJ
+      tag: I
+      morphology:
+        Polarity: Neg
+      like_num: false
+      dependency: discourse
+      head_start: 7
+    - text: ','
+      start: 2
+      end: 3
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: mi
+      start: 4
+      end: 6
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 7
+    - text: chiamo
+      start: 7
+      end: 13
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
       morphology:
         Mood: Ind
         Number: Sing
@@ -5106,38 +5529,28 @@
         Tense: Pres
         VerbForm: Fin
       like_num: false
-      dependency: cop
-      head_start: 8
-    - text: di
-      start: 5
-      end: 7
-      lemma: di
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 8
-    - text: Roma
-      start: 8
-      end: 12
-      lemma: Roma
+      dependency: root
+      head_start: 7
+    - text: Anna
+      start: 14
+      end: 18
+      lemma: Anna
       pos: PROPN
       tag: SP
       morphology: {}
       like_num: false
-      dependency: root
-      head_start: 8
+      dependency: nsubj
+      head_start: 7
     - text: .
-      start: 12
-      end: 13
+      start: 18
+      end: 19
       lemma: .
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 8
+      head_start: 7
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -5146,7 +5559,720 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Fix Stanza Person/Number mis-tag on 1sg sono-singolare
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: 74bfbcc89a6d552ec220161d60caf5c222769a0caee5d3cb56e223fedd58be0c
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-02-U01
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Mi chiamo Luca.
+    tokens:
+    - text: Mi
+      start: 0
+      end: 2
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 3
+    - text: chiamo
+      start: 3
+      end: 9
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: Luca
+      start: 10
+      end: 14
+      lemma: Luca
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: .
+      start: 14
+      end: 15
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: 4e47c08482a83d36c18dbebd1c15c7f4a7158476c1130eb978bd935584eae6ad
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-02-U03
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Ti chiami Anna?
+    tokens:
+    - text: Ti
+      start: 0
+      end: 2
+      lemma: ti
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 3
+    - text: chiami
+      start: 3
+      end: 9
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: Anna
+      start: 10
+      end: 14
+      lemma: Anna
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: '?'
+      start: 14
+      end: 15
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: a4064a61a34113259712a02d6fdc4ca3b641c470bf9557b68e069ec2e8eb7768
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-02-U04
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: No, mi chiamo Maria.
+    tokens:
+    - text: 'No'
+      start: 0
+      end: 2
+      lemma: 'No'
+      pos: INTJ
+      tag: I
+      morphology:
+        Polarity: Neg
+      like_num: false
+      dependency: discourse
+      head_start: 7
+    - text: ','
+      start: 2
+      end: 3
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: mi
+      start: 4
+      end: 6
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 7
+    - text: chiamo
+      start: 7
+      end: 13
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 7
+    - text: Maria
+      start: 14
+      end: 19
+      lemma: Maria
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 7
+    - text: .
+      start: 19
+      end: 20
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 7
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: 3aee97a7f22649f8e40004a4fe221eb09f476844e67904a9555da030f5707680
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-V01
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Mi chiamo Paolo.
+    tokens:
+    - text: Mi
+      start: 0
+      end: 2
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 3
+    - text: chiamo
+      start: 3
+      end: 9
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: Paolo
+      start: 10
+      end: 15
+      lemma: Paolo
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: .
+      start: 15
+      end: 16
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: d5eee179e7c433b306469261498a0508655f48153fa4e5379294a5a708230080
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-V02
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Ti chiami Maria?
+    tokens:
+    - text: Ti
+      start: 0
+      end: 2
+      lemma: ti
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 3
+    - text: chiami
+      start: 3
+      end: 9
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 3
+    - text: Maria
+      start: 10
+      end: 15
+      lemma: Maria
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 3
+    - text: '?'
+      start: 15
+      end: 16
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 3
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: a4be7d95268691aad234cc461356ddd91a52385429c3cb16043c688b2dd027b3
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: core
+    exercise_id: IT1-V03
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Sì, mi chiamo Anna.
+    tokens:
+    - text: Sì
+      start: 0
+      end: 2
+      lemma: sì
+      pos: INTJ
+      tag: I
+      morphology:
+        Polarity: Pos
+      like_num: false
+      dependency: discourse
+      head_start: 7
+    - text: ','
+      start: 2
+      end: 3
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: mi
+      start: 4
+      end: 6
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 7
+    - text: chiamo
+      start: 7
+      end: 13
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 7
+    - text: Anna
+      start: 14
+      end: 18
+      lemma: Anna
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 7
+    - text: .
+      start: 18
+      end: 19
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 7
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: 5b8ee82a4fa0700b35e4371e9d22bb6a5ea9508ca7448ab179aba43748442c6f
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: perform
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    turn_index: 0
+  language: it
+  analysis:
+    text: Ciao, ti chiami Anna?
+    tokens:
+    - text: Ciao
+      start: 0
+      end: 4
+      lemma: ciao
+      pos: INTJ
+      tag: I
+      morphology: {}
+      like_num: false
+      dependency: discourse
+      head_start: 9
+    - text: ','
+      start: 4
+      end: 5
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: ti
+      start: 6
+      end: 8
+      lemma: ti
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 9
+    - text: chiami
+      start: 9
+      end: 15
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '2'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 9
+    - text: Anna
+      start: 16
+      end: 20
+      lemma: Anna
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 9
+    - text: '?'
+      start: 20
+      end: 21
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 9
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: 20e7d4137387951bc2d5f47b93caf706a30ba02a3985760a776c511b73986aa7
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.dire-il-nome
+    lesson_type: perform
+    exercise_id: ''
+    lesson_name: ''
+    field: expect_annotated_text
+    turn_index: 1
+  language: it
+  analysis:
+    text: No, mi chiamo Maria. Come ti chiami?
+    tokens:
+    - text: 'No'
+      start: 0
+      end: 2
+      lemma: 'No'
+      pos: INTJ
+      tag: I
+      morphology:
+        Polarity: Neg
+      like_num: false
+      dependency: discourse
+      head_start: 7
+    - text: ','
+      start: 2
+      end: 3
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: mi
+      start: 4
+      end: 6
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 7
+    - text: chiamo
+      start: 7
+      end: 13
+      lemma: chiamarsi
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 7
+    - text: Maria
+      start: 14
+      end: 19
+      lemma: Maria
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: nsubj
+      head_start: 7
+    - text: .
+      start: 19
+      end: 20
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 7
+    - text: Come
+      start: 21
+      end: 25
+      lemma: come
+      pos: PRON
+      tag: PQ
+      morphology:
+        PronType: Int
+      like_num: false
+      dependency: obl
+      head_start: 29
+    - text: ti
+      start: 26
+      end: 28
+      lemma: ti
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '2'
+        PronType: Prs
+      like_num: false
+      dependency: obj
+      head_start: 29
+    - text: chiami
+      start: 29
+      end: 35
+      lemma: chiamare
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '3'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 29
+    - text: '?'
+      start: 35
+      end: 36
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 29
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address.
+  baseline_revision: 9af396c520b3fd3780dfce4fb8dc9b73edaecf1b12a5539a2160159ca5daee98
 - schema_version: 1
   address:
     level: a1
@@ -7999,60 +9125,187 @@
   address:
     level: a1
     task_id: cefr.a1.it.parlare-di-lingue-e-residenza-in-gruppo
-    lesson_type: perform
+    lesson_type: listening
     exercise_id: ''
-    lesson_name: ''
-    field: expect_annotated_text
-    turn_index: 3
+    lesson_name: messaggio-di-anna
+    field: annotated_text
+    cue_id: cue-1
   language: it
   analysis:
-    text: Abitate a Roma?
+    text: Ciao, mi chiamo Anna. Sono di Roma. Parlo inglese e italiano.
     tokens:
-    - text: Abitate
+    - text: Ciao
       start: 0
-      end: 7
-      lemma: abitare
+      end: 4
+      lemma: ciao
+      pos: INTJ
+      tag: I
+      morphology: {}
+      like_num: false
+      dependency: discourse
+      head_start: 9
+    - text: ','
+      start: 4
+      end: 5
+      lemma: ','
+      pos: PUNCT
+      tag: FF
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: mi
+      start: 6
+      end: 8
+      lemma: mi
+      pos: PRON
+      tag: PC
+      morphology:
+        Clitic: 'Yes'
+        Number: Sing
+        Person: '1'
+        PronType: Prs
+      like_num: false
+      dependency: iobj
+      head_start: 9
+    - text: chiamo
+      start: 9
+      end: 15
+      lemma: chiamarsi
       pos: VERB
       tag: V
       morphology:
         Mood: Ind
-        Number: Plur
-        Person: '2'
+        Number: Sing
+        Person: '1'
         Tense: Pres
         VerbForm: Fin
       like_num: false
       dependency: root
-      head_start: 0
-    - text: a
-      start: 8
-      end: 9
-      lemma: a
-      pos: ADP
-      tag: E
-      morphology: {}
-      like_num: false
-      dependency: case
-      head_start: 10
-    - text: Roma
-      start: 10
-      end: 14
-      lemma: Roma
+      head_start: 9
+    - text: Anna
+      start: 16
+      end: 20
+      lemma: Anna
       pos: PROPN
       tag: SP
       morphology: {}
       like_num: false
-      dependency: obl
-      head_start: 0
-    - text: '?'
-      start: 14
-      end: 15
-      lemma: '?'
+      dependency: nsubj
+      head_start: 9
+    - text: .
+      start: 20
+      end: 21
+      lemma: .
       pos: PUNCT
       tag: FS
       morphology: {}
       like_num: false
       dependency: punct
-      head_start: 0
+      head_start: 9
+    - text: Sono
+      start: 22
+      end: 26
+      lemma: essere
+      pos: AUX
+      tag: VA
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: cop
+      head_start: 30
+    - text: di
+      start: 27
+      end: 29
+      lemma: di
+      pos: ADP
+      tag: E
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 30
+    - text: Roma
+      start: 30
+      end: 34
+      lemma: Roma
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: root
+      head_start: 30
+    - text: .
+      start: 34
+      end: 35
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 30
+    - text: Parlo
+      start: 36
+      end: 41
+      lemma: parlare
+      pos: VERB
+      tag: V
+      morphology:
+        Mood: Ind
+        Number: Sing
+        Person: '1'
+        Tense: Pres
+        VerbForm: Fin
+      like_num: false
+      dependency: root
+      head_start: 36
+    - text: inglese
+      start: 42
+      end: 49
+      lemma: inglese
+      pos: ADJ
+      tag: A
+      morphology:
+        Number: Sing
+      like_num: false
+      dependency: xcomp
+      head_start: 36
+    - text: e
+      start: 50
+      end: 51
+      lemma: e
+      pos: CCONJ
+      tag: CC
+      morphology: {}
+      like_num: false
+      dependency: cc
+      head_start: 52
+    - text: italiano
+      start: 52
+      end: 60
+      lemma: italiano
+      pos: ADJ
+      tag: A
+      morphology:
+        Gender: Masc
+        Number: Sing
+      like_num: false
+      dependency: conj
+      head_start: 42
+    - text: .
+      start: 60
+      end: 61
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 36
     provenance: stanza:it:1.15.1
     analyzer:
       engine: stanza
@@ -8061,8 +9314,100 @@
       model_version: 1.15.1
       config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
       adapter_version: '1'
-  reason: Stanza mistags verb 'abitate' (abitare 2pl pres) as past participle
-  baseline_revision: fa8b44889238174704ee047c47a547bcf98e42cf01173744f0817c055a098813
+  reason: The speaker gives or checks a name. The lexical verb is pronominal chiamarsi,
+    with mi in the first person or ti in direct address. The speaker states a personal
+    fact using first-person singular sono.
+  baseline_revision: 93bbcdf253c0d0c1bbf37bca8247e0bc370db5cc9b7b26eeeb615a43467df87f
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.parlare-di-lingue-e-residenza-in-gruppo
+    lesson_type: perform
+    exercise_id: ''
+    lesson_name: ''
+    field: annotated_text
+    turn_index: 2
+  language: it
+  analysis:
+    text: Sì. Abitate a Roma?
+    tokens:
+    - text: Sì
+      start: 0
+      end: 2
+      lemma: sì
+      pos: INTJ
+      tag: I
+      morphology:
+        Polarity: Pos
+      like_num: false
+      dependency: root
+      head_start: 0
+    - text: .
+      start: 2
+      end: 3
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 0
+    - text: Abitate
+      start: 4
+      end: 11
+      lemma: abitare
+      pos: VERB
+      tag: V
+      morphology:
+        VerbForm: Fin
+        Mood: Ind
+        Tense: Pres
+        Number: Plur
+        Person: '2'
+      like_num: false
+      dependency: root
+      head_start: 4
+    - text: a
+      start: 12
+      end: 13
+      lemma: a
+      pos: ADP
+      tag: E
+      morphology: {}
+      like_num: false
+      dependency: case
+      head_start: 14
+    - text: Roma
+      start: 14
+      end: 18
+      lemma: Roma
+      pos: PROPN
+      tag: SP
+      morphology: {}
+      like_num: false
+      dependency: obl
+      head_start: 4
+    - text: '?'
+      start: 18
+      end: 19
+      lemma: '?'
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 4
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: The question addresses the listener directly. The finite verb takes a place
+    complement.
+  baseline_revision: 7e3bf5a2a9058f585e05c0cf6d6a84741d0acf8f25455a75e131316c5b5475d2
 - schema_version: 1
   address:
     level: a1
@@ -9448,6 +10793,61 @@
       adapter_version: '1'
   reason: Stanza mistags verb 'costa' (costare 3sg) as NOUN/PROPN 'costa'
   baseline_revision: 9a6a9d3e188280e3cad84706d791b023dd19e53dd0ee23b6dc8098e5049c4a21
+- schema_version: 1
+  address:
+    level: a1
+    task_id: cefr.a1.it.usare-numeri-composti
+    lesson_type: core
+    exercise_id: ex_use_21_14
+    lesson_name: ''
+    field: annotated_text
+  language: it
+  analysis:
+    text: Trenta centesimi.
+    tokens:
+    - text: Trenta
+      start: 0
+      end: 6
+      lemma: trenta
+      pos: NUM
+      tag: N
+      morphology:
+        NumType: Card
+      like_num: true
+      dependency: nummod
+      head_start: 7
+    - text: centesimi
+      start: 7
+      end: 16
+      lemma: centesimo
+      pos: NOUN
+      tag: S
+      morphology:
+        Gender: Masc
+        Number: Plur
+      like_num: false
+      dependency: root
+      head_start: 7
+    - text: .
+      start: 16
+      end: 17
+      lemma: .
+      pos: PUNCT
+      tag: FS
+      morphology: {}
+      like_num: false
+      dependency: punct
+      head_start: 7
+    provenance: stanza:it:1.15.1
+    analyzer:
+      engine: stanza
+      engine_version: 1.15.1
+      model: stanza-it
+      model_version: 1.15.1
+      config_digest: fc46f3c14b6b97a41be9821c86765ab708d4c09453ceaba61e422cb719084d4a
+      adapter_version: '1'
+  reason: In this price, centesimi is the plural of centesimo.
+  baseline_revision: 41af81017091fa21505ad495c9abeb7a11346a629b32852aca7afa8c8ab383f3
 - schema_version: 1
   address:
     level: a1
