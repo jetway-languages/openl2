@@ -729,3 +729,31 @@ def test_pragmatically_ambiguous_english_constructions_require_explicit_annotati
     )
     assert not match_dependencies("polite-item-request", polite, None, no_please, None, set())
     assert match_dependencies("polite-item-request", polite, None, coffee_please, None, set())
+
+
+def test_mexican_spanish_direct_objects_in_plans_and_service_requests():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries/es-mx")
+    rule = next(c for s in source.compile().skills for c in s.concepts if c.key == "accion-objeto-directo")
+
+    def matches(verb, noun, relation="obj"):
+        text = f"{verb} {noun}"
+        start = len(verb) + 1
+        analysis = LinguisticAnalysis(
+            text=text,
+            provenance="test",
+            tokens=[
+                AnalysisToken(text=verb, start=0, end=len(verb), lemma=verb, pos="VERB",
+                              dependency="root", head_start=0),
+                AnalysisToken(text=noun, start=start, end=len(text), lemma=noun, pos="NOUN",
+                              dependency=relation, head_start=0),
+            ],
+        )
+        return match_dependencies(rule.key, rule, None, analysis, None, set())
+
+    assert matches("preparar", "comida")
+    assert matches("reservar", "habitaciones")
+    assert matches("cambiar", "dinero")
+    assert not matches("preparar", "comida", "nsubj")
+    # Some duration adjuncts are tagged as objects in the Spanish analysis.
+    assert not matches("durar", "minutos")
+    assert not matches("correr", "horas")
