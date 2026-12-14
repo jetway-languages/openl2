@@ -645,6 +645,19 @@ def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path
     assert pack_md.count("I _____.") == 1
     assert preview_task_walkthrough(doc, targets, **kwargs) == md
 
+    # An explicit presentation and its verbatim echo must not obscure the
+    # separate exercise inferred from the corrected subject and verb.
+    authored = f"[I disagree]({ref})."
+    doc.lessons[0].exercises[:0] = [
+        PresentationExercise(type="presentation", id="intro", presentation_concepts=[ref],
+                             annotated_text=authored, explanation="State your view."),
+        UtteranceExercise(type="utterance", id="echo", annotated_text=authored),
+    ]
+    mixed = preview_task_walkthrough(doc, targets, **kwargs)
+    assert "2 practice (1 transfer)" in mixed
+    assert "Practice `corrected`" in mixed and "Inferred from analysis" in mixed
+    assert "Reuse presentation" not in mixed and "Practice `echo`" not in mixed
+
 
 def test_repeated_inferred_subject_needs_its_own_retrieval() -> None:
     inventory = CourseInventoryAuthoringSource.model_validate({

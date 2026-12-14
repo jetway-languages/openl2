@@ -1109,8 +1109,13 @@ def _format_surface_coverage_section(
         if not options:
             lines.append("  - No independent cloze found. Check the target span and any required runtime generation.")
             continue
+        # Show the fresh practice counted above even when an introduction has
+        # a more explicit target link. Keep the source visible for reviewers.
+        introductions = intro_texts.get(resolved, set())
         exercise, key, example = min(options, key=lambda row: (
-            row[2].source == "analysis", row[2].visible_answer, row[2].whole_response, row[0].type == "presentation",
+            row[0].type == "presentation",
+            _plain(row[0].text, row[0].annotated_text).strip().casefold() in introductions,
+            row[2].source == "analysis", row[2].visible_answer, row[2].whole_response,
         ))
         origin = "Reuse presentation" if exercise.type == "presentation" else "Practice"
         if example.variable_answer:
