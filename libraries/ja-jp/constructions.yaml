@@ -1,45 +1,62 @@
 constructions:
 - id: ja-jp.case-particle
-  params: [noun, p]
+  params:
+  - noun
+  - p
   pattern: noun -[case]-> p
-  practice: [p]
+  practice:
+  - p
   slots:
     noun: noun
 - id: ja-jp.clause-particle
-  params: [p]
+  params:
+  - p
   pattern: cl -[mark|case]-> p
   fixed_roles:
     cl: <VERB|ADJ|NOUN>
-  practice: [p]
+  practice:
+  - p
   slots:
     clause: cl
 - id: ja-jp.ni-fixed-compound
-  params: [noun, v]
+  params:
+  - noun
+  - v
   pattern: noun -[case]-> ni; ni -[fixed]-> v
   fixed_roles:
     ni: に
-  practice: [ni, v]
+  practice:
+  - ni
+  - v
   slots:
     noun: noun
 - id: ja-jp.focus-particle
-  params: [head, p]
+  params:
+  - head
+  - p
   pattern: head -[case|mark]-> p
-  practice: [p]
+  practice:
+  - p
   slots:
     head: head
 - id: ja-jp.sentence-final-particle
-  params: [p]
+  params:
+  - p
   pattern: pred -[mark|discourse]-> p
   fixed_roles:
     pred: <VERB|ADJ|NOUN|AUX>
-  practice: [p]
+  practice:
+  - p
   slots:
     predicate: pred
 - id: ja-jp.verb-masu
-  params: [verb]
-  pattern: verb -[aux]-> aux
+  params:
+  - verb
+  pattern: verb -[aux]-> aux; verb < aux
   fixed_roles:
     aux: ます/まし/ませ/ましょ
-  practice: [verb, aux]
+  practice:
+  - verb
+  - aux
   slots:
     verb: verb

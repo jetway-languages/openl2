@@ -2032,3 +2032,31 @@ def test_zero_article_and_japanese_verb_class_pilots():
         ]),
     }
     assert validate_skill_examples(ja_compiled, language="ja-jp", analyze_fn=lambda s: ja_parses[s]) == []
+
+
+def test_japanese_polite_stem_matches_only_the_verb_immediately_before_masu():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ja-jp")
+    inventory = source.compile()
+    graph = ProviderGraph(inventory)
+
+    def forms(analysis):
+        return {
+            m.concept_ref.rsplit(".", 1)[-1]
+            for m in analyze_passage(inventory, analysis, graph=graph).matched_skills
+        } & {"ja-godan-masu", "ja-ichidan-masu"}
+
+    # The parser attaches ます to the main verb even across ている.
+    assert forms(_ud_sentence("読んでいます", [
+        ("読ん", "読む", "VERB", {}, "root", 0),
+        ("で", "て", "SCONJ", {}, "mark", 0),
+        ("い", "居る", "VERB", {}, "fixed", 1),
+        ("ます", "ます", "AUX", {}, "aux", 0),
+    ])) == set()
+    assert forms(_ud_sentence("待ちます", [
+        ("待ち", "待つ", "VERB", {}, "root", 0),
+        ("ます", "ます", "AUX", {}, "aux", 0),
+    ])) == {"ja-godan-masu"}
+    assert forms(_ud_sentence("閉じます", [
+        ("閉じ", "閉じる", "VERB", {}, "root", 0),
+        ("ます", "ます", "AUX", {}, "aux", 0),
+    ])) == {"ja-ichidan-masu"}
