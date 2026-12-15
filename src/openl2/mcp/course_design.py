@@ -27,7 +27,7 @@ from pydantic import AliasChoices, BaseModel, ConfigDict, Field, RootModel, Type
 from openl2.courses import audit_changes, audit_checks, task_refactors
 from openl2.courses.analysis_store import TextLocation, address_for_material
 from openl2.courses.derivation_validation import material_fields
-from openl2.courses.annotation_syntax import parse_annotated_text, render_nodes
+from openl2.courses.annotation_syntax import parse_annotated_text, render_nodes, skill_identity_for_ref
 from openl2.courses.check_findings import describe_finding
 from openl2.courses.concept_occurrences import ConceptOccurrence
 from openl2.courses.context import LevelContext, SkillRecord, resolve_level_context
@@ -71,9 +71,13 @@ from openl2.courses.inventory_models import (
     CourseInventoryAuthoringSource,
     IndependentConceptInput,
     InheritedConceptInput,
+    LexicalConcept,
+    OrthographyConcept,
     PartOfSpeech,
     SharedRoleMemberInput,
+    SkillConcept,
     SkillConceptInput,
+    TargetCourseInventory,
     normalize_identity_part,
     skill_key,
 )
@@ -7978,32 +7982,26 @@ def _concept_resolution_payloads(mappings: list[JSON]) -> list[JSON]:
     return resolutions
 
 
-def _compiled_concepts(inventory) -> dict[str, JSON]:  # noqa: ANN001
-    concepts = {
-        f"concept:{concept.key}": {
-            "ref": f"concept:{concept.key}",
-            "kind": concept.kind,
-            "text": concept.text,
-            **({"id": concept.authoring_id} if concept.authoring_id is not None else {}),
-            **({"sense": concept.sense} if concept.sense is not None else {}),
-            **({"pos": concept.pos} if concept.pos is not None else {}),
-        }
-        for concept in inventory.concepts
+def _compiled_concepts(inventory: TargetCourseInventory) -> dict[str, LexicalConcept | OrthographyConcept | SkillConcept]:
+    # Compare entire definitions. Summaries omit fields such as roles and
+    # morphology, which can change without changing the concept's identity.
+    concepts: dict[str, LexicalConcept | OrthographyConcept | SkillConcept] = {
+        f"concept:{concept.key}": concept for concept in inventory.concepts
     }
     for skill in inventory.skills:
         for concept in skill.concepts:
-            ref = f"concept:{skill.key}.{concept.key}"
-            concepts[ref] = {
-                "ref": ref,
-                "kind": "skill",
-                "text": concept.text,
-                "skill_ref": f"skill:{skill.key}",
-                **({"id": concept.authoring_id} if concept.authoring_id is not None else {}),
-                **({"sense": concept.sense} if concept.sense is not None else {}),
-                **({"pos": concept.pos} if concept.pos is not None else {}),
-                **({"realizes_concept": concept.realizes_concept} if concept.realizes_concept is not None else {}),
-            }
+            concepts[f"concept:{skill.key}.{concept.key}"] = concept
     return concepts
+
+
+def _compiled_concept_summary(ref: str, concept: LexicalConcept | OrthographyConcept | SkillConcept) -> JSON:
+    fields = {"kind", "text", "sense", "pos", "realizes_concept"}
+    summary = {"ref": ref, **concept.model_dump(mode="json", include=fields, exclude_none=True)}
+    if concept.authoring_id is not None:
+        summary["id"] = concept.authoring_id
+    if concept.kind == "skill":
+        summary["skill_ref"] = f"skill:{skill_identity_for_ref(ref)}"
+    return summary
 
 
 def _compiled_skill_summary(skill) -> JSON:  # noqa: ANN001
@@ -8039,6 +8037,13 @@ def _inventory_changes(
     fresh_sets = {concept_set.key: concept_set for concept_set in fresh.concept_sets}
     previous_concepts = _compiled_concepts(previous)
     fresh_concepts = _compiled_concepts(fresh)
+    updated_refs = {
+        ref for ref in fresh_concepts.keys() & previous_concepts.keys()
+        if previous_concepts[ref] != fresh_concepts[ref]
+    }
+    # A set's audit includes the definitions of its members.
+    updated_keys = {ref.removeprefix("concept:") for ref in updated_refs}
+    updated_concepts = [_compiled_concept_summary(ref, fresh_concepts[ref]) for ref in sorted(updated_refs)]
 
     def changed(previous_value: Any, fresh_value: Any) -> bool:
         return previous_value.model_dump(mode="json", exclude_none=True) != fresh_value.model_dump(mode="json", exclude_none=True)
@@ -8049,7 +8054,9 @@ def _inventory_changes(
             "concept_sets": [
                 _compiled_concept_set_summary(fresh_sets[key], fresh_skills) for key in sorted(fresh_sets.keys() - previous_sets.keys())
             ],
-            "concepts": [fresh_concepts[ref] for ref in sorted(fresh_concepts.keys() - previous_concepts.keys())],
+            "concepts": [
+                _compiled_concept_summary(ref, fresh_concepts[ref]) for ref in sorted(fresh_concepts.keys() - previous_concepts.keys())
+            ],
         },
         "updated": {
             "skills": [
@@ -8060,8 +8067,9 @@ def _inventory_changes(
             "concept_sets": [
                 _compiled_concept_set_summary(fresh_sets[key], fresh_skills)
                 for key in sorted(fresh_sets.keys() & previous_sets.keys())
-                if changed(previous_sets[key], fresh_sets[key])
+                if changed(previous_sets[key], fresh_sets[key]) or not updated_keys.isdisjoint(fresh_sets[key].concepts)
             ],
+            **({"concepts": updated_concepts} if updated_concepts else {}),
         },
         "removed": {
             "skills": [_compiled_skill_summary(previous_skills[key]) for key in sorted(previous_skills.keys() - fresh_skills.keys())],
@@ -8069,7 +8077,9 @@ def _inventory_changes(
                 _compiled_concept_set_summary(previous_sets[key], previous_skills)
                 for key in sorted(previous_sets.keys() - fresh_sets.keys())
             ],
-            "concepts": [previous_concepts[ref] for ref in sorted(previous_concepts.keys() - fresh_concepts.keys())],
+            "concepts": [
+                _compiled_concept_summary(ref, previous_concepts[ref]) for ref in sorted(previous_concepts.keys() - fresh_concepts.keys())
+            ],
         },
     }
 
@@ -8102,7 +8112,7 @@ def _inventory_audit_checks_to_prepare(changes: JSON) -> list[JSON]:
         return []
     skill_refs = [item["ref"] for state in ("created", "updated") for item in changes[state].get("skills", [])]
     concept_set_refs = [item["ref"] for state in ("created", "updated") for item in changes[state].get("concept_sets", [])]
-    concept_refs = [item["ref"] for item in changes["created"].get("concepts", [])]
+    concept_refs = [item["ref"] for state in ("created", "updated") for item in changes[state].get("concepts", [])]
     checks_by_scope: JSON = {
         "concept": [audit_checks.concept_check_id(ref.removeprefix("concept:")) for ref in concept_refs],
         "skill": [audit_checks.skill_check_id(ref.removeprefix("skill:")) for ref in skill_refs],

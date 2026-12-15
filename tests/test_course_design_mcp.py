@@ -937,6 +937,28 @@ def test_target_inventory_mcp_revision_uses_content_hash_precondition(tmp_path: 
     assert stale["blockers"][0]["code"] == "inventory.revision_conflict"
 
 
+def test_target_inventory_reports_annotation_changes_with_an_unchanged_skill_concept_id(tmp_path: Path) -> None:
+    make_empty_target_level(tmp_path)
+    before = course_design.get_course_inventory(course=COURSE, track=TRACK, include_compiled=True)
+    skill = next(item for item in before["compiled"]["skills"] if item["name"] == "Greetings")
+    ref = f"concept:{skill['key']}.{skill['concepts'][0]['key']}"
+    source = before["source"]
+    source["concept_sets"][0]["concepts"][0]["explicit_annotation_required"] = True
+    applied = course_design.apply_revise_course_inventory(
+        course=COURSE,
+        track=TRACK,
+        expected_content_hash=before["content_hash"],
+        source=course_design.CourseInventoryAuthoringSource.model_validate(source),
+    )
+
+    assert applied["ok"], applied
+    updated = applied["inventory_changes"]["updated"]
+    assert [item["ref"] for item in updated["concepts"]] == [ref]
+    assert updated["concepts"][0]["skill_ref"] == f"skill:{skill['key']}"
+    assert [item["name"] for item in updated["concept_sets"]] == ["Greetings"]
+    assert {"scope": "concept", "check_id": ref} in applied["audit_checks_to_prepare"]
+
+
 def test_target_inventory_mcp_revision_returns_precise_skill_delta(tmp_path: Path) -> None:
     make_empty_target_level(tmp_path)
     before = course_design.get_course_inventory(course=COURSE, track=TRACK, include_compiled=True)

@@ -935,6 +935,23 @@ def test_replacing_inventory_keeps_stable_ids_in_existing_lesson_targets(
     })
     assert replaced["ok"], replaced.get("blockers")
     assert replaced["inventory_changes"]["removed"]["concepts"] == []
+    guest, = replaced["inventory_changes"]["created"]["concepts"]
+
+    # A correction can leave both the stable ID and the set membership intact.
+    # The author still needs the changed definition and a fresh concept check.
+    groups[-1]["concepts"][0].update(pos="proper_noun", sense="nombre de una invitada")
+    corrected = _run("apply_replace_course_inventory", {
+        **course, "language": "es-mx", "expected_content_hash": replaced["content_hash"], "concept_sets": groups,
+    })
+    assert corrected["ok"], corrected.get("blockers")
+    changes = corrected["inventory_changes"]
+    assert not changes["created"]["concepts"] and not changes["removed"]["concepts"]
+    assert changes["updated"]["concepts"] == [
+        {**guest, "pos": "proper_noun", "sense": "nombre de una invitada"},
+    ]
+    assert {"scope": "concept", "check_id": guest["ref"]} in corrected["audit_checks_to_prepare"]
+    guests, = replaced["inventory_changes"]["created"]["concept_sets"]
+    assert {"scope": "concept_set", "check_id": guests["ref"]} in corrected["audit_checks_to_prepare"]
 
 
 @pytest.mark.parametrize("keep", ["metadata", "sibling", "refilled", "none"])
