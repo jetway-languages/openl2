@@ -80,32 +80,79 @@ useful with a meaning cue. If a prompt asks learners to locate cash when
 they need to pay, try `No tengo _____. ¿Puedo pagar con tarjeta?` instead.
 Sharing a prompt by itself doesn’t count as a gap.
 
-This check uses the saved course material. It neither predicts which hints
-an application will supply nor records an audit decision. Use the full
-walkthrough to judge the explanations and the exchange in context.
+The command shows one practice choice per target. Try the other blanks
+in the walkthrough too. In Spanish, hiding two parts of a sentence can
+leave just `_____ el _____`. Both `Pagué el desayuno` and `Llegó el camión`
+fit. For spaced review, choose an example with more context or try a cue
+for the whole sentence in the learner’s language. The preview uses saved
+material. It can’t tell you which hints an application will supply.
 
 ## Semantic audits (CLI vs. MCP)
 
-Canonical audit rules live in `src/openl2/courses/course_rulebook/`, with language-specific conventions in `src/openl2/courses/concept_authoring_rules/`. Audits are versioned independently per scope (`concept`, `skill`, `concept_set`, `skill_cluster`, `task`, `vocab_pack`, `level`, `course`). Each `task` check (`task:<level>:<task_id>`) reviews one holistic learner-ordered **Rendered Task Walkthrough** covering the task outcome, targets, Core exercises, annotations, and integrative `perform` / `role_play` / `listening` / `reading` / `writing` lessons together while still attaching findings to exact `task`, `task_material`, `lesson`, or `exercise` `object_ref`s.
+Each task check (`task:<level>:<task_id>`) follows the lesson order a
+learner sees. Read the outcome, targets, Core exercises, annotations and
+integrative lessons together. Attach each finding to the specific
+`task`, `task_material`, `lesson` or `exercise` using its `object_ref`.
 
-For Perform and Role Play, the walkthrough lists any modes the author specified. A written exchange might end with a signature that would sound odd out loud. When both modes are available, try the exchange both ways. If the lesson leaves the mode unspecified, the walkthrough makes no assumption based on a character’s name or role.
+The [course rulebook](../src/openl2/courses/course_rulebook/) and
+[language rules](../src/openl2/courses/concept_authoring_rules/) define
+the checks. OpenL2 tracks revisions separately for `concept`, `skill`,
+`concept_set`, `skill_cluster`, `task`, `vocab_pack`, `level` and `course`.
 
-In a task walkthrough, distinguish what the learner has to work out from what the instructions and cues supply. A translated reply can help someone rehearse a request while giving away the answer to a listening question.
+### Walk through the task from both sides
 
-Check the blank in the saved exercise. A reviewer can correct a word boundary or grammatical reading for one exercise or turn. That correction follows the specific exercise or turn, even if another task uses the same sentence. If the text changes, review the correction again.
+Cover the model replies, answer key and private instructions. Start with
+what learners already know, including any earlier lesson the task relies
+on. Try the first turn before you read the example.
 
-Count the opening line of a Role Play once. The rest of the example shows how the exchange might go. The partner may say something different when a learner changes the plan. Check how the task works for a learner who declines the first offer or asks for clarification.
+1. **Perform.** If the learner speaks first, what gets them started?
+   “Order soup” invites an order straight away. In the
+   [restaurant lesson](../courses/cefr/de/a1/tasks/im-restaurant-bestellen.yaml),
+   the learner needs to ask for the menu first, so the setting mentions it.
+   Leave room for another natural way to make the same request.
+2. **Role Play.** Now take the partner’s part. Follow the private instructions
+   and see whether you could say each line of the example. In the
+   [library exchange](../courses/cefr/it/b1/tasks/media-notizie-e-internet.yaml),
+   Maria works until two. She can suggest meeting on the square, but she
+   can’t offer to be there at two. Try a second exchange in which the
+   learner declines the first offer or asks for clarification. Count the
+   opening line once. The later example turns show one possible exchange.
+3. **Listening and Reading.** Answer each question from the recording script
+   or passage. Point to the detail that supports your answer. Check what a
+   translation would reveal. If the same person returns in the next lesson,
+   compare the speaker label, pronouns and voice settings. In
+   [Luca’s train delay](../courses/cefr/it/a2/tasks/precisare-dettagli-e-collegare-idee.yaml),
+   the learner hears from Luca, talks to him and then writes to a third
+   person. Keep track of who knows about the delay at each step.
+
+When the author offers both spoken and written exchanges, try both. A
+signature can work in a message and sound odd aloud. If the author leaves
+the mode open, the walkthrough makes no assumption based on the character’s
+name or role.
+
+Check the blank in the saved exercise. A correction to a word boundary or
+grammatical reading follows that exercise or turn, even if another task
+uses the same sentence. If the text changes, review the correction again.
 
 When [reviewing the whole level](choosing-integrative-lessons.md#reviewing-the-whole-level), follow each outcome across its mapped tasks. If you find a gap, name the ability learners have no chance to practice. Check both voice and text choices against the given level conditions. Use the lesson evidence to distinguish a missing opportunity from an application choice that the course leaves open.
 
-- **From the CLI (read-only preview):** Prepare audit packets without running a model or saving judgments:
-  ```bash
-  openl2 audit courses/cefr/en/a1 task --scope focus
-  ```
-- **From an AI agent (MCP — full review loop):**
-  1. Call `prepare_audit_checks` to fetch material, applicable rules, `check_id`, and `revision`.
-  2. Call `submit_audit_results` to record findings. Submit an empty list of findings for a clean review.
-  3. Any subsequent edit to a Concept, Lesson, or Exercise automatically marks only the affected checks stale.
+### Prepare and record a review
+
+The CLI exports review packets without running a model or saving judgments.
+
+```bash
+openl2 audit courses/cefr/en/a1 task --scope focus
+```
+
+To record a review through MCP, call `prepare_audit_checks` for the
+material, rules, `check_id` and `revision`. For an independent second
+pass, set `only_needing_review` to `false` and work through all the pages.
+Otherwise a scope search can skip tasks with current reviews.
+
+Use `submit_audit_results` with the revision you reviewed. Submit an empty
+list of findings for a clean review. After an edit, open each affected
+walkthrough again. Check that the fix works in context before renewing
+the review.
 
 ### Checking a grammar match
 
