@@ -12,6 +12,7 @@ from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.inventory_models import CourseConceptReferenceResolver
 from openl2.courses.io import load_yaml, write_yaml_atomic
 from openl2.courses.libraries import default_libraries_root, load_library
+from openl2.mcp import course_design
 from openl2.mcp.course_design import mcp
 from openl2.mcp.dev_call import call_tool
 from openl2.mcp.schema_contracts import assert_typed_schema, client_input_schema_size
@@ -30,6 +31,24 @@ def _setup_isolated_workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("OPENL2_LIBRARIES_DIR", str(libs_root))
     monkeypatch.setenv("OPENL2_COURSES_DIR", str(courses_root))
     return libs_root, courses_root
+
+
+def test_inventory_preview_follows_shared_library_edits(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    libraries, _ = _setup_isolated_workspace(tmp_path, monkeypatch)
+    _run("create_course", {
+        "course_id": "shared-preview", "name": "Shared preview", "track": "es-mx",
+        "language": "es-mx", "level": "a1", "uses_library": "es-mx@^1.0",
+    })
+    workspace = course_design._resolve_course("shared-preview", "a1")
+    signature = course_design._inventory_validation_key(workspace)
+    assert signature is not None
+    with workspace.scratch() as scratch:
+        assert course_design._inventory_validation_key(scratch) == signature
+        shard = libraries / "es-mx" / "skills" / "clause_linking.yaml"
+        shard.write_bytes(shard.read_bytes() + b"\n")
+        changed = course_design._inventory_validation_key(workspace)
+        assert changed is not None and changed != signature
+        assert course_design._inventory_validation_key(scratch) == changed
 
 
 def test_library_tools_have_strict_compact_schemas() -> None:

@@ -240,7 +240,7 @@ def _inventory(course: CourseWorkspace) -> TargetCourseInventory:
     track_root = getattr(target, "track_root", None)
     root = Path(track_root) if track_root is not None else course.course_dir
     path = root / "concepts.yaml"
-    return load_course_inventory(path).compile()
+    return build_index("audit_inventory", course, lambda: load_course_inventory(path).compile())
 
 
 def _language_rules(course: CourseWorkspace) -> ResolvedConceptAuthoringRules:
@@ -1052,7 +1052,8 @@ def check_ids_for_scope(
 ) -> list[str]:
     level_names = tuple(course.level_names if levels is None else levels)
     if levels is not None and scope in {"concept", "skill", "concept_set"}:
-        return sorted(check_id for check_id in inventory_review_selection(course, level_names) if check_id.split(":", 1)[0] == scope)
+        selected = build_index(("audit_selection", level_names), course, lambda: inventory_review_selection(course, level_names))
+        return sorted(check_id for check_id in selected if check_id.split(":", 1)[0] == scope)
     if scope in {"concept", "skill", "concept_set"}:
         inventory = _inventory(course)
     if scope == "concept":
@@ -1273,9 +1274,12 @@ def prepare_audit_check(
         material_sessions=_material_sessions,
     )
     reviews = content.context.get("annotation_reviews")
-    if isinstance(reviews, dict) and course.focus_view.context().validation_closure == OPEN_CLOSURE:
-        if background := _background_spans(reviews):
-            content = content.model_copy(update={"context": {**content.context, "open_background": background}})
+    if (
+        isinstance(reviews, dict)
+        and course.focus_view.context().validation_closure == OPEN_CLOSURE
+        and (background := _background_spans(reviews))
+    ):
+        content = content.model_copy(update={"context": {**content.context, "open_background": background}})
     instruction_language = course.instruction_language if _instruction_language is None else _instruction_language
     content = content.model_copy(update={"instruction_language": instruction_language})
     if scope in {"course", "task"}:
@@ -1551,6 +1555,7 @@ def clear_audit_results(course_dir: Path, results: Iterable[AuditResultRevision]
     )
 
 
+@build_session
 def check_records(
     course: CourseWorkspace,
     *,

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable
 
 from . import audit_checks
+from .build_session import build_session
 from .io import concept_display_text
 from .issues import ValidationIssue
 from .target_authoring import load_course_inventory
@@ -159,6 +160,7 @@ def _lesson_exercise_ids(
     return set()
 
 
+@build_session
 def current_audit_checks(
     course: "CourseWorkspace",
     checks: audit_checks.AuditCheckIds,
@@ -183,6 +185,7 @@ def current_audit_checks(
     return current
 
 
+@build_session
 def operation_audit_checks(course: "CourseWorkspace", operation: "Operation") -> audit_checks.AuditCheckIds:
     """Return the check IDs whose evidence can change after one operation."""
 

@@ -22,6 +22,7 @@ from .inventory_models import (
     CourseInventoryAuthoringSource,
     LexicalConceptInput,
     CommunicativeExpressionConceptInput,
+    TargetCourseInventory,
     course_concept_set_key,
     course_inventory_authoring_payload,
     explicit_support_only_concept_refs,
@@ -32,7 +33,7 @@ from .course_project import find_course_root
 from .io import load_yaml_document, write_yaml_atomic
 from .task_files import InstructionalLessonTitle, TaskOrderFile, task_file_path
 from .task_references import (
-    course_concept_reference_resolver as course_concept_reference_resolver,
+    course_concept_reference_resolver,
     render_task_authoring_payload,
     resolve_task_authoring_payload,
 )
@@ -153,8 +154,13 @@ def infer_skill_type_reference_replacements(
 ) -> list[TargetReferenceReplacement]:
     """Map unchanged Skill Concepts when only their owning Skill type changed."""
 
-    current_inventory = current.compile()
-    proposed_inventory = proposed.compile()
+    return _skill_type_replacements(current.compile(), proposed.compile())
+
+
+def _skill_type_replacements(
+    current_inventory: TargetCourseInventory,
+    proposed_inventory: TargetCourseInventory,
+) -> list[TargetReferenceReplacement]:
     current_skills = {skill.key: skill for skill in current_inventory.skills}
     proposed_skills = {skill.key: skill for skill in proposed_inventory.skills}
     current_sets = {concept_set.key: concept_set for concept_set in current_inventory.concept_sets}
@@ -240,13 +246,11 @@ def target_inventory_refs(source: CourseInventoryAuthoringSource) -> set[str]:
     return refs
 
 
-def course_inventory_refs(source: CourseInventoryAuthoringSource) -> set[str]:
+def course_inventory_refs(source: CourseInventoryAuthoringSource | CourseConceptReferenceResolver) -> set[str]:
     """Return every resolvable course ref, including non-target example support."""
 
-    inventory = source.compile()
-    refs = {f"concept:{concept.key}" for concept in inventory.concepts}
-    refs.update(f"concept:{skill.key}.{concept.key}" for skill in inventory.skills for concept in skill.concepts)
-    return refs
+    resolver = source if isinstance(source, CourseConceptReferenceResolver) else course_concept_reference_resolver(source)
+    return {candidate.ref for candidate in resolver.candidates}
 
 
 def _rewrite_target_refs(value: Any, replacements: dict[str, str]) -> Any:
@@ -346,7 +350,7 @@ def revise_course_inventory(
     replacements = reference_replacements or []
     current_resolver = CourseConceptReferenceResolver(current_inventory)
     proposed_resolver = CourseConceptReferenceResolver(proposed_inventory)
-    proposed_refs = course_inventory_refs(source)
+    proposed_refs = course_inventory_refs(proposed_resolver)
     replacement_map: dict[str, str] = {}
     blockers: list[dict] = []
     for replacement in replacements:
@@ -376,7 +380,7 @@ def revise_course_inventory(
             blockers.append({"code": "inventory.reference_replacement_duplicate", "ref": replacement.from_ref})
             continue
         replacement_map[old_ref] = new_ref
-    for replacement in infer_skill_type_reference_replacements(current, source):
+    for replacement in _skill_type_replacements(current_inventory, proposed_inventory):
         replacement_map.setdefault(replacement.from_ref, replacement.to_ref)
     if blockers:
         return InventoryRevisionResult(source=None, content_hash=current_hash, changed=[], blockers=blockers)

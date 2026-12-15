@@ -81,6 +81,7 @@ from openl2.courses.inventory_models import (
     normalize_identity_part,
     skill_key,
 )
+from openl2.courses.inventory_storage import inventory_paths
 from openl2.courses.io import concept_display_text
 from openl2.courses.issue_set import IssueSet
 from openl2.courses.issues import Severity, ValidationIssue, issue_details_match_task
@@ -7652,6 +7653,27 @@ def _inventory_revision_conflict(workspace: CourseWorkspace, expected_content_ha
     }
 
 
+def _inventory_validation_key(workspace: CourseWorkspace) -> str | None:
+    """Compare a scratch copy with the saved track, including non-inventory inputs."""
+    root = workspace.course_dir
+    try:
+        course = find_course_root(root)
+        paths = {path for path in root.rglob("*") if path.suffix in {".yaml", ".yml", ".json", ".jsonl"} and path.is_file()}
+        paths.update(inventory_paths(root, include_metadata=True))
+        metadata = course / "course.yaml"
+        if metadata.is_file():
+            paths.add(metadata)
+        # Local paths have different temporary prefixes. Library shards can
+        # live outside either tree, so retain their full paths and contents.
+        inputs = sorted(
+            (str(path.relative_to(course) if path.is_relative_to(course) else path), sha256(path.read_bytes()).hexdigest())
+            for path in paths
+        )
+    except (OSError, ValueError):
+        return None
+    return sha256(json.dumps([workspace.language, workspace.focus, workspace.level_names, inputs]).encode()).hexdigest()
+
+
 def _execute_inventory_mutation(
     workspace: CourseWorkspace,
     previous_source: CourseInventoryAuthoringSource,
@@ -7663,16 +7685,28 @@ def _execute_inventory_mutation(
     include_inventory: bool = False,
     finalize_response: Callable[[JSON], None] | None = None,
 ) -> JSON:
+    # Only counts can cross the scratch boundary. The saved operation must
+    # still check its own revision, report its changes and compute audit IDs.
+    preview_counts: dict[str, dict[str, int]] = {}
+
     def compact(target_workspace: CourseWorkspace, payload: JSON) -> JSON:
         fresh_workspace = CourseWorkspace(
             target_workspace.course_dir,
             focus=target_workspace.focus,
             language=target_workspace.language,
         )
+        key = _inventory_validation_key(fresh_workspace)
+        summary = preview_counts.get(key) if key is not None else None
+        if summary is None:
+            issues = fresh_workspace.issues(scope="all", include_persisted_audits=False)
+            summary = issues.filter(predicate=lambda issue: not is_coverage_notice(issue)).summary()
+            if target_workspace is not workspace and key is not None and _inventory_validation_key(fresh_workspace) == key:
+                preview_counts[key] = summary
         response = _compact_inventory_mutation_response(
             target_workspace,
             previous_source,
             payload,
+            validation_summary=summary,
             mappings=mappings,
             reference_replacements=reference_replacements,
             additional_audit_checks=(
@@ -7831,6 +7865,7 @@ def _compact_inventory_mutation_response(
     previous_source: CourseInventoryAuthoringSource,
     payload: JSON,
     *,
+    validation_summary: dict[str, int],
     mappings: list[JSON] | None = None,
     reference_replacements: list[JSON] | None = None,
     additional_audit_checks: list[JSON] | None = None,
@@ -7838,10 +7873,6 @@ def _compact_inventory_mutation_response(
 ) -> JSON:
     fresh_source = load_target_course_inventory(workspace.course_dir / "concepts.yaml")
     changes = _inventory_changes(previous_source, fresh_source)
-    fresh_workspace = CourseWorkspace(workspace.course_dir, focus=workspace.focus, language=workspace.language)
-    validation_issues = fresh_workspace.issues(scope="all", include_persisted_audits=False)
-    validation_issues = validation_issues.filter(predicate=lambda issue: not is_coverage_notice(issue))
-    validation_summary = validation_issues.summary()
     concept_resolutions = _concept_resolution_payloads(list(mappings or []))
     audit_checks_to_prepare = _merge_audit_checks_to_prepare(
         _inventory_audit_checks_to_prepare(changes),
@@ -7908,6 +7939,8 @@ def _canonical_reference_replacements(
     proposed_source: CourseInventoryAuthoringSource,
     replacements: list[TargetReferenceReplacement],
 ) -> list[JSON]:
+    if not replacements:
+        return []
     previous_resolver = CourseConceptReferenceResolver(previous_source.compile())
     proposed_resolver = CourseConceptReferenceResolver(proposed_source.compile())
     return [

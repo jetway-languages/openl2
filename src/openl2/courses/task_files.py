@@ -13,8 +13,8 @@ from .concept_occurrences import ConceptOccurrence
 from .course_project import infer_target_from_path
 from .io import load_yaml
 from .linguistic_analysis import LinguisticAnalysis
-from .task_references import resolve_task_authoring_payload, task_reference_resolver
 from .task_material_text import normalize_course_concept_ref, resolve_task_material_text_fields, skill_identity_for_ref
+from .task_references import resolve_task_authoring_payload, task_reference_resolver
 
 TaskExerciseType = Literal["presentation", "utterance"]
 TaskRegister = Literal["informal", "neutral", "formal"]

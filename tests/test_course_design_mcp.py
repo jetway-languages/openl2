@@ -880,6 +880,65 @@ def test_mcp_replace_course_skill_concepts_is_narrow_and_returns_ref_mapping(tmp
     }
 
 
+def test_inventory_audit_scopes_share_one_read_per_operation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    course = CourseWorkspace.from_level(make_valid_level(tmp_path))
+    load = audit_checks.load_course_inventory
+    select = audit_checks.inventory_review_selection
+    op = course_design.ReviseCourseInventoryOp(source=load(course.course_dir / "concepts.yaml"), expected_content_hash="test")
+    reads = []
+    selections = []
+
+    def count_reads(path):
+        reads.append(path)
+        return load(path)
+
+    def count_selections(workspace, levels):
+        selections.append(tuple(levels))
+        return select(workspace, levels)
+
+    monkeypatch.setattr(audit_checks, "load_course_inventory", count_reads)
+    monkeypatch.setattr(audit_checks, "inventory_review_selection", count_selections)
+    affected = audit_changes.operation_audit_checks(course, op)
+    assert affected["skill"] and affected["concept_set"]
+    assert len(reads) == 1
+    current = audit_changes.current_audit_checks(course, affected)
+    assert current["skill"] and current["concept_set"]
+    assert selections == [(course.focus,)]
+    assert len(reads) == 2
+    assert audit_checks.check_records(course)
+    assert len(reads) == 3
+
+
+@pytest.mark.parametrize("change_evidence", [False, True])
+def test_inventory_validation_reuses_only_an_identical_preview_in_the_same_edit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change_evidence: bool,
+) -> None:
+    track = make_empty_target_level(tmp_path).parent
+    validate = CourseWorkspace.issues
+    validated = []
+
+    def record(workspace, **kwargs):
+        result = validate(workspace, **kwargs)
+        validated.append(workspace.course_dir)
+        if change_evidence and len(validated) == 1:
+            # Predictions are outside the inventory hash. Simulate another
+            # writer updating them while the preview is being checked.
+            evidence = track / "analysis" / "predictions.jsonl"
+            evidence.parent.mkdir(exist_ok=True)
+            evidence.write_text("\n")
+        return result
+
+    monkeypatch.setattr(CourseWorkspace, "issues", record)
+    for _ in range(2):
+        before = course_design.get_course_inventory(course=COURSE, track=TRACK)
+        result = course_design.apply_replace_course_inventory(
+            course=COURSE, track=TRACK, language="en", concept_sets=[], expected_content_hash=before["content_hash"],
+        )
+        assert result["ok"] and result["validation"]["error_count"] == 0
+    assert len([root for root in validated if root != track]) == 2
+    assert validated.count(track) == int(change_evidence)
+
+
 def test_target_inventory_mcp_revision_uses_content_hash_precondition(tmp_path: Path) -> None:
     make_empty_target_level(tmp_path)
     initial = course_design.get_course_inventory(course=COURSE, track=TRACK)

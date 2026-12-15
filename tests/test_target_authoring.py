@@ -388,6 +388,23 @@ def _revision_course(tmp_path: Path) -> tuple[CourseInventoryAuthoringSource, st
     return source, ref
 
 
+def test_revision_compiles_existing_and_proposed_inventory_once_each(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    proposal, _ = _revision_course(tmp_path)
+    revision = course_authoring_content_hash(tmp_path)
+    compile_source = CourseInventoryAuthoringSource.compile
+    calls = []
+
+    def count_compile(source):
+        calls.append(source)
+        return compile_source(source)
+
+    monkeypatch.setattr(CourseInventoryAuthoringSource, "compile", count_compile)
+    result = revise_course_inventory(tmp_path, expected_content_hash=revision, source=proposal)
+    assert result.accepted
+    assert len(calls) == 2
+    assert sum(source is proposal for source in calls) == 1
+
+
 def test_inventory_revision_replaces_immutable_identity_and_cascades_all_task_refs(tmp_path: Path) -> None:
     current, old_ref = _revision_course(tmp_path)
     replacement = CourseInventoryAuthoringSource(
