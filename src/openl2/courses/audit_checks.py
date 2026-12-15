@@ -245,7 +245,10 @@ def _inventory(course: CourseWorkspace) -> TargetCourseInventory:
 
 def _language_rules(course: CourseWorkspace) -> ResolvedConceptAuthoringRules:
     root = Path(__file__).with_name("concept_authoring_rules")
-    return load_concept_authoring_rules(course.language, root=root)
+    # A batch may contain thousands of concepts, all using the same rules.
+    # Keep individual review payloads independent, including nested examples.
+    rules = build_index("audit_language_rules", course, lambda: load_concept_authoring_rules(course.language, root=root))
+    return rules.model_copy(deep=True)
 
 
 def _task_documents(course: CourseWorkspace, level: str) -> list[TaskDocument]:

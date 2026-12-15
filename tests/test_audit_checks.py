@@ -168,6 +168,32 @@ def test_batch_shares_instruction_language_and_saved_status_snapshot(tmp_path: P
     assert calls == {"language": 1, "records": 1}
 
 
+def test_concept_rules_load_once_per_batch_without_sharing_mutable_results(tmp_path, monkeypatch):
+    course = _course(tmp_path)
+    path = course.course_dir / "concepts.yaml"
+    _write(path, path.read_text() + "  - {id: plural, text: we are}\n")
+    ids = check_ids_for_scope(course, "concept")
+    assert len(ids) == 2
+    load = audit_checks_module.load_concept_authoring_rules
+    calls = []
+
+    def revised_rules(language, *, root):
+        calls.append(language)
+        rules = load(language, root=root)
+        rules.version += len(calls)
+        return rules
+
+    monkeypatch.setattr(audit_checks_module, "load_concept_authoring_rules", revised_rules)
+    first, second = audit_checks_module.prepare_audit_checks(course, ids)
+    assert calls == ["en"]
+    assert first.language_rules == second.language_rules
+    first.language_rules.rules[0].applies_to.clear()
+    assert second.language_rules.rules[0].applies_to
+    refreshed = prepare_audit_check(course, second.check_id)
+    assert calls == ["en", "en"]
+    assert refreshed.revision != second.revision
+
+
 def test_task_and_pack_share_context_and_facts_only_until_the_next_batch(tmp_path, monkeypatch):
     course = _course(tmp_path)
     ids = [check_ids_for_scope(course, scope)[0] for scope in ("task", "vocab_pack", "course")]
