@@ -231,6 +231,28 @@ def test_result_complement_keeps_root_dependents_and_offsets(word):
     assert _postprocess_zh_analysis(result) == result
 
 
+@pytest.mark.parametrize("word", ["做好", "写好", "关好", "买好", "考好", "准备好", "整理好", "休息好"])
+def test_hao_as_a_result_complement_keeps_the_action_and_its_dependents(word):
+    end = 1 + len(word)
+    raw = LinguisticAnalysis.model_validate({
+        "text": f"我{word}了。",
+        "tokens": [
+            {"text": "我", "start": 0, "end": 1, "pos": "PRON", "dependency": "nsubj", "head_start": 1},
+            {"text": word, "start": 1, "end": end, "pos": "VERB", "dependency": "root", "head_start": 1},
+            {"text": "了", "start": end, "end": end + 1, "pos": "PART", "dependency": "discourse", "head_start": 1},
+            {"text": "。", "start": end + 1, "end": end + 2, "pos": "PUNCT", "dependency": "punct", "head_start": 1},
+        ],
+    })
+    result = _postprocess_zh_analysis(raw)
+    assert [t.text for t in result.tokens] == ["我", word[:-1], "好", "了", "。"]
+    assert all(t.head_start == 1 for t in result.tokens)
+    action, complement = result.tokens[1:3]
+    assert (action.lemma, action.end) == (word[:-1], end - 1)
+    assert (complement.start, complement.pos, complement.dependency) == (end - 1, "ADJ", "xcomp")
+    assert LinguisticAnalysis.model_validate_json(result.model_dump_json()) == result
+    assert _postprocess_zh_analysis(result) == result
+
+
 @pytest.mark.parametrize("word", ["发给", "借给", "传达给", "传授给", "反馈给"])
 def test_recipient_stays_with_transfer_when_another_verb_follows(word):
     j = len(word)
@@ -252,6 +274,7 @@ def test_recipient_stays_with_transfer_when_another_verb_follows(word):
 @pytest.mark.parametrize(("word", "pos", "dependency"), [
     ("收到", "VERB", "obj"), ("迟到", "VERB", "obj"), ("供给", "VERB", "obj"),
     ("还给", "VERB", "iobj"), ("看到", "PROPN", "obj"), ("发给", "VERB", "nsubj"), ("借给", "NOUN", "obj"),
+    ("讨好", "VERB", "obj"), ("爱好", "NOUN", "obj"), ("写好", "PROPN", "obj"),
 ])
 def test_compound_verb_boundaries_need_lexical_and_syntactic_evidence(word, pos, dependency):
     raw = LinguisticAnalysis.model_validate({

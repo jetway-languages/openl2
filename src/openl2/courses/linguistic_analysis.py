@@ -739,6 +739,9 @@ def _zh_compound_nouns(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
 # 发给你 from the main verb in 给你一本书. Keep lexical units such as 收到,
 # 迟到 and 供给 intact. The split preserves every incoming arc to the verb.
 _ZH_RESULT_VERBS = frozenset({"找到", "看到", "听到", "见到", "拿到", "买到", "借到"})
+# 好 can express a satisfactory result (写好). Lexical verbs such as
+# 讨好 and nouns such as 爱好 must keep their original boundaries.
+_ZH_HAO_RESULTS = frozenset({"做好", "写好", "关好", "买好", "考好", "准备好", "整理好", "休息好"})
 # In 还给, 还 may mean “return” or “also”. Leave a fused reading to
 # contextual review rather than treating the first character as an adverb.
 _ZH_RECIPIENT_COMPOUNDS = frozenset({"发给", "借给", "传达给", "传授给", "反馈给"})
@@ -748,7 +751,8 @@ def _zh_verb_complements(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
     """Expose a productive complement while keeping the verb at the same offset."""
     tokens: list[AnalysisToken] = []
     for index, word in enumerate(analysis.tokens):
-        split = word.text in _ZH_RESULT_VERBS
+        hao = word.text in _ZH_HAO_RESULTS
+        split = hao or word.text in _ZH_RESULT_VERBS
         if word.text in _ZH_RECIPIENT_COMPOUNDS and index + 1 < len(analysis.tokens):
             recipient = analysis.tokens[index + 1]
             split = (
@@ -759,8 +763,8 @@ def _zh_verb_complements(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
             stem, marker = word.text[:-1], word.text[-1]
             tokens.append(word.model_copy(update={"text": stem, "lemma": stem, "end": word.end - 1}))
             tokens.append(AnalysisToken(
-                text=marker, start=word.end - 1, end=word.end, lemma=marker, pos="VERB",
-                tag="VV", dependency="mark", head_start=word.start,
+                text=marker, start=word.end - 1, end=word.end, lemma=marker, pos="ADJ" if hao else "VERB",
+                tag="VA" if hao else "VV", dependency="xcomp" if hao else "mark", head_start=word.start,
             ))
         else:
             tokens.append(word)
