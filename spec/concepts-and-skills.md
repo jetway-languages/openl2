@@ -168,6 +168,14 @@ Consider a simple location sentence: **`I am at the cafe.`**
 3. **Why `I am at the book.` fails the restriction:** The `<place>` slot is constrained to a **provider set** of place nouns (such as `cafe`, `office`, `station`). Because `book` is not in the place provider set, the dependency rule rejects `the book`—preventing invalid substitutions from earning grammar credit.
 4. **What happens if the construction is withheld:** Even when the analyzer recognizes `be at <place>` in a sentence, the compiler checks the course's teaching plan. If the learner has **not yet been taught** `be at <place>` in an earlier or current lesson, strict closure flags it as an unprepared target—separating *"this sentence contains the grammar"* from *"the learner is prepared to produce it."*
 
+When the same phrase serves two purposes, check the word it attaches to.
+In `meet at the window`, the window is a meeting place. In `look at the
+window`, it is what someone sees. A noun role can use
+`<NOUN, head_lemma!=look|stare>` to exclude the second reading, even in a
+pattern that only binds `at` and the noun. `head_lemma` reads the immediate
+dependency head's lemma, folded to lowercase. A self-headed root uses its
+own lemma. If the head or its lemma is missing, both `=` and `!=` fail.
+
 ## Intrinsic lexical features
 
 Lexical Concepts (in `libraries/<lang>/lexicon/` or `local_concepts.yaml`) may declare intrinsic grammatical properties via `features:` when those facts govern a distinction learners practice (for example, English `countability`, German `perfect_aux` / `gov_case`, or Japanese `verb_class`).

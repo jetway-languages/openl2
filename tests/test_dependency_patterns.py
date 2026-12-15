@@ -5,7 +5,7 @@ import pytest
 
 from openl2.courses.analysis_store import AnalysisStore, TextLocation
 from openl2.courses.annotation_validation import propose_annotations, validate_annotation
-from openl2.courses.dependency_patterns import check_declaration, match_dependencies
+from openl2.courses.dependency_patterns import check_declaration, match_dependencies, match_exported_matcher_definition
 from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.inventory_models import CourseConceptSetInput, CourseInventoryAuthoringSource, SkillConceptInput
 from openl2.courses.libraries import load_library
@@ -483,6 +483,35 @@ def test_subject_can_license_a_negative_predicate_outside_its_written_frame(auxi
     rule.pattern = rule.pattern.replace("auxiliary << negative", "auxiliary < negative")
     rule.roles["verb"] = "<OtherAction, form=base>"
     assert not supports_occurrence(rule, proof, start, end)
+
+
+def test_head_lemma_uses_the_direct_governor_even_outside_a_short_phrase():
+    analysis = LinguisticAnalysis(
+        text="look at home",
+        tokens=[
+            AnalysisToken(text="look", start=0, end=4, lemma="Look", pos="VERB", dependency="root", head_start=0),
+            AnalysisToken(text="at", start=5, end=7, lemma="at", pos="ADP", dependency="case", head_start=8),
+            AnalysisToken(text="home", start=8, end=12, lemma="home", pos="NOUN", dependency="obl", head_start=0),
+        ],
+        provenance="test",
+    )
+
+    def matches(condition):
+        roles = {"place": f"<NOUN, head_lemma{condition}>", "marker": "at"}
+        return match_exported_matcher_definition("place", {"pattern": "place -[case]-> marker", "roles": roles}, analysis)
+
+    match, = matches("=look|point")
+    assert next(b for b in match.bindings if b.role == "place").features["head_lemma"] == "look"
+    assert not matches("!=look|point")
+    assert matches("!=home")
+    analysis.tokens[0].lemma = None
+    assert not matches("!=look")
+    analysis.tokens[2].head_start = None
+    assert not matches("!=look")
+    # UD roots in OpenL2 point to themselves.
+    analysis.tokens[2].head_start = 8
+    analysis.tokens[2].dependency = "root"
+    assert matches("=home")
 
 
 def test_ud_affix_and_regex_slot_constraints() -> None:

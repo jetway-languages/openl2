@@ -88,6 +88,7 @@ _AGREEMENT_FEATURES = frozenset({"effective_number", "effective_person", "effect
 BUILTIN_LOWERCASE_FEATURE_KEYS: frozenset[str] = (
     frozenset({
         "lemma",
+        "head_lemma",
         "surface",
         "initial_sound",
         "form",
@@ -361,7 +362,7 @@ def _feature_matches(
             matched = _form_matches_lemma_rules(surf, lem, expected)
         return (not matched) if negated else matched
     if observed is None:
-        if fail_closed_on_none:
+        if fail_closed_on_none or k == "head_lemma":
             return False
         return negated
     if fail_closed_on_none and "&" in observed:
@@ -408,13 +409,22 @@ def _resolve_lexical_feature(
     return unique[0] if len(unique) == 1 else "&".join(unique)
 
 
-def _token_feature(analysis, token_index: int, key: str, children, *, language: str = "en") -> str | None:
+def _token_feature(
+    analysis, token_index: int, key: str, children, by_offset: Mapping[int, int], *, language: str = "en"
+) -> str | None:
     k = key.casefold()
     if k == "form_from_lemma":
         tok = analysis.tokens[token_index]
         return f"{tok.text.casefold()}\x00{(tok.lemma or '').casefold()}"
     if k in {"lemma", "lemma_ends", "lemma_starts", "lemma_regex"}:
         return (analysis.tokens[token_index].lemma or "").casefold()
+    if k == "head_lemma":
+        # A short branch can match a phrase without binding the word it
+        # depends on. Keep that attachment available even outside the span.
+        start = analysis.tokens[token_index].head_start
+        head = by_offset.get(start) if start is not None else None
+        lemma = analysis.tokens[head].lemma if head is not None else None
+        return lemma.casefold() if lemma else None
     if k in {"surface", "form_ends", "form_starts", "form_regex"}:
         return analysis.tokens[token_index].text.casefold()
     derived = derived_token_feature(analysis, token_index, key, children, language=language)
@@ -553,7 +563,7 @@ def match_dependencies(
                                 lexical_features,
                             )
                         else:
-                            observed[k] = _token_feature(analysis, i, k, children, language=language)
+                            observed[k] = _token_feature(analysis, i, k, children, by_offset, language=language)
                     if check_features and any(
                         not _feature_matches(
                             observed[k],
@@ -608,7 +618,7 @@ def match_dependencies(
                                 )
                                 if is_lexical_feature_key(k) and node.feature(k) is None
                                 else (
-                                    _token_feature(analysis, h, k, children, language=language)
+                                    _token_feature(analysis, h, k, children, by_offset, language=language)
                                     if h is not None and (
                                         k[:1].isupper()
                                         or k in _AGREEMENT_FEATURES
@@ -665,7 +675,7 @@ def match_dependencies(
                                 concept_ref=occ_ref,
                             )
                             if is_lexical_feature_key(k)
-                            else (_token_feature(analysis, h, k, children, language=language) if h is not None else None)
+                            else (_token_feature(analysis, h, k, children, by_offset, language=language) if h is not None else None)
                         )
                         for k, _, _ in constraints
                     }
@@ -751,7 +761,7 @@ def match_dependencies(
             )
         if filler.head is None:
             return None
-        return _token_feature(analysis, filler.head, key, children, language=language)
+        return _token_feature(analysis, filler.head, key, children, by_offset, language=language)
 
     def satisfies_comparisons(bindings: dict[str, Filler]) -> bool:
         for left_role, left_feat, op, right_role, right_feat in comparisons:
@@ -786,7 +796,7 @@ def match_dependencies(
                         continue
                     if check_features and any(
                         not _feature_matches(
-                            _token_feature(analysis, child_idx, k, children, language=language),
+                            _token_feature(analysis, child_idx, k, children, by_offset, language=language),
                             v,
                             key=k,
                             negated=neg,
