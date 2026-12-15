@@ -11,19 +11,19 @@ remain optional and each pack names the task after which it can appear.
 | --- | ---: | ---: | ---: |
 | Tasks | 88 | 95 | 15 |
 | Optional packs | 2 | 9 | 2 |
-| Core targets | 535 | 606 | 82 |
+| Core targets | 535 | 606 | 85 |
 | Optional targets | 8 | 49 | 8 |
-| Presentations | 427 | 594 | 90 |
-| Practice utterances | 487 | 783 | 90 |
-| Preferred blanks from authored spans | 385 | 484 | 58 |
-| Preferred blanks from inferred spans | 127 | 118 | 1 |
+| Presentations | 427 | 594 | 93 |
+| Practice utterances | 487 | 783 | 93 |
+| Preferred blanks from authored spans | 386 | 484 | 59 |
+| Preferred blanks from inferred spans | 126 | 118 | 3 |
 | Preferred projected blanks | 31 | 53 | 31 |
-| Annotation checks in the walkthroughs | 1,524 | 2,174 | 336 |
+| Annotation checks in the walkthroughs | 1,526 | 2,174 | 342 |
 
 ### What changed in practice
 
-The 1,288 targets each have a distinct prompt and answer pair within
-their lesson. All 1,360 practice utterances differ from the presentations
+The 1,291 targets each have a distinct prompt and answer pair within
+their lesson. All 1,363 practice utterances differ from the presentations
 in the same lesson, even after ignoring capitalization and punctuation.
 Two blanks can draw on the same sentence. In “We hope to visit the
 library on Sunday”, one asks for *hope* and another asks for *hope to*.
@@ -44,7 +44,7 @@ library on Sunday”, one asks for *hope* and another asks for *hope to*.
   *have* for a reservation and a key, and with *like* for a restaurant
   and a park.
 
-The register gives French cues for all 115 projected blanks and 66 other
+The register gives French cues for all 115 projected blanks and 68 other
 examples. The prompts in A1 tasks 17, 24 and 60 have changed. For
 “Anna _____ teacher”, the cue « Anna est enseignante » invites *is a*.
 A learner who supplies only *is* still needs the article.
@@ -55,6 +55,24 @@ When testing a particular form, give a cue that singles it out. In a
 conversation, all three can convey the intended meaning. An application
 that chooses another blank may need a different cue. These trials describe
 the OpenL2 preview and make no claim about scheduling or learner retention.
+
+### Where learners get the information
+
+In A1 task 65, the station announcement gives the train, the time and
+the platform. It says the Paris train is late. Asking why would require
+a guess. The learner now has to pick out which train is delayed. A later
+announcement starts a new visit so the two departures are easy to tell
+apart.
+
+In A1 task 77 the learner hears “Anna at example dot com”, practises
+*at* and *dot* with Sam’s address, then dictates Thomas’s address at
+reception. The form supplies the domain name. Only the separators need
+new practice. The writing task asks for the address in its usual form.
+
+A2 task 17 asks the shopper to use a housemate’s note in English. The
+French directions no longer repeat the shopping list. In task 21, Alex
+says there is enough rice for one person. The learner is planning a meal
+for four and offers to bring bread and apples.
 
 ### What learners have to do
 
@@ -78,6 +96,12 @@ year later. The 15 tasks introduce B1 work on comparing evidence, changing
 a plan and writing for someone who missed the conversation.
 
 ### What carries over between levels
+
+Of the 535 A1 Core targets, 371 appear in A2 practice or communication.
+The A2 Core utterances alone bring back 303. Across A2 and the B1 sample
+the total rises to 390. The B1 sample also uses 121 of the 606 A2 Core
+targets. These counts include partner speech, recordings and possible
+replies. They describe opportunities to encounter the language again.
 
 - In [A2 task 2](../../courses/cefr/en/a2/tasks/check-and-clarify-a-detail.yaml),
   the learner first hears when the school is closed. At reception they
@@ -106,21 +130,25 @@ a plan and writing for someone who missed the conversation.
 
 ### Verification
 
-I compared all 211 task and pack walkthroughs with the reviewed revisions.
-All 4,034 annotation checks had current analysis and no outstanding
-issues. The packs accounted for 16 exercises in A1, 91 in A2 and 16 in B1.
+The review covered 198 tasks, 13 vocabulary packs and 266 integrative
+lessons. All 4,042 annotated fields had current analysis. Every Core
+target had its prerequisites in place. No required lesson depended on
+optional vocabulary. All 35 stated outcomes had a task to practise them.
 
-I checked the first and last eight tasks of each level and the other
-affected conversations against their instructions and examples. All
-1,223 Core targets have their declared prerequisites in place. The
-[register](reviews.tsv) records 215 active revisions and keeps five
-retired packs for reference.
+The [register](reviews.tsv) gives the reviewed revision for 215 active
+checks. It also preserves five retired packs for reference. During the
+last pass I compared the changed instructions, recordings, possible replies
+and clozes with the previous walkthroughs and checked their effect on later
+lessons. The OpenL2 practice command and the walkthroughs agree on all
+1,291 selected exercises, prompts and answers.
 
-I renewed the reviews of 28 tasks, all three levels and the course.
-The remaining 183 active entries kept their existing reviews. Two
-additional checks covered *late* and the vocabulary group it belongs to.
-The course passed `openl2 validate courses/cefr/en --require-audit`.
-All 2,226 saved reviews matched current revisions. No findings remain open.
+The independent review also checked how to fill each blank. All 1,291
+answers reconstruct the original example. In 32 cases another answer
+can fit the same prompt. A cue can distinguish *better* from *worse*
+in A2 task 9 or *we* from *they* in A1 task 18.
+
+All 2,236 reviews matched the saved course. No findings remain open.
+The course passed `openl2 validate courses/cefr/en --scope all --require-audit`.
 
 ---
 

@@ -2,11 +2,11 @@
 
 ## Current review
 
-The sample has 15 tasks and two optional packs. All 82 Core targets and
+The sample has 15 tasks and two optional packs. All 85 Core targets and
 eight optional targets have a presentation and a separate practice
 utterance. The [register](reviews.tsv) records the selected blanks and
-the reviewed revisions. I found 58 authored blanks, one inferred blank
-and 31 projections. All 336 annotation checks had current analysis and
+the reviewed revisions. I found 59 authored blanks, three inferred blanks
+and 31 projections. All 342 annotation checks had current analysis and
 the separate pack check cleared all 16 exercises.
 
 Every task includes a Role Play that can run in voice or text. Six
@@ -63,11 +63,17 @@ larger one.
   story. The letter asks how the learner felt at a turning point and
   what they would do differently today.
 
+In task 11 learners practise *online* and use *could* to make a suggestion.
+In “Sam is busy today. We _____ call him tomorrow”, the cue asks for a
+possible plan. The learner then weighs two colleagues’ views and suggests
+a way to give everyone time to speak. Task 14 practises *closed to* with
+cars before asking the learner to change a pickup plan.
+
 The last three tasks draw on material that previously appeared earlier
 in B1 or in a pack. Task 13 now teaches the five words from the sources
-pack. Tasks 14 and 15 each introduce four targets. A learner can skip
-the remaining packs on public affairs and local development without
-losing a required step in these decisions.
+pack. Task 14 introduces five targets and task 15 introduces four.
+A learner can skip the remaining packs on public affairs and local
+development without losing a required step in these decisions.
 
 The [course ledger](ledger.md) records the full verification. The
 following notes preserve the findings and counts from earlier versions
