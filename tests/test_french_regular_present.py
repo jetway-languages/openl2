@@ -22,7 +22,7 @@ def french_present():
         for group in source.compile().skills
         for concept in group.concepts
         if concept.authoring_id in supporting_forms
-        or concept.authoring_id and concept.authoring_id.startswith(("fr-present-", "fr-reflexif-"))
+        or concept.authoring_id and concept.authoring_id.startswith(("fr-present-", "fr-reflexif-", "fr-se-lever-"))
     }
 
 
@@ -205,3 +205,32 @@ def test_conditional_preserves_the_subject_license(french_present, subject, form
     key = "fr-b1-conditionnel-present"
     matches = match_dependencies(key, french_present[key], None, facts, None, set(), language="fr")
     assert [{b.role for b in match.bindings} for match in matches] == ([{role, "verb"}] if role else [])
+
+
+@pytest.mark.parametrize(
+    "form,lemma,expected",
+    [
+        ("prépare", "préparer", {"fr-reflexif-1s"}),
+        ("repose", "reposer", {"fr-reflexif-1s"}),
+        ("lève", "lever", {"fr-se-lever-je"}),
+        ("lave", "laver", set()),
+    ],
+)
+def test_reflexive_je_uses_the_two_taught_stems(french_present, form, lemma, expected):
+    text = "Je me " + form
+    agreement = {"Number": "Sing", "Person": "1"}
+    facts = LinguisticAnalysis(
+        text=text,
+        tokens=[
+            AnalysisToken(text="Je", start=0, end=2, pos="PRON", morphology=agreement, dependency="nsubj", head_start=6),
+            AnalysisToken(text="me", start=3, end=5, pos="PRON", morphology=agreement, dependency="obj", head_start=6),
+            AnalysisToken(
+                text=form, start=6, end=len(text), lemma=lemma, pos="VERB", dependency="root", head_start=6,
+                morphology={**agreement, "VerbForm": "Fin", "Mood": "Ind", "Tense": "Pres"},
+            ),
+        ],
+    )
+    assert {
+        ref for ref, rule in french_present.items()
+        if match_dependencies(ref, rule, None, facts, None, set(), language="fr")
+    } == expected
