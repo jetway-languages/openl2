@@ -633,8 +633,18 @@ concept_sets:
       - verb -[advcl]-> adj
     practice:
     - adj
-    adj: <ADJ, Gender=Masc, Number=Sing>
+    examples:
+      matches:
+      - Il est grand.
+      - Tu es grand ?
+      - Je suis fatigué.
+      near_misses:
+      - Le livre est beau.
+      - Le sac est nouveau.
+      - Le restaurant est cher.
+      - La chambre est libre.
     noun: <NOUN|PROPN|PRON>
+    adj: <ADJ, Gender=Masc, Number=Sing, lemma=bleu|bruyant|cassé|chaud|clair|commun|content|court|différent|dur|désolé|excellent|fatigué|fatiguer|fermé|final|fort|froid|grand|haut|important|international|joli|lent|mauvais|meilleur|mondial|national|noir|normal|ouvert|parfait|petit|plein|postal|principal|prochain|présent|prêt|serré|seul|social|suivant|sûr|vert|vrai, form_from_lemma=:+|-er:+é>
     verb: <VERB|AUX>
   - id: fr-adjectif-fs-e
     text: féminin singulier de l’adjectif en -e
@@ -646,8 +656,19 @@ concept_sets:
       - verb -[advcl]-> adj
     practice:
     - adj
-    adj: <ADJ, Gender=Fem, Number=Sing>
+    examples:
+      matches:
+      - Elle est grande.
+      - Anna est grande ?
+      - Elle est fatiguée. Il est malade.
+      near_misses:
+      - Je veux toute la bouteille.
+      - La chambre est libre.
+      - La chambre est belle.
+      - La veste est nouvelle.
+      - La veste est belle. Elle est chère.
     noun: <NOUN|PROPN|PRON>
+    adj: <ADJ, Gender=Fem, Number=Sing, lemma!=tout, lemma_ends!=e, form_from_lemma=:+e|-er:+ée>
     verb: <VERB|AUX>
   - id: fr-adjectif-mp-s
     text: masculin pluriel de l’adjectif en -s
@@ -658,8 +679,15 @@ concept_sets:
       - adj -[nsubj]-> noun
     practice:
     - adj
-    adj: <ADJ, Gender=Masc, Number=Plur>
+    examples:
+      matches:
+      - Ce sont Thomas et un ami. Ils sont grands.
+      - Thomas et un ami ? Ils sont petits.
+      near_misses:
+      - Les livres ? Ils sont beaux.
+      - Les sacs ? Ils sont nouveaux.
     noun: <NOUN|PROPN|PRON>
+    adj: <ADJ, Gender=Masc, Number=Plur, lemma_ends!=e|s|x, form_from_lemma=:+s|-er:+és>
   - id: fr-adjectif-fp-es
     text: féminin pluriel de l’adjectif en -es
     sense: forme féminine plurielle obtenue par ajout de es à la forme masculine singulière de cet adjectif régulier, pour qualifier plusieurs référents féminins
@@ -669,8 +697,16 @@ concept_sets:
       - adj -[nsubj]-> noun
     practice:
     - adj
-    adj: <ADJ, Gender=Fem, Number=Plur>
+    examples:
+      matches:
+      - Ce sont Anna et une amie. Elles sont grandes.
+      - Anna et une amie ? Elles sont petites.
+      near_misses:
+      - Je cherche toutes les clés.
+      - Les vestes ? Elles sont rouges.
+      - Les chambres ? Elles sont belles et calmes.
     noun: <NOUN|PROPN|PRON>
+    adj: <ADJ, Gender=Fem, Number=Plur, lemma!=tout, lemma_ends!=e, form_from_lemma=:+es|-er:+ées>
 - name: Venir au présent
   kind: skill
   skill:
@@ -814,7 +850,15 @@ concept_sets:
     pattern: noun -[det|nummod|case]-> mod
     practice:
     - noun
-    noun: <NOUN, Number=Plur, form_ends=s>
+    examples:
+      matches:
+      - Nous avons des livres.
+      - Elles ont des tables.
+      - Je réserve trois billets pour Lyon ?
+      near_misses:
+      - J’ai visité le musée deux fois.
+      - Il a un livre.
+    noun: <NOUN, Number=Plur, lemma_ends!=s|x|z, form_from_lemma=:+s>
     mod: <DET|NUM|ADP>
 - name: Aller au présent
   kind: skill
@@ -1344,11 +1388,20 @@ concept_sets:
       - adj -[nsubj]-> noun
     practice:
     - adj
-    adj: <ADJ, Gender=Fem, Number=Sing>
+    examples:
+      matches:
+      - La chambre est libre.
+      - La veste est rouge. La chambre est calme.
+      near_misses:
+      - Elle est grande.
+      - La chambre est belle.
+      - La veste est nouvelle.
+      - La veste est belle. Elle est chère.
     noun: <NOUN|PROPN|PRON>
+    adj: <ADJ, Gender=Fem, Number=Sing, lemma_ends=e, form_from_lemma=:+>
   - id: fr-adj-e-pluriel
     text: pluriel des adjectifs terminés par -e
-    sense: forme plurielle par ajout de s à rouge, calme, belle ou nouvelle ; conserver le genre de la forme singulière choisie
+    sense: forme plurielle par ajout de s à un adjectif terminé par e aux deux genres (rouge, calme, libre) ou à un féminin irrégulier comme belle ou nouvelle ; conserver le genre de la forme singulière choisie
     pattern:
       any_of:
       - noun -[amod]-> adj
@@ -1356,8 +1409,17 @@ concept_sets:
       - head -[conj]-> adj
     practice:
     - adj
-    adj: <ADJ, Number=Plur>
+    examples:
+      matches:
+      - Les vestes ? Elles sont rouges.
+      - Les chambres ? Elles sont belles et calmes.
+      near_misses:
+      - Les livres ? Ils sont beaux.
+      - Les sacs ? Ils sont nouveaux.
+      - Ce sont Thomas et un ami. Ils sont grands.
+      - Anna et une amie ? Elles sont petites.
     noun: <NOUN|PROPN|PRON>
+    adj: <ADJ, Number=Plur, form_ends=es, form_from_lemma=:+s|-eau:+elles>
     head: <ADJ>
 - name: Accorder cher au féminin
   kind: skill

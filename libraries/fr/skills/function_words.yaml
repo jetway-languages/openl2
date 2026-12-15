@@ -410,17 +410,31 @@ concept_sets:
     name: Omettre l’article devant une profession attribut
   concepts:
   - id: fr-profession-sans-article
-    sense: nom de profession ou de statut d’études employé sans déterminant après une forme personnelle d’être pour classer le sujet ; nom non modifié, accordé au référent ; hors identification avec c’est et hors noms accompagnés d’un adjectif évaluatif
-    pattern: prof -[cop]-> be; ! prof -[det]-> _
-    prof: <NOUN|ADJ>
-    be: <AUX>
     text: profession sans article
-    display_text: être <profession>
+    sense: nom de profession ou de statut d’études employé sans déterminant après une forme personnelle d’être pour classer le sujet ; nom non modifié, accordé au référent ; hors identification avec c’est et hors noms accompagnés d’un adjectif évaluatif
+    pattern: prof -[cop]-> be; be << prof; ! prof -[det|amod|case]-> _; ! prof -[nsubj]-> <PRON|DET, form_regex=/c[e’']/>
     practice:
     - be
     - prof
     slots:
       profession: prof
+    examples:
+      matches:
+      - Je suis professeur.
+      - Tu es étudiant ?
+      - Elle est employée.
+      - Anna est professeure.
+      - J’étais étudiant.
+      near_misses:
+      - L'employé est grand.
+      - Le café est parfait.
+      - Le livre est trop grand.
+      - C’est une photo.
+      - Thomas est seul.
+      - La gare est à gauche.
+    prof: <NOUN, lemma=cuisinier|cuisinière|employé|employée|étudiant|étudiante|médecin|ministre|président|présidente|professeur|professeure>
+    be: <AUX, lemma=être, VerbForm=Fin>
+    display_text: être <profession>
 - name: Désigner avec ce cet cette et ces
   kind: skill
   skill:
