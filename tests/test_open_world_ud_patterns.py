@@ -1942,18 +1942,38 @@ def test_lexical_features_fail_closed_and_disambiguate_quantifiers_and_polysemy(
     assert len(match_dependencies("concept:test.not-mass", neg_skill, None, paper_analysis, None, count_only, lexical_features=disagree_feats)) == 1
 
 
-def test_italian_che_complement_construction_and_inline_examples():
+def test_italian_interrogatives_complements_and_scelgo_inline_examples():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "it")
     compiled = source.compile()
 
     parses = {
+        "Che lavoro fai?": _ud_sentence("Che lavoro fai?", [
+            ("Che", "che", "DET", {"PronType": "Int"}, "det", 1),
+            ("lavoro", "lavoro", "NOUN", {}, "obj", 2),
+            ("fai", "fare", "VERB", {}, "root", 2),
+            ("?", "?", "PUNCT", {}, "punct", 2),
+        ]),
+        "Che succede?": _ud_sentence("Che succede?", [
+            ("Che", "che", "PRON", {"PronType": "Int"}, "nsubj", 1),
+            ("succede", "succedere", "VERB", {}, "root", 1),
+            ("?", "?", "PUNCT", {}, "punct", 1),
+        ]),
+        "Conosco una persona che lavora qui.": _ud_sentence("Conosco una persona che lavora qui.", [
+            ("Conosco", "conoscere", "VERB", {}, "root", 0),
+            ("una", "uno", "DET", {}, "det", 2),
+            ("persona", "persona", "NOUN", {}, "obj", 0),
+            ("che", "che", "PRON", {"PronType": "Rel"}, "nsubj", 4),
+            ("lavora", "lavorare", "VERB", {}, "acl:relcl", 2),
+            ("qui", "qui", "ADV", {}, "advmod", 4),
+            (".", ".", "PUNCT", {}, "punct", 0),
+        ]),
         "Penso che lui venga domani.": _ud_sentence(
             "Penso che lui venga domani.",
             [
                 ("Penso", "pensare", "VERB", {"Mood": "Ind", "Tense": "Pres"}, "root", 0),
                 ("che", "che", "SCONJ", {}, "mark", 3),
                 ("lui", "lui", "PRON", {}, "nsubj", 3),
-                ("venga", "venire", "VERB", {"Mood": "Sub", "Tense": "Pres"}, "ccomp", 0),
+                ("venga", "venire", "VERB", {"Mood": "Sub", "Tense": "Pres", "VerbForm": "Fin"}, "ccomp", 0),
                 ("domani", "domani", "ADV", {}, "advmod", 3),
                 (".", ".", "PUNCT", {}, "punct", 0),
             ],
@@ -1963,12 +1983,21 @@ def test_italian_che_complement_construction_and_inline_examples():
             [
                 ("Pensavo", "pensare", "VERB", {"Mood": "Ind", "Tense": "Imp"}, "root", 0),
                 ("che", "che", "SCONJ", {}, "mark", 2),
-                ("venisse", "venire", "VERB", {"Mood": "Sub", "Tense": "Imp"}, "ccomp", 0),
+                ("venisse", "venire", "VERB", {"Mood": "Sub", "Tense": "Imp", "VerbForm": "Fin"}, "ccomp", 0),
                 ("domani", "domani", "ADV", {}, "advmod", 2),
                 (".", ".", "PUNCT", {}, "punct", 0),
             ],
         ),
     }
+    for form, number, article, noun in [("Scelgo", "Sing", "la", "camera"), ("Scegliamo", "Plur", "il", "posto")]:
+        sentence = f"{form} {article} {noun}."
+        morph = {"Mood": "Ind", "Tense": "Pres", "Person": "1", "Number": number, "VerbForm": "Fin"}
+        parses[sentence] = _ud_sentence(sentence, [
+            (form, "scegliere", "VERB", morph, "root", 0),
+            (article, "il", "DET", {}, "det", 2),
+            (noun, noun, "NOUN", {}, "obj", 0),
+            (".", ".", "PUNCT", {}, "punct", 0),
+        ])
     issues = validate_skill_examples(compiled, language="it", analyze_fn=lambda s: parses[s])
     assert issues == []
 
