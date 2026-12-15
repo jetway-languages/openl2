@@ -398,3 +398,41 @@ concept_sets:
     budao: 不到
     neg: 不
     dao: 到
+- name: 用多询问程度
+  kind: skill
+  skill:
+    type: construction
+    name: 用多询问程度
+    description: 高吗只问高不高，多高则问具体的高度。多长、多远、多久也可以这样问。
+  concepts:
+  - id: duo-degree-question
+    text: 多<形容词>
+    sense: 放在形容词前，询问高度、长度、时间等具体程度
+    pattern: quality -[advmod]-> how; how << quality
+    practice:
+    - how
+    slots:
+      形容词: quality
+    explicit_annotation_required: true
+    how: 多
+    quality: <ADJ>
+- name: 用来说明由谁做事
+  kind: skill
+  skill:
+    type: construction
+    name: 用来说明由谁做事
+    description: 我来做饭表示主动承担做饭的事。问谁来做饭，是想知道由谁负责。这里的来不表示移动。
+  concepts:
+  - id: lai-responsibility
+    text: <人>来<动作>
+    sense: 表示主动承担一件事，或询问由谁来做
+    pattern: verb -[nsubj]-> person; verb -[mark]-> lai; person << lai; lai << verb
+    practice:
+    - lai
+    slots:
+      人: person
+      动作: verb
+    explicit_annotation_required: true
+    person: <PRON|NOUN|PROPN>
+    lai: 来
+    verb: <VERB>
