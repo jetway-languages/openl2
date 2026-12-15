@@ -1018,6 +1018,50 @@ def test_projected_blank_preserves_inflection_within_the_annotated_form(tmp_path
 
 
 @pytest.mark.parametrize(
+    ("suffix", "dependency", "head", "inside", "expected"),
+    [
+        ("se", "expl:pv", 6, True, "Va a ocuparse"),
+        ("lo", "obj", 6, True, "Va a ocuparlo"),
+        ("se", "expl:pv", 6, False, "Va a ocupar"),
+        ("se", "expl:pv", 15, True, "Va a ocupar"),
+    ],
+)
+def test_plan_projection_keeps_only_the_verbs_attached_pronoun(tmp_path, suffix, dependency, head, inside, expected):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "sample", "language": "es-mx", "stable_ids": True,
+        "concept_sets": [{
+            "name": "Plans", "kind": "skill", "skill": {"name": "Plans", "type": "construction"},
+            "concepts": [{
+                "id": "plan", "text": "ir a <acción>",
+                "pattern": "ir -[xcomp]-> accion; accion -[mark]-> enlace",
+                "ir": "<VERB, lemma=ir>", "enlace": "a", "accion": "<VERB, VerbForm=Inf>",
+                "practice": ["ir", "enlace", "accion"],
+            }],
+        }],
+    }).compile()
+    text = f"¿Va a ocupar{suffix} hoy?"
+    end = 12 + len(suffix)
+    store = AnalysisStore(tmp_path)
+    store.save_prediction("es-mx", LinguisticAnalysis(text=text, tokens=[
+        AnalysisToken(text="¿", pos="PUNCT", start=0, end=1, dependency="punct", head_start=1),
+        AnalysisToken(text="Va", pos="VERB", lemma="ir", start=1, end=3, dependency="root", head_start=1),
+        AnalysisToken(text="a", pos="ADP", start=4, end=5, dependency="mark", head_start=6),
+        AnalysisToken(text="ocupar", pos="VERB", morphology={"VerbForm": "Inf"},
+                      start=6, end=12, dependency="xcomp", head_start=1),
+        AnalysisToken(text=suffix, pos="PRON", start=12, end=end, dependency=dependency, head_start=head),
+        AnalysisToken(text="hoy", pos="ADV", start=15, end=18, dependency="advmod", head_start=1),
+        AnalysisToken(text="?", pos="PUNCT", start=18, end=19, dependency="punct", head_start=1),
+    ]))
+    stop = end if inside else 12
+    exercise = UtteranceExercise(type="utterance", annotated_text=f"¿[{text[1:stop]}](concept:plan){text[stop:]}")
+    ctx = build_exercise_preview_context(
+        [{"ref": "concept:plan"}], [exercise], inventory=inventory, analysis_store=store,
+    )
+    opportunity, = recall_opportunities(exercise, ctx)
+    assert (opportunity.answer, opportunity.prompt) == (expected, text.replace(expected, "_____"))
+
+
+@pytest.mark.parametrize(
     ("dependency", "head", "expected"),
     [("fixed", 2, "にとって"), ("fixed", 0, "にとっ"), ("mark", 2, "にとっ")],
 )

@@ -476,7 +476,7 @@ def _include_bound_endings(
     segments: list[tuple[int, int]], analysis: LinguisticAnalysis,
     span: tuple[int, int], heads: set[int],
 ) -> list[tuple[int, int]]:
-    """Keep bound inflections and fixed expressions inside their authored span."""
+    """Keep bound inflections, pronouns and fixed expressions inside their authored span."""
     # Practice roles can leave the stem visible (読ん in 読んでいます).
     # A role may also stop mid-expression (にとっ in にとって). Follow only
     # adjacent dependents of this match, never past the authored end.
@@ -484,12 +484,20 @@ def _include_bound_endings(
     if not tails:
         return segments
     extra = []
+    # Some analyzers split a single written word into verb and pronoun
+    # (ocupar + se). Keep the pronoun with the verb that governs it.
+    verbs = {t.end: t.start for t in analysis.tokens if t.pos in {"VERB", "AUX"} and t.start in heads}
     for token in analysis.tokens:
-        if (
-            token.start in tails and token.end <= span[1]
-            and (token.dependency == "fixed" or (token.pos == "AUX" and token.dependency == "aux"))
-            and token.head_start in heads
-        ):
+        if token.start not in tails or token.end > span[1] or token.head_start not in heads:
+            continue
+        attached_pronoun = (
+            token.pos == "PRON" and verbs.get(token.start) == token.head_start
+            and token.dependency in {"expl", "expl:pv", "obj", "iobj", "obl:arg"}
+            and token.text.isalpha() and _SPACE_DELIMITED_WORD_RE.fullmatch(token.text[0])
+        )
+        if attached_pronoun:
+            verbs[token.end] = token.head_start  # More than one can attach to a verb, as in dárselo.
+        if attached_pronoun or token.dependency == "fixed" or (token.pos == "AUX" and token.dependency == "aux"):
             extra.append((token.start, token.end))
             heads.add(token.start)
             tails.add(token.end)
