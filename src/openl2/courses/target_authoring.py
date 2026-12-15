@@ -29,7 +29,7 @@ from .inventory_models import (
 )
 from .inventory_storage import course_owned_inventory_paths, inventory_documents, inventory_paths, load_inventory, save_inventory
 from .course_project import find_course_root
-from .io import write_yaml_atomic
+from .io import load_yaml_document, write_yaml_atomic
 from .task_files import InstructionalLessonTitle, TaskOrderFile, task_file_path
 from .task_references import (
     course_concept_reference_resolver as course_concept_reference_resolver,
@@ -211,9 +211,8 @@ def course_authoring_content_hash(
         *course_dir.rglob("vocab_packs.yaml"),
         *course_dir.rglob("vocab_packs/*.yaml"),
     ]
-    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     for path in sorted(set(paths)):
-        documents[str(path.relative_to(course_dir))] = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
+        documents[str(path.relative_to(course_dir))] = load_yaml_document(path)
     policy_paths = [*course_dir.rglob("level.yaml")]
     try:
         policy_paths.append(find_course_root(course_dir) / "course.yaml")
@@ -221,7 +220,7 @@ def course_authoring_content_hash(
         pass
     for path in policy_paths:
         if path.is_file():
-            documents[os.path.relpath(path, course_dir)] = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
+            documents[os.path.relpath(path, course_dir)] = load_yaml_document(path)
     payload = json.dumps(
         {
             "inventory": course_inventory_authoring_payload(inventory),

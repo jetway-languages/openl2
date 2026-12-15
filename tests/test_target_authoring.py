@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
 import yaml
 
-from openl2.courses import target_authoring
+from openl2.courses import io, target_authoring
 from openl2.courses.inventory_models import (
     CourseConceptReferenceResolver,
     CourseConceptSetInput,
@@ -50,6 +51,42 @@ def _lexical_result(index: int, text: str, sense: str, pos: str = "noun") -> Con
             )
         ],
     )
+
+
+def test_authoring_hash_and_scratch_preview_share_only_unchanged_parses(tmp_path, monkeypatch):
+    inventory = CourseInventoryAuthoringSource(course="sample", language="en")
+    document = tmp_path / "a1/tasks.yaml"
+    document.parent.mkdir()
+    text = "tasks: [sample.a1.en.greet]\n"
+    document.write_text(text)
+    scratch = tmp_path / "scratch.yaml"
+    scratch.write_text(text)
+    io.invalidate_yaml_cache()
+    load = yaml.load
+    parses = []
+
+    def record(stream, *args, **kwargs):
+        parses.append(stream)
+        return load(stream, *args, **kwargs)
+
+    monkeypatch.setattr(yaml, "load", record)
+    before = course_authoring_content_hash(tmp_path, inventory)
+    io.load_yaml(scratch)["tasks"].clear()
+    assert io.load_yaml(document)["tasks"] == ["sample.a1.en.greet"]
+    assert course_authoring_content_hash(tmp_path, inventory) == before
+    assert len(parses) == 1
+
+    # An editor can replace a file without changing its length or timestamp.
+    stat = document.stat()
+    scratch.write_text(text.replace("greet", "leave"))
+    os.utime(scratch, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    scratch.replace(document)
+    assert course_authoring_content_hash(tmp_path, inventory) != before
+    assert io.load_yaml(document)["tasks"] == ["sample.a1.en.leave"]
+    assert len(parses) == 2
+    document.unlink()
+    with pytest.raises(FileNotFoundError):
+        io.load_yaml(document)
 
 
 @pytest.mark.parametrize("shared_membership", [False, True])

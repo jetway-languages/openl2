@@ -22,9 +22,15 @@ def file_signature(path: Path) -> FileSignature:
     return stat.st_dev, stat.st_ino, stat.st_ctime_ns, stat.st_mtime_ns, stat.st_size
 
 
+def load_yaml_document(path: Path) -> object:
+    """Reuse identical YAML across authoring, revision checks and isolated previews."""
+    # Always read the current file. An edit under the same path changes the
+    # cache key, while a scratch copy can reuse the original parse.
+    return deepcopy(_load_yaml_cached(path.read_text(encoding="utf-8")))
+
+
 def load_yaml(path: Path) -> dict:
-    resolved = path.resolve()
-    data = deepcopy(_load_yaml_cached(str(resolved), file_signature(resolved)))
+    data = load_yaml_document(path)
     if not isinstance(data, dict):
         raise ValueError(f"Expected a mapping in {path}")
     return data
@@ -41,14 +47,11 @@ def write_yaml_atomic(path: Path, document: dict[str, Any]) -> None:
         handle.write(serialized)
         temp_path = Path(handle.name)
     temp_path.replace(path)
-    # An atomic replacement gets a different signature. Keep other files hot.
 
 
 @lru_cache(maxsize=512)
-def _load_yaml_cached(path: str, signature: FileSignature) -> object:
-    del signature
-    with Path(path).open(encoding="utf-8") as handle:
-        return yaml.load(handle, Loader=_YAML_LOADER)
+def _load_yaml_cached(text: str) -> object:
+    return yaml.load(text, Loader=_YAML_LOADER)
 
 
 def concept_display_text(concept: str | dict) -> str:
