@@ -48,6 +48,33 @@ has already studied makes OpenL2 check the affected material again. Each
 preview still reads the course and checks revisions. Audit decisions stay in
 the course's review records.
 
+### Check practice after an edit
+
+Use `course practice` to see the blank the walkthrough selects for each
+target in Core or a vocabulary pack. Use the full task or pack ID to focus
+on one edit. Omit `--id` to scan a level or track.
+
+```bash
+openl2 course practice courses/cefr/en/a1 --id cefr.a1.en.introduce-yourself
+openl2 course practice courses/cefr/en --gaps
+```
+
+The tab-separated output pairs each prompt with its answer and exercise ID.
+`span` tells you whether the author marked the blank, the renderer inferred it
+from the analysis, or the renderer projected a possible answer for a pattern.
+An introduction alone leaves the practice columns empty. `transfers` counts
+distinct practice sentences that differ from the introduction.
+
+`--gaps` prints only targets that need attention and exits with status 1 if
+it finds any. Check for a missing introduction or target span, practice that
+comes too early, missing practice or transfer, a shared blank, or a visible
+answer. Read the full output to see other answers the same prompt takes in
+this task or pack. Consider what a learner could infer from a meaning cue.
+
+This check uses the saved course material. It neither predicts which hints
+an application will supply nor records an audit decision. Use the full
+walkthrough to judge the explanations and the exchange in context.
+
 ## Semantic audits (CLI vs. MCP)
 
 Canonical audit rules live in `src/openl2/courses/course_rulebook/`, with language-specific conventions in `src/openl2/courses/concept_authoring_rules/`. Audits are versioned independently per scope (`concept`, `skill`, `concept_set`, `skill_cluster`, `task`, `vocab_pack`, `level`, `course`). Each `task` check (`task:<level>:<task_id>`) reviews one holistic learner-ordered **Rendered Task Walkthrough** covering the task outcome, targets, Core exercises, annotations, and integrative `perform` / `role_play` / `listening` / `reading` / `writing` lessons together while still attaching findings to exact `task`, `task_material`, `lesson`, or `exercise` `object_ref`s.

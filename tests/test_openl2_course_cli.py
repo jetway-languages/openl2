@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+from io import StringIO
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -164,6 +165,73 @@ def _greeting_analysis(text: str, *, split: bool = False) -> LinguisticAnalysis:
         else:
             marks.append(data)
     return LinguisticAnalysis(text=text, tokens=marks)
+
+
+def test_practice_uses_walkthrough_blanks_and_keeps_presentations_separate(tmp_path):
+    track = _target_course(tmp_path) / "en"
+    level = track / "a1"
+    task = level / "tasks/greet.yaml"
+    _write(task, task.read_text().replace("- type: role_play", """  - id: hello-again
+    type: utterance
+    annotated_text: '[Hello](concept:hello), Sam.'
+  - id: morning-again
+    type: utterance
+    annotated_text: '[Good morning](concept:morning), Sam.'
+  - id: repeat
+    type: utterance
+    annotated_text: '[See you later](concept:goodbye)!'
+- type: role_play"""))
+    _write(level / "vocab_packs.yaml", "vocab_packs: [farewells]\n")
+    _write(level / "vocab_packs/farewells.yaml", """pack: farewells
+title: Farewells
+topic: Leaving
+category: topical
+after_task: sample.a1.en.greet
+concepts: [goodbye]
+exercises:
+- id: bye-intro
+  type: presentation
+  presentation_concepts: [goodbye]
+  explanation: Say goodbye.
+  annotated_text: '[See you later](concept:goodbye).'
+- id: bye-practice
+  type: utterance
+  annotated_text: '[See you later](concept:goodbye), Sam.'
+""")
+    before = {p: p.read_bytes() for p in track.rglob("*") if p.is_file()}
+    result = runner.invoke(app, ["course", "practice", str(track)])
+    assert result.exit_code == 0, result.output
+    rows = list(csv.DictReader(StringIO(result.stdout), delimiter="\t"))
+    assert len(rows) == 5
+    by_target = {row["target"]: row for row in rows if row["kind"] == "task"}
+    greeting = by_target["hello"]
+    assert greeting["ref"].startswith("concept:hello-")
+    assert (greeting["exercise"], greeting["prompt"], greeting["answer"]) == ("hello-again", "_____, Sam.", "Hello")
+    assert greeting["span"] == "authored" and greeting["alternatives"] == "good morning"
+    assert not greeting["gaps"]
+    assert not by_target["How are you?"]["exercise"]
+    assert "no practice" in by_target["How are you?"]["gaps"]
+    assert "no transfer" in by_target["See you later"]["gaps"]
+    pack = rows[-1]
+    assert (pack["owner"], pack["kind"], pack["exercise"], pack["gaps"]) == ("farewells", "vocab_pack", "bye-practice", "")
+    assert pack["ref"] == by_target["See you later"]["ref"]
+
+    gaps = runner.invoke(app, ["course", "practice", str(level), "--gaps"])
+    assert gaps.exit_code == 1, gaps.output
+    assert {row["target"] for row in csv.DictReader(StringIO(gaps.stdout), delimiter="\t")} == {
+        "How are you?", "See you later",
+    }
+    task_only = runner.invoke(app, ["course", "practice", str(level), "--id", "sample.a1.en.greet"])
+    assert task_only.exit_code == 0, task_only.output
+    assert list(csv.DictReader(StringIO(task_only.stdout), delimiter="\t")) == rows[:-1]
+    pack_only = runner.invoke(app, ["course", "practice", str(track), "--id", "farewells", "--gaps"])
+    assert pack_only.exit_code == 0, pack_only.output
+    assert not list(csv.DictReader(StringIO(pack_only.stdout), delimiter="\t"))
+    assert "Checked 1 target for" in pack_only.stderr
+    missing = runner.invoke(app, ["course", "practice", str(level), "--id", "not-here"])
+    assert missing.exit_code == 2
+    assert "not-here" in missing.output
+    assert {p: p.read_bytes() for p in track.rglob("*") if p.is_file()} == before
 
 
 def test_word_forms_uses_field_corrections_and_counts_tasks_turns_and_packs(tmp_path):

@@ -1199,13 +1199,47 @@ def _spread_practice(
             break
 
 
-def _format_surface_coverage_section(
-    targets: Sequence[dict[str, Any]],
-    exercises: Sequence[TaskExercise],
-    context: ExercisePreviewContext,
-    *,
-    integrative: _IntegrativeCoverage | None = None,
-) -> str:
+@dataclass(frozen=True, kw_only=True)
+class PracticeCoverage:
+    """The evidence behind a task or pack's selected practice blanks."""
+
+    intros: dict[str, int]
+    utterances: dict[str, int]
+    transfers: dict[str, int]
+    missing_spans: dict[str, list[str]]
+    before_intro: dict[str, list[str]]
+    earlier_models: dict[str, list[str]]
+    selected: dict[str, _RecallExample]
+    shared: set[str]
+    answers: dict[str, set[str]]
+
+    def alternatives(self, example: RecallOpportunity) -> list[str]:
+        if example.variable_answer or example.whole_response:
+            return []
+        return sorted(self.answers[example.prompt.casefold()] - {example.answer.casefold()})
+
+    def gaps(self, ref: str) -> list[str]:
+        """Flag missing evidence separately from prompts that need a meaning cue."""
+        gaps = []
+        if not self.intros.get(ref):
+            gaps.append("no introduction")
+        if ref in self.missing_spans:
+            gaps.append("missing presentation span")
+        if not self.utterances.get(ref):
+            gaps.append("no practice")
+        elif not self.transfers.get(ref):
+            gaps.append("no transfer")
+        if ref in self.before_intro and self.intros.get(ref):
+            gaps.append("practice before introduction")
+        if ref in self.shared:
+            gaps.append("shared blank")
+        if ref in self.selected and self.selected[ref][2].visible_answer:
+            gaps.append("visible answer")
+        return gaps
+
+
+def practice_coverage(exercises: Sequence[TaskExercise], context: ExercisePreviewContext) -> PracticeCoverage:
+    """Select the same recall opportunities for quick checks and full walkthroughs."""
     resolve_ref = context.resolve_ref
     intro_counts: dict[str, int] = {}
     utterance_counts: dict[str, int] = {}
@@ -1251,16 +1285,38 @@ def _format_surface_coverage_section(
                 if not intro_counts.get(ref):
                     before_intro.setdefault(ref, []).append(key)
 
+    transfers = {ref: len(texts - intro_texts.get(ref, set())) for ref, texts in distinct_utterance_texts.items()}
+    selected, shared = _practice_examples(evidence, intro_texts, before_intro)
+    return PracticeCoverage(
+        intros=intro_counts,
+        utterances=utterance_counts,
+        transfers=transfers,
+        missing_spans=missing,
+        before_intro=before_intro,
+        earlier_models=earlier_models,
+        selected=selected,
+        shared=shared,
+        answers=answers,
+    )
+
+
+def _format_surface_coverage_section(
+    targets: Sequence[dict[str, Any]],
+    exercises: Sequence[TaskExercise],
+    context: ExercisePreviewContext,
+    *,
+    integrative: _IntegrativeCoverage | None = None,
+) -> str:
+    coverage = practice_coverage(exercises, context)
     lines: list[str] = []
     prompts: list[str] = []
-    selected, shared = _practice_examples(evidence, intro_texts, before_intro)
     for target in targets:
         raw_ref = str(target.get("ref") or "")
-        resolved = resolve_ref(raw_ref) if raw_ref else ""
+        resolved = context.resolve_ref(raw_ref) if raw_ref else ""
         label = str(target.get("text") or raw_ref)
-        intros = intro_counts.get(resolved, 0)
-        utterances = utterance_counts.get(resolved, 0)
-        transfer_count = len(distinct_utterance_texts.get(resolved, set()) - intro_texts.get(resolved, set()))
+        intros = coverage.intros.get(resolved, 0)
+        utterances = coverage.utterances.get(resolved, 0)
+        transfer_count = coverage.transfers.get(resolved, 0)
         is_ud = resolved in context.ud_pattern_refs
 
         if utterances == 0:
@@ -1291,22 +1347,22 @@ def _format_surface_coverage_section(
 
         if utterances and not transfer_count:
             flags.append("practice repeats the words of the introduction (0 transfer utterances)")
-        if resolved in shared:
+        if resolved in coverage.shared:
             flags.append("Shared practice blank. Check whether each target has a separate recall opportunity")
-        early = before_intro.get(resolved, []) if intros else []
+        early = coverage.before_intro.get(resolved, []) if intros else []
         if early:
             flags.append("practice before introduction in " + ", ".join(f"`{key}`" for key in early))
         note = " — ⚠️ " + ", ".join(flags) if flags else ""
         lines.append(f"- `{label}`: {' · '.join(parts)}{note}")
-        if intros and resolved in earlier_models:
-            models = ", ".join(f"`{key}`" for key in earlier_models[resolved])
+        if intros and resolved in coverage.earlier_models:
+            models = ", ".join(f"`{key}`" for key in coverage.earlier_models[resolved])
             lines.append(f"  - Used before its introduction in presentation {models}. Can the learner follow the example?")
-        if resolved in missing:
-            lines.append(f"  - Missing target span in presentation {', '.join(missing[resolved])}.")
-        if resolved not in selected:
+        if resolved in coverage.missing_spans:
+            lines.append(f"  - Missing target span in presentation {', '.join(coverage.missing_spans[resolved])}.")
+        if resolved not in coverage.selected:
             lines.append("  - No independent cloze found. Check the target span and any required runtime generation.")
             continue
-        exercise, key, example = selected[resolved]
+        exercise, key, example = coverage.selected[resolved]
         origin = "Reuse presentation" if exercise.type == "presentation" else "Practice"
         if example.variable_answer:
             # Use the same proposed mask as the exercise. Do not treat it as
@@ -1326,9 +1382,9 @@ def _format_surface_coverage_section(
             if not example.written_cue and example.prompt not in prompts:
                 prompts.append(example.prompt)
             cue = f"`{example.prompt}` → `{example.answer}`"
-            others = answers[example.prompt.casefold()] - {example.answer.casefold()}
+            others = coverage.alternatives(example)
             if others:
-                cue += ". Same prompt also takes " + ", ".join(f"`{a}`" for a in sorted(others))
+                cue += ". Same prompt also takes " + ", ".join(f"`{a}`" for a in others)
                 cue += ". Give a meaning cue or accept alternatives"
             if example.visible_answer:
                 cue += ". Answer also visible in the prompt"
@@ -1348,7 +1404,7 @@ def _format_surface_coverage_section(
     # One good example can illustrate several targets. Show concentrations
     # only in the answer key so reviewers can try the blanks without hints.
     sources: dict[str, list[TaskExercise]] = defaultdict(list)
-    for row in selected.values():
+    for row in coverage.selected.values():
         if row[0].type == "utterance":
             sources[_practice_words(row)].append(row[0])
     for group in sources.values():

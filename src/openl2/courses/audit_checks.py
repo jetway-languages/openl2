@@ -20,7 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from openl2.courses.json_types import JsonValue
 
 from .analysis_store import AnalysisStore, TextLocation, address_for_material
-from .build_session import build_session
+from .build_session import build_index, build_session
 from .concept_authoring_rules import ResolvedConceptAuthoringRules, load_concept_authoring_rules
 from .concept_review import InclusionReason, select_review_inventory
 from .course_project import OPEN_CLOSURE, find_course_root, load_course_metadata
@@ -276,8 +276,7 @@ def _vocab_pack_object(
     *,
     analysis_store: AnalysisStore | None = None,
 ) -> AuditObject:
-    target_catalog = _target_catalog(inventory)
-    targets = [target_catalog.get(item.ref, {"ref": item.ref, "kind": "unknown"}) for item in pack.concepts]
+    targets = walkthrough_targets(pack, inventory)
     return AuditObject(
         object_ref=_object_ref("vocab_pack", level, pack.pack),
         object="vocab_pack",
@@ -384,9 +383,19 @@ def _task_exercise_refs(level: str, document: TaskDocument) -> list[str]:
     ]
 
 
-def _task_targets(document: TaskDocument, inventory: TargetCourseInventory) -> list[dict[str, Any]]:
-    targets = _target_catalog(inventory)
-    return [targets.get(ref, {"ref": ref, "kind": "unknown"}) for ref in _task_concept_refs(document)]
+def walkthrough_targets(
+    document: TaskDocument | VocabPackDocument,
+    inventory: TargetCourseInventory,
+) -> list[dict[str, Any]]:
+    """Resolve a task or pack's own targets in the order used in its walkthrough."""
+    targets = _targets_by_ref(inventory)
+    refs = _task_concept_refs(document) if isinstance(document, TaskDocument) else [item.ref for item in document.concepts]
+    return [targets.get(ref, {"ref": ref, "kind": "unknown"}) for ref in refs]
+
+
+def _targets_by_ref(inventory: TargetCourseInventory) -> dict[str, dict[str, Any]]:
+    """Index the track once for all task, pack and progression checks in this build."""
+    return build_index("audit_targets", inventory, lambda: _target_catalog(inventory))
 
 
 def _target_catalog(inventory: TargetCourseInventory) -> dict[str, dict[str, Any]]:
@@ -470,7 +479,7 @@ def _course_content(
     """
 
     metadata = load_course_metadata(find_course_root(course.course_dir), required=False)
-    target_catalog = _target_catalog(inventory)
+    target_catalog = _targets_by_ref(inventory)
     target_sets: dict[str, set[str]] = {}
     concept_sets = {concept_set.key: concept_set for concept_set in inventory.concept_sets}
     for concept_set in inventory.concept_sets:
@@ -761,7 +770,7 @@ def _task_object(
     *,
     analysis_store: AnalysisStore | None = None,
 ) -> AuditObject:
-    targets = _task_targets(document, inventory)
+    targets = walkthrough_targets(document, inventory)
     return AuditObject(
         object_ref=_object_ref("task", level, document.task),
         object="task",
@@ -814,7 +823,7 @@ def _task_walkthrough_objects(
             },
         ),
     ]
-    targets = _task_targets(document, inventory)
+    targets = walkthrough_targets(document, inventory)
     core_exercises = [ex for lesson in document.lessons if lesson.type == "core" for ex in lesson.exercises]
     preview_ctx = build_exercise_preview_context(
         targets, core_exercises, inventory=inventory, analysis_store=analysis_store, level=level, task_id=document.task,
@@ -1820,4 +1829,5 @@ __all__ = [
     "task_review_locations",
     "upsert_override",
     "vocab_pack_check_id",
+    "walkthrough_targets",
 ]

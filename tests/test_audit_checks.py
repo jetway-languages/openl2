@@ -176,6 +176,11 @@ def test_task_and_pack_share_context_and_facts_only_until_the_next_batch(tmp_pat
     resolve = workspace_module.resolve_level_context
     predictions = AnalysisStore._load_predictions
     records = AnalysisStore._load_yaml_records
+    catalog = audit_checks_module._target_catalog
+
+    def count_catalog(inventory):
+        reads.append("targets")
+        return catalog(inventory)
 
     def resolve_once(path):
         reads.append("context")
@@ -192,14 +197,15 @@ def test_task_and_pack_share_context_and_facts_only_until_the_next_batch(tmp_pat
     monkeypatch.setattr(workspace_module, "resolve_level_context", resolve_once)
     monkeypatch.setattr(AnalysisStore, "_load_predictions", load_predictions)
     monkeypatch.setattr(AnalysisStore, "_load_yaml_records", load_records)
+    monkeypatch.setattr(audit_checks_module, "_target_catalog", count_catalog)
     assert audit_checks_module.prepare_audit_checks(course, ids) == expected
-    assert sorted(reads) == ["context", "corrections.yaml", "predictions"]
+    assert sorted(reads) == ["context", "corrections.yaml", "predictions", "targets"]
 
     reads.clear()
     path = course.focus_level_dir / "tasks" / "greet.yaml"
     _write(path, path.read_text().replace("introduce yourself", "say who you are"))
     updated = audit_checks_module.prepare_audit_checks(course, ids)
-    assert sorted(reads) == ["context", "corrections.yaml", "predictions"]
+    assert sorted(reads) == ["context", "corrections.yaml", "predictions", "targets"]
     assert updated[0].revision != expected[0].revision
     assert updated[1].revision == expected[1].revision
 

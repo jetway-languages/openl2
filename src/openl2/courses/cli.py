@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import logging
 import os
@@ -16,9 +17,9 @@ from pydantic import ValidationError
 from . import audit_checks
 from .analysis_provider import analyze_text as analyze_text_provider
 from .analysis_store import AnalysisStore, TextLocation
-from .passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
 from .annotation_validation import propose_annotations, reject_stale_analysis, validate_annotation
 from .audit_changes import resolve_scope
+from .build_session import build_session
 from .check_findings import describe_finding
 from .composition_check import check_course_composition
 from .consistency import validate_consistency
@@ -27,6 +28,7 @@ from .course_duplicates import validate_level_duplicates_across_course
 from .course_progress import course_progress
 from .course_project import OPEN_CLOSURE
 from .course_rulebook import load_course_rulebook
+from .exercise_preview import PracticeCoverage, build_exercise_preview_context, practice_coverage
 from .inventory_layout import plan_level_migration, teaching_placements
 from .inventory_storage import load_inventory
 from .issues import Severity, ValidationIssue, sort_issues
@@ -34,6 +36,7 @@ from .lesson_planning import prior_level_target_refs
 from .linguistic_analysis import LinguisticAnalysis, TextAnalyzer
 from .linguistic_coverage import split_linguistic_coverage
 from .operations import MigrateLevelInventoryOp, MoveInventoryConceptsOp, SetExerciseSourceOp
+from .passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
 from .preparation import PreparationSession
 from .provider_inspection import inspect_provider
 from .repository import LevelRepository
@@ -1435,6 +1438,84 @@ def _review_scope(path: Path) -> tuple[CourseWorkspace, list[str] | None]:
         if course.level(level).level_dir.resolve() == path.resolve():
             return course, [level]
     raise typer.BadParameter("Choose a course track or level directory.")
+
+
+def _practice_sources(repo: LevelRepository, owner: str | None):
+    # Look at the order files first so an edit to one pack needn't parse every task.
+    if owner is None or owner in repo.load_task_order().tasks:
+        for task in repo.load_level_tasks().tasks:
+            if owner is None or owner == task.task_id:
+                yield "task", task.task_id, task.document
+    if owner is None or owner in repo.load_vocab_pack_order().vocab_packs:
+        for pack in repo.load_level_vocab_packs().packs:
+            if owner is None or owner == pack.pack_id:
+                yield "vocab_pack", pack.pack_id, pack.document
+
+
+def _practice_columns(coverage: PracticeCoverage, ref: str) -> tuple[str, ...]:
+    choice = coverage.selected.get(ref)
+    key = prompt = answer = span = origin = alternatives = ""
+    review = []
+    # A walkthrough may fall back to showing a presentation. Keep those out
+    # of the practice columns so a model alone never looks like retrieval.
+    if choice and choice[0].type == "utterance":
+        _, key, example = choice
+        prompt, answer = example.prompt, example.answer
+        span, origin = example.blank_source, example.source
+        alternatives = " | ".join(coverage.alternatives(example))
+        if example.whole_response:
+            review.append("whole response")
+        if example.written_cue:
+            review.append("possible spelling cue")
+    if ref in coverage.earlier_models and coverage.intros.get(ref):
+        review.append("earlier model")
+    return key, prompt, answer, span, origin, alternatives, ", ".join(review)
+
+
+@course_app.command("practice")
+@build_session
+def course_practice_command(
+    path: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="Course track or level directory.")],
+    owner: Annotated[str | None, typer.Option("--id", help="Select one task or vocabulary pack by its full ID.")] = None,
+    gaps_only: Annotated[bool, typer.Option("--gaps", help="Show only gaps and exit 1 if any are found.")] = False,
+) -> None:
+    """List the cloze selected for each target in the walkthrough as TSV."""
+    course, levels = _review_scope(path)
+    inventory = course.focus_view.context().target_inventory
+    store = AnalysisStore(course.course_dir)
+    writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+    writer.writerow(("level", "kind", "owner", "ref", "target", "intros", "practice", "transfers",
+                     "exercise", "prompt", "answer", "span", "source", "alternatives", "review", "gaps"))
+    checked = missing = 0
+    found = False
+    for level in levels or course.level_names:
+        repo = course.level(level).repository()
+        for kind, name, document in _practice_sources(repo, owner):
+            found = True
+            targets = audit_checks.walkthrough_targets(document, inventory)
+            exercises = document.exercises
+            context = build_exercise_preview_context(
+                targets, exercises, inventory=inventory, analysis_store=store, level=level,
+                task_id=name if kind == "task" else "", pack_id=name if kind == "vocab_pack" else "",
+            )
+            coverage = practice_coverage(exercises, context)
+            for ref, target in context.focus_targets.items():
+                gaps = coverage.gaps(ref)
+                checked += 1
+                missing += bool(gaps)
+                if gaps_only and not gaps:
+                    continue
+                writer.writerow((
+                    level, kind, name, ref, target.get("text"), coverage.intros.get(ref, 0),
+                    coverage.utterances.get(ref, 0), coverage.transfers.get(ref, 0),
+                    *_practice_columns(coverage, ref), ", ".join(gaps),
+                ))
+    if owner is not None and not found:
+        raise typer.BadParameter(f"No task or vocabulary pack has the ID {owner!r} in this scope.", param_hint="--id")
+    noun = "target" if checked == 1 else "targets"
+    typer.echo(f"Checked {checked} {noun} for authored practice. Gaps found for {missing}.", err=True)
+    if missing and gaps_only:
+        raise typer.Exit(1)
 
 
 @course_app.command("word-senses")
