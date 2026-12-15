@@ -134,6 +134,37 @@ def english_patterns(english_graph):
     return matches
 
 
+@pytest.mark.parametrize("marker, place, action, other, concept", [
+    ("at", "window", "meet", "look", "at-a-place"),
+    ("to", "station", "walk", "next", "to-place-prepositions-of-movement"),
+])
+def test_place_guard_checks_what_the_preposition_attaches_to(english_patterns, marker, place, action, other, concept):
+    def phrase(head):
+        return _ud_sentence(f"{head} {marker} the {place}", [
+            (head, head, "ADJ" if head == "next" else "VERB", {}, "root", 0),
+            (marker, marker, "ADP", {}, "case", 3),
+            ("the", "the", "DET", {}, "det", 3),
+            (place, place, "NOUN", {}, "obl", 0),
+        ])
+
+    assert english_patterns(phrase(action), concept) == {concept}
+    assert not english_patterns(phrase(other), concept)
+
+
+@pytest.mark.parametrize("modal, statement, question", [
+    ("could", "could-past-ability", "could-i-verb"),
+    ("should", "should-verb", "should-subject-verb"),
+])
+def test_modal_question_cannot_use_the_subjectless_statement_pattern(english_patterns, modal, statement, question):
+    subject = ("I", "I", "PRON", {}, "nsubj", 2)
+    auxiliary = (modal, modal, "AUX", {}, "aux", 2)
+    action = ("leave", "leave", "VERB", {"VerbForm": "Inf"}, "root", 2)
+    inverted = _ud_sentence(f"{modal} I leave", [auxiliary, subject, action])
+    plain = _ud_sentence(f"I {modal} leave", [subject, auxiliary, action])
+    assert english_patterns(inverted, statement, question) == {question}
+    assert english_patterns(plain, statement, question) == {statement}
+
+
 @pytest.mark.parametrize("simple, tense", [(True, "Past"), (True, "Pres"), (False, "Past"), (False, "Pres")])
 def test_reported_past_requires_past_in_the_content_clause(english_patterns, simple, tense):
     finite = {"Tense": tense, "VerbForm": "Fin"}

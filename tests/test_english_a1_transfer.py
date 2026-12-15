@@ -53,6 +53,28 @@ def readings(course, facts, *, withhold=None):
     return [c for c in report.candidates if not c.issues]
 
 
+@pytest.mark.parametrize("task, exercise, intended, unrelated", [
+    ("locate-route-landmarks", "A41S-U-LEFT", "at-a-place", ("at-time", "at-telephone-number")),
+    ("give-and-ask-for-everyday-advice", "A39-U-HOUR", "for-duration", ("for-recipient", "for-occasion")),
+    ("prepare-for-a-short-trip", "ROUTINE-POOL-P", "in-spatial-location", ("in-payment-form", "in-time-period")),
+    ("return-an-item-that-does-not-work", "A2-P01", "could-i-verb", ("could-past-ability",)),
+    ("give-and-ask-for-everyday-advice", "A39-P-Q", "should-subject-verb", ("should-verb",)),
+    ("talk-about-your-background", "A29-P-COULD", "could-past-ability", ("could-i-verb",)),
+])
+def test_an_english_construction_only_credits_its_intended_reading(a2, task, exercise, intended, unrelated):
+    session, prepared = a2
+    workspace = CourseWorkspace.from_level(session.context.level_dir)
+    location = TextLocation(level="a2", task_id=f"cefr.a2.en.{task}", lesson_type="core", exercise_id=exercise)
+    item = text_context(workspace, location, _session=session)
+    report = validate_annotation(
+        session.context.target_inventory, item.content["annotated_text"], level="a2",
+        analysis=item.linguistic_analysis.analysis, prepared=prepared,
+    )
+    assert not report.issues
+    assert session.graph.resolve_ref(intended) in report.concept_refs
+    assert not {session.graph.resolve_ref(k) for k in unrelated}.intersection(report.concept_refs)
+
+
 def test_echo_evidence_belongs_to_the_question_being_repeated(course, analyses):
     session, prepared = course
     echo = session.graph.resolve_ref("echo-confirmation-question")

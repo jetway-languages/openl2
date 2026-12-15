@@ -89,14 +89,16 @@ concept_sets:
   concepts:
   - id: can-verb
     text: can <verb phrase>
-    pattern: action -[nsubj]-> subject; action -[aux]-> modal; subject << modal; modal << action; ! action -[advmod]-> not/n't
-    modal: can
-    action: <VERB, VerbForm=Inf>
-    subject: <NOUN|PROPN|PRON>
+    sense: describe an ability or an option that circumstances make possible
+    pattern: action -[nsubj]-> subject; action -[aux]-> modal; subject << modal; modal << action; ! action -[advmod]-> not/n't/n't
     practice:
     - modal
     slots:
       verb phrase: action
+    explicit_annotation_required: true
+    modal: can
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
   - id: cannot-verb
     text: cannot <verb phrase>
     pattern: action -[nsubj]-> subject; action -[aux]-> modal; action -[advmod]-> negation; subject << modal; modal << negation; negation << action
@@ -335,17 +337,18 @@ concept_sets:
   - id: to-place-prepositions-of-movement
     text: to Location
     construction: en.prepositional-phrase
-    preposition: to
-    object: <NOUN|PROPN>
-    governor: <VERB|NOUN|PROPN|ADJ>
     examples:
       matches:
       - We walk to school.
       near_misses:
       - We walk from school.
+    preposition: to
+    object: <NOUN|PROPN, lemma=airport|apartment|arena|bakery|bank|bar|bathroom|beach|bedroom|bookstore|bridge|building|cafe|café|cafeteria|center|centre|church|cinema|class|clinic|club|college|concert|corner|court|crossing|desk|door|entrance|event|exit|factory|fair|field|flat|garage|garden|gate|gym|home|hospital|hotel|house|intersection|kitchen|lake|library|mall|market|meeting|museum|office|park|party|pharmacy|picnic|platform|playground|pool|port|reception|restaurant|river|road|room|school|shop|stadium|station|stop|store|street|supermarket|theater|theatre|university|window|work|yard|zoo|address|area|boston|city|country|district|france|london|neighborhood|paris|phone|place|town|village, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
+    governor: <VERB|NOUN|PROPN|ADJ>
   - id: from-place
     text: from Location
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: from
     object: <NOUN|PROPN>
     governor: <VERB|NOUN|PROPN|ADJ>
@@ -415,12 +418,13 @@ concept_sets:
     text: at Place or gathering
     construction: en.prepositional-phrase
     preposition: at
-    object: <NOUN|PROPN>
+    object: <NOUN|PROPN, lemma=airport|apartment|arena|bakery|bank|bar|bathroom|beach|bedroom|bookstore|bridge|building|cafe|café|cafeteria|center|centre|church|cinema|class|clinic|club|college|concert|corner|court|crossing|desk|door|entrance|event|exit|factory|fair|field|flat|garage|garden|gate|gym|home|hospital|hotel|house|intersection|kitchen|lake|library|mall|market|meeting|museum|office|park|party|pharmacy|picnic|platform|playground|pool|port|reception|restaurant|river|road|room|school|shop|stadium|station|stop|store|street|supermarket|theater|theatre|university|window|work|yard|zoo, head_lemma!=look|glance|aim|point|stare|laugh|smile>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: in-spatial-location
     text: in Location
     sense: Locate a person, object, substance or event within a geographical area, enclosed space or physical container; after put, the resulting contained location. Excludes membership in a social group and organisation into groups
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: in
     object: <NOUN|PROPN>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
@@ -448,18 +452,21 @@ concept_sets:
   - id: at-time
     text: at <time expression>
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: at
     object: <NOUN|PROPN|NUM>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: on-day
     text: on <day>
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: 'on'
     object: <NOUN|PROPN|NUM>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: in-time-period
     text: in <time period>
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: in
     object: <NOUN|PROPN|NUM>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
@@ -585,7 +592,7 @@ concept_sets:
     sense: introduces the means of transport used for a journey
     construction: en.prepositional-phrase
     preposition: by
-    object: <NOUN>
+    object: <NOUN, lemma=bicycle|bike|boat|bus|cab|car|coach|ferry|motorbike|plane|subway|taxi|train|tram|truck>
     governor: <VERB|NOUN|PROPN|ADJ>
 - name: Payment method
   kind: skill
@@ -598,7 +605,7 @@ concept_sets:
     sense: introduces the form in which payment is made
     construction: en.prepositional-phrase
     preposition: in
-    object: <NOUN|PROPN|PRON>
+    object: <NOUN|PROPN|PRON, lemma=cash>
     governor: <VERB|NOUN|PROPN|ADJ>
 - name: Time ranges
   kind: skill
@@ -625,14 +632,15 @@ concept_sets:
   - id: can-permission-statement
     text: can <verb phrase>
     sense: states that the following action is permitted
-    pattern: action -[nsubj]-> subject; action -[aux]-> modal; subject << modal; modal << action
-    modal: can
-    action: <VERB, VerbForm=Inf>
-    subject: <NOUN|PROPN|PRON>
+    pattern: action -[nsubj]-> subject; action -[aux]-> modal; subject << modal; modal << action; ! action -[advmod]-> not/n't
     practice:
     - modal
     slots:
       verb phrase: action
+    explicit_annotation_required: true
+    modal: can
+    action: <VERB, VerbForm=Inf>
+    subject: <NOUN|PROPN|PRON>
   - id: negative-can-permission
     text: can't <verb phrase>
     sense: states that the action is prohibited
@@ -657,6 +665,7 @@ concept_sets:
     text: in <group noun>
     sense: identifies membership in a named group or class
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: in
     object: <NOUN|PROPN>
     governor: <VERB|NOUN|PROPN|ADJ>
@@ -674,13 +683,14 @@ concept_sets:
       any_of:
       - governor -[obl|nmod]-> place; place -[case]-> preposition; preposition << place
       - place -[case]-> preposition; preposition << place
-    governor: <VERB|NOUN|PROPN>
-    preposition: from
-    place: <PROPN|NOUN>
     practice:
     - preposition
     slots:
       geographic place: place
+    explicit_annotation_required: true
+    governor: <VERB|NOUN|PROPN>
+    preposition: from
+    place: <PROPN|NOUN>
 - name: Introduce a comparison standard with than
   kind: skill
   skill:
@@ -713,6 +723,7 @@ concept_sets:
     text: for Recipient
     sense: identifies who is intended to receive or benefit from something
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: for
     object: <NOUN|PROPN|PRON>
     governor: <VERB|NOUN|PROPN|ADJ>
@@ -723,17 +734,19 @@ concept_sets:
       any_of:
       - payment -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
       - object -[case]-> preposition; preposition << object
-    preposition: for
-    object: <NOUN|PROPN|PRON|NUM>
-    payment: <NOUN|PROPN|NUM|VERB>
     practice:
     - preposition
     slots:
       purchased item: object
+    explicit_annotation_required: true
+    preposition: for
+    object: <NOUN|PROPN|PRON|NUM>
+    payment: <NOUN|PROPN|NUM|VERB>
   - id: for-intended-use
     text: for <intended use>
     sense: identifies the purpose for which something is needed or suitable
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: for
     object: <NOUN|PROPN|PRON>
     governor: <VERB|NOUN|PROPN|ADJ>
@@ -741,6 +754,7 @@ concept_sets:
     text: for <occasion>
     sense: identifies the occasion for which something is arranged
     construction: en.prepositional-phrase
+    explicit_annotation_required: true
     preposition: for
     object: <NOUN|PROPN|PRON>
     governor: <VERB|NOUN|PROPN|ADJ>
@@ -1317,7 +1331,9 @@ concept_sets:
   concepts:
   - id: could-past-ability
     text: could verb
+    sense: an ability or opportunity someone had in the past
     construction: en.modal-affirmative
+    explicit_annotation_required: true
     auxiliary: could
   - id: could-not-past-ability
     text: couldn't verb
@@ -1364,11 +1380,12 @@ concept_sets:
       any_of:
       - governor -[obl|nmod]-> period; period -[case]-> marker; marker << period
       - period -[case]-> marker; marker << period
+    practice:
+    - marker
+    explicit_annotation_required: true
     marker: for
     period: <NOUN|PROPN>
     governor: <VERB|ADJ|NOUN|PROPN>
-    practice:
-    - marker
   - id: since-starting-point
     text: since starting point
     construction: en.time-preposition-phrase
@@ -1437,6 +1454,7 @@ concept_sets:
     text: of whole
     sense: introduces the whole to which a part or attribute belongs
     construction: en.headed-prepositional-complement
+    explicit_annotation_required: true
     marker: of
     head: <NOUN|PROPN|PRON|NUM>
     object: <NOUN|PROPN|PRON>
@@ -1469,11 +1487,12 @@ concept_sets:
       - distance -[obl|nmod|advmod]-> reference; reference -[case]-> marker; distance << marker; marker << reference
       - distance -[advcl|xcomp|obl]-> reference; reference -[mark|case]-> marker; distance << marker; marker << reference
       - reference -[case]-> marker; marker << reference
+    practice:
+    - marker
+    explicit_annotation_required: true
     distance: <ADV|ADJ|NOUN|VERB>
     marker: from
     reference: <NOUN|PROPN|PRON|ADV>
-    practice:
-    - marker
 - name: Introducing a topic with about
   kind: skill
   skill:
@@ -1499,10 +1518,11 @@ concept_sets:
     text: from source
     sense: introduces the person or thing from which something is received
     pattern: source -[case]-> marker; marker << source
-    marker: from
-    source: <NOUN|PROPN|PRON>
     practice:
     - marker
+    explicit_annotation_required: true
+    marker: from
+    source: <NOUN|PROPN|PRON>
 - name: Perception from a viewpoint
   kind: skill
   skill:
@@ -1513,6 +1533,7 @@ concept_sets:
     text: from viewpoint
     sense: introduces the place from which something is viewed
     construction: en.headed-prepositional-complement
+    explicit_annotation_required: true
     marker: from
     head: <VERB|NOUN|ADJ>
     object: <NOUN|PROPN|PRON|ADV>
@@ -1526,6 +1547,7 @@ concept_sets:
     text: at <telephone number>
     sense: introduces the number used to reach someone by telephone
     construction: en.headed-prepositional-complement
+    explicit_annotation_required: true
     marker: at
     head: <VERB|NOUN|ADJ>
     object: <NOUN|PROPN|NUM>
@@ -1539,6 +1561,7 @@ concept_sets:
     text: of material
     sense: introduces the substance from which something is made
     construction: en.headed-prepositional-complement
+    explicit_annotation_required: true
     marker: of
     head: <VERB|NOUN|ADJ>
     object: <NOUN|PROPN>
@@ -1552,6 +1575,7 @@ concept_sets:
     text: of visible place
     sense: introduces what can be seen in a view
     construction: en.headed-prepositional-complement
+    explicit_annotation_required: true
     marker: of
     head: <NOUN|VERB>
     object: <NOUN|PROPN>
@@ -1580,10 +1604,10 @@ concept_sets:
     text: by Payment cards
     sense: identifies a card as the means of payment
     pattern: instrument -[case]-> method; method << instrument
-    method: by
-    instrument: <NOUN|PROPN>
     practice:
     - method
+    method: by
+    instrument: <NOUN|PROPN, lemma=card>
 - name: Naming an additional item
   kind: skill
   skill:
@@ -1644,11 +1668,12 @@ concept_sets:
       any_of:
       - action -[iobj]-> marker; recipient -[case]-> marker; marker << recipient
       - action -[obl|nmod]-> recipient; recipient -[case]-> marker; marker << recipient
+    practice:
+    - marker
+    explicit_annotation_required: true
     action: <VERB>
     marker: to
     recipient: <NOUN|PROPN|PRON>
-    practice:
-    - marker
 - name: Locating an image or reflection
   kind: skill
   skill:
@@ -1662,13 +1687,14 @@ concept_sets:
       any_of:
       - governor -[obl|nmod]-> medium; medium -[case]-> preposition; preposition << medium
       - medium -[case]-> preposition; preposition << medium
-    preposition: in
-    medium: <NOUN|PROPN>
-    governor: <VERB|NOUN|PROPN|ADJ>
     practice:
     - preposition
     slots:
       image or reflecting surface: medium
+    explicit_annotation_required: true
+    preposition: in
+    medium: <NOUN|PROPN>
+    governor: <VERB|NOUN|PROPN|ADJ>
 - name: Zero article
   kind: skill
   skill:
@@ -1723,3 +1749,40 @@ concept_sets:
       - He goes by bus.
       near_misses:
       - She is at the school.
+- name: Making a suggestion with could
+  kind: skill
+  skill:
+    type: function_words
+    name: Making a suggestion with could
+  concepts:
+  - id: could-suggestion
+    text: could <verb phrase>
+    sense: offer a possible action for someone to consider
+    pattern: action -[nsubj]-> subject; action -[aux]-> modal; subject << modal; modal << action; ! action -[advmod]-> not/n't
+    practice:
+    - modal
+    slots:
+      verb phrase: action
+    explicit_annotation_required: true
+    subject: <NOUN|PROPN|PRON>
+    modal: could
+    action: <VERB, VerbForm=Inf>
+- name: Restrictions on access
+  kind: skill
+  skill:
+    type: function_words
+    name: Restrictions on access
+  concepts:
+  - id: closed-to
+    text: closed to <group or vehicles>
+    sense: say which people or vehicles may not enter a place
+    decomposition: '[closed](concept:closed) to <group or vehicles>'
+    pattern: state -[obl|nmod]-> group; group -[case]-> marker; state << marker; marker << group
+    practice:
+    - state
+    - marker
+    slots:
+      group or vehicles: group
+    state: closed
+    marker: to
+    group: <NOUN|PROPN>

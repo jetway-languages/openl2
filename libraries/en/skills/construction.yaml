@@ -791,11 +791,12 @@ concept_sets:
     text: <progressive clause>
     sense: describe a future arrangement
     pattern: participle -[aux]-> auxiliary; auxiliary << participle
-    auxiliary: am/is/are/'m/'s/'re
-    participle: <VERB, VerbForm=Part, Tense=Pres>
     practice:
     - auxiliary
     - participle
+    explicit_annotation_required: true
+    auxiliary: am/is/are/'m/'s/'re
+    participle: <VERB, VerbForm=Part, Tense=Pres>
 - name: Going for an activity
   kind: skill
   skill:
@@ -1203,16 +1204,17 @@ concept_sets:
     text: what does <person> do
     sense: asking about another person's job
     pattern: verb -[obj]-> what; verb -[aux]-> auxiliary; verb -[nsubj]-> subject; what << auxiliary; auxiliary << subject; subject << verb
-    what: what
-    auxiliary: does
-    subject: <NOUN|PROPN|PRON>
-    verb: do
     practice:
     - what
     - auxiliary
     - verb
     slots:
       person: subject
+    explicit_annotation_required: true
+    what: what
+    auxiliary: does
+    subject: <NOUN|PROPN|PRON>
+    verb: do
 - name: Leave-taking with see you on and see you at
   kind: skill
   skill:
@@ -1236,15 +1238,17 @@ concept_sets:
   - id: see-you-at-time
     text: see you at <time>
     sense: saying goodbye while referring to an arranged meeting time
-    pattern: verb -[obl]-> time; time -[case]-> prep; verb << prep; prep << time
-    verb: see
-    prep: at
-    time: <NUM|NOUN|PROPN>
+    pattern: verb -[obj]-> you; verb -[obl|obl:unmarked]-> time; time -[case]-> prep; verb << you; you << prep; prep << time
     practice:
     - verb
     - prep
     slots:
       time: time
+    explicit_annotation_required: true
+    verb: see
+    prep: at
+    time: <NUM|NOUN|PROPN>
+    you: you
 - name: Asking event times with what time is
   kind: skill
   skill:
