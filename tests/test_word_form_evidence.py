@@ -320,9 +320,15 @@ def test_italian_compound_cardinal_rejects_unlicensed_spelling(citation, prefix,
 @pytest.mark.parametrize("mark", ["’", "'"])
 def test_elided_italian_decade_requires_the_analyzed_age_phrase(mark):
     source = inventory("it", "venti", None, features={"closed_class": "cardinal_number"})
-    numeral = dict(text="vent" + mark, pos="NUM", lemma="venti", dependency="nummod",
-                   head_start=5, morphology={"NumType": "Card"})
-    years = dict(text="anni", pos="NOUN", lemma="anno", morphology={"Number": "Plur"})
+    numeral = {
+        "text": "vent" + mark,
+        "pos": "NUM",
+        "lemma": "venti",
+        "dependency": "nummod",
+        "head_start": 5,
+        "morphology": {"NumType": "Card"},
+    }
+    years = {"text": "anni", "pos": "NOUN", "lemma": "anno", "morphology": {"Number": "Plur"}}
     text = numeral["text"] + "anni"
     markup = f"[vent](concept:word){mark}anni"
     assert checked(source, markup, text, numeral, years)
@@ -338,8 +344,8 @@ def test_elided_italian_decade_requires_the_analyzed_age_phrase(mark):
 ])
 def test_feminine_italian_one_requires_an_attached_hour_marker(form, lemma, pos, dep):
     source = inventory("it", "uno", None, features={"closed_class": "cardinal_number"})
-    marker = dict(text=form, lemma=lemma, pos=pos, dependency=dep, head_start=len(form))
-    numeral = dict(text="una", lemma="uno", pos="PRON", morphology={"Gender": "Fem", "Number": "Sing"})
+    marker = {"text": form, "lemma": lemma, "pos": pos, "dependency": dep, "head_start": len(form)}
+    numeral = {"text": "una", "lemma": "uno", "pos": "PRON", "morphology": {"Gender": "Fem", "Number": "Sing"}}
     markup = form + "[una](concept:word)"
     text = form + "una"
     assert checked(source, markup, text, marker, numeral)
@@ -356,9 +362,15 @@ def test_feminine_italian_one_requires_an_attached_hour_marker(form, lemma, pos,
 def test_short_spanish_ordinal_needs_a_following_masculine_singular_noun(lemma, short):
     source = inventory("es-mx", lemma, "numeral")
     features = {"Gender": "Masc", "Number": "Sing"}
-    token = dict(text=short, lemma=lemma, pos="ADJ", morphology=features | {"NumType": "Ord"},
-                 dependency="amod", head_start=len(short) + 1)
-    noun = dict(text="piso", lemma="piso", pos="NOUN", morphology=features)
+    token = {
+        "text": short,
+        "lemma": lemma,
+        "pos": "ADJ",
+        "morphology": features | {"NumType": "Ord"},
+        "dependency": "amod",
+        "head_start": len(short) + 1,
+    }
+    noun = {"text": "piso", "lemma": "piso", "pos": "NOUN", "morphology": features}
     text = f"{short} piso"
     markup = f"[{short}](concept:word) piso"
     assert checked(source, markup, text, token, noun)
@@ -389,9 +401,15 @@ def test_spanish_pronominal_citation_needs_the_agreeing_attached_clitic(pronoun,
     source = inventory("es-mx", lemma + "se", "verb")
     features = {"Person": person, "Number": number}
     start = len(pronoun) + 1
-    pron = dict(text=pronoun, pos="PRON", dependency="expl:pv", head_start=start, morphology=features)
-    verb = dict(text=word, pos="VERB", lemma=lemma, dependency="root", head_start=start,
-                morphology=features | {"VerbForm": "Fin"})
+    pron = {"text": pronoun, "pos": "PRON", "dependency": "expl:pv", "head_start": start, "morphology": features}
+    verb = {
+        "text": word,
+        "pos": "VERB",
+        "lemma": lemma,
+        "dependency": "root",
+        "head_start": start,
+        "morphology": features | {"VerbForm": "Fin"},
+    }
     text, markup = f"{pronoun} {word}", f"{pronoun} [{word}](concept:word)"
     assert checked(source, markup, text, pron, verb)
     if pronoun == "se":
@@ -411,16 +429,22 @@ def test_spanish_pronominal_citation_needs_the_agreeing_attached_clitic(pronoun,
 def test_spanish_pronominal_form_cannot_borrow_a_different_object_pronoun():
     source = inventory("es-mx", "levantarse", "verb")
     features = {"Person": "1", "Number": "Sing"}
-    pron = dict(text="Te", pos="PRON", dependency="expl:pv", head_start=3, morphology=features)
-    verb = dict(text="levanto", pos="VERB", lemma="levantar", dependency="root", head_start=3,
-                morphology=features | {"VerbForm": "Fin"})
+    pron = {"text": "Te", "pos": "PRON", "dependency": "expl:pv", "head_start": 3, "morphology": features}
+    verb = {
+        "text": "levanto",
+        "pos": "VERB",
+        "lemma": "levantar",
+        "dependency": "root",
+        "head_start": 3,
+        "morphology": features | {"VerbForm": "Fin"},
+    }
     assert not checked(source, "Te [levanto](concept:word)", "Te levanto", pron, verb)
 
 
 @pytest.mark.parametrize("lemma,word", [("employé", "employée"), ("professeur", "professeure"), ("cuisinier", "cuisinière")])
 def test_french_occupation_agrees_with_feminine_noun(lemma, word):
     source = inventory("fr", "un " + lemma, "noun")
-    token = dict(text=word, pos="NOUN", lemma=lemma, morphology={"Gender": "Fem", "Number": "Sing"})
+    token = {"text": word, "pos": "NOUN", "lemma": lemma, "morphology": {"Gender": "Fem", "Number": "Sing"}}
     markup = f"[{word}](concept:word)"
     assert checked(source, markup, word, token)
     assert not checked(source, markup, word, dict(token, morphology={"Number": "Sing"}))
@@ -433,7 +457,7 @@ def test_french_occupation_agrees_with_feminine_noun(lemma, word):
 ])
 def test_french_stem_requires_lemma_and_matching_ending_in_morphology(word, features):
     source = inventory("fr", "parler", "verb", frame="<Words>" + word[4:])
-    token = dict(text=word, lemma="parler", pos="VERB", morphology=features)
+    token = {"text": word, "lemma": "parler", "pos": "VERB", "morphology": features}
     inner = "[parl](concept:word)" + word[4:]
     markup = f"[{inner}](concept:form)"
     assert checked(source, markup, word, token)
@@ -460,10 +484,16 @@ def test_french_article_requires_attached_noun_with_matching_lemma(prefix, cliti
 
 def test_french_reflexive_requires_a_matching_clitic_and_agreeing_auxiliary():
     source = inventory("fr", "se lever", "verb")
-    clitic = dict(text="me", pos="PRON", dependency="obj", head_start=8, morphology={"Person": "1", "Number": "Sing"})
-    aux = dict(text="suis", pos="AUX", lemma="être", dependency="aux:tense", head_start=8,
-               morphology={"VerbForm": "Fin", "Person": "1", "Number": "Sing"})
-    verb = dict(text="levé", pos="VERB", lemma="lever", morphology={"VerbForm": "Part"})
+    clitic = {"text": "me", "pos": "PRON", "dependency": "obj", "head_start": 8, "morphology": {"Person": "1", "Number": "Sing"}}
+    aux = {
+        "text": "suis",
+        "pos": "AUX",
+        "lemma": "être",
+        "dependency": "aux:tense",
+        "head_start": 8,
+        "morphology": {"VerbForm": "Fin", "Person": "1", "Number": "Sing"},
+    }
+    verb = {"text": "levé", "pos": "VERB", "lemma": "lever", "morphology": {"VerbForm": "Part"}}
     markup, text = "me suis [levé](concept:word)", "me suis levé"
     assert checked(source, markup, text, clitic, aux, verb)
     assert not checked(source, markup, text, dict(clitic, head_start=3), aux, verb)
@@ -475,8 +505,8 @@ def test_french_reflexive_requires_a_matching_clitic_and_agreeing_auxiliary():
 def test_french_finite_reflexive_span_checks_pronoun_attachment(markup):
     source = inventory("fr", "se préparer", "verb")
     person = {"Person": "3", "Number": "Sing"}
-    clitic = dict(text="se", pos="PRON", dependency="obj", head_start=3, morphology={"Person": "3"})
-    verb = dict(text="prépare", pos="VERB", lemma="préparer", morphology=person | {"VerbForm": "Fin"})
+    clitic = {"text": "se", "pos": "PRON", "dependency": "obj", "head_start": 3, "morphology": {"Person": "3"}}
+    verb = {"text": "prépare", "pos": "VERB", "lemma": "préparer", "morphology": person | {"VerbForm": "Fin"}}
     assert checked(source, markup, "se prépare", clitic, verb)
     assert not checked(source, markup, "se prépare", dict(clitic, dependency="nsubj"), verb)
     assert not checked(source, markup, "se prépare", dict(clitic, head_start=0), verb)
