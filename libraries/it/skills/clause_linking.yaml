@@ -118,14 +118,14 @@ concept_sets:
     text: pensare/credere/sperare che <congiuntivo>
     sense: esprime un’opinione, una convinzione o una speranza con che seguito dal congiuntivo presente
     construction: it.che-complement
-    governor: <VERB, lemma=pensare|credere|sperare>
-    sub: <VERB, Mood=Sub, Tense=Pres>
-    sub_cop: sia/siamo/siate/siano
     examples:
       matches:
       - Penso che lui venga domani.
       near_misses:
       - Pensavo che venisse domani.
+    governor: <VERB, lemma=pensare|credere|sperare>
+    sub: <VERB, VerbForm=Fin, Mood=Sub, Tense=Pres>
+    sub_cop: sia/siamo/siate/siano
   - id: congiuntivo-necessita
     text: bisogna che / è necessario che <congiuntivo>
     sense: esprime necessità impersonale con bisogna che o è necessario che seguito dal congiuntivo
@@ -135,13 +135,6 @@ concept_sets:
       - bisogna_v -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; bisogna_v << che_c; che_c << sub_cop
       - necessario_a -[cop]-> cop; necessario_a -[ccomp]-> sub; sub -[mark]-> che_c; necessario_a << che_c; che_c << sub
       - necessario_a -[cop]-> cop; necessario_a -[ccomp]-> pred; pred -[mark]-> che_c; pred -[cop]-> sub_cop; necessario_a << che_c; che_c << sub_cop
-    bisogna_v: bisogna
-    necessario_a: necessario
-    cop: è
-    che_c: che
-    sub: <VERB, Mood=Sub, Tense=Pres>
-    pred: <NOUN|ADJ|ADV|PROPN>
-    sub_cop: sia/siamo/siate/siano
     practice:
     - bisogna_v
     - cop
@@ -151,6 +144,13 @@ concept_sets:
     - sub_cop
     slots:
       congiuntivo: sub
+    bisogna_v: bisogna
+    necessario_a: necessario
+    cop: è
+    che_c: che
+    sub: <VERB, VerbForm=Fin, Mood=Sub, Tense=Pres>
+    pred: <NOUN|ADJ|ADV|PROPN>
+    sub_cop: sia/siamo/siate/siano
   - id: congiuntivo-concessione
     text: benché / sebbene <congiuntivo>
     sense: introduce una proposizione concessiva con benché o sebbene seguito dal congiuntivo
@@ -158,17 +158,17 @@ concept_sets:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> conj_c; conj_c << sub
       - main -[advcl]-> pred; pred -[mark]-> conj_c; pred -[cop]-> sub_cop; conj_c << sub_cop
-    main: <VERB|AUX|ADJ|NOUN>
-    conj_c: benché/sebbene
-    sub: <VERB, Mood=Sub>
-    pred: <NOUN|ADJ|ADV|PROPN>
-    sub_cop: sia/siamo/siate/siano
     practice:
     - conj_c
     - sub
     - sub_cop
     slots:
       congiuntivo: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    conj_c: benché/sebbene
+    sub: <VERB, VerbForm=Fin, Mood=Sub, Tense=Pres>
+    pred: <NOUN|ADJ|ADV|PROPN>
+    sub_cop: sia/siamo/siate/siano
   - id: congiuntivo-prima-che
     text: prima che <congiuntivo>
     sense: colloca un evento prima di un altro usando prima che con il congiuntivo
@@ -176,12 +176,6 @@ concept_sets:
       any_of:
       - main -[advcl]-> sub; sub -[mark]-> prima_w; prima_w -[fixed]-> che_c; prima_w << che_c; che_c << sub
       - main -[advcl]-> pred; pred -[mark]-> prima_w; prima_w -[fixed]-> che_c; pred -[cop]-> sub_cop; prima_w << che_c; che_c << sub_cop
-    main: <VERB|AUX|ADJ|NOUN>
-    prima_w: prima
-    che_c: che
-    sub: <VERB, Mood=Sub>
-    pred: <NOUN|ADJ|ADV|PROPN>
-    sub_cop: sia/siamo/siate/siano
     practice:
     - prima_w
     - che_c
@@ -189,6 +183,12 @@ concept_sets:
     - sub_cop
     slots:
       congiuntivo: sub
+    main: <VERB|AUX|ADJ|NOUN>
+    prima_w: prima
+    che_c: che
+    sub: <VERB, VerbForm=Fin, Mood=Sub, Tense=Pres>
+    pred: <NOUN|ADJ|ADV|PROPN>
+    sub_cop: sia/siamo/siate/siano
 - name: Periodo ipotetico con se
   kind: skill
   skill:
@@ -215,17 +215,13 @@ concept_sets:
   - id: periodo-ipotetico-possibilita
     text: se <congiuntivo imperfetto>, <condizionale>
     sense: esprime una condizione ipotetica con se più congiuntivo imperfetto e una principale al condizionale
+    aliases:
+    - condizionale-e-periodo-ipotetico-4616415a2d.periodo-ipotetico-possibilita
     pattern:
       any_of:
       - main -[advcl]-> cond; cond -[mark]-> se_c
       - main -[advcl]-> avere_sub; avere_sub -[mark]-> se_c
       - main -[advcl]-> pred; pred -[mark]-> se_c; pred -[cop]-> cop_sub
-    se_c: se
-    cond: <VERB|AUX, Mood=Sub, Tense=Imp>
-    avere_sub: avessi/avesse/avessimo/aveste/avessero
-    pred: <NOUN|PROPN|ADJ|ADV>
-    cop_sub: fossi/fosse/fossimo/foste/fossero
-    main: <VERB, Mood=Cnd>
     practice:
     - se_c
     - cond
@@ -235,8 +231,12 @@ concept_sets:
     slots:
       congiuntivo imperfetto: cond
       condizionale: main
-    aliases:
-    - condizionale-e-periodo-ipotetico-4616415a2d.periodo-ipotetico-possibilita
+    se_c: se
+    cond: <VERB|AUX, VerbForm=Fin, Mood=Sub, Tense=Imp>
+    avere_sub: avessi/avesse/avessimo/aveste/avessero
+    pred: <NOUN|PROPN|ADJ|ADV>
+    cop_sub: fossi/fosse/fossimo/foste/fossero
+    main: <VERB, VerbForm=Fin, Mood=Cnd, Tense=Pres>
 - name: Gerundio con lo stesso soggetto
   kind: skill
   skill:

@@ -171,19 +171,19 @@ concept_sets:
     sense: pronome riflessivo coreferente al soggetto di prima plurale; verbo regolare accordato allo stesso soggetto
     construction: it.clitic-verb
     clitic: ci
-    verb: <VERB, VerbForm=Fin, Person=1, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Person=1, Number=Plur, lemma!=essere|vedere|vedersi|incontrare|incontrarsi>
   - id: it2-refl5
     text: voi vi <verbo riflessivo coniugato>
     sense: pronome riflessivo coreferente al soggetto di seconda plurale; verbo regolare accordato allo stesso soggetto
     construction: it.clitic-verb
     clitic: vi
-    verb: <VERB, VerbForm=Fin, Person=2, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Person=2, Number=Plur, lemma!=essere|vedere|vedersi|incontrare|incontrarsi>
   - id: it2-refl6
     text: loro si <verbo riflessivo coniugato>
     sense: pronome riflessivo coreferente al soggetto di terza plurale; verbo regolare accordato allo stesso soggetto
     construction: it.clitic-verb
     clitic: si
-    verb: <VERB, VerbForm=Fin, Person=3, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Person=3, Number=Plur, lemma!=essere|vedere|vedersi|incontrare|incontrarsi>
 - name: Riferimento reciproco nel gruppo
   kind: skill
   skill:
@@ -193,9 +193,14 @@ concept_sets:
   - id: it2-recip
     text: ci/vi/si <verbo reciproco coniugato>
     sense: azione reciproca tra persone di un gruppo; ci per noi, vi per voi, si per loro con verbo plurale e antecedenti chiari
-    construction: it.clitic-verb
+    pattern: verb -[expl|iobj|obj]-> clitic; clitic << verb; clitic.Person == verb.Person
+    practice:
+    - clitic
+    - verb
+    slots:
+      verbo reciproco coniugato: verb
     clitic: ci/vi/si
-    verb: <VERB, lemma!=alzare|alzarsi|preparare|prepararsi, VerbForm=Fin, Number=Plur>
+    verb: <VERB, lemma=vedere|vedersi|incontrare|incontrarsi, VerbForm=Fin, Number=Plur>
 - name: Imperativo negativo familiare singolare
   kind: skill
   skill:
