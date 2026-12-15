@@ -33,12 +33,12 @@ concept_sets:
   - id: am
     text: am <Wochentag>
     pattern: day -[case]-> am; am << day
-    am: am
-    day: <NOUN|PROPN>
     practice:
     - am
     slots:
       Wochentag: day
+    am: am
+    day: Montag/Dienstag/Mittwoch/Donnerstag/Freitag/Samstag/Sonntag
   - id: von-bis-uhr
     text: von <Zahl> bis <Zahl> Uhr
     pattern:
@@ -331,6 +331,7 @@ concept_sets:
     text: auf <Ziel im Akkusativ>
     sense: eine Fläche als Ziel einer Bewegung oder Platzierung angeben
     construction: de.prep-place
+    explicit_annotation_required: true
     prep: auf
     place: <NOUN|PROPN, Case=Acc>
 - name: Mit als den Bezug einer Steigerung angeben
@@ -511,5 +512,21 @@ concept_sets:
     text: an <Ort im Dativ>
     sense: eine bestehende Position unmittelbar bei einem räumlichen Bezugspunkt angeben
     construction: de.prep-place
-    prep: an/am
-    place: <NOUN|PROPN>
+    prep: an
+    place: <NOUN|PROPN, Case=Dat, lemma!=montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|wochenende|feiertag|anfang|ende|morgen|vormittag|mittag|nachmittag|abend|tag>
+- name: Mit am einen Standort nennen
+  kind: skill
+  skill:
+    type: function_words
+    name: Mit am einen Standort nennen
+    description: Bei maskulinen oder neutralen Ortsangaben mit bestimmtem Artikel wird an dem meist zu am. Am Bahnhof bezeichnet einen Standort, am Montag dagegen einen Wochentag.
+  concepts:
+  - id: am-ort
+    text: am <Ort im Dativ>
+    pattern: place -[case]-> prep; prep << place
+    practice:
+    - prep
+    slots:
+      Ort im Dativ: place
+    prep: am
+    place: <NOUN, Case=Dat, Gender=Masc|Neut, lemma=bahnhof|flughafen|meer|fenster|tisch|eingang|ausgang|platz|park|fluss|see|strand|markt|schalter|gleis|hafen|hotel|haus|stadion|gebäude>

@@ -181,37 +181,39 @@ concept_sets:
     sense: erste Person Singular als Besitzer; maskulines Bezugswort im Nominativ Singular
     construction: de.poss-noun
     poss: mein
-    noun: <NOUN>
+    noun: <NOUN, Case=Nom, Gender=Masc, Number=Sing>
   - id: ihr-maskulines-nomen-im-nominativ
     text: Ihr <maskulines Nomen im Nominativ>
     sense: formell angesprochene Person als Besitzer; maskulines Bezugswort im Nominativ Singular
     construction: de.poss-noun
+    explicit_annotation_required: true
     poss: Ihr
-    noun: <NOUN>
+    noun: <NOUN, Case=Nom, Gender=Masc, Number=Sing>
   - id: ihre-feminines-nomen-im-nominativ
     text: Ihre <feminines Nomen im Nominativ>
     sense: formell angesprochene Person als Besitzer; feminines Bezugswort im Nominativ Singular
     construction: de.poss-noun
+    explicit_annotation_required: true
     poss: Ihre
-    noun: <NOUN>
+    noun: <NOUN, Case=Nom, Gender=Fem, Number=Sing>
   - id: meine-feminines-nomen-nominativ
     text: meine <feminines Nomen im Nominativ>
     sense: erste Person Singular als Besitzer; feminines Bezugswort im Nominativ Singular
     construction: de.poss-noun
     poss: meine
-    noun: <NOUN>
+    noun: <NOUN, Case=Nom, Gender=Fem, Number=Sing>
   - id: dein-maskulines-nomen-nominativ
     text: dein <maskulines Nomen im Nominativ>
     sense: vertraut angesprochene Person als Besitzer; maskulines Bezugswort im Nominativ Singular
     construction: de.poss-noun
     poss: dein
-    noun: <NOUN>
+    noun: <NOUN, Case=Nom, Gender=Masc, Number=Sing>
   - id: deine-feminines-nomen-nominativ
     text: deine <feminines Nomen im Nominativ>
     sense: vertraut angesprochene Person als Besitzer; feminines Bezugswort im Nominativ Singular
     construction: de.poss-noun
     poss: deine
-    noun: <NOUN>
+    noun: <NOUN, Case=Nom, Gender=Fem, Number=Sing>
 - name: Partizipien für erste Berichte über Vergangenes
   kind: skill
   skill:
@@ -594,17 +596,16 @@ concept_sets:
     description: Bei Adjektiven ohne Stammwechsel wird für einen höheren Grad -er angehängt, etwa klein/kleiner, schnell/schneller und billig/billiger. Die Form steht prädikativ ohne zusätzliche Adjektivdeklination. Stammwechsel, Ausnahmen und der Vergleichsanschluss mit als werden gesondert gelernt.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-comparative-er
-    sense: höherer Grad eines ausgewählten Adjektivs ohne Stammwechsel; prädikative Verwendung
-    pattern: adj -[nsubj|cop|advmod]-> target
-    adj: <ADJ, Degree=Cmp>
-    target: <NOUN|PROPN|PRON|AUX|ADV>
+  - id: de2-comparative-er
     text: <Adjektiv>-er
+    sense: höherer Grad eines ausgewählten Adjektivs ohne Stammwechsel; prädikative Verwendung
+    pattern: adj -[nsubj|cop]-> target
     practice:
     - adj
     slots:
       Adjektiv: adj
+    adj: <ADJ, Degree=Cmp, form_from_lemma=:+er>
+    target: <NOUN|PROPN|PRON|AUX|ADV>
 - name: Unregelmäßige Komparative von groß und gut verwenden
   skill:
     type: morphology
@@ -728,22 +729,21 @@ concept_sets:
     description: Für den Tag eines Ereignisses steht nach am eine Ordinalform mit -en; der Ordinalstamm wird getrennt gebildet oder abgerufen. Der Monatsname kann ohne Artikel direkt folgen, etwa am ersten Mai. Nominative Datumsnennung mit der und andere Kasus werden nicht eingeführt.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-date-am
+  - id: de2-date-am
     text: am <Ordinalstamm>en
     sense: einen Ereignistag mit am und einer Ordinalform auf en angeben
     pattern:
       any_of:
       - month -[case]-> am; month -[amod|nummod]-> ord; am << ord; ord << month
       - ord -[case]-> am; am << ord
-    am: am
-    ord: <ADJ|NOUN|NUM>
-    month: <NOUN|PROPN>
     practice:
     - am
     - ord
     slots:
       Ordinalstamm: ord
+    am: am
+    ord: <ADJ|NUM, form_regex=/^(?:erst|zweit|dritt|viert|fünft|sechst|siebt|acht|neunt|zehnt|elft|zwölft|(?:drei|vier|fünf|sech|sieb|acht|neun)zehnt|(?:einund|zweiund|dreiund|vierund|fünfund|sechsund|siebenund|achtund|neunund)?zwanzigst|(?:einund)?dreissigst)en$/>
+    month: <NOUN|PROPN, surface=januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember>
 - name: Regelmäßige Ordinalstämme ab zwanzig bilden
   skill:
     type: morphology
@@ -1035,20 +1035,20 @@ concept_sets:
     description: Für Possessivstämme wie sein, ihr und unser bleibt der Begleiter beim maskulinen Nominativ endungslos, erhält beim femininen Nominativ -e und beim maskulinen Akkusativ -en.
   kind: skill
   concepts:
-  - kind: skill
-    id: de2-poss-nom-masc
+  - id: de2-poss-nom-masc
+    text: <Possessiv> <maskulines Nomen>
     sense: maskulinen Nominativ Singular eines Possessivbegleiters endungslos bilden
     construction: de.poss-noun
+    explicit_annotation_required: true
     poss: sein/ihr/unser
-    noun: <NOUN, Gender=Masc>
-    text: <Possessiv> <maskulines Nomen>
-  - kind: skill
-    id: de2-poss-nom-fem
+    noun: <NOUN, Case=Nom, Gender=Masc, Number=Sing>
+  - id: de2-poss-nom-fem
+    text: <Possessiv>-e <feminines Nomen>
     sense: femininen Nominativ Singular eines Possessivbegleiters mit -e bilden
     construction: de.poss-noun
+    explicit_annotation_required: true
     poss: seine/ihre/unsere
-    noun: <NOUN, Gender=Fem>
-    text: <Possessiv>-e <feminines Nomen>
+    noun: <NOUN, Case=Nom, Gender=Fem, Number=Sing>
   - kind: skill
     id: de2-poss-acc-masc
     sense: maskulinen Akkusativ Singular eines Possessivbegleiters mit -en bilden
@@ -1107,3 +1107,35 @@ concept_sets:
   - id: gesehen
     text: gesehen
     realizes_concept: de2-sehen
+- name: Mit mein ein neutrales Subjekt bilden
+  kind: skill
+  skill:
+    type: morphology
+    name: Mit mein ein neutrales Subjekt bilden
+    description: Vor einem neutralen Nomen im Nominativ Singular hat mein keine Endung. Zu das Zimmer gehört mein Zimmer.
+  concepts:
+  - id: mein-neutrum-nominativ
+    text: mein <neutrales Nomen im Nominativ>
+    pattern: noun -[det:poss|det]-> poss; poss << noun
+    practice:
+    - poss
+    slots:
+      neutrales Nomen im Nominativ: noun
+    poss: mein
+    noun: <NOUN, Gender=Neut, Case=Nom, Number=Sing>
+- name: Possessivbegleiter vor einem femininen Akkusativobjekt bilden
+  kind: skill
+  skill:
+    type: morphology
+    name: Possessivbegleiter vor einem femininen Akkusativobjekt bilden
+    description: Ein feminines Nomen im Akkusativ Singular behält beim Possessivbegleiter die Endung -e. Meine Tasche ist rot und Ich suche meine Tasche verwenden dieselbe Form.
+  concepts:
+  - id: de2-poss-acc-fem
+    text: meine/seine/ihre/unsere <feminines Nomen im Akkusativ>
+    pattern: noun -[det:poss|det]-> poss; poss << noun
+    practice:
+    - poss
+    slots:
+      feminines Nomen im Akkusativ: noun
+    poss: meine/seine/ihre/unsere
+    noun: <NOUN, Gender=Fem, Case=Acc, Number=Sing>

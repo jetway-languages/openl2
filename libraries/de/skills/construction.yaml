@@ -123,7 +123,7 @@ concept_sets:
       Adjektiv: adj
     subject: <NOUN|PROPN|PRON>
     ist: ist
-    adj: <ADJ|ADV>
+    adj: <ADJ, surface!=angekommen|gefahren|gegangen|geblieben>
 - name: Uhrzeiten mit Stunden und Minuten angeben
   kind: skill
   skill:
@@ -230,7 +230,7 @@ concept_sets:
     slots:
       Namensangabe im Nominativ: label
       Name: name
-    label: <NOUN>
+    label: <NOUN, surface=vorname|familienname|nachname|name>
     ist: ist
     name: <PROPN|NOUN>
   - id: ist-2
@@ -242,9 +242,9 @@ concept_sets:
     slots:
       Nummernangabe im Nominativ: label
       Ziffernfolge: value
-    label: <NOUN>
+    label: <NOUN, surface=telefonnummer|handynummer|rufnummer|vorwahl|durchwahl|postleitzahl|hausnummer|nummer>
     ist: ist
-    value: <NUM|NOUN|PROPN>
+    value: <NUM>
 - name: Einem relativen Tag einen Wochentag zuordnen
   kind: skill
   skill:
@@ -258,9 +258,6 @@ concept_sets:
       any_of:
       - ist -[advmod|obl|nsubj]-> ref; ist -[dep|nsubj|obl|xcomp]-> weekday; ref << ist; ist << weekday
       - weekday -[nsubj|advmod]-> ref; weekday -[cop]-> ist; ref << ist; ist << weekday
-    ref: <ADV|NOUN>
-    ist: ist
-    weekday: <NOUN|PROPN>
     practice:
     - ref
     - ist
@@ -268,6 +265,9 @@ concept_sets:
     slots:
       Tagesbezug: ref
       Wochentag ohne Artikel: weekday
+    ref: heute/gestern/morgen/übermorgen/vorgestern
+    ist: ist
+    weekday: Montag/Dienstag/Mittwoch/Donnerstag/Freitag/Samstag/Sonntag
 - name: Eine andere Person mit heißen benennen
   kind: skill
   skill:
@@ -614,7 +614,7 @@ concept_sets:
       Partizip II: participle
     subject: <NOUN|PROPN|PRON>
     aux: ist/sind
-    participle: <VERB|ADJ, VerbForm=Part>
+    participle: <VERB|ADJ, VerbForm=Part, lemma=öffnen|schliessen>
 - name: Wetter mit Eigenschaften beschreiben
   kind: skill
   skill:
@@ -626,15 +626,15 @@ concept_sets:
     text: es ist <Wetteradjektiv>
     sense: eine Wetterlage mit nichtreferierendem es und einem prädikativen Adjektiv beschreiben
     pattern: adj -[nsubj|expl]-> es; adj -[cop]-> ist; es << ist; ist << adj
-    es: es
-    ist: ist
-    adj: <ADJ>
     practice:
     - es
     - ist
     - adj
     slots:
       Wetteradjektiv: adj
+    es: es
+    ist: ist
+    adj: kalt/kühl/warm/heiß/windig/sonnig/bewölkt/regnerisch/trocken/nass/stürmisch/neblig/frostig/schwül
 - name: Kurze Anweisungen im Infinitiv
   kind: skill
   skill:
@@ -763,3 +763,43 @@ concept_sets:
     ich: ich
     prep: zum/zur
     dest: <NOUN|PROPN>
+- name: Mit ist einen Ort nennen oder etwas zuordnen
+  kind: skill
+  skill:
+    type: construction
+    name: Mit ist einen Ort nennen oder etwas zuordnen
+    description: Bei einer einzelnen Person oder Sache verbindet ist das Subjekt mit einer Orts-, Zeit- oder Identitätsangabe. Auf die Frage Wo ist der Bahnhof? passt Der Bahnhof ist links. Ein Ort kann auch vorne stehen, etwa in Hier ist der Schlüssel. Die Form ist bleibt gleich.
+  concepts:
+  - id: ist-zuordnung
+    text: <Subjekt> ist <Angabe>
+    pattern:
+      any_of:
+      - value -[nsubj]-> subject; value -[cop]-> be
+      - be -[nsubj]-> subject; be -[obl|advmod]-> value
+      - subject -[cop]-> be; subject -[advmod]-> value; value << be; be << subject
+    practice:
+    - be
+    slots:
+      Subjekt: subject
+      Angabe: value
+    subject: <NOUN|PROPN, Number=Sing>
+    be: ist
+    value: <NOUN|PROPN|ADV, surface!=wie|wo|wann|warum|woher|wohin>
+- name: Mit auf sagen, worauf jemand antwortet
+  kind: skill
+  skill:
+    type: construction
+    name: Mit auf sagen, worauf jemand antwortet
+    description: Auf mit dem Akkusativ nennt die Frage oder Nachricht, auf die jemand antwortet. Diese Ergänzung bezeichnet kein räumliches Ziel.
+  concepts:
+  - id: de2-antworten-auf
+    text: <Form von antworten> auf <Akkusativ>
+    pattern: verb -[obl]-> target; target -[case]-> prep; prep << target
+    practice:
+    - prep
+    slots:
+      Form von antworten: verb
+      Akkusativ: target
+    verb: <VERB, lemma=antworten>
+    prep: auf
+    target: <NOUN|PRON, Case=Acc>

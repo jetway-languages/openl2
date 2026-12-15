@@ -39,23 +39,24 @@ concept_sets:
   skill:
     type: word_order
     name: Das finite Verb in Ja/Nein-Fragen vor das Subjekt stellen
-    description: In einer Ja/Nein-Frage steht das finite Verb vor dem Subjekt. Geübt wird die Reihenfolge dieser beiden Satzteile; die anschließenden Ergänzungen gehören zum jeweiligen vollständigen Frageausdruck.
+    description: Zuerst steht das finite Verb vor dem Subjekt in einer Ja/Nein-Frage wie Sprechen Sie Deutsch? Diese Reihenfolge kann auch auf ein Fragewort oder eine Zeitangabe folgen. Ob eine Frage oder Aussage vorliegt, zeigt der vollständige Satz.
   concepts:
   - id: verb-subjekt
     text: <finites Verb> <Subjekt>
+    sense: die Reihenfolge finites Verb vor Subjekt, zuerst in Ja/Nein-Fragen, später auch nach einem Fragewort oder einer vorangestellten Angabe
     pattern:
       any_of:
       - verb -[nsubj]-> subject; verb << subject
       - predicate -[nsubj]-> subject; predicate -[cop|aux]-> verb; verb << subject
-    verb: <VERB|AUX, VerbForm=Fin>
-    subject: <NOUN|PROPN|PRON>
-    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
     practice:
     - verb
     - subject
     slots:
       finites Verb: verb
       Subjekt: subject
+    verb: <VERB|AUX, VerbForm=Fin>
+    subject: <NOUN|PROPN|PRON>
+    predicate: <NOUN|PROPN|ADJ|ADV|VERB|NUM|PRON>
 - name: Trennbare Verben im Hauptsatz
   kind: skill
   skill:
@@ -124,8 +125,8 @@ concept_sets:
     text: <Subjekt> <Verb> <Ergänzung oder Angabe> <Partizip II>
     pattern:
       any_of:
-      - participle -[nsubj|nsubj:pass]-> subject; participle -[aux]-> auxiliary; participle -[obj|obl|advmod|xcomp]-> middle; auxiliary << middle; middle << participle
-      - adj_part -[nsubj|nsubj:pass]-> subject; adj_part -[cop]-> auxiliary; adj_part -[obl|advmod|nmod]-> middle; auxiliary << middle; middle << adj_part
+      - participle -[nsubj|nsubj:pass]-> subject; participle -[aux]-> auxiliary; participle -[obj|obl|advmod|xcomp]-> middle; subject << auxiliary; auxiliary << middle; middle << participle
+      - adj_part -[nsubj|nsubj:pass]-> subject; adj_part -[cop]-> auxiliary; adj_part -[obl|advmod|nmod]-> middle; subject << auxiliary; auxiliary << middle; middle << adj_part
     practice:
     - auxiliary
     - participle
@@ -136,7 +137,7 @@ concept_sets:
       Ergänzung oder Angabe: middle
       Partizip II: participle
     subject: <NOUN|PROPN|PRON>
-    auxiliary: <AUX, VerbForm=Fin>
+    auxiliary: <AUX, VerbForm=Fin, Tense=Pres, Mood=Ind>
     middle: <NOUN|PROPN|PRON|ADV|ADJ|NUM>
     participle: <VERB, VerbForm=Part>
     adj_part: angekommen/gefahren/gegangen/geblieben
@@ -151,9 +152,9 @@ concept_sets:
     text: <Fragewort> <Verb und Subjekt>
     pattern:
       any_of:
-      - verb -[advmod|obj|obl|nsubj]-> wh; verb -[nsubj]-> subject; wh << verb
-      - predicate -[advmod|nsubj]-> wh; predicate -[cop|aux]-> verb; wh << verb
-      - verb -[advmod|obj|obl]-> wh; wh << verb
+      - verb -[advmod|obj|obl]-> wh; verb -[nsubj]-> subject; wh << verb; verb << subject
+      - predicate -[advmod|obj|obl]-> wh; predicate -[cop|aux]-> verb; predicate -[nsubj]-> subject; wh << verb; verb << subject
+      - subject -[advmod]-> wh; subject -[cop]-> verb; wh << verb; verb << subject
     practice:
     - wh
     - verb
@@ -185,7 +186,7 @@ concept_sets:
       Satzglied: front
       Verb: verb
       Subjekt: subject
-    front: <ADV|NOUN|PROPN>
+    front: <ADV|NOUN|PROPN, surface!=was|wo|woher|wie|wann|wer|wohin|wen|worauf|warum|wieso|weshalb|wem|womit|welche|wieviel>
     verb: <VERB|AUX, VerbForm=Fin>
     subject: <NOUN|PROPN|PRON>
     predicate: <NOUN|PROPN|ADJ|ADV|VERB>
