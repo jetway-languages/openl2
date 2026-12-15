@@ -7,10 +7,12 @@ caller's responsibility when files can change during a build.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from contextvars import ContextVar
 from functools import wraps
 
 _reads: ContextVar[dict | None] = ContextVar("compiler_build_reads", default=None)
+_FINISH = object()
 
 
 def build_session(function):
@@ -18,12 +20,24 @@ def build_session(function):
     def run(*args, **kwargs):
         if _reads.get() is not None:
             return function(*args, **kwargs)
-        token = _reads.set({})
+        callbacks: set[Callable[[], None]] = set()
+        token = _reads.set({_FINISH: callbacks})
         try:
             return function(*args, **kwargs)
         finally:
             _reads.reset(token)
+            for callback in callbacks:
+                callback()
     return run
+
+
+def after_build(callback: Callable[[], None]) -> None:
+    """Run once after the outer read, or immediately outside a build."""
+    reads = _reads.get()
+    if reads is None:
+        callback()
+    else:
+        reads[_FINISH].add(callback)
 
 
 def build_read(namespace, key, load):

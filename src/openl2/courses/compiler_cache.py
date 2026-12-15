@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 import sys
 import tempfile
 import unicodedata
@@ -13,8 +14,11 @@ from hashlib import sha256
 from pathlib import Path
 from threading import RLock
 from typing import Literal
+from weakref import finalize
 
 from pydantic import BaseModel, ConfigDict, JsonValue, ValidationError
+
+from .build_session import after_build
 
 
 def fingerprint(value) -> str:
@@ -43,6 +47,59 @@ class CacheRecord(BaseModel):
     payload: JsonValue
 
 
+class _AuthoringStore:
+    """One local index for the many small proofs generated in an edit cycle."""
+
+    def __init__(self, root: Path):
+        self.root = root
+        self.connection: sqlite3.Connection | None = None
+        self.pending: list[tuple[str, str, str]] = []
+        self.pending_size = 0
+
+    def _connect(self) -> sqlite3.Connection:
+        if self.connection is None:
+            self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+            db = sqlite3.connect(self.root / "openl2-compiler.sqlite3", timeout=0.05, check_same_thread=False)
+            try:
+                db.execute("PRAGMA journal_mode=WAL")
+                db.execute("PRAGMA synchronous=NORMAL")
+                db.execute(
+                    "CREATE TABLE IF NOT EXISTS proofs (namespace TEXT, key TEXT, value TEXT, "
+                    "PRIMARY KEY(namespace, key)) WITHOUT ROWID"
+                )
+            except sqlite3.Error:
+                db.close()
+                raise
+            finalize(self, db.close)
+            self.connection = db
+        return self.connection
+
+    def get(self, namespace: str, key: str, limit: int) -> str | None:
+        row = self._connect().execute(
+            "SELECT value FROM proofs WHERE namespace=? AND key=? AND length(CAST(value AS BLOB)) <= ?",
+            (namespace, key, limit),
+        ).fetchone()
+        return row[0] if row and isinstance(row[0], str) else None
+
+    def enqueue(self, namespace: str, key: str, encoded: str) -> bool:
+        """Bound the write buffer even when compiling an entire course."""
+        self.pending.append((namespace, key, encoded))
+        self.pending_size += len(encoded.encode())
+        return len(self.pending) >= 256 or self.pending_size >= 1024 * 1024
+
+    def flush(self) -> list[tuple[str, str, str]]:
+        if not self.pending:
+            return []
+        rows = self.pending
+        self.pending = []
+        self.pending_size = 0
+        # A concurrent preview can read throughout compilation. Take the
+        # write lock only while adding one group of already encoded records.
+        with self._connect() as db:
+            db.executemany("INSERT OR REPLACE INTO proofs VALUES (?, ?, ?)", rows)
+        return rows
+
+
 class CompilerCache:
     """Bounded process reuse, optionally persisted with atomic, content-keyed writes.
 
@@ -56,7 +113,10 @@ class CompilerCache:
         """Reuse results between requests. Disk storage is an explicit opt-in."""
         directory = os.environ.get("OPENL2_COMPILER_CACHE_DIR", "").strip()
         root = Path(directory).expanduser().absolute() if directory else None
-        return cls(root, max_entries=48_000, max_bytes=64 * 1024 * 1024)
+        cache = cls(root, max_entries=48_000, max_bytes=64 * 1024 * 1024)
+        if root is not None:
+            cache._store = _AuthoringStore(root)
+        return cache
 
     def __init__(self, root: Path | None = None, *, max_entries=128, max_bytes=32 * 1024 * 1024, max_entry_bytes=128 * 1024 * 1024, enabled=True):
         self.root = Path(root) if root is not None else None
@@ -66,6 +126,7 @@ class CompilerCache:
         self.bytes = 0
         self.lock = RLock()
         self.stats = Counter()
+        self._store: _AuthoringStore | None = None
 
     def _remember(self, namespace, key, encoded):
         if len(encoded.encode()) > self.max_bytes:
@@ -79,6 +140,16 @@ class CompilerCache:
                 _, evicted = self.memory.popitem(last=False)
                 self.bytes -= len(evicted.encode())
 
+    def _flush(self) -> None:
+        with self.lock:
+            if self._store is None:
+                return
+            try:
+                for namespace, _, _ in self._store.flush():
+                    self.stats[f"{namespace}_writes"] += 1
+            except (OSError, sqlite3.Error):
+                self.stats["disk_errors"] += 1
+
     def get(self, namespace: str, key: str):
         if not self.enabled:
             return None
@@ -89,11 +160,15 @@ class CompilerCache:
         source = "memory"
         if encoded is None and self.root is not None:
             try:
-                path = self.root / namespace / f"{key}.json"
-                if path.stat().st_size <= self.max_entry_bytes:
-                    encoded = path.read_text(encoding="utf-8")
-                    source = "disk"
-            except (OSError, UnicodeError):
+                if self._store is not None:
+                    with self.lock:
+                        encoded = self._store.get(namespace, key, self.max_entry_bytes)
+                else:
+                    path = self.root / namespace / f"{key}.json"
+                    if path.stat().st_size <= self.max_entry_bytes:
+                        encoded = path.read_text(encoding="utf-8")
+                source = "disk"
+            except (OSError, UnicodeError, sqlite3.Error):
                 pass
         if encoded is not None:
             try:
@@ -117,11 +192,22 @@ class CompilerCache:
         # push a valid snapshot above the disk-entry limit and silently force
         # every warm start to rebuild. Keep this disposable artifact compact;
         # annotation/validation entries and authored analysis sidecars stay readable.
-        encoded = json.dumps(record.model_dump(mode="json"), sort_keys=True, ensure_ascii=False,
-            indent=None if namespace == "viewer" else 2,
-            separators=(",", ":") if namespace == "viewer" else None, allow_nan=False) + "\n"
+        if self._store is not None or self.root is None:
+            encoded = record.model_dump_json()
+        else:
+            encoded = json.dumps(record.model_dump(mode="json"), sort_keys=True, ensure_ascii=False,
+                indent=None if namespace == "viewer" else 2,
+                separators=(",", ":") if namespace == "viewer" else None, allow_nan=False) + "\n"
         self._remember(namespace, key, encoded)
         if self.root is None or len(encoded.encode()) > self.max_entry_bytes:
+            return
+        if self._store is not None:
+            with self.lock:
+                full = self._store.enqueue(namespace, key, encoded)
+            if full:
+                self._flush()
+            else:
+                after_build(self._flush)
             return
         temporary = None
         try:

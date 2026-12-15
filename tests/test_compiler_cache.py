@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 
 import openl2.courses.construction_matching as matching
+from openl2.courses.build_session import build_session
 from openl2.courses.compiler_cache import CompilerCache, fingerprint
 from openl2.courses.construction_matching import Resolver
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
@@ -138,11 +141,78 @@ def test_authoring_can_opt_into_disk_reuse_and_recover_invalid_proofs(tmp_path, 
     matcher.compiler_cache = fresh
     assert validate(matcher) == expected
     assert fresh.stats["validation_disk_hits"] > 0
-    for record in (tmp_path / "validation").glob("*.json"):
-        fresh.put("validation", record.stem, {"unknown_field": True})
+    database = tmp_path / "openl2-compiler.sqlite3"
+    assert database.is_file()
+    assert not list(tmp_path.rglob("*.json"))
+    with closing(sqlite3.connect(database)) as db:
+        keys = [key for key, in db.execute("SELECT key FROM proofs WHERE namespace='validation'")]
+    assert keys
+    for key in keys:
+        fresh.put("validation", key, {"unknown_field": True})
     matcher.compiler_cache = CompilerCache.for_authoring()
     assert validate(matcher) == expected
     assert matcher.compiler_cache.stats["validation_writes"] > 0
+
+
+def test_authoring_writes_in_bounded_groups_and_flushes_at_the_outer_build(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENL2_COMPILER_CACHE_DIR", str(tmp_path))
+    cache = CompilerCache.for_authoring()
+
+    @build_session
+    def nested():
+        cache.put("validation", "last", {"state": "checked"})
+        assert cache.get("validation", "last") == {"state": "checked"}
+
+    @build_session
+    def generate():
+        for index in range(256):
+            cache.put("matches", str(index), {"index": index})
+        assert cache.stats["matches_writes"] == 256
+        nested()
+        assert cache.stats["validation_writes"] == 0
+
+    generate()
+    assert cache.stats["validation_writes"] == 1
+    reopened = CompilerCache.for_authoring()
+    assert reopened.get("matches", "200") == {"index": 200}
+    assert reopened.get("validation", "last") == {"state": "checked"}
+    assert reopened.get("matches", "last") is None
+
+
+def test_authoring_discards_unreadable_or_damaged_local_cache(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENL2_COMPILER_CACHE_DIR", str(tmp_path))
+    database = tmp_path / "openl2-compiler.sqlite3"
+    database.write_bytes(b"not a database")
+    cache = CompilerCache.for_authoring()
+    assert cache.get("matches", "test") is None
+    cache.put("matches", "test", ["fresh"])
+    assert cache.get("matches", "test") == ["fresh"]
+    assert database.read_bytes() == b"not a database"
+    database.unlink()
+    other = CompilerCache.for_authoring()
+    other.put("matches", "test", ["fresh"])
+    with closing(sqlite3.connect(database)) as db, db:
+        db.execute("UPDATE proofs SET value=replace(value, 'fresh', 'stale')")
+    assert CompilerCache.for_authoring().get("matches", "test") is None
+
+
+def test_authoring_connections_share_atomic_writes_and_survive_contention(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENL2_COMPILER_CACHE_DIR", str(tmp_path))
+    cache = CompilerCache.for_authoring()
+    cache.put("matches", "original", ["unchanged"])
+    peer = CompilerCache.for_authoring()
+    assert peer.get("matches", "original") == ["unchanged"]
+    with closing(sqlite3.connect(tmp_path / "openl2-compiler.sqlite3")) as db:
+        db.execute("BEGIN IMMEDIATE")
+        peer.put("matches", "local", ["pending"])
+        assert peer.get("matches", "local") == ["pending"]
+        assert cache.get("matches", "local") is None
+        db.rollback()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(lambda n: (cache if n % 2 else peer).put("matches", str(n), [n]), range(12)))
+    reopened = CompilerCache.for_authoring()
+    assert reopened.get("matches", "original") == ["unchanged"]
+    assert all(reopened.get("matches", str(n)) == [n] for n in range(12))
 
 
 def test_cache_corruption_version_changes_and_concurrent_writes_are_safe(tmp_path):

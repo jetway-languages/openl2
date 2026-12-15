@@ -34,9 +34,12 @@ across runs. Set the directory before starting OpenL2.
 export OPENL2_COMPILER_CACHE_DIR="$PWD/.cache/openl2-compiler"
 ```
 
-Keep this directory private. It can contain examples from your course. You
-can delete it at any time to reclaim space. Unset the variable to return to
-in-memory reuse only.
+OpenL2 creates a disposable SQLite database named `openl2-compiler.sqlite3`
+in that directory. The first run fills it. Later runs can reuse unchanged
+work. Keep the directory private because it can contain course text.
+Git ignores the database and its temporary files. Leave them out of
+course exports. To start over, close the processes using this cache and
+delete the directory. Unset the variable for in-memory reuse only.
 
 Changing a sentence, its linguistic analysis, the grammar or what the learner
 has already studied makes OpenL2 check the affected material again. Each
