@@ -266,11 +266,15 @@ def test_resolves_contexts_from_explicit_course_root(courses_root: Path) -> None
         },
     )
     scaffold_level(courses_root / "cefr" / "en" / "a1")
+    scaffold_level(courses_root / "cefr" / "en" / "a2")
     scaffold_level(courses_root / "cefr" / "fr" / "a1")
 
     contexts = resolve_course_contexts(courses_root / "cefr")
 
-    assert [(context.language, context.level) for context in contexts] == [("en", "a1"), ("fr", "a1")]
+    assert [(context.language, context.level) for context in contexts] == [("en", "a1"), ("en", "a2"), ("fr", "a1")]
+    assert contexts[0].target_inventory is contexts[1].target_inventory
+    assert contexts[0].concept_resolver is contexts[1].concept_resolver
+    assert contexts[0].target_inventory is not contexts[2].target_inventory
 
 
 def test_create_course_scaffolds_singleton_layout(courses_root: Path) -> None:

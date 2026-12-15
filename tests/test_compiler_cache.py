@@ -7,6 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import openl2.courses.construction_matching as matching
+from openl2.courses.annotation_validation import validation_context
 from openl2.courses.build_session import build_session
 from openl2.courses.compiler_cache import CompilerCache, fingerprint
 from openl2.courses.construction_matching import Resolver
@@ -91,6 +92,19 @@ def test_inventory_edits_and_fact_corrections_invalidate_cached_negative_matches
     corrected = contextual.with_analyzer(TextAnalyzer('en', [facts]))
     corrected.resolve(material.text)
     assert cache.stats['matches_misses'] == misses + 1
+
+
+def test_teaching_context_tracks_values_even_when_a_set_is_reused():
+    refs = {'concept:b', 'concept:a'}
+    original = validation_context(None, refs, set(), None, ())
+    assert validation_context(None, {'concept:a', 'concept:b'}, set(), None, ()) == original
+    assert validation_context(None, refs, None, None, ()) != original
+    assert validation_context(None, refs, set(), set(), ()) != original
+    assert validation_context(None, set(), refs, None, ()) != original
+    refs.add('concept:c')
+    assert validation_context(None, refs, set(), None, ()) != original
+    refs.remove('concept:c')
+    assert validation_context(None, refs, set(), None, ()) == original
 
 
 def test_separate_inventory_builds_share_proofs_but_recheck_teaching_and_facts(monkeypatch):

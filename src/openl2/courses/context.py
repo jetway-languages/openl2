@@ -274,6 +274,7 @@ def resolve_course_contexts(course_dir: Path) -> tuple[LevelContext, ...]:
     owning_course_root = find_course_root(course_root)
     metadata = load_course_metadata(owning_course_root, required=False)
     ordered_names = explicit_levels(course_root, metadata)
+    shared_inventories: dict[Path, SharedInventoryContext] = {}
     for level_name in ordered_names:
         level_dir = course_root / level_name
         if not level_dir.is_dir():
@@ -282,7 +283,7 @@ def resolve_course_contexts(course_dir: Path) -> tuple[LevelContext, ...]:
             continue
         if not _looks_like_level_root(level_dir):
             continue
-        contexts.append(resolve_level_context(level_dir))
+        contexts.append(resolve_level_context(level_dir, shared_inventories=shared_inventories))
 
     if not contexts:
         raise ValueError(f"No level directories found in course: {course_root}")

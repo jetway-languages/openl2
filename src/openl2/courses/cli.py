@@ -1084,7 +1084,10 @@ def collect_level_validation_issues(
 ) -> tuple[LevelContext, list[ValidationIssue], None]:
     del override_path
     context = resolve_level_context(level_dir)
+    return context, _validate_level(context, only), None
 
+
+def _validate_level(context: LevelContext, only: str) -> list[ValidationIssue]:
     subsets = _selected_subsets(only)
 
     issues: list[ValidationIssue] = []
@@ -1097,7 +1100,7 @@ def collect_level_validation_issues(
     if "tasks" in subsets or "task_material" in subsets:
         issues.extend(validate_task_files(context))
 
-    return context, sort_issues(issues), None
+    return sort_issues(issues)
 
 
 def collect_course_validation_issues(
@@ -1111,11 +1114,7 @@ def collect_course_validation_issues(
 
     issues: list[ValidationIssue] = []
     for context in contexts:
-        _, level_issues, _ = collect_level_validation_issues(
-            context.level_dir,
-            only,
-        )
-        issues.extend(level_issues)
+        issues.extend(_validate_level(context, only))
     if only in ("all", "consistency"):
         issues.extend(validate_level_duplicates_across_course(contexts))
     if only in ("all", "tasks"):

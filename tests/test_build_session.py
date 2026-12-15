@@ -9,6 +9,8 @@ import pytest
 from openl2.courses import course_project, repository
 from openl2.courses.build_session import build_read, build_session
 from openl2.courses.construction_providers import ProviderGraph
+from openl2.courses.exercise_preview import build_exercise_preview_context
+from openl2.courses.inventory_models import LexicalConcept, TargetCourseInventory
 from openl2.courses.viewer.builder import build_snapshot
 from tests.helpers.benchmark_viewer_compiler import resume_output
 
@@ -42,6 +44,35 @@ def test_session_reuses_nested_reads_but_never_leaks_between_builds_or_threads()
     with pytest.raises(ValueError):
         failing()
     assert inner() is not inner()
+
+
+def test_preview_reuses_only_the_current_inventory_index():
+    def inventory(sense):
+        word = LexicalConcept(key='bank', language='en', text='bank', sense=sense)
+        return TargetCourseInventory(course='sample', language='en', concepts=[word])
+
+    river = inventory('side of a river')
+    money = inventory('financial institution')
+    target = {'ref': 'concept:bank', 'text': 'the bank'}
+
+    @build_session
+    def render():
+        first = build_exercise_preview_context([target], [], inventory=river)
+        other_task = build_exercise_preview_context([], [], inventory=river)
+        other_track = build_exercise_preview_context([target], [], inventory=money)
+        assert first.catalog is other_task.catalog
+        assert first.resolve_ref is other_task.resolve_ref
+        assert not other_task.focus_targets
+        assert first.focus_targets['concept:bank']['text'] == 'the bank'
+        assert first.catalog['concept:bank']['text'] == 'bank'
+        assert first.catalog['concept:bank']['sense'] == 'side of a river'
+        assert other_track.catalog['concept:bank']['sense'] == 'financial institution'
+        # Standalone previews resolve aliases from the current targets alone.
+        assert build_exercise_preview_context([target], []).resolve_ref('bank') == 'concept:bank'
+        assert build_exercise_preview_context([], []).resolve_ref('bank') == 'bank'
+        return first.catalog
+
+    assert render() is not render()
 
 
 def test_snapshot_build_reads_each_task_level_and_metadata_once(monkeypatch):

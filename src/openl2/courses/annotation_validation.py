@@ -6,6 +6,7 @@ import json
 import re
 import unicodedata
 from collections.abc import Collection
+from functools import lru_cache
 from hashlib import sha256
 from itertools import product
 from typing import Literal
@@ -164,11 +165,17 @@ def inventory_revision(inventory: TargetCourseInventory) -> str:
     return sha256(json.dumps(inventory.model_dump(mode="json"), sort_keys=True).encode()).hexdigest()
 
 
+@lru_cache(maxsize=24)
+def _teaching_digest(refs: frozenset[str]) -> str:
+    # One lesson can check hundreds of sentences against the same vocabulary.
+    # Cache by value because preparation sets may grow between exercises.
+    return fingerprint(sorted(refs))
+
+
 def validation_context(analysis, prepared, required, previously_taught, occurrences):
     return fingerprint([analysis.model_dump(mode="json") if analysis else None,
-                        sorted(prepared) if prepared is not None else None,
-                        sorted(required) if required is not None else None,
-                        sorted(previously_taught) if previously_taught is not None else None,
+                        *(_teaching_digest(frozenset(refs)) if refs is not None else None
+                          for refs in (prepared, required, previously_taught)),
                         [c.model_dump(mode="json") for c in occurrences]])
 
 

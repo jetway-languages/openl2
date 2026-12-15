@@ -49,3 +49,9 @@ def build_read(namespace, key, load):
     if identity not in reads:
         reads[identity] = load()
     return reads[identity]
+
+
+def build_index(namespace, owner, load):
+    """Share an index only for this exact read model in the current build."""
+    # Retain the owner so its id cannot be reused during the build.
+    return build_read(namespace, id(owner), lambda: (owner, load()))[1]

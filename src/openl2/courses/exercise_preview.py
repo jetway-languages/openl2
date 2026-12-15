@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .analysis_store import AnalysisStore, TextLocation
 from .annotation_syntax import AnnotationNode, decomposition_parts
+from .build_session import build_index
 from .concept_occurrences import ConceptOccurrence, resolve_occurrence, select_surface
 from .dependency_patterns import match_dependencies
 from .inventory_models import CourseConceptReferenceResolver, TargetCourseInventory, explicit_support_only_concept_refs
@@ -210,8 +211,16 @@ def build_exercise_preview_context(
     task_id: str = "",
     pack_id: str = "",
 ) -> ExercisePreviewContext:
-    resolve_ref = _build_ref_resolver(inventory, targets)
-    catalog, ud_refs, skill_defs, decomp_children = _inventory_catalog(inventory, resolve_ref)
+    def index():
+        resolve = _build_ref_resolver(inventory, targets)
+        support = frozenset(explicit_support_only_concept_refs(inventory)) if inventory else frozenset()
+        return resolve, _inventory_catalog(inventory, resolve), support
+
+    # A standalone preview depends on the task's targets, even without an inventory.
+    resolve_ref, catalog_parts, support_only_refs = (
+        index() if inventory is None else build_index("exercise_preview", inventory, index)
+    )
+    catalog, ud_refs, skill_defs, decomp_children = catalog_parts
     resolved_lang = language or (getattr(inventory, "language", None) or "en")
     focus_targets: dict[str, dict[str, Any]] = {}
     for target in targets:
@@ -245,7 +254,7 @@ def build_exercise_preview_context(
         presentation_explanations=explanations,
         presentation_explanation_ids=explanation_ids,
         ud_pattern_refs=ud_refs,
-        support_only_refs=frozenset(explicit_support_only_concept_refs(inventory)) if inventory else frozenset(),
+        support_only_refs=support_only_refs,
         skill_definitions=skill_defs,
         decomposition_children=decomp_children,
         analysis_store=analysis_store,
