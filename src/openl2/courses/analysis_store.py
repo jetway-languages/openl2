@@ -8,9 +8,12 @@ from __future__ import annotations
 
 import json
 import re
+from collections import OrderedDict
+from collections.abc import Iterable
 from hashlib import sha256
 from pathlib import Path
-from typing import Iterable, Literal, TypeVar
+from threading import RLock
+from typing import Literal, TypeVar
 
 import yaml
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, computed_field, model_validator
@@ -22,8 +25,37 @@ from .linguistic_analysis import LinguisticAnalysis
 from .surface_alignment import interpreted_analysis
 
 _RecordT = TypeVar("_RecordT", bound=BaseModel)
-_PREDICTIONS_CACHE: dict[Path, tuple[FileSignature, dict[tuple[str, str], PredictionRecord]]] = {}
-_YAML_RECORDS_CACHE: dict[Path, tuple[FileSignature, dict[TextLocation, BaseModel]]] = {}
+_Records = TypeVar("_Records")
+_RecordCache = OrderedDict[Path, tuple[FileSignature, _Records]]
+_PREDICTIONS_CACHE: _RecordCache[dict[tuple[str, str], PredictionRecord]] = OrderedDict()
+_YAML_RECORDS_CACHE: _RecordCache[dict[TextLocation, BaseModel]] = OrderedDict()
+_CACHE_LOCK = RLock()
+# One active course plus its preview, each with one prediction file
+# and two YAML sidecars (corrections and selections).
+_COURSES_TO_KEEP = 2
+
+
+def _cached_records(cache: _RecordCache[_Records], path: Path, sig: FileSignature) -> _Records | None:
+    with _CACHE_LOCK:
+        cached = cache.get(path)
+        if cached is None or cached[0] != sig:
+            return None
+        cache.move_to_end(path)
+        return cached[1]
+
+
+def _remember_records(cache: _RecordCache[_Records], path: Path, sig: FileSignature, records: _Records) -> None:
+    limit = _COURSES_TO_KEEP if cache is _PREDICTIONS_CACHE else 2 * _COURSES_TO_KEEP
+    with _CACHE_LOCK:
+        cache[path] = (sig, records)
+        cache.move_to_end(path)
+        while len(cache) > limit:
+            cache.popitem(last=False)
+
+
+def _forget_records(cache: _RecordCache[_Records], path: Path) -> None:
+    with _CACHE_LOCK:
+        cache.pop(path, None)
 
 
 def digest(value) -> str:
@@ -222,19 +254,19 @@ class AnalysisStore:
 
     def release_cached_records(self) -> None:
         """Drop the parsed sidecars when a temporary course is discarded."""
-        _PREDICTIONS_CACHE.pop(self.predictions_path.resolve(), None)
+        _forget_records(_PREDICTIONS_CACHE, self.predictions_path.resolve())
         for path in (self.corrections_path, self.selections_path):
-            _YAML_RECORDS_CACHE.pop(path.resolve(), None)
+            _forget_records(_YAML_RECORDS_CACHE, path.resolve())
 
     def _load_predictions(self) -> dict[tuple[str, str], PredictionRecord]:
         path = self.predictions_path.resolve()
         sig = _stat_sig(path)
         if sig is None:
-            _PREDICTIONS_CACHE.pop(path, None)
+            _forget_records(_PREDICTIONS_CACHE, path)
             return {}
-        cached = _PREDICTIONS_CACHE.get(path)
-        if cached is not None and cached[0] == sig:
-            return cached[1]
+        cached = _cached_records(_PREDICTIONS_CACHE, path, sig)
+        if cached is not None:
+            return cached
         records: dict[tuple[str, str], PredictionRecord] = {}
         for line in path.read_text(encoding="utf-8").splitlines():
             stripped = line.strip()
@@ -242,14 +274,14 @@ class AnalysisStore:
                 continue
             record = PredictionRecord.model_validate_json(stripped)
             records[(record.language, record.analysis.text)] = record
-        _PREDICTIONS_CACHE[path] = (sig, records)
+        _remember_records(_PREDICTIONS_CACHE, path, sig, records)
         return records
 
     def _write_predictions(self, records: dict[tuple[str, str], PredictionRecord]) -> list[Path]:
         path = self.predictions_path
         resolved = path.resolve()
         if not records:
-            _PREDICTIONS_CACHE.pop(resolved, None)
+            _forget_records(_PREDICTIONS_CACHE, resolved)
             if path.exists():
                 path.unlink()
                 return [path]
@@ -267,31 +299,31 @@ class AnalysisStore:
         changed = _atomic_write_text(path, content)
         sig = _stat_sig(resolved)
         if sig is not None:
-            _PREDICTIONS_CACHE[resolved] = (sig, dict(records))
+            _remember_records(_PREDICTIONS_CACHE, resolved, sig, dict(records))
         return [path] if changed else []
 
     def _load_yaml_records(self, path: Path, model: type[_RecordT]) -> dict[TextLocation, _RecordT]:
         resolved = path.resolve()
         sig = _stat_sig(resolved)
         if sig is None:
-            _YAML_RECORDS_CACHE.pop(resolved, None)
+            _forget_records(_YAML_RECORDS_CACHE, resolved)
             return {}
-        cached = _YAML_RECORDS_CACHE.get(resolved)
-        if cached is not None and cached[0] == sig:
-            return cached[1]  # type: ignore[return-value]
+        cached = _cached_records(_YAML_RECORDS_CACHE, resolved, sig)
+        if cached is not None:
+            return cached  # type: ignore[return-value]
         raw = yaml.load(resolved.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         records: dict[TextLocation, _RecordT] = {}
         if isinstance(raw, list):
             for item in raw:
                 record = model.model_validate(item)
                 records[record.address] = record  # type: ignore[attr-defined]
-        _YAML_RECORDS_CACHE[resolved] = (sig, records)  # type: ignore[assignment]
+        _remember_records(_YAML_RECORDS_CACHE, resolved, sig, records)
         return records
 
     def _write_yaml_records(self, path: Path, records: dict[TextLocation, _RecordT]) -> list[Path]:
         resolved = path.resolve()
         if not records:
-            _YAML_RECORDS_CACHE.pop(resolved, None)
+            _forget_records(_YAML_RECORDS_CACHE, resolved)
             if path.exists():
                 path.unlink()
                 return [path]
@@ -304,7 +336,7 @@ class AnalysisStore:
         changed = _atomic_write_text(path, content)
         sig = _stat_sig(resolved)
         if sig is not None:
-            _YAML_RECORDS_CACHE[resolved] = (sig, dict(records))  # type: ignore[assignment]
+            _remember_records(_YAML_RECORDS_CACHE, resolved, sig, dict(records))
         return [path] if changed else []
 
     def save_predictions(

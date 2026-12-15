@@ -5,9 +5,10 @@ import os
 import shutil
 from pathlib import Path
 
+import pytest
+
 import openl2.courses.analysis_store as store_module
 import openl2.courses.text_context as context_module
-import pytest
 from openl2.courses.analysis_store import AnalysisStore, CorrectionRecord, MaterialAddress
 from openl2.courses.audit_checks import (
     AuditCheckResult,
@@ -23,7 +24,6 @@ from openl2.courses.issues import Severity, ValidationIssue
 from openl2.courses.lesson_planning import LessonScheduleError
 from openl2.courses.linguistic_analysis import LinguisticAnalysis, TextAnalyzer
 from openl2.courses.material_context import material_context
-from partial_inventory import match_template
 from openl2.courses.material_derivations import propose_material_annotations, validate_material_derivation
 from openl2.courses.operations import (
     CreateTaskOp,
@@ -63,6 +63,7 @@ from openl2.mcp.course_design import (
     list_validation_groups,
     validate_task_material,
 )
+from partial_inventory import match_template
 
 
 def facts(text, provenance="author", **words):
@@ -274,7 +275,7 @@ def test_cue_correction_and_turn_selection_use_the_same_validation_and_audit_bou
     workspace, exercise_address, _ = sample
     original = task_document_payload(workspace.focus_view.repository().load_task_file_document("sample.coffee"))["lessons"]
     original[0]["exercises"][0]["annotated_text"] = "[Coffee](concept:coffee)."
-    workspace.apply(ReplaceTaskLessonsOp("sample.coffee", tuple([*original,
+    workspace.apply(ReplaceTaskLessonsOp("sample.coffee", (*original,
         {"type": "listening", "name": "order", "title": "Coffee", "speakers": [
             {"id": "server", "name": "Server", "voice_gender": "female"}],
          "cues": [{"id": "C1", "speaker": "server", "text": "Coffee.", "annotated_text": "[Coffee](concept:coffee)."}]},
@@ -282,7 +283,7 @@ def test_cue_correction_and_turn_selection_use_the_same_validation_and_audit_bou
             {"role": "server", "text": "Coffee?", "annotated_text": "[Coffee](concept:coffee)?"},
             {"role": "learner", "expect": "Coffee.", "expect_annotated_text": "[Coffee](concept:coffee)."},
         ]}},
-    ])))
+    )))
     cue = MaterialAddress(level="main", task_id="sample.coffee", lesson_type="listening", lesson_name="order", cue_id="C1")
     before = prepare_audit_check(workspace, task_check_id("main", "sample.coffee"))
     submit_audit_result(workspace, AuditCheckResult(check_id=before.check_id, expected_revision=before.revision))
@@ -364,6 +365,23 @@ def sample(tmp_path, monkeypatch):
         level="main", task_id="sample.coffee", lesson_type="core", exercise_id="EX"
     )
     return workspace, address, source
+
+
+def test_changing_courses_releases_inactive_predictions_and_corrections(sample, tmp_path):
+    _, address, _ = sample
+    stores = [AnalysisStore(tmp_path / str(index)) for index in range(6)]
+    predicted = facts("Coffee.", Coffee={"pos": "NOUN"})
+    corrected = facts("Coffee.", Coffee={"pos": "VERB"})
+    for store in stores:
+        store.save_prediction("en", predicted)
+        store.save_correction(CorrectionRecord(language="en", address=address, analysis=corrected, reason="test"))
+    first, last = stores[0], stores[-1]
+    assert first.predictions_path.resolve() not in store_module._PREDICTIONS_CACHE
+    assert first.corrections_path.resolve() not in store_module._YAML_RECORDS_CACHE
+    assert last.predictions_path.resolve() in store_module._PREDICTIONS_CACHE
+    assert last.corrections_path.resolve() in store_module._YAML_RECORDS_CACHE
+    assert first.resolve("en", "Coffee.").analysis == predicted
+    assert first.resolve("en", "Coffee.", address).analysis == corrected
 
 
 def test_scratch_discards_temporary_records_and_replacement_with_same_timestamp_is_visible(sample):
@@ -1183,7 +1201,7 @@ def test_authoring_autofill_uses_sole_valid_candidate_below_rejected_literal(sam
 
 
 def test_annotation_review_evidence_survives_registered_mcp_response_contract(sample, mcp_server):
-    workspace, address, _ = sample
+    _workspace, _address, _ = sample
     save_facts(sample, facts("Coffee.", Coffee={"pos": "NOUN"}))
     choose(sample)
     result = asyncio.run(mcp_server._tool_manager.call_tool("prepare_audit_checks", {
@@ -1278,7 +1296,7 @@ def test_missing_facts_are_coverage_independent_of_validation_and_review(sample,
 
 
 def test_registered_coverage_inspector_can_retrieve_every_field(sample, mcp_server, monkeypatch):
-    workspace, address, _ = sample
+    _workspace, address, _ = sample
     issues = IssueSet.from_iterable([
         ValidationIssue(Severity.INFO, "task-derivation-unchecked", "task.yaml", f"Missing fact {index}",
             details={"task_id": address.task_id, "material_key": str(index), "address": {"exercise_id": f"E{index}"}}, level="main")
