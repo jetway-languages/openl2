@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from openl2.courses.annotation_syntax import decomposition_parts
 from openl2.courses.construction_providers import SLOTS, ProviderGraph
 from openl2.courses.course_project import EXPLICIT_AXIS, course_root_for_id, default_courses_root, load_course_metadata
-from openl2.courses.dependency_patterns import PatternAlternatives, ud_pos_constraint
+from openl2.courses.dependency_patterns import PatternAlternatives, check_declaration, ud_pos_constraint
 from openl2.courses.exports.compiler import compile_level_export
 from openl2.courses.inventory_models import (
     ConceptKind,
@@ -31,6 +31,8 @@ from openl2.courses.inventory_models import (
 from openl2.courses.inventory_storage import load_inventory
 from openl2.courses.io import load_yaml
 from openl2.courses.libraries import (
+    LIBRARY_CONSTRUCTIONS_FILENAME,
+    ConstructionTemplate,
     default_libraries_root,
     dependent_courses,
     library_concept_files,
@@ -195,6 +197,14 @@ class ReplaceProviderMembersOp(BaseModel):
     concept_ids: list[str] = Field(min_length=1)
 
 
+class ReplaceConstructionPatternOp(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["replace_construction_pattern"]
+    id: str = Field(min_length=1)
+    pattern: str | PatternAlternatives
+
+
 class RetireLibraryConceptOp(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -203,7 +213,8 @@ class RetireLibraryConceptOp(BaseModel):
 
 
 LibraryOperation = Annotated[
-    UpsertLibraryConceptOp | UpsertLibrarySkillOp | AddLibraryAliasOp | RetireLibraryConceptOp | ReplaceProviderMembersOp,
+    UpsertLibraryConceptOp | UpsertLibrarySkillOp | AddLibraryAliasOp | RetireLibraryConceptOp
+    | ReplaceProviderMembersOp | ReplaceConstructionPatternOp,
     Field(discriminator="op"),
 ]
 
@@ -779,6 +790,29 @@ def _take_skill_members(
     return moved
 
 
+def _edit_construction_patterns(path: Path, edits: list[ReplaceConstructionPatternOp]) -> dict[str, Any] | None:
+    """Change only the pattern. The template's callers still supply the same parameters."""
+    doc = load_yaml(path)
+    targets = {op.id: op for op in edits}
+    if len(targets) != len(edits):
+        raise ValueError("Supply each construction ID only once.")
+    changed = False
+    for raw in doc.get("constructions") or []:
+        template = ConstructionTemplate.model_validate(raw)
+        edit = targets.pop(template.id, None)
+        if edit is None or template.pattern == edit.pattern:
+            continue
+        # Check names even for an unused template. Staging then checks the
+        # actual bindings of every concept that instantiates this pattern.
+        roles = {**dict.fromkeys(template.params, "<X>"), **template.fixed_roles}
+        check_declaration(edit.pattern, roles)
+        raw["pattern"] = edit.model_dump(mode="json")["pattern"]
+        changed = True
+    if targets:
+        raise ValueError(f"Unknown construction ID: {next(iter(targets))!r}.")
+    return doc if changed else None
+
+
 def apply_library_concepts(
     language: str,
     operations: Annotated[list[LibraryOperation], Field(min_length=1, max_length=50)],
@@ -788,6 +822,8 @@ def apply_library_concepts(
 
     Use replace_provider_members for an existing lexical set made entirely of
     references. Supply its exact name and the complete ordered list of Concept IDs.
+    Use replace_construction_pattern with the shared template ID and a new
+    dependency pattern. Keep the existing parameters and fixed roles.
 
     Send retire_concept operations in a separate batch. Retirement removes the
     definition and its aliases, and removes its owning set or Skill if empty.
@@ -1046,6 +1082,17 @@ def apply_library_concepts(
             if not source["concepts"] and source.keys() <= {"name", "kind", "concepts"}:
                 groups = docs[rel]["concept_sets"]
                 groups[:] = [group for group in groups if group is not source]
+
+        patterns = [op for op in operations if isinstance(op, ReplaceConstructionPatternOp)]
+        if patterns:
+            rel = LIBRARY_CONSTRUCTIONS_FILENAME
+            try:
+                updated = _edit_construction_patterns(library_dir / rel, patterns)
+            except (OSError, ValueError) as exc:
+                return LibraryMutationResponse(ok=False, language=canonical, revision=current_revision, error=str(exc))
+            if updated is not None:
+                docs[rel] = updated
+                dirty_shards.add(rel)
 
         # Validate staged shards AND dependent courses in an isolated copy before touching the real library.
         with tempfile.TemporaryDirectory(prefix="openl2-lib-stage-") as tmp:

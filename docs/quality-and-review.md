@@ -69,6 +69,24 @@ When [reviewing the whole level](choosing-integrative-lessons.md#reviewing-the-w
   2. Call `submit_audit_results` to record findings. Submit an empty list of findings for a clean review.
   3. Any subsequent edit to a Concept, Lesson, or Exercise automatically marks only the affected checks stale.
 
+### Checking a grammar match
+
+Try a nearby sentence that should fail the same check. In Japanese,
+`読みます` shows how to form the polite stem of `読む`. In `読んでいます`,
+`ます` follows `い`. A parser can attach `ます` to the main verb in both
+sentences. Inspect the words between them before counting the second
+sentence as practice for `読みます`.
+
+When the same error affects several concepts, check whether they share
+a template in `constructions.yaml`. Use the revision from `inspect_library`
+with `apply_library_concepts` and the `replace_construction_pattern`
+operation. Supply the template ID and the complete pattern. For a stem
+immediately followed by its ending, `verb < aux` requires adjacent tokens.
+`verb << aux` allows words in between. Check a positive example and a
+near miss for each affected form, then render the affected tasks again.
+The blank can look right even when the matcher inferred the wrong
+prerequisite.
+
 ### Incidental language in an open course
 
 An open course may use words outside the teaching inventory. A Japanese

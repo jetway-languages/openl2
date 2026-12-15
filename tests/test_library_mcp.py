@@ -41,6 +41,34 @@ def test_library_tools_have_strict_compact_schemas() -> None:
         assert_typed_schema(registered.output_schema, name=f"{name}.output")
 
 
+def test_shared_pattern_edit_checks_roles_and_revision_and_preserves_other_templates(tmp_path, monkeypatch):
+    libs, _ = _setup_isolated_workspace(tmp_path, monkeypatch)
+    path = libs / "es-mx" / "constructions.yaml"
+    before = path.read_bytes()
+    old = _run("inspect_library", {"language": "es-mx"})["revision"]
+
+    def change(pattern, key="es-mx.article-noun", revision=old):
+        return _run("apply_library_concepts", {
+            "language": "es-mx",
+            "expected_revision": revision,
+            "operations": [{"op": "replace_construction_pattern", "id": key, "pattern": pattern}],
+        })
+
+    assert not change("noun -[det]-> article")["ok"]
+    assert not change("nombre -[det]-> articulo", key="missing")["ok"]
+    assert path.read_bytes() == before
+    expected = load_yaml(path)
+    pattern = "nombre -[det]-> articulo; articulo < nombre"
+    expected["constructions"][0]["pattern"] = pattern
+    result = change(pattern)
+    assert result["ok"] and result["revision"] != old
+    assert result["changed_shards"] == ["constructions.yaml"]
+    assert not change("nombre -[det]-> articulo")["ok"]
+    assert load_yaml(path) == expected
+    repeat = change(pattern, revision=result["revision"])
+    assert repeat["ok"] and repeat["changed_shards"] == []
+
+
 def test_shipped_uses_library_courses_pass_inspect_course_through_fastmcp() -> None:
     ctx = _run("get_workspace_context", {})
     assert "es-mx" in ctx["libraries"]
