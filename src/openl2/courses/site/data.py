@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +15,7 @@ from ..course_project import (
     explicit_tracks,
     load_course_metadata,
 )
+from ..inventory_models import CourseInventoryAuthoringSource
 from ..libraries import (
     default_libraries_root,
     load_library,
@@ -139,7 +140,20 @@ def _concept_keys(c_dict: dict[str, Any]) -> list[str]:
 
 def concept_anchor_id(cid: str) -> str:
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", cid.strip()).strip("-").lower()
-    return f"concept-{slug}" if slug else "concept"
+    return f"concept-{slug}" if slug else f"concept--{cid.encode().hex()}"
+
+
+def _library_anchors(source: CourseInventoryAuthoringSource) -> dict[str, str]:
+    """Keep working links stable. Encode the full ID when a slug loses its identity."""
+    anchors = {}
+    for group in source.concept_sets:
+        for concept in group.concepts:
+            cid = concept if isinstance(concept, str) else concept.id or concept.text
+            anchors[cid] = concept_anchor_id(cid)
+    counts = Counter(anchors.values())
+    # A normal slug never starts with a hyphen. The double hyphen reserves
+    # a separate space for IDs such as 花-verb and 还-verb that share a slug.
+    return {cid: anchor if counts[anchor] == 1 else f"concept--{cid.encode().hex()}" for cid, anchor in anchors.items()}
 
 
 def extract_library_data(
@@ -152,6 +166,7 @@ def extract_library_data(
     lib_dir = Path(library_dir).resolve()
     manifest, source = load_library(lib_dir)
     lang = manifest.language
+    anchors = _library_anchors(source)
 
     skill_groups_by_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
     expressions: list[dict[str, Any]] = []
@@ -176,7 +191,7 @@ def extract_library_data(
                 sense = str(c_dict.get("sense") or "")
                 text = clean_concept_text(str(c_dict.get("display_text") or c_dict.get("text") or cid), sense, skill_name)
                 pat = format_pattern(c_dict.get("pattern"))
-                anchor = concept_anchor_id(cid)
+                anchor = anchors[cid]
                 concepts_out.append(
                     {
                         "id": cid,
@@ -197,6 +212,7 @@ def extract_library_data(
                     "skill_type": skill_type,
                     "skill_description": skill_desc,
                 }
+                lang_index[cid] = meta_entry
                 for key in _concept_keys(c_dict):
                     lang_index.setdefault(key, meta_entry)
 
@@ -214,7 +230,7 @@ def extract_library_data(
                 cid = str(c_dict.get("id") or c_dict.get("text") or "")
                 sense = str(c_dict.get("sense") or "")
                 text = clean_concept_text(str(c_dict.get("text") or cid), sense)
-                anchor = concept_anchor_id(cid)
+                anchor = anchors[cid]
                 expressions.append({"id": cid, "anchor": anchor, "text": text, "sense": sense})
                 meta_entry = {
                     "id": cid,
@@ -226,6 +242,7 @@ def extract_library_data(
                     "skill_type": "",
                     "skill_description": "",
                 }
+                lang_index[cid] = meta_entry
                 for key in _concept_keys(c_dict):
                     lang_index.setdefault(key, meta_entry)
         else:
@@ -234,7 +251,7 @@ def extract_library_data(
                 cid = str(c_dict.get("id") or c_dict.get("text") or "")
                 sense = str(c_dict.get("sense") or "")
                 text = clean_concept_text(str(c_dict.get("text") or cid), sense)
-                anchor = concept_anchor_id(cid)
+                anchor = anchors[cid]
                 lexicon_items.append({"id": cid, "anchor": anchor, "text": text, "sense": sense})
                 meta_entry = {
                     "id": cid,
@@ -246,6 +263,7 @@ def extract_library_data(
                     "skill_type": "",
                     "skill_description": "",
                 }
+                lang_index[cid] = meta_entry
                 for key in _concept_keys(c_dict):
                     lang_index.setdefault(key, meta_entry)
 
@@ -339,9 +357,17 @@ def _resolve_concept(
                         break
                 if not skill_name and cand.concept_sets:
                     skill_name = str(cand.concept_sets[0])
+            cid = str(cand.authoring_id or canon.removeprefix("concept:"))
+            # A course-local sense may share a library spelling or alias.
+            # Only link to the corresponding entry in the actual library.
+            entry = lang_index.get(cid)
+            anchor = ""
+            if entry and entry["id"] == cid and entry["kind"] == kind and entry["sense"].strip() == sense:
+                anchor = entry["anchor"]
             return {
                 "canonical_key": canon,
-                "id": str(cand.authoring_id or canon.removeprefix("concept:")),
+                "id": cid,
+                "anchor": anchor,
                 "text": clean_concept_text(raw_text, sense, skill_name),
                 "sense": sense,
                 "kind": kind,
@@ -357,6 +383,7 @@ def _resolve_concept(
             return {
                 "canonical_key": hit["id"],
                 "id": hit["id"],
+                "anchor": hit["anchor"],
                 "text": hit["text"],
                 "sense": hit["sense"],
                 "kind": hit["kind"],
@@ -369,6 +396,7 @@ def _resolve_concept(
     return {
         "canonical_key": bare,
         "id": bare,
+        "anchor": "",
         "text": clean_label,
         "sense": "",
         "kind": "lexical",
@@ -420,7 +448,7 @@ def _parse_annotated_sentence(
                             {
                                 "type": "concept",
                                 "id": resolved["id"],
-                                "anchor": concept_anchor_id(resolved["id"]),
+                                "anchor": resolved["anchor"],
                                 "concept": resolved["text"],
                                 "sense": resolved["sense"],
                                 "kind": resolved["kind"],
@@ -523,7 +551,7 @@ def _extract_lesson_view(
             concepts_resolved.append(
                 {
                     "id": r["id"],
-                    "anchor": concept_anchor_id(r["id"]),
+                    "anchor": r["anchor"],
                     "text": r["text"],
                     "sense": r["sense"],
                     "kind": r["kind"],
@@ -780,7 +808,7 @@ def extract_course_data(
                     task_concepts_resolved.append(
                         {
                             "id": resolved["id"],
-                            "anchor": concept_anchor_id(resolved["id"]),
+                            "anchor": resolved["anchor"],
                             "text": resolved["text"],
                             "sense": resolved["sense"],
                             "kind": resolved["kind"],
@@ -885,15 +913,7 @@ def extract_course_data(
                 vp_concepts: list[dict[str, Any]] = []
                 for c in vp_doc.concepts:
                     r = _resolve_concept(c.ref, level_ctx, skill_meta_index, lang_index)
-                    anchor = concept_anchor_id(r["id"])
-                    in_lib = bool(
-                        lib_code
-                        and (
-                            r["id"] in lang_index
-                            or r["canonical_key"] in lang_index
-                            or r["text"] in lang_index
-                        )
-                    )
+                    anchor = r["anchor"]
                     vp_concepts.append(
                         {
                             "id": r["id"],
@@ -902,7 +922,7 @@ def extract_course_data(
                             "sense": r["sense"],
                             "kind": r["kind"],
                             "skill": r["skill_name"],
-                            "lib_url": f"{lib_code}/#{anchor}" if in_lib else None,
+                            "lib_url": f"{lib_code}/#{anchor}" if lib_code and anchor else None,
                         }
                     )
                 vp_exercises = _extract_exercise_views(

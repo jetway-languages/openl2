@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -68,6 +69,30 @@ def test_build_course_and_library_sites(tmp_path: Path) -> None:
     task_html = task_page.read_text(encoding="utf-8")
     assert "lesson-card" in task_html
     assert "](concept:" not in task_html
+
+
+def test_mandarin_library_links_identify_one_entry_each(tmp_path: Path) -> None:
+    destination = tmp_path / "zh-cn"
+    library = build_library_site(OPENL2_ROOT / "libraries" / "zh-cn", destination)
+    html = (destination / "index.html").read_text(encoding="utf-8")
+    anchors = re.findall(r' id="(concept[^"]*)"', html)
+    assert len(anchors) == len(set(anchors)) == sum(
+        library["counts"][kind] for kind in ("skill_concepts", "lexicon", "expressions")
+    )
+    ids = {entry["id"]: entry["anchor"] for entry in library["lexicon"]}
+    assert ids["一"] != ids["二"]
+    assert ids["花-verb"] != ids["还-verb"]
+    assert ids["shanghai-city"] == "concept-shanghai-city"
+
+    course = build_course_site(OPENL2_ROOT / "courses" / "hsk", tmp_path / "hsk", library_base_url="/sites/libraries")
+    targets = {
+        item["id"]: item["anchor"]
+        for level in course["tracks"][0]["levels"]
+        for owner in (*level["tasks"], *level["vocab_packs"])
+        for item in owner["concepts"]
+    }
+    for cid in ("一", "二", "花-verb", "还-verb"):
+        assert targets[cid] == ids[cid]
 
 
 def test_site_cli_commands(tmp_path: Path) -> None:
@@ -195,6 +220,18 @@ def test_course_site_renders_vocab_packs_and_xray_metadata(tmp_path: Path) -> No
     assert "Optional Vocabulary Packs After This Task" in task_html
     assert f'#pack-{vp["pack"]}' in task_html
     assert "data-lib-url=" in task_html
+    library = tmp_path / "english-library"
+    build_library_site(OPENL2_ROOT / "libraries" / "en", library)
+    anchors = set(re.findall(r' id="([^"]+)"', (library / "index.html").read_text(encoding="utf-8")))
+    linked = {
+        anchor
+        for page in out.rglob("*.html")
+        for anchor in re.findall(r'data-lib-url="/sites/libraries/en/#([^"]+)"', page.read_text(encoding="utf-8"))
+    }
+    assert "concept-hello" in linked
+    assert linked <= anchors
+    first = (out / "a1/tasks/introduce-yourself/index.html").read_text(encoding="utf-8")
+    assert re.search(r'data-concept="Anna"[^>]+data-lib-url=""', first)
     assert "data-skill=" in task_html
     expected_h1 = _sentence_case_outcome(vp["after_task_outcome"])
     assert f"<h1>{expected_h1}</h1>" in task_html
