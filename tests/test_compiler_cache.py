@@ -34,6 +34,44 @@ def matcher_for(cache):
     return session, material, session.matcher(material.facts)
 
 
+def test_memory_hits_reuse_verified_bytes_but_isolate_nested_mutations(tmp_path, monkeypatch):
+    checks = []
+
+    def count(value):
+        checks.append(fingerprint(value))
+        return checks[-1]
+
+    monkeypatch.setattr(compiler_cache, "fingerprint", count)
+    cache = CompilerCache(tmp_path)
+    data = [{"example": "时间"}]
+    cache.put("proof", "one", data)
+    data[0]["example"] = "changed"
+    cache.get("proof", "one")[0].clear()
+    assert cache.get("proof", "one") == [{"example": "时间"}]
+    assert len(checks) == 1
+
+    # A new process must still verify anything read from disk.
+    other = CompilerCache(tmp_path)
+    assert other.get("proof", "one") == other.get("proof", "one") == [{"example": "时间"}]
+    assert len(checks) == 2
+
+
+def test_memory_eviction_counts_utf8_bytes_and_promotes_hits():
+    cache = CompilerCache()
+    cache.put("proof", "a", "時間")
+    size = cache.bytes
+    cache.max_bytes = 2 * size
+    cache.put("proof", "b", "時間")
+    assert cache.bytes == 2 * size
+    assert cache.get("proof", "a") == "時間"
+    cache.put("proof", "c", "時間")
+    assert cache.get("proof", "b") is None
+    assert cache.get("proof", "a") == "時間"
+    assert cache.bytes == 2 * size
+    cache.put("proof", "a", "ab")
+    assert cache.bytes == 2 * size - 4
+
+
 def test_disk_chart_roundtrip_is_independent_and_bypasses_compilation(tmp_path, monkeypatch):
     cache = CompilerCache(tmp_path)
     _session, material, matcher = matcher_for(cache)

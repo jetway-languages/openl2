@@ -97,9 +97,8 @@ class _AuthoringStore:
             return data.decode()
         return value if isinstance(value, str) else None
 
-    def enqueue(self, namespace: str, key: str, encoded: str) -> bool:
+    def enqueue(self, namespace: str, key: str, encoded: str, raw: bytes) -> bool:
         """Bound the write buffer even when compiling an entire course."""
-        raw = encoded.encode()
         self.pending.append((namespace, key, zlib.compress(raw, 1) if len(raw) >= 1024 else encoded))
         self.pending_size += len(raw)
         return len(self.pending) >= 256 or self.pending_size >= 1024 * 1024
@@ -153,23 +152,22 @@ class CompilerCache:
         self.root = Path(root) if root is not None else None
         self.max_entries, self.max_bytes, self.enabled = max_entries, max_bytes, enabled
         self.max_entry_bytes = max_entry_bytes
-        self.memory: OrderedDict[tuple[str, str], str] = OrderedDict()
+        self._memory: OrderedDict[tuple[str, str], bytes] = OrderedDict()
         self.bytes = 0
         self.lock = RLock()
         self.stats = Counter()
         self._store: _AuthoringStore | None = None
 
-    def _remember(self, namespace, key, encoded):
-        if len(encoded.encode()) > self.max_bytes:
+    def _remember(self, namespace: str, key: str, raw: bytes) -> None:
+        if len(raw) > self.max_bytes:
             return
         with self.lock:
-            old = self.memory.pop((namespace, key), None)
-            self.bytes -= len(old.encode()) if old else 0
-            self.memory[namespace, key] = encoded
-            self.bytes += len(encoded.encode())
-            while len(self.memory) > self.max_entries or self.bytes > self.max_bytes:
-                _, evicted = self.memory.popitem(last=False)
-                self.bytes -= len(evicted.encode())
+            old = self._memory.pop((namespace, key), b"")
+            self._memory[namespace, key] = raw
+            self.bytes += len(raw) - len(old)
+            while len(self._memory) > self.max_entries or self.bytes > self.max_bytes:
+                _, evicted = self._memory.popitem(last=False)
+                self.bytes -= len(evicted)
 
     def _flush(self) -> None:
         with self.lock:
@@ -185,9 +183,9 @@ class CompilerCache:
         if not self.enabled:
             return None
         with self.lock:
-            encoded = self.memory.get((namespace, key))
+            encoded: str | bytes | None = self._memory.get((namespace, key))
             if encoded is not None:
-                self.memory.move_to_end((namespace, key))
+                self._memory.move_to_end((namespace, key))
         source = "memory"
         if encoded is None and self.root is not None:
             try:
@@ -204,8 +202,11 @@ class CompilerCache:
         if encoded is not None:
             try:
                 record = CacheRecord.model_validate_json(encoded)
-                if record.key == key and fingerprint(record.payload) == record.checksum:
-                    self._remember(namespace, key, encoded)
+                # Only immutable bytes from put() or a verified disk record
+                # enter memory. Re-parse them to isolate each caller's result.
+                if record.key == key and (source == "memory" or fingerprint(record.payload) == record.checksum):
+                    if isinstance(encoded, str):
+                        self._remember(namespace, key, encoded.encode())
                     with self.lock:
                         self.stats[f"{namespace}_{source}_hits"] += 1
                     return record.payload
@@ -229,12 +230,13 @@ class CompilerCache:
             encoded = json.dumps(record.model_dump(mode="json"), sort_keys=True, ensure_ascii=False,
                 indent=None if namespace == "viewer" else 2,
                 separators=(",", ":") if namespace == "viewer" else None, allow_nan=False) + "\n"
-        self._remember(namespace, key, encoded)
-        if self.root is None or len(encoded.encode()) > self.max_entry_bytes:
+        raw = encoded.encode()
+        self._remember(namespace, key, raw)
+        if self.root is None or len(raw) > self.max_entry_bytes:
             return
         if self._store is not None:
             with self.lock:
-                full = self._store.enqueue(namespace, key, encoded)
+                full = self._store.enqueue(namespace, key, encoded, raw)
             if full:
                 self._flush()
             else:
