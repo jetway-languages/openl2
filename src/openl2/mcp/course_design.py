@@ -4727,8 +4727,8 @@ def list_validation_groups(
 ) -> ValidationGroupsResponse:
     """Return validation problem groups and separate linguistic coverage.
 
-    Inspect coverage with its detail_group_id and a task subject; it is not
-    an actionable finding or a semantic review approval.
+    Inspect coverage with detail_group_id and a task ID, or pack_detail_group_id
+    and a vocabulary pack ID. Coverage is independent of semantic review.
     """
     logger.info(
         "tool list_validation_groups course=%s track=%s level=%s rule=%s severity=%s",

@@ -230,6 +230,14 @@ also seems to have chosen the wrong boundary.
 
 ## Checking vocabulary pack sentences
 
+In strict courses, edit previews and validation check each annotated pack
+sentence against its saved analysis. Correct mismatches before saving. If
+the analysis is missing, validation reports an unchecked exercise. Supply
+the evidence before signing off on the pack. To inspect it in MCP, take
+`pack_detail_group_id` from the linguistic coverage in
+`list_validation_groups` and pass it to `inspect_validation_group`
+with the pack ID as the subject.
+
 Run `openl2 level check-pack-annotations courses/cefr/en/a2` on the level
 you’re reviewing. This read-only check uses the saved analysis for each
 exercise and reports the pack, exercise and sentence when a check fails

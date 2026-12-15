@@ -12,6 +12,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .analysis_store import TextLocation
+from .linguistic_coverage import PACK_UNCHECKED_RULE, UNCHECKED_RULE
 
 
 class UncheckedCheck(BaseModel):
@@ -72,7 +73,8 @@ _TITLES = {
     "task-derivation-uncovered_text": "Part of the text has no annotation",
     "task-derivation-feature_mismatch": "A grammatical feature conflicts with the template",
     "task-derivation-blocked": "Composition checks could not run",
-    "task-derivation-unchecked": "Some automatic language checks were unavailable",
+    UNCHECKED_RULE: "Some automatic language checks were unavailable",
+    PACK_UNCHECKED_RULE: "Some pack language checks were unavailable",
     "course.inventory_target_missing": "Concept has not been scheduled for teaching",
     "course-construction-transport-unsupported": "Jetway export does not support this course format",
     "task-text-unannotated-span": "Some text has no Concept annotation",
@@ -86,7 +88,7 @@ def finding_category(code: str, details: dict) -> str:
         return "planning"
     if code == "course-construction-transport-unsupported":
         return "export"
-    if code == "task-derivation-unchecked":
+    if code in {UNCHECKED_RULE, PACK_UNCHECKED_RULE}:
         return "coverage"
     if details.get("check_id") or details.get("finding_id") or details.get("authority") == "audit":
         return "review"
@@ -106,8 +108,9 @@ def semantic_issue_key(issue) -> tuple[str, str, str, str]:
         "exercise_index", "scenario_index", "role", "exercise_type", "material_kind", "start", "end", "occurrence",
     ) if details.get(key) is not None}
     location = issue.location
-    if subject.get("task_id"):
-        location = str(subject["task_id"]) + ("#" + issue.location.partition("#")[2] if "#" in issue.location else "")
+    owner = subject.get("task_id") or details.get("pack_id")
+    if owner:
+        location = str(owner) + ("#" + issue.location.partition("#")[2] if "#" in issue.location else "")
     # Do not collapse multiple unknown failures in one old record.
     if issue.rule not in {"course.inventory_target_missing", "course-construction-transport-unsupported"} and not any(key in subject for key in ("finding_id", "occurrence")) and not (subject.get("start") is not None and subject.get("end") is not None) and not subject.get("concept_refs") and not subject.get("concept_ref"):
         subject["legacy_discriminator"] = issue.message.removesuffix(" (stale)")
@@ -147,7 +150,7 @@ def describe_finding(issue, *, concept_labels: dict[str, str] | None = None,
     for ref in sorted(refs, key=len, reverse=True):
         if ref in labels:
             explanation = explanation.replace(ref, '“' + labels[ref] + '”')
-    breadcrumbs = [item for item in (issue.level.upper(), task_title or subject.task_id,
+    breadcrumbs = [item for item in (issue.level.upper(), task_title or subject.task_id or details.get("pack_id"),
         lesson_title or subject.lesson_name or subject.lesson_type, subject.exercise_id) if item]
     actions = []
     if address or subject.exercise_id:

@@ -5,7 +5,10 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
+from ..analysis_store import AnalysisStore
 from ..construction_providers import ProviderGraph
+from ..course_project import STRICT_CLOSURE
+from ..derivation_validation import pack_derivation_issues
 from ..inventory_models import explicit_support_only_concept_refs
 from ..issues import Recommendation, Severity, ValidationIssue
 from ..lesson_planning import prior_level_target_refs
@@ -83,6 +86,7 @@ def check_vocab_packs(
     issues: list[ValidationIssue] = []
     seen_pack_targets: dict[str, str] = {}
     all_spine_taught: set[str] = set()
+    store = AnalysisStore(course.course_dir)
 
     level_contexts = {}
     level_tasks_by_name = {}
@@ -366,6 +370,11 @@ def check_vocab_packs(
                                 details={"pack_id": pack_id, "exercise_id": exercise.id or str(ex_idx)},
                             )
                         )
+                    elif ctx.validation_closure == STRICT_CLOSURE:
+                        issues.extend(pack_derivation_issues(
+                            ctx, store, preparation.matcher, pack_id, exercise, pair,
+                            f"{pack_path}#exercise:{exercise.id or ex_idx}",
+                        ))
                 annotated_in_pack = {
                     canonical(ref)
                     for ref in vocab_pack_annotation_refs(doc, inventory, level=level_name, _preparation=preparation)

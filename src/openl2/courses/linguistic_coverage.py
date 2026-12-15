@@ -11,6 +11,8 @@ from .issues import Severity, ValidationIssue
 
 UNCHECKED_RULE = "task-derivation-unchecked"
 COVERAGE_GROUP_ID = "validation|INFO|task-derivation-unchecked|task"
+PACK_UNCHECKED_RULE = "vocab-pack-derivation-unchecked"
+PACK_COVERAGE_GROUP_ID = f"validation|INFO|{PACK_UNCHECKED_RULE}|vocab_pack"
 
 
 CoverageReason = Literal["analysis_unavailable", "pos_unchecked", "feature_unchecked", "word_form_unchecked", "other"]
@@ -36,12 +38,14 @@ class LinguisticCoverage(BaseModel):
         return self.unchecked_text_count
 
     affected_task_count: int = 0
+    affected_pack_count: int = 0
     groups: list[CoverageGroup] = Field(default_factory=list)
     detail_group_id: str = COVERAGE_GROUP_ID
+    pack_detail_group_id: str = PACK_COVERAGE_GROUP_ID
 
 
 def is_coverage_notice(issue: ValidationIssue) -> bool:
-    return issue.rule == UNCHECKED_RULE and issue.severity == Severity.INFO
+    return issue.rule in {UNCHECKED_RULE, PACK_UNCHECKED_RULE} and issue.severity == Severity.INFO
 
 
 
@@ -54,6 +58,7 @@ def split_linguistic_coverage(issues: Iterable[ValidationIssue]) -> tuple[list[V
     actionable: list[ValidationIssue] = []
     materials: set[str] = set()
     tasks: set[tuple[str, str]] = set()
+    packs: set[tuple[str, str]] = set()
     groups: dict[CoverageReason, set[str]] = {}
     for index, issue in enumerate(issues):
         if not is_coverage_notice(issue):
@@ -62,7 +67,10 @@ def split_linguistic_coverage(issues: Iterable[ValidationIssue]) -> tuple[list[V
         details = issue.details or {}
         material = str(details.get("material_key") or f"legacy-{index}")
         materials.add(material)
-        tasks.add((issue.level, str(details.get("task_id") or issue.location)))
+        if issue.rule == PACK_UNCHECKED_RULE:
+            packs.add((issue.level, str(details.get("pack_id") or issue.location)))
+        else:
+            tasks.add((issue.level, str(details.get("task_id") or issue.location)))
         checks = details.get("unchecked_checks") or [{"code": "other"}]
         for check in checks:
             code = check.get("code", "other")
@@ -70,5 +78,6 @@ def split_linguistic_coverage(issues: Iterable[ValidationIssue]) -> tuple[list[V
     return actionable, LinguisticCoverage(
         unchecked_material_count=len(materials),
         affected_task_count=len(tasks),
+        affected_pack_count=len(packs),
         groups=[CoverageGroup(reason=reason, material_count=len(items)) for reason, items in sorted(groups.items())],
     )

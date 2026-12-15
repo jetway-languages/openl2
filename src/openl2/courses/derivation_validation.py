@@ -2,18 +2,19 @@
 
 from __future__ import annotations
 
-from .analysis_store import AnalysisStore, address_for_material
+from .analysis_store import AnalysisStore, TextLocation, address_for_material
 from .annotation_validation import AnnotationCandidate, AnnotationIssue, propose_annotations, validate_annotation
 from .concept_occurrences import ConceptOccurrence
 from .construction_matching import Resolver
-from .context import resolve_course_root
+from .context import LevelContext, resolve_course_root
 from .course_project import OPEN_CLOSURE, STRICT_CLOSURE
 from .exports.compiler import compile_task_teaching_plans
 from .issues import Severity, ValidationIssue
 from .lesson_planning import lesson_address
 from .linguistic_analysis import TextAnalyzer
-from .task_files import task_document_payload
-from .task_material_text import parse_annotated_text, render_nodes
+from .linguistic_coverage import PACK_UNCHECKED_RULE
+from .task_files import TaskExercise, task_document_payload
+from .task_material_text import ResolvedTaskMaterialText, parse_annotated_text, render_nodes
 from .teaching_plan import exercise_source_key
 
 
@@ -46,6 +47,54 @@ def _match_opening(inventory, text, **context):
     return AnnotationCandidate(annotated_text=text, concept_refs=[], issues=[
         AnnotationIssue(code="opening_reading_required", message=message),
     ])
+
+
+def pack_derivation_issues(
+    context: LevelContext, store: AnalysisStore, grammar: Resolver, pack_id: str,
+    exercise: TaskExercise, pair: ResolvedTaskMaterialText, location: str,
+) -> list[ValidationIssue]:
+    """Check a parsed pack exercise with its own saved evidence, outside the task schedule."""
+    address = TextLocation.for_pack(context.level, pack_id, exercise.id) if exercise.id else None
+    details = {
+        "object_ref": f"vocab_pack:{pack_id}",
+        "pack_id": pack_id, "exercise_id": exercise.id, "text_preview": pair.plain_text,
+        "address": address.model_dump(mode="json") if address else None,
+        "material_key": address.key() if address else location,
+    }
+    issues = []
+    try:
+        facts = store.resolve(context.language, pair.plain_text, address, legacy=exercise.analysis)
+        if facts.source == "stale":
+            raise ValueError("; ".join(facts.diagnostics))
+        unchecked = list(facts.diagnostics)
+        checks = [{"code": "analysis_unavailable", "message": message} for message in facts.diagnostics]
+        errors = []
+        if facts.analysis:
+            result = validate_annotation(
+                context.target_inventory, pair.annotated_text,
+                validation_closure=context.validation_closure, level=context.level,
+                analysis=facts.analysis, concept_occurrences=tuple(exercise.concept_occurrences),
+                _matcher=grammar.with_analyzer(TextAnalyzer(context.language, [facts.analysis])),
+            )
+            errors = result.issues
+            unchecked.extend(result.unchecked)
+            checks.extend(check.model_dump(mode="json") for check in result.unchecked_checks)
+        if unchecked:
+            issues.append(ValidationIssue(
+                Severity.INFO, PACK_UNCHECKED_RULE, location, "; ".join(unchecked),
+                details={**details, "unchecked": unchecked, "unchecked_checks": checks}, level=context.level,
+            ))
+    except ValueError as error:
+        errors = [AnnotationIssue(code="invalid_annotation", message=str(error))]
+    for error in errors:
+        issues.append(ValidationIssue(
+            Severity.ERROR, "vocab-pack-derivation-" + error.code, location, error.message,
+            details={**details, "concept_refs": error.concept_refs, "provider": error.provider,
+                     "concept_labels": {ref: grammar.graph.definition(ref).text for ref in error.concept_refs
+                                        if ref in grammar.graph.concepts},
+                     "start": error.start, "end": error.end}, level=context.level,
+        ))
+    return issues
 
 
 def derivation_issues(context, sources, prior_refs, *, task_ids=None, _teaching_tasks=None):

@@ -5,10 +5,12 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
+from openl2.courses.analysis_store import AnalysisStore, CorrectionRecord, TextLocation
 from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result, vocab_pack_check_id
 from openl2.courses.cli import app
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
+from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.operations import (
     MoveTaskOp,
     RecomputeVocabPackAnchorsOp,
@@ -311,7 +313,7 @@ def test_vocab_pack_operations_anchors_validation_mcp_and_sync(
         ("butter", True, "lexical_lemma_mismatch"),
     ],
 )
-def test_pack_annotation_check(tmp_path: Path, word: str, with_facts: bool, expected: str) -> None:
+def test_pack_annotation_check(tmp_path: Path, monkeypatch, word: str, with_facts: bool, expected: str) -> None:
     level = _make_course_with_packs(tmp_path)
     _write_yaml(level / "vocab_packs.yaml", "vocab_packs: [bakery]")
     body = f"""pack: bakery
@@ -336,6 +338,98 @@ exercises:
     assert result.exit_code == (0 if word == "bread" and with_facts else 1)
     if result.exit_code:
         assert "bakery/loaf" in result.output
+    issues = [
+        issue for issue in CourseWorkspace.from_level(level).issues(scope="all")
+        if issue.rule.startswith("vocab-pack-derivation-")
+    ]
+    if word == "butter":
+        mismatch, = [i for i in issues if i.rule == "vocab-pack-derivation-lexical_lemma_mismatch"]
+        assert mismatch.severity == "ERROR"
+        assert mismatch.details["address"]["pack_id"] == "bakery"
+        assert mismatch.details["exercise_id"] == "loaf"
+        assert mismatch.details["text_preview"] == "butter"
+    elif not with_facts:
+        assert any(i.rule == "vocab-pack-derivation-unchecked" and i.severity == "INFO" for i in issues)
+        monkeypatch.setenv("OPENL2_COURSES_DIR", str(tmp_path / "courses"))
+        groups = course_design.list_validation_groups("demo-en", "a1")
+        assert "vocab-pack-derivation-unchecked" not in groups["rule_counts"]
+        coverage = groups["linguistic_coverage"]
+        assert coverage["affected_pack_count"] == 1
+        detail = course_design.inspect_validation_group("demo-en", "a1", coverage["pack_detail_group_id"], "bakery")
+        notice, = detail["issues"]
+        assert notice["finding"]["category"] == "coverage"
+        assert notice["details"]["unchecked_checks"][0]["code"] == "analysis_unavailable"
+        assert notice["details"]["address"]["exercise_id"] == "loaf"
+    else:
+        assert not issues
+
+
+def test_pack_preview_rejects_a_wrong_sense_with_saved_facts(tmp_path, monkeypatch):
+    level = _make_course_with_packs(tmp_path)
+    monkeypatch.setenv("OPENL2_COURSES_DIR", str(tmp_path / "courses"))
+    _write_yaml(level / "tasks.yaml", "tasks: [greet]")
+    (level / "tasks" / "order-drink.yaml").unlink()
+    _write_yaml(level / "tasks" / "greet.yaml", """task: greet
+outcome: Greet a friend.
+lessons:
+  - type: core
+    title: Say hello
+    concepts: [hello]
+    exercises:
+      - id: hello
+        type: presentation
+        presentation_concepts: [hello]
+        annotated_text: '[Hello](concept:hello)'
+        explanation: Greet someone.
+  - type: perform
+    scenario:
+      title: Greet someone
+      setting: Meeting a friend outside.
+      turns:
+        - {role: friend, text: Hello, annotated_text: '[Hello](concept:hello)'}
+        - {role: learner, expect: Hello, expect_annotated_text: '[Hello](concept:hello)'}
+""")
+    options = {"course": "demo-en", "level": "a1"}
+    AnalysisStore(level.parent).save_predictions("en", [
+        LinguisticAnalysis(text=word, tokens=[
+            AnalysisToken(text=word, start=0, end=len(word), lemma=word.lower(), dependency="root",
+                          head_start=0, pos="INTJ" if word == "Hello" else "NOUN"),
+        ]) for word in ("bread", "butter", "Hello")
+    ])
+    before = course_authoring_content_hash(level.parent)
+
+    def preview(word):
+        op = {
+            "op": "upsert_vocab_pack", "pack_id": "bakery", "after_task": "greet",
+            "title": "Bakery", "topic": "Shopping", "category": "topical", "concepts": ["bread"],
+            "exercises": [{
+                "type": "utterance", "id": "loaf", "annotated_text": f"[{word}](concept:bread)",
+            }],
+        }
+        handle = course_design.prepare_refactor_vocab_packs(**options, operations=[op])
+        return course_design.apply_refactor_batch(**options, batch_ids=[handle["batch_id"]])
+
+    good = preview("bread")
+    assert good["ok"], good["validation"]["new_errors"]
+    bad = preview("butter")
+    assert not bad["ok"]
+    mismatch, = bad["validation"]["new_errors"]
+    assert mismatch["rule"] == "vocab-pack-derivation-lexical_lemma_mismatch"
+    assert (mismatch["subject_type"], mismatch["subject_id"]) == ("vocab_pack", "bakery")
+    assert course_authoring_content_hash(level.parent) == before
+
+    # A correction for previous text at this exact address takes precedence
+    # over a matching prediction. The author must replace it explicitly.
+    store = AnalysisStore(level.parent)
+    store.save_correction(CorrectionRecord(
+        address=TextLocation.for_pack("a1", "bakery", "loaf"), language="en",
+        analysis=store.resolve("en", "butter").analysis, reason="The earlier version used butter.",
+    ))
+    stale = preview("bread")
+    assert not stale["ok"]
+    error, = stale["validation"]["new_errors"]
+    assert error["rule"] == "vocab-pack-derivation-invalid_annotation"
+    assert "stale" in error["message"]
 
 
 def test_open_pack_check_counts_exact_reviewed_background_until_edit(tmp_path: Path) -> None:

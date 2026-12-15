@@ -18,7 +18,7 @@ from pydantic import ValidationError
 from . import audit_checks
 from .analysis_provider import analyze_text as analyze_text_provider
 from .analysis_store import AnalysisStore, TextLocation
-from .annotation_validation import propose_annotations, reject_stale_analysis, validate_annotation
+from .annotation_validation import propose_annotations, reject_stale_analysis
 from .audit_changes import resolve_scope
 from .build_session import build_session
 from .check_findings import describe_finding
@@ -29,13 +29,14 @@ from .course_duplicates import validate_level_duplicates_across_course
 from .course_progress import course_progress
 from .course_project import OPEN_CLOSURE
 from .course_rulebook import load_course_rulebook
+from .derivation_validation import pack_derivation_issues
 from .exercise_preview import PracticeCoverage, build_exercise_preview_context, practice_coverage
 from .inventory_layout import plan_level_migration, teaching_placements
 from .inventory_storage import load_inventory
 from .issues import Severity, ValidationIssue, sort_issues
 from .lesson_planning import prior_level_target_refs
-from .linguistic_analysis import LinguisticAnalysis, TextAnalyzer
-from .linguistic_coverage import split_linguistic_coverage
+from .linguistic_analysis import LinguisticAnalysis
+from .linguistic_coverage import LinguisticCoverage, split_linguistic_coverage
 from .operations import MigrateLevelInventoryOp, MoveInventoryConceptsOp, SetExerciseSourceOp
 from .passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
 from .preparation import PreparationSession
@@ -1157,19 +1158,29 @@ def run_course_validation(
         raise typer.Exit(1)
 
 
+def _emit_linguistic_coverage(coverage: LinguisticCoverage) -> None:
+    if not coverage.unchecked_text_count:
+        return
+    owners = []
+    for count, kind in ((coverage.affected_task_count, "task"), (coverage.affected_pack_count, "vocabulary pack")):
+        if count:
+            owners.append(f"{count} {kind}{'s' if count > 1 else ''}")
+    fields = "text field has" if coverage.unchecked_text_count == 1 else "text fields have"
+    typer.echo(f"Linguistic coverage: {coverage.unchecked_text_count} {fields} incomplete automatic language checks "
+               f"across {' and '.join(owners)} (independent of validation and review).")
+    for group in coverage.groups:
+        typer.echo(f"  {group.reason}: {group.text_count} fields")
+    typer.echo("Inspect the annotation or use the coverage group IDs from list_validation_groups to see the reasons.")
+    typer.echo("")
+
+
 def emit_level_report(context: LevelContext, issues: list[ValidationIssue], only: str) -> None:
     typer.echo(f"Level: {context.level_dir}")
     typer.echo(f"Validation: {only}")
     typer.echo("")
 
     issues, coverage = split_linguistic_coverage(issues)
-    if coverage.unchecked_text_count:
-        typer.echo(f"Linguistic coverage: {coverage.unchecked_text_count} text fields have incomplete automatic language checks "
-                   f"across {coverage.affected_task_count} tasks (independent of validation and review).")
-        for group in coverage.groups:
-            typer.echo(f"  {group.reason}: {group.text_count} fields")
-        typer.echo("Inspect a material annotation or the task-derivation-unchecked MCP detail group for exact reasons.")
-        typer.echo("")
+    _emit_linguistic_coverage(coverage)
     if not issues:
         typer.echo("No issues found")
         return
@@ -1192,13 +1203,7 @@ def emit_course_report(contexts: tuple[LevelContext, ...], issues: list[Validati
     typer.echo("")
 
     issues, coverage = split_linguistic_coverage(issues)
-    if coverage.unchecked_text_count:
-        typer.echo(f"Linguistic coverage: {coverage.unchecked_text_count} text fields have incomplete automatic language checks "
-                   f"across {coverage.affected_task_count} tasks (independent of validation and review).")
-        for group in coverage.groups:
-            typer.echo(f"  {group.reason}: {group.text_count} fields")
-        typer.echo("Inspect a material annotation or the task-derivation-unchecked MCP detail group for exact reasons.")
-        typer.echo("")
+    _emit_linguistic_coverage(coverage)
     if not issues:
         typer.echo("No issues found")
         return
@@ -1348,6 +1353,7 @@ def _reviewed_pack_background(context: LevelContext) -> set[tuple[str, str, int,
 
 
 @level_app.command("check-pack-annotations")
+@build_session
 def level_check_pack_annotations(path: Path) -> None:
     """Check each optional vocabulary exercise against saved linguistic evidence."""
     context = resolve_level_context(path)
@@ -1365,23 +1371,15 @@ def level_check_pack_annotations(path: Path) -> None:
             if not pair.annotated_text:
                 problems.append("Missing annotation")
             if not problems:
-                address = TextLocation.for_pack(context.level, pack.pack_id, exercise.id) if exercise.id else None
-                facts = store.resolve(context.language, pair.plain_text, address, legacy=exercise.analysis)
-                problems.extend(facts.diagnostics)
-                if facts.analysis:
-                    result = validate_annotation(
-                        context.target_inventory, pair.annotated_text,
-                        validation_closure=context.validation_closure, level=context.level,
-                        analysis=facts.analysis, concept_occurrences=tuple(exercise.concept_occurrences),
-                        _matcher=grammar.with_analyzer(TextAnalyzer(context.language, [facts.analysis])),
-                    )
-                    for issue in result.issues:
-                        key = (check_id, exercise.id, issue.start, issue.end, issue.message)
-                        if issue.code == "uncovered_text" and key in reviewed:
-                            background += 1
-                        else:
-                            problems.append(f"{issue.code} {issue.message}")
-                    problems.extend(result.unchecked)
+                for issue in pack_derivation_issues(context, store, grammar, pack.pack_id, exercise, pair, label):
+                    code = issue.rule.removeprefix("vocab-pack-derivation-")
+                    key = (check_id, exercise.id, issue.details.get("start"), issue.details.get("end"), issue.message)
+                    if code == "uncovered_text" and key in reviewed:
+                        background += 1
+                    elif code == "unchecked":
+                        problems.extend(issue.details["unchecked"])
+                    else:
+                        problems.append(f"{code} {issue.message}")
             if problems:
                 failed += 1
                 typer.echo(f"{label}  {pair.plain_text}")

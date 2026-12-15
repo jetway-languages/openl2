@@ -45,3 +45,17 @@ def test_cli_prints_bounded_coverage_instead_of_each_notice(capsys):
     output = capsys.readouterr().out
     assert "100 text fields" in output and "No issues found" in output
     assert "100 INFO" not in output and len(output.splitlines()) < 12
+
+
+def test_task_and_pack_coverage_count_owners_separately(capsys):
+    task_issue = notice("utterance", ["No saved linguistic facts"])
+    pack_issues = [
+        ValidationIssue(Severity.INFO, "vocab-pack-derivation-unchecked", "pack.yaml", "No saved facts",
+                        details={"pack_id": "bread", "material_key": key})
+        for key in ("loaf", "bun")
+    ]
+    emit_level_report(SimpleNamespace(level_dir="demo/main"), [task_issue, *pack_issues], "all")
+    output = capsys.readouterr().out
+    assert "3 text fields" in output
+    assert "1 task and 1 vocabulary pack " in output
+    assert "No issues found" in output
