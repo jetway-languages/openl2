@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import sys
+import unicodedata
 from collections import Counter
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -1472,20 +1473,47 @@ def _practice_columns(coverage: PracticeCoverage, ref: str) -> tuple[str, ...]:
     return key, prompt, answer, span, origin, alternatives, ", ".join(review)
 
 
+def _shared_practice_rows(examples: list[tuple[str, str, str]]):
+    """Group the selected blanks only, preserving each first spelling and owner order."""
+    def key(text: str) -> str:
+        return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+
+    groups: dict[str, list[tuple[str, str, str]]] = {}
+    for prompt, answer, owner in examples:
+        if prompt and answer:
+            groups.setdefault(key(prompt), []).append((prompt, answer, owner))
+    rows = []
+    for items in groups.values():
+        answers: dict[str, str] = {}
+        for _, answer, _ in items:
+            answers.setdefault(key(answer), answer)
+        if len(answers) > 1:
+            owners = dict.fromkeys(owner for _, _, owner in items)
+            rows.append((items[0][0], len(answers), " | ".join(answers.values()), " | ".join(owners)))
+    return sorted(rows, key=lambda row: -row[1])
+
+
 @course_app.command("practice")
 @build_session
 def course_practice_command(
     path: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="Course track or level directory.")],
     owner: Annotated[str | None, typer.Option("--id", help="Select one task or vocabulary pack by its full ID.")] = None,
     gaps_only: Annotated[bool, typer.Option("--gaps", help="Show only gaps and exit 1 if any are found.")] = False,
+    shared_prompts: Annotated[bool, typer.Option("--shared-prompts", help="Group selected prompts that take different answers across the selected tasks and packs.")] = False,
 ) -> None:
     """List the cloze selected for each target in the walkthrough as TSV."""
+    if gaps_only and shared_prompts:
+        raise typer.BadParameter("Choose either --gaps or --shared-prompts.")
     course, levels = _review_scope(path)
     inventory = course.focus_view.context().target_inventory
     store = AnalysisStore(course.course_dir)
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
-    writer.writerow(("level", "kind", "owner", "ref", "target", "intros", "practice", "transfers",
-                     "exercise", "prompt", "answer", "span", "source", "alternatives", "review", "gaps"))
+    examples: list[tuple[str, str, str]] = []
+    if shared_prompts:
+        writer.writerow(("prompt", "distinct_answers", "answers", "owners"))
+    else:
+        writer.writerow(("level", "kind", "owner", "ref", "target", "intros", "practice", "transfers",
+                         "exercise", "prompt", "answer", "span", "source", "alternatives", "review", "gaps"))
     checked = missing = 0
     found = False
     for level in levels or course.level_names:
@@ -1505,6 +1533,11 @@ def course_practice_command(
                 missing += bool(gaps)
                 if gaps_only and not gaps:
                     continue
+                if shared_prompts:
+                    choice = coverage.selected.get(ref)
+                    if choice and choice[0].type == "utterance":
+                        examples.append((choice[2].prompt, choice[2].answer, name))
+                    continue
                 writer.writerow((
                     level, kind, name, ref, target.get("text"), coverage.intros.get(ref, 0),
                     coverage.utterances.get(ref, 0), coverage.transfers.get(ref, 0),
@@ -1512,6 +1545,8 @@ def course_practice_command(
                 ))
     if owner is not None and not found:
         raise typer.BadParameter(f"No task or vocabulary pack has the ID {owner!r} in this scope.", param_hint="--id")
+    if shared_prompts:
+        writer.writerows(_shared_practice_rows(examples))
     noun = "target" if checked == 1 else "targets"
     typer.echo(f"Checked {checked} {noun} for authored practice. Gaps found for {missing}.", err=True)
     if missing and gaps_only:

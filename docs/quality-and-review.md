@@ -57,6 +57,7 @@ on one edit. Omit `--id` to scan a level or track.
 ```bash
 openl2 course practice courses/cefr/en/a1 --id cefr.a1.en.introduce-yourself
 openl2 course practice courses/cefr/en --gaps
+openl2 course practice courses/cefr/es-mx/a1 --shared-prompts
 ```
 
 The tab-separated output pairs each prompt with its answer and exercise ID.
@@ -70,6 +71,14 @@ it finds any. Check for a missing introduction or target span, practice that
 comes too early, missing practice or transfer, a shared blank, or a visible
 answer. Read the full output to see other answers the same prompt takes in
 this task or pack. Consider what a learner could infer from a meaning cue.
+
+`--shared-prompts` groups selected blanks across tasks and packs and lists
+the prompts with the most distinct answers first. Case and spacing don’t
+affect the count. Use the owner IDs to inspect the lessons. A shopper can
+ask `¿Tiene _____?` about many different products. That repetition can be
+useful with a meaning cue. If a prompt asks learners to locate cash when
+they need to pay, try `No tengo _____. ¿Puedo pagar con tarjeta?` instead.
+Sharing a prompt by itself doesn’t count as a gap.
 
 This check uses the saved course material. It neither predicts which hints
 an application will supply nor records an audit decision. Use the full

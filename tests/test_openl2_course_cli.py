@@ -10,7 +10,7 @@ from typer.testing import CliRunner
 
 from openl2.courses.analysis_store import AnalysisStore, CorrectionRecord, TextLocation
 from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result, task_check_id
-from openl2.courses.cli import app
+from openl2.courses.cli import _shared_practice_rows, app
 from openl2.courses.course_project import init_course, load_course_metadata
 from openl2.courses.libraries import init_library, library_summary, validate_library
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
@@ -167,6 +167,24 @@ def _greeting_analysis(text: str, *, split: bool = False) -> LinguisticAnalysis:
     return LinguisticAnalysis(text=text, tokens=marks)
 
 
+def test_shared_prompts_count_distinct_answers_and_keep_meaningful_differences():
+    examples = [
+        ("At _____.", "home", "one"),
+        ("at _____.", "work", "two"),
+        ("¿Tiene _____?", "café", "one"),
+        ("¿TIENE  _____?", "CAFE\u0301", "two"),
+        ("¿Tiene _____?", "té", "three"),
+        ("¿Tiene _____?", "jugo", "three"),
+        ("_____.", "Hello", "one"),
+        ("_____?", "Goodbye", "two"),
+        ("At _____.", "", "empty"),
+    ]
+    assert _shared_practice_rows(examples) == [
+        ("¿Tiene _____?", 3, "café | té | jugo", "one | two | three"),
+        ("At _____.", 2, "home | work", "one | two"),
+    ]
+
+
 def test_practice_uses_walkthrough_blanks_and_keeps_presentations_separate(tmp_path):
     track = _target_course(tmp_path) / "en"
     level = track / "a1"
@@ -215,6 +233,20 @@ exercises:
     pack = rows[-1]
     assert (pack["owner"], pack["kind"], pack["exercise"], pack["gaps"]) == ("farewells", "vocab_pack", "bye-practice", "")
     assert pack["ref"] == by_target["See you later"]["ref"]
+
+    shared = runner.invoke(app, ["course", "practice", str(track), "--shared-prompts"])
+    assert shared.exit_code == 0, shared.output
+    assert list(csv.DictReader(StringIO(shared.stdout), delimiter="\t")) == [{
+        "prompt": "_____, Sam.",
+        "distinct_answers": "3",
+        "answers": "Hello | Good morning | See you later",
+        "owners": "sample.a1.en.greet | farewells",
+    }]
+    scoped = runner.invoke(app, ["course", "practice", str(track), "--shared-prompts", "--id", "farewells"])
+    assert scoped.exit_code == 0, scoped.output
+    assert not list(csv.DictReader(StringIO(scoped.stdout), delimiter="\t"))
+    incompatible = runner.invoke(app, ["course", "practice", str(track), "--shared-prompts", "--gaps"])
+    assert incompatible.exit_code == 2
 
     gaps = runner.invoke(app, ["course", "practice", str(level), "--gaps"])
     assert gaps.exit_code == 1, gaps.output
