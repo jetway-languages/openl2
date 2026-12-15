@@ -25,9 +25,9 @@ provides a cue. In N4 you also start role plays, where you decide how
 to reach a goal as the conversation unfolds. By N1, 16 of the 20 tasks ask
 you to write in Japanese.
 
-The 192 tasks teach 1,072 vocabulary items, 28 expressions and 148 grammar
-targets. The 103 optional packs teach another 582
-vocabulary items. Try [Household mishaps and fixes](n4/vocab_packs/household-mishaps-and-fixes.yaml)
+The 192 tasks teach 1,073 vocabulary items, 28 expressions and 148 grammar
+targets. The 103 optional packs teach another 582 vocabulary items.
+Try [Household mishaps and fixes](n4/vocab_packs/household-mishaps-and-fixes.yaml)
 to practise the difference between breaking something (壊す) and something
 breaking (壊れる). You can skip the pack and continue with the next task.
 

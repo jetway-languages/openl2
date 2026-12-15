@@ -1,25 +1,17 @@
 task: jlpt.n5.ja-jp.check-a-purchase-total
-outcome: Check the price of a small bag and calculate the total with a second purchase.
+outcome: Ask what a bag and a book cost, then work out the total and check it with the clerk.
 level_outcome_refs:
 - shopping-and-prices
 register: formal
 lessons:
 - type: core
-  title: これは百円です。
+  title: 全部で千五百円です。
   concepts:
-  - lex-hyaku
   - lex-sen
   - lex-man
   - lex-zenbu
   - lex-chiisana
   exercises:
-  - type: presentation
-    presentation_concepts:
-    - lex-hyaku
-    id: ex_a36193edc56f
-    explanation: '`百` (ひゃく) means a hundred. `百円` is 100 yen. For thin things such as stamps use `枚` (まい). `一枚百円` (いちまいひゃくえん) means 100 yen each.'
-    text: これは百円です。
-    annotated_text: これは[百](concept:lex-hyaku)円です。
   - type: presentation
     presentation_concepts:
     - lex-sen
@@ -49,10 +41,6 @@ lessons:
     text: 小さな店です。
     annotated_text: '[小さな](concept:lex-chiisana)店です。'
   - type: utterance
-    id: ex_e7fa6075c0c7
-    text: 切手は一枚百円ですか。
-    annotated_text: 切手は一枚[百](concept:lex-hyaku)円ですか。
-  - type: utterance
     id: ex_59eaf3d936b4
     text: 二千円あります。
     annotated_text: '[二](concept:lex-ni)[千](concept:lex-sen)円あります。'
@@ -72,23 +60,29 @@ lessons:
   modalities:
   - listening_speaking
   scenario:
-    title: 全部でいくらですか
-    setting: You want the small bag and a book. Check both prices and confirm the total. You only have a 10,000-yen note. Ask whether you can pay with it.
+    title: かばんと本を買う
+    setting: You want the small bag and a book. Ask about each price and check your total with the clerk. You only have a 10,000-yen note. Ask whether you can pay with it.
     turns:
     - role: learner
       expect: この小さなかばんはいくらですか。
       expect_annotated_text: '[この](concept:ja-dem-kono)[小さな](concept:lex-chiisana)[かばん](concept:lex-kaban)[は](concept:ja-part-wa)[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
     - role: clerk
-      text: 千円です。
-      annotated_text: '[千](concept:lex-sen)[円](concept:lex-en)[です](concept:ja-copula-desu)。'
+      text: 二千円です。
+      annotated_text: '[二](concept:lex-ni)[千](concept:lex-sen)[円](concept:lex-en)[です](concept:ja-copula-desu)。'
     - role: learner
-      expect: じゃあ、この本もお願いします。全部でいくらですか。
-      expect_annotated_text: じゃあ、[この](concept:ja-dem-kono)[本](concept:lex-hon)[も](concept:ja-part-mo)[お願いします](concept:expr-onegaishimasu)。[全部](concept:lex-zenbu)[で](concept:ja-part-de)[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。
+      expect: じゃあ、このかばんをお願いします。この本はいくらですか。
+      expect_annotated_text: じゃあ、[この](concept:ja-dem-kono)[かばん](concept:lex-kaban)[を](concept:ja-part-o)[お願いします](concept:expr-onegaishimasu)。[この](concept:ja-dem-kono)[本](concept:lex-hon)[は](concept:ja-part-wa)[いくら](concept:ja-interrog-ikura)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。
     - role: clerk
-      text: 本は五百円ですから、全部で千五百円です。
-      annotated_text: '[本](concept:lex-hon)[は](concept:ja-part-wa)[五](concept:lex-go)[百](concept:lex-hyaku)[円](concept:lex-en)[です](concept:ja-copula-desu)[から](concept:ja-link-kara)、[全部](concept:lex-zenbu)[で](concept:ja-part-de)[千](concept:lex-sen)[五](concept:lex-go)[百](concept:lex-hyaku)[円](concept:lex-en)[です](concept:ja-copula-desu)。'
+      text: 五百円です。
+      annotated_text: '[五](concept:lex-go)[百](concept:lex-hyaku)[円](concept:lex-en)[です](concept:ja-copula-desu)。'
     - role: learner
-      expect: 千五百円ですね。一万円でいいですか。
-      expect_annotated_text: '[千](concept:lex-sen)[五](concept:lex-go)[百](concept:lex-hyaku)[円](concept:lex-en)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。[一](concept:lex-ichi)[万](concept:lex-man)[円](concept:lex-en)[で](concept:ja-part-de)[いい](concept:lex-ii)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+      expect: 本もお願いします。全部で二千五百円ですね。
+      expect_annotated_text: '[本](concept:lex-hon)[も](concept:ja-part-mo)[お願いします](concept:expr-onegaishimasu)。[全部](concept:lex-zenbu)[で](concept:ja-part-de)[二](concept:lex-ni)[千](concept:lex-sen)[五](concept:lex-go)[百](concept:lex-hyaku)[円](concept:lex-en)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。'
+    - role: clerk
+      text: はい。
+      annotated_text: はい。
+    - role: learner
+      expect: 一万円でいいですか。
+      expect_annotated_text: '[一](concept:lex-ichi)[万](concept:lex-man)[円](concept:lex-en)[で](concept:ja-part-de)[いい](concept:lex-ii)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
     - role: clerk
       annotated_text: はい、[大丈夫](concept:lex-daijoubu)[です](concept:ja-copula-desu)。

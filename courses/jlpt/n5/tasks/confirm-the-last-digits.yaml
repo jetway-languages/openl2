@@ -6,36 +6,13 @@ level_outcome_refs:
 register: formal
 lessons:
 - type: core
-  title: 番号は四です。
+  title: 番号は八です。
   concepts:
-  - lex-yon
-  - lex-go
-  - lex-roku
   - lex-nana
   - lex-hachi
-  - lex-kyuu
+  - lex-han
+  - lex-sugu
   exercises:
-  - type: presentation
-    presentation_concepts:
-    - lex-yon
-    id: ex_45714016494d
-    explanation: For the number `四`, say よん. When you say four o’clock, use `四時` (よじ).
-    text: 番号は四です。
-    annotated_text: '[番号](concept:lex-bangou)[は](concept:ja-part-wa)[四](concept:lex-yon)[です](concept:ja-copula-desu)。'
-  - type: presentation
-    presentation_concepts:
-    - lex-go
-    id: ex_458f631ac2cc
-    explanation: '`五` is ご. `五時` (ごじ) means five o’clock.'
-    text: 今、五時です。
-    annotated_text: '[今](concept:lex-ima)、[五](concept:lex-go)時[です](concept:ja-copula-desu)。'
-  - type: presentation
-    presentation_concepts:
-    - lex-roku
-    id: ex_47edf0cd7dc2
-    explanation: '`六` is ろく. Mark a meeting time with `に` after `六時`.'
-    text: 六時に駅で会います。
-    annotated_text: '[六](concept:lex-roku)時[に](concept:ja-part-ni)[駅](concept:lex-eki)[で](concept:ja-part-de)[会い](concept:lex-au)[ます](concept:ja-verb-masu)。'
   - type: presentation
     presentation_concepts:
     - lex-nana
@@ -52,11 +29,18 @@ lessons:
     annotated_text: '[番号](concept:lex-bangou)[は](concept:ja-part-wa)[八](concept:lex-hachi)[です](concept:ja-copula-desu)。'
   - type: presentation
     presentation_concepts:
-    - lex-kyuu
-    id: ex_90089574c12f
-    explanation: '`九` is きゅう in a number. Say `九時` (くじ) for nine o’clock.'
-    text: 学校は九時からです。
-    annotated_text: '[学校](concept:lex-gakkou)[は](concept:ja-part-wa)[九](concept:lex-kyuu)時[から](concept:ja-part-kara)[です](concept:ja-copula-desu)。'
+    - lex-han
+    id: ex_1a2750f6ae11
+    explanation: '`半` (はん) after the hour means half past. `九時半` (くじはん) is half past nine. Compare `七時半` (しちじはん), half past seven.'
+    text: 九時半です。
+    annotated_text: '[九](concept:lex-kyuu)時[半](concept:lex-han)[です](concept:ja-copula-desu)。'
+  - type: presentation
+    presentation_concepts:
+    - lex-sugu
+    id: ex_d0ff8b669c72
+    explanation: '`すぐ` means right away. `すぐ行きます` means “I’ll come right away.” At a counter, `すぐですか` asks if it will be ready straight away.'
+    text: すぐ行きます。
+    annotated_text: '[すぐ](concept:lex-sugu)[行き](concept:lex-iku)[ます](concept:ja-verb-masu)。'
   - type: utterance
     id: ex_n5_t9_e4_u1
     text: 私の番号は四ですか。
@@ -81,12 +65,20 @@ lessons:
     id: ex_n5_t17_e1_u2
     text: 私の番号は九です。
     annotated_text: '[私](concept:ja-pron-watashi)[の](concept:ja-part-no)[番号](concept:lex-bangou)[は](concept:ja-part-wa)[九](concept:lex-kyuu)[です](concept:ja-copula-desu)。'
+  - type: utterance
+    id: half-past-pickup
+    text: 八時半に店に行きます。
+    annotated_text: '[八](concept:lex-hachi)時[半](concept:lex-han)[に](concept:ja-part-ni)[店](concept:lex-mise)[に](concept:ja-part-ni)[行き](concept:lex-iku)[ます](concept:ja-verb-masu)。'
+  - type: utterance
+    id: right-away
+    text: 今すぐ来てください。
+    annotated_text: '[今](concept:lex-ima)[すぐ](concept:lex-sugu)[来](concept:lex-kuru)[てください](concept:ja-constr-te-kudasai)。'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: 番号はどれですか
-    setting: You ordered food. The clerk has mixed up your order number with someone else’s. Yours is eight. Correct the number and check when to come back.
+    setting: The clerk at a takeaway counter has your order number wrong. Yours is eight. Correct it and ask if the food is ready right away. If you have to come back, check the time.
     turns:
     - role: clerk
       text: 番号は七ですか。
@@ -95,11 +87,17 @@ lessons:
       expect: いいえ、八です。
       expect_annotated_text: いいえ、[八](concept:lex-hachi)[です](concept:ja-copula-desu)。
     - role: clerk
-      text: 八ですね。六時に来てください。
-      annotated_text: '[八](concept:lex-hachi)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。[六](concept:lex-roku)時[に](concept:ja-part-ni)[来](concept:lex-kuru)[てください](concept:ja-constr-te-kudasai)。'
+      text: 八ですね。
+      annotated_text: '[八](concept:lex-hachi)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。'
     - role: learner
-      expect: 六時ですね。
-      expect_annotated_text: '[六](concept:lex-roku)時[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。'
+      expect: すぐですか。
+      expect_annotated_text: '[すぐ](concept:lex-sugu)[です](concept:ja-copula-desu)[か](concept:ja-part-ka)。'
+    - role: clerk
+      text: すみません。六時半に来てください。
+      annotated_text: '[すみません](concept:expr-sumimasen)。[六](concept:lex-roku)時[半](concept:lex-han)[に](concept:ja-part-ni)[来](concept:lex-kuru)[てください](concept:ja-constr-te-kudasai)。'
+    - role: learner
+      expect: 六時半ですね。
+      expect_annotated_text: '[六](concept:lex-roku)時[半](concept:lex-han)[です](concept:ja-copula-desu)[ね](concept:ja-part-ne)。'
     - role: clerk
       text: はい。
       annotated_text: はい。
