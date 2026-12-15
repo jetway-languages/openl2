@@ -1572,6 +1572,37 @@ def test_german_in_distinguishes_dative_location_from_accusative_destination():
         assert matched & in_slugs == expected, f"{text!r}: got {matched & in_slugs}, expected {expected}"
 
 
+def test_dutch_present_endings_require_the_right_tense_number_and_stem():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "nl-nl")
+    inventory = source.compile()
+    graph = ProviderGraph(inventory)
+    endings = {
+        "ik", "regular-present-wij", "regular-present-zij-meervoud",
+        "regular-present-derde-plus-t", "regular-present-derde-final-t",
+        "regular-present-jij-plus-t", "regular-present-jij-final-t",
+    }
+
+    def forms(subject, word, lemma, *, tense="Pres", number="Sing"):
+        analysis = _ud_sentence(f"{subject} {word}", [
+            (subject, subject.lower(), "PRON", {"Number": number}, "nsubj", 1),
+            (word, lemma, "VERB", {"VerbForm": "Fin", "Tense": tense, "Number": number}, "root", 1),
+        ])
+        return {
+            m.concept_ref.rsplit(".", 1)[-1]
+            for m in analyze_passage(inventory, analysis, graph=graph).matched_skills
+        } & endings
+
+    assert forms("Ik", "werk", "werken") == {"ik"}
+    assert forms("Hij", "vertrekt", "vertrekken") == {"regular-present-derde-plus-t"}
+    assert forms("Hij", "vertrok", "vertrekken", tense="Past") == set()
+    assert forms("Wij", "werken", "werken", number="Plur") == {"regular-present-wij"}
+    assert forms("Wij", "werkten", "werken", number="Plur", tense="Past") == set()
+    assert forms("Zij", "melden", "melden", number="Plur") == {"regular-present-zij-meervoud"}
+    assert forms("Zij", "wacht", "wachten") == {"regular-present-derde-final-t"}
+    assert forms("Jij", "praat", "praten") == {"regular-present-jij-final-t"}
+    assert forms("Jij", "werkt", "werken") == {"regular-present-jij-plus-t"}
+
+
 def test_dutch_bare_superlative_st_requires_regular_stem_plus_st():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "nl-nl")
     inventory = source.compile()

@@ -39,7 +39,7 @@ concept_sets:
     sense: eerste persoon enkelvoud in de tegenwoordige tijd; de uitgesproken en correct gespelde stam
     construction: nl.subject-finite-verb-no-aux
     subject: ik
-    verb: <VERB, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|houden|spreken|geven|hoeven>
   - id: t
     text: <onderwerp derde persoon enkelvoud> <werkwoordstam zonder t>t
     sense: derde persoon enkelvoud in de tegenwoordige tijd; voeg t toe aan een stam die niet op t eindigt
@@ -48,10 +48,6 @@ concept_sets:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:pass]-> _
       - verb_sg -[nsubj]-> rel_subj; rel_subj << verb_sg; ! verb_sg -[aux|aux:pass]-> _
-    subject: <NOUN|PROPN, effective_number=Sing>
-    rel_subj: <PRON, PronType=Rel|Int>
-    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
-    verb_sg: <VERB, VerbForm=Fin, Number=Sing, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
     practice:
     - subject
     - rel_subj
@@ -60,13 +56,17 @@ concept_sets:
     slots:
       onderwerp derde persoon enkelvoud: subject
       werkwoordstam zonder t: verb
+    subject: <NOUN|PROPN, effective_number=Sing>
+    rel_subj: <PRON, PronType=Rel|Int>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends!=ten, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
+    verb_sg: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends!=ten, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
   - id: regular-present-wij
     text: wij/we <infinitief>
     sense: eerste persoon meervoud in de tegenwoordige tijd; de vervoegde vorm is gelijk aan de infinitief van het gekozen werkwoord
     decomposition: '[wij/we](concept:subject-wij-we) <infinitief>'
     construction: nl.subject-finite-verb-no-aux
     subject: wij/we
-    verb: <VERB, VerbForm=Fin>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Plur, lemma!=hebben|zijn|gaan|kunnen|moeten|mogen|willen>
   - id: regular-present-jullie
     text: jullie <infinitief>
     sense: tweede persoon meervoud in de tegenwoordige tijd; de vervoegde vorm is gelijk aan de infinitief van het gekozen werkwoord
@@ -86,13 +86,13 @@ concept_sets:
     sense: tweede persoon enkelvoud met het onderwerp vóór de persoonsvorm in de tegenwoordige tijd; voeg t toe aan de voorbereide correct gespelde stam zonder slot-t
     decomposition: '[jij/je](concept:subject-jij-je) <werkwoordstam zonder t>t'
     pattern: verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:pass]-> _
-    subject: jij/je
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
     practice:
     - subject
     - verb
     slots:
       werkwoordstam zonder t: verb
+    subject: jij/je
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends!=ten, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten|kloppen>
   - id: regular-present-jij-final-t
     text: jij/je <werkwoordstam op t>
     sense: tweede persoon enkelvoud met het onderwerp vóór de persoonsvorm in de tegenwoordige tijd; gebruik de stam die al op t eindigt; voeg geen tweede t toe
@@ -111,7 +111,7 @@ concept_sets:
     decomposition: '[u](concept:subject-u) <werkwoordstam zonder t>t'
     construction: nl.subject-finite-verb-no-aux
     subject: u
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten, lemma_ends!=ten>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends!=ten, lemma!=hebben|zijn|gaan|komen|kunnen|moeten|mogen|willen|spreken|houden|heten>
   - id: regular-present-u-final-t
     text: u <werkwoordstam op t>
     sense: beleefde aanspreekvorm in de tegenwoordige tijd; gebruik de stam die al op t eindigt; voeg geen tweede t toe
@@ -125,7 +125,7 @@ concept_sets:
     decomposition: '[hij](concept:hij)/[zij](concept:zij)/[het](concept:subject-het) <werkwoordstam zonder t>t'
     construction: nl.subject-finite-verb
     subject: hij/zij/het
-    verb: <VERB, VerbForm=Fin, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten, lemma_ends!=ten>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends!=ten, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten|heten>
   - id: regular-present-derde-final-t
     text: hij/zij/het <werkwoordstam op t>
     sense: derde persoon enkelvoud; kies een werkwoord dat bij de bedoelde persoon of zaak past in de tegenwoordige tijd; gebruik de stam die al op t eindigt; voeg geen tweede t toe
@@ -150,7 +150,7 @@ concept_sets:
     sense: derde persoon enkelvoud met één genoemd persoon of één genoemde zaak; behoud de stam die al op t eindigt, zonder tweede t
     construction: nl.subject-finite-verb-no-aux
     subject: <NOUN|PROPN, effective_number=Sing>
-    verb: <VERB, VerbForm=Fin, form_ends=t, lemma_ends=ten, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, form_ends=t, lemma_ends=ten, lemma!=hebben|zijn|gaan|komen|willen|kunnen|mogen|moeten>
 - name: Samengestelde getallen tot honderd vormen
   kind: skill
   skill:
