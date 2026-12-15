@@ -1522,12 +1522,15 @@ def course_practice_command(
 def course_word_senses_command(
     path: Annotated[Path, typer.Argument(exists=True, file_okay=False, help="Course track or level directory.")],
     word: Annotated[list[str] | None, typer.Option("--word", help="Select a surface form, ignoring case. Repeat for others.")] = None,
-    include_single: Annotated[bool, typer.Option("--all", help="Also show forms with one assigned meaning.")] = False,
+    include_single: Annotated[bool, typer.Option("--all", help="Also show forms with one meaning or split.")] = False,
+    boundaries: Annotated[bool, typer.Option("--boundaries", help="Compare adjacent annotations split differently across examples (2–8 characters, or use --word).")] = False,
 ) -> None:
     """Compare annotations where one spelling has several lexical meanings. Output TSV."""
     try:
         course, levels = _review_scope(path)
-        missing = review_word_senses(course, levels, sys.stdout, sys.stderr, words=word or (), include_single=include_single)
+        missing = review_word_senses(
+            course, levels, sys.stdout, sys.stderr, words=word or (), include_single=include_single, boundaries=boundaries
+        )
     except ValueError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(1) from exc

@@ -197,6 +197,28 @@ authored annotations. They cannot find a missing annotation by themselves.
 If a later meaning is needed early, check when the learner first practises
 it and give it a recall prompt of its own.
 
+### Check where one word ends and the next begins
+
+In 你有时间吗？, the speaker asks whether someone has time. A label for
+有时 (“sometimes”) followed by 间 (a counter for rooms) would send both
+words to the wrong review queues. The sentence would still look right.
+
+```bash
+openl2 course word-senses courses/hsk --boundaries
+openl2 course word-senses courses/hsk --boundaries --word 有时间
+```
+
+The first command compares adjacent annotations across lessons and
+packs. It shows different splits of the same 2–8 letters or digits,
+such as `有|时间` and `有时|间`. It uses the innermost labels and skips
+repeated differences inside longer strings. Use `--word` to inspect a
+specific string of any length, even if every occurrence agrees.
+
+Read both contexts before editing. For instance, 个人 can mean
+“individual”, while in 三个人 the counter 个 and the noun 人 belong
+separately. Check the saved analysis with `word-forms` if the parser
+also seems to have chosen the wrong boundary.
+
 ## Checking vocabulary pack sentences
 
 Run `openl2 level check-pack-annotations courses/cefr/en/a2` on the level

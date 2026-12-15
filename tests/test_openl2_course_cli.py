@@ -350,6 +350,61 @@ exercises:
     assert "concept:missing-sense" in unresolved.stderr
 
 
+def test_word_senses_compares_authored_boundaries_without_parser_or_parent_duplicates(tmp_path):
+    track = _target_course(tmp_path) / "en"
+    level = track / "a1"
+    concepts = track / "concepts.yaml"
+    _write(concepts, concepts.read_text() + "".join(
+        f"  - id: {key}\n    text: {word}\n    sense: {key}\n"
+        for key, word in (("have", "有"), ("time", "时间"), ("sometimes", "有时"),
+                          ("room", "间"), ("you", "你"), ("free", "有时间"))
+    ))
+    task = level / "tasks" / "greet.yaml"
+    _write(task, task.read_text().replace(
+        "'[Hello](concept:hello)!'", "'[你](concept:you)[[有](concept:have)[时间](concept:time)](concept:free)！'"
+    ))
+    _write(level / "vocab_packs.yaml", "vocab_packs: [practice]\n")
+    _write(level / "vocab_packs/practice.yaml", """pack: practice
+title: Greetings
+topic: Greetings
+category: topical
+after_task: sample.a1.en.greet
+concepts: [time]
+exercises:
+- id: split
+  type: utterance
+  annotated_text: '[你](concept:you)[有时](concept:sometimes)[间](concept:room)吗？'
+- id: space
+  type: utterance
+  annotated_text: '[有时](concept:sometimes) [间](concept:room)'
+""")
+    args = ["course", "word-senses", str(track), "--boundaries"]
+    result = runner.invoke(app, args)
+    assert result.exit_code == 0, result.output
+    rows = list(csv.DictReader(result.stdout.splitlines(), delimiter="\t"))
+    assert len(rows) == 2
+    assert {(r["form"], r["split"], r["start"], r["count"], r["context"]) for r in rows} == {
+        ("有时间", "有|时间", "1", "1", "你[有时间]！"),
+        ("有时间", "有时|间", "1", "1", "你[有时间]吗？"),
+    }
+    assert any(r["material"] == "split" and r["concepts"].startswith("concept:有时-") for r in rows)
+    selected = runner.invoke(app, [*args, "--word", "你有时间"])
+    assert selected.exit_code == 0, selected.output
+    assert {r["split"] for r in csv.DictReader(selected.stdout.splitlines(), delimiter="\t")} == {
+        "你|有|时间", "你|有时|间",
+    }
+    pack = level / "vocab_packs/practice.yaml"
+    _write(pack, pack.read_text().replace(
+        "[有时](concept:sometimes)[间](concept:room)", "[有](concept:have)[时间](concept:time)"
+    ))
+    corrected = runner.invoke(app, args)
+    assert corrected.exit_code == 0, corrected.output
+    assert not list(csv.DictReader(corrected.stdout.splitlines(), delimiter="\t"))
+    verified = runner.invoke(app, [*args, "--word", "有时间"])
+    assert verified.exit_code == 0, verified.output
+    assert [r["count"] for r in csv.DictReader(verified.stdout.splitlines(), delimiter="\t")] == ["2", "2"]
+
+
 def test_validate_accepts_target_course_and_enforces_require_audit(tmp_path: Path) -> None:
     course = _target_course(tmp_path)
 

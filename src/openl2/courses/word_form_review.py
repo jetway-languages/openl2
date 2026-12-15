@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Sequence
+from itertools import accumulate
 from typing import NamedTuple, TextIO
 
 from .analysis_store import TextLocation
@@ -86,6 +87,60 @@ def _context(text: str, start: int, end: int) -> str:
     return " ".join(f"{left}[{text[start:end]}]{right}".split())
 
 
+class _Division(NamedTuple):
+    text: str
+    start: int
+    end: int
+    refs: tuple[str, ...]
+    level: str
+    owner: str
+    key: str
+
+
+class _WordBoundaries:
+    """Compare contiguous leaf annotations, including shifted cuts like 有|时间 and 有时|间."""
+
+    def __init__(self, wanted: set[str]):
+        self.wanted = wanted
+        # Bound the number of overlapping windows in long unspaced passages.
+        self.limit = max(map(len, wanted), default=8)
+        self.groups: dict[str, dict[tuple[str, ...], list[_Division]]] = defaultdict(lambda: defaultdict(list))
+
+    def add(self, text: str, leaves: list[tuple[int, int, str]], level: str, owner: str, key: str) -> None:
+        for i, (start, _, _) in enumerate(leaves):
+            end = start
+            parts, refs = [], []
+            for j in range(i, len(leaves)):
+                left, right, ref = leaves[j]
+                if left != end or right - start > self.limit or not text[left:right].isalnum():
+                    break
+                end = right
+                parts.append(text[left:right].casefold())
+                refs.append(ref)
+                form = "".join(parts)
+                if (len(form) < 2 and not self.wanted) or (self.wanted and form not in self.wanted):
+                    continue
+                self.groups[form][tuple(parts)].append(_Division(text, start, end, tuple(refs), level, owner, key))
+
+    def write(self, output: TextIO, include_single: bool) -> None:
+        writer = csv.writer(output, delimiter="\t", lineterminator="\n")
+        writer.writerow(("form", "split", "concepts", "count", *Example._fields))
+        for _, patterns in sorted(self.groups.items()):
+            if not (self.wanted or include_single or _different_splits(patterns)):
+                continue
+            for parts, uses in sorted(patterns.items()):
+                for text, start, end, refs, level, owner, key in uses:
+                    example = Example(level, owner, key, start, _context(text, start, end))
+                    writer.writerow((text[start:end], "|".join(parts), "|".join(refs), len(uses), *example))
+
+
+def _different_splits(patterns: Iterable[tuple[str, ...]]) -> bool:
+    # A shared interior boundary means the shorter forms already capture the
+    # difference. Avoid repeating it for every common prefix and suffix.
+    cuts = [set(accumulate(map(len, parts[:-1]))) for parts in patterns]
+    return len(cuts) > 1 and not set.intersection(*cuts)
+
+
 def review_word_senses(
     course: CourseWorkspace,
     levels: Iterable[str] | None,
@@ -94,9 +149,11 @@ def review_word_senses(
     *,
     words: Sequence[str] = (),
     include_single: bool = False,
+    boundaries: bool = False,
 ) -> int:
     """Compare authored meanings of the same surface, independent of parser token boundaries."""
     wanted = {w.casefold() for w in words}
+    divisions = _WordBoundaries(wanted) if boundaries else None
     groups: dict[str, dict[str, list[tuple[str, str | None, Example]]]] = defaultdict(lambda: defaultdict(list))
     missing = 0
     for level in course.level_names if levels is None else levels:
@@ -117,9 +174,10 @@ def review_word_senses(
                 print(level, owner, key, "annotation text differs", sep="\t", file=diagnostics)
                 missing += 1
                 continue
+            leaves = []
             for start, end, node in annotation_spans(nodes):
                 surface = ctx.text[start:end].casefold()
-                if wanted and surface not in wanted:
+                if not divisions and wanted and surface not in wanted:
                     continue
                 candidates = resolver.matching_candidates(node.ref)
                 if len(candidates) != 1:
@@ -127,9 +185,17 @@ def review_word_senses(
                     missing += 1
                     continue
                 concept = candidates[0]
-                if concept.kind in {"lexical", "communicative_expression"}:
+                if divisions:
+                    if all(isinstance(child, str) for child in node.children):
+                        leaves.append((start, end, concept.ref))
+                elif concept.kind in {"lexical", "communicative_expression"}:
                     example = Example(level, owner, key, start, _context(ctx.text, start, end))
                     groups[surface][concept.ref].append((ctx.text[start:end], concept.sense, example))
+            if divisions:
+                divisions.add(ctx.text, leaves, level, owner, key)
+    if divisions:
+        divisions.write(output, include_single)
+        return missing
     writer = csv.writer(output, delimiter="\t", lineterminator="\n")
     writer.writerow(("form", "concept", "sense", "count", *Example._fields))
     for _, senses in sorted(groups.items()):
