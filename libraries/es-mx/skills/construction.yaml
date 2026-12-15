@@ -811,3 +811,43 @@ concept_sets:
     verbo: es
     prep: en
     lugar: <NOUN, lemma=clínica|hospital|sala|escuela|biblioteca|oficina|parque|universidad|cine|restaurante|mercado|casa|teatro|museo|cafetería|centro|hotel|estación|salón|plaza|jardín|iglesia|playa|estadio>
+- name: Identificar a alguien o algo con un sustantivo
+  kind: skill
+  skill:
+    type: construction
+    name: Identificar a alguien o algo con un sustantivo
+  concepts:
+  - id: ser-identificacion
+    text: es <identificación>
+    sense: Identifica o clasifica a una persona o cosa con un sustantivo o un grupo nominal
+    decomposition: '[[es](concept:ser)](concept:es-presente) <identificación>'
+    pattern:
+      any_of:
+      - nombre -[nsubj]-> sujeto; nombre -[cop]-> verbo; sujeto << nombre; verbo << nombre
+      - nombre -[cop]-> verbo; verbo << nombre; ! nombre -[nsubj]-> _
+    practice:
+    - verbo
+    slots:
+      identificación: nombre
+    explicit_annotation_required: true
+    sujeto: <NOUN|PROPN|PRON, Number!=Plur>
+    verbo: es
+    nombre: <NOUN, Number=Sing>
+- name: Dar el precio de un producto en pesos
+  kind: skill
+  skill:
+    type: construction
+    name: Dar el precio de un producto en pesos
+  concepts:
+  - id: cuesta-importe
+    text: cuesta <importe>
+    sense: Da el precio de una sola cosa en pesos
+    decomposition: '[[cuesta](concept:costar-precio)](concept:cuesta-presente) <importe>'
+    pattern: verbo -[obj|obl|obl:unmarked]-> importe; verbo << importe
+    practice:
+    - verbo
+    slots:
+      importe: importe
+    explicit_annotation_required: true
+    verbo: cuesta
+    importe: <NOUN, lemma=peso>

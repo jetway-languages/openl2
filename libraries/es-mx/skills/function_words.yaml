@@ -662,3 +662,60 @@ concept_sets:
     slots:
       sustantivo: nombre
       complemento: complemento
+- name: Situar algo cerca de un punto de referencia
+  kind: skill
+  skill:
+    type: function_words
+    name: Situar algo cerca de un punto de referencia
+  concepts:
+  - id: cerca-de-lugar
+    text: cerca de <lugar>
+    sense: Indica que la distancia entre dos sitios es corta
+    decomposition: '[cerca](concept:cerca) de <lugar>'
+    pattern:
+      any_of:
+      - cerca -[obl|nmod|advmod]-> lugar; lugar -[case]-> de; cerca << de; de << lugar
+      - lugar -[case]-> cerca; cerca -[fixed]-> de; cerca << de; de << lugar
+      - lugar -[case]-> cerca; lugar -[case]-> de; cerca << de; de << lugar
+      - cerca -[fixed]-> de; cerca -[obl]-> lugar; cerca << de; de << lugar
+    practice:
+    - cerca
+    - de
+    slots:
+      lugar: lugar
+    explicit_annotation_required: true
+    cerca: cerca
+    de: de
+    lugar: <NOUN|PROPN>
+- name: Situar una actividad en el calendario
+  kind: skill
+  skill:
+    type: function_words
+    name: Situar una actividad en el calendario
+  concepts:
+  - id: en-mes
+    text: en <mes>
+    sense: Indica el mes en que ocurre una actividad
+    pattern: mes -[case]-> enlace; enlace << mes
+    practice:
+    - enlace
+    slots:
+      mes: mes
+    explicit_annotation_required: true
+    mes: <NOUN|PROPN, lemma=enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre>
+    enlace: en
+  - id: dia-de-mes
+    text: el <día> de <mes>
+    sense: Une el número de un día con el nombre del mes para dar una fecha
+    pattern: dia -[det]-> articulo; dia -[nmod|obl]-> mes; mes -[case]-> enlace; articulo << dia; dia << enlace; enlace << mes
+    practice:
+    - dia
+    - enlace
+    slots:
+      día: dia
+      mes: mes
+    explicit_annotation_required: true
+    dia: <NUM>
+    mes: <NOUN|PROPN, lemma=enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre>
+    enlace: de
+    articulo: el

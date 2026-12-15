@@ -122,7 +122,7 @@ concept_sets:
     slots:
       verbo: verbo
       objeto directo: objeto
-    verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar|abrir|acomodar|acordar|apagar|apoyar|aprender|buscar|cambiar|cancelar|cerrar|cobrar|compartir|comprobar|conocer|conservar|contar|cortar|cruzar|devolver|elegir|encontrar|entender|enviar|estudiar|evitar|explicar|guardar|hacer|leer|limpiar|mandar|mezclar|olvidar|perder|practicar|prender|preparar|prestar|prometer|proponer|recibir|recordar|repartir|reprogramar|reservar|ver|tomar|usar|esperar|mejorar|organizar|aceptar|rechazar|recomendar|sugerir|anotar|escuchar|rastrear|extraviar|recuperar|manejar|ahorrar|recorrer|estacionar|servir|medir|remover|agendar|resumir|enseñar|corregir|completar|aplazar|actualizar|prevenir|aprovechar|cotizar|resolver|cumplir|probar|comer|beber|repetir|incluir|reenviar|preferir>
+    verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar|abrir|acomodar|acordar|apagar|apoyar|aprender|buscar|cambiar|cancelar|cerrar|cobrar|compartir|comprobar|conocer|conservar|contar|cortar|cruzar|devolver|elegir|encontrar|entender|enviar|estudiar|evitar|explicar|guardar|hacer|leer|limpiar|mandar|mezclar|olvidar|perder|practicar|prender|preparar|prestar|prometer|proponer|recibir|recordar|repartir|reprogramar|reservar|ver|tomar|usar|esperar|mejorar|organizar|aceptar|rechazar|recomendar|sugerir|anotar|escuchar|rastrear|extraviar|recuperar|manejar|ahorrar|recorrer|estacionar|servir|medir|remover|agendar|resumir|enseñar|corregir|completar|aplazar|actualizar|prevenir|aprovechar|cotizar|resolver|cumplir|probar|comer|beber|repetir|incluir|reenviar|preferir|tener|querer|subir>
     objeto: <NOUN>
 - name: Relacionar una actividad con su hora
   kind: skill
@@ -147,3 +147,22 @@ concept_sets:
     slots:
       actividad: accion
       hora: hora
+- name: Precisar en qué momento se realiza una acción
+  kind: skill
+  skill:
+    type: syntax
+    name: Precisar en qué momento se realiza una acción
+  concepts:
+  - id: accion-periodo
+    text: <acción> <periodo>
+    sense: Indica cuándo se realiza una actividad mediante un grupo nominal sin preposición
+    pattern: verbo -[obl|obl:unmarked]-> periodo; periodo -[det]-> determinante; verbo << determinante; determinante << periodo; ! periodo -[case]-> _
+    practice:
+    - determinante
+    slots:
+      acción: verbo
+      periodo: periodo
+    explicit_annotation_required: true
+    verbo: <VERB, VerbForm=Fin>
+    determinante: <DET>
+    periodo: <NOUN, lemma=fin|día|mañana|madrugada|tarde|noche|semana|quincena|temporada|mes|año|sábado|domingo|lunes|martes|miércoles|jueves|viernes>
