@@ -10,17 +10,14 @@ concept_sets:
     text: zijn <beroep of rol>
     sense: een ongewijzigde beroeps- of rolnaam zonder lidwoord na het koppelwerkwoord zijn
     decomposition: '[zijn](concept:zijn-copula) <beroep of rol>'
-    pattern:
-      any_of:
-      - role -[cop]-> be
-      - be -[xcomp|obj|obl]-> role
-    be: ben/bent/is/zijn/was/waren
-    role: <NOUN>
+    pattern: role -[cop]-> be; !role -[det|nmod:poss|amod|nummod|case|appos|acl|acl:relcl]-> _
     practice:
     - be
     - role
     slots:
       beroep of rol: role
+    be: <AUX, lemma=zijn, VerbForm=Fin>
+    role: <NOUN>
 - name: Iets bestellen met 'ik wil graag'
   kind: skill
   skill:

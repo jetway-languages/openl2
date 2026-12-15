@@ -1572,6 +1572,33 @@ def test_german_in_distinguishes_dative_location_from_accusative_destination():
         assert matched & in_slugs == expected, f"{text!r}: got {matched & in_slugs}, expected {expected}"
 
 
+def test_dutch_bare_role_excludes_location_age_and_modified_nouns():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "nl-nl")
+    graph = ProviderGraph(source.compile())
+    ref = graph.resolve_ref("zijn-role")
+
+    def has_role(noun, *modifiers, location=False):
+        # Dutch analyses can put a place under zijn as an oblique or
+        # put the copula under the place with a case marker.
+        head = 1 if location else 2 + len(modifiers)
+        specs = [
+            ("Ik", "ik", "PRON", {}, "nsubj", head),
+            ("ben", "zijn", "AUX", {"VerbForm": "Fin"}, "root" if location else "cop", head),
+            *((word, word, pos, {}, relation, 2 + len(modifiers)) for word, pos, relation in modifiers),
+            (noun, noun, "NOUN", {}, "obl" if location else "root", head),
+        ]
+        analysis = _ud_sentence(" ".join(row[0] for row in specs), specs)
+        return bool(match_dependencies(ref, graph.concepts[ref], None, analysis, None, set(), language="nl"))
+
+    assert has_role("student")
+    assert has_role("verpleegkundige")
+    assert not has_role("station", ("bij", "ADP", "case"), ("het", "DET", "det"), location=True)
+    assert not has_role("school", ("op", "ADP", "case"))
+    assert not has_role("jaar", ("achttien", "NUM", "nummod"))
+    assert not has_role("docent", ("de", "DET", "det"))
+    assert not has_role("kok", ("zelfstandig", "ADJ", "amod"))
+
+
 def test_dutch_present_endings_require_the_right_tense_number_and_stem():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "nl-nl")
     inventory = source.compile()
