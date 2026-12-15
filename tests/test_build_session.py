@@ -1,18 +1,20 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
-from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from typer.testing import CliRunner
+
 from openl2.courses import course_project, repository
 from openl2.courses.build_session import build_read, build_session
+from openl2.courses.cli import app, collect_course_validation_issues, collect_level_validation_issues
 from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.exercise_preview import build_exercise_preview_context
 from openl2.courses.inventory_models import LexicalConcept, TargetCourseInventory
 from openl2.courses.viewer.builder import build_snapshot
-from tests.helpers.benchmark_viewer_compiler import resume_output
+from openl2.courses.workspace import CourseWorkspace
 
 COURSE = Path(__file__).resolve().parents[1] / 'courses/where-are-you'
 
@@ -101,6 +103,32 @@ def test_snapshot_build_reads_each_task_level_and_metadata_once(monkeypatch):
     for snapshot in (first, second):
         snapshot.course.generated_at = ''
     assert first == second
+
+
+@pytest.mark.parametrize('entry', ['cli', 'workspace', 'course', 'level'])
+def test_validation_reuses_metadata_only_until_the_next_invocation(monkeypatch, entry):
+    reads = []
+    original = course_project._load_course_metadata
+
+    def metadata(path, *, required=True):
+        reads.append((path, required))
+        return original(path, required=required)
+
+    monkeypatch.setattr(course_project, '_load_course_metadata', metadata)
+    workspace = CourseWorkspace(COURSE)
+    for _ in range(2):
+        reads.clear()
+        if entry == 'cli':
+            result = CliRunner().invoke(app, ['validate', str(COURSE), '--scope', 'all'])
+            assert result.exit_code == 0, result.output
+        elif entry == 'workspace':
+            workspace.issues(scope='all', include_persisted_audits=True)
+        elif entry == 'course':
+            collect_course_validation_issues(COURSE)
+        else:
+            collect_level_validation_issues(COURSE, 'all')
+        assert reads
+        assert len(reads) == len(set(reads))
 
 
 def test_provider_index_preserves_precedence_qualification_and_ambiguity():

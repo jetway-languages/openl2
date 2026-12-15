@@ -44,7 +44,7 @@ from pathlib import Path
 from typing import Iterable, Iterator
 
 from .analysis_store import AnalysisStore
-from .build_session import build_read
+from .build_session import build_read, build_session
 from .context import (
     LevelContext,
     SharedInventoryContext,
@@ -318,6 +318,7 @@ class CourseWorkspace:
                 collected.extend(validate_task_files(ctx))
         return collected
 
+    @build_session
     def issues(
         self,
         *,

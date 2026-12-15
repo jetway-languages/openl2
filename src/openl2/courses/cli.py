@@ -696,6 +696,7 @@ def book_render_level_command(
         "`audit` command."
     ),
 )
+@build_session
 def validate_command(
     path: Path = typer.Argument(
         None,
@@ -1082,6 +1083,7 @@ def _collect_inventory_issues(context: LevelContext) -> list[ValidationIssue]:
     return []
 
 
+@build_session
 def collect_level_validation_issues(
     level_dir: Path,
     only: str,
@@ -1108,6 +1110,7 @@ def _validate_level(context: LevelContext, only: str) -> list[ValidationIssue]:
     return sort_issues(issues)
 
 
+@build_session
 def collect_course_validation_issues(
     course_dir: Path,
     override_path: Path | None = None,
