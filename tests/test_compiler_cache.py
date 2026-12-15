@@ -249,6 +249,37 @@ def test_authoring_discards_unreadable_or_damaged_local_cache(tmp_path, monkeypa
     assert CompilerCache.for_authoring().get("matches", "test") is None
 
 
+def test_busy_cache_is_tried_once_per_build_and_recovers_on_the_next(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENL2_COMPILER_CACHE_DIR", str(tmp_path))
+    cache = CompilerCache.for_authoring()
+    connect = sqlite3.connect
+    attempts = []
+
+    def limited_connect(*args, **kwargs):
+        attempts.append(args[0])
+        if len(attempts) == 1:
+            raise sqlite3.OperationalError("database is locked")
+        return connect(*args, **kwargs)
+
+    @build_session
+    def compile_batch(prefix):
+        for index in range(300):
+            key = f"{prefix}-{index}"
+            assert cache.get("matches", key) is None
+            cache.put("matches", key, [index])
+            assert cache.get("matches", key) == [index]
+
+    monkeypatch.setattr(sqlite3, "connect", limited_connect)
+    compile_batch("busy")
+    assert len(attempts) == 1
+    assert not (tmp_path / "openl2-compiler.sqlite3").exists()
+    compile_batch("retry")
+    assert len(attempts) == 2
+    reopened = CompilerCache.for_authoring()
+    assert reopened.get("matches", "busy-0") is None
+    assert reopened.get("matches", "retry-299") == [299]
+
+
 def test_authoring_bounds_large_records_before_decoding(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENL2_COMPILER_CACHE_DIR", str(tmp_path))
     cache = CompilerCache.for_authoring()

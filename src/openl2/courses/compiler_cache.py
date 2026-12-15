@@ -19,7 +19,7 @@ from weakref import finalize
 
 from pydantic import BaseModel, ConfigDict, JsonValue, ValidationError
 
-from .build_session import after_build
+from .build_session import after_build, build_index
 
 _AUTHORING_DISK_BYTES = 512 * 1024 * 1024
 
@@ -59,30 +59,40 @@ class _AuthoringStore:
         self.pending: list[tuple[str, str, str | bytes]] = []
         self.pending_size = 0
 
-    def _connect(self) -> sqlite3.Connection:
+    def _connect(self) -> sqlite3.Connection | None:
+        # A busy database can take the full timeout for every lookup.
+        # Keep a failed open local to this build and retry in the next one.
         if self.connection is None:
-            self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
-            db = sqlite3.connect(self.root / "openl2-compiler.sqlite3", timeout=0.05, check_same_thread=False)
-            try:
-                db.execute("PRAGMA journal_mode=WAL")
-                db.execute("PRAGMA synchronous=NORMAL")
-                page_size, = db.execute("PRAGMA page_size").fetchone()
-                db.execute(f"PRAGMA max_page_count={_AUTHORING_DISK_BYTES // page_size}")
-                # Keep the key index separate from large payloads. This also
-                # lets SQLite append new records instead of splitting index pages.
-                db.execute(
-                    "CREATE TABLE IF NOT EXISTS proofs (namespace TEXT, key TEXT, value BLOB, "
-                    "PRIMARY KEY(namespace, key))"
-                )
-            except sqlite3.Error:
-                db.close()
-                raise
-            finalize(self, db.close)
-            self.connection = db
+            self.connection = build_index("authoring_connection", self, self._open)
         return self.connection
 
+    def _open(self) -> sqlite3.Connection | None:
+        db = None
+        try:
+            self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+            db = sqlite3.connect(self.root / "openl2-compiler.sqlite3", timeout=0.05, check_same_thread=False)
+            db.execute("PRAGMA journal_mode=WAL")
+            db.execute("PRAGMA synchronous=NORMAL")
+            page_size, = db.execute("PRAGMA page_size").fetchone()
+            db.execute(f"PRAGMA max_page_count={_AUTHORING_DISK_BYTES // page_size}")
+            # Keep the key index separate from large payloads. This also
+            # lets SQLite append new records instead of splitting index pages.
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS proofs (namespace TEXT, key TEXT, value BLOB, "
+                "PRIMARY KEY(namespace, key))"
+            )
+        except (OSError, sqlite3.Error):
+            if db is not None:
+                db.close()
+            return None
+        finalize(self, db.close)
+        return db
+
     def get(self, namespace: str, key: str, limit: int) -> str | None:
-        row = self._connect().execute(
+        db = self._connect()
+        if db is None:
+            return None
+        row = db.execute(
             "SELECT value FROM proofs WHERE namespace=? AND key=? AND length(CAST(value AS BLOB)) <= ?",
             (namespace, key, limit),
         ).fetchone()
@@ -97,8 +107,10 @@ class _AuthoringStore:
             return data.decode()
         return value if isinstance(value, str) else None
 
-    def enqueue(self, namespace: str, key: str, encoded: str, raw: bytes) -> bool:
-        """Bound the write buffer even when compiling an entire course."""
+    def enqueue(self, namespace: str, key: str, encoded: str, raw: bytes) -> bool | None:
+        """Return whether the batch is full, or None if disk storage is unavailable."""
+        if self._connect() is None:
+            return None
         self.pending.append((namespace, key, zlib.compress(raw, 1) if len(raw) >= 1024 else encoded))
         self.pending_size += len(raw)
         return len(self.pending) >= 256 or self.pending_size >= 1024 * 1024
@@ -111,7 +123,8 @@ class _AuthoringStore:
         self.pending_size = 0
         # A concurrent preview can read throughout compilation. Take the
         # write lock only while adding one group of already encoded records.
-        db = self._connect()
+        db = self.connection
+        assert db is not None  # Only connected stores accept pending rows.
         insert = "INSERT OR REPLACE INTO proofs VALUES (?, ?, ?)"
         try:
             with db:
@@ -237,6 +250,9 @@ class CompilerCache:
         if self._store is not None:
             with self.lock:
                 full = self._store.enqueue(namespace, key, encoded, raw)
+                if full is None:
+                    self.stats["disk_errors"] += 1
+                    return
             if full:
                 self._flush()
             else:

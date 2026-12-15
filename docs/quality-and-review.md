@@ -38,6 +38,8 @@ OpenL2 creates a disposable SQLite database named `openl2-compiler.sqlite3`
 in that directory. The first run fills it. Later runs can reuse unchanged
 work. A new database can grow to 512 MiB before OpenL2 recycles space.
 SQLite also uses temporary files while the cache is open.
+If OpenL2 can’t open the cache, it continues in memory and tries again
+on the next build.
 Keep the directory private because it can contain course text.
 Git ignores the database and its temporary files. Leave them out of
 course exports. To start over, close the processes using this cache and
