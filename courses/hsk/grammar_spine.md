@@ -1,179 +1,111 @@
-# HSK Grammar Spine (Levels 1-6)
+# How Mandarin grammar develops across the course
 
-This file is a working cross-level grammar spine for HSK. It is intentionally thin.
+Start with a question the learner will need to answer. If a word or
+pattern is new, its Core lesson gives an example, explains the choice
+and asks for it again in a different sentence. Check the blank as well
+as the conversation. A learner might get through a conversation without
+ever having to recall the form you meant to teach.
 
-Its purpose is to:
-- assign each major grammar system a first owner level,
-- keep lower-level owners stable once introduced,
-- prevent later inventories from re-owning the same system in multiple places,
-- give HSK 1 and HSK 2 a clear path before detailed split skill files are built.
+## HSK 1 · Asking for information
 
-This is not a full grammar inventory. Detailed concepts should live in split level files once ownership is clear.
+In [task 7](1/tasks/say-when-you-are-free.yaml), 你今天有时间吗？ asks
+whether someone is free. 你几点有时间？ asks for a time. Try answering
+each in turn. 三点 supplies the missing detail in the second question.
+我三点也有时间。 tells the other person that the time works for both of you.
 
-## Working Principles
+In [task 14](1/tasks/find-a-personal-item.yaml), 我的手机在哪儿？ asks for
+a place. After someone points out the phone, the learner can ask a more
+specific question about the book. 我的书也在桌子上吗？ uses 也 again, this
+time to check whether the same location applies to another object.
 
-- Introduce each reusable grammar system once at the level where it first becomes teachable.
-- Later levels extend the same system; they should not rename or re-own it unless the original owner was wrong.
-- Separate lexical items from structural patterns: e.g. pronouns, question words, classifiers, particles, and verbs are not the same thing as the patterns they fill.
-- Prefer small reusable patterns over textbook-sized example sentences.
-- Functional skills should depend on these grammar systems rather than owning them.
+## HSK 2 · Giving a reason, making a comparison
 
-## Cross-Level Spine
+In [task 1](2/tasks/describe-classmate-appearance-and-birthday.yaml),
+他个子多高？ asks how tall a classmate is. Listen for the same 多 in
+[task 9](2/tasks/give-a-simple-route.yaml). This time the speaker asks
+饭店离车站有多远？ A useful answer gives a distance.
 
-| Domain | HSK 1 | HSK 2 | HSK 3 | Notes |
-|------|------|------|------|------|
-| Clause order and basic sentence shape | Introduce basic SVO, adjective predicates, simple topic-comment exposure | Expand with more adverb placement and multi-part predicates | Expand with more flexible ordering and sentence chaining | Stable owner early; many later skills depend on this |
-| Copular and identity sentences | Introduce 是 + noun / identity patterns | Expand with richer descriptions and contrasts | Expand with more connected self-description and explanation | Keep identity/equation separate from existence/location |
-| Pronouns and reference words | Introduce personal pronouns, demonstratives, basic question words | Expand interrogatives and reference in discourse | Expand broader reference and substitution patterns | Separate lexical reference words from the patterns they fill |
-| Yes-no questions and basic question formation | Introduce 吗-questions and core interrogative patterns | Expand alternative and elliptical question patterns | Expand more natural follow-up question structures | Keep question particles and question words as stable early owners |
-| Negation | Introduce 不 and 没 in basic uses | Expand contrast of habitual/state vs completed/non-possession uses | Expand more restricted and discourse-driven uses | Keep negators lexical; keep negation patterns separate |
-| Particles | Introduce high-frequency sentence/focus/aspect particles needed for HSK 1, especially 吗, 呢, 的, basic 了 | Expand sentence-final and structural particles in common learner patterns | Expand more nuanced particle combinations and discourse uses | Do not bury particles inside functional skills |
-| Noun phrase structure | Introduce noun phrases with demonstratives, numbers, classifiers, and possessive 的 | Expand descriptive modifiers and more varied noun phrase packing | Expand multi-part noun phrase combinations | This is one of the most important stable owners |
-| Numbers, dates, time, and age | Introduce numbers, age, days, basic dates and clock time | Expand sequence, duration, recurrence, and routine time framing | Expand more connected temporal framing and ordering | Likely a dedicated split shard from the start |
-| Classifiers and quantity patterns | Introduce 个 plus the most common HSK 1 classifiers and basic number-classifier-noun patterns | Expand classifier range and quantified noun phrases | Expand more specialized classifiers and quantity wording | Separate classifier lexicon from classifier patterns |
-| Existence, possession, and location | Introduce 有, 在, 这儿/那儿, simple existence and location statements | Expand source/goal paths, location questions, and richer place descriptions | Expand multi-step location and placement descriptions | This should stay distinct from identity sentences with 是 |
-| Core verbs and modal patterns | Introduce high-frequency verb patterns and basic modals like 会, 能, 想, 要 | Expand intention, ability, permission, and need patterns | Expand more nuanced modal combinations and discourse uses | Keep modal verbs lexical; keep modal frames as patterns |
-| Preference and evaluation patterns | Introduce 喜欢 and very basic evaluative predicates | Expand wanting, preferring, and simple comparisons of preference | Expand more explanation and attitude patterns | Separate preference verbs from adjective predicate grammar |
-| Aspect and event framing | Introduce only the most basic learner-safe uses of 了 | Expand ongoing action, completion, repetition, and simple bounded events | Expand 过 and more reliable aspect contrasts | Do not overbuild aspect at HSK 1 |
-| Complements | Defer except for the most formulaic high-frequency cases | Introduce simple directional and result complements where they are core to HSK 2 communication | Expand productive result/directional complement systems | Best treated as a later stable domain, not scattered into verb lists |
-| Comparison | Defer | Introduce 比 and basic equality/inequality patterns | Expand degree and more complex comparison frames | Keep comparison as its own system |
-| Connection and sequencing | Defer except for very minimal coordination | Introduce simple sequencing and reason-giving patterns | Expand sentence chaining and short narrative progression | Important for HSK 3, not HSK 1 |
+[Task 2](2/tasks/explain-a-schedule-change.yaml) gives a reason and a
+consequence to different speakers. A classmate explains the timetable
+change with 因为下雨，老师现在不能来。 The learner answers a different
+question about attending class with 我下午有事，所以我可能不能来上课。
 
-## Level Boundaries
+In [task 6](2/tasks/compare-todays-weather.yaml), 虽然今天晴，但是很冷。
+admits that it’s sunny and still cold. 今天比昨天舒服。 compares the two
+days. Check whether the learner can use the comparison to make plans.
 
-## HSK 1
+By [task 31](2/tasks/share-new-year-customs.yaml), asking 你吃过饺子吗？
+about someone’s experience can follow an account of a family meal.
+An answer about what the family usually eats serves a different purpose.
 
-HSK 1 should own the grammar that lets learners build very short concrete sentences about identity, possession, location, time, wants, abilities, and simple questions.
+Listen to 来 in [task 32](2/tasks/ask-a-name-formally.yaml). In 今天有三名老师来。
+three teachers are coming. In 我来告诉他。 the speaker volunteers to pass
+on a message. Who takes responsibility in 谁来做饭？
 
-Core systems to fully establish at HSK 1:
-- basic clause order
-- 是 and simple identity statements
-- pronouns, demonstratives, and core question words
-- 吗-questions and simple interrogative questions
-- 不 and 没 in beginner-safe uses
-- 个 and the highest-frequency classifiers
-- number-classifier-noun patterns
-- simple noun phrases with 的
-- 有 and 在 for possession/existence/location
-- numbers, dates, time, age
-- basic modal frames with 会, 能, 想, 要
-- very basic 了 only where it is genuinely essential
+## HSK 3 · What an action achieves
 
-HSK 1 should avoid owning:
-- broad complement systems
-- productive comparison systems
-- discourse-heavy sequencing patterns
-- nuanced particle combinations
-- large aspect contrasts
+| What the speaker knows | Form to try | Where to find it |
+| --- | --- | --- |
+| A particular card has gone missing | 我把银行卡丢了。 | [Task 2](3/tasks/report-a-lost-bank-card.yaml) |
+| The search succeeded | 我找到护照了！ | [Task 3](3/tasks/handle-card-and-passport-issues.yaml) |
+| The speaker can’t find a place | 我找不到车站。 | [Task 3](3/tasks/handle-card-and-passport-issues.yaml) |
+| The speaker is ready to leave | 我准备好了。 | [Task 16](3/tasks/make-a-connection-to-a-boat.yaml) |
+| A photo should go to a particular person | 请把照片发给我。 | [Task 18](3/tasks/compare-product-features-and-messages.yaml) |
+| Two actions happen together | 我一边听，一边记。 | [Task 47](3/tasks/explain-a-meeting-work-sequence.yaml) |
 
-## HSK 2
+Follow 到 from task 3 to [task 60](3/tasks/agree-on-a-meeting-point.yaml).
+The bookshop is easy to find on the map. The friend is still out of sight.
+找到了，可是我看不到你。 contrasts the results of two different actions.
+When the friend comes into view, the learner calls out 我看到你了！
 
-HSK 2 should extend the HSK 1 systems instead of re-homing them.
+In [task 30](3/tasks/share-holiday-chores.yaml), the learner offers to
+cook. 我六点以前做好晚饭，行吗？ promises that dinner will be ready
+before six. Ask what the family can count on if the speaker leaves out 好.
 
-Primary expansions for HSK 2:
-- broader classifier coverage and quantified noun phrases
-- richer time placement, duration, recurrence, and scheduling
-- stronger negation contrast with more routine contexts
-- more robust location and movement patterns
-- simple comparison with 比
-- progressive/ongoing action patterns if selected for the inventory
-- simple result/directional complements that are highly frequent and concrete
-- short sequencing and linked everyday actions
+## HSK 4 · Putting events in order
 
-HSK 2 should still avoid over-owning:
-- advanced discourse particles
-- broad complement taxonomies
-- abstract explanation or argument structures
+In [task 7](4/tasks/arrange-an-alternative-during-a-power-cut.yaml), the
+lift is being repaired. 物业正在维修电梯。 describes what’s happening now.
+你吃完午饭再来吧？ uses the end of lunch to suggest a better time to visit.
+Compare this with the actions happening together in HSK 3.
 
-## HSK 3
+In [task 16](4/tasks/explain-a-last-minute-room-change.yaml), a speaker
+says 我以为第一场九点结束。 Listen for the correction. A useful message has
+to give the revised arrangement to people who still expect the old one.
 
-HSK 3 should become the level where systems start to feel productive rather than phrase-bound.
+## HSK 5 · Reporting a claim fairly
 
-Primary expansions for HSK 3:
-- wider aspect contrasts, including experience patterns if in scope
-- more reliable result/directional complements
-- more natural sequencing and short narration
-- richer comparison and evaluation
-- more flexible adverb placement and sentence chaining
-- broader discourse use of question and sentence-final particles
+In [task 10](5/tasks/compare-two-sets-of-reader-responses.yaml), the claim
+现在多数读者都赞成晚上九点关门。 depends on who counts as a reader. Try
+replacing 多数读者 with a description of the group that answered the
+second survey. Can someone reading the revised sentence still mistake
+an evening audience for all library users?
 
-HSK 3 should still keep ownership disciplined. It should extend HSK 1 and HSK 2 systems rather than replacing them with larger catch-all skills.
+In [task 34](5/tasks/evaluate-an-argument-about-reading.yaml), compare
+what happened to the books with the organiser’s explanation of the
+result. 学校应该每周借给我们四十本。 is a proposal. A reply can support
+the proposal while questioning the explanation.
 
-## HSK 4
+## HSK 6 · Tracing evidence to its source
 
-HSK 4 should be the level where learners move from sentence-level production to paragraph-level discourse and begin handling nuance, condition, and counter-expectation.
+In [task 19](6/tasks/distinguish-a-proposal-from-a-decision.yaml), compare
+居民所提出的问题 and 文章所用的数据. In each case 所 precedes a verb and
+the phrase describes the noun that follows. The residents raised the
+questions. The article used the data. Both relationships matter when
+correcting a report about plans for a theatre.
 
-Primary expansions for HSK 4:
-- richer conditional and hypothetical patterns (假如, 万一, 哪怕, 即使-like chains with 既然)
-- contrastive and concessive connectors (然而, 却, 反而, 而是, 不管, 无论, 甚至)
-- discourse sequencing and logical glue (此外, 否则, 总之, 可见, 既...又...)
-- more productive complement structures including result/degree complements
-- manner and evaluation adverbs for modulating tone (竟然, 究竟, 的确, 格外, 极, 极其, 几乎)
-- temporal precision adverbs (曾, 即将, 渐渐, 陆续, 逐步, 逐渐, 事先, 立即)
-- inclusive and distributive reference (各个, 其余, 之一, 总共, 一律)
-- prepositional frames for topic scoping (关于, 对于, 针对, 根据, 替, 作为)
+## Checking the teaching sequence
 
-HSK 4 should not re-own systems established at earlier levels. It extends connectors (HSK 3), comparison (HSK 2-3), and aspect (HSK 1-3) rather than rebuilding them.
+The first three levels introduce 76, 44 and 58 targets classified as
+Skills. Levels 4 and 5 introduce lexical targets and reuse patterns in
+longer material. Level 6 introduces one additional Skill, 所 before a
+verb. These counts describe what has a separate teaching target.
+Reading a phrase in an article doesn’t by itself establish that the
+learner has practised producing it.
 
-## HSK 5
-
-HSK 5 moves learners into multi-paragraph exposition, opinion exchange, and nuanced interpersonal or social discussion.
-
-Primary expansions for HSK 5:
-- concessive, preferential, and exclusive clause linking (`尽管…还是…`, `与其…不如…`, `除非…才…`)
-- framing and perspective markers (`随着…`, `对于…来说`, `一方面…另一方面…`)
-- abstract nominalization and evaluative predicates (`效率`, `平衡`, `现象`, `趋势`, `生态`, `合理`, `有益`)
-- sustained advice, lifestyle reflection, and interpersonal repair (`调整`, `克服`, `沟通`, `坦诚`, `理解`)
-
-## HSK 6
-
-HSK 6 develops formal workplace negotiation, news analysis, cross-cultural comparison, and structured argumentation.
-
-Primary expansions for HSK 6:
-- formal discourse and causal framing (`之所以…是因为…`, `总而言之`, `换句话说`, `不仅如此`, `鉴于…`)
-- negotiation, conflict resolution, and policy discourse (`方案`, `预算`, `风险`, `协商`, `妥协`, `分歧`, `立场`, `共识`, `兼顾`)
-- evidence-based analysis and balanced argumentation (`报道`, `数据`, `背景`, `引发`, `反思`, `观点`, `论据`, `片面`, `全面`, `总结`)
-- cross-cultural comparison and formal register control (`传统`, `礼仪`, `差异`, `尊重`, `融合`)
-
-## Recommended Split Once Detailed Inventories Start
-
-When building HSK split skill files, prefer stable grammar shards like:
-
-- `core_grammar`
-  - clause order
-  - pronouns and demonstratives
-  - question formation
-  - negation
-  - particles
-  - copular / adjective predicate basics
-
-- `noun_phrases_and_classifiers`
-  - classifiers
-  - numeral-classifier patterns
-  - demonstrative-classifier-noun patterns
-  - possessive 的 patterns
-
-- `numbers_dates_and_time`
-  - numbers
-  - age
-  - dates
-  - clock time
-  - recurrence and routine time framing
-
-- `location_existence_and_movement`
-  - 有
-  - 在
-  - here/there
-  - place questions
-  - source/goal patterns
-
-- `verbs_aspect_and_complements`
-  - modal frames
-  - basic aspect
-  - result/directional complements
-
-The important point is not the exact filenames. The important point is that each system gets one stable owner and later levels extend that owner instead of rebuilding the domain from scratch.
-
-## Immediate Next Step
-
-Use this spine to build HSK 1 in split shards first. Then build HSK 2 against the same owners, only adding the systems marked here as HSK 2 introductions or HSK 2 expansions.
+Before adding a pattern, check the [Mandarin library](../../libraries/zh-cn/)
+and the existing [task sequence](README.md#what-the-course-covers).
+Inspect the Core recall item at its first teaching point and find a
+later context where the learner needs the same distinction. See the
+[authoring guide](../../docs/authoring-a-course.md) for changing the
+source and [coverage limits](GAPS.md) for the scope of the syllabus check.

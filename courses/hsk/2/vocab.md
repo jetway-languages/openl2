@@ -1,211 +1,213 @@
-# HSK 3.0 Level 2 Vocabulary
+# HSK 2 vocabulary
 
-Official November 2025 syllabus: **200 words introduced at Level 2; 500 cumulative**.
+The [November 2025 syllabus](../README.md#source) lists 200 new entries at Level 2.
+197 have a primary target here and 3 appear at an earlier level.
+Links show the level and the position in the [task sequence](tasks.yaml) or
+[pack list](vocab_packs.yaml). 17 matches rely on vocabulary packs.
+A small raised number distinguishes entries with the same written form.
 
-Source: [HSK考试大纲（2025年11月）](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf)
+Use the link to check the sense and the practice prompt. A word may occur
+in an earlier example, and some entries are taught as part of a longer expression.
 
-This is a level-exclusive reference. The course inventory is shared across
-levels; authored task targets determine what is taught and scheduled.
-
-| Official no. | Chinese | Pinyin |
-|---:|---|---|
-| 301 | 啊 | a |
-| 302 | 爱好 | àihào |
-| 303 | 白色 | báisè |
-| 304 | 班 | bān |
-| 305 | 帮 | bāng |
-| 306 | 帮忙 | bāngmáng |
-| 307 | 包 | bāo |
-| 308 | 本子 | běnzi |
-| 309 | 比 | bǐ |
-| 310 | 笔 | bǐ |
-| 311 | 别 | bié |
-| 312 | 不错 | búcuò |
-| 313 | 不好意思 | bù hǎoyìsi |
-| 314 | 长 | cháng |
-| 315 | 车站 | chēzhàn |
-| 316 | 出 | chū |
-| 317 | 出国 | chūguó |
-| 318 | 出来 | chūlái |
-| 319 | 出门 | chūmén |
-| 320 | 出去 | chūqù |
-| 321 | 床 | chuáng |
-| 322 | 词 | cí |
-| 323 | 次 | cì |
-| 324 | 从 | cóng |
-| 325 | 从小 | cóngxiǎo |
-| 326 | 错 | cuò |
-| 327 | 打 | dǎ |
-| 328 | 打车 | dǎchē |
-| 329 | 打开 | dǎkāi |
-| 330 | 但 | dàn |
-| 331 | 但是 | dànshì |
-| 332 | 得 | de |
-| 333 | 地 | de |
-| 334 | 等 | děng |
-| 335 | 地铁 | dìtiě |
-| 336 | 点 | diǎn |
-| 337 | 懂 | dǒng |
-| 338 | 动 | dòng |
-| 339 | 饭馆 | fànguǎn |
-| 340 | 飞 | fēi |
-| 341 | 高 | gāo |
-| 342 | 高中 | gāozhōng |
-| 343 | 告诉 | gàosu |
-| 344 | 个子 | gèzi |
-| 345 | 跟 | gēn |
-| 346 | 公交车 | gōngjiāochē |
-| 347 | 过 | guò |
-| 348 | 过来 | guòlái |
-| 349 | 过年 | guònián |
-| 350 | 过去 | guòqù |
-| 351 | 过 | guo |
-| 352 | 还是 | háishi |
-| 353 | 黑色 | hēisè |
-| 354 | 红茶 | hóngchá |
-| 355 | 红色 | hóngsè |
-| 356 | 后面 | hòumiàn |
-| 357 | 花 | huā |
-| 358 | 花 | huā |
-| 359 | 画 | huà |
-| 360 | 坏 | huài |
-| 361 | 回来 | huílái |
-| 362 | 回去 | huíqù |
-| 363 | 机场 | jīchǎng |
-| 364 | 机票 | jīpiào |
-| 365 | 记得 | jìde |
-| 366 | 间 | jiān |
-| 367 | 教 | jiāo |
-| 368 | 教室 | jiàoshì |
-| 369 | 介绍 | jièshào |
-| 370 | 进 | jìn |
-| 371 | 近 | jìn |
-| 372 | 进来 | jìnlái |
-| 373 | 进去 | jìnqù |
-| 374 | 经常 | jīngcháng |
-| 375 | 酒店 | jiǔdiàn |
-| 376 | 就 | jiù |
-| 377 | 咖啡 | kāfēi |
-| 378 | 开始 | kāishǐ |
-| 379 | 开学 | kāixué |
-| 380 | 考 | kǎo |
-| 381 | 考试 | kǎoshì |
-| 382 | 可能 | kěnéng |
-| 383 | 裤子 | kùzi |
-| 384 | 快 | kuài |
-| 385 | 快乐 | kuàilè |
-| 386 | 快要 | kuàiyào |
-| 387 | 篮球 | lánqiú |
-| 388 | 累 | lèi |
-| 389 | 离 | lí |
-| 390 | 里面 | lǐmiàn |
-| 391 | 楼 | lóu |
-| 392 | 路 | lù |
-| 393 | 路上 | lùshang |
-| 394 | 旅游 | lǚyóu |
-| 395 | 绿茶 | lǜchá |
-| 396 | 绿色 | lǜsè |
-| 397 | 慢 | màn |
-| 398 | 没意思 | méi yìsi |
-| 399 | 每 | měi |
-| 400 | 门 | mén |
-| 401 | 门口 | ménkǒu |
-| 402 | 门票 | ménpiào |
-| 403 | 面 | miàn |
-| 404 | 名 | míng |
-| 405 | 拿 | ná |
-| 406 | 那么 | nàme |
-| 407 | 那样 | nàyàng |
-| 408 | 奶茶 | nǎichá |
-| 409 | 奶奶 | nǎinai |
-| 410 | 男孩儿 | nánháir |
-| 411 | 鸟 | niǎo |
-| 412 | 女孩儿 | nǚháir |
-| 413 | 旁边 | pángbiān |
-| 414 | 跑 | pǎo |
-| 415 | 跑步 | pǎobù |
-| 416 | 票 | piào |
-| 417 | 妻子 | qīzi |
-| 418 | 起来 | qǐlái |
-| 419 | 前面 | qiánmiàn |
-| 420 | 晴 | qíng |
-| 421 | 球 | qiú |
-| 422 | 让 | ràng |
-| 423 | 肉 | ròu |
-| 424 | 商场 | shāngchǎng |
-| 425 | 上来 | shànglái |
-| 426 | 上面 | shàngmiàn |
-| 427 | 上去 | shàngqù |
-| 428 | 上网 | shàngwǎng |
-| 429 | 身体 | shēntǐ |
-| 430 | 生日 | shēngrì |
-| 431 | 时 | shí |
-| 432 | 事情 | shìqing |
-| 433 | 手 | shǒu |
-| 434 | 手表 | shǒubiǎo |
-| 435 | 书包 | shūbāo |
-| 436 | 舒服 | shūfu |
-| 437 | 送 | sòng |
-| 438 | 虽然 | suīrán |
-| 439 | 所以 | suǒyǐ |
-| 440 | 疼 | téng |
-| 441 | 踢 | tī |
-| 442 | 题 | tí |
-| 443 | 条 | tiáo |
-| 444 | 跳舞 | tiàowǔ |
-| 445 | 头 | tóu |
-| 446 | 外国 | wàiguó |
-| 447 | 外面 | wàimiàn |
-| 448 | 完 | wán |
-| 449 | 万 | wàn |
-| 450 | 往 | wǎng |
-| 451 | 网上 | wǎngshang |
-| 452 | 忘 | wàng |
-| 453 | 位 | wèi |
-| 454 | 为什么 | wèi shénme |
-| 455 | 希望 | xīwàng |
-| 456 | 洗 | xǐ |
-| 457 | 洗手间 | xǐshǒujiān |
-| 458 | 下来 | xiàlái |
-| 459 | 下面 | xiàmiàn |
-| 460 | 下去 | xiàqù |
-| 461 | 小孩儿 | xiǎoháir |
-| 462 | 小时候 | xiǎoshíhou |
-| 463 | 笑 | xiào |
-| 464 | 姓 | xìng |
-| 465 | 姓名 | xìngmíng |
-| 466 | 颜色 | yánsè |
-| 467 | 眼睛 | yǎnjing |
-| 468 | 药 | yào |
-| 469 | 药店 | yàodiàn |
-| 470 | 爷爷 | yéye |
-| 471 | 一会儿 | yíhuìr |
-| 472 | 已经 | yǐjīng |
-| 473 | 一起 | yìqǐ |
-| 474 | 意思 | yìsi |
-| 475 | 阴 | yīn |
-| 476 | 因为 | yīnwèi |
-| 477 | 游 | yóu |
-| 478 | 游泳 | yóuyǒng |
-| 479 | 有意思 | yǒu yìsi |
-| 480 | 有时 | yǒushí |
-| 481 | 右 | yòu |
-| 482 | 右边 | yòubian |
-| 483 | 鱼 | yú |
-| 484 | 远 | yuǎn |
-| 485 | 运动 | yùndòng |
-| 486 | 站 | zhàn |
-| 487 | 丈夫 | zhàngfu |
-| 488 | 这么 | zhème |
-| 489 | 这样 | zhèyàng |
-| 490 | 着 | zhe |
-| 491 | 正 | zhèng |
-| 492 | 周 | zhōu |
-| 493 | 准备 | zhǔnbèi |
-| 494 | 自己 | zìjǐ |
-| 495 | 走 | zǒu |
-| 496 | 走路 | zǒulù |
-| 497 | 足球 | zúqiú |
-| 498 | 最 | zuì |
-| 499 | 左 | zuǒ |
-| 500 | 左边 | zuǒbian |
+| Syllabus row | Chinese | Pinyin | First teaching target |
+| ---: | --- | --- | --- |
+| 301 | 啊 | a | [2 · task 7](../2/tasks/apologize-and-say-goodbye.yaml) |
+| 302 | 爱好 | àihào | [2 · pack 2](../2/vocab_packs/hobbies-and-opinions.yaml) |
+| 303 | 白色 | báisè | [2 · task 1](../2/tasks/describe-classmate-appearance-and-birthday.yaml) |
+| 304 | 班 | bān | [2 · task 24](../2/tasks/check-the-class-before-a-test.yaml) |
+| 305 | 帮 | bāng | [2 · task 21](../2/tasks/describe-who-does-housework.yaml) |
+| 306 | 帮忙 | bāngmáng | [2 · task 22](../2/tasks/help-with-the-washing.yaml) |
+| 307 | 包 | bāo | [2 · task 5](../2/tasks/describe-objects-and-their-condition.yaml) |
+| 308 | 本子 | běnzi | [2 · task 30](../2/tasks/look-up-a-word-without-a-notebook.yaml) |
+| 309 | 比 | bǐ | [2 · task 6](../2/tasks/compare-todays-weather.yaml) |
+| 310 | 笔 | bǐ | [2 · task 30](../2/tasks/look-up-a-word-without-a-notebook.yaml) |
+| 311 | 别¹ | bié | [2 · task 19](../2/tasks/describe-a-simple-symptom.yaml) |
+| 312 | 不错 | búcuò | [2 · task 28](../2/tasks/describe-a-workday.yaml) |
+| 313 | 不好意思 | bù hǎoyìsi | [2 · task 7](../2/tasks/apologize-and-say-goodbye.yaml) |
+| 314 | 长 | cháng | [2 · task 5](../2/tasks/describe-objects-and-their-condition.yaml) |
+| 315 | 车站 | chēzhàn | [2 · task 7](../2/tasks/apologize-and-say-goodbye.yaml) |
+| 316 | 出 | chū | [2 · task 13](../2/tasks/choose-an-entrance-and-exit.yaml) |
+| 317 | 出国 | chūguó | [2 · task 15](../2/tasks/see-a-friend-off-at-the-airport.yaml) |
+| 318 | 出来 | chūlái | [2 · task 13](../2/tasks/choose-an-entrance-and-exit.yaml) |
+| 319 | 出门 | chūmén | [2 · task 14](../2/tasks/plan-a-trip-to-the-airport.yaml) |
+| 320 | 出去 | chūqù | [2 · task 10](../2/tasks/give-street-and-doorway-directions.yaml) |
+| 321 | 床 | chuáng | [2 · pack 1](../2/vocab_packs/room-items-and-decor.yaml) |
+| 322 | 词 | cí | [2 · task 29](../2/tasks/talk-about-health-study-and-finishing-tasks.yaml) |
+| 323 | 次 | cì | [2 · task 23](../2/tasks/talk-about-a-simple-test.yaml) |
+| 324 | 从 | cóng | [2 · task 8](../2/tasks/follow-directions-between-floors.yaml) |
+| 325 | 从小 | cóngxiǎo | [2 · task 21](../2/tasks/describe-who-does-housework.yaml) |
+| 326 | 错 | cuò | [2 · task 24](../2/tasks/check-the-class-before-a-test.yaml) |
+| 327 | 打¹ | dǎ | [2 · task 25](../2/tasks/arrange-an-after-school-sport.yaml) |
+| 328 | 打车 | dǎchē | [2 · task 15](../2/tasks/see-a-friend-off-at-the-airport.yaml) |
+| 329 | 打开 | dǎkāi | [2 · task 22](../2/tasks/help-with-the-washing.yaml) |
+| 330 | 但 | dàn | [2 · task 6](../2/tasks/compare-todays-weather.yaml) |
+| 331 | 但是 | dànshì | [2 · task 6](../2/tasks/compare-todays-weather.yaml) |
+| 332 | 地 | de | [2 · task 28](../2/tasks/describe-a-workday.yaml) |
+| 333 | 得 | de | [2 · task 23](../2/tasks/talk-about-a-simple-test.yaml) |
+| 334 | 等¹ | děng | [1 · task 12](../1/tasks/apologize-and-reassure.yaml) |
+| 335 | 地铁 | dìtiě | [2 · task 14](../2/tasks/plan-a-trip-to-the-airport.yaml) |
+| 336 | 点² | diǎn | [2 · task 12](../2/tasks/describe-eating-and-drinking-habits.yaml) |
+| 337 | 懂 | dǒng | [2 · task 23](../2/tasks/talk-about-a-simple-test.yaml) |
+| 338 | 动 | dòng | [2 · pack 2](../2/vocab_packs/hobbies-and-opinions.yaml) |
+| 339 | 饭馆 | fànguǎn | [2 · task 17](../2/tasks/choose-a-restaurant-and-check-the-cost.yaml) |
+| 340 | 飞 | fēi | [2 · task 15](../2/tasks/see-a-friend-off-at-the-airport.yaml) |
+| 341 | 高 | gāo | [2 · task 1](../2/tasks/describe-classmate-appearance-and-birthday.yaml) |
+| 342 | 高中 | gāozhōng | [2 · task 24](../2/tasks/check-the-class-before-a-test.yaml) |
+| 343 | 告诉 | gàosu | [2 · task 32](../2/tasks/ask-a-name-formally.yaml) |
+| 344 | 个子 | gèzi | [2 · task 1](../2/tasks/describe-classmate-appearance-and-birthday.yaml) |
+| 345 | 跟 | gēn | [2 · task 21](../2/tasks/describe-who-does-housework.yaml) |
+| 346 | 公交车 | gōngjiāochē | [2 · task 14](../2/tasks/plan-a-trip-to-the-airport.yaml) |
+| 347 | 过 | guò | [2 · task 13](../2/tasks/choose-an-entrance-and-exit.yaml) |
+| 348 | 过来 | guòlái | [2 · task 11](../2/tasks/find-your-way-inside-a-building.yaml) |
+| 349 | 过年 | guònián | [2 · task 31](../2/tasks/share-new-year-customs.yaml) |
+| 350 | 过去¹ | guòqù | [2 · task 11](../2/tasks/find-your-way-inside-a-building.yaml) |
+| 351 | 过 | guo | [2 · task 31](../2/tasks/share-new-year-customs.yaml) |
+| 352 | 还是 | háishi | [2 · task 16](../2/tasks/choose-clothes-in-a-shop.yaml) |
+| 353 | 黑色 | hēisè | [2 · task 16](../2/tasks/choose-clothes-in-a-shop.yaml) |
+| 354 | 红茶 | hóngchá | [2 · task 17](../2/tasks/choose-a-restaurant-and-check-the-cost.yaml) |
+| 355 | 红色 | hóngsè | [2 · task 4](../2/tasks/identify-an-item-by-color-and-location.yaml) |
+| 356 | 后面 | hòumiàn | [2 · pack 1](../2/vocab_packs/room-items-and-decor.yaml) |
+| 357 | 花¹ | huā | [2 · task 17](../2/tasks/choose-a-restaurant-and-check-the-cost.yaml) |
+| 358 | 花² | huā | [2 · pack 1](../2/vocab_packs/room-items-and-decor.yaml) |
+| 359 | 画 | huà | [2 · pack 1](../2/vocab_packs/room-items-and-decor.yaml) |
+| 360 | 坏 | huài | [2 · task 5](../2/tasks/describe-objects-and-their-condition.yaml) |
+| 361 | 回来 | huílái | [2 · task 7](../2/tasks/apologize-and-say-goodbye.yaml) |
+| 362 | 回去 | huíqù | [2 · task 7](../2/tasks/apologize-and-say-goodbye.yaml) |
+| 363 | 机场 | jīchǎng | [2 · task 14](../2/tasks/plan-a-trip-to-the-airport.yaml) |
+| 364 | 机票 | jīpiào | [2 · task 27](../2/tasks/check-a-holiday-budget.yaml) |
+| 365 | 记得 | jìde | [2 · task 23](../2/tasks/talk-about-a-simple-test.yaml) |
+| 366 | 间 | jiān | [2 · task 27](../2/tasks/check-a-holiday-budget.yaml) |
+| 367 | 教 | jiāo | [2 · task 24](../2/tasks/check-the-class-before-a-test.yaml) |
+| 368 | 教室 | jiàoshì | [2 · task 25](../2/tasks/arrange-an-after-school-sport.yaml) |
+| 369 | 介绍 | jièshào | [2 · task 32](../2/tasks/ask-a-name-formally.yaml) |
+| 370 | 进 | jìn | [2 · task 13](../2/tasks/choose-an-entrance-and-exit.yaml) |
+| 371 | 进来 | jìnlái | [2 · task 13](../2/tasks/choose-an-entrance-and-exit.yaml) |
+| 372 | 进去 | jìnqù | [2 · task 13](../2/tasks/choose-an-entrance-and-exit.yaml) |
+| 373 | 近 | jìn | [2 · task 9](../2/tasks/give-a-simple-route.yaml) |
+| 374 | 经常 | jīngcháng | [2 · task 12](../2/tasks/describe-eating-and-drinking-habits.yaml) |
+| 375 | 酒店 | jiǔdiàn | [2 · task 27](../2/tasks/check-a-holiday-budget.yaml) |
+| 376 | 就 | jiù | [2 · task 3](../2/tasks/coordinate-an-upcoming-trip.yaml) |
+| 377 | 咖啡 | kāfēi | [2 · task 12](../2/tasks/describe-eating-and-drinking-habits.yaml) |
+| 378 | 开始 | kāishǐ | [2 · task 2](../2/tasks/explain-a-schedule-change.yaml) |
+| 379 | 开学 | kāixué | [2 · task 25](../2/tasks/arrange-an-after-school-sport.yaml) |
+| 380 | 考 | kǎo | [2 · task 23](../2/tasks/talk-about-a-simple-test.yaml) |
+| 381 | 考试 | kǎoshì | [2 · task 23](../2/tasks/talk-about-a-simple-test.yaml) |
+| 382 | 可能 | kěnéng | [2 · task 2](../2/tasks/explain-a-schedule-change.yaml) |
+| 383 | 裤子 | kùzi | [2 · task 1](../2/tasks/describe-classmate-appearance-and-birthday.yaml) |
+| 384 | 快 | kuài | [2 · task 28](../2/tasks/describe-a-workday.yaml) |
+| 385 | 快乐 | kuàilè | [2 · task 31](../2/tasks/share-new-year-customs.yaml) |
+| 386 | 快要 | kuàiyào | [2 · task 3](../2/tasks/coordinate-an-upcoming-trip.yaml) |
+| 387 | 篮球 | lánqiú | [2 · task 25](../2/tasks/arrange-an-after-school-sport.yaml) |
+| 388 | 累 | lèi | [2 · task 28](../2/tasks/describe-a-workday.yaml) |
+| 389 | 离 | lí | [2 · task 9](../2/tasks/give-a-simple-route.yaml) |
+| 390 | 里面 | lǐmiàn | [2 · pack 1](../2/vocab_packs/room-items-and-decor.yaml) |
+| 391 | 楼 | lóu | [2 · task 11](../2/tasks/find-your-way-inside-a-building.yaml) |
+| 392 | 路 | lù | [2 · task 10](../2/tasks/give-street-and-doorway-directions.yaml) |
+| 393 | 路上 | lùshang | [2 · task 10](../2/tasks/give-street-and-doorway-directions.yaml) |
+| 394 | 旅游 | lǚyóu | [2 · task 14](../2/tasks/plan-a-trip-to-the-airport.yaml) |
+| 395 | 绿茶 | lǜchá | [2 · task 17](../2/tasks/choose-a-restaurant-and-check-the-cost.yaml) |
+| 396 | 绿色 | lǜsè | [2 · task 16](../2/tasks/choose-clothes-in-a-shop.yaml) |
+| 397 | 慢 | màn | [2 · task 28](../2/tasks/describe-a-workday.yaml) |
+| 398 | 没意思 | méi yìsi | [2 · pack 2](../2/vocab_packs/hobbies-and-opinions.yaml) |
+| 399 | 每 | měi | [2 · task 12](../2/tasks/describe-eating-and-drinking-habits.yaml) |
+| 400 | 门 | mén | [2 · task 10](../2/tasks/give-street-and-doorway-directions.yaml) |
+| 401 | 门口 | ménkǒu | [2 · task 10](../2/tasks/give-street-and-doorway-directions.yaml) |
+| 402 | 门票 | ménpiào | [2 · task 27](../2/tasks/check-a-holiday-budget.yaml) |
+| 403 | 面¹ | miàn | [2 · task 5](../2/tasks/describe-objects-and-their-condition.yaml) |
+| 404 | 名 | míng | [2 · task 32](../2/tasks/ask-a-name-formally.yaml) |
+| 405 | 拿 | ná | [2 · task 18](../2/tasks/arrange-a-purchase-pickup.yaml) |
+| 406 | 那么 | nàme | [2 · task 18](../2/tasks/arrange-a-purchase-pickup.yaml) |
+| 407 | 那样 | nàyàng | [2 · task 18](../2/tasks/arrange-a-purchase-pickup.yaml) |
+| 408 | 奶茶 | nǎichá | [2 · task 12](../2/tasks/describe-eating-and-drinking-habits.yaml) |
+| 409 | 奶奶 | nǎinai | [2 · task 21](../2/tasks/describe-who-does-housework.yaml) |
+| 410 | 男孩儿 | nánháir | [2 · task 26](../2/tasks/recognize-a-friend-in-a-photo.yaml) |
+| 411 | 鸟 | niǎo | [2 · pack 1](../2/vocab_packs/room-items-and-decor.yaml) |
+| 412 | 女孩儿 | nǚháir | [2 · task 26](../2/tasks/recognize-a-friend-in-a-photo.yaml) |
+| 413 | 旁边 | pángbiān | [2 · task 5](../2/tasks/describe-objects-and-their-condition.yaml) |
+| 414 | 跑 | pǎo | [2 · pack 3](../2/vocab_packs/sports-movement-and-standing.yaml) |
+| 415 | 跑步 | pǎobù | [2 · task 20](../2/tasks/arrange-a-weekend-activity.yaml) |
+| 416 | 票 | piào | [2 · task 14](../2/tasks/plan-a-trip-to-the-airport.yaml) |
+| 417 | 妻子 | qīzi | [2 · task 21](../2/tasks/describe-who-does-housework.yaml) |
+| 418 | 起来 | qǐlái | [2 · pack 3](../2/vocab_packs/sports-movement-and-standing.yaml) |
+| 419 | 前面 | qiánmiàn | [2 · task 9](../2/tasks/give-a-simple-route.yaml) |
+| 420 | 晴 | qíng | [2 · task 6](../2/tasks/compare-todays-weather.yaml) |
+| 421 | 球 | qiú | [2 · pack 3](../2/vocab_packs/sports-movement-and-standing.yaml) |
+| 422 | 让 | ràng | [2 · task 19](../2/tasks/describe-a-simple-symptom.yaml) |
+| 423 | 肉 | ròu | [2 · task 12](../2/tasks/describe-eating-and-drinking-habits.yaml) |
+| 424 | 商场 | shāngchǎng | [2 · task 16](../2/tasks/choose-clothes-in-a-shop.yaml) |
+| 425 | 上来 | shànglái | [2 · task 8](../2/tasks/follow-directions-between-floors.yaml) |
+| 426 | 上面 | shàngmiàn | [2 · task 5](../2/tasks/describe-objects-and-their-condition.yaml) |
+| 427 | 上去 | shàngqù | [2 · task 8](../2/tasks/follow-directions-between-floors.yaml) |
+| 428 | 上网 | shàngwǎng | [2 · task 30](../2/tasks/look-up-a-word-without-a-notebook.yaml) |
+| 429 | 身体 | shēntǐ | [2 · task 29](../2/tasks/talk-about-health-study-and-finishing-tasks.yaml) |
+| 430 | 生日 | shēngrì | [2 · task 1](../2/tasks/describe-classmate-appearance-and-birthday.yaml) |
+| 431 | 时 | shí | [2 · task 3](../2/tasks/coordinate-an-upcoming-trip.yaml) |
+| 432 | 事情 | shìqing | [2 · task 3](../2/tasks/coordinate-an-upcoming-trip.yaml) |
+| 433 | 手 | shǒu | [2 · pack 2](../2/vocab_packs/hobbies-and-opinions.yaml) |
+| 434 | 手表 | shǒubiǎo | [2 · task 16](../2/tasks/choose-clothes-in-a-shop.yaml) |
+| 435 | 书包 | shūbāo | [2 · task 30](../2/tasks/look-up-a-word-without-a-notebook.yaml) |
+| 436 | 舒服 | shūfu | [2 · task 6](../2/tasks/compare-todays-weather.yaml) |
+| 437 | 送 | sòng | [2 · task 7](../2/tasks/apologize-and-say-goodbye.yaml) |
+| 438 | 虽然 | suīrán | [2 · task 6](../2/tasks/compare-todays-weather.yaml) |
+| 439 | 所以 | suǒyǐ | [2 · task 2](../2/tasks/explain-a-schedule-change.yaml) |
+| 440 | 疼 | téng | [2 · task 19](../2/tasks/describe-a-simple-symptom.yaml) |
+| 441 | 踢 | tī | [2 · task 25](../2/tasks/arrange-an-after-school-sport.yaml) |
+| 442 | 题 | tí | [2 · task 23](../2/tasks/talk-about-a-simple-test.yaml) |
+| 443 | 条 | tiáo | [2 · task 4](../2/tasks/identify-an-item-by-color-and-location.yaml) |
+| 444 | 跳舞 | tiàowǔ | [2 · task 20](../2/tasks/arrange-a-weekend-activity.yaml) |
+| 445 | 头 | tóu | [2 · task 19](../2/tasks/describe-a-simple-symptom.yaml) |
+| 446 | 外国 | wàiguó | [2 · task 15](../2/tasks/see-a-friend-off-at-the-airport.yaml) |
+| 447 | 外面 | wàimiàn | [1 · task 19](../1/tasks/qualify-and-contrast-temperatures.yaml) |
+| 448 | 完 | wán | [2 · task 29](../2/tasks/talk-about-health-study-and-finishing-tasks.yaml) |
+| 449 | 万 | wàn | [2 · task 27](../2/tasks/check-a-holiday-budget.yaml) |
+| 450 | 网上 | wǎngshang | [2 · task 30](../2/tasks/look-up-a-word-without-a-notebook.yaml) |
+| 451 | 往 | wǎng | [2 · task 9](../2/tasks/give-a-simple-route.yaml) |
+| 452 | 忘 | wàng | [2 · task 29](../2/tasks/talk-about-health-study-and-finishing-tasks.yaml) |
+| 453 | 为什么 | wèi shénme | [2 · task 2](../2/tasks/explain-a-schedule-change.yaml) |
+| 454 | 位 | wèi | [2 · task 32](../2/tasks/ask-a-name-formally.yaml) |
+| 455 | 希望 | xīwàng | [2 · task 20](../2/tasks/arrange-a-weekend-activity.yaml) |
+| 456 | 洗 | xǐ | [2 · task 22](../2/tasks/help-with-the-washing.yaml) |
+| 457 | 洗手间 | xǐshǒujiān | [2 · task 11](../2/tasks/find-your-way-inside-a-building.yaml) |
+| 458 | 下来 | xiàlái | [2 · task 8](../2/tasks/follow-directions-between-floors.yaml) |
+| 459 | 下面 | xiàmiàn | [2 · pack 1](../2/vocab_packs/room-items-and-decor.yaml) |
+| 460 | 下去 | xiàqù | [2 · task 8](../2/tasks/follow-directions-between-floors.yaml) |
+| 461 | 小孩儿 | xiǎoháir | [2 · task 26](../2/tasks/recognize-a-friend-in-a-photo.yaml) |
+| 462 | 小时候 | xiǎoshíhou | [2 · task 26](../2/tasks/recognize-a-friend-in-a-photo.yaml) |
+| 463 | 笑 | xiào | [2 · task 26](../2/tasks/recognize-a-friend-in-a-photo.yaml) |
+| 464 | 姓 | xìng | [2 · task 32](../2/tasks/ask-a-name-formally.yaml) |
+| 465 | 姓名 | xìngmíng | [2 · task 32](../2/tasks/ask-a-name-formally.yaml) |
+| 466 | 颜色 | yánsè | [2 · task 4](../2/tasks/identify-an-item-by-color-and-location.yaml) |
+| 467 | 眼睛 | yǎnjing | [2 · task 29](../2/tasks/talk-about-health-study-and-finishing-tasks.yaml) |
+| 468 | 药 | yào | [2 · task 19](../2/tasks/describe-a-simple-symptom.yaml) |
+| 469 | 药店 | yàodiàn | [2 · task 19](../2/tasks/describe-a-simple-symptom.yaml) |
+| 470 | 爷爷 | yéye | [2 · task 21](../2/tasks/describe-who-does-housework.yaml) |
+| 471 | 一会儿 | yíhuìr | [2 · pack 3](../2/vocab_packs/sports-movement-and-standing.yaml) |
+| 472 | 一起 | yìqǐ | [2 · task 20](../2/tasks/arrange-a-weekend-activity.yaml) |
+| 473 | 已经 | yǐjīng | [2 · task 2](../2/tasks/explain-a-schedule-change.yaml) |
+| 474 | 意思 | yìsi | [2 · task 29](../2/tasks/talk-about-health-study-and-finishing-tasks.yaml) |
+| 475 | 因为 | yīnwèi | [2 · task 2](../2/tasks/explain-a-schedule-change.yaml) |
+| 476 | 阴 | yīn | [2 · task 6](../2/tasks/compare-todays-weather.yaml) |
+| 477 | 游 | yóu | [2 · pack 3](../2/vocab_packs/sports-movement-and-standing.yaml) |
+| 478 | 游泳 | yóuyǒng | [2 · task 20](../2/tasks/arrange-a-weekend-activity.yaml) |
+| 479 | 有时 | yǒushí | [2 · task 17](../2/tasks/choose-a-restaurant-and-check-the-cost.yaml) |
+| 480 | 有意思 | yǒu yìsi | [2 · pack 2](../2/vocab_packs/hobbies-and-opinions.yaml) |
+| 481 | 右 | yòu | [2 · task 10](../2/tasks/give-street-and-doorway-directions.yaml) |
+| 482 | 右边 | yòubian | [2 · task 11](../2/tasks/find-your-way-inside-a-building.yaml) |
+| 483 | 鱼 | yú | [2 · task 12](../2/tasks/describe-eating-and-drinking-habits.yaml) |
+| 484 | 远 | yuǎn | [2 · task 9](../2/tasks/give-a-simple-route.yaml) |
+| 485 | 运动 | yùndòng | [2 · task 20](../2/tasks/arrange-a-weekend-activity.yaml) |
+| 486 | 站¹ | zhàn | [2 · task 14](../2/tasks/plan-a-trip-to-the-airport.yaml) |
+| 487 | 丈夫 | zhàngfu | [2 · task 21](../2/tasks/describe-who-does-housework.yaml) |
+| 488 | 这么 | zhème | [2 · task 18](../2/tasks/arrange-a-purchase-pickup.yaml) |
+| 489 | 这样 | zhèyàng | [2 · task 18](../2/tasks/arrange-a-purchase-pickup.yaml) |
+| 490 | 着 | zhe | [2 · task 4](../2/tasks/identify-an-item-by-color-and-location.yaml) |
+| 491 | 正 | zhèng | [2 · task 28](../2/tasks/describe-a-workday.yaml) |
+| 492 | 周 | zhōu | [2 · task 3](../2/tasks/coordinate-an-upcoming-trip.yaml) |
+| 493 | 准备 | zhǔnbèi | [2 · task 3](../2/tasks/coordinate-an-upcoming-trip.yaml) |
+| 494 | 自己 | zìjǐ | [2 · task 19](../2/tasks/describe-a-simple-symptom.yaml) |
+| 495 | 走 | zǒu | [1 · task 36](../1/tasks/seek-basic-medical-care.yaml) |
+| 496 | 走路 | zǒulù | [2 · task 10](../2/tasks/give-street-and-doorway-directions.yaml) |
+| 497 | 足球 | zúqiú | [2 · task 25](../2/tasks/arrange-an-after-school-sport.yaml) |
+| 498 | 最 | zuì | [2 · task 16](../2/tasks/choose-clothes-in-a-shop.yaml) |
+| 499 | 左 | zuǒ | [2 · task 11](../2/tasks/find-your-way-inside-a-building.yaml) |
+| 500 | 左边 | zuǒbian | [2 · task 11](../2/tasks/find-your-way-inside-a-building.yaml) |

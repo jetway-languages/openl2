@@ -1,511 +1,513 @@
-# HSK 3.0 Level 3 Vocabulary
+# HSK 3 vocabulary
 
-Official November 2025 syllabus: **500 words introduced at Level 3; 1,000 cumulative**.
+The [November 2025 syllabus](../README.md#source) lists 500 new entries at Level 3.
+493 have a primary target here and 7 appear at an earlier level.
+Links show the level and the position in the [task sequence](tasks.yaml) or
+[pack list](vocab_packs.yaml). 105 matches rely on vocabulary packs.
+A small raised number distinguishes entries with the same written form.
 
-Source: [HSK考试大纲（2025年11月）](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf)
+Use the link to check the sense and the practice prompt. A word may occur
+in an earlier example, and some entries are taught as part of a longer expression.
 
-This is a level-exclusive reference. The course inventory is shared across
-levels; authored task targets determine what is taught and scheduled.
-
-| Official no. | Chinese | Pinyin |
-|---:|---|---|
-| 501 | 阿姨 | āyí |
-| 502 | 矮 | ǎi |
-| 503 | 爱人 | àiren |
-| 504 | 安静 | ānjìng |
-| 505 | 安全 | ānquán |
-| 506 | 把 | bǎ |
-| 507 | 搬 | bān |
-| 508 | 班级 | bānjí |
-| 509 | 搬家 | bānjiā |
-| 510 | 办 | bàn |
-| 511 | 办法 | bànfǎ |
-| 512 | 办公室 | bàngōngshì |
-| 513 | 半天 | bàntiān |
-| 514 | 帮助 | bāngzhù |
-| 515 | 饱 | bǎo |
-| 516 | 报纸 | bàozhǐ |
-| 517 | 北 | běi |
-| 518 | 北方 | běifāng |
-| 519 | 被 | bèi |
-| 520 | 笔记 | bǐjì |
-| 521 | 比较 | bǐjiào |
-| 522 | 笔记本 | bǐjìběn |
-| 523 | 比如 | bǐrú |
-| 524 | 比赛 | bǐsài |
-| 525 | 必须 | bìxū |
-| 526 | 变 | biàn |
-| 527 | 遍 | biàn |
-| 528 | 变成 | biànchéng |
-| 529 | 变化 | biànhuà |
-| 530 | 表演 | biǎoyǎn |
-| 531 | 别的 | biéde |
-| 532 | 别人 | biérén |
-| 533 | 宾馆 | bīnguǎn |
-| 534 | 冰 | bīng |
-| 535 | 冰激凌 | bīngjīlíng |
-| 536 | 冰箱 | bīngxiāng |
-| 537 | 病人 | bìngrén |
-| 538 | 不但 | búdàn |
-| 539 | 不见 | bújiàn |
-| 540 | 不用 | búyòng |
-| 541 | 不同 | bù tóng |
-| 542 | 不久 | bùjiǔ |
-| 543 | 不行 | bùxíng |
-| 544 | 才 | cái |
-| 545 | 菜单 | càidān |
-| 546 | 参加 | cānjiā |
-| 547 | 草 | cǎo |
-| 548 | 草地 | cǎodì |
-| 549 | 层 | céng |
-| 550 | 查 | chá |
-| 551 | 差 | chà |
-| 552 | 差不多 | chàbuduō |
-| 553 | 尝 | cháng |
-| 554 | 常 | cháng |
-| 555 | 常见 | cháng jiàn |
-| 556 | 常用 | cháng yòng |
-| 557 | 常常 | chángcháng |
-| 558 | 衬衫 | chènshān |
-| 559 | 成绩 | chéngjì |
-| 560 | 城市 | chéngshì |
-| 561 | 迟到 | chídào |
-| 562 | 出发 | chūfā |
-| 563 | 出生 | chūshēng |
-| 564 | 出院 | chūyuàn |
-| 565 | 初中 | chūzhōng |
-| 566 | 除了 | chúle |
-| 567 | 船 | chuán |
-| 568 | 春天 | chūntiān |
-| 569 | 词典 | cídiǎn |
-| 570 | 聪明 | cōngmíng |
-| 571 | 打扫 | dǎsǎo |
-| 572 | 打算 | dǎsuàn |
-| 573 | 大概 | dàgài |
-| 574 | 大人 | dàren |
-| 575 | 大小 | dàxiǎo |
-| 576 | 大熊猫 | dàxióngmāo |
-| 577 | 大衣 | dàyī |
-| 578 | 带 | dài |
-| 579 | 担心 | dānxīn |
-| 580 | 蛋糕 | dàngāo |
-| 581 | 当然 | dāngrán |
-| 582 | 到处 | dàochù |
-| 583 | 得 | dé |
-| 584 | 得到 | dédào |
-| 585 | 得分 | défēn |
-| 586 | 的话 | dehuà |
-| 587 | 得 | děi |
-| 588 | 灯 | dēng |
-| 589 | 地 | dì |
-| 590 | 地点 | dìdiǎn |
-| 591 | 地方 | dìfang |
-| 592 | 地图 | dìtú |
-| 593 | 电 | diàn |
-| 594 | 电梯 | diàntī |
-| 595 | 电子书 | diànzǐshū |
-| 596 | 丢 | diū |
-| 597 | 东 | dōng |
-| 598 | 东北 | dōngběi |
-| 599 | 东方 | dōngfāng |
-| 600 | 东南 | dōngnán |
-| 601 | 冬天 | dōngtiān |
-| 602 | 懂得 | dǒngde |
-| 603 | 动物 | dòngwù |
-| 604 | 动物园 | dòngwùyuán |
-| 605 | 短 | duǎn |
-| 606 | 短裤 | duǎnkù |
-| 607 | 段 | duàn |
-| 608 | 锻炼 | duànliàn |
-| 609 | 对话 | duìhuà |
-| 610 | 饿 | è |
-| 611 | 而且 | érqiě |
-| 612 | 耳朵 | ěrduo |
-| 613 | 耳机 | ěrjī |
-| 614 | 发 | fā |
-| 615 | 发烧 | fāshāo |
-| 616 | 发生 | fāshēng |
-| 617 | 发现 | fāxiàn |
-| 618 | 发展 | fāzhǎn |
-| 619 | 方便 | fāngbiàn |
-| 620 | 方便面 | fāngbiànmiàn |
-| 621 | 方法 | fāngfǎ |
-| 622 | 方向 | fāngxiàng |
-| 623 | 房子 | fángzi |
-| 624 | 放 | fàng |
-| 625 | 放假 | fàngjià |
-| 626 | 放心 | fàngxīn |
-| 627 | 放学 | fàngxué |
-| 628 | 分开 | fēnkāi |
-| 629 | 风 | fēng |
-| 630 | 封 | fēng |
-| 631 | 夫妻 | fūqī |
-| 632 | 服务 | fúwù |
-| 633 | 附近 | fùjìn |
-| 634 | 复习 | fùxí |
-| 635 | 该 | gāi |
-| 636 | 干净 | gānjìng |
-| 637 | 感兴趣 | gǎn xìngqù |
-| 638 | 感到 | gǎndào |
-| 639 | 感冒 | gǎnmào |
-| 640 | 干 | gàn |
-| 641 | 刚 | gāng |
-| 642 | 刚才 | gāngcái |
-| 643 | 刚刚 | gānggāng |
-| 644 | 高铁 | gāotiě |
-| 645 | 根据 | gēnjù |
-| 646 | 更 | gèng |
-| 647 | 公斤 | gōngjīn |
-| 648 | 公园 | gōngyuán |
-| 649 | 工作日 | gōngzuòrì |
-| 650 | 故事 | gùshi |
-| 651 | 刮 | guā |
-| 652 | 关 | guān |
-| 653 | 关机 | guānjī |
-| 654 | 关系 | guānxì |
-| 655 | 关心 | guānxīn |
-| 656 | 关于 | guānyú |
-| 657 | 关注 | guānzhù |
-| 658 | 国家 | guójiā |
-| 659 | 过节 | guòjié |
-| 660 | 过去 | guòqù |
-| 661 | 海 | hǎi |
-| 662 | 害怕 | hàipà |
-| 663 | 好多 | hǎoduō |
-| 664 | 好久 | hǎojiǔ |
-| 665 | 好像 | hǎoxiàng |
-| 666 | 号码 | hàomǎ |
-| 667 | 河 | hé |
-| 668 | 合适 | héshì |
-| 669 | 黑板 | hēibǎn |
-| 670 | 红绿灯 | hóng-lǜdēng |
-| 671 | 后来 | hòulái |
-| 672 | 后年 | hòunián |
-| 673 | 后天 | hòutiān |
-| 674 | 护照 | hùzhào |
-| 675 | 花园 | huāyuán |
-| 676 | 画家 | huàjiā |
-| 677 | 欢迎 | huānyíng |
-| 678 | 还 | huán |
-| 679 | 环境 | huánjìng |
-| 680 | 换 | huàn |
-| 681 | 黄色 | huángsè |
-| 682 | 回答 | huídá |
-| 683 | 会 | huì |
-| 684 | 会议 | huìyì |
-| 685 | 或 | huò |
-| 686 | 或者 | huòzhě |
-| 687 | 鸡 | jī |
-| 688 | 几乎 | jīhū |
-| 689 | 机会 | jīhuì |
-| 690 | 极 | jí |
-| 691 | 急 | jí |
-| 692 | 记 | jì |
-| 693 | 季 | jì |
-| 694 | 季节 | jìjié |
-| 695 | 加 | jiā |
-| 696 | 假期 | jiàqī |
-| 697 | 坚持 | jiānchí |
-| 698 | 检查 | jiǎnchá |
-| 699 | 简单 | jiǎndān |
-| 700 | 检票 | jiǎnpiào |
-| 701 | 健康 | jiànkāng |
-| 702 | 见面 | jiànmiàn |
-| 703 | 讲 | jiǎng |
-| 704 | 角 | jiǎo |
-| 705 | 脚 | jiǎo |
-| 706 | 接 | jiē |
-| 707 | 街 | jiē |
-| 708 | 节 | jié |
-| 709 | 结婚 | jiéhūn |
-| 710 | 节目 | jiémù |
-| 711 | 节日 | jiérì |
-| 712 | 结束 | jiéshù |
-| 713 | 解决 | jiějué |
-| 714 | 姐妹 | jiěmèi |
-| 715 | 借 | jiè |
-| 716 | 斤 | jīn |
-| 717 | 经过 | jīngguò |
-| 718 | 经理 | jīnglǐ |
-| 719 | 久 | jiǔ |
-| 720 | 酒 | jiǔ |
-| 721 | 旧 | jiù |
-| 722 | 句 | jù |
-| 723 | 句子 | jùzi |
-| 724 | 决定 | juédìng |
-| 725 | 卡 | kǎ |
-| 726 | 开花 | kāihuā |
-| 727 | 开会 | kāihuì |
-| 728 | 开机 | kāijī |
-| 729 | 开心 | kāixīn |
-| 730 | 看来 | kànlái |
-| 731 | 可 | kě |
-| 732 | 渴 | kě |
-| 733 | 可爱 | kě’ài |
-| 734 | 可是 | kěshì |
-| 735 | 刻 | kè |
-| 736 | 课本 | kèběn |
-| 737 | 客人 | kèrén |
-| 738 | 课文 | kèwén |
-| 739 | 空调 | kōngtiáo |
-| 740 | 哭 | kū |
-| 741 | 筷子 | kuàizi |
-| 742 | 矿泉水 | kuàngquánshuǐ |
-| 743 | 来自 | láizì |
-| 744 | 蓝 | lán |
-| 745 | 老 | lǎo |
-| 746 | 老人 | lǎorén |
-| 747 | 离开 | líkāi |
-| 748 | 礼物 | lǐwù |
-| 749 | 历史 | lìshǐ |
-| 750 | 脸 | liǎn |
-| 751 | 练 | liàn |
-| 752 | 练习 | liànxí |
-| 753 | 凉快 | liángkuai |
-| 754 | 辆 | liàng |
-| 755 | 聊 | liáo |
-| 756 | 聊天儿 | liáotiānr |
-| 757 | 了解 | liǎojiě |
-| 758 | 邻居 | línjū |
-| 759 | 留学 | liúxué |
-| 760 | 留学生 | liúxuéshēng |
-| 761 | 楼梯 | lóutī |
-| 762 | 路边 | lùbiān |
-| 763 | 路口 | lùkǒu |
-| 764 | 马 | mǎ |
-| 765 | 马路 | mǎlù |
-| 766 | 马上 | mǎshàng |
-| 767 | 满意 | mǎnyì |
-| 768 | 毛 | máo |
-| 769 | 米 | mǐ |
-| 770 | 面前 | miànqián |
-| 771 | 明白 | míngbai |
-| 772 | 名单 | míngdān |
-| 773 | 名人 | míngrén |
-| 774 | 南 | nán |
-| 775 | 难 | nán |
-| 776 | 南方 | nánfāng |
-| 777 | 难过 | nánguò |
-| 778 | 难看 | nánkàn |
-| 779 | 男人 | nánrén |
-| 780 | 男生 | nánshēng |
-| 781 | 难题 | nántí |
-| 782 | 难听 | nántīng |
-| 783 | 年级 | niánjí |
-| 784 | 年轻 | niánqīng |
-| 785 | 牛 | niú |
-| 786 | 努力 | nǔlì |
-| 787 | 女人 | nǚrén |
-| 788 | 女生 | nǚshēng |
-| 789 | 爬 | pá |
-| 790 | 怕 | pà |
-| 791 | 拍照 | pāizhào |
-| 792 | 盘子 | pánzi |
-| 793 | 胖 | pàng |
-| 794 | 啤酒 | píjiǔ |
-| 795 | 平时 | píngshí |
-| 796 | 瓶子 | píngzi |
-| 797 | 骑 | qí |
-| 798 | 奇怪 | qíguài |
-| 799 | 其实 | qíshí |
-| 800 | 其他 | qítā |
-| 801 | 起 | qǐ |
-| 802 | 起飞 | qǐfēi |
-| 803 | 汽车 | qìchē |
-| 804 | 铅笔 | qiānbǐ |
-| 805 | 前年 | qiánnián |
-| 806 | 前天 | qiántiān |
-| 807 | 清楚 | qīngchu |
-| 808 | 请假 | qǐngjià |
-| 809 | 请客 | qǐngkè |
-| 810 | 秋天 | qiūtiān |
-| 811 | 球场 | qiúchǎng |
-| 812 | 裙子 | qúnzi |
-| 813 | 然后 | ránhòu |
-| 814 | 热情 | rèqíng |
-| 815 | 认得 | rènde |
-| 816 | 认为 | rènwéi |
-| 817 | 认真 | rènzhēn |
-| 818 | 容易 | róngyì |
-| 819 | 如果 | rúguǒ |
-| 820 | 伞 | sǎn |
-| 821 | 扫 | sǎo |
-| 822 | 沙发 | shāfā |
-| 823 | 山 | shān |
-| 824 | 上衣 | shàngyī |
-| 825 | 勺子 | sháozi |
-| 826 | 身边 | shēnbiān |
-| 827 | 身高 | shēngāo |
-| 828 | 声 | shēng |
-| 829 | 生活 | shēnghuó |
-| 830 | 生气 | shēngqì |
-| 831 | 声音 | shēngyīn |
-| 832 | 市 | shì |
-| 833 | 试 | shì |
-| 834 | 室 | shì |
-| 835 | 世界 | shìjiè |
-| 836 | 收 | shōu |
-| 837 | 收到 | shōudào |
-| 838 | 受 | shòu |
-| 839 | 瘦 | shòu |
-| 840 | 受到 | shòudào |
-| 841 | 叔叔 | shūshu |
-| 842 | 树 | shù |
-| 843 | 数学 | shùxué |
-| 844 | 刷 | shuā |
-| 845 | 双 | shuāng |
-| 846 | 水平 | shuǐpíng |
-| 847 | 司机 | sījī |
-| 848 | 四季 | sìjì |
-| 849 | 太阳 | tàiyáng |
-| 850 | 糖 | táng |
-| 851 | 特别 | tèbié |
-| 852 | 提高 | tígāo |
-| 853 | 体育 | tǐyù |
-| 854 | 体育馆 | tǐyùguǎn |
-| 855 | 甜 | tián |
-| 856 | 跳 | tiào |
-| 857 | 听说 | tīngshuō |
-| 858 | 挺 | tǐng |
-| 859 | 同事 | tóngshì |
-| 860 | 同意 | tóngyì |
-| 861 | 头发 | tóufa |
-| 862 | 突然 | tūrán |
-| 863 | 图书馆 | túshūguǎn |
-| 864 | 腿 | tuǐ |
-| 865 | 外地 | wàidì |
-| 866 | 外卖 | wàimài |
-| 867 | 外语 | wàiyǔ |
-| 868 | 完成 | wánchéng |
-| 869 | 碗 | wǎn |
-| 870 | 晚点 | wǎndiǎn |
-| 871 | 晚会 | wǎnhuì |
-| 872 | 网球 | wǎngqiú |
-| 873 | 网站 | wǎngzhàn |
-| 874 | 忘记 | wàngjì |
-| 875 | 为 | wèi |
-| 876 | 为了 | wèile |
-| 877 | 卫生间 | wèishēngjiān |
-| 878 | 文化 | wénhuà |
-| 879 | 屋子 | wūzi |
-| 880 | 西 | xī |
-| 881 | 西北 | xīběi |
-| 882 | 西方 | xīfāng |
-| 883 | 西瓜 | xīguā |
-| 884 | 西南 | xīnán |
-| 885 | 习惯 | xíguàn |
-| 886 | 喜爱 | xǐ’ài |
-| 887 | 洗衣机 | xǐyījī |
-| 888 | 洗澡 | xǐzǎo |
-| 889 | 夏天 | xiàtiān |
-| 890 | 先 | xiān |
-| 891 | 香蕉 | xiāngjiāo |
-| 892 | 相信 | xiāngxìn |
-| 893 | 箱子 | xiāngzi |
-| 894 | 向 | xiàng |
-| 895 | 像 | xiàng |
-| 896 | 相机 | xiàngjī |
-| 897 | 小区 | xiǎoqū |
-| 898 | 小心 | xiǎoxīn |
-| 899 | 校园 | xiàoyuán |
-| 900 | 校长 | xiàozhǎng |
-| 901 | 鞋 | xié |
-| 902 | 心里 | xīnlǐ |
-| 903 | 新年 | xīnnián |
-| 904 | 新闻 | xīnwén |
-| 905 | 新鲜 | xīnxiān |
-| 906 | 信 | xìn |
-| 907 | 信用卡 | xìnyòngkǎ |
-| 908 | 行 | xíng |
-| 909 | 行李 | xíngli |
-| 910 | 兴趣 | xìngqù |
-| 911 | 休假 | xiūjià |
-| 912 | 需要 | xūyào |
-| 913 | 选 | xuǎn |
-| 914 | 选择 | xuǎnzé |
-| 915 | 学期 | xuéqī |
-| 916 | 牙 | yá |
-| 917 | 牙刷 | yáshuā |
-| 918 | 羊 | yáng |
-| 919 | 养 | yǎng |
-| 920 | 要求 | yāoqiú |
-| 921 | 页 | yè |
-| 922 | 一定 | yídìng |
-| 923 | 一共 | yígòng |
-| 924 | 一块儿 | yíkuàir |
-| 925 | 一样 | yíyàng |
-| 926 | 以后 | yǐhòu |
-| 927 | 以前 | yǐqián |
-| 928 | 以上 | yǐshàng |
-| 929 | 以外 | yǐwài |
-| 930 | 以为 | yǐwéi |
-| 931 | 以下 | yǐxià |
-| 932 | 一般 | yìbān |
-| 933 | 一边 | yìbiān |
-| 934 | 一直 | yìzhí |
-| 935 | 音乐 | yīnyuè |
-| 936 | 银行 | yínháng |
-| 937 | 银行卡 | yínhángkǎ |
-| 938 | 饮料 | yǐnliào |
-| 939 | 应该 | yīnggāi |
-| 940 | 影响 | yǐngxiǎng |
-| 941 | 用 | yòng |
-| 942 | 邮件 | yóujiàn |
-| 943 | 游客 | yóukè |
-| 944 | 游戏 | yóuxì |
-| 945 | 邮箱 | yóuxiāng |
-| 946 | 有关 | yǒuguān |
-| 947 | 有名 | yǒumíng |
-| 948 | 有用 | yǒuyòng |
-| 949 | 又 | yòu |
-| 950 | 羽毛球 | yǔmáoqiú |
-| 951 | 语言 | yǔyán |
-| 952 | 雨衣 | yǔyī |
-| 953 | 遇到 | yùdào |
-| 954 | 遇见 | yùjiàn |
-| 955 | 园 | yuán |
-| 956 | 员 | yuán |
-| 957 | 愿意 | yuànyì |
-| 958 | 越 | yuè |
-| 959 | 月亮 | yuèliang |
-| 960 | 运动会 | yùndònghuì |
-| 961 | 运动员 | yùndòngyuán |
-| 962 | 咱们 | zánmen |
-| 963 | 脏 | zāng |
-| 964 | 怎么办 | zěnme bàn |
-| 965 | 怎样 | zěnyàng |
-| 966 | 站 | zhàn |
-| 967 | 张 | zhāng |
-| 968 | 长 | zhǎng |
-| 969 | 着急 | zháojí |
-| 970 | 照 | zhào |
-| 971 | 照顾 | zhàogù |
-| 972 | 照片 | zhàopiàn |
-| 973 | 照相 | zhàoxiàng |
-| 974 | 直到 | zhídào |
-| 975 | 只 | zhǐ |
-| 976 | 纸 | zhǐ |
-| 977 | 只能 | zhǐ néng |
-| 978 | 只是 | zhǐshì |
-| 979 | 只要 | zhǐyào |
-| 980 | 只有 | zhǐyǒu |
-| 981 | 中 | zhōng |
-| 982 | 中间 | zhōngjiān |
-| 983 | 终于 | zhōngyú |
-| 984 | 种 | zhǒng |
-| 985 | 重要 | zhòngyào |
-| 986 | 周末 | zhōumò |
-| 987 | 主要 | zhǔyào |
-| 988 | 注意 | zhùyì |
-| 989 | 住院 | zhùyuàn |
-| 990 | 字典 | zìdiǎn |
-| 991 | 自行车 | zìxíngchē |
-| 992 | 子 | zi |
-| 993 | 总 | zǒng |
-| 994 | 总是 | zǒngshì |
-| 995 | 嘴 | zuǐ |
-| 996 | 最好 | zuìhǎo |
-| 997 | 最后 | zuìhòu |
-| 998 | 最近 | zuìjìn |
-| 999 | 做客 | zuòkè |
-| 1000 | 作业 | zuòyè |
+| Syllabus row | Chinese | Pinyin | First teaching target |
+| ---: | --- | --- | --- |
+| 501 | 阿姨 | āyí | [3 · pack 1](../3/vocab_packs/extended-family-background.yaml) |
+| 502 | 矮 | ǎi | [3 · pack 2](../3/vocab_packs/age-height-and-appearance.yaml) |
+| 503 | 爱人 | àiren | [3 · task 1](../3/tasks/introduce-a-colleague.yaml) |
+| 504 | 安静 | ānjìng | [3 · task 27](../3/tasks/describe-a-new-home.yaml) |
+| 505 | 安全 | ānquán | [3 · task 12](../3/tasks/plan-a-safe-train-trip.yaml) |
+| 506 | 把 | bǎ | [3 · task 2](../3/tasks/report-a-lost-bank-card.yaml) |
+| 507 | 班级 | bānjí | [3 · pack 14](../3/vocab_packs/class-grade-and-school-term.yaml) |
+| 508 | 搬 | bān | [3 · task 28](../3/tasks/ask-about-a-flat.yaml) |
+| 509 | 搬家 | bānjiā | [3 · task 27](../3/tasks/describe-a-new-home.yaml) |
+| 510 | 办 | bàn | [3 · task 4](../3/tasks/report-a-missing-credit-card.yaml) |
+| 511 | 办法 | bànfǎ | [3 · task 41](../3/tasks/coordinate-meetings-and-campus-visits.yaml) |
+| 512 | 办公室 | bàngōngshì | [3 · task 45](../3/tasks/give-an-office-status-update.yaml) |
+| 513 | 半天 | bàntiān | [3 · task 8](../3/tasks/find-a-time-to-meet.yaml) |
+| 514 | 帮助 | bāngzhù | [3 · task 40](../3/tasks/explain-a-family-study-rule.yaml) |
+| 515 | 饱 | bǎo | [3 · task 9](../3/tasks/order-and-review-a-meal.yaml) |
+| 516 | 报纸 | bàozhǐ | [3 · task 39](../3/tasks/check-a-school-notice.yaml) |
+| 517 | 北 | běi | [3 · task 58](../3/tasks/describe-a-modern-city-change.yaml) |
+| 518 | 北方 | běifāng | [3 · task 64](../3/tasks/compare-regional-festival-customs.yaml) |
+| 519 | 被 | bèi | [3 · task 6](../3/tasks/explain-how-a-theft-affects-a-trip.yaml) |
+| 520 | 比较 | bǐjiào | [3 · task 17](../3/tasks/compare-two-products.yaml) |
+| 521 | 比如 | bǐrú | [3 · pack 19](../3/vocab_packs/artists-stories-and-sound.yaml) |
+| 522 | 比赛 | bǐsài | [3 · task 62](../3/tasks/describe-a-sports-match.yaml) |
+| 523 | 笔记 | bǐjì | [3 · task 33](../3/tasks/review-schoolwork-and-study-notes.yaml) |
+| 524 | 笔记本 | bǐjìběn | [3 · task 35](../3/tasks/choose-a-reference-book.yaml) |
+| 525 | 必须 | bìxū | [3 · task 21](../3/tasks/recommend-a-healthy-routine.yaml) |
+| 526 | 变 | biàn | [3 · task 49](../3/tasks/discuss-a-job-change.yaml) |
+| 527 | 变成 | biànchéng | [3 · pack 15](../3/vocab_packs/meeting-replies-and-email.yaml) |
+| 528 | 变化 | biànhuà | [3 · task 55](../3/tasks/describe-seasonal-nature.yaml) |
+| 529 | 遍 | biàn | [3 · task 44](../3/tasks/clarify-and-try-instructions.yaml) |
+| 530 | 表演 | biǎoyǎn | [3 · task 61](../3/tasks/share-arts-event-information.yaml) |
+| 531 | 别的 | biéde | [3 · task 1](../3/tasks/introduce-a-colleague.yaml) |
+| 532 | 别人 | biérén | [3 · task 1](../3/tasks/introduce-a-colleague.yaml) |
+| 533 | 宾馆 | bīnguǎn | [3 · pack 5](../3/vocab_packs/an-out-of-town-meeting.yaml) |
+| 534 | 冰 | bīng | [3 · pack 3](../3/vocab_packs/cold-fruit-and-desserts.yaml) |
+| 535 | 冰激凌 | bīngjīlíng | [3 · pack 3](../3/vocab_packs/cold-fruit-and-desserts.yaml) |
+| 536 | 冰箱 | bīngxiāng | [3 · task 34](../3/tasks/clear-space-for-a-delivery.yaml) |
+| 537 | 病人 | bìngrén | [3 · task 23](../3/tasks/arrange-a-visit-after-a-hospital-stay.yaml) |
+| 538 | 不但 | búdàn | [3 · task 17](../3/tasks/compare-two-products.yaml) |
+| 539 | 不见 | bújiàn | [3 · task 4](../3/tasks/report-a-missing-credit-card.yaml) |
+| 540 | 不久 | bùjiǔ | [3 · task 66](../3/tasks/respond-to-a-change-in-show-times.yaml) |
+| 541 | 不同 | bù tóng | [3 · task 17](../3/tasks/compare-two-products.yaml) |
+| 542 | 不行 | bùxíng | [3 · task 22](../3/tasks/talk-about-health-recovery-and-home.yaml) |
+| 543 | 不用 | búyòng | [3 · task 21](../3/tasks/recommend-a-healthy-routine.yaml) |
+| 544 | 才¹ | cái | [3 · task 46](../3/tasks/report-a-late-colleague.yaml) |
+| 545 | 菜单 | càidān | [3 · task 9](../3/tasks/order-and-review-a-meal.yaml) |
+| 546 | 参加 | cānjiā | [3 · task 7](../3/tasks/invite-someone-to-an-event.yaml) |
+| 547 | 草 | cǎo | [3 · task 59](../3/tasks/plan-a-visit-during-flowering-season.yaml) |
+| 548 | 草地 | cǎodì | [3 · task 59](../3/tasks/plan-a-visit-during-flowering-season.yaml) |
+| 549 | 层 | céng | [3 · task 44](../3/tasks/clarify-and-try-instructions.yaml) |
+| 550 | 查 | chá | [2 · task 30](../2/tasks/look-up-a-word-without-a-notebook.yaml) |
+| 551 | 差 | chà | [3 · pack 7](../3/vocab_packs/color-size-length-and-condition.yaml) |
+| 552 | 差不多 | chàbuduō | [3 · task 19](../3/tasks/check-the-sound-before-class.yaml) |
+| 553 | 尝 | cháng | [3 · task 9](../3/tasks/order-and-review-a-meal.yaml) |
+| 554 | 常 | cháng | [3 · task 29](../3/tasks/describe-family-routines.yaml) |
+| 555 | 常常 | chángcháng | [3 · task 29](../3/tasks/describe-family-routines.yaml) |
+| 556 | 常见 | cháng jiàn | [3 · task 54](../3/tasks/compare-ways-of-learning-new-words.yaml) |
+| 557 | 常用 | cháng yòng | [3 · task 54](../3/tasks/compare-ways-of-learning-new-words.yaml) |
+| 558 | 衬衫 | chènshān | [3 · task 1](../3/tasks/introduce-a-colleague.yaml) |
+| 559 | 成绩 | chéngjì | [3 · task 31](../3/tasks/discuss-a-test-result.yaml) |
+| 560 | 城市 | chéngshì | [3 · task 57](../3/tasks/suggest-a-local-environmental-action.yaml) |
+| 561 | 迟到 | chídào | [3 · task 45](../3/tasks/give-an-office-status-update.yaml) |
+| 562 | 出发 | chūfā | [3 · task 12](../3/tasks/plan-a-safe-train-trip.yaml) |
+| 563 | 出生 | chūshēng | [3 · pack 1](../3/vocab_packs/extended-family-background.yaml) |
+| 564 | 出院 | chūyuàn | [3 · task 23](../3/tasks/arrange-a-visit-after-a-hospital-stay.yaml) |
+| 565 | 初中 | chūzhōng | [3 · pack 14](../3/vocab_packs/class-grade-and-school-term.yaml) |
+| 566 | 除了 | chúle | [3 · task 64](../3/tasks/compare-regional-festival-customs.yaml) |
+| 567 | 船 | chuán | [3 · task 16](../3/tasks/make-a-connection-to-a-boat.yaml) |
+| 568 | 春天 | chūntiān | [3 · task 55](../3/tasks/describe-seasonal-nature.yaml) |
+| 569 | 词典 | cídiǎn | [3 · task 35](../3/tasks/choose-a-reference-book.yaml) |
+| 570 | 聪明 | cōngmíng | [3 · task 53](../3/tasks/choose-a-study-group.yaml) |
+| 571 | 打扫 | dǎsǎo | [3 · pack 13](../3/vocab_packs/weekday-cleaning-routines.yaml) |
+| 572 | 打算 | dǎsuàn | [3 · task 6](../3/tasks/explain-how-a-theft-affects-a-trip.yaml) |
+| 573 | 大概 | dàgài | [3 · task 62](../3/tasks/describe-a-sports-match.yaml) |
+| 574 | 大人 | dàren | [3 · pack 1](../3/vocab_packs/extended-family-background.yaml) |
+| 575 | 大小 | dàxiǎo | [3 · pack 7](../3/vocab_packs/color-size-length-and-condition.yaml) |
+| 576 | 大熊猫 | dàxióngmāo | [3 · pack 17](../3/vocab_packs/familiar-farm-and-wild-animals.yaml) |
+| 577 | 大衣 | dàyī | [3 · task 20](../3/tasks/choose-what-to-wear.yaml) |
+| 578 | 带 | dài | [3 · task 9](../3/tasks/order-and-review-a-meal.yaml) |
+| 579 | 担心 | dānxīn | [3 · task 23](../3/tasks/arrange-a-visit-after-a-hospital-stay.yaml) |
+| 580 | 蛋糕 | dàngāo | [3 · pack 3](../3/vocab_packs/cold-fruit-and-desserts.yaml) |
+| 581 | 当然 | dāngrán | [3 · task 66](../3/tasks/respond-to-a-change-in-show-times.yaml) |
+| 582 | 到处 | dàochù | [3 · pack 12](../3/vocab_packs/neighborhood-places-and-feelings.yaml) |
+| 583 | 得 | dé | [3 · task 31](../3/tasks/discuss-a-test-result.yaml) |
+| 584 | 得到 | dédào | [3 · pack 15](../3/vocab_packs/meeting-replies-and-email.yaml) |
+| 585 | 得分 | défēn | [3 · pack 20](../3/vocab_packs/sports-events-and-scoring.yaml) |
+| 586 | 的话 | dehuà | [3 · task 7](../3/tasks/invite-someone-to-an-event.yaml) |
+| 587 | 得 | děi | [3 · task 12](../3/tasks/plan-a-safe-train-trip.yaml) |
+| 588 | 灯 | dēng | [3 · task 28](../3/tasks/ask-about-a-flat.yaml) |
+| 589 | 地 | dì | [3 · pack 13](../3/vocab_packs/weekday-cleaning-routines.yaml) |
+| 590 | 地点 | dìdiǎn | [3 · task 60](../3/tasks/agree-on-a-meeting-point.yaml) |
+| 591 | 地方 | dìfang | [3 · task 58](../3/tasks/describe-a-modern-city-change.yaml) |
+| 592 | 地图 | dìtú | [3 · task 60](../3/tasks/agree-on-a-meeting-point.yaml) |
+| 593 | 电 | diàn | [3 · task 46](../3/tasks/report-a-late-colleague.yaml) |
+| 594 | 电梯 | diàntī | [3 · task 28](../3/tasks/ask-about-a-flat.yaml) |
+| 595 | 电子书 | diànzǐshū | [3 · task 35](../3/tasks/choose-a-reference-book.yaml) |
+| 596 | 丢 | diū | [3 · task 2](../3/tasks/report-a-lost-bank-card.yaml) |
+| 597 | 东 | dōng | [3 · task 58](../3/tasks/describe-a-modern-city-change.yaml) |
+| 598 | 东北 | dōngběi | [3 · pack 18](../3/vocab_packs/compound-compass-directions.yaml) |
+| 599 | 东方 | dōngfāng | [3 · pack 18](../3/vocab_packs/compound-compass-directions.yaml) |
+| 600 | 东南 | dōngnán | [3 · pack 18](../3/vocab_packs/compound-compass-directions.yaml) |
+| 601 | 冬天 | dōngtiān | [3 · task 56](../3/tasks/choose-a-season-for-a-city-visit.yaml) |
+| 602 | 懂得 | dǒngde | [3 · task 43](../3/tasks/check-a-study-method.yaml) |
+| 603 | 动物 | dòngwù | [3 · task 41](../3/tasks/coordinate-meetings-and-campus-visits.yaml) |
+| 604 | 动物园 | dòngwùyuán | [3 · task 41](../3/tasks/coordinate-meetings-and-campus-visits.yaml) |
+| 605 | 短 | duǎn | [3 · pack 7](../3/vocab_packs/color-size-length-and-condition.yaml) |
+| 606 | 短裤 | duǎnkù | [3 · task 20](../3/tasks/choose-what-to-wear.yaml) |
+| 607 | 段 | duàn | [3 · task 65](../3/tasks/describe-a-festival-visit-and-return-plan.yaml) |
+| 608 | 锻炼 | duànliàn | [3 · task 21](../3/tasks/recommend-a-healthy-routine.yaml) |
+| 609 | 对话 | duìhuà | [3 · task 54](../3/tasks/compare-ways-of-learning-new-words.yaml) |
+| 610 | 饿 | è | [3 · task 11](../3/tasks/order-drinks-and-a-snack.yaml) |
+| 611 | 而且 | érqiě | [3 · task 17](../3/tasks/compare-two-products.yaml) |
+| 612 | 耳朵 | ěrduo | [3 · pack 9](../3/vocab_packs/face-ears-hair-and-dental-care.yaml) |
+| 613 | 耳机 | ěrjī | [3 · task 19](../3/tasks/check-the-sound-before-class.yaml) |
+| 614 | 发 | fā | [3 · task 18](../3/tasks/compare-product-features-and-messages.yaml) |
+| 615 | 发烧 | fāshāo | [3 · task 22](../3/tasks/talk-about-health-recovery-and-home.yaml) |
+| 616 | 发生 | fāshēng | [3 · task 39](../3/tasks/check-a-school-notice.yaml) |
+| 617 | 发现 | fāxiàn | [3 · task 3](../3/tasks/handle-card-and-passport-issues.yaml) |
+| 618 | 发展 | fāzhǎn | [3 · task 57](../3/tasks/suggest-a-local-environmental-action.yaml) |
+| 619 | 方便 | fāngbiàn | [3 · task 27](../3/tasks/describe-a-new-home.yaml) |
+| 620 | 方便面 | fāngbiànmiàn | [3 · pack 4](../3/vocab_packs/noodles-rice-and-freshness.yaml) |
+| 621 | 方法 | fāngfǎ | [3 · task 32](../3/tasks/explain-a-study-plan.yaml) |
+| 622 | 方向 | fāngxiàng | [3 · pack 15](../3/vocab_packs/meeting-replies-and-email.yaml) |
+| 623 | 房子 | fángzi | [3 · task 27](../3/tasks/describe-a-new-home.yaml) |
+| 624 | 放 | fàng | [3 · task 46](../3/tasks/report-a-late-colleague.yaml) |
+| 625 | 放假 | fàngjià | [3 · task 30](../3/tasks/share-holiday-chores.yaml) |
+| 626 | 放心 | fàngxīn | [3 · task 5](../3/tasks/arrange-to-replace-a-card.yaml) |
+| 627 | 放学 | fàngxué | [3 · task 29](../3/tasks/describe-family-routines.yaml) |
+| 628 | 分开 | fēnkāi | [3 · pack 15](../3/vocab_packs/meeting-replies-and-email.yaml) |
+| 629 | 风 | fēng | [3 · task 55](../3/tasks/describe-seasonal-nature.yaml) |
+| 630 | 封 | fēng | [3 · task 45](../3/tasks/give-an-office-status-update.yaml) |
+| 631 | 夫妻 | fūqī | [3 · pack 1](../3/vocab_packs/extended-family-background.yaml) |
+| 632 | 服务 | fúwù | [3 · task 3](../3/tasks/handle-card-and-passport-issues.yaml) |
+| 633 | 附近 | fùjìn | [3 · task 27](../3/tasks/describe-a-new-home.yaml) |
+| 634 | 复习 | fùxí | [3 · task 32](../3/tasks/explain-a-study-plan.yaml) |
+| 635 | 该¹ | gāi | [3 · task 40](../3/tasks/explain-a-family-study-rule.yaml) |
+| 636 | 干净 | gānjìng | [3 · task 57](../3/tasks/suggest-a-local-environmental-action.yaml) |
+| 637 | 感到 | gǎndào | [3 · task 43](../3/tasks/check-a-study-method.yaml) |
+| 638 | 感冒 | gǎnmào | [3 · task 22](../3/tasks/talk-about-health-recovery-and-home.yaml) |
+| 639 | 感兴趣 | gǎn xìngqù | [3 · task 26](../3/tasks/help-a-friend-join-a-group.yaml) |
+| 640 | 干 | gàn | [3 · task 30](../3/tasks/share-holiday-chores.yaml) |
+| 641 | 刚 | gāng | [3 · task 45](../3/tasks/give-an-office-status-update.yaml) |
+| 642 | 刚才 | gāngcái | [3 · task 63](../3/tasks/explain-chinese-tableware.yaml) |
+| 643 | 刚刚 | gānggāng | [3 · task 45](../3/tasks/give-an-office-status-update.yaml) |
+| 644 | 高铁 | gāotiě | [3 · task 12](../3/tasks/plan-a-safe-train-trip.yaml) |
+| 645 | 根据 | gēnjù | [3 · task 36](../3/tasks/share-campus-event-information.yaml) |
+| 646 | 更 | gèng | [3 · task 17](../3/tasks/compare-two-products.yaml) |
+| 647 | 工作日 | gōngzuòrì | [3 · pack 13](../3/vocab_packs/weekday-cleaning-routines.yaml) |
+| 648 | 公斤 | gōngjīn | [3 · task 15](../3/tasks/plan-an-airport-connection.yaml) |
+| 649 | 公园 | gōngyuán | [2 · task 25](../2/tasks/arrange-an-after-school-sport.yaml) |
+| 650 | 故事 | gùshi | [3 · task 61](../3/tasks/share-arts-event-information.yaml) |
+| 651 | 刮 | guā | [3 · task 55](../3/tasks/describe-seasonal-nature.yaml) |
+| 652 | 关 | guān | [3 · task 44](../3/tasks/clarify-and-try-instructions.yaml) |
+| 653 | 关机 | guānjī | [3 · task 5](../3/tasks/arrange-to-replace-a-card.yaml) |
+| 654 | 关系 | guānxì | [3 · task 29](../3/tasks/describe-family-routines.yaml) |
+| 655 | 关心 | guānxīn | [3 · task 5](../3/tasks/arrange-to-replace-a-card.yaml) |
+| 656 | 关于 | guānyú | [3 · task 36](../3/tasks/share-campus-event-information.yaml) |
+| 657 | 关注 | guānzhù | [3 · task 39](../3/tasks/check-a-school-notice.yaml) |
+| 658 | 国家 | guójiā | [3 · task 14](../3/tasks/describe-a-delayed-train-journey.yaml) |
+| 659 | 过节 | guòjié | [3 · task 41](../3/tasks/coordinate-meetings-and-campus-visits.yaml) |
+| 660 | 过去² | guòqù | [3 · pack 17](../3/vocab_packs/familiar-farm-and-wild-animals.yaml) |
+| 661 | 海 | hǎi | [3 · pack 16](../3/vocab_packs/sun-moon-and-water.yaml) |
+| 662 | 害怕 | hàipà | [3 · task 26](../3/tasks/help-a-friend-join-a-group.yaml) |
+| 663 | 好多 | hǎoduō | [3 · task 39](../3/tasks/check-a-school-notice.yaml) |
+| 664 | 好久 | hǎojiǔ | [3 · task 66](../3/tasks/respond-to-a-change-in-show-times.yaml) |
+| 665 | 好像 | hǎoxiàng | [3 · task 19](../3/tasks/check-the-sound-before-class.yaml) |
+| 666 | 号码 | hàomǎ | [3 · task 4](../3/tasks/report-a-missing-credit-card.yaml) |
+| 667 | 合适 | héshì | [3 · task 49](../3/tasks/discuss-a-job-change.yaml) |
+| 668 | 河 | hé | [3 · pack 16](../3/vocab_packs/sun-moon-and-water.yaml) |
+| 669 | 黑板 | hēibǎn | [3 · pack 14](../3/vocab_packs/class-grade-and-school-term.yaml) |
+| 670 | 红绿灯 | hóng-lǜdēng | [3 · task 13](../3/tasks/coordinate-tickets-and-the-route.yaml) |
+| 671 | 后来 | hòulái | [3 · task 65](../3/tasks/describe-a-festival-visit-and-return-plan.yaml) |
+| 672 | 后年 | hòunián | [3 · task 65](../3/tasks/describe-a-festival-visit-and-return-plan.yaml) |
+| 673 | 后天 | hòutiān | [3 · task 8](../3/tasks/find-a-time-to-meet.yaml) |
+| 674 | 护照 | hùzhào | [3 · task 3](../3/tasks/handle-card-and-passport-issues.yaml) |
+| 675 | 花园 | huāyuán | [3 · task 37](../3/tasks/move-an-outdoor-game-indoors.yaml) |
+| 676 | 画家 | huàjiā | [3 · task 61](../3/tasks/share-arts-event-information.yaml) |
+| 677 | 欢迎 | huānyíng | [3 · task 10](../3/tasks/host-a-visitor-over-the-weekend.yaml) |
+| 678 | 还 | huán | [3 · task 38](../3/tasks/borrow-and-return-a-book.yaml) |
+| 679 | 环境 | huánjìng | [3 · task 57](../3/tasks/suggest-a-local-environmental-action.yaml) |
+| 680 | 换 | huàn | [3 · task 49](../3/tasks/discuss-a-job-change.yaml) |
+| 681 | 黄色 | huángsè | [3 · pack 7](../3/vocab_packs/color-size-length-and-condition.yaml) |
+| 682 | 回答 | huídá | [3 · task 52](../3/tasks/recommend-a-study-partner.yaml) |
+| 683 | 会² | huì | [3 · task 13](../3/tasks/coordinate-tickets-and-the-route.yaml) |
+| 684 | 会议 | huìyì | [3 · task 45](../3/tasks/give-an-office-status-update.yaml) |
+| 685 | 或 | huò | [3 · task 42](../3/tasks/agree-on-study-options.yaml) |
+| 686 | 或者 | huòzhě | [3 · task 42](../3/tasks/agree-on-study-options.yaml) |
+| 687 | 几乎 | jīhū | [3 · task 65](../3/tasks/describe-a-festival-visit-and-return-plan.yaml) |
+| 688 | 机会 | jīhuì | [3 · task 49](../3/tasks/discuss-a-job-change.yaml) |
+| 689 | 鸡 | jī | [3 · pack 17](../3/vocab_packs/familiar-farm-and-wild-animals.yaml) |
+| 690 | 极 | jí | [3 · task 65](../3/tasks/describe-a-festival-visit-and-return-plan.yaml) |
+| 691 | 急 | jí | [3 · pack 20](../3/vocab_packs/sports-events-and-scoring.yaml) |
+| 692 | 记 | jì | [3 · task 47](../3/tasks/explain-a-meeting-work-sequence.yaml) |
+| 693 | 季 | jì | [3 · task 56](../3/tasks/choose-a-season-for-a-city-visit.yaml) |
+| 694 | 季节 | jìjié | [3 · task 55](../3/tasks/describe-seasonal-nature.yaml) |
+| 695 | 加 | jiā | [3 · task 63](../3/tasks/explain-chinese-tableware.yaml) |
+| 696 | 假期 | jiàqī | [3 · pack 11](../3/vocab_packs/negative-reactions-to-a-photo.yaml) |
+| 697 | 坚持 | jiānchí | [3 · task 21](../3/tasks/recommend-a-healthy-routine.yaml) |
+| 698 | 检查 | jiǎnchá | [3 · task 33](../3/tasks/review-schoolwork-and-study-notes.yaml) |
+| 699 | 检票 | jiǎnpiào | [3 · task 15](../3/tasks/plan-an-airport-connection.yaml) |
+| 700 | 简单 | jiǎndān | [3 · task 19](../3/tasks/check-the-sound-before-class.yaml) |
+| 701 | 见面 | jiànmiàn | [3 · task 7](../3/tasks/invite-someone-to-an-event.yaml) |
+| 702 | 健康 | jiànkāng | [3 · task 21](../3/tasks/recommend-a-healthy-routine.yaml) |
+| 703 | 讲 | jiǎng | [3 · task 33](../3/tasks/review-schoolwork-and-study-notes.yaml) |
+| 704 | 角 | jiǎo | [3 · task 11](../3/tasks/order-drinks-and-a-snack.yaml) |
+| 705 | 脚 | jiǎo | [3 · task 23](../3/tasks/arrange-a-visit-after-a-hospital-stay.yaml) |
+| 706 | 接 | jiē | [3 · task 48](../3/tasks/arrange-a-pickup-by-email.yaml) |
+| 707 | 街 | jiē | [3 · pack 5](../3/vocab_packs/an-out-of-town-meeting.yaml) |
+| 708 | 节 | jié | [3 · pack 19](../3/vocab_packs/artists-stories-and-sound.yaml) |
+| 709 | 节目 | jiémù | [3 · task 61](../3/tasks/share-arts-event-information.yaml) |
+| 710 | 节日 | jiérì | [3 · task 64](../3/tasks/compare-regional-festival-customs.yaml) |
+| 711 | 结婚 | jiéhūn | [3 · task 1](../3/tasks/introduce-a-colleague.yaml) |
+| 712 | 结束 | jiéshù | [3 · task 3](../3/tasks/handle-card-and-passport-issues.yaml) |
+| 713 | 姐妹 | jiěmèi | [3 · pack 1](../3/vocab_packs/extended-family-background.yaml) |
+| 714 | 解决 | jiějué | [3 · task 5](../3/tasks/arrange-to-replace-a-card.yaml) |
+| 715 | 借 | jiè | [3 · task 38](../3/tasks/borrow-and-return-a-book.yaml) |
+| 716 | 斤 | jīn | [3 · pack 10](../3/vocab_packs/body-weight-and-changes.yaml) |
+| 717 | 经过 | jīngguò | [3 · task 13](../3/tasks/coordinate-tickets-and-the-route.yaml) |
+| 718 | 经理 | jīnglǐ | [3 · task 49](../3/tasks/discuss-a-job-change.yaml) |
+| 719 | 久 | jiǔ | [3 · task 65](../3/tasks/describe-a-festival-visit-and-return-plan.yaml) |
+| 720 | 酒 | jiǔ | [3 · task 63](../3/tasks/explain-chinese-tableware.yaml) |
+| 721 | 旧 | jiù | [3 · pack 7](../3/vocab_packs/color-size-length-and-condition.yaml) |
+| 722 | 句 | jù | [3 · task 47](../3/tasks/explain-a-meeting-work-sequence.yaml) |
+| 723 | 句子 | jùzi | [3 · task 54](../3/tasks/compare-ways-of-learning-new-words.yaml) |
+| 724 | 决定 | juédìng | [3 · task 22](../3/tasks/talk-about-health-recovery-and-home.yaml) |
+| 725 | 卡 | kǎ | [3 · task 4](../3/tasks/report-a-missing-credit-card.yaml) |
+| 726 | 开花 | kāihuā | [3 · task 59](../3/tasks/plan-a-visit-during-flowering-season.yaml) |
+| 727 | 开会 | kāihuì | [3 · task 41](../3/tasks/coordinate-meetings-and-campus-visits.yaml) |
+| 728 | 开机 | kāijī | [3 · task 5](../3/tasks/arrange-to-replace-a-card.yaml) |
+| 729 | 开心 | kāixīn | [3 · task 26](../3/tasks/help-a-friend-join-a-group.yaml) |
+| 730 | 看来 | kànlái | [3 · task 43](../3/tasks/check-a-study-method.yaml) |
+| 731 | 可 | kě | [3 · task 8](../3/tasks/find-a-time-to-meet.yaml) |
+| 732 | 可爱 | kě’ài | [3 · pack 17](../3/vocab_packs/familiar-farm-and-wild-animals.yaml) |
+| 733 | 可是 | kěshì | [3 · task 17](../3/tasks/compare-two-products.yaml) |
+| 734 | 渴 | kě | [3 · task 11](../3/tasks/order-drinks-and-a-snack.yaml) |
+| 735 | 刻 | kè | [3 · task 8](../3/tasks/find-a-time-to-meet.yaml) |
+| 736 | 客人 | kèrén | [3 · task 10](../3/tasks/host-a-visitor-over-the-weekend.yaml) |
+| 737 | 课本 | kèběn | [3 · task 33](../3/tasks/review-schoolwork-and-study-notes.yaml) |
+| 738 | 课文 | kèwén | [3 · task 32](../3/tasks/explain-a-study-plan.yaml) |
+| 739 | 空调 | kōngtiáo | [3 · task 34](../3/tasks/clear-space-for-a-delivery.yaml) |
+| 740 | 哭 | kū | [3 · pack 11](../3/vocab_packs/negative-reactions-to-a-photo.yaml) |
+| 741 | 筷子 | kuàizi | [3 · task 63](../3/tasks/explain-chinese-tableware.yaml) |
+| 742 | 矿泉水 | kuàngquánshuǐ | [3 · task 11](../3/tasks/order-drinks-and-a-snack.yaml) |
+| 743 | 来自 | láizì | [3 · task 49](../3/tasks/discuss-a-job-change.yaml) |
+| 744 | 蓝 | lán | [3 · pack 7](../3/vocab_packs/color-size-length-and-condition.yaml) |
+| 745 | 老 | lǎo | [3 · task 51](../3/tasks/decide-who-can-cover-a-colleague.yaml) |
+| 746 | 老人 | lǎorén | [3 · pack 1](../3/vocab_packs/extended-family-background.yaml) |
+| 747 | 离开 | líkāi | [3 · pack 5](../3/vocab_packs/an-out-of-town-meeting.yaml) |
+| 748 | 礼物 | lǐwù | [3 · task 9](../3/tasks/order-and-review-a-meal.yaml) |
+| 749 | 历史 | lìshǐ | [3 · task 53](../3/tasks/choose-a-study-group.yaml) |
+| 750 | 脸 | liǎn | [3 · pack 9](../3/vocab_packs/face-ears-hair-and-dental-care.yaml) |
+| 751 | 练 | liàn | [3 · task 33](../3/tasks/review-schoolwork-and-study-notes.yaml) |
+| 752 | 练习 | liànxí | [3 · task 33](../3/tasks/review-schoolwork-and-study-notes.yaml) |
+| 753 | 凉快 | liángkuai | [3 · pack 8](../3/vocab_packs/reputation-ease-and-strong-evaluation.yaml) |
+| 754 | 辆 | liàng | [3 · task 16](../3/tasks/make-a-connection-to-a-boat.yaml) |
+| 755 | 聊 | liáo | [3 · task 25](../3/tasks/reconnect-after-a-school-party.yaml) |
+| 756 | 聊天儿 | liáotiānr | [3 · task 25](../3/tasks/reconnect-after-a-school-party.yaml) |
+| 757 | 了解 | liǎojiě | [3 · task 42](../3/tasks/agree-on-study-options.yaml) |
+| 758 | 邻居 | línjū | [3 · pack 12](../3/vocab_packs/neighborhood-places-and-feelings.yaml) |
+| 759 | 留学 | liúxué | [3 · task 32](../3/tasks/explain-a-study-plan.yaml) |
+| 760 | 留学生 | liúxuéshēng | [3 · task 53](../3/tasks/choose-a-study-group.yaml) |
+| 761 | 楼梯 | lóutī | [3 · task 28](../3/tasks/ask-about-a-flat.yaml) |
+| 762 | 路边 | lùbiān | [3 · pack 12](../3/vocab_packs/neighborhood-places-and-feelings.yaml) |
+| 763 | 路口 | lùkǒu | [3 · task 60](../3/tasks/agree-on-a-meeting-point.yaml) |
+| 764 | 马 | mǎ | [3 · pack 17](../3/vocab_packs/familiar-farm-and-wild-animals.yaml) |
+| 765 | 马路 | mǎlù | [3 · task 60](../3/tasks/agree-on-a-meeting-point.yaml) |
+| 766 | 马上 | mǎshàng | [3 · task 41](../3/tasks/coordinate-meetings-and-campus-visits.yaml) |
+| 767 | 满意 | mǎnyì | [3 · task 3](../3/tasks/handle-card-and-passport-issues.yaml) |
+| 768 | 毛 | máo | [3 · task 11](../3/tasks/order-drinks-and-a-snack.yaml) |
+| 769 | 米 | mǐ | [3 · task 16](../3/tasks/make-a-connection-to-a-boat.yaml) |
+| 770 | 面前 | miànqián | [3 · task 60](../3/tasks/agree-on-a-meeting-point.yaml) |
+| 771 | 名单 | míngdān | [3 · task 39](../3/tasks/check-a-school-notice.yaml) |
+| 772 | 名人 | míngrén | [3 · pack 19](../3/vocab_packs/artists-stories-and-sound.yaml) |
+| 773 | 明白 | míngbai | [3 · task 43](../3/tasks/check-a-study-method.yaml) |
+| 774 | 男人 | nánrén | [3 · pack 2](../3/vocab_packs/age-height-and-appearance.yaml) |
+| 775 | 男生 | nánshēng | [3 · task 53](../3/tasks/choose-a-study-group.yaml) |
+| 776 | 南 | nán | [3 · task 58](../3/tasks/describe-a-modern-city-change.yaml) |
+| 777 | 南方 | nánfāng | [3 · task 64](../3/tasks/compare-regional-festival-customs.yaml) |
+| 778 | 难 | nán | [3 · task 50](../3/tasks/discuss-work-progress-and-goals.yaml) |
+| 779 | 难过 | nánguò | [3 · task 26](../3/tasks/help-a-friend-join-a-group.yaml) |
+| 780 | 难看 | nánkàn | [3 · pack 11](../3/vocab_packs/negative-reactions-to-a-photo.yaml) |
+| 781 | 难题 | nántí | [3 · task 53](../3/tasks/choose-a-study-group.yaml) |
+| 782 | 难听 | nántīng | [3 · pack 11](../3/vocab_packs/negative-reactions-to-a-photo.yaml) |
+| 783 | 年级 | niánjí | [3 · pack 14](../3/vocab_packs/class-grade-and-school-term.yaml) |
+| 784 | 年轻 | niánqīng | [3 · pack 2](../3/vocab_packs/age-height-and-appearance.yaml) |
+| 785 | 牛 | niú | [3 · pack 17](../3/vocab_packs/familiar-farm-and-wild-animals.yaml) |
+| 786 | 努力 | nǔlì | [3 · task 52](../3/tasks/recommend-a-study-partner.yaml) |
+| 787 | 女人 | nǚrén | [3 · pack 2](../3/vocab_packs/age-height-and-appearance.yaml) |
+| 788 | 女生 | nǚshēng | [3 · task 53](../3/tasks/choose-a-study-group.yaml) |
+| 789 | 爬 | pá | [3 · task 22](../3/tasks/talk-about-health-recovery-and-home.yaml) |
+| 790 | 怕 | pà | [3 · task 5](../3/tasks/arrange-to-replace-a-card.yaml) |
+| 791 | 拍照 | pāizhào | [3 · task 24](../3/tasks/share-a-leisure-experience.yaml) |
+| 792 | 盘子 | pánzi | [3 · task 63](../3/tasks/explain-chinese-tableware.yaml) |
+| 793 | 胖 | pàng | [3 · pack 10](../3/vocab_packs/body-weight-and-changes.yaml) |
+| 794 | 啤酒 | píjiǔ | [3 · task 11](../3/tasks/order-drinks-and-a-snack.yaml) |
+| 795 | 平时 | píngshí | [3 · task 63](../3/tasks/explain-chinese-tableware.yaml) |
+| 796 | 瓶子 | píngzi | [3 · task 57](../3/tasks/suggest-a-local-environmental-action.yaml) |
+| 797 | 其实 | qíshí | [3 · task 66](../3/tasks/respond-to-a-change-in-show-times.yaml) |
+| 798 | 其他 | qítā | [3 · task 7](../3/tasks/invite-someone-to-an-event.yaml) |
+| 799 | 奇怪 | qíguài | [3 · pack 11](../3/vocab_packs/negative-reactions-to-a-photo.yaml) |
+| 800 | 骑 | qí | [3 · task 12](../3/tasks/plan-a-safe-train-trip.yaml) |
+| 801 | 起 | qǐ | [3 · task 22](../3/tasks/talk-about-health-recovery-and-home.yaml) |
+| 802 | 起飞 | qǐfēi | [3 · task 15](../3/tasks/plan-an-airport-connection.yaml) |
+| 803 | 汽车 | qìchē | [3 · task 16](../3/tasks/make-a-connection-to-a-boat.yaml) |
+| 804 | 铅笔 | qiānbǐ | [3 · pack 14](../3/vocab_packs/class-grade-and-school-term.yaml) |
+| 805 | 前年 | qiánnián | [3 · task 8](../3/tasks/find-a-time-to-meet.yaml) |
+| 806 | 前天 | qiántiān | [3 · task 8](../3/tasks/find-a-time-to-meet.yaml) |
+| 807 | 清楚 | qīngchu | [3 · task 18](../3/tasks/compare-product-features-and-messages.yaml) |
+| 808 | 请假 | qǐngjià | [3 · task 2](../3/tasks/report-a-lost-bank-card.yaml) |
+| 809 | 请客 | qǐngkè | [3 · task 10](../3/tasks/host-a-visitor-over-the-weekend.yaml) |
+| 810 | 秋天 | qiūtiān | [3 · task 56](../3/tasks/choose-a-season-for-a-city-visit.yaml) |
+| 811 | 球场 | qiúchǎng | [3 · task 37](../3/tasks/move-an-outdoor-game-indoors.yaml) |
+| 812 | 裙子 | qúnzi | [3 · task 20](../3/tasks/choose-what-to-wear.yaml) |
+| 813 | 然后 | ránhòu | [3 · task 24](../3/tasks/share-a-leisure-experience.yaml) |
+| 814 | 热情 | rèqíng | [3 · task 26](../3/tasks/help-a-friend-join-a-group.yaml) |
+| 815 | 认得 | rènde | [3 · task 52](../3/tasks/recommend-a-study-partner.yaml) |
+| 816 | 认为 | rènwéi | [3 · task 52](../3/tasks/recommend-a-study-partner.yaml) |
+| 817 | 认真 | rènzhēn | [2 · task 28](../2/tasks/describe-a-workday.yaml) |
+| 818 | 容易 | róngyì | [3 · task 19](../3/tasks/check-the-sound-before-class.yaml) |
+| 819 | 如果 | rúguǒ | [3 · task 40](../3/tasks/explain-a-family-study-rule.yaml) |
+| 820 | 伞 | sǎn | [3 · task 13](../3/tasks/coordinate-tickets-and-the-route.yaml) |
+| 821 | 扫 | sǎo | [3 · pack 13](../3/vocab_packs/weekday-cleaning-routines.yaml) |
+| 822 | 沙发 | shāfā | [3 · task 34](../3/tasks/clear-space-for-a-delivery.yaml) |
+| 823 | 山 | shān | [3 · task 22](../3/tasks/talk-about-health-recovery-and-home.yaml) |
+| 824 | 上衣 | shàngyī | [3 · task 20](../3/tasks/choose-what-to-wear.yaml) |
+| 825 | 勺子 | sháozi | [3 · pack 4](../3/vocab_packs/noodles-rice-and-freshness.yaml) |
+| 826 | 身边 | shēnbiān | [3 · pack 12](../3/vocab_packs/neighborhood-places-and-feelings.yaml) |
+| 827 | 身高 | shēngāo | [3 · pack 2](../3/vocab_packs/age-height-and-appearance.yaml) |
+| 828 | 生活 | shēnghuó | [3 · task 62](../3/tasks/describe-a-sports-match.yaml) |
+| 829 | 生气 | shēngqì | [3 · task 9](../3/tasks/order-and-review-a-meal.yaml) |
+| 830 | 声 | shēng | [3 · task 37](../3/tasks/move-an-outdoor-game-indoors.yaml) |
+| 831 | 声音 | shēngyīn | [3 · task 19](../3/tasks/check-the-sound-before-class.yaml) |
+| 832 | 世界 | shìjiè | [3 · pack 6](../3/vocab_packs/travel-destinations-and-future-plans.yaml) |
+| 833 | 市 | shì | [3 · pack 6](../3/vocab_packs/travel-destinations-and-future-plans.yaml) |
+| 834 | 试 | shì | [3 · task 44](../3/tasks/clarify-and-try-instructions.yaml) |
+| 835 | 室 | shì | [3 · task 28](../3/tasks/ask-about-a-flat.yaml) |
+| 836 | 收 | shōu | [3 · task 48](../3/tasks/arrange-a-pickup-by-email.yaml) |
+| 837 | 收到 | shōudào | [3 · task 18](../3/tasks/compare-product-features-and-messages.yaml) |
+| 838 | 受 | shòu | [3 · task 6](../3/tasks/explain-how-a-theft-affects-a-trip.yaml) |
+| 839 | 受到 | shòudào | [3 · task 51](../3/tasks/decide-who-can-cover-a-colleague.yaml) |
+| 840 | 瘦 | shòu | [3 · pack 10](../3/vocab_packs/body-weight-and-changes.yaml) |
+| 841 | 叔叔 | shūshu | [3 · pack 1](../3/vocab_packs/extended-family-background.yaml) |
+| 842 | 树 | shù | [3 · task 59](../3/tasks/plan-a-visit-during-flowering-season.yaml) |
+| 843 | 数学 | shùxué | [3 · task 31](../3/tasks/discuss-a-test-result.yaml) |
+| 844 | 刷 | shuā | [3 · pack 9](../3/vocab_packs/face-ears-hair-and-dental-care.yaml) |
+| 845 | 双 | shuāng | [3 · task 20](../3/tasks/choose-what-to-wear.yaml) |
+| 846 | 水平 | shuǐpíng | [3 · task 50](../3/tasks/discuss-work-progress-and-goals.yaml) |
+| 847 | 司机 | sījī | [3 · task 16](../3/tasks/make-a-connection-to-a-boat.yaml) |
+| 848 | 四季 | sìjì | [3 · task 56](../3/tasks/choose-a-season-for-a-city-visit.yaml) |
+| 849 | 太阳 | tàiyáng | [3 · pack 16](../3/vocab_packs/sun-moon-and-water.yaml) |
+| 850 | 糖 | táng | [3 · pack 3](../3/vocab_packs/cold-fruit-and-desserts.yaml) |
+| 851 | 特别 | tèbié | [3 · task 24](../3/tasks/share-a-leisure-experience.yaml) |
+| 852 | 提高 | tígāo | [3 · task 50](../3/tasks/discuss-work-progress-and-goals.yaml) |
+| 853 | 体育 | tǐyù | [3 · pack 20](../3/vocab_packs/sports-events-and-scoring.yaml) |
+| 854 | 体育馆 | tǐyùguǎn | [3 · task 37](../3/tasks/move-an-outdoor-game-indoors.yaml) |
+| 855 | 甜 | tián | [3 · pack 3](../3/vocab_packs/cold-fruit-and-desserts.yaml) |
+| 856 | 跳 | tiào | [3 · pack 20](../3/vocab_packs/sports-events-and-scoring.yaml) |
+| 857 | 听说 | tīngshuō | [3 · task 42](../3/tasks/agree-on-study-options.yaml) |
+| 858 | 挺 | tǐng | [3 · task 24](../3/tasks/share-a-leisure-experience.yaml) |
+| 859 | 同事 | tóngshì | [3 · task 1](../3/tasks/introduce-a-colleague.yaml) |
+| 860 | 同意 | tóngyì | [3 · task 50](../3/tasks/discuss-work-progress-and-goals.yaml) |
+| 861 | 头发 | tóufa | [3 · pack 9](../3/vocab_packs/face-ears-hair-and-dental-care.yaml) |
+| 862 | 突然 | tūrán | [3 · task 66](../3/tasks/respond-to-a-change-in-show-times.yaml) |
+| 863 | 图书馆 | túshūguǎn | [3 · task 36](../3/tasks/share-campus-event-information.yaml) |
+| 864 | 腿 | tuǐ | [3 · task 23](../3/tasks/arrange-a-visit-after-a-hospital-stay.yaml) |
+| 865 | 外地 | wàidì | [3 · pack 5](../3/vocab_packs/an-out-of-town-meeting.yaml) |
+| 866 | 外卖 | wàimài | [3 · task 9](../3/tasks/order-and-review-a-meal.yaml) |
+| 867 | 外语 | wàiyǔ | [3 · task 54](../3/tasks/compare-ways-of-learning-new-words.yaml) |
+| 868 | 完成 | wánchéng | [3 · task 50](../3/tasks/discuss-work-progress-and-goals.yaml) |
+| 869 | 晚点 | wǎndiǎn | [3 · task 14](../3/tasks/describe-a-delayed-train-journey.yaml) |
+| 870 | 晚会 | wǎnhuì | [3 · task 25](../3/tasks/reconnect-after-a-school-party.yaml) |
+| 871 | 碗 | wǎn | [3 · task 63](../3/tasks/explain-chinese-tableware.yaml) |
+| 872 | 网球 | wǎngqiú | [3 · task 62](../3/tasks/describe-a-sports-match.yaml) |
+| 873 | 网站 | wǎngzhàn | [3 · task 39](../3/tasks/check-a-school-notice.yaml) |
+| 874 | 忘记 | wàngjì | [3 · task 30](../3/tasks/share-holiday-chores.yaml) |
+| 875 | 卫生间 | wèishēngjiān | [3 · task 28](../3/tasks/ask-about-a-flat.yaml) |
+| 876 | 为 | wèi | [3 · task 13](../3/tasks/coordinate-tickets-and-the-route.yaml) |
+| 877 | 为了 | wèile | [3 · task 12](../3/tasks/plan-a-safe-train-trip.yaml) |
+| 878 | 文化 | wénhuà | [3 · task 61](../3/tasks/share-arts-event-information.yaml) |
+| 879 | 屋子 | wūzi | [3 · task 27](../3/tasks/describe-a-new-home.yaml) |
+| 880 | 西 | xī | [3 · task 58](../3/tasks/describe-a-modern-city-change.yaml) |
+| 881 | 西北 | xīběi | [3 · pack 18](../3/vocab_packs/compound-compass-directions.yaml) |
+| 882 | 西方 | xīfāng | [3 · pack 18](../3/vocab_packs/compound-compass-directions.yaml) |
+| 883 | 西瓜 | xīguā | [3 · pack 3](../3/vocab_packs/cold-fruit-and-desserts.yaml) |
+| 884 | 西南 | xīnán | [3 · pack 18](../3/vocab_packs/compound-compass-directions.yaml) |
+| 885 | 习惯 | xíguàn | [3 · task 29](../3/tasks/describe-family-routines.yaml) |
+| 886 | 洗衣机 | xǐyījī | [3 · task 34](../3/tasks/clear-space-for-a-delivery.yaml) |
+| 887 | 洗澡 | xǐzǎo | [3 · task 30](../3/tasks/share-holiday-chores.yaml) |
+| 888 | 喜爱 | xǐ’ài | [3 · task 26](../3/tasks/help-a-friend-join-a-group.yaml) |
+| 889 | 夏天 | xiàtiān | [3 · task 56](../3/tasks/choose-a-season-for-a-city-visit.yaml) |
+| 890 | 先 | xiān | [3 · task 32](../3/tasks/explain-a-study-plan.yaml) |
+| 891 | 相信 | xiāngxìn | [3 · task 52](../3/tasks/recommend-a-study-partner.yaml) |
+| 892 | 香蕉 | xiāngjiāo | [3 · pack 3](../3/vocab_packs/cold-fruit-and-desserts.yaml) |
+| 893 | 箱子 | xiāngzi | [3 · task 34](../3/tasks/clear-space-for-a-delivery.yaml) |
+| 894 | 向 | xiàng | [3 · task 13](../3/tasks/coordinate-tickets-and-the-route.yaml) |
+| 895 | 相机 | xiàngjī | [3 · task 25](../3/tasks/reconnect-after-a-school-party.yaml) |
+| 896 | 像 | xiàng | [3 · pack 8](../3/vocab_packs/reputation-ease-and-strong-evaluation.yaml) |
+| 897 | 小区 | xiǎoqū | [3 · pack 12](../3/vocab_packs/neighborhood-places-and-feelings.yaml) |
+| 898 | 小心 | xiǎoxīn | [3 · pack 15](../3/vocab_packs/meeting-replies-and-email.yaml) |
+| 899 | 校园 | xiàoyuán | [3 · task 36](../3/tasks/share-campus-event-information.yaml) |
+| 900 | 校长 | xiàozhǎng | [3 · pack 14](../3/vocab_packs/class-grade-and-school-term.yaml) |
+| 901 | 鞋 | xié | [3 · task 20](../3/tasks/choose-what-to-wear.yaml) |
+| 902 | 心里 | xīnlǐ | [3 · pack 12](../3/vocab_packs/neighborhood-places-and-feelings.yaml) |
+| 903 | 新年 | xīnnián | [2 · task 31](../2/tasks/share-new-year-customs.yaml) |
+| 904 | 新闻 | xīnwén | [3 · task 36](../3/tasks/share-campus-event-information.yaml) |
+| 905 | 新鲜 | xīnxiān | [3 · pack 4](../3/vocab_packs/noodles-rice-and-freshness.yaml) |
+| 906 | 信 | xìn | [3 · task 25](../3/tasks/reconnect-after-a-school-party.yaml) |
+| 907 | 信用卡 | xìnyòngkǎ | [3 · task 4](../3/tasks/report-a-missing-credit-card.yaml) |
+| 908 | 行 | xíng | [3 · task 7](../3/tasks/invite-someone-to-an-event.yaml) |
+| 909 | 行李 | xíngli | [3 · task 15](../3/tasks/plan-an-airport-connection.yaml) |
+| 910 | 兴趣 | xìngqù | [3 · task 26](../3/tasks/help-a-friend-join-a-group.yaml) |
+| 911 | 休假 | xiūjià | [3 · task 24](../3/tasks/share-a-leisure-experience.yaml) |
+| 912 | 需要 | xūyào | [3 · task 12](../3/tasks/plan-a-safe-train-trip.yaml) |
+| 913 | 选 | xuǎn | [3 · task 38](../3/tasks/borrow-and-return-a-book.yaml) |
+| 914 | 选择 | xuǎnzé | [3 · task 52](../3/tasks/recommend-a-study-partner.yaml) |
+| 915 | 学期 | xuéqī | [3 · task 54](../3/tasks/compare-ways-of-learning-new-words.yaml) |
+| 916 | 牙 | yá | [3 · pack 9](../3/vocab_packs/face-ears-hair-and-dental-care.yaml) |
+| 917 | 牙刷 | yáshuā | [3 · pack 9](../3/vocab_packs/face-ears-hair-and-dental-care.yaml) |
+| 918 | 羊 | yáng | [3 · pack 17](../3/vocab_packs/familiar-farm-and-wild-animals.yaml) |
+| 919 | 养 | yǎng | [3 · task 23](../3/tasks/arrange-a-visit-after-a-hospital-stay.yaml) |
+| 920 | 要求 | yāoqiú | [3 · task 40](../3/tasks/explain-a-family-study-rule.yaml) |
+| 921 | 页 | yè | [3 · task 32](../3/tasks/explain-a-study-plan.yaml) |
+| 922 | 一般 | yìbān | [3 · task 44](../3/tasks/clarify-and-try-instructions.yaml) |
+| 923 | 一边 | yìbiān | [3 · task 47](../3/tasks/explain-a-meeting-work-sequence.yaml) |
+| 924 | 一定 | yídìng | [3 · task 40](../3/tasks/explain-a-family-study-rule.yaml) |
+| 925 | 一共 | yígòng | [3 · task 31](../3/tasks/discuss-a-test-result.yaml) |
+| 926 | 一块儿 | yíkuàir | [3 · task 38](../3/tasks/borrow-and-return-a-book.yaml) |
+| 927 | 一样 | yíyàng | [3 · task 18](../3/tasks/compare-product-features-and-messages.yaml) |
+| 928 | 一直 | yìzhí | [3 · task 32](../3/tasks/explain-a-study-plan.yaml) |
+| 929 | 以后 | yǐhòu | [3 · task 14](../3/tasks/describe-a-delayed-train-journey.yaml) |
+| 930 | 以前 | yǐqián | [3 · task 14](../3/tasks/describe-a-delayed-train-journey.yaml) |
+| 931 | 以上 | yǐshàng | [3 · pack 6](../3/vocab_packs/travel-destinations-and-future-plans.yaml) |
+| 932 | 以外 | yǐwài | [3 · pack 6](../3/vocab_packs/travel-destinations-and-future-plans.yaml) |
+| 933 | 以为 | yǐwéi | [3 · task 42](../3/tasks/agree-on-study-options.yaml) |
+| 934 | 以下 | yǐxià | [3 · pack 6](../3/vocab_packs/travel-destinations-and-future-plans.yaml) |
+| 935 | 音乐 | yīnyuè | [3 · task 24](../3/tasks/share-a-leisure-experience.yaml) |
+| 936 | 银行 | yínháng | [3 · task 2](../3/tasks/report-a-lost-bank-card.yaml) |
+| 937 | 银行卡 | yínhángkǎ | [3 · task 2](../3/tasks/report-a-lost-bank-card.yaml) |
+| 938 | 饮料 | yǐnliào | [3 · task 11](../3/tasks/order-drinks-and-a-snack.yaml) |
+| 939 | 应该 | yīnggāi | [3 · task 21](../3/tasks/recommend-a-healthy-routine.yaml) |
+| 940 | 影响 | yǐngxiǎng | [3 · task 6](../3/tasks/explain-how-a-theft-affects-a-trip.yaml) |
+| 941 | 用 | yòng | [3 · task 19](../3/tasks/check-the-sound-before-class.yaml) |
+| 942 | 邮件 | yóujiàn | [3 · task 45](../3/tasks/give-an-office-status-update.yaml) |
+| 943 | 邮箱 | yóuxiāng | [3 · task 48](../3/tasks/arrange-a-pickup-by-email.yaml) |
+| 944 | 游客 | yóukè | [3 · pack 5](../3/vocab_packs/an-out-of-town-meeting.yaml) |
+| 945 | 游戏 | yóuxì | [3 · task 25](../3/tasks/reconnect-after-a-school-party.yaml) |
+| 946 | 有关 | yǒuguān | [3 · task 51](../3/tasks/decide-who-can-cover-a-colleague.yaml) |
+| 947 | 有名 | yǒumíng | [3 · pack 8](../3/vocab_packs/reputation-ease-and-strong-evaluation.yaml) |
+| 948 | 有用 | yǒuyòng | [3 · task 18](../3/tasks/compare-product-features-and-messages.yaml) |
+| 949 | 又 | yòu | [3 · task 46](../3/tasks/report-a-late-colleague.yaml) |
+| 950 | 羽毛球 | yǔmáoqiú | [3 · task 62](../3/tasks/describe-a-sports-match.yaml) |
+| 951 | 雨衣 | yǔyī | [3 · task 20](../3/tasks/choose-what-to-wear.yaml) |
+| 952 | 语言 | yǔyán | [3 · task 54](../3/tasks/compare-ways-of-learning-new-words.yaml) |
+| 953 | 遇到 | yùdào | [3 · task 48](../3/tasks/arrange-a-pickup-by-email.yaml) |
+| 954 | 遇见 | yùjiàn | [3 · task 48](../3/tasks/arrange-a-pickup-by-email.yaml) |
+| 955 | 园 | yuán | [3 · task 37](../3/tasks/move-an-outdoor-game-indoors.yaml) |
+| 956 | 员 | yuán | [3 · task 51](../3/tasks/decide-who-can-cover-a-colleague.yaml) |
+| 957 | 愿意 | yuànyì | [3 · task 49](../3/tasks/discuss-a-job-change.yaml) |
+| 958 | 月亮 | yuèliang | [3 · pack 16](../3/vocab_packs/sun-moon-and-water.yaml) |
+| 959 | 越 | yuè | [3 · task 55](../3/tasks/describe-seasonal-nature.yaml) |
+| 960 | 运动会 | yùndònghuì | [3 · task 36](../3/tasks/share-campus-event-information.yaml) |
+| 961 | 运动员 | yùndòngyuán | [3 · task 62](../3/tasks/describe-a-sports-match.yaml) |
+| 962 | 咱们 | zánmen | [3 · task 7](../3/tasks/invite-someone-to-an-event.yaml) |
+| 963 | 脏 | zāng | [3 · pack 7](../3/vocab_packs/color-size-length-and-condition.yaml) |
+| 964 | 怎么办 | zěnme bàn | [3 · task 2](../3/tasks/report-a-lost-bank-card.yaml) |
+| 965 | 怎样 | zěnyàng | [3 · task 2](../3/tasks/report-a-lost-bank-card.yaml) |
+| 966 | 站² | zhàn | [2 · pack 3](../2/vocab_packs/sports-movement-and-standing.yaml) |
+| 967 | 张 | zhāng | [2 · task 5](../2/tasks/describe-objects-and-their-condition.yaml) |
+| 968 | 长 | zhǎng | [3 · pack 17](../3/vocab_packs/familiar-farm-and-wild-animals.yaml) |
+| 969 | 着急 | zháojí | [3 · task 5](../3/tasks/arrange-to-replace-a-card.yaml) |
+| 970 | 照 | zhào | [3 · pack 11](../3/vocab_packs/negative-reactions-to-a-photo.yaml) |
+| 971 | 照顾 | zhàogù | [3 · task 29](../3/tasks/describe-family-routines.yaml) |
+| 972 | 照片 | zhàopiàn | [3 · task 18](../3/tasks/compare-product-features-and-messages.yaml) |
+| 973 | 照相 | zhàoxiàng | [3 · task 25](../3/tasks/reconnect-after-a-school-party.yaml) |
+| 974 | 直到 | zhídào | [3 · task 14](../3/tasks/describe-a-delayed-train-journey.yaml) |
+| 975 | 只 | zhǐ | [3 · task 46](../3/tasks/report-a-late-colleague.yaml) |
+| 976 | 只能 | zhǐ néng | [3 · task 42](../3/tasks/agree-on-study-options.yaml) |
+| 977 | 只是 | zhǐshì | [3 · task 42](../3/tasks/agree-on-study-options.yaml) |
+| 978 | 只要 | zhǐyào | [3 · task 40](../3/tasks/explain-a-family-study-rule.yaml) |
+| 979 | 只有 | zhǐyǒu | [3 · task 40](../3/tasks/explain-a-family-study-rule.yaml) |
+| 980 | 纸 | zhǐ | [3 · task 47](../3/tasks/explain-a-meeting-work-sequence.yaml) |
+| 981 | 中 | zhōng | [3 · task 58](../3/tasks/describe-a-modern-city-change.yaml) |
+| 982 | 中间 | zhōngjiān | [3 · task 58](../3/tasks/describe-a-modern-city-change.yaml) |
+| 983 | 终于 | zhōngyú | [3 · task 14](../3/tasks/describe-a-delayed-train-journey.yaml) |
+| 984 | 种 | zhǒng | [3 · task 62](../3/tasks/describe-a-sports-match.yaml) |
+| 985 | 重要 | zhòngyào | [3 · task 17](../3/tasks/compare-two-products.yaml) |
+| 986 | 周末 | zhōumò | [2 · task 20](../2/tasks/arrange-a-weekend-activity.yaml) |
+| 987 | 主要 | zhǔyào | [3 · task 50](../3/tasks/discuss-work-progress-and-goals.yaml) |
+| 988 | 住院 | zhùyuàn | [3 · task 23](../3/tasks/arrange-a-visit-after-a-hospital-stay.yaml) |
+| 989 | 注意 | zhùyì | [3 · task 44](../3/tasks/clarify-and-try-instructions.yaml) |
+| 990 | 子 | zi | [3 · task 27](../3/tasks/describe-a-new-home.yaml) |
+| 991 | 自行车 | zìxíngchē | [3 · task 13](../3/tasks/coordinate-tickets-and-the-route.yaml) |
+| 992 | 字典 | zìdiǎn | [3 · task 35](../3/tasks/choose-a-reference-book.yaml) |
+| 993 | 总 | zǒng | [3 · task 46](../3/tasks/report-a-late-colleague.yaml) |
+| 994 | 总是 | zǒngshì | [3 · task 46](../3/tasks/report-a-late-colleague.yaml) |
+| 995 | 嘴 | zuǐ | [3 · pack 9](../3/vocab_packs/face-ears-hair-and-dental-care.yaml) |
+| 996 | 最好 | zuìhǎo | [3 · task 21](../3/tasks/recommend-a-healthy-routine.yaml) |
+| 997 | 最后 | zuìhòu | [3 · task 47](../3/tasks/explain-a-meeting-work-sequence.yaml) |
+| 998 | 最近 | zuìjìn | [3 · task 65](../3/tasks/describe-a-festival-visit-and-return-plan.yaml) |
+| 999 | 作业 | zuòyè | [3 · task 33](../3/tasks/review-schoolwork-and-study-notes.yaml) |
+| 1000 | 做客 | zuòkè | [3 · task 10](../3/tasks/host-a-visitor-over-the-weekend.yaml) |

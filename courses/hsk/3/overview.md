@@ -1,56 +1,43 @@
-# HSK 3.0 Level 3 Overview
+# HSK 3 · What happened, and what can we do?
 
-This level follows the **November 2025 HSK syllabus**, effective July 2026.
-“HSK 3” here means HSK 3.0 Level 3, not the older 600-word HSK 2.0 exam.
+Looking for a passport and finding it are two different things. In
+[task 3](tasks/handle-card-and-passport-issues.yaml),
+我找到护照了！ tells a friend that the search succeeded. The learner tries
+the same change in 你找到手机了吗？ and learns how to say that a search
+has failed. Later the difference helps two people find each other.
 
-Primary source: [国际中文教育中文水平等级标准·HSK考试大纲（2025年11月）](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf)
+## How the level develops
 
-## Level boundary
+- **Tasks 1–16.** Explain a loss, deal with a missing card and make
+  arrangements with friends. In [task 14](tasks/describe-a-delayed-train-journey.yaml)
+  listen for how a delay changes the journey.
+- **Tasks 17–30.** Compare products, explain a problem and agree on help.
+  In [task 19](tasks/check-the-sound-before-class.yaml) a classmate tries
+  headphones during a call. When the sound stays quiet, suggest a phone
+  and judge the result before recommending it for class.
+- **Tasks 31–44.** Explain how to do something and check that the other
+  person can act on it. [Task 32](tasks/explain-a-study-plan.yaml) asks
+  partners to arrange revision. If Wednesday evening doesn’t work, they
+  can talk by phone or make separate plans.
+- **Tasks 45–54.** Coordinate work and study. In
+  [task 45](tasks/give-an-office-status-update.yaml) the learner writes
+  about a late meeting. A notice for the next day gives both a meeting
+  time and an earlier time to gather at the library.
+- **Tasks 55–66.** Plan a visit, find a meeting place and respond to
+  changes. In [task 60](tasks/agree-on-a-meeting-point.yaml), the learner
+  can find the shop on a map but can’t see the friend. 找到了，可是我看不到你。
+  你在哪儿？ puts the two results next to each other.
 
-An HSK 3.0 Level 3 learner can handle short everyday communication about
-life, study, and work using longer simple sentences and some compound
-structures. The learner can report a short sequence, compare options, explain
-a practical choice, and find main ideas and details in short narrative or
-expository material.
+## Before moving on
 
-The 2025 syllabus introduces 500 Level 3 words, for 1,000 cumulative words.
-This course assigns each of those 500 exact Concepts to one lesson at Level 3;
-there are no duplicate target owners. Orthography Concepts and character
-recognition are generated and scheduled by Jetway at runtime.
+In [task 66](tasks/respond-to-a-change-in-show-times.yaml), a show starts
+an hour earlier than one friend expected. Class ends at 5:30 and the walk
+takes ten minutes. Can the learner explain why the original 6:30 meeting
+won’t work and whether they can make the show?
 
-## Authored task progression
-
-The level contains **30 bounded communicative tasks** (ordered in `tasks.yaml`),
-covering social, travel, shopping, dining, health, home, family, study,
-workplace, environment, arts, sports, and cultural topics.
-
-Core lessons own new Skills and the principal vocabulary for each task.
-Integrative lessons combine scripted `perform` and open `role_play` (with
-`example_scenario`) across both `listening_speaking` and `reading_writing`
-modalities, supplemented by dedicated `reading`, `writing`, and `listening`
-lessons (such as `order-and-review-a-meal`, `invite-someone-to-an-event`,
-`give-an-office-status-update`, and `describe-a-delayed-train-journey`).
-Expansion lessons add four to seven exact syllabus Concepts in a coherent
-interaction.
-
-## Expected performance
-
-Learners should be able to:
-
-- participate briefly in everyday, study, and workplace exchanges
-- report simple sequences, compare options, explain choices, and give basic
-  practical advice
-- understand the main idea and selected details in short supported narrative
-  and expository material
-- use some simple compound structures without attempting sustained discussion
-  or abstract argument
-- write a short practical message, notice, email, or narrative when the
-  runtime supplies an appropriate text interaction
-
-## Modality boundary
-
-The official Level 3 task syllabus includes practical reading and short
-writing. OpenL2 cannot currently force text mode or attach a specific written
-artifact to a Perform, so authored tasks provide the communicative content but
-do not guarantee those modalities. Concrete task gaps are tracked in
-`../GAPS.md`; no placeholder lessons or `required_evidence` fields are used.
+The [66 tasks](tasks.yaml) include 51 guided exchanges, 11 role plays,
+15 readings, 12 listening lessons and 11 writing assignments. The
+[vocabulary index](vocab.md) locates all 500 new entries. Seven have an
+earlier target, including one in a pack. Of the 493 first taught here,
+389 are in tasks and 104 in the 20 [packs](vocab_packs.yaml).
+See the [level outcomes](level.yaml) and the [scope of HSK 4](../4/overview.md).

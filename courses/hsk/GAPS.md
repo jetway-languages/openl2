@@ -1,65 +1,65 @@
-# HSK Course Gaps
+# What the HSK course covers
 
-This is a running list of known gaps in the HSK 3.0 course (Levels 1–6) against
-the November 2025 syllabus. Entries here track remaining authoring and
-cross-system work.
+Use the [level guides](README.md#what-the-course-covers) to choose tasks
+for a learner. Use the [vocabulary check](README.md#check-vocabulary-placement)
+to compare teaching targets with the November 2025 examination syllabus.
+They answer different questions.
 
-## Reading, writing, and listening coverage
+## If learners skip vocabulary packs
 
-OpenL2 now supports explicit `reading`, `writing`, `listening`, and open
-`role_play` lesson contracts as well as `reading_writing` modalities on
-integrative lessons. Initial coverage has been added across Levels 1–3:
+The first 1,000 syllabus entries have a teaching target by the end of the
+corresponding level. Of these, 141 depend on optional packs.
 
-- **Open `role_play` (with `example_scenario`)**: Level 2 (`choose-clothes-in-a-shop`,
-  `arrange-a-weekend-activity`) and Level 3 (`order-and-review-a-meal`,
-  `report-a-lost-bank-card`, `compare-two-products`).
-- **Explicit `reading`**: Level 1 (`describe-a-school-day`), Level 2
-  (`give-a-simple-route`), Level 3 (`order-and-review-a-meal`,
-  `invite-someone-to-an-event`).
-- **Explicit `writing`**: Level 2 (`explain-a-schedule-change`), Level 3
-  (`invite-someone-to-an-event`, `give-an-office-status-update`).
-- **Explicit `listening`**: Level 1 (`order-a-simple-meal`), Level 2
-  (`compare-todays-weather`), Level 3 (`describe-a-delayed-train-journey`).
-- **`reading_writing` modality**: enabled on all Level 2 and Level 3 `perform`
-  and `role_play` lessons.
+| New entries at | Taught by a task at or before this level | Taught in a pack | Total |
+| --- | ---: | ---: | ---: |
+| [Level 1](1/vocab.md) | 281 | 19 | 300 |
+| [Level 2](2/vocab.md) | 183 | 17 | 200 |
+| [Level 3](3/vocab.md) | 395 | 105 | 500 |
 
-### Remaining task-specific modality opportunities
+One of the 105 pack entries for Level 3 has an earlier teaching location.
+Pack counts here refer to syllabus entries. A pack can also teach terms
+that have no row at that level.
 
-- Level 1 `say-when-you-are-free`, `ask-where-nearby-places-are`, and
-  `choose-and-pay-for-an-item` would benefit from additional calendar, sign,
-  and price-tag `reading` lessons.
-- Level 2 `describe-classmate-appearance-and-birthday`, `ask-a-name-formally`,
-  and `share-new-year-customs` would benefit from form-reading and written
-  greeting `reading`/`writing` lessons.
-- Level 3 `report-a-lost-bank-card`, `share-arts-event-information`,
-  `describe-a-sports-match`, `describe-a-modern-city-change`, and
-  `explain-a-study-plan` would benefit from additional notice, schedule, city
-  guide, and course-plan `reading`/`writing` lessons.
-- Structured form-filling (field-by-field controlled production) still does not
-  have a dedicated OpenL2 exercise shape beyond open `writing` prompts.
+If a new main task needs a word from a pack, check the earlier teaching
+sequence. Move the teaching and practice into a task before relying on
+that word. A learner should be able to do the main work without choosing
+an optional pack.
 
-## Levels 4–6 syllabus alignment
+## If learners are preparing for the exam
 
-- `4/vocab.md` (~972 rows), `5/vocab.md` (~1,060 rows), and `6/vocab.md`
-  (~1,124 rows) were imported from the older 2021 HSK 3.0 draft rather than the
-  November 2025 exam syllabus (which specifies 1,000 / 1,600 / 1,800 new words
-  for Levels 4–6, reaching 2,000 / 3,600 / 5,400 cumulative words).
-- Replace `4/vocab.md`–`6/vocab.md` from the official November 2025 PDF and
-  extend `grammar_spine.md` to Levels 5–6 before authoring HSK 4–6 tasks.
+The 87 tasks in Levels 4–6 address sixteen course outcomes. They sample
+the upper-level vocabulary. Of 4,400 additional syllabus entries, 539 have
+an identified target by the relevant level. The unmatched entries break
+down as follows.
 
-## Orthography
+| Level | Additional syllabus entries | Unmatched |
+| --- | ---: | ---: |
+| [4](4/vocab.md) | 1,000 | 801 |
+| [5](5/vocab.md) | 1,600 | 1,394 |
+| [6](6/vocab.md) | 1,800 | 1,666 |
 
-- The HSK course does not author Orthography Concepts or character-recognition
-  lessons. Jetway generates Orthography Concepts explicitly and owns their
-  scheduling and recognition practice at runtime.
-- Because orthography is runtime-derived, OpenL2 does not yet verify that the
-  generated character inventory fully covers the official character targets
-  for each HSK level. This needs an eventual cross-system coverage check, not
-  authored character Concepts added merely for bookkeeping.
+“Unmatched” means the check found no primary teaching target for that
+entry. A word may still occur inside a phrase, a source or a sample
+answer. Check the reading and sense in the source before creating a
+new target. Conversely, finding one teaching example for a word with
+several senses gives no assurance about the others.
 
-## Course-wide follow-up
+The [grammar guide](grammar_spine.md) follows selected patterns through
+the lessons. There is no corresponding item-by-item count for grammar,
+character recognition or handwriting. Seeing a character in a passage
+and being able to write it from memory are different skills. For exam
+preparation, check those requirements separately and allow time for the
+missing vocabulary.
 
-- Add a cross-system report that compares Jetway-generated Orthography
-  Concepts with the official recognition-character inventory by HSK level.
-- Continue expanding `role_play`, `reading`, `writing`, and `listening`
-  coverage across remaining Level 1–3 tasks before authoring HSK 4.
+## What to check in a lesson
+
+Take [the bus survey](6/tasks/test-a-claim-about-the-whole-city.yaml).
+A learner can answer the numerical question and still miss why the
+interview location matters. Read the proposed opening paragraph. Does
+it distinguish what the interviewees said, what the workers reported
+and what the timetable confirms?
+
+Use the same approach at earlier levels. In [the phone shop](1/tasks/compare-prices-in-yuan.yaml)
+the learner needs a price to make a decision. Check that they can reject
+the expensive phone, ask about another and choose within budget. A count
+of listening lessons won’t tell you whether they can do that.

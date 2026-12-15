@@ -1,56 +1,41 @@
-# HSK 3.0 Level 2 Overview
+# HSK 2 · Changing a plan
 
-This level follows the **November 2025 HSK syllabus**, effective July 2026.
-“HSK 2” here means HSK 3.0 Level 2, not the older HSK 2.0 exam.
+At the start of [task 2](tasks/explain-a-schedule-change.yaml) you’re
+already at school. Someone tells you class is moving to the afternoon.
+You have other plans. Find out why the time changed, then write to a
+classmate who still expects the morning lesson.
 
-Primary source: [国际中文教育中文水平等级标准·HSK考试大纲（2025年11月）](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf)
+## How the level develops
 
-## Level boundary
+- **Tasks 1–7.** Identify a classmate, explain a change and compare
+  conditions. In [task 6](tasks/compare-todays-weather.yaml), listen for
+  the weather difference that matters to the speakers.
+- **Tasks 8–15.** Give someone a route they can follow. Read
+  [directions](tasks/give-a-simple-route.yaml), write
+  [a way in from the street](tasks/give-street-and-doorway-directions.yaml)
+  and listen for [the right floor and turn](tasks/find-your-way-inside-a-building.yaml).
+- **Tasks 16–22.** Make a choice with another person. In
+  [task 16](tasks/choose-clothes-in-a-shop.yaml), the shopper can spend
+  60 yuan. The black watch costs 50 and the green one 80. The shopper
+  must ask for the prices and can leave without buying. In
+  [task 20](tasks/arrange-a-weekend-activity.yaml), a friend is busy on
+  Saturday. Agree on an activity for Sunday or arrange to talk again.
+- **Tasks 23–32.** Check school and work arrangements, talk about a
+  holiday and make a formal introduction. In
+  [task 31](tasks/share-new-year-customs.yaml) the learner asks 你吃过饺子吗？
+  and writes a greeting that invites a classmate to describe a tradition.
 
-An HSK 3.0 Level 2 learner can sustain short exchanges about familiar social
-and daily-life topics. Compared with Level 1, the learner combines simple
-sentences more freely, gives short reasons or comparisons, and extracts
-specific information from short supported texts.
+## Before moving on
 
-The 2025 syllabus introduces 200 Level 2 words, for 500 cumulative words. Each
-word is represented by a scheduled Concept at Level 2. A small number of
-additional Skill Concepts make required comparison, route, and social formulas
-explicit, so the authored target count is not itself the vocabulary-list count.
-Orthography Concepts and character-recognition scheduling remain a Jetway
-runtime concern and are not authored as lesson targets.
+Try the weekend exchange twice. First suggest something the friend enjoys
+but choose Saturday. Then suggest a day that works and an activity they
+don’t know. Can the learner find out what the other person wants and
+agree on a next step? A brief refusal or a new question can be useful
+progress.
 
-## Authored task progression
-
-The level contains **20 bounded communicative tasks** (ordered in `tasks.yaml`),
-covering daily exchanges across personal info, schedules, trips, directions,
-weather, dining, shopping, health, leisure, study, work, and cultural customs.
-
-Core lessons introduce the principal language for each outcome. Integrative
-lessons combine scripted `perform` and open `role_play` (with `example_scenario`)
-across both `listening_speaking` and `reading_writing` modalities, supplemented
-by dedicated `reading`, `writing`, and `listening` lessons (such as
-`give-a-simple-route`, `explain-a-schedule-change`, and
-`compare-todays-weather`). Expansion lessons add four to seven exact syllabus
-Concepts in a relevant interaction.
-
-## Expected performance
-
-Learners should be able to:
-
-- manage brief exchanges about family, study, work, shopping, dining, health,
-  transport, weather, and leisure
-- ask and answer connected simple questions, give a short reason, and make a
-  basic comparison
-- understand common notices, messages, labels, routes, and forms with support
-- write simple personal or study information when the runtime supplies an
-  appropriate text interaction
-- remain understandable in predictable situations with clear, relatively slow
-  input and contextual support
-
-## Modality boundary
-
-The official Level 2 task syllabus includes reading and controlled writing,
-including basic forms. OpenL2 cannot currently force a Perform into text mode
-or represent structured form fields, so the course does not claim guaranteed
-reading or writing coverage from these tasks. The affected cases are tracked
-in `../GAPS.md` rather than represented with placeholder lessons.
+The [32 tasks](tasks.yaml) include 30 guided exchanges, two role plays,
+five readings, six listening lessons and four writing assignments.
+Of the [200 new syllabus entries](vocab.md), three have an earlier
+teaching target, 180 have one in this sequence and 17 are in the three
+[optional packs](vocab_packs.yaml). See the [level outcomes](level.yaml)
+and [HSK 3](../3/overview.md).

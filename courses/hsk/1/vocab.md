@@ -1,311 +1,313 @@
-# HSK 3.0 Level 1 Vocabulary
+# HSK 1 vocabulary
 
-Official November 2025 syllabus: **300 words introduced at Level 1; 300 cumulative**.
+The [November 2025 syllabus](../README.md#source) lists 300 new entries at Level 1.
+281 have a primary target in a task and 19 in an optional vocabulary pack.
+Links show the level and the position in the [task sequence](tasks.yaml) or
+[pack list](vocab_packs.yaml).
+A small raised number distinguishes entries with the same written form.
 
-Source: [HSK考试大纲（2025年11月）](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf)
+Use the link to check the sense and the practice prompt. A word may occur
+in an earlier example, and some entries are taught as part of a longer expression.
 
-This is a level-exclusive reference. The course inventory is shared across
-levels; authored task targets determine what is taught and scheduled.
-
-| Official no. | Chinese | Pinyin |
-|---:|---|---|
-| 1 | 爱 | ài |
-| 2 | 八 | bā |
-| 3 | 爸爸 | bàba |
-| 4 | 吧 | ba |
-| 5 | 白天 | báitiān |
-| 6 | 百 | bǎi |
-| 7 | 半 | bàn |
-| 8 | 包子 | bāozi |
-| 9 | 杯子 | bēizi |
-| 10 | 本 | běn |
-| 11 | 边 | biān |
-| 12 | 病 | bìng |
-| 13 | 不 | bù |
-| 14 | 不客气 | bú kèqi |
-| 15 | 不要 | búyào |
-| 16 | 菜 | cài |
-| 17 | 茶 | chá |
-| 18 | 唱 | chàng |
-| 19 | 超市 | chāoshì |
-| 20 | 车 | chē |
-| 21 | 吃 | chī |
-| 22 | 出租车 | chūzūchē |
-| 23 | 穿 | chuān |
-| 24 | 打电话 | dǎ diànhuà |
-| 25 | 大 | dà |
-| 26 | 大家 | dàjiā |
-| 27 | 大学 | dàxué |
-| 28 | 大学生 | dàxuéshēng |
-| 29 | 到 | dào |
-| 30 | 的 | de |
-| 31 | 第 | dì |
-| 32 | 弟弟 | dìdi |
-| 33 | 点 | diǎn |
-| 34 | 店 | diàn |
-| 35 | 电话 | diànhuà |
-| 36 | 电脑 | diànnǎo |
-| 37 | 电视 | diànshì |
-| 38 | 电影 | diànyǐng |
-| 39 | 电影院 | diànyǐngyuàn |
-| 40 | 东西 | dōngxi |
-| 41 | 都 | dōu |
-| 42 | 读 | dú |
-| 43 | 读书 | dúshū |
-| 44 | 对 | duì |
-| 45 | 对不起 | duìbuqǐ |
-| 46 | 多 | duō |
-| 47 | 多少 | duōshao |
-| 48 | 儿子 | érzi |
-| 49 | 二 | èr |
-| 50 | 饭 | fàn |
-| 51 | 饭店 | fàndiàn |
-| 52 | 房间 | fángjiān |
-| 53 | 非常 | fēicháng |
-| 54 | 飞机 | fēijī |
-| 55 | 分 | fēn |
-| 56 | 分钟 | fēnzhōng |
-| 57 | 高兴 | gāoxìng |
-| 58 | 歌 | gē |
-| 59 | 哥哥 | gēge |
-| 60 | 个 | gè |
-| 61 | 给 | gěi |
-| 62 | 公司 | gōngsī |
-| 63 | 工作 | gōngzuò |
-| 64 | 狗 | gǒu |
-| 65 | 贵 | guì |
-| 66 | 国 | guó |
-| 67 | 还 | hái |
-| 68 | 孩子 | háizi |
-| 69 | 汉语 | Hànyǔ |
-| 70 | 汉字 | Hànzì |
-| 71 | 好 | hǎo |
-| 72 | 好吃 | hǎochī |
-| 73 | 好看 | hǎokàn |
-| 74 | 好听 | hǎotīng |
-| 75 | 好玩儿 | hǎowánr |
-| 76 | 号 | hào |
-| 77 | 喝 | hē |
-| 78 | 和 | hé |
-| 79 | 很 | hěn |
-| 80 | 后 | hòu |
-| 81 | 回 | huí |
-| 82 | 会 | huì |
-| 83 | 火车 | huǒchē |
-| 84 | 鸡蛋 | jīdàn |
-| 85 | 几 | jǐ |
-| 86 | 家 | jiā |
-| 87 | 家人 | jiārén |
-| 88 | 见 | jiàn |
-| 89 | 件 | jiàn |
-| 90 | 饺子 | jiǎozi |
-| 91 | 叫 | jiào |
-| 92 | 姐姐 | jiějie |
-| 93 | 今年 | jīnnián |
-| 94 | 今天 | jīntiān |
-| 95 | 九 | jiǔ |
-| 96 | 觉得 | juéde |
-| 97 | 开 | kāi |
-| 98 | 开车 | kāichē |
-| 99 | 看 | kàn |
-| 100 | 看病 | kànbìng |
-| 101 | 看见 | kànjiàn |
-| 102 | 可以 | kěyǐ |
-| 103 | 课 | kè |
-| 104 | 口 | kǒu |
-| 105 | 块 | kuài |
-| 106 | 来 | lái |
-| 107 | 老师 | lǎoshī |
-| 108 | 了 | le |
-| 109 | 冷 | lěng |
-| 110 | 里 | lǐ |
-| 111 | 两 | liǎng |
-| 112 | 零 | líng |
-| 113 | 六 | liù |
-| 114 | 妈妈 | māma |
-| 115 | 吗 | ma |
-| 116 | 买 | mǎi |
-| 117 | 卖 | mài |
-| 118 | 忙 | máng |
-| 119 | 猫 | māo |
-| 120 | 没关系 | méi guānxi |
-| 121 | 没事 | méishì |
-| 122 | 没有 | méiyǒu |
-| 123 | 妹妹 | mèimei |
-| 124 | 们 | men |
-| 125 | 米饭 | mǐfàn |
-| 126 | 面包 | miànbāo |
-| 127 | 面条儿 | miàntiáor |
-| 128 | 明年 | míngnián |
-| 129 | 明天 | míngtiān |
-| 130 | 名字 | míngzi |
-| 131 | 哪 | nǎ |
-| 132 | 哪个 | nǎge |
-| 133 | 哪里 | nǎlǐ |
-| 134 | 哪儿 | nǎr |
-| 135 | 哪些 | nǎxiē |
-| 136 | 那 | nà |
-| 137 | 那边 | nàbiān |
-| 138 | 那个 | nàge |
-| 139 | 那里 | nàlǐ |
-| 140 | 那儿 | nàr |
-| 141 | 那些 | nàxiē |
-| 142 | 男 | nán |
-| 143 | 男朋友 | nánpéngyou |
-| 144 | 呢 | ne |
-| 145 | 能 | néng |
-| 146 | 你 | nǐ |
-| 147 | 你好 | nǐ hǎo |
-| 148 | 你们 | nǐmen |
-| 149 | 年 | nián |
-| 150 | 您 | nín |
-| 151 | 牛奶 | niúnǎi |
-| 152 | 女 | nǚ |
-| 153 | 女儿 | nǚ’ér |
-| 154 | 女朋友 | nǚpéngyou |
-| 155 | 女士 | nǚshì |
-| 156 | 朋友 | péngyou |
-| 157 | 便宜 | piányi |
-| 158 | 漂亮 | piàoliang |
-| 159 | 苹果 | píngguǒ |
-| 160 | 七 | qī |
-| 161 | 起床 | qǐchuáng |
-| 162 | 千 | qiān |
-| 163 | 前 | qián |
-| 164 | 钱 | qián |
-| 165 | 请 | qǐng |
-| 166 | 请问 | qǐngwèn |
-| 167 | 去 | qù |
-| 168 | 去年 | qùnián |
-| 169 | 热 | rè |
-| 170 | 人 | rén |
-| 171 | 认识 | rènshi |
-| 172 | 日 | rì |
-| 173 | 三 | sān |
-| 174 | 商店 | shāngdiàn |
-| 175 | 上 | shàng |
-| 176 | 上班 | shàngbān |
-| 177 | 上课 | shàngkè |
-| 178 | 上午 | shàngwǔ |
-| 179 | 上学 | shàngxué |
-| 180 | 少 | shǎo |
-| 181 | 谁 | shéi/shuí |
-| 182 | 什么 | shénme |
-| 183 | 生病 | shēngbìng |
-| 184 | 十 | shí |
-| 185 | 时候 | shíhou |
-| 186 | 时间 | shíjiān |
-| 187 | 事 | shì |
-| 188 | 是 | shì |
-| 189 | 手机 | shǒujī |
-| 190 | 书 | shū |
-| 191 | 书店 | shūdiàn |
-| 192 | 水 | shuǐ |
-| 193 | 水果 | shuǐguǒ |
-| 194 | 睡 | shuì |
-| 195 | 睡觉 | shuìjiào |
-| 196 | 说 | shuō |
-| 197 | 说话 | shuōhuà |
-| 198 | 四 | sì |
-| 199 | 岁 | suì |
-| 200 | 他 | tā |
-| 201 | 它 | tā |
-| 202 | 她 | tā |
-| 203 | 他们 | tāmen |
-| 204 | 它们 | tāmen |
-| 205 | 她们 | tāmen |
-| 206 | 太 | tài |
-| 207 | 天 | tiān |
-| 208 | 天气 | tiānqì |
-| 209 | 听 | tīng |
-| 210 | 听见 | tīngjiàn |
-| 211 | 同学 | tóngxué |
-| 212 | 外 | wài |
-| 213 | 外边 | wàibian |
-| 214 | 玩 | wán |
-| 215 | 晚 | wǎn |
-| 216 | 晚饭 | wǎnfàn |
-| 217 | 晚上 | wǎnshang |
-| 218 | 喂 | wèi |
-| 219 | 问 | wèn |
-| 220 | 问题 | wèntí |
-| 221 | 我 | wǒ |
-| 222 | 我们 | wǒmen |
-| 223 | 五 | wǔ |
-| 224 | 午饭 | wǔfàn |
-| 225 | 喜欢 | xǐhuan |
-| 226 | 下 | xià |
-| 227 | 下雨 | xià yǔ |
-| 228 | 下班 | xiàbān |
-| 229 | 下课 | xiàkè |
-| 230 | 下午 | xiàwǔ |
-| 231 | 先生 | xiānsheng |
-| 232 | 现在 | xiànzài |
-| 233 | 想 | xiǎng |
-| 234 | 小 | xiǎo |
-| 235 | 小朋友 | xiǎopéngyǒu |
-| 236 | 小时 | xiǎoshí |
-| 237 | 小学 | xiǎoxué |
-| 238 | 小学生 | xiǎoxuéshēng |
-| 239 | 些 | xiē |
-| 240 | 写 | xiě |
-| 241 | 谢谢 | xièxie |
-| 242 | 新 | xīn |
-| 243 | 星期 | xīngqī |
-| 244 | 星期日 | xīngqīrì |
-| 245 | 星期天 | xīngqītiān |
-| 246 | 休息 | xiūxi |
-| 247 | 学 | xué |
-| 248 | 学生 | xuéshēng |
-| 249 | 学习 | xuéxí |
-| 250 | 学校 | xuéxiào |
-| 251 | 雪 | xuě |
-| 252 | 要 | yào |
-| 253 | 也 | yě |
-| 254 | 一 | yī |
-| 255 | 衣服 | yīfu |
-| 256 | 医生 | yīshēng |
-| 257 | 医院 | yīyuàn |
-| 258 | 一半 | yíbàn |
-| 259 | 一下 | yíxià |
-| 260 | 椅子 | yǐzi |
-| 261 | 一点儿 | yìdiǎnr |
-| 262 | 一些 | yìxiē |
-| 263 | 有 | yǒu |
-| 264 | 有的 | yǒude |
-| 265 | 有点儿 | yǒudiǎnr |
-| 266 | 有些 | yǒuxiē |
-| 267 | 雨 | yǔ |
-| 268 | 元 | yuán |
-| 269 | 月 | yuè |
-| 270 | 再 | zài |
-| 271 | 在 | zài |
-| 272 | 再见 | zàijiàn |
-| 273 | 早 | zǎo |
-| 274 | 早饭 | zǎofàn |
-| 275 | 早上 | zǎoshang |
-| 276 | 怎么 | zěnme |
-| 277 | 怎么样 | zěnmeyàng |
-| 278 | 找 | zhǎo |
-| 279 | 这 | zhè |
-| 280 | 这边 | zhèbiān |
-| 281 | 这个 | zhège |
-| 282 | 这里 | zhèlǐ |
-| 283 | 这儿 | zhèr |
-| 284 | 这些 | zhèxiē |
-| 285 | 真 | zhēn |
-| 286 | 正在 | zhèngzài |
-| 287 | 只 | zhī |
-| 288 | 知道 | zhīdào |
-| 289 | 中国 | Zhōngguó |
-| 290 | 中文 | Zhōngwén |
-| 291 | 中午 | zhōngwǔ |
-| 292 | 中学 | zhōngxué |
-| 293 | 中学生 | zhōngxuéshēng |
-| 294 | 住 | zhù |
-| 295 | 桌子 | zhuōzi |
-| 296 | 字 | zì |
-| 297 | 昨天 | zuótiān |
-| 298 | 坐 | zuò |
-| 299 | 做 | zuò |
-| 300 | 做饭 | zuò fàn |
+| Syllabus row | Chinese | Pinyin | First teaching target |
+| ---: | --- | --- | --- |
+| 1 | 爱 | ài | [1 · task 17](../1/tasks/talk-about-siblings-and-home.yaml) |
+| 2 | 八 | bā | [1 · task 30](../1/tasks/talk-about-coming-back-and-arriving.yaml) |
+| 3 | 爸爸 | bàba | [1 · task 13](../1/tasks/identify-family-members.yaml) |
+| 4 | 吧 | ba | [1 · task 37](../1/tasks/arrange-a-leisure-activity.yaml) |
+| 5 | 白天 | báitiān | [1 · task 11](../1/tasks/confirm-a-calendar-entry.yaml) |
+| 6 | 百 | bǎi | [1 · task 32](../1/tasks/compare-prices-in-yuan.yaml) |
+| 7 | 半 | bàn | [1 · task 42](../1/tasks/check-when-class-ends.yaml) |
+| 8 | 包子 | bāozi | [1 · task 47](../1/tasks/share-basic-chinese-foods.yaml) |
+| 9 | 杯子 | bēizi | [1 · task 21](../1/tasks/describe-everyday-items-and-clothes.yaml) |
+| 10 | 本¹ | běn | [1 · task 31](../1/tasks/choose-and-pay-for-an-item.yaml) |
+| 11 | 边 | biān | [1 · task 24](../1/tasks/describe-positions-and-nearby-places.yaml) |
+| 12 | 病 | bìng | [1 · task 43](../1/tasks/ask-for-a-ride-when-unwell.yaml) |
+| 13 | 不 | bù | [1 · task 3](../1/tasks/ask-about-a-classmate.yaml) |
+| 14 | 不客气 | bú kèqi | [1 · task 2](../1/tasks/exchange-books-and-thanks.yaml) |
+| 15 | 不要 | búyào | [1 · task 36](../1/tasks/seek-basic-medical-care.yaml) |
+| 16 | 菜 | cài | [1 · task 27](../1/tasks/order-a-simple-meal.yaml) |
+| 17 | 茶 | chá | [1 · task 47](../1/tasks/share-basic-chinese-foods.yaml) |
+| 18 | 唱 | chàng | [1 · task 45](../1/tasks/find-a-friends-pet.yaml) |
+| 19 | 超市 | chāoshì | [1 · task 48](../1/tasks/pick-up-breakfast-before-class.yaml) |
+| 20 | 车 | chē | [1 · task 30](../1/tasks/talk-about-coming-back-and-arriving.yaml) |
+| 21 | 吃 | chī | [1 · task 27](../1/tasks/order-a-simple-meal.yaml) |
+| 22 | 出租车 | chūzūchē | [1 · task 29](../1/tasks/say-how-you-will-travel.yaml) |
+| 23 | 穿 | chuān | [1 · task 21](../1/tasks/describe-everyday-items-and-clothes.yaml) |
+| 24 | 打电话 | dǎ diànhuà | [1 · task 39](../1/tasks/talk-about-studying-chinese.yaml) |
+| 25 | 大 | dà | [1 · task 33](../1/tasks/describe-size-and-quantity-when-shopping.yaml) |
+| 26 | 大家 | dàjiā | [1 · task 40](../1/tasks/describe-a-school-day.yaml) |
+| 27 | 大学 | dàxué | [1 · pack 4](../1/vocab_packs/schools-and-students.yaml) |
+| 28 | 大学生 | dàxuéshēng | [1 · pack 4](../1/vocab_packs/schools-and-students.yaml) |
+| 29 | 到 | dào | [1 · task 30](../1/tasks/talk-about-coming-back-and-arriving.yaml) |
+| 30 | 的 | de | [1 · task 2](../1/tasks/exchange-books-and-thanks.yaml) |
+| 31 | 弟弟 | dìdi | [1 · task 17](../1/tasks/talk-about-siblings-and-home.yaml) |
+| 32 | 第 | dì | [1 · task 34](../1/tasks/choose-items-by-position-and-quantity.yaml) |
+| 33 | 点¹ | diǎn | [1 · task 41](../1/tasks/describe-daily-routines-and-clock-time.yaml) |
+| 34 | 电话 | diànhuà | [1 · task 39](../1/tasks/talk-about-studying-chinese.yaml) |
+| 35 | 电脑 | diànnǎo | [1 · task 21](../1/tasks/describe-everyday-items-and-clothes.yaml) |
+| 36 | 电视 | diànshì | [1 · task 37](../1/tasks/arrange-a-leisure-activity.yaml) |
+| 37 | 电影 | diànyǐng | [1 · task 37](../1/tasks/arrange-a-leisure-activity.yaml) |
+| 38 | 电影院 | diànyǐngyuàn | [1 · task 25](../1/tasks/ask-a-teacher-a-question-by-phone.yaml) |
+| 39 | 店 | diàn | [1 · task 48](../1/tasks/pick-up-breakfast-before-class.yaml) |
+| 40 | 东西 | dōngxi | [1 · task 33](../1/tasks/describe-size-and-quantity-when-shopping.yaml) |
+| 41 | 都 | dōu | [1 · task 34](../1/tasks/choose-items-by-position-and-quantity.yaml) |
+| 42 | 读 | dú | [1 · task 38](../1/tasks/describe-what-you-study.yaml) |
+| 43 | 读书 | dúshū | [1 · task 39](../1/tasks/talk-about-studying-chinese.yaml) |
+| 44 | 对 | duì | [1 · task 46](../1/tasks/describe-a-workday.yaml) |
+| 45 | 对不起 | duìbuqǐ | [1 · task 12](../1/tasks/apologize-and-reassure.yaml) |
+| 46 | 多 | duō | [1 · task 33](../1/tasks/describe-size-and-quantity-when-shopping.yaml) |
+| 47 | 多少 | duōshao | [1 · task 31](../1/tasks/choose-and-pay-for-an-item.yaml) |
+| 48 | 儿子 | érzi | [1 · pack 2](../1/vocab_packs/family-and-relationships.yaml) |
+| 49 | 二 | èr | [1 · task 11](../1/tasks/confirm-a-calendar-entry.yaml) |
+| 50 | 饭 | fàn | [1 · task 27](../1/tasks/order-a-simple-meal.yaml) |
+| 51 | 饭店 | fàndiàn | [1 · task 23](../1/tasks/ask-where-nearby-places-are.yaml) |
+| 52 | 房间 | fángjiān | [1 · task 16](../1/tasks/describe-your-family.yaml) |
+| 53 | 飞机 | fēijī | [1 · task 29](../1/tasks/say-how-you-will-travel.yaml) |
+| 54 | 非常 | fēicháng | [1 · task 19](../1/tasks/qualify-and-contrast-temperatures.yaml) |
+| 55 | 分 | fēn | [1 · task 42](../1/tasks/check-when-class-ends.yaml) |
+| 56 | 分钟 | fēnzhōng | [1 · task 42](../1/tasks/check-when-class-ends.yaml) |
+| 57 | 高兴 | gāoxìng | [1 · task 4](../1/tasks/meet-classmates-and-say-goodbye.yaml) |
+| 58 | 哥哥 | gēge | [1 · task 16](../1/tasks/describe-your-family.yaml) |
+| 59 | 歌 | gē | [1 · task 37](../1/tasks/arrange-a-leisure-activity.yaml) |
+| 60 | 个 | gè | [1 · task 16](../1/tasks/describe-your-family.yaml) |
+| 61 | 给 | gěi | [1 · task 2](../1/tasks/exchange-books-and-thanks.yaml) |
+| 62 | 工作 | gōngzuò | [1 · task 46](../1/tasks/describe-a-workday.yaml) |
+| 63 | 公司 | gōngsī | [1 · task 46](../1/tasks/describe-a-workday.yaml) |
+| 64 | 狗 | gǒu | [1 · task 45](../1/tasks/find-a-friends-pet.yaml) |
+| 65 | 贵 | guì | [1 · task 31](../1/tasks/choose-and-pay-for-an-item.yaml) |
+| 66 | 国 | guó | [1 · task 5](../1/tasks/introduce-self-and-home-country.yaml) |
+| 67 | 还 | hái | [1 · task 18](../1/tasks/describe-todays-weather.yaml) |
+| 68 | 孩子 | háizi | [1 · task 17](../1/tasks/talk-about-siblings-and-home.yaml) |
+| 69 | 汉语 | Hànyǔ | [1 · task 39](../1/tasks/talk-about-studying-chinese.yaml) |
+| 70 | 汉字 | Hànzì | [1 · task 39](../1/tasks/talk-about-studying-chinese.yaml) |
+| 71 | 好 | hǎo | [1 · task 3](../1/tasks/ask-about-a-classmate.yaml) |
+| 72 | 好吃 | hǎochī | [1 · task 47](../1/tasks/share-basic-chinese-foods.yaml) |
+| 73 | 好看 | hǎokàn | [1 · task 44](../1/tasks/share-opinions-about-activities.yaml) |
+| 74 | 好听 | hǎotīng | [1 · task 44](../1/tasks/share-opinions-about-activities.yaml) |
+| 75 | 好玩儿 | hǎowánr | [1 · task 45](../1/tasks/find-a-friends-pet.yaml) |
+| 76 | 号 | hào | [1 · task 9](../1/tasks/talk-about-dates-and-years.yaml) |
+| 77 | 喝 | hē | [1 · task 26](../1/tasks/choose-a-drink.yaml) |
+| 78 | 和¹ | hé | [1 · task 16](../1/tasks/describe-your-family.yaml) |
+| 79 | 很 | hěn | [1 · task 3](../1/tasks/ask-about-a-classmate.yaml) |
+| 80 | 后 | hòu | [1 · task 24](../1/tasks/describe-positions-and-nearby-places.yaml) |
+| 81 | 回 | huí | [1 · task 30](../1/tasks/talk-about-coming-back-and-arriving.yaml) |
+| 82 | 会¹ | huì | [1 · task 38](../1/tasks/describe-what-you-study.yaml) |
+| 83 | 火车 | huǒchē | [1 · task 29](../1/tasks/say-how-you-will-travel.yaml) |
+| 84 | 鸡蛋 | jīdàn | [1 · task 27](../1/tasks/order-a-simple-meal.yaml) |
+| 85 | 几 | jǐ | [1 · task 16](../1/tasks/describe-your-family.yaml) |
+| 86 | 家 | jiā | [1 · task 13](../1/tasks/identify-family-members.yaml) |
+| 87 | 家人 | jiārén | [1 · task 17](../1/tasks/talk-about-siblings-and-home.yaml) |
+| 88 | 见 | jiàn | [1 · task 3](../1/tasks/ask-about-a-classmate.yaml) |
+| 89 | 件 | jiàn | [1 · task 33](../1/tasks/describe-size-and-quantity-when-shopping.yaml) |
+| 90 | 饺子 | jiǎozi | [1 · task 47](../1/tasks/share-basic-chinese-foods.yaml) |
+| 91 | 叫 | jiào | [1 · task 1](../1/tasks/handle-a-basic-polite-exchange.yaml) |
+| 92 | 姐姐 | jiějie | [1 · task 17](../1/tasks/talk-about-siblings-and-home.yaml) |
+| 93 | 今年 | jīnnián | [1 · task 10](../1/tasks/talk-about-past-and-future-years.yaml) |
+| 94 | 今天 | jīntiān | [1 · task 7](../1/tasks/say-when-you-are-free.yaml) |
+| 95 | 九 | jiǔ | [1 · task 30](../1/tasks/talk-about-coming-back-and-arriving.yaml) |
+| 96 | 觉得 | juéde | [1 · task 4](../1/tasks/meet-classmates-and-say-goodbye.yaml) |
+| 97 | 开 | kāi | [1 · task 48](../1/tasks/pick-up-breakfast-before-class.yaml) |
+| 98 | 开车 | kāichē | [1 · task 43](../1/tasks/ask-for-a-ride-when-unwell.yaml) |
+| 99 | 看 | kàn | [1 · task 34](../1/tasks/choose-items-by-position-and-quantity.yaml) |
+| 100 | 看病 | kànbìng | [1 · task 36](../1/tasks/seek-basic-medical-care.yaml) |
+| 101 | 看见 | kànjiàn | [1 · task 45](../1/tasks/find-a-friends-pet.yaml) |
+| 102 | 可以 | kěyǐ | [1 · task 27](../1/tasks/order-a-simple-meal.yaml) |
+| 103 | 课 | kè | [1 · task 40](../1/tasks/describe-a-school-day.yaml) |
+| 104 | 口 | kǒu | [1 · task 16](../1/tasks/describe-your-family.yaml) |
+| 105 | 块 | kuài | [1 · task 31](../1/tasks/choose-and-pay-for-an-item.yaml) |
+| 106 | 来 | lái | [1 · task 29](../1/tasks/say-how-you-will-travel.yaml) |
+| 107 | 老师 | lǎoshī | [1 · task 25](../1/tasks/ask-a-teacher-a-question-by-phone.yaml) |
+| 108 | 了 | le | [1 · task 29](../1/tasks/say-how-you-will-travel.yaml) |
+| 109 | 冷 | lěng | [1 · task 18](../1/tasks/describe-todays-weather.yaml) |
+| 110 | 里 | lǐ | [1 · task 24](../1/tasks/describe-positions-and-nearby-places.yaml) |
+| 111 | 两¹ | liǎng | [1 · task 33](../1/tasks/describe-size-and-quantity-when-shopping.yaml) |
+| 112 | 零 | líng | [1 · task 11](../1/tasks/confirm-a-calendar-entry.yaml) |
+| 113 | 六 | liù | [1 · task 28](../1/tasks/talk-about-daily-meals-and-cooking.yaml) |
+| 114 | 妈妈 | māma | [1 · task 13](../1/tasks/identify-family-members.yaml) |
+| 115 | 吗 | ma | [1 · task 3](../1/tasks/ask-about-a-classmate.yaml) |
+| 116 | 买 | mǎi | [1 · task 31](../1/tasks/choose-and-pay-for-an-item.yaml) |
+| 117 | 卖 | mài | [1 · task 32](../1/tasks/compare-prices-in-yuan.yaml) |
+| 118 | 忙 | máng | [1 · task 46](../1/tasks/describe-a-workday.yaml) |
+| 119 | 猫 | māo | [1 · task 45](../1/tasks/find-a-friends-pet.yaml) |
+| 120 | 没关系 | méi guānxi | [1 · task 12](../1/tasks/apologize-and-reassure.yaml) |
+| 121 | 没事 | méishì | [1 · task 12](../1/tasks/apologize-and-reassure.yaml) |
+| 122 | 没有 | méiyǒu | [1 · task 12](../1/tasks/apologize-and-reassure.yaml) |
+| 123 | 妹妹 | mèimei | [1 · task 13](../1/tasks/identify-family-members.yaml) |
+| 124 | 们 | men | [1 · task 6](../1/tasks/identify-classmates-and-groups.yaml) |
+| 125 | 米饭 | mǐfàn | [1 · task 27](../1/tasks/order-a-simple-meal.yaml) |
+| 126 | 面包 | miànbāo | [1 · task 48](../1/tasks/pick-up-breakfast-before-class.yaml) |
+| 127 | 面条儿 | miàntiáor | [1 · task 48](../1/tasks/pick-up-breakfast-before-class.yaml) |
+| 128 | 名字 | míngzi | [1 · task 5](../1/tasks/introduce-self-and-home-country.yaml) |
+| 129 | 明年 | míngnián | [1 · task 10](../1/tasks/talk-about-past-and-future-years.yaml) |
+| 130 | 明天 | míngtiān | [1 · task 7](../1/tasks/say-when-you-are-free.yaml) |
+| 131 | 哪 | nǎ | [1 · task 5](../1/tasks/introduce-self-and-home-country.yaml) |
+| 132 | 哪个 | nǎge | [1 · task 15](../1/tasks/identify-an-items-owner.yaml) |
+| 133 | 哪里 | nǎlǐ | [1 · task 23](../1/tasks/ask-where-nearby-places-are.yaml) |
+| 134 | 哪儿 | nǎr | [1 · task 14](../1/tasks/find-a-personal-item.yaml) |
+| 135 | 哪些 | nǎxiē | [1 · task 22](../1/tasks/select-and-refer-to-items.yaml) |
+| 136 | 那 | nà | [1 · task 15](../1/tasks/identify-an-items-owner.yaml) |
+| 137 | 那边 | nàbiān | [1 · task 20](../1/tasks/locate-nearby-and-distant-items.yaml) |
+| 138 | 那个 | nàge | [1 · task 15](../1/tasks/identify-an-items-owner.yaml) |
+| 139 | 那里 | nàlǐ | [1 · task 20](../1/tasks/locate-nearby-and-distant-items.yaml) |
+| 140 | 那儿 | nàr | [1 · task 20](../1/tasks/locate-nearby-and-distant-items.yaml) |
+| 141 | 那些 | nàxiē | [1 · task 22](../1/tasks/select-and-refer-to-items.yaml) |
+| 142 | 男 | nán | [1 · pack 1](../1/vocab_packs/titles-and-calendar-terms.yaml) |
+| 143 | 男朋友 | nánpéngyou | [1 · pack 2](../1/vocab_packs/family-and-relationships.yaml) |
+| 144 | 呢 | ne | [1 · task 1](../1/tasks/handle-a-basic-polite-exchange.yaml) |
+| 145 | 能 | néng | [1 · task 29](../1/tasks/say-how-you-will-travel.yaml) |
+| 146 | 你 | nǐ | [1 · task 1](../1/tasks/handle-a-basic-polite-exchange.yaml) |
+| 147 | 你好 | nǐ hǎo | [1 · task 1](../1/tasks/handle-a-basic-polite-exchange.yaml) |
+| 148 | 你们 | nǐmen | [1 · task 6](../1/tasks/identify-classmates-and-groups.yaml) |
+| 149 | 年 | nián | [1 · task 11](../1/tasks/confirm-a-calendar-entry.yaml) |
+| 150 | 您 | nín | [1 · task 23](../1/tasks/ask-where-nearby-places-are.yaml) |
+| 151 | 牛奶 | niúnǎi | [1 · task 26](../1/tasks/choose-a-drink.yaml) |
+| 152 | 女 | nǚ | [1 · pack 1](../1/vocab_packs/titles-and-calendar-terms.yaml) |
+| 153 | 女儿 | nǚ’ér | [1 · pack 2](../1/vocab_packs/family-and-relationships.yaml) |
+| 154 | 女朋友 | nǚpéngyou | [1 · pack 2](../1/vocab_packs/family-and-relationships.yaml) |
+| 155 | 女士 | nǚshì | [1 · pack 1](../1/vocab_packs/titles-and-calendar-terms.yaml) |
+| 156 | 朋友 | péngyou | [1 · task 4](../1/tasks/meet-classmates-and-say-goodbye.yaml) |
+| 157 | 便宜 | piányi | [1 · task 31](../1/tasks/choose-and-pay-for-an-item.yaml) |
+| 158 | 漂亮 | piàoliang | [1 · task 44](../1/tasks/share-opinions-about-activities.yaml) |
+| 159 | 苹果 | píngguǒ | [1 · task 27](../1/tasks/order-a-simple-meal.yaml) |
+| 160 | 七 | qī | [1 · task 28](../1/tasks/talk-about-daily-meals-and-cooking.yaml) |
+| 161 | 起床 | qǐchuáng | [1 · task 41](../1/tasks/describe-daily-routines-and-clock-time.yaml) |
+| 162 | 千 | qiān | [1 · task 32](../1/tasks/compare-prices-in-yuan.yaml) |
+| 163 | 前 | qián | [1 · task 24](../1/tasks/describe-positions-and-nearby-places.yaml) |
+| 164 | 钱 | qián | [1 · task 31](../1/tasks/choose-and-pay-for-an-item.yaml) |
+| 165 | 请 | qǐng | [1 · task 25](../1/tasks/ask-a-teacher-a-question-by-phone.yaml) |
+| 166 | 请问 | qǐngwèn | [1 · task 23](../1/tasks/ask-where-nearby-places-are.yaml) |
+| 167 | 去 | qù | [1 · task 23](../1/tasks/ask-where-nearby-places-are.yaml) |
+| 168 | 去年 | qùnián | [1 · task 10](../1/tasks/talk-about-past-and-future-years.yaml) |
+| 169 | 热 | rè | [1 · task 18](../1/tasks/describe-todays-weather.yaml) |
+| 170 | 人 | rén | [1 · task 5](../1/tasks/introduce-self-and-home-country.yaml) |
+| 171 | 认识 | rènshi | [1 · task 4](../1/tasks/meet-classmates-and-say-goodbye.yaml) |
+| 172 | 日 | rì | [1 · task 11](../1/tasks/confirm-a-calendar-entry.yaml) |
+| 173 | 三 | sān | [1 · task 7](../1/tasks/say-when-you-are-free.yaml) |
+| 174 | 商店 | shāngdiàn | [1 · task 23](../1/tasks/ask-where-nearby-places-are.yaml) |
+| 175 | 上 | shàng | [1 · task 14](../1/tasks/find-a-personal-item.yaml) |
+| 176 | 上班 | shàngbān | [1 · task 46](../1/tasks/describe-a-workday.yaml) |
+| 177 | 上课 | shàngkè | [1 · task 40](../1/tasks/describe-a-school-day.yaml) |
+| 178 | 上午 | shàngwǔ | [1 · task 8](../1/tasks/talk-about-times-of-day.yaml) |
+| 179 | 上学 | shàngxué | [1 · task 41](../1/tasks/describe-daily-routines-and-clock-time.yaml) |
+| 180 | 少 | shǎo | [1 · task 35](../1/tasks/choose-fruit-to-share.yaml) |
+| 181 | 谁 | shéi/shuí | [1 · task 13](../1/tasks/identify-family-members.yaml) |
+| 182 | 什么 | shénme | [1 · task 26](../1/tasks/choose-a-drink.yaml) |
+| 183 | 生病 | shēngbìng | [1 · task 36](../1/tasks/seek-basic-medical-care.yaml) |
+| 184 | 十 | shí | [1 · task 10](../1/tasks/talk-about-past-and-future-years.yaml) |
+| 185 | 时候 | shíhou | [1 · task 41](../1/tasks/describe-daily-routines-and-clock-time.yaml) |
+| 186 | 时间 | shíjiān | [1 · task 7](../1/tasks/say-when-you-are-free.yaml) |
+| 187 | 事 | shì | [1 · task 30](../1/tasks/talk-about-coming-back-and-arriving.yaml) |
+| 188 | 是 | shì | [1 · task 2](../1/tasks/exchange-books-and-thanks.yaml) |
+| 189 | 手机 | shǒujī | [1 · task 14](../1/tasks/find-a-personal-item.yaml) |
+| 190 | 书 | shū | [1 · task 2](../1/tasks/exchange-books-and-thanks.yaml) |
+| 191 | 书店 | shūdiàn | [1 · task 40](../1/tasks/describe-a-school-day.yaml) |
+| 192 | 水 | shuǐ | [1 · task 26](../1/tasks/choose-a-drink.yaml) |
+| 193 | 水果 | shuǐguǒ | [1 · task 35](../1/tasks/choose-fruit-to-share.yaml) |
+| 194 | 睡 | shuì | [1 · task 43](../1/tasks/ask-for-a-ride-when-unwell.yaml) |
+| 195 | 睡觉 | shuìjiào | [1 · task 41](../1/tasks/describe-daily-routines-and-clock-time.yaml) |
+| 196 | 说 | shuō | [1 · task 25](../1/tasks/ask-a-teacher-a-question-by-phone.yaml) |
+| 197 | 说话 | shuōhuà | [1 · task 39](../1/tasks/talk-about-studying-chinese.yaml) |
+| 198 | 四 | sì | [1 · task 10](../1/tasks/talk-about-past-and-future-years.yaml) |
+| 199 | 岁 | suì | [1 · task 16](../1/tasks/describe-your-family.yaml) |
+| 200 | 他 | tā | [1 · task 6](../1/tasks/identify-classmates-and-groups.yaml) |
+| 201 | 他们 | tāmen | [1 · task 6](../1/tasks/identify-classmates-and-groups.yaml) |
+| 202 | 它 | tā | [1 · task 15](../1/tasks/identify-an-items-owner.yaml) |
+| 203 | 它们 | tāmen | [1 · task 22](../1/tasks/select-and-refer-to-items.yaml) |
+| 204 | 她 | tā | [1 · task 5](../1/tasks/introduce-self-and-home-country.yaml) |
+| 205 | 她们 | tāmen | [1 · task 6](../1/tasks/identify-classmates-and-groups.yaml) |
+| 206 | 太 | tài | [1 · task 19](../1/tasks/qualify-and-contrast-temperatures.yaml) |
+| 207 | 天 | tiān | [1 · task 9](../1/tasks/talk-about-dates-and-years.yaml) |
+| 208 | 天气 | tiānqì | [1 · task 18](../1/tasks/describe-todays-weather.yaml) |
+| 209 | 听 | tīng | [1 · task 37](../1/tasks/arrange-a-leisure-activity.yaml) |
+| 210 | 听见 | tīngjiàn | [1 · task 45](../1/tasks/find-a-friends-pet.yaml) |
+| 211 | 同学 | tóngxué | [1 · task 4](../1/tasks/meet-classmates-and-say-goodbye.yaml) |
+| 212 | 外 | wài | [1 · pack 3](../1/vocab_packs/weather-and-everyday-objects.yaml) |
+| 213 | 外边 | wàibian | [1 · task 24](../1/tasks/describe-positions-and-nearby-places.yaml) |
+| 214 | 玩 | wán | [1 · task 44](../1/tasks/share-opinions-about-activities.yaml) |
+| 215 | 晚 | wǎn | [1 · task 8](../1/tasks/talk-about-times-of-day.yaml) |
+| 216 | 晚饭 | wǎnfàn | [1 · task 28](../1/tasks/talk-about-daily-meals-and-cooking.yaml) |
+| 217 | 晚上 | wǎnshang | [1 · task 8](../1/tasks/talk-about-times-of-day.yaml) |
+| 218 | 喂¹ | wèi | [1 · task 25](../1/tasks/ask-a-teacher-a-question-by-phone.yaml) |
+| 219 | 问 | wèn | [1 · task 25](../1/tasks/ask-a-teacher-a-question-by-phone.yaml) |
+| 220 | 问题 | wèntí | [1 · task 30](../1/tasks/talk-about-coming-back-and-arriving.yaml) |
+| 221 | 我 | wǒ | [1 · task 1](../1/tasks/handle-a-basic-polite-exchange.yaml) |
+| 222 | 我们 | wǒmen | [1 · task 6](../1/tasks/identify-classmates-and-groups.yaml) |
+| 223 | 五 | wǔ | [1 · task 9](../1/tasks/talk-about-dates-and-years.yaml) |
+| 224 | 午饭 | wǔfàn | [1 · task 28](../1/tasks/talk-about-daily-meals-and-cooking.yaml) |
+| 225 | 喜欢 | xǐhuan | [1 · task 19](../1/tasks/qualify-and-contrast-temperatures.yaml) |
+| 226 | 下 | xià | [1 · task 24](../1/tasks/describe-positions-and-nearby-places.yaml) |
+| 227 | 下班 | xiàbān | [1 · task 46](../1/tasks/describe-a-workday.yaml) |
+| 228 | 下课 | xiàkè | [1 · task 40](../1/tasks/describe-a-school-day.yaml) |
+| 229 | 下午 | xiàwǔ | [1 · task 8](../1/tasks/talk-about-times-of-day.yaml) |
+| 230 | 下雨 | xià yǔ | [1 · task 18](../1/tasks/describe-todays-weather.yaml) |
+| 231 | 先生 | xiānsheng | [1 · pack 1](../1/vocab_packs/titles-and-calendar-terms.yaml) |
+| 232 | 现在 | xiànzài | [1 · task 8](../1/tasks/talk-about-times-of-day.yaml) |
+| 233 | 想 | xiǎng | [1 · task 3](../1/tasks/ask-about-a-classmate.yaml) |
+| 234 | 小 | xiǎo | [1 · task 33](../1/tasks/describe-size-and-quantity-when-shopping.yaml) |
+| 235 | 小朋友 | xiǎopéngyǒu | [1 · pack 4](../1/vocab_packs/schools-and-students.yaml) |
+| 236 | 小时 | xiǎoshí | [1 · task 42](../1/tasks/check-when-class-ends.yaml) |
+| 237 | 小学 | xiǎoxué | [1 · pack 4](../1/vocab_packs/schools-and-students.yaml) |
+| 238 | 小学生 | xiǎoxuéshēng | [1 · pack 4](../1/vocab_packs/schools-and-students.yaml) |
+| 239 | 些 | xiē | [1 · task 35](../1/tasks/choose-fruit-to-share.yaml) |
+| 240 | 写 | xiě | [1 · task 38](../1/tasks/describe-what-you-study.yaml) |
+| 241 | 谢谢 | xièxie | [1 · task 2](../1/tasks/exchange-books-and-thanks.yaml) |
+| 242 | 新 | xīn | [1 · task 21](../1/tasks/describe-everyday-items-and-clothes.yaml) |
+| 243 | 星期 | xīngqī | [1 · task 11](../1/tasks/confirm-a-calendar-entry.yaml) |
+| 244 | 星期日 | xīngqīrì | [1 · task 11](../1/tasks/confirm-a-calendar-entry.yaml) |
+| 245 | 星期天 | xīngqītiān | [1 · task 9](../1/tasks/talk-about-dates-and-years.yaml) |
+| 246 | 休息 | xiūxi | [1 · task 37](../1/tasks/arrange-a-leisure-activity.yaml) |
+| 247 | 学 | xué | [1 · task 40](../1/tasks/describe-a-school-day.yaml) |
+| 248 | 学生 | xuéshēng | [1 · task 6](../1/tasks/identify-classmates-and-groups.yaml) |
+| 249 | 学习 | xuéxí | [1 · task 38](../1/tasks/describe-what-you-study.yaml) |
+| 250 | 学校 | xuéxiào | [1 · task 40](../1/tasks/describe-a-school-day.yaml) |
+| 251 | 雪 | xuě | [1 · pack 3](../1/vocab_packs/weather-and-everyday-objects.yaml) |
+| 252 | 要 | yào | [1 · task 26](../1/tasks/choose-a-drink.yaml) |
+| 253 | 也 | yě | [1 · task 3](../1/tasks/ask-about-a-classmate.yaml) |
+| 254 | 一 | yī | [1 · task 9](../1/tasks/talk-about-dates-and-years.yaml) |
+| 255 | 一半 | yíbàn | [1 · task 35](../1/tasks/choose-fruit-to-share.yaml) |
+| 256 | 一点儿 | yìdiǎnr | [1 · task 34](../1/tasks/choose-items-by-position-and-quantity.yaml) |
+| 257 | 一下 | yíxià | [1 · task 34](../1/tasks/choose-items-by-position-and-quantity.yaml) |
+| 258 | 一些 | yìxiē | [1 · task 34](../1/tasks/choose-items-by-position-and-quantity.yaml) |
+| 259 | 衣服 | yīfu | [1 · task 21](../1/tasks/describe-everyday-items-and-clothes.yaml) |
+| 260 | 医生 | yīshēng | [1 · task 36](../1/tasks/seek-basic-medical-care.yaml) |
+| 261 | 医院 | yīyuàn | [1 · task 36](../1/tasks/seek-basic-medical-care.yaml) |
+| 262 | 椅子 | yǐzi | [1 · pack 3](../1/vocab_packs/weather-and-everyday-objects.yaml) |
+| 263 | 有 | yǒu | [1 · task 7](../1/tasks/say-when-you-are-free.yaml) |
+| 264 | 有的 | yǒude | [1 · task 22](../1/tasks/select-and-refer-to-items.yaml) |
+| 265 | 有点儿 | yǒudiǎnr | [1 · task 19](../1/tasks/qualify-and-contrast-temperatures.yaml) |
+| 266 | 有些 | yǒuxiē | [1 · task 22](../1/tasks/select-and-refer-to-items.yaml) |
+| 267 | 雨 | yǔ | [1 · pack 3](../1/vocab_packs/weather-and-everyday-objects.yaml) |
+| 268 | 元 | yuán | [1 · task 32](../1/tasks/compare-prices-in-yuan.yaml) |
+| 269 | 月 | yuè | [1 · task 9](../1/tasks/talk-about-dates-and-years.yaml) |
+| 270 | 再 | zài | [1 · task 38](../1/tasks/describe-what-you-study.yaml) |
+| 271 | 再见 | zàijiàn | [1 · task 4](../1/tasks/meet-classmates-and-say-goodbye.yaml) |
+| 272 | 在 | zài | [1 · task 14](../1/tasks/find-a-personal-item.yaml) |
+| 273 | 早 | zǎo | [1 · task 19](../1/tasks/qualify-and-contrast-temperatures.yaml) |
+| 274 | 早饭 | zǎofàn | [1 · task 28](../1/tasks/talk-about-daily-meals-and-cooking.yaml) |
+| 275 | 早上 | zǎoshang | [1 · task 8](../1/tasks/talk-about-times-of-day.yaml) |
+| 276 | 怎么 | zěnme | [1 · task 23](../1/tasks/ask-where-nearby-places-are.yaml) |
+| 277 | 怎么样 | zěnmeyàng | [1 · task 18](../1/tasks/describe-todays-weather.yaml) |
+| 278 | 找 | zhǎo | [1 · task 36](../1/tasks/seek-basic-medical-care.yaml) |
+| 279 | 这 | zhè | [1 · task 2](../1/tasks/exchange-books-and-thanks.yaml) |
+| 280 | 这边 | zhèbiān | [1 · task 20](../1/tasks/locate-nearby-and-distant-items.yaml) |
+| 281 | 这个 | zhège | [1 · task 14](../1/tasks/find-a-personal-item.yaml) |
+| 282 | 这里 | zhèlǐ | [1 · task 20](../1/tasks/locate-nearby-and-distant-items.yaml) |
+| 283 | 这儿 | zhèr | [1 · task 20](../1/tasks/locate-nearby-and-distant-items.yaml) |
+| 284 | 这些 | zhèxiē | [1 · task 22](../1/tasks/select-and-refer-to-items.yaml) |
+| 285 | 真 | zhēn | [1 · task 19](../1/tasks/qualify-and-contrast-temperatures.yaml) |
+| 286 | 正在 | zhèngzài | [1 · task 38](../1/tasks/describe-what-you-study.yaml) |
+| 287 | 只 | zhī | [1 · task 45](../1/tasks/find-a-friends-pet.yaml) |
+| 288 | 知道 | zhīdào | [1 · task 4](../1/tasks/meet-classmates-and-say-goodbye.yaml) |
+| 289 | 中国 | Zhōngguó | [1 · task 5](../1/tasks/introduce-self-and-home-country.yaml) |
+| 290 | 中文 | Zhōngwén | [1 · task 38](../1/tasks/describe-what-you-study.yaml) |
+| 291 | 中午 | zhōngwǔ | [1 · task 8](../1/tasks/talk-about-times-of-day.yaml) |
+| 292 | 中学 | zhōngxué | [1 · pack 4](../1/vocab_packs/schools-and-students.yaml) |
+| 293 | 中学生 | zhōngxuéshēng | [1 · pack 4](../1/vocab_packs/schools-and-students.yaml) |
+| 294 | 住 | zhù | [1 · task 17](../1/tasks/talk-about-siblings-and-home.yaml) |
+| 295 | 桌子 | zhuōzi | [1 · task 14](../1/tasks/find-a-personal-item.yaml) |
+| 296 | 字 | zì | [1 · task 39](../1/tasks/talk-about-studying-chinese.yaml) |
+| 297 | 昨天 | zuótiān | [1 · task 10](../1/tasks/talk-about-past-and-future-years.yaml) |
+| 298 | 坐 | zuò | [1 · task 29](../1/tasks/say-how-you-will-travel.yaml) |
+| 299 | 做 | zuò | [1 · task 41](../1/tasks/describe-daily-routines-and-clock-time.yaml) |
+| 300 | 做饭 | zuò fàn | [1 · task 28](../1/tasks/talk-about-daily-meals-and-cooking.yaml) |
