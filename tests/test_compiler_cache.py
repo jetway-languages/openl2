@@ -7,6 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import openl2.courses.construction_matching as matching
+from openl2.courses import compiler_cache
 from openl2.courses.annotation_validation import validation_context
 from openl2.courses.build_session import build_session
 from openl2.courses.compiler_cache import CompilerCache, fingerprint
@@ -208,6 +209,38 @@ def test_authoring_discards_unreadable_or_damaged_local_cache(tmp_path, monkeypa
     with closing(sqlite3.connect(database)) as db, db:
         db.execute("UPDATE proofs SET value=replace(value, 'fresh', 'stale')")
     assert CompilerCache.for_authoring().get("matches", "test") is None
+
+
+def test_authoring_bounds_large_records_before_decoding(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENL2_COMPILER_CACHE_DIR", str(tmp_path))
+    cache = CompilerCache.for_authoring()
+    content = {"sentence": "七時に会いましょう。" * 512}
+    cache.put("matches", "large", content)
+    db_path = tmp_path / "openl2-compiler.sqlite3"
+    with closing(sqlite3.connect(db_path)) as db:
+        value, = db.execute("SELECT value FROM proofs").fetchone()
+    assert isinstance(value, bytes) and len(value) < 1024
+    assert CompilerCache.for_authoring().get("matches", "large") == content
+    limited = CompilerCache.for_authoring()
+    limited.max_entry_bytes = 1024
+    assert limited.get("matches", "large") is None
+    for bad in (value[:-1], value + b"trailing data", b"unreadable"):
+        with closing(sqlite3.connect(db_path)) as db, db:
+            db.execute("UPDATE proofs SET value=?", (bad,))
+        assert CompilerCache.for_authoring().get("matches", "large") is None
+
+
+def test_full_authoring_store_reuses_space_for_recent_checks(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENL2_COMPILER_CACHE_DIR", str(tmp_path))
+    monkeypatch.setattr(compiler_cache, "_AUTHORING_DISK_BYTES", 128 * 1024)
+    cache = CompilerCache.for_authoring()
+    for index in range(400):
+        cache.put("validation", str(index), ["a" * 600, index])
+    reopened = CompilerCache.for_authoring()
+    assert reopened.get("validation", "0") is None
+    assert reopened.get("validation", "399") == ["a" * 600, 399]
+    assert (tmp_path / "openl2-compiler.sqlite3").stat().st_size <= 128 * 1024
+    assert cache.stats["disk_errors"] == 0
 
 
 def test_authoring_connections_share_atomic_writes_and_survive_contention(tmp_path, monkeypatch):

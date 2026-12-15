@@ -8,6 +8,7 @@ import sqlite3
 import sys
 import tempfile
 import unicodedata
+import zlib
 from collections import Counter, OrderedDict
 from functools import lru_cache
 from hashlib import sha256
@@ -19,6 +20,8 @@ from weakref import finalize
 from pydantic import BaseModel, ConfigDict, JsonValue, ValidationError
 
 from .build_session import after_build
+
+_AUTHORING_DISK_BYTES = 512 * 1024 * 1024
 
 
 def fingerprint(value) -> str:
@@ -53,7 +56,7 @@ class _AuthoringStore:
     def __init__(self, root: Path):
         self.root = root
         self.connection: sqlite3.Connection | None = None
-        self.pending: list[tuple[str, str, str]] = []
+        self.pending: list[tuple[str, str, str | bytes]] = []
         self.pending_size = 0
 
     def _connect(self) -> sqlite3.Connection:
@@ -63,9 +66,13 @@ class _AuthoringStore:
             try:
                 db.execute("PRAGMA journal_mode=WAL")
                 db.execute("PRAGMA synchronous=NORMAL")
+                page_size, = db.execute("PRAGMA page_size").fetchone()
+                db.execute(f"PRAGMA max_page_count={_AUTHORING_DISK_BYTES // page_size}")
+                # Keep the key index separate from large payloads. This also
+                # lets SQLite append new records instead of splitting index pages.
                 db.execute(
-                    "CREATE TABLE IF NOT EXISTS proofs (namespace TEXT, key TEXT, value TEXT, "
-                    "PRIMARY KEY(namespace, key)) WITHOUT ROWID"
+                    "CREATE TABLE IF NOT EXISTS proofs (namespace TEXT, key TEXT, value BLOB, "
+                    "PRIMARY KEY(namespace, key))"
                 )
             except sqlite3.Error:
                 db.close()
@@ -79,15 +86,25 @@ class _AuthoringStore:
             "SELECT value FROM proofs WHERE namespace=? AND key=? AND length(CAST(value AS BLOB)) <= ?",
             (namespace, key, limit),
         ).fetchone()
-        return row[0] if row and isinstance(row[0], str) else None
+        if not row:
+            return None
+        value = row[0]
+        if isinstance(value, bytes):
+            decoder = zlib.decompressobj()
+            data = decoder.decompress(value, limit + 1)
+            if len(data) > limit or not decoder.eof or decoder.unused_data:
+                return None
+            return data.decode()
+        return value if isinstance(value, str) else None
 
     def enqueue(self, namespace: str, key: str, encoded: str) -> bool:
         """Bound the write buffer even when compiling an entire course."""
-        self.pending.append((namespace, key, encoded))
-        self.pending_size += len(encoded.encode())
+        raw = encoded.encode()
+        self.pending.append((namespace, key, zlib.compress(raw, 1) if len(raw) >= 1024 else encoded))
+        self.pending_size += len(raw)
         return len(self.pending) >= 256 or self.pending_size >= 1024 * 1024
 
-    def flush(self) -> list[tuple[str, str, str]]:
+    def flush(self) -> list[tuple[str, str, str | bytes]]:
         if not self.pending:
             return []
         rows = self.pending
@@ -95,8 +112,22 @@ class _AuthoringStore:
         self.pending_size = 0
         # A concurrent preview can read throughout compilation. Take the
         # write lock only while adding one group of already encoded records.
-        with self._connect() as db:
-            db.executemany("INSERT OR REPLACE INTO proofs VALUES (?, ?, ?)", rows)
+        db = self._connect()
+        insert = "INSERT OR REPLACE INTO proofs VALUES (?, ?, ?)"
+        try:
+            with db:
+                db.executemany(insert, rows)
+        except sqlite3.OperationalError as exc:
+            if getattr(exc, "sqlite_errorcode", None) != sqlite3.SQLITE_FULL:
+                raise
+            # Reclaim one group of records and retry once. A table scan takes
+            # the oldest inserts first on a new database and also works with
+            # earlier WITHOUT ROWID caches. Keep hits read-only.
+            with db:
+                db.execute("DELETE FROM proofs WHERE (namespace, key) IN "
+                           "(SELECT namespace, key FROM proofs NOT INDEXED LIMIT 2048)")
+            with db:
+                db.executemany(insert, rows)
         return rows
 
 
@@ -168,7 +199,7 @@ class CompilerCache:
                     if path.stat().st_size <= self.max_entry_bytes:
                         encoded = path.read_text(encoding="utf-8")
                 source = "disk"
-            except (OSError, UnicodeError, sqlite3.Error):
+            except (OSError, UnicodeError, sqlite3.Error, zlib.error):
                 pass
         if encoded is not None:
             try:
