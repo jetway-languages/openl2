@@ -231,8 +231,23 @@ concept_sets:
     text: pouvoir <action>
     sense: exprime la possibilité d’accomplir une action ; pouvoir prend la forme correspondant au sujet et se construit directement avec l’action à l’infinitif, sans à ni de ; les deux verbes ont le même sujet
     decomposition: '[pouvoir](concept:fr-pouvoir-lexical) <action>'
-    construction: fr.modal-infinitive
+    pattern:
+      any_of:
+      - verb -[xcomp]-> action; verb -[nsubj]-> subject; verb << action; subject.effective_person == verb.Person; subject.effective_number == verb.Number
+      - verb -[xcomp]-> action; verb << action
+    practice:
+    - verb
+    - action
+    slots:
+      action: action
+    examples:
+      matches:
+      - Thomas peut mettre le livre sur la table.
+      near_misses:
+      - Le train part.
     verb: peux/peut/pouvons/pouvez/peuvent/pouvoir
+    subject: <NOUN|PRON|PROPN>
+    action: <VERB, VerbForm=Inf>
 - name: Temps qu’il fait
   kind: skill
   skill:

@@ -240,6 +240,16 @@ concept_sets:
   - id: part
     text: part
     sense: forme de partir au présent avec un sujet singulier à la troisième personne
+    pattern: verb -[nsubj]-> subject; ! verb -[aux|aux:pass|aux:tense]-> _
+    practice:
+    - verb
+    examples:
+      matches:
+      - Le train part.
+      near_misses:
+      - Elle arrive demain ?
+    subject: <NOUN|PRON|PROPN, effective_number=Sing, effective_person=3>
+    verb: <VERB, VerbForm=Fin, Mood=Ind, Tense=Pres, Person=3, Number=Sing, lemma=partir, surface=part>
   - id: fr-partir-1s
     text: je pars
     sense: forme de partir au présent à la personne 1s
@@ -476,56 +486,137 @@ concept_sets:
   skill:
     type: morphology
     name: Verbes réguliers en -er au présent
-  description: Présent des verbes en -er à radical invariant, comme travailler et habiter. Exclut aller, les verbes pronominaux et les alternances orthographiques ou de radical.
+    description: Au présent, retirer -er et ajouter la terminaison de la personne quand le radical de la forme travaillée reste intact. Les verbes pronominaux, aller et les verbes en -ger ont leur propre série.
   concepts:
   - id: fr-present-je
     text: je <verbe en -er>
     sense: première personne du singulier avec le pronom je non élidé devant une consonne prononcée, notamment ne intercalé avant le verbe ; radical invariant obtenu en retirant -er
     decomposition: '[je](concept:je) <verbe en -er>'
-    construction: fr.subject-simple-verb
-    subject: je/j'
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/m[e’']/>
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/m[e’']/>
+    practice:
+    - subject
+    - verb
+    examples:
+      matches:
+      - Je parle français.
+      - Je n’habite pas à Paris.
+      near_misses:
+      - Je bois de l'eau.
+    subject: je
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, Mood=Ind, lemma!=aller|acheter|appeler|lever|envoyer|préférer|espérer|commencer, lemma_ends!=ger, form_from_lemma=-er:+e>
   - id: fr-present-je-elide
     text: j'<verbe en -er>
     sense: première personne du singulier devant voyelle ou h muet, radical invariant obtenu en retirant -er ; élision de je
-    construction: fr.subject-simple-verb
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/m[e’']/>
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/m[e’']/>
+    practice:
+    - subject
+    - verb
+    examples:
+      matches:
+      - J'habite à Lyon.
+      near_misses:
+      - J'ai un livre.
     subject: j'
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Sing, Mood=Ind, lemma!=aller|acheter|appeler|lever|envoyer|préférer|espérer|commencer, lemma_ends!=ger, form_from_lemma=-er:+e>
   - id: fr-present-tu
     text: tu <verbe en -er>
     sense: deuxième personne du singulier, radical invariant obtenu en retirant -er
     decomposition: '[tu](concept:tu) <verbe en -er>'
-    construction: fr.subject-simple-verb
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/t[e’']/>
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/t[e’']/>
+    practice:
+    - subject
+    - verb
+    examples:
+      matches:
+      - Tu travailles le matin ?
+      - Tu prépares le repas ?
+      near_misses:
+      - Tu sors maintenant ?
+      - Tu te prépares ici ?
     subject: tu
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Sing, Mood=Ind, lemma!=aller|acheter|appeler|lever|envoyer|préférer|espérer|commencer, lemma_ends!=ger, form_from_lemma=-er:+es>
   - id: fr-present-troisieme
     text: il/elle/on <verbe en -er>
-    sense: troisième personne du singulier ; radical invariant obtenu en retirant -er
+    sense: troisième personne du singulier avec le radical de l’infinitif sans -er puis -e, y compris dans lance et annonce
     decomposition: '[il](concept:il)/[elle](concept:elle)/on <verbe en -er>'
-    construction: fr.subject-simple-verb
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/s[e’']/>
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/s[e’']/>
+    practice:
+    - subject
+    - verb
+    examples:
+      matches:
+      - Elle arrive demain ?
+      - Le site annonce le départ.
+      near_misses:
+      - Elle finit le repas.
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, Mood=Ind, lemma!=aller|acheter|appeler|lever|envoyer|préférer|espérer|commencer, lemma_ends!=ger, form_from_lemma=-er:+e>
   - id: fr-present-nous
     text: nous <verbe en -er>
     sense: première personne du pluriel ; radical invariant obtenu en retirant -er
     decomposition: '[nous](concept:fr-sujet-nous) <verbe en -er>'
-    construction: fr.subject-simple-verb
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> nous
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> nous
+    practice:
+    - subject
+    - verb
+    examples:
+      matches:
+      - Nous travaillons ensemble.
+      near_misses:
+      - Nous allons à Paris.
     subject: nous
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=1, Number=Plur, Mood=Ind, lemma!=aller|acheter|appeler|lever|envoyer|préférer|espérer|commencer, lemma_ends!=ger|cer, form_from_lemma=-er:+ons>
   - id: fr-present-vous
     text: vous <verbe en -er>
     sense: deuxième personne du pluriel ou vouvoiement ; radical invariant obtenu en retirant -er
     decomposition: '[vous](concept:fr-sujet-vous) <verbe en -er>'
-    construction: fr.subject-simple-verb
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> vous
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> vous
+    practice:
+    - subject
+    - verb
+    examples:
+      matches:
+      - Vous cherchez ces clés ?
+      near_misses:
+      - Vous allez à Lyon ?
     subject: vous
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=2, Number=Plur, Mood=Ind, lemma!=aller|acheter|appeler|lever|envoyer|préférer|espérer|commencer, lemma_ends!=ger, form_from_lemma=-er:+ez>
   - id: fr-present-ils
     text: ils/elles <verbe en -er>
     sense: troisième personne du pluriel ; radical invariant obtenu en retirant -er
     decomposition: '[ils](concept:fr-sujet-ils)/[elles](concept:fr-sujet-elles) <verbe en -er>'
-    construction: fr.subject-simple-verb
+    pattern:
+      any_of:
+      - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/s[e’']/>
+      - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/s[e’']/>
+    practice:
+    - subject
+    - verb
+    examples:
+      matches:
+      - Elles habitent à Lyon.
+      near_misses:
+      - Elles se préparent tôt.
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
-    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Plur, Mood=Ind, lemma!=aller|acheter|appeler|lever|envoyer|préférer|espérer|commencer, lemma_ends!=ger, form_from_lemma=-er:+ent>
 - name: Accord de l'adjectif
   kind: skill
   skill:
@@ -2248,7 +2339,14 @@ concept_sets:
   - id: subj-regular-il
     text: il/elle/on <radical>e
     sense: troisième personne du singulier au subjonctif présent d'un verbe à un seul radical
-    construction: fr.subject-verb-preposed
+    pattern: verb -[nsubj|nsubj:pass]-> subj; subj << verb
+    practice:
+    - verb
+    examples:
+      matches:
+      - Bien que le train parte tôt, je préfère prendre le bus.
+      near_misses:
+      - Le train part.
     subj: <PRON|NOUN|PROPN>
     verb: <VERB, Mood=Sub, Person=3, Number=Sing, lemma_regex!=/^(?:.*prendre|.*venir|.*tenir|boire|devoir|.*cevoir|.*voir|croire|mourir|appeler|jeter|acheter|préférer|espérer|payer|envoyer|nettoyer|essayer|être|avoir|faire|pouvoir|savoir|aller|vouloir|valoir|falloir)$/>
   - id: subj-regular-nous
@@ -2465,17 +2563,28 @@ concept_sets:
   - id: fr-b1-conditionnel-present
     text: <sujet> <verbe au conditionnel présent>
     sense: exprimer un souhait poli ou une action envisagée à l'aide du conditionnel présent
-    pattern: verb -[nsubj]-> subj; subj << verb; ! verb -[mark]-> _
-    subj: <NOUN|PROPN|PRON>
-    verb: <VERB, Mood=Cnd, Tense=Pres, VerbForm=Fin>
+    aliases:
+    - conditionnel-présent-et-hypothèses-6aadd31905.fr-b1-conditionnel-present
+    pattern:
+      any_of:
+      - verb -[nsubj]-> elide; elide << verb; ! verb -[mark]-> _; elide.Person == verb.Person; elide.Number == verb.Number
+      - verb -[nsubj]-> subj; subj << verb; ! verb -[mark]-> _
     practice:
     - subj
+    - elide
     - verb
     slots:
       sujet: subj
       verbe au conditionnel présent: verb
-    aliases:
-    - conditionnel-présent-et-hypothèses-6aadd31905.fr-b1-conditionnel-present
+    examples:
+      matches:
+      - J'aimerais visiter le musée.
+      - Je ferais une promenade demain.
+      near_misses:
+      - Je parle français.
+    subj: <NOUN|PROPN|PRON, form_regex!=/j[’']/>
+    verb: <VERB, Mood=Cnd, Tense=Pres, VerbForm=Fin>
+    elide: j'
 - name: Former le plus-que-parfait avec avoir ou être
   kind: skill
   skill:
@@ -2542,3 +2651,116 @@ concept_sets:
       participe passé: verb
     aliases:
     - plus-que-parfait-et-antériorité-511fe7998a.fr-b1-plus-que-parfait-etre
+- name: Le changement de é en è au singulier
+  kind: skill
+  skill:
+    type: morphology
+    name: Le changement de é en è au singulier
+    description: Au présent, le é de la dernière syllabe du radical de préférer et espérer devient è devant une terminaison muette.
+  concepts:
+  - id: fr-erer-singulier
+    text: je préfère, tu préfères, il préfère
+    sense: au singulier de préférer et espérer, écrire è avant le r et ajouter -e avec je ou il, -es avec tu
+    pattern:
+      any_of:
+      - verb_e -[nsubj]-> subject; ! verb_e -[aux|aux:pass|aux:tense]-> _; subject.effective_person == verb_e.Person
+      - verb_es -[nsubj]-> subject; ! verb_es -[aux|aux:pass|aux:tense]-> _; subject.effective_person == verb_es.Person
+    practice:
+    - verb_e
+    - verb_es
+    examples:
+      matches:
+      - Thomas préfère le café.
+      - Je préfère le livre.
+      - Tu préfères le cinéma ?
+      near_misses:
+      - Je parle français.
+    subject: <NOUN|PRON|PROPN, effective_number=Sing>
+    verb_e: <VERB, VerbForm=Fin, Mood=Ind, Tense=Pres, Person=1|3, Number=Sing, lemma=préférer|espérer, form_from_lemma=-érer:+ère>
+    verb_es: <VERB, VerbForm=Fin, Mood=Ind, Tense=Pres, Person=2, Number=Sing, lemma=préférer|espérer, form_from_lemma=-érer:+ères>
+- name: Le présent singulier de comprendre, répondre et entendre
+  kind: skill
+  skill:
+    type: morphology
+    name: Le présent singulier de comprendre, répondre et entendre
+    description: Le radical de ces trois verbes garde le d au singulier. Seules les deux premières personnes ajoutent un s.
+  concepts:
+  - id: fr-dre-singulier
+    text: je comprends, tu comprends, il comprend
+    sense: au singulier de comprendre, répondre et entendre, retirer -re et ajouter -s avec je et tu, sans rien ajouter à la troisième personne
+    pattern:
+      any_of:
+      - verb_ds -[nsubj]-> subject; ! verb_ds -[aux|aux:pass|aux:tense]-> _; subject.effective_person == verb_ds.Person
+      - verb_d -[nsubj]-> subject; ! verb_d -[aux|aux:pass|aux:tense]-> _; subject.effective_person == verb_d.Person
+    practice:
+    - verb_ds
+    - verb_d
+    examples:
+      matches:
+      - Je ne comprends pas.
+      - Anna répond simplement.
+      near_misses:
+      - Elle finit le repas.
+    subject: <NOUN|PRON|PROPN, effective_number=Sing>
+    verb_ds: <VERB, VerbForm=Fin, Mood=Ind, Tense=Pres, Person=1|2, Number=Sing, lemma=comprendre|répondre|entendre, form_from_lemma=-re:+s>
+    verb_d: <VERB, VerbForm=Fin, Mood=Ind, Tense=Pres, Person=3, Number=Sing, lemma=comprendre|répondre|entendre, form_from_lemma=-re:+>
+- name: Ouvrir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Ouvrir au présent
+    description: Employer ouvrir quand un lieu commence à accueillir le public ou quand une personne ouvre quelque chose.
+  concepts:
+  - id: fr-ouvrir-3s
+    text: il/elle/on ouvre
+    sense: troisième personne du singulier d’ouvrir au présent, avec la terminaison -e
+    pattern: verb -[nsubj]-> subject; ! verb -[aux|aux:pass|aux:tense]-> _
+    practice:
+    - verb
+    examples:
+      matches:
+      - Le café ouvre à huit heures.
+      near_misses:
+      - Le train part.
+    subject: <NOUN|PRON|PROPN, effective_number=Sing, effective_person=3>
+    verb: <VERB, VerbForm=Fin, Mood=Ind, Tense=Pres, Person=3, Number=Sing, lemma=ouvrir, surface=ouvre>
+- name: Valoir au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Valoir au présent
+    description: Donner une estimation de la valeur d’une chose.
+  concepts:
+  - id: fr-valoir-3s
+    text: il/elle/on vaut
+    sense: troisième personne du singulier de valoir au présent, devant une valeur ou un prix
+    pattern: verb -[nsubj]-> subject; ! verb -[aux|aux:pass|aux:tense]-> _
+    practice:
+    - verb
+    examples:
+      matches:
+      - Le livre vaut environ dix euros.
+      near_misses:
+      - Le train part.
+    subject: <NOUN|PRON|PROPN, effective_number=Sing, effective_person=3>
+    verb: <VERB, VerbForm=Fin, Mood=Ind, Tense=Pres, Person=3, Number=Sing, lemma=valoir, surface=vaut>
+- name: Connaître au présent
+  kind: skill
+  skill:
+    type: morphology
+    name: Connaître au présent
+    description: Dire qui connaît une personne, un lieu ou une information.
+  concepts:
+  - id: fr-connaitre-3s
+    text: il/elle/on connaît
+    sense: troisième personne du singulier de connaître au présent, avec un t final muet
+    pattern: verb -[nsubj]-> subject; ! verb -[aux|aux:pass|aux:tense]-> _
+    practice:
+    - verb
+    examples:
+      matches:
+      - L’équipe connaît déjà le projet. J’ai dix minutes.
+      near_misses:
+      - Le train part.
+    subject: <NOUN|PRON|PROPN, effective_number=Sing, effective_person=3>
+    verb: <VERB, VerbForm=Fin, Mood=Ind, Tense=Pres, Person=3, Number=Sing, lemma=connaître, surface=connaît>
