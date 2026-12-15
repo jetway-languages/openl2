@@ -8,22 +8,74 @@ concept_sets:
   concepts:
   - id: fr-imperatif-er-tu
     text: <radical en -er>-e
-    sense: impératif affirmatif adressé à une seule personne tutoyée; radical sans -er puis -e, sans sujet ni s final, hors pronoms attachés y/en
-    construction: fr.imperative-verb
-    verb: <VERB, VerbForm=Fin, Number=Sing>
+    sense: forme de l’impératif pour une seule personne tutoyée, sans sujet exprimé ni pronom attaché. Retirer -er et ajouter -e sans s final
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _; ! verb -[*]-> <PRON|ADV, form_starts=->
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _; ! verb -[*]-> <PRON|ADV, form_starts=->
+    practice:
+    - verb
+    examples:
+      matches:
+      - Tourne à gauche.
+      - Continue tout droit. La gare est à gauche.
+      - Fais le repas. Ne ferme pas la fenêtre.
+      near_misses:
+      - Je tourne à gauche ?
+      - Prends le train.
+      - Fais une promenade.
+      - Viens ici.
+      - Tournez à droite.
+    verb: <VERB, VerbForm=Fin, Person=2, Number=Sing, Mood=Imp, lemma!=aller, form_from_lemma=-er:+e>
     display_text: <radical en -er>-e
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
   - id: fr-imperatif-er-vous
     text: <radical en -er>-ez
-    sense: impératif affirmatif adressé à plusieurs personnes ou à une personne vouvoyée; radical sans -er puis -ez, sans sujet exprimé
-    construction: fr.imperative-verb
-    verb: <VERB, VerbForm=Fin, Number=Plur>
+    sense: forme de l’impératif pour plusieurs personnes ou une personne vouvoyée, sans sujet exprimé ni pronom attaché. Retirer -er et ajouter -ez
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _; ! verb -[*]-> <PRON|ADV, form_starts=->
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _; ! verb -[*]-> <PRON|ADV, form_starts=->
+    practice:
+    - verb
+    examples:
+      matches:
+      - Tournez à droite.
+      - Continuez tout droit.
+      - Ne fermez pas la porte.
+      near_misses:
+      - Préparons le repas.
+      - Prenez le train.
+      - Faites une promenade.
+      - Venez ici.
+      - Tourne à gauche.
+      - Excusez-moi, je peux payer par carte ?
+    verb: <VERB, VerbForm=Fin, Person=2, Number=Plur, Mood=Imp, lemma!=aller, form_from_lemma=-er:+ez>
     display_text: <radical en -er>-ez
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
   - id: fr-imperatif-er-nous
     text: <radical en -er>-ons
-    sense: impératif proposant une action au groupe qui inclut le locuteur ; radical sans -er puis -ons, sans sujet nous exprimé ; verbes réguliers à radical inchangé, hors pronoms attachés
-    construction: fr.imperative-verb
-    verb: <VERB, VerbForm=Fin, Person=1, Number=Plur>
+    sense: forme de l’impératif pour proposer une action au groupe qui inclut le locuteur, sans nous exprimé ni pronom attaché. Retirer -er et ajouter -ons sans changer le radical
+    pattern:
+      any_of:
+      - verb -[obj|obl|obl:arg|obl:mod|advmod|advcl|xcomp]-> arg; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _; ! verb -[*]-> <PRON|ADV, form_starts=->
+      - verb -[punct]-> p; ! verb -[nsubj|nsubj:pass|expl:subj|aux|aux:tense|aux:pass]-> _; ! verb -[*]-> <PRON|ADV, form_starts=->
+    practice:
+    - verb
+    examples:
+      matches:
+      - Préparons le repas.
+      - Travaillons ici. Préparons le repas.
+      near_misses:
+      - Tournez à droite.
+      - Venez ici.
+      - Nous travaillons le matin.
+    verb: <VERB, VerbForm=Fin, Person=1, Number=Plur, Mood=Imp, lemma!=aller, form_from_lemma=-er:+ons>
     display_text: <radical en -er>-ons
+    arg: <NOUN|PROPN|PRON|ADV|ADJ>
+    p: <PUNCT>
 - name: Avoir au présent
   kind: skill
   skill:
@@ -552,6 +604,7 @@ concept_sets:
       any_of:
       - verb -[nsubj]-> subject; subject << verb; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/s[e’']/>
       - verb -[nsubj]-> subject; verb << subject; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/s[e’']/>
+      - first -[nsubj]-> subject; first -[conj]-> verb; verb -[cc]-> link; subject << first; first << link; link << verb; ! verb -[nsubj|nsubj:pass|expl:subj]-> _; ! verb -[aux|aux:tense|aux:pass|expl:pv|expl:pass]-> _; ! verb -[obj|iobj]-> <PRON, form_regex=/s[e’']/>
     practice:
     - subject
     - verb
@@ -559,10 +612,14 @@ concept_sets:
       matches:
       - Elle arrive demain ?
       - Le site annonce le départ.
+      - Le train de huit heures ne part pas demain. Le train suivant part à neuf heures. Le bus part à sept heures et demie et arrive à neuf heures.
       near_misses:
       - Elle finit le repas.
+      - Tourne à gauche.
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
     verb: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, Mood=Ind, lemma!=aller|acheter|appeler|lever|envoyer|préférer|espérer|commencer, lemma_ends!=ger, form_from_lemma=-er:+e>
+    first: <VERB, VerbForm=Fin, Tense=Pres, Person=3, Number=Sing, Mood=Ind>
+    link: et
   - id: fr-present-nous
     text: nous <verbe en -er>
     sense: première personne du pluriel ; radical invariant obtenu en retirant -er
@@ -2114,44 +2171,100 @@ concept_sets:
     text: je <infinitif futur consonantique>ai
     sense: former le futur simple régulier en ajoutant -ai à l’infinitif
     construction: fr.subject-simple-verb
+    examples:
+      matches:
+      - Je travaillerai ici demain.
+      - Je parlerai français à Paris.
+      near_misses:
+      - Je ferai le repas demain.
+      - Je viendrai demain.
+      - J’habiterai à Lyon.
     subject: je
-    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing, Mood=Ind, form_from_lemma=:+ai>
   - id: fr-futur-regulier-1e
     text: j’<infinitif futur à élision>ai
     sense: former le futur simple régulier en ajoutant -ai à l’infinitif en élidant je devant une voyelle ou un h muet
     construction: fr.subject-simple-verb
+    examples:
+      matches:
+      - J’habiterai à Lyon.
+      - J’écouterai de la musique ce soir.
+      near_misses:
+      - J’irai à Paris demain.
+      - J’aurai un billet demain.
+      - Je travaillerai ici demain.
     subject: j'
-    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Sing, Mood=Ind, form_from_lemma=:+ai>
   - id: fr-futur-regulier-2s
     text: tu <infinitif futur régulier>as
     sense: former le futur simple régulier en ajoutant -as à l’infinitif
     construction: fr.subject-simple-verb
+    examples:
+      matches:
+      - Tu travailleras ici.
+      - Tu habiteras à Paris. Nous habiterons à Lyon.
+      near_misses:
+      - Tu iras à Lyon.
+      - Tu feras une promenade.
+      - Tu viendras à dix heures.
     subject: tu
-    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Sing, Mood=Ind, form_from_lemma=:+as>
   - id: fr-futur-regulier-3s
     text: il/elle/on <infinitif futur régulier>a
     sense: former le futur simple régulier en ajoutant -a à l’infinitif
     construction: fr.subject-simple-verb
+    examples:
+      matches:
+      - Elle habitera à Lyon.
+      - Elle travaillera ici. Elles habiteront à Lyon.
+      near_misses:
+      - Elle ira en France.
+      - Elle fera le repas.
+      - Elle viendra ici.
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Sing>
-    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Sing>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Sing, Mood=Ind, form_from_lemma=:+a>
   - id: fr-futur-regulier-1p
     text: nous <infinitif futur régulier>ons
     sense: former le futur simple régulier en ajoutant -ons à l’infinitif
     construction: fr.subject-simple-verb
+    examples:
+      matches:
+      - Nous travaillerons ici.
+      - Tu habiteras à Paris. Nous habiterons à Lyon.
+      near_misses:
+      - Nous irons au Canada.
+      - Nous ferons une promenade demain.
+      - Nous viendrons ensemble.
     subject: nous
-    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=1, Number=Plur, Mood=Ind, form_from_lemma=:+ons>
   - id: fr-futur-regulier-2p
     text: vous <infinitif futur régulier>ez
     sense: former le futur simple régulier en ajoutant -ez à l’infinitif
     construction: fr.subject-simple-verb
+    examples:
+      matches:
+      - Vous écouterez de la musique.
+      - Vous travaillerez à Lyon ?
+      near_misses:
+      - Vous irez en Italie.
+      - Vous ferez le repas à six heures.
+      - Vous viendrez à six heures.
     subject: vous
-    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=2, Number=Plur, Mood=Ind, form_from_lemma=:+ez>
   - id: fr-futur-regulier-3p
     text: ils/elles <infinitif futur régulier>ont
     sense: former le futur simple régulier en ajoutant -ont à l’infinitif
     construction: fr.subject-simple-verb
+    examples:
+      matches:
+      - Ils travailleront ici.
+      - Elle travaillera ici. Elles habiteront à Lyon.
+      near_misses:
+      - Ils iront aux États-Unis.
+      - Ils feront une promenade.
+      - Ils viendront demain.
     subject: <NOUN|PROPN|PRON, effective_person=3, effective_number=Plur>
-    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Plur>
+    verb: <VERB, VerbForm=Fin, Tense=Fut, Person=3, Number=Plur, Mood=Ind, form_from_lemma=:+ont>
 - name: Aller au futur simple
   kind: skill
   skill:
