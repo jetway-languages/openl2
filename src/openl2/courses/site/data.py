@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from ...languages import LANGUAGE_NAMES as REGISTERED_LANGUAGES
 from ..context import resolve_level_context
 from ..course_project import (
     CourseMetadata,
@@ -63,7 +64,7 @@ def strip_slot_constraints(text: str) -> str:
 
 
 def language_name(code: str) -> str:
-    return LANGUAGE_NAMES.get(code.lower(), code)
+    return LANGUAGE_NAMES.get(code.lower(), REGISTERED_LANGUAGES.get(code.lower(), code))
 
 
 def is_display_id(cid: str, text: str) -> bool:

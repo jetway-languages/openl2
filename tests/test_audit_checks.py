@@ -29,7 +29,7 @@ from openl2.courses.audit_checks import (
 from openl2.courses.lesson_planning import LessonScheduleError
 from openl2.courses.workspace import CourseWorkspace
 from openl2.mcp.course_design import check_course_health
-from openl2.mcp.payloads import AuditContext, AuditSequenceValue, VocabPackAuditObject
+from openl2.mcp.payloads import AuditSequenceValue
 
 
 def _write(path: Path, content: str) -> None:
@@ -591,8 +591,7 @@ def test_course_review_indexes_written_input_separately_from_answers(tmp_path: P
     expected = {"writing_support": [1]}
     if source != "answer":
         expected["reading_question"] = [1]
-    context = AuditContext.model_validate(check.content.context)
-    assert context.tasks[0].practice_mentions.model_dump(exclude_none=True) == expected
+    assert check.content.context["tasks"][0]["practice_mentions"] == expected
 
 
 def test_level_review_uses_role_play_goals_instead_of_example_answers(tmp_path: Path) -> None:
@@ -927,25 +926,6 @@ def test_review_rendering_versions_task_walkthrough_without_changing_concept_bou
     assert all("review_markdown" not in obj.model_dump() for obj in after["concept"].content.objects)
     assert before["task"].revision != after["task"].revision
     assert "# Vocab Pack" in (after["vocab_pack"].content.objects[0].review_markdown or "")
-
-
-def test_pack_introduction_is_previewed_and_versioned(tmp_path: Path) -> None:
-    course = _course(tmp_path)
-    check_id = vocab_pack_check_id("a1", "extra-words")
-    before = prepare_audit_check(course, check_id)
-    assert "introduction" not in before.content.objects[0].value
-    assert "**Introduction:**" not in before.content.objects[0].review_markdown
-    path = course.course_dir / "a1" / "vocab_packs" / "extra-words.yaml"
-    path.write_text(path.read_text() + "introduction: Choose the [first] greeting.\n")
-    refreshed = CourseWorkspace(course.course_dir, focus="a1")
-    after = prepare_audit_check(refreshed, check_id)
-    assert after.revision != before.revision
-    obj = VocabPackAuditObject.model_validate(after.content.objects[0].model_dump())
-    assert obj.value.introduction == "Choose the [first] greeting."
-    markdown = obj.review_markdown or ""
-    assert markdown.index(r"**Introduction:** Choose the \[first\] greeting.") < markdown.index("### Presentation")
-    with pytest.raises(ValueError, match="stale"):
-        submit_audit_result(refreshed, AuditCheckResult(check_id=check_id, expected_revision=before.revision))
 
 
 def test_audit_freshness_issues_and_retired_scope_filtering(tmp_path: Path) -> None:

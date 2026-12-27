@@ -101,7 +101,6 @@ def build_target_concept_catalog(
     """Build the runtime catalog directly from immutable target identities."""
 
     concept_catalog: ConceptCatalog = {}
-    definitions = {}
     support_only_refs = explicit_support_only_concept_refs(inventory)
     set_names_by_ref: dict[str, list[str]] = {}
     for concept_set in inventory.concept_sets:
@@ -112,7 +111,6 @@ def build_target_concept_catalog(
             set_names_by_ref.setdefault(f"concept:{concept_key}", []).extend(names)
     for concept in inventory.concepts:
         ref = f"{CONCEPT_REF_PREFIX}{concept.key}"
-        definitions[ref] = concept
         support_only = ref in support_only_refs
         teaching = "targetable" if teaching_refs is None or ref in teaching_refs else "unassigned"
         kind = concept.kind
@@ -134,7 +132,6 @@ def build_target_concept_catalog(
     for skill in inventory.skills:
         for concept in skill.concepts:
             ref = f"{CONCEPT_REF_PREFIX}{skill.key}.{concept.key}"
-            definitions[ref] = concept
             teaching = "targetable" if teaching_refs is None or ref in teaching_refs else "unassigned"
             concept_catalog[ref] = {
                 "language": inventory.language,
@@ -156,8 +153,7 @@ def build_target_concept_catalog(
             }
     resolver = CourseConceptReferenceResolver(inventory)
     for ref, entry in concept_catalog.items():
-        concept = definitions[ref]
-        parts = decomposition_parts(concept.text, concept.decomposition, resolver.resolve, ref)
+        parts = concept_decomposition_parts(inventory, ref, resolver)
         if parts:
             entry["components"] = [
                 {

@@ -373,13 +373,10 @@ class ListeningCue(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     id: str = Field(min_length=1, max_length=100)
     speaker: str = Field(min_length=1, max_length=100)
-    transcribe: bool = Field(
-        default=True, exclude_if=lambda value: value,
-        description="Set false to play this line as context without a dictation prompt.",
-    )
     text: str | None = None
     annotated_text: str | None = None
     concept_occurrences: list[ConceptOccurrence] = Field(default_factory=list)
+    transcribe: bool = Field(default=True, exclude_if=lambda v: v, description="Set false for context the learner hears without writing it out.")
 
     @model_validator(mode="after")
     def validate_text(self) -> "ListeningCue":
@@ -446,6 +443,8 @@ class ReadingText(BaseModel):
 
 class ReadingQuestion(QuestionResponseSettings):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    after_paragraph: int | None = Field(default=None, ge=1, strict=True, exclude_if=lambda v: v is None,
+        description="Offer after this one-based nonempty paragraph. Omit for the end of the reading.")
     id: str = Field(min_length=1, max_length=100)
     question_language: Literal["instruction", "target"]
     question: ReadingText
@@ -496,6 +495,15 @@ class ReadingTaskLesson(BaseModel):
     def validate_question_ids(self) -> "ReadingTaskLesson":
         if len({q.id for q in self.questions}) != len(self.questions):
             raise ValueError("Reading question IDs must be unique")
+        paragraphs = sum(bool(line.strip()) for line in self.passage.plain_text().split("\n"))
+        previous = 0
+        for question in self.questions:
+            position = question.after_paragraph
+            if position is not None and position > paragraphs:
+                raise ValueError("Reading question refers to a missing paragraph")
+            if position is not None and position < previous:
+                raise ValueError("Reading questions must follow passage order, with end questions last")
+            previous = position or paragraphs + 1
         return self
 
 
@@ -504,10 +512,6 @@ class WritingSupportBlock(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     id: str = Field(min_length=1, max_length=100)
-    is_source: bool = Field(
-        default=False, exclude_if=lambda value: not value,
-        description="True for information the writer must interpret, as distinct from wording to imitate.",
-    )
     text: str | None = None
     annotated_text: str | None = None
     concept_occurrences: list[ConceptOccurrence] = Field(default_factory=list)
@@ -585,14 +589,15 @@ class ListeningTaskLesson(BaseModel):
 
     @model_validator(mode="after")
     def validate_script(self) -> "ListeningTaskLesson":
+        if not 1 <= sum(cue.transcribe for cue in self.cues) + len(self.comprehension_questions) <= 6:
+            raise ValueError("Use 1–6 transcription cues and comprehension questions combined. "
+                             "Set transcribe=false on context cues.")
         speakers = [speaker.id for speaker in self.speakers]
         cues = [cue.id for cue in self.cues]
         if len(set(speakers)) != len(speakers) or len(set(cues)) != len(cues):
             raise ValueError("Listening speaker and cue IDs must be unique")
         if {cue.speaker for cue in self.cues} != set(speakers):
             raise ValueError("Every cue must reference a declared speaker and every speaker must speak")
-        if not self.comprehension_questions and not any(cue.transcribe for cue in self.cues):
-            raise ValueError("Listening requires a comprehension question or a cue for transcription")
         if sum(len(cue.text if cue.annotated_text is None else resolve_task_material_text_fields(cue.text, cue.annotated_text, context="listening cue").plain_text) for cue in self.cues) > 6000:
             raise ValueError("Listening script must be at most 6000 characters")
         return self
@@ -689,27 +694,6 @@ class TaskDocument(BaseModel):
     @property
     def practice_lesson(self) -> PerformTaskLesson | RolePlayTaskLesson | None:
         return next((lesson for lesson in self.lessons if lesson.type in {"perform", "role_play"}), None)
-
-    @property
-    def evidence_channels(self) -> set[str]:
-        """Observable response opportunities. Check meaning and supplied answers in the walkthrough."""
-        channels = set()
-        for lesson in self.lessons:
-            if lesson.type == "reading" and lesson.questions:
-                channels.add("reading")
-            elif lesson.type == "listening" and lesson.comprehension_questions:
-                channels.add("listening")
-            elif lesson.type == "writing":
-                channels.add("writing")
-                if any(block.is_source for block in lesson.support_blocks):
-                    channels.add("read_to_write")
-            elif lesson.type in {"perform", "role_play"}:
-                scene = lesson.scenario if lesson.type == "perform" else lesson.role_play.example_scenario
-                if any(turn.role == "learner" and (turn.expect or turn.expect_annotated_text) for turn in scene.turns):
-                    channels.add("interaction")
-                    if lesson.modalities == ["listening_speaking"]:
-                        channels.add("speaking")
-        return channels
 
     @property
     def concepts(self) -> list[TaskConceptDeclaration]:

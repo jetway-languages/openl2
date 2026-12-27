@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Literal
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -16,10 +16,6 @@ class LevelOutcome(BaseModel):
 
     id: str
     statement: str
-    evidence_any: list[Literal["listening", "reading", "writing", "speaking", "interaction", "read_to_write"]] = Field(
-        default_factory=list, exclude_if=lambda v: not v,
-        description="Alternative ways to demonstrate this outcome. Check the learner action in each mapped task.",
-    )
 
     @field_validator("id")
     @classmethod

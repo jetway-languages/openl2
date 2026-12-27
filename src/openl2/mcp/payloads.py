@@ -1042,9 +1042,7 @@ class AuditPracticeMentions(WireModel):
     illustrative_reply: list[int] | None = None
     partner: list[int] | None = None
     passage: list[int] | None = None
-    reading_question: list[int] | None = None
     recording: list[int] | None = None
-    writing_support: list[int] | None = None
 
 
 class AuditSequenceTask(WireModel):
@@ -1216,7 +1214,6 @@ class AuditVocabPackValue(WireModel):
     pack: str
     title: str
     topic: str
-    introduction: str | None = None
     category: Literal["topical", "exam"]
     priority: Literal["normal", "high"] = "normal"
     after_task: str
@@ -1306,9 +1303,6 @@ class PreparedBatchResponse(WireModel):
             "reorder_lesson_exercise",
             "replace_task_lessons",
             "replace_media_lesson",
-            "create_task",
-            "upsert_vocab_pack",
-            "remove_vocab_pack",
             "set_exercise_occurrences",
             "set_turn_occurrences",
             "set_text_analysis",

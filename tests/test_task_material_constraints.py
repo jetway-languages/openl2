@@ -14,7 +14,7 @@ from openl2.courses.inventory_models import CourseConceptReferenceResolver
 from openl2.courses.issues import Severity
 from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.task_design import communicative_expression_practice_gaps
-from openl2.courses.task_files import ConceptDoseOverride, CoreTaskLesson, ListeningTaskLesson, TaskDocument, load_level_tasks, task_document_payload
+from openl2.courses.task_files import ConceptDoseOverride, CoreTaskLesson, TaskDocument, load_level_tasks, task_document_payload
 from openl2.courses.task_material_text import build_context_concept_catalog, parse_annotated_text
 from openl2.courses.task_validation import (
     _add_partial_annotation_issues,
@@ -417,48 +417,6 @@ lessons:
 """
     level_dir = make_course(tmp_path, {"cefr.a1.en.greet": body})
     assert ("task-practice-missing" in rules(level_dir)) is missing
-
-
-def test_context_only_recording_keeps_audio_and_needs_an_independent_question() -> None:
-    recording = {
-        "type": "listening", "name": "first-train", "title": "At the station",
-        "speakers": [{"id": "a", "name": "Alex", "voice_gender": "male"}],
-        "cues": [{"id": "when", "speaker": "a", "text": "We leave at seven.", "transcribe": False}],
-    }
-    with pytest.raises(ValueError, match="comprehension question"):
-        ListeningTaskLesson.model_validate(recording)
-    lesson = ListeningTaskLesson.model_validate({
-        **recording,
-        "comprehension_questions": [{"question": "When do they leave?", "reference_answer": "Seven."}],
-    })
-    assert lesson.model_dump(exclude_none=True)["cues"][0]["transcribe"] is False
-    assert ListeningTaskLesson.model_validate(lesson.model_dump()) == lesson
-
-
-@pytest.mark.parametrize("source", [True, False])
-def test_notice_requires_printed_information_when_writing(tmp_path, source):
-    level = make_course(tmp_path, {"cefr.a1.en.greet": f"""task: cefr.a1.en.greet
-outcome: Write to a friend after checking the new hours.
-level_outcome_refs: [hours]
-lessons:
-- type: core
-  title: At the shop
-- type: writing
-  name: arrange
-  title: A visit
-  prompt: Tell your friend which day to visit.
-  support_blocks:
-  - id: sign
-    text: Closed on Monday.
-    is_source: {str(source).lower()}
-"""})
-    write_yaml(level / "level.yaml", """exit_criteria:
-  outcomes:
-  - id: hours
-    statement: Check opening days.
-    evidence_any: [reading, read_to_write]
-""")
-    assert ("task-outcome-evidence" in rules(level)) is not source
 
 
 def scoped_issues_for(level_dir: Path, *task_ids: str) -> list:

@@ -290,7 +290,6 @@ def _vocab_pack_object(
             "category": pack.category,
             "priority": pack.priority,
             "after_task": pack.after_task,
-            **({"introduction": pack.introduction} if pack.introduction else {}),
             "slot_refs": list(pack.slot_refs),
             "targets": targets,
             "exercises": [ex.model_dump(mode="json", exclude_none=True) for ex in pack.exercises],

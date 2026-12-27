@@ -37,9 +37,8 @@ def cumulative_levels(inventory: TargetCourseInventory, level: str | None) -> se
         known_levels.update(inventory.concept_levels.values())
     all_levels = known_levels | {level}
     scale = get_framework_scale(getattr(inventory, "course", "") or "")
-    # Bare numbers are aliases in both JLPT (descending) and HSK (ascending).
-    # For an unscaled numeric course such as TOPIK, inferring whichever scale
-    # was registered first would let a beginner match later constructions.
+    # Bare digits are aliases in both ascending and descending frameworks.
+    # An unregistered numeric progression must not inherit JLPT's order.
     if scale is None and all(lv.isdecimal() for lv in all_levels):
         return {None, *(lv for lv in all_levels if int(lv) <= int(level))}
     if scale is None:
@@ -95,12 +94,6 @@ class ProviderGraph:
                 self.group_names.setdefault(alias, []).append(group)
         self.concepts = {f"concept:{c.key}": c for c in inventory.concepts}
         self.concepts.update({f"concept:{s.key}.{c.key}": c for s in inventory.skills for c in s.concepts})
-        self.lexical_surfaces = frozenset(
-            (c.text or "").casefold() for c in self.concepts.values() if c.kind == "lexical"
-        )
-        self.skill_types = {
-            f"concept:{s.key}.{c.key}": s.type for s in inventory.skills for c in s.concepts
-        }
         self.lexical_features: dict[str, dict[str, str]] = {}
         for c in inventory.concepts:
             feats = getattr(c, "features", None)

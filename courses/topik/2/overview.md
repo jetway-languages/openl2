@@ -63,30 +63,8 @@ Try these before reading the examples. A partner can change the time or the item
 
 The [42 optional packs](vocab_packs.yaml) open after the task that prepares their language. Choose one when the topic is useful to you. After task 27, change the destination with [city names](vocab_packs/rail-destinations.yaml). After task 71, try [taking notes](vocab_packs/note-taking.yaml) as a partner speaks. After task 107, use [market vegetables](vocab_packs/vegetable-stall.yaml) to change a recipe. A learner can complete the main sequence without any pack.
 
-## Check the teaching evidence
+## Check your progress
 
-The [16 outcomes](level.yaml) describe the course goals. The [mapping](nikl.tsv) links 45 NIKL grammar entries to 49 separately taught uses. Row 57 distinguishes two contexts for the same connective. Row 70 distinguishes four actions a speaker can perform. The [grammar guide](../grammar_spine.md#checking-a-lesson-against-the-progression) gives contrast tasks.
+Change one detail in the first message and check that the learner changes the answer accordingly. Reuse the same grammar with a different noun or speaker.
 
-Of 1,100 numbered vocabulary entries, 861 have a new teaching point on the main path, 223 are in the optional packs and 16 trace back to Level 1. The main path includes two word-building forms. There are also 25 additional senses and two supporting words, **확인하다** and **작품**. Including the 49 grammar uses, the main path has 937 targets. Each numbered entry is counted once. An earlier encounter in a pack stays visible as optional.
-
-Try the [dictionary links](../dictionary.tsv) for **나다**. Find the subject in each example. In [a call for help](tasks/describe-breathlessness.yaml), **땀이 나요** describes sweating. In [a radio programme](tasks/recall-a-broadcast.yaml), **소리가 나요** means you hear a sound. In [a conversation about feelings](tasks/distinguish-two-reactions.yaml), **화가 났어요** means someone became angry. Check how the learner uses **땀이 나요** again [during exercise](tasks/follow-an-exercise.yaml).
-
-For **넣다**, follow the object. Compare [adding salt to a stew](tasks/try-a-dish.yaml) with [putting money in the bank](tasks/agree-on-a-loan.yaml). In [a later conversation about work](tasks/request-a-new-shift.yaml), how much of the next paycheck does the speaker plan to deposit?
-
-Run the following checks from the repository root. For the workbook, dictionary and analyzer options, see [the reference instructions](../1/overview.md#check-individual-words-and-constructions).
-
-```sh
-python scripts/audit_topik.py --level 2 --all-targets --require-reuse > level-2.tsv
-python scripts/audit_topik.py --level 2 --grammar-examples > examples-2.tsv
-python scripts/audit_topik.py --level 2 --word-forms --kiwi-python /path/to/kiwi/bin/python --gaps > review-2.tsv
-python scripts/audit_topik.py --level 2 --outcomes > outcomes-2.tsv
-python scripts/audit_topik.py --standards > standards.tsv
-```
-
-Look up a target’s first model and its later learner turn. For grammar, use `examples-2.tsv` to compare both with a later listening cue or reading passage. Try row 64. In **어제 산 스웨터** (the sweater I bought yesterday), **산** comes from **사다**. Compare the [raw analyzer and Kiwi readings](../1/overview.md#check-individual-words-and-constructions) to see why the noun **산** (mountain) would give the wrong reading here.
-
-Compare **길이가 같은 상자** (boxes of the same length) in [a parcel enquiry](tasks/send-a-box.yaml) with **길이 막혀요** (traffic is backed up) in [a phone call](tasks/explain-a-delay-by-phone.yaml). The first noun is **길이**, followed by **가**. In the phone call the noun is **길**, followed by **이**. Use the word-form report to see how far each annotation extends.
-
-Change the detail that made the original answer work. If the same reply fits without any adjustment, try a sharper contrast. The reports identify practice opportunities. Only a learner’s own response shows how independently they can use the language.
-
-Continue to [Level 3](../3/overview.md) when you can follow a revised plan and pass it on without copying the example.
+Compare your answer with the [level outcomes](level.yaml). The [six-level progression](../grammar_spine.md) links the grammar to the National Institute of Korean Language’s graded inventory. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes the language abilities expected at each level.

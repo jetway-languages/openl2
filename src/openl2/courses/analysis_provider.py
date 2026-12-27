@@ -116,8 +116,7 @@ class AnalysisPreview(BaseModel):
 
 def spacy_configuration(language: str) -> tuple[Path | None, str | None]:
     runtime = os.environ.get("OPENL2_SPACY_PYTHON")
-    defaults = '{"en":"en_core_web_sm","fr":"fr_core_news_sm","de":"de_core_news_sm","ko":"ko_core_news_sm"}'
-    models = json.loads(os.environ.get("OPENL2_SPACY_MODELS", defaults))
+    models = json.loads(os.environ.get("OPENL2_SPACY_MODELS", '{"en":"en_core_web_sm","fr":"fr_core_news_sm","de":"de_core_news_sm"}'))
     model = models.get(language) or models.get(language.split("-")[0])
     return Path(runtime) if runtime else None, model
 

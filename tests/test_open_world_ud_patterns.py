@@ -629,230 +629,6 @@ def test_mexican_spanish_proper_names_keep_their_article():
     assert lexical_citation_head("El Salvador", "es-mx", "proper_noun") is None
 
 
-def test_korean_passage_uses_segmented_heads_and_preserves_ambiguity():
-    inventory = CourseInventoryAuthoringSource.model_validate({
-        "course": "korean-citations",
-        "language": "ko-kr",
-        "concept_sets": [
-            {"name": "낱말", "kind": "lexical", "concepts": [
-                {"id": "home", "text": "집", "pos": "noun", "sense": "사는 곳"},
-                {"id": "pear", "text": "배", "pos": "noun", "sense": "먹는 과일"},
-                {"id": "boat", "text": "배", "pos": "noun", "sense": "물 위에서 타는 것"},
-                {"id": "eat", "text": "먹다", "pos": "verb", "sense": "음식을 입에 넣어 삼키다"},
-                {"id": "read", "text": "읽다", "pos": "verb", "sense": "글을 보고 이해하다"},
-                {"id": "ink", "text": "먹", "pos": "noun", "sense": "글씨 쓰는 재료"},
-            ]},
-        ],
-    }).compile()
-    sentence = _ud_sentence("집에서도 배를 먹어요", [
-        ("집에서도", "집+에서+도", "ADV", {}, "obl", 2),
-        ("배를", "배+를", "NOUN", {}, "obj", 2),
-        ("먹어요", "먹+어+요", "VERB", {}, "root", 2),
-    ])
-    report = analyze_passage(inventory, sentence)
-    graph = ProviderGraph(inventory)
-    assert set(report.matched_lexical_refs) == {graph.resolve_ref(ref) for ref in ("home", "pear", "boat", "eat")}
-    assert report.lexical_coverage == 1
-    ambiguous, = report.polysemous_tokens
-    assert sentence.text[ambiguous.start:ambiguous.end] == "배를"
-    assert set(ambiguous.candidate_refs) == {graph.resolve_ref(ref) for ref in ("pear", "boat")}
-    assert not analyze_passage(inventory, sentence, legacy_coverage=True).matched_lexical_refs
-
-    # No segmentation, a compound, and a conflicting surface should all abstain.
-    uncertain = _ud_sentence("집에 배추 물을", [
-        ("집에", "집에", "ADV", {}, "obl", 1),
-        ("배추", "배+추", "NOUN", {}, "root", 1),
-        ("물을", "배+를", "NOUN", {}, "obj", 1),
-    ])
-    assert not analyze_passage(inventory, uncertain).matched_lexical_refs
-
-    # A complete predicate still needs evidence for the intended lexical target.
-    predicate = _ud_sentence("먹어요", [("먹어요", "먹+어+요", "VERB", {}, "root", 0)])
-    assert not validate_annotation(inventory, "[먹어요](concept:eat)", analysis=predicate).issues
-    wrong = validate_annotation(inventory, "[먹어요](concept:read)", analysis=predicate)
-    assert any(issue.code == "lexical_lemma_mismatch" for issue in wrong.issues)
-    conflicting = _ud_sentence("읽어요", [("읽어요", "먹+어+요", "VERB", {}, "root", 0)])
-    assert not analyze_passage(inventory, conflicting).matched_lexical_refs
-
-
-@pytest.fixture(scope="module")
-def korean_form_inventory():
-    return CourseInventoryAuthoringSource.model_validate({
-        "course": "korean-endings",
-        "language": "ko-kr",
-        "concept_sets": [
-            {"name": "낱말", "kind": "lexical", "concepts": [
-                {"id": "meet", "text": "만나다", "pos": "verb", "sense": "직접 보다"},
-                {"id": "read", "text": "읽다", "pos": "verb", "sense": "글을 보고 이해하다"},
-                {"id": "drink", "text": "마시다", "pos": "verb", "sense": "목으로 넘기다"},
-                {"id": "see", "text": "보다", "pos": "verb", "sense": "눈으로 확인하다"},
-                {"id": "become", "text": "되다", "pos": "verb", "sense": "바뀌다"},
-                {"id": "study", "text": "공부하다", "pos": "verb", "sense": "배우다"},
-                {"id": "return", "text": "돌아가다", "pos": "verb", "sense": "떠난 곳으로 다시 가다"},
-                {"id": "fun", "text": "재미있다", "pos": "adjective", "sense": "즐겁다"},
-                {"id": "far", "text": "멀다", "pos": "adjective", "sense": "거리가 길다"},
-                {"id": "heavy", "text": "무겁다", "pos": "adjective", "sense": "무게가 많이 나가다"},
-                {"id": "narrow", "text": "좁다", "pos": "adjective", "sense": "폭이 작다"},
-                {"id": "grill", "text": "굽다", "pos": "verb", "sense": "불에 익히다"},
-                {"id": "help", "text": "돕다", "pos": "verb", "sense": "힘을 보태다"},
-                {"id": "build", "text": "짓다", "pos": "verb", "sense": "건물을 세우다"},
-                {"id": "better", "text": "낫다", "pos": "adjective", "sense": "더 좋다"},
-                {"id": "wash", "text": "씻다", "pos": "verb", "sense": "물로 닦다"},
-                {"id": "choose", "text": "고르다", "pos": "verb", "sense": "한 가지를 선택하다"},
-                {"id": "sing", "text": "부르다", "pos": "verb", "sense": "노래를 하다"},
-                {"id": "blue", "text": "파랗다", "pos": "adjective", "sense": "파란색이다"},
-                {"id": "round", "text": "동그랗다", "pos": "adjective", "sense": "모양이 둥글다"},
-                {"id": "good", "text": "좋다", "pos": "adjective", "sense": "마음에 들다"},
-                {"id": "write", "text": "쓰다", "pos": "verb", "sense": "글을 적다"},
-                {"id": "busy", "text": "바쁘다", "pos": "adjective", "sense": "할 일이 많다"},
-                {"id": "send", "text": "보내다", "pos": "verb", "sense": "전달하다"},
-                {"id": "borrow", "text": "빌리다", "pos": "verb", "sense": "나중에 돌려주기로 하고 쓰다"},
-                {"id": "school", "text": "학교", "pos": "noun", "sense": "학생들이 배우는 곳"},
-                {"id": "student", "text": "학생", "pos": "noun", "sense": "학교에서 배우는 사람"},
-                {"id": "cat", "text": "고양이", "pos": "noun", "sense": "집에서 기르는 작은 동물"},
-                {"id": "ice-cream", "text": "아이스크림", "pos": "noun", "sense": "얼린 간식"},
-            ]},
-        ],
-    }).compile()
-
-
-@pytest.mark.parametrize(("surface", "lemma", "expected"), [
-    ("만날", "만나+ㄹ", "meet"),
-    ("만날까요", "만나+ㄹ까+요", "meet"),
-    ("읽을까요", "읽+ㄹ까요", "read"),
-    ("읽었다", "읽+었+다", "read"),
-    ("공부해요", "공부+해+요", "study"),
-    ("공부했어요", "공부+했+어요", "study"),
-    ("만난", "만나+ㄴ", "meet"),
-    ("만납니다", "만나+ㅂ니다", "meet"),
-    ("읽은", "읽+ㄴ", "read"),
-    ("읽을", "읽+을", "read"),
-    ("읽을", "읽+ㄹ", "read"),
-    ("마셔요", "마시+어+요", "drink"),
-    ("봤어요", "보+았+어+요", "see"),
-    ("돼요", "되+어요", "become"),
-    ("공부했어요", "공부+하+였+어+요", "study"),
-    ("파란", "파랗+ㄴ", "blue"),
-    ("파래요", "파랗+아+요", "blue"),
-    ("파랬어요", "파랗+았+어+요", "blue"),
-    ("파란", "파랗+ㄹ", None),
-    ("동그란", "동그랗+ㄴ", "round"),
-    ("동그래요", "동그랗+아요", "round"),
-    ("동그란", "동그랗+ㄹ", None),
-    ("존", "좋+ㄴ", None),
-    ("써", "쓰+어", "write"),
-    ("썼어요", "쓰+었+어+요", "write"),
-    ("쌌어요", "쓰+았+어+요", None),
-    ("바빠요", "바쁘+아+요", "busy"),
-    ("바뻐요", "바쁘+어+요", None),
-    ("보내", "보내+어", "send"),
-    ("보냈어요", "보내+었+어+요", "send"),
-    ("보냈어요", "보내+어+요", None),
-    ("빌림", "빌리+ㅁ", "borrow"),
-    ("빌림", "빌리+ㄴ", None),
-    ("빌린", "빌리+ㅁ", None),
-    ("빌림다", "빌리+ㅁ+다", None),
-    ("멂", "멀+ㅁ", "far"),
-    ("멈", "멀+ㅁ", None),
-    ("구워요", "굽+어+요", "grill"),
-    ("구웠어요", "굽+었+어요", "grill"),
-    ("구울까요", "굽+ㄹ까요", "grill"),
-    ("굽고", "굽+고", "grill"),
-    ("도와요", "돕+아요", "help"),
-    ("도워요", "돕+어요", None),
-    ("도우면", "돕+으면", "help"),
-    ("무거운", "무겁+은", "heavy"),
-    ("무겁은", "무겁+은", None),
-    ("무거워도", "무겁+어도", "heavy"),
-    ("무거와요", "무겁+아요", None),
-    ("무거웠어요", "무겁+어+요", None),
-    ("좁은", "좁+ㄴ", "narrow"),
-    ("조운", "좁+ㄴ", None),
-    ("나아요", "낫+아+요", "better"),
-    ("나았어요", "낫+았+어요", "better"),
-    ("나어요", "낫+어+요", None),
-    ("지어요", "짓+어+요", "build"),
-    ("지을", "짓+ㄹ", "build"),
-    ("지은", "짓+은", "build"),
-    ("지은", "짓+ㄹ", None),
-    ("씻어요", "씻+어+요", "wash"),
-    ("씨어요", "씻+어+요", None),
-    ("골라요", "고르+아요", "choose"),
-    ("골랐어요", "고르+았+어+요", "choose"),
-    ("골러요", "고르+어+요", None),
-    ("고라요", "고르+아+요", None),
-    ("불렀어요", "부르+었+어+요", "sing"),
-    ("불렀어요", "부르+어+요", None),
-    ("만난", "만나+ㄹ", None),
-    ("갈", "만나+ㄹ", None),
-    ("읽은", "읽+ㄹ", None),
-    ("봤어요", "보+아+요", None),
-    ("썼어요", "보+았+어+요", None),
-    ("마셔요", "마시++어+요", None),
-])
-def test_korean_ending_must_reconstruct_syllable(korean_form_inventory, surface, lemma, expected):
-    inventory = korean_form_inventory
-    form = _ud_sentence(surface, [(surface, lemma, "VERB", {}, "root", 0)])
-    match = analyze_passage(inventory, form)
-    expected_refs = {ProviderGraph(inventory).resolve_ref(expected)} if expected else set()
-    assert set(match.matched_lexical_refs) == expected_refs
-    for key in {"meet", "read", expected} - {None}:
-        check = validate_annotation(inventory, f"[{surface}](concept:{key})", analysis=form)
-        assert any(issue.code == "lexical_lemma_mismatch" for issue in check.issues) == (key != expected)
-
-
-@pytest.mark.parametrize(("surface", "lemma", "marked", "verified"), [
-    ("읽어요", "읽+어+요", "[읽](concept:read)어요", True),
-    ("마셔요", "마시+어+요", "[마셔](concept:drink)요", True),
-    ("봤어요", "보+았+어+요", "[봤](concept:see)어요", True),
-    ("만날까요", "만나+ㄹ까+요", "[만날](concept:meet)까요", True),
-    ("구워요", "굽+어+요", "[구워](concept:grill)요", True),
-    ("구워요", "굽+어+요", "[구](concept:grill)워요", False),
-    ("구울까요", "굽+ㄹ까+요", "[구울](concept:grill)까요", True),
-    ("굽고", "굽+고", "[굽](concept:grill)고", True),
-    ("나아요", "낫+아요", "[나아](concept:better)요", True),
-    ("나아요", "낫+아요", "[나](concept:better)아요", False),
-    ("지어요", "짓+어+요", "[지어](concept:build)요", True),
-    ("골라요", "고르+아요", "[골라](concept:choose)요", True),
-    ("골라요", "고르+아요", "[골](concept:choose)라요", False),
-    ("마셔요", "마시+어+요", "[마](concept:drink)셔요", False),
-    ("마셔요", "마시+어+요", "마[셔요](concept:drink)", False),
-    ("읽어요", "읽+어+요", "[읽어](concept:read)요", False),
-    ("읽어요", "읽+어+요", "[읽](concept:meet)어요", False),
-    ("읽어요", "읽어요", "[읽](concept:read)어요", False),
-    ("읽어요", "보+았+어+요", "[읽](concept:see)어요", False),
-])
-def test_korean_nested_stem_needs_a_matching_span_and_whole_word(korean_form_inventory, surface, lemma, marked, verified):
-    analysis = _ud_sentence(surface, [(surface, lemma, "VERB", {}, "root", 0)])
-    result = validate_annotation(korean_form_inventory, marked, analysis=analysis, validation_closure="open")
-    assert any(c.code == "word_form_unchecked" for c in result.unchecked_checks) != verified
-
-
-@pytest.mark.parametrize(("surface", "lemma", "pos", "expected"), [
-    ("학교에서", "학교+에+서", "CCONJ", "school"),
-    ("학생이에요", "학생+이+에요", "VERB", "student"),
-    ("학교예요", "학교+예+요", "NOUN", "school"),
-    ("학생이다", "학생+이+다", "VERB", "student"),
-    ("고양이를", "고양+이+를", "PROPN", "cat"),
-    ("아이스크림을", "아이스+크림+을", "NOUN", "ice-cream"),
-    ("재미있는", "재미+있+는", "ADJ", "fun"),
-    ("무거운", "무겁+ㄴ", "ADJ", "heavy"),
-    ("먼", "멀+ㄴ", "ADJ", "far"),
-    ("돌아가다", "돌아+가+다", "CCONJ", "return"),
-    ("학생예요", "학생+예+요", "VERB", None),
-    ("학교예요", "학생+이+에요", "VERB", None),
-    ("학교밖", "학교+밖", "NOUN", None),
-    ("학교에서", "학교에서", "ADV", None),
-    ("학교를", "학생+를", "NOUN", None),
-    ("무거울", "무겁+ㄴ", "ADJ", None),
-])
-def test_korean_compounds_and_dictionary_forms(korean_form_inventory, surface, lemma, pos, expected):
-    form = _ud_sentence(surface, [(surface, lemma, pos, {}, "root", 0)])
-    match = analyze_passage(korean_form_inventory, form)
-    expected_refs = {ProviderGraph(korean_form_inventory).resolve_ref(expected)} if expected else set()
-    assert set(match.matched_lexical_refs) == expected_refs
-
-
 @pytest.mark.parametrize(("text", "expected"), [
     ("¿Cómo te llamas?", ["¿Cómo te llamas?"]),
     ("¡Alto!", ["¡Alto!"]),
@@ -1170,6 +946,34 @@ def test_word_order_rule_cannot_accidentally_license_verb_conjugation():
     markup = "[She](concept:she) [often](concept:often) [works](concept:work)."
     result = validate_annotation(inventory, markup, analysis=analysis)
     assert any(i.code == "unlicensed_verb_realization" for i in result.issues)
+
+
+def test_korean_citation_lookup_preserves_whole_words_and_grammar_evidence():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "numeric-track", "language": "ko-kr", "stable_ids": True,
+        "concept_sets": [
+            {"name": "어휘", "kind": "lexical", "concepts": [
+                {"id": "water", "text": "물", "sense": "마시는 물", "pos": "noun"},
+                {"id": "drink", "text": "마시다", "sense": "물 등을 삼키다", "pos": "verb"},
+                {"id": "give", "text": "주다", "sense": "건네다", "pos": "verb"},
+                {"id": "study", "text": "공부하다", "sense": "배우다", "pos": "verb"},
+            ]},
+            {"name": "목적어", "kind": "skill", "skill": {"name": "목적어", "type": "function_words"},
+             "concepts": [{"id": "object", "text": "을/를", "pattern": "word",
+                           "word": "<NOUN, lemma_ends=+을|+를>"}]},
+        ],
+    }).compile()
+    analysis = _ud_sentence("준호가 물을 마시고 공부해요", [
+        ("준호가", "준호+가", "PROPN", {}, "nsubj", 2),
+        ("물을", "물+을", "NOUN", {}, "obj", 2),
+        ("마시고", "마시+고", "VERB", {}, "root", 2),
+        ("공부해요", "공부+하+어+요", "VERB", {}, "conj", 2),
+    ])
+    analysis.tokens[-1].tag = "ncpa+xsv+ef"
+    report = analyze_passage(inventory, analysis)
+    assert set(report.matched_lexical_refs) == {"concept:water", "concept:drink", "concept:study"}
+    assert [b.text for match in report.matched_skills for b in match.bindings] == ["물을"]
+    assert analysis.tokens[1].lemma == "물+을"
 
 
 def test_passage_profiler_separates_inventory_recognition_from_level_preparation():

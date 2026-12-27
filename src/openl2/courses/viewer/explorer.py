@@ -233,8 +233,6 @@ def explore_sentence(path: Path, request: ExplorerRequest, *, compiler_cache=Non
             refs.update(b.concept_ref for b in match.bindings if b.concept_ref)
         for poly in passage_report.polysemous_tokens:
             refs.update(poly.candidate_refs)
-        for unresolved in passage_report.ambiguous_skills:
-            refs.update(unresolved.candidate_refs)
     for match in proposals.partial_dependency_matches:
         refs.add(match.concept_ref)
         refs.update(b.concept_ref for b in match.bindings if b.concept_ref)

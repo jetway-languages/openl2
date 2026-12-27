@@ -111,24 +111,8 @@ The notice gives everyone the available options. The reply rules out two routes 
 
 The [97 optional packs](vocab_packs.yaml) each open after a related task. Pick one that changes what you can describe. Try [movement through a crowd](vocab_packs/which-way-were-they-going.yaml) with a witness account, [a fundraising event](vocab_packs/at-a-fundraiser.yaml) with a budget discussion, [a narrator’s choice of labels](vocab_packs/an-unlikely-hero.yaml) with the story, or [measurements](vocab_packs/measuring-a-container.yaml) with the reporting tasks. After each model, cover it and try the next sentence aloud.
 
-## Check the teaching evidence
+## Check your progress
 
-The [17 outcomes](level.yaml) describe the decisions you practise. The [curriculum checks](../standards.tsv) pair each of the 20 grade 4 criteria with a task and an example to inspect. Listening speed and intonation need spoken delivery. Pronunciation needs a listener. A scripted response shows what you can try. It cannot establish how you would perform in the exam.
+Give the learner two accounts of the same proposal. Check that the reply distinguishes an established fact, a reported claim and the writer’s own recommendation.
 
-The [source mapping](nikl.tsv) connects all 67 grammar rows to 74 uses. Rows 181, 184, 187, 196 and 201 each have two uses. Row 223 has three. Try [joining two findings](tasks/coordinate-two-findings.yaml) and [describing two simultaneous actions](tasks/show-simultaneous-action.yaml). You will hear **-며** in both. The first task requires a report with two measurements. In the second, ask whether one person is doing both things at once.
-
-Of 2,200 numbered vocabulary entries, 1,602 introduce a target in the core tasks, 592 are taught in optional packs and six draw on an earlier use. The new points include 32 word-building skills. The [dictionary links](../dictionary.tsv) also distinguish 26 additional senses and 22 supporting words. These stay outside the count of numbered entries.
-
-To check a choice of meaning, compare vocabulary rows 4869 and 4870. A person can be hired as a **연구원**. An institute called a **연구원** can be established. For rows 4592 and 4593, ask who moved and whether any children were born. Check the marked example in context before accepting a match based on spelling.
-
-From the repository root, use the [reference instructions](../1/overview.md#check-individual-words-and-constructions) for the workbook, dictionaries and parser. The [Level 3 paper check](../3/overview.md) uses the same TOPIK II sources. Those papers span several grades. A matched expression is a place to examine usage.
-
-```sh
-python scripts/audit_topik.py --level 4 --all-targets --require-reuse > level-4.tsv
-python scripts/audit_topik.py --level 4 --grammar-examples > examples-4.tsv
-python scripts/audit_topik.py --level 4 --word-forms --kiwi-python "$OPENL2_KIWI_PYTHON" --gaps > forms-4.tsv
-python scripts/audit_topik.py --level 4 --outcomes > outcomes-4.tsv
-python scripts/audit_topik.py --standards > standards-1-to-6.tsv
-```
-
-For a harder test, add `--analyzer-python "$OPENL2_SPACY_PYTHON"` to the grammar example check. This tests the analyzer on the text without supplying the teacher’s marked answer. Look at missed spans as well as competing analyses. Compare the intended sense with the other possibilities in the dictionary.
+Compare your answer with the [level outcomes](level.yaml). The [six-level progression](../grammar_spine.md) links the grammar to the National Institute of Korean Language’s graded inventory. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes the language abilities expected at each level.

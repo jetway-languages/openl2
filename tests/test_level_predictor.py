@@ -544,3 +544,14 @@ def test_mattr_length_invariance_and_verb_morphosyntax_features():
     assert feats["non_present_verb_ratio"] == pytest.approx(0.75)
     assert feats["irrealis_mood_ratio"] == pytest.approx(0.25)
     assert feats["mattr_50"] == pytest.approx(0.8)
+
+
+def test_darija_question_and_short_response_keep_separate_timings():
+    lines = ["واش كتهضر بالفرنسية؟", "ما فهمتش."]
+    assert level_predictor.split_text_into_sentences(" ".join(lines)) == lines
+    cues = [TranscriptCue(start=i * 1.5, duration=1.5, text=line) for i, line in enumerate(lines)]
+    sentences, _, _ = reassemble_transcript_cues(cues, "ar-ma", use_wordfreq=False)
+    assert sentences == [(0, 1.5, lines[0]), (1.5, 3, lines[1])]
+    load = compute_listening_difficulty(cues, language="ar-ma")
+    assert load.active_wpm == 100
+    assert load.syllables_per_sec is None

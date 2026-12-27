@@ -50,7 +50,6 @@ from .issues import ValidationIssue
 from .lesson_planning import annotation_refs_in_payload, prior_level_target_refs
 from .level_files import LevelCriteriaPatch, LevelOutcome
 from .linguistic_analysis import LinguisticAnalysis
-from .preparation import PreparationSession
 from .repository import LevelRepository, write_yaml_atomic
 from .target_authoring import (
     LessonTargetsEdit,
@@ -1487,14 +1486,13 @@ class SetRefactorTextAnalysisOp(Operation):
         if self.address.level != course.focus:
             raise OperationError("Text location level differs from the refactor level")
         try:
-            session = session or self._source_session(course)
-            material = text_context(course, self.address, _session=session)
+            material = text_context(course, self.address, _session=session or self._source_session(course))
         except (ValueError, KeyError, FileNotFoundError) as error:
             raise OperationError(str(error)) from error
         if material.text != self.analysis.text:
             raise OperationError("Analysis text differs from proposed text")
         return CorrectionRecord(
-            address=self.address, language=session.context.language, analysis=self.analysis,
+            address=self.address, language=course.focus_view.context().language, analysis=self.analysis,
             reason=self.reason, baseline_revision=material.linguistic_analysis.analysis_revision,
         )
 
@@ -3047,8 +3045,6 @@ def _reconcile_level_vocab_pack_anchors(
     level_slug = next((name for name, view in course.levels.items() if view.level_dir == level_dir), level_dir.name.lower())
     inventory = course.level(level_slug).context().target_inventory
     prior_refs = prior_level_target_refs(level_dir)
-    # All packs in this pass use the same inventory and task order.
-    preparation = PreparationSession(inventory, level_slug)
     touched: list[Path] = []
     for pack_id in order.vocab_packs:
         pack_path = repository.vocab_pack_file_path(pack_id)
@@ -3065,7 +3061,6 @@ def _reconcile_level_vocab_pack_anchors(
             level=level_slug,
             prior_refs=prior_refs,
             preserve_current_anchor=True,
-            _preparation=preparation,
         )
         new_anchor = recomputed or candidate_doc.after_task
         if new_anchor != doc.after_task:

@@ -8,7 +8,7 @@ import pytest
 from openl2.courses.analysis_store import MaterialAddress
 from openl2.courses.cli import collect_level_validation_issues
 from openl2.courses.concept_occurrences import ConceptOccurrence
-from openl2.courses.construction_providers import ProviderGraph
+from openl2.courses.construction_providers import ProviderGraph, cumulative_levels
 from openl2.courses.exports.compiler import compile_level_export, compile_task_export
 from openl2.courses.exports.introduction import resolve_task_introduction_units
 from openl2.courses.inventory_models import (
@@ -32,6 +32,14 @@ from openl2.mcp.construction_tools import apply_choose_material_annotation, appl
 from openl2.mcp.course_design import create_course
 from openl2.plugins.jetway.sync import course_inventory_payload
 from partial_inventory import match_template, validate_template
+
+
+@pytest.mark.parametrize(("course", "expected"), [
+    ("topik", {"1", "2"}), ("hsk", {"1", "2"}), ("jlpt", {"4", "3", "2"}),
+])
+def test_numeric_tracks_respect_their_own_prerequisite_order(course, expected):
+    inventory = SimpleNamespace(course=course, concept_sets=[], concept_levels=dict(enumerate("1234")))
+    assert cumulative_levels(inventory, "2") == {None, *expected}
 
 
 def test_syntax_concept_can_require_a_participle_without_licensing_bare_inflection(source):

@@ -13,9 +13,6 @@ from types import SimpleNamespace
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from .korean_morphology import Morpheme, complete_reading, enrich_korean
-from .korean_numbers import GROUPED_COUNT_TOKEN
-
 
 class AnalysisToken(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -26,7 +23,6 @@ class AnalysisToken(BaseModel):
     pos: str | None = None
     tag: str | None = None
     morphology: dict[str, str] = Field(default_factory=dict)
-    morphemes: tuple[Morpheme, ...] = Field(default=(), exclude_if=lambda value: not value)
     like_num: bool = False
     dependency: str | None = Field(default=None, exclude_if=lambda value: value is None)
     head_start: int | None = Field(default=None, ge=0, exclude_if=lambda value: value is None)
@@ -113,8 +109,6 @@ class LinguisticAnalysis(BaseModel):
     def check_offsets(self) -> LinguisticAnalysis:
         cursor = 0
         for token in self.tokens:
-            if token.morphemes and not complete_reading(token.morphemes, len(token.text)):
-                raise ValueError("Morpheme offsets must cover their source token")
             if (not token.text or token.start < cursor or token.end <= token.start or token.end > len(self.text)
                     or self.text[token.start : token.end] != token.text):
                 raise ValueError("Analysis token offsets do not match text")
@@ -241,11 +235,6 @@ class TextAnalyzer:
         pattern = r"['’](?:re|ve|ll|s|m|d)\b|\w+(?:['’]\w+)*|[^\w\s]"
         if self.language.startswith("fr"):
             pattern = r"(?:[cdjlmnst]|qu)['’](?=\s|$)|" + pattern
-        if self.language.split("-")[0] == "ko":
-            # Lexical spans inside 1,200명을 must use the same digit
-            # boundaries as the parser. The SN and the spoken reading
-            # still have to validate against the supplied analysis.
-            pattern = rf"(?<!\w){GROUPED_COUNT_TOKEN}(?!\w|[.,][0-9])|" + pattern
         for match in re.finditer(pattern, text, re.IGNORECASE):
             pieces = [(match.start(), match.end())]
             if self.language.split("-")[0] == "zh":
@@ -329,55 +318,33 @@ def project_analysis(analysis: LinguisticAnalysis, text: str, positions: tuple[i
                               provenance="projection:" + analysis.provenance, analyzer=analysis.analyzer)
 
 
-def spacy_analyses(
-    texts: list[str], *, python: Path, model: str = "en_core_web_sm", kiwi_python: Path | None = None,
-) -> list[LinguisticAnalysis]:
+def spacy_analyses(texts: list[str], *, python: Path, model: str = "en_core_web_sm") -> list[LinguisticAnalysis]:
     """Optional subprocess adapter keeps spaCy out of OpenL2's required runtime.
 
     The same validated analysis contract accepts manual or LLM facts for other
     languages. A missing executable/model is an adapter error, never a proof.
     """
-    program = """import json,sys,spacy,hashlib,re
+    program = """import json,sys,spacy,hashlib
 request=json.load(sys.stdin)
 nlp=spacy.load(request['model'])
-config=nlp.config.to_str()
-if nlp.lang == 'ko' and hasattr(nlp.tokenizer, 'token_match'):
- previous=nlp.tokenizer.token_match
- grouped=re.compile(request['grouped_count']).fullmatch
- nlp.tokenizer.token_match=lambda s: grouped(s) or (previous(s) if previous else None)
- config+='\\nko_grouped_count='+request['grouped_count']
-digest=hashlib.sha256(config.encode()).hexdigest()
-def dependency(t):
- # A line break can head a label in a table. Space tokens are omitted
- # below, so follow their original arcs to a retained token.
- if not t.head.is_space:
-  return {'dependency': t.dep_, 'head_start': t.head.idx}
- parent=next((p for p in t.ancestors if not p.is_space), None)
- if parent is None:
-  return {'dependency': 'ROOT', 'head_start': t.idx}
- return {'dependency': t.dep_, 'head_start': parent.idx}
 result=[]
 for doc in nlp.pipe(request['texts']):
  result.append({'text':doc.text,'provenance':'spacy:'+request['model']+':'+nlp.meta['version'],
   'analyzer':{'engine':'spacy','engine_version':spacy.__version__,'model':request['model'],
-   'model_version':nlp.meta['version'],'config_digest':digest, 'adapter_version':'2'},'tokens':[
+   'model_version':nlp.meta['version'],'config_digest':hashlib.sha256(nlp.config.to_str().encode()).hexdigest(), 'adapter_version':'2'},'tokens':[
   {'text':t.text,'start':t.idx,'end':t.idx+len(t.text),'lemma':t.lemma_,'pos':t.pos_,'tag':t.tag_,
-   'morphology':t.morph.to_dict(),'like_num':t.like_num,**dependency(t)} for t in doc if not t.is_space]})
-json.dump([nlp.lang, result],sys.stdout)
+   'morphology':t.morph.to_dict(),'like_num':t.like_num,'dependency':t.dep_,'head_start':t.head.idx} for t in doc if not t.is_space]})
+json.dump(result,sys.stdout)
 """
     result = subprocess.run(
         [str(python), "-c", program],
-        input=json.dumps({"texts": texts, "model": model, "grouped_count": GROUPED_COUNT_TOKEN}),
+        input=json.dumps({"texts": texts, "model": model}),
         text=True,
         capture_output=True,
         timeout=120,
         check=True,
     )
-    language, rows = json.loads(result.stdout)
-    analyses = [LinguisticAnalysis.model_validate(row) for row in rows]
-    if language == "ko" and analyses:
-        return enrich_korean(analyses, python=python, kiwi_python=kiwi_python)
-    return analyses
+    return [LinguisticAnalysis.model_validate(row) for row in json.loads(result.stdout)]
 
 
 def udpipe_analyses(

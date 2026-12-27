@@ -728,14 +728,14 @@ class LexicalConcept(BaseModel):
 
     key: NonEmptyString
     authoring_id: NonEmptyString | None = None
-    aliases: list[NonEmptyString] = Field(default_factory=list, exclude_if=lambda value: not value)
+    aliases: SkipJsonSchema[list[NonEmptyString]] = Field(default_factory=list, exclude_if=lambda value: not value)
     language: NonEmptyString
     text: NonEmptyString
     sense: NonEmptyString
     pos: PartOfSpeech | None = None
     decomposition: NonEmptyString | None = None
-    idiomatic: bool = Field(default=False, exclude_if=lambda value: not value)
-    features: dict[str, NonEmptyString] = Field(default_factory=dict, exclude_if=lambda value: not value)
+    idiomatic: SkipJsonSchema[bool] = Field(default=False, exclude_if=lambda value: not value)
+    features: SkipJsonSchema[dict[str, NonEmptyString]] = Field(default_factory=dict, exclude_if=lambda value: not value)
 
     @field_validator("text")
     @classmethod
@@ -789,7 +789,7 @@ class OrthographyConcept(BaseModel):
     key: NonEmptyString
     kind: Literal["orthography"] = "orthography"
     authoring_id: NonEmptyString | None = None
-    aliases: list[NonEmptyString] = Field(default_factory=list, exclude_if=lambda value: not value)
+    aliases: SkipJsonSchema[list[NonEmptyString]] = Field(default_factory=list, exclude_if=lambda value: not value)
     language: NonEmptyString
     text: NonEmptyString
     sense: None = None
@@ -809,7 +809,7 @@ class SkillConcept(BaseModel):
 
     key: NonEmptyString
     authoring_id: NonEmptyString | None = None
-    aliases: list[NonEmptyString] = Field(default_factory=list, exclude_if=lambda value: not value)
+    aliases: SkipJsonSchema[list[NonEmptyString]] = Field(default_factory=list, exclude_if=lambda value: not value)
     text: NonEmptyString
     display_text: NonEmptyString | None = Field(default=None, exclude_if=lambda value: value is None)
     sense: NonEmptyString | None = None

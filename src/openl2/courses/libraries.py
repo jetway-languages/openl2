@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from openl2.languages import require_canonical_study_language_code
 
-from .analyzers import AnalyzerConfig, get_analyzer, is_analyzer_registered, registered_analyzers
+from .analyzers import AnalyzerConfig, is_analyzer_registered, registered_analyzers
 from .dependency_patterns import (
     SLOT,
     PatternAlternatives,
@@ -24,10 +24,9 @@ from .dependency_patterns import (
     negative_clauses,
     ud_pos_constraint,
 )
-from .inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource, PartOfSpeech, SkillConcept
+from .inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource, PartOfSpeech
 from .io import load_yaml
 from .issues import Severity, ValidationIssue
-from .korean_analysis import KoreanInterpretation
 from .ud_predicates import parse_slot_features
 
 LIBRARY_MANIFEST_FILENAME = "library.yaml"
@@ -1035,25 +1034,6 @@ def validate_skill_examples(
                     break
         return occs
 
-    def matches_example(sentence: str, ref: str, concept: SkillConcept) -> bool:
-        result = analyze_fn(sentence)
-        analysis = getattr(result, "analysis", result)
-        # Use the same evidence as authored annotations. In Korean, features
-        # such as CaseMark or Predicate are derived from aligned morphemes.
-        korean = KoreanInterpretation(analysis) if language.split("-")[0] == "ko" else None
-        hits = match_dependencies(
-            ref,
-            concept,
-            None,
-            korean.for_form(concept.text) if korean else analysis,
-            None,
-            _occurrences_for(analysis),
-            language=language,
-            lexical_features=lexical_features,
-            supports=korean.supports if korean else None,
-        )
-        return bool(hits)
-
     for skill in compiled.skills:
         for concept in skill.concepts:
             examples = getattr(concept, "examples", None)
@@ -1062,7 +1042,21 @@ def validate_skill_examples(
             cid = concept.authoring_id or concept.key
             ref = f"concept:{skill.key}.{concept.key}"
             for sentence in examples.matches:
-                if not matches_example(sentence, ref, concept):
+                analysis = analyze_fn(sentence)
+                if hasattr(analysis, "analysis"):
+                    analysis = analysis.analysis
+                occs = _occurrences_for(analysis)
+                found = match_dependencies(
+                    ref,
+                    concept,
+                    None,
+                    analysis,
+                    None,
+                    occs,
+                    language=language,
+                    lexical_features=lexical_features,
+                )
+                if not found:
                     issues.append(
                         ValidationIssue(
                             severity=Severity.ERROR,
@@ -1072,7 +1066,21 @@ def validate_skill_examples(
                         )
                     )
             for sentence in examples.near_misses:
-                if matches_example(sentence, ref, concept):
+                analysis = analyze_fn(sentence)
+                if hasattr(analysis, "analysis"):
+                    analysis = analysis.analysis
+                occs = _occurrences_for(analysis)
+                found = match_dependencies(
+                    ref,
+                    concept,
+                    None,
+                    analysis,
+                    None,
+                    occs,
+                    language=language,
+                    lexical_features=lexical_features,
+                )
+                if found:
                     issues.append(
                         ValidationIssue(
                             severity=Severity.ERROR,
@@ -1088,7 +1096,6 @@ def validate_library(
     library_dir: Path,
     *,
     analyze_fn: Any | None = None,
-    run_examples: bool = False,
 ) -> tuple[LibraryManifest | None, list[ValidationIssue]]:
     """Run Tier-1 library validation: manifest, analyzer, schema, UD patterns, unique IDs, graph closure."""
     root = Path(library_dir).resolve()
@@ -1139,20 +1146,6 @@ def validate_library(
     issues.extend(_skill_signature_warnings(root, language=manifest.language))
     issues.extend(_skill_pattern_warnings(root, compiled))
     issues.extend(_skill_metadata_warnings(root, language=manifest.language))
-    if run_examples and analyze_fn is None and is_analyzer_registered(manifest.analyzer.provider):
-        # Load the language model once for the entire library. A single sentence
-        # may be a positive example for one rule and a near miss for another.
-        texts = list(dict.fromkeys(
-            sentence
-            for skill in compiled.skills
-            for concept in skill.concepts
-            if concept.examples and concept.pattern and concept.roles
-            for sentence in (*concept.examples.matches, *concept.examples.near_misses)
-        ))
-        if texts:
-            analyze = get_analyzer(manifest.language, manifest.analyzer)
-            analyses = dict(zip(texts, analyze(texts), strict=True))
-            analyze_fn = analyses.__getitem__
     if analyze_fn is not None:
         issues.extend(validate_skill_examples(compiled, language=manifest.language, analyze_fn=analyze_fn, location=str(root)))
     return manifest, issues

@@ -17,7 +17,7 @@ from mcp.types import CallToolResult
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from openl2.mcp import course_design, review_tools
+from openl2.mcp import course_design
 from openl2.mcp import authoring_guidance
 from openl2.mcp.payloads import TaskDiagnosticDetails
 from openl2.courses.context import resolve_level_context
@@ -5357,37 +5357,6 @@ def test_prepared_audit_objects_have_typed_bodies_for_every_scope(mcp_server: Fa
             assert result.structuredContent["checks"]
 
 
-def test_prepared_task_audit_preserves_compiled_concept_metadata(mcp_server: FastMCP, tmp_path: Path) -> None:
-    make_valid_level(tmp_path)
-    args = {"course": COURSE, "track": TRACK, "level": LEVEL}
-    inventory = course_design.get_course_inventory(**args)
-    groups = inventory["source"]["concept_sets"]
-    concepts = {concept["id"]: concept for group in groups for concept in group["concepts"]}
-    concepts["hello"]["aliases"] = ["greetings.hello-old"]
-    concepts["morning"].update(aliases=["old-morning"], features={"number": "singular"}, idiomatic=True)
-    updated = course_design.apply_replace_course_inventory(
-        **args,
-        language="en",
-        concept_sets=[course_design.CourseConceptSetInput.model_validate(group) for group in groups],
-        expected_content_hash=inventory["content_hash"],
-    )
-    assert updated["ok"]
-
-    manager = mcp_server._tool_manager
-    result = asyncio.run(manager.call_tool(
-        "prepare_audit_checks", {**args, "scope": "task"}, context=None, convert_result=True,
-    ))
-    payload = result.structuredContent
-    Draft202012Validator(manager._tools["prepare_audit_checks"].output_schema).validate(payload)
-    reviews = payload["checks"][0]["content"]["context"]["annotation_reviews"]
-    hello, = reviews["EX001"]["concepts"].values()
-    morning, = reviews["ex_greeting"]["concepts"].values()
-    assert hello["aliases"] == ["greetings.hello-old"]
-    assert morning["aliases"] == ["old-morning"]
-    assert morning["features"] == {"number": "singular"}
-    assert morning["idiomatic"] is True
-
-
 def test_input_compaction_preserves_validation_and_rejects_oversized_contracts() -> None:
     original = {
         "type": "object",
@@ -5959,29 +5928,15 @@ def test_material_review_transport_and_audit_use_same_markdown(mcp_server: FastM
         asyncio.run(manager.call_tool("render_course_material", {**arguments, "limit": 51}, context=None))
 
 
-def test_material_review_renders_only_the_requested_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    make_level(tmp_path)
-    args = {"course": COURSE, "track": TRACK, "level": LEVEL, "task_id": "cefr.a1.en.greet"}
-    render = review_tools.render_course_material
-    full = render(**args)
-    assert [item.lesson for item in full.items] == ["core", "core", "perform"]
-    middle = render(**args, offset=1, limit=1)
-    assert middle.items == full.items[1:2]
-    assert (middle.total, middle.returned, middle.next_offset) == (3, 1, 2)
-
-    def unexpected(*args, **kwargs):
-        pytest.fail("An off-page exercise was rendered")
-
-    monkeypatch.setattr(review_tools, "build_exercise_preview_context", unexpected)
-    end = render(**args, offset=2, limit=1)
-    assert end.items == full.items[2:]
-    assert (end.total, end.returned, end.next_offset) == (3, 1, None)
-    monkeypatch.setattr(review_tools, "preview_integrative_lesson", unexpected)
-    assert not render(**args, offset=3).items
-    past = render(**args, exercise_id="ex_greeting", offset=1)
-    assert past.total == 1 and not past.items and past.next_offset is None
-    with pytest.raises(KeyError, match="Unknown exercise"):
-        render(**args, exercise_id="missing")
+def test_listening_budget_counts_both_tasks():
+    lesson = dict(type="listening", title="At the café", name="order",
+                  speakers=[dict(id="a", name="Alice", voice_gender="female")],
+                  cues=[dict(id=str(i), speaker="a", text="A coffee, please.") for i in range(6)],
+                  comprehension_questions=[dict(question="What drink?", reference_answer="Coffee")])
+    with pytest.raises(ValueError, match="combined"):
+        course_design.ListeningTaskLesson.model_validate(lesson)
+    lesson["cues"][0]["transcribe"] = False
+    assert course_design.ListeningTaskLesson.model_validate(lesson).cues[0].transcribe is False
 
 
 def test_set_listening_preserves_core_and_integrative_lesson(tmp_path: Path) -> None:
@@ -6189,7 +6144,7 @@ def test_annotation_failure_returns_typed_diagnostics(mcp_server, tmp_path, monk
     assert all(issue['details']['block_id'] == ('passage' if kind == 'reading' else 'day') for issue in errors)
 
 
-def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: Path, mcp_server: FastMCP) -> None:
+def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: Path) -> None:
     level_dir = make_valid_level(tmp_path)
     source = "cefr.a1.en.greet"
     destination = "cefr.a1.en.welcome"
@@ -6202,26 +6157,18 @@ def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: P
     pack_path.write_text(yaml.safe_dump(pack))
     (level_dir / "vocab_packs.yaml").write_text("vocab_packs: [times]\n")
     options = {"course": COURSE, "level": LEVEL, "track": TRACK}
-    def prepare(tool: str, operation: dict) -> dict:
-        result = asyncio.run(mcp_server._tool_manager.call_tool(
-            tool, {**options, "operations": [operation]}, context=None, convert_result=True,
-        ))
-        assert not result.isError
-        assert result.structuredContent["operation_kinds"] == [operation["op"]]
-        return result.structuredContent
-
-    new = prepare("prepare_refactor_new_tasks", {
+    new = course_design.prepare_refactor_new_tasks(**options, operations=[{
         "op": "create_task", "after_task_id": source,
         "task": {"id": destination, "outcome": "welcome someone", "lessons": []},
-    })
-    remove = prepare("prepare_refactor_vocab_packs", {
+    }])
+    remove = course_design.prepare_refactor_vocab_packs(**options, operations=[{
         "op": "remove_vocab_pack", "pack_id": "times",
-    })
-    rewrite = prepare("prepare_refactor_vocab_packs", {
+    }])
+    rewrite = course_design.prepare_refactor_vocab_packs(**options, operations=[{
         "op": "upsert_vocab_pack", "pack_id": "times", "after_task": destination,
         "title": "Extra times", "category": "topical", "topic": "Times",
         "concepts": ["morning"], "exercises": [],
-    })
+    }])
     invalid = course_design.apply_refactor_batch(**options, batch_ids=[new["batch_id"], rewrite["batch_id"]])
     assert not invalid["ok"] and invalid["report_id"]
     batches = [new["batch_id"], remove["batch_id"]]

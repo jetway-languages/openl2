@@ -77,30 +77,8 @@ When you can report a decision and name who made it, continue to [Level 4](../4/
 
 The 60 optional packs let you change the subject while keeping the same task. After task 10, use [first impressions](vocab_packs/first-impressions.yaml) to introduce a new speaker. After task 72, add a clue from [road markings](vocab_packs/road-markings.yaml). After task 99, try explaining a problem with [a scarf you are making](vocab_packs/knitting-basket.yaml). The main sequence supplies the language needed to continue without these packs.
 
-## Check the teaching evidence
+## Check your progress
 
-The [17 outcomes](level.yaml) describe the course goals. The [NIKL mapping](nikl.tsv) links 67 grammar entries to 72 separately taught uses. Rows 117 and 125 each have two readings in the course. Row 157 has four reporting choices. See the [grammar guide](../grammar_spine.md#checking-a-lesson-against-the-progression) for a way to check each distinction.
+Ask the learner to pass a change of plan on to someone who missed the conversation. Check which details the learner attributes to each speaker.
 
-Of 1,655 numbered vocabulary entries, 1,281 have a new teaching point on the main path, 366 are in optional packs and eight trace back to Level 1. The main path includes 28 word-building forms from the vocabulary sheet. For example, identify the function of **-기** in **복사기**. Look for a later example where the learner has to select a machine for a different job. Finding the spelling **기** alone would also pick up unrelated words and endings.
-
-Twenty-four additional senses and seven supporting words bring the main path to 1,384 targets, including the 72 grammar uses. Compare **결과가 나왔어요** (the results are out) with **안내문에 전화번호가 나와요** (the notice gives a phone number). Like **나오다**, **일어나다** has two additional uses. The subject can change the meaning too. **목이 말라요** tells someone you are thirsty. In a [summer warning](tasks/read-a-summer-warning.yaml), **흙이 말라요** means the soil is drying out.
-
-Return to [the two uses of 넣다 in Level 2](../2/overview.md#check-the-teaching-evidence). This time, look at [the information a visitor needs](tasks/give-visitors-a-choice.yaml). **안내문에 오는 방법을 넣었어요** means the writer included directions in the notice. Ask the learner to include the start time instead. Which words change?
-
-The distinction matters for nouns too. **반대 방향** points you in the opposite direction, while **반대 의견** expresses opposition to a proposal. **방 정리** means tidying a room. **서류 정리** can mean sorting records by category. Use the [dictionary links](../dictionary.tsv) to check the sense of each example. Try the same check with **맡기다**, **짧다**, **점**, **데**, **내다**, **열다** and **열리다**.
-
-Run these checks from the repository root. Follow the [reference instructions](../1/overview.md#check-individual-words-and-constructions) for the workbook, dictionary and analyzer options.
-
-```sh
-python scripts/audit_topik.py --level 3 --all-targets --require-reuse > level-3.tsv
-python scripts/audit_topik.py --level 3 --grammar-examples > examples-3.tsv
-python scripts/audit_topik.py --level 3 --word-forms --kiwi-python /path/to/kiwi/bin/python --gaps > review-3.tsv
-python scripts/audit_topik.py --level 3 --outcomes > outcomes-3.tsv
-python scripts/audit_topik.py --standards > standards.tsv
-```
-
-When you supply both the workbook and the dictionaries, filter `cue_match` in `level-3.tsv` to `other-sense` or `other-entry`. Check rows 1888, 2398, 2550 and 2564. In row 2398, **전등을 밝히다** means to switch on the light. Compare [lighting an entrance](tasks/improve-evening-access.yaml) with [disclosing a name](tasks/report-a-missing-person.yaml). The object of **밝히다** tells you which dictionary sense to use.
-
-In `examples-3.tsv`, filter by row 117 and compare the different uses of **-던**. In **늘 타던 칸** (the train car I used to ride in), **늘** points to a repeated habit. Check which noun **타던** modifies. Add `--analyzer-python "$OPENL2_SPACY_PYTHON" --gaps` to the second command to see where the raw analyzer misses the marked span.
-
-For an independent text check, add `--exam-data content --analyzer-python "$OPENL2_SPACY_PYTHON"` to the first command. Save `reading-exam.json` and `writing-exam.json` from both `topik2-83` and `topik2-102` in [the pinned collection](https://github.com/hus-dev/topik-server/tree/2d0190b610ce195aacc5e528d30c954884dbfad4/content). Keep both directories under `content`. Include `listening-exam.json` for `topik2-102`. The script skips the 83 listening file because it lost word boundaries. It checks text prompts for writing items 51, 52 and 54. Item 53 relies on an image. A candidate in a paper is a lead for review. The same spelling can carry a different meaning, and one TOPIK II paper serves several grades.
+Compare your answer with the [level outcomes](level.yaml). The [six-level progression](../grammar_spine.md) links the grammar to the National Institute of Korean Language’s graded inventory. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes the language abilities expected at each level.
