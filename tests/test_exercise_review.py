@@ -13,6 +13,7 @@ from openl2.courses.exercise_preview import (
     preview_task_walkthrough,
     preview_vocab_pack_walkthrough,
     recall_opportunities,
+    resolve_practice_segments_for_ref,
 )
 from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
@@ -851,6 +852,28 @@ def test_inferred_practice_skips_a_formula_and_finds_a_later_use(monkeypatch) ->
     annotated = UtteranceExercise(type="utterance", annotated_text="[[I](concept:clause.subject) see](concept:introduction).")
     option, = recall_opportunities(annotated, ctx)
     assert (option.source, option.prompt) == ("annotation", "_____ see.")
+
+
+def test_inferred_component_must_be_selectable_inside_its_parent(monkeypatch) -> None:
+    ref = "concept:article.une"
+    parent = "concept:une-table"
+    ctx = ExercisePreviewContext(
+        language="fr",
+        focus_targets={ref: {"text": "une"}},
+        decomposition_children={parent: frozenset({ref})},
+        skill_definitions={ref: SimpleNamespace(pattern="n -[det]-> a", practice=["a"])},
+        analysis_store=SimpleNamespace(resolve=lambda *_: SimpleNamespace(analysis=SimpleNamespace(tokens=[]))),
+    )
+    matches = [SimpleNamespace(bindings=[SimpleNamespace(role="a", start=0, end=3)])]
+    monkeypatch.setattr("openl2.courses.exercise_preview.match_dependencies", lambda *_a, **_kw: matches)
+    text = "Une table, une chaise."
+    explicit = [(0, 9, "Une table", parent, parent)]
+    assert not resolve_practice_segments_for_ref(text, ref, ctx, competing_spans=explicit)
+    matches.append(SimpleNamespace(bindings=[SimpleNamespace(role="a", start=11, end=14)]))
+    assert resolve_practice_segments_for_ref(text, ref, ctx, competing_spans=explicit) == [(11, 14)]
+    # A real nested annotation provides a selectable boundary within the parent.
+    explicit.append((0, 3, "Une", ref, ref))
+    assert resolve_practice_segments_for_ref(text, ref, ctx, competing_spans=explicit) == [(0, 3)]
 
 
 def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path) -> None:

@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from openl2.courses.concept_occurrences import resolve_occurrence
-
 import os
 import hashlib
 import json
@@ -17,6 +15,9 @@ from uuid import uuid4
 import httpx
 from pydantic import BaseModel, Field
 from openl2.languages import LANGUAGE_NAMES
+from openl2.courses.analysis_store import AnalysisStore
+from openl2.courses.concept_occurrences import resolve_occurrence
+from openl2.courses.exercise_preview import build_exercise_preview_context, resolve_practice_segments_for_ref
 from openl2.courses.context import LevelContext, resolve_course_contexts
 from openl2.courses.course_project import EXPLICIT_AXIS, find_course_root, infer_target_from_path, load_course_metadata
 from openl2.courses.dependency_patterns import PatternAlternatives, clauses, negative_clauses
@@ -760,7 +761,7 @@ def _is_narrator_turn(turn: TaskScriptTurn) -> bool:
 
 def compile_task_semantic_exercise_templates(
     context: LevelContext | CompiledLevel,
-    source: TaskSource,
+    source: TaskSource | VocabPackSource,
     exercises: list[TaskExercise],
     concept_catalog: ConceptCatalog,
     *,
@@ -773,7 +774,23 @@ def compile_task_semantic_exercise_templates(
         if exercises:
             raise ValueError("Runtime-provided lessons cannot export authored exercises")
         return []
-    source_key_prefix = source_key_prefix or source.task_id
+    source_key_prefix = source_key_prefix or (
+        source.task_id if isinstance(source, TaskSource) else source.pack_id
+    )
+    # Read the same location-specific parser corrections as the authoring preview.
+    preview = build_exercise_preview_context(
+        [{"ref": ref} for ref in sorted(lesson_concept_refs or ())],
+        exercises,
+        inventory=context.target_inventory,
+        analysis_store=AnalysisStore(find_course_root(context.level_dir)),
+        level=context.level,
+        task_id=source.task_id if isinstance(source, TaskSource) else "",
+        pack_id=source.pack_id if isinstance(source, VocabPackSource) else "",
+    )
+    practice_refs = {
+        ref for ref in preview.focus_targets
+        if ref in preview.ud_pattern_refs and preview.skill_definitions[ref].practice
+    }
     templates: list[dict] = []
     presentation_units: list[tuple[str, frozenset[str]]] = []
     for exercise_index, exercise in enumerate(exercises, start=1):
@@ -805,10 +822,30 @@ def compile_task_semantic_exercise_templates(
             raise ValueError(
                 f"{exercise_context}: presentation Concepts must appear in annotated_text or be declared components of an annotated Concept"
             )
+        # Explicit author annotations always win. A pattern can also license
+        # practice in an utterance that carries no explicit grammar annotation.
+        inferred = {}
+        location = preview.for_exercise(exercise.id)
+        # Use the same competing annotations as the learner preview. In
+        # particular a fixed expression can contain an apparent grammar match.
+        competing_spans = [
+            (span.start, span.end, plain_text[span.start:span.end], span.ref, preview.resolve_ref(span.ref))
+            for span in spans
+        ]
+        candidates = sentence_level_presentation_refs if presentation_refs else practice_refs - normalized_refs
+        for ref in sorted(candidates):
+            if ref not in preview.ud_pattern_refs or not preview.skill_definitions[ref].practice:
+                continue
+            segments = resolve_practice_segments_for_ref(plain_text, ref, location, competing_spans=competing_spans)
+            if segments:
+                inferred[ref] = [
+                    {"start": start, "end": end, "text": plain_text[start:end]}
+                    for start, end in segments
+                ]
         source_key = _task_exercise_template_source_key(source_key_prefix, exercise, exercise_index)
         primary_refs = presentation_refs or {
             ref
-            for ref in normalized_refs
+            for ref in normalized_refs.union(inferred)
             if (lesson_concept_refs is None or ref in lesson_concept_refs) and not _is_support_only_ref(ref, concept_catalog)
         }
         matching_unit = next(
@@ -821,11 +858,11 @@ def compile_task_semantic_exercise_templates(
             **({"annotated_text": annotated_text} if annotated_text else {}),
         }
         occurrences = [occurrence.model_dump() for occurrence in exercise.concept_occurrences]
-        for ref in sorted(sentence_level_presentation_refs):
+        for ref in sorted(sentence_level_presentation_refs.union(inferred)):
             occurrences.append(
                 {
                     "concept_ref": ref,
-                    "segments": [{"start": 0, "end": len(plain_text), "text": plain_text}],
+                    "segments": inferred.get(ref, [{"start": 0, "end": len(plain_text), "text": plain_text}]),
                 }
             )
         if occurrences:

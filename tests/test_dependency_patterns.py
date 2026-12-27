@@ -10,6 +10,7 @@ from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.inventory_models import CourseConceptSetInput, CourseInventoryAuthoringSource, SkillConceptInput
 from openl2.courses.libraries import load_library
 from openl2.courses.text_context import text_context, text_context_session
+from openl2.courses.ud_predicates import form_matches_lemma_rules, parse_slot_features
 from openl2.courses.workspace import CourseWorkspace
 
 
@@ -565,6 +566,19 @@ def test_ud_affix_and_regex_slot_constraints() -> None:
     assert not match_dependencies("nl", ffl_nl_te, None, make_analysis("aten", "eten", pos="VERB", morph={"Tense": "Past"}), None, set())
     with pytest.raises(ValueError, match="Invalid form_from_lemma"):
         check_declaration("v", {"v": "<VERB, form_from_lemma=badrule>"})
+
+
+def test_attached_object_stem_rule() -> None:
+    """A joined pronoun is part of the written verb, including the hyphen."""
+    rules = "-ar:+á-lo|-er:+ê-lo|-uir:+uí-lo"
+    parse_slot_features(f"form_from_lemma={rules}")
+    for lemma, expected in (("convidar", "convidá-lo"), ("ver", "vê-lo"), ("incluir", "incluí-lo")):
+        assert form_matches_lemma_rules(expected, lemma, rules)
+    for miss in ("convida-lo", "convidálo", "convidá-la", "chamá-lo"):
+        assert not form_matches_lemma_rules(miss, "convidar", rules)
+    for bad in ("-ar:+á--lo", "-ar:+á-", "-ar:+-lo"):
+        with pytest.raises(ValueError, match="Invalid form_from_lemma"):
+            parse_slot_features(f"form_from_lemma={bad}")
 
 
 @pytest.fixture(scope="module")

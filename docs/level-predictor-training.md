@@ -2,7 +2,7 @@
 
 OpenL2's difficulty predictor ([`src/openl2/courses/level_predictor.py`](../src/openl2/courses/level_predictor.py)) scores passages and transcripts on OpenL2's canonical **`0.0–100.0` proficiency scale**, then maps that score onto **any** course or framework's levels—CEFR (`A1–C2`), JLPT (`N5–N1`), HSK (`1–9`), or custom `proficiency_range` bands defined in `level.yaml` ([`src/openl2/courses/proficiency_scale.py`](../src/openl2/courses/proficiency_scale.py)).
 
-Pre-trained per-language weights live in [`src/openl2/courses/data/level_weights.json`](../src/openl2/courses/data/level_weights.json) and currently include calibrated models for `en`, `de`, `fr`, `nl`, `it` (CEFR bands `A1–B2+`) and `ja` (JLPT bands `N5–N1`).
+Pre-trained per-language weights live in [`src/openl2/courses/data/level_weights.json`](../src/openl2/courses/data/level_weights.json) and currently include models for `en`, `de`, `fr`, `nl`, `it`, `pt` (CEFR bands `A1–B2+`) and `ja` (JLPT bands `N5–N1`).
 
 Raw third-party training corpora are **not** committed to git. Use [`scripts/train_cefr_level_model.py`](../scripts/train_cefr_level_model.py) to download CEFR corpora locally and reproduce or retrain weights whenever a course's inventory or task progression changes.
 
@@ -14,7 +14,7 @@ Raw third-party training corpora are **not** committed to git. Use [`scripts/tra
 
 ## Datasets (UniversalCEFR)
 
-The bundled European-language weights train on passages from the open [UniversalCEFR](https://huggingface.co/UniversalCEFR) collection on HuggingFace:
+The following models train on passages from the open [UniversalCEFR](https://huggingface.co/UniversalCEFR) collection on HuggingFace:
 
 | Language | HuggingFace Dataset | File | Passages | Bands Trained | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -65,6 +65,47 @@ PYTHONPATH=src python scripts/train_cefr_level_model.py \
   --languages en de \
   --output /tmp/level_weights.json
 ```
+
+## Portuguese reading model
+
+Run the Portuguese trainer separately from the UniversalCEFR pipeline. Install
+NumPy, spaCy with `pt_core_news_sm` 3.8.0 and `wordfreq` 3.1.1 for training.
+At inference the same parser is used for both Portuguese varieties. Without
+`wordfreq`, scoring uses the core coefficients.
+
+```bash
+PYTHONPATH=src python scripts/train_portuguese_cefr.py
+# Add --write to replace the pt entry in the bundled weights.
+openl2 estimate-level courses/cefr/pt-br example.txt --json
+```
+
+[The trainer](../scripts/train_portuguese_cefr.py) pins two sets of graded readings,
+[Brazilian stories](https://github.com/zhangerbocker/learn-portuguese-app/tree/5d94ec54498831abb0c5421de57df34ce9d97c9b/data/drafts/stories)
+and [Azulejo readings](https://github.com/beango2025/azulejo/tree/e9ea6c386eec46e39f408ad7270fadf94ea99d11/content).
+The labels reflect each curriculum. They have no independent exam calibration.
+The Brazilian set includes drafts. Only B2 readings represent the B2+ class.
+The trainer keeps raw data, feature rows with IDs and hashes, and confusion
+matrices under `.openl2/cefr_training_data/portuguese/`.
+
+The classifier uses sentence length, subordinate clauses, word length, tense,
+mood and moving-average type-token ratio. The optional model adds two lexical
+frequency features. Course coverage is reported separately and does not drive
+the Portuguese score. Transcript scores measure textual difficulty. The
+profiler reports observed timing when usable and leaves speech difficulty unset.
+
+The split reserves odd zero-based reading indices within each file and two
+whole Brazilian topics (time and family). This leaves 121 training readings and
+127 test readings. Each row below reports exact four-band agreement. The last
+two rows use separate diagnostic models trained exclusively on the other
+source. They show sensitivity to differences in curriculum and language variety.
+
+| Test set | Readings | Core | With frequency |
+| --- | ---: | ---: | ---: |
+| Both sources | 127 | 83.5% | 85.0% |
+| Brazilian | 72 | 76.4% | 79.2% |
+| European | 55 | 92.7% | 92.7% |
+| Brazilian source withheld | 128 | 69.5% | 66.4% |
+| European source withheld | 120 | 68.3% | 62.5% |
 
 ## Spanish research candidate
 

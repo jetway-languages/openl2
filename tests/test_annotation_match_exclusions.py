@@ -4,6 +4,7 @@ import asyncio
 import os
 import sys
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -16,7 +17,12 @@ from openl2.courses.annotation_matches import AnnotationReviewUnit, AnnotationSo
 from openl2.courses.context import resolve_level_context
 from openl2.courses.cli import collect_level_validation_issues
 from openl2.plugins.jetway.sync import _validate_publication_readiness
-from openl2.courses.operations import ApplyAnnotationMatchExclusionOp, ClearAnnotationMatchExclusionOp, OperationError
+from openl2.courses.operations import (
+    ApplyAnnotationMatchExclusionOp,
+    ApplyAnnotationMatchExclusionsOp,
+    ClearAnnotationMatchExclusionOp,
+    OperationError,
+)
 from openl2.courses.task_annotation_matches import EXCLUSIONS_FILENAME, inspect_annotation_matches, load_annotation_exclusions
 from openl2.courses.task_validation import validate_task_files
 from openl2.courses.viewer.builder import build_snapshot
@@ -263,6 +269,57 @@ def test_duplicate_addresses_cannot_suppress_or_be_reviewed(level_dir: Path):
     assert len(warning_pairs(level_dir)) == 6
     with pytest.raises(ValueError, match="ambiguous"):
         reviews(level_dir)
+
+
+def test_batch_checks_every_occurrence_before_writing_and_replays_idempotently(level_dir: Path):
+    workspace = CourseWorkspace.from_level(level_dir)
+    items = reviews(level_dir)[:2]
+    changes = tuple(
+        ApplyAnnotationMatchExclusionOp(
+            match_id=r.match.match_id, expected_revision=r.match.revision,
+            reason="different_sense", note=f"Independent sense review of occurrence {i}.",
+        )
+        for i, r in enumerate(items)
+    )
+    first, second = changes
+    invalid = ApplyAnnotationMatchExclusionsOp((first, replace(second, expected_revision="stale")))
+    assert invalid.validate(workspace)
+    with pytest.raises(OperationError, match="stale"):
+        workspace.apply(invalid)
+    assert not load_annotation_exclusions(level_dir)
+    with pytest.raises(OperationError, match="once"):
+        workspace.apply(ApplyAnnotationMatchExclusionsOp((first, first)))
+    with pytest.raises(OperationError, match="level"):
+        workspace.apply(ApplyAnnotationMatchExclusionsOp((first, replace(second, level="a2"))))
+    assert not load_annotation_exclusions(level_dir)
+    workspace.apply(first)
+    op = ApplyAnnotationMatchExclusionsOp(changes)
+    assert ApplyAnnotationMatchExclusionsOp.from_args(op.to_args()) == op
+    assert workspace.apply(op)
+    assert not workspace.apply(op)
+    assert [r.note for r in load_annotation_exclusions(level_dir)] == [c.note for c in changes]
+    with pytest.raises(OperationError, match="conflicts"):
+        workspace.apply(ApplyAnnotationMatchExclusionsOp((first, replace(second, note="Conflicting review."))))
+    assert [r.note for r in load_annotation_exclusions(level_dir)] == [c.note for c in changes]
+
+
+def test_batch_mcp_requires_notes_and_retains_other_candidates(mcp_server, level_dir: Path):
+    manager = mcp_server._tool_manager
+    name = "apply_annotation_match_exclusions"
+    assert client_input_schema_size(manager._tools[name].parameters) < 5000
+    items = reviews(level_dir)
+    requests = [
+        {"match_id": r.match.match_id, "expected_revision": r.match.revision,
+         "reason": "different_sense", "note": f"This occurrence has a distinct meaning in context {i}."}
+        for i, r in enumerate(items[:2])
+    ]
+    args = {"course": "cefr", "track": "en", "level": "a1", "reviews": requests}
+    for changed in (True, False):
+        result = asyncio.run(manager.call_tool(name, args, context=None, convert_result=True))
+        Draft202012Validator(manager._tools[name].output_schema).validate(result.structuredContent)
+        assert result.structuredContent == {"ok": True, "changed": changed, "reviewed": 2}
+    assert [r.match.match_id for r in reviews(level_dir) if r.state == "active"] == [r.match.match_id for r in items[2:]]
+
 
 
 def test_registered_mcp_roundtrip_and_shared_viewer_validation(mcp_server, level_dir: Path):

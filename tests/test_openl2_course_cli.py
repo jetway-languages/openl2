@@ -517,9 +517,12 @@ def test_cli_library_and_course_init_commands(tmp_path: Path) -> None:
     assert res_val.exit_code == 0, res_val.output
 
     new_lib = tmp_path / "pt-br"
-    res_init_lib = runner.invoke(app, ["library", "init", str(new_lib), "--lang", "pt-br"])
+    res_init_lib = runner.invoke(app, ["library", "init", str(new_lib), "--lang", "pt-br", "--closed-classes"])
     assert res_init_lib.exit_code == 0, res_init_lib.output
     assert (new_lib / "library.yaml").is_file()
+    manifest, issues = validate_library(new_lib)
+    assert manifest is not None and not issues
+    assert "cardinal_number" in manifest.lexical_features["closed_class"].values
 
     new_course = tmp_path / "cafe-french"
     res_init_course = runner.invoke(

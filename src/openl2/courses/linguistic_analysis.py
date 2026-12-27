@@ -53,6 +53,9 @@ class AnalysisAlignment(BaseModel):
     text: str
     tokens: list[AnalysisToken]
     sources: list[list[SurfaceSegment]]
+    # A parser graph documents grammatical words, including those without
+    # independent source boundaries. It cannot license a respelled utterance.
+    evidence_only: bool = Field(default=False, exclude_if=lambda value: not value)
     requires_skill_type: str | None = None
     producer: str | None = Field(default=None, exclude_if=lambda value: value is None)
 
@@ -72,6 +75,10 @@ class AnalysisAlignment(BaseModel):
                 raise ValueError("Alignment segments must be ordered and nonoverlapping")
         if self.text[cursor:].strip():
             raise ValueError("Alignment leaves uncovered logical text")
+        if self.evidence_only:
+            starts = {word.start for word in self.tokens}
+            if any(word.head_start is not None and word.head_start not in starts for word in self.tokens):
+                raise ValueError("Dependency head is not a logical word")
         return self
 
     def segments(self):
@@ -273,6 +280,49 @@ class TextAnalyzer:
         return self.make_doc(text)
 
 
+def _project_alignment(alignment: AnalysisAlignment, mapping: dict[int, int]) -> AnalysisAlignment | None:
+    selected = []
+    sources = []
+    for word, parts in zip(alignment.tokens, alignment.sources, strict=True):
+        mapped = []
+        for part in parts:
+            start = mapping.get(part.start)
+            if start is None or any(
+                mapping.get(i) != start + i - part.start for i in range(part.start + 1, part.end)
+            ):
+                break
+            mapped.append(SurfaceSegment(start=start, end=start + part.end - part.start))
+        else:
+            selected.append(word)
+            sources.append(mapped)
+            continue
+        if not alignment.evidence_only:
+            return None
+    if not selected:
+        return None
+    if len(selected) == len(alignment.tokens):
+        return alignment.model_copy(update={"sources": sources})
+
+    # Parser evidence covers a sentence. An occurrence may keep just part
+    # of it. Rebase the retained words in logical space, keeping both words
+    # of a shared spelling and severing only edges to removed governors.
+    cursor = 0
+    starts = {}
+    for word in selected:
+        starts[word.start] = cursor
+        cursor += len(word.text) + 1
+    tokens = [
+        word.model_copy(update={
+            "start": starts[word.start], "end": starts[word.start] + len(word.text),
+            "head_start": starts.get(word.head_start),
+        })
+        for word in selected
+    ]
+    return alignment.model_copy(update={
+        "text": " ".join(word.text for word in selected), "tokens": tokens, "sources": sources,
+    })
+
+
 def project_analysis(analysis: LinguisticAnalysis, text: str, positions: tuple[int | None, ...]) -> LinguisticAnalysis:
     """Carry source facts onto explicitly selected, possibly separated spans."""
     if len(text) != len(positions):
@@ -291,24 +341,8 @@ def project_analysis(analysis: LinguisticAnalysis, text: str, positions: tuple[i
         if text[start:end] != token.text:
             raise ValueError("Projected analysis changes a source token")
         tokens.append(token.model_copy(update={"start": start, "end": end, "head_start": mapping.get(token.head_start)}))
-    alignments = []
-    for alignment in analysis.alignments:
-        sources = []
-        for parts in alignment.sources:
-            mapped = []
-            for part in parts:
-                indexes = [mapping.get(index) for index in range(part.start, part.end)]
-                if any(index is None for index in indexes):
-                    break
-                if indexes != list(range(indexes[0], indexes[0] + part.end - part.start)):
-                    break
-                mapped.append(SurfaceSegment(start=indexes[0], end=indexes[-1] + 1))
-            else:
-                sources.append(mapped)
-                continue
-            break
-        else:
-            alignments.append(alignment.model_copy(update={"sources": sources}))
+    alignments = [projected for alignment in analysis.alignments
+                  if (projected := _project_alignment(alignment, mapping)) is not None]
     findings = []
     for finding in analysis.findings:
         indexes = [mapping.get(index) for index in range(finding.start, finding.end)]
@@ -441,61 +475,113 @@ json.dump(result,sys.stdout)
 _STANZA_PIPELINES: dict[str, object] = {}
 
 
+def _stanza_morphology(word) -> dict[str, str]:
+    return dict(item.split("=", 1) for item in (word.feats or "").split("|") if "=" in item)
+
+
+def _stanza_facts(word, spelling: str, start: int, end: int) -> AnalysisToken:
+    return AnalysisToken(
+        text=spelling, start=start, end=end, lemma=word.lemma, pos=word.upos, tag=word.xpos,
+        morphology=_stanza_morphology(word),
+        like_num=word.upos == "NUM",
+        dependency="root" if (word.deprel or "").lower() == "root" else word.deprel,
+    )
+
+
+def _stanza_surface_groups(token):
+    """Only split a written token when its words have independent source spans.
+
+    Stanza may supply no word offsets, identical offsets or (for ao) slices
+    spelling a + o. An adposition fused with its article is one written
+    choice even when the two source characters happen to spell both words.
+    """
+    words = token.words
+    spans = [(getattr(w, "start_char", None), getattr(w, "end_char", None)) for w in words]
+    separate = all(a is not None and b is not None for a, b in spans) and all(
+        left[1] <= right[0] for left, right in pairwise(spans)
+    )
+    article = len(words) == 2 and words[0].upos == "ADP" and words[1].upos == "DET"
+    if separate and (not article or spans[0][1] < spans[1][0]):
+        for word, (start, end) in zip(words, spans, strict=True):
+            yield start, end, [word]
+    elif words:
+        start = token.start_char if getattr(token, "start_char", None) is not None else spans[0][0]
+        end = token.end_char if getattr(token, "end_char", None) is not None else spans[-1][1]
+        yield start, end, words
+
+
+def _stanza_word_graph(entries, text: str) -> AnalysisAlignment:
+    """Rebase every dependency in this sentence to a unique logical offset."""
+    offsets = {}
+    tokens = []
+    sources = []
+    cursor = 0
+    for word, source in entries:
+        offsets[word.id] = cursor
+        spelling = getattr(word, "text", None) or word.lemma or text[source.start:source.end]
+        tokens.append(_stanza_facts(word, spelling, cursor, cursor + len(spelling)))
+        sources.append([source])
+        cursor += len(spelling) + 1
+    for (word, _), node in zip(entries, tokens, strict=True):
+        node.head_start = node.start if word.head == 0 else offsets.get(word.head)
+    return AnalysisAlignment(
+        text=" ".join(t.text for t in tokens), tokens=tokens, sources=sources,
+        producer="stanza-mwt-v1", evidence_only=True,
+    )
+
+
 def _stanza_doc_to_analysis(text: str, doc, *, lang_code: str, engine_version: str, config_digest: str) -> LinguisticAnalysis:
-    tokens: list[dict] = []
+    tokens: list[AnalysisToken] = []
+    alignments: list[AnalysisAlignment] = []
     for sent in doc.sentences:
         by_id: dict[int, int] = {}
-        sent_tokens: list[tuple[int, int, dict]] = []
+        heads = []
+        entries = []
         for token in sent.tokens:
-            for word in token.words:
-                start = getattr(word, "start_char", None)
-                end = getattr(word, "end_char", None)
-                if start is None or end is None:
-                    start = token.start_char
-                    end = token.end_char
-                # Multi-word tokens (e.g. French "au" -> "à"+"le") share one source span;
-                # keep exact source surface offsets without duplicating characters.
-                if sent_tokens and sent_tokens[-1][2]["start"] == start and sent_tokens[-1][2]["end"] == end:
+            for start, end, words in _stanza_surface_groups(token):
+                ids = {word.id for word in words}
+                # A clitic can precede its verbal governor. Anchor the surface
+                # to an external edge, never to another word inside itself.
+                anchor = next((w for w in words if w.head not in ids), words[0])
+                surface = _stanza_facts(anchor, text[start:end], start, end)
+                if len(words) == 2 and anchor.upos == "ADP" and words[1].upos == "DET":
+                    article = words[1]
+                    # As in the fused UD representation, retain article
+                    # features without making the bare adposition a lemma hit.
+                    if anchor.lemma and article.lemma:
+                        surface.lemma = f"{anchor.lemma} {article.lemma}"
+                    for key, value in _stanza_morphology(article).items():
+                        if key in {"Definite", "Gender", "Number", "PronType"}:
+                            surface.morphology.setdefault(key, value)
+                tokens.append(surface)
+                heads.append((surface, anchor.head))
+                span = SurfaceSegment(start=start, end=end)
+                for word in words:
                     by_id[word.id] = start
-                    continue
-                by_id[word.id] = start
-                morph = dict(item.split("=", 1) for item in (word.feats or "").split("|") if "=" in item)
-                dep = "root" if (word.deprel or "").lower() == "root" else word.deprel
-                sent_tokens.append(
-                    (
-                        word.id,
-                        word.head,
-                        {
-                            "text": text[start:end],
-                            "start": start,
-                            "end": end,
-                            "lemma": word.lemma,
-                            "pos": word.upos,
-                            "tag": word.xpos,
-                            "morphology": morph,
-                            "like_num": word.upos == "NUM",
-                            "dependency": dep,
-                        },
-                    )
-                )
-        for word_id, head_id, payload in sent_tokens:
-            payload["head_start"] = payload["start"] if head_id == 0 else by_id.get(head_id, payload["start"])
-            tokens.append(payload)
-    return LinguisticAnalysis.model_validate(
-        {
-            "text": text,
-            "provenance": f"stanza:{lang_code}:{engine_version}",
-            "analyzer": {
-                "engine": "stanza",
-                "engine_version": engine_version,
-                "model": f"stanza-{lang_code}",
-                "model_version": engine_version,
-                "config_digest": config_digest,
-                "adapter_version": "4" if lang_code in {"zh", "zh-hans", "zh-hant"} else "1",
-            },
-            "tokens": tokens,
-        }
+                    entries.append((word, span))
+        for surface, head_id in heads:
+            surface.head_start = surface.start if head_id == 0 else by_id.get(head_id)
+        if len(entries) > len(heads):
+            alignments.append(_stanza_word_graph(entries, text))
+    return LinguisticAnalysis(
+        text=text,
+        provenance=f"stanza:{lang_code}:{engine_version}",
+        analyzer=AnalyzerIdentity(
+            engine="stanza", engine_version=engine_version, model=f"stanza-{lang_code}",
+            model_version=engine_version, config_digest=config_digest,
+            adapter_version="5" if lang_code in {"zh", "zh-hans", "zh-hant"} else "2",
+        ),
+        tokens=tokens,
+        alignments=alignments,
     )
+
+
+def _remap_alignment_sources(alignment: AnalysisAlignment, offset: Callable[[int], int]) -> AnalysisAlignment:
+    """Only the source side moves when Stanza receives a substring or padded text."""
+    return alignment.model_copy(update={"sources": [
+        [SurfaceSegment(start=offset(s.start), end=offset(s.end)) for s in parts] for parts in alignment.sources
+    ]})
+
 
 
 def stanza_analyses(
@@ -545,12 +631,16 @@ def stanza_analyses(
                 results.append(_stanza_doc_to_analysis(text, doc, lang_code=lang_code, engine_version=engine_version, config_digest=config_digest))
                 continue
             merged_tokens: list[AnalysisToken] = []
+            merged_alignments: list[AnalysisAlignment] = []
             for base_offset, seg_text in segments:
                 # Avoid Stanza gluing trailing "." onto a 1-word German response like "Ja."
                 trailing_dot = seg_text.endswith(".") and " " not in seg_text and len(seg_text) > 1
                 parse_input = seg_text[:-1] if trailing_dot else seg_text
                 seg_analysis = _stanza_doc_to_analysis(
                     parse_input, nlp(parse_input), lang_code=lang_code, engine_version=engine_version, config_digest=config_digest
+                )
+                merged_alignments.extend(
+                    _remap_alignment_sources(a, base_offset.__add__) for a in seg_analysis.alignments
                 )
                 for tok in seg_analysis.tokens:
                     merged_tokens.append(
@@ -580,12 +670,14 @@ def stanza_analyses(
                 LinguisticAnalysis(
                     text=text,
                     tokens=merged_tokens,
+                    alignments=merged_alignments,
                     provenance=f"stanza:{lang_code}:{engine_version}",
                     analyzer=AnalyzerIdentity(
                         engine="stanza",
                         engine_version=engine_version,
                         model=lang_code,
                         model_version=engine_version,
+                        adapter_version="2",
                         config_digest=config_digest,
                     ),
                 )
@@ -632,7 +724,11 @@ def stanza_analyses(
                 )
                 for token in raw.tokens
             ]
-            results.append(_postprocess_zh_analysis(raw.model_copy(update={"text": orig_text, "tokens": mapped_tokens})))
+            results.append(_postprocess_zh_analysis(raw.model_copy(update={
+                "text": orig_text,
+                "tokens": mapped_tokens,
+                "alignments": [_remap_alignment_sources(a, omap.__getitem__) for a in raw.alignments],
+            })))
         return results
     docs = nlp.bulk_process(texts)
     raw_results = []

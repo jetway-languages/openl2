@@ -155,6 +155,165 @@ def spanish_ordinal_evidence(token: AnalysisToken, lemmas: Collection[str], toke
     )
 
 
+def portuguese_feminine_modifier(
+    noun: AnalysisToken, adjective: AnalysisToken, citation: str,
+) -> bool | None:
+    """Check regular feminine -as inside a two-word noun, e.g. tarefas domésticas.
+
+    UD uses the masculine singular lemma doméstico. Compare the feminine
+    spelling in the citation separately from that lemma. Return None for
+    other patterns so the ordinary lexical checks still apply.
+    """
+    words = citation.casefold().split()
+    if not (
+        len(words) == 2 and words[1].endswith("a")
+        and noun.pos == "NOUN" and adjective.pos == "ADJ"
+        and noun.text.casefold() == words[0] + "s"
+    ):
+        return None
+    return (
+        (noun.lemma or "").casefold() == words[0]
+        and (adjective.lemma or "").casefold() in {words[1], words[1][:-1] + "o"}
+        and adjective.text.casefold() == words[1] + "s"
+        and adjective.dependency == "amod" and adjective.head_start == noun.start
+        and all(t.morphology.get("Number") == "Plur" and t.morphology.get("Gender") == "Fem"
+                for t in (noun, adjective))
+    )
+
+
+def _pronominal_requirement(head: AnalysisToken, predicate: AnalysisToken, tokens: Sequence[AnalysisToken]) -> bool:
+    """Para se candidatar, é preciso estudar has a generic subject in both clauses."""
+    if predicate.pos != "ADJ" or predicate.text.casefold() not in {"preciso", "necessário"}:
+        return False
+    if any(t.head_start in {head.start, predicate.start} and t.dependency.startswith("nsubj") for t in tokens):
+        return False
+    if not any(
+        t.head_start == predicate.start and t.dependency == "cop" and t.lemma == "ser"
+        and t.text.casefold() == "é" and head.end < t.start < predicate.start for t in tokens
+    ) or not any(
+        t.head_start == predicate.start and t.dependency == "csubj" and t.morphology.get("VerbForm") == "Inf"
+        and t.start > predicate.end for t in tokens
+    ):
+        return False
+    # A generic subject cannot identify a reflexive from an ambiguous
+    # object. Require the explicit pronominal label and attached purpose marker.
+    return any(
+        clitic.head_start == head.start and clitic.dependency == "expl:pv" and clitic.pos == "PRON"
+        and clitic.text.casefold() == "se" and clitic.end + 1 == head.start
+        and clitic.morphology.get("Person", "3") == "3"
+        and any(
+            t.head_start == head.start and t.dependency == "mark" and t.text.casefold() == "para"
+            and t.end + 1 == clitic.start for t in tokens
+        ) for clitic in tokens
+    )
+
+
+def portuguese_pronominal_head(head: AnalysisToken, citation: str, tokens: Sequence[AnalysisToken]) -> bool:
+    """Identify a split -se citation. Finite morphology still needs its own license."""
+    lemma = (head.lemma or "").casefold()
+    finite = head.morphology.get("VerbForm") == "Fin"
+    if not (
+        head.pos == "VERB" and lemma.endswith(("ar", "er", "ir", "or", "ôr"))
+        and citation.casefold() == lemma + "-se"
+        and (finite or (head.morphology.get("VerbForm") == "Inf" and lemma == head.text.casefold()))
+    ):
+        return False
+    predicate = head
+    if finite:
+        # In "ela se adaptou", both the subject and clitic belong to
+        # the verb. Do not infer a reflexive from an impersonal se.
+        subjects = [t for t in tokens if t.head_start == head.start and t.dependency == "nsubj"]
+        if len(subjects) != 1 or subjects[0].end >= head.start:
+            return False
+        subject = subjects[0]
+        if subject.pos == "PRON":
+            if any(key not in subject.morphology for key in ("Person", "Number")):
+                return False
+        elif subject.pos in {"NOUN", "PROPN"}:
+            # O filme se passa aqui. Nouns have no explicit person. Demand
+            # third-person agreement and the specific pronominal edge so
+            # that a passive or an unspecified se cannot license a citation.
+            if not (
+                subject.morphology.get("Number") in {"Sing", "Plur"}
+                and head.morphology.get("Person") == "3"
+                and any(
+                    t.head_start == head.start and t.dependency == "expl:pv"
+                    and t.text.casefold() == "se" and subject.end < t.start and t.end + 1 == head.start
+                    for t in tokens
+                )
+            ):
+                return False
+        else:
+            return False
+    elif head.dependency == "advcl":
+        parent = next((t for t in tokens if t.start == head.head_start), None)
+        if parent and _pronominal_requirement(head, parent, tokens):
+            return True
+        # In "consigo voltar sem me perder", the understood subject of
+        # perder is the mover. Require the intransitive reading and an
+        # attached sem. A purpose clause can have a different subject.
+        motion = parent
+        if not (
+            motion and motion.pos == "VERB"
+            and motion.lemma in {"andar", "caminhar", "chegar", "entrar", "ir", "sair", "voltar"}
+            and any(
+                t.head_start == head.start and t.dependency == "mark" and t.text.casefold() == "sem"
+                and motion.end < t.start < head.start for t in tokens
+            )
+            and not any(
+                (t.head_start == head.start and t.dependency.startswith("nsubj"))
+                or (t.head_start == motion.start and t.dependency in {"obj", "iobj", "ccomp", "xcomp"})
+                for t in tokens
+            )
+        ):
+            return False
+        predicate = motion
+    if predicate.morphology.get("VerbForm") == "Inf" and predicate.dependency == "xcomp":
+        # Only subject control. In "mandei o João se vestir" the matrix
+        # subject cannot establish the person of the reflexive.
+        parent = next((token for token in tokens if token.start == predicate.head_start), None)
+        if not (
+            parent and parent.pos in {"VERB", "AUX"} and parent.end < predicate.start
+            and parent.lemma in {"poder", "querer", "dever", "conseguir", "precisar", "pretender", "tentar"}
+            and not any(t.head_start == predicate.start and t.dependency == "nsubj" for t in tokens)
+        ):
+            return False
+        predicate = parent
+    if predicate.morphology.get("VerbForm") == "Fin":
+        controller = predicate
+    elif predicate.morphology.get("VerbForm") == "Inf":
+        # In "vou (tentar) me organizar" UD attaches the finite future
+        # auxiliary to the infinitive that carries the subject.
+        auxiliaries = [
+            t for t in tokens if t.head_start == predicate.start and t.dependency == "aux"
+            and t.pos == "AUX" and t.lemma == "ir" and t.morphology.get("VerbForm") == "Fin"
+            and t.end < predicate.start
+        ]
+        if len(auxiliaries) != 1:
+            return False
+        controller = auxiliaries[0]
+    else:
+        return False
+    person, number = (controller.morphology.get(key) for key in ("Person", "Number"))
+    for subject in tokens:
+        if subject.head_start != predicate.start or subject.dependency != "nsubj":
+            continue
+        if subject.morphology.get("Person", person) != person or subject.morphology.get("Number", number) != number:
+            return False
+    clitic = {
+        ("1", "Sing"): "me", ("2", "Sing"): "te", ("3", "Sing"): "se",
+        ("1", "Plur"): "nos", ("2", "Plur"): "vos", ("3", "Plur"): "se",
+    }.get((person, number))
+    return any(
+        token.pos == "PRON" and token.text.casefold() == clitic
+        and token.head_start == head.start and token.dependency in {"expl", "expl:pv", "obj"}
+        and token.end + 1 == head.start and (finite or controller.end < token.start)
+        and token.morphology.get("Person", person) == person
+        and token.morphology.get("Number", number) == number
+        for token in tokens
+    )
+
+
 def spanish_pronominal_evidence(head: AnalysisToken, citation: str, tokens: Sequence[AnalysisToken]) -> bool:
     """A Spanish pronominal infinitive such as levantarse can surface as me levanto."""
     lemma = (head.lemma or "").lower()

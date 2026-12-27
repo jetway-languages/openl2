@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from openl2.languages import require_canonical_study_language_code
 
-from .analyzers import AnalyzerConfig, is_analyzer_registered, registered_analyzers
+from .analyzers import AnalyzerConfig, get_analyzer, is_analyzer_registered, registered_analyzers
 from .dependency_patterns import (
     SLOT,
     PatternAlternatives,
@@ -27,6 +27,7 @@ from .dependency_patterns import (
 from .inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource, PartOfSpeech
 from .io import load_yaml
 from .issues import Severity, ValidationIssue
+from .portuguese_analysis import portuguese_interpretation
 from .ud_predicates import parse_slot_features
 
 LIBRARY_MANIFEST_FILENAME = "library.yaml"
@@ -987,6 +988,15 @@ def _lexical_feature_issues(root: Path, manifest: LibraryManifest, compiled: Any
     return issues
 
 
+def _example_sentences(compiled: Any) -> Iterator[str]:
+    for skill in compiled.skills:
+        for concept in skill.concepts:
+            examples = getattr(concept, "examples", None)
+            if examples is not None and concept.pattern and concept.roles:
+                yield from examples.matches
+                yield from examples.near_misses
+
+
 def validate_skill_examples(
     compiled: Any,
     *,
@@ -996,6 +1006,14 @@ def validate_skill_examples(
 ) -> list[ValidationIssue]:
     """Run inline ``examples.matches`` / ``examples.near_misses`` checks against ``analyze_fn``."""
     issues: list[ValidationIssue] = []
+
+    def _example_analysis(sentence: str) -> Any:
+        result = analyze_fn(sentence)
+        analysis = getattr(result, "analysis", result)
+        if language.split("-")[0] == "pt":
+            return portuguese_interpretation(analysis)
+        return analysis
+
     pos_compat = {
         "noun": {"NOUN", "PROPN"},
         "verb": {"VERB", "AUX"},
@@ -1042,9 +1060,7 @@ def validate_skill_examples(
             cid = concept.authoring_id or concept.key
             ref = f"concept:{skill.key}.{concept.key}"
             for sentence in examples.matches:
-                analysis = analyze_fn(sentence)
-                if hasattr(analysis, "analysis"):
-                    analysis = analysis.analysis
+                analysis = _example_analysis(sentence)
                 occs = _occurrences_for(analysis)
                 found = match_dependencies(
                     ref,
@@ -1066,9 +1082,7 @@ def validate_skill_examples(
                         )
                     )
             for sentence in examples.near_misses:
-                analysis = analyze_fn(sentence)
-                if hasattr(analysis, "analysis"):
-                    analysis = analysis.analysis
+                analysis = _example_analysis(sentence)
                 occs = _occurrences_for(analysis)
                 found = match_dependencies(
                     ref,
@@ -1096,6 +1110,7 @@ def validate_library(
     library_dir: Path,
     *,
     analyze_fn: Any | None = None,
+    run_examples: bool = False,
 ) -> tuple[LibraryManifest | None, list[ValidationIssue]]:
     """Run Tier-1 library validation: manifest, analyzer, schema, UD patterns, unique IDs, graph closure."""
     root = Path(library_dir).resolve()
@@ -1146,6 +1161,20 @@ def validate_library(
     issues.extend(_skill_signature_warnings(root, language=manifest.language))
     issues.extend(_skill_pattern_warnings(root, compiled))
     issues.extend(_skill_metadata_warnings(root, language=manifest.language))
+    if run_examples and analyze_fn is None and is_analyzer_registered(manifest.analyzer.provider):
+        # Model startup dominates subprocess analyzers. Share only the parse,
+        # keeping positive and negative expectations separate for each concept.
+        analyze_batch = get_analyzer(manifest.language, manifest.analyzer)
+        sentences = list(dict.fromkeys(_example_sentences(compiled)))
+        analyses = {}
+        batch_size = 128
+        for start in range(0, len(sentences), batch_size):
+            batch = sentences[start : start + batch_size]
+            for sentence, analysis in zip(batch, analyze_batch(batch), strict=True):
+                if analysis.text != sentence:
+                    raise ValueError(f"Analyzer returned a different text for library example {sentence!r}")
+                analyses[sentence] = analysis
+        analyze_fn = analyses.__getitem__
     if analyze_fn is not None:
         issues.extend(validate_skill_examples(compiled, language=manifest.language, analyze_fn=analyze_fn, location=str(root)))
     return manifest, issues
@@ -1260,6 +1289,7 @@ def init_library(
     analyzer_model: str | None = None,
     description: str = "",
     overwrite: bool = False,
+    closed_classes: bool = False,
 ) -> LibraryManifest:
     """Scaffold a valid language library directory with ``library.yaml`` and starter shards."""
     import yaml
@@ -1276,6 +1306,10 @@ def init_library(
             "version": version,
             "description": description.strip() or f"Shared {canonical} language concept library.",
             "analyzer": {"provider": analyzer_provider, "model": model},
+            "lexical_features": (
+                {"closed_class": {"values": ["cardinal_number", "month", "weekday", "ordinal", "color"]}}
+                if closed_classes else {}
+            ),
         }
     )
 
@@ -1297,6 +1331,8 @@ def init_library(
             "model": manifest.analyzer.model,
         },
     }
+    if manifest.lexical_features:
+        manifest_payload["lexical_features"] = manifest.model_dump(mode="json", exclude_defaults=True)["lexical_features"]
     manifest_path.write_text(
         yaml.safe_dump(manifest_payload, sort_keys=False, allow_unicode=True),
         encoding="utf-8",

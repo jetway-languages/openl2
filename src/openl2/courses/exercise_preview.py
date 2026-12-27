@@ -24,6 +24,7 @@ from .dependency_patterns import match_dependencies
 from .inventory_models import CourseConceptReferenceResolver, TargetCourseInventory, explicit_support_only_concept_refs
 from .learning_units import lexical_literal_realizations, project_literal_range
 from .linguistic_analysis import LinguisticAnalysis
+from .surface_alignment import interpreted_analysis
 from .task_files import QuestionResponseSettings, TaskDocument, TaskExercise, TaskLesson, TaskScriptTurn
 from .task_material_text import normalize_course_concept_ref, parse_annotated_text, render_nodes
 from .vocab_packs import VocabPackDocument
@@ -518,9 +519,13 @@ def resolve_practice_segments_for_ref(
     definition = context.skill_definitions.get(resolved_ref)
     if definition is None or not getattr(definition, "pattern", None):
         return []
+    # Use the same interpretation as annotation validation. Raw parser
+    # predictions remain available to the author in the analysis store.
     analysis = context.analysis_for(plain_text)
     if analysis is None:
         return []
+    if isinstance(analysis, LinguisticAnalysis):
+        analysis = interpreted_analysis(context.language, analysis)
     try:
         matches = match_dependencies(
             resolved_ref,
@@ -586,6 +591,17 @@ def _span_covered_by_competing_explicit_annotation(
         target_skill = str(sk.get("key") or sk.get("name") or "") if isinstance(sk, dict) else ""
     for p_start, p_end in practice_segs:
         for s_start, s_end, _surface, _raw, s_ref in spans:
+            # Inferred occurrences must respect the same constituent boundaries
+            # as resolve_occurrence. A learner can retrieve a complete nested
+            # constituent, but not "meia" inside an atomic [meia hora]. A
+            # library decomposition by itself creates no inline boundary.
+            if s_start < p_start < s_end or s_start < p_end < s_end:
+                has_children = any(
+                    s_start <= left and right <= s_end and (left, right) != (s_start, s_end)
+                    for left, right, *_ in spans
+                )
+                if not has_children:
+                    return True
             if s_ref == resolved_ref or resolved_ref in _expand_decompositions({s_ref}, decomp):
                 continue
             # Check if explicit annotation covers the practice span (e.g. [in Paris](concept:in-spatial-location)

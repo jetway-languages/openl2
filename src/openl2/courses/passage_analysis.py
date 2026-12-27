@@ -25,6 +25,7 @@ from .dependency_patterns import (
 )
 from .inventory_models import TargetCourseInventory, explicit_support_only_concept_refs
 from .linguistic_analysis import LinguisticAnalysis
+from .portuguese_analysis import portuguese_interpretation
 from .spanish_analysis import spanish_interpretation
 from .ud_enrichment import UD_PERIPHERAL_RELATIONS, is_peripheral_ud_relation
 
@@ -319,6 +320,8 @@ def analyze_passage(
     is_spanish = inventory.language.split("-")[0] == "es"
     if is_spanish and not legacy_coverage:
         analysis = spanish_interpretation(analysis)
+    if inventory.language.split("-")[0] == "pt" and not legacy_coverage:
+        analysis = portuguese_interpretation(analysis)
     graph = graph or _passage_graph(inventory)
     adapter = _GraphMatcherAdapter(graph)
     support_refs = explicit_support_only_concept_refs(inventory)

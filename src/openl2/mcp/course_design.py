@@ -197,6 +197,7 @@ from openl2.languages import resolve_study_language_code
 from openl2.mcp import payloads as wire
 from openl2.mcp.annotation_tools import (
     apply_annotation_match_exclusion,
+    apply_annotation_match_exclusions,
     clear_annotation_match_exclusion,
     list_annotation_matches,
 )
@@ -8692,6 +8693,7 @@ def create_server() -> FastMCP:
     register_tool(submit_audit_results, category="check")
     register_tool(clear_audit_results, category="check")
     register_tool(apply_annotation_match_exclusion, category="edit")
+    register_tool(apply_annotation_match_exclusions, category="edit")
     register_tool(clear_annotation_match_exclusion, category="edit")
     register_tool(list_annotation_matches, category="inspect")
     register_tool(inspect_concept_set_providers, category="inspect")

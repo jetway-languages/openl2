@@ -68,6 +68,8 @@ from .word_form_evidence import (
     declension_evidence,
     french_determined_noun,
     italian_cardinal_evidence,
+    portuguese_feminine_modifier,
+    portuguese_pronominal_head,
     separable_evidence,
     spanish_ordinal_evidence,
     spanish_pronominal_evidence,
@@ -1062,6 +1064,8 @@ def _validate_annotation(
                     alignments = []
                     if analysis:
                         for alignment in analysis.alignments:
+                            if alignment.evidence_only:
+                                continue
                             a, b = alignment.segments()[0]
                             selected_surface = " ".join(plain[x:y] for x, y in alignment.segments())
                             if ((start, start + len(surface)) in alignment.segments()
@@ -1096,6 +1100,13 @@ def _validate_annotation(
                     # An alignment or an exact dictionary mapping establishes the
                     # form directly. A general morphology license alone cannot.
                     form_checked = lexical_alignment is not None or graph.licenses_exact_realization(ancestors, ref, surface)
+                    if (
+                        not form_checked and analysis and language == "pt" and len(indexes) == 1
+                        and getattr(concept, "pos", None) == "verb" and concept.text.casefold().endswith("-se")
+                    ):
+                        form_checked = portuguese_pronominal_head(
+                            doc[indexes[0]].data, concept.text, analysis.tokens,
+                        )
                     if not form_checked:
                         expected_text = concept.text
                         alternatives = matcher.lexical_lemmas.get(ref, ())
@@ -1178,6 +1189,15 @@ def _validate_annotation(
                                         form_checked = True
                                     continue
                                 variant_lemma = False
+                                if (language == "pt" and omitted_article == "a" and tok_idx == 1
+                                        and len(indexes) == len(surface_tokens) == 2 and fact is not None):
+                                    agreement = portuguese_feminine_modifier(doc[indexes[0]].data, fact.data, expected_text)
+                                    if agreement is False:
+                                        issue("lexical_lemma_mismatch", ref)
+                                        break
+                                    if agreement:
+                                        form_checked = True
+                                        continue
                                 if len(surface_tokens) == 1:
                                     pos = getattr(concept, "pos", None)
                                     if fact is not None:

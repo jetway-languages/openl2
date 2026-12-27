@@ -4,6 +4,7 @@ import re
 from dataclasses import replace
 from pathlib import Path
 
+from ..analysis_store import TextLocation
 from ..build_session import build_read, build_session
 from ..concept_occurrences import ConceptOccurrence, resolve_occurrence
 from ..context import LevelContext, resolve_level_context
@@ -11,7 +12,7 @@ from ..course_project import explicit_levels, infer_target_from_path
 from ..learning_units import project_literal_range
 from ..lesson_planning import prior_level_target_refs, prior_teaching_by_lesson
 from ..level_files import LevelOutcome
-from ..preparation import PreparationSession
+from ..preparation import PreparationSession, dependency_evidence
 from ..repository import LevelRepository
 from ..task_files import (
     PresentationExercise,
@@ -95,7 +96,7 @@ def compile_task_export(
         for ref in (normalize_course_concept_ref(concept.ref) for concept in source.document.concepts)
         if not concept_catalog.get(ref, {}).get("support_only")
     )
-    sources_by_ref = _collect_sources_by_ref(source, set(declared_refs), concept_catalog)
+    sources_by_ref = _collect_sources_by_ref(context, source, set(declared_refs), concept_catalog)
     compiled_concepts: list[CompiledConcept] = []
     for ref in declared_refs:
         entry = concept_catalog.get(ref)
@@ -167,7 +168,7 @@ def verified_prior_level_teaching_refs(context: LevelContext) -> frozenset[str]:
                 break
             earlier_path = target.track_root / level
 
-            def after_level():
+            def after_level(earlier_path=earlier_path, known=known):
                 earlier = resolve_level_context(earlier_path, shared_inventories=shared_inventories)
                 sources = LevelRepository(earlier.level_dir).load_level_tasks(required=False).tasks
                 if not any(lesson.type == "core" for source in sources for lesson in source.document.lessons):
@@ -226,6 +227,7 @@ def compile_task_export_by_id(
 
 
 def _collect_sources_by_ref(
+    context: LevelContext,
     source: TaskSource,
     declared_refs: set[str],
     concept_catalog: ConceptCatalog,
@@ -247,12 +249,29 @@ def _collect_sources_by_ref(
             )
             annotated_refs = {a.ref for a in material.annotations}
             all_refs = tuple(dict.fromkeys([*(a.ref for a in material.annotations if a.ref in declared_refs), *sorted(presentation_refs & declared_refs)]))
-            for ref in sorted(presentation_refs - annotated_refs):
+            # A function word selected by a dependency pattern (for example,
+            # a determiner before a noun) can be the only new target here.
+            # Its supporting noun may already have been introduced elsewhere.
+            derived: dict[str, str] = {}
+            missing = (presentation_refs & declared_refs) - annotated_refs
+            if any(concept_catalog.get(ref, {}).get("skill_type") == "function_words" for ref in missing):
+                lesson = next(lesson for lesson in source.document.lessons if any(
+                    item is exercise for item in getattr(lesson, "exercises", ())
+                ))
+                address = TextLocation(
+                    level=context.level, task_id=source.task_id, lesson_type=lesson.type,
+                    lesson_name=getattr(lesson, "name", "") or "", exercise_id=exercise.id or "", field="annotated_text",
+                )
+                derived, _ = dependency_evidence(
+                    context, address=address, text=material.text, annotated_text=exercise.annotated_text,
+                    concept_occurrences=exercise.concept_occurrences, required=presentation_refs,
+                )
+            for ref in sorted(missing):
                 entry = concept_catalog.get(ref, {})
-                if ref in declared_refs and entry.get("kind") == "skill" and entry.get("skill_type") != "function_words":
+                if entry.get("kind") == "skill" and (entry.get("skill_type") != "function_words" or ref in derived):
                     sources_by_ref[ref].append(
                         ConceptSource(
-                            surface=material.text,
+                            surface=derived.get(ref) or material.text,
                             source_kind="presentation",
                             source_key=source_key,
                             text=material.text,

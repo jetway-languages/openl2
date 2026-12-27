@@ -147,13 +147,14 @@ def lexical_citation_head(text, language, pos):
     base_language = language.split("-")[0]
     if pos is not None and pos not in {"noun", "proper_noun"}:
         return None
-    if base_language == "es" and pos == "proper_noun":
+    if base_language in {"es", "pt"} and pos == "proper_noun":
         return None
     pattern = {
         "de": r"(?:der|die|das)\s+",
         "es": r"(?:el|la|los|las|un|una|unos|unas)\s+",
         "fr": r"(?:(?:le|la|les|un|une|des)\s+|l['’])",
         "nl": r"(?:de|het|een)\s+",
+        "pt": r"(?:o|a|os|as)\s+",
         "it": r"(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|l['’]|un['’])",
     }.get(base_language)
     match = re.match(pattern, text, re.IGNORECASE) if pattern else None
@@ -793,6 +794,8 @@ class Resolver:
         analysis = getattr(self.nlp, "analyses", {}).get(text)
         if analysis and analysis.alignments:
             for number, alignment in enumerate(analysis.alignments):
+                if alignment.evidence_only:
+                    continue
                 logical = LinguisticAnalysis(text=alignment.text, tokens=alignment.tokens, provenance="alignment")
                 local = self.with_analyzer(TextAnalyzer(self.nlp.language, [logical], logical=True))
                 resolved = local.resolve(logical.text)

@@ -3,9 +3,11 @@ from pathlib import Path
 import pytest
 import yaml
 
-from openl2.courses.context import resolve_level_context
+from openl2.courses.analysis_store import AnalysisStore
+from openl2.courses.context import resolve_course_root, resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
 from openl2.courses.exports.introduction import resolve_task_introduction_units
+from openl2.courses.linguistic_analysis import LinguisticAnalysis
 from openl2.courses.task_validation import validate_task_files
 from openl2.mcp.course_design import _task_material_issue_payload, _validate_task_prerequisites_payload
 from openl2.mcp.payloads import TaskValidationIssue
@@ -126,3 +128,48 @@ def test_unintroduced_lexical_word_can_use_real_standalone_fallback(tmp_path: Pa
     if authored_presentation:
         assert any(item["text"] == "B A" and item.get("explanation") == "Teach b." for item in templates)
 
+
+
+@pytest.mark.parametrize("relation", ["det", "nmod"])
+def test_standalone_function_word_needs_a_matching_dependency(tmp_path: Path, relation: str):
+    root = _course(tmp_path, [
+        _presentation("b"), _presentation("c"), _presentation("d"),
+        {"type": "presentation", "id": "the", "annotated_text": "the [book](concept:book)",
+         "presentation_concepts": ["a"], "explanation": "Choose the article for a specific book."},
+    ])
+    path = root / "concepts.yaml"
+    data = yaml.safe_load(path.read_text())
+    data["concept_sets"][0]["concepts"] = data["concept_sets"][0]["concepts"][1:]
+    data["concept_sets"].extend([
+        {"name": "Nouns", "kind": "lexical", "concepts": [{"id": "book", "text": "book", "pos": "noun", "sense": "bound pages"}]},
+        {"name": "Articles", "kind": "skill", "skill": {"type": "function_words"}, "concepts": [
+            {"id": "a", "text": "the <noun>", "roles": {"d": "the", "n": "<NOUN>"},
+             "pattern": "n -[det]-> d; d < n", "practice": ["d"]},
+        ]},
+    ])
+    path.write_text(yaml.safe_dump(data))
+    prior = {"task": "prior", "outcome": "Name an object.", "lessons": [{
+        "type": "core", "title": "Books", "concepts": ["book", "e", "f", "g"],
+        "exercises": [{"type": "presentation", "id": "noun", "annotated_text": "[book](concept:book)",
+                       "presentation_concepts": ["book"], "explanation": "A set of bound pages."},
+                      *(_presentation(ref) for ref in "efg")],
+    }]}
+    (root / "tasks/prior.yaml").write_text(yaml.safe_dump(prior))
+    (root / "tasks.yaml").write_text(yaml.safe_dump({"tasks": ["prior", "test"]}))
+    facts = LinguisticAnalysis.model_validate({
+        "text": "the book", "tokens": [
+            {"text": "the", "start": 0, "end": 3, "pos": "DET", "lemma": "the", "dependency": relation, "head_start": 4},
+            {"text": "book", "start": 4, "end": 8, "pos": "NOUN", "lemma": "book", "dependency": "ROOT", "head_start": 4},
+        ],
+    })
+    AnalysisStore(resolve_course_root(root)).save_prediction("en", facts)
+    task = compile_level_export(root).task_by_id["test"]
+    article = next(concept for concept in task.concepts if concept.concept == "the <noun>")
+    resolution = resolve_task_introduction_units(task)
+    if relation == "det":
+        assert article.ref not in resolution.unresolved_refs
+        assert any(unit.introduced_refs == (article.ref,) and unit.text == "the book" for unit in resolution.units)
+        assert article.sources[0].surface == "the"
+    else:
+        assert article.ref in resolution.unresolved_refs
+        assert not article.sources

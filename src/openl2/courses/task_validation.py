@@ -3,15 +3,15 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Mapping
 
 from pydantic import ValidationError
 
 from openl2.tokenizer import is_no_space_language
 
-from .analysis_store import AnalysisStore, TextLocation
+from .analysis_store import TextLocation
 from .annotation_matches import (
     annotation_gaps,
     annotation_literal_realizations,
@@ -22,21 +22,16 @@ from .annotation_matches import (
     annotation_placeholder_ranges as _annotation_placeholder_ranges,
 )
 from .annotation_normalization import literal_component_evidence
-from .annotation_validation import validate_annotation
-from .build_session import build_read, build_session
+from .build_session import build_session
 from .concept_occurrences import ConceptOccurrence, resolve_occurrence
-from .construction_matching import Resolver
-from .construction_providers import ProviderGraph
-from .context import LevelContext, resolve_course_root
+from .context import LevelContext
 from .course_project import OPEN_CLOSURE
 from .derivation_validation import derivation_issues
 from .exports.compiler import compile_task_teaching_plans, verified_prior_level_teaching_refs
-from .inventory_models import normalize_identity_part
 from .issues import Severity, ValidationIssue, issue_details_match_task
 from .learning_units import LiteralAlignment, contracted_fixed_positions, placeholder_ranges, project_literal_range
 from .lesson_planning import lesson_address, lesson_annotation_refs, prior_level_target_refs, task_annotation_refs
-from .linguistic_analysis import TextAnalyzer
-from .preparation import PreparationSession
+from .preparation import PreparationSession, dependency_evidence
 from .repository import LevelRepository
 from .target_load import lesson_target_loads
 from .task_annotation_matches import load_annotation_exclusions, task_review_units
@@ -733,60 +728,6 @@ def _add_nonlexical_presentation_errors(
         )
 
 
-def _dependency_evidence(
-    context: LevelContext,
-    *,
-    address: TextLocation | None,
-    text: str,
-    annotated_text: str | None,
-    concept_occurrences: list[ConceptOccurrence] | None = None,
-    required: set[str] | None = None,
-) -> tuple[set[str], set[int]]:
-    if context.target_inventory is None or not annotated_text or not text:
-        return set(), set()
-    def load_evidence():
-        graph = ProviderGraph(context.target_inventory, context.level)
-        base_matcher = Resolver.from_inventory(
-            context.target_inventory,
-            TextAnalyzer(context.language),
-            context.level,
-            _graph=graph,
-        )
-        return graph, base_matcher, AnalysisStore(resolve_course_root(context.level_dir))
-
-    graph, base_matcher, store = build_read(
-        "dependency_evidence", (context.level_dir, context.level, id(context.target_inventory)), load_evidence,
-    )
-    if not graph.dependency_definitions:
-        return set(), set()
-    analysis = store.resolve(context.language, text, address).analysis
-    if analysis is None:
-        return set(), set()
-    try:
-        result = validate_annotation(
-            context.target_inventory,
-            annotated_text,
-            level=context.level,
-            validation_closure=context.validation_closure,
-            analysis=analysis,
-            required=required,
-            concept_occurrences=concept_occurrences,
-            _matcher=base_matcher.with_analyzer(TextAnalyzer(context.language, [analysis])),
-        )
-    except ValueError:
-        return set(), set()
-    matched_refs = {match.concept_ref for match in result.dependency_matches}
-    literal_offsets: set[int] = set()
-    for match in result.dependency_matches:
-        defn = graph.definition(match.concept_ref)
-        if not defn.roles:
-            continue
-        for binding in match.bindings:
-            if binding.concept_ref is None and not defn.roles.get(binding.role, "").startswith("<"):
-                literal_offsets.update(range(binding.start, binding.end))
-    return matched_refs, literal_offsets
-
-
 def _validate_task_exercises(
     context: LevelContext,
     source: TaskSource,
@@ -840,7 +781,7 @@ def _validate_task_exercises(
             exercise_id=exercise.id or "",
             field="annotated_text",
         )
-        dep_refs, _ = _dependency_evidence(
+        dep_refs, _ = dependency_evidence(
             context,
             address=exercise_address,
             text=target_text,
@@ -1472,7 +1413,7 @@ def _annotation_review_issues(
                         field=field_name,
                         turn_index=turn_index,
                     )
-                _, literal_offsets = _dependency_evidence(
+                _, literal_offsets = dependency_evidence(
                     context,
                     address=address,
                     text=plain_text,

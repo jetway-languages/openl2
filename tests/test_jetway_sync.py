@@ -14,6 +14,8 @@ from openl2.courses.audit_checks import (
     prepare_audit_check,
     submit_audit_result,
 )
+from openl2.courses.concept_occurrences import ConceptOccurrence, resolve_occurrence
+from openl2.courses.exercise_preview import _span_covered_by_competing_explicit_annotation
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
@@ -1105,3 +1107,58 @@ def test_jetway_export_carries_lexical_features_explicit_practice_and_recognitio
         for rec in payload["recognition_lexical_concepts"]:
             assert rec["key"] not in taught_keys
             assert rec["features"]
+
+
+def test_inferred_practice_respects_atomic_lexical_boundaries() -> None:
+    phrase = (6, 15, "meia hora", "concept:meia-hora", "concept:meia-hora")
+    unit = (11, 15, "hora", "concept:hora", "concept:hora")
+    ref = "concept:medida.meia-n"
+    assert _span_covered_by_competing_explicit_annotation([(6, 10)], ref, [phrase], None)
+    assert _span_covered_by_competing_explicit_annotation([(0, 10)], ref, [phrase], None)
+    assert not _span_covered_by_competing_explicit_annotation([(6, 15)], ref, [phrase], None)
+    assert not _span_covered_by_competing_explicit_annotation([(6, 10)], ref, [phrase, unit], None)
+
+
+def test_export_projects_practice_roles_in_presentations_and_transfer() -> None:
+    level = Path(__file__).resolve().parents[1] / "courses" / "cefr" / "pt-br" / "a1"
+    lessons = collect_level_lessons(compile_level_export(level, required_tasks=True))
+    templates = [t for lesson in lessons for t in lesson.get("exercise_templates", [])]
+    for template in templates:
+        nodes = parse_annotated_text(template.get("annotated_text") or template["text"])
+        for occurrence in template.get("concept_occurrences", []):
+            resolve_occurrence(nodes, ConceptOccurrence.model_validate(occurrence))
+
+    # The routine contains a negative verb, but only the free use provides
+    # independent practice of negation.
+    for text, expected in (("Desculpa, não entendi.", []), ("Eu não moro aqui.", ["não"])):
+        template = next(item for item in templates if item["text"] == text)
+        assert [
+            segment["text"] for occurrence in template.get("concept_occurrences", [])
+            if occurrence["concept_ref"].endswith(".nao-verbo")
+            for segment in occurrence["segments"]
+        ] == expected
+
+    half_hour = next(item for item in templates if item["text"] == "Tenho meia hora.")
+    assert "meia-hora" in half_hour["annotated_text"]
+    assert not any(
+        item["concept_ref"].endswith(".meia-n")
+        for item in half_hour.get("concept_occurrences", [])
+    )
+
+    for suffix in (".ao", ".gente"):
+        kinds = set()
+        for template in templates:
+            for occurrence in template.get("concept_occurrences", []):
+                if not occurrence["concept_ref"].endswith(suffix):
+                    continue
+                kinds.add(template.get("type") == "introduction")
+                text = template["text"]
+                for segment in occurrence["segments"]:
+                    answer = text[segment["start"]:segment["end"]]
+                    assert answer == segment["text"]
+                    assert len(answer.split()) == 1 and answer != text
+                    if suffix == ".ao":
+                        assert answer.casefold() == "ao"
+                    else:
+                        assert answer.casefold() not in {"a", "gente"}
+        assert kinds == {True, False}

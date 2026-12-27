@@ -6,11 +6,13 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
+from openl2.courses.build_session import build_read
 from openl2.courses.exercise_preview import ExercisePreview, PreviewField, preview_exercise
 from openl2.courses.exports.compiler import compile_level_export
 from openl2.courses.lesson_planning import annotation_refs_in_payload, compile_lesson_schedule
 from openl2.courses.target_authoring import course_authoring_content_hash
 from openl2.courses.teaching_plan import resolve_task_introduction_units
+from openl2.courses.workspace import CourseWorkspace
 from openl2.mcp.audit_tools import _context, _workspace
 from openl2.mcp.payloads import WireModel
 from openl2.mcp.review_tools import DeclaredTeachingTarget
@@ -97,11 +99,36 @@ def render_presentation_progression(
             raise ValueError(f"Unknown through_level {through_level!r}; available levels: {levels}")
         levels = levels[:levels.index(through) + 1]
 
+    # Resolution and prior-introduction tracking depend on all earlier items.
+    # Compute them once per read-only snapshot, including when requesting the last page.
+    items = build_read(
+        "presentation_progression", (workspace.course_dir, content_hash, tuple(levels)),
+        lambda: _progression_items(workspace, levels, content_hash),
+    )
+    if course_authoring_content_hash(workspace.course_dir) != content_hash:
+        raise ValueError("Course source changed during rendering; retry progression review")
+    page = [item.model_copy(deep=True) for item in items[offset:offset + limit]]
+    return PresentationProgressionResponse(
+        course=context["course"], track=context["track"], levels=levels,
+        instruction_language=workspace.instruction_language, content_hash=content_hash,
+        boundary=PROGRESSION_BOUNDARY, items=page, total=len(items), offset=offset, limit=limit,
+        returned=len(page), next_offset=offset + len(page) if offset + len(page) < len(items) else None,
+    )
+
+
+def _progression_items(
+    workspace: CourseWorkspace, levels: list[str], content_hash: str,
+) -> list[PresentationProgressionItem]:
     items: list[PresentationProgressionItem] = []
     earlier: dict[str, tuple[int, str]] = {}
     lesson_base = 0
     for level in levels:
-        compiled = compile_level_export(workspace.level(level).context())
+        # Pages in the same read-only build must refer to the same evidence.
+        # Rebuilding per page retains a separate set of indexes for each copy.
+        compiled = build_read(
+            "presentation_level_export", (workspace.course_dir, content_hash, level),
+            lambda level=level: compile_level_export(workspace.level(level).context()),
+        )
         catalog = compiled.concept_catalog
         resolutions = {task.task_id: resolve_task_introduction_units(task) for task in compiled.tasks}
         schedule = compile_lesson_schedule(task.task_source for task in compiled.tasks)
@@ -185,12 +212,4 @@ def render_presentation_progression(
                 append_item(f"{scheduled.address.key}:unresolved", "unresolved", unresolved, [],
                             "### Missing introduction\n\nNo introduction source resolved for these teaching targets.")
         lesson_base += len(schedule)
-    if course_authoring_content_hash(workspace.course_dir) != content_hash:
-        raise ValueError("Course source changed during rendering; retry progression review")
-    page = items[offset:offset + limit]
-    return PresentationProgressionResponse(
-        course=context["course"], track=context["track"], levels=levels,
-        instruction_language=workspace.instruction_language, content_hash=content_hash,
-        boundary=PROGRESSION_BOUNDARY, items=page, total=len(items), offset=offset, limit=limit,
-        returned=len(page), next_offset=offset + len(page) if offset + len(page) < len(items) else None,
-    )
+    return items
