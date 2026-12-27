@@ -1,7 +1,7 @@
 """Fit the Portuguese text model from public, curriculum-tagged readings.
 
 Run PYTHONPATH=src python scripts/train_portuguese_cefr.py --write from the
-repository root with numpy, pt_core_news_sm 3.8.0 and wordfreq 3.1.1.
+repository root with NumPy, Stanza 1.15.1 with Portuguese resources and wordfreq 3.1.1.
 Raw material stays in the ignored training cache. The Brazilian B1/B2
 materials are draft readings. The score estimates the level of the written
 material. The top class has B2 training examples only.
@@ -33,9 +33,9 @@ from openl2.courses.level_predictor import (
     _aggregate_window_features,
     _extract_sentence_stats,
     _score_features,
-    analyze_portuguese_sentences,
     split_text_into_sentences,
 )
+from openl2.courses.linguistic_analysis import stanza_analyses
 from openl2.courses.proficiency_scale import DEFAULT_SCALES
 
 BRAZIL = "zhangerbocker/learn-portuguese-app/5d94ec54498831abb0c5421de57df34ce9d97c9b"
@@ -370,7 +370,11 @@ def featurize(documents: list[dict], *, training: bool = False) -> list[dict]:
     if len({doc["digest"] for doc in docs}) != len(docs):
         raise ValueError("Duplicate reading in Portuguese training data")
     sentences = [s for doc in docs for s in doc["sentences"]]
-    analyses = analyze_portuguese_sentences(sentences, "pt-br")
+    analyses = [
+        analysis
+        for start in range(0, len(sentences), 64)
+        for analysis in stanza_analyses(sentences[start : start + 64], language="pt-br")
+    ]
     inventory = CourseInventoryAuthoringSource.model_validate(
         {
             "course": "cefr",

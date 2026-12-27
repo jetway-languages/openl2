@@ -1121,46 +1121,112 @@ def test_inferred_practice_respects_atomic_lexical_boundaries() -> None:
     assert not _span_covered_by_competing_explicit_annotation([(6, 10)], ref, [phrase, unit], None)
 
 
-def test_export_projects_practice_roles_in_presentations_and_transfer() -> None:
-    level = Path(__file__).resolve().parents[1] / "courses" / "cefr" / "pt-br" / "a1"
+def test_export_projects_practice_roles_in_presentations_and_transfer(tmp_path: Path) -> None:
+    # Keep this exercise export independent of the order and wording of the live course.
+    track = tmp_path / "courses" / "cefr" / "pt-br"
+    level = track / "a1"
+    task_id = "cefr.a1.pt-br.planos"
+    write_yaml(track / "course.yaml", """course_id: pt-br
+name: Test CEFR
+framework_id: cefr
+default_level: a1
+language: pt-br
+instruction_language: en
+uses_library: pt-br@^1.0
+levels: [a1]
+""")
+    write_yaml(level / "level.yaml", "exit_criteria: {summary: Make plans.}\n")
+    library = tmp_path / "libraries" / "pt-br"
+    write_yaml(library / "library.yaml", "language: pt-br\nversion: 1.0.0\n")
+    write_yaml(library / "skills" / "construction.yaml", """concept_sets:
+- name: Choices
+  kind: skill
+  skill: {type: construction}
+  concepts:
+  - id: nao-verbo
+    text: não <verbo>
+    pattern: v -[advmod]-> n; n < v
+    v: <VERB>
+    n: não
+    practice: [n]
+  - id: gente
+    text: a gente <verbo>
+    pattern: v -[nsubj]-> s; s -[det]-> a; a < s; s < v
+    a: a
+    s: gente
+    v: <VERB>
+    practice: [v]
+  - id: meia-n
+    text: meia <unidade>
+    pattern: n -[amod]-> m; m < n
+    n: <NOUN>
+    m: meia
+    practice: [m]
+- name: Contractions
+  kind: skill
+  skill: {type: function_words}
+  concepts:
+  - id: ao
+    text: ao <lugar>
+    pattern: n -[case]-> p; p < n
+    p: ao
+    n: <NOUN>
+    practice: [p]
+- name: Routines
+  kind: communicative_expression
+  concepts:
+  - {id: meia-hora, text: meia hora, sense: trinta minutos}
+  - {id: reparo, text: não entendi, sense: pedir esclarecimento}
+""")
+    write_yaml(level / "tasks.yaml", f"tasks: [{task_id}]\n")
+    examples = [
+        ("A gente volta", "gente", "DET:det:1 NOUN:nsubj:2 VERB:root:2"),
+        ("A gente chega", "", "DET:det:1 NOUN:nsubj:2 VERB:root:2"),
+        ("Volto ao parque", "ao", "VERB:root:0 ADP:case:2 NOUN:obl:0"),
+        ("Vou ao banco", "", "VERB:root:0 ADP:case:2 NOUN:obl:0"),
+        ("Não vou", "nao-verbo", "ADV:advmod:1 VERB:root:1"),
+        ("Eu não moro aqui", "", "PRON:nsubj:2 ADV:advmod:2 VERB:root:2 ADV:advmod:2"),
+        ("[Não entendi](concept:reparo)", "reparo", "ADV:advmod:1 VERB:root:1"),
+        ("Meia garrafa", "meia-n", "ADJ:amod:1 NOUN:root:1"),
+        ("Tenho [meia hora](concept:meia-hora)", "meia-hora", "VERB:root:0 ADJ:amod:2 NOUN:obj:0"),
+    ]
+    exercises = []
+    for i, (markup, target, tree) in enumerate(examples):
+        text = render_nodes(parse_annotated_text(markup))
+        starts = [0]
+        tokens = []
+        for word, arc in zip(text.split(), tree.split(), strict=True):
+            pos, dependency, head = arc.split(":")
+            start = starts[-1]
+            starts.append(start + len(word) + 1)
+            tokens.append({"text": word, "start": start, "end": start + len(word), "lemma": word.lower(),
+                           "pos": pos, "dependency": dependency, "head_start": int(head)})
+        for token in tokens:
+            token["head_start"] = starts[token["head_start"]]
+        AnalysisStore(track).save_prediction("pt-br", LinguisticAnalysis(text=text, tokens=tokens))
+        item = {"id": f"ex{i}", "type": "utterance", "text": text, "annotated_text": markup}
+        if target:
+            item.update(type="presentation", presentation_concepts=[target], explanation="Compare the forms.")
+        exercises.append(item)
+    lesson = {"type": "core", "title": "Planos", "concepts": [t for _, t, _ in examples if t], "exercises": exercises}
+    write_yaml(level / "tasks" / "planos.yaml", yaml.safe_dump({"task": task_id, "outcome": "Make plans.", "lessons": [lesson]}))
     lessons = collect_level_lessons(compile_level_export(level, required_tasks=True))
     templates = [t for lesson in lessons for t in lesson.get("exercise_templates", [])]
+    assert {t["text"] for t in templates} == {item["text"] for item in exercises}
+    introductions = {t["text"] for t in templates if t.get("type") == "introduction"}
+    assert introductions == {item["text"] for item in exercises if item["type"] == "presentation"}
+    actual = {}
     for template in templates:
         nodes = parse_annotated_text(template.get("annotated_text") or template["text"])
-        for occurrence in template.get("concept_occurrences", []):
-            resolve_occurrence(nodes, ConceptOccurrence.model_validate(occurrence))
-
-    # The routine contains a negative verb, but only the free use provides
-    # independent practice of negation.
-    for text, expected in (("Desculpa, não entendi.", []), ("Eu não moro aqui.", ["não"])):
-        template = next(item for item in templates if item["text"] == text)
-        assert [
-            segment["text"] for occurrence in template.get("concept_occurrences", [])
-            if occurrence["concept_ref"].endswith(".nao-verbo")
-            for segment in occurrence["segments"]
-        ] == expected
-
-    half_hour = next(item for item in templates if item["text"] == "Tenho meia hora.")
-    assert "meia-hora" in half_hour["annotated_text"]
-    assert not any(
-        item["concept_ref"].endswith(".meia-n")
-        for item in half_hour.get("concept_occurrences", [])
-    )
-
-    for suffix in (".ao", ".gente"):
-        kinds = set()
-        for template in templates:
-            for occurrence in template.get("concept_occurrences", []):
-                if not occurrence["concept_ref"].endswith(suffix):
-                    continue
-                kinds.add(template.get("type") == "introduction")
-                text = template["text"]
-                for segment in occurrence["segments"]:
-                    answer = text[segment["start"]:segment["end"]]
-                    assert answer == segment["text"]
-                    assert len(answer.split()) == 1 and answer != text
-                    if suffix == ".ao":
-                        assert answer.casefold() == "ao"
-                    else:
-                        assert answer.casefold() not in {"a", "gente"}
-        assert kinds == {True, False}
+        for data in template.get("concept_occurrences", []):
+            occurrence = ConceptOccurrence.model_validate(data)
+            resolve_occurrence(nodes, occurrence)
+            target = occurrence.concept_ref.rsplit(".", 1)[-1]
+            actual[template["text"], target] = [s.text for s in occurrence.segments]
+    assert ("Não entendi", "nao-verbo") not in actual
+    assert ("Tenho meia hora", "meia-n") not in actual
+    assert actual["Eu não moro aqui", "nao-verbo"] == ["não"]
+    assert actual["A gente volta", "gente"] == ["volta"]
+    assert actual["A gente chega", "gente"] == ["chega"]
+    assert actual["Volto ao parque", "ao"] == ["ao"]
+    assert actual["Vou ao banco", "ao"] == ["ao"]

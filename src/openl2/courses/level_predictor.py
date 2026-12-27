@@ -25,7 +25,6 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .analyzers import AnalyzerConfig, analyze_texts
 from .construction_providers import ProviderGraph
 from .context import LevelContext, resolve_course_contexts
 from .inventory_models import TargetCourseInventory
@@ -1185,17 +1184,6 @@ def profile_analyses_difficulty(
     )
 
 
-def analyze_portuguese_sentences(sentences: list[str], language: str) -> list[LinguisticAnalysis]:
-    """Use the UD parser used to fit the Portuguese reading model."""
-    return analyze_texts(sentences, language, AnalyzerConfig(provider="spacy", model="pt_core_news_sm"))
-
-
-def _analyze_for_profile(sentences: list[str], language: str) -> list[LinguisticAnalysis]:
-    if _base_lang(language) == "pt":
-        return analyze_portuguese_sentences(sentences, language)
-    return stanza_analyses(sentences, language=language)
-
-
 def profile_text_difficulty(
     text: str,
     *,
@@ -1217,7 +1205,7 @@ def profile_text_difficulty(
     graph = ProviderGraph(inv, top_ctx.level)
     position_map = build_curriculum_position_map(contexts, scale=resolved_scale)
     sents = split_text_into_sentences(text)
-    runner = analyze_sentences or _analyze_for_profile
+    runner = analyze_sentences or (lambda xs, lang: stanza_analyses(xs, language=lang))
     analyses = runner(sents, inv.language) if sents else []
     return profile_analyses_difficulty(
         analyses,
@@ -1267,7 +1255,7 @@ def profile_transcript_difficulty(
     )
     sent_texts = [t for _, _, t in reassembled]
     timestamps = [(st, en) for st, en, _ in reassembled]
-    runner = analyze_sentences or _analyze_for_profile
+    runner = analyze_sentences or (lambda xs, lang: stanza_analyses(xs, language=lang))
     analyses = runner(sent_texts, inv.language) if sent_texts else []
     return profile_analyses_difficulty(
         analyses,

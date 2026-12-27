@@ -69,7 +69,8 @@ PYTHONPATH=src python scripts/train_cefr_level_model.py \
 ## Portuguese reading model
 
 Run the Portuguese trainer separately from the UniversalCEFR pipeline. Install
-NumPy, spaCy with `pt_core_news_sm` 3.8.0 and `wordfreq` 3.1.1 for training.
+NumPy, Stanza 1.15.1 and `wordfreq` 3.1.1 for training. Download the Stanza
+`pt` resources for tokenization, multiword tokens, POS, lemmas and dependencies.
 At inference the same parser is used for both Portuguese varieties. Without
 `wordfreq`, scoring uses the core coefficients.
 
@@ -94,18 +95,26 @@ the Portuguese score. Transcript scores measure textual difficulty. The
 profiler reports observed timing when usable and leaves speech difficulty unset.
 
 The split reserves odd zero-based reading indices within each file and two
-whole Brazilian topics (time and family). This leaves 121 training readings and
-127 test readings. Each row below reports exact four-band agreement. The last
-two rows use separate diagnostic models trained exclusively on the other
-source. They show sensitivity to differences in curriculum and language variety.
+whole Brazilian topics (time and family). This leaves 121 training readings,
+57 short calibration dialogues and 127 test readings. To test generalization,
+`--external` and `--fresh` score separate curricula against the saved weights.
+Neither option trains the model.
 
-| Test set | Readings | Core | With frequency |
+The current calibration used a local Stanza 1.15.1 pipeline trained on UD
+Portuguese Bosque. The official Portuguese package has different weights.
+Repeat training and evaluation with the same installed resources before
+comparing scores across environments. The table gives exact agreement
+on the four bands.
+
+| Test set | Texts | Core | With frequency |
 | --- | ---: | ---: | ---: |
-| Both sources | 127 | 83.5% | 85.0% |
-| Brazilian | 72 | 76.4% | 79.2% |
-| European | 55 | 92.7% | 92.7% |
-| Brazilian source withheld | 128 | 69.5% | 66.4% |
-| European source withheld | 120 | 68.3% | 62.5% |
+| Both sources | 127 | 93.7% | 93.7% |
+| Brazilian | 72 | 90.3% | 90.3% |
+| European | 55 | 98.2% | 98.2% |
+| Brazilian source withheld | 128 | 70.3% | 70.3% |
+| European source withheld | 120 | 85.8% | 85.8% |
+| External curricula | 96 | 66.7% | 66.7% |
+| Second external set | 213 | 75.1% | 74.6% |
 
 ## Spanish research candidate
 

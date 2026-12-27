@@ -9,7 +9,6 @@ from .english_analysis import english_alignments
 from .french_analysis import french_interpretation, french_joined_boundaries
 from .german_analysis import german_alignments
 from .linguistic_analysis import LinguisticAnalysis, TextAnalyzer
-from .portuguese_analysis import portuguese_interpretation
 from .spanish_analysis import spanish_interpretation
 
 
@@ -21,7 +20,7 @@ def interpreted_analysis(language, analysis, *, logical=False):
     if logical:
         return analysis
     interpreter = {"de": german_alignments, "en": english_alignments, "es": spanish_interpretation,
-                   "fr": french_interpretation, "pt": portuguese_interpretation}.get(language.split("-")[0])
+                   "fr": french_interpretation}.get(language.split("-")[0])
     return interpreter(analysis) if interpreter else analysis
 
 

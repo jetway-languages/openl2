@@ -27,7 +27,6 @@ from .dependency_patterns import (
 from .inventory_models import ClosureBaselineEdge, CourseInventoryAuthoringSource, PartOfSpeech
 from .io import load_yaml
 from .issues import Severity, ValidationIssue
-from .portuguese_analysis import portuguese_interpretation
 from .ud_predicates import parse_slot_features
 
 LIBRARY_MANIFEST_FILENAME = "library.yaml"
@@ -1006,14 +1005,6 @@ def validate_skill_examples(
 ) -> list[ValidationIssue]:
     """Run inline ``examples.matches`` / ``examples.near_misses`` checks against ``analyze_fn``."""
     issues: list[ValidationIssue] = []
-
-    def _example_analysis(sentence: str) -> Any:
-        result = analyze_fn(sentence)
-        analysis = getattr(result, "analysis", result)
-        if language.split("-")[0] == "pt":
-            return portuguese_interpretation(analysis)
-        return analysis
-
     pos_compat = {
         "noun": {"NOUN", "PROPN"},
         "verb": {"VERB", "AUX"},
@@ -1060,7 +1051,9 @@ def validate_skill_examples(
             cid = concept.authoring_id or concept.key
             ref = f"concept:{skill.key}.{concept.key}"
             for sentence in examples.matches:
-                analysis = _example_analysis(sentence)
+                analysis = analyze_fn(sentence)
+                if hasattr(analysis, "analysis"):
+                    analysis = analysis.analysis
                 occs = _occurrences_for(analysis)
                 found = match_dependencies(
                     ref,
@@ -1082,7 +1075,9 @@ def validate_skill_examples(
                         )
                     )
             for sentence in examples.near_misses:
-                analysis = _example_analysis(sentence)
+                analysis = analyze_fn(sentence)
+                if hasattr(analysis, "analysis"):
+                    analysis = analysis.analysis
                 occs = _occurrences_for(analysis)
                 found = match_dependencies(
                     ref,
