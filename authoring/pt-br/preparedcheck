@@ -1,0 +1,59 @@
+from common import *
+import correct
+from openl2.courses.annotation_validation import validate_annotation, TextAnalyzer, Resolver
+from openl2.courses.analyzers import analyze_texts,AnalyzerConfig
+from openl2.courses.libraries import load_library
+from openl2.courses.linguistic_analysis import LinguisticAnalysis
+from collections import defaultdict
+def texts(d):
+ if isinstance(d,list):
+  for o in d: yield from texts(o)
+ if not isinstance(d,dict):return
+ for k,j in [('text','annotated_text'),('expect','expect_annotated_text'),('opening_question','opening_question_annotated_text')]:
+  if d.get(k) and d.get(j):yield d[k],d[j]
+ for obj in d.values():
+  if isinstance(obj,(list,dict)):yield from texts(obj)
+v=sys.argv[1]
+items=read(v+'items')
+raw=read('checked') if (S/'checked').exists() else {}
+correct.data.update(raw)
+alltext=list(dict.fromkeys([s for s,k in texts(items) if s not in correct.data]))
+if alltext:
+ for a in analyze_texts(alltext,L,AnalyzerConfig(provider='spacy',model='pt_core_news_sm')):raw[a.text]=a.model_dump(mode='json')
+ save('checked',raw);correct.data.update(raw)
+print('analyzed',len(alltext),file=sys.stderr,flush=True)
+inv=load_library(S/'libraries/pt-br')[1].compile()
+matcher=Resolver.from_inventory(inv,TextAnalyzer(L),v)
+n=0
+byid={h.authoring_id:f'concept:{k.key}.{h.key}' for k in inv.skills for h in k.concepts}
+def refs(words):return {byid.get(w,'concept:'+w) for w in words}
+available=set()
+for prev in ('a1','a2','b1'):
+ if v==prev:break
+ source=read(prev+'items') if (S/(prev+'items')).exists() else read('active'+prev)
+ for e,m in source:
+  available.update(refs(e['lessons'][0]['concepts']))
+for e,m in items:
+ before=available.copy()
+ lessons=e['lessons'][0]
+ available.update(refs(lessons['concepts']))
+ sl=e['id'].split('.')[-1]
+ if len(sys.argv)>2 and sl not in sys.argv[2:]:continue
+ correct.ops.clear()
+ correct.inspect_task(e,m)
+ lookup={o['analysis']['text']:o['analysis'] for o in correct.ops}
+ def order():
+  previous=before.copy()
+  for ex in lessons['exercises']:
+   r=refs(ex.get('presentation_concepts',[]))
+   if 'annotated_text' in ex:yield ex['text'],ex['annotated_text'],previous,r
+   previous.update(r)
+  for s,markup in texts(m):yield s,markup,available,set()
+ for s,markup,prev,required in order():
+  a=LinguisticAnalysis.model_validate(lookup.get(s,correct.data[s]))
+  check_matcher=matcher.with_analyzer(TextAnalyzer(L,[a]))
+  r=validate_annotation(inv,markup,validation_closure='open',analysis=a,prepared=prev|required,previously_taught=prev,required=required,_matcher=check_matcher,level=v)
+  n+=1
+  errs=[(i.code,i.message) for i in r.issues if i.code!='uncovered_text']
+  if errs:print(sl,errs,repr(s),[(t.text,t.lemma,t.pos) for t in a.tokens],flush=True)
+print('validated',n,file=sys.stderr)

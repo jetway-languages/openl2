@@ -1,0 +1,12 @@
+set -eu
+d=/workspace/scratch/mini
+mkdir -p $d/{initial,plus}
+cp initial/{lex,skills,a1,a2,b1} "$d/initial/"
+cp plus/{a1,a2,b1}.{add,edit,lex,skill} "$d/plus/"
+cp plus/{mod.py,patcher.py,start,checks.py,turns,allturns,7fearly,7f.add,7f.lex} "$d/plus/"
+cp plus/7?.{skill,replace} "$d/plus/" 
+cp merge "$d/"
+python "$d/plus/start" b1 7f
+python "$d/plus/7fearly"
+python "$d/merge"
+for l in a1 a2 b1;do python "$d/plus/allturns" "$l"|head -4; done

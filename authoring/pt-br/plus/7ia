@@ -1,0 +1,34 @@
+from pathlib import Path
+p=Path(__file__).resolve().parent
+sentences=['']+(p/'ud7i.in').read_text().splitlines()
+def pick(a):return sentences[a] if isinstance(a,int) else a
+data=[]
+def g(k,typ,name,display,meaning,pattern,roles,target,first,second,near):
+ r=(k,typ,name,display,meaning,pattern,roles,target,pick(first),pick(second),near)
+ assert all(r) and len(near.split(';'))>=3 and pick(first)!=pick(second),k
+ data.append('|'.join(r))
+def mo(k,*a):return g(k,'morphology',*a)
+def co(k,*a):return g(k,'construction',*a)
+def fw(k,*a):return g(k,'function_words',*a)
+def sy(k,*a):return g(k,'syntax',*a)
+def save():
+ ids=[z.split('|')[0] for z in data];assert len(ids)==len(set(ids))
+ (p/'7i.skill').write_text('\n'.join(data)+'\n')
+def replace(k,a,b):
+ j=next(i for i,y in enumerate(data) if y.startswith(k+'|'))
+ assert a in data[j],(k,a)
+ data[j]=data[j].replace(a,b)
+mo('plural-es-tonico','Flexionar nomes terminados em -ês','<nome terminado em -ês> em -eses','acrescentar es e retirar o acento do e em nomes como mês e freguês no plural','n','n=<NOUN, Number=Plur, form_from_lemma=-ês:+eses>','n',1,'Os fregueses voltaram.','Ela ficou aqui um mês.;Depois de duas semanas, ele voltou.;Três mesas ficaram vazias.;Os clientes pagaram.;Os mêses passaram depressa.;As freguesas chegaram.')
+mo('ordem-num','Indicar os primeiros ou últimos itens de um grupo numerado','primeiros ou últimos <número> <nome plural>','concordar primeiro ou último com um grupo plural cujo tamanho é indicado antes do nome','n -[amod]-> a; n -[nummod]-> q; a < q; q < n; a.Gender == n.Gender','a=<ADJ, Number=Plur, surface=primeiros/primeiras/últimos/últimas>;q=<NUM, surface!=um/uma>;n=<NOUN, Number=Plur>','a',4,5,'A última aula foi longa.;As quatro aulas foram longas.;Os próximos dois dias são livres.;As últimos duas semanas foram longas.;As duas últimas semanas foram longas.;Os últimos anos foram bons.')
+def detnum(k,gender,surfaces,name,display,meaning,x,y,near):
+ mo(k,name,display,meaning,'n -[det]-> d; n -[nummod]-> q; d < q; q < n','d=<DET/PRON, Gender='+gender+', Number=Plur, surface='+surfaces+'>;q=<NUM, surface!=um/uma/'+('dois' if gender=='Fem' else 'duas')+'>;n=<NOUN, Gender='+gender+', Number=Plur>','d',x,y,near)
+name='Apontar um grupo numerado com demonstrativo'
+detnum('essas-num-n','Fem','essas/aquelas/estas',name,'essas, aquelas ou estas <número> <nome feminino plural>','usar o demonstrativo feminino plural antes de um numeral ao identificar um grupo de nome feminino',9,12,'Esta casa é minha.;Aquelas casas ficam aqui.;Aqueles dois carros estão lá.;Esses duas contas estão pagas.;As duas contas estão pagas.;Essas dois casas são bonitas.')
+detnum('esses-num-n','Masc','esses/aqueles/estes',name,'esses, aqueles ou estes <número> <nome masculino plural>','usar o demonstrativo masculino plural antes de um numeral ao identificar um grupo de nome masculino',10,11,'Eu vi aqueles homens.;Esse mês foi difícil.;Essas duas salas são grandes.;Essas dois dias foram bons.;Os dois dias foram bons.;Aqueles duas homens saíram.')
+name='Escolher o possessivo de um grupo numerado'
+detnum('meus-num','Masc','meus/seus/nossos',name,'meus, seus ou nossos <número> <nome masculino plural>','manter o possessivo no masculino plural quando um número separa a forma do nome possuído',13,14,'Eu paguei dez reais.;Os meus irmãos chegaram.;Devolvi o seu livro.;As minhas duas irmãs vieram.;Os minhas três irmãos vieram.;Meus livros são novos.')
+detnum('minhas-num','Fem','minhas/suas/nossas',name,'minhas, suas ou nossas <número> <nome feminino plural>','manter o possessivo no feminino plural quando um número separa a forma do nome possuído',15,'As nossas três filhas estudam aqui.','Paguei a minha conta.;Eu paguei as contas.;Minhas filhas chegaram.;Ele trouxe seus dois livros.;Meus duas contas chegaram.;As suas dois filhas estudam aqui.')
+mo('essas-duas','Retomar um par com demonstrativo e número','essas, estas ou aquelas duas sem nome expresso','manter o demonstrativo feminino plural com duas quando o nome do par é recuperado pelo contexto','h -[nsubj/obj/obl/iobj]-> q; q -[det]-> d; d < q','h=<VERB/AUX/ADJ/NOUN/PRON>;q=<NUM, surface=duas>;d=<DET/PRON, Gender=Fem, Number=Plur, surface=essas/estas/aquelas>','d',55,56,'Essas duas casas ficam aqui.;Esses dois são seus.;As duas eram minhas.;Essas ficam aqui.;Esses duas são minhas.')
+for k,gen,end,first,second in [('eram-seus','Masc','seus',16,17),('eram-suas','Fem','suas',18,'As duas casas eram suas?')]:
+ mo(k,'Confirmar a posse anterior de um grupo','<nome plural> eram '+end,'flexionar o possessivo '+end+' de acordo com o grupo ao perguntar a quem ele pertencia','d -[nsubj/nsubj:pass]-> n; d -[cop]-> v; n < v; v < d','n=<NOUN, Number=Plur, Gender='+gen+'>;d=<DET/PRON/ADJ, Number=Plur, surface='+end+'>;v=eram','d',first,second,'Os livros são seus?;As bolsas são suas?;O livro era seu?;Eram meus.;Os casacos eram minhas?;As bolsas eram dele?')
+save()

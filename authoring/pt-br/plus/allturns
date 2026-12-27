@@ -1,0 +1,15 @@
+from pathlib import Path
+import re,sys
+p=Path(__file__).resolve().parent.parent
+v=sys.argv[1]
+def count(t):return len(re.findall(r"\b[\wÀ-ÿ']+(?:-[\wÀ-ÿ']+)*\b",t))
+for task in (p/v).read_text().strip().split('\n\n'):
+ k=task.split()[0]
+ for row in task.splitlines():
+  if not row.startswith(('D ','P ')):continue
+  rn,des,*xs=row.split('|')
+  goals=xs.pop(0).split('~') if rn[0]=='D' else []
+  if goals:xs.pop(0)
+  if len(xs[1::2])<len(goals):print(k,'short',len(xs),len(goals))
+  for i,t in enumerate(xs):
+   if (count(t)>16 or len(re.findall('[.!?]+(?: |$)',t))>2):print(k,count(t),t)

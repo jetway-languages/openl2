@@ -1,0 +1,13 @@
+from lib import *
+from openl2.courses.portuguese_analysis import portuguese_interpretation
+from openl2.courses.analyzers import analyze_texts,AnalyzerConfig
+from openl2.courses.libraries import load_library,match_dependencies
+inv=load_library(Path('libraries/pt-br'))[1].compile()
+pairs=[(k,h) for k in inv.skills for h in k.concepts if h.examples]
+texts=list(dict.fromkeys(t for _,h in pairs for t in h.examples.matches+h.examples.near_misses))
+facts=dict(zip(texts,analyze_texts(texts,L,AnalyzerConfig(provider='spacy',model='pt_core_news_sm'))))
+for k,h in pairs:
+ for t in h.examples.matches+h.examples.near_misses:
+  a=portuguese_interpretation(facts[t])
+  ms=match_dependencies(f'concept:{k.key}.{h.key}',h,None,a,None,set(),language=L,lexical_features={})
+  print('OK' if bool(ms)==(t in h.examples.matches) else 'FAIL',h.authoring_id,t,[(x.text,x.lemma) for x in a.tokens], [[(b.role,b.start,b.end,t[b.start:b.end]) for b in y.bindings] for y in ms])

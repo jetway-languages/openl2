@@ -1,0 +1,11 @@
+import sys
+from patcher import *
+v=sys.argv[1]
+n=sys.argv[2]
+for ext in ('lex','skill','add'):
+ p=S/'plus'/(v+'.'+ext);src=S/'plus'/(n+'.'+ext)
+ if not src.exists():continue
+ data=src.read_text().strip()
+ old=p.read_text().strip() if p.is_file() else ''
+ assert data[:54] not in old,(p,data[:54])
+ p.write_text((old+ ('\n\n' if ext=='add' else '\n')+data).strip()+'\n')

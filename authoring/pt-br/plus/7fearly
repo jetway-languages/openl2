@@ -1,0 +1,172 @@
+from patcher import *
+k='historia-da-familia'
+add('a2',k,'>','aprendi-a|Eu aprendi a andar de bicicleta com a minha avó.|Put a before the action you learned. Compare aprendi português with aprendi a falar português. The first names the subject and the second says what you learned to do.')
+extra('a2',k,'Ela aprendeu a dirigir.|Eu aprendi a cozinhar com meu avô.')
+k='cedo-demais'
+add('b1',k,'>','nos-obj nos-objeto|A companhia aérea nos avisou ontem.|Nos without an accent can mean us. Compare nós chamamos, we called, with ela nos chamou, she called us. In nos documentos it is em plus os. Look at what follows it.')
+extra('b1',k,'Ela nos ajudou no aeroporto.|O gerente nos chamou.')
+k='quem-ia'
+add('b1',k,'dia-anterior|','seguinte data-seguinte|A loja abriu na semana seguinte.|Seguinte means the one after the point you just mentioned. Say na semana seguinte or no mês seguinte. Use amanhã only if it is tomorrow from where you are speaking.')
+extra('b1',k,'Ela voltou no dia seguinte.|O curso começa no mês seguinte.')
+k='quem-assume'
+add('b1',k,'>','afirmou-que|Ela afirmou que fez o pedido.|Use afirmou que with a complete statement when you want to attribute it firmly to someone. You can report it accurately even while you are still checking if it is true.')
+extra('b1',k,'Ele afirmou que havia vagas.')
+k='opcao'
+add('b1',k,'>','pretender|Você {pretende:pretender} fazer o curso todo?|Pretender means to intend. Pergunte você pretende ficar? to find out about a plan that may still change.'.replace('Pergunte','Ask')+'\npretendo-inf|Eu pretendo estudar à noite.|Follow pretendo directly with the action you are planning. Eu pretendo estudar means I plan to study. It does not mean I am pretending to study.')
+extra('b1',k,'Eu pretendo fazer uma viagem.|Ela {pretende:pretender} ficar mais um ano.|O que você pretende fazer com o dinheiro?')
+a('mensagem-grupo',('Read two messages posted in order. Work out the final arrangement.','Read the two messages. Which plans are already set, and what is Beto suggesting?'))
+k='a-porta-do-fundo'
+add('a2',k,'>','fundo|Vamos pela porta do {fundo:fundo}?|O fundo is the back part of a place. A porta do fundo is the back door. If the main entrance is locked, ask whether the other door is open.')
+extra('a2',k,'A porta do {fundo:fundo} tá aberta?|É a sala do {fundo:fundo}?')
+k='ponto-combinado'
+two(k,'frente-lugar fundo|','frente-lugar|É na frente do prédio ou no {fundo:fundo}?|Na frente indicates the front part. Compare a porta da frente with a porta do fundo. Use em frente ao prédio for a meeting point facing the building.')
+add('a2',k,'>','ponte|Vamos nos encontrar perto da ponte?|A ponte is a bridge. Perto da ponte leaves the side open, so check which end or give a nearby landmark before setting off.')
+extra('a2',k,'Qual é o lado da ponte?|A ponte fica perto da estação?'.replace('Qual é o lado da ponte?','De que lado da ponte?'))
+two('travessia','ponte|','travessia|A travessia é pela ponte?|A travessia is the crossing from one side to the other. Pela ponte tells you the route. In atravessar a ponte, the bridge follows the verb directly.')
+extra('a2','travessia','A travessia é segura?|A travessia demora muito?'.replace('A travessia é segura?','Dá pra fazer a travessia a pé?'))
+add('a2','campo-formacao','>','nivel-estudo|Qual é o seu {nível:nivel-estudo} de ensino?|Here nível asks how far you got in school. A form may ask for the last stage you finished or the one you are in now. Look for completo or em curso before choosing.')
+extra('a2','campo-formacao','Esse curso é de {nível:nivel-estudo} médio?|Qual é o seu {nível:nivel-estudo} de português?')
+k='urna-do-bairro'
+x=row('a2',k,'politica representante|')
+b(k,(x+'\n',''),('>Você gosta de falar de política?|Posso procurar o representante da turma?|','>'),('para representar a rua','para {representar:representar-pessoas} a rua'))
+x=row('b1','quem-decide','votacao|')
+c('quem-decide',(x+'\n',''))
+add('a2',k,'desempate|','votacao|Que horas começa a votação?|A votação is the process of voting. One person casts um voto. A votação termina às três tells everyone when voting closes.')
+extra('a2',k,'Onde vai ser a votação?|A votação terminou às três.')
+tmp=S/'plus'/'a2.add'
+mark='reencontro\nurna-do-bairro '
+new="""reencontro
+quem-fala-pela-rua team life hear|Explain who can speak for a street, for how long and what still depends on the other residents.|Quem fala pela rua?
+politica|Vocês falam de política nas reuniões?|A política covers decisions about public affairs. Talking about a bus route or a local school can involve política even if nobody mentions a political party.
+representante representar-pessoas|A nossa representante vai {representar:representar-pessoas} a rua toda?|A representante or o representante speaks or acts for a group. Use representar directly before the group. Compare representar a turma with falar pela turma.
+mandato|Quanto tempo dura o mandato?|O mandato here is a term of office. Check the starting and ending dates before agreeing to take on a role.
+>Você gosta de falar de política?|Posso procurar o representante da turma?|Quem vai {representar:representar-pessoas} o bairro?|Ela pode {representar:representar-pessoas} as duas ruas?|O mandato vai até dezembro?|Quando começa o mandato?
+A|Listen to a conversation about a neighborhood role. A friend can only help for a few months.|^Rui, você quer representar a nossa rua nas reuniões do bairro? É só uma noite por mês.~Por quanto tempo? Em julho vou trabalhar à noite.~O mandato vai de março até o fim de agosto. Mas a gente pode escolher duas pessoas. Uma vai quando a outra não pode.~Ah, então eu posso ir até junho. A outra pessoa pode ir em julho e agosto?~Pode. E lembra de mandar os horários do ônibus aqui no grupo antes de falar com a empresa. Primeiro a gente escolhe junto.|Why would Rui have trouble completing the term alone?=He starts working nights in July and the term runs through August.|How could two people cover the meetings?=Rui could go through June and the other person in July and August.|What do the residents still need to decide together?=Which bus times to ask the company for, after sharing the options in the group.
+P Lia,neighbor|You can go to meetings through June. Suggest splitting the term and explain how the group will agree on a request.|Você pode representar a rua até agosto?|Até junho eu posso. Em julho eu trabalho à noite.|E se eu for nos últimos dois meses?|Ótimo. A gente manda os horários no grupo antes de falar com a empresa.|Assim todo mundo pode escolher."""
+assert mark in tmp.read_text()
+tmp.write_text(tmp.read_text().replace(mark,new.replace('P Lia,neighbor|','P Lia|')+'\n\n'+mark))
+a('comparar-precos',('Ah, é o amarelo! Setenta mesmo. Vai pagar como?','O amarelo é setenta mesmo. Vai pagar como?'))
+b('cartao-em-maos',('Posso ver as datas, mas falta uma parte da foto. Pode trazer o cartão amanhã às dez?','A foto está cortada. Pode trazer o cartão amanhã às dez?'))
+b('preferencias',('Também prefiro, mas minha irmã tem que voltar até as três. O ônibus das duas chega às quatro.','Minha irmã precisa voltar até as três. O ônibus das duas chega às quatro.'))
+b('a-favor-de-que',('Às três as crianças vão embora. E se a gente usar a entrada lateral pras entregas depois das dez?','As crianças saem às três. E se usarmos a entrada lateral depois das dez?'.replace('E se usarmos','Dá pra usar')))
+b('anuncio-na-porta',('Dani has worked in a shop for two years and studies on Saturdays.','Dani has worked in a shop for two years and has classes all day Saturday.'))
+k='outra-versao'
+c(k,(row('b1',k,'disse|')+'\n',''))
+mark='horta-da-escola\numa-compra-pra-cozinha '
+new="""horta-da-escola
+preco-da-banana change relay hear|Check what two prices actually buy and correct an order before paying for it.|Por uma ou pela penca?
+penca|Quanto custa essa penca de bananas?|Uma penca is a bunch of bananas still joined together. If a seller points to an amount, check whether the price covers the whole bunch.
+abacaxi abacate|Quero um abacaxi e dois abacates.|O abacaxi is a pineapple. O abacate is an avocado. Ask quanto custa cada um? when the fruit is priced by the piece.
+por-compra|Paguei dez reais {por:por-compra} dois abacaxis.|After the amount, por can introduce what you got for that money. Compare dois por dez, two for ten, with dez por dois abacaxis, ten for two pineapples. The order matters.
+disse|Foi isso que a moça disse?|Disse means said. Use it for eu and also for você, ele or ela. If you heard only part of the price, check the words with Ela disse dez ou doze?
+>Me vê uma penca pequena, por favor?|Quanto custa o abacaxi?|Tem abacate hoje?|Paguei seis reais {por:por-compra} dois abacates.|Paguei cinco reais {por:por-compra} uma penca de bananas.|Eu disse oito reais.|O que você disse?
+A|A friend is telling you about a fruit stall. You want to spend at most fifteen reais on fruit for the group.|Rui, a moça da feira me ligou agora. Quando eu falei com ela ontem, entendi que era cinco reais por dois abacaxis. Ela disse cinco por um. As bananas estão cinco reais a penca. Se você levar os dois abacaxis e uma penca, já dá quinze. Ah, tem abacate por quatro reais também. Não leva, não. Acabei de achar dois aqui em casa. Se faltar abacaxi, traz só um e mais uma penca de bananas.|What exactly was misunderstood yesterday?=Five reais buys one pineapple, not two.|Why leave the avocados at the stall?=There are already two at home.|What can replace a missing pineapple without going over budget?=Another bunch of bananas at the same price.
+P Ivo|You’re at the fruit stall with fifteen reais. Check the pineapple price and adjust the quantities if the seller runs short.|Vai levar os abacates também?|Hoje não. É cinco reais por um abacaxi?|É, mas só tenho um. Tem banana também.|Então vou levar o abacaxi e duas pencas de bananas. Dá quinze reais?|Isso mesmo."""
+assert mark in tmp.read_text()
+tmp.write_text(tmp.read_text().replace(mark,new+'\n\n'+mark))
+b('uma-compra-pra-cozinha',('quatro reais por dois maços','quatro reais {por:por-compra} dois maços'))
+# Written purpose uses the intended surface or activity, including the receiving material.
+b('as-placas-da-horta',('A tinta é para a parede?','A tinta é {para:para-finalidade} a parede?'),('Tem tinta para madeira?','Tem tinta {para:para-finalidade} madeira?'))
+b('emprego',('A vaga é para atendimento ao {público:publico-geral}?','A vaga é {para:para-finalidade} atendimento ao {público:publico-geral}?'))
+def earlier(k,text,pr):
+ add('b1',k,'>',text)
+ extra('b1',k,pr)
+def remove(k,target):
+ c(k,(row('b1',k,target)+'\n',''))
+def retain(k,pre,keep):
+ x=row('b1',k,pre)
+ three(k,pre,keep+'|'+x.split('|',1)[1])
+c('a-mais-nova',('Ela mesma viu o acidente.','Ela mesma tirou a foto.'))
+earlier('a-turma-toda','disseram|Os colegas disseram que preferem domingo.|Use disseram for what several people said. Compare ela disse with elas disseram. Check how many people actually answered before saying todos.','Dois amigos disseram que vão chegar cedo.|O que eles disseram?')
+retain('engano','disseram dizer-me|','dizer-me')
+earlier('engano','confusao|Fiz uma confusão com os horários.|Confusão can mean a mix-up. Fiz uma confusão com as datas is a way to own the mistake and make space for a correction.','Desculpa a confusão.|Houve uma confusão com as salas.')
+earlier('lugar-da-historia','associacao|A associação dos moradores ainda funciona no mesmo lugar?|An associação is an organized group. Ask what it does and where it meets before assuming it runs a particular project.','Onde fica a associação de moradores?|A associação mudou de endereço?')
+retain('mural-do-bairro','associacao comunidade|','comunidade')
+earlier('mensagem-que-mandei','conforme conforme-fonte|A reunião será às nove, conforme o aviso de ontem.|In a written correction, conforme identifies the source of the information. Follow it directly with the notice or agreement that supports the correction.','O portão abre às oito, conforme o aviso.|Vamos pagar amanhã, conforme o contrato.')
+remove('mensagem-que-mandei','sindico|')
+three('cartaz-na-calcada','conforme conforme-fonte|','regulamento|O que diz o regulamento da praça?|O regulamento is a set of rules for a particular place or activity. Look for the individual norma that applies to your plan.')
+extra('b1','cartaz-na-calcada','Já leu o regulamento?|O regulamento permite colocar uma faixa aqui?')
+earlier('dois-relatos','fiscal|O fiscal recebeu a carteira do motorista.|Um fiscal or uma fiscal checks whether people follow the rules. In a bus terminal this can be the employee who checks the service and receives reports.','A fiscal anotou o horário?|Preciso falar com o fiscal.')
+retain('de-onde-veio-o-pedido','comerciante fiscal|','comerciante')
+earlier('na-volta-do-centro','encher|Onde dá pra encher o pneu?|Encher means to fill something. With a tire the missing material is air. With a bottle, ask encher de quê? to check what goes in.','Vou parar pra encher o pneu.|Dá pra encher essa garrafa aqui?')
+remove('a-fila-da-agua','encher|')
+earlier('sem-resposta','senao|Você pode buscar o material hoje? Senão, vou ter que esperar até segunda.|Here senão means otherwise. It introduces what will happen if the first option falls through. Se não puder has two words because it starts a condition with its own verb.','Vamos sair agora? Senão, vamos perder o ônibus.|Liga hoje, senão perde a vaga.')
+retain('um-combinado','senao senao-efeito|','senao-efeito')
+earlier('uma-mensagem-so','relacao-causa|Qual é a {relação:relacao-causa} entre a foto e a história?|A relação entre A e B is the connection between the two. Describe what links them. A connection alone does not tell you that one caused the other.','Existe alguma {relação:relacao-causa} entre as duas imagens?|Qual é a {relação:relacao-causa} entre o nome e o lugar?')
+remove('o-rio-e-a-fabrica','relacao-causa|')
+earlier('material-no-celular','instalar-programa|Preciso {instalar:instalar-programa} um aplicativo para ver as aulas?|Instalar um aplicativo prepares it to run on a device. Baixar gets the file onto the device. A work phone may let you do one but block the other.','Só a empresa pode {instalar:instalar-programa} aplicativos?|Quem vai {instalar:instalar-programa} o programa?')
+c('material-no-celular',('consegue instalar aplicativos','consegue {instalar:instalar-programa} aplicativos'))
+earlier('cada-parte','combustivel|Quanto vocês gastaram com combustível?|Combustível is fuel. Say gasto com combustível to identify the expense without assuming the car uses gasoline.','O combustível entra na divisão?|Eu paguei o combustível na volta.')
+retain('posto-aberto','combustivel etanol|','etanol')
+earlier('mudar-a-receita','quantidade|A quantidade de farinha muda também?|Use quantidade de for how much of something a recipe calls for. The phrase a quantidade stays singular even with a plural ingredient, as in a quantidade de ovos.','Vou reduzir a quantidade de sal.|A quantidade de ovos é a mesma?')
+retain('o-passeio-no-defeso','peixe-animal quantidade|','peixe-animal')
+earlier('no-varal','secar|Vou estender as camisas pra secar.|Secar can describe what happens to the washing or what someone does to it. Compare a camisa vai secar with vou secar a camisa.','Essa calça demora pra secar?|Dá pra secar as toalhas aqui?')
+retain('muita-agua-em-pouco-tempo','encharcado secar|','encharcado')
+earlier('dia-de-lavanderia','liberar-uso|Podem {liberar:liberar-uso} outra máquina pra mim?|Liberar here means to allow use or make something available. Ask which machine you can use and whether the change costs extra.','Quem pode {liberar:liberar-uso} a máquina de secar?|Dá pra {liberar:liberar-uso} a sala hoje?')
+c('dia-de-lavanderia',('equipe pode liberar outra','equipe pode {liberar:liberar-uso} outra'))
+earlier('o-banco-da-praca','guarda|O guarda da praça anotou o problema.|Um guarda watches over a place. Say o guarda da praça to identify the person you spoke to, and check which office can follow up.','Tem um guarda na entrada?|Vou avisar o guarda.')
+retain('depois-do-assalto','policia policial guarda|','policia policial')
+earlier('depois-do-assalto','testemunha|A testemunha viu o que aconteceu?|A testemunha is someone who witnessed an event. The noun keeps a even when it refers to a man. Say o Rui foi a única testemunha.','Tem alguma testemunha?|A testemunha viu o rosto dele?')
+retain('testemunha','testemunha detalhe|','detalhe')
+earlier('testemunha','depor|Você vai depor sobre o que viu?|Depor means to give a formal account to an authority. Keep first-hand details separate from what someone told you afterward.','Quem foi chamado pra depor?|Ela vai depor amanhã.')
+retain('boato','fonte divulgar|','fonte')
+earlier('boato','circular-informacao|Quando essa notícia começou a {circular:circular-informacao}?|A notícia começou a circular means it started going around. You can report that it is spreading while you check whether it is true.','Esse áudio voltou a {circular:circular-informacao} no grupo.|O boato pode {circular:circular-informacao} de novo.')
+retain('contrato','consumo de-acordo-com|','de-acordo-com')
+earlier('contrato','cobranca-indevida|A taxa aparece duas vezes. Pode ser uma cobrança indevida.|A cobrança indevida is a charge you did not owe. Say pode ser uma cobrança indevida while you check whether two lines actually refer to the same service.','Como posso contestar uma cobrança indevida?|A empresa confirmou a cobrança indevida?')
+remove('falha','assumir|')
+earlier('falha','falha-acao|Foi uma {falha:falha-acao} minha. Mandei a cópia errada.|Uma falha minha acknowledges a lapse on your part. Compare a uma falha no sistema when equipment or software failed. Explain the evidence before assigning blame.','O atraso foi uma {falha:falha-acao} minha.|Houve uma {falha:falha-acao} na revisão do texto?'.replace('Houve uma {falha:falha-acao} na revisão do texto?','Foi uma {falha:falha-acao} da equipe?'))
+retain('manchete','pesquisa dado|','dado')
+earlier('manchete','entrevistado|Quem eram os entrevistados?|Os entrevistados are the people who answered the questions. Check who took part before extending their views to the whole neighborhood.','Quantos entrevistados tinham carro?|A maioria dos entrevistados mora no bairro?')
+retain('de-onde-veio-o-pedido','planta-desenho posicao|','planta-desenho')
+remove('reembolso','a-parte|')
+remove('acompanhar-pedido','enviar|')
+dest=S/'plus'/'b1.add'
+def before_b1(anchor,k,text):
+ needle=anchor+'\n'+k+' '
+ expected=dest.read_text()
+ assert expected.count(needle)==1
+ dest.write_text(expected.replace(needle,anchor+'\n'+text.strip()+'\n\n'+needle))
+before_b1('voo','avaria',"""
+o-que-vai-no-onibus read hear deal repair relay talk|Reconcile a ticket condition with a clerk’s instructions and decide how to send a box without losing the evidence you need.|O que vai no ônibus?
+volume-transporte|A mala e a caixa contam como dois {volumes:volume-transporte}?|At a baggage desk, um volume is one separately handled item. A ticket can limit the number of items and the weight of each. Ask about both.
+enviar|Posso enviar a caixa em outro ônibus?|Enviar means to send. Say what will travel and where it needs to go. If you send something separately, check who can collect it.
+a-parte|Vocês cobram o transporte da caixa à parte?|À parte means separately. When a clerk says a gente cobra esse serviço à parte, check the extra amount before agreeing.
+posicao|A foto mostra a posição da caixa.|A posição identifies how something sits relative to other things. Ask em que posição? to check how a box needs to travel.
+lacre|O lacre da caixa está inteiro?|Um lacre is a seal that shows whether something was opened. A etiqueta may show the destination. Photograph both before handing over a box.
+>A mochila conta como um {volume:volume-transporte}?|Preciso enviar os documentos hoje.|A gente paga a taxa à parte?|Vocês cobram o seguro à parte?|Preciso mudar a posição da caixa?|O número do lacre está no recibo?
+R|Read part of a ticket and a note on a packed box. You have a twelve-kilo suitcase and a second item weighing four kilos. Check which conditions matter before you queue.|Viação da Serra — condições desta viagem~A passagem inclui o transporte de um volume de até quinze quilos na parte de baixo do ônibus. O passageiro pode levar na mão uma bolsa pequena, desde que ela caiba embaixo do banco. Para cada volume a mais na parte de baixo, cobramos vinte e cinco reais. Só aceitamos caixas fechadas, com nome e telefone de quem vai retirar. Guarde o recibo com o número da etiqueta até chegar ao destino.~Recado da oficina — Na caixa estão as duas luminárias da sala. A gente já colocou uma proteção em volta de cada uma. Mantenha a caixa na posição que aparece na foto, com a tampa para cima. Não ponha nada em cima dela. Se a empresa não puder garantir isso, avise antes de mandar a caixa. A gente tem outra opção.|Why does the weight limit alone fail to settle the price?=The ticket includes one item up to fifteen kilos. A second item in the hold costs another twenty-five reais even if each item weighs less than fifteen kilos.|What information should the box carry and which record should the traveler keep?=The collector’s name and telephone number go on the box. The traveler keeps the receipt bearing the tag number.|What two conditions did the workshop set for this box in transit?=Keep the lid facing up and do not put other things on top of the box.
+A|A clerk has called back. Listen for what the driver can promise and which alternative still gets the box there today.|Oi, aqui é a Lia, do terminal. Falei com o motorista do ônibus das duas, aquele que você vai pegar. A gente consegue colocar a caixa com a tampa pra cima, mas tem mais três paradas no caminho. Vai entrar muita bagagem. Não consigo prometer que ninguém vai pôr uma mala em cima da caixa. O pessoal da oficina falou de uma outra saída. Eles têm um carro que vem fazer uma entrega aqui às três. Na volta, o carro passa na casa da sua irmã e deixa a caixa lá. O motorista pediu trinta reais e o endereço por mensagem até uma e meia. Se quiser, pode deixar a caixa comigo no balcão, mas eu preciso de uma foto do lacre e de uma confirmação por escrito de quem vai vir buscar.|Which promise can the bus company make?=They can keep the lid facing up. More luggage will be loaded at three stops, so they cannot guarantee that nothing will go on top.|Which alternative costs more, and by how much?=The workshop driver wants thirty reais. That is five more than putting an extra item on the bus.|What has to be arranged before the traveler leaves the box at the counter?=Send the driver the address by one thirty and give the clerk a photo of the seal and written confirmation of who will collect it.
+D Dora,relative receiving the package|You have just heard the clerk’s message. It is now one o’clock. Your sister expected to meet you and the box at the bus terminal. Choose a plan together that respects the workshop’s instructions.|Explain what has changed and compare the options.~Find out when somebody can receive the box and negotiate a fallback.~Agree who will contact each person and what records to keep.|You are Dora. You leave home at four and need to know the delivery time. A neighbor can receive the box with permission. If the learner proposes the bus, ask about the weight on top. If they decline both options, you can collect the box from the workshop next week. Ask for clarification if the plan is unclear.|Pego você e a caixa no terminal às cinco, então?|Só eu. O ônibus não garante espaço livre em cima da caixa.|E a oficina? Quanto custa mandar pelo carro deles?|Trinta reais, só cinco a mais. Tem alguém em casa depois das três?|Saio às quatro, mas minha vizinha pode receber. Preciso saber quem vai entregar.|Vou confirmar o nome e mandar seu endereço agora. Você avisa a vizinha?|Aviso. E guarda a foto do lacre pra gente conferir quando chegar.
+""")
+before_b1('linha','quem-faz-a-vistoria',"""
+o-questionario-da-estacao read hear view relay write|Identify what a small survey measures and draft an invitation that gets responses from people the first round missed.|Quem respondeu na estação?
+pesquisa questionario|A pesquisa começa com um questionário curto.|A pesquisa is the investigation. O questionário is the set of questions people answer. Ask quem respondeu? before treating a result as the view of a whole neighborhood.
+consumo|Queremos medir o consumo de água na estação.|O consumo is the amount used over a period. Distinguish a change in how much people use from a change in what they pay.
+assumir|Quem vai assumir a responsabilidade pela segunda parte?|Assumir a responsabilidade por means to take responsibility for something. You can also assumir uma tarefa when you take on the job itself.
+divulgar|Quando podemos divulgar o resultado?|Divulgar means to make information available to others. Say where it will appear and who will see it before sharing people’s answers.
+>Como foi feita a pesquisa?|Quantas perguntas tem o questionário?|O consumo aumentou em março?|Eu posso assumir essa tarefa.|A escola vai divulgar os horários?|É melhor divulgar os números depois da reunião.
+R|You are helping at a station. Read the team’s note about the drinking-water project. A poster is due this afternoon.|Na primeira semana de maio, perguntamos a passageiros da estação se eles usavam o bebedouro ao lado da entrada. A equipe ficou lá das sete às nove da manhã de segunda a sexta. De cada dez pessoas que responderam, oito disseram que traziam água de casa. Metade dessas oito também usava o bebedouro para encher a garrafa na volta do trabalho. Não perguntamos quantas vezes cada pessoa fazia isso.~O consumo de água no prédio caiu em maio. Nesse mês, o restaurante da estação fechou para obras por duas semanas. A conta de água é uma só para o restaurante, os banheiros e o bebedouro.~Antes de divulgar os resultados, a equipe precisa decidir o que vai escrever no cartaz. A última frase da primeira versão é a seguinte. “Quase ninguém usa o bebedouro e o consumo já caiu.”|Which passengers did the first round reach most easily?=People entering or passing that spot on weekday mornings from seven to nine.|Why is bringing water from home a poor way to identify people who never use the fountain?=Half the people who brought water also refilled a bottle at the fountain on their way home.|What prevents the team from attributing the fall in water use to this fountain?=The meter covers the restaurant and bathrooms too. The restaurant was closed for half of May and the survey did not measure refill frequency.
+A|Listen to the organizer’s proposal. Decide which parts of the new round are agreed and what she is asking you to arrange.|^Rui, li o recado. Dá pra mudar a última frase ainda hoje?~Dá. Eu tiro aquela parte e deixo só o horário em que a gente vai fazer as novas perguntas. Falei com duas pessoas do turno da noite. Elas chegam de ônibus às seis da tarde e usam a outra entrada.~E você pode ficar lá amanhã? Eu preciso entregar o material na escola às seis e meia.~Posso ficar das seis às sete. Só que amanhã é sexta. A gente precisa ouvir o pessoal que trabalha no sábado também.~Eu consigo ir sábado de manhã. Levo o mesmo questionário?~Leva, mas põe uma pergunta no fim. A pessoa enche a garrafa quantas vezes por semana? E vê com o gerente se ele deixa a gente usar a mesa da outra entrada. Preciso dessa resposta até as quatro pra terminar o cartaz.|When and where can the evening workers be reached?=At the other entrance from six in the evening. Rui can be there from six to seven on Friday.|What will Lia do and how should he change the questionnaire?=She can cover Saturday morning and should ask how many times a week each person refills a bottle.|Which decision is still missing for the poster?=The manager must confirm whether they can use a table at the other entrance. Rui needs the answer by four.
+W|Write an internal message in Portuguese that explains one problem with the draft conclusion and commits you to a specific part of the follow-up. Then write a separate invitation for passengers who were missed. Make clear when they can take part and which meeting detail still needs confirmation. Keep the invitation neutral about what answers you expect.
+""")
+def prep(v,k,t,p):
+ add(v,k,'>',t);extra(v,k,p)
+prep('a1','renda','falar-tema|O anúncio fala do salário?|Falar de introduces a topic. Before o salário, de and o become do. You can also say falar sobre o salário to ask what the ad covers.','O anúncio fala da vaga?|Ela fala sobre o curso?|Ele fala do trabalho?')
+a('renda',('salario anuncio|O anúncio fala do salário?','salario anuncio|O salário está no anúncio?'))
+prep('a2','painel-da-escola','cheio-de|A sala está cheia de gente.|Use de after cheio to say what fills the place. Match cheia to sala even if the next word is plural. Compare o corredor está cheio de gente.','A sala está cheia de alunos.|O ônibus está cheio de gente.')
+prep('a2','quem-leu','facil-de|Esse texto é difícil de ler.|After difícil or fácil, use de before the action you do with that thing. Compare o texto é fácil de ler with é fácil ler o texto.','O título é fácil de entender?|A mensagem é difícil de ler.|O livro é fácil de ler.')
+prep('a2','depois-da-mostra','tambem-nao|Ela também não viu a foto.|Use também não when you add another negative. If Rui missed the exhibition and Lia did too, say a Lia também não foi.','Eu também não quero ir.|Ele também não foi à aula.')
+prep('a2','em-duas-vias','um-dos|Um dos documentos está aqui.|Use um dos before a masculine plural group when picking one member. Compare os documentos estão aqui and um dos documentos está aqui. Only one is here.','Um dos alunos chegou cedo.|Perdi um dos documentos.|Um dos nomes está errado.')
+prep('a2','dados-da-conta','uma-das|Uma das opções é abrir uma conta corrente.|Uma das singles out one member of a feminine plural group. Keep opções plural after das and use a singular verb for the one option.','Uma das lojas fica na praça.|Uma das contas está em meu nome.|Ela escolheu uma das opções.')
+b('dados-da-conta',('Uma das opções é abrir uma conta corrente.','Uma das opções é {abrir:abrir-conta} uma conta aqui.'))
+earlier('quem-vem','nem-eu|Nem eu sabia a data.|Nem eu can be an entire reply to a negative statement. It includes you in the same situation. In Nem eu sabia, it can mean even I did not know.','Nem eu sabia disso.|Nem eu conheço todo mundo.|Nem eu sei a resposta.')
+earlier('recado-ambiguo','quis-dizer|O que você quis dizer com isso?|Use quis dizer to explain what you meant on a particular occasion. To check someone else’s intention, ask o que você quis dizer?','É isso que eu quis dizer.|O que ele quis dizer com a última frase?')
+prep('a2','portaria','sindico|Vou perguntar ao síndico.|O síndico or a síndica manages a condominium. The person on duty at the entrance can put you in touch with them.','Preciso falar com a síndica.|O síndico está no prédio?')
+c('cartaz-na-calcada',('Normas da praça —','Regulamento da praça —'))
+p=S/'plus/b1.skill'
+src=p.read_text()
+for lead in ('proibidas/permitidas/obrigatórias/necessárias','proibidos/permitidos/obrigatórios/necessários'):
+ old='a=<ADJ/VERB, surface='+lead+'>'
+ assert old in src
+ src=src.replace(old,'a=<ADJ/VERB, Number=Plur, surface='+lead+'>')
+p.write_text(src)

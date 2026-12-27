@@ -1,0 +1,15 @@
+from pathlib import Path
+import re,sys,unicodedata
+S=Path(__file__).resolve().parent.parent
+def forms(s):
+ t=s.split('|')[0];t=t[2:] if t[:2] in ('o ','a ') else t[1:]
+ n,*variants=t.split('/');w,_,k=n.partition(':');k=k or re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',w.lower()).encode('ascii','ignore').decode()).strip('-')
+ return (k,w)
+items=[(forms(s),s.split('|')[1]) for s in (S/'lex').read_text().splitlines() if s]
+for arg in sys.argv[1:]:
+ for s in (S/'plus'/(arg+'.lex')).read_text().splitlines():
+  if not s:continue
+  k,w=forms(s)
+  out=[(i,r[:58]) for (i,n),r in items if i==k or n==w]
+  if out:print(k,out)
+  items.append(((k,w),s.split('|')[1]))

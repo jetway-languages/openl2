@@ -1,0 +1,42 @@
+from pathlib import Path
+import sys, os
+from openl2.courses.portuguese_analysis import portuguese_interpretation
+from openl2.courses.analyzers import analyze_texts,AnalyzerConfig
+from openl2.courses.libraries import match_dependencies
+from openl2.courses.inventory_models import SkillConcept
+from openl2.mcp.library_tools import LibrarySkillConceptInput
+from openl2.courses.linguistic_analysis import LinguisticAnalysis
+import json
+base=Path(__file__).resolve().parent
+stage=sys.argv[1]
+out=base/'qchecks'/stage
+out.mkdir(exist_ok=True,parents=True)
+words=base/'plus'/(stage+'.lex')
+skills=base/'plus'/(stage+'.skill')
+(out/'lex').write_text((base/'lex').read_text().rstrip()+'\n'+words.read_text().strip()+'\n')
+(out/'skills').write_text((base/'skills').read_text().rstrip()+'\n'+skills.read_text().strip()+'\n')
+os.environ['LIB_SOURCE']=str(out)
+import lib
+requested=set(z.split('|')[0] for z in skills.read_text().splitlines() if z)
+items=[]
+for item in lib.ops:
+ if item['op']!='upsert_skill':continue
+ for co in item['concepts']:
+  if co['id'] not in requested:continue
+  probe=LibrarySkillConceptInput.model_validate(co)
+  h=SkillConcept.model_validate(dict(probe.model_dump(exclude={'id'},exclude_none=True),key=probe.id,authoring_id=probe.id))
+  items.append(h)
+assert len(requested)==len(items)
+print('Probes',len(items),flush=True)
+texts=list(dict.fromkeys(t for h in items for t in h.examples.matches+h.examples.near_misses))
+path=out/'data.json';data=json.loads(path.read_text()) if path.exists() else {}
+missing=[s for s in texts if s not in data]
+if missing:
+ for a in analyze_texts(missing,'pt-br',AnalyzerConfig(provider='spacy',model='pt_core_news_sm')):
+  data[a.text]=a.model_dump(mode='json')
+ path.write_text(json.dumps(data,ensure_ascii=False))
+for h in items:
+ for t in h.examples.matches+h.examples.near_misses:
+  a=portuguese_interpretation(LinguisticAnalysis.model_validate(data[t]))
+  ms=match_dependencies(f'concept:teste.{h.key}',h,None,a,None,set(),language='pt-br',lexical_features={})
+  print('OK' if bool(ms)==(t in h.examples.matches) else 'FAIL',h.authoring_id,t,[(x.text,x.lemma) for x in a.tokens], [[(b.role,b.start,b.end,t[b.start:b.end]) for b in y.bindings] for y in ms])

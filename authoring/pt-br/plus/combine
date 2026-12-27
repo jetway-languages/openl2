@@ -1,0 +1,7 @@
+from pathlib import Path
+import sys
+p=Path(__file__).resolve().parent
+for ext in ('lex','skill','add','map'):
+ sep='\n\n' if ext=='add' else '\n'
+ joined=sep.join((p/(src+'.'+ext)).read_text().strip() for src in ('work',*sys.argv[1:]))
+ (p/('7f.'+ext)).write_text(joined+'\n')

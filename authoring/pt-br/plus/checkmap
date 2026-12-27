@@ -1,0 +1,24 @@
+import re,sys,unicodedata,collections
+from pathlib import Path
+s=Path(__file__).resolve().parent
+exec((s/'conflict').read_text().split('items=')[0])
+b=sys.argv[1]
+lex=[forms(l)[0] for l in (s/(b+'.lex')).read_text().splitlines() if l]
+g=[l.split('|')[0] for l in (s/(b+'.skill')).read_text().splitlines() if l]
+if not (s/(b+'.map')).exists():
+ print(*lex);print(*g);raise SystemExit
+p=[l.split() for l in (s/(b+'.map')).read_text().splitlines() if l.strip() and not l.startswith('#')]
+ds=[(l[0],l[1]) for l in p]
+print(len(ds),collections.Counter(t for k,t in ds))
+use=[x for _,_,*z in p for x in z]
+print('unassigned lex',*[x for x in lex if x not in use]);print('gram',*[x for x in g if x not in use and not (b=="7d" and x=="cnd-sg")])
+print('unknown',*[x for x in use if x not in lex+g+['concordar','discordar']])
+print('dups',*[k for k,n in collections.Counter(use).items() if n>1]);print('dose',[(x[0],len(x)-2) for x in p if not 6<=len(x)<=9])
+if (s/(b+'.add')).exists():
+ for j,a in enumerate((s/(b+'.add')).read_text().strip().split('\n\n')):
+  head=a.splitlines();anchor,lesson,*body=head;slug=lesson.split()[0]
+  introduced=[i for l in body if '|' in l and not l.startswith(('>','P ','D ','A|','R|','W|')) for i in l.split('|')[0].split()]
+  actual=''.join(l[0] for l in body if l.startswith(('P ','D ','A|','R|','W|')))
+  k,t,*g=p[j]
+  if k!=slug or t!=actual or set(g)!=set(introduced):print(slug,k,t,actual,'need',set(g)-set(introduced),'extra',set(introduced)-set(g))
+ print('through',j+1,slug)

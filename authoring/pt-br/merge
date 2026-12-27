@@ -1,0 +1,89 @@
+from pathlib import Path
+import sys,re
+S=Path(__file__).parent;root=S/'plus'
+vs='a1 a2 b1'.split()
+def get(x):return x.read_text().strip() if x.exists() else ''
+for typ,name in [('lex','lex'),('skill','skills')]:
+ orig=get(S/'initial'/name)
+ if typ=='skill':
+  lines=orig.splitlines()
+  for batch in ('7c','7d','7e','7f'):
+   if not (root/(batch+'.replace')).exists():continue
+   first_skill=get(root/(batch+'.skill')).split('|',1)[0]
+   if not any(x.startswith(first_skill+'|') for x in get(root/'b1.skill').splitlines()):continue
+   fixes={x.split('|')[0]:x for x in get(root/(batch+'.replace')).splitlines() if x}
+   lines=[fixes.pop(x.split('|')[0],x) for x in lines]
+   assert not fixes,fixes
+  for n,line in enumerate(lines):
+   k=line.split('|',1)[0]
+   if k=='anterior':lines[n]='anterior|construction|Marcar uma ação anterior a outra no passado|tinha <particípio>|usar tinha e um particípio invariável para indicar o que já havia acontecido com sujeito no singular|v -[aux]-> a; a < v; ! v -[nsubj]-> <PRON/NOUN, Number=Plur>|v=<VERB, VerbForm=Part, form_ends=do/to/so/go>;a=<AUX, surface=tinha>|a|Eu já tinha saído.|Eu já tinha comprado a passagem.|Eu tinha uma casa.;Elas tinha viajado de manhã.;Eles tinham saído.;Nós tínhamos viajado.;Ela tem trabalhado muito.;A passageira tinha comprada a passagem.'
+   if k=='ar-eu':lines[n]=line+';Eu peço café.;Eu saio cedo.;Eu abro a loja cedo.;Eu assisto ao jogo.'
+   if k in 'do da ao crase no na'.split():lines[n]=line.replace('; p < n|','; p << n|')
+   if k in 'art-o art-a um uma'.split():lines[n]=line.replace('; d < n|','; d << n|')
+  orig='\n'.join(lines)
+ additions='\n'.join(get(root/(v+'.'+typ)) for v in vs)
+ if typ=='lex':
+  orig=orig.replace('o técnico|','o técnico/técnica/técnicos/técnicas|').replace('de tamanho menor que o necessário','de tamanho reduzido em comparação com outros do mesmo tipo').replace('*azul|','*azul/azuis|').replace('a flor|','a flor/flores|').replace('o Brasil|','^Brasil|').replace('a história|','a história/histórias|').replace('o ano|','o ano/anos|').replace('o filho/filha|','o filho/filha/filhos/filhas|').replace('a irmã|','a irmã/irmãs|').replace('o irmão|','o irmão/irmãos|')
+  for a,b in [('^meu/minha|','^meu/minha/meus/minhas|'),('^seu/sua|','^seu/sua/seus/suas|')]:orig=orig.replace(a,b)
+ if typ=='lex':
+  orig=orig.replace('quem deve receber uma carta ou encomenda','quem deve receber uma carta, mensagem ou encomenda').replace('quem envia uma carta ou encomenda','quem envia uma carta, mensagem ou encomenda').replace('a foto|','a foto/fotos|').replace('a empresa|','a empresa/empresas|').replace('ato de tornar sem efeito uma reserva ou atividade','ato de tornar sem efeito uma reserva, uma assinatura ou outra combinação').replace('a data|','a data/datas|')
+  additions=additions.replace('quem deve receber uma carta ou encomenda','quem deve receber uma carta, mensagem ou encomenda').replace('quem envia uma carta ou encomenda','quem envia uma carta, mensagem ou encomenda').replace('a foto|','a foto/fotos|').replace('a empresa|','a empresa/empresas|')
+  for a in 'livro caderno caneta bolsa loja pacote presente hospede camisa sorvete casa rua escola estudante parte sala aula medico garfo carro carta caixa banco bairro telefone jogo pessoa resposta nome minuto hotel mascara carro ano cadeira quarto restaurante cliente onibus criança cama'.split():
+   if a in ['hotel','onibus','parte']:continue
+   orig=re.sub(r'(?m)^(o |a )('+a+r')\|',r'\1\2/\2s|',orig)
+  for a,b in [('o exame','o exame/exames'),('o braço','o braço/braços'),('a dor','a dor/dores'),('a reunião','a reunião/reuniões'),('o cartão','o cartão/cartões'),('a taxa','a taxa/taxas'),('o mês','o mês/meses'),('o aluno/aluna','o aluno/aluna/alunos/alunas'),('o professor/professora','o professor/professora/professores/professoras'),('a mão','a mão/mãos'),('o ônibus','o ônibus'),('o hotel','o hotel/hotéis'),('a chave','a chave/chaves'),('o caderno','o caderno/cadernos')]:
+   orig=orig.replace(a+'|',b+'|')
+ if typ=='lex':
+  for a,b in [('a televisão','a televisão/TV/TVs'),('a mensagem','a mensagem/mensagens'),('o horário','o horário/horários'),('a roupa','a roupa/roupas'),('a calça','a calça/calças'),('a senha','a senha/senhas'),('o sinal','o sinal/sinais'),('o filme','o filme/filmes'),('a garrafa','a garrafa/garrafas'),('o curso','o curso/cursos'),('o coração','o coração/corações'),('o livro','o livro/livros'),('o pai','o pai/pais'),('a palavra','a palavra/palavras'),('o litro','o litro/litros'),('a prova','a prova/provas'),('a festa','a festa/festas')]:
+   orig=orig.replace('\n'+a+'|','\n'+b+'|')
+   additions=additions.replace('\n'+a+'|','\n'+b+'|')
+  for a in ('aberto','fechado','barato','pequeno','caro','novo','vermelho','cansado','preocupado','tranquilo','sujo'):
+   pair='*'+a+'/'+a[:-1]+'a'
+   orig=orig.replace(pair+'|',pair+'/'+a+'s/'+a[:-1]+'as|')
+   additions=additions.replace(pair+'|',pair+'/'+a+'s/'+a[:-1]+'as|')
+  for a,b in [('grande','grandes'),('verde','verdes'),('feliz','felizes'),('forte','fortes')]:
+   orig=orig.replace('*'+a+'|','*'+a+'/'+b+'|')
+   additions=additions.replace('*'+a+'|','*'+a+'/'+b+'|')
+ if typ=='skill':
+  orig='\n'.join(x.replace('p=me;v=<VERB>','p=me;v=<VERB, Person!=1>').replace('Eu ajudo você.','Eu ajudo você.;Eu me chamo Ana.;Eu me levanto cedo.') if x.startswith('me-antes|') else x for x in orig.splitlines())
+ (S/name).write_text(orig+'\n'+additions.strip()+'\n')
+for v in vs:
+ blocs={b.split()[0]:b for b in get(S/'initial'/v).split('\n\n')}
+ for b in re.split(r'\n\s*\n',get(root/(v+'.edit'))):
+  if b:assert b.split()[0] in blocs,b
+  if b:blocs[b.split()[0]]=b
+ aug={}
+ for b in re.split(r'\n\s*\n',get(root/(v+'.add'))):
+  if not b:continue
+  after,body=b.split('\n',1)
+  assert after in blocs or any(t.split()[0]==after for vals in aug.values() for t in vals),after
+  aug.setdefault(after,[]).append(body)
+ def gather(b):
+  yield b
+  for child in aug.get(b.split()[0],[]):yield from gather(child)
+ target=[x for b in blocs.values() for x in gather(b)]
+ if v=='a2':
+  def place(k,before):
+   z=next(x for x in target if x.split()[0]==k);target.remove(z)
+   target.insert(next(i for i,x in enumerate(target) if x.split()[0]==before),z)
+  for name in ['aviso-do-grupo','botao-da-aula','microfone-da-sala','duplas-da-turma','ligacao-da-escola','pedido-do-aluno']:place(name,'nota')
+  for name,before in [('painel-da-escola','aviso-do-grupo'),('recado-trocado','quem-leu'),('duas-copias','pedido-do-aluno'),('falar-mais-claro','video-da-aula'),('cem-ou-mais','valores'),('dados-da-conta','saldo-da-conta'),('ficar-com-o-troco','saque'),('preco-da-assinatura','boleto'),('mais-uma-troca','na-promocao'),('nova-versao','antes-do-conserto'),('em-duas-vias','dados-da-conta'),('jantar-em-equipe','duas-coisas'),('ultima-etapa','na-panela'),('cadastro-na-loja','dez-por-cento'),('decisao-no-balcao','cadastro-na-loja'),('para-quem-ligar','recado'),('quem-pediu-a-foto','recado'),('foto-da-escola','recado-trocado'),('quando-liguei','nota')]:
+   if any(b.split()[0]==name for b in target):place(name,before)
+  if any(b.split()[0]=='andar-do-encontro' for b in target):place('andar-do-encontro','clube-de-leitura')
+  if any(b.split()[0]=='visita-a-escola' for b in target):
+   place('visita-a-escola','duas-copias')
+   place('buscar-certificado','quando-liguei')
+   place('equipe','voluntariado')
+   for x in ('a-lista-de-materiais','montar-o-cartaz','recado-trocado','quem-leu'):place(x,'dois-conjuntos')
+   place('arquivo-do-grupo','documentos-do-curso')
+  if any(b.split()[0]=='troca-de-tarefas' for b in target):place('faxina','troca-de-tarefas')
+  place('moradia','cem-ou-mais')
+  place('triagem','depois-da-consulta')
+  place('travessia','transporte')
+  place('bilheteria','parada-extra')
+  if any(b.split()[0]=='avisos-do-banco' for b in target):place('avisos-do-banco','no-caixa')
+  place('portaria','quando-falta-luz')
+ assert len(target)==len(blocs)+sum(map(len,aug.values()))
+ assert len({b.split()[0] for b in target})==len(target)
+ (S/v).write_text('\n\n'.join(target)+'\n')
+ print(v,len(target),'tasks')
