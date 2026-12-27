@@ -14,6 +14,7 @@ from openl2.courses.exercise_preview import (
     preview_vocab_pack_walkthrough,
     recall_opportunities,
     resolve_practice_segments_for_ref,
+    snap_segments_to_word_boundaries,
 )
 from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
@@ -1114,3 +1115,9 @@ def test_fixed_ending_must_belong_to_the_match(tmp_path, dependency, head, expec
     )
     opportunity, = recall_opportunities(exercise, ctx)
     assert opportunity.answer == expected
+
+
+def test_arabic_cloze_hides_attached_letters_and_vowel_marks_without_punctuation():
+    text = "سمح ليا، ما فْهمتش؟"
+    start = text.index("هم")
+    assert snap_segments_to_word_boundaries(text, [(start, start + 2)]) == [(text.index("ف"), len(text) - 1)]

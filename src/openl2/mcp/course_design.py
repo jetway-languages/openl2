@@ -7201,6 +7201,9 @@ def apply_set_listening_lesson(
 ) -> TaskMutationResponse:
     """Set a named Listening lesson with one or two explicitly cast speakers; preserve other lessons.
 
+    Aim for five minutes. Use about 15–30 seconds of audio for beginners and 30–60 for
+    intermediate or advanced learners. Choose complete, memorable utterances for dictation.
+    Mark context cues transcribe=false. Questions plus transcription targets must total 1–6.
     New lessons precede Perform/Role Play. Use this focused tool for listening authoring;
     broad task creation/replacement tools carry instructional and integrative material.
     """

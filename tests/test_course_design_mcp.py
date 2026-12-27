@@ -5953,6 +5953,17 @@ def test_material_review_transport_and_audit_use_same_markdown(mcp_server: FastM
         asyncio.run(manager.call_tool("render_course_material", {**arguments, "limit": 51}, context=None))
 
 
+def test_listening_budget_counts_both_tasks():
+    lesson = dict(type="listening", title="At the café", name="order",
+                  speakers=[dict(id="a", name="Alice", voice_gender="female")],
+                  cues=[dict(id=str(i), speaker="a", text="A coffee, please.") for i in range(6)],
+                  comprehension_questions=[dict(question="What drink?", reference_answer="Coffee")])
+    with pytest.raises(ValueError, match="combined"):
+        course_design.ListeningTaskLesson.model_validate(lesson)
+    lesson["cues"][0]["transcribe"] = False
+    assert course_design.ListeningTaskLesson.model_validate(lesson).cues[0].transcribe is False
+
+
 def test_set_listening_preserves_core_and_integrative_lesson(tmp_path: Path) -> None:
     make_valid_level(tmp_path)
     before = _task_document("cefr.a1.en.greet")["lessons"]

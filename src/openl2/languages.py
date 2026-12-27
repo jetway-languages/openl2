@@ -1,4 +1,5 @@
 LANGUAGE_NAMES = {
+    "ar-ma": "Moroccan Arabic (Darija)",
     "bn-bd": "Bengali",
     "da-dk": "Danish",
     "de": "German",
@@ -45,6 +46,7 @@ LANGUAGE_NAMES_REVERSED = {v: k for k, v in LANGUAGE_NAMES.items()}
 # an alias such as ``nl`` when Jetway's study variety is ``nl-nl``.
 CANONICAL_STUDY_LANGUAGE_CODES = frozenset(
     {
+        "ar-ma",
         "bn-bd",
         "da-dk",
         "de",

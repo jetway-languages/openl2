@@ -76,7 +76,7 @@ _STUTTER_RE = re.compile(
 )
 
 _NON_SPEECH_TAG_RE = re.compile(r"[\[\(][^\]\)]{1,30}[\]\)]")
-_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿäöüßÄÖÜ]+")
+_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿäöüßÄÖÜ\u0620-\u065F\u066E-\u06D3]+")
 _VOWEL_GROUP_RE = re.compile(r"[aeiouyàâäéèêëîïôöùûüæœáíóúñäöüß]+", re.IGNORECASE)
 _CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]")
 
@@ -269,14 +269,14 @@ def _is_target_language(
 
 
 def split_text_into_sentences(text: str) -> list[str]:
-    """Split clean prose (Latin or CJK) into sentences."""
+    """Split clean prose into sentences."""
     clean = re.sub(r"\s+", " ", (text or "").replace("\n", " ")).strip()
     if not clean:
         return []
     if _CJK_RE.search(clean):
         sents = [s.strip() for s in re.split(r"(?<=[。！？!?])\s*", clean) if len(s.strip()) >= 2]
         return sents or [clean]
-    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if len(s.strip()) >= 4]
+    sents = [s.strip() for s in re.split(r"(?<=[.!?؟])\s+", clean) if len(s.strip()) >= 4]
     return sents or [clean]
 
 
@@ -314,7 +314,7 @@ def reassemble_transcript_cues(
     total_words = 0
     is_cjk = base_lang in {"ja", "zh"}
     for i, (st, dur, txt) in enumerate(cleaned):
-        if i + 1 < len(cleaned) and not re.search(r"[.!?…,;:。！？、]$", txt):
+        if i + 1 < len(cleaned) and not re.search(r"[.!?؟…,،;؛:。！？、]$", txt):
             next_st, _next_dur, next_txt = cleaned[i + 1]
             gap = next_st - (st + dur)
             next_cap = bool(next_txt and next_txt[0].isupper())
@@ -343,7 +343,7 @@ def reassemble_transcript_cues(
 
     raw_spans: list[tuple[int, int, str]] = []
     start = 0
-    pattern = r"[。！？!?]+(?:\s*)" if is_cjk else r"[.!?]+(?:\s+|$)"
+    pattern = r"[。！？!?]+(?:\s*)" if is_cjk else r"[.!?؟]+(?:\s+|$)"
     for m in re.finditer(pattern, full):
         seg = full[start : m.end()].strip()
         if seg:
@@ -382,7 +382,7 @@ def reassemble_transcript_cues(
                     chunk = " ".join(words[i : i + 20])
                     if len(chunk) >= 8:
                         chunks.append((s_ts, max(s_ts, e_ts), chunk))
-            elif len(words) >= 3:
+            elif len(words) >= 3 or (base_lang == "ar" and _WORD_RE.search(seg)):
                 chunks.append((s_ts, max(s_ts, e_ts), seg))
         for st_sec, en_sec, ch in chunks:
             cand_sents += 1
@@ -397,6 +397,9 @@ def reassemble_transcript_cues(
 def _estimate_syllables(text: str, base_lang: str) -> int:
     clean = _NON_SPEECH_TAG_RE.sub("", text).strip()
     if not clean:
+        return 0
+    if base_lang == "ar":
+        # Unwritten short vowels make syllable counts unreliable. Use the word-rate path.
         return 0
     if base_lang in {"ja", "zh"}:
         return len(_CJK_RE.findall(clean))
@@ -580,7 +583,7 @@ def compute_listening_difficulty(
         wpm=round(wpm, 1) if wpm is not None else None,
         active_wpm=round(p50_wpm, 1) if not is_cjk else None,
         burst_p85_wpm=round(p85_wpm, 1) if not is_cjk else None,
-        syllables_per_sec=round(p50_sps, 2),
+        syllables_per_sec=round(p50_sps, 2) if p50_sps else None,
         pause_ratio=round(pause_ratio, 4),
         timing_reliable=timing_reliable,
         speech_rate_band=rate_band,

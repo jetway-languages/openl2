@@ -828,6 +828,7 @@ def test_listening_review_concepts_are_included_in_exported_task(tmp_path: Path)
     annotated_text: '[One](concept:one).'
   - id: name
     speaker: a
+    transcribe: false
     annotated_text: '[Alex](concept:Alex).'
 """)
     context = resolve_level_context(level_dir)
@@ -837,6 +838,7 @@ def test_listening_review_concepts_are_included_in_exported_task(tmp_path: Path)
     assert tasks[0]["lessons"][0]["concept_keys"] == [keys["hello"]]
     assert tasks[0]["lessons"][1]["concept_keys"] == [keys["hello"], keys["one"]]
     assert tasks[0]["lessons"][1]["listening"]["cues"][-1]["text"] == "Alex."
+    assert tasks[0]["lessons"][1]["listening"]["cues"][-1]["transcribe"] is False
     inventory = course_inventory_payload(compile_level_export(level_dir))
     assert any(concept["key"] == keys["Alex"] for concept in inventory["lexical_concepts"])
 
