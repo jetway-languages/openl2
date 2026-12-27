@@ -1139,6 +1139,112 @@ def _vou_with_clitic(tokens: list[AnalysisToken]) -> bool:
     return changed
 
 
+_OBJECT_PRONOUNS = {
+    "o": ("ele", "Masc", "Sing"), "a": ("ela", "Fem", "Sing"),
+    "os": ("eles", "Masc", "Plur"), "as": ("elas", "Fem", "Plur"),
+}
+_EU_OBJECT_PRESENT = {"conheço": "conhecer", "reconheço": "reconhecer", "vejo": "ver"}
+
+# Verbs that can take a direct object. A bare -ei or -i ending does not
+# distinguish a noun from a finite verb, nor an article from a pronoun.
+_EU_OBJECT_PAST = {
+    verb[:-2] + "ei": verb
+    for verb in (
+        "abandonar", "aceitar", "acompanhar", "ajudar", "apresentar", "avisar", "chamar",
+        "comprar", "confirmar", "convidar", "encontrar", "enviar", "escutar", "levar", "mandar",
+        "mostrar", "preparar", "procurar", "reservar", "separar", "usar", "visitar",
+    )
+}
+_EU_OBJECT_PAST.update({
+    verb[:-2] + "i": verb
+    for verb in (
+        "abrir", "atender", "conhecer", "defender", "devolver", "entender", "escrever", "ouvir",
+        "pedir", "receber", "reconhecer", "repetir", "resolver", "vender",
+    )
+})
+_EU_OBJECT_PAST.update({
+    "busquei": "buscar", "entreguei": "entregar", "fiz": "fazer", "li": "ler",
+    "investiguei": "investigar", "paguei": "pagar", "publiquei": "publicar",
+    "trouxe": "trazer", "vi": "ver",
+})
+
+
+def _eu_direct_object(tokens: list[AnalysisToken]) -> bool:
+    """Recover the object and finite head of Eu (não) as publiquei together."""
+    changed = False
+    for i in range(2, len(tokens)):
+        obj, action = tokens[i - 1], tokens[i]
+        features = _OBJECT_PRONOUNS.get(obj.text)
+        if not features or obj.head_start != action.start:
+            continue
+        past = _EU_OBJECT_PAST.get(action.text)
+        lemma = past or _EU_OBJECT_PRESENT.get(action.text)
+        if not lemma:
+            continue
+        negative = tokens[i - 2].text == "não"
+        if negative and (
+            i < 3 or tokens[i - 2].dependency != "advmod" or tokens[i - 2].head_start != action.start
+        ):
+            continue
+        subject_index = i - 3 if negative else i - 2
+        subject = tokens[subject_index]
+        if not (
+            subject.text.casefold() == "eu" and subject.pos == "PRON"
+            and subject.morphology.get("Person", "1") == "1"
+            and subject.morphology.get("Number", "Sing") == "Sing"
+            and obj.dependency in {"obj", "det", "case"}
+            and obj.pos in {"PRON", "DET", "ADP", "SCONJ"}
+            and action.pos in {"VERB", "NOUN", "PROPN", "X"}
+            and not any(
+                t is not subject and t.head_start == action.start
+                and t.dependency in {"nsubj", "nsubj:pass", "aux", "aux:pass", "cop"}
+                for t in tokens
+            )
+        ):
+            continue
+        if (
+            not negative and subject.dependency.casefold() == "root"
+            and action.head_start == subject.start and action.dependency in {"nmod", "nsubj"}
+            and action.pos in {"NOUN", "X"} and obj.dependency in {"det", "case"}
+        ):
+            # For short positive clauses the model sometimes makes Eu
+            # the head of a noun phrase. Only invert that exact subtree.
+            others = [j for j, t in enumerate(tokens) if j not in {i, subject_index} and t.head_start == subject.start]
+            if any(tokens[j].dependency != "punct" for j in others):
+                continue
+            for j in others:
+                tokens[j] = tokens[j].model_copy(update={"head_start": action.start})
+            tokens[subject_index] = subject.model_copy(update={"head_start": action.start, "dependency": "nsubj"})
+            action = action.model_copy(update={
+                "head_start": action.start if subject.head_start == subject.start else None,
+                "dependency": subject.dependency,
+            })
+        elif subject.dependency != "nsubj" or subject.head_start != action.start:
+            continue
+        pronoun, gender, number = features
+        direct = obj.model_copy(update={
+            "pos": "PRON", "lemma": pronoun, "dependency": "obj",
+            "morphology": {"Case": "Acc", "Gender": gender, "Number": number, "Person": "3", "PronType": "Prs"},
+        })
+        tense = "Past" if past else "Pres"
+        # Keep additional evidence such as aspect from an existing analysis
+        # of this finite verb. Never copy nominal features onto a verb.
+        morphology = action.morphology if (
+            action.pos == "VERB" and action.morphology.get("VerbForm") == "Fin"
+            and action.morphology.get("Tense") == tense
+        ) else {}
+        finite = action.model_copy(update={
+            "pos": "VERB", "lemma": lemma,
+            "morphology": {
+                **morphology, "Mood": "Ind", "Tense": tense, "VerbForm": "Fin", "Number": "Sing", "Person": "1",
+            },
+        })
+        if direct != obj or finite != tokens[i]:
+            tokens[i - 1], tokens[i] = direct, finite
+            changed = True
+    return changed
+
+
 def portuguese_interpretation(analysis: LinguisticAnalysis) -> LinguisticAnalysis:
     """Recover Portuguese readings supported by the parser's local syntax."""
     provider = analysis.analyzer
@@ -1173,6 +1279,7 @@ def portuguese_interpretation(analysis: LinguisticAnalysis) -> LinguisticAnalysi
         for token in analysis.tokens
     ]
     changed = any(left is not right for left, right in zip(tokens, analysis.tokens, strict=True))
+    changed |= _eu_direct_object(tokens)
     changed |= _first_person_complement(tokens)
     changed |= _vou_with_clitic(tokens)
     changed |= _attached_object_governors(tokens)

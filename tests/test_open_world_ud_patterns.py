@@ -2491,6 +2491,91 @@ def test_pronominal_citation_with_noun_subject_requires_a_pronominal_edge(person
     assert "lexical_span_mismatch" in errors()
 
 
+@pytest.mark.parametrize(("object_form", "pos", "dependency", "action", "lemma", "tense"), [
+    ("as", "DET", "det", "publiquei", "publicar", "Past"),
+    ("o", "DET", "obj", "conheço", "conhecer", "Pres"),
+    ("a", "ADP", "case", "convidei", "convidar", "Past"),
+    ("os", "PRON", "obj", "recebi", "receber", "Past"),
+])
+def test_portuguese_finite_direct_object_derives_a_pronoun_not_an_article(
+    object_form, pos, dependency, action, lemma, tense,
+):
+    raw = _pt_news_reading(f"Eu não {object_form} {action}", [
+        ("Eu", "eu", "PRON", {"Person": "1", "Number": "Sing"}, "nsubj", 3),
+        ("não", "não", "ADV", {}, "advmod", 3),
+        (object_form, "o", pos, {}, dependency, 3),
+        (action, action, "NOUN", {"Number": "Plur", "Gender": "Masc"}, "root", 3),
+    ])
+    reading = portuguese_interpretation(raw)
+    obj, verb = reading.tokens[2:]
+    assert (verb.pos, verb.lemma, verb.morphology["Tense"]) == ("VERB", lemma, tense)
+    assert (obj.pos, obj.dependency, obj.head_start) == ("PRON", "obj", verb.start)
+    assert obj.morphology["Case"] == "Acc"
+    assert obj.morphology["Number"] == ("Plur" if object_form.endswith("s") else "Sing")
+    assert obj.morphology["Gender"] == ("Fem" if object_form.startswith("a") else "Masc")
+    assert raw.tokens[2].pos == pos and raw.tokens[3].pos == "NOUN"
+    assert portuguese_interpretation(reading) is reading
+    raw.tokens[1].head_start = raw.tokens[0].start
+    assert portuguese_interpretation(raw).tokens[3].pos == "NOUN"
+    raw.tokens[1].head_start = raw.tokens[3].start
+    raw.tokens[2].head_start = raw.tokens[0].start
+    assert portuguese_interpretation(raw).tokens[3].pos == "NOUN"
+
+
+@pytest.mark.parametrize(("subject", "action", "expected"), [
+    ("Eu", "convidei", True), ("Eu", "vi", True),
+    ("Eu", "convide", False), ("Eu", "convideí", False), ("Eu", "jornalista", False),
+    ("Eu", "virei", False), ("Eu", "ajuda", False), ("Ela", "convidei", False),
+])
+def test_portuguese_clitic_inverted_root_requires_first_person_and_known_spelling(subject, action, expected):
+    raw = _pt_news_reading(f"{subject} a {action}", [
+        (subject, subject.lower(), "PRON", {"Person": "1" if subject == "Eu" else "3"}, "root", 0),
+        ("a", "a", "ADP", {}, "case", 2),
+        (action, action, "NOUN", {}, "nmod", 0),
+    ])
+    reading = portuguese_interpretation(raw)
+    if not expected:
+        assert reading is raw
+        return
+    actor, obj, verb = reading.tokens
+    assert actor.dependency == "nsubj" and actor.head_start == verb.start
+    assert obj.dependency == "obj" and obj.head_start == verb.start
+    assert verb.dependency.casefold() == "root" and verb.head_start in {verb.start, None}
+    assert portuguese_interpretation(reading) is reading
+    raw.tokens[2].head_start = raw.tokens[1].start
+    assert portuguese_interpretation(raw) is raw
+
+
+@pytest.mark.parametrize(("article", "noun"), [
+    ("a", "professora"), ("os", "vizinhos"), ("as", "imagens"), ("o", "aviso"),
+])
+def test_portuguese_object_repair_preserves_articles_after_verbs(article, noun):
+    raw = _pt_news_reading(f"Eu não vi {article} {noun}", [
+        ("Eu", "eu", "PRON", {"Person": "1"}, "nsubj", 2),
+        ("não", "não", "ADV", {}, "advmod", 2),
+        ("vi", "ver", "VERB", {"VerbForm": "Fin", "Tense": "Past", "Person": "1"}, "root", 2),
+        (article, "o", "DET", {"PronType": "Art"}, "det", 4),
+        (noun, noun, "NOUN", {
+            "Gender": "Fem" if article.startswith("a") else "Masc",
+            "Number": "Plur" if article.endswith("s") else "Sing",
+        }, "obj", 2),
+    ])
+    assert portuguese_interpretation(raw).tokens[3:] == raw.tokens[3:]
+
+
+def test_portuguese_object_repair_keeps_matching_accusative_and_aspect_evidence():
+    raw = _pt_news_reading("Eu as vi", [
+        ("Eu", "eu", "PRON", {"Person": "1"}, "nsubj", 2),
+        ("as", "elas", "PRON", {
+            "Case": "Acc", "Gender": "Fem", "Number": "Plur", "Person": "3", "PronType": "Prs",
+        }, "obj", 2),
+        ("vi", "ver", "VERB", {
+            "VerbForm": "Fin", "Tense": "Past", "Person": "1", "Number": "Sing", "Mood": "Ind", "Aspect": "Perf",
+        }, "root", 2),
+    ])
+    assert portuguese_interpretation(raw) is raw
+
+
 def test_portuguese_attached_object_in_evaluation_requires_a_copula():
     raw = _pt_news_reading("É importante ouvi-la", [
         ("É", "ser", "AUX", {"VerbForm": "Fin"}, "cop", 1),
