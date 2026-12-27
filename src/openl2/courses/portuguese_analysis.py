@@ -1,5 +1,7 @@
 """Derived readings for the Portuguese spaCy pipeline. Keep raw predictions intact."""
 
+from collections.abc import Sequence
+
 from .linguistic_analysis import AnalysisToken, LinguisticAnalysis
 
 # The Portuguese news model sometimes reconstructs a nonexistent infinitive
@@ -975,7 +977,7 @@ def _attached_infinitive_lemma(token: AnalysisToken) -> str | None:
     # after a modal. Never act on this spelling without a governing edge.
     if "-" not in token.text or (
         token.pos not in {"VERB", "ADV"}
-        and (token.pos not in {"NOUN", "PROPN", "PRON", "INTJ"} or not token.text.islower())
+        and (token.pos not in {"NOUN", "PROPN", "PRON", "INTJ", "ADJ", "SCONJ"} or not token.text.islower())
     ):
         return None
     stem, _, clitic = token.text.casefold().rpartition("-")
@@ -1021,6 +1023,9 @@ def _vou_with_attached_object(tokens: list[AnalysisToken], i: int) -> bool:
     return True
 
 
+_FIRST_PERSON_GOVERNORS = {"Posso": "poder", "Devo": "dever", "Preciso": "precisar", "Quero": "querer"}
+
+
 def _attached_object_governors(tokens: list[AnalysisToken]) -> bool:
     """Restore the finite head before forming the dependency index."""
     changed = False
@@ -1031,24 +1036,37 @@ def _attached_object_governors(tokens: list[AnalysisToken]) -> bool:
         if candidate.text.casefold() == "vou":
             changed |= _vou_with_attached_object(tokens, i)
             continue
-        modal = candidate.text in {"Posso", "Devo"} and candidate.pos in {"VERB", "PROPN", "PRON"}
+        lemma = _FIRST_PERSON_GOVERNORS.get(candidate.text)
+        modal = lemma and (
+            candidate.pos in {"VERB", "PROPN", "PRON"}
+            or (candidate.text == "Preciso" and candidate.pos == "NOUN")
+        )
+        if modal and any(
+            t.head_start == candidate.start and t.dependency in {"det", "case", "cop", "amod"}
+            for t in tokens if t is not action
+        ):
+            continue
+        if modal and any(
+            t.head_start == action.start and t.dependency in {"nsubj", "nsubj:pass", "mark", "case", "aux", "cop"}
+            for t in tokens if t is not candidate
+        ):
+            continue
         if (
             modal
             and candidate.dependency == "nsubj" and candidate.head_start == action.start
             and action.dependency.casefold() == "root"
-            and not any(t.head_start == action.start and t.dependency in {"aux", "mark"} for t in tokens)
         ):
             # In Posso levá-la? the model sometimes calls Posso a proper
             # name and levá-la the finite root. Preserve the other edges.
-            lemma = "poder" if candidate.text == "Posso" else "dever"
             dependency = action.dependency
             head = candidate.start if action.head_start == action.start else None
             tokens[i] = action.model_copy(update={"dependency": "xcomp", "head_start": candidate.start})
         elif (
             modal and candidate.dependency.casefold() == "root" and action.head_start == candidate.start
-            and action.dependency in {"xcomp", "obj", "nsubj", "flat:name"}
+            and (action.dependency in {"xcomp", "obj", "nsubj", "flat:name"}
+                 or (candidate.text == "Preciso" and action.dependency in {"nmod", "amod"})
+                 or (action.dependency == "advmod" and candidate.morphology.get("VerbForm") == "Fin"))
         ):
-            lemma = "poder" if candidate.text == "Posso" else "dever"
             dependency, head = candidate.dependency, candidate.head_start
             if action.dependency != "xcomp":
                 tokens[i] = action.model_copy(update={"dependency": "xcomp"})
@@ -1062,13 +1080,20 @@ def _attached_object_governors(tokens: list[AnalysisToken]) -> bool:
             changed = True
             continue
         elif (
-            i >= 2 and action.dependency == "xcomp" and action.head_start == candidate.start
+            i >= 2 and action.head_start == candidate.start
+            and (action.dependency in {"xcomp", "obj", "ccomp", "obl"}
+                 or (action.dependency in {"advmod", "csubj"} and action.morphology.get("VerbForm") == "Inf"))
             and candidate.text.casefold() in {"preciso", "pretendo"} and candidate.pos in {"VERB", "ADJ"}
             and tokens[i - 2].text.casefold() == "eu" and tokens[i - 2].dependency == "nsubj"
             and tokens[i - 2].head_start == candidate.start
+            and not any(t.head_start == candidate.start and t.dependency == "cop" for t in tokens)
+            and not any(t.head_start == action.start and t.dependency in {"nsubj", "case", "mark"} for t in tokens)
         ):
             lemma = "precisar" if candidate.text.casefold() == "preciso" else "pretender"
             dependency, head = candidate.dependency, candidate.head_start
+            if action.dependency != "xcomp":
+                tokens[i] = action.model_copy(update={"dependency": "xcomp"})
+                changed = True
         else:
             continue
         finite = candidate.model_copy(update={
@@ -1079,6 +1104,24 @@ def _attached_object_governors(tokens: list[AnalysisToken]) -> bool:
             tokens[i - 1] = finite
             changed = True
     return changed
+
+
+def _ter_que_governs(
+    token: AnalysisToken, parent: AnalysisToken | None, dependents: Sequence[AnalysisToken],
+) -> bool:
+    """Accept both analyses of ter que, requiring que on this infinitive."""
+    marker = next((t for t in dependents if t.dependency == "mark" and t.text.casefold() == "que"
+                   and t.pos == "SCONJ" and t.end < token.start), None)
+    if not marker:
+        return False
+    if token.dependency == "ccomp" and parent and parent.lemma == "ter":
+        if any(t.dependency in {"nsubj", "nsubj:pass"} for t in dependents):
+            return False
+        verb = parent
+    else:
+        verb = next((t for t in dependents if t.dependency == "aux" and t.lemma == "ter"), None)
+    return bool(verb and verb.pos in {"AUX", "VERB"} and verb.morphology.get("VerbForm") == "Fin"
+                and verb.end < marker.start)
 
 
 def _infinitive_with_object(
@@ -1102,9 +1145,10 @@ def _infinitive_with_object(
         and any(t.dependency == "mark" and t.text.casefold() == "como" and parent.end < t.start < token.start
                 for t in children.get(token.start, ()))
     )
-    if not (governed or evaluation or indirect) and not any(
+    dependents = children.get(token.start, ())
+    if not (governed or evaluation or indirect or _ter_que_governs(token, parent, dependents)) and not any(
         t.dependency == "aux" and t.pos == "AUX" and t.lemma == "ir" and t.end < token.start
-        and t.morphology.get("VerbForm") == "Fin" for t in children.get(token.start, ())
+        and t.morphology.get("VerbForm") == "Fin" for t in dependents
     ):
         return token
     if token.pos == "VERB" and token.lemma == lemma and token.morphology == {"VerbForm": "Inf"}:

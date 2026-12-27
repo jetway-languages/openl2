@@ -2372,6 +2372,11 @@ def test_portuguese_attached_object_after_ir_rejects_wrong_spelling(word, expect
     ("Devem", "VERB", "dever", "levá-los", None),
     ("Devo", "PROPN", "dever", "enviar-la", None),
     ("Posso", "PROPN", "poder", "fazê-lo", "fazer"),
+    ("Preciso", "NOUN", "precisar", "devolvê-lo", "devolver"),
+    ("Preciso", "PROPN", "precisar", "pagá-la", "pagar"),
+    ("Preciso", "PROPN", "precisar", "devolver-lo", None),
+    ("Quero", "VERB", "querer", "abri-lo", "abrir"),
+    ("Livro", "NOUN", "livro", "devolvê-lo", None),
 ])
 def test_portuguese_modal_misparsed_as_subject_before_attached_object(form, pos, lemma, action, target):
     raw = _pt_news_reading(f"{form} {action}", [
@@ -2394,6 +2399,9 @@ def test_portuguese_modal_misparsed_as_subject_before_attached_object(form, pos,
 @pytest.mark.parametrize(("governor", "pos", "dep", "action", "lemma"), [
     ("preciso", "ADJ", "xcomp", "vê-lo", "ver"),
     ("preciso", "VERB", "xcomp", "ouvi-la", "ouvir"),
+    ("preciso", "ADJ", "obj", "amá-los", "amar"),
+    ("preciso", "ADJ", "ccomp", "explicá-lo", "explicar"),
+    ("preciso", "ADJ", "csubj", "propô-las", "propor"),
     ("pretendo", "VERB", "xcomp", "enviá-las", "enviar"),
 ])
 def test_portuguese_infinitive_after_eu_with_predictable_modal(governor, pos, dep, action, lemma):
@@ -2572,6 +2580,53 @@ def test_portuguese_object_repair_keeps_matching_accusative_and_aspect_evidence(
         ("vi", "ver", "VERB", {
             "VerbForm": "Fin", "Tense": "Past", "Person": "1", "Number": "Sing", "Mood": "Ind", "Aspect": "Perf",
         }, "root", 2),
+    ])
+    assert portuguese_interpretation(raw) is raw
+
+
+@pytest.mark.parametrize("embedded", [False, True])
+@pytest.mark.parametrize(("governor", "marker", "word", "target"), [
+    ("ter", "que", "recebê-los", "receber"), ("ter", "que", "ouvi-la", "ouvir"),
+    ("ter", "que", "receber-los", None), ("ter", "quando", "ouvi-la", None),
+    ("haver", "que", "ouvi-la", None),
+])
+def test_portuguese_obligation_with_attached_object_needs_ter_and_que(embedded, governor, marker, word, target):
+    head = 0 if embedded else 2
+    form = "Tenho" if governor == "ter" else "Hei"
+    raw = _pt_news_reading(f"{form} {marker} {word}", [
+        (form, governor, "AUX", {"VerbForm": "Fin"}, "root" if embedded else "aux", head),
+        (marker, marker, "SCONJ", {}, "mark", 2),
+        (word, word, "VERB", {"VerbForm": "Fin"}, "ccomp" if embedded else "root", head),
+    ])
+    reading = portuguese_interpretation(raw)
+    if target is None:
+        assert reading is raw
+        return
+    assert reading.tokens[2].lemma == target
+    assert reading.tokens[2].morphology == {"VerbForm": "Inf"}
+    assert reading.tokens[:2] == raw.tokens[:2]
+    assert portuguese_interpretation(reading) is reading
+    raw.tokens[1].head_start = raw.tokens[0].start
+    assert portuguese_interpretation(raw) is raw
+    raw.tokens[1].head_start = raw.tokens[2].start
+    raw.tokens[0].morphology = {"VerbForm": "Inf"}
+    assert portuguese_interpretation(raw) is raw
+
+
+@pytest.mark.parametrize(("head", "relation"), [(1, "det"), (1, "cop"), (2, "nsubj"), (2, "case")])
+def test_portuguese_attached_object_does_not_override_a_competing_edge(head, relation):
+    raw = _pt_news_reading("O Preciso devolvê-lo", [
+        ("O", "o", "DET", {}, relation, head),
+        ("Preciso", "preciso", "NOUN", {}, "nsubj", 2),
+        ("devolvê-lo", "devolvê-lo", "VERB", {"VerbForm": "Fin"}, "root", 2),
+    ])
+    assert portuguese_interpretation(raw) is raw
+
+
+def test_portuguese_attached_object_preserves_separate_roots():
+    raw = _pt_news_reading("Devo usá-las", [
+        ("Devo", "dever", "VERB", {"VerbForm": "Fin"}, "root", 0),
+        ("usá-las", "usá-las", "NOUN", {}, "root", 1),
     ])
     assert portuguese_interpretation(raw) is raw
 
