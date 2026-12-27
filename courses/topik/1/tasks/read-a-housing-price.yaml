@@ -1,0 +1,113 @@
+task: topik.1.ko-kr.read-a-housing-price
+outcome: correct a missing zero in an apartment price using Korean units for large numbers
+level_outcome_refs:
+- shopping
+- comprehension
+lessons:
+- type: core
+  title: 천만 원이에요? 일억 원이에요?
+  concepts:
+  - ko-ten-million
+  - ko-hundred-million
+  - ko-zero
+  - ko-more-formal
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - ko-ten-million
+    - ko-hundred-million
+    id: model-ten-million
+    explanation: '`천만` is ten million and `억` is one hundred million. Read the number in groups of four digits from the right. `일억 원` has a 1 followed by eight zeros.'
+    annotated_text: '[천만](concept:ko-ten-million) [[원](concept:ko-won)이 [아니](concept:ko-be-not)에요](concept:ko-negative). [일](concept:ko-one)[억](concept:ko-hundred-million) [[원](concept:ko-won)이에요](concept:ko-copula).'
+  - type: utterance
+    id: review-2
+    annotated_text: '[천만](concept:ko-ten-million) [[원](concept:ko-won)이에요](concept:ko-copula)? [일](concept:ko-one)[억](concept:ko-hundred-million) [[원](concept:ko-won)이에요](concept:ko-copula)?'
+  - type: utterance
+    id: review-3
+    annotated_text: '[일](concept:ko-one)[억](concept:ko-hundred-million) [[원](concept:ko-won)은](concept:ko-topic) [너무](concept:ko-too) [[비싸](concept:ko-expensive)요](concept:ko-describe).'
+  - type: presentation
+    presentation_concepts:
+    - ko-zero
+    - ko-more-formal
+    id: model-zero
+    explanation: When checking how many zeros are written, use `영` for the digit zero. Before a description `보다` can mean more, especially in careful speech. The comparison particle you already know sticks to a noun.
+    annotated_text: '[[영](concept:ko-zero)이](concept:ko-subject) [몇](concept:ko-how-many) [[개](concept:ko-count)예요](concept:ko-copula)? [[가격](concept:ko-price)이](concept:ko-subject) [보다](concept:ko-more-formal) [[높](concept:ko-high)아요](concept:ko-describe).'
+  - type: utterance
+    id: review-5
+    annotated_text: '[[영](concept:ko-zero)이](concept:ko-subject) [여덟](concept:ko-eight-native) [[개](concept:ko-count)예요](concept:ko-copula).'
+  - type: utterance
+    id: review-6
+    annotated_text: '[이](concept:ko-this) [[방](concept:ko-room)이](concept:ko-subject) [보다](concept:ko-more-formal) [[조용해](concept:ko-quiet)요](concept:ko-ha).'
+  - type: utterance
+    id: transfer-1
+    annotated_text: '[백만](concept:ko-million) [[원](concept:ko-won)은](concept:ko-topic) [[영](concept:ko-zero)이](concept:ko-subject) [몇](concept:ko-how-many) [[개](concept:ko-count)입니까](concept:ko-formal-question)?'
+  - type: utterance
+    id: transfer-2
+    annotated_text: '[우리](concept:ko-our) [[집](concept:ko-home)이](concept:ko-subject) [보다](concept:ko-more-formal) [[넓](concept:ko-spacious)어요](concept:ko-describe). [[월세](concept:ko-rent)는](concept:ko-topic) [더](concept:ko-more) [[싸](concept:ko-cheap)요](concept:ko-describe).'
+  - type: utterance
+    id: transfer-3
+    annotated_text: '[이](concept:ko-this) [[집](concept:ko-home)은](concept:ko-topic) [천만](concept:ko-ten-million) [원](concept:ko-won) [더](concept:ko-more) [[비싸](concept:ko-expensive)요](concept:ko-describe).'
+- type: reading
+  name: reading-read-a-housing-price
+  title: 아파트 두 곳
+  instructions: Compare the amounts in two listings. Pay attention to the groups of four zeros.
+  passage:
+    annotated_text: '[서울](concept:ko-seoul)  [역](concept:ko-station) [앞](concept:ko-front) [아파트](concept:ko-apartment)  [이](concept:ko-two)[억](concept:ko-hundred-million) [원](concept:ko-won)
+
+      [인천](concept:ko-incheon)  [공원](concept:ko-park) [옆](concept:ko-beside) [아파트](concept:ko-apartment)  [일](concept:ko-one)[억](concept:ko-hundred-million) [원](concept:ko-won)'
+    concept_occurrences: []
+  questions:
+  - question_language: target
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    id: item-1
+    question:
+      annotated_text: '[인천](concept:ko-incheon) [[아파트](concept:ko-apartment)는](concept:ko-topic) [[얼마](concept:ko-how-much)예요](concept:ko-copula)?'
+      concept_occurrences: []
+    reference_answer:
+      text: ₩100,000,000
+      concept_occurrences: []
+    choices:
+    - text: ₩10,000,000
+      concept_occurrences: []
+    - text: ₩100,000,000
+      concept_occurrences: []
+    - text: ₩20,000,000
+      concept_occurrences: []
+    - text: ₩200,000,000
+      concept_occurrences: []
+  - question_language: target
+    response_format: multiple_choice
+    id: item-2
+    question:
+      annotated_text: '[어느](concept:ko-which) [[아파트](concept:ko-apartment)가](concept:ko-subject) [더](concept:ko-more) [[비싸](concept:ko-expensive)요](concept:ko-describe)?'
+      concept_occurrences: []
+    reference_answer:
+      annotated_text: '[역](concept:ko-station) [앞](concept:ko-front) [아파트](concept:ko-apartment)'
+      concept_occurrences: []
+    choices:
+    - annotated_text: '[공원](concept:ko-park) [옆](concept:ko-beside) [아파트](concept:ko-apartment)'
+      concept_occurrences: []
+    - annotated_text: '[역](concept:ko-station) [앞](concept:ko-front) [아파트](concept:ko-apartment)'
+      concept_occurrences: []
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: 집값 확인
+    setting: Your friend has seen an advert listing an apartment price of one hundred million won. A zero was lost when they copied it. Tell them the listed price, then agree to see a second home because it is quieter.
+    turns:
+    - role: partner
+      annotated_text: '[아파트](concept:ko-apartment) [[값](concept:ko-cost)이](concept:ko-subject) [천만](concept:ko-ten-million) [[원](concept:ko-won)이에요](concept:ko-copula)?'
+    - role: learner
+      expect_annotated_text: '[아니요](concept:ko-no), [일](concept:ko-one)[억](concept:ko-hundred-million) [[원](concept:ko-won)이에요](concept:ko-copula).'
+    - role: partner
+      annotated_text: '[[영](concept:ko-zero)이](concept:ko-subject) [일곱](concept:ko-seven-native) [[개](concept:ko-count)예요](concept:ko-copula)?'
+    - role: learner
+      expect_annotated_text: '[아니요](concept:ko-no), [여덟](concept:ko-eight-native) [[개](concept:ko-count)예요](concept:ko-copula).'
+    - role: partner
+      annotated_text: '[그럼](concept:ko-then) [이](concept:ko-this) [[집](concept:ko-home)도](concept:ko-also) [[볼](concept:ko-see)까요](concept:ko-suggest)?'
+    - role: learner
+      expect_annotated_text: '[네](concept:ko-yes), [이](concept:ko-this) [[집](concept:ko-home)이](concept:ko-subject) [보다](concept:ko-more-formal) [[조용해](concept:ko-quiet)요](concept:ko-ha).'

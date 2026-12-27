@@ -120,7 +120,7 @@ def candidate_definition(ref: str, catalog: ConceptCatalog) -> AnnotationCandida
         text=entry.get("concept", ""),
         kind=entry.get("kind", ""),
         pos=entry.get("concept_pos", ""),
-        sense=entry.get("concept_sense", ""),
+        sense=entry.get("concept_sense") or "",
         skill=entry.get("skill", ""),
         skill_type=entry.get("skill_type", ""),
         skill_description=entry.get("skill_description", ""),
@@ -329,12 +329,18 @@ def annotation_gaps(
     occurrences = tuple(concept_occurrences)
     if not any(isinstance(node, AnnotationNode) for node in nodes) and not occurrences:
         return []  # Completely unannotated material has its own closure diagnostic.
+    text = render_nodes(nodes)
+    # Literal candidates, by definition, include at least one letter.
+    ranges = [
+        (a, b) for a, b in _uncovered_ranges(nodes, catalog, occurrences)
+        if any(char.isalpha() for char in text[a:b])
+    ]
+    if not ranges:
+        return []
     pattern, candidates = _literal_annotation_candidates(
         tuple((str(entry.get("concept") or "").strip(), ref) for ref, entry in catalog.items())
     )
-    text = render_nodes(nodes)
     email_ranges = [match.span() for match in re.finditer(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+", text)]
-    ranges = list(_uncovered_ranges(nodes, catalog, occurrences))
     occurrence_starts: dict[str, list[int]] = {}
     gaps = []
     # Match within each uncovered range: a longer phrase crossing an annotation

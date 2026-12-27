@@ -84,7 +84,8 @@ def render_course_material(
     analysis_store = AnalysisStore(workspace.course_dir)
     catalog = build_context_concept_catalog(focus_context)
     levels = list(workspace.level_names) if level.strip().lower() in {"all", "course"} else [workspace.focus]
-    items: list[MaterialReviewItem] = []
+    page: list[MaterialReviewItem] = []
+    total = 0
     matched_tasks = 0
     for level_name in levels:
         sources = LevelRepository(workspace.level(level_name).level_dir).load_level_tasks(required=False).tasks
@@ -92,14 +93,9 @@ def render_course_material(
             if task_id and task_id not in {source.task_id, source.task_id.rsplit(".", 1)[-1]}:
                 continue
             matched_tasks += 1
-            core_exercises = [ex for ls in source.document.lessons if ls.type == "core" for ex in ls.exercises]
-            preview_ctx = build_exercise_preview_context(
-                [{"ref": c.ref} for c in source.document.concepts],
-                core_exercises,
-                inventory=inventory,
-                analysis_store=analysis_store,
-                level=level_name, task_id=source.task_id,
-            )
+            # Count matches across the whole level. Build the full task context
+            # only if this page actually shows one of its core exercises.
+            preview_ctx = None
             for lesson in source.document.lessons:
                 lesson_key = f"{lesson.type}:{lesson.name}" if lesson.type in {"listening", "video", "writing", "reading"} else lesson.type
                 if lesson.type == "core":
@@ -107,7 +103,18 @@ def render_course_material(
                         key = exercise.id or f"legacy:{lesson_key}:{index}"
                         if exercise_id and key != exercise_id:
                             continue
-                        items.append(MaterialReviewItem(
+                        total += 1
+                        if total <= offset or len(page) == limit:
+                            continue
+                        if preview_ctx is None:
+                            preview_ctx = build_exercise_preview_context(
+                                [{"ref": c.ref} for c in source.document.concepts],
+                                [ex for ls in source.document.lessons if ls.type == "core" for ex in ls.exercises],
+                                inventory=inventory,
+                                analysis_store=analysis_store,
+                                level=level_name, task_id=source.task_id,
+                            )
+                        page.append(MaterialReviewItem(
                             level=level_name, task_id=source.task_id, lesson=lesson_key,
                             exercise_id=key, lesson_introduction=lesson.introduction,
                             markdown=preview_exercise(exercise, context=preview_ctx).markdown(key),
@@ -123,9 +130,12 @@ def render_course_material(
                             ]) if exercise.type == "presentation" else None,
                         ))
                 elif not exercise_id:
+                    total += 1
+                    if total <= offset or len(page) == limit:
+                        continue
                     review = preview_integrative_lesson(lesson)
                     assert review is not None
-                    items.append(MaterialReviewItem(
+                    page.append(MaterialReviewItem(
                         level=level_name, task_id=source.task_id, lesson=lesson_key,
                         markdown=review.markdown(lesson_key),
                     ))
@@ -133,11 +143,10 @@ def render_course_material(
         raise KeyError(f"Unknown task {task_id!r}")
     if task_id and matched_tasks > 1:
         raise ValueError(f"Task {task_id!r} is ambiguous; specify its level or full ID")
-    if exercise_id and not items:
+    if exercise_id and not total:
         raise KeyError(f"Unknown exercise {exercise_id!r} in task {task_id!r}")
-    page = items[offset:offset + limit]
     return MaterialReviewResponse(
         course=context["course"], track=context["track"], levels=levels, boundary=REVIEW_BOUNDARY,
-        items=page, total=len(items), offset=offset, limit=limit, returned=len(page),
-        next_offset=offset + len(page) if offset + len(page) < len(items) else None,
+        items=page, total=total, offset=offset, limit=limit, returned=len(page),
+        next_offset=offset + len(page) if offset + len(page) < total else None,
     )

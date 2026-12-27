@@ -128,6 +128,44 @@ def _write_mini_library(root: Path, lang: str = "de", version: str = "1.0.0", pr
     return lib
 
 
+def test_library_validation_batches_examples_in_configured_spacy_runtime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    library = _write_mini_library(tmp_path, lang="ko-kr", provider="spacy")
+    manifest = library / "library.yaml"
+    data = yaml.safe_load(manifest.read_text())
+    data["analyzer"]["model"] = "ko_core_news_sm"
+    manifest.write_text(yaml.safe_dump(data))
+    shard = library / "skills" / "syntax.yaml"
+    payload = yaml.safe_load(shard.read_text())
+    concept = payload["concept_sets"][0]["concepts"][0]
+    concept["pattern"] = "verb -[obj]-> obj; obj << verb"
+    concept["examples"] = {"matches": ["밥을 먹어요.", "책을 읽어요."], "near_misses": ["먹어요."]}
+    shard.write_text(yaml.safe_dump(payload))
+    calls = []
+    python = tmp_path / "other-python"
+    monkeypatch.setenv("OPENL2_SPACY_PYTHON", str(python))
+
+    def analyze(texts, *, python, model):
+        calls.append((texts, python, model))
+        result = []
+        for text in texts:
+            *obj, head = text.split()
+            start = text.index(head)
+            tokens = []
+            if obj:
+                tokens.append(AnalysisToken(text=obj[0], start=0, end=len(obj[0]), pos="NOUN", dependency="obj", head_start=start))
+            tokens.append(AnalysisToken(text=head, start=start, end=len(text), pos="VERB", dependency="root", head_start=start))
+            result.append(LinguisticAnalysis(text=text, tokens=tokens))
+        return result
+
+    monkeypatch.setattr("openl2.courses.analyzers.spacy_analyses", analyze)
+    runner = CliRunner()
+    assert runner.invoke(app, ["library", "validate", str(library)]).exit_code == 0
+    assert not calls
+    result = runner.invoke(app, ["library", "validate", str(library), "--run-examples"])
+    assert result.exit_code == 0, result.output
+    assert calls == [(["밥을 먹어요.", "책을 읽어요.", "먹어요."], python, "ko_core_news_sm")]
+
+
 def test_load_and_validate_library_globs_and_collisions(tmp_path: Path) -> None:
     lib = _write_mini_library(tmp_path)
     files = library_concept_files(lib)

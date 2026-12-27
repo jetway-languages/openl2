@@ -24,7 +24,7 @@ from openl2.courses.exports.compiler import compile_level_export, compile_task_e
 from openl2.courses.exports.introduction import IntroductionOrigin, resolve_task_introduction_units
 from openl2.courses.exports.models import CompiledLevel, CompiledTask
 from openl2.courses.frameworks import get_framework
-from openl2.courses.inventory_models import CourseConceptReferenceResolver, concept_definition_hash
+from openl2.courses.inventory_models import CourseConceptReferenceResolver, concept_definition_hash, normalize_identity_part
 from openl2.courses.lesson_planning import compile_lesson_schedule, lesson_annotation_refs, prior_teaching_by_lesson
 from openl2.courses.proficiency_scale import get_framework_scale
 from openl2.courses.repository import LevelRepository
@@ -459,6 +459,22 @@ def course_inventory_payload(context: LevelContext | CompiledLevel) -> dict[str,
             for vp in LevelRepository(vp_order_dir).load_level_vocab_packs(required=False).packs:
                 for c in vp.document.concepts:
                     seed_keys.add(normalize_course_concept_ref(c.ref).removeprefix("concept:"))
+        # Readiness requires a same-form meaning for an orthography target.
+        # Keep that cue even when the course teaches only the written form.
+        # A course-selected sense already suffices for a homograph.
+        missing_meanings = {
+            normalize_identity_part(c.text) for c in inventory.concepts
+            if c.kind == "orthography" and c.key in seed_keys
+        }
+        if missing_meanings:
+            missing_meanings.difference_update(
+                normalize_identity_part(c.text) for c in inventory.concepts
+                if c.kind == "lexical" and c.key in seed_keys
+            )
+            seed_keys.update(
+                c.key for c in inventory.concepts
+                if c.kind == "lexical" and normalize_identity_part(c.text) in missing_meanings
+            )
         realizes_by_key = {
             f"{skill.key}.{concept.key}": concept.realizes_concept
             for skill in inventory.skills
@@ -1056,6 +1072,7 @@ def _compile_task_lesson_payload(
             "listening": {
                 "speakers": [speaker.model_dump() for speaker in lesson.speakers],
                 "cues": [{"id": cue.id, "speaker": cue.speaker,
+                    **({} if cue.transcribe else {"transcribe": False}),
                     "text": cue.text if cue.annotated_text is None else resolve_task_material_text_fields(cue.text, cue.annotated_text, context="listening cue").plain_text}
                     for cue in lesson.cues],
                 "comprehension_questions": [question.model_dump() for question in lesson.comprehension_questions],

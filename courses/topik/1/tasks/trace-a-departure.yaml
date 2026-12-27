@@ -1,0 +1,105 @@
+task: topik.1.ko-kr.trace-a-departure
+outcome: tell a friend where a train leaves from and where it goes
+level_outcome_refs:
+- travel
+lessons:
+- type: core
+  title: 서울역에서 출발해요.
+  concepts:
+  - ko-train
+  - ko-departure
+  - ko-ha
+  - ko-origin
+  - ko-incheon
+  - ko-arrival
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - ko-train
+    - ko-departure
+    - ko-ha
+    id: model-train
+    explanation: A `기차` is a train. `출발` means departure. Add `하다` to form the action `출발하다`. Change 하다 to `해요` to say it leaves. Use the same change with other action nouns.
+    annotated_text: '[[기차](concept:ko-train)가](concept:ko-subject) [[출발](concept:ko-departure)해요](concept:ko-ha).'
+  - type: utterance
+    id: review-2
+    annotated_text: '[[기차](concept:ko-train)가](concept:ko-subject) [지금](concept:ko-now) [[출발](concept:ko-departure)해요](concept:ko-ha)?'
+  - type: utterance
+    id: review-3
+    annotated_text: '[[기차](concept:ko-train)가](concept:ko-subject) [지금](concept:ko-now) [[출발](concept:ko-departure)해요](concept:ko-ha).'
+  - type: presentation
+    presentation_concepts:
+    - ko-origin
+    - ko-incheon
+    id: model-origin
+    explanation: For a departure, put `에서` on the starting place. It can also mark where you do something. Listen for `출발해요` to tell the two apart. `인천` is Incheon.
+    annotated_text: '[[인천](concept:ko-incheon)에서](concept:ko-origin) [[출발](concept:ko-departure)해요](concept:ko-ha).'
+  - type: utterance
+    id: review-5
+    annotated_text: '[[서울](concept:ko-seoul)[역](concept:ko-station)에서](concept:ko-origin) [[출발](concept:ko-departure)해요](concept:ko-ha).'
+  - type: utterance
+    id: review-6
+    annotated_text: '[[기차](concept:ko-train)가](concept:ko-subject) [[인천](concept:ko-incheon)에서](concept:ko-origin) [[출발](concept:ko-departure)해요](concept:ko-ha)?'
+  - type: presentation
+    presentation_concepts:
+    - ko-arrival
+    id: model-arrival
+    explanation: For arrival use `도착`. With `도착해요`, put `에` on the place you reach.
+    annotated_text: '[[부산](concept:ko-busan)에](concept:ko-to) [[도착](concept:ko-arrival)해요](concept:ko-ha).'
+  - type: utterance
+    id: review-8
+    annotated_text: '[지금](concept:ko-now) [[도착](concept:ko-arrival)해요](concept:ko-ha)?'
+  - type: utterance
+    id: review-9
+    annotated_text: '[[기차](concept:ko-train)가](concept:ko-subject) [[서울](concept:ko-seoul)에](concept:ko-to) [[도착](concept:ko-arrival)해요](concept:ko-ha).'
+  - type: utterance
+    id: transfer-1
+    annotated_text: '[[저](concept:ko-i)는](concept:ko-topic) [[인천](concept:ko-incheon)에서](concept:ko-at) [[기차](concept:ko-train)를](concept:ko-object) [[타](concept:ko-ride)요](concept:ko-polite).'
+  - type: utterance
+    id: transfer-2
+    annotated_text: '[[인천](concept:ko-incheon)에서](concept:ko-at) [[버스](concept:ko-bus)를](concept:ko-object) [[타](concept:ko-ride)요](concept:ko-polite)?'
+- type: listening
+  name: message-trace-a-departure
+  title: 기차 안내
+  introduction: You are waiting to travel to Incheon. Check whether to get on this train.
+  speakers:
+  - id: voice
+    name: 수진
+    voice_gender: female
+  cues:
+  - id: cue-1
+    speaker: voice
+    annotated_text: '[[기차](concept:ko-train)가](concept:ko-subject) [[부산](concept:ko-busan)에서](concept:ko-origin) [[출발](concept:ko-departure)해요](concept:ko-ha). [[서울](concept:ko-seoul)에](concept:ko-to) [[도착](concept:ko-arrival)해요](concept:ko-ha). [[인천](concept:ko-incheon)에](concept:ko-to) [[가](concept:ko-go)요](concept:ko-polite)? [그럼](concept:ko-then) [[버스](concept:ko-bus)를](concept:ko-object) [[타](concept:ko-ride)세요](concept:ko-guide).'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    question: Which city is this train’s destination?
+    reference_answer: 서울
+    choices:
+    - 인천
+    - 부산
+    - 서울
+  - question_language: instruction
+    response_format: multiple_choice
+    question: Which vehicle is recommended for your journey?
+    reference_answer: 버스
+    choices:
+    - 버스
+    - 기차
+    - 택시
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: 기차 여행
+    setting: Your train to Busan leaves from Seoul Station. Your friend is waiting at the wrong station. Give the route.
+    turns:
+    - role: partner
+      annotated_text: '[지금](concept:ko-now) [[인천](concept:ko-incheon)[역](concept:ko-station)에](concept:ko-located) [[있](concept:ko-exist)어요](concept:ko-describe). [[기차](concept:ko-train)가](concept:ko-subject) [[여기](concept:ko-here)에서](concept:ko-origin) [[출발](concept:ko-departure)해요](concept:ko-ha)?'
+    - role: learner
+      expect_annotated_text: '[아니요](concept:ko-no), [[서울](concept:ko-seoul)[역](concept:ko-station)에서](concept:ko-origin) [[출발](concept:ko-departure)해요](concept:ko-ha).'
+    - role: partner
+      annotated_text: '[[어디](concept:ko-where)에](concept:ko-to) [[도착](concept:ko-arrival)해요](concept:ko-ha)?'
+    - role: learner
+      expect_annotated_text: '[[부산](concept:ko-busan)에](concept:ko-to) [[도착](concept:ko-arrival)해요](concept:ko-ha).'

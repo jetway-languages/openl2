@@ -122,6 +122,7 @@ def derivation_issues(context, sources, prior_refs, *, task_ids=None, _teaching_
     for source in sources:
         if task_ids is not None and source.task_id not in task_ids:
             continue
+        task_start = len(issues)
         payload = task_document_payload(source.document)
         for lesson, lesson_payload in zip(source.document.lessons, payload["lessons"], strict=True):
             plan = plans[source.task_id].lesson(lesson_address(source, lesson).key)
@@ -228,18 +229,21 @@ def derivation_issues(context, sources, prior_refs, *, task_ids=None, _teaching_
             # Generated teaching has no mandatory authored exercise. Its own
             # failure must still block validation, even if later recall passes.
             exercises = {exercise_source_key(source, exercise): exercise for exercise in getattr(lesson, "exercises", ())}
+            existing = {
+                (issue.rule, issue.message, issue.details.get("exercise_id"))
+                for issue in issues[task_start:] if issue.details.get("task_id") == source.task_id
+            }
             for step in plan.steps:
                 exercise = exercises.get(step.unit.source_key)
                 exercise_id = exercise.id if exercise else None
                 for error in step.issues:
                     rule = "task-derivation-" + error.code
-                    if any(issue.rule == rule and issue.message == error.message
-                           and issue.details.get("task_id") == source.task_id
-                           and issue.details.get("exercise_id") == exercise_id for issue in issues):
+                    if (rule, error.message, exercise_id) in existing:
                         continue
                     issues.append(ValidationIssue(Severity.ERROR, rule, str(source.path),
                         f"Introduction {step.unit.source_key}: {error.message}",
                         details={"task_id": source.task_id, "lesson_type": lesson.type,
                                  "exercise_id": exercise_id, "concept_refs": list(step.unit.introduced_refs),
                                  "text_preview": step.unit.text}, level=context.level))
+                    existing.add((rule, issues[-1].message, exercise_id))
     return issues

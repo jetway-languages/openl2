@@ -483,6 +483,17 @@ def _render_analyzed_text_section(
     unmatched_spans = {(t.start, t.end): t for t in report.unmatched_tokens}
     later_spans_default = {(t.start, t.end): t for t in report.later_level_tokens}
     poly_spans = {(t.start, t.end): t for t in report.polysemous_tokens}
+    # A Korean surface such as 수 can be a lexical noun at one position
+    # and a grammatical element at another. Prefer position-specific evidence.
+    words = {w.start: w for w in report.derived_words}
+    endings = {w.start: w for w in report.word_endings}
+    lexical = {m.start: m.concept_ref for m in report.lexical_occurrences}
+    unresolved: dict[int, list[str]] = defaultdict(list)
+    for item in report.ambiguous_skills:
+        choices = [_resolve_ref_meta(ref, meta) for ref in item.candidate_refs]
+        for tok in analysis.tokens:
+            if item.start <= tok.start < item.end:
+                unresolved[tok.start].extend(choice.get("sense") or choice.get("skill_name") or choice["text"] for choice in choices)
 
     # For each token span, compute earliest level where it is prepared across level_reports
     token_intro_level: dict[tuple[int, int], str] = {}
@@ -559,7 +570,10 @@ def _render_analyzed_text_section(
             tok_id_counter += 1
             intro_lv = token_intro_level.get(span_key, "")
             lv_idx = level_rank.get(intro_lv, -1)
-            lex_info = lex_by_lemma.get((lemma or surface).lower()) or lex_by_lemma.get(surface.lower())
+            if report.lexical_occurrences:
+                lex_info = _resolve_ref_meta(lexical[tok.start], meta) if tok.start in lexical and span_key not in poly_spans else None
+            else:
+                lex_info = lex_by_lemma.get((lemma or surface).lower()) or lex_by_lemma.get(surface.lower())
             pop: dict[str, Any] = {
                 "surface": surface,
                 "lemma": lemma or surface,
@@ -572,16 +586,25 @@ def _render_analyzed_text_section(
                 "chunks": chunks_by_span.get(span_key, []),
                 "candidates": [],
             }
+            if word := words.get(tok.start):
+                pop["derivation"] = f"{text[word.start:word.base_end]} + -{word.suffix} → {word.citation}"
+            if ending := endings.get(tok.start):
+                pop["ending"] = f"{ending.form} · {ending.tag}"
+            if tok.start in unresolved:
+                pop["unresolved"] = unresolved[tok.start]
             if span_key in unmatched_spans:
                 status = "unmatched"
                 cls = "tok tok-unmatched"
                 pop["status"] = "outside"
             elif span_key in poly_spans:
                 status = "poly"
-                cands = [
-                    _resolve_ref_meta(r, meta)["text"]
-                    for r in poly_spans[span_key].candidate_refs[:5]
-                ]
+                cands = []
+                for ref in poly_spans[span_key].candidate_refs[:5]:
+                    option = _resolve_ref_meta(ref, meta)
+                    label = option["text"]
+                    if report.lexical_occurrences and option.get("sense"):
+                        label += f" · {option['sense']}"
+                    cands.append(label)
                 cls = f"tok tok-lv-{lv_idx % 6}" if (default_view == "by-level" and lv_idx >= 0) else "tok tok-poly"
                 pop["status"] = "polysemous"
                 pop["candidates"] = cands
@@ -647,6 +670,14 @@ def _render_analyzed_text_section(
           : `Lemma: <strong>${{esc(d.lemma)}}</strong>`;
         html += `<div class="tok-pop-meta">${{conceptLine}}</div>`;
         if (d.sense) html += `<div class="tok-pop-sense">${{esc(d.sense)}}</div>`;
+        if (d.ending) html += `<div class="tok-pop-meta">Final form · ${{esc(d.ending)}}</div>`;
+        if (d.derivation) {{
+          html += `<div class="tok-pop-sec"><div class="tok-pop-sec-title">Recognized base</div>${{esc(d.derivation)}}</div>`;
+        }}
+        if (d.unresolved) {{
+          const uses = d.unresolved.map(esc).join(' · ');
+          html += `<div class="tok-pop-sec"><div class="tok-pop-sec-title">Unresolved grammar</div>${{uses}}</div>`;
+        }}
         if (d.chunks && d.chunks.length) {{
           html += `<div class="tok-pop-sec"><div class="tok-pop-sec-title">Expression</div><div>${{d.chunks.map(esc).join(', ')}}</div></div>`;
         }}
@@ -860,6 +891,12 @@ def render_analysis_report_html(
 ) -> str:
     """Render a self-contained HTML breakdown of a ``PassageAnalysisReport``."""
     meta = _build_concept_metadata(inventory, library_lookup)
+    if report.ambiguous_skills and inventory is not None:
+        for skill in inventory.skills:
+            for concept in skill.concepts:
+                ref = f"concept:{skill.key}.{concept.key}"
+                if ref not in meta:
+                    meta[ref] = {**_resolve_ref_meta(ref, meta), "sense": concept.sense or skill.name}
     effective_view = default_view or (
         report.level if (report.level and not level_reports) else ("by-level" if level_reports else "checkpoint")
     )

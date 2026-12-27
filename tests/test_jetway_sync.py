@@ -1,4 +1,5 @@
 from pathlib import Path
+from types import SimpleNamespace
 import json
 
 import yaml
@@ -17,6 +18,7 @@ from openl2.courses.audit_checks import (
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
+from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.task_material_text import collect_annotations, parse_annotated_text, render_nodes
 from openl2.courses.workspace import CourseWorkspace
 from openl2.plugins.jetway.sync import (
@@ -372,6 +374,35 @@ def test_support_only_sets_sync_definitions_without_course_membership(tmp_path: 
     support_set = next(concept_set for concept_set in payload["concept_sets"] if concept_set["name"] == "Context verbs")
     assert support_set["support_only"] is True
     assert all(concept.get("phrase") != "finish" for concept in collect_level_concepts(context))
+
+
+def test_library_export_keeps_meanings_for_targeted_written_forms(tmp_path: Path) -> None:
+    source = CourseInventoryAuthoringSource.model_validate({
+        "course": "demo",
+        "language": "ko-kr",
+        "stable_ids": True,
+        "concept_sets": [
+            {"name": "Spelling", "kind": "orthography", "concepts": [
+                {"id": "read-cucumber", "text": "오이"},
+                {"id": "read-apple", "text": "사과"},
+                {"id": "read-pear", "text": "배"},
+            ]},
+            {"name": "Words", "kind": "lexical", "concepts": [
+                {"id": "cucumber", "text": "오이", "sense": "길쭉하고 푸른 채소", "pos": "noun"},
+                {"id": "apple", "text": "사과", "sense": "사과나무의 열매", "pos": "noun"},
+                {"id": "apology", "text": "사과", "sense": "잘못한 일에 대해 용서를 빎", "pos": "noun"},
+                {"id": "pear", "text": "배", "sense": "배나무의 열매", "pos": "noun"},
+            ]},
+        ],
+    })
+    targets = {"concept:read-cucumber": "1", "concept:read-apple": "1", "concept:apple": "1"}
+    inventory = source.compile().model_copy(update={"concept_levels": targets})
+    ctx = SimpleNamespace(target_inventory=inventory, level_dir=tmp_path, level="1")
+    payload = course_inventory_payload(ctx)
+    assert {item["key"] for item in payload["orthography_concepts"]} == {"read-cucumber", "read-apple"}
+    assert {item["key"] for item in payload["lexical_concepts"]} == {"cucumber", "apple"}
+    assert all(item["sense"] and item["definition_hash"] for item in payload["lexical_concepts"])
+    assert "concept:cucumber" not in inventory.concept_levels
 
 
 def test_target_inventory_serializes_only_explicit_orthography_concepts(tmp_path: Path) -> None:
@@ -823,6 +854,7 @@ def test_listening_review_concepts_are_included_in_exported_task(tmp_path: Path)
     annotated_text: '[Hello](concept:hello).'
   - id: number
     speaker: a
+    transcribe: false
     annotated_text: '[One](concept:one).'
   - id: name
     speaker: a
@@ -834,7 +866,9 @@ def test_listening_review_concepts_are_included_in_exported_task(tmp_path: Path)
     assert tasks[0]["concept_keys"] == [keys["hello"], keys["one"]]
     assert tasks[0]["lessons"][0]["concept_keys"] == [keys["hello"]]
     assert tasks[0]["lessons"][1]["concept_keys"] == [keys["hello"], keys["one"]]
-    assert tasks[0]["lessons"][1]["listening"]["cues"][-1]["text"] == "Alex."
+    cues = tasks[0]["lessons"][1]["listening"]["cues"]
+    assert [cue["text"] for cue in cues] == ["Hello.", "One.", "Alex."]
+    assert [cue.get("transcribe", True) for cue in cues] == [True, False, True]
     inventory = course_inventory_payload(compile_level_export(level_dir))
     assert any(concept["key"] == keys["Alex"] for concept in inventory["lexical_concepts"])
 

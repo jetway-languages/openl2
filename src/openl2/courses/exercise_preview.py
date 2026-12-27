@@ -936,7 +936,7 @@ def preview_integrative_lesson(lesson: TaskLesson) -> ExercisePreview | None:
         fields = [PreviewField(label="Assignment", text=lesson.prompt, source_path="prompt")]
         if lesson.introduction:
             fields.insert(0, PreviewField(label="Introduction", text=lesson.introduction, source_path="introduction"))
-        fields.extend(PreviewField(label=f"Support ({block.id})", text=_plain(block.text, block.annotated_text),
+        fields.extend(PreviewField(label=f"{'Source' if block.is_source else 'Support'} ({block.id})", text=_plain(block.text, block.annotated_text),
             source_path=f"support_blocks.{index}.text") for index, block in enumerate(lesson.support_blocks))
         return ExercisePreview(title="Writing", fields=fields)
     if lesson.type == "video":
@@ -952,6 +952,11 @@ def preview_integrative_lesson(lesson: TaskLesson) -> ExercisePreview | None:
     if lesson.type == "listening":
         speakers = {speaker.id: speaker for speaker in lesson.speakers}
         fields = [PreviewField(label="Introduction", text=lesson.introduction, source_path="introduction")] if lesson.introduction else []
+        if any(not cue.transcribe for cue in lesson.cues):
+            fields.append(PreviewField(
+                label="Transcription", text=", ".join(cue.id for cue in lesson.cues if cue.transcribe) or "None",
+                audience="reviewer", source_path="cues",
+            ))
         fields.extend(PreviewField(label=f"{speakers[cue.speaker].name} ({speakers[cue.speaker].voice_gender} voice)",
             text=_plain(cue.text, cue.annotated_text), source_path=f"cues.{i}.text") for i, cue in enumerate(lesson.cues))
         for i, question in enumerate(lesson.comprehension_questions):
@@ -1507,6 +1512,8 @@ def preview_vocab_pack_walkthrough(
     ]
     if targets:
         sections.append(_format_surface_coverage_section(targets, pack.exercises, context))
+    if pack.introduction:
+        sections.append(f"**Introduction:** {_markdown_text(pack.introduction)}")
     for index, exercise in enumerate(pack.exercises):
         ref = exercise.id or f"legacy:vocab_pack:{index}"
         sections.append(preview_exercise(exercise, context=context).markdown(ref))

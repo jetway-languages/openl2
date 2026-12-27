@@ -35,6 +35,7 @@ from .inventory_layout import plan_level_migration, teaching_placements
 from .inventory_storage import load_inventory
 from .issues import Severity, ValidationIssue, sort_issues
 from .lesson_planning import prior_level_target_refs
+from .libraries import is_library_dir, library_concept_files, load_library, validate_library
 from .linguistic_analysis import LinguisticAnalysis
 from .linguistic_coverage import LinguisticCoverage, split_linguistic_coverage
 from .operations import MigrateLevelInventoryOp, MoveInventoryConceptsOp, SetExerciseSourceOp
@@ -761,8 +762,6 @@ def validate_command(
     if not path.exists() or not path.is_dir():
         typer.echo(f"Path is not a directory: {path}")
         raise typer.Exit(2)
-
-    from .libraries import is_library_dir, library_concept_files, validate_library
 
     if is_library_dir(path):
         manifest, lib_issues = validate_library(path)
@@ -1676,6 +1675,14 @@ def analyze_text_command(
         typer.echo("Unmatched tokens: " + ", ".join(t.text for t in report.unmatched_tokens))
     if report.polysemous_tokens:
         typer.echo("Polysemous tokens: " + ", ".join(f"{t.text} ({len(t.candidate_refs)})" for t in report.polysemous_tokens))
+    for word in report.derived_words:
+        base = report.text[word.start:word.base_end]
+        typer.echo(f"  {word.text} → {word.citation} ({word.pos}) · recognized base {base} + -{word.suffix}")
+    if report.ambiguous_skills:
+        senses = {f"concept:{s.key}.{c.key}": c.sense or s.name for s in inventory.skills for c in s.concepts}
+        for unresolved in report.ambiguous_skills:
+            choices = " / ".join(senses.get(ref, ref) for ref in unresolved.candidate_refs)
+            typer.echo(f"  {unresolved.text} [{unresolved.start}, {unresolved.end}) · unresolved grammar ({choices})")
     for edge in report.unexplained_core_edges:
         typer.echo(f"  - {edge.message}")
 
@@ -1696,7 +1703,6 @@ def analyze_passages_command(
 ) -> None:
     """Analyze a file or directory of passages against a course or language library and print coverage & gap stats."""
     from .analyzers import get_analyzer
-    from .libraries import is_library_dir, load_library
 
     passages = load_passages_from_path(passages_path)
     if not passages:
@@ -2024,15 +2030,7 @@ def library_validate_command(
     library_dir: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True, help="Language library directory containing library.yaml"),
     run_examples: bool = typer.Option(False, "--run-examples", help="Run inline skill examples (matches/near_misses) using the library's analyzer"),
 ) -> None:
-    from .analyzers import get_analyzer
-    from .libraries import load_library_manifest, validate_library
-
-    analyze_fn = None
-    if run_examples:
-        manifest_for_analyzer = load_library_manifest(library_dir)
-        batch_analyzer = get_analyzer(manifest_for_analyzer.language, manifest_for_analyzer.analyzer)
-        analyze_fn = lambda sentence: batch_analyzer([sentence])[0]
-    manifest, issues = validate_library(library_dir, analyze_fn=analyze_fn)
+    manifest, issues = validate_library(library_dir, run_examples=run_examples)
     errors = [i for i in issues if i.severity == Severity.ERROR]
     warnings = [i for i in issues if i.severity == Severity.WARN]
     for issue in issues:

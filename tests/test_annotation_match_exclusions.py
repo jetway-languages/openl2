@@ -65,6 +65,19 @@ def reviews(level: Path):
     return inspect_annotation_matches(resolve_level_context(level))
 
 
+def test_orthography_match_has_no_lexical_sense():
+    unit = AnnotationReviewUnit(
+        source=AnnotationSource(task_id=TASK, lesson_type="core", exercise_id="name", field="text"),
+        content=ReviewText(role="learner", field="text", annotated_text="미나 [씨](concept:title)"),
+        surrounding_text=[],
+    )
+    catalog = {"concept:name": {"concept": "미나", "kind": "orthography", "concept_sense": None}}
+    match, = find_annotation_matches(unit, catalog)
+    assert match.candidate.kind == "orthography"
+    assert match.candidate.sense == ""
+    assert (match.start, match.end) == (0, 2)
+
+
 def apply(level: Path, review=None):
     item = review or reviews(level)[0]
     op = ApplyAnnotationMatchExclusionOp(

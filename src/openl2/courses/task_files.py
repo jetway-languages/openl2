@@ -373,6 +373,10 @@ class ListeningCue(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     id: str = Field(min_length=1, max_length=100)
     speaker: str = Field(min_length=1, max_length=100)
+    transcribe: bool = Field(
+        default=True, exclude_if=lambda value: value,
+        description="Set false to play this line as context without a dictation prompt.",
+    )
     text: str | None = None
     annotated_text: str | None = None
     concept_occurrences: list[ConceptOccurrence] = Field(default_factory=list)
@@ -500,6 +504,10 @@ class WritingSupportBlock(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     id: str = Field(min_length=1, max_length=100)
+    is_source: bool = Field(
+        default=False, exclude_if=lambda value: not value,
+        description="True for information the writer must interpret, as distinct from wording to imitate.",
+    )
     text: str | None = None
     annotated_text: str | None = None
     concept_occurrences: list[ConceptOccurrence] = Field(default_factory=list)
@@ -583,6 +591,8 @@ class ListeningTaskLesson(BaseModel):
             raise ValueError("Listening speaker and cue IDs must be unique")
         if {cue.speaker for cue in self.cues} != set(speakers):
             raise ValueError("Every cue must reference a declared speaker and every speaker must speak")
+        if not self.comprehension_questions and not any(cue.transcribe for cue in self.cues):
+            raise ValueError("Listening requires a comprehension question or a cue for transcription")
         if sum(len(cue.text if cue.annotated_text is None else resolve_task_material_text_fields(cue.text, cue.annotated_text, context="listening cue").plain_text) for cue in self.cues) > 6000:
             raise ValueError("Listening script must be at most 6000 characters")
         return self
@@ -679,6 +689,27 @@ class TaskDocument(BaseModel):
     @property
     def practice_lesson(self) -> PerformTaskLesson | RolePlayTaskLesson | None:
         return next((lesson for lesson in self.lessons if lesson.type in {"perform", "role_play"}), None)
+
+    @property
+    def evidence_channels(self) -> set[str]:
+        """Observable response opportunities. Check meaning and supplied answers in the walkthrough."""
+        channels = set()
+        for lesson in self.lessons:
+            if lesson.type == "reading" and lesson.questions:
+                channels.add("reading")
+            elif lesson.type == "listening" and lesson.comprehension_questions:
+                channels.add("listening")
+            elif lesson.type == "writing":
+                channels.add("writing")
+                if any(block.is_source for block in lesson.support_blocks):
+                    channels.add("read_to_write")
+            elif lesson.type in {"perform", "role_play"}:
+                scene = lesson.scenario if lesson.type == "perform" else lesson.role_play.example_scenario
+                if any(turn.role == "learner" and (turn.expect or turn.expect_annotated_text) for turn in scene.turns):
+                    channels.add("interaction")
+                    if lesson.modalities == ["listening_speaking"]:
+                        channels.add("speaking")
+        return channels
 
     @property
     def concepts(self) -> list[TaskConceptDeclaration]:

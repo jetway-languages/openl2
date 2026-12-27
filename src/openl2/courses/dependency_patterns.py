@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from functools import lru_cache
 from graphlib import CycleError, TopologicalSorter
@@ -12,6 +12,7 @@ from graphlib import CycleError, TopologicalSorter
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .korean_syntax import bound_edges as korean_bound_edges, lexical_edges as korean_lexical_edges
 from .ud_enrichment import (
     UD_PERIPHERAL_RELATIONS,
     dependency_children,
@@ -470,6 +471,7 @@ def match_dependencies(
     language="en",
     provider_members: Mapping[str, set[str]] | None = None,
     lexical_features: Mapping[str, Mapping[str, str]] | None = None,
+    supports: Callable[[object, DependencyMatch], bool] | None = None,
 ):
     """Return each distinct use supported by the fillers in this reading.
 
@@ -496,12 +498,27 @@ def match_dependencies(
                 lexical_features=lexical_features,
             ):
                 matches.append(match.model_copy(update={"matched_pattern": branch}))
+        # Only a valid longer reading may displace a shorter one. For example,
+        # a branch spanning two sentences must not hide the local 에 in
+        # 벽에 있는 안내문이 보여요? 끝에 뭐가 있어요?
+        if supports is not None:
+            matches = [m for m in matches if supports(definition, m)]
         # Drop any branch match whose bound token spans are a strict subset of a fuller branch match.
         spans_list = [frozenset((b.start, b.end) for b in m.bindings) for m in matches]
+        # A noun may be an intervening word in another match for the
+        # same particle. A context role there cannot replace its own
+        # practice role (바닥에 옷도 많고 식탁에 책도 많아요).
+        focus = [
+            frozenset((b.start, b.end) for b in m.bindings if b.role in definition.practice)
+            for m in matches
+        ] if supports is not None else None
         return [
             m
             for i, m in enumerate(matches)
-            if not any(i != j and spans_list[i] < spans_list[j] for j in range(len(matches)))
+            if not any(
+                i != j and spans_list[i] < spans_list[j] and (focus is None or focus[i] <= focus[j])
+                for j in range(len(matches))
+            )
         ]
     if analysis is None:
         return []
@@ -846,6 +863,8 @@ def match_dependencies(
         bindings.pop(role, None)
 
     search(0)
+    if supports is not None:
+        return [m for m in matches if supports(definition, m)]
     return matches
 
 
@@ -1150,12 +1169,16 @@ def dependency_coverage_issues(
     lexical_spans: frozenset[tuple[int, int]] | set[tuple[int, int]] = frozenset(),
     explicit_det_spans: frozenset[tuple[int, int]] | set[tuple[int, int]] = frozenset(),
     baseline_edges: tuple = (),
+    occurrences: frozenset[tuple[int, int, str]] | set[tuple[int, int, str]] = frozenset(),
 ):
     """Check core UD edges between teaching units; fixed phrases own internal edges."""
     if not analysis or not analysis.tokens:
         yield "dependency_analysis_missing", "Supply linguistic analysis with dependency heads and labels.", None, None
         return
     covered = set()
+    if getattr(getattr(graph, "inventory", None), "language", "").split("-")[0] == "ko":
+        covered.update(korean_bound_edges(analysis, matches, graph))
+        covered.update(korean_lexical_edges(analysis, graph, occurrences))
     for structure in structures:
         heads = {b.role: b.head_start for b in structure.bindings}
         covered.update(

@@ -1,0 +1,1369 @@
+concept_sets:
+- name: 이동 목적 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 이동 목적 말하기
+    description: 목적을 나타내는 행동에 으러나 러를 붙인 다음 이동 동사를 쓴다.
+  concepts:
+  - id: ko-purpose
+    text: -으러/러
+    sense: 목적을 나타내는 행동에 으러나 러를 붙인 다음 이동 동사를 쓴다.
+    pattern: first << second
+    practice:
+    - first
+    examples:
+      matches:
+      - 책을 사러 가요.
+      - 밥을 먹으러 가요.
+      - 친구를 만나러 갑니다.
+      near_misses:
+      - 밥을 먹고 가요.
+      - 책을 사려고 해요.
+      - 여러 가게가 있어요.
+      - 일부러 왔어요.
+    explicit_annotation_required: true
+    first: <VERB|ADJ|AUX|SCONJ|CCONJ|NOUN, form_regex=/^.+러$/, form_regex!=/^여러|일부러$/>
+    second: <VERB|ADJ|AUX, form_regex=/^(가|갑|갈|갔|간|오|옵|온|올|와|왔|다니|나가|들어가).*$/, form_regex!=/^가게.*|가족.*$/>
+- name: 두 행동 나열하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 두 행동 나열하기
+    description: 첫 동작의 어간에 고를 붙여 두 동작을 나열한다.
+  concepts:
+  - id: ko-sequence
+    text: -고
+    sense: 첫 동작의 어간에 고를 붙여 두 동작을 나열한다.
+    pattern: first << second
+    practice:
+    - first
+    examples:
+      matches:
+      - 장을 보고 요리했어요.
+      - 밥을 먹고 자요.
+      - 손을 씻고 밥을 먹어요.
+      - 부엌을 청소하고 쉬었어요.
+      near_misses:
+      - 밥을 먹고 싶어요.
+      - 밥을 먹고 있어요.
+      - 밥을 먹어요.
+      - 읽으려고 샀어요.
+      - 어머니가 책을 읽고 계세요.
+      - 그리고 집에 갔어요.
+      - 친구들하고 같이 공부해요.
+    explicit_annotation_required: true
+    first: <VERB|ADJ|AUX|SCONJ|CCONJ|NOUN, form_regex=/^.+고$/, lemma_regex=/^.+[+]고$/, form_regex!=/^(.*(려고|라고|다고|자고|냐고)|(.*(씨|님|동생|형|누나|언니|오빠|가족|할머니|할아버지|어머니|아버지|학생|사람|남편|아내|친구|아이|손님|딸|개|명|선생|직원|고양이|강아지|동료|선배|후배|부모)들?|나|저|너|우리|누구|민수|유미|수진|미나|유나|민준)하고)$/>
+    second: <VERB|ADJ|AUX, form_regex!=/^(싶|있|계시|계세|계십).*$/>
+- name: 원인과 결과 잇기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 원인과 결과 잇기
+    description: 상태나 사건에 아서나 어서를 붙여 뒤에 오는 결과의 원인을 밝힌다.
+  concepts:
+  - id: ko-cause
+    text: -아서/어서/해서
+    sense: 상태나 사건에 아서나 어서를 붙여 뒤에 오는 결과의 원인을 밝힌다.
+    pattern: first << second
+    practice:
+    - first
+    examples:
+      matches:
+      - 아파서 쉬었어요.
+      - 비가 와서 못 갔어요.
+      - 배가 고파서 밥을 먹어요.
+      near_misses:
+      - 집에 가서 잤어요.
+      - 은행을 지나서 오른쪽으로 가세요.
+      - 바쁘지만 만나요.
+      - 어서 오세요.
+      - 그래서 집에 가요.
+      - 친구한테서 편지를 받았어요.
+      - 학생에게서 연락이 왔어요.
+      - 읽으면서 걸어요.
+      - 의자에 앉아서 쉬어요.
+      - 신청서를 쓰세요.
+      - 독서 모임에 갔어요.
+    explicit_annotation_required: true
+    first: <VERB|ADJ|AUX|SCONJ|CCONJ|NOUN, form_regex=/^.+서$/, form_regex!=/^(어서|그래서|독서|도서|순서|문서|.*(면서|고서|에서|께서|에게서|한테서|로서|가서|만나서|사서|열어서|지나서|앉아서|들어와서|나와서|돌아와서|만들어서|위해서|보고서|설명서|신청서|증명서|안내서|교과서|계획서))$/>
+    second: <VERB|ADJ|AUX>
+- name: 한 사건 안의 두 동작 잇기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 한 사건 안의 두 동작 잇기
+    description: 먼저 한 동작의 결과나 장소에서 다음 동작이 이어짐을 나타낸다.
+  concepts:
+  - id: ko-then-there
+    text: -아서/어서/해서
+    sense: 먼저 한 동작의 결과나 장소에서 다음 동작이 이어짐을 나타낸다.
+    pattern: first << second
+    practice:
+    - first
+    examples:
+      matches:
+      - 집에 가서 잤어요.
+      - 친구를 만나서 밥을 먹어요.
+      - 은행을 지나서 오른쪽으로 가세요.
+      near_misses:
+      - 아파서 쉬었어요.
+      - 친구를 만나고 싶어요.
+    explicit_annotation_required: true
+    first: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*(가|돌아와|들어와|나와|만나|사|열어|앉아|만들어|지나)서$/>
+    second: <VERB|ADJ|AUX>
+- name: 두 사실 대조하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 두 사실 대조하기
+    description: 첫 사실에 지만을 붙여 예상과 다른 사실을 이어 말한다.
+  concepts:
+  - id: ko-contrast
+    text: -지만
+    sense: 첫 사실에 지만을 붙여 예상과 다른 사실을 이어 말한다.
+    pattern: first << second
+    practice:
+    - first
+    examples:
+      matches:
+      - 비싸지만 맛있어요.
+      - 멀지만 자주 가요.
+      - 일하지만 자주 만나요.
+      near_misses:
+      - 비싸서 안 사요.
+      - 싸고 맛있어요.
+      - 하지만 우리는 시간이 있어요.
+      - 그렇지만 내일은 괜찮아요.
+    explicit_annotation_required: true
+    first: <VERB|ADJ|AUX|SCONJ|CCONJ|ADV, form_regex=/^.+지만$/, form_regex!=/^하지만|그렇지만$/>
+    second: <VERB|ADJ|AUX>
+- name: 제안이나 지시의 근거 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 제안이나 지시의 근거 말하기
+    description: 권유나 지시에 앞서 그 근거를 으니까나 니까로 밝힌다.
+  concepts:
+  - id: ko-reason-for-request
+    text: -으니까/니까
+    sense: 권유나 지시에 앞서 그 근거를 으니까나 니까로 밝힌다.
+    pattern: first << second
+    practice:
+    - first
+    examples:
+      matches:
+      - 비가 오니까 택시를 탈까요?
+      - 시간이 없으니까 택시를 탈까요?
+      near_misses:
+      - 비가 와서 쉬었어요.
+      - 언제 갑니까?
+      - 그러니까 택시를 타세요.
+    explicit_annotation_required: true
+    first: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+니까$/, form_regex!=/^.*(합|갑|습|입|옵|됩|그러)니까$/>
+    second: <VERB|ADJ|AUX, form_regex=/^.*(까요|세요|시다|시죠|십시오)$/>
+- name: 행동의 의도 나타내기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 행동의 의도 나타내기
+    description: 하고자 하는 일에 으려고나 려고를 붙여 이어지는 행동의 의도를 밝힌다.
+  concepts:
+  - id: ko-intent
+    text: -으려고/려고
+    sense: 하고자 하는 일에 으려고나 려고를 붙여 이어지는 행동의 의도를 밝힌다.
+    pattern: first << second
+    practice:
+    - first
+    examples:
+      matches:
+      - 일찍 가려고 택시를 탔어요.
+      - 책을 읽으려고 샀어요.
+      near_misses:
+      - 책을 사러 가요.
+      - 밥을 먹고 가요.
+    explicit_annotation_required: true
+    first: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+려고$/>
+    second: <VERB|ADJ|AUX>
+- name: 다른 일보다 먼저 할 일 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 다른 일보다 먼저 할 일 말하기
+    description: 기 전에 앞에 기준이 되는 동작의 어간을 놓고 먼저 하는 일을 뒤에서 말한다.
+  concepts:
+  - id: ko-before-action
+    text: -기 전에
+    sense: 기 전에 앞에 기준이 되는 동작의 어간을 놓고 먼저 하는 일을 뒤에서 말한다.
+    pattern: stem < tail
+    practice:
+    - stem
+    - tail
+    examples:
+      matches:
+      - 자기 전에 책을 읽어요.
+      - 집에 가기 전에 전화해요.
+      - 먹기 전에 손을 씻어요.
+      near_misses:
+      - 식사 전에 걸어요.
+      - 먹은 후에 자요.
+    explicit_annotation_required: true
+    stem: <VERB|ADJ|AUX|SCONJ|CCONJ|PRON, form_regex=/^.+기$/>
+    tail: <NOUN|PROPN|PRON|ADV|NUM, form_regex=/^전에$/>
+- name: 한 일이 끝난 뒤의 일 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 한 일이 끝난 뒤의 일 말하기
+    description: 끝난 일에 은이나 ㄴ을 붙이고 후에로 이어 다음 일을 말한다.
+  concepts:
+  - id: ko-after-action
+    text: -은 후에/ㄴ 후에
+    sense: 끝난 일에 은이나 ㄴ을 붙이고 후에로 이어 다음 일을 말한다.
+    pattern: stem < tail
+    practice:
+    - stem
+    - tail
+    examples:
+      matches:
+      - 밥을 먹은 후에 걸어요.
+      - 일한 후에 쉬어요.
+      near_misses:
+      - 식사 후에 걸어요.
+      - 먹기 전에 자요.
+    explicit_annotation_required: true
+    stem: <VERB|ADJ|AUX|SCONJ|CCONJ, lemma_regex=/^.+[+](은|ㄴ)$/>
+    tail: <NOUN|PROPN|PRON|ADV|NUM, form_regex=/^후에$/>
+- name: 서로 다른 행동 제시하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 서로 다른 행동 제시하기
+    description: 첫 동사에 거나를 붙여 둘 중 어느 쪽도 가능함을 나타낸다.
+  concepts:
+  - id: ko-action-options
+    text: -거나
+    sense: 첫 동사에 거나를 붙여 둘 중 어느 쪽도 가능함을 나타낸다.
+    pattern: word << alternative
+    practice:
+    - word
+    examples:
+      matches:
+      - 걷거나 자전거를 타요.
+      - 밖에서 먹거나 집에서 요리해요.
+      near_misses:
+      - 집에서 먹고 쉬어요.
+      - 차나 커피를 마셔요.
+    explicit_annotation_required: true
+    word: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+거나$/>
+    alternative: <VERB|ADJ|AUX>
+- name: 가정에 따라 계획 정하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 가정에 따라 계획 정하기
+    description: 어떤 일이 일어난다고 가정하고 그때 할 일을 으면이나 면으로 연결한다.
+  concepts:
+  - id: ko-if-plan
+    text: -으면/면
+    sense: 어떤 일이 일어난다고 가정하고 그때 할 일을 으면이나 면으로 연결한다.
+    pattern: word << role_result
+    practice:
+    - word
+    examples:
+      matches:
+      - 비가 오면 집에서 만나요.
+      - 시간이 있으면 연락하세요.
+      - 밤에 잘 자면 기분이 좋아요.
+      near_misses:
+      - 비가 오니까 집에 있어요.
+      - 가려면 일찍 나가세요.
+      - 정확히 말하자면 조금 달라요.
+    explicit_annotation_required: true
+    word: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+면$/, form_regex!=/^.+(려|다|라|자|냐)면$/>
+    role_result: <VERB|ADJ|AUX>
+- name: 목표에 맞게 여건 갖추기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 목표에 맞게 여건 갖추기
+    description: 바라는 결과에 게를 붙여 그 결과가 나도록 하는 행동과 연결한다.
+  concepts:
+  - id: ko-goal-link
+    text: -게
+    sense: 바라는 결과에 게를 붙여 그 결과가 나도록 하는 행동과 연결한다.
+    pattern: word << action
+    practice:
+    - word
+    examples:
+      matches:
+      - 잘 보이게 불을 켜 주세요.
+      - 늦지 않게 일찍 나가요.
+      near_misses:
+      - 잘 보이게 됐어요.
+      - 문을 열고 나가요.
+    explicit_annotation_required: true
+    word: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+게$/>
+    action: <VERB|ADJ|AUX, form_regex!=/^(되|돼|됐|하|해|했).*$/>
+- name: 같은 사람이 동시에 하는 일 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 같은 사람이 동시에 하는 일 말하기
+    description: 한 사람이 동시에 하는 두 행동을 으면서나 면서로 연결한다.
+  concepts:
+  - id: ko-simultaneous
+    text: -으면서/면서
+    sense: 한 사람이 동시에 하는 두 행동을 으면서나 면서로 연결한다.
+    pattern: word << activity
+    practice:
+    - word
+    examples:
+      matches:
+      - 음악을 들으면서 달려요.
+      - 걸으면서 이야기해요.
+      near_misses:
+      - 음악을 듣고 자요.
+      - 도착하면 연락해요.
+    explicit_annotation_required: true
+    word: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+면서$/>
+    activity: <VERB|ADJ|AUX>
+- name: 하던 일을 멈추고 바꾼 일 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 하던 일을 멈추고 바꾼 일 말하기
+    description: 계속하던 일을 중간에 그만두고 다른 일을 하게 됨을 다가로 연결한다.
+  concepts:
+  - id: ko-interruption
+    text: -다가
+    sense: 계속하던 일을 중간에 그만두고 다른 일을 하게 됨을 다가로 연결한다.
+    pattern: word << event
+    practice:
+    - word
+    examples:
+      matches:
+      - 책을 읽다가 잠들었어요.
+      - 일하다가 잠깐 쉬었어요.
+      near_misses:
+      - 전화를 하려다가 문자를 보냈어요.
+      - 읽고 잤어요.
+    explicit_annotation_required: true
+    word: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+다가$/, form_regex!=/^.*(려|에)다가$/>
+    event: <VERB|ADJ|AUX>
+- name: 다음 말을 위한 상황 설명하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 다음 말을 위한 상황 설명하기
+    description: 동사에 는데를 붙여 질문이나 부탁에 필요한 상황을 먼저 말한다.
+  concepts:
+  - id: ko-backdrop
+    text: -는데
+    sense: 동사에 는데를 붙여 질문이나 부탁에 필요한 상황을 먼저 말한다.
+    pattern: word << request
+    practice:
+    - word
+    examples:
+      matches:
+      - 길을 찾는데 좀 도와주세요.
+      - 친구를 기다리는데 여기 앉아도 돼요?
+      near_misses:
+      - 길을 찾아요.
+      - 생각보다 잘하는데요!
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+는데$/>
+    request: <VERB|ADJ|AUX, form_regex=/^.*(요|까|오|죠)$/>
+- name: 예상과 어긋난 결과 덧붙이기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 예상과 어긋난 결과 덧붙이기
+    description: 먼저 말한 사정으로 볼 때 뜻밖인 결과나 대조되는 사실을 는데로 잇는다.
+  concepts:
+  - id: ko-unexpected
+    text: -는데
+    sense: 먼저 말한 사정으로 볼 때 뜻밖인 결과나 대조되는 사실을 는데로 잇는다.
+    pattern: word << event
+    practice:
+    - word
+    examples:
+      matches:
+      - 예약했는데 자리가 없어요.
+      - 전화를 했는데 안 받아요.
+      near_misses:
+      - 전화를 해서 물었어요.
+      - 예약했는데요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+는데$/>
+    event: <VERB|ADJ|AUX>
+- name: 조건을 걸어 부탁하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 조건을 걸어 부탁하기
+    description: 상황이 실제로 생기면 해 줄 일을 부탁할 때 앞 절에 거든을 붙인다.
+  concepts:
+  - id: ko-when-request
+    text: -거든
+    sense: 상황이 실제로 생기면 해 줄 일을 부탁할 때 앞 절에 거든을 붙인다.
+    pattern: word << request
+    practice:
+    - word
+    examples:
+      matches:
+      - 도착하거든 전화해 주세요.
+      - 시간이 나거든 들르세요.
+      near_misses:
+      - 시간이 나거든요.
+      - 도착하고 전화했어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+거든$/>
+    request: <VERB|ADJ|AUX, form_regex=/^.*(세요|요|오|라|줘|해|자|렴)$/>
+- name: 상황을 근거로 조언하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 상황을 근거로 조언하기
+    description: 판단의 근거나 이유를 으니나 니로 제시하고 그에 맞는 행동을 권한다.
+  concepts:
+  - id: ko-advice-reason
+    text: -으니/니
+    sense: 판단의 근거나 이유를 으니나 니로 제시하고 그에 맞는 행동을 권한다.
+    pattern: word << advice
+    practice:
+    - word
+    examples:
+      matches:
+      - 길이 미끄러우니 조심하세요.
+      - 늦었으니 택시를 타요.
+      near_misses:
+      - 어디 가니?
+      - 길이 미끄러워도 갑니다.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+니$/, form_regex!=/^.*(더니|테니)$/>
+    advice: <VERB|ADJ|AUX>
+- name: 당사자가 댄 이유 전하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 당사자가 댄 이유 전하기
+    description: 당사자가 목적이나 이유로 말한 내용을 다고 등으로 연결한 뒤 실제 행동을 설명한다.
+  concepts:
+  - id: ko-claimed-reason
+    text: -는다고/ㄴ다고/다고
+    sense: 당사자가 목적이나 이유로 말한 내용을 다고 등으로 연결한 뒤 실제 행동을 설명한다.
+    pattern: word << event
+    practice:
+    - word
+    examples:
+      matches:
+      - 피곤하다고 일찍 돌아갔어요.
+      - 비가 온다고 약속을 취소했어요.
+      - 몸이 아프다고 회의를 미뤘어요.
+      near_misses:
+      - 피곤하다고 했어요.
+      - 비가 오면 집에 가요.
+      - 아프다고 들었어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+다고$/>
+    event: <VERB|ADJ|AUX, form_regex!=/^(했|하|합|해|말|알리|알려|전하|전해|설명|듣|들었|들어|밝히|밝혔).*$/>
+- name: 결과에 꼭 필요한 조건 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 결과에 꼭 필요한 조건 말하기
+    description: 결과를 얻기 위해 반드시 갖춰야 하는 조건을 아야나 어야로 잇는다.
+  concepts:
+  - id: ko-prerequisite
+    text: -아/어야
+    sense: 결과를 얻기 위해 반드시 갖춰야 하는 조건을 아야나 어야로 잇는다.
+    pattern: word << role_result
+    practice:
+    - word
+    examples:
+      matches:
+      - 표가 있어야 들어가요.
+      - 예약해야 자리가 생겨요.
+      near_misses:
+      - 표가 있어야 돼요.
+      - 표를 사도 못 들어가요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*[가나다라마바사아자차카타파하개내대래매배새애재채태패해거너더러머버서어저처커터퍼허게네데레메베세에제체테페헤겨녀뎌려며벼셔여져쳐켜텨펴혀과놔롸봐와좌촤궈눠둬뤄워줘춰꿔왜돼쪄껴떼뛰떠써쏴싸꺼때빼깨뻐짜빠까따]야$/>
+    role_result: <VERB|ADJ|AUX, form_regex!=/^(되|돼|됐|합|해|했|하).*$/>
+- name: 꼭 필요한 조건 강조하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 꼭 필요한 조건 강조하기
+    description: 아야지나 어야지로 꼭 필요한 조건을 힘주어 말하고 그에 따른 결과를 덧붙인다.
+  concepts:
+  - id: ko-insist-condition
+    text: -아/어야지
+    sense: 아야지나 어야지로 꼭 필요한 조건을 힘주어 말하고 그에 따른 결과를 덧붙인다.
+    pattern: word << event
+    practice:
+    - word
+    examples:
+      matches:
+      - 잠을 자야지 힘이 나죠.
+      - 직접 봐야지 알 수 있어요.
+      near_misses:
+      - 이제 자야지.
+      - 잠을 자면 힘이 나요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*[가나다라마바사아자차카타파하개내대래매배새애재채태패해거너더러머버서어저처커터퍼허게네데레메베세에제체테페헤겨녀뎌려며벼셔여져쳐켜텨펴혀과놔롸봐와좌촤궈눠둬뤄워줘춰꿔왜돼쪄껴떼뛰떠써쏴싸꺼때빼깨뻐짜빠까따]야지$/>
+    event: <VERB|ADJ|AUX>
+- name: 목표를 이루는 데 필요한 길 안내하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 목표를 이루는 데 필요한 길 안내하기
+    description: 원하는 행동에 으려면이나 려면을 붙여 필요한 조건이나 방법을 이어 말한다.
+  concepts:
+  - id: ko-goal-condition
+    text: -으려면/려면
+    sense: 원하는 행동에 으려면이나 려면을 붙여 필요한 조건이나 방법을 이어 말한다.
+    pattern: word << means
+    practice:
+    - word
+    examples:
+      matches:
+      - 시청에 가려면 어디서 내려요?
+      - 표를 받으려면 여기에 서세요.
+      near_misses:
+      - 시청에 가면 만나요.
+      - 표를 받으려고 왔어요.
+    explicit_annotation_required: true
+    word: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+려면$/>
+    means: <VERB|ADJ|AUX>
+- name: 조건이 달라도 같은 결과 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 조건이 달라도 같은 결과 말하기
+    description: 앞의 상황과 관계없이 뒤의 결과가 같음을 ‘-아/어도’로 나타낸다.
+  concepts:
+  - id: ko-even-if
+    text: -아/어도
+    sense: 앞의 상황과 관계없이 뒤의 결과가 같음을 ‘-아/어도’로 나타낸다.
+    pattern: word << outcome
+    practice:
+    - word
+    examples:
+      matches:
+      - 늦어도 기다릴게요.
+      - 비가 와도 경기는 계속됩니다.
+      near_misses:
+      - 늦어도 돼요.
+      - 비가 오면 쉬어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*[가나다라마바사아자차카타파하개내대래매배새애재채태패해거너더러머버서어저처커터퍼허게네데레메베세에제체테페헤겨녀뎌려며벼셔여져쳐켜텨펴혀과놔롸봐와좌촤궈눠둬뤄워줘춰꿔왜돼쪄껴떼뛰떠써쏴싸꺼때빼깨뻐짜빠까따]도$/>
+    outcome: <VERB|ADJ|AUX, form_regex!=/^(되|돼|됩|됐).*$/>
+- name: 시작하기 전 바꾼 계획 설명하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 시작하기 전 바꾼 계획 설명하기
+    description: 하려던 행동에 으려다가나 려다가를 붙인 뒤 대신 한 일이나 그만둔 이유를 말한다.
+  concepts:
+  - id: ko-change-intent
+    text: -으려다가/려다가
+    sense: 하려던 행동에 으려다가나 려다가를 붙인 뒤 대신 한 일이나 그만둔 이유를 말한다.
+    pattern: word << event
+    practice:
+    - word
+    examples:
+      matches:
+      - 전화하려다가 문자를 보냈어요.
+      - 책을 읽으려다가 잠이 들었어요.
+      near_misses:
+      - 책을 읽다가 잠이 들었어요.
+      - 책을 읽으려고 왔어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+려다가$/>
+    event: <VERB|ADJ|AUX>
+- name: 되풀이되는 행동 변화 묘사하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 되풀이되는 행동 변화 묘사하기
+    description: 어떤 행동을 하던 중에도 특정 상황이 되면 다른 상태로 바뀌는 일을 ‘-다가도’로 연결한다.
+  concepts:
+  - id: ko-switch-back
+    text: -다가도
+    sense: 어떤 행동을 하던 중에도 특정 상황이 되면 다른 상태로 바뀌는 일을 ‘-다가도’로 연결한다.
+    pattern: word << trigger; trigger << response
+    practice:
+    - word
+    examples:
+      matches:
+      - 아이는 울다가도 노래를 들으면 웃어요.
+      - 걷다가도 비가 오면 뛰어요.
+      near_misses:
+      - 아이가 울다가 잠들었어요.
+      - 비가 와도 걸어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+다가도$/>
+    trigger: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+면$/>
+    response: <VERB|ADJ|AUX>
+- name: 다른 일을 못 한 사정 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 다른 일을 못 한 사정 말하기
+    description: 시간이나 힘을 쏟은 행동에 느라고를 붙여 다른 일을 놓치거나 어려움을 겪은 이유를 설명한다.
+  concepts:
+  - id: ko-consumed-time
+    text: -느라고
+    sense: 시간이나 힘을 쏟은 행동에 느라고를 붙여 다른 일을 놓치거나 어려움을 겪은 이유를 설명한다.
+    pattern: word << cost
+    practice:
+    - word
+    examples:
+      matches:
+      - 일하느라고 전화를 못 받았어요.
+      - 아이를 돌보느라고 늦었어요.
+      near_misses:
+      - 일하려고 일찍 왔어요.
+      - 일하고 집에 갔어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+느라고$/>
+    cost: <VERB|ADJ|AUX>
+- name: 다른 장소로 가져가서 한 일 설명하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 다른 장소로 가져가서 한 일 설명하기
+    description: 한 곳에서 한 행동의 결과를 다른 곳으로 옮겨 이용할 때 ‘-아/어다가’를 쓴다.
+  concepts:
+  - id: ko-take-result
+    text: -아/어다가
+    sense: 한 곳에서 한 행동의 결과를 다른 곳으로 옮겨 이용할 때 ‘-아/어다가’를 쓴다.
+    pattern: word << next
+    practice:
+    - word
+    examples:
+      matches:
+      - 빵을 사다가 친구에게 줬어요.
+      - 물을 떠다가 화분에 줬어요.
+      near_misses:
+      - 빵을 사려다가 집에 왔어요.
+      - 물을 마시다가 웃었어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*[가나다라마바사아자차카타파하개내대래매배새애재채태패해거너더러머버서어저처커터퍼허게네데레메베세에제체테페헤겨녀뎌려며벼셔여져쳐켜텨펴혀과놔롸봐와좌촤궈눠둬뤄워줘춰꿔왜돼쪄껴떼뛰떠써쏴싸꺼때빼깨뻐짜빠까따]다가$/, form_regex!=/^.*(려|에)다가$/>
+    next: <VERB|ADJ|AUX>
+- name: 곧바로 이어진 일 전하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 곧바로 이어진 일 전하기
+    description: 앞의 행동이 끝나는 순간 다른 일이 바로 일어났음을 자마자로 나타낸다.
+  concepts:
+  - id: ko-immediate
+    text: -자마자
+    sense: 앞의 행동이 끝나는 순간 다른 일이 바로 일어났음을 자마자로 나타낸다.
+    pattern: word << next
+    practice:
+    - word
+    examples:
+      matches:
+      - 도착하자마자 전화했어요.
+      - 문을 열자마자 고양이가 나왔어요.
+      near_misses:
+      - 도착하면 전화하세요.
+      - 도착하기 전에 전화했어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+자마자$/>
+    next: <VERB|ADJ|AUX>
+- name: 직접 한 뒤 알게 된 일 전하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 직접 한 뒤 알게 된 일 전하기
+    description: 화자가 직접 한 행동에 았더니나 었더니를 붙여 그 결과로 알게 된 사실을 전한다.
+  concepts:
+  - id: ko-discovery-result
+    text: -았/었더니
+    sense: 화자가 직접 한 행동에 았더니나 었더니를 붙여 그 결과로 알게 된 사실을 전한다.
+    pattern: word << discovery
+    practice:
+    - word
+    examples:
+      matches:
+      - 문을 열었더니 고양이가 있었어요.
+      - 전화했더니 벌써 끝났대요.
+      near_misses:
+      - 문을 열자마자 나갔어요.
+      - 문을 열어 두었어요.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*[갔갰걌걨겄겠겼곘곴괐괬굈굤궀궜궸귔귰긌긨깄깠깼꺘꺴껐껬꼈꼤꽀꽜꽸꾔꾰꿌꿨뀄뀠뀼끘끴낐났냈냤넀넜넸녔녰놌놨뇄뇠뇼눘눴뉐뉬늈늤닀닜닸댔댰덌덨뎄뎠뎼돘돴됐됬둈둤뒀뒜뒸듔듰딌딨땄땠땼떘떴뗐뗬똈똤뙀뙜뙸뚔뚰뛌뛨뜄뜠뜼띘띴랐랬럈럤렀렜렸롔롰뢌뢨룄룠룼뤘뤴륐륬릈릤맀맜맸먔먰멌멨몄몠몼뫘뫴묐묬뭈뭤뮀뮜뮸믔믰밌밨뱄뱠뱼벘벴볐볬봈봤뵀뵜뵸붔붰뷌뷨븄븠븼빘빴뺐뺬뻈뻤뼀뼜뼸뽔뽰뾌뾨뿄뿠뿼쀘쀴쁐쁬삈삤샀샜샸섔섰셌셨솄솠솼쇘쇴숐숬쉈쉤슀슜슸싔싰쌌쌨썄썠썼쎘쎴쏐쏬쐈쐤쑀쑜쑸쒔쒰쓌쓨씄씠씼았앴얐얬었엤였옜옸왔왰욌욨웄웠웼윘윴읐읬있잤쟀쟜쟸젔젰졌졨좄좠좼죘죴줐줬쥈쥤즀즜즸짔짰쨌쨨쩄쩠쩼쪘쪴쫐쫬쬈쬤쭀쭜쭸쮔쮰쯌쯨찄찠찼챘챴첐첬쳈쳤촀촜촸쵔쵰춌춨췄췠췼츘츴칐칬캈캤컀컜컸켔켰콌콨쾄쾠쾼쿘쿴퀐퀬큈큤킀킜킸탔탰턌턨텄텠텼톘톴퇐퇬툈툤퉀퉜퉸튔튰틌틨팄팠팼퍘퍴펐펬폈폤퐀퐜퐸푔푰풌풨퓄퓠퓼픘픴핐핬했햤헀헜헸혔혰홌홨횄횠횼훘훴휐휬흈흤힀힜]더니$/>
+    discovery: <VERB|ADJ|AUX>
+- name: 가능한 방법을 예로 들기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 가능한 방법을 예로 들기
+    description: 동사에 는다거나 또는 ㄴ다거나를 붙여 여러 방안 중 일부를 예로 제시한다.
+  concepts:
+  - id: ko-sample-action
+    text: -는다거나/ㄴ다거나
+    sense: 동사에 는다거나 또는 ㄴ다거나를 붙여 여러 방안 중 일부를 예로 제시한다.
+    pattern: word << other
+    practice:
+    - word
+    examples:
+      matches:
+      - 꽃을 심는다거나 벤치를 고칠 수 있다.
+      - 책을 읽는다거나 음악을 듣는다.
+      near_misses:
+      - 꽃을 심거나 벤치를 고친다.
+      - 꽃을 심는다고 했다.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*[간갠갼걘건겐견곈곤관괜괸굔군권궨귄균근긘긴깐깬꺈꺤껀껜껸꼔꼰꽌꽨꾄꾠꾼꿘꿴뀐뀬끈끤낀난낸냔냰넌넨년녠논놘놴뇐뇬눈눤뉀뉜뉸는늰닌단댄댠댼던덴뎐뎬돈돤됀된됸둔둰뒌뒨듄든듼딘딴땐땬떈떤뗀뗜뗸똔똰뙌뙨뚄뚠뚼뛘뛴뜐뜬띈띤란랜랸럔런렌련롄론롼뢘뢴룐룬뤈뤤륀륜른릔린만맨먄먠먼멘면몐몬뫈뫤묀묜문뭔뭰뮌뮨믄믠민반밴뱐뱬번벤변볜본봔봰뵌뵨분붠붼뷘뷴븐븬빈빤뺀뺜뺸뻔뻰뼌뼨뽄뽠뽼뾘뾴뿐뿬쀈쀤쁀쁜쁸삔산샌샨섄선센션셴손솬쇈쇤숀순숸쉔쉰슌슨싄신싼쌘쌴썐썬쎈쎤쏀쏜쏸쐔쐰쑌쑨쒄쒠쒼쓘쓴씐씬안앤얀얜언엔연옌온완왠왼욘운원웬윈윤은읜인잔잰쟌쟨전젠젼졘존좐좬죈죤준줜줸쥔쥰즌즨진짠짼쨘쨴쩐쩬쪈쪤쫀쫜쫸쬔쬰쭌쭨쮄쮠쮼쯘쯴찐찬챈챤첀천첸쳔쳰촌촨쵄쵠쵼춘춴췐췬츈츤칀친칸캔캰컌컨켄켠켼콘콴쾐쾬쿈쿤퀀퀜퀸큔큰킌킨탄탠탼턘턴텐텬톈톤퇀퇜퇸툔툰퉌퉨튄튠튼틘틴판팬퍈퍤펀펜편폔폰퐌퐨푄푠푼풘풴퓐퓬픈픤핀한핸햔햰헌헨현혠혼환홴횐횬훈훤휀휜휸흔흰힌]다거나$/>
+    other: <VERB|ADJ|AUX>
+- name: 원하는 결과를 염두에 두고 조치하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 원하는 결과를 염두에 두고 조치하기
+    description: 누군가가 어떤 일을 할 수 있게 하려는 목적을 도록으로 나타내고 그에 따른 조치를 말한다.
+  concepts:
+  - id: ko-outcome-link
+    text: -도록
+    sense: 누군가가 어떤 일을 할 수 있게 하려는 목적을 도록으로 나타내고 그에 따른 조치를 말한다.
+    pattern: word << action
+    practice:
+    - word
+    examples:
+      matches:
+      - 누구나 읽도록 크게 썼다.
+      - 학생들이 보도록 사진을 걸었다.
+      near_misses:
+      - 크게 쓰기로 했다.
+      - 늦게까지 공부했다.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+도록$/>
+    action: <VERB|ADJ|AUX, form_regex!=/^(하|했|해|합).*$/>
+- name: 보고하는 글에서 상반된 사실 잇기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 보고하는 글에서 상반된 사실 잇기
+    description: 보고문에서 두 사실의 대립을 ‘-(으)나’로 간결하게 나타낸다.
+  concepts:
+  - id: ko-formal-contrast
+    text: -으나/나
+    sense: 보고문에서 두 사실의 대립을 ‘-(으)나’로 간결하게 나타낸다.
+    pattern: word << next
+    practice:
+    - word
+    examples:
+      matches:
+      - 비가 왔으나 행사는 계속됐다.
+      - 비용은 줄었으나 시간은 늘었다.
+      near_misses:
+      - 비가 왔나 봐요.
+      - 비가 오거나 눈이 온다.
+    explicit_annotation_required: true
+    word: <VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+나$/, form_regex!=/^.*(거나|구나)$/>
+    next: <VERB|ADJ|AUX, form_regex!=/^(보|봐).*$/>
+- name: 본 상황을 바탕으로 다음 말 꺼내기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 본 상황을 바탕으로 다음 말 꺼내기
+    description: 전에 본 상황을 던데로 먼저 떠올린 뒤 그와 관련된 질문이나 제안을 이어 간다.
+  concepts:
+  - id: ko-remembered-setting
+    text: -던데
+    sense: 전에 본 상황을 던데로 먼저 떠올린 뒤 그와 관련된 질문이나 제안을 이어 간다.
+    pattern: background << ask; ask < stop
+    practice:
+    - background
+    examples:
+      matches:
+      - 입구에 줄이 길던데 다른 문으로 갈까요?
+      - 아까 자리가 많던데 거기서 만날래?
+      - 밖에 비가 오던데 우산은 있어요?
+      - 어제는 자리가 많던데 넌 어디 앉았니?
+      - 아까 문이 닫혀 있던데 잠시 기다릴까?
+      near_misses:
+      - 입구에 줄이 길던데요.
+      - 비가 오는데 우산 있어요?
+      - 불이 켜져 있더니 곧 꺼졌어요.
+      - 들어가 보니 사람이 많더라.
+      - 아까는 조용하던데 지금은 시끄럽다.
+    explicit_annotation_required: true
+    background: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+던데$/>
+    ask: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(까요|세요|나요|습니까|어요|아요|해요|자|어|아|지|래|요|니|냐|까|겠어|을래|나)$/>
+    stop: <PUNCT, form_regex=/^[?]$/>
+- name: 본 모습과 다른 상황 대조하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 본 모습과 다른 상황 대조하기
+    description: 이전에 본 일과 다른 상황을 한 문장에 담아 던데 뒤에서 차이를 드러낸다.
+  concepts:
+  - id: ko-remembered-contrast
+    text: -던데
+    sense: 이전에 본 일과 다른 상황을 한 문장에 담아 던데 뒤에서 차이를 드러낸다.
+    pattern: earlier << finish; finish < stop
+    practice:
+    - earlier
+    examples:
+      matches:
+      - 어제는 조용하던데 오늘은 붐비네요.
+      - 아침에는 자리가 많던데 지금은 없어요.
+      - 위층은 어둡던데 아래층은 밝더라.
+      near_misses:
+      - 어제는 조용하던데요.
+      - 위층이 어둡던데 조명을 켤까요?
+      - 전에는 어두웠는데 지금은 밝아요.
+    explicit_annotation_required: true
+    earlier: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+던데$/>
+    finish: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(요|다|네|어|아|더라|습니다|지)$/>
+    stop: <PUNCT, form_regex=/^[.\x21]$/>
+- name: 지켜본 변화 순서대로 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 지켜본 변화 순서대로 말하기
+    description: 눈앞에서 본 행동이나 상태를 더니로 이어 그 뒤에 일어난 변화를 말한다.
+  concepts:
+  - id: ko-observed-sequence
+    text: -더니
+    sense: 눈앞에서 본 행동이나 상태를 더니로 이어 그 뒤에 일어난 변화를 말한다.
+    pattern: first << next
+    practice:
+    - first
+    examples:
+      matches:
+      - 바람이 불더니 곧 비가 내렸다.
+      - 사람들이 몰려오더니 줄이 길어졌어요.
+      - 불빛이 흔들리더니 꺼졌어.
+      near_misses:
+      - 바람이 불더라고요.
+      - 비가 오던데 갈까요?
+      - 걸어 봤더니 멀었어요.
+    explicit_annotation_required: true
+    first: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+더니$/, form_regex!=/^.*([갔갰걌걨겄겠겼곘곴괐괬굈굤궀궜궸귔귰긌긨깄깠깼꺘꺴껐껬꼈꼤꽀꽜꽸꾔꾰꿌꿨뀄뀠뀼끘끴낐났냈냤넀넜넸녔녰놌놨뇄뇠뇼눘눴뉐뉬늈늤닀닜닸댔댰덌덨뎄뎠뎼돘돴됐됬둈둤뒀뒜뒸듔듰딌딨땄땠땼떘떴뗐뗬똈똤뙀뙜뙸뚔뚰뛌뛨뜄뜠뜼띘띴랐랬럈럤렀렜렸롔롰뢌뢨룄룠룼뤘뤴륐륬릈릤맀맜맸먔먰멌멨몄몠몼뫘뫴묐묬뭈뭤뮀뮜뮸믔믰밌밨뱄뱠뱼벘벴볐볬봈봤뵀뵜뵸붔붰뷌뷨븄븠븼빘빴뺐뺬뻈뻤뼀뼜뼸뽔뽰뾌뾨뿄뿠뿼쀘쀴쁐쁬삈삤샀샜샸섔섰셌셨솄솠솼쇘쇴숐숬쉈쉤슀슜슸싔싰쌌쌨썄썠썼쎘쎴쏐쏬쐈쐤쑀쑜쑸쒔쒰쓌쓨씄씠씼았앴얐얬었엤였옜옸왔왰욌욨웄웠웼윘윴읐읬있잤쟀쟜쟸젔젰졌졨좄좠좼죘죴줐줬쥈쥤즀즜즸짔짰쨌쨨쩄쩠쩼쪘쪴쫐쫬쬈쬤쭀쭜쭸쮔쮰쯌쯨찄찠찼챘챴첐첬쳈쳤촀촜촸쵔쵰춌춨췄췠췼츘츴칐칬캈캤컀컜컸켔켰콌콨쾄쾠쾼쿘쿴퀐퀬큈큤킀킜킸탔탰턌턨텄텠텼톘톴퇐퇬툈툤퉀퉜퉸튔튰틌틨팄팠팼퍘퍴펐펬폈폤퐀퐜퐸푔푰풌풨퓄퓠퓼픘픴핐핬했햤헀헜헸혔혰홌홨횄횠횼훘훴휐휬흈흤힀힜]더니|았더니|었더니|했더니)$/>
+    next: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(다|요|네|어|아|더라|지|군|대|야|어라|고|며|서)$/>
+- name: 다음 행동보다 먼저 한 일 강조하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 다음 행동보다 먼저 한 일 강조하기
+    description: 고서로 앞의 동작을 마친 사실을 강조하고 다음 동작을 이어 말한다.
+  concepts:
+  - id: ko-prior-step
+    text: -고서
+    sense: 고서로 앞의 동작을 마친 사실을 강조하고 다음 동작을 이어 말한다.
+    pattern: first << then
+    practice:
+    - first
+    examples:
+      matches:
+      - 주소를 확인하고서 길을 나섰다.
+      - 이름을 쓰고서 종이를 접었어요.
+      - 편지를 읽고서 답을 썼다.
+      - 집 내외를 둘러보고서 수리할 곳을 적었어요.
+      - 사정을 알아보고서 다시 연락했다.
+      near_misses:
+      - 보고서 내용을 확인했습니다.
+      - 결과보고서 양식을 받았습니다.
+      - 주소를 확인하고서야 알았어요.
+      - 이름을 쓰고 있어요.
+    explicit_annotation_required: true
+    first: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^(.*[^보]고서|.*(둘러|돌아|살펴|알아|물어|들여다|올려다|내려다|쳐다|내다|바라|찾아|지켜|돌|여쭤|해|들어|흘겨|뜯어)보고서)$/, form_regex!=/^.*(광고서|경고서|신고서|참고서|통고서)$/>
+    then: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(다|요|네|어|아|더라|지|대|야|고|며|서)$/>
+- name: 어떤 일을 거친 뒤에야 가능해진 변화 밝히기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 어떤 일을 거친 뒤에야 가능해진 변화 밝히기
+    description: 앞의 일이 끝난 뒤에 비로소 다음 일이 이루어졌음을 고서야로 강조한다.
+  concepts:
+  - id: ko-only-after
+    text: -고서야
+    sense: 앞의 일이 끝난 뒤에 비로소 다음 일이 이루어졌음을 고서야로 강조한다.
+    pattern: threshold << change
+    practice:
+    - threshold
+    examples:
+      matches:
+      - 두 번 읽고서야 이해했어요.
+      - 현장에 도착하고서야 문자를 봤다.
+      - 이유를 듣고서야 안심했어요.
+      near_misses:
+      - 편지를 읽고서 답을 썼어요.
+      - 보고서야 벌써 끝냈지.
+      - 두 번 읽어야 해요.
+    explicit_annotation_required: true
+    threshold: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+고서야$/, form_regex!=/^보고서야$/>
+    change: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 한 일과 앞뒤가 맞지 않는 결과 지적하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 한 일과 앞뒤가 맞지 않는 결과 지적하기
+    description: 앞의 행동을 사실로 두고 예상에서 벗어난 결과를 ‘고도’로 이어 말한다.
+  concepts:
+  - id: ko-contrary-result
+    text: -고도
+    sense: 앞의 행동을 사실로 두고 예상에서 벗어난 결과를 ‘고도’로 이어 말한다.
+    pattern: first << next
+    practice:
+    - first
+    examples:
+      matches:
+      - 직접 보고도 믿지 못했다.
+      - 경고를 듣고도 계속 달렸어요.
+      - 돈을 내고도 들어가지 못했다.
+      near_misses:
+      - 직접 보고 결정했다.
+      - 경고를 들어도 괜찮아요.
+      - 경고를 듣고서야 멈췄어요.
+    explicit_annotation_required: true
+    first: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+고도$/>
+    next: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 서로 비슷한 두 장면 연결하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 서로 비슷한 두 장면 연결하기
+    description: 한 사건이나 행동을 다른 사건과 견주어 공통점을 듯이로 드러낸다.
+  concepts:
+  - id: ko-draw-parallel
+    text: -듯이
+    sense: 한 사건이나 행동을 다른 사건과 견주어 공통점을 듯이로 드러낸다.
+    pattern: model << parallel
+    practice:
+    - model
+    examples:
+      matches:
+      - 나무가 자라듯이 아이도 자란다.
+      - 어제 말씀드렸듯이 일정이 바뀌었습니다.
+      - 제가 하듯이 천천히 해 보세요.
+      near_misses:
+      - 자는 듯이 보였다.
+      - 다들 잠든 듯 조용했다.
+      - 아까 말씀드린 대로 하세요.
+    explicit_annotation_required: true
+    model: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+듯이$/>
+    parallel: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 함께 확인할 수 있는 사실 환기하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 함께 확인할 수 있는 사실 환기하기
+    description: 상대가 이미 알거나 눈앞에서 확인할 수 있는 사실을 다시피로 떠올리게 한다.
+  concepts:
+  - id: ko-common-ground
+    text: -다시피
+    sense: 상대가 이미 알거나 눈앞에서 확인할 수 있는 사실을 다시피로 떠올리게 한다.
+    pattern: shared << claim
+    practice:
+    - shared
+    examples:
+      matches:
+      - 보시다시피 자리가 없어요.
+      - 다들 알다시피 시간이 많지 않다.
+      - 아까 들으셨다시피 이 구간은 통제됩니다.
+      near_misses:
+      - 요즘은 여기서 살다시피 해요.
+      - 보고서에 썼듯이 시간이 없어요.
+      - 다시 한번 보세요.
+    explicit_annotation_required: true
+    shared: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*(보|보시|알|아시|듣|들으시|들었|보셨|들으셨|느끼|느끼시)다시피$/>
+    claim: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 원인을 단정하지 않고 추측하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 원인을 단정하지 않고 추측하기
+    description: 관찰한 결과에 대해 원인으로 짐작한 일을 아서인지나 어서인지로 이어 말한다.
+  concepts:
+  - id: ko-possible-cause
+    text: -아서인지/어서인지
+    sense: 관찰한 결과에 대해 원인으로 짐작한 일을 아서인지나 어서인지로 이어 말한다.
+    pattern: cause << effect
+    practice:
+    - cause
+    examples:
+      matches:
+      - 추워서인지 사람이 적어요.
+      - 비가 와서인지 길이 한산했다.
+      - 날씨가 좋아서인지 다들 나왔네요.
+      - 공사를 해서인지 시끄러워요.
+      near_misses:
+      - 왜 사람이 적은지 물었다.
+      - 신청서인지 확인했다.
+      - 공사를 하므로 길을 막았다.
+    explicit_annotation_required: true
+    cause: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+서인지$/, form_regex!=/^.*(문서인지|보고서인지|순서인지|장소인지|신청서인지|도서인지)$/>
+    effect: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 본 일에 어떻게 대응했는지 설명하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 본 일에 어떻게 대응했는지 설명하기
+    description: 보고 들은 사실을 기에로 잇고 그 사실에 대응해 한 행동을 뒤에 놓는다.
+  concepts:
+  - id: ko-reason-to-act
+    text: -기에
+    sense: 보고 들은 사실을 기에로 잇고 그 사실에 대응해 한 행동을 뒤에 놓는다.
+    pattern:
+      any_of:
+      - observation << response
+      - quality << response
+      - gradual < development; development << response
+    practice:
+    - observation
+    - quality
+    - development
+    examples:
+      matches:
+      - 아이가 울기에 다가갔다.
+      - 길이 막혔기에 지하철을 탔습니다.
+      - 도움이 필요해 보이기에 먼저 말을 걸었어요.
+      - 옆에서 계속 기다리시기에 먼저 말을 걸었어요.
+      - 파도가 심하기에 배를 타지 않았다.
+      - 약이 떨어져 가기에 약국에 들렀다.
+      - 지갑이 떨어져 있기에 주워서 맡겼어요.
+      - 비가 그쳤기에 창문을 열었다.
+      near_misses:
+      - 그 시기에 여행을 했어요.
+      - 아이가 울기도 했어요.
+      - 걷기에 좋은 길입니다.
+      - 여기에 표를 넣으세요.
+      - 아이와 가기에 좋은 공원입니다.
+      - 여기서 일하기에 편리합니다.
+      - 굵은 줄기에 꽃이 폈다.
+      - 그 용기에 설탕을 담았어요.
+    explicit_annotation_required: true
+    observation: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+기에$/, form_regex!=/^(시기에|.*(거기에|여기에|저기에|크기에|초기에|후기에|보기에|쓰기에|살기에|하기에|먹기에|읽기에|두기에|걷기에|사용하기에|가기에|기기에|경기에|일기에|비행기에|줄기에|공기에|용기에|분위기에|전기에|악기에|세기에))$/>
+    response: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(다|요|지|어|아|네|습니다|고|며)$/>
+    quality: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*(심|조용|위험|급|불편|한산|필요|복잡|궁금|명확|충분|부족|이상|분주|선선|따뜻|불안|가득|깨끗|분명|가능|의심|쌀쌀|안전|간절|어려워|힘들어)하기에$/>
+    gradual: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(아|어|여|져|돼|워|려|해|차|라|서)$/>
+    development: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^가기에$/>
+- name: 마음이 있어도 할 수 없는 일 말하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 마음이 있어도 할 수 없는 일 말하기
+    description: 의지가 있어도 불가능한 일을 나타내며 글에서는 ‘으려야’나 ‘려야’로 쓴다.
+  concepts:
+  - id: ko-thwarted-intent
+    text: -으려야/려야
+    sense: 의지가 있어도 불가능한 일을 나타내며 글에서는 ‘으려야’나 ‘려야’로 쓴다.
+    pattern: wish << cannot
+    practice:
+    - wish
+    examples:
+      matches:
+      - 잊으려야 잊을 수가 없어요.
+      - 가려야 갈 수가 없었다.
+      - 문을 열려야 열 수가 없어요.
+      near_misses:
+      - 잊을래야 잊을 수 없어요.
+      - 집에 가려고 합니다.
+      - 가야 할 곳이 있어요.
+    explicit_annotation_required: true
+    wish: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+려야$/>
+    cannot: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*(못|없|안|어렵|힘들|않).*$/>
+- name: 행동의 선택을 상대에게 맡기기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 행동의 선택을 상대에게 맡기기
+    description: 가능한 행동을 든지로 이어 어느 쪽을 택할지 열어 둔다.
+  concepts:
+  - id: ko-open-actions
+    text: -든지
+    sense: 가능한 행동을 든지로 이어 어느 쪽을 택할지 열어 둔다.
+    pattern: option << alternative
+    practice:
+    - option
+    examples:
+      matches:
+      - 직접 오든지 전화하든지 하세요.
+      - 가든지 말든지 네가 정해.
+      - 읽든지 듣든지 편한 대로 해요.
+      - 전화하든지 답장을 쓰든지 내일까지 알려 주세요.
+      - 오전에 오든지 오후에 오든지 정하세요.
+      near_misses:
+      - 그날 얼마나 춥던지 몰라요.
+      - 언제든지 오세요.
+      - 일찍 와서 기다리세요.
+      - 언제든지 어디든지 갈 수 있어요.
+      - 학생이든지 직장인이든지 환영합니다.
+      - 원하든지 말든 상관없어요.
+    explicit_annotation_required: true
+    option: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+든지$/, form_regex!=/^.*(언제든지|무엇이든지|뭐든지|누구든지|어디든지|얼마든지|이든지)$/>
+    alternative: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+든지$/, form_regex!=/^.*(이든지|언제든지|누구든지|어디든지|무엇이든지|뭐든지|얼마든지)$/>
+- name: 구체적인 대안 제시하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 구체적인 대안 제시하기
+    description: 가능한 행동을 다거나 등으로 예로 들어 여러 선택지 가운데 하나를 제안한다.
+  concepts:
+  - id: ko-course-of-action
+    text: -는다거나/ㄴ다거나/다거나
+    sense: 가능한 행동을 다거나 등으로 예로 들어 여러 선택지 가운데 하나를 제안한다.
+    pattern: option << other
+    practice:
+    - option
+    examples:
+      matches:
+      - 날짜를 바꾼다거나 장소를 옮기면 어때요?
+      - 책을 읽는다거나 음악을 들을 수 있어요.
+      - 직접 간다거나 대신 사람을 보내는 방법이 있다.
+      near_misses:
+      - 날짜를 바꾸자고 했어요.
+      - 옮긴다고 들었어요.
+      - 읽거나 들어요.
+    explicit_annotation_required: true
+    option: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+다거나$/>
+    other: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 상황을 가정해 그 결과 논의하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 상황을 가정해 그 결과 논의하기
+    description: 아직 정해지지 않은 일을 일어난다고 가정하고 그때 달라질 점을 말한다.
+  concepts:
+  - id: ko-hypothetical
+    text: -는다면/ㄴ다면/다면/라면
+    sense: 아직 정해지지 않은 일을 일어난다고 가정하고 그때 달라질 점을 말한다.
+    pattern: scenario << consequence
+    practice:
+    - scenario
+    examples:
+      matches:
+      - 다시 고른다면 뭘 고르겠어요?
+      - 수업이 늦게 시작된다면 아침이 달라진다.
+      - 이 책을 읽는다면 생각이 바뀔 거예요.
+      - 내가 대표라면 먼저 묻겠어.
+      near_misses:
+      - 수업이 늦게 시작된대요.
+      - 다시 고를까요?
+      - 라면 두 개 주세요.
+    explicit_annotation_required: true
+    scenario: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(다면|라면)$/, form_regex!=/^.*(더라면|았더라면|었더라면)$/>
+    consequence: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 조건이 나빠져도 지킬 선택 밝히기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 조건이 나빠져도 지킬 선택 밝히기
+    description: 어떤 위험이나 어려움을 인정하더라도 뒤의 결정에는 변함이 없음을 더라도로 밝힌다.
+  concepts:
+  - id: ko-despite-risk
+    text: -더라도
+    sense: 어떤 위험이나 어려움을 인정하더라도 뒤의 결정에는 변함이 없음을 더라도로 밝힌다.
+    pattern: concession << decision
+    practice:
+    - concession
+    examples:
+      matches:
+      - 조금 늦더라도 꼭 오세요.
+      - 비용이 늘더라도 안전을 지켜야 합니다.
+      - 자리가 없더라도 기다릴게요.
+      near_misses:
+      - 늦으면 연락하세요.
+      - 조금이라도 도와주세요.
+      - 기다리던 버스가 왔어요.
+    explicit_annotation_required: true
+    concession: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+더라도$/>
+    decision: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 두 가지 변화가 함께 움직이는 방향 설명하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 두 가지 변화가 함께 움직이는 방향 설명하기
+    description: 앞의 정도가 커짐에 따라 뒤의 정도가 어떻게 달라지는지 을수록 등으로 나타낸다.
+  concepts:
+  - id: ko-linked-change
+    text: -을수록/ㄹ수록
+    sense: 앞의 정도가 커짐에 따라 뒤의 정도가 어떻게 달라지는지 을수록 등으로 나타낸다.
+    pattern: greater << change
+    practice:
+    - greater
+    examples:
+      matches:
+      - 늦출수록 비용이 늘어요.
+      - 사람이 많을수록 시간이 더 걸린다.
+      - 읽으면 읽을수록 더 재미있어요.
+      - 멀수록 싸다.
+      near_misses:
+      - 책을 읽을 수 있어요.
+      - 늦으면 비용이 늘어요.
+      - 비용이 늘고 있어요.
+    explicit_annotation_required: true
+    greater: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.*(을|[갈갤걀걜걸겔결곌골괄괠괼굘굴궐궬귈귤글긜길깔깰꺌꺨껄껠껼꼘꼴꽐꽬꾈꾤꿀꿜꿸뀔뀰끌끨낄날낼냘냴널넬녈녤놀놜놸뇔뇰눌눨뉄뉠뉼늘늴닐달댈댤덀덜델뎔뎰돌돨됄될됼둘둴뒐뒬듈들딀딜딸땔땰떌떨뗄뗠뗼똘똴뙐뙬뚈뚤뛀뛜뛸뜔뜰띌띨랄랠랼럘럴렐렬롈롤뢀뢜뢸룔룰뤌뤨륄률를릘릴말맬먈먤멀멜멸몔몰뫌뫨묄묠물뭘뭴뮐뮬믈믤밀발밸뱔뱰벌벨별볠볼봘봴뵐뵬불붤뷀뷜뷸블븰빌빨뺄뺠뺼뻘뻴뼐뼬뽈뽤뾀뾜뾸뿔뿰쀌쀨쁄쁠쁼삘살샐샬섈설셀셜셸솔솰쇌쇨숄술숼쉘쉴슐슬싈실쌀쌜쌸썔썰쎌쎨쏄쏠쏼쐘쐴쑐쑬쒈쒤쓀쓜쓸씔씰알앨얄얠얼엘열옐올왈왤욀욜울월웰윌율을읠일잘잴쟐쟬절젤졀졜졸좔좰죌죨줄줠줼쥘쥴즐즬질짤쨀쨜쨸쩔쩰쪌쪨쫄쫠쫼쬘쬴쭐쭬쮈쮤쯀쯜쯸찔찰챌챨첄철첼쳘쳴촐촬쵈쵤춀출춸췔췰츌츨칄칠칼캘캴컐컬켈켤콀콜콸쾔쾰쿌쿨퀄퀠퀼큘클킐킬탈탤턀턜털텔텰톌톨퇄퇠퇼툘툴퉐퉬튈튤틀틜틸팔팰퍌퍨펄펠펼폘폴퐐퐬푈푤풀풜풸퓔퓰플픨필할핼햘햴헐헬혈혤홀활홸횔횰훌훨휄휠휼흘흴힐])수록$/>
+    change: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 공식적인 목표 제시하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 공식적인 목표 제시하기
+    description: 계획이나 행동의 목적을 동사 어간에 고자를 붙여 격식 있게 밝힌다.
+  concepts:
+  - id: ko-stated-purpose
+    text: -고자
+    sense: 계획이나 행동의 목적을 동사 어간에 고자를 붙여 격식 있게 밝힌다.
+    pattern: goal << act
+    practice:
+    - goal
+    examples:
+      matches:
+      - 절차를 개선하고자 합니다.
+      - 통학 시간을 줄이고자 버스를 늘렸다.
+      - 주민의 의견을 듣고자 자리를 마련했습니다.
+      near_misses:
+      - 시간을 줄이려고 해요.
+      - 신고자 이름을 확인했다.
+      - 계획을 세우고 잤어요.
+    explicit_annotation_required: true
+    goal: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+고자$/, form_regex!=/^.*(신고자|광고자|참고자|경고자|사고자)$/>
+    act: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 보고서에서 두 사실 나란히 제시하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 보고서에서 두 사실 나란히 제시하기
+    description: 한 보고에서 동등한 비중을 둔 사실을 으며나 며로 연결한다.
+  concepts:
+  - id: ko-coordinate-facts
+    text: -으며/며
+    sense: 한 보고에서 동등한 비중을 둔 사실을 으며나 며로 연결한다.
+    pattern:
+      any_of:
+      - prior << fact; fact < topic; topic << other
+      - prior << fact; fact < nominal; nominal << other
+      - prior << fact; fact < description; description << subject; subject << other
+    practice:
+    - fact
+    examples:
+      matches:
+      - 비용이 적으며 설치도 쉽다.
+      - 올해는 지원자가 늘었으며 합격자는 줄었다.
+      - 도서관은 넓으며 좌석도 많습니다.
+      - 지출이 줄었으며 평균 수입은 늘었다.
+      - 등록은 끝났으며 다음 주에는 수업이 시작됩니다.
+      near_misses:
+      - 학생들은 걸으며 이야기했다.
+      - 기록을 보며 설명했다.
+      - 학교가 넓고 밝다.
+      - 걷다가 웃으며 뛰는 학생을 보았다.
+      - 버스며 택시며 모두 시내에서 왔다.
+    explicit_annotation_required: true
+    prior: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(은|는|이|가|도|에서|에는)$/>
+    fact: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+며$/, form_regex!=/^.*(라며|다며|자며|냐며|더라며)$/>
+    topic: <NOUN|PROPN|PRON|NUM|ADV, form_regex=/^.+는$/>
+    other: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(다|요|며|고|습니다)$/>
+    nominal: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(은|이|가|도|에서|에는|로는|보다)$/>
+    description: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/, form_regex!=/^(.*(은|는|며|을|를|고|던|다|요|서|과|와|도)|모두|전부|다|함께|전혀)$/>
+    subject: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(은|는|이|가|도|에서는|에는)$/>
+- name: 한 사람이 동시에 하는 두 행동 묘사하기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 한 사람이 동시에 하는 두 행동 묘사하기
+    description: 한 주체가 두 행동을 함께 하는 모습을 으며나 며를 붙여 나타낸다.
+  concepts:
+  - id: ko-concurrent-actions
+    text: -으며/며
+    sense: 한 주체가 두 행동을 함께 하는 모습을 으며나 며를 붙여 나타낸다.
+    pattern:
+      any_of:
+      - activity < other
+      - activity < patient; patient < other
+      - anchor < activity; activity < modifier; modifier < patient; patient < other
+      - anchor < activity; activity < path; path < other
+    practice:
+    - activity
+    examples:
+      matches:
+      - 학생들은 걸으며 이야기했다.
+      - 동생은 웃으며 대답했어요.
+      - 그는 지도를 보며 걸었다.
+      - 마당에서 웃으며 뛰는 아이를 봤다.
+      - 가수는 웃으며 손을 흔들었다.
+      - 나무를 보며 쉬는 사람이 많다.
+      - 아이가 웃으며 내 손을 잡았다.
+      - 친구가 걸으며 어제 일을 이야기했다.
+      - 안내원은 걸으며 오래된 건물을 소개했다.
+      - 그는 전화를 받으며 사무실로 들어갔어요.
+      - 두 사람은 웃으며 집까지 걸어갔다.
+      near_misses:
+      - 비용이 적으며 설치도 쉽다.
+      - 가구며 옷이며 모두 샀다.
+      - 걸은 뒤에 대답했다.
+      - 관객은 줄었으며 수입은 늘었다.
+      - 휴일은 토요일이며 나는 쉬는 날이다.
+      - 아이가 늦었다며 뛰어갔다.
+      - 가게가 문을 닫았으며 시는 대책을 마련했다.
+      - 노래며 춤이며 여러 공연을 봤다.
+      - 선생님은 늦었다며 내 손을 잡았다.
+      - 관객은 줄었으며 지출은 그대로입니다.
+      - 모자며 장갑이며 가방에 담았다.
+    explicit_annotation_required: true
+    activity: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+며$/, form_regex!=/^.*(다며|라며|자며|냐며|[갔갰걌걨겄겠겼곘곴괐괬굈굤궀궜궸귔귰긌긨깄깠깼꺘꺴껐껬꼈꼤꽀꽜꽸꾔꾰꿌꿨뀄뀠뀼끘끴낐났냈냤넀넜넸녔녰놌놨뇄뇠뇼눘눴뉐뉬늈늤닀닜닸댔댰덌덨뎄뎠뎼돘돴됐됬둈둤뒀뒜뒸듔듰딌딨땄땠땼떘떴뗐뗬똈똤뙀뙜뙸뚔뚰뛌뛨뜄뜠뜼띘띴랐랬럈럤렀렜렸롔롰뢌뢨룄룠룼뤘뤴륐륬릈릤맀맜맸먔먰멌멨몄몠몼뫘뫴묐묬뭈뭤뮀뮜뮸믔믰밌밨뱄뱠뱼벘벴볐볬봈봤뵀뵜뵸붔붰뷌뷨븄븠븼빘빴뺐뺬뻈뻤뼀뼜뼸뽔뽰뾌뾨뿄뿠뿼쀘쀴쁐쁬삈삤샀샜샸섔섰셌셨솄솠솼쇘쇴숐숬쉈쉤슀슜슸싔싰쌌쌨썄썠썼쎘쎴쏐쏬쐈쐤쑀쑜쑸쒔쒰쓌쓨씄씠씼았앴얐얬었엤였옜옸왔왰욌욨웄웠웼윘윴읐읬있잤쟀쟜쟸젔젰졌졨좄좠좼죘죴줐줬쥈쥤즀즜즸짔짰쨌쨨쩄쩠쩼쪘쪴쫐쫬쬈쬤쭀쭜쭸쮔쮰쯌쯨찄찠찼챘챴첐첬쳈쳤촀촜촸쵔쵰춌춨췄췠췼츘츴칐칬캈캤컀컜컸켔켰콌콨쾄쾠쾼쿘쿴퀐퀬큈큤킀킜킸탔탰턌턨텄텠텼톘톴퇐퇬툈툤퉀퉜퉸튔튰틌틨팄팠팼퍘퍴펐펬폈폤퐀퐜퐸푔푰풌풨퓄퓠퓼픘픴핐핬했햤헀헜헸혔혰홌홨횄횠횼훘훴휐휬흈흤힀힜]으며|겠으며)$/>
+    other: <VERB|AUX, form_regex=/^.+(다|요|고|면서|는|네|어|아|습니다|죠)$/>
+    patient: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(을|를)$/>
+    anchor: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+(은|는|이|가|을|를)$/>
+    modifier: <NOUN|PROPN|VERB|PRON|ADV|ADJ|AUX|INTJ|CCONJ|SCONJ|DET|PART|NUM|ADP, form_regex=/^(이|그|저|새|옛|첫|한|두|세|네|내|제|우리|자기|그날|그때|당시|어제|오늘|내일|여러|같은|작은|큰|다른|남은|오래된|마지막|.+의)$/>
+    path: <NOUN|PROPN|VERB|PRON|ADV|ADJ|AUX|INTJ|CCONJ|SCONJ|DET|PART|NUM|ADP, form_regex=/^.+(으로|로|까지|에서|에|에게|한테)$/>
+- name: 격식 있는 글에서 근거 하나 더 보태기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 격식 있는 글에서 근거 하나 더 보태기
+    description: 앞서 말한 사실을 인정하고 같은 방향의 근거를 거니와로 하나 더 보탠다.
+  concepts:
+  - id: ko-reinforcing-point
+    text: -거니와
+    sense: 앞서 말한 사실을 인정하고 같은 방향의 근거를 거니와로 하나 더 보탠다.
+    pattern: premise << support
+    practice:
+    - premise
+    examples:
+      matches:
+      - 값도 싸거니와 오래 쓸 수 있다.
+      - 길이 멀거니와 교통도 불편하다.
+      - 시설이 낡았거니와 수리비도 많이 든다.
+      near_misses:
+      - 값이 싸지만 오래 못 쓴다.
+      - 비가 오거나 눈이 온다.
+      - 새 제품이 더 편하다.
+    explicit_annotation_required: true
+    premise: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+거니와$/>
+    support: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>
+- name: 근거에서 결론 이끌어 내기
+  kind: skill
+  skill:
+    type: clause_linking
+    name: 근거에서 결론 이끌어 내기
+    description: 앞의 사실이 뒤에 제시할 결론이나 조치의 근거임을 으므로 또는 므로로 명시한다.
+  concepts:
+  - id: ko-reasoned-result
+    text: -으므로/므로
+    sense: 앞의 사실이 뒤에 제시할 결론이나 조치의 근거임을 으므로 또는 므로로 명시한다.
+    pattern: grounds << conclusion
+    practice:
+    - grounds
+    examples:
+      matches:
+      - 위험하므로 출입을 금합니다.
+      - 신청자가 많으므로 반을 나눈다.
+      - 표본이 작으므로 해석에 주의해야 한다.
+      near_misses:
+      - 신청함으로써 기회를 얻는다.
+      - 지원금으로 비용을 냈다.
+      - 신청자가 많지만 반을 유지한다.
+    explicit_annotation_required: true
+    grounds: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+므로$/>
+    conclusion: <NOUN|PROPN|PRON|NUM|ADV|VERB|ADJ|AUX|SCONJ|CCONJ, form_regex=/^.+$/>

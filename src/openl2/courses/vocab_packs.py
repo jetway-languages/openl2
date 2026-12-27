@@ -294,6 +294,7 @@ def earliest_valid_after_task(
     level: str | None = None,
     prior_refs: Iterable[str] = (),
     preserve_current_anchor: bool = False,
+    _preparation: PreparationSession | None = None,
 ) -> str | None:
     """Compute the earliest Spine task that satisfies all prerequisites of ``document``.
 
@@ -305,8 +306,10 @@ def earliest_valid_after_task(
     tasks = list(ordered_tasks)
     if not tasks:
         return None
-    graph = ProviderGraph(inventory, level) if inventory is not None else None
-    preparation = PreparationSession(inventory, level) if inventory is not None else None
+    preparation = _preparation
+    if inventory is not None and preparation is None:
+        preparation = PreparationSession(inventory, level)
+    graph = preparation.matcher.graph if preparation is not None else None
 
     def canonical(ref: str) -> str:
         if graph is not None:

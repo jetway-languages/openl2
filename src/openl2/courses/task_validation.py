@@ -215,9 +215,9 @@ def validate_task_files(
             )
         )
         criteria = {}
-    known_outcome_ids = {outcome["id"] for outcome in criteria.get("outcomes", [])}
+    evidence = {outcome["id"]: outcome.get("evidence_any", []) for outcome in criteria.get("outcomes", [])}
     for source in ordered_sources:
-        missing = [ref for ref in source.document.level_outcome_refs if ref not in known_outcome_ids]
+        missing = [ref for ref in source.document.level_outcome_refs if ref not in evidence]
         if missing:
             issues.append(
                 _issue(
@@ -229,6 +229,15 @@ def validate_task_files(
                     details={"task_id": source.task_id, "level_outcome_refs": missing},
                 )
             )
+
+        for ref in source.document.level_outcome_refs:
+            required = evidence.get(ref)
+            if required and source.document.evidence_channels.isdisjoint(required):
+                issues.append(_issue(
+                    context, Severity.ERROR, "task-outcome-evidence", str(source.path),
+                    f"Outcome '{ref}' needs a learner response in one of {', '.join(required)}.",
+                    details={"task_id": source.task_id, "outcome": ref, "evidence_any": required},
+                ))
 
     proposed_teaching_refs = {concept.ref for source in ordered_sources for concept in source.document.concepts}
     catalog = build_target_concept_catalog(context.target_inventory, proposed_teaching_refs)

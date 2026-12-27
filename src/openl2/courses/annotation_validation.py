@@ -50,6 +50,9 @@ from .dependency_patterns import (
 )
 from .inventory_models import TargetCourseInventory
 from .japanese_word_forms import japanese_inflection
+from .korean_analysis import KoreanInterpretation
+from .korean_numbers import number_evidence
+from .korean_word_forms import korean_inflection, korean_stem_evidence
 from .learning_units import english_literal_pattern, is_unrealized_literal_alternative, literal_spelling_pattern, project_literal_range
 from .linguistic_analysis import AnalysisToken, LinguisticAnalysis, TextAnalyzer, project_analysis, transcription_pauses
 from .matching_diagnostics import MatchDiagnostic, explain_no_match, explain_teaching
@@ -776,7 +779,7 @@ def _validate_annotation(
     active_walks = set()
     preparation_walks = {}
     active_ranges = {}
-    skill_types = {f"concept:{skill.key}.{c.key}": skill.type for skill in inventory.skills for c in skill.concepts}
+    skill_types = graph.skill_types
 
     def walk(node, start, expected=(), ancestors=(), require_prepared=True, internal=False):
         state = (repr(node), start, tuple(expected), require_prepared, internal)
@@ -1184,6 +1187,8 @@ def _validate_annotation(
                                         if language == "ja":
                                             following = doc[fact.i + 1].data if fact.i + 1 < len(doc) else None
                                             variant_lemma = japanese_inflection(fact.data, expected_text, pos, following)
+                                        if language == "ko":
+                                            variant_lemma = korean_inflection(fact.data, expected_text, pos)
                                         if language == "es" and pos == "verb" and expected_text.lower().endswith("se"):
                                             variant_lemma = spanish_pronominal_evidence(fact.data, expected_text, analysis.tokens)
                                         form_checked = variant_lemma or _has_inflection_evidence(fact.data, alternatives, pos, language)
@@ -1191,6 +1196,10 @@ def _validate_annotation(
                                             form_checked = spanish_ordinal_evidence(fact.data, alternatives, analysis.tokens)
                                         if not form_checked and language in {"de", "nl"} and pos == "verb":
                                             form_checked = split_verb_checked(fact, ref, alternatives)
+                                    elif language == "ko":
+                                        form_checked = any(
+                                            korean_stem_evidence(t.data, expected_text, pos, left, right) for t in doc
+                                        )
                                     elif language in {"de", "nl", "it", "fr"} and any(skill_types.get(a) == "morphology" for a in ancestors):
                                         form_checked = any(
                                             annotated_stem_evidence(t.data, language, alternatives, left, right, pos) for t in doc
@@ -1500,7 +1509,17 @@ def _validate_annotation(
                         "fixed_component_mismatch",
                         f"{ref}: expected {', '.join(sorted(expected_components))}",
                      concept_ref=ref)
-                _, n = walk(child, start + a, (), (*ancestors, ref), require_prepared=require_prepared if ref in graph.structures else False)
+                # The readings 이 and 천 occupy the same digits in
+                # 2,000명. Their annotation nesting is only a way to
+                # preserve the span, not a license to skip either word.
+                shared_digits = (
+                    language == "ko" and analysis is not None and a == 0 and b == len(surface)
+                    and concept.kind == "lexical" and any(
+                        number_evidence(t.data, concept.text, concept.pos, start, start + b) for t in doc
+                    )
+                )
+                _, n = walk(child, start + a, (), (*ancestors, ref),
+                            require_prepared=require_prepared and (ref in graph.structures or shared_digits))
                 if n:
                     fixed.append(n)
             for word, target, projected in declared:
@@ -1883,13 +1902,30 @@ def _validate_annotation(
             )
 
         annotated_refs = {r for _, _, r in occurrences}
+        korean = KoreanInterpretation(analysis) if language == "ko" and analysis else None
+        def fits_annotation(definition, match, start, end):
+            # For Korean open slots, a subject or intervening noun in
+            # the frame cannot supply the marked particle on another word.
+            if korean and definition.kind == "skill" and definition.practice:
+                match = korean.practice_match(match, definition)
+                if not any(b.role in definition.practice and start <= b.start and b.end <= end for b in match.bindings):
+                    return False
+            return supports_occurrence(definition, match, start, end)
+
         pending_matches: list[tuple[str, list[DependencyMatch]]] = []
         annotated_covered_edges: set[tuple[int | None, str, int | None]] = set()
         for ref, definition in graph.dependency_definitions.items():
+            # An explicit reading has to agree with the exact annotated
+            # occurrence below. Without even a candidate occurrence, searching
+            # all tokens and branches for this definition cannot add a match.
+            if getattr(definition, "explicit_annotation_required", False) and ref not in annotated_refs:
+                continue
             matches = [
                 match
                 for match in match_dependencies(
-                    ref, definition, matcher, analysis, component_chart, role_evidence, language=inventory.language
+                    ref, definition, matcher, korean.for_form(definition.text) if korean else analysis,
+                    component_chart, role_evidence, language=inventory.language,
+                    supports=korean.supports if korean else None,
                 )
                 if belongs_to_reading(ref, definition, match)
             ]
@@ -1935,12 +1971,12 @@ def _validate_annotation(
                 # An expression may explain how its own occurrence attaches.
                 # Its token pattern in a different reading cannot teach the chunk.
                 matches = [m for m in matches if any(
-                    r == ref and supports_occurrence(definition, m, a, b) for a, b, r in occurrences)]
+                    r == ref and fits_annotation(definition, m, a, b) for a, b, r in occurrences)]
             # A fixed phrase owns its internal edges. A declared external governor still selects its sense.
             exempt = literal_no_slot and _check_dependencies and not requires_external_attachment(definition)
             for start, end, annotated_ref in sorted(occurrences):
                 if annotated_ref == ref and not exempt and not any(
-                    supports_occurrence(definition, match, start, end) for match in matches
+                    fits_annotation(definition, match, start, end) for match in matches
                 ):
                     issue("dependency_pattern_unresolved",
                           explain_dependency_failure(ref, definition, matcher, analysis, component_chart, role_evidence, start, end),
@@ -2136,11 +2172,7 @@ def _validate_annotation(
                         "PRON" in defn.roles.get(binding.role, "")
                         and tok_by_start.get(binding.start) is not None
                         and tok_by_start[binding.start].pos == "PRON"
-                        and not any(
-                            graph.definition(r).kind == "lexical"
-                            and (graph.definition(r).text or "").casefold() == tok_by_start[binding.start].text.casefold()
-                            for r in graph.concepts
-                        )
+                        and tok_by_start[binding.start].text.casefold() not in graph.lexical_surfaces
                     )
                 ):
                     literal_covered.update(range(binding.start, binding.end))
@@ -2157,6 +2189,9 @@ def _validate_annotation(
                     )
                 )
             ]
+        if _check_dependencies and korean:
+            for start, end, message in korean.uncovered_parts(graph, role_evidence, dependency_matches):
+                issue("uncovered_text", message, start=start, end=end)
         if _check_dependencies and not wholly_fixed:
             if graph.has_structural_patterns:
                 if component_chart is None:
@@ -2174,10 +2209,11 @@ def _validate_annotation(
                                 dep_ref,
                                 dep_def,
                                 matcher,
-                                analysis,
+                                korean.for_form(dep_def.text) if korean else analysis,
                                 component_chart,
                                 role_evidence,
                                 language=inventory.language,
+                                supports=korean.supports if korean else None,
                             )
                         )
             lexical_spans = {
@@ -2198,13 +2234,14 @@ def _validate_annotation(
                 in {"this", "that", "these", "those", "some", "any", "every", "all", "both", "each", "many", "much", "more"}
             }
             for code, message, start, end in dependency_coverage_issues(
-                analysis,
+                korean.source if korean else analysis,
                 coverage_matches,
                 graph,
                 fixed_spans,
                 structural_matches,
                 lexical_spans=lexical_spans,
                 explicit_det_spans=explicit_det_spans,
+                occurrences=role_evidence,
                 baseline_edges=getattr(inventory, "closure_baseline_edges", ()),
             ):
                 issue(code, message, start=start, end=end)

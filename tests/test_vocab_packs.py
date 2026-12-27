@@ -19,6 +19,7 @@ from openl2.courses.operations import (
     ReorderVocabPacksOp,
     UpsertVocabPackOp,
 )
+from openl2.courses.preparation import PreparationSession
 from openl2.courses.repository import LevelRepository
 from openl2.courses.target_authoring import course_authoring_content_hash
 from openl2.courses.vocab_packs import (
@@ -179,6 +180,38 @@ lessons:
 """,
     )
     return level_dir
+
+
+def test_recompute_shares_preparation_across_packs_for_one_pass(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    level = _make_course_with_packs(tmp_path)
+    ws = CourseWorkspace(level.parent)
+    for word, prerequisite in (("bread", "coffee"), ("milk", "tea")):
+        ws.apply(UpsertVocabPackOp(
+            level="a1", pack_id=word, title=word.title(), topic="Food", category="topical",
+            after_task="greet", concepts=(word,),
+            exercises=({
+                "id": "order", "type": "utterance",
+                "annotated_text": f"[{word}](concept:{word}) and [{prerequisite}](concept:{prerequisite})",
+            },),
+        ))
+
+    sessions = []
+    refs = PreparationSession.refs
+
+    def record(session, payload):
+        sessions.append(session)
+        return refs(session, payload)
+
+    monkeypatch.setattr(PreparationSession, "refs", record)
+    ws.apply(RecomputeVocabPackAnchorsOp(level="a1"))
+    first = set(sessions)
+    assert len(first) == 1
+    assert [p.document.after_task for p in load_level_vocab_packs(level).packs] == ["greet", "order-drink"]
+
+    sessions.clear()
+    ws.apply(MoveTaskOp(level="a1", task_id="order-drink", before="greet"))
+    assert len(set(sessions)) == 1 and first.isdisjoint(sessions)
+    assert [p.document.after_task for p in load_level_vocab_packs(level).packs] == ["greet", "order-drink"]
 
 
 def test_vocab_pack_operations_anchors_validation_mcp_and_sync(

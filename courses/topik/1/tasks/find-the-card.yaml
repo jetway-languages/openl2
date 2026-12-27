@@ -1,0 +1,93 @@
+task: topik.1.ko-kr.find-the-card
+outcome: locate a missing student card and rule out a second place
+level_outcome_refs:
+- belongings
+lessons:
+- type: core
+  title: 책 안에 있어요.
+  concepts:
+  - ko-student-id
+  - ko-exist
+  - ko-located
+  - ko-absent
+  - ko-inside
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - ko-student-id
+    - ko-exist
+    - ko-located
+    id: model-student-id
+    explanation: A `학생증` is a student ID card. To say where something is, put `에` on the place and end with `있어요`, from `있다`. The card itself takes `이`. Compare going to school with being there.
+    annotated_text: '[[학생증](concept:ko-student-id)이](concept:ko-subject) [[가방](concept:ko-bag)에](concept:ko-located) [있어요](concept:ko-exist).'
+  - type: utterance
+    id: review-2
+    annotated_text: '[[학생증](concept:ko-student-id)이](concept:ko-subject) [[어디](concept:ko-where)에](concept:ko-located) [있어요](concept:ko-exist)?'
+  - type: utterance
+    id: review-3
+    annotated_text: '[제](concept:ko-my) [[학생증](concept:ko-student-id)이](concept:ko-subject) [[집](concept:ko-home)에](concept:ko-located) [있어요](concept:ko-exist).'
+  - type: presentation
+    presentation_concepts:
+    - ko-absent
+    - ko-inside
+    id: model-absent
+    explanation: Use `없어요` for something missing. `안` means the inside. Put it after the container and add `에` to the whole location.
+    annotated_text: '[가방](concept:ko-bag) [[안](concept:ko-inside)에](concept:ko-located) [없어요](concept:ko-absent).'
+  - type: utterance
+    id: review-5
+    annotated_text: '[가방](concept:ko-bag) [[안](concept:ko-inside)에](concept:ko-located) [[학생증](concept:ko-student-id)이](concept:ko-subject) [없어요](concept:ko-absent).'
+  - type: utterance
+    id: review-6
+    annotated_text: '[책](concept:ko-book) [[안](concept:ko-inside)에](concept:ko-located) [있어요](concept:ko-exist).'
+  - type: utterance
+    id: review-7
+    annotated_text: '[책](concept:ko-book) [[안](concept:ko-inside)에](concept:ko-located) [[학생증](concept:ko-student-id)이](concept:ko-subject) [있어요](concept:ko-exist)?'
+- type: listening
+  name: exchange-find-the-card
+  title: 가방 안
+  introduction: A student is looking through a bag. Listen for the item they still need.
+  speakers:
+  - id: min
+    name: 미나
+    voice_gender: female
+  - id: jun
+    name: 민준
+    voice_gender: male
+  cues:
+  - id: cue-1
+    speaker: min
+    annotated_text: '[[책](concept:ko-book)이](concept:ko-subject) [가방](concept:ko-bag) [[안](concept:ko-inside)에](concept:ko-located) [있어요](concept:ko-exist)?'
+  - id: cue-2
+    speaker: jun
+    annotated_text: '[네](concept:ko-yes), [[책](concept:ko-book)은](concept:ko-topic) [있어요](concept:ko-exist).'
+  - id: cue-3
+    speaker: min
+    annotated_text: '[[학생증](concept:ko-student-id)도](concept:ko-also) [있어요](concept:ko-exist)?'
+  - id: cue-4
+    speaker: jun
+    annotated_text: '[아니요](concept:ko-no), [[학생증](concept:ko-student-id)은](concept:ko-topic) [없어요](concept:ko-absent).'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    question: What is missing from the bag?
+    reference_answer: 학생증
+    choices:
+    - 책
+    - 학생증
+    - 가방
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: 학생증 찾기
+    setting: A classmate is checking your bag for a student card. You can see the card inside your book. Tell them where to look.
+    turns:
+    - role: partner
+      annotated_text: '[[학생증](concept:ko-student-id)이](concept:ko-subject) [가방](concept:ko-bag) [[안](concept:ko-inside)에](concept:ko-located) [있어요](concept:ko-exist)?'
+    - role: learner
+      expect_annotated_text: '[아니요](concept:ko-no), [가방](concept:ko-bag) [[안](concept:ko-inside)에](concept:ko-located) [없어요](concept:ko-absent).'
+    - role: partner
+      annotated_text: '[[어디](concept:ko-where)에](concept:ko-located) [있어요](concept:ko-exist)?'
+    - role: learner
+      expect_annotated_text: '[책](concept:ko-book) [[안](concept:ko-inside)에](concept:ko-located) [있어요](concept:ko-exist).'

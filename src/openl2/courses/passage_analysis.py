@@ -23,7 +23,10 @@ from .dependency_patterns import (
     match_dependencies,
     prune_shadowed_matches,
 )
-from .inventory_models import TargetCourseInventory, explicit_support_only_concept_refs
+from .inventory_models import SkillConcept, TargetCourseInventory, explicit_support_only_concept_refs
+from .korean_analysis import AmbiguousSkill, KoreanInterpretation, WordEnding, derivation_pos
+from .korean_numbers import number_reading
+from .korean_word_forms import korean_derivation, korean_lexical_choices, korean_lexical_head, nominal_boundary
 from .linguistic_analysis import LinguisticAnalysis
 from .spanish_analysis import spanish_interpretation
 from .ud_enrichment import UD_PERIPHERAL_RELATIONS, is_peripheral_ud_relation
@@ -45,6 +48,15 @@ OPENL2_POS_TO_UD: dict[str, frozenset[str]] = {
 }
 
 
+class LexicalOccurrence(BaseModel):
+    """Exact lexical evidence, which can be a subspan of the displayed word."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    concept_ref: str
+    start: int
+    end: int
+
+
 class ChunkMatch(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     concept_ref: str
@@ -61,6 +73,24 @@ class PolysemousToken(BaseModel):
     start: int
     end: int
     candidate_refs: tuple[str, ...]
+
+
+class DerivedWord(BaseModel):
+    """A recognized base and productive suffix without a whole-word entry."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    text: str
+    start: int
+    end: int
+    base_end: int
+    base_refs: tuple[str, ...]
+    citation: str
+    suffix: str
+    pos: str
+
+    def licensed_by(self, definition: SkillConcept) -> bool:
+        """Both the suffix and the resulting part of speech must agree."""
+        return definition.text == "-" + self.suffix and self.pos == derivation_pos(definition)
 
 
 class UnmatchedToken(BaseModel):
@@ -93,10 +123,14 @@ class PassageAnalysisReport(BaseModel):
     prepared_coverage: float | None = None
     lexical_by_level: dict[str, int] = Field(default_factory=dict)
     matched_lexical_refs: list[str] = Field(default_factory=list)
+    lexical_occurrences: list[LexicalOccurrence] = Field(default_factory=list, exclude_if=lambda v: not v)
     matched_chunks: list[ChunkMatch] = Field(default_factory=list)
     matched_skills: list[DependencyMatch] = Field(default_factory=list)
     skills_by_level: dict[str, int] = Field(default_factory=dict)
     polysemous_tokens: list[PolysemousToken] = Field(default_factory=list)
+    word_endings: list[WordEnding] = Field(default_factory=list, exclude_if=lambda v: not v)
+    derived_words: list[DerivedWord] = Field(default_factory=list, exclude_if=lambda v: not v)
+    ambiguous_skills: list[AmbiguousSkill] = Field(default_factory=list, exclude_if=lambda v: not v)
     unmatched_tokens: list[UnmatchedToken] = Field(default_factory=list)
     later_level_tokens: list[UnmatchedToken] = Field(default_factory=list)
     unexplained_core_edges: list[UnexplainedEdge] = Field(default_factory=list)
@@ -319,6 +353,7 @@ def analyze_passage(
     is_spanish = inventory.language.split("-")[0] == "es"
     if is_spanish and not legacy_coverage:
         analysis = spanish_interpretation(analysis)
+    korean = KoreanInterpretation(analysis) if inventory.language.split("-")[0] == "ko" and not legacy_coverage else None
     graph = graph or _passage_graph(inventory)
     adapter = _GraphMatcherAdapter(graph)
     support_refs = explicit_support_only_concept_refs(inventory)
@@ -375,6 +410,8 @@ def analyze_passage(
     for ref, _text, pattern in chunk_patterns:
         for match in pattern.finditer(analysis.text):
             span = (match.start(), match.end())
+            if korean and not korean.whole_expression(*span):
+                continue
             fixed_spans.add(span)
             occurrences.add((span[0], span[1], ref))
             matched_chunks.append(
@@ -396,6 +433,9 @@ def analyze_passage(
     matched_lexical_refs: set[str] = set()
     lexical_by_level: Counter[str] = Counter()
     polysemous_tokens: list[PolysemousToken] = []
+    derived_words: dict[int, DerivedWord] = {}
+    numeric_requirements: dict[int, list[set[str]]] = {}
+    native_counts: set[int] = set()
 
     # 2a. Match adjacent apostrophe-joined spans before single-token fallback.
     for span_tokens, norm_joined in _adjacent_apostrophe_spans(analysis):
@@ -460,6 +500,42 @@ def analyze_passage(
         if any(start <= tok.start and tok.end <= end for start, end in fixed_spans):
             matched_token_starts.add(tok.start)
             continue
+        if korean and tok.start in korean.functional:
+            continue
+        if korean and (number := number_reading(tok)):
+            # All parts of a written number are needed, not alternative
+            # senses of a single word. 200미터 needs 이, 백 and 미터.
+            requirements: list[set[str]] = []
+            for left, right, text, pos in number.lexemes():
+                choices = {
+                    ref for ref, item in lexical_index.get(text, ())
+                    if item.kind == "lexical" and item.pos == pos
+                }
+                if not choices and pos == "classifier":
+                    # Some units are ordinary nouns (e.g. 곳 or 상자).
+                    choices = {
+                        ref for ref, item in lexical_index.get(text, ())
+                        if item.kind == "lexical" and item.pos == "noun"
+                    }
+                requirements.append(choices)
+                if len(choices) > 1:
+                    polysemous_tokens.append(PolysemousToken(
+                        text=analysis.text[left:right], lemma=text, start=left, end=right,
+                        candidate_refs=tuple(sorted(choices)),
+                    ))
+                occurrences.update((left, right, ref) for ref in choices)
+                matched_lexical_refs.update(choices)
+            numeric_requirements[tok.start] = requirements
+            if number.native:
+                native_counts.add(tok.start)
+            if all(requirements):
+                matched_token_starts.add(tok.start)
+                # A requirement may have alternative readings. Count the
+                # latest of the first available levels for the components.
+                levels = (min((graph.definition_levels.get(ref) or "unassigned" for ref in options), key=_level_rank)
+                          for options in requirements)
+                lexical_by_level[max(levels, key=_level_rank)] += 1
+            continue
         candidates = []
         seen_refs: set[str] = set()
         surface_key = _normalize_apostrophes(tok.text).casefold()
@@ -467,6 +543,11 @@ def analyze_passage(
         probes = [surface_key] if surface_key else []
         if lemma_key and lemma_key != surface_key:
             probes.append(lemma_key)
+        korean_head = korean_lexical_head(tok) if korean else None
+        # In inflected Korean the whole surface can itself be a different
+        # headword (e.g. 살). Prefer the anchored morphological analysis.
+        if korean_head and tok.morphemes:
+            probes = []
         for probe in probes:
             for ref, concept in lexical_index.get(probe, ()):
                 if ref not in seen_refs and _pos_compatible(getattr(concept, "pos", None), tok.pos, inventory.language):
@@ -474,6 +555,24 @@ def analyze_passage(
                     candidates.append(ref)
             if candidates:
                 break
+        if not candidates and korean_head:
+            for key, allowed_pos in korean_lexical_choices(tok, korean_head):
+                candidates = [
+                    ref for ref, concept in lexical_index.get(key, ())
+                    if concept.kind == "lexical" and concept.pos in allowed_pos
+                ]
+                if candidates:
+                    break
+        if not candidates and korean and (derived := korean_derivation(tok)):
+            candidates = [
+                ref for ref, concept in lexical_index.get(derived.base, ())
+                if concept.kind == "lexical" and concept.pos == "noun"
+            ]
+            if candidates:
+                derived_words[tok.start] = DerivedWord(
+                    text=tok.text, start=tok.start, end=tok.end, base_end=tok.start + len(derived.base),
+                    base_refs=tuple(sorted(candidates)), citation=derived.citation, suffix=derived.suffix, pos=derived.pos,
+                )
         if not candidates and inventory.language.startswith(("zh", "ja")) and _CJK_CHAR_RE.search(tok.text):
             parts = _decompose_cjk_token(tok.text, lexical_index)
             if parts:
@@ -487,8 +586,9 @@ def analyze_passage(
                 continue
         if candidates:
             matched_token_starts.add(tok.start)
+            word = derived_words.get(tok.start)
             for ref in candidates:
-                occurrences.add((tok.start, tok.end, ref))
+                occurrences.add((tok.start, word.base_end if word else tok.end, ref))
                 matched_lexical_refs.add(ref)
             if len(candidates) == 1:
                 lvl = graph.definition_levels.get(candidates[0]) or "unassigned"
@@ -514,13 +614,17 @@ def analyze_passage(
             ref,
             definition,
             adapter,
-            analysis,
+            korean.for_form(definition.text) if korean else analysis,
             None,
             occurrences,
             language=inventory.language,
+            supports=korean.supports if korean else None,
         )
         if matches:
             matched_skills.extend(matches)
+    ambiguous_skills = []
+    if korean:
+        matched_skills, ambiguous_skills = korean.resolve_senses(matched_skills, graph)
     # Collect literal / lemma-constrained anchor token coverage BEFORE shadowing prunes narrower matches
     # (so e.g. `put <noun> <place>` shadowing `in <place>` does not strip coverage from `in`).
     grammar_starts: dict[str, set[int]] = defaultdict(set)
@@ -537,8 +641,46 @@ def analyze_passage(
             )
             if binding.concept_ref is None and is_anchor:
                 grammar_starts[m.concept_ref].add(binding.start)
+            if korean and korean.owns_function_word(definition, m, binding):
+                grammar_starts[m.concept_ref].add(binding.start)
 
     matched_skills = prune_shadowed_matches(matched_skills, graph, analysis)
+    if korean:
+        # A whole-word entry takes priority. For other nouns require
+        # both a lexical base and a suffix rule on the same word. A
+        # bare spelling match could treat 수도 (capital city) as the
+        # base of 수도원 (monastery).
+        for match in matched_skills:
+            definition = graph.definition(match.concept_ref)
+            if derivation_pos(definition) != "noun":
+                continue
+            for binding in match.bindings:
+                if binding.role not in definition.practice or binding.start in matched_token_starts:
+                    continue
+                tok = korean.tokens[binding.start]
+                boundary = nominal_boundary(tok)
+                if not boundary or definition.text != "-" + boundary.suffix:
+                    continue
+                bases = tuple(sorted(
+                    ref for ref, concept in lexical_index.get(boundary.base, ())
+                    if concept.kind == "lexical" and concept.pos == "noun"
+                ))
+                if not bases:
+                    continue
+                end = tok.start + len(boundary.base)
+                derived_words[tok.start] = DerivedWord(
+                    text=tok.text, start=tok.start, end=tok.end, base_end=end, base_refs=bases,
+                    citation=boundary.citation, suffix=boundary.suffix, pos="noun",
+                )
+                occurrences.update((tok.start, end, ref) for ref in bases)
+                matched_lexical_refs.update(bases)
+                matched_token_starts.add(tok.start)
+                levels = {graph.definition_levels.get(r) or "unassigned" for r in bases}
+                lexical_by_level[next(iter(levels)) if len(levels) == 1 else "multi-level"] += 1
+                if len(bases) > 1:
+                    polysemous_tokens.append(PolysemousToken(
+                        text=boundary.base, lemma=boundary.base, start=tok.start, end=end, candidate_refs=bases,
+                    ))
     for m in _deduplicate_skills_by_level(
         matched_skills, graph, preserve_morphology_matches=is_spanish and not legacy_coverage,
     ):
@@ -571,8 +713,30 @@ def analyze_passage(
         for ref in grammar_starts.keys() & prepared_refs:
             prepared_starts.update(grammar_starts[ref])
         for start, _end, ref in occurrences:
-            if ref in prepared_refs:
+            if ref in prepared_refs and start not in derived_words:
                 prepared_starts.add(start)
+        # Knowing a base noun alone does not establish the derived word.
+        for match in matched_skills if derived_words else ():
+            if match.concept_ref not in prepared_refs:
+                continue
+            definition = graph.definition(match.concept_ref)
+            for b in match.bindings:
+                word = derived_words.get(b.start)
+                if (word and b.role in definition.practice and word.licensed_by(definition)
+                        and prepared_refs.intersection(word.base_refs)):
+                    prepared_starts.add(word.start)
+        if numeric_requirements:
+            for match in matched_skills:
+                if graph.definition(match.concept_ref).text == "고유어 수 + 단위 명사":
+                    for binding in match.bindings:
+                        if binding.start in native_counts:
+                            numeric_requirements[binding.start].append({match.concept_ref})
+                            native_counts.remove(binding.start)
+            for start, requirements in numeric_requirements.items():
+                if start in native_counts or not all(options & prepared_refs for options in requirements):
+                    prepared_starts.discard(start)
+                else:
+                    prepared_starts.add(start)
         for tok in content_tokens:
             if tok.start in matched_token_starts and tok.start not in prepared_starts:
                 later_level_tokens.append(
@@ -585,11 +749,12 @@ def analyze_passage(
     unexplained_core_edges = [
         UnexplainedEdge(code=code, message=message, start=start, end=end)
         for code, message, start, end in dependency_coverage_issues(
-            analysis,
+            korean.source if korean else analysis,
             matched_skills,
             graph,
             fixed_spans,
             peripheral_relations=peripheral_relations,
+            occurrences=occurrences,
             baseline_edges=getattr(inventory, "closure_baseline_edges", ()),
         )
     ]
@@ -630,10 +795,17 @@ def analyze_passage(
         prepared_coverage=prepared_coverage,
         lexical_by_level=dict(sorted(lexical_by_level.items())),
         matched_lexical_refs=sorted(matched_lexical_refs),
+        lexical_occurrences=[
+            LexicalOccurrence(concept_ref=ref, start=start, end=end)
+            for start, end, ref in sorted(occurrences) if ref in matched_lexical_refs
+        ] if korean else [],
         matched_chunks=matched_chunks,
         matched_skills=matched_skills,
         skills_by_level=dict(sorted(skills_by_level.items())),
         polysemous_tokens=polysemous_tokens,
+        word_endings=korean.endings if korean else [],
+        derived_words=list(derived_words.values()),
+        ambiguous_skills=ambiguous_skills,
         unmatched_tokens=unmatched_tokens,
         later_level_tokens=later_level_tokens,
         unexplained_core_edges=unexplained_core_edges,

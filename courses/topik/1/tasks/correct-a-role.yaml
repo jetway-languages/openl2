@@ -1,0 +1,113 @@
+task: topik.1.ko-kr.correct-a-role
+outcome: correct a mistaken job description and give your actual role
+level_outcome_refs:
+- introductions
+lessons:
+- type: core
+  title: 선생님이 아니에요.
+  concepts:
+  - ko-teacher
+  - ko-no
+  - ko-negative
+  - ko-office
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - ko-teacher
+    id: model-teacher
+    explanation: Use `선생님` for a teacher. The final ㅁ in 님 is a consonant, so the question ends in `이에요`.
+    annotated_text: '[[선생님](concept:ko-teacher)이에요](concept:ko-copula)?'
+  - type: utterance
+    id: recall-2
+    annotated_text: '[네](concept:ko-yes), [[선생님](concept:ko-teacher)이에요](concept:ko-copula).'
+  - type: presentation
+    presentation_concepts:
+    - ko-no
+    id: model-no
+    explanation: When a guess is wrong, start with `아니요`, “no.” Then give the correct information.
+    annotated_text: '[아니요](concept:ko-no), [[학생](concept:ko-student)이에요](concept:ko-copula).'
+  - type: utterance
+    id: recall-4
+    annotated_text: '[아니요](concept:ko-no), [[의사](concept:ko-doctor)예요](concept:ko-copula).'
+  - type: presentation
+    presentation_concepts:
+    - ko-negative
+    id: model-negative
+    explanation: To say “I’m not a teacher,” replace `이에요` with `이 아니에요`. Attach `이` after a final consonant. After a vowel use `가`, as in `의사가 아니에요`. Leave a space before `아니에요`.
+    annotated_text: '[[선생님](concept:ko-teacher)이 아니에요](concept:ko-negative).'
+  - type: utterance
+    id: recall-6
+    annotated_text: '[[의사](concept:ko-doctor)가 아니에요](concept:ko-negative).'
+  - type: utterance
+    id: recall-7
+    annotated_text: '[[학생](concept:ko-student)이 아니에요](concept:ko-negative).'
+  - type: presentation
+    presentation_concepts:
+    - ko-office
+    id: model-office
+    explanation: '`회사원` means someone who works for a company. To correct a guess, finish by saying what you do.'
+    annotated_text: '[[학생](concept:ko-student)이 아니에요](concept:ko-negative). [[회사원](concept:ko-office)이에요](concept:ko-copula).'
+  - type: utterance
+    id: recall-9
+    annotated_text: '[아니요](concept:ko-no), [[회사원](concept:ko-office)이에요](concept:ko-copula).'
+  - type: utterance
+    id: recall-10
+    annotated_text: '[[회사원](concept:ko-office)이 아니에요](concept:ko-negative). [[의사](concept:ko-doctor)예요](concept:ko-copula).'
+- type: listening
+  name: exchange-correct-a-role
+  title: 직업 확인
+  introduction: Two visitors check the roles on their badges. Keep track of who says no and which job they confirm.
+  speakers:
+  - id: min
+    name: 미나
+    voice_gender: female
+  - id: jun
+    name: 민준
+    voice_gender: male
+  cues:
+  - id: cue-1
+    speaker: min
+    annotated_text: '[안녕하세요](concept:ko-hello). [[선생님](concept:ko-teacher)이에요](concept:ko-copula)?'
+  - id: cue-2
+    speaker: jun
+    annotated_text: '[아니요](concept:ko-no), [[선생님](concept:ko-teacher)이 아니에요](concept:ko-negative). [[회사원](concept:ko-office)이에요](concept:ko-copula). [[의사](concept:ko-doctor)예요](concept:ko-copula)?'
+  - id: cue-3
+    speaker: min
+    annotated_text: '[네](concept:ko-yes), [[의사](concept:ko-doctor)예요](concept:ko-copula).'
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Which badge does the man need?
+    reference_answer: Company employee
+    choices:
+    - Teacher
+    - Doctor
+    - Company employee
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Which role does the woman confirm?
+    reference_answer: Doctor
+    choices:
+    - Student
+    - Doctor
+    - Teacher
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: 누구세요?
+    setting: You work for a company and are checking in at a careers event. The host has the wrong job on your badge. Greet them and clear up the mix-up.
+    turns:
+    - role: partner
+      annotated_text: '[안녕하세요](concept:ko-hello).'
+    - role: learner
+      expect_annotated_text: '[안녕하세요](concept:ko-hello).'
+    - role: partner
+      annotated_text: '[[선생님](concept:ko-teacher)이에요](concept:ko-copula)?'
+    - role: learner
+      expect_annotated_text: '[아니요](concept:ko-no), [[선생님](concept:ko-teacher)이 아니에요](concept:ko-negative). [[회사원](concept:ko-office)이에요](concept:ko-copula).'

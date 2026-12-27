@@ -113,7 +113,27 @@ Character turns provide `text` and `annotated_text`; learner turns provide `expe
       - Excusez-vous de prévenir tard.
 ```
 
+### Outcome evidence
+
+An outcome in `level.yaml` may declare `evidence_any` to identify alternatives
+for the reviewer. For example, `[reading, read_to_write]` allows either a
+question on a passage or a writing assignment that requires interpreting a
+supplied text. Mark the relevant writing support block with `is_source: true`.
+Check that changing a detail of the text changes the answer.
+Giving a writer a model to copy, or talking about a sign, cannot show this.
+Use `interaction` for an exchange in either mode and `speaking` when oral
+delivery matters on every path (voice only). `listening` and `writing` mean following a recording and
+producing a written response respectively. Validation checks the presence of an opportunity.
+Review the instruction, the available paths and the actual response before
+crediting an outcome.
+
 ### `listening`
+
+All cues play in order. A cue defaults to dictation after listening. Set
+`transcribe: false` on context lines, including every line when the
+comprehension questions alone check the intended skill. Keep at least one
+question or transcription prompt. Choose dictation where hearing and spelling
+the particular line is useful.
 
 ```yaml
 - type: listening
@@ -130,6 +150,7 @@ Character turns provide `text` and `annotated_text`; learner turns provide `expe
   cues:
     - id: c1
       speaker: b
+      transcribe: false
       text: Oh! My coffee!
     - id: c2
       speaker: a

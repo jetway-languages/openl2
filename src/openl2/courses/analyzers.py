@@ -1,12 +1,15 @@
 """Pluggable linguistic analyzer registry for Language Concept Libraries."""
 from __future__ import annotations
 
+import sys
 from collections.abc import Callable, Sequence
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .linguistic_analysis import LinguisticAnalysis
+from .analysis_provider import spacy_configuration
+from .linguistic_analysis import LinguisticAnalysis, spacy_analyses
 
 
 class AnalyzerConfig(BaseModel):
@@ -82,14 +85,11 @@ def _udpipe_factory(language: str, config: AnalyzerConfig) -> AnalyzerCallable:
 
 
 def _spacy_factory(language: str, config: AnalyzerConfig) -> AnalyzerCallable:
-    import sys
-    from pathlib import Path
-    from .linguistic_analysis import spacy_analyses
-
-    model = config.model or f"{language.split('-')[0]}_core_web_sm"
+    python, default_model = spacy_configuration(language)
+    model = config.model or default_model or f"{language.split('-')[0]}_core_web_sm"
 
     def _run(texts: Sequence[str]) -> list[LinguisticAnalysis]:
-        return spacy_analyses(list(texts), python=Path(sys.executable), model=model)
+        return spacy_analyses(list(texts), python=python or Path(sys.executable), model=model)
 
     return _run
 
