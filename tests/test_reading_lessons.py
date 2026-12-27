@@ -204,3 +204,14 @@ def test_reading_multiple_choice_annotations_and_export():
     value['questions'][0]['choices'] = [{'text': 'Friday'}, {'text': 'Tuesday'}]
     with pytest.raises(ValidationError, match='exactly match'):
         TaskDocument.model_validate({'task': 'meeting', 'lessons': [value]})
+
+
+def test_reading_question_placement_survives_export():
+    lesson = reading()
+    lesson["passage"] = {"text": "Monday.\n\nTuesday."}
+    lesson["questions"][0]["after_paragraph"] = 1
+    retained = ReadingTaskLesson.model_validate(lesson).runtime_definition()
+    assert retained["questions"][0]["after_paragraph"] == 1
+    lesson["questions"][0]["after_paragraph"] = 3
+    with pytest.raises(ValidationError, match="missing paragraph"):
+        ReadingTaskLesson.model_validate(lesson)

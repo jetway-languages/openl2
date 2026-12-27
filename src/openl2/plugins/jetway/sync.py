@@ -1055,7 +1055,7 @@ def _compile_task_lesson_payload(
             ],
             "listening": {
                 "speakers": [speaker.model_dump() for speaker in lesson.speakers],
-                "cues": [{"id": cue.id, "speaker": cue.speaker,
+                "cues": [{"id": cue.id, "speaker": cue.speaker, **({} if cue.transcribe else {"transcribe": False}),
                     "text": cue.text if cue.annotated_text is None else resolve_task_material_text_fields(cue.text, cue.annotated_text, context="listening cue").plain_text}
                     for cue in lesson.cues],
                 "comprehension_questions": [question.model_dump() for question in lesson.comprehension_questions],

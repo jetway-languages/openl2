@@ -46,7 +46,7 @@ _HAN_KANA_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]")
 _HAN_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]")
 _WRITTEN_CUE_NOTE = "The same characters appear elsewhere. Check whether they give away the answer"
 _WORD_CHAR_RE = re.compile(r"\w", re.UNICODE)
-_SPACE_DELIMITED_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ\u0100-\u024F\u0370-\u03FF\u0400-\u04FF0-9]")
+_SPACE_DELIMITED_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ\u0100-\u024F\u0370-\u03FF\u0400-\u04FF\u0620-\u065F\u0660-\u0669\u066E-\u06D3\u06F0-\u06F90-9]")
 
 
 @dataclass(frozen=True)

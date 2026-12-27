@@ -376,6 +376,7 @@ class ListeningCue(BaseModel):
     text: str | None = None
     annotated_text: str | None = None
     concept_occurrences: list[ConceptOccurrence] = Field(default_factory=list)
+    transcribe: bool = Field(default=True, exclude_if=lambda v: v, description="Set false for context the learner hears without writing it out.")
 
     @model_validator(mode="after")
     def validate_text(self) -> "ListeningCue":
@@ -442,6 +443,8 @@ class ReadingText(BaseModel):
 
 class ReadingQuestion(QuestionResponseSettings):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    after_paragraph: int | None = Field(default=None, ge=1, strict=True, exclude_if=lambda v: v is None,
+        description="Offer after this one-based nonempty paragraph. Omit for the end of the reading.")
     id: str = Field(min_length=1, max_length=100)
     question_language: Literal["instruction", "target"]
     question: ReadingText
@@ -492,6 +495,15 @@ class ReadingTaskLesson(BaseModel):
     def validate_question_ids(self) -> "ReadingTaskLesson":
         if len({q.id for q in self.questions}) != len(self.questions):
             raise ValueError("Reading question IDs must be unique")
+        paragraphs = sum(bool(line.strip()) for line in self.passage.plain_text().split("\n"))
+        previous = 0
+        for question in self.questions:
+            position = question.after_paragraph
+            if position is not None and position > paragraphs:
+                raise ValueError("Reading question refers to a missing paragraph")
+            if position is not None and position < previous:
+                raise ValueError("Reading questions must follow passage order, with end questions last")
+            previous = position or paragraphs + 1
         return self
 
 
@@ -577,6 +589,9 @@ class ListeningTaskLesson(BaseModel):
 
     @model_validator(mode="after")
     def validate_script(self) -> "ListeningTaskLesson":
+        if not 1 <= sum(cue.transcribe for cue in self.cues) + len(self.comprehension_questions) <= 6:
+            raise ValueError("Use 1–6 transcription cues and comprehension questions combined. "
+                             "Set transcribe=false on context cues.")
         speakers = [speaker.id for speaker in self.speakers]
         cues = [cue.id for cue in self.cues]
         if len(set(speakers)) != len(speakers) or len(set(cues)) != len(cues):
