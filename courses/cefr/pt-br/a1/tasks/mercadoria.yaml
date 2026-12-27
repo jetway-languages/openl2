@@ -1,0 +1,118 @@
+task: cefr.a1.pt-br.mercadoria
+outcome: Choose between two prices by identifying the item a label belongs to.
+level_outcome_refs:
+- buy
+- read
+lessons:
+- type: core
+  title: Este aqui ou aquele ali?
+  concepts:
+  - aquele
+  - noventa
+  - cem
+  - oferta-loja
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - aquele
+    id: E01
+    explanation: With two items in view, use este for the one close to you and aquele for the one further away. Say esta and aquela with a feminine item. In conversation you often hear esse for a nearby item too.
+    text: Este aqui ou aquele ali?
+    annotated_text: '[Este](concept:este) [aqui](concept:aqui) [ou](concept:ou) [aquele](concept:aquele) [ali](concept:ali)?'
+  - type: presentation
+    presentation_concepts:
+    - noventa
+    - cem
+    id: E02
+    explanation: Noventa is ninety. Use cem for exactly one hundred.
+    text: É noventa ou cem reais?
+    annotated_text: '[É](concept:eh) [noventa](concept:noventa) [ou](concept:ou) [cem](concept:cem) [reais](concept:real)?'
+  - type: presentation
+    presentation_concepts:
+    - oferta-loja
+    id: E03
+    explanation: Em oferta means a shop is selling the item at a special price. It helps to check which item the price is for.
+    text: A caixa está em oferta?
+    annotated_text: A [caixa](concept:caixa) [está](concept:esta) em [oferta](concept:oferta-loja)?
+  - type: utterance
+    id: E04
+    text: Quanto custa esta caixa?
+    annotated_text: '[Quanto](concept:quanto) [custa](concept:custa) [esta](concept:este) [caixa](concept:caixa)?'
+  - type: utterance
+    id: E05
+    text: Aquela custa setenta reais?
+    annotated_text: '[Aquela](concept:aquele) [custa](concept:custa) [setenta](concept:setenta) [reais](concept:real)?'
+  - type: utterance
+    id: E06
+    text: Este é oitenta reais.
+    annotated_text: '[Este](concept:este) [é](concept:eh) [oitenta](concept:oitenta) [reais](concept:real).'
+  - type: utterance
+    id: E07
+    text: É noventa e cinco?
+    annotated_text: '[É](concept:eh) [noventa](concept:noventa) [e](concept:e) [cinco](concept:cinco)?'
+  - type: utterance
+    id: E08
+    text: Cem reais é muito.
+    annotated_text: '[Cem](concept:cem) [reais](concept:real) [é](concept:eh) [muito](concept:muito).'
+  - type: utterance
+    id: E09
+    text: Qual é a oferta de hoje?
+    annotated_text: '[Qual](concept:qual) [é](concept:eh) a [oferta](concept:oferta-loja) de [hoje](concept:hoje)?'
+- type: reading
+  name: mercadoria-reading
+  title: Preço na etiqueta
+  instructions: You have ninety reais. Check the price list for two boxes of gifts.
+  passage:
+    text: 'Caixa de presentes — tamanho G, R$ 100. Tamanho M, R$ 80. Caixa de chocolate — R$ 75.
+
+
+      Oferta de hoje — caixa de presentes G, R$ 90.'
+    annotated_text: '[Caixa](concept:caixa) de presentes — tamanho G, R$ 100. Tamanho M, R$ 80. [Caixa](concept:caixa) de [chocolate](concept:chocolate) — R$ 75.
+
+
+      [Oferta](concept:oferta-loja) de [hoje](concept:hoje) — [caixa](concept:caixa) de presentes G, R$ 90.'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: q1
+    question:
+      text: Which gift box changed in price?
+      concept_occurrences: []
+    reference_answer:
+      text: Size G.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: q2
+    question:
+      text: How much will be left if you take size M?
+      concept_occurrences: []
+    reference_answer:
+      text: Ten reais.
+      concept_occurrences: []
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: Preço na etiqueta
+    setting: Pick the larger gift box farther away. The clerk uses the old price. Correct it and pay by card.
+    turns:
+    - role: Ana
+      text: Esta caixa aqui?
+      annotated_text: '[Esta](concept:este) [caixa](concept:caixa) [aqui](concept:aqui)?'
+    - role: learner
+      expect: Não, aquela ali, a G.
+      expect_annotated_text: '[Não](concept:nao), [aquela](concept:aquele) [ali](concept:ali), a G.'
+    - role: Ana
+      text: Cem reais.
+      annotated_text: '[Cem](concept:cem) [reais](concept:real).'
+    - role: learner
+      expect: Hoje é noventa, não é?
+      expect_annotated_text: '[Hoje](concept:hoje) [é](concept:eh) [noventa](concept:noventa), [não](concept:nao) [é](concept:eh)?'
+    - role: Ana
+      text: Isso! Vai pagar como?
+      annotated_text: '[Isso](concept:isso)! [Vai](concept:vai) [pagar](concept:pagar) [como](concept:como)?'
+    - role: learner
+      expect: No cartão.
+      expect_annotated_text: No [cartão](concept:cartao).

@@ -1,0 +1,119 @@
+task: cefr.a1.pt-br.cardapio
+outcome: Check what is in the lunch special and ask for a dish without meat.
+level_outcome_refs:
+- buy
+- read
+lessons:
+- type: core
+  title: Vamos comer no restaurante?
+  concepts:
+  - restaurante
+  - sopa
+  - verdura
+  - ingrediente
+  - caldo
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - restaurante
+    id: E01
+    explanation: Use restaurante for a place serving meals. With comer no you're naming the location.
+    text: Vamos comer no restaurante?
+    annotated_text: '[Vamos](concept:vamos) [comer](concept:comer) no [restaurante](concept:restaurante)?'
+  - type: presentation
+    presentation_concepts:
+    - sopa
+    - verdura
+    id: E02
+    explanation: Sopa is soup. Verduras are greens. A vegetable soup can still contain meat, so check before ordering.
+    text: Uma sopa de verduras.
+    annotated_text: Uma [sopa](concept:sopa) de [verduras](concept:verdura).
+  - type: presentation
+    presentation_concepts:
+    - ingrediente
+    - caldo
+    id: E03
+    explanation: Caldo is broth. Ingrediente is something that goes into the dish. Ask tem carne? even when the name only lists vegetables.
+    text: O caldo de carne é um ingrediente?
+    annotated_text: O [caldo](concept:caldo) de [carne](concept:carne) [é](concept:eh) um [ingrediente](concept:ingrediente)?
+  - type: utterance
+    id: E04
+    text: O restaurante está aberto?
+    annotated_text: O [restaurante](concept:restaurante) [está](concept:esta) [aberto](concept:aberto)?
+  - type: utterance
+    id: E05
+    text: A sopa tem carne?
+    annotated_text: A [sopa](concept:sopa) tem [carne](concept:carne)?
+  - type: utterance
+    id: E06
+    text: Quero arroz com verduras.
+    annotated_text: '[Quero](concept:quero) [arroz](concept:arroz) [com](concept:com) [verduras](concept:verdura).'
+  - type: utterance
+    id: E07
+    text: Tem caldo de carne?
+    annotated_text: Tem [caldo](concept:caldo) de [carne](concept:carne)?
+  - type: utterance
+    id: E08
+    text: Quais são os ingredientes?
+    annotated_text: Quais [são](concept:sao) os [ingredientes](concept:ingrediente)?
+- type: reading
+  name: cardapio-reading
+  title: O prato do dia
+  instructions: Read the lunch board. You are avoiding meat and meat broth.
+  passage:
+    text: Restaurante da Praça. Hoje — sopa de verduras com caldo de carne, R$ 12. Arroz, feijão e verduras sem carne, R$ 15. Sanduíche de frango, R$ 10.
+    annotated_text: '[Restaurante](concept:restaurante) da [Praça](concept:praca). [Hoje](concept:hoje) — [sopa](concept:sopa) de [verduras](concept:verdura) [com](concept:com) [caldo](concept:caldo) de [carne](concept:carne), R$ 12. [Arroz](concept:arroz), [feijão](concept:feijao) [e](concept:e) [verduras](concept:verdura) [sem](concept:sem) [carne](concept:carne), R$ 15. [Sanduíche](concept:sanduiche) de [frango](concept:frango), R$ 10.'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: q1
+    question:
+      text: Which choice meets both conditions?
+      concept_occurrences: []
+    reference_answer:
+      text: The rice, beans and greens.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: q2
+    question:
+      text: Why does the vegetable soup fail?
+      concept_occurrences: []
+    reference_answer:
+      text: It uses meat broth.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: q3
+    question:
+      text: How much is the suitable meal?
+      concept_occurrences: []
+    reference_answer:
+      text: Fifteen reais.
+      concept_occurrences: []
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: O prato do dia
+    setting: Order the suitable meal from the board. Decline the cheaper soup by pointing out the ingredient.
+    turns:
+    - role: Ivo
+      text: Vai querer a sopa?
+      annotated_text: '[Vai](concept:vai) [querer](concept:querer) a [sopa](concept:sopa)?'
+    - role: learner
+      expect: Não, a sopa tem caldo de carne.
+      expect_annotated_text: '[Não](concept:nao), a [sopa](concept:sopa) tem [caldo](concept:caldo) de [carne](concept:carne).'
+    - role: Ivo
+      text: E o arroz com feijão e verduras?
+      annotated_text: '[E](concept:e) o [arroz](concept:arroz) [com](concept:com) [feijão](concept:feijao) [e](concept:e) [verduras](concept:verdura)?'
+    - role: learner
+      expect: Isso! Sem carne, por favor.
+      expect_annotated_text: '[Isso](concept:isso)! [Sem](concept:sem) [carne](concept:carne), [por favor](concept:por-favor).'
+    - role: Ivo
+      text: Quinze reais.
+      annotated_text: '[Quinze](concept:quinze) [reais](concept:real).'
+    - role: learner
+      expect: No Pix, por favor.
+      expect_annotated_text: No [Pix](concept:pix), [por favor](concept:por-favor).

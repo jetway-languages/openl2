@@ -1,0 +1,138 @@
+task: cefr.a1.pt-br.reserva
+outcome: Confirm the right hotel booking dates.
+level_outcome_refs:
+- buy
+- read
+- detail
+lessons:
+- type: core
+  title: Qual é a data da reserva?
+  concepts:
+  - reserva
+  - data
+  - maio
+  - junho
+  - para-data
+  - entrada-reserva
+  - saida-reserva
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - reserva
+    - data
+    id: E01
+    explanation: Ask for the date (data) of a booking (reserva). In Brazil the day comes before the month.
+    text: Qual é a data da reserva?
+    annotated_text: '[Qual](concept:qual) [é](concept:eh) a [data](concept:data) da [reserva](concept:reserva)?'
+  - type: presentation
+    presentation_concepts:
+    - maio
+    id: E02
+    explanation: Use day plus de plus month. Onze is eleven and maio is May. Keep the month lowercase.
+    text: Onze de maio.
+    annotated_text: '[Onze](concept:onze) de [maio](concept:maio).'
+  - type: presentation
+    presentation_concepts:
+    - junho
+    id: E03
+    explanation: Doze is twelve and junho is June. Write 12/06 for June 12.
+    text: Doze de junho.
+    annotated_text: '[Doze](concept:doze) de [junho](concept:junho).'
+  - type: presentation
+    presentation_concepts:
+    - para-data
+    id: E04
+    explanation: Para also points to the date something is arranged for. Use it before the date, as in para onze de maio.
+    text: A reserva é para hoje?
+    annotated_text: A [reserva](concept:reserva) [é](concept:eh) [para](concept:para-data) [hoje](concept:hoje)?
+  - type: presentation
+    presentation_concepts:
+    - entrada-reserva
+    - saida-reserva
+    id: E05
+    explanation: In a booking, entrada means check-in and saída means check-out. Ask for the date with data de. You can omit data in the follow-up.
+    text: Qual é a data de entrada? E a de saída?
+    annotated_text: '[Qual](concept:qual) [é](concept:eh) a [data](concept:data) de [entrada](concept:entrada-reserva)? [E](concept:e) a de [saída](concept:saida-reserva)?'
+  - type: utterance
+    id: E06
+    text: Minha reserva é para onze de junho.
+    annotated_text: '[Minha](concept:meu) [reserva](concept:reserva) [é](concept:eh) [para](concept:para-data) [onze](concept:onze) de [junho](concept:junho).'
+  - type: utterance
+    id: E07
+    text: A data é doze de maio?
+    annotated_text: A [data](concept:data) [é](concept:eh) [doze](concept:doze) de [maio](concept:maio)?
+  - type: utterance
+    id: E08
+    text: Você tem uma reserva para maio?
+    annotated_text: '[Você](concept:voce) tem uma [reserva](concept:reserva) [para](concept:para-data) [maio](concept:maio)?'
+  - type: utterance
+    id: E09
+    text: Queria uma reserva para amanhã.
+    annotated_text: Queria uma [reserva](concept:reserva) [para](concept:para-data) [amanhã](concept:amanha).
+  - type: utterance
+    id: E10
+    text: A entrada é dia onze?
+    annotated_text: A [entrada](concept:entrada-reserva) [é](concept:eh) dia [onze](concept:onze)?
+  - type: utterance
+    id: E11
+    text: A saída é dia doze?
+    annotated_text: A [saída](concept:saida-reserva) [é](concept:eh) dia [doze](concept:doze)?
+  - type: utterance
+    id: E12
+    text: Qual é a data de saída?
+    annotated_text: '[Qual](concept:qual) [é](concept:eh) a [data](concept:data) de [saída](concept:saida-reserva)?'
+- type: reading
+  name: reserva-reading
+  title: A reserva
+  instructions: Check your confirmation message before calling.
+  passage:
+    text: Reserva em nome de Rui Lima. Entrada em 11/06. Saída em 12/06.
+    annotated_text: '[Reserva](concept:reserva) em [nome](concept:nome) de Rui Lima. [Entrada](concept:entrada-reserva) em 11/06. [Saída](concept:saida-reserva) em 12/06.'
+    concept_occurrences: []
+  questions:
+  - question_language: instruction
+    response_language: instruction
+    id: q1
+    question:
+      text: Which month is booked?
+      concept_occurrences: []
+    reference_answer:
+      text: June.
+      concept_occurrences: []
+  - question_language: instruction
+    response_language: instruction
+    id: q2
+    question:
+      text: On which day does Rui arrive?
+      concept_occurrences: []
+    reference_answer:
+      text: The eleventh.
+      concept_occurrences: []
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: A reserva
+    setting: You're Rui. Check in by phone with the dates in your confirmation. Correct any mistake.
+    turns:
+    - role: Tina
+      text: Qual é o seu nome?
+      annotated_text: '[Qual](concept:qual) [é](concept:eh) o [seu](concept:seu) [nome](concept:nome)?'
+    - role: learner
+      expect: Rui Lima.
+      expect_annotated_text: Rui Lima.
+    - role: Tina
+      text: Entrada em onze de maio?
+      annotated_text: '[Entrada](concept:entrada-reserva) em [onze](concept:onze) de [maio](concept:maio)?'
+    - role: learner
+      expect: Não, onze de junho.
+      expect_annotated_text: '[Não](concept:nao), [onze](concept:onze) de [junho](concept:junho).'
+    - role: Tina
+      text: E a saída?
+      annotated_text: '[E](concept:e) a [saída](concept:saida-reserva)?'
+    - role: learner
+      expect: Doze de junho.
+      expect_annotated_text: '[Doze](concept:doze) de [junho](concept:junho).'
+    - role: Tina
+      text: Tudo certo!
+      annotated_text: '[Tudo certo](concept:tudo-certo)!'

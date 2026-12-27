@@ -1,0 +1,442 @@
+concept_sets:
+- name: Colocar me antes do verbo em fala cotidiana
+  kind: skill
+  skill:
+    type: word_order
+    name: Colocar me antes do verbo em fala cotidiana
+  concepts:
+  - id: me-antes
+    text: me <verbo conjugado>
+    sense: pôr a forma de objeto me antes de um verbo conjugado que tem outra pessoa como sujeito
+    pattern: v -[obj|iobj]-> p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Você me ajuda?
+      - Ela me chamou.
+      near_misses:
+      - Ela chamou você.
+      - Eu ajudo você.
+      - Eu me chamo Ana.
+      - Eu me levanto cedo.
+      - Pode me mostrar?
+      - Você pode me ajudar?
+    p: me
+    v: <VERB, VerbForm=Fin, Person!=1>
+- name: Usar te com você em conversa informal
+  kind: skill
+  skill:
+    type: word_order
+    name: Usar te com você em conversa informal
+  concepts:
+  - id: te-antes
+    text: te <verbo conjugado>
+    sense: marcar o interlocutor como objeto de um verbo após um sujeito em conversa informal
+    pattern: v -[obj|iobj]-> p; v -[nsubj]-> s; s << p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu te ajudo.
+      - Ela te chamou.
+      near_misses:
+      - Ela me chamou.
+      - Eu ajudo você.
+      - Eu vou te ligar amanhã.
+    s: <PRON|NOUN|PROPN>
+    p: te
+    v: <VERB, VerbForm=Fin>
+- name: Indicar o que falta acontecer
+  kind: skill
+  skill:
+    type: word_order
+    name: Indicar o que falta acontecer
+  concepts:
+  - id: ainda-nao
+    text: ainda não <verbo>
+    sense: colocar ainda antes de não junto ao verbo para indicar pendência
+    pattern: v -[advmod]-> n; n -[advmod]-> a; a < n; n < v
+    practice:
+    - a
+    examples:
+      matches:
+      - Ele ainda não chegou.
+      - A loja ainda não abriu.
+      near_misses:
+      - Ele já chegou.
+      - Ele não chegou.
+      - Ele ainda trabalha.
+    a: ainda
+    n: não
+    v: <VERB, VerbForm=Fin>
+- name: Colocar o pronome antes do infinitivo com ir
+  kind: skill
+  skill:
+    type: word_order
+    name: Colocar o pronome antes do infinitivo com ir
+  concepts:
+  - id: vou-me-inf
+    text: eu vou me <verbo pronominal>
+    sense: usar me antes do infinitivo quando eu é o sujeito e a ação envolve a própria pessoa
+    pattern: v -[aux]-> a; v -[obj|expl|iobj]-> m; v -[nsubj]-> s; s < a; a < m; m < v
+    practice:
+    - m
+    examples:
+      matches:
+      - Eu vou me mudar em julho.
+      - Eu vou me levantar cedo.
+      - Eu vou me organizar.
+      - Eu vou me concentrar.
+      near_misses:
+      - Ela vai se mudar.
+      - Ela vai me chamar.
+      - Eu vou mudar o horário.
+      - Você vai me ajudar?
+      - Você precisa me organizar.
+      - Eu vou te apressar.
+      - Ela vai me comprometer.
+      - Quero organizar a festa.
+      - Ela quer saber se você vai.
+    s: eu
+    a: vou
+    m: me
+    v: <VERB, VerbForm=Inf, lemma=mudar|levantar|sentar|vestir|deitar|inscrever|apresentar|preparar|arrumar|vacinar|organizar|concentrar|apressar|arrepender|comprometer|adaptar|acostumar|importar>
+  - id: vai-se-inf
+    text: você, ele ou ela vai se <verbo pronominal>
+    sense: usar se antes do infinitivo quando você, ele ou ela realiza uma ação voltada para si
+    pattern: v -[aux]-> a; v -[obj|expl]-> m; v -[nsubj]-> s; s < a; a < m; m < v
+    practice:
+    - m
+    examples:
+      matches:
+      - Ela vai se vacinar no posto.
+      - Ele vai se mudar em junho.
+      - Ela vai se organizar.
+      - Você vai se comprometer?
+      near_misses:
+      - Ela vai me ajudar.
+      - Ela vai mudar o dia.
+      - Eu vou me sentar.
+      - Ela se mudou.
+      - Ele vai se esquecer.
+      - Você precisa me organizar.
+      - Eu vou te apressar.
+      - Ela vai me comprometer.
+      - Quero organizar a festa.
+      - Ela quer saber se você vai.
+    s: <PRON, surface=você|ele|ela>
+    a: vai
+    m: se
+    v: <VERB, VerbForm=Inf, lemma=mudar|levantar|sentar|vestir|deitar|inscrever|apresentar|preparar|arrumar|vacinar|organizar|concentrar|apressar|arrepender|comprometer|adaptar|acostumar|importar>
+- name: Colocar te antes do infinitivo com ir
+  kind: skill
+  skill:
+    type: word_order
+    name: Colocar te antes do infinitivo com ir
+  concepts:
+  - id: te-inf
+    text: ir te <infinitivo>
+    sense: usar te antes do infinitivo quando quem ouve recebe a ação prevista
+    pattern: v -[aux]-> a; v -[obj|iobj]-> p; a < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu vou te ligar amanhã.
+      - Eu vou te chamar hoje.
+      near_misses:
+      - Ele vai me ligar.
+      - Vou ligar para você.
+      - Eu te ajudo.
+      - Eu vou me levantar.
+    a: <AUX, lemma=ir>
+    p: te
+    v: <VERB, VerbForm=Inf>
+- name: Pedir uma ação dirigida a quem fala
+  kind: skill
+  skill:
+    type: word_order
+    name: Pedir uma ação dirigida a quem fala
+  concepts:
+  - id: me-poder
+    text: pode me <infinitivo>
+    sense: usar me antes do infinitivo quando quem fala recebe a ação numa pergunta com pode
+    pattern: v -[xcomp]-> i; i -[obj|iobj]-> m; v < m; m < i
+    practice:
+    - m
+    examples:
+      matches:
+      - Pode me chamar?
+      - Você pode me esperar?
+      near_misses:
+      - Pode esperar?
+      - Ele pode te esperar.
+      - Eu posso me sentar?
+      - Ele me chamou.
+    v: pode
+    m: me
+    i: <VERB, VerbForm=Inf>
+- name: Identificar a pessoa que recebe uma instrução
+  kind: skill
+  skill:
+    type: word_order
+    name: Identificar a pessoa que recebe uma instrução
+  concepts:
+  - id: pedir-para-eu
+    text: pedir para eu <infinitivo>
+    sense: usar eu após para quando quem fala é o sujeito da ação pedida por outra pessoa
+    pattern: v -[advcl|xcomp]-> a; a -[mark]-> p; a -[nsubj]-> s; v < p; p < s; s < a
+    practice:
+    - s
+    examples:
+      matches:
+      - Ela pediu para eu ligar.
+      - Ele pediu para eu escrever.
+      near_misses:
+      - Ela pediu para você ligar.
+      - Ela pediu para ligar.
+      - Ele pediu um café para mim.
+      - Eu pedi para entrar.
+    v: <VERB, lemma=pedir>
+    p: <ADP|SCONJ, surface=para|pra>
+    s: eu
+    a: <VERB, VerbForm=Inf>
+  - id: pedir-para-pessoa
+    text: pedir para <você ou outra pessoa> <infinitivo>
+    sense: expressar o pedido com para antes do sujeito explícito de terceira pessoa no singular
+    pattern: v -[advcl|xcomp]-> a; a -[mark]-> p; a -[nsubj]-> s; v < p; p < s; s < a
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela pediu para você esperar.
+      - Você pode pedir para ele voltar?
+      near_misses:
+      - Eu pedi um táxi para você.
+      - Ela pediu para esperar.
+      - Ele pediu para eu escrever.
+      - Ela vai falar com você.
+    v: <VERB, lemma=pedir>
+    p: <ADP|SCONJ, surface=para|pra>
+    s: <PRON, surface=você|ele|ela>
+    a: <VERB, VerbForm=Inf>
+- name: Relatar um ferimento da própria pessoa
+  kind: skill
+  skill:
+    type: word_order
+    name: Relatar um ferimento da própria pessoa
+  concepts:
+  - id: machuquei-me
+    text: eu me <verbo de ferimento no passado>
+    sense: usar me antes do verbo para dizer que a própria pessoa que fala se feriu
+    pattern: v -[nsubj]-> s; v -[obj|expl]-> r; s < r; r < v
+    practice:
+    - r
+    examples:
+      matches:
+      - Eu me machuquei na cozinha.
+      - Eu me cortei ontem.
+      near_misses:
+      - Eu cortei o pão.
+      - Ela me cortou.
+      - Ela se machucou.
+      - Eu me levantei.
+      - Eu se machuquei.
+    s: eu
+    r: me
+    v: <VERB, lemma=machucar|cortar|ferir|queimar, VerbForm=Fin, Tense=Past, Number=Sing, Person=1>
+  - id: machucou-se
+    text: você, ele ou ela se <verbo de ferimento no passado>
+    sense: usar se antes do verbo para falar de um ferimento da própria pessoa mencionada
+    pattern: v -[nsubj]-> s; v -[obj|expl]-> r; s < r; r < v
+    practice:
+    - r
+    examples:
+      matches:
+      - Ela se machucou no treino.
+      - Você se cortou?
+      near_misses:
+      - Eu me cortei.
+      - Ela me machucou.
+      - Ela machucou o braço.
+      - Você se mudou?
+      - Ela se machuca.
+    s: <PRON, surface=ele|ela|você>
+    r: se
+    v: <VERB, lemma=machucar|cortar|ferir|queimar, VerbForm=Fin, Tense=Past, Number=Sing, Person=3>
+- name: Colocar o pronome antes do infinitivo com querer ou precisar
+  kind: skill
+  skill:
+    type: word_order
+    name: Colocar o pronome antes do infinitivo com querer ou precisar
+  concepts:
+  - id: quero-me-inf
+    text: quero ou preciso me <infinitivo>
+    sense: usar me antes do infinitivo para falar de uma ação voltada para si com sujeito eu
+    pattern: v -[xcomp]-> i; i -[obj|expl|iobj]-> p; v < p; p < i
+    practice:
+    - p
+    examples:
+      matches:
+      - Quero me vacinar amanhã.
+      - Eu quero me sentar.
+      - Quero me organizar.
+      - Não quero me arrepender.
+      near_misses:
+      - Você quer me ajudar?
+      - Quero vacinar meu filho.
+      - Eu vou me levantar.
+      - Quero mudar a data.
+      - Você precisa me organizar.
+      - Eu vou te apressar.
+      - Ela vai me comprometer.
+      - Quero organizar a festa.
+      - Ela quer saber se você vai.
+    v: <VERB, surface=quero|preciso>
+    p: me
+    i: <VERB, VerbForm=Inf, lemma=mudar|levantar|sentar|vestir|deitar|inscrever|apresentar|preparar|arrumar|vacinar|organizar|concentrar|apressar|arrepender|comprometer|adaptar|acostumar|importar>
+  - id: precisa-se-inf
+    text: quer ou precisa se <infinitivo>
+    sense: usar se antes do infinitivo para falar de uma ação voltada para si com sujeito você, ele ou ela
+    pattern: v -[xcomp]-> i; i -[obj|expl]-> p; v -[nsubj]-> s; s < v; v < p; p < i
+    practice:
+    - p
+    examples:
+      matches:
+      - Você precisa se vacinar?
+      - Ela precisa se sentar.
+      - Você precisa se organizar com antecedência.
+      - Ela precisa se concentrar.
+      near_misses:
+      - Você precisa me ajudar?
+      - Você precisa mudar o horário?
+      - Ela vai se mudar.
+      - Eu quero me sentar.
+      - Você precisa me organizar.
+      - Eu vou te apressar.
+      - Ela vai me comprometer.
+      - Quero organizar a festa.
+      - Ela quer saber se você vai.
+    s: <PRON, surface=ele|ela|você>
+    v: <VERB, surface=quer|precisa>
+    p: se
+    i: <VERB, VerbForm=Inf, lemma=mudar|levantar|sentar|vestir|deitar|inscrever|apresentar|preparar|arrumar|vacinar|organizar|concentrar|apressar|arrepender|comprometer|adaptar|acostumar|importar>
+- name: Usar o pronome com casar no passado
+  kind: skill
+  skill:
+    type: word_order
+    name: Usar o pronome com casar no passado
+  concepts:
+  - id: casar-se
+    text: <pessoa> se casou ou se casaram
+    sense: contar que outra pessoa ou um grupo se casou usando se antes do verbo
+    pattern: v -[nsubj]-> n; v -[expl|obj]-> p; n < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela se casou em março.
+      - Eles se casaram em junho.
+      near_misses:
+      - Eu me casei em janeiro.
+      - Ela casou em março.
+      - Ela se mudou em maio.
+      - Ele quer se casar.
+      - Eles vão se casar.
+    n: <PRON|NOUN|PROPN>
+    p: se
+    v: <VERB, surface=casou|casaram>
+- name: Contar que alguém se divertiu
+  kind: skill
+  skill:
+    type: word_order
+    name: Contar que alguém se divertiu
+  concepts:
+  - id: diverti-me
+    text: eu me diverti
+    sense: usar me antes de diverti para dizer que a própria pessoa aproveitou uma ocasião
+    pattern: v -[nsubj]-> s; v -[obj|expl]-> p; s < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu me diverti muito na viagem.
+      - Eu me diverti bastante.
+      near_misses:
+      - Eu diverti as crianças.
+      - Ela se divertiu muito.
+      - Eu vou me divertir.
+      - Eu se diverti bastante.
+    s: eu
+    p: me
+    v: <VERB, surface=diverti>
+  - id: divertiu-se
+    text: <pessoa> se divertiu
+    sense: usar se antes de divertiu para contar que outra pessoa ou o grupo a gente aproveitou uma ocasião
+    pattern: v -[nsubj]-> s; v -[obj|expl]-> p; s < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela se divertiu no show.
+      - A gente se divertiu bastante.
+      near_misses:
+      - Eu me diverti muito.
+      - Ela divertiu os amigos.
+      - Você vai se divertir?
+      - Eu se divertiu.
+    s: <PRON|NOUN|PROPN, Number=Sing, Person!=1>
+    p: se
+    v: <VERB, surface=divertiu>
+- name: Indicar a quem se dirigiu uma fala relatada
+  kind: skill
+  skill:
+    type: word_order
+    name: Indicar a quem se dirigiu uma fala relatada
+  concepts:
+  - id: dizer-me
+    text: me disse que <oração>
+    sense: pôr me antes de dizer para indicar que a fala reproduzida foi dirigida a quem a relata
+    pattern: v -[obj|iobj]-> m; v -[ccomp]-> x; x -[mark]-> q; m < v; v < q; q << x
+    practice:
+    - m
+    examples:
+      matches:
+      - Ela me disse que tinha aula.
+      - Eles me disseram que a loja fechou.
+      near_misses:
+      - Ela disse que era hoje.
+      - Ela me disse a verdade.
+      - Ela me pediu para ir.
+      - Ela disse que me viu.
+      - Eles me perguntaram se era hoje.
+    v: <VERB, surface=disse|disseram>
+    m: me
+    q: que
+    x: <VERB|ADJ|NOUN|ADV|AUX>
+- name: Indicar a quem se dirigiu uma pergunta
+  kind: skill
+  skill:
+    type: word_order
+    name: Indicar a quem se dirigiu uma pergunta
+  concepts:
+  - id: perguntar-me
+    text: me perguntou se <oração>
+    sense: pôr me antes de perguntar para identificar o destinatário e introduzir a pergunta fechada com se
+    pattern: v -[obj|iobj]-> m; v -[ccomp]-> x; x -[mark]-> q; m < v; v < q; q << x
+    practice:
+    - m
+    examples:
+      matches:
+      - Ela me perguntou se eu tinha tempo.
+      - Ele me perguntou se a aula mudou.
+      near_misses:
+      - Ela perguntou se eu tinha tempo.
+      - Ele me perguntou o preço.
+      - Ele me disse que a aula mudou.
+      - Ela perguntou onde eu morava.
+    v: <VERB, lemma=perguntar>
+    m: me
+    q: se
+    x: <VERB|ADJ|NOUN|ADV>
