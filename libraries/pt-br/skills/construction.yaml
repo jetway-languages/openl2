@@ -460,6 +460,60 @@ concept_sets:
     v: é
     a: possível
     i: <VERB, VerbForm=Inf>
+  - id: da-viabilidade
+    text: dá <tempo disponível>
+    sense: confirmar se um plano é possível ou se o tempo é suficiente
+    pattern:
+      any_of:
+      - v; ! v -[nsubj|obj|iobj|xcomp|ccomp|advcl|csubj]-> _; ! v -[obl]-> <VERB>; ! v -[obl]-> <NOUN, noun_class=person>; ! v -[expl]-> _; ! v -[advmod]-> não
+      - v -[obj]-> t; v < t; ! v -[nsubj|iobj|expl]-> _; ! v -[advmod]-> não
+      - v -[nsubj]-> t; v < t; ! v -[obj|iobj|expl]-> _; ! v -[advmod]-> não
+    practice:
+    - v
+    examples:
+      matches:
+      - Hoje dá?
+      - Até as seis dá.
+      - Dá tempo?
+      - Dá, sim.
+      - Com esse dinheiro dá?
+      near_misses:
+      - Ela dá aulas na escola.
+      - Dá um tempo!
+      - Dá pra fazer?
+      - Não dá.
+      - Ele dá um livro à amiga.
+      - Isso dá trabalho.
+      - A professora dá tempo para a turma pensar.
+    v: <VERB, VerbForm=Fin, lemma=dar, surface=dá, Mood!=Imp>
+    t: tempo
+  - id: deu-viabilidade
+    text: deu <possibilidade passada>
+    sense: dizer se foi possível realizar uma ação em determinada ocasião
+    pattern:
+      any_of:
+      - v; ! v -[nsubj|obj|iobj|xcomp|ccomp|advcl|csubj]-> _; ! v -[obl]-> <VERB>; ! v -[obl]-> <NOUN, noun_class=person>; ! v -[expl]-> _
+      - v -[obj]-> t; v < t; ! v -[nsubj|iobj|expl]-> _
+      - v -[nsubj]-> t; v < t; ! v -[obj|iobj|expl]-> _
+      - v -[xcomp|ccomp|advcl|obl]-> i; i -[mark|case]-> p; v < p; p < i; ! v -[nsubj|obj|iobj]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Deu pra sair?
+      - Não deu tempo.
+      - No sábado deu para ir à praia.
+      - Deu, sim.
+      near_misses:
+      - Ela deu uma festa.
+      - Ele deu para a irmã.
+      - O Rui me deu uma carona.
+      - Dá pra sair?
+      - O pai deu tempo ao filho.
+    v: <VERB, VerbForm=Fin, lemma=dar, surface=deu>
+    t: tempo
+    p: <ADP|SCONJ, surface=pra|para>
+    i: <VERB, VerbForm=Inf>
 - name: Expressar necessidade ou proibição impessoal
   kind: skill
   skill:
@@ -1221,7 +1275,10 @@ concept_sets:
   - id: me-sinto
     text: eu me sinto <estado>
     sense: escolher me ao dizer como a própria pessoa se sente
-    pattern: v -[obj|iobj|expl]-> p; v -[advmod|amod|xcomp]-> d; p < v; v << d
+    pattern:
+      any_of:
+      - v -[obj|iobj|expl]-> p; v -[advmod|amod|xcomp]-> d; p < v; v << d; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj|iobj|expl]-> p; v -[advmod]-> t; t -[advmod]-> d; p < v; v << d; d < t; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
     practice:
     - p
     - v
@@ -1229,17 +1286,23 @@ concept_sets:
       matches:
       - Eu me sinto bem.
       - Eu me sinto melhor.
+      - Eu me sinto muito melhor hoje.
       near_misses:
       - Ela se sente bem.
       - Eu sinto dor.
       - Eu me chamo Ana.
+      - Ela me sinto mal.
     p: me
-    v: <VERB, surface=sinto, Person=1>
+    v: <VERB, VerbForm=Fin, surface=sinto, Person=1>
     d: <ADV|ADJ, surface=bem|mal|melhor|pior>
+    t: <ADV>
   - id: se-sente
     text: você se sente <estado>
     sense: usar se com você ou outro sujeito na terceira pessoa ao descrever como se sente
-    pattern: v -[expl|obj]-> p; v -[advmod|amod|xcomp]-> d; p < v; v << d
+    pattern:
+      any_of:
+      - v -[expl|obj]-> p; v -[advmod|amod|xcomp]-> d; p < v; v << d; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - v -[expl|obj]-> p; v -[advmod]-> t; t -[advmod]-> d; p < v; v << d; d < t; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
     practice:
     - p
     - v
@@ -1247,13 +1310,16 @@ concept_sets:
       matches:
       - Você se sente bem?
       - Ela se sente mal.
+      - Você se sente melhor agora?
       near_misses:
       - Eu me sinto bem.
       - Ela sente dor.
       - Sente aqui.
+      - Eu se sente mal.
     p: se
-    v: <VERB, lemma=sentir, surface=sente>
+    v: <VERB, VerbForm=Fin, lemma=sentir, surface=sente>
     d: <ADV|ADJ, surface=bem|mal|melhor|pior>
+    t: <ADV>
 - name: Pedir ou indicar que alguém faça algo
   kind: skill
   skill:
@@ -1841,6 +1907,37 @@ concept_sets:
     v: <VERB|AUX, surface=deve>
     s: se
     i: <VERB, VerbForm=Inf>
+    n: não
+- name: Dar instruções negativas
+  kind: skill
+  skill:
+    type: construction
+    name: Dar instruções negativas
+  concepts:
+  - id: imperativo-neg
+    text: não <verbo no imperativo>
+    sense: dar uma orientação negativa a uma pessoa com não antes de uma forma igual à do presente do subjuntivo
+    pattern: v -[advmod]-> n; n < v; ! v -[nsubj]-> _; ! v -[mark]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Não vire à direita.
+      - Não pegue o ônibus.
+      - Não atravesse aqui.
+      - Não passe pela ponte.
+      - Não entre na garagem.
+      near_misses:
+      - Não virou à direita.
+      - Não vou ao banco.
+      - Eu quero que você não faça isso.
+      - Peça a conta.
+      - É melhor não entrar.
+      - Ela pediu que eu não atravessasse a rua.
+      - Se não passasse por aqui, não saberia.
+      - Se não virar agora, vai perder a saída.
+      - Ele não passa pela praça.
+    v: <VERB, VerbForm=Fin, Person=3, Number=Sing, Mood=Sub|Imp, Tense!=Imp|Fut, form_ends!=r>
     n: não
 - name: Falar do tempo e da temperatura
   kind: skill

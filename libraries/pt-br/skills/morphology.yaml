@@ -20,19 +20,31 @@ concept_sets:
     q: <NUM, surface!=um|uma|zero>
     n: <NOUN, Number=Plur>
   - id: plural-vogal
-    text: <nome em a, e ou o> + s
-    sense: formar o plural regular de nomes terminados em a, e ou o sem acento
-    pattern: n
+    text: <nome em vogal sem acento> + s
+    sense: formar o plural regular de nomes terminados em vogal sem acento com s
+    pattern:
+      any_of:
+      - n
+      - f
     practice:
     - n
+    - f
     examples:
       matches:
       - As aulas são cedo.
       - Que horas você sai?
+      - Hoje faz vinte graus.
+      - As alunas saíram.
+      - As professoras chegaram.
+      - Os táxis chegaram.
       near_misses:
       - A aula é cedo.
       - Dois pães.
-    n: <NOUN, Number=Plur, form_from_lemma=-a:+as|-e:+es|-o:+os>
+      - Uma professora chegou.
+      - Comprei dois papéis.
+      - Os cafés estão na mesa.
+    n: <NOUN, Number=Plur, form_from_lemma=-a:+as|-e:+es|-o:+os|-u:+us|-i:+is>
+    f: <NOUN, Number=Plur, Gender=Fem, noun_class=person, form_from_lemma=-o:+as|-or:+oras>
   - id: plural-tonica
     text: <nome em vogal acentuada> + s
     sense: conservar a vogal com acento e acrescentar s ao formar o plural
@@ -43,10 +55,12 @@ concept_sets:
       matches:
       - Os cafés estão na mesa.
       - Os pés estão frios.
+      - Os baús estão na sala.
       near_misses:
       - O café está na mesa.
       - Os pães são meus.
-    n: <NOUN, Number=Plur, form_from_lemma=-é:+és|-á:+ás|-ó:+ós|-ô:+ôs|-ê:+ês|-ã:+ãs>
+      - Os táxis chegaram.
+    n: <NOUN, Number=Plur, form_from_lemma=-é:+és|-á:+ás|-ó:+ós|-ô:+ôs|-ê:+ês|-ã:+ãs|-í:+ís|-ú:+ús>
 - name: Trocar o m final por ns no plural
   kind: skill
   skill:
@@ -246,10 +260,15 @@ concept_sets:
       - p -[nsubj]-> first; first -[conj]-> second; p -[xcomp]-> a; first << second; second << p; p < a
       - w -[xcomp]-> a; w < a; ! w -[nsubj]-> _
       - p -[nsubj]-> u; p -[xcomp]-> b; u << p; p < b; u.Gender == b.Gender
+      - am -[nsubj]-> two; am -[cop]-> v; two << v; v << am
+      - af -[nsubj]-> pair; af -[cop]-> v; pair << v; v << af
+      - f -[aux]-> h; f -[xcomp]-> a; h << f; f << a; ! f -[nsubj]-> _
     practice:
     - a
     - j
     - b
+    - am
+    - af
     examples:
       matches:
       - Os carros são novos.
@@ -258,6 +277,12 @@ concept_sets:
       - Eles estão juntos.
       - Nós saímos juntos.
       - Eles chegaram cansados.
+      - As salas eram pequenas.
+      - Os alunos estavam felizes.
+      - Duas eram pequenas.
+      - Dois eram muito grandes.
+      - Vamos trabalhar juntos.
+      - Vamos sair juntas?
       near_misses:
       - Elas estão junta na foto.
       - Os quartos estão livre.
@@ -268,8 +293,14 @@ concept_sets:
       - Nós vamos junto.
       - Nós compramos livros novos.
       - Elas chegaram cansados.
+      - Os quartos eram pequenas.
+      - A aluna estava cansada.
+      - Duas eram pequenos.
+      - Dois eram pequenas.
+      - Eu vou sair juntos.
+      - Vamos escolher duas camisas azuis.
     n: <NOUN, Number=Plur>
-    v: <AUX, surface=estão|são>
+    v: <AUX, surface=estão|são|estavam|eram|foram>
     a: <ADJ, Number=Plur>
     s: <PRON, Number=Plur>
     j: <ADJ, Number=Plur, form_regex=/.*(es|is|zes|ns|res)/>
@@ -281,6 +312,11 @@ concept_sets:
     second: <NOUN|PROPN|PRON>
     w: <VERB, Number=Plur, VerbForm=Fin, Person=1>
     b: <VERB, VerbForm=Part, Number=Plur>
+    am: <ADJ, Gender=Masc, Number=Plur>
+    af: <ADJ, Gender=Fem, Number=Plur>
+    two: dois
+    pair: duas
+    h: <AUX, lemma=ir, VerbForm=Fin, Number=Plur, Person=1>
 - name: Flexionar muito antes de um nome
   kind: skill
   skill:
@@ -746,12 +782,16 @@ concept_sets:
     nf: <NOUN, Number=Sing, Gender=Fem>
     df: <DET|ADJ|PRON, surface=outra>
   - id: outro-pl
-    text: outros/outras <nome>
+    text: outros/outras <nome ou quantidade>
     sense: indicar uma alternativa respeitando a concordância no plural
     pattern:
       any_of:
       - nm -[det|amod]-> dm; dm << nm
       - nf -[det|amod]-> df; df << nf
+      - m -[det|amod]-> dm; dm < m
+      - q -[det|amod]-> df; df < q
+      - nmbr -[det|amod]-> dm; nmbr -[det]-> om; om < dm; dm < nmbr
+      - nmbr -[det|amod]-> df; nmbr -[det]-> of; of < df; df < nmbr
     practice:
     - dm
     - df
@@ -761,16 +801,29 @@ concept_sets:
       - Tem outras camisas?
       - Preciso de outras canetas.
       - Os outros carros chegaram.
+      - Vou levar os outros dois.
+      - Onde estão as outras duas?
+      - Os outros cinco estão aqui.
+      - Eu quero as outras quatro.
       near_misses:
       - Tem outro livro?
       - Tem outra caixa?
       - São as outras.
       - As outras já estão aqui.
       - Outras livros chegaram.
+      - Eu prefiro as outras dois.
+      - Um outro livro.
+      - As outros cinco chegaram.
+      - Os outras quatro estão na sala.
     nm: <NOUN, Number=Plur, Gender=Masc>
     dm: <DET|ADJ|PRON, Number=Plur, surface=outros>
     nf: <NOUN, Number=Plur, Gender=Fem>
     df: <DET|ADJ|PRON, Number=Plur, surface=outras>
+    m: <NUM, surface=dois>
+    q: <NUM, surface=duas>
+    nmbr: <NUM, surface!=dois|duas|um|uma>
+    om: os
+    of: as
 - name: Distinguir o conjunto inteiro de cada integrante
   kind: skill
   skill:
@@ -1183,6 +1236,25 @@ concept_sets:
     v: <VERB, VerbForm=Fin, Mood!=Imp, lemma!=poder|querer|saber|ter|ser, form_from_lemma=-er:+em>
     s: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
     t: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+  - id: cer-eu
+    text: <radical de verbo em -cer>-ço
+    sense: trocar o c por ç antes do o ao conjugar verbos em -cer na primeira pessoa do singular do presente
+    pattern: v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu desço na próxima parada.
+      - Conheço bem a cidade.
+      - Eu ofereço ajuda.
+      - Onde eu desço?
+      near_misses:
+      - Ele desce aqui.
+      - Eu conheci a Bia.
+      - Eu peço um café.
+      - Eles conhecem a cidade.
+      - Eu desco aqui.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-cer:+ço>
 - name: Conjugar verbos regulares em ir no presente
   kind: skill
   skill:
@@ -1551,13 +1623,17 @@ concept_sets:
       matches:
       - Por favor, fale com a Ana.
       - Por favor, espere aqui.
+      - Explique o problema.
+      - Entregue o formulário aqui.
       near_misses:
       - Ela fala aqui.
       - Quero que você fale.
       - Vocês esperam aqui.
       - Talvez fale com ela.
       - Espero que ela volte.
-    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+e>
+      - Eu expliquei o problema.
+      - Ela entrega a mala.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+e|-car:+que|-gar:+gue>
   - id: ordem-ir
     text: <radical de verbo em -ir>-a
     sense: pedir uma ação a uma pessoa na forma de você com verbo regular em ir
@@ -1575,6 +1651,24 @@ concept_sets:
       - Ela abriu o livro.
       - Por favor, sirva a sopa.
     v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+a>
+  - id: ordem-er
+    text: <radical de verbo em -er>-a
+    sense: orientar uma pessoa com a forma de você de um verbo regular em er
+    pattern: v; ! v -[nsubj|mark]-> _; ! v -[advmod]-> talvez; ! v -[advmod]-> <ADV, surface=não>
+    practice:
+    - v
+    examples:
+      matches:
+      - Escreva seu nome aqui.
+      - Escolha uma senha.
+      - Responda hoje, por favor.
+      near_misses:
+      - Ela escreve muito bem.
+      - Quero que você escreva.
+      - Não escolha agora.
+      - Abra a porta.
+      - Ele escolheu o azul.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-er:+a>
 - name: Dar instruções com formas irregulares
   kind: skill
   skill:
@@ -1748,6 +1842,23 @@ concept_sets:
       - Ela ouviu a mensagem.
       - Eu escrevi ontem.
     v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+i>
+  - id: passado-air
+    text: <radical de verbo em -air>-aí
+    sense: acentuar o i na primeira pessoa do singular do pretérito perfeito de verbos em -air
+    pattern: v; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu saí de casa cedo.
+      - Eu caí na rua.
+      - Saí do trabalho às seis.
+      near_misses:
+      - Ele saiu ontem.
+      - A loja abre aí.
+      - Eu abri a loja.
+      - Ele saí de casa.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-air:+aí>
   - id: perfeito-ir3s
     text: <radical de verbo em -ir>-iu
     sense: terceira pessoa do singular do pretérito perfeito regular
@@ -1801,23 +1912,6 @@ concept_sets:
       - Ela abriu a escola.
       - Eles receberam a mensagem.
     v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+iram>
-  - id: passado-air
-    text: <radical de verbo em -air>-aí
-    sense: acentuar o i na primeira pessoa do singular do pretérito perfeito de verbos em -air
-    pattern: v; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
-    practice:
-    - v
-    examples:
-      matches:
-      - Eu saí de casa cedo.
-      - Eu caí na rua.
-      - Saí do trabalho às seis.
-      near_misses:
-      - Ele saiu ontem.
-      - A loja abre aí.
-      - Eu abri a loja.
-      - Ele saí de casa.
-    v: <VERB, VerbForm=Fin, form_from_lemma=-air:+aí>
 - name: Manter o som da consoante antes de ei
   kind: skill
   skill:

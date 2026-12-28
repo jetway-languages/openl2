@@ -390,7 +390,7 @@ concept_sets:
   - id: me-lembro-de
     text: me lembro de <nome>
     sense: combinar me antes de lembro com de ou sua contração antes da coisa lembrada
-    pattern: v -[expl|obj]-> r; v -[obj|obl|nmod]-> n; n -[case]-> p; r < v; v < p; p << n
+    pattern: v -[expl|obj]-> r; v -[obj|obl|nmod]-> n; n -[case]-> p; r < v; v < p; p << n; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
     practice:
     - r
     - p
@@ -403,6 +403,7 @@ concept_sets:
       - Eu lembro o endereço.
       - Eu me esqueci da senha.
       - Eu me lembro de ligar.
+      - Você me lembro da senha.
     v: <VERB, lemma=lembrar, surface=lembro>
     r: me
     n: <NOUN>
@@ -410,7 +411,7 @@ concept_sets:
   - id: se-lembra-de
     text: se lembra de <nome>
     sense: combinar se antes de lembra com de ou sua contração antes da coisa lembrada
-    pattern: v -[expl|obj]-> r; v -[obj|obl|nmod]-> n; n -[case]-> p; r < v; v < p; p << n
+    pattern: v -[expl|obj]-> r; v -[obj|obl|nmod]-> n; n -[case]-> p; r < v; v < p; p << n; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
     practice:
     - r
     - p
@@ -423,38 +424,8 @@ concept_sets:
       - Ele se esqueceu da senha.
       - Você se lembra de ligar?
       - Ela me lembra a senha.
+      - Eu se lembra do endereço.
     v: <VERB, lemma=lembrar, surface=lembra>
     r: se
     n: <NOUN>
     p: <ADP, surface=do|da|dos|das|de>
-- name: Dar instruções negativas
-  kind: skill
-  skill:
-    type: word_order
-    name: Dar instruções negativas
-  concepts:
-  - id: imperativo-neg
-    text: não <verbo no imperativo>
-    sense: dar uma orientação negativa a uma pessoa com não antes de uma forma igual à do presente do subjuntivo
-    pattern: v -[advmod]-> n; n < v; ! v -[nsubj]-> _; ! v -[mark]-> _
-    practice:
-    - v
-    examples:
-      matches:
-      - Não vire à direita.
-      - Não pegue o ônibus.
-      - Não atravesse aqui.
-      - Não passe pela ponte.
-      - Não entre na garagem.
-      near_misses:
-      - Não virou à direita.
-      - Não vou ao banco.
-      - Eu quero que você não faça isso.
-      - Peça a conta.
-      - É melhor não entrar.
-      - Ela pediu que eu não atravessasse a rua.
-      - Se não passasse por aqui, não saberia.
-      - Se não virar agora, vai perder a saída.
-      - Ele não passa pela praça.
-    v: <VERB, Person=3, Number=Sing, Mood=Sub|Imp, Tense!=Imp|Fut, form_ends!=r>
-    n: não

@@ -947,20 +947,30 @@ concept_sets:
   - id: chegar-em
     text: chegar em <lugar>
     sense: usar em e suas contrações na fala cotidiana para marcar o local de chegada
-    pattern: v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p << n; ! n -[nummod]-> _
+    pattern:
+      any_of:
+      - v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p << n; ! n -[nummod]-> _; ! v -[obl|obj|nmod]-> <NOUN|PROPN, closed_class=month|weekday>
+      - v -[obl|obj|nmod]-> loc; loc -[case]-> p; v < p; p << loc; ! loc -[nummod]-> _; v -[obl|obj|nmod]-> date
     practice:
     - p
     examples:
       matches:
       - Ela chegou em casa.
       - Eles chegaram na escola.
+      - Ele vai chegar no hotel de manhã.
+      - Ela chega na loja em março.
       near_misses:
       - Ele chegou de ônibus.
       - Ele chegou à escola.
       - Ela chegou em dez minutos.
+      - O ônibus chega na terça.
+      - Ela chega em setembro.
+      - Ele chegou no dia quinze.
     v: <VERB, lemma=chegar>
     n: <NOUN|PROPN, lemma!=minuto|hora|segundo|dia|semana|mês|ano>
     p: <ADP, surface=em|no|na|nos|nas>
+    loc: <NOUN, noun_class=facility>
+    date: <NOUN|PROPN, closed_class=month|weekday>
   - id: chegar-a
     text: chegar a <lugar>
     sense: marcar o local de chegada com a e artigo na linguagem monitorada
@@ -1108,35 +1118,40 @@ concept_sets:
   - id: obrigado-por
     text: obrigado/obrigada por <infinitivo>
     sense: ligar o agradecimento à ação que o motivou com por
-    pattern: a -[xcomp|acl|advcl]-> v; v -[mark|case]-> p; a < p; p < v
+    pattern: a -[xcomp|acl|advcl]-> v; v -[mark|case]-> p; a < p; p < v; ! a -[aux|aux:pass|cop|nsubj|nsubj:pass]-> _
     practice:
     - p
     examples:
       matches:
       - Obrigado por vir.
       - Obrigada por ligar.
+      - Obrigado por avisar!
       near_misses:
       - Obrigado, Ana.
       - Obrigado pelo convite.
       - Ele veio para ajudar.
       - Obrigada pela ajuda.
+      - Ela foi obrigada por um juiz a explicar o que fez.
     a: <INTJ|VERB|ADJ|NOUN, surface=obrigado|obrigada>
     p: por
     v: <VERB, VerbForm=Inf>
   - id: obrigado-pelo
     text: obrigado ou obrigada pelo ou pela <motivo>
     sense: introduzir o motivo expresso por um nome com a forma de por unida ao artigo definido
-    pattern: a -[obl|obl:agent|nmod|obj]-> n; n -[case]-> p; a < p; p << n
+    pattern: a -[obl|obl:agent|nmod|obj]-> n; n -[case]-> p; a < p; p << n; ! a -[aux|aux:pass|cop|nsubj|nsubj:pass]-> _
     practice:
     - p
     examples:
       matches:
       - Obrigado pelo convite.
       - Obrigada pela ajuda.
+      - Obrigada pela carona!
       near_misses:
       - Obrigado por vir.
       - Ele passou pela praça.
       - Obrigada, Ana.
+      - Ele foi obrigado pelo chefe a ficar até tarde.
+      - Fui obrigado pela empresa a devolver o uniforme.
     a: <INTJ|VERB|ADJ|NOUN, surface=obrigado|obrigada>
     p: <ADP, surface=pelo|pela|pelos|pelas>
     n: <NOUN>
@@ -1243,8 +1258,8 @@ concept_sets:
     sense: usar dos para apresentar o conjunto masculino plural de onde se escolhe um elemento
     pattern:
       any_of:
-      - q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n
-      - q -[obl|nmod]-> ni; ni -[case]-> p; q < p; p < ni
+      - q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n; ! q -[obl|nmod]-> <NOUN, citation_gender=fem>
+      - q -[obl|nmod]-> ni; ni -[case]-> p; q < p; p < ni; ! q -[obl|nmod]-> <NOUN, citation_gender=fem>
     practice:
     - p
     examples:
@@ -1261,6 +1276,7 @@ concept_sets:
       - Qual dos horário você prefere?
       - Qual dos cidades você conhece?
       - Qual dos país você conhece?
+      - Qual dos malas você vai levar?
     q: qual
     p: dos
     n: <NOUN, Gender=Masc, Number=Plur>
@@ -1270,19 +1286,21 @@ concept_sets:
     sense: usar das para apresentar o conjunto feminino plural de onde se escolhe um elemento
     pattern:
       any_of:
-      - q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n
-      - q -[obl|nmod]-> ni; ni -[case]-> p; q < p; p < ni
+      - q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n; ! q -[obl|nmod]-> <NOUN, citation_gender=masc>
+      - q -[obl|nmod]-> ni; ni -[case]-> p; q < p; p < ni; ! q -[obl|nmod]-> <NOUN, citation_gender=masc>
     practice:
     - p
     examples:
       matches:
       - Qual das versões você prefere?
       - Qual das opções você quer?
+      - Qual das malas você vai levar?
       near_misses:
       - Qual dos arquivos você quer?
       - Qual opção você quer?
       - Quais das versões você prefere?
       - Essa é uma das opções.
+      - Qual das barcos vai sair primeiro?
     q: qual
     p: das
     n: <NOUN, Gender=Fem, Number=Plur>
