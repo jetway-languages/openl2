@@ -263,6 +263,7 @@ concept_sets:
       - am -[nsubj]-> two; am -[cop]-> v; two << v; v << am
       - af -[nsubj]-> pair; af -[cop]-> v; pair << v; v << af
       - f -[aux]-> h; f -[xcomp]-> a; h << f; f << a; ! f -[nsubj]-> _
+      - b -[nsubj|nsubj:pass]-> u; b -[aux|cop]-> aux; u << aux; aux < b; u.Gender == b.Gender
     practice:
     - a
     - j
@@ -283,6 +284,8 @@ concept_sets:
       - Dois eram muito grandes.
       - Vamos trabalhar juntos.
       - Vamos sair juntas?
+      - Aqueles ônibus estão atrasados.
+      - As janelas estavam fechadas.
       near_misses:
       - Elas estão junta na foto.
       - Os quartos estão livre.
@@ -299,6 +302,8 @@ concept_sets:
       - Dois eram pequenas.
       - Eu vou sair juntos.
       - Vamos escolher duas camisas azuis.
+      - Os trens estão atrasadas.
+      - As inscrições foram confirmadas.
     n: <NOUN, Number=Plur>
     v: <AUX, surface=estão|são|estavam|eram|foram>
     a: <ADJ, Number=Plur>
@@ -317,6 +322,7 @@ concept_sets:
     two: dois
     pair: duas
     h: <AUX, lemma=ir, VerbForm=Fin, Number=Plur, Person=1>
+    aux: <AUX, lemma=estar, Number=Plur, VerbForm=Fin>
   - id: ord-plur
     text: <primeiros ou últimos> <nome no plural>
     sense: concordar primeiro ou último em gênero e número com o nome plural que vem em seguida
@@ -1750,6 +1756,7 @@ concept_sets:
       any_of:
       - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
     practice:
     - v
     examples:
@@ -1765,6 +1772,8 @@ concept_sets:
     v: <VERB, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-ar:+amos>
     t: <ADV, surface=ontem|anteontem>
     ob: <NOUN>
+    p: <ADP, surface=no|na>
+    d: de
   - id: passado-eles
     text: <radical de verbo em -ar>-aram
     sense: terceira pessoa do plural do pretérito perfeito regular
@@ -1821,21 +1830,27 @@ concept_sets:
       any_of:
       - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
     practice:
     - v
     examples:
       matches:
       - Nós perdemos a chave ontem.
       - Ontem nós escrevemos muito.
+      - Nós comemos feijão no almoço de ontem.
       near_misses:
       - Ela aprendeu a lição.
       - Nós bebemos café todo dia.
       - Nós estudamos português.
       - Nós aprendemos aqui.
       - Nós dividimos o trabalho.
+      - Hoje vendemos as sobras do almoço de ontem.
+      - Nós vendemos jornais no centro.
     v: <VERB, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-er:+emos>
     t: <ADV, surface=ontem|anteontem>
     ob: <NOUN>
+    p: <ADP, surface=no|na>
+    d: de
   - id: perfeito-er3p
     text: <radical de verbo em -er>-eram
     sense: terceira pessoa do plural do pretérito perfeito regular
@@ -1910,6 +1925,7 @@ concept_sets:
       any_of:
       - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
     practice:
     - v
     examples:
@@ -1927,6 +1943,8 @@ concept_sets:
     v: <VERB, lemma!=vir, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-ir:+imos>
     t: <ADV, surface=ontem|anteontem>
     ob: <NOUN>
+    p: <ADP, surface=no|na>
+    d: de
   - id: perfeito-ir3p
     text: <radical de verbo em -ir>-iram
     sense: terceira pessoa do plural do pretérito perfeito em -iram, com í tônico em formas como saíram e construíram
@@ -2634,13 +2652,14 @@ concept_sets:
     name: Conjugar verbos regulares no presente do subjuntivo
   concepts:
   - id: sub-ar
-    text: <radical de verbo em -ar>-e com que ou talvez
-    sense: usar a terminação e em formas regulares do singular do presente do subjuntivo depois de que ou talvez
+    text: <radical de verbo em -ar>-e no presente do subjuntivo
+    sense: usar a terminação e em formas regulares do singular do presente do subjuntivo depois de que, embora, caso ou talvez
     pattern:
       any_of:
       - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
       - v -[advmod]-> d; d << v; v -[nsubj]-> s; d << s; s << v; s.Number == v.Number
       - v -[advmod]-> d; d < v; ! v -[nsubj]-> _
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2649,6 +2668,7 @@ concept_sets:
       - Eu quero que ela fale comigo.
       - Espero que ela volte.
       - Talvez ele volte hoje.
+      - Caso ela volte tarde, eu aviso.
       near_misses:
       - Você volta amanhã.
       - Quero que ela leva o livro.
@@ -2659,14 +2679,19 @@ concept_sets:
       - Por favor, fale com a Ana.
       - Não fale com ele.
       - Agora fale com ela.
-    q: <SCONJ, surface=que>
+      - Caso ela volta tarde, eu aviso.
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, form_from_lemma=-ar:+e>
     s: <NOUN|PROPN|PRON>
     d: talvez
+    link: para
   - id: sub-er
-    text: que <sujeito> <radical de verbo em -er>-a
-    sense: usar a terminação a com sujeito no singular depois de que para um verbo regular em er
-    pattern: v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    text: <sujeito> <radical de verbo em -er>-a no presente do subjuntivo
+    sense: usar a terminação a com sujeito no singular depois de que, embora ou caso para um verbo regular em er
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2679,13 +2704,17 @@ concept_sets:
       - Escreva seu nome!
       - Quero que vocês escreva.
       - Quero que ela diga o nome.
-    q: <SCONJ, surface=que>
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, form_from_lemma=-er:+a>
     s: <NOUN|PROPN|PRON>
+    link: para
   - id: sub-ir
-    text: que <sujeito> <radical de verbo em -ir>-a
-    sense: usar a terminação a com sujeito no singular depois de que para um verbo regular em ir
-    pattern: v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    text: <sujeito> <radical de verbo em -ir>-a no presente do subjuntivo
+    sense: usar a terminação a com sujeito no singular depois de que, embora ou caso para um verbo regular em ir
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2698,13 +2727,17 @@ concept_sets:
       - Abra a porta!
       - Quero que elas divida.
       - Quero que você durma cedo.
-    q: <SCONJ, surface=que>
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, form_from_lemma=-ir:+a>
     s: <NOUN|PROPN|PRON>
+    link: para
   - id: sub-ar-pl
-    text: que <sujeito> <radical de verbo em -ar>-em
-    sense: usar a terminação em com sujeito na terceira pessoa do plural depois de que para um verbo regular em ar
-    pattern: v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    text: <sujeito> <radical de verbo em -ar>-em no presente do subjuntivo
+    sense: usar a terminação em com sujeito na terceira pessoa do plural depois de que, embora ou caso para um verbo regular em ar
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2720,9 +2753,10 @@ concept_sets:
       - Espero que vocês falarão alto amanhã.
       - Eles esperam que eu volte amanhã.
       - Espero que vocês recebam o recado.
-    q: <SCONJ, surface=que>
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB, VerbForm=Fin, Tense=Pres, Mood=Sub, Person=3, Number=Plur, form_from_lemma=-ar:+em>
     s: <NOUN|PROPN|PRON>
+    link: para
 - name: Flexionar verbos frequentes no presente do subjuntivo
   kind: skill
   skill:
@@ -2730,35 +2764,40 @@ concept_sets:
     name: Flexionar verbos frequentes no presente do subjuntivo
   concepts:
   - id: seja
-    text: que <sujeito> seja
-    sense: empregar seja para um sujeito no singular depois de que no presente do subjuntivo de ser
+    text: <sujeito> seja no presente do subjuntivo
+    sense: empregar seja para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de ser
     pattern:
       any_of:
       - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
       - h -[cop]-> v; h -[mark]-> q; h -[nsubj]-> s; q << s; s << v; v << h; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
       matches:
       - Espero que ela seja feliz.
       - Quero que você seja o primeiro.
+      - Embora o curso seja caro, quero continuar.
       near_misses:
       - Seja pontual!
       - Ele é o primeiro.
       - Espero que elas seja felizes.
       - Se ela for a primeira, eu aviso.
       - Espero que ele esteja bem.
-    q: <SCONJ, surface=que>
+      - Embora os cursos seja caros, eu quero continuar.
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=ser, surface=seja>
     s: <NOUN|PROPN|PRON>
     h: <NOUN|ADJ|PROPN|ADV|PRON>
+    link: para
   - id: esteja
-    text: que <sujeito> esteja
-    sense: empregar esteja para um sujeito no singular depois de que no presente do subjuntivo de estar
+    text: <sujeito> esteja no presente do subjuntivo
+    sense: empregar esteja para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de estar
     pattern:
       any_of:
       - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
       - h -[cop]-> v; h -[mark]-> q; h -[nsubj]-> s; q << s; s << v; v << h; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2771,35 +2810,45 @@ concept_sets:
       - Se ela estiver bem, eu vou.
       - Esteja aqui às oito.
       - Espero que ele seja feliz.
-    q: <SCONJ, surface=que>
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=estar, surface=esteja>
     s: <NOUN|PROPN|PRON>
     h: <NOUN|ADJ|PROPN|ADV|PRON>
+    link: para
   - id: tenha
-    text: que <sujeito> tenha
-    sense: empregar tenha para um sujeito no singular depois de que no presente do subjuntivo de ter
-    pattern: v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    text: <sujeito> tenha no presente do subjuntivo
+    sense: empregar tenha para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de ter
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
       matches:
       - Espero que você tenha tempo.
       - Quero que ela tenha uma chance.
+      - Embora ela tenha tempo, prefere ficar em casa.
+      - Caso o Pedro tenha dúvidas, pode ligar.
       near_misses:
       - Tenha calma!
       - Espero que ela tem tempo.
       - Quero que eles tenha tempo.
       - Se ela tiver tempo, eu vou.
-    q: <SCONJ, surface=que>
+      - Embora elas tenha tempo, preferem ficar em casa.
+      - Caso ele tem dúvidas, eu explico.
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=ter, surface=tenha>
     s: <NOUN|PROPN|PRON>
+    link: para
   - id: possa
-    text: que <sujeito> possa
-    sense: empregar possa para um sujeito no singular depois de que no presente do subjuntivo de poder
+    text: <sujeito> possa no presente do subjuntivo
+    sense: empregar possa para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de poder
     pattern:
       any_of:
       - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
       - v -[xcomp]-> i; i -[mark]-> q; v -[nsubj]-> s; q << s; s << v; v < i; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2812,14 +2861,18 @@ concept_sets:
       - Se eu puder, eu vou.
       - Eu poderia ir.
       - Que horas você pode vir?
-    q: <SCONJ, surface=que>
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=poder, surface=possa>
     s: <NOUN|PROPN|PRON>
     i: <VERB, VerbForm=Inf>
+    link: para
   - id: venha
-    text: que <sujeito> venha
-    sense: empregar venha para um sujeito no singular depois de que no presente do subjuntivo de vir
-    pattern: v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    text: <sujeito> venha no presente do subjuntivo
+    sense: empregar venha para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de vir
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2832,13 +2885,17 @@ concept_sets:
       - Se você vier, eu ligo.
       - Quero que eles venha.
       - Quero que vocês venham cedo.
-    q: <SCONJ, surface=que>
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=vir, surface=venha>
     s: <NOUN|PROPN|PRON>
+    link: para
   - id: faca-sub
-    text: que <sujeito> faça
-    sense: empregar faça para um sujeito no singular depois de que no presente do subjuntivo de fazer
-    pattern: v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    text: <sujeito> faça no presente do subjuntivo
+    sense: empregar faça para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de fazer
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2851,32 +2908,42 @@ concept_sets:
       - Se ela fizer a reserva, eu vou.
       - Quero que elas faça o curso.
       - Espero que ele faz o curso.
-    q: <SCONJ, surface=que>
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=fazer, surface=faça>
     s: <NOUN|PROPN|PRON>
+    link: para
   - id: saiba-sub
-    text: que <sujeito> saiba
-    sense: empregar saiba de saber no presente do subjuntivo depois de que com um sujeito no singular
-    pattern: v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    text: <sujeito> saiba no presente do subjuntivo
+    sense: empregar saiba de saber no presente do subjuntivo depois de que, embora ou caso com um sujeito no singular
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
       matches:
       - Quero que você saiba a verdade.
       - Espero que ele saiba o endereço.
+      - Vou mandar o endereço para que ela saiba onde descer.
       near_misses:
       - Você sabe a hora?
       - Saiba mais.
       - Espero que ele sabe o endereço.
       - Quero que eles saibam a verdade.
       - Quero que elas saiba a verdade.
-    q: <SCONJ, surface=que>
+      - Vou telefonar para que ela sabe o endereço.
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB, VerbForm=Fin, Tense=Pres, Mood=Sub, Number=Sing, lemma=saber, surface=saiba>
     s: <NOUN|PROPN|PRON>
+    link: para
   - id: diga-sub
-    text: que <sujeito> diga
-    sense: usar diga após que com sujeito no singular no presente do subjuntivo de dizer
-    pattern: v -[mark]-> q; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    text: <sujeito> diga no presente do subjuntivo
+    sense: usar diga depois de que, embora ou caso com sujeito no singular no presente do subjuntivo de dizer
+    pattern:
+      any_of:
+      - v -[mark]-> q; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2888,9 +2955,10 @@ concept_sets:
       - Você disse que ia voltar.
       - Quero que eles diga a verdade.
       - Quero que você diz isso.
-    q: <SCONJ, surface=que>
+    q: <SCONJ, surface=que|embora|caso>
     v: <VERB, lemma=dizer, VerbForm=Fin, Tense=Pres, Mood=Sub, Number=Sing, surface=diga>
     s: <NOUN|PRON|PROPN>
+    link: para
 - name: Flexionar verbos regulares no imperfeito do subjuntivo
   kind: skill
   skill:
@@ -2920,7 +2988,7 @@ concept_sets:
       - E se ela abrisse a loja?
     s: se
     v: <VERB, VerbForm=Fin, Number=Sing, form_from_lemma=-ar:+asse>
-    r: <VERB|AUX>
+    r: <VERB|AUX|ADJ|NOUN>
   - id: imp-sub-er
     text: <radical de verbo em -er>-esse
     sense: substituir er por esse na condição imaginada de uma pessoa ou do grupo a gente
@@ -2934,6 +3002,7 @@ concept_sets:
       matches:
       - Se eu recebesse mais, faria a viagem.
       - Se você vendesse o carro, economizaria dinheiro.
+      - Se a gente vendesse o apartamento, teria menos despesas.
       near_misses:
       - Se eu receber a resposta, eu aviso.
       - Se a gente ganhasse a bolsa, faria o curso.
@@ -2942,9 +3011,11 @@ concept_sets:
       - E se você ensaiasse aqui primeiro?
       - E se a gente comesse fora?
       - E se ela abrisse a loja?
+      - E se vocês vendesse a casa?
+      - Vocês vendessem a casa.
     s: se
     v: <VERB, VerbForm=Fin, Number=Sing, form_from_lemma=-er:+esse>
-    r: <VERB|AUX>
+    r: <VERB|AUX|ADJ|NOUN>
   - id: imp-sub-ir
     text: <radical de verbo em -ir>-isse
     sense: substituir ir por isse na condição imaginada de uma pessoa ou do grupo a gente
@@ -2968,7 +3039,7 @@ concept_sets:
       - E se ela abrisse a loja?
     s: se
     v: <VERB, VerbForm=Fin, Number=Sing, form_from_lemma=-ir:+isse>
-    r: <VERB|AUX>
+    r: <VERB|AUX|ADJ|NOUN>
   - id: imp-sub-eles
     text: <radical>-assem, -essem ou -issem
     sense: combinar uma condição imaginada com um sujeito na terceira pessoa do plural, inclusive vocês
@@ -3085,20 +3156,28 @@ concept_sets:
   concepts:
   - id: cnd-sg
     text: <infinitivo>-ia com uma pessoa
-    sense: acrescentar ia ao infinitivo regular para apresentar uma ação hipotética com um verbo lexical
+    sense: acrescentar ia ao infinitivo regular para exprimir uma possibilidade com sujeito no singular, inclusive com ter que
     pattern:
       any_of:
       - v -[nsubj]-> s; s < v
       - v; ! v -[nsubj|nsubj:pass]-> <NOUN|PRON|PROPN>
       - v -[nsubj]-> n; n << v
+      - i -[aux]-> a; i -[mark]-> q; a < q; q < i; ! i -[nsubj]-> <PRON|NOUN, Number=Plur>
+      - a0 -[cop]-> a; ! a0 -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
     practice:
     - v
+    - a
     examples:
       matches:
       - Eu compraria o livro.
       - Ela escolheria a turma da noite.
       - Se eu tivesse uma bicicleta, chegaria cedo.
       - No seu lugar, aceitaria a proposta.
+      - Eu teria mais tempo.
+      - Se eu fizesse a prova, teria uma chance.
+      - Eu teria que sair mais cedo.
+      - Se eu trabalhasse em casa, gastaria menos.
+      - Se a gente vendesse o apartamento, teria menos despesas.
       near_misses:
       - Eu comprava isso.
       - Eu faria isso.
@@ -3110,9 +3189,20 @@ concept_sets:
       - Eu poderia ajudar.
       - Eles compraria o livro.
       - A gente comprava aqui.
-    v: <VERB, VerbForm=Fin, Mood=Cnd, lemma!=poder|dever|gostar, Number=Sing, form_from_lemma=-ar:+aria|-er:+eria|-ir:+iria>
+      - Ela terá tempo.
+      - Nós teria tempo.
+      - Ele diria a mesma coisa.
+      - Eles teria que sair mais cedo.
+      - Ela ia à escola.
+      - A gente faria isso.
+      - Se eu tivesse tempo, seria voluntário.
+    v: <VERB, VerbForm=Fin, lemma!=poder|dever|gostar, Number=Sing, form_from_lemma=-ar:+aria|-er:+eria|-ir:+iria>
     s: <PRON, surface=eu|ela|ele|você>
     n: <NOUN|PROPN, Number=Sing>
+    a: <AUX, lemma=ter, VerbForm=Fin, Mood=Cnd, form_from_lemma=-er:+eria>
+    i: <VERB, VerbForm=Inf>
+    q: que
+    a0: <NOUN|ADJ>
   - id: cnd-nos
     text: <infinitivo>-íamos com nós
     sense: acrescentar íamos ao infinitivo regular para indicar uma ação possível de nós
@@ -3216,31 +3306,24 @@ concept_sets:
       - Se eu fizesse isso, ele sairia.
       - Eles faria isso.
     v: <VERB|AUX, lemma=fazer, surface=faria, Mood=Cnd, Number=Sing>
-  - id: teria
-    text: teria como possibilidade
-    sense: usar a forma teria para exprimir uma possibilidade com eu, você, ele, ela ou a gente, inclusive com ter que
-    pattern:
-      any_of:
-      - v; ! v -[nsubj|nsubj:pass]-> <NOUN|PRON, Number=Plur>
-      - i -[aux]-> a; i -[mark]-> q; a < q; q < i; ! i -[nsubj]-> <PRON|NOUN, Number=Plur>
+  - id: diria
+    text: diria numa hipótese
+    sense: usar o radical dir de dizer com ia para imaginar o que alguém diria numa situação
+    pattern: v; ! v -[nsubj]-> <NOUN|PRON, Number=Plur>
     practice:
     - v
-    - a
     examples:
       matches:
-      - Eu teria mais tempo.
-      - Se eu fizesse a prova, teria uma chance.
-      - Eu teria que sair mais cedo.
+      - Eu diria que sim.
+      - O que você diria ao seu chefe?
+      - No seu lugar, eu diria a verdade.
       near_misses:
-      - Eu tinha tempo.
-      - Ela terá tempo.
-      - Se eu tivesse tempo, eu iria.
-      - Nós teria tempo.
-      - Eles teria que sair mais cedo.
-    v: <VERB, lemma=ter, surface=teria, VerbForm=Fin>
-    a: <AUX, lemma=ter, VerbForm=Fin, surface=teria>
-    i: <VERB, VerbForm=Inf>
-    q: que
+      - Eu dizia que sim.
+      - Ela diz que sim.
+      - Você dirá isso.
+      - Nós diria a verdade.
+      - Eu faria a inscrição.
+    v: <VERB, lemma=dizer, surface=diria, Mood=Cnd, Number=Sing>
 - name: Concordar o particípio com o sujeito da voz passiva
   kind: skill
   skill:

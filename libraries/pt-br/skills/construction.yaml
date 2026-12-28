@@ -57,6 +57,8 @@ concept_sets:
       - v -[obj]-> n; v -[obl]-> l; l -[case]-> p; v << n; n < p; p << l; ! v -[nsubj]-> _
       - v -[obj]-> n; n -[nmod]-> l; l -[case]-> p; v << n; n < p; p << l; ! v -[nsubj]-> _
       - v -[obj]-> n; n -[amod|advmod]-> b; b -[advmod]-> a; v << n; n < a; a < b; ! v -[nsubj]-> _
+      - v -[obj]-> n; v -[obl]-> l; l -[case]-> p; v << n; n -[amod]-> j; n < j; j < p; p << l; ! v -[nsubj]-> _
+      - v -[obj]-> n; n -[nmod]-> l; l -[case]-> p; v << n; n -[amod]-> j; n < j; j < p; p << l; ! v -[nsubj]-> _
     practice:
     - v
     examples:
@@ -67,6 +69,10 @@ concept_sets:
       - Tem água na geladeira?
       - Tem alguma farmácia no bairro?
       - Tem lugar na garagem?
+      - Tem uma praça bonita no bairro?
+      - Tem algum restaurante bom na rua?
+      - Tem uma padaria boa nessa avenida?
+      - Tem uma farmácia neste bairro?
       near_misses:
       - Você tem uma casa aqui?
       - Você tem água na geladeira?
@@ -74,12 +80,16 @@ concept_sets:
       - Você tem o endereço?
       - Tem que sair agora.
       - Temos sabonete no quarto.
+      - A Bia tem uma loja pequena na rua.
+      - Ela tem um carro novo no bairro.
+      - A Rosa tem um apartamento nessa rua.
     v: tem
     n: <NOUN>
     a: <ADV, surface=aqui|ali|lá|perto>
     l: <NOUN|PROPN>
-    p: <ADP, surface=na|no|nas|nos|em>
+    p: '<ADP, lemma_regex=/em(?: .+)?/>'
     b: <ADV|ADJ, surface=perto|longe>
+    j: <ADJ>
   - id: tem-posse
     text: você tem <algo>
     sense: verificar se o interlocutor dispõe de algo
@@ -111,9 +121,11 @@ concept_sets:
       matches:
       - A reunião é na sala dois.
       - A aula é na escola.
+      - O encontro é na biblioteca do bairro.
       near_misses:
       - A Ana é na sala dois.
       - A reunião está na sala dois.
+      - Minha irmã é na biblioteca.
     n: <NOUN>
     s: <NOUN, noun_class=event>
     v: é
@@ -148,9 +160,12 @@ concept_sets:
     name: Apresentar a si mesmo e outra pessoa
   concepts:
   - id: me-chamo
-    text: eu me chamo <nome>
+    text: me chamo <nome>
     sense: usar me ao dizer o próprio nome com a primeira pessoa do singular
-    pattern: v -[nsubj]-> s; v -[obj|expl]-> p; v -[obj|xcomp]-> n; s < p; p < v; v < n
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obj|expl]-> p; v -[obj|xcomp]-> n; s < p; p < v; v < n
+      - v -[obj|expl|nsubj]-> p; v -[obj|xcomp]-> n; p < v; v < n; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface!=me>
     practice:
     - p
     - v
@@ -158,11 +173,16 @@ concept_sets:
       matches:
       - Eu me chamo Ana.
       - Eu me chamo Bruno.
+      - Me chamo Otávio.
+      - Me chamo Clara.
       near_misses:
       - Eu chamo a Ana.
       - Ela se chama Carla.
       - Ela me chama de Bia.
       - Eu sou a Lara.
+      - Me chamo de médica.
+      - Ela me chamou de Paula.
+      - Você me chamo Marta.
     s: eu
     p: me
     v: <VERB, lemma=chamar, surface=chamo, Person=1>
@@ -608,20 +628,28 @@ concept_sets:
   - id: estar-sintoma
     text: estar com <sintoma>
     sense: usar com para apresentar um sintoma atual como febre ou tosse
-    pattern: n -[cop]-> v; n -[case]-> p; v < p; p < n
+    pattern:
+      any_of:
+      - n -[cop]-> v; n -[case]-> p; v < p; p < n
+      - t -[obl]-> n; n -[case]-> p; t < p; p < n
     practice:
     - p
     examples:
       matches:
       - Estou com febre.
       - Eu estou com tosse.
+      - Eu estou com dor nas costas.
+      - Eu tô com dor no ombro.
       near_misses:
       - Eu tenho febre.
       - Ela está com a irmã.
       - Eu estou com fome.
+      - Ela está com um amigo.
+      - Eu tô com a minha tia.
     v: <AUX, lemma=estar>
     p: com
-    n: <NOUN, lemma=febre|tosse|gripe|náusea|tontura|enjoo|diarreia>
+    n: <NOUN, lemma=dor|febre|tosse|gripe|náusea|tontura|enjoo|diarreia>
+    t: <VERB, lemma=estar, VerbForm=Fin>
 - name: Distinguir a idade da duração de uma atividade
   kind: skill
   skill:
@@ -1087,41 +1115,55 @@ concept_sets:
   - id: mais-que
     text: mais <adjetivo> que <referência>
     sense: aumentar o grau de uma qualidade em relação à outra opção
-    pattern: a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> n; n -[mark|case]-> q; m < a; a < q; q << n
+    pattern:
+      any_of:
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> n; n -[mark|case]-> q; m < a; a < q; q << n
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> j; j -[mark|case]-> q; m < a; a < q; j -[det]-> d; q < d; d < j; j.Number == d.Number; j.Gender == d.Gender
     practice:
     - m
     examples:
       matches:
       - O metrô é mais rápido que o ônibus.
       - O bairro é mais tranquilo que o centro.
+      - O vestido novo é mais bonito que o antigo.
       near_misses:
       - O hotel é mais barato.
       - O hotel é menos caro que a pousada.
       - Eu quero mais um café.
       - O café que eu quero é caro.
+      - O vestido novo é mais bonito que a antigo.
     a: <ADJ>
     m: mais
     n: <NOUN|PROPN|PRON>
     q: que
+    j: <ADJ>
+    d: <DET, Definite=Def>
   - id: menos-que
     text: menos <adjetivo> que <referência>
     sense: reduzir o grau de uma qualidade em relação à outra opção
-    pattern: a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> n; n -[mark|case]-> q; m < a; a < q; q << n
+    pattern:
+      any_of:
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> n; n -[mark|case]-> q; m < a; a < q; q << n
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> j; j -[mark|case]-> q; m < a; a < q; j -[det]-> d; q < d; d < j; j.Number == d.Number; j.Gender == d.Gender
     practice:
     - m
     examples:
       matches:
       - O táxi é menos caro que o carro.
       - O metrô é menos confortável que o carro.
+      - O caminho novo é menos perigoso que o antigo.
       near_misses:
       - O hotel é menos caro.
       - Ela estuda menos.
       - O hotel é mais barato que o carro.
       - Hoje eu quero menos açúcar.
+      - O caminho novo é menos perigoso.
     a: <ADJ>
     m: menos
     n: <NOUN|PROPN|PRON>
     q: que
+    j: <ADJ>
+    d: <DET, Definite=Def>
   - id: tao-quanto
     text: tão <adjetivo> quanto <referência>
     sense: dizer que uma qualidade ocorre no mesmo grau nas duas opções
@@ -1280,7 +1322,7 @@ concept_sets:
     v: <AUX, lemma=ser, surface=fui>
     r: <ADJ, noun_class=person>
   - id: foi-papel
-    text: foi <nome>
+    text: foi <nome ou adjetivo>
     sense: usar ser no passado para identificar ou caracterizar algo ou alguém
     pattern: n -[cop]-> v; v << n; ! n -[case]-> _
     practice:
@@ -1289,11 +1331,15 @@ concept_sets:
       matches:
       - Ele foi professor.
       - Ela foi aluna.
+      - Ela foi diretora do clube.
+      - A apresentação foi linda.
       near_misses:
       - Ela foi à escola.
       - Ele foi ao médico.
       - Ele foi ontem.
-    n: <NOUN>
+      - A casa foi vendida ontem.
+      - A Ana foi para a escola.
+    n: <NOUN|ADJ>
     v: <AUX, lemma=ser, surface=foi>
 - name: Expressar como alguém se sente
   kind: skill
@@ -1308,6 +1354,9 @@ concept_sets:
       any_of:
       - v -[obj|iobj|expl]-> p; v -[advmod|amod|xcomp]-> d; p < v; v << d; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obj|iobj|expl]-> p; v -[advmod]-> t; t -[advmod]-> d; p < v; v << d; d < t; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj|iobj|expl]-> p; v -[xcomp]-> j; p < v; v < j; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj|iobj|expl]-> p; v -[xcomp]-> b; p < v; v < b; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj|iobj|expl]-> p; v -[advmod]-> q; q << p; p < v; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
     practice:
     - p
     - v
@@ -1316,15 +1365,24 @@ concept_sets:
       - Eu me sinto bem.
       - Eu me sinto melhor.
       - Eu me sinto muito melhor hoje.
+      - Eu me sinto cansada no fim do dia.
+      - Eu me sinto feliz.
+      - Como eu me sinto hoje?
       near_misses:
       - Ela se sente bem.
       - Eu sinto dor.
       - Eu me chamo Ana.
       - Ela me sinto mal.
+      - Eu sinto muito sono.
+      - Eu me sinto cansados.
+      - Como você se sente agora?
     p: me
     v: <VERB, VerbForm=Fin, surface=sinto, Person=1>
     d: <ADV|ADJ, surface=bem|mal|melhor|pior>
     t: <ADV>
+    j: <ADJ, Number=Sing>
+    b: <VERB, VerbForm=Part, Number=Sing>
+    q: como
   - id: se-sente
     text: você se sente <estado>
     sense: usar se com você ou outro sujeito na terceira pessoa ao descrever como se sente
@@ -1332,6 +1390,9 @@ concept_sets:
       any_of:
       - v -[expl|obj]-> p; v -[advmod|amod|xcomp]-> d; p < v; v << d; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
       - v -[expl|obj]-> p; v -[advmod]-> t; t -[advmod]-> d; p < v; v << d; d < t; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - v -[expl|obj|iobj]-> p; v -[xcomp]-> j; p < v; v < j; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - v -[expl|obj|iobj]-> p; v -[xcomp]-> b; p < v; v < b; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - v -[expl|obj|iobj]-> p; v -[advmod]-> q; q << p; p < v; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
     practice:
     - p
     - v
@@ -1340,15 +1401,25 @@ concept_sets:
       - Você se sente bem?
       - Ela se sente mal.
       - Você se sente melhor agora?
+      - Ela se sente sozinha.
+      - Como ela se sente agora?
+      - Como você se sente hoje?
       near_misses:
       - Eu me sinto bem.
       - Ela sente dor.
       - Sente aqui.
       - Eu se sente mal.
+      - Ele sente um cheiro estranho.
+      - Ela se sente cansadas.
+      - Como você sente o cheiro?
+      - Como eu me sinto hoje?
     p: se
     v: <VERB, VerbForm=Fin, lemma=sentir, surface=sente>
     d: <ADV|ADJ, surface=bem|mal|melhor|pior>
     t: <ADV>
+    j: <ADJ, Number=Sing>
+    b: <VERB, VerbForm=Part, Number=Sing>
+    q: como
 - name: Pedir ou indicar que alguém faça algo
   kind: skill
   skill:
@@ -1833,13 +1904,15 @@ concept_sets:
   - id: anuncio-se-sg
     text: <verbo no singular>-se <nome singular>
     sense: fazer o verbo do anúncio concordar com o nome singular do bem ou serviço, com se ligado por hífen
-    pattern: v -[obj|nsubj|nsubj:pass]-> n; v << n; ! n -[case]-> _; ! v -[nsubj]-> <PRON>
+    pattern: v -[obj|nsubj|nsubj:pass|ccomp]-> n; v << n; ! n -[case]-> _; ! v -[nsubj]-> <PRON>
     practice:
     - v
     examples:
       matches:
       - Vende-se um carro.
       - Aluga-se uma sala.
+      - Aluga-se uma casa com garagem.
+      - Vende-se uma geladeira usada.
       near_misses:
       - Vendem-se casas.
       - Vende-se casas.
@@ -1847,12 +1920,13 @@ concept_sets:
       - Precisa-se de ajuda.
       - Ele vende um carro.
       - Ela se vende bem.
+      - Aluga-se duas casas com garagem.
     v: <VERB, surface=vende-se|aluga-se|aceita-se|compra-se|procura-se|oferece-se>
     n: <NOUN, Number=Sing>
   - id: anuncio-se-pl
     text: <verbo no plural>-se <nome plural>
     sense: fazer o verbo do anúncio concordar com o nome plural do bem ou serviço, com se ligado por hífen
-    pattern: v -[obj|nsubj|nsubj:pass]-> n; v << n; ! n -[case]-> _; ! v -[nsubj]-> <PRON>
+    pattern: v -[obj|nsubj|nsubj:pass|ccomp]-> n; v << n; ! n -[case]-> _; ! v -[nsubj]-> <PRON>
     practice:
     - v
     examples:
@@ -1996,22 +2070,33 @@ concept_sets:
   - id: faz-graus
     text: faz <quantidade> graus
     sense: dizer a temperatura com faz no singular mesmo diante de uma quantidade plural
-    pattern: v -[obj]-> n; n -[nummod]-> q; v < q; q < n; ! v -[nsubj]-> _
+    pattern:
+      any_of:
+      - v -[obj]-> n; n -[nummod]-> q; v < q; q < n; ! v -[nsubj]-> _
+      - v -[obj]-> t; v -[conj]-> n; n -[cc]-> e; n -[nummod]-> q; v < t; t < e; e < q; q < n; ! v -[nsubj]-> _
+      - v -[obj]-> t; v -[conj]-> n; n -[cc]-> e; n -[det]-> u; v < t; t < e; e < u; u < n; ! v -[nsubj]-> _
     practice:
     - v
     examples:
       matches:
       - Faz vinte graus.
       - Faz dez graus aqui.
+      - Em janeiro faz trinta e dois graus.
+      - Hoje faz trinta e um graus em Cuiabá.
       near_misses:
       - Faz vinte dias.
       - Faz calor.
       - A temperatura chegou a vinte graus.
       - Fazem vinte graus.
       - O forno marca trinta graus.
+      - O João faz vinte e três anos.
+      - Ela faz trinta e um anos amanhã.
     v: faz
     n: <NOUN, lemma=grau, Number=Plur>
     q: <NUM>
+    t: <NUM>
+    e: e
+    u: <DET, surface=um>
 - name: Distinguir permanência e resultado com ficar
   kind: skill
   skill:

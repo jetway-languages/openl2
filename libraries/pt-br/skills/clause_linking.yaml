@@ -6,24 +6,35 @@ concept_sets:
     name: Situar um fato em relação a outro no passado
   concepts:
   - id: quando-passado
-    text: quando <ação passada>, <ação passada>
-    sense: colocar um acontecimento concluído antes da oração principal, ligando os dois no tempo com quando
+    text: quando <evento concluído no passado>
+    sense: introduzir com quando um acontecimento concluído que situa outra ação ou estado no passado
     pattern:
       any_of:
       - v -[advcl]-> z; z -[mark|advmod]-> q; q << z; z << v
       - v -[advmod]-> q; q -[fixed]-> z; q < z; z << v
+      - e -[advcl]-> z; z -[mark|advmod]-> q; e << q; q << z
+      - d -[aux|cop]-> i; d -[advcl]-> z; z -[mark|advmod]-> q; i << d; d << q; q << z
     practice:
     - q
     examples:
       matches:
       - Quando voltei, eu liguei para ela.
       - Quando cheguei, ela saiu.
+      - Eu esperava o ônibus quando conheci a Marta.
+      - Eu estava lavando o carro quando o telefone tocou.
+      - A janela estava fechada quando cheguei.
       near_misses:
       - Quando eu voltar, vou ligar.
       - Quando você chegou?
+      - Eu perguntei quando a Ana voltou.
+      - Eu me lembro de quando ela chegou.
+      - Ela saía quando o ônibus chegava.
     q: quando
     z: <VERB, Tense=Past, Mood=Ind>
     v: <VERB, Tense=Past, Mood=Ind>
+    e: <VERB, Tense=Imp|Past, Mood=Ind, lemma!=perguntar|saber>
+    d: <VERB, VerbForm=Ger|Part>
+    i: <AUX, Tense=Imp, Mood=Ind, lemma=estar>
   - id: quando-fundo
     text: quando <cenário passado>, <acontecimento>
     sense: abrir o relato com uma situação habitual ou em curso no imperfeito antes de um fato no perfeito
@@ -504,6 +515,12 @@ concept_sets:
       - r -[advcl]-> v; v -[mark]-> m; v -[nsubj]-> p; m << p; p < v; v << r
       - r -[advcl]-> vn; vn -[mark]-> m; vn -[nsubj]-> pn; m << pn; pn < vn; vn << r
       - r -[advcl]-> vp; vp -[mark]-> m; vp -[nsubj]-> pp; m << pp; pp < vp; vp << r
+      - rs -[advcl]-> v; v -[mark]-> m; v -[nsubj]-> p; m << p; p < v; v << rs
+      - rs -[advcl]-> vn; vn -[mark]-> m; vn -[nsubj]-> pn; m << pn; pn < vn; vn << rs
+      - rs -[advcl]-> vp; vp -[mark]-> m; vp -[nsubj]-> pp; m << pp; pp < vp; vp << rs
+      - n -[cop]-> r; n -[advcl]-> v; v -[mark]-> m; v -[nsubj]-> p; m << p; p < v; v << r
+      - n -[cop]-> r; n -[advcl]-> vn; vn -[mark]-> m; vn -[nsubj]-> pn; m << pn; pn < vn; vn << r
+      - n -[cop]-> r; n -[advcl]-> vp; vp -[mark]-> m; vp -[nsubj]-> pp; m << pp; pp < vp; vp << r
     practice:
     - m
     examples:
@@ -512,6 +529,9 @@ concept_sets:
       - Se ela dividisse a casa, pagaria menos.
       - Se nós tivéssemos tempo, faríamos outra viagem.
       - Se elas morassem aqui, viriam a pé.
+      - Se eu trabalhasse em casa, gastaria menos.
+      - Se a gente vendesse o apartamento, teria menos despesas.
+      - Se eu tivesse tempo, seria voluntário.
       near_misses:
       - Se eu tiver tempo, faço o curso.
       - Se eu tivesse tempo, eu fazia o curso.
@@ -520,6 +540,8 @@ concept_sets:
       - Se nós tivesse tempo, eu faria o curso.
       - Se nós morassem perto, iríamos a pé.
       - Se ele tivessem dinheiro, viajaria.
+      - Se eu trabalhasse em casa, gastava menos.
+      - Se eu tivesse tempo, era voluntário.
     r: <VERB|AUX, Mood=Cnd>
     m: <SCONJ, surface=se>
     v: <VERB|AUX, Mood=Sub, Tense=Imp, Number=Sing, form_ends=sse>
@@ -528,6 +550,8 @@ concept_sets:
     pn: <PRON, surface=nós>
     vp: <VERB|AUX, Mood=Sub, Tense=Imp, Number=Plur, form_ends=ssem>
     pp: <PRON|NOUN, Number=Plur, surface!=nós>
+    rs: <VERB, VerbForm=Fin, Number=Sing, form_from_lemma=-ar:+aria|-er:+eria|-ir:+iria>
+    n: <ADJ|NOUN>
 - name: Expressar o que se gostaria que acontecesse
   kind: skill
   skill:
@@ -822,21 +846,27 @@ concept_sets:
   - id: perguntar-onde
     text: perguntar onde <oração>
     sense: usar onde depois de perguntar para reproduzir uma pergunta de lugar sem citar a fala
-    pattern: v -[ccomp|xcomp]-> x; x -[obl|advmod|mark]-> q; v < q; q << x
+    pattern:
+      any_of:
+      - v -[ccomp|xcomp]-> x; x -[obl|advmod|mark]-> q; v < q; q << x
+      - v -[ccomp]-> a; v -[advmod]-> q; v < q; q << a
     practice:
     - q
     examples:
       matches:
       - A moça perguntou onde eu morava.
       - Ele perguntou onde ficava o banco.
+      - Meu chefe perguntou onde a equipe estava.
       near_misses:
       - Ela perguntou se eu morava aqui.
       - Você sabe onde fica o banco?
       - A casa onde eu morava fica ali.
       - Onde ele mora?
+      - A equipe estava onde?
     v: <VERB, lemma=perguntar>
     q: onde
     x: <VERB, VerbForm=Fin>
+    a: <AUX, VerbForm=Fin, lemma=estar|ser>
   - id: perguntar-quem
     text: perguntar quem <oração>
     sense: introduzir com quem uma pergunta indireta pela identidade de uma pessoa

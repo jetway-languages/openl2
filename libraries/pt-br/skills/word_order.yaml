@@ -199,38 +199,42 @@ concept_sets:
   - id: me-levanto
     text: eu me levanto
     sense: combinar me com a forma levanto quando a própria pessoa sai da cama ou se põe de pé
-    pattern: v -[nsubj]-> s; v -[obj|expl]-> p; s < p; p < v
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> p; s < p; p < v
     practice:
     - p
     examples:
       matches:
       - Eu me levanto cedo.
       - Eu me levanto às sete.
+      - Eu me levanto às seis e vinte.
       near_misses:
       - Eu levanto a mão.
       - Ela se levanta cedo.
       - Você me levanta?
       - Eu me chamo Paula.
+      - Ela me levanta.
     v: <VERB, lemma=levantar, surface=levanto>
     s: eu
     p: me
   - id: se-levanta
     text: você, ele ou ela se levanta
     sense: usar se com levanta para dizer que a pessoa sai da cama ou se põe de pé
-    pattern: v -[nsubj]-> s; v -[obj|expl]-> p; s < p; p < v
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> p; s < p; p < v
     practice:
     - p
     examples:
       matches:
       - Ele se levanta cedo.
       - Ela se levanta às sete.
+      - O Tiago se levanta cedo.
       near_misses:
       - Ele levanta a mão.
       - Eu me levanto cedo.
       - Ela se chama Rita.
       - Ele me levanta.
+      - O rapaz levanta a mala.
     v: <VERB, lemma=levantar, surface=levanta>
-    s: <PRON, surface=ele|ela|você>
+    s: <PRON|NOUN|PROPN, Number=Sing, Person!=1>
     p: se
 - name: Indicar quem se machucou
   kind: skill
@@ -241,39 +245,44 @@ concept_sets:
   - id: me-machuquei
     text: eu me <verbo de ferimento no passado>
     sense: usar me antes do verbo para dizer que a própria pessoa que fala se feriu
-    pattern: v -[nsubj]-> s; v -[obj|expl]-> r; s < r; r < v
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> r; s < r; r < v
     practice:
     - r
     examples:
       matches:
       - Eu me machuquei na cozinha.
       - Eu me cortei ontem.
+      - Eu me cortei com a faca nova.
       near_misses:
       - Eu cortei o pão.
       - Ela me cortou.
       - Ela se machucou.
       - Eu me levantei.
       - Eu se machuquei.
+      - Ela me cortou da lista.
     s: eu
     r: me
     v: <VERB, lemma=machucar|cortar|ferir|queimar, VerbForm=Fin, Tense=Past, Number=Sing, Person=1>
   - id: se-machucou
     text: você, ele ou ela se <verbo de ferimento no passado>
     sense: usar se antes do verbo para falar de um ferimento da própria pessoa mencionada
-    pattern: v -[nsubj]-> s; v -[obj|expl]-> r; s < r; r < v
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> r; s < r; r < v
     practice:
     - r
     examples:
       matches:
       - Ela se machucou no treino.
       - Você se cortou?
+      - O Sérgio se cortou com a tesoura.
       near_misses:
       - Eu me cortei.
       - Ela me machucou.
       - Ela machucou o braço.
       - Você se mudou?
       - Ela se machuca.
-    s: <PRON, surface=ele|ela|você>
+      - O Sérgio cortou o pão.
+      - Eu se machucou.
+    s: <PRON|NOUN|PROPN, Number=Sing, Person!=1>
     r: se
     v: <VERB, lemma=machucar|cortar|ferir|queimar, VerbForm=Fin, Tense=Past, Number=Sing, Person=3>
 - name: Colocar o pronome nas formas de divertir-se
@@ -285,25 +294,27 @@ concept_sets:
   - id: me-diverti
     text: eu me diverti
     sense: usar me antes de diverti para dizer que a própria pessoa aproveitou uma ocasião
-    pattern: v -[nsubj]-> s; v -[obj|expl]-> p; s < p; p < v
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> p; s < p; p < v
     practice:
     - p
     examples:
       matches:
       - Eu me diverti muito na viagem.
       - Eu me diverti bastante.
+      - Eu me diverti no aniversário dela.
       near_misses:
       - Eu diverti as crianças.
       - Ela se divertiu muito.
       - Eu vou me divertir.
       - Eu se diverti bastante.
+      - Eu diverti a turma.
     s: eu
     p: me
     v: <VERB, surface=diverti>
   - id: se-divertiu
     text: <pessoa> se divertiu
     sense: usar se antes de divertiu para contar que outra pessoa ou o grupo a gente aproveitou uma ocasião
-    pattern: v -[nsubj]-> s; v -[obj|expl]-> p; s < p; p < v
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> p; s < p; p < v
     practice:
     - p
     examples:

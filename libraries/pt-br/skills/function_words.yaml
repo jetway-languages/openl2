@@ -113,6 +113,8 @@ concept_sets:
     pattern:
       any_of:
       - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
       - m -[case]-> p; p << m
     practice:
     - p
@@ -121,32 +123,52 @@ concept_sets:
       - Vou ao mercado.
       - Vou ao banco.
       - Vou ao novo restaurante.
+      - Vou ao cinema hoje.
       near_misses:
       - Vou à feira.
       - Ao lado do hotel fica o banco.
       - Ao longo do dia, choveu.
       - Ao entrar, chame o gerente.
+      - Vou ao praça hoje.
     p: ao
-    n: <NOUN|PROPN, Gender=Masc, Number=Sing, surface!=lado|longo>
+    n: <NOUN, Gender=Masc, Number=Sing, surface!=lado|longo, form_ends=o|os|ô|ôs>
     m: <NOUN|PROPN, citation_gender=masc, Number=Sing, surface!=lado|longo>
+    h: <NOUN|ADJ, noun_class=person, Gender=Masc, Number=Sing, surface!=lado|longo>
+    u: <PROPN, Gender=Masc, Number=Sing, surface!=lado|longo>
   - id: crase
     text: à <nome feminino>
     sense: união de a com o artigo definido feminino singular
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
       matches:
       - Vou à feira.
       - Vou à escola.
+      - Vou à praça hoje.
+      - Escrevi à professora.
       near_misses:
       - Vou ao mercado.
+      - Vou à parque hoje.
     p: à
-    n: <NOUN|PROPN, Gender=Fem, Number=Sing>
+    n: <NOUN, Gender=Fem, Number=Sing, form_ends=a|as>
+    h: <NOUN|ADJ, noun_class=person, Gender=Fem, Number=Sing>
+    u: <PROPN, Gender=Fem, Number=Sing>
+    m: <NOUN|PROPN, citation_gender=fem, Number=Sing>
   - id: aos
     text: aos <nome masculino plural>
     sense: usar aos para unir a e os diante de nome masculino plural
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -161,11 +183,19 @@ concept_sets:
       - Os alunos chegaram.
       - Vou aos poucos.
     p: aos
-    n: <NOUN|PROPN, Gender=Masc, Number=Plur, surface!=poucos>
+    n: <NOUN, Gender=Masc, Number=Plur, surface!=poucos, form_ends=o|os|ô|ôs>
+    h: <NOUN|ADJ, noun_class=person, Gender=Masc, Number=Plur, surface!=poucos>
+    u: <PROPN, Gender=Masc, Number=Plur, surface!=poucos>
+    m: <NOUN|PROPN, citation_gender=masc, Number=Plur, surface!=poucos>
   - id: crase-pl
     text: às <nome feminino plural>
     sense: unir a e as diante de nome feminino plural com acento grave na contração às
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -182,7 +212,10 @@ concept_sets:
       - A loja funciona das 9h às 18h.
       - Chego às 15h30.
     p: às
-    n: <NOUN|PROPN, Gender=Fem, Number=Plur, lemma!=hora|vez, form_regex!=/[0-9]+h[0-9]*/>
+    n: <NOUN, Gender=Fem, Number=Plur, lemma!=hora|vez, form_regex!=/[0-9]+h[0-9]*/, form_ends=a|as>
+    h: <NOUN|ADJ, noun_class=person, Gender=Fem, Number=Plur, lemma!=hora|vez, form_regex!=/[0-9]+h[0-9]*/>
+    u: <PROPN, Gender=Fem, Number=Plur, lemma!=hora|vez, form_regex!=/[0-9]+h[0-9]*/>
+    m: <NOUN|PROPN, citation_gender=fem, Number=Plur, lemma!=hora|vez, form_regex!=/[0-9]+h[0-9]*/>
 - name: Combinar em com o artigo definido
   kind: skill
   skill:
@@ -195,6 +228,8 @@ concept_sets:
     pattern:
       any_of:
       - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
       - m -[case]-> p; p << m
     practice:
     - p
@@ -208,12 +243,19 @@ concept_sets:
       - Estou na feira.
       - Posso pagar em dinheiro?
     p: 'no'
-    n: <NOUN|PROPN, Gender=Masc, Number=Sing>
-    m: <PROPN|NOUN, Number=Sing, citation_gender=masc>
+    n: <NOUN, Gender=Masc, Number=Sing, form_ends=o|os|ô|ôs>
+    m: <NOUN|PROPN, citation_gender=masc, Number=Sing>
+    h: <NOUN|ADJ, noun_class=person, Gender=Masc, Number=Sing>
+    u: <PROPN, Gender=Masc, Number=Sing>
   - id: na
     text: na <nome feminino>
     sense: união de em com o artigo definido feminino singular
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -223,11 +265,19 @@ concept_sets:
       near_misses:
       - Estou no mercado.
     p: na
-    n: <NOUN|PROPN, Gender=Fem, Number=Sing>
+    n: <NOUN, Gender=Fem, Number=Sing, form_ends=a|as>
+    h: <NOUN|ADJ, noun_class=person, Gender=Fem, Number=Sing>
+    u: <PROPN, Gender=Fem, Number=Sing>
+    m: <NOUN|PROPN, citation_gender=fem, Number=Sing>
   - id: nos-n
     text: nos <nome masculino plural>
     sense: união de em com o artigo definido masculino plural
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -240,11 +290,19 @@ concept_sets:
       - Ele trabalha no banco.
       - Nós nos vemos aos domingos.
     p: nos
-    n: <NOUN|PROPN, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/>
+    n: <NOUN, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/, form_ends=o|os|ô|ôs>
+    h: <NOUN|ADJ, noun_class=person, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/>
+    u: <PROPN, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/>
+    m: <NOUN|PROPN, citation_gender=masc, Number=Plur, form_regex!=/.*[0-9].*/>
   - id: nas-n
     text: nas <nome feminino plural>
     sense: união de em com o artigo definido feminino plural
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -257,7 +315,10 @@ concept_sets:
       - Ele trabalha na farmácia.
       - Nos outros dias, vou a pé.
     p: nas
-    n: <NOUN|PROPN, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/>
+    n: <NOUN, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/, form_ends=a|as>
+    h: <NOUN|ADJ, noun_class=person, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/>
+    u: <PROPN, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/>
+    m: <NOUN|PROPN, citation_gender=fem, Number=Plur, form_regex!=/.*[0-9].*/>
 - name: Combinar de com o artigo definido
   kind: skill
   skill:
@@ -270,6 +331,8 @@ concept_sets:
     pattern:
       any_of:
       - n -[case]-> p; p << n; ! p -[fixed]-> <PRON|SCONJ|ADV, surface=que>
+      - h -[case]-> p; p << h; ! p -[fixed]-> <PRON|SCONJ|ADV, surface=que>
+      - u -[case]-> p; p << u; ! p -[fixed]-> <PRON|SCONJ|ADV, surface=que>
       - m -[case]-> p; p << m; ! p -[fixed]-> <PRON|SCONJ|ADV, surface=que>
     practice:
     - p
@@ -284,12 +347,19 @@ concept_sets:
       - Ele trabalha menos do que o colega.
       - A passagem é mais cara do que o almoço.
     p: do
-    n: <NOUN|PROPN, Gender=Masc, Number=Sing>
-    m: <PROPN|NOUN, Number=Sing, citation_gender=masc>
+    n: <NOUN, Gender=Masc, Number=Sing, form_ends=o|os|ô|ôs>
+    m: <NOUN|PROPN, citation_gender=masc, Number=Sing>
+    h: <NOUN|ADJ, noun_class=person, Gender=Masc, Number=Sing>
+    u: <PROPN, Gender=Masc, Number=Sing>
   - id: da
     text: da <nome feminino>
     sense: união de de com o artigo definido feminino singular
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -299,11 +369,19 @@ concept_sets:
       near_misses:
       - Vim do mercado.
     p: da
-    n: <NOUN|PROPN, Gender=Fem, Number=Sing>
+    n: <NOUN, Gender=Fem, Number=Sing, form_ends=a|as>
+    h: <NOUN|ADJ, noun_class=person, Gender=Fem, Number=Sing>
+    u: <PROPN, Gender=Fem, Number=Sing>
+    m: <NOUN|PROPN, citation_gender=fem, Number=Sing>
   - id: dos-n
     text: dos <nome masculino plural>
     sense: união de de com o artigo definido masculino plural
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -316,11 +394,19 @@ concept_sets:
       - O livro do aluno está aqui.
       - A casa dos minhas amigas fica longe.
     p: dos
-    n: <NOUN|PROPN, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/>
+    n: <NOUN, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/, form_ends=o|os|ô|ôs>
+    h: <NOUN|ADJ, noun_class=person, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/>
+    u: <PROPN, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/>
+    m: <NOUN|PROPN, citation_gender=masc, Number=Plur, form_regex!=/.*[0-9].*/>
   - id: das-n
     text: das <nome feminino plural>
     sense: união de de com o artigo definido feminino plural
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -333,7 +419,10 @@ concept_sets:
       - A data da aula mudou.
       - O nome dos dois bairros mudou.
     p: das
-    n: <NOUN|PROPN, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/>
+    n: <NOUN, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/, form_ends=a|as>
+    h: <NOUN|ADJ, noun_class=person, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/>
+    u: <PROPN, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/>
+    m: <NOUN|PROPN, citation_gender=fem, Number=Plur, form_regex!=/.*[0-9].*/>
 - name: Combinar por com o artigo definido
   kind: skill
   skill:
@@ -346,6 +435,8 @@ concept_sets:
     pattern:
       any_of:
       - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
       - m -[case]-> p; p << m
     practice:
     - p
@@ -357,13 +448,20 @@ concept_sets:
       - Vou pela praça.
       - Vou ao mercado.
       - Pelo menos dois alunos vieram.
-    n: <NOUN|PROPN, Number=Sing, Gender=Masc, surface!=menos>
+    n: <NOUN, Number=Sing, Gender=Masc, surface!=menos, form_ends=o|os|ô|ôs>
     p: pelo
     m: <NOUN|PROPN, Number=Sing, citation_gender=masc, surface!=menos>
+    h: <NOUN|ADJ, noun_class=person, Number=Sing, Gender=Masc, surface!=menos>
+    u: <PROPN, Number=Sing, Gender=Masc, surface!=menos>
   - id: pela
     text: pela <nome feminino>
     sense: usar pela para unir por e a antes de nome feminino singular
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -374,12 +472,20 @@ concept_sets:
       - Vou pelo parque.
       - Vou à praia.
       - Elas andam pelas ruas.
-    n: <NOUN|PROPN, Number=Sing, Gender=Fem>
+    n: <NOUN, Number=Sing, Gender=Fem, form_ends=a|as>
     p: pela
+    h: <NOUN|ADJ, noun_class=person, Number=Sing, Gender=Fem>
+    u: <PROPN, Number=Sing, Gender=Fem>
+    m: <NOUN|PROPN, Number=Sing, citation_gender=fem>
   - id: pelos
     text: pelos <nome masculino plural>
     sense: usar pelos para unir por e os diante de nome masculino plural
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -390,12 +496,20 @@ concept_sets:
       - Ando pelas ruas.
       - Vou pelo parque.
       - Eu gosto dos parques.
-    n: <NOUN|PROPN, Number=Plur, Gender=Masc>
+    n: <NOUN, Number=Plur, Gender=Masc, form_ends=o|os|ô|ôs>
     p: pelos
+    h: <NOUN|ADJ, noun_class=person, Number=Plur, Gender=Masc>
+    u: <PROPN, Number=Plur, Gender=Masc>
+    m: <NOUN|PROPN, Number=Plur, citation_gender=masc>
   - id: pelas
     text: pelas <nome feminino plural>
     sense: usar pelas para unir por e as diante de nome feminino plural
-    pattern: n -[case]-> p; p << n
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - h -[case]-> p; p << h
+      - u -[case]-> p; p << u
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
@@ -406,8 +520,11 @@ concept_sets:
       - Ando pela praça.
       - Ele passa pelos parques.
       - Ela mora nas ilhas.
-    n: <NOUN|PROPN, Number=Plur, Gender=Fem>
+    n: <NOUN, Number=Plur, Gender=Fem, form_ends=a|as>
     p: pelas
+    h: <NOUN|ADJ, noun_class=person, Number=Plur, Gender=Fem>
+    u: <PROPN, Number=Plur, Gender=Fem>
+    m: <NOUN|PROPN, Number=Plur, citation_gender=fem>
 - name: Combinar em com o artigo indefinido
   kind: skill
   skill:
@@ -912,15 +1029,18 @@ concept_sets:
       matches:
       - O café fica em frente ao cinema.
       - O banco fica em frente à escola.
+      - O ônibus passa em frente à igreja.
       near_misses:
       - Siga em frente.
       - A porta da frente está aberta.
       - O mercado fica perto da escola.
+      - Ela olhou para a frente.
+      - Siga em frente até a igreja.
     h: frente
     e: em
     n: <NOUN|PROPN>
     p: <ADP, surface=a|ao|à|aos|às>
-    v: <VERB, lemma=ficar|estar|morar|parar>
+    v: <VERB>
 - name: Distinguir partida e chegada
   kind: skill
   skill:
@@ -1266,6 +1386,7 @@ concept_sets:
       any_of:
       - q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n; ! q -[obl|nmod]-> <NOUN, citation_gender=fem>
       - q -[obl|nmod]-> ni; ni -[case]-> p; q < p; p < ni; ! q -[obl|nmod]-> <NOUN, citation_gender=fem>
+      - q -[obl|nmod]-> n; n -[case]-> p; q < p; n -[nummod]-> t; p < t; t < n; ! q -[obl|nmod]-> <NOUN, citation_gender=fem>
     practice:
     - p
     examples:
@@ -1274,6 +1395,7 @@ concept_sets:
       - Qual dos horários você prefere?
       - Qual dos ônibus vai ao centro?
       - Qual dos lápis você quer?
+      - Qual dos dois ônibus para no centro?
       near_misses:
       - Qual das versões você prefere?
       - Quais dos arquivos você quer?
@@ -1283,10 +1405,12 @@ concept_sets:
       - Qual dos cidades você conhece?
       - Qual dos país você conhece?
       - Qual dos malas você vai levar?
+      - Qual dos duas ônibus vai sair?
     q: qual
     p: dos
     n: <NOUN, Gender=Masc, Number=Plur>
     ni: <NOUN, Gender=Masc, lemma_regex=/.*[áâãéêíóôõú].*[iu]s/, form_from_lemma=-s:+s, citation_gender=masc>
+    t: <NUM, surface!=um|uma|1|duas>
   - id: qual-das
     text: qual das <nome feminino plural>
     sense: usar das para apresentar o conjunto feminino plural de onde se escolhe um elemento
@@ -1294,6 +1418,7 @@ concept_sets:
       any_of:
       - q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n; ! q -[obl|nmod]-> <NOUN, citation_gender=masc>
       - q -[obl|nmod]-> ni; ni -[case]-> p; q < p; p < ni; ! q -[obl|nmod]-> <NOUN, citation_gender=masc>
+      - q -[obl|nmod]-> n; n -[case]-> p; q < p; n -[nummod]-> t; p < t; t < n; ! q -[obl|nmod]-> <NOUN, citation_gender=masc>
     practice:
     - p
     examples:
@@ -1301,16 +1426,19 @@ concept_sets:
       - Qual das versões você prefere?
       - Qual das opções você quer?
       - Qual das malas você vai levar?
+      - Qual das duas bolsas é sua?
       near_misses:
       - Qual dos arquivos você quer?
       - Qual opção você quer?
       - Quais das versões você prefere?
       - Essa é uma das opções.
       - Qual das barcos vai sair primeiro?
+      - Qual das dois bolsas vai ficar?
     q: qual
     p: das
     n: <NOUN, Gender=Fem, Number=Plur>
     ni: <NOUN, Gender=Fem, lemma_regex=/.*[áâãéêíóôõú].*[iu]s/, form_from_lemma=-s:+s, citation_gender=fem>
+    t: <NUM, surface!=um|uma|1|dois>
 - name: Situar um fato antes ou depois de outro
   kind: skill
   skill:
