@@ -42,8 +42,15 @@ def test_default_scales_map_scores_across_cefr_jlpt_hsk():
     assert score_to_level(42.0, "hsk") == "HSK 4"
     assert score_to_level(68.0, "hsk") == "HSK 6"
 
+    assert score_to_level(10.0, "topik") == "TOPIK 1"
+    assert score_to_level(30.0, "topik") == "TOPIK 2"
+    assert score_to_level(50.0, "topik") == "TOPIK 3"
+    assert score_to_level(70.0, "topik") == "TOPIK 4"
+    assert score_to_level(85.0, "topik") == "TOPIK 5"
+    assert score_to_level(96.0, "topik") == "TOPIK 6"
+
     projected = map_score_across_frameworks(45.0)
-    assert projected == {"cefr": "B1", "jlpt": "N3", "hsk": "HSK 4"}
+    assert projected == {"cefr": "B1", "jlpt": "N3", "hsk": "HSK 4", "topik": "TOPIK 3"}
 
 
 def test_scale_clamps_out_of_range_scores():

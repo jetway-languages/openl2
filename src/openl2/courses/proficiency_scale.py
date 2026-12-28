@@ -115,6 +115,17 @@ DEFAULT_SCALES: dict[str, ProficiencyScale] = {
             LevelBand("HSK 9", 90.0, 100.0, aliases=("9", "hsk9", "hsk-9")),
         ),
     ),
+    "topik": ProficiencyScale(
+        framework_id="topik",
+        bands=(
+            LevelBand("TOPIK 1", 0.0, 20.0, aliases=("1", "topik1", "topik-1")),
+            LevelBand("TOPIK 2", 20.0, 40.0, aliases=("2", "topik2", "topik-2")),
+            LevelBand("TOPIK 3", 40.0, 60.0, aliases=("3", "topik3", "topik-3")),
+            LevelBand("TOPIK 4", 60.0, 80.0, aliases=("4", "topik4", "topik-4")),
+            LevelBand("TOPIK 5", 80.0, 92.0, aliases=("5", "topik5", "topik-5")),
+            LevelBand("TOPIK 6", 92.0, 100.0, aliases=("6", "topik6", "topik-6")),
+        ),
+    ),
 }
 
 
@@ -214,7 +225,7 @@ def score_to_level(score: float, scale: ProficiencyScale | str) -> str:
 
 def map_score_across_frameworks(
     score: float,
-    frameworks: Sequence[str] = ("cefr", "jlpt", "hsk"),
+    frameworks: Sequence[str] = ("cefr", "jlpt", "hsk", "topik"),
 ) -> dict[str, str]:
     """Project a single 0–100 score onto multiple standard frameworks."""
     result: dict[str, str] = {}

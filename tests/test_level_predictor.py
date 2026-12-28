@@ -716,3 +716,28 @@ def test_darija_question_and_short_response_keep_separate_timings():
     load = compute_listening_difficulty(cues, language="ar-ma")
     assert load.active_wpm == 100
     assert load.syllables_per_sec is None
+
+
+def test_korean_topik_weights_score_on_topik_scale():
+    bundle = load_level_weights()
+    ko = bundle["per_lang"]["ko"]
+    assert ko["bands"] == ["TOPIK 1", "TOPIK 2", "TOPIK 3", "TOPIK 4"]
+    assert ko["class_midpoints"] == [10.0, 30.0, 50.0, 70.0]
+
+    easy = _score_features(
+        "ko",
+        {"lex_0_20_pct": 0.9, "lex_pos_mean": 10.0, "skill_pos_mean": 10.0, "tok_per_sent": 5.0},
+        variant="core",
+        weights_bundle=bundle,
+        scale=DEFAULT_SCALES["topik"],
+    )
+    hard = _score_features(
+        "ko",
+        {"lex_0_20_pct": 0.2, "lex_pos_mean": 62.0, "lex_pos_p90": 72.0, "skill_pos_mean": 60.0, "skill_pos_p90": 70.0, "tok_per_sent": 18.0, "subord_per_sent": 2.0},
+        variant="core",
+        weights_bundle=bundle,
+        scale=DEFAULT_SCALES["topik"],
+    )
+    assert easy[0] < hard[0]
+    assert easy[1] in {"TOPIK 1", "TOPIK 2"}
+    assert hard[1] in {"TOPIK 3", "TOPIK 4"}

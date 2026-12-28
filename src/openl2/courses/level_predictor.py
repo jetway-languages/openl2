@@ -158,8 +158,8 @@ def _cached_frequency_dict(lang: str) -> dict[str, float]:
 def _safe_zipf_frequency(word: str, lang: str) -> float:
     from wordfreq import zipf_frequency  # type: ignore[import-not-found]
 
-    if lang == "ja":
-        freq = _cached_frequency_dict("ja").get(word, 0.0)
+    if lang in {"ja", "ko"}:
+        freq = _cached_frequency_dict(lang).get(word, 0.0)
         return round(math.log10(freq) + 9.0, 2) if freq > 0.0 else 0.0
     try:
         return float(zipf_frequency(word, lang))
