@@ -700,6 +700,31 @@ def test_stanza_article_contraction_has_one_surface_and_both_dependency_edges(
     assert LinguisticAnalysis.model_validate_json(analysis.model_dump_json()) == analysis
 
 
+def test_stanza_pronominal_contraction_blanks_the_whole_comparison_link(tmp_path):
+    text = "igual ao do trem"
+    analysis = _stanza_analysis(text, [[
+        _stanza_token(0, "igual", _stanza_word(1, "igual", "ADJ", "root", 0)),
+        _stanza_token(6, "ao", _stanza_word(2, "a", "ADP", "case", 3, start=6, end=7),
+                      _stanza_word(3, "o", "PRON", "obl", 1, start=7, end=8, feats="Gender=Masc|Number=Sing")),
+        _stanza_token(9, "do", _stanza_word(4, "de", "ADP", "case", 6),
+                      _stanza_word(5, "o", "DET", "det", 6, feats="Gender=Masc|Number=Sing")),
+        _stanza_token(12, "trem", _stanza_word(6, "trem", "NOUN", "nmod", 3)),
+    ]])
+    _, link, _, noun = analysis.tokens
+    assert (link.text, link.pos, link.lemma, link.head_start) == ("ao", "PRON", "a o", 0)
+    assert noun.head_start == link.start
+    words, = analysis.alignments
+    assert words.tokens[1].head_start == words.tokens[2].start
+    assert words.sources[1] == words.sources[2]
+
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "pt-br")
+    graph = ProviderGraph(source.compile())
+    store = AnalysisStore(tmp_path)
+    store.save_prediction("pt-br", analysis)
+    context = ExercisePreviewContext(language="pt-br", skill_definitions=graph.concepts, analysis_store=store)
+    assert resolve_practice_segments_for_ref(text, graph.resolve_ref("igual-a"), context) == [(6, 8)]
+
+
 def test_stanza_preserves_unrelated_split_and_distinguishes_shared_word_heads():
     tokens = [
         _stanza_token(0, "I", _stanza_word(1, "I", "PRON", "nsubj", 4)),

@@ -488,11 +488,15 @@ def _stanza_facts(word, spelling: str, start: int, end: int) -> AnalysisToken:
     )
 
 
+def _stanza_contraction(words) -> bool:
+    return len(words) == 2 and words[0].upos == "ADP" and words[1].upos in {"DET", "PRON"}
+
+
 def _stanza_surface_groups(token):
     """Only split a written token when its words have independent source spans.
 
     Stanza may supply no word offsets, identical offsets or (for ao) slices
-    spelling a + o. An adposition fused with its article is one written
+    spelling a + o. An adposition fused with an article or pronoun is one written
     choice even when the two source characters happen to spell both words.
     """
     words = token.words
@@ -500,8 +504,7 @@ def _stanza_surface_groups(token):
     separate = all(a is not None and b is not None for a, b in spans) and all(
         left[1] <= right[0] for left, right in pairwise(spans)
     )
-    article = len(words) == 2 and words[0].upos == "ADP" and words[1].upos == "DET"
-    if separate and (not article or spans[0][1] < spans[1][0]):
+    if separate and (not _stanza_contraction(words) or spans[0][1] < spans[1][0]):
         for word, (start, end) in zip(words, spans, strict=True):
             yield start, end, [word]
     elif words:
@@ -544,13 +547,13 @@ def _stanza_doc_to_analysis(text: str, doc, *, lang_code: str, engine_version: s
                 # to an external edge, never to another word inside itself.
                 anchor = next((w for w in words if w.head not in ids), words[0])
                 surface = _stanza_facts(anchor, text[start:end], start, end)
-                if len(words) == 2 and anchor.upos == "ADP" and words[1].upos == "DET":
-                    article = words[1]
-                    # As in the fused UD representation, retain article
-                    # features without making the bare adposition a lemma hit.
-                    if anchor.lemma and article.lemma:
-                        surface.lemma = f"{anchor.lemma} {article.lemma}"
-                    for key, value in _stanza_morphology(article).items():
+                if _stanza_contraction(words):
+                    prep, nominal = words
+                    # The pronoun can govern the preposition (igual ao do trem).
+                    # Neither bare lemma is an independent written choice.
+                    if prep.lemma and nominal.lemma:
+                        surface.lemma = f"{prep.lemma} {nominal.lemma}"
+                    for key, value in _stanza_morphology(nominal).items():
                         if key in {"Definite", "Gender", "Number", "PronType"}:
                             surface.morphology.setdefault(key, value)
                 tokens.append(surface)
