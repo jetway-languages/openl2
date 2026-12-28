@@ -167,6 +167,17 @@ def portuguese_agreement_evidence(token: AnalysisToken, pos: str | None, *, pers
         return (lemma == "dois" and word == "duas") or (lemma.endswith("entos") and word == lemma[:-2] + "as")
     if number not in {"Sing", "Plur"}:
         return False
+    if pos == "verb" and token.pos in {"VERB", "AUX"} and token.morphology.get("VerbForm") == "Inf":
+        # In the personal infinitive the stress moves in saírem but not sairmos.
+        person = token.morphology.get("Person")
+        if number != "Plur" or person not in {"1", "3"} or not lemma.endswith("r"):
+            return False
+        stem = "por" if lemma == "pôr" else lemma
+        if person == "1":
+            return word == stem + "mos"
+        if re.search(r"(?:a|[^gq]u)ir$", stem):
+            stem = stem[:-2] + "ír"
+        return word == stem + "em"
     ending = "s" if number == "Plur" else ""
     if pos == "noun" and token.pos == "NOUN" and person_noun and gender == "Fem":
         if lemma.endswith("or"):

@@ -884,6 +884,49 @@ def test_portuguese_agreement_requires_lemma_form_and_part_of_speech(citation, p
         assert (not result.unchecked and not result.issues) == valid
 
 
+@pytest.mark.parametrize(("lemma", "surface", "person", "number", "valid"), [
+    ("lavar", "lavarem", "3", "Plur", True),
+    ("lavar", "lavarmos", "1", "Plur", True),
+    ("sair", "saírem", "3", "Plur", True),
+    ("sair", "sairmos", "1", "Plur", True),
+    ("seguir", "seguirem", "3", "Plur", True),
+    ("construir", "construírem", "3", "Plur", True),
+    ("pôr", "porem", "3", "Plur", True),
+    ("sair", "sairem", "3", "Plur", False),
+    ("seguir", "seguírem", "3", "Plur", False),
+    ("lavar", "lavarem", "1", "Plur", False),
+    ("lavar", "lavarem", "3", "Sing", False),
+    ("lavar", "lavassem", "3", "Plur", False),
+])
+def test_portuguese_personal_infinitive_needs_agreement_and_a_grammar_license(lemma, surface, person, number, valid):
+    source = {"course": "formas", "language": "pt-br", "concept_sets": [
+        {"name": "Ações", "kind": "lexical", "concepts": [
+            {"id": "acao", "text": lemma, "pos": "verb", "sense": "ação"},
+        ]},
+    ]}
+    morph = {"VerbForm": "Inf", "Person": person, "Number": number}
+    analysis = _ud_sentence(f"Para {surface}", [
+        ("Para", "para", "ADP", {}, "mark", 1),
+        (surface, lemma, "VERB", morph, "root", 1),
+    ])
+
+    def check():
+        inventory = CourseInventoryAuthoringSource.model_validate(source).compile()
+        return validate_annotation(inventory, f"Para [{surface}](concept:acao)", analysis=analysis, validation_closure="open")
+
+    bare = check()
+    assert (not bare.unchecked) == valid
+    if valid:
+        assert "unlicensed_verb_realization" in {i.code for i in bare.issues}
+        rule = {"id": "finalidade", "p": "para", "v": "<VERB, VerbForm=Inf>", "pattern": "v -[mark]-> p; p < v"}
+        source["concept_sets"].append({
+            "name": "Finalidade", "kind": "skill", "skill": {"type": "syntax", "name": "Finalidade"}, "concepts": [rule],
+        })
+        assert "unlicensed_verb_realization" in {i.code for i in check().issues}
+        rule["v"] = f"<VERB, VerbForm=Inf, Person={person}, Number=Plur>"
+        assert "unlicensed_verb_realization" not in {i.code for i in check().issues}
+
+
 @pytest.mark.parametrize(("noun", "adjective", "lemma", "surface", "valid"), [
     ("tarefa", "doméstica", "doméstico", "domésticas", True),
     ("conta", "bancária", "bancário", "bancárias", True),

@@ -1265,7 +1265,10 @@ def _validate_annotation(
                     if (
                         analysis
                         and features.get("pos") == "verb"
-                        and features.get("form") in {"finite", "participle"}
+                        and (
+                            features.get("form") in {"finite", "participle"}
+                            or language == "pt" and features.get("form") == "base" and features.get("number") == "plural"
+                        )
                         and not graph.licenses_realization(ancestors, ref, surface)
                         and not (lexical_alignment is not None and graph.licenses_exact_realization(
                             ancestors, ref, plain[lexical_alignment.segments()[0][0]:lexical_alignment.segments()[0][1]]))
@@ -2089,6 +2092,10 @@ def _validate_annotation(
             and str(getattr(skill_types.get(match.concept_ref), "value", skill_types.get(match.concept_ref))) != "word_order"
             for b in match.bindings
             if b.features.get("VerbForm") in {"Fin", "Part", "Ger"}
+            or (
+                language == "pt" and b.features.get("VerbForm") == "Inf"
+                and b.features.get("Number") == "Plur" and b.features.get("Person") in {"1", "3"}
+            )
             or (
                 b.start in tok_by_start
                 and tok_by_start[b.start].pos in {"VERB", "AUX"}
