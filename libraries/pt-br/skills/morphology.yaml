@@ -3127,6 +3127,7 @@ concept_sets:
       - Nós pagaríamos menos.
       - Nós dividiríamos as despesas.
       - Com o desconto, pagaríamos menos.
+      - Se nós trabalhássemos juntos, gastaríamos menos.
       near_misses:
       - Nós pagávamos menos.
       - Eles pagariam mais.
@@ -3135,24 +3136,33 @@ concept_sets:
       - Eles pagaríamos menos.
       - Vocês comprariam a casa.
       - Eu pagaríamos mais.
-    v: <VERB, VerbForm=Fin, Mood=Cnd, Number=Plur, form_from_lemma=-ar:+aríamos|-er:+eríamos|-ir:+iríamos>
+      - A gente gastaria menos.
+      - Nós gastaremos mais.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+aríamos|-er:+eríamos|-ir:+iríamos>
     s: nós
   - id: cnd-pl
     text: <infinitivo>-iam com eles, elas ou vocês
     sense: acrescentar iam ao infinitivo regular para indicar uma ação possível de eles, elas ou vocês
-    pattern: v -[nsubj]-> s; s < v
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s < v
+      - v; ! v -[nsubj|nsubj:pass]-> _
     practice:
     - v
     examples:
       matches:
       - Eles aceitariam a proposta.
       - Vocês gastariam mais.
+      - Se eles viajassem antes, pagariam menos.
       near_misses:
       - Eles aceitavam isso.
       - Eles fariam a troca.
       - Eu aceitaria a proposta.
       - Nós aceitaríamos.
       - Ela aceitariam.
+      - Eles pagaram menos.
+      - Nós pagariam menos.
+      - Eu pagaria menos.
     v: <VERB, VerbForm=Fin, Number=Plur, form_from_lemma=-ar:+ariam|-er:+eriam|-ir:+iriam>
     s: <PRON, surface=eles|elas|vocês>
   - id: seria-cop

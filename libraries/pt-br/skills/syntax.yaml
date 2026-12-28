@@ -67,47 +67,59 @@ concept_sets:
     sense: focalizar a pessoa responsável pela ação passada usando foi e quem
     pattern:
       any_of:
-      - s -[cop]-> a; s -[acl:relcl]-> v; v -[nsubj|obj]-> r; a < s; s < r; r < v
-      - a -[nsubj]-> s; s -[acl:relcl]-> v; v -[nsubj|obj]-> r; a < s; s < r; r < v
+      - s -[cop]-> a; s -[acl:relcl]-> v; v -[nsubj|obj]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>
+      - a -[nsubj]-> s; s -[acl:relcl]-> v; v -[nsubj|obj]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>
+      - nome -[cop]-> a; nome -[acl:relcl]-> v; v -[nsubj|obj]-> r; a << nome; nome << r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>; ! nome -[case]-> _
+      - a -[nsubj]-> nome; nome -[acl:relcl]-> v; v -[nsubj|obj]-> r; a << nome; nome << r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>; ! nome -[case]-> _
     practice:
     - r
     examples:
       matches:
       - Foi ele quem ligou.
       - Foi ela quem pagou.
+      - Foi a Rita quem achou meu documento.
       near_misses:
       - Foi ela que avisou.
       - Quem pagou?
       - Ele pagou a conta.
       - Eu sei quem ligou.
       - Foi ele quem ligaram.
+      - Foi a Rita quem eu vi.
+      - Foi o Paulo que avisou.
     a: foi
     s: <PRON, surface=ele|ela|você>
     r: quem
     v: <VERB, Tense=Past, Number=Sing>
+    nome: <PROPN, Number=Sing>
   - id: foi-que
     text: foi <pessoa> que <ação>
     sense: destacar a pessoa que praticou uma ação usando foi e que antes do verbo no passado
     pattern:
       any_of:
-      - s -[cop]-> a; s -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela>
-      - a -[nsubj]-> s; s -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela>
+      - s -[cop]-> a; s -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>
+      - a -[nsubj]-> s; s -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>
+      - nome -[cop]-> a; nome -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a << nome; nome << r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>; ! nome -[case]-> _
+      - a -[nsubj]-> nome; nome -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a << nome; nome << r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>; ! nome -[case]-> _
     practice:
     - r
     examples:
       matches:
       - Foi ela que avisou.
       - Foi ele que fez a inscrição.
+      - Foi a Ana que abriu a loja.
       near_misses:
       - Foi ele quem ligou.
       - Ele avisou a turma.
       - Eu sei que ela ligou.
       - Foi ela que eu vi.
       - Foi ela que ligaram.
+      - Foi em Recife que eu conheci o Caio.
+      - Foi a Bia que a Rita viu.
     a: foi
     s: <PRON, surface=ele|ela|você>
     r: que
     v: <VERB, Tense=Past, Number=Sing>
+    nome: <PROPN, Number=Sing>
 - name: Indicar a variação entre dois valores
   kind: skill
   skill:
@@ -160,15 +172,19 @@ concept_sets:
       matches:
       - A gente gasta o dobro do valor.
       - O aluguel custa o dobro do salário.
+      - Esse quarto custa o dobro do outro.
+      - O dobro de vinte é quarenta.
       near_misses:
       - O aluguel aumentou.
       - A gente gasta metade do valor.
       - O aluguel custa o dobro.
       - A soma do valor está certa.
+      - Eu dobro o valor do prêmio.
+      - O valor foi o dobro.
     n: dobro
     d: o
     m: <ADP, surface=de|do|da|dos|das>
-    b: <NOUN>
+    b: <NOUN|NUM|PRON>
   - id: metade-de
     text: metade de <conjunto>
     sense: apontar uma de duas partes iguais com metade e de ou a contração correspondente

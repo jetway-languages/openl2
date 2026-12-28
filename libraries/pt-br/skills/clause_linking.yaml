@@ -1143,8 +1143,11 @@ concept_sets:
   concepts:
   - id: importante-que
     text: é importante que <sujeito> <subjuntivo>
-    sense: ressaltar a importância de uma ação identificando quem deve realizá-la
-    pattern: h -[cop]-> m; h -[csubj]-> v; v -[mark]-> q; v -[nsubj]-> s; m < h; h < q; q << s; s << v; s.Number == v.Number
+    sense: ressaltar a importância de uma ação ou condição e apresentar seu sujeito com o verbo no subjuntivo
+    pattern:
+      any_of:
+      - h -[cop]-> m; h -[csubj]-> v; v -[mark]-> q; v -[nsubj]-> s; m < h; h < q; q << s; s << v; s.Number == v.Number
+      - h -[cop]-> m; h -[csubj]-> pred; pred -[cop]-> aux; pred -[mark]-> q; pred -[nsubj]-> s; m < h; h < q; q << s; s << aux; aux << pred; s.Number == aux.Number; s.Number == pred.Number
     practice:
     - h
     - q
@@ -1152,20 +1155,28 @@ concept_sets:
       matches:
       - É importante que você venha.
       - É importante que todos participem.
+      - É importante que o local seja seguro.
       near_misses:
       - É importante chegar cedo.
       - É importante que ela vem.
       - A aula é importante.
       - É possível que você venha.
+      - É importante que o local é seguro.
+      - É importante que eles seja pontual.
     m: <AUX, surface=é, lemma=ser>
     h: importante
     q: que
     v: <VERB, Tense=Pres, VerbForm=Fin, Mood=Sub>
     s: <PRON|NOUN|PROPN>
+    pred: <ADJ>
+    aux: <AUX, lemma=ser|estar, Mood=Sub, Tense=Pres, VerbForm=Fin>
   - id: preciso-que
     text: é preciso que <sujeito> <subjuntivo>
-    sense: apresentar uma ação necessária, indicando com que quem deve agir e usando o subjuntivo
-    pattern: h -[cop]-> c; h -[csubj]-> v; v -[mark]-> q; v -[nsubj]-> s; c < h; h < q; q << s; s << v; s.Number == v.Number
+    sense: apresentar uma ação ou condição necessária com que, sujeito expresso e verbo no subjuntivo
+    pattern:
+      any_of:
+      - h -[cop]-> c; h -[csubj]-> v; v -[mark]-> q; v -[nsubj]-> s; c < h; h < q; q << s; s << v; s.Number == v.Number
+      - h -[cop]-> c; h -[csubj]-> pred; pred -[cop]-> aux; pred -[mark]-> q; pred -[nsubj]-> s; c < h; h < q; q << s; s << aux; aux << pred; s.Number == aux.Number; s.Number == pred.Number
     practice:
     - h
     - q
@@ -1173,16 +1184,21 @@ concept_sets:
       matches:
       - É preciso que a prefeitura faça alguma coisa.
       - É preciso que ela venha.
+      - É preciso que a sala esteja limpa.
       near_misses:
       - É preciso chegar cedo.
       - Eu preciso que ela venha.
       - É necessário que ele venha.
       - É preciso que ela vem.
+      - É preciso que a sala está limpa.
+      - É preciso que as salas esteja limpa.
     h: preciso
     c: é
     s: <NOUN|PROPN|PRON>
     v: <VERB, Tense=Pres, VerbForm=Fin, Mood=Sub>
     q: que
+    pred: <ADJ>
+    aux: <AUX, lemma=ser|estar, Mood=Sub, Tense=Pres, VerbForm=Fin>
 - name: Retomar o sujeito ou objeto com que
   kind: skill
   skill:
