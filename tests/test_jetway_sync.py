@@ -1178,12 +1178,22 @@ levels: [a1]
   - {id: meia-hora, text: meia hora, sense: trinta minutos}
   - {id: reparo, text: não entendi, sense: pedir esclarecimento}
 """)
+    write_yaml(library / "lexicon" / "places.yaml", """concept_sets:
+- name: Places
+  kind: lexical
+  concepts:
+  - {id: parque, text: o parque, sense: área verde, pos: noun}
+""")
     write_yaml(level / "tasks.yaml", f"tasks: [{task_id}]\n")
     examples = [
         ("A gente volta", "gente", "DET:det:1 NOUN:nsubj:2 VERB:root:2"),
-        ("A gente chega", "", "DET:det:1 NOUN:nsubj:2 VERB:root:2"),
-        ("Volto ao parque", "ao", "VERB:root:0 ADP:case:2 NOUN:obl:0"),
+        ("[A gente chega](concept:gente)", "", "DET:det:1 NOUN:nsubj:2 VERB:root:2"),
+        ("Volto [ao [parque](concept:parque)](concept:ao)", "ao", "VERB:root:0 ADP:case:2 NOUN:obl:0"),
         ("Vou ao banco", "", "VERB:root:0 ADP:case:2 NOUN:obl:0"),
+        ("Vou ao cinema", "", "VERB:root:0 ADP:case:2 NOUN:obl:0"),
+        ("Vou [ao](concept:ao) teatro", "", "VERB:root:0 ADP:case:2 NOUN:obl:0"),
+        ("Vou [ao banco](concept:ao) e [ao parque](concept:ao)", "",
+         "VERB:root:0 ADP:case:2 NOUN:obl:0 CCONJ:cc:5 ADP:case:5 NOUN:conj:2"),
         ("Não vou", "nao-verbo", "ADV:advmod:1 VERB:root:1"),
         ("Eu não moro aqui", "", "PRON:nsubj:2 ADV:advmod:2 VERB:root:2 ADV:advmod:2"),
         ("[Não entendi](concept:reparo)", "reparo", "ADV:advmod:1 VERB:root:1"),
@@ -1205,6 +1215,10 @@ levels: [a1]
             token["head_start"] = starts[token["head_start"]]
         AnalysisStore(track).save_prediction("pt-br", LinguisticAnalysis(text=text, tokens=tokens))
         item = {"id": f"ex{i}", "type": "utterance", "text": text, "annotated_text": markup}
+        if text == "Vou ao cinema":
+            item["concept_occurrences"] = [
+                {"concept_ref": "concept:ao", "segments": [{"start": 4, "end": 13, "text": "ao cinema"}]}
+            ]
         if target:
             item.update(type="presentation", presentation_concepts=[target], explanation="Compare the forms.")
         exercises.append(item)
@@ -1213,8 +1227,14 @@ levels: [a1]
     lessons = collect_level_lessons(compile_level_export(level, required_tasks=True))
     templates = [t for lesson in lessons for t in lesson.get("exercise_templates", [])]
     assert {t["text"] for t in templates} == {item["text"] for item in exercises}
-    introductions = {t["text"] for t in templates if t.get("type") == "introduction"}
-    assert introductions == {item["text"] for item in exercises if item["type"] == "presentation"}
+    introductions = {t["text"]: t for t in templates if t.get("type") == "introduction"}
+    assert set(introductions) == {item["text"] for item in exercises if item["type"] == "presentation"}
+    assert introductions["Volto ao parque"]["annotated_text"] == "Volto ao [parque](concept:parque)"
+    assert next(t for t in templates if t["text"] == "A gente chega")["annotated_text"] == "A gente chega"
+    for text, count in (("Vou ao teatro", 1), ("Vou ao banco e ao parque", 2)):
+        template = next(t for t in templates if t["text"] == text)
+        assert template["annotated_text"].count(".ao)") == count
+        assert not template.get("concept_occurrences")
     actual = {}
     for template in templates:
         nodes = parse_annotated_text(template.get("annotated_text") or template["text"])
@@ -1230,3 +1250,4 @@ levels: [a1]
     assert actual["A gente chega", "gente"] == ["chega"]
     assert actual["Volto ao parque", "ao"] == ["ao"]
     assert actual["Vou ao banco", "ao"] == ["ao"]
+    assert actual["Vou ao cinema", "ao"] == ["ao cinema"]

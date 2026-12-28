@@ -16,6 +16,7 @@ import httpx
 from pydantic import BaseModel, Field
 from openl2.languages import LANGUAGE_NAMES
 from openl2.courses.analysis_store import AnalysisStore
+from openl2.courses.annotation_syntax import parse_annotated_text
 from openl2.courses.concept_occurrences import resolve_occurrence
 from openl2.courses.exercise_preview import build_exercise_preview_context, resolve_practice_segments_for_ref
 from openl2.courses.context import LevelContext, resolve_course_contexts
@@ -583,6 +584,18 @@ def collect_annotation_spans(
     return spans, cursor
 
 
+def _unwrap_projected_annotations(nodes: list[str | AnnotationNode], projected: set[str]) -> str:
+    """Keep nested vocabulary when a grammar answer moves to concept_occurrences."""
+    parts = []
+    for node in nodes:
+        if isinstance(node, str):
+            parts.append(node)
+        else:
+            body = _unwrap_projected_annotations(node.children, projected)
+            parts.append(body if normalize_course_concept_ref(node.ref) in projected else f"[{body}]({node.ref})")
+    return "".join(parts)
+
+
 def resolve_task_material_content_text(value: dict, *, context: str) -> str:
     resolved = resolve_task_material_text_fields(
         value.get("text"),
@@ -822,9 +835,8 @@ def compile_task_semantic_exercise_templates(
             raise ValueError(
                 f"{exercise_context}: presentation Concepts must appear in annotated_text or be declared components of an annotated Concept"
             )
-        # Explicit author annotations always win. A pattern can also license
-        # practice in an utterance that carries no explicit grammar annotation.
         inferred = {}
+        projected = set()
         location = preview.for_exercise(exercise.id)
         # Use the same competing annotations as the learner preview. In
         # particular a fixed expression can contain an apparent grammar match.
@@ -832,16 +844,39 @@ def compile_task_semantic_exercise_templates(
             (span.start, span.end, plain_text[span.start:span.end], span.ref, preview.resolve_ref(span.ref))
             for span in spans
         ]
-        candidates = sentence_level_presentation_refs if presentation_refs else practice_refs - normalized_refs
-        for ref in sorted(candidates):
+        candidates = (
+            sentence_level_presentation_refs | (presentation_refs & normalized_refs)
+            if presentation_refs else practice_refs
+        )
+        explicit = {normalize_course_concept_ref(o.concept_ref) for o in exercise.concept_occurrences}
+        for ref in sorted(candidates - explicit):
             if ref not in preview.ud_pattern_refs or not preview.skill_definitions[ref].practice:
                 continue
-            segments = resolve_practice_segments_for_ref(plain_text, ref, location, competing_spans=competing_spans)
-            if segments:
-                inferred[ref] = [
-                    {"start": start, "end": end, "text": plain_text[start:end]}
-                    for start, end in segments
-                ]
+            # An annotated construction may span a clause but ask for a
+            # connector. Only replace a unique span with a narrower answer.
+            ranges = [(a, b) for a, b, _, _, key in competing_spans if key == ref]
+            if len(ranges) > 1:
+                continue
+            segments = resolve_practice_segments_for_ref(
+                plain_text, ref, location, hint_span=ranges[0] if ranges else None,
+                competing_spans=[s for s in competing_spans if s[-1] != ref],
+            )
+            if not segments:
+                continue
+            if ranges:
+                start, end = ranges[0]
+                if segments[0][0] < start or segments[-1][1] > end:
+                    continue
+                outside = plain_text[start:segments[0][0]] + plain_text[segments[-1][1]:end]
+                if len(segments) == 1 and not re.search(r"\w", outside):
+                    continue
+                projected.add(ref)
+            inferred[ref] = [
+                {"start": start, "end": end, "text": plain_text[start:end]}
+                for start, end in segments
+            ]
+        if projected:
+            annotated_text = _unwrap_projected_annotations(parse_annotated_text(annotated_text), projected)
         source_key = _task_exercise_template_source_key(source_key_prefix, exercise, exercise_index)
         primary_refs = presentation_refs or {
             ref
