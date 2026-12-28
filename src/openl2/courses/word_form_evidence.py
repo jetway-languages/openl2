@@ -172,7 +172,9 @@ def portuguese_agreement_evidence(token: AnalysisToken, pos: str | None, *, pers
         if lemma.endswith("or"):
             return word == lemma + "a" + ending
         return lemma.endswith("o") and word == lemma[:-1] + "a" + ending
-    if pos == "determiner" and (token.pos == "DET" or (token.pos == "PRON" and lemma in {"esse", "este", "aquele"})):
+    if pos == "determiner" and (
+        token.pos == "DET" or (token.pos == "PRON" and lemma in {"esse", "este", "aquele", "outro", "todo"})
+    ):
         feminine = {
             "meu": "minha", "seu": "sua", "teu": "tua", "esse": "essa", "este": "esta", "aquele": "aquela",
             "algum": "alguma", "nenhum": "nenhuma",
@@ -180,11 +182,16 @@ def portuguese_agreement_evidence(token: AnalysisToken, pos: str | None, *, pers
     elif pos == "adjective" and (token.pos == "ADJ" or (token.pos == "DET" and lemma == "mesmo")):
         if number == "Plur" and lemma.endswith(("al", "ul")):
             return word == lemma[:-1] + "is"
-        feminine = {"bom": "boa", "mau": "má"}
+        if number == "Plur" and lemma.endswith("il"):
+            # The stress stays on the stem in fácil → fáceis, on the ending in gentil → gentis.
+            return word == (lemma[:-2] + "eis" if re.search("[áéíóú]", lemma) else lemma[:-1] + "s")
+        feminine = {"bom": "boa", "mau": "má", "cru": "crua"}
     else:
         return False
     if gender == "Fem" and (lemma.endswith("o") or lemma in feminine):
         return word == feminine.get(lemma, lemma[:-1] + "a") + ending
+    if number == "Plur" and lemma.endswith("m"):
+        return word == lemma[:-1] + "ns"
     return number == "Plur" and (gender == "Masc" or lemma.endswith("e")) and word == lemma + ending
 
 

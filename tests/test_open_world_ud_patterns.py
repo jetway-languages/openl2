@@ -816,10 +816,22 @@ def test_portuguese_citation_articles_preserve_lexical_identity():
     ("esse", "determiner", "esse", "essa", "PRON", "Fem", True),
     ("nenhum", "determiner", "nenhum", "nenhuma", "DET", "Fem", True),
     ("algum", "determiner", "algum", "alguma", "DET", "Masc", False),
+    ("algum", "determiner", "algum", "alguns", "DET", "Masc", True),
+    ("algum", "determiner", "algum", "alguns", "DET", "Fem", False),
+    ("outro", "determiner", "outro", "outra", "PRON", "Fem", True),
+    ("todo", "determiner", "todo", "toda", "PRON", "Fem", True),
     ("mesmo", "adjective", "mesmo", "mesma", "DET", "Fem", True),
     ("azul", "adjective", "azul", "azuis", "ADJ", "Fem", True),
     ("azul", "adjective", "azul", "azuls", "ADJ", "Fem", False),
     ("azul", "adjective", "azul", "azuis", "NOUN", "Fem", False),
+    ("marrom", "adjective", "marrom", "marrons", "ADJ", "Fem", True),
+    ("marrom", "adjective", "marrom", "marroms", "ADJ", "Masc", False),
+    ("fácil", "adjective", "fácil", "fáceis", "ADJ", "Fem", True),
+    ("útil", "adjective", "útil", "úteis", "ADJ", "Masc", True),
+    ("gentil", "adjective", "gentil", "gentis", "ADJ", "Masc", True),
+    ("gentil", "adjective", "gentil", "genteis", "ADJ", "Masc", False),
+    ("cru", "adjective", "cru", "crua", "ADJ", "Fem", True),
+    ("cru", "adjective", "cru", "crua", "ADJ", "Masc", False),
     ("branco", "adjective", "branco", "branca", "ADJ", "Fem", True),
     ("branco", "adjective", "branco", "branca", "NOUN", "Fem", False),
     ("o filho", "noun", "filho", "filha", "NOUN", "Fem", True),
@@ -835,7 +847,7 @@ def test_portuguese_agreement_requires_lemma_form_and_part_of_speech(citation, p
              "features": {"noun_class": "person"} if citation == "o filho" else {}},
         ]}],
     }).compile()
-    number = "Plur" if pos == "adjective" and surface.endswith("s") else "Sing"
+    number = "Plur" if pos in {"adjective", "determiner"} and surface.endswith("s") else "Sing"
     morph = {"Gender": gender, "Number": number} if gender else {"NumType": "Card"}
     analysis = _ud_sentence(surface, [(surface, lemma, upos, morph, "root", 0)])
     result = validate_annotation(inventory, f"[{surface}](concept:item)", analysis=analysis, validation_closure="open")
