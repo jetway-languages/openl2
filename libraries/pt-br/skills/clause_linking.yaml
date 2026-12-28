@@ -108,6 +108,7 @@ concept_sets:
       - i -[mark]-> a; a -[fixed]-> p; a < p; p < i
       - i -[mark]-> a; i -[mark]-> p; a < p; p < i
       - h -[advmod]-> a; h -[xcomp|advcl|acl]-> i; i -[mark]-> p; a < p; p < i
+      - i -[advmod]-> a; i -[mark]-> p; a < p; p < i
     practice:
     - a
     - p
@@ -130,6 +131,7 @@ concept_sets:
       - i -[mark]-> a; a -[fixed]-> p; a < p; p < i
       - i -[mark]-> a; i -[mark]-> p; a < p; p < i
       - h -[advmod]-> a; h -[xcomp|advcl|acl]-> i; i -[mark]-> p; a < p; p < i
+      - i -[advmod]-> a; i -[mark]-> p; a < p; p < i
     practice:
     - a
     - p
@@ -491,23 +493,35 @@ concept_sets:
   - id: se-irreal
     text: se <situação imaginada>, <resultado no futuro do pretérito>
     sense: ligar uma hipótese no imperfeito do subjuntivo ao resultado no futuro do pretérito
-    pattern: r -[advcl]-> v; v -[mark]-> m; v -[nsubj]-> p; p.Number == v.Number; m << p; p < v; v << r
+    pattern:
+      any_of:
+      - r -[advcl]-> v; v -[mark]-> m; v -[nsubj]-> p; m << p; p < v; v << r
+      - r -[advcl]-> vn; vn -[mark]-> m; vn -[nsubj]-> pn; m << pn; pn < vn; vn << r
+      - r -[advcl]-> vp; vp -[mark]-> m; vp -[nsubj]-> pp; m << pp; pp < vp; vp << r
     practice:
     - m
     examples:
       matches:
       - Se eu tivesse tempo, faria outro curso.
       - Se ela dividisse a casa, pagaria menos.
+      - Se nós tivéssemos tempo, faríamos outra viagem.
+      - Se elas morassem aqui, viriam a pé.
       near_misses:
       - Se eu tiver tempo, faço o curso.
       - Se eu tivesse tempo, eu fazia o curso.
       - Eu faria o curso se tivesse tempo.
       - Eu faria o curso.
       - Se nós tivesse tempo, eu faria o curso.
+      - Se nós morassem perto, iríamos a pé.
+      - Se ele tivessem dinheiro, viajaria.
     r: <VERB|AUX, Mood=Cnd>
     m: <SCONJ, surface=se>
-    v: <VERB, Mood=Sub, Tense=Imp>
-    p: <NOUN|PRON|PROPN>
+    v: <VERB|AUX, Mood=Sub, Tense=Imp, Number=Sing, form_ends=sse>
+    p: <NOUN|PRON|PROPN, Number=Sing, surface!=nós|vocês|eles|elas>
+    vn: <VERB|AUX, Mood=Sub, Tense=Imp, Number=Plur, form_ends=ssemos>
+    pn: <PRON, surface=nós>
+    vp: <VERB|AUX, Mood=Sub, Tense=Imp, Number=Plur, form_ends=ssem>
+    pp: <PRON|NOUN, Number=Plur, surface!=nós>
 - name: Expressar o que se gostaria que acontecesse
   kind: skill
   skill:

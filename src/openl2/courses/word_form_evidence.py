@@ -173,8 +173,13 @@ def portuguese_agreement_evidence(token: AnalysisToken, pos: str | None, *, pers
             return word == lemma + "a" + ending
         return lemma.endswith("o") and word == lemma[:-1] + "a" + ending
     if pos == "determiner" and (token.pos == "DET" or (token.pos == "PRON" and lemma in {"esse", "este", "aquele"})):
-        feminine = {"meu": "minha", "seu": "sua", "teu": "tua", "esse": "essa", "este": "esta", "aquele": "aquela"}
-    elif pos == "adjective" and token.pos == "ADJ":
+        feminine = {
+            "meu": "minha", "seu": "sua", "teu": "tua", "esse": "essa", "este": "esta", "aquele": "aquela",
+            "algum": "alguma", "nenhum": "nenhuma",
+        }
+    elif pos == "adjective" and (token.pos == "ADJ" or (token.pos == "DET" and lemma == "mesmo")):
+        if number == "Plur" and lemma.endswith(("al", "ul")):
+            return word == lemma[:-1] + "is"
         feminine = {"bom": "boa", "mau": "má"}
     else:
         return False

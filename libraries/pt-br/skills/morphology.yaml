@@ -198,52 +198,89 @@ concept_sets:
     n: <NOUN, Number=Sing>
     a: <ADJ, Number=Sing>
   - id: adj-plur
-    text: <nome> <adjetivo no plural>
-    sense: fazer o adjetivo concordar com o gênero do nome no plural
-    pattern: n -[amod]-> a; n < a; n.Gender == a.Gender; n.Number == a.Number
+    text: <nome ou artigo> <adjetivo no plural>
+    sense: fazer a concordância do adjetivo no plural com um nome expresso ou subentendido
+    pattern:
+      any_of:
+      - n -[amod]-> a; n < a; n.Gender == a.Gender; n.Number == a.Number
+      - a -[det]-> d; d < a; a.Gender == d.Gender
+      - c -[det]-> d; d < c; c.Gender == d.Gender
+      - f -[det]-> d; d < f; f.Gender == d.Gender
     practice:
     - a
+    - c
+    - f
     examples:
       matches:
       - Dois gatos pretos.
       - Livros novos.
       - Duas bolsas pretas.
       - As casas novas são bonitas.
+      - Quero os vermelhos.
       near_misses:
       - Uma bolsa preta.
       - Um gato preto.
       - Os gatos são pretos.
       - Livros novas.
+      - Os vermelhas.
+      - As novas lojas.
+      - Eu quero os papéis.
+      - Eu quero as cadeiras.
+      - Quero as vermelhos.
     n: <NOUN, Number=Plur>
     a: <ADJ, Number=Plur>
+    d: <DET, surface=os|as, Number=Plur>
+    c: <NOUN, closed_class=color, Number=Plur, Gender=Masc, form_from_lemma!=-o:+as>
+    f: <NOUN, closed_class=color, Number=Plur, Gender=Fem, form_from_lemma!=-o:+os>
   - id: adj-pred-pl
-    text: <sujeito plural> são/estão <adjetivo plural>
-    sense: fazer o adjetivo concordar com o sujeito depois de ser ou estar
+    text: <sujeito plural> <verbo> <adjetivo no plural>
+    sense: fazer o adjetivo concordar com o sujeito, inclusive em expressões como sair juntos
     pattern:
       any_of:
       - a -[nsubj]-> n; a -[cop]-> v; n << v; v < a; n.Gender == a.Gender
       - a -[nsubj]-> s; a -[cop]-> v; s << v; v < a; s.Gender == a.Gender
       - j -[nsubj]-> n; j -[cop]-> v; n << v; v < j
+      - p -[nsubj]-> u; p -[xcomp]-> a; u << p; p < a; u.Gender == a.Gender
+      - p -[nsubj]-> r; p -[xcomp]-> a; r << p; p < a
+      - p -[nsubj]-> r; p -[xcomp]-> f; f -[xcomp]-> a; r << p; p << f; f < a
+      - p -[nsubj]-> first; first -[conj]-> second; p -[xcomp]-> a; first << second; second << p; p < a
+      - w -[xcomp]-> a; w < a; ! w -[nsubj]-> _
+      - p -[nsubj]-> u; p -[xcomp]-> b; u << p; p < b; u.Gender == b.Gender
     practice:
     - a
     - j
+    - b
     examples:
       matches:
       - Os carros são novos.
       - As casas são pequenas.
       - Os quartos estão livres.
       - Eles estão juntos.
+      - Nós saímos juntos.
+      - Eles chegaram cansados.
       near_misses:
       - Elas estão junta na foto.
       - Os quartos estão livre.
       - Uma casa pequena.
       - As meninas são bonitos.
       - Dois carros novos.
+      - Eu cheguei cansado.
+      - Nós vamos junto.
+      - Nós compramos livros novos.
+      - Elas chegaram cansados.
     n: <NOUN, Number=Plur>
     v: <AUX, surface=estão|são>
     a: <ADJ, Number=Plur>
     s: <PRON, Number=Plur>
     j: <ADJ, Number=Plur, form_regex=/.*(es|is|zes|ns|res)/>
+    p: <VERB, Number=Plur, VerbForm=Fin>
+    u: <NOUN|PRON, Number=Plur>
+    r: <PRON, surface=nós|vocês, Number=Plur>
+    f: <VERB, VerbForm=Inf>
+    first: <NOUN|PROPN|PRON>
+    second: <NOUN|PROPN|PRON>
+    w: <VERB, Number=Plur, VerbForm=Fin, Person=1>
+    b: <VERB, VerbForm=Part, Number=Plur>
 - name: Flexionar muito antes de um nome
   kind: skill
   skill:
@@ -478,15 +515,19 @@ concept_sets:
     nf: <NOUN, Number=Sing, Gender=Fem>
     df: <DET|ADJ|PRON, surface=essa>
   - id: esse-pl
-    text: esses/essas <nome>
+    text: esses/essas <nome ou indicação de lugar>
     sense: indicar algo que se indica ou retoma respeitando a concordância no plural
     pattern:
       any_of:
       - nm -[det|amod]-> dm; dm << nm
       - nf -[det|amod]-> df; df << nf
+      - d -[advmod]-> l; d < l
+      - l -[det]-> dp; dp < l
     practice:
     - dm
     - df
+    - d
+    - dp
     examples:
       matches:
       - Quanto custam esses casacos?
@@ -495,15 +536,21 @@ concept_sets:
       - Quanto custam essas camisas?
       - Onde estão essas caixas?
       - Essas duas meninas são irmãs.
+      - Essas aqui?
       near_misses:
       - Tem esse casaco?
       - Tenho uma pergunta.
       - Tem essa camisa?
       - Esses janelas estão aqui.
+      - Aquela lá?
+      - Esse aqui?
     nm: <NOUN, Number=Plur, Gender=Masc>
     dm: <DET|ADJ|PRON, Number=Plur, surface=esses>
     nf: <NOUN, Number=Plur, Gender=Fem>
     df: <DET|ADJ|PRON, Number=Plur, surface=essas>
+    d: <PRON, surface=esses|essas, Number=Plur>
+    l: <ADV, surface=aqui|aí|ali|lá>
+    dp: <DET, Number=Plur, surface=esses|essas>
 - name: Indicar um referente distante com aquele
   kind: skill
   skill:
@@ -536,30 +583,40 @@ concept_sets:
     nf: <NOUN, Number=Sing, Gender=Fem>
     df: <DET|ADJ|PRON, surface=aquela>
   - id: aquele-pl
-    text: aqueles/aquelas <nome>
+    text: aqueles/aquelas <nome ou indicação de lugar>
     sense: indicar algo que está mais distante respeitando a concordância no plural
     pattern:
       any_of:
       - nm -[det|amod]-> dm; dm < nm
       - nf -[det|amod]-> df; df < nf
+      - d -[advmod]-> l; d < l
+      - l -[det]-> dp; dp < l
     practice:
     - dm
     - df
+    - d
+    - dp
     examples:
       matches:
       - Quanto custam aqueles casacos?
       - Onde estão aqueles livros?
       - Quanto custam aquelas camisas?
       - Onde estão aquelas caixas?
+      - Aqueles lá?
       near_misses:
       - Tem aquele casaco?
       - Tenho uma pergunta.
       - Tem aquela camisa?
       - Aquelas livros são novos.
+      - Aquela lá?
+      - Esse aqui?
     nm: <NOUN, Number=Plur, Gender=Masc>
     dm: <DET|ADJ|PRON, Number=Plur, surface=aqueles>
     nf: <NOUN, Number=Plur, Gender=Fem>
     df: <DET|ADJ|PRON, Number=Plur, surface=aquelas>
+    d: <PRON, surface=aqueles|aquelas, Number=Plur>
+    l: <ADV, surface=aqui|aí|ali|lá>
+    dp: <DET, Number=Plur, surface=aqueles|aquelas>
 - name: Perguntar a quantidade de itens
   kind: skill
   skill:
@@ -1187,26 +1244,32 @@ concept_sets:
   - id: da-verbo
     text: <sujeito singular> dá
     sense: conjugar dar ao dizer o que uma pessoa dá a outra
-    pattern: v -[nsubj]-> s; v -[obj]-> n; s << v; v << n
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obj]-> n; s << v; v << n
+      - v -[nsubj]-> q; v -[obj]-> n; q << v; v << n
     practice:
     - v
     examples:
       matches:
       - Ela dá um livro à Ana.
       - Ele dá a chave ao porteiro.
+      - Quem dá o recibo?
       near_misses:
       - Dá pra trabalhar amanhã?
       - Ele vai dar um livro.
       - Eu dou um presente.
+      - Quem recebe a conta?
     s: <PRON|NOUN|PROPN, Number=Sing>
     v: <VERB, lemma=dar, surface=dá>
     n: <NOUN|PRON>
+    q: <PRON, lemma=quem>
   - id: faco
     text: faço
     sense: forma de fazer para eu
   - id: faz
     text: faz
-    sense: forma de fazer para você ou outra pessoa no singular
+    sense: conjugar fazer na terceira pessoa do singular do presente, inclusive em usos impessoais
 - name: Alternar a vogal ou consoante de preferir e pedir
   kind: skill
   skill:
@@ -1774,24 +1837,6 @@ concept_sets:
   - id: tiveram
     text: tiveram
     sense: forma de ter para vocês ou várias pessoas no pretérito perfeito
-- name: Distinguir o passado de ver e de vir
-  kind: skill
-  skill:
-    type: morphology
-    name: Distinguir o passado de ver e de vir
-  concepts:
-  - id: vi
-    text: vi
-    sense: forma de ver para eu no pretérito perfeito
-  - id: viu
-    text: viu
-    sense: forma de ver para você ou outra pessoa no singular no pretérito perfeito
-  - id: vimos
-    text: vimos
-    sense: forma de ver para nós no pretérito perfeito ao relatar o que se viu
-  - id: viram
-    text: viram
-    sense: forma de ver para vocês ou várias pessoas no pretérito perfeito
 - name: Conjugar dizer e trazer no pretérito perfeito
   kind: skill
   skill:
@@ -1810,18 +1855,6 @@ concept_sets:
   - id: trouxeram
     text: trouxeram
     sense: forma de trazer para vocês ou outras pessoas no pretérito perfeito
-- name: Alternar entre possibilidade presente e passada
-  kind: skill
-  skill:
-    type: morphology
-    name: Alternar entre possibilidade presente e passada
-  concepts:
-  - id: pude
-    text: pude
-    sense: forma de poder para eu ao falar de uma oportunidade ou possibilidade passada
-  - id: pode-passado
-    text: pôde
-    sense: forma de poder para você ou outra pessoa no pretérito perfeito, com acento que distingue a forma de presente
 - name: Marcar ações habituais ou em curso com ava
   kind: skill
   skill:
@@ -2065,8 +2098,10 @@ concept_sets:
       any_of:
       - v -[aux]-> a; a < v
       - a -[xcomp]-> v; a < v
+      - z -[aux]-> a; a < z
     practice:
     - v
+    - z
     examples:
       matches:
       - Eles tinham visto o aviso.
@@ -2079,6 +2114,7 @@ concept_sets:
       - Ela tinha vido a mensagem.
     a: <AUX|VERB, lemma=ter>
     v: <VERB, VerbForm=Part, surface=visto>
+    z: <VERB, lemma=ver, surface=visto>
   - id: part-dito
     text: ter + dito
     sense: usar dito como particípio de dizer com ter ao recuperar uma fala anterior
@@ -2220,12 +2256,15 @@ concept_sets:
       matches:
       - Se der tempo, eu passo aí.
       - Se der certo, a gente viaja.
+      - Eu ligo se der tempo.
       near_misses:
       - Se dá tempo, eu passo aí.
       - Quando deu tempo, a gente foi.
       - Se dar tempo, eu ligo.
       - Vou dar um livro.
-    v: <VERB, lemma=dar, Number=Sing, surface=der>
+      - Se elas der um aviso, nós iremos.
+      - Vou ver se deram certo.
+    v: <VERB, lemma=dar, Number!=Plur, surface=der>
     q: <SCONJ|ADV, surface=quando|se|enquanto|assim|depois>
   - id: puder
     text: puder <em condição ou referência futura>
@@ -2701,8 +2740,10 @@ concept_sets:
       - Eu tinha tempo.
       - Se ele tinha tempo, ele ajudava.
       - Se eles tivesse dinheiro, fariam a viagem.
+      - Se vocês tivesse tempo, fugiriam.
+      - Nós tivemos sorte.
     m: <SCONJ, surface=se>
-    v: <VERB, surface=tivesse, lemma=ter, Number=Sing>
+    v: <VERB|AUX, surface=tivesse, lemma=ter, Number=Sing>
   - id: pudesse
     text: pudesse depois de se
     sense: usar pudesse ao imaginar uma situação com uma pessoa ou a gente depois de se
@@ -2965,8 +3006,8 @@ concept_sets:
     sense: concordar o numeral de duzentos a novecentos com o gênero masculino do nome
     pattern:
       any_of:
-      - n -[nummod]-> q; q < n
-      - s -[nummod]-> q; q < s
+      - n -[nummod|amod]-> q; q < n
+      - s -[nummod|amod]-> q; q < s
     practice:
     - q
     examples:
@@ -2981,7 +3022,7 @@ concept_sets:
       - São duzentos real.
       - Paguei duzentas reais.
       - São cem reais.
-    q: <NUM, form_regex=/(duzent|trezent|quatrocent|quinhent|seiscent|setecent|oitocent|novecent)os/>
+    q: <NUM|ADJ, form_regex=/(duzent|trezent|quatrocent|quinhent|seiscent|setecent|oitocent|novecent)os/>
     n: <NOUN, Number=Plur, citation_gender=masc>
     s: <NOUN, Number=Plur, Gender=Masc, noun_class=person>
   - id: centena-fem
@@ -2989,9 +3030,9 @@ concept_sets:
     sense: concordar o numeral de duzentos a novecentos com o gênero feminino do nome
     pattern:
       any_of:
-      - n -[nummod]-> q; q < n
-      - s -[nummod]-> q; q < s
-      - z -[nummod]-> q; q < z
+      - n -[nummod|amod]-> q; q < n
+      - s -[nummod|amod]-> q; q < s
+      - z -[nummod|amod]-> q; q < z
     practice:
     - q
     examples:
@@ -3007,7 +3048,37 @@ concept_sets:
       - Vieram trezentas pessoa.
       - Elas vendem muitas camisas.
       - São quinhentas dias.
-    q: <NUM, form_regex=/(duzent|trezent|quatrocent|quinhent|seiscent|setecent|oitocent|novecent)as/>
+    q: <NUM|ADJ, form_regex=/(duzent|trezent|quatrocent|quinhent|seiscent|setecent|oitocent|novecent)as/>
     n: <NOUN, Number=Plur, citation_gender=fem>
     s: <NOUN, Number=Plur, Gender=Fem, noun_class=person>
     z: <NOUN, Gender=Fem, Number=Plur, form_from_lemma=-a:+as>
+- name: Conjugar ver no pretérito perfeito
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar ver no pretérito perfeito
+  concepts:
+  - id: vi
+    text: vi
+    sense: forma de ver para eu no pretérito perfeito
+  - id: viu
+    text: viu
+    sense: forma de ver para você ou outra pessoa no singular no pretérito perfeito
+  - id: vimos
+    text: vimos
+    sense: forma de ver para nós no pretérito perfeito ao relatar o que se viu
+  - id: viram
+    text: viram
+    sense: forma de ver para vocês ou várias pessoas no pretérito perfeito
+- name: Conjugar poder no pretérito perfeito
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar poder no pretérito perfeito
+  concepts:
+  - id: pude
+    text: pude
+    sense: forma de poder para eu ao falar de uma oportunidade ou possibilidade passada
+  - id: pode-passado
+    text: pôde
+    sense: forma de poder para você ou outra pessoa no pretérito perfeito, com acento que distingue a forma de presente

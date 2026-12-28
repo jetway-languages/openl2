@@ -798,56 +798,6 @@ concept_sets:
     v: <VERB|AUX, lemma=ir|vir|voltar|andar|chegar|sair>
     p: de
     n: <NOUN|PROPN, noun_class=vehicle>
-- name: Identificar o tipo ou conteúdo de um produto
-  kind: skill
-  skill:
-    type: function_words
-    name: Identificar o tipo ou conteúdo de um produto
-  concepts:
-  - id: tipo-de
-    text: <produto, estabelecimento ou evento> de <nome>
-    sense: caracterizar o tipo ou a finalidade de um produto, lugar de atendimento ou evento com de antes de um nome sem artigo
-    pattern:
-      any_of:
-      - h -[nmod]-> n; n -[case]-> p; h < p; p < n; ! n -[det]-> _
-      - h -[nmod]-> t; t -[case]-> p; h < p; p < t; ! t -[det]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - É um pão de queijo?
-      - Onde fica a loja de roupas?
-      - Eu gosto de sorvete de chocolate.
-      near_misses:
-      - Quero um copo com água.
-      - O copo da Ana caiu.
-      - Um pouco de água, por favor.
-      - Quero um copo de água.
-      - A casa de Pedro é bonita.
-    h: <NOUN, noun_class=product|facility|event>
-    p: de
-    n: <NOUN>
-    t: <PROPN, noun_class=vehicle>
-  - id: medida-de
-    text: <medida ou recipiente> de <conteúdo>
-    sense: usar de para indicar o que está sendo medido ou servido
-    pattern: n -[nmod]-> c; c -[case]-> p; n < p; p < c; ! c -[det]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - Quero um quilo de arroz.
-      - Tem dois litros de água?
-      near_misses:
-      - O quilo custa dez reais.
-      - Ela trouxe duas garrafas.
-      - Comprei um copo para o café.
-      - Vou de ônibus.
-      - Uma garrafa de vidro.
-      - Uma colher de sopa.
-    n: <NOUN, noun_class=measure>
-    c: <NOUN, lemma!=vidro|metal|plástico|pau|sopa>
-    p: de
 - name: Localizar um ponto por uma referência
   kind: skill
   skill:
@@ -1036,54 +986,6 @@ concept_sets:
     n: <NOUN|PROPN>
     d: <ADP, surface=a|ao|à|aos|às>
     v: <VERB>
-- name: Indicar quem recebe algo
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar quem recebe algo
-  concepts:
-  - id: para-dest
-    text: para <destino>
-    sense: usar para ao indicar o destino de um deslocamento
-    pattern:
-      any_of:
-      - v -[obl|obj]-> n; n -[case]-> p; v << p; p << n
-      - n -[aux|cop]-> v; n -[case]-> p; v << p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela vai para casa.
-      - Eu vou para a escola.
-      near_misses:
-      - Ela vem de casa.
-      - Um café para ela.
-      - Ela vai para estudar.
-      - Vou comprar um café para a Bia.
-    v: <VERB|AUX, lemma=ir|vir|voltar|viajar|sair>
-    p: para
-    n: <NOUN|PROPN>
-  - id: para-mim
-    text: <algo> é para mim
-    sense: usar mim como complemento de para quando a pessoa que fala é a destinatária
-    pattern: m -[nsubj]-> n; m -[cop]-> v; m -[case]-> p; n < v; v < p; p < m
-    practice:
-    - m
-    examples:
-      matches:
-      - A ligação é para mim?
-      - Essa mensagem é para mim?
-      near_misses:
-      - A ligação é para ela?
-      - Esse pacote é dele.
-      - Ela pediu para eu ligar.
-      - Ele veio comigo.
-      - Para mim, isso está certo.
-      - É para mim ligar?
-    n: <NOUN>
-    v: é
-    m: <PRON, surface=mim>
-    p: <ADP, surface=para|pra>
 - name: Ligar para alguém ou falar com alguém
   kind: skill
   skill:
@@ -1317,53 +1219,6 @@ concept_sets:
     q: qual
     p: das
     n: <NOUN, Gender=Fem, Number=Plur>
-- name: Especificar a relação entre preço e unidade
-  kind: skill
-  skill:
-    type: function_words
-    name: Especificar a relação entre preço e unidade
-  concepts:
-  - id: preco-por
-    text: por <quantia em reais>
-    sense: indicar com por o preço de troca numa compra ou venda
-    pattern:
-      any_of:
-      - v -[obl]-> r; r -[case]-> p; r -[nummod]-> q; v << p; p < q; q < r
-      - v -[obj]-> n; n -[nmod]-> r; r -[case]-> p; r -[nummod]-> q; v << n; n < p; p < q; q < r
-    practice:
-    - p
-    examples:
-      matches:
-      - Vou comprar a camisa por trinta reais.
-      - Quero vender o livro por dez reais.
-      near_misses:
-      - Quero vender o carro por uma razão.
-      - Foi uma taxa de dez reais.
-      - Vou alugar a casa por dois anos.
-      - Eu troquei o livro por uma bolsa.
-      - Vou comprar uma camisa por engano.
-    v: <VERB, lemma=comprar|vender|alugar|trocar>
-    p: por
-    q: <NUM|NOUN>
-    r: <NOUN, lemma=real>
-    n: <NOUN>
-  - id: parcelas-em
-    text: em <número de parcelas ou vezes>
-    sense: indicar com em quantas vezes a pessoa vai pagar uma compra
-    pattern: n -[case]-> p; n -[nummod]-> q; p < q; q < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Posso pagar em três vezes?
-      - Vou pagar em duas parcelas.
-      near_misses:
-      - Vou pagar duas parcelas.
-      - Vou pagar em dois dias.
-      - Uma parcela de cem reais.
-    p: em
-    q: <NUM>
-    n: <NOUN, lemma=parcela|vez, Number=Plur>
 - name: Situar um fato antes ou depois de outro
   kind: skill
   skill:
@@ -1655,7 +1510,9 @@ concept_sets:
   - id: por-agente
     text: <passiva> por <agente sem artigo definido>
     sense: usar por para introduzir o responsável pela ação quando não se usa artigo definido
-    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent]-> n; n -[case]-> p; v < p; p << n; ! n -[det]-> <DET, surface=a|o|as|os>
+    pattern:
+      any_of:
+      - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent|obl]-> n; n -[case]-> p; v < p; p << n; ! n -[det]-> <DET, surface=a|o|as|os>
     practice:
     - p
     examples:
@@ -1679,7 +1536,10 @@ concept_sets:
   - id: pelo-agente
     text: <passiva> pelo/pela/pelos/pelas <agente>
     sense: apresentar quem realizou a ação com por e o artigo de gênero e número adequados
-    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent]-> n; n -[case]-> p; v < p; p << n; p.Gender == n.Gender; p.Number == n.Number
+    pattern:
+      any_of:
+      - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent|obl]-> n; n -[case]-> p; v < p; p << n; p.Gender == n.Gender; p.Number == n.Number
+      - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent|obl]-> nf; nf -[case]-> p; v < p; p << nf; p.Gender == nf.Gender; p.Number == nf.Number
     practice:
     - p
     examples:
@@ -1688,6 +1548,7 @@ concept_sets:
       - A escola foi fechada pela prefeitura.
       - As entradas foram compradas pelos alunos.
       - A pesquisa foi feita pelas estudantes.
+      - O aviso foi escrito pelas alunas.
       near_misses:
       - O pagamento foi feito pelo aplicativo.
       - O aluno passou pelo centro.
@@ -1698,8 +1559,159 @@ concept_sets:
       - A ponte foi fechada pelo risco de acidente.
       - A conta foi paga por um cliente.
       - A lista foi lida pelas meninos.
+      - O aviso foi escrito pelas alunos.
+      - A lista foi lida pelos alunas.
+      - A carta foi enviada pela manhã.
+      - A carta passou pela escola.
+      - O relatório foi feito pelas alunos.
     v: <VERB, VerbForm=Part>
     s: <NOUN>
     f: <AUX, lemma=ser, VerbForm=Fin>
-    n: <NOUN, noun_class=person|group>
+    n: <NOUN, noun_class=person|group, Gender=Masc, form_from_lemma!=-o:+a|-o:+as|-or:+ora|-or:+oras>
     p: <ADP, surface=pelo|pela|pelos|pelas>
+    nf: <NOUN, noun_class=person|group, Gender=Fem, form_from_lemma!=-o:+o|-o:+os>
+- name: Indicar o preço e as condições de pagamento
+  kind: skill
+  skill:
+    type: function_words
+    name: Indicar o preço e as condições de pagamento
+  concepts:
+  - id: preco-por
+    text: por <quantia em reais>
+    sense: indicar com por o preço de troca numa compra ou venda
+    pattern:
+      any_of:
+      - v -[obl]-> r; r -[case]-> p; r -[nummod]-> q; v << p; p < q; q < r
+      - v -[obj]-> n; n -[nmod]-> r; r -[case]-> p; r -[nummod]-> q; v << n; n < p; p < q; q < r
+    practice:
+    - p
+    examples:
+      matches:
+      - Vou comprar a camisa por trinta reais.
+      - Quero vender o livro por dez reais.
+      near_misses:
+      - Quero vender o carro por uma razão.
+      - Foi uma taxa de dez reais.
+      - Vou alugar a casa por dois anos.
+      - Eu troquei o livro por uma bolsa.
+      - Vou comprar uma camisa por engano.
+    v: <VERB, lemma=comprar|vender|alugar|trocar>
+    p: por
+    q: <NUM|NOUN>
+    r: <NOUN, lemma=real>
+    n: <NOUN>
+  - id: parcelas-em
+    text: em <número de parcelas ou vezes>
+    sense: indicar com em quantas vezes a pessoa vai pagar uma compra
+    pattern: n -[case]-> p; n -[nummod]-> q; p < q; q < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Posso pagar em três vezes?
+      - Vou pagar em duas parcelas.
+      near_misses:
+      - Vou pagar duas parcelas.
+      - Vou pagar em dois dias.
+      - Uma parcela de cem reais.
+    p: em
+    q: <NUM>
+    n: <NOUN, lemma=parcela|vez, Number=Plur>
+- name: Especificar tipo ou conteúdo com de
+  kind: skill
+  skill:
+    type: function_words
+    name: Especificar tipo ou conteúdo com de
+  concepts:
+  - id: tipo-de
+    text: <produto, estabelecimento ou evento> de <nome>
+    sense: caracterizar o tipo ou a finalidade de um produto, lugar de atendimento ou evento com de antes de um nome sem artigo
+    pattern:
+      any_of:
+      - h -[nmod]-> n; n -[case]-> p; h < p; p < n; ! n -[det]-> _
+      - h -[nmod]-> t; t -[case]-> p; h < p; p < t; ! t -[det]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - É um pão de queijo?
+      - Onde fica a loja de roupas?
+      - Eu gosto de sorvete de chocolate.
+      near_misses:
+      - Quero um copo com água.
+      - O copo da Ana caiu.
+      - Um pouco de água, por favor.
+      - Quero um copo de água.
+      - A casa de Pedro é bonita.
+    h: <NOUN, noun_class=product|facility|event>
+    p: de
+    n: <NOUN>
+    t: <PROPN, noun_class=vehicle>
+  - id: medida-de
+    text: <medida ou recipiente> de <conteúdo>
+    sense: usar de para indicar o que está sendo medido ou servido
+    pattern: n -[nmod]-> c; c -[case]-> p; n < p; p < c; ! c -[det]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - Quero um quilo de arroz.
+      - Tem dois litros de água?
+      near_misses:
+      - O quilo custa dez reais.
+      - Ela trouxe duas garrafas.
+      - Comprei um copo para o café.
+      - Vou de ônibus.
+      - Uma garrafa de vidro.
+      - Uma colher de sopa.
+    n: <NOUN, noun_class=measure>
+    c: <NOUN, lemma!=vidro|metal|plástico|pau|sopa>
+    p: de
+- name: Indicar destino ou destinatário com para
+  kind: skill
+  skill:
+    type: function_words
+    name: Indicar destino ou destinatário com para
+  concepts:
+  - id: para-dest
+    text: para <destino>
+    sense: usar para ao indicar o destino de um deslocamento
+    pattern:
+      any_of:
+      - v -[obl|obj]-> n; n -[case]-> p; v << p; p << n
+      - n -[aux|cop]-> v; n -[case]-> p; v << p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela vai para casa.
+      - Eu vou para a escola.
+      near_misses:
+      - Ela vem de casa.
+      - Um café para ela.
+      - Ela vai para estudar.
+      - Vou comprar um café para a Bia.
+    v: <VERB|AUX, lemma=ir|vir|voltar|viajar|sair>
+    p: para
+    n: <NOUN|PROPN>
+  - id: para-mim
+    text: <algo> é para mim
+    sense: usar mim como complemento de para quando a pessoa que fala é a destinatária
+    pattern: m -[nsubj]-> n; m -[cop]-> v; m -[case]-> p; n < v; v < p; p < m
+    practice:
+    - m
+    examples:
+      matches:
+      - A ligação é para mim?
+      - Essa mensagem é para mim?
+      near_misses:
+      - A ligação é para ela?
+      - Esse pacote é dele.
+      - Ela pediu para eu ligar.
+      - Ele veio comigo.
+      - Para mim, isso está certo.
+      - É para mim ligar?
+    n: <NOUN>
+    v: é
+    m: <PRON, surface=mim>
+    p: <ADP, surface=para|pra>

@@ -814,6 +814,12 @@ def test_portuguese_citation_articles_preserve_lexical_identity():
     ("meu", "determiner", "meu", "mea", "DET", "Fem", False),
     ("meu", "determiner", "seu", "sua", "DET", "Fem", False),
     ("esse", "determiner", "esse", "essa", "PRON", "Fem", True),
+    ("nenhum", "determiner", "nenhum", "nenhuma", "DET", "Fem", True),
+    ("algum", "determiner", "algum", "alguma", "DET", "Masc", False),
+    ("mesmo", "adjective", "mesmo", "mesma", "DET", "Fem", True),
+    ("azul", "adjective", "azul", "azuis", "ADJ", "Fem", True),
+    ("azul", "adjective", "azul", "azuls", "ADJ", "Fem", False),
+    ("azul", "adjective", "azul", "azuis", "NOUN", "Fem", False),
     ("branco", "adjective", "branco", "branca", "ADJ", "Fem", True),
     ("branco", "adjective", "branco", "branca", "NOUN", "Fem", False),
     ("o filho", "noun", "filho", "filha", "NOUN", "Fem", True),
@@ -829,10 +835,16 @@ def test_portuguese_agreement_requires_lemma_form_and_part_of_speech(citation, p
              "features": {"noun_class": "person"} if citation == "o filho" else {}},
         ]}],
     }).compile()
-    morph = {"Gender": gender, "Number": "Sing"} if gender else {"NumType": "Card"}
+    number = "Plur" if pos == "adjective" and surface.endswith("s") else "Sing"
+    morph = {"Gender": gender, "Number": number} if gender else {"NumType": "Card"}
     analysis = _ud_sentence(surface, [(surface, lemma, upos, morph, "root", 0)])
     result = validate_annotation(inventory, f"[{surface}](concept:item)", analysis=analysis, validation_closure="open")
-    assert (not result.unchecked and not result.issues) == valid
+    if number == "Plur":
+        # The spelling check is independent of evidence for a plural grammar rule.
+        assert {issue.code for issue in result.issues} == {"unlicensed_plural_realization"}
+        assert (not result.unchecked) == valid
+    else:
+        assert (not result.unchecked and not result.issues) == valid
 
 
 @pytest.mark.parametrize(("noun", "adjective", "lemma", "surface", "valid"), [

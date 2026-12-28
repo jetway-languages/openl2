@@ -541,51 +541,6 @@ concept_sets:
     v: <AUX, lemma=estar>
     p: com
     n: <NOUN, lemma=febre|tosse|gripe|náusea|tontura|enjoo|diarreia>
-- name: Dizer onde se ficou
-  kind: skill
-  skill:
-    type: construction
-    name: Dizer onde se ficou
-  concepts:
-  - id: ficar-lugar
-    text: ficar em <local>
-    sense: usar ficar no pretérito perfeito e em com ou sem artigo para informar o lugar de permanência
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - A gente ficou no hotel.
-      - Eles ficaram na pousada.
-      near_misses:
-      - O hotel fica no centro.
-      - A menina ficou feliz.
-    v: <VERB, lemma=ficar, Tense=Past>
-    p: <ADP, surface=em|no|na|num|numa|nos|nas>
-    n: <NOUN|PROPN>
-  - id: ficar-resultado
-    text: <sujeito> ficou <adjetivo>
-    sense: descrever com ficou o estado observado como resultado de uma ação ou mudança
-    pattern:
-      any_of:
-      - v -[nsubj]-> n; v -[xcomp]-> a; n < v; v < a; a.Gender == n.Gender
-      - a -[cop]-> v; a -[nsubj]-> n; n < v; v < a; a.Gender == n.Gender
-    practice:
-    - v
-    examples:
-      matches:
-      - A camisa ficou apertada.
-      - A calça ficou grande.
-      near_misses:
-      - A camisa está apertada.
-      - A calça é grande.
-      - Ela ficou em casa.
-      - O casaco fica aqui.
-      - A camisa ficou apertado.
-      - A camisa ficou grandes.
-    v: <VERB|AUX, lemma=ficar, surface=ficou>
-    n: <NOUN|PRON, Number=Sing>
-    a: <ADJ, Number=Sing>
 - name: Distinguir a idade da duração de uma atividade
   kind: skill
   skill:
@@ -618,7 +573,10 @@ concept_sets:
   - id: durar-periodo
     text: durar <quantidade de tempo>
     sense: dar a duração total de um evento com durar e uma quantidade de tempo sem preposição
-    pattern: v -[obl|obj]-> n; n -[nummod|amod|det]-> q; v < q; q < n; ! n -[case]-> _
+    pattern:
+      any_of:
+      - v -[obl|obj]-> n; n -[nummod|amod|det]-> q; v < q; q < n; ! n -[case]-> _
+      - v -[obl|obj]-> n; n -[amod]-> f; v < f; f < n; ! n -[case]-> _; f.Gender == n.Gender
     practice:
     - v
     examples:
@@ -631,9 +589,12 @@ concept_sets:
       - A reunião foi às três horas.
       - A reunião terminou.
       - A feira durou o dia inteiro.
+      - A reunião durou meio hora.
+      - A greve durou longos dias.
     v: <VERB, lemma=durar>
     q: <NUM|DET, surface!=o|a|os|as>
     n: <NOUN, lemma=hora|dia|minuto|semana|mês|ano|segundo>
+    f: <ADJ, surface=meio|meia, Number=Sing>
 - name: Perguntar pelo horário de um evento
   kind: skill
   skill:
@@ -668,21 +629,6 @@ concept_sets:
     type: construction
     name: Medir o tempo decorrido
   concepts:
-  - id: faz-tempo
-    text: faz <condição de tempo>
-    sense: usar faz sem sujeito para dizer que há calor ou frio no lugar
-    pattern: v -[obj|xcomp]-> n; v << n; ! v -[nsubj]-> _
-    practice:
-    - v
-    examples:
-      matches:
-      - Aqui faz calor.
-      - No inverno faz frio.
-      near_misses:
-      - Ele faz café.
-      - Estou com frio.
-    v: faz
-    n: <NOUN|ADJ, lemma=calor|frio|sol>
   - id: ha-tempo
     text: há <duração>
     sense: antes de uma duração, situar o início de uma ação ou localizar um fato em relação ao presente
@@ -700,6 +646,31 @@ concept_sets:
     v: há
     q: <NUM>
     n: <NOUN, lemma=hora|minuto|dia|semana|mês|ano|década|segundo>
+  - id: faz-duracao
+    text: faz <duração> que <oração>
+    sense: usar faz no singular e ligar uma oração com que para contar desde quando uma situação ocorre
+    pattern:
+      any_of:
+      - v -[obj]-> n; n -[nummod]-> q; v -[ccomp]-> a; a -[mark]-> k; v < q; q < n; n < k; k << a
+      - v -[obj]-> n; n -[nummod]-> q; n -[acl:relcl]-> a; a -[obj|nsubj|mark]-> k; v < q; q < n; n < k; k << a
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Faz dois anos que eu trabalho aqui.
+      - Faz três meses que ela estuda aqui.
+      near_misses:
+      - Faz frio aqui.
+      - Faz duas perguntas.
+      - Há dois anos.
+      - Fazem cinco anos que trabalho aqui.
+      - Faz duas horas.
+    v: faz
+    q: <NUM>
+    n: <NOUN, lemma=hora|minuto|dia|semana|mês|ano>
+    k: que
+    a: <VERB, VerbForm=Fin>
 - name: Propor uma atividade
   kind: skill
   skill:
@@ -1201,7 +1172,10 @@ concept_sets:
   - id: fui-ser
     text: fui <função>
     sense: identificar uma função exercida por quem fala no passado
-    pattern: n -[cop]-> v; v < n; ! n -[case]-> _
+    pattern:
+      any_of:
+      - n -[cop]-> v; v < n; ! n -[case]-> _
+      - r -[cop]-> v; v < r; ! r -[case]-> _
     practice:
     - v
     examples:
@@ -1211,8 +1185,11 @@ concept_sets:
       near_misses:
       - Fui ao mercado.
       - Fui à feira.
+      - Fui feliz.
+      - Eu fui recebido.
     n: <NOUN>
     v: <AUX, lemma=ser, surface=fui>
+    r: <ADJ, noun_class=person>
   - id: foi-papel
     text: foi <nome>
     sense: usar ser no passado para identificar ou caracterizar algo ou alguém
@@ -1833,3 +1810,92 @@ concept_sets:
     s: se
     i: <VERB, VerbForm=Inf>
     n: não
+- name: Falar do tempo e da temperatura
+  kind: skill
+  skill:
+    type: construction
+    name: Falar do tempo e da temperatura
+  concepts:
+  - id: faz-tempo
+    text: faz <condição de tempo>
+    sense: usar faz sem sujeito para dizer que há calor ou frio no lugar
+    pattern: v -[obj|xcomp]-> n; v << n; ! v -[nsubj]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Aqui faz calor.
+      - No inverno faz frio.
+      near_misses:
+      - Ele faz café.
+      - Estou com frio.
+    v: faz
+    n: <NOUN|ADJ, lemma=calor|frio|sol>
+  - id: faz-graus
+    text: faz <quantidade> graus
+    sense: dizer a temperatura com faz no singular mesmo diante de uma quantidade plural
+    pattern: v -[obj]-> n; n -[nummod]-> q; v < q; q < n; ! v -[nsubj]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Faz vinte graus.
+      - Faz dez graus aqui.
+      near_misses:
+      - Faz vinte dias.
+      - Faz calor.
+      - A temperatura chegou a vinte graus.
+      - Fazem vinte graus.
+      - O forno marca trinta graus.
+    v: faz
+    n: <NOUN, lemma=grau, Number=Plur>
+    q: <NUM>
+- name: Distinguir permanência e resultado com ficar
+  kind: skill
+  skill:
+    type: construction
+    name: Distinguir permanência e resultado com ficar
+  concepts:
+  - id: ficar-lugar
+    text: ficar em <local>
+    sense: usar ficar no pretérito perfeito e em com ou sem artigo para informar o lugar de permanência
+    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - A gente ficou no hotel.
+      - Eles ficaram na pousada.
+      near_misses:
+      - O hotel fica no centro.
+      - A menina ficou feliz.
+    v: <VERB, lemma=ficar, Tense=Past>
+    p: <ADP, surface=em|no|na|num|numa|nos|nas>
+    n: <NOUN|PROPN>
+  - id: ficar-resultado
+    text: <sujeito> ficou <adjetivo>
+    sense: descrever com ficou o estado observado como resultado de uma ação ou mudança
+    pattern:
+      any_of:
+      - v -[nsubj]-> n; v -[xcomp]-> a; n < v; v < a; a.Gender == n.Gender
+      - a -[cop]-> v; a -[nsubj]-> n; n < v; v < a; a.Gender == n.Gender
+      - v -[nsubj]-> n; v -[xcomp]-> b; n < v; v < b; b.Gender == n.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - A camisa ficou apertada.
+      - A calça ficou grande.
+      near_misses:
+      - A camisa está apertada.
+      - A calça é grande.
+      - Ela ficou em casa.
+      - O casaco fica aqui.
+      - A camisa ficou apertado.
+      - A camisa ficou grandes.
+      - O copo ficou quebrada.
+      - A casa ficou vazios.
+    v: <VERB|AUX, lemma=ficar, surface=ficou>
+    n: <NOUN|PRON, Number=Sing>
+    a: <ADJ, Number=Sing>
+    b: <VERB, VerbForm=Part, Number=Sing>
