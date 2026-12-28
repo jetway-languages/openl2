@@ -2491,6 +2491,29 @@ def test_lexical_features_fail_closed_and_disambiguate_quantifiers_and_polysemy(
     assert len(match_dependencies("concept:test.not-mass", neg_skill, None, paper_analysis, None, count_only, lexical_features=disagree_feats)) == 1
 
 
+def test_negative_dependent_uses_the_selected_lexical_features():
+    rule = {
+        "roles": {"v": "<VERB, lemma=chegar>"},
+        "pattern": "v; ! v -[obl]-> <NOUN, closed_class=weekday|month>",
+    }
+
+    def matches(noun, features):
+        sentence = _ud_sentence(f"Chega em {noun}", [
+            ("Chega", "chegar", "VERB", {}, "root", 0),
+            ("em", "em", "ADP", {}, "case", 2),
+            (noun, noun, "NOUN", {}, "obl", 0),
+        ])
+        token = sentence.tokens[2]
+        return match_exported_matcher_definition(
+            "concept:arrival.place", rule, sentence, language="pt-br",
+            occurrences={(token.start, token.end, "concept:destination")},
+            lexical_features={"concept:destination": features},
+        )
+
+    assert matches("casa", {"noun_class": "facility"})
+    assert not matches("setembro", {"closed_class": "month"})
+
+
 def test_italian_interrogatives_complements_and_scelgo_inline_examples():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "it")
     compiled = source.compile()

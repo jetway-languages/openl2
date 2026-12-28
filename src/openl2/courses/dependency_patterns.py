@@ -796,10 +796,13 @@ def match_dependencies(
                         continue
                     if check_features and any(
                         not _feature_matches(
-                            _token_feature(analysis, child_idx, k, children, by_offset, language=language),
+                            _resolve_lexical_feature(child_tok.start, child_tok.end, k, occurrences, lexical_features)
+                            if is_lexical_feature_key(k)
+                            else _token_feature(analysis, child_idx, k, children, by_offset, language=language),
                             v,
                             key=k,
                             negated=neg,
+                            fail_closed_on_none=is_lexical_feature_key(k),
                         )
                         for k, neg, v in neg_constraints
                     ):
