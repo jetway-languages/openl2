@@ -855,6 +855,68 @@ def test_portuguese_stanza_contractions_practice_the_whole_spelling_and_exclude_
             assert segments == ([(0, len(form))] if label == target else [])
 
 
+def test_european_stanza_contractions_practice_whole_spelling_and_exclude_free_article(tmp_path):
+    cases = [
+        ("fr", "au", "à", "le", "café", "Masc", "Sing", "fr-contraction-au", ("le",)),
+        ("fr", "du", "de", "le", "pain", "Masc", "Sing", "fr-contraction-du", ("le",)),
+        ("es-mx", "al", "a", "el", "parque", "Masc", "Sing", "al-direccion", ("el-articulo",)),
+        ("it", "al", "a", "il", "bar", "Masc", "Sing", "al", ("il",)),
+        ("it", "nel", "in", "il", "parco", "Masc", "Sing", "it2-incontr0", ("il",)),
+        ("de", "am", "an", "dem", "Bahnhof", "Masc", "Sing", "am-ort", ("dem",)),
+    ]
+    root = Path(__file__).resolve().parents[1] / "libraries"
+    for lang, form, prep, article, noun, gender, number, target_key, free_article_keys in cases:
+        _, source = load_library(root / lang)
+        inventory = source.compile()
+        graph = ProviderGraph(inventory)
+        store = AnalysisStore(tmp_path / lang)
+        context = build_exercise_preview_context([], [], inventory=inventory, analysis_store=store, language=lang)
+        text = f"{form} {noun}"
+        words = _stanza_phrase(prep, article, form, noun, gender, number, spans="parent")
+        if lang == "de":
+            words[0].words[1].feats = f"Case=Dat|Definite=Def|Gender={gender}|Number={number}|PronType=Art"
+            words[1].words[0].feats = f"Case=Dat|Gender={gender}|Number={number}"
+        analysis = _stanza_analysis(text, [words])
+        store.save_prediction(lang, analysis)
+
+        target_ref = graph.resolve_ref(target_key)
+        assert match_dependencies(
+            target_ref, graph.concepts[target_ref], None, analysis, None, set(),
+            language=lang, lexical_features=graph.lexical_features,
+        )
+        assert resolve_practice_segments_for_ref(text, target_ref, context) == [(0, len(form))]
+
+        for art_key in free_article_keys:
+            if art_key not in {c.key for c in graph.concepts.values()}:
+                continue
+            art_ref = graph.resolve_ref(art_key)
+            concept = graph.concepts[art_ref]
+            if getattr(concept, "pattern", None):
+                assert not match_dependencies(
+                    art_ref, concept, None, analysis, None, set(),
+                    language=lang, lexical_features=graph.lexical_features,
+                )
+
+
+def test_portuguese_me_chamo_matches_official_stanza_iobj_parse():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "pt-br")
+    inventory = source.compile()
+    graph = ProviderGraph(inventory)
+    me_chamo = graph.resolve_ref("me-chamo")
+    sentence = _ud_sentence("Não, eu me chamo Alex.", [
+        ("Não", "não", "ADV", {"Polarity": "Neg"}, "advmod", 4),
+        (",", ",", "PUNCT", {}, "punct", 0),
+        ("eu", "eu", "PRON", {"Case": "Nom", "Number": "Sing", "Person": "1", "PronType": "Prs"}, "nsubj", 4),
+        ("me", "eu", "PRON", {"Case": "Acc", "Number": "Sing", "Person": "1", "PronType": "Prs"}, "iobj", 4),
+        ("chamo", "chamar", "VERB", {"Mood": "Ind", "Number": "Sing", "Person": "1", "Tense": "Pres", "VerbForm": "Fin"}, "root", 4),
+        ("Alex", "Alex", "PROPN", {"Gender": "Masc", "Number": "Sing"}, "obj", 4),
+        (".", ".", "PUNCT", {}, "punct", 4),
+    ])
+    assert match_dependencies(
+        me_chamo, graph.concepts[me_chamo], None, sentence, None, set(),
+        language="pt-br", lexical_features=graph.lexical_features,
+    )
+
 
 def test_portuguese_citation_articles_preserve_lexical_identity():
     inventory = CourseInventoryAuthoringSource.model_validate({
