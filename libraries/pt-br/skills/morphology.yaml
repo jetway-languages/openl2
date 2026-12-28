@@ -1757,23 +1757,38 @@ concept_sets:
       - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> cal; cal -[case]-> p; cal -[amod]-> last; p < cal; cal < last; last.Gender == cal.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> unit; unit -[case]-> p; unit -[amod]-> last; p < unit; unit < last; last.Gender == unit.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl|nsubj]-> unit; unit -[det]-> det; unit -[amod]-> last; v -[nsubj]-> subj; det < unit; unit < last; last << subj; subj < v; det.Gender == unit.Gender; last.Gender == unit.Gender
     practice:
     - v
     examples:
       matches:
       - Nós trabalhamos ontem.
       - Ontem nós voltamos.
+      - Na semana passada nós compramos pão.
+      - No sábado passado nós compramos pão.
+      - A semana passada nós alugamos uma casa.
       near_misses:
       - Nós trabalhamos aqui todo dia.
       - Ontem eu trabalhei.
       - Nós estudamos português.
       - Nós aprendemos aqui.
       - Nós dividimos o trabalho.
+      - Na próxima semana nós compramos pão.
+      - Todo sábado nós compramos pão.
+      - A semana que vem nós alugamos uma casa.
+      - O ano passado eles alugamos uma casa.
     v: <VERB, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-ar:+amos>
     t: <ADV, surface=ontem|anteontem>
     ob: <NOUN>
     p: <ADP, surface=no|na>
     d: de
+    cal: <NOUN, closed_class=weekday>
+    unit: <NOUN, lemma=semana|mês|ano|trimestre|semestre>
+    last: <ADJ, lemma=passado, Number=Sing>
+    det: <DET, Definite=Def, Number=Sing>
+    subj: <PRON, surface=nós, Number=Plur>
   - id: passado-eles
     text: <radical de verbo em -ar>-aram
     sense: terceira pessoa do plural do pretérito perfeito regular
@@ -1831,6 +1846,9 @@ concept_sets:
       - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> cal; cal -[case]-> p; cal -[amod]-> last; p < cal; cal < last; last.Gender == cal.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> unit; unit -[case]-> p; unit -[amod]-> last; p < unit; unit < last; last.Gender == unit.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl|nsubj]-> unit; unit -[det]-> det; unit -[amod]-> last; v -[nsubj]-> subj; det < unit; unit < last; last << subj; subj < v; det.Gender == unit.Gender; last.Gender == unit.Gender
     practice:
     - v
     examples:
@@ -1838,6 +1856,9 @@ concept_sets:
       - Nós perdemos a chave ontem.
       - Ontem nós escrevemos muito.
       - Nós comemos feijão no almoço de ontem.
+      - Na semana passada nós vendemos o carro.
+      - No sábado passado nós vendemos o carro.
+      - A semana passada nós vendemos a moto.
       near_misses:
       - Ela aprendeu a lição.
       - Nós bebemos café todo dia.
@@ -1846,11 +1867,20 @@ concept_sets:
       - Nós dividimos o trabalho.
       - Hoje vendemos as sobras do almoço de ontem.
       - Nós vendemos jornais no centro.
+      - Na próxima semana nós vendemos o carro.
+      - Todo sábado nós vendemos o carro.
+      - A semana que vem nós vendemos a moto.
+      - O ano passado eles vendemos a moto.
     v: <VERB, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-er:+emos>
     t: <ADV, surface=ontem|anteontem>
     ob: <NOUN>
     p: <ADP, surface=no|na>
     d: de
+    cal: <NOUN, closed_class=weekday>
+    unit: <NOUN, lemma=semana|mês|ano|trimestre|semestre>
+    last: <ADJ, lemma=passado, Number=Sing>
+    det: <DET, Definite=Def, Number=Sing>
+    subj: <PRON, surface=nós, Number=Plur>
   - id: perfeito-er3p
     text: <radical de verbo em -er>-eram
     sense: terceira pessoa do plural do pretérito perfeito regular
@@ -1926,12 +1956,18 @@ concept_sets:
       - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
       - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> cal; cal -[case]-> p; cal -[amod]-> last; p < cal; cal < last; last.Gender == cal.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> unit; unit -[case]-> p; unit -[amod]-> last; p < unit; unit < last; last.Gender == unit.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl|nsubj]-> unit; unit -[det]-> det; unit -[amod]-> last; v -[nsubj]-> subj; det < unit; unit < last; last << subj; subj < v; det.Gender == unit.Gender; last.Gender == unit.Gender
     practice:
     - v
     examples:
       matches:
       - Ontem nós dividimos a conta.
       - Ontem nós pedimos o livro.
+      - Na semana passada nós dividimos a despesa.
+      - No sábado passado nós dividimos a despesa.
+      - A semana passada nós abrimos a loja.
       near_misses:
       - Eu decidi hoje.
       - Nós dividimos a conta todo dia.
@@ -1940,11 +1976,20 @@ concept_sets:
       - Nós dividimos o trabalho.
       - Ontem vimos uma peça.
       - Nós vimos de longe.
+      - Na próxima semana nós dividimos a despesa.
+      - Todo sábado nós dividimos a despesa.
+      - A semana que vem nós abrimos a loja.
+      - O ano passado eles abrimos a loja.
     v: <VERB, lemma!=vir, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-ir:+imos>
     t: <ADV, surface=ontem|anteontem>
     ob: <NOUN>
     p: <ADP, surface=no|na>
     d: de
+    cal: <NOUN, closed_class=weekday>
+    unit: <NOUN, lemma=semana|mês|ano|trimestre|semestre>
+    last: <ADJ, lemma=passado, Number=Sing>
+    det: <DET, Definite=Def, Number=Sing>
+    subj: <PRON, surface=nós, Number=Plur>
   - id: perfeito-ir3p
     text: <radical de verbo em -ir>-iram
     sense: terceira pessoa do plural do pretérito perfeito em -iram, com í tônico em formas como saíram e construíram
@@ -2822,6 +2867,7 @@ concept_sets:
       any_of:
       - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
       - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - h -[aux]-> v; h -[mark]-> q; h -[nsubj]-> s; q << s; s << v; v < h; s.Number == v.Number
     practice:
     - v
     examples:
@@ -2830,6 +2876,8 @@ concept_sets:
       - Quero que ela tenha uma chance.
       - Embora ela tenha tempo, prefere ficar em casa.
       - Caso o Pedro tenha dúvidas, pode ligar.
+      - Espero que ela tenha recebido o convite.
+      - Embora a loja tenha fila, vale a pena entrar.
       near_misses:
       - Tenha calma!
       - Espero que ela tem tempo.
@@ -2837,10 +2885,13 @@ concept_sets:
       - Se ela tiver tempo, eu vou.
       - Embora elas tenha tempo, preferem ficar em casa.
       - Caso ele tem dúvidas, eu explico.
+      - Espero que elas tenha recebido o convite.
+      - Embora as lojas tenha fila, vale a pena entrar.
     q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=ter, surface=tenha>
     s: <NOUN|PROPN|PRON>
     link: para
+    h: <VERB|NOUN|ADJ>
   - id: possa
     text: <sujeito> possa no presente do subjuntivo
     sense: empregar possa para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de poder
@@ -2873,22 +2924,27 @@ concept_sets:
       any_of:
       - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
       - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - i -[aux]-> v; i -[mark]-> q; i -[nsubj]-> s; q << s; s << v; v < i; s.Number == v.Number
     practice:
     - v
     examples:
       matches:
       - Eu quero que você venha.
       - Espero que você venha.
+      - Quero que você venha trabalhar aqui.
       near_misses:
       - Venha cedo!
       - Você vem amanhã.
       - Se você vier, eu ligo.
       - Quero que eles venha.
       - Quero que vocês venham cedo.
+      - Quero que eles venha falar comigo.
+      - Quero que ele vem conhecer a cidade.
     q: <SCONJ, surface=que|embora|caso>
     v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=vir, surface=venha>
     s: <NOUN|PROPN|PRON>
     link: para
+    i: <VERB, VerbForm=Inf>
   - id: faca-sub
     text: <sujeito> faça no presente do subjuntivo
     sense: empregar faça para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de fazer
@@ -3178,6 +3234,7 @@ concept_sets:
       - Eu teria que sair mais cedo.
       - Se eu trabalhasse em casa, gastaria menos.
       - Se a gente vendesse o apartamento, teria menos despesas.
+      - Ela iria de ônibus.
       near_misses:
       - Eu comprava isso.
       - Eu faria isso.
@@ -3196,7 +3253,9 @@ concept_sets:
       - Ela ia à escola.
       - A gente faria isso.
       - Se eu tivesse tempo, seria voluntário.
-    v: <VERB, VerbForm=Fin, lemma!=poder|dever|gostar, Number=Sing, form_from_lemma=-ar:+aria|-er:+eria|-ir:+iria>
+      - Elas iria de ônibus.
+      - Ela fazeria a compra.
+    v: <VERB, VerbForm=Fin, Number=Sing, lemma!=poder|dever|gostar|ser|fazer|dizer|trazer, form_from_lemma=:+ia|-ôr:+oria>
     s: <PRON, surface=eu|ela|ele|você>
     n: <NOUN|PROPN, Number=Sing>
     a: <AUX, lemma=ter, VerbForm=Fin, Mood=Cnd, form_from_lemma=-er:+eria>
@@ -3218,6 +3277,7 @@ concept_sets:
       - Nós dividiríamos as despesas.
       - Com o desconto, pagaríamos menos.
       - Se nós trabalhássemos juntos, gastaríamos menos.
+      - Nós iríamos de ônibus.
       near_misses:
       - Nós pagávamos menos.
       - Eles pagariam mais.
@@ -3228,7 +3288,9 @@ concept_sets:
       - Eu pagaríamos mais.
       - A gente gastaria menos.
       - Nós gastaremos mais.
-    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+aríamos|-er:+eríamos|-ir:+iríamos>
+      - Ele iríamos de ônibus.
+      - Nós fazeríamos a compra.
+    v: <VERB, VerbForm=Fin, lemma!=fazer|dizer|trazer, form_from_lemma=:+íamos|-ôr:+oríamos>
     s: nós
   - id: cnd-pl
     text: <infinitivo>-iam com eles, elas ou vocês
@@ -3244,6 +3306,7 @@ concept_sets:
       - Eles aceitariam a proposta.
       - Vocês gastariam mais.
       - Se eles viajassem antes, pagariam menos.
+      - Eles iriam de ônibus.
       near_misses:
       - Eles aceitavam isso.
       - Eles fariam a troca.
@@ -3253,7 +3316,9 @@ concept_sets:
       - Eles pagaram menos.
       - Nós pagariam menos.
       - Eu pagaria menos.
-    v: <VERB, VerbForm=Fin, Number=Plur, form_from_lemma=-ar:+ariam|-er:+eriam|-ir:+iriam>
+      - Ele iriam de ônibus.
+      - Eles fazeriam a compra.
+    v: <VERB, VerbForm=Fin, Number=Plur, lemma!=fazer|dizer|trazer, form_from_lemma=:+iam|-ôr:+oriam>
     s: <PRON, surface=eles|elas|vocês>
   - id: seria-cop
     text: qual seria <nome> / que <nome> seria <adjetivo>

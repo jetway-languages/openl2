@@ -14,6 +14,8 @@ concept_sets:
       - v -[advmod]-> q; q -[fixed]-> z; q < z; z << v
       - e -[advcl]-> z; z -[mark|advmod]-> q; e << q; q << z
       - d -[aux|cop]-> i; d -[advcl]-> z; z -[mark|advmod]-> q; i << d; d << q; q << z
+      - g -[aux]-> i; g -[ccomp]-> z; z -[advmod|mark]-> q; i < g; g < q; q << z
+      - g -[aux]-> i; g -[obj]-> n; n -[acl]-> z; z -[advmod|mark]-> q; i < g; g << n; n < q; q << z
     practice:
     - q
     examples:
@@ -23,18 +25,24 @@ concept_sets:
       - Eu esperava o ônibus quando conheci a Marta.
       - Eu estava lavando o carro quando o telefone tocou.
       - A janela estava fechada quando cheguei.
+      - Eu estava descansando quando o telefone tocou.
+      - Eu estava lendo o livro quando o João entrou.
       near_misses:
       - Quando eu voltar, vou ligar.
       - Quando você chegou?
       - Eu perguntei quando a Ana voltou.
       - Eu me lembro de quando ela chegou.
       - Ela saía quando o ônibus chegava.
+      - Eu estava perguntando quando a aula terminou.
+      - Eu estava dormindo quando o celular toca.
     q: quando
     z: <VERB, Tense=Past, Mood=Ind>
     v: <VERB, Tense=Past, Mood=Ind>
     e: <VERB, Tense=Imp|Past, Mood=Ind, lemma!=perguntar|saber>
     d: <VERB, VerbForm=Ger|Part>
     i: <AUX, Tense=Imp, Mood=Ind, lemma=estar>
+    g: <VERB, VerbForm=Ger, lemma!=perguntar|saber|descobrir|ver|dizer|decidir>
+    n: <NOUN>
   - id: quando-fundo
     text: quando <cenário passado>, <acontecimento>
     sense: abrir o relato com uma situação habitual ou em curso no imperfeito antes de um fato no perfeito
@@ -950,6 +958,8 @@ concept_sets:
       - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
       - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
       - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> i; i -[aux]-> c; i -[mark]-> k; i -[nsubj]-> s; v < k; k << s; s << c; c < i; s.Number == c.Number
+      - v -[ccomp]-> i; i -[aux]-> p; i -[mark]-> k; i -[nsubj]-> s; v < k; k << s; s << p; p < i; s.Number == p.Number
     practice:
     - v
     - k
@@ -958,6 +968,7 @@ concept_sets:
       - Quero que você volte.
       - Eu quero que você venha.
       - Quero que vocês cheguem cedo.
+      - Quero que você venha trabalhar aqui.
       near_misses:
       - Quero que você volta.
       - Espero que você volte.
@@ -968,6 +979,8 @@ concept_sets:
       - Quero que vocês possa vir.
       - Quero que ela possam vir.
       - Quero que você cheguem cedo.
+      - Quero que eles venha falar comigo.
+      - Quero que ele vem conhecer a cidade.
     v: <VERB, lemma=querer, Mood=Ind, Tense=Pres>
     k: que
     c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>

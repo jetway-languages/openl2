@@ -59,6 +59,7 @@ concept_sets:
       - v -[obj]-> n; n -[amod|advmod]-> b; b -[advmod]-> a; v << n; n < a; a < b; ! v -[nsubj]-> _
       - v -[obj]-> n; v -[obl]-> l; l -[case]-> p; v << n; n -[amod]-> j; n < j; j < p; p << l; ! v -[nsubj]-> _
       - v -[obj]-> n; n -[nmod]-> l; l -[case]-> p; v << n; n -[amod]-> j; n < j; j < p; p << l; ! v -[nsubj]-> _
+      - v -[obj]-> n; n -[det]-> d; v -[xcomp]-> a0; a0 -[obl]-> l; l -[case]-> p; v < d; d < n; n < a0; a0 < p; p << l; d.Gender == n.Gender; n.Gender == a0.Gender; n.Number == a0.Number; ! v -[nsubj]-> _
     practice:
     - v
     examples:
@@ -73,6 +74,8 @@ concept_sets:
       - Tem algum restaurante bom na rua?
       - Tem uma padaria boa nessa avenida?
       - Tem uma farmácia neste bairro?
+      - Tem uma farmácia aberta nessa rua?
+      - Tem um mercado aberto no bairro?
       near_misses:
       - Você tem uma casa aqui?
       - Você tem água na geladeira?
@@ -83,6 +86,9 @@ concept_sets:
       - A Bia tem uma loja pequena na rua.
       - Ela tem um carro novo no bairro.
       - A Rosa tem um apartamento nessa rua.
+      - Você tem um restaurante aberto no centro?
+      - Ele tem uma loja aberta nessa rua.
+      - Tem um apartamento alugado?
     v: tem
     n: <NOUN>
     a: <ADV, surface=aqui|ali|lá|perto>
@@ -90,6 +96,8 @@ concept_sets:
     p: '<ADP, lemma_regex=/em(?: .+)?/>'
     b: <ADV|ADJ, surface=perto|longe>
     j: <ADJ>
+    d: <DET, surface=um|uma>
+    a0: <VERB, VerbForm=Part>
   - id: tem-posse
     text: você tem <algo>
     sense: verificar se o interlocutor dispõe de algo
@@ -122,10 +130,17 @@ concept_sets:
       - A reunião é na sala dois.
       - A aula é na escola.
       - O encontro é na biblioteca do bairro.
+      - O ensaio é no auditório.
+      - O treino é na quadra.
+      - A entrevista é no escritório.
+      - A cerimônia é na praça.
       near_misses:
       - A Ana é na sala dois.
       - A reunião está na sala dois.
       - Minha irmã é na biblioteca.
+      - A cantora está no teatro.
+      - O coordenador está no escritório.
+      - A visita está no hotel.
     n: <NOUN>
     s: <NOUN, noun_class=event>
     v: é
@@ -144,10 +159,15 @@ concept_sets:
       - A Ana está na sala dois.
       - Ela está na escola.
       - A médica está na sala de espera.
+      - O coordenador está na escola.
+      - O treinador está na quadra.
       near_misses:
       - A Ana é na sala dois.
       - A reunião está na sala dois.
       - O professor é na sala.
+      - O treino está na escola.
+      - O coordenador é na escola.
+      - O treino está no clube.
     n: <NOUN>
     s: <PROPN|PRON>
     v: está
@@ -632,6 +652,10 @@ concept_sets:
       any_of:
       - n -[cop]-> v; n -[case]-> p; v < p; p < n
       - t -[obl]-> n; n -[case]-> p; t < p; p < n
+      - f -[cop]-> v; f -[case]-> p; v < p; f -[det|amod]-> a; p < a; a < f
+      - t -[obl]-> f; f -[case]-> p; t < p; f -[det|amod]-> a; p < a; a < f
+      - m -[cop]-> v; m -[case]-> p; v < p; m -[det|amod]-> o; p < o; o < m
+      - t -[obl]-> m; m -[case]-> p; t < p; m -[det|amod]-> o; p < o; o < m
     practice:
     - p
     examples:
@@ -640,16 +664,32 @@ concept_sets:
       - Eu estou com tosse.
       - Eu estou com dor nas costas.
       - Eu tô com dor no ombro.
+      - Ela está com muita febre.
+      - Estou com pouca dor agora.
+      - Estou com uma tosse seca.
+      - Ela está com uma dor no braço.
+      - Ele está com muito enjoo.
+      - Eu estou com coceira no braço.
       near_misses:
       - Eu tenho febre.
       - Ela está com a irmã.
       - Eu estou com fome.
       - Ela está com um amigo.
       - Eu tô com a minha tia.
+      - Eu estou com muita fome.
+      - Ele está com muito tosse.
+      - Estou com uma amiga.
+      - Estou com um dor no braço.
+      - Ele está com muita enjoo.
+      - Eu estou com uma chave.
     v: <AUX, lemma=estar>
     p: com
-    n: <NOUN, lemma=dor|febre|tosse|gripe|náusea|tontura|enjoo|diarreia>
+    n: <NOUN, noun_class=symptom>
     t: <VERB, lemma=estar, VerbForm=Fin>
+    f: <NOUN, noun_class=symptom, citation_gender=fem, Number=Sing>
+    m: <NOUN, noun_class=symptom, citation_gender=masc, Number=Sing>
+    a: <DET|ADJ, surface=uma|muita|pouca|tanta>
+    o: <DET|ADJ, surface=um|muito|pouco|tanto>
 - name: Distinguir a idade da duração de uma atividade
   kind: skill
   skill:

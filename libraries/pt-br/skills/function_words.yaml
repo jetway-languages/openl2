@@ -936,18 +936,34 @@ concept_sets:
       any_of:
       - v -[obl|nmod|obj]-> n; n -[case]-> p; v << p; p < n
       - n -[cop|aux]-> v; n -[case]-> p; v << p; p < n
+      - v -[obl]-> dest; dest -[case]-> a; dest -[nmod]-> n; n -[case]-> p; v << a; a << dest; dest < p; p < n
     practice:
     - p
     examples:
       matches:
       - Eu vou de ônibus.
       - Ela vai de carro.
+      - A gente vai à festa de carro.
+      - Vamos ao museu de bicicleta.
+      - Ela veio da festa de táxi.
+      - Vou à biblioteca de ônibus.
+      - Ele chegou ao hospital de táxi.
+      - Ela vai ao cinema de metrô.
       near_misses:
       - Eu vou ao mercado.
       - Ele vem da escola.
+      - Eu vou à estação de metrô.
+      - Fui ao ponto de ônibus.
+      - Ela comprou uma passagem de avião.
+      - Vou à loja de bicicleta elétrica.
+      - Vou à loja de bicicletas.
+      - O passageiro foi ao ponto de táxi.
+      - Cheguei à estação de trem.
     v: <VERB|AUX, lemma=ir|vir|voltar|andar|chegar|sair>
     p: de
     n: <NOUN|PROPN, noun_class=vehicle>
+    dest: <NOUN, noun_class=event|group|facility, lemma!=estação|ponto|loja>
+    a: <ADP, surface=ao|à|aos|às|no|na|do|da|para>
 - name: Localizar um ponto por uma referência
   kind: skill
   skill:
@@ -1824,12 +1840,15 @@ concept_sets:
       - A carta passou pela escola.
       - O relatório foi feito pelas alunos.
       - As portas foram abertos pelo diretor.
+      - As cartas foram enviadas pelas amarelas.
+      - As garrafas foram separadas pelas cores.
+      - As cartas foram enviadas pelos vizinhas.
     v: <VERB, VerbForm=Part, Gender=Masc, form_ends=o|os>
     s: <NOUN>
     f: <AUX, lemma=ser, VerbForm=Fin>
-    n: <NOUN, noun_class=person|group, Gender=Masc, form_from_lemma!=-o:+a|-o:+as|-or:+ora|-or:+oras>
+    n: <NOUN|ADJ, noun_class=person|group, Gender=Masc, form_from_lemma!=-o:+a|-o:+as|-or:+ora|-or:+oras>
     p: <ADP, surface=pelo|pela|pelos|pelas>
-    nf: <NOUN, noun_class=person|group, Gender=Fem, form_from_lemma!=-o:+o|-o:+os>
+    nf: <NOUN|ADJ, noun_class=person|group, Gender=Fem, form_from_lemma!=-o:+o|-o:+os>
     u: <VERB, VerbForm=Part, form_ends=e|es>
     vf: <VERB, VerbForm=Part, Gender=Fem, form_ends=a|as>
 - name: Indicar o preço e as condições de pagamento
