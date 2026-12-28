@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Sequence
 from pathlib import Path
 
 import pytest
@@ -128,6 +129,44 @@ def _write_mini_library(root: Path, lang: str = "de", version: str = "1.0.0", pr
     return lib
 
 
+def test_library_example_validation_batches_distinct_sentences(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    lib = _write_mini_library(tmp_path, provider="test_batch")
+    path = lib / "skills" / "syntax.yaml"
+    source = yaml.safe_load(path.read_text())
+    concept = source["concept_sets"][0]["concepts"][0]
+    concept["examples"] = {"matches": ["Trink Kaffee", "Koch Tee"], "near_misses": ["Trink"]}
+    # The same texts exercise both sides of a second construction.
+    source["concept_sets"][0]["concepts"].append({
+        **concept,
+        "id": "obj-first",
+        "text": "<Objekt> <Verb>",
+        "sense": "Objekt vor dem Verb",
+        "pattern": "verb -[obj]-> obj; obj << verb",
+        "aliases": [],
+        "examples": {"matches": ["Kaffee trinken"], "near_misses": ["Trink Kaffee"]},
+    })
+    path.write_text(yaml.safe_dump(source))
+    calls = []
+
+    def analyze(texts: Sequence[str]) -> list[LinguisticAnalysis]:
+        calls.append(list(texts))
+        # Deliberately supply no verbs. All three positive checks must still fail.
+        return [
+            LinguisticAnalysis(
+                text=t,
+                tokens=[AnalysisToken(text=t, start=0, end=len(t), lemma=t, pos="NOUN", dependency="root", head_start=0)],
+                provenance="test_batch",
+            )
+            for t in texts
+        ]
+
+    monkeypatch.setitem(ANALYZER_REGISTRY, "test_batch", lambda lang, cfg: analyze)
+    result = CliRunner().invoke(app, ["library", "validate", str(lib), "--run-examples"])
+    assert result.exit_code == 1, result.output
+    assert result.output.count("library-skill-example-missed") == 3, result.output
+    assert calls == [["Trink Kaffee", "Koch Tee", "Trink", "Kaffee trinken"]]
+
+
 def test_load_and_validate_library_globs_and_collisions(tmp_path: Path) -> None:
     lib = _write_mini_library(tmp_path)
     files = library_concept_files(lib)
@@ -185,7 +224,10 @@ def test_load_and_validate_library_globs_and_collisions(tmp_path: Path) -> None:
     assert "literal-chunk" in decomp_warnings[0].message
 
 
-def test_course_uses_library_with_local_concepts_overlay(tmp_path: Path) -> None:
+def test_course_uses_library_with_local_concepts_overlay(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("OPENL2_LIBRARIES_DIR", raising=False)
     libs_root = tmp_path / "libraries"
     _write_mini_library(libs_root, lang="de", version="1.2.0")
 

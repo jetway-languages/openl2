@@ -24,7 +24,7 @@ LANGUAGE_NAMES = {
     "nl": "Dutch",
     "nl-nl": "Dutch",
     "pl": "Polish",
-    "pt-br": "Portugese (Brazilian)",
+    "pt-br": "Portuguese (Brazilian)",
     "pt-pt": "Portugese (European)",
     "ru": "Russian",
     "si-lk": "Sinhala (Sri Lanka)",

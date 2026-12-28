@@ -24,6 +24,7 @@ from .dependency_patterns import match_dependencies
 from .inventory_models import CourseConceptReferenceResolver, TargetCourseInventory, explicit_support_only_concept_refs
 from .learning_units import lexical_literal_realizations, project_literal_range
 from .linguistic_analysis import LinguisticAnalysis
+from .surface_alignment import interpreted_analysis
 from .task_files import QuestionResponseSettings, TaskDocument, TaskExercise, TaskLesson, TaskScriptTurn
 from .task_material_text import normalize_course_concept_ref, parse_annotated_text, render_nodes
 from .vocab_packs import VocabPackDocument
@@ -177,6 +178,7 @@ def _inventory_catalog(
             "ref": ref,
             "kind": concept.kind,
             "text": concept.text,
+            **({"features": concept.features} if getattr(concept, "features", None) else {}),
             **({"sense": concept.sense} if concept.sense else {}),
             **({"pos": str(concept.pos.value if hasattr(concept.pos, "value") else concept.pos)} if concept.pos else {}),
         }
@@ -511,6 +513,7 @@ def resolve_practice_segments_for_ref(
     *,
     hint_span: tuple[int, int] | None = None,
     competing_spans: Sequence[tuple[int, int, str, str, str]] = (),
+    lexical_occurrences: set[tuple[int, int, str]] | None = None,
 ) -> list[tuple[int, int]]:
     """Return character spans for a UD Skill Concept’s practice roles when analysis is available."""
     if context is None or context.analysis_store is None:
@@ -518,9 +521,20 @@ def resolve_practice_segments_for_ref(
     definition = context.skill_definitions.get(resolved_ref)
     if definition is None or not getattr(definition, "pattern", None):
         return []
+    # Use the same interpretation as annotation validation. Raw parser
+    # predictions remain available to the author in the analysis store.
     analysis = context.analysis_for(plain_text)
     if analysis is None:
         return []
+    if isinstance(analysis, LinguisticAnalysis):
+        analysis = interpreted_analysis(context.language, analysis)
+    # A lexical slot must use the selected sense, including on a presentation
+    # where overlapping annotations are allowed to share a practice role.
+    if lexical_occurrences is None:
+        lexical_occurrences = {
+            (start, end, ref) for start, end, _, _, ref in competing_spans
+            if context.catalog.get(ref, {}).get("kind") == "lexical"
+        }
     try:
         matches = match_dependencies(
             resolved_ref,
@@ -528,8 +542,9 @@ def resolve_practice_segments_for_ref(
             None,
             analysis,
             None,
-            set(),
+            lexical_occurrences,
             language=context.language,
+            lexical_features={ref: context.catalog[ref].get("features", {}) for _, _, ref in lexical_occurrences},
         )
     except ValueError:
         return []
@@ -586,6 +601,17 @@ def _span_covered_by_competing_explicit_annotation(
         target_skill = str(sk.get("key") or sk.get("name") or "") if isinstance(sk, dict) else ""
     for p_start, p_end in practice_segs:
         for s_start, s_end, _surface, _raw, s_ref in spans:
+            # Inferred occurrences must respect the same constituent boundaries
+            # as resolve_occurrence. A learner can retrieve a complete nested
+            # constituent, but not "meia" inside an atomic [meia hora]. A
+            # library decomposition by itself creates no inline boundary.
+            if s_start < p_start < s_end or s_start < p_end < s_end:
+                has_children = any(
+                    s_start <= left and right <= s_end and (left, right) != (s_start, s_end)
+                    for left, right, *_ in spans
+                )
+                if not has_children:
+                    return True
             if s_ref == resolved_ref or resolved_ref in _expand_decompositions({s_ref}, decomp):
                 continue
             # Check if explicit annotation covers the practice span (e.g. [in Paris](concept:in-spatial-location)
@@ -642,6 +668,10 @@ def recall_opportunities(
                 spans.append((ref, ((0, len(text)),), "presentation"))
 
     authored_spans = {(ref, ranges) for ref, ranges, source in spans if source in {"annotation", "occurrence"}}
+    lexical = {
+        (start, end, ref) for ref, ranges in authored_spans for start, end in ranges
+        if context and context.catalog.get(ref, {}).get("kind") == "lexical"
+    }
     candidates = []
     for ref, ranges, source in spans:
         if (selected or targets) and ref not in selected:
@@ -649,7 +679,7 @@ def recall_opportunities(
         if context and ref in context.support_only_refs:
             continue
         practice = resolve_practice_segments_for_ref(
-            text, ref, context, hint_span=(ranges[0][0], ranges[-1][1])
+            text, ref, context, hint_span=(ranges[0][0], ranges[-1][1]), lexical_occurrences=lexical,
         ) if len(ranges) == 1 else []
         candidates.append((ref, tuple(practice) or ranges, source))
     if context and selected:
@@ -662,6 +692,7 @@ def recall_opportunities(
             # (e.g. adverb placement inside the present perfect).
             segments = resolve_practice_segments_for_ref(
                 text, ref, context, competing_spans=() if exercise.type == "presentation" else explicit,
+                lexical_occurrences=lexical,
             )
             if segments:
                 candidates.append((ref, tuple(segments), "analysis"))

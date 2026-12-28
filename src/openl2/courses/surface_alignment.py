@@ -56,6 +56,8 @@ def surface_space_boundaries(analysis, *, language="", text=""):
     if analysis is None:
         return boundaries
     for alignment in analysis.alignments:
+        if alignment.evidence_only:
+            continue
         for index in range(len(alignment.tokens) - 1):
             left, right = alignment.tokens[index:index + 2]
             a, b = alignment.sources[index:index + 2]

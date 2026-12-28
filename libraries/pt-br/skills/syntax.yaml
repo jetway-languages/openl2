@@ -1,0 +1,205 @@
+concept_sets:
+- name: Combinar a negação com pronomes indefinidos
+  kind: skill
+  skill:
+    type: syntax
+    name: Combinar a negação com pronomes indefinidos
+  concepts:
+  - id: nao-ninguem
+    text: não <verbo> ninguém
+    sense: usar não antes do verbo com ninguém como objeto direto depois dele
+    pattern: v -[advmod]-> p; v -[obj]-> n; p < v; v < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu não vi ninguém.
+      - Ela não conhece ninguém.
+      near_misses:
+      - Ninguém chegou.
+      - Eu não vi nada.
+      - Eu vi uma pessoa.
+    v: <VERB, VerbForm=Fin>
+    p: não
+    n: ninguém
+  - id: nao-nada
+    text: não <verbo> nada
+    sense: manter não antes do verbo quando nada vem depois dele como objeto direto
+    pattern: v -[advmod]-> p; v -[obj]-> n; p < v; v < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu não recebi nada.
+      - Ele não explicou nada.
+      near_misses:
+      - Nada mudou.
+      - Ele não explicou a atividade.
+      - Eu não vi ninguém.
+    p: não
+    v: <VERB, VerbForm=Fin>
+    n: nada
+  - id: ninguem-antes
+    text: ninguém <verbo no singular>
+    sense: usar ninguém como sujeito antes do verbo singular sem outra negação
+    pattern: v -[nsubj]-> s; s < v; ! v -[advmod]-> não
+    practice:
+    - s
+    examples:
+      matches:
+      - Ninguém viu minha chave.
+      - Ninguém ligou.
+      near_misses:
+      - Eu não vi ninguém.
+      - Não chegou ninguém.
+      - Ela viu a chave.
+      - Ninguém não ligou.
+    s: ninguém
+    v: <VERB, Number=Sing, Person=3, VerbForm=Fin>
+- name: Destacar o participante de um acontecimento
+  kind: skill
+  skill:
+    type: syntax
+    name: Destacar o participante de um acontecimento
+  concepts:
+  - id: foi-quem
+    text: foi <pessoa> quem <ação>
+    sense: focalizar a pessoa responsável pela ação passada usando foi e quem
+    pattern:
+      any_of:
+      - s -[cop]-> a; s -[acl:relcl]-> v; v -[nsubj|obj]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>
+      - a -[nsubj]-> s; s -[acl:relcl]-> v; v -[nsubj|obj]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>
+      - nome -[cop]-> a; nome -[acl:relcl]-> v; v -[nsubj|obj]-> r; a << nome; nome << r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>; ! nome -[case]-> _
+      - a -[nsubj]-> nome; nome -[acl:relcl]-> v; v -[nsubj|obj]-> r; a << nome; nome << r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>; ! nome -[case]-> _
+    practice:
+    - r
+    examples:
+      matches:
+      - Foi ele quem ligou.
+      - Foi ela quem pagou.
+      - Foi a Rita quem achou meu documento.
+      near_misses:
+      - Foi ela que avisou.
+      - Quem pagou?
+      - Ele pagou a conta.
+      - Eu sei quem ligou.
+      - Foi ele quem ligaram.
+      - Foi a Rita quem eu vi.
+      - Foi o Paulo que avisou.
+    a: foi
+    s: <PRON, surface=ele|ela|você>
+    r: quem
+    v: <VERB, Tense=Past, Number=Sing>
+    nome: <PROPN, Number=Sing>
+  - id: foi-que
+    text: foi <pessoa> que <ação>
+    sense: destacar a pessoa que praticou uma ação usando foi e que antes do verbo no passado
+    pattern:
+      any_of:
+      - s -[cop]-> a; s -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>
+      - a -[nsubj]-> s; s -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a < s; s < r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>
+      - nome -[cop]-> a; nome -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a << nome; nome << r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>; ! nome -[case]-> _
+      - a -[nsubj]-> nome; nome -[acl:relcl]-> v; v -[nsubj|obj|mark]-> r; a << nome; nome << r; r < v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface=eu|você|ele|ela|nós|vocês|eles|elas>; ! nome -[case]-> _
+    practice:
+    - r
+    examples:
+      matches:
+      - Foi ela que avisou.
+      - Foi ele que fez a inscrição.
+      - Foi a Ana que abriu a loja.
+      near_misses:
+      - Foi ele quem ligou.
+      - Ele avisou a turma.
+      - Eu sei que ela ligou.
+      - Foi ela que eu vi.
+      - Foi ela que ligaram.
+      - Foi em Recife que eu conheci o Caio.
+      - Foi a Bia que a Rita viu.
+    a: foi
+    s: <PRON, surface=ele|ela|você>
+    r: que
+    v: <VERB, Tense=Past, Number=Sing>
+    nome: <PROPN, Number=Sing>
+- name: Indicar a variação entre dois valores
+  kind: skill
+  skill:
+    type: syntax
+    name: Indicar a variação entre dois valores
+  concepts:
+  - id: variacao-de-para
+    text: <verbo de mudança> de <número> para <número>
+    sense: marcar o valor inicial com de e o novo valor com para quando a quantidade sobe ou cai
+    pattern:
+      any_of:
+      - v -[obj|obl]-> q; q -[case]-> d; q -[nmod]-> r; r -[case]-> p; v < d; d < q; q < p; p < r
+      - v -[obj|obl]-> q; q -[case]-> d; q -[nmod]-> n; n -[case]-> p; n -[nummod]-> r; v < d; d < q; q < p; p < r; r < n
+      - v -[obj|obl]-> q; q -[case]-> d; v -[obl]-> r; r -[case]-> p; v < d; d < q; q < p; p < r
+      - v -[obj|obl]-> q; q -[case]-> d; v -[obl]-> n; n -[case]-> p; n -[nummod]-> r; v < d; d < q; q < p; p < r; r < n
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - O nível do rio subiu de dois para três metros.
+      - O número de vagas caiu de vinte para dez.
+      near_misses:
+      - A produção ficou em três toneladas.
+      - O ônibus passou de manhã.
+      - De cinco a dez alunos vieram.
+      - O grupo caiu para dez.
+      - O grupo passou de ônibus para a praia.
+      - O preço subiu de sete a oito reais.
+    v: <VERB, lemma=cair|subir|passar|aumentar|diminuir>
+    d: de
+    p: para
+    q: <NUM>
+    r: <NUM>
+    n: <NOUN>
+- name: Indicar o dobro ou a metade
+  kind: skill
+  skill:
+    type: syntax
+    name: Indicar o dobro ou a metade
+  concepts:
+  - id: dobro-de
+    text: o dobro de/do/da/dos/das <referência>
+    sense: indicar uma quantia duas vezes maior usando o dobro e de ou a contração correspondente
+    pattern: n -[det]-> d; n -[nmod]-> b; b -[case]-> m; d < n; n < m; m << b
+    practice:
+    - d
+    - n
+    examples:
+      matches:
+      - A gente gasta o dobro do valor.
+      - O aluguel custa o dobro do salário.
+      - Esse quarto custa o dobro do outro.
+      - O dobro de vinte é quarenta.
+      near_misses:
+      - O aluguel aumentou.
+      - A gente gasta metade do valor.
+      - O aluguel custa o dobro.
+      - A soma do valor está certa.
+      - Eu dobro o valor do prêmio.
+      - O valor foi o dobro.
+    n: dobro
+    d: o
+    m: <ADP, surface=de|do|da|dos|das>
+    b: <NOUN|NUM|PRON>
+  - id: metade-de
+    text: metade de <conjunto>
+    sense: apontar uma de duas partes iguais com metade e de ou a contração correspondente
+    pattern: n -[nmod]-> b; b -[case]-> m; n < m; m << b
+    practice:
+    - m
+    examples:
+      matches:
+      - Metade da turma trabalha.
+      - Metade dos alunos chegou cedo.
+      near_misses:
+      - A turma trabalha.
+      - O preço caiu pela metade.
+      - Um terço da turma trabalha.
+      - Só veio metade.
+    n: metade
+    m: <ADP, surface=de|do|da|dos|das>
+    b: <NOUN|PROPN>

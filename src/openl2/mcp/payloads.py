@@ -25,6 +25,7 @@ from openl2.courses.inventory_models import (
     OrthographyConcept,
     PhraseResult,
     SkillConcept,
+    SkillExamples,
 )
 from openl2.courses.json_types import JsonValue
 from openl2.courses.level_files import LevelOutcome
@@ -1007,6 +1008,9 @@ class AuditConceptValue(WireModel):
     dependency_only: bool | None = None
     roles: dict[str, str] | None = None
     pattern: str | PatternAlternatives | None = None
+    practice: list[str] | None = None
+    examples: SkillExamples | None = None
+    features: dict[str, str] | None = None
     coverage_anchors: list[str] | None = None
     result: PhraseResult | None = None
 
@@ -1307,6 +1311,9 @@ class PreparedBatchResponse(WireModel):
             "set_turn_occurrences",
             "set_text_analysis",
             "rehome_lesson_targets",
+            "create_task",
+            "upsert_vocab_pack",
+            "remove_vocab_pack",
         ]
     ]
     summaries: list[str]

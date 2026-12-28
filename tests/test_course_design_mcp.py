@@ -6,6 +6,7 @@ import os
 import sys
 from copy import deepcopy
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 import yaml
@@ -17,9 +18,10 @@ from mcp.types import CallToolResult
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from openl2.mcp import course_design
+from openl2.mcp import course_design, presentation_review, review_tools
 from openl2.mcp import authoring_guidance
-from openl2.mcp.payloads import TaskDiagnosticDetails
+from openl2.mcp.payloads import PreparedBatchResponse, TaskDiagnosticDetails
+from openl2.courses.build_session import build_session
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
 from openl2.courses.gloss_sources import GlossCandidate, GlossLookupResult
@@ -2697,25 +2699,32 @@ def test_mcp_audit_preparation_uses_scope_aware_page_sizes(tmp_path: Path) -> No
     assert materials["returned"] == materials["count"] == 1
 
 
-def test_mcp_concept_audit_includes_dependency_evidence(tmp_path: Path) -> None:
+@pytest.fixture
+def action_complement(tmp_path: Path) -> dict:
     level = make_level(tmp_path)
     inventory_path = level.parent / "concepts.yaml"
     inventory = yaml.safe_load(inventory_path.read_text())
     pattern = {"any_of": ["verb -[obj]-> object", "verb -[xcomp]-> object"]}
     roles = {"verb": "<VERB>", "object": "<NOUN|VERB>"}
-    inventory["concept_sets"][0]["concepts"].append({
+    example = {
         "id": "verb-and-complement", "kind": "skill", "text": "Action Complement",
         "pattern": pattern, **roles,
-    })
+        "practice": ["object"],
+        "examples": {"matches": ["I read books.", "I want to read."], "near_misses": ["I sleep."]},
+    }
+    inventory["concept_sets"][0]["concepts"].append(example)
     inventory_path.write_text(yaml.safe_dump(inventory, sort_keys=False))
+    return example
 
+
+def test_mcp_concept_audit_includes_dependency_evidence(action_complement: dict) -> None:
     prepared = course_design.prepare_audit_checks(course=COURSE, level="all", track=TRACK, scope="concept")
     audited = next(check.content.objects[0].value for check in prepared.checks
                    if check.content.objects[0].value.authoring_id == "verb-and-complement")
     evidence = audited.model_dump(mode="json", exclude_none=True)
 
-    assert evidence["pattern"] == pattern
-    assert evidence["roles"] == roles
+    assert evidence["pattern"] == action_complement["pattern"]
+    assert evidence["roles"] == {"verb": "<VERB>", "object": "<NOUN|VERB>"}
 
 
 def test_mcp_batch_preparation_deduplicates_rules_and_empty_context(tmp_path: Path) -> None:
@@ -5414,10 +5423,12 @@ def test_prepared_batches_reject_invalid_handles_and_wrong_context(tmp_path: Pat
         with pytest.raises(ValueError, match=message):
             course_design.apply_refactor_batch(COURSE, LEVEL, ids)
     stored = course_design._PREPARED_REFACTOR_BATCHES[batch_id]
-    monkeypatch.setattr(course_design, "_context_payload", lambda *args: {"course": "other", "level": LEVEL, "track": TRACK})
-    with pytest.raises(ValueError, match="different course"):
-        course_design.apply_refactor_batch(COURSE, LEVEL, [batch_id])
-    monkeypatch.undo()
+    with monkeypatch.context() as wrong_course:
+        wrong_course.setattr(
+            course_design, "_context_payload", lambda *args: {"course": "other", "level": LEVEL, "track": TRACK},
+        )
+        with pytest.raises(ValueError, match="different course"):
+            course_design.apply_refactor_batch(COURSE, LEVEL, [batch_id])
     monkeypatch.setattr(course_design, "monotonic", lambda: stored.expires_at + 1)
     with pytest.raises(ValueError, match="Unknown or expired"):
         course_design.apply_refactor_batch(COURSE, LEVEL, [batch_id])
@@ -5624,10 +5635,12 @@ def test_failed_refactor_report_is_bounded_addressable_and_immutable(mcp_server:
         with pytest.raises(ValueError):
             course_design.inspect_refactor_preview(**args, **invalid)
     stored = course_design._REFACTOR_PREVIEW_REPORTS[result["report_id"]]
-    monkeypatch.setattr(course_design, "_context_payload", lambda *args: {"course": "other", "track": TRACK, "level": LEVEL})
-    with pytest.raises(ValueError, match="different course"):
-        course_design.inspect_refactor_preview(**args)
-    monkeypatch.undo()
+    with monkeypatch.context() as wrong_course:
+        wrong_course.setattr(
+            course_design, "_context_payload", lambda *args: {"course": "other", "track": TRACK, "level": LEVEL},
+        )
+        with pytest.raises(ValueError, match="different course"):
+            course_design.inspect_refactor_preview(**args)
     monkeypatch.setattr(course_design, "monotonic", lambda: stored.expires_at + 1)
     with pytest.raises(ValueError, match="expired"):
         course_design.inspect_refactor_preview(**args)
@@ -5895,6 +5908,29 @@ def test_placement_recognizes_vocabulary_from_concept_kind(tmp_path: Path) -> No
     assert grammar["all_lexical"] is False
 
 
+def test_material_review_only_renders_the_requested_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    make_level(tmp_path)
+    query = dict(course=COURSE, track=TRACK, level=LEVEL, task_id="cefr.a1.en.greet")
+    full = review_tools.render_course_material(**query, limit=50)
+    assert full.total > 1
+    exercise = Mock(wraps=review_tools.preview_exercise)
+    lesson = Mock(wraps=review_tools.preview_integrative_lesson)
+    monkeypatch.setattr(review_tools, "preview_exercise", exercise)
+    monkeypatch.setattr(review_tools, "preview_integrative_lesson", lesson)
+    page = review_tools.render_course_material(**query, limit=1, offset=1)
+    assert page.items == full.items[1:2]
+    assert page.total == full.total
+    assert page.next_offset == (2 if full.total > 2 else None)
+    assert exercise.call_count + lesson.call_count == 1
+    first_id = full.items[0].exercise_id
+    assert first_id
+    past_end = review_tools.render_course_material(**query, exercise_id=first_id, offset=1)
+    assert past_end.total == 1 and past_end.items == [] and past_end.next_offset is None
+    assert exercise.call_count + lesson.call_count == 1
+    with pytest.raises(KeyError, match="Unknown exercise"):
+        review_tools.render_course_material(**query, exercise_id="missing", offset=1)
+
+
 def test_material_review_transport_and_audit_use_same_markdown(mcp_server: FastMCP, tmp_path: Path) -> None:
     make_level(tmp_path)
     manager = mcp_server._tool_manager
@@ -5958,6 +5994,37 @@ def test_set_listening_preserves_core_and_integrative_lesson(tmp_path: Path) -> 
         lesson={"task_id": "cefr.a1.en.greet", "type": "listening", "name": "heard-greeting"})
     assert inspected["key"] == "cefr.a1.en.greet#listening:heard-greeting"
     assert inspected["lesson"]["speakers"][1]["voice_gender"] == "female"
+
+
+def test_progression_pages_share_evidence_only_in_one_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    make_level(tmp_path)
+    compile_level = Mock(wraps=compile_level_export)
+    resolve_units = Mock(wraps=presentation_review.resolve_task_introduction_units)
+    monkeypatch.setattr(presentation_review, "compile_level_export", compile_level)
+    monkeypatch.setattr(presentation_review, "resolve_task_introduction_units", resolve_units)
+
+    @build_session
+    def review() -> None:
+        first = presentation_review.render_presentation_progression(COURSE, TRACK, LEVEL, limit=1)
+        resolutions = resolve_units.call_count
+        assert resolutions > 0
+        original = first.items[0].markdown
+        first.items[0].markdown = "caller edit"
+        reread = presentation_review.render_presentation_progression(COURSE, TRACK, LEVEL, limit=1)
+        assert reread.items[0].markdown == original
+        second = presentation_review.render_presentation_progression(
+            COURSE, TRACK, LEVEL, offset=1, expected_content_hash=first.content_hash,
+        )
+        assert second.total == first.total
+        assert first.returned + second.returned == first.total
+        assert resolve_units.call_count == resolutions
+        with pytest.raises(ValueError, match="source changed"):
+            presentation_review.render_presentation_progression(COURSE, TRACK, LEVEL, expected_content_hash="stale")
+
+    review()
+    assert compile_level.call_count == 1
+    review()
+    assert compile_level.call_count == 2
 
 
 def test_presentation_progression_transport(mcp_server: FastMCP, tmp_path: Path) -> None:
@@ -6169,6 +6236,8 @@ def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: P
         "title": "Extra times", "category": "topical", "topic": "Times",
         "concepts": ["morning"], "exercises": [],
     }])
+    for response in (new, remove, rewrite):
+        PreparedBatchResponse.model_validate(response)
     invalid = course_design.apply_refactor_batch(**options, batch_ids=[new["batch_id"], rewrite["batch_id"]])
     assert not invalid["ok"] and invalid["report_id"]
     batches = [new["batch_id"], remove["batch_id"]]
@@ -6303,3 +6372,16 @@ def test_analysis_and_media_follow_task_creation_in_one_preview(tmp_path: Path) 
     assert yaml.safe_load(path.read_text())["lessons"][1]["name"] == "call-back"
     facts = get_text_analysis_state(**options, location=address).facts
     assert facts.source == "correction" and facts.analysis == analysis
+
+
+def test_skill_walkthrough_preserves_pattern_examples_and_practice(action_complement: dict) -> None:
+    page = course_design.prepare_audit_checks(
+        course=COURSE, track=TRACK, scope="skill", level="all", only_needing_review=False,
+    )
+    concept = next(
+        obj.value for check in page.checks for obj in check.content.objects[1:]
+        if obj.value.authoring_id == action_complement["id"]
+    )
+    evidence = concept.model_dump(mode="json", exclude_none=True)
+    assert evidence["practice"] == action_complement["practice"]
+    assert evidence["examples"] == action_complement["examples"]

@@ -243,7 +243,7 @@ def _percentile(values: Sequence[float], pct: float) -> float:
     if len(ordered) == 1:
         return float(ordered[0])
     pos = (pct / 100.0) * (len(ordered) - 1)
-    lo = int(math.floor(pos))
+    lo = math.floor(pos)
     hi = min(len(ordered) - 1, lo + 1)
     frac = pos - lo
     return float(ordered[lo] * (1.0 - frac) + ordered[hi] * frac)
@@ -634,6 +634,10 @@ def _extract_sentence_stats(
         subord = char_len = 0
         n_verbs = n_non_present_verbs = n_irrealis_verbs = 0
         word_tokens: list[str] = []
+        pt_tenses: set[tuple[str, str]] = set()
+        pt_complex_forms = 0
+        pt_verb_lemmas: set[str] = set()
+        pt_linked_lemmas: set[str] = set()
 
         skill_refs = [
             match.concept_ref
@@ -763,6 +767,12 @@ def _extract_sentence_stats(
                 subord += 1
             if any(c.isalpha() for c in tok.text):
                 word_tokens.append(low_txt)
+                if (
+                    base_lang == "pt"
+                    and tok.dependency in {"advcl", "ccomp", "xcomp", "acl", "acl:relcl", "csubj", "parataxis", "conj"}
+                    and tok.pos not in {"PROPN", "INTJ", "NUM", "X"}
+                ):
+                    pt_linked_lemmas.add((tok.lemma or tok.text).casefold())
             if tok.pos in {"VERB", "AUX"}:
                 n_verbs += 1
                 morph = _parse_morphology(tok.morphology)
@@ -770,6 +780,17 @@ def _extract_sentence_stats(
                     n_non_present_verbs += 1
                 if morph.get("Mood") in {"Sub", "Cnd"}:
                     n_irrealis_verbs += 1
+                if base_lang == "pt":
+                    if tok.pos == "VERB" and any(c.isalpha() for c in tok.text):
+                        pt_verb_lemmas.add((tok.lemma or tok.text).casefold())
+                    if morph.get("Tense"):
+                        pt_tenses.add((morph.get("Mood", ""), morph["Tense"]))
+                    if (
+                        morph.get("Mood") in {"Sub", "Cnd"}
+                        or morph.get("Tense") in {"Fut", "Pqp", "Imp"}
+                        or morph.get("VerbForm") in {"Part", "Ger"}
+                    ):
+                        pt_complex_forms += 1
 
         stats.append({
             "tot_tok": tot_tok,
@@ -795,6 +816,13 @@ def _extract_sentence_stats(
             "n_irrealis_verbs": n_irrealis_verbs,
             "word_tokens": word_tokens,
         })
+        if base_lang == "pt":
+            stats[-1].update(
+                pt_tenses=sorted(pt_tenses),
+                pt_complex_forms=pt_complex_forms,
+                pt_verb_lemmas=sorted(pt_verb_lemmas),
+                pt_linked_lemmas=sorted(pt_linked_lemmas),
+            )
     return stats
 
 
@@ -838,6 +866,52 @@ def _mattr(tokens: Sequence[str], window: int = 50) -> float:
     return total / (n - window + 1)
 
 
+def _portuguese_window_features(
+    stats: Sequence[dict], features: dict[str, float], words: Sequence[str], n_verbs: int,
+) -> dict[str, float]:
+    """Reading features independent of course contents, including for short windows.
+
+    A single uncommon word or past participle should have much less influence
+    in a two-line notice than repeated evidence in a longer passage. Smooth
+    means towards a short, common-word text and regularize sparse verb counts.
+    The regularizers and diversity exponents were selected on development data.
+    """
+    n = len(words)
+    tenses = {tuple(pair) for sent in stats for pair in sent["pt_tenses"]}
+    lemmas = {lemma for sent in stats for lemma in sent["pt_verb_lemmas"]}
+    linked = {lemma for sent in stats for lemma in sent["pt_linked_lemmas"]}
+    complex_forms = sum(sent["pt_complex_forms"] for sent in stats)
+    # Below a full MATTR window, a short list of different words can easily
+    # have a raw ratio of 1.0. Use the A1 training mean for the missing part.
+    weight = min(1.0, n / 50)
+    verb_weight = n_verbs / (n_verbs + 3)
+    return {
+        "pt_mean_length": (features["avg_word_len"] * n + 18 * 4.0) / (n + 18),
+        "pt_non_present": features["non_present_verb_ratio"] * verb_weight,
+        "pt_irrealis": features["irrealis_mood_ratio"] * verb_weight,
+        "pt_mattr": features["mattr_50"] * weight + 0.78 * (1 - weight),
+        "pt_complex_per_sentence": min(2.0, complex_forms / max(1, len(stats))),
+        "pt_tense_range": len(tenses) / max(30, n) ** 0.25,
+        "pt_word_range": len(set(words)) / max(1, n) ** 0.65,
+        "pt_verb_range": len(lemmas) / max(1, n) ** 0.75,
+        # Distinguish a varied vocabulary from many different short function
+        # words, and repeated subordination from a single complex sentence.
+        "pt_long_word_range": (1 + len({w for w in words if len(w) >= 5})) / (n ** 0.7 + 6),
+        "pt_subordinate_share": (0.5 + sum(s["subord"] > 0 for s in stats)) / (1 + len(stats)),
+        # Repetitions of the same coordinated or embedded head count once
+        # per window. Regularize short turns more heavily than whole texts.
+        "pt_linked_range": len(linked) / (n + 10) ** 0.65,
+        # One long sentence is still a short excerpt. Terse exchanges also
+        # reach the full-reading model more slowly than continuous prose.
+        "pt_effective_sentences": min(float(len(stats)), 1.5 * features["tok_per_sent"]),
+        "pt_sentence_count": float(len(stats)),
+        # The full-reading classifier can use document length as evidence.
+        # Beyond a page, another sentence should add no further length credit.
+        "pt_document_sentences": float(min(30, len(stats))),
+        "pt_mean_zipf": (features["mean_content_zipf"] * n + 40 * 5.15) / (n + 40),
+    }
+
+
 def _aggregate_window_features(win_stats: Sequence[dict]) -> dict[str, float]:
     n_sents = max(1, len(win_stats))
     tot_tok = max(1, sum(s["tot_tok"] for s in win_stats))
@@ -853,7 +927,7 @@ def _aggregate_window_features(win_stats: Sequence[dict]) -> dict[str, float]:
     sk_20_30 = sum(1 for p in sp if 20.0 <= p < 30.0)
     sk_30_40 = sum(1 for p in sp if 30.0 <= p < 40.0)
 
-    return {
+    features = {
         "lex_cov": sum(s["matched_tok"] for s in win_stats) / tot_tok,
         "oov_non_propn": sum(s["non_propn_unm"] for s in win_stats) / np_tok,
         "oov_mid_freq_pct": sum(s["oov_mid"] for s in win_stats) / np_tok,
@@ -894,6 +968,9 @@ def _aggregate_window_features(win_stats: Sequence[dict]) -> dict[str, float]:
         "sk_20_30_100": 100.0 * sk_20_30 / tot_tok,
         "sk_30_40_100": 100.0 * sk_30_40 / tot_tok,
     }
+    if win_stats and "pt_tenses" in win_stats[0]:
+        features.update(_portuguese_window_features(win_stats, features, word_tokens, n_verbs))
+    return features
 
 
 def _score_features(
@@ -909,26 +986,42 @@ def _score_features(
     n_classes = int(lang_entry["n_classes"])
     raw_bands = lang_entry.get("bands") or weights_bundle["bands"][:n_classes]
     bands = tuple(raw_bands[:n_classes])
-    fnames: list[str] = (
-        lang_entry.get("features_zipf" if variant == "zipf" else "features_core")
-        or weights_bundle["features_zipf" if variant == "zipf" else "features_core"]
-    )
-    model = lang_entry[variant]
+    feature_key = "features_zipf" if variant == "zipf" else "features_core"
+    default_names = lang_entry.get(feature_key) or weights_bundle[feature_key]
 
-    means: list[float] = model["mean"]
-    stds: list[float] = model["std"]
-    W: list[list[float]] = model["W"]
-    b: list[float] = model["b"]
+    def probabilities(layer: dict) -> list[float]:
+        model = layer[variant]
+        fnames = layer.get(feature_key, default_names)
+        means: list[float] = model["mean"]
+        stds: list[float] = model["std"]
+        weights: list[list[float]] = model["W"]
+        bias: list[float] = model["b"]
+        z = [(features.get(name, 0.0) - means[i]) / stds[i] for i, name in enumerate(fnames)]
+        logits = [bias[c] + sum(v * weights[i][c] for i, v in enumerate(z)) for c in range(n_classes)]
+        maximum = max(logits)
+        exps = [math.exp(v - maximum) for v in logits]
+        total = sum(exps)
+        return [v / total for v in exps]
 
-    z = [(features.get(fname, 0.0) - means[i]) / stds[i] for i, fname in enumerate(fnames)]
-    logits = [
-        b[c] + sum(z[i] * W[i][c] for i in range(len(fnames)))
-        for c in range(n_classes)
-    ]
-    max_logit = max(logits)
-    exps = [math.exp(v - max_logit) for v in logits]
-    denom = sum(exps) or 1.0
-    probs = [v / denom for v in exps]
+    probs = probabilities(lang_entry)
+    # Short excerpts have different feature distributions from complete texts.
+    # Blend predictions continuously so another word cannot flip model selection.
+    for calibration in ("short_text", "brief_text", "sentence", "short_turns"):
+        short = lang_entry.get(calibration)
+        if not short or (length := features.get(short["length_feature"])) is None:
+            continue
+        lower, upper = short["blend_range"]
+        weight = min(1.0, max(0.0, (upper - length) / (upper - lower)))
+        # Several terse turns give stronger evidence for conversational
+        # calibration than a single short sentence, even at the same mean length.
+        if "context_feature" in short:
+            start, full = short["context_range"]
+            context = features.get(short["context_feature"], start)
+            weight *= min(1.0, max(0.0, (context - start) / (full - start)))
+        weight *= short.get("max_weight", 1.0)
+        if weight > 0:
+            excerpt = probabilities(short)
+            probs = [(1 - weight) * p + weight * q for p, q in zip(probs, excerpt, strict=True)]
 
     midpoints = lang_entry.get("class_midpoints") or weights_bundle.get("class_midpoints")
     if not midpoints or len(midpoints) < n_classes:
@@ -979,7 +1072,7 @@ def profile_analyses_difficulty(
             unpunctuated_asr_ratio=unpunctuated_asr_ratio,
             foreign_language_ratio=foreign_language_ratio,
         )
-        if not supported:
+        if not supported or base_lang == "pt":
             # Keep observed rates. These heuristic difficulty categories lack validation for this language.
             listening = listening.model_copy(update={"speech_rate_band": None, "listening_score": None})
 

@@ -6,19 +6,32 @@ import importlib.util
 import json
 import re
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from openl2.courses.analysis_provider import analyze_text, udpipe_configuration
-from openl2.courses.analysis_store import TextLocation
+from openl2.courses.analysis_store import AnalysisStore, TextLocation
 from openl2.courses.annotation_validation import propose_annotations, validate_annotation
 from openl2.courses.construction_matching import lexical_citation_head
 from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.dependency_patterns import match_dependencies, match_exported_matcher_definition
+from openl2.courses.exercise_preview import (
+    ExercisePreviewContext,
+    build_exercise_preview_context,
+    resolve_practice_segments_for_ref,
+)
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.learning_units import placeholder_ranges
 from openl2.courses.libraries import load_library, validate_skill_examples
-from openl2.courses.linguistic_analysis import AnalysisToken, AnalyzerIdentity, LinguisticAnalysis, udpipe_analyses
+from openl2.courses.linguistic_analysis import (
+    AnalysisToken,
+    AnalyzerIdentity,
+    LinguisticAnalysis,
+    _stanza_doc_to_analysis,
+    project_analysis,
+    udpipe_analyses,
+)
 from openl2.courses.passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
 from openl2.courses.spanish_analysis import spanish_interpretation
 from openl2.courses.text_context import text_context, text_context_session
@@ -623,6 +636,576 @@ def test_mexican_spanish_noun_citation_article_is_separate_from_realized_article
     annotation = "[Una [farmacia](concept:farmacia)](concept:una)"
     assert not validate_annotation(inventory, annotation, analysis=analysis).issues
     assert analyze_passage(inventory, analysis).lexical_coverage == 1.0
+
+
+def _stanza_word(uid, form, pos, relation, head, *, lemma=None, feats=None, start=None, end=None):
+    return SimpleNamespace(id=uid, text=form, lemma=lemma or form, upos=pos, xpos=None,
+                           deprel=relation, head=head, feats=feats, start_char=start, end_char=end)
+
+
+def _stanza_token(start, surface, *words):
+    return SimpleNamespace(start_char=start, end_char=start + len(surface), words=words)
+
+
+def _stanza_analysis(text, sentences, language="pt"):
+    doc = SimpleNamespace(sentences=[SimpleNamespace(tokens=tokens) for tokens in sentences])
+    return _stanza_doc_to_analysis(text, doc, lang_code=language, engine_version="fixture", config_digest="test")
+
+
+def _stanza_phrase(prep, article, surface, noun, gender, number, *, offset=0, spans="parent"):
+    boundary = offset + len(surface)
+    features = f"Gender={gender}|Number={number}"
+    if spans == "split":
+        left, right = (offset, offset + len(prep)), (offset + len(prep), boundary)
+    elif spans == "same":
+        left = right = (offset, boundary)
+    else:
+        left = right = (None, None)
+    return [
+        _stanza_token(offset, surface, _stanza_word(1, prep, "ADP", "case", 3, start=left[0], end=left[1]),
+                      _stanza_word(2, article, "DET", "det", 3, feats="Definite=Def|PronType=Art|" + features,
+                                   start=right[0], end=right[1])),
+        _stanza_token(boundary + 1, noun, _stanza_word(3, noun, "NOUN", "root", 0, feats=features)),
+    ]
+
+
+@pytest.mark.parametrize(("language", "form", "prep", "article", "noun", "gender", "number", "spans"), [
+    ("pt", "do", "de", "o", "livro", "Masc", "Sing", "same"),
+    ("pt", "da", "de", "a", "casa", "Fem", "Sing", "parent"),
+    ("pt", "no", "em", "o", "prédio", "Masc", "Sing", "parent"),
+    ("pt", "nas", "em", "as", "ruas", "Fem", "Plur", "parent"),
+    ("pt", "ao", "a", "o", "parque", "Masc", "Sing", "split"),
+    ("pt", "aos", "a", "os", "clientes", "Masc", "Plur", "split"),
+    ("pt", "à", "a", "a", "feira", "Fem", "Sing", "parent"),
+    ("fr", "au", "à", "le", "marché", "Masc", "Sing", "parent"),
+    ("fr", "des", "de", "les", "maisons", "Fem", "Plur", "same"),
+    ("es", "del", "de", "el", "centro", "Masc", "Sing", "parent"),
+    ("es", "al", "a", "el", "centro", "Masc", "Sing", "same"),
+    ("it", "della", "di", "la", "piazza", "Fem", "Sing", "parent"),
+    ("it", "nel", "in", "il", "parco", "Masc", "Sing", "parent"),
+])
+def test_stanza_article_contraction_has_one_surface_and_both_dependency_edges(
+    language, form, prep, article, noun, gender, number, spans,
+):
+    text = f"{form} {noun}"
+    analysis = _stanza_analysis(text, [_stanza_phrase(prep, article, form, noun, gender, number, spans=spans)], language)
+    written, head = analysis.tokens
+    assert (written.text, written.pos, written.dependency, written.head_start) == (form, "ADP", "case", head.start)
+    assert written.morphology["Gender"] == gender and written.morphology["Number"] == number
+    graph, = analysis.alignments
+    assert graph.sources[0] == graph.sources[1]
+    assert graph.segments() == ((0, len(form)), (len(form) + 1, len(text)))
+    preposition, determiner, logical_head = graph.tokens
+    assert (preposition.text, determiner.text, logical_head.text) == (prep, article, noun)
+    assert preposition.head_start == determiner.head_start == logical_head.start
+    assert preposition.dependency == "case" and determiner.dependency == "det"
+    assert determiner.morphology["Gender"] == gender and determiner.morphology["Number"] == number
+    assert not preposition.morphology
+    assert LinguisticAnalysis.model_validate_json(analysis.model_dump_json()) == analysis
+
+
+def test_stanza_pronominal_contraction_blanks_the_whole_comparison_link(tmp_path):
+    text = "igual ao do trem"
+    analysis = _stanza_analysis(text, [[
+        _stanza_token(0, "igual", _stanza_word(1, "igual", "ADJ", "root", 0)),
+        _stanza_token(6, "ao", _stanza_word(2, "a", "ADP", "case", 3, start=6, end=7),
+                      _stanza_word(3, "o", "PRON", "obl", 1, start=7, end=8, feats="Gender=Masc|Number=Sing")),
+        _stanza_token(9, "do", _stanza_word(4, "de", "ADP", "case", 6),
+                      _stanza_word(5, "o", "DET", "det", 6, feats="Gender=Masc|Number=Sing")),
+        _stanza_token(12, "trem", _stanza_word(6, "trem", "NOUN", "nmod", 3)),
+    ]])
+    _, link, _, noun = analysis.tokens
+    assert (link.text, link.pos, link.lemma, link.head_start) == ("ao", "PRON", "a o", 0)
+    assert noun.head_start == link.start
+    words, = analysis.alignments
+    assert words.tokens[1].head_start == words.tokens[2].start
+    assert words.sources[1] == words.sources[2]
+
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "pt-br")
+    graph = ProviderGraph(source.compile())
+    store = AnalysisStore(tmp_path)
+    store.save_prediction("pt-br", analysis)
+    context = ExercisePreviewContext(language="pt-br", skill_definitions=graph.concepts, analysis_store=store)
+    assert resolve_practice_segments_for_ref(text, graph.resolve_ref("igual-a"), context) == [(6, 8)]
+
+
+def test_stanza_preserves_unrelated_split_and_distinguishes_shared_word_heads():
+    tokens = [
+        _stanza_token(0, "I", _stanza_word(1, "I", "PRON", "nsubj", 4)),
+        _stanza_token(2, "can't", _stanza_word(2, "ca", "AUX", "aux", 4, start=2, end=4),
+                      _stanza_word(3, "n't", "PART", "advmod", 4, start=4, end=7)),
+        _stanza_token(8, "go", _stanza_word(4, "go", "VERB", "root", 0)),
+    ]
+    split = _stanza_analysis("I can't go", [tokens], "en")
+    assert [t.text for t in split.tokens] == ["I", "ca", "n't", "go"]
+    assert not split.alignments
+    shared = _stanza_analysis("dímelo ya", [[
+        _stanza_token(0, "dímelo", _stanza_word(1, "di", "VERB", "root", 0),
+                      _stanza_word(2, "me", "PRON", "iobj", 1), _stanza_word(3, "lo", "PRON", "obj", 1)),
+        _stanza_token(7, "ya", _stanza_word(4, "ya", "ADV", "advmod", 1)),
+    ]], "es")
+    graph, = shared.alignments
+    assert [(word.text, word.head_start) for word in graph.tokens] == [("di", 0), ("me", 0), ("lo", 0), ("ya", 0)]
+    assert shared.tokens[0].text == "dímelo" and shared.tokens[1].head_start == 0
+
+
+def test_stanza_logical_heads_and_projection_use_sentence_local_ids():
+    text = "do café.  ao banco"
+    first = _stanza_phrase("de", "o", "do", "café", "Masc", "Sing")
+    first.append(_stanza_token(7, ".", _stanza_word(4, ".", "PUNCT", "punct", 3)))
+    second = _stanza_phrase("a", "o", "ao", "banco", "Masc", "Sing", offset=10, spans="split")
+    facts = _stanza_analysis(text, [first, second])
+    assert [word.head_start for word in facts.tokens] == [3, 3, 3, 13, 13]
+    phrase = project_analysis(facts, text[10:], tuple(range(10, len(text))))
+    graph, = phrase.alignments
+    assert graph.segments() == ((0, 2), (3, 8))
+    assert [t.head_start for t in graph.tokens] == [4, 4, 4]
+    with pytest.raises(ValueError, match="splits a linguistic token"):
+        project_analysis(facts, "o banco", tuple(range(11, len(text))))
+
+
+def test_stanza_projection_retains_contracted_words_inside_a_sentence():
+    text = "Gosto do livro."
+    phrase = _stanza_phrase("de", "o", "do", "livro", "Masc", "Sing", offset=6)
+    phrase[1].words[0].head = 4
+    phrase[1].words[0].deprel = "obl"
+    facts = _stanza_analysis(text, [[
+        _stanza_token(0, "Gosto", _stanza_word(4, "Gosto", "VERB", "root", 0)),
+        *phrase,
+        _stanza_token(14, ".", _stanza_word(5, ".", "PUNCT", "punct", 4)),
+    ]])
+    result = project_analysis(facts, "do livro", tuple(range(6, 14)))
+    graph, = result.alignments
+    assert graph.evidence_only and graph.text == "de o livro"
+    assert graph.sources[0] == graph.sources[1]
+    assert graph.segments() == ((0, 2), (3, 8))
+    assert [(word.start, word.head_start) for word in graph.tokens] == [(0, 5), (3, 5), (5, None)]
+    contracted = project_analysis(result, "do", (0, 1))
+    shorter, = contracted.alignments
+    assert shorter.text == "de o" and [t.head_start for t in shorter.tokens] == [None, None]
+    assert shorter.tokens[1].morphology["Gender"] == "Masc"
+    assert facts.alignments[0].tokens[3].head_start == 0
+    # A productive alignment is a whole construction. Truncating its
+    # source must not make part of the construction independently valid.
+    facts.alignments[0].evidence_only = False
+    assert not project_analysis(facts, "do livro", tuple(range(6, 14))).alignments
+
+
+def test_stanza_word_evidence_uses_lemma_when_a_word_has_no_text():
+    phrase = _stanza_phrase("de", "o", "do", "livro", "Masc", "Sing", spans="same")
+    for word in phrase[0].words:
+        del word.text
+    graph, = _stanza_analysis("do livro", [phrase]).alignments
+    assert graph.text == "de o livro"
+    assert graph.tokens[1].dependency == "det"
+
+
+def test_portuguese_stanza_contractions_practice_the_whole_spelling_and_exclude_the_free_article(tmp_path):
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "pt-br")
+    inventory = source.compile()
+    graph = ProviderGraph(inventory)
+    store = AnalysisStore(tmp_path)
+    context = build_exercise_preview_context([], [], inventory=inventory, analysis_store=store, language="pt-br")
+    for form, prep, article, noun, gender, target in [
+        ("ao", "a", "o", "parque", "Masc", "ao"),
+        ("do", "de", "o", "livro", "Masc", "do"),
+        ("da", "de", "a", "feira", "Fem", "da"),
+        ("no", "em", "o", "mercado", "Masc", "no"),
+        ("nas", "em", "as", "ruas", "Fem", "nas-n"),
+        ("ao", "a", "o", "feira", "Fem", None),
+    ]:
+        text = f"{form} {noun}"
+        number = "Plur" if article == "as" else "Sing"
+        lemma = "rua" if noun == "ruas" else noun
+        spans = {"ao": "split", "do": "same", "nas": "same"}.get(form, "parent")
+        words = _stanza_phrase(prep, article, form, noun, gender, number, spans=spans)
+        words[1].words[0].lemma = lemma
+        if article == "o":
+            words[0].words[1].feats = "Gender=Masc|Number=Sing|PronType=Art|Definite=Def"
+        analysis = _stanza_analysis(text, [words])
+        store.save_prediction("pt-br", analysis)
+        # The ending of parque does not establish its gender. Supply the
+        # selected lexical sense from the library as a real exercise does.
+        selected = {(len(form) + 1, len(text), graph.resolve_ref(lemma))}
+        if noun == "parque":
+            assert not resolve_practice_segments_for_ref(text, graph.resolve_ref("ao"), context)
+        for label in ("ao", "do", "da", "no", "nas-n", "art-o", "art-a", "art-as"):
+            ref = graph.resolve_ref(label)
+            matches = match_dependencies(
+                ref, graph.concepts[ref], None, analysis, None, selected,
+                language="pt-br", lexical_features=graph.lexical_features,
+            )
+            assert bool(matches) is (label == target)
+            segments = resolve_practice_segments_for_ref(text, ref, context, lexical_occurrences=selected)
+            assert segments == ([(0, len(form))] if label == target else [])
+
+
+
+def test_portuguese_citation_articles_preserve_lexical_identity():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-citations", "language": "pt-br",
+        "concept_sets": [{"name": "Bebidas", "kind": "lexical", "concepts": [
+            {"id": "agua", "text": "a água", "pos": "noun", "sense": "líquido que se bebe"},
+            {"id": "cafe", "text": "o café", "pos": "noun", "sense": "bebida feita com grãos torrados"},
+        ]}],
+    }).compile()
+    analysis = _ud_sentence("Água", [("Água", "água", "NOUN", {"Number": "Sing"}, "root", 0)])
+    assert not validate_annotation(inventory, "[Água](concept:agua)", analysis=analysis).issues
+    assert validate_annotation(inventory, "[Água](concept:cafe)", analysis=analysis).issues
+    assert lexical_citation_head("A Tarde", "pt-br", "proper_noun") is None
+
+
+@pytest.mark.parametrize(("citation", "pos", "lemma", "surface", "upos", "gender", "valid"), [
+    ("meu", "determiner", "meu", "minha", "DET", "Fem", True),
+    ("meu", "determiner", "meu", "minha", "DET", "Masc", False),
+    ("meu", "determiner", "meu", "mea", "DET", "Fem", False),
+    ("meu", "determiner", "seu", "sua", "DET", "Fem", False),
+    ("esse", "determiner", "esse", "essa", "PRON", "Fem", True),
+    ("nenhum", "determiner", "nenhum", "nenhuma", "DET", "Fem", True),
+    ("algum", "determiner", "algum", "alguma", "DET", "Masc", False),
+    ("algum", "determiner", "algum", "alguns", "DET", "Masc", True),
+    ("algum", "determiner", "algum", "alguns", "DET", "Fem", False),
+    ("outro", "determiner", "outro", "outra", "PRON", "Fem", True),
+    ("todo", "determiner", "todo", "toda", "PRON", "Fem", True),
+    ("mesmo", "adjective", "mesmo", "mesma", "DET", "Fem", True),
+    ("azul", "adjective", "azul", "azuis", "ADJ", "Fem", True),
+    ("azul", "adjective", "azul", "azuls", "ADJ", "Fem", False),
+    ("azul", "adjective", "azul", "azuis", "NOUN", "Fem", False),
+    ("marrom", "adjective", "marrom", "marrons", "ADJ", "Fem", True),
+    ("marrom", "adjective", "marrom", "marroms", "ADJ", "Masc", False),
+    ("fácil", "adjective", "fácil", "fáceis", "ADJ", "Fem", True),
+    ("útil", "adjective", "útil", "úteis", "ADJ", "Masc", True),
+    ("gentil", "adjective", "gentil", "gentis", "ADJ", "Masc", True),
+    ("gentil", "adjective", "gentil", "genteis", "ADJ", "Masc", False),
+    ("cru", "adjective", "cru", "crua", "ADJ", "Fem", True),
+    ("cru", "adjective", "cru", "crua", "ADJ", "Masc", False),
+    ("branco", "adjective", "branco", "branca", "ADJ", "Fem", True),
+    ("branco", "adjective", "branco", "branca", "NOUN", "Fem", False),
+    ("o filho", "noun", "filho", "filha", "NOUN", "Fem", True),
+    ("o prato", "noun", "prato", "prata", "NOUN", "Fem", False),
+    ("dois", "numeral", "dois", "duas", "NUM", None, True),
+    ("dois", "numeral", "dois", "doas", "NUM", None, False),
+])
+def test_portuguese_agreement_requires_lemma_form_and_part_of_speech(citation, pos, lemma, surface, upos, gender, valid):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-forms", "language": "pt-br",
+        "concept_sets": [{"name": "Palavras", "kind": "lexical", "concepts": [
+            {"id": "item", "text": citation, "pos": pos, "sense": "teste",
+             "features": {"noun_class": "person"} if citation == "o filho" else {}},
+        ]}],
+    }).compile()
+    number = "Plur" if pos in {"adjective", "determiner"} and surface.endswith("s") else "Sing"
+    morph = {"Gender": gender, "Number": number} if gender else {"NumType": "Card"}
+    analysis = _ud_sentence(surface, [(surface, lemma, upos, morph, "root", 0)])
+    result = validate_annotation(inventory, f"[{surface}](concept:item)", analysis=analysis, validation_closure="open")
+    if number == "Plur":
+        # The spelling check is independent of evidence for a plural grammar rule.
+        assert {issue.code for issue in result.issues} == {"unlicensed_plural_realization"}
+        assert (not result.unchecked) == valid
+    else:
+        assert (not result.unchecked and not result.issues) == valid
+
+
+@pytest.mark.parametrize(("lemma", "surface", "person", "number", "valid"), [
+    ("lavar", "lavarem", "3", "Plur", True),
+    ("lavar", "lavarmos", "1", "Plur", True),
+    ("sair", "saírem", "3", "Plur", True),
+    ("sair", "sairmos", "1", "Plur", True),
+    ("seguir", "seguirem", "3", "Plur", True),
+    ("construir", "construírem", "3", "Plur", True),
+    ("pôr", "porem", "3", "Plur", True),
+    ("sair", "sairem", "3", "Plur", False),
+    ("seguir", "seguírem", "3", "Plur", False),
+    ("lavar", "lavarem", "1", "Plur", False),
+    ("lavar", "lavarem", "3", "Sing", False),
+    ("lavar", "lavassem", "3", "Plur", False),
+])
+def test_portuguese_personal_infinitive_needs_agreement_and_a_grammar_license(lemma, surface, person, number, valid):
+    source = {"course": "formas", "language": "pt-br", "concept_sets": [
+        {"name": "Ações", "kind": "lexical", "concepts": [
+            {"id": "acao", "text": lemma, "pos": "verb", "sense": "ação"},
+        ]},
+    ]}
+    morph = {"VerbForm": "Inf", "Person": person, "Number": number}
+    analysis = _ud_sentence(f"Para {surface}", [
+        ("Para", "para", "ADP", {}, "mark", 1),
+        (surface, lemma, "VERB", morph, "root", 1),
+    ])
+
+    def check():
+        inventory = CourseInventoryAuthoringSource.model_validate(source).compile()
+        return validate_annotation(inventory, f"Para [{surface}](concept:acao)", analysis=analysis, validation_closure="open")
+
+    bare = check()
+    assert (not bare.unchecked) == valid
+    if valid:
+        assert "unlicensed_verb_realization" in {i.code for i in bare.issues}
+        rule = {"id": "finalidade", "p": "para", "v": "<VERB, VerbForm=Inf>", "pattern": "v -[mark]-> p; p < v"}
+        source["concept_sets"].append({
+            "name": "Finalidade", "kind": "skill", "skill": {"type": "syntax", "name": "Finalidade"}, "concepts": [rule],
+        })
+        assert "unlicensed_verb_realization" in {i.code for i in check().issues}
+        rule["v"] = f"<VERB, VerbForm=Inf, Person={person}, Number=Plur>"
+        assert "unlicensed_verb_realization" not in {i.code for i in check().issues}
+
+
+@pytest.mark.parametrize(("noun", "adjective", "lemma", "surface", "valid"), [
+    ("tarefa", "doméstica", "doméstico", "domésticas", True),
+    ("conta", "bancária", "bancário", "bancárias", True),
+    ("tarefa", "doméstica", "doméstico", "domésticos", False),
+    ("tarefa", "doméstica", "doméstico", "doméstica", False),
+    ("tarefa", "doméstica", "prático", "domésticas", False),
+    ("tarefa", "doméstica", "doméstico", "práticas", False),
+])
+def test_portuguese_feminine_compound_needs_matching_plural_modifier(noun, adjective, lemma, surface, valid):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-modifiers", "language": "pt-br",
+        "concept_sets": [{"name": "Casa", "kind": "lexical", "concepts": [
+            {"id": "item", "text": f"a {noun} {adjective}", "pos": "noun", "sense": "assunto da casa"},
+        ]}],
+    }).compile()
+    text = f"{noun}s {surface}"
+    analysis = _ud_sentence(text, [
+        (noun + "s", noun, "NOUN", {"Number": "Plur", "Gender": "Fem"}, "root", 0),
+        (surface, lemma, "ADJ", {"Number": "Plur", "Gender": "Fem"}, "amod", 0),
+    ])
+
+    def errors():
+        result = validate_annotation(inventory, f"[{text}](concept:item)", analysis=analysis, validation_closure="open")
+        return {issue.code for issue in result.issues if issue.code != "uncovered_text"}
+
+    if valid:
+        assert "lexical_lemma_mismatch" not in errors()
+        analysis.tokens[1].head_start = analysis.tokens[1].start
+        assert "lexical_lemma_mismatch" in errors()
+    else:
+        assert "lexical_lemma_mismatch" in errors()
+
+
+@pytest.mark.parametrize(("matrix", "verb", "marker", "clitic", "valid"), [
+    ("", "Volto", "sem", "me", True),
+    ("", "Volto", "sem", "se", False),
+    ("Consigo", "voltar", "sem", "me", True),
+    ("Consigo", "voltar", "sem", "se", False),
+    ("Consegue", "voltar", "sem", "se", True),
+    ("Consegue", "voltar", "sem", "me", False),
+    ("Consigo", "voltar", "para", "me", False),
+    ("Mando", "voltar", "sem", "me", False),
+    ("", "Volto", "sem", "te", False),
+])
+def test_portuguese_sem_pronominal_needs_a_shared_subject(matrix, verb, marker, clitic, valid):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-sem", "language": "pt-br",
+        "concept_sets": [{"name": "Caminho", "kind": "lexical", "concepts": [
+            {"id": "acao", "text": "perder-se", "pos": "verb", "sense": "ficar sem saber o caminho"},
+        ]}],
+    }).compile()
+    finite = {"Number": "Sing", "Person": "3" if matrix == "Consegue" else "1", "VerbForm": "Fin"}
+    infinitive = {"VerbForm": "Inf"}
+    start = int(bool(matrix))
+    tokens = []
+    if matrix:
+        tokens.append((matrix, "mandar" if matrix == "Mando" else "conseguir", "VERB", finite, "root", 0))
+    tokens.extend([
+        (verb, "voltar", "VERB", infinitive if matrix else finite, "xcomp" if matrix else "root", 0),
+        (marker, marker, "SCONJ", {}, "mark", start + 3),
+        (clitic, clitic, "PRON", {}, "obj", start + 3),
+        ("perder", "perder", "VERB", infinitive, "advcl", start),
+    ])
+    text = " ".join(token[0] for token in tokens)
+    analysis = _ud_sentence(text, tokens)
+    markup = text.replace("perder", "[perder](concept:acao)")
+
+    def matches():
+        result = validate_annotation(inventory, markup, analysis=analysis, validation_closure="open")
+        return all(issue.code == "uncovered_text" for issue in result.issues)
+
+    assert matches() is valid
+    if valid:
+        analysis.tokens[-3].head_start = analysis.tokens[start].start
+        assert not matches()
+
+
+@pytest.mark.parametrize(("modal", "person", "pronoun", "dependency", "verb", "valid"), [
+    ("Posso", "1", "me", "obj", "arrepender", True),
+    ("Pode", "3", "se", "expl", "comprometer", True),
+    ("Quer", "3", "se", "expl:pv", "arrepender", True),
+    ("Pretende", "3", "se", "expl", "aposentar", True),
+    ("Pretende", "3", "me", "obj", "aposentar", False),
+    ("Pretendo", "1", "se", "expl", "aposentar", False),
+    ("Pretendo", "1", "me", "obj", "aposentar", True),
+    ("Manda", "3", "se", "expl", "aposentar", False),
+    ("Posso", "1", "te", "obj", "comprometer", False),
+    ("Pode", "3", "me", "obj", "comprometer", False),
+    ("Pode", "3", "se", "mark", "comprometer", False),
+    ("Posso", "1", "me", "obj", "defender", False),
+])
+def test_portuguese_pronominal_citation_preserves_identity_and_requires_agreement(
+    modal, person, pronoun, dependency, verb, valid,
+):
+    citation = {"arrepender": "arrepender-se", "aposentar": "aposentar-se"}.get(verb, "comprometer-se")
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-clitics", "language": "pt-br",
+        "concept_sets": [{"name": "Decisões", "kind": "lexical", "concepts": [
+            {"id": "acao", "text": citation, "pos": "verb", "sense": "ação pronominal"},
+        ]}],
+    }).compile()
+    text = f"{modal} {pronoun} {verb}"
+    markup = f"{modal} {pronoun} [{verb}](concept:acao)"
+    raw = _ud_sentence(text, [
+        (modal, {"Quer": "querer", "Pretende": "pretender", "Pretendo": "pretender", "Manda": "mandar"}.get(modal, "poder"), "VERB",
+         {"Number": "Sing", "Person": person, "VerbForm": "Fin"}, "root", 0),
+        (pronoun, pronoun, "PRON", {}, dependency, 2),
+        (verb, verb, "VERB", {"VerbForm": "Inf"}, "xcomp", 0),
+    ])
+
+    def errors():
+        # This one-entry inventory has no Concepts for the modal or the
+        # pronoun. Check lexical identity with open closure as in the course.
+        result = validate_annotation(inventory, markup, analysis=raw, validation_closure="open")
+        return [issue.code for issue in result.issues if issue.code != "uncovered_text"]
+
+    if valid:
+        assert not errors()
+    else:
+        assert "lexical_span_mismatch" in errors()
+    raw.tokens[1].head_start = raw.tokens[0].start
+    assert "lexical_span_mismatch" in errors()
+    raw.tokens[1].head_start = raw.tokens[2].start
+    raw.tokens[0].lemma = "prometer"
+    assert "lexical_span_mismatch" in errors()
+
+
+@pytest.mark.parametrize(("subject", "pronoun", "verb", "valid"), [
+    ("Ela", "se", "adaptou", True),
+    ("Eu", "me", "adaptei", True),
+    ("Eu", "se", "adaptei", False),
+    ("Ela", "me", "adaptou", False),
+    ("Eu", "se", "adaptou", False),
+    ("Elas", "se", "adaptou", False),
+    ("Ela", "se", "preparou", False),
+])
+def test_portuguese_finite_pronominal_citation_needs_both_agreement_and_form_license(
+    subject, pronoun, verb, valid,
+):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-finite", "language": "pt-br",
+        "concept_sets": [{"name": "Mudanças", "kind": "lexical", "concepts": [
+            {"id": "acao", "text": "adaptar-se", "pos": "verb", "sense": "ajustar a própria rotina"},
+        ]}],
+    }).compile()
+    raw = _ud_sentence(f"{subject} {pronoun} {verb}", [
+        (subject, subject.lower(), "PRON", {
+            "Person": "1" if subject == "Eu" else "3",
+            "Number": "Plur" if subject == "Elas" else "Sing",
+        }, "nsubj", 2),
+        (pronoun, pronoun, "PRON", {}, "expl", 2),
+        (verb, "preparar" if verb == "preparou" else "adaptar", "VERB", {
+            "Mood": "Ind", "Tense": "Past", "VerbForm": "Fin",
+            "Person": "1" if verb == "adaptei" else "3", "Number": "Sing",
+        }, "root", 2),
+    ])
+    markup = f"{subject} {pronoun} [{verb}](concept:acao)"
+
+    def errors():
+        result = validate_annotation(inventory, markup, analysis=raw, validation_closure="open")
+        return {issue.code for issue in result.issues if issue.code != "uncovered_text"}
+
+    if valid:
+        # Lexical identity alone cannot teach or license a past ending.
+        assert errors() == {"unlicensed_verb_realization"}
+    else:
+        assert "lexical_span_mismatch" in errors()
+    raw.tokens[1].head_start = raw.tokens[0].start
+    assert "lexical_span_mismatch" in errors()
+    raw.tokens[1].head_start = raw.tokens[2].start
+    raw.tokens[0].dependency = "obj"
+    assert "lexical_span_mismatch" in errors()
+
+
+@pytest.mark.parametrize(("subject", "aux", "pronoun", "nested", "valid"), [
+    ("Eu", "vou", "me", False, True),
+    ("Eu", "vou", "me", True, True),
+    ("Eles", "vão", "se", False, True),
+    ("Eles", "vão", "me", False, False),
+    ("Eu", "vou", "se", True, False),
+    ("Eles", "vou", "me", True, False),
+    ("Eu", "vão", "se", False, False),
+])
+def test_portuguese_pronominal_citation_uses_finite_auxiliary_for_person(
+    subject, aux, pronoun, nested, valid,
+):
+    target = 4 if nested else 3
+    text = f"{subject} {aux} " + ("tentar " if nested else "") + f"{pronoun} organizar"
+    raw = _ud_sentence(text, [
+        (subject, subject.lower(), "PRON", {
+            "Number": "Plur" if subject == "Eles" else "Sing", "Person": "3" if subject == "Eles" else "1",
+        }, "nsubj", 2 if nested else target),
+        (aux, "ir", "AUX", {
+            "Number": "Plur" if aux == "vão" else "Sing", "Person": "3" if aux == "vão" else "1",
+            "VerbForm": "Fin",
+        }, "aux", 2 if nested else target),
+        *([("tentar", "tentar", "VERB", {"VerbForm": "Inf"}, "root", 2)] if nested else []),
+        (pronoun, pronoun, "PRON", {}, "expl", target),
+        ("organizar", "organizar", "VERB", {"VerbForm": "Inf"}, "xcomp" if nested else "root", 2 if nested else target),
+    ])
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-auxiliary", "language": "pt-br",
+        "concept_sets": [{"name": "Planos", "kind": "lexical", "concepts": [
+            {"id": "acao", "text": "organizar-se", "pos": "verb", "sense": "preparar a própria rotina"},
+        ]}],
+    }).compile()
+
+    def recognized():
+        markup = text.replace("organizar", "[organizar](concept:acao)")
+        result = validate_annotation(inventory, markup, analysis=raw, validation_closure="open")
+        return all(issue.code == "uncovered_text" for issue in result.issues)
+
+    assert recognized() is valid
+    if nested:
+        raw.tokens[2].lemma = "mandar"
+        assert not recognized()
+        raw.tokens[2].lemma = "tentar"
+        raw.tokens[0].head_start = raw.tokens[target].start
+        assert not recognized()
+    raw.tokens[1].dependency = "advcl"
+    assert not recognized()
+
+
+@pytest.mark.parametrize(("person", "number", "relation", "valid"), [
+    ("3", "Sing", "expl:pv", True), ("3", "Sing", "expl:pass", False),
+    ("3", "Sing", "obj", False), ("3", "Sing", "expl", False),
+    ("1", "Sing", "expl:pv", False), ("3", "Plur", "expl:pv", False),
+])
+def test_pronominal_citation_with_noun_subject_requires_a_pronominal_edge(person, number, relation, valid):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-stories", "language": "pt-br",
+        "concept_sets": [{"name": "Narrativas", "kind": "lexical", "concepts": [
+            {"id": "acao", "text": "passar-se", "pos": "verb", "sense": "ter lugar"},
+        ]}],
+    }).compile()
+    raw = _ud_sentence("O filme se passa aqui", [
+        ("O", "o", "DET", {}, "det", 1),
+        ("filme", "filme", "NOUN", {"Number": "Sing"}, "nsubj", 3),
+        ("se", "se", "PRON", {}, relation, 3),
+        ("passa", "passar", "VERB", {
+            "Mood": "Ind", "Tense": "Pres", "VerbForm": "Fin", "Person": person, "Number": number,
+        }, "root", 3),
+        ("aqui", "aqui", "ADV", {}, "advmod", 3),
+    ])
+
+    def errors():
+        result = validate_annotation(
+            inventory, "O filme se [passa](concept:acao) aqui", analysis=raw, validation_closure="open",
+        )
+        return {issue.code for issue in result.issues if issue.code != "uncovered_text"}
+
+    if valid:
+        assert errors() == {"unlicensed_verb_realization"}
+    else:
+        assert "lexical_span_mismatch" in errors()
+    raw.tokens[2].head_start = raw.tokens[1].start
+    assert "lexical_span_mismatch" in errors()
 
 
 def test_mexican_spanish_proper_names_keep_their_article():
@@ -1971,6 +2554,51 @@ def test_lexical_features_fail_closed_and_disambiguate_quantifiers_and_polysemy(
     # Single selected countable sense satisfies !=uncountable
     count_only = {(paper_tok.start, paper_tok.end, "concept:paper-count")}
     assert len(match_dependencies("concept:test.not-mass", neg_skill, None, paper_analysis, None, count_only, lexical_features=disagree_feats)) == 1
+
+
+def test_pattern_alternatives_use_the_current_literals_and_slot_features():
+    sentence = _ud_sentence("Moro em casa", [
+        ("Moro", "morar", "VERB", {}, "root", 0),
+        ("em", "em", "ADP", {}, "case", 2),
+        ("casa", "casa", "NOUN", {"Gender": "Fem"}, "obl", 0),
+    ])
+    branches = ["verb -[obl]-> place; place -[case]-> prep", "place -[cop]-> cop; place -[case]-> prep"]
+    roles = {"verb": "moro", "cop": "estou", "prep": "em", "place": "<NOUN, Gender=Fem>"}
+    rule = {"pattern": {"any_of": branches}, "roles": roles}
+
+    def matches():
+        return match_exported_matcher_definition("concept:location", rule, sentence, language="pt-br")
+
+    assert [m.matched_pattern for m in matches()] == [branches[0]]
+    roles["place"] = "<NOUN, Gender=Masc>"
+    assert not matches()
+    roles.update(place="<NOUN, Gender=Fem>", prep="de")
+    assert not matches()
+    roles["prep"] = "em"
+    assert [m.matched_pattern for m in matches()] == [branches[0]]
+
+
+def test_negative_dependent_uses_the_selected_lexical_features():
+    rule = {
+        "roles": {"v": "<VERB, lemma=chegar>"},
+        "pattern": "v; ! v -[obl]-> <NOUN, closed_class=weekday|month>",
+    }
+
+    def matches(noun, features):
+        sentence = _ud_sentence(f"Chega em {noun}", [
+            ("Chega", "chegar", "VERB", {}, "root", 0),
+            ("em", "em", "ADP", {}, "case", 2),
+            (noun, noun, "NOUN", {}, "obl", 0),
+        ])
+        token = sentence.tokens[2]
+        return match_exported_matcher_definition(
+            "concept:arrival.place", rule, sentence, language="pt-br",
+            occurrences={(token.start, token.end, "concept:destination")},
+            lexical_features={"concept:destination": features},
+        )
+
+    assert matches("casa", {"noun_class": "facility"})
+    assert not matches("setembro", {"closed_class": "month"})
 
 
 def test_italian_interrogatives_complements_and_scelgo_inline_examples():

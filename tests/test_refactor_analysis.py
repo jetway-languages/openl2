@@ -98,6 +98,31 @@ def test_batch_analysis_shares_context_and_invalidates_on_source_change(refactor
     assert operations.SetRefactorTextAnalysisOp(address, correction.analysis, correction.reason).validate(workspace) == []
 
 
+def test_analysis_run_reads_language_from_its_source_snapshot(refactor_example, monkeypatch):
+    _, workspace, address, original, *_ = refactor_example
+    peer = address.model_copy(update={'exercise_id': 'OWN-LOCATION'})
+    facts = text_context(workspace, peer).linguistic_analysis
+    assert facts.analysis
+    edits = operations.SetRefactorTextAnalysesOp((
+        operations.SetRefactorTextAnalysisOp(address, original, 'Office location'),
+        operations.SetRefactorTextAnalysisOp(peer, facts.analysis, 'Speaker location'),
+    ))
+    view_type = type(workspace.focus_view)
+    context = view_type.context
+    reads = []
+
+    def counted(view):
+        result = context(view)
+        reads.append(result.language)
+        return result
+
+    monkeypatch.setattr(view_type, 'context', counted)
+    corrections = edits._corrections(workspace)
+    assert len(reads) == 1
+    assert [record.language for record in corrections] == reads * 2
+    assert corrections[1].baseline_revision == facts.analysis_revision
+
+
 def test_new_refactor_errors_are_separate_from_unchanged_debt(refactor_example):
     _, workspace, address, *_ = refactor_example
     issues = [{'rule':'task-derivation-unprepared_concept', 'message':str(index),
