@@ -368,6 +368,27 @@ concept_sets:
       - Eu voltei ontem.
     v: <VERB, lemma=dever, VerbForm=Fin>
     i: <VERB, VerbForm=Inf>
+  - id: queria-inf
+    text: queria <infinitivo>
+    sense: expressar um desejo com queria seguido da ação, inclusive para fazer uma proposta com delicadeza
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v < i; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+      - i -[aux]-> v; v < i; ! i -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Queria falar com você.
+      - Eu queria visitar a Ana.
+      - Ela queria ficar em casa.
+      near_misses:
+      - Queria um café.
+      - Ela quer viajar.
+      - Eu queria que ele viesse.
+      - Nós queria ficar em casa.
+    v: <VERB|AUX, lemma=querer, surface=queria, VerbForm=Fin>
+    i: <VERB, VerbForm=Inf>
 - name: Formular planos com ir e infinitivo
   kind: skill
   skill:
@@ -1036,19 +1057,27 @@ concept_sets:
   - id: conseguir-inf
     text: conseguir <infinitivo>
     sense: ligar conseguir diretamente à ação que se consegue realizar
-    pattern: v -[xcomp]-> i; v < i; ! i -[mark]-> _
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v < i; ! i -[mark]-> _
+      - v -[xcomp]-> i; i -[obj|iobj|expl]-> c; v < c; c < i; ! i -[mark]-> _
     practice:
     - v
     examples:
       matches:
       - Ela consegue trabalhar.
       - Eu consegui resolver o problema.
+      - Consigo te avisar às dez.
+      - Ela conseguiu me ligar.
       near_misses:
       - Ela conseguiu um emprego.
       - Ela quer trabalhar.
       - Eu resolvi o problema.
+      - Ele conseguiu um estágio.
+      - Consegui a bolsa para estudar.
     v: <VERB, lemma=conseguir, VerbForm=Fin>
     i: <VERB, VerbForm=Inf>
+    c: <PRON, surface=me|te|se|nos|lhe>
 - name: Comparar graus de uma característica
   kind: skill
   skill:
@@ -1446,7 +1475,7 @@ concept_sets:
       - O resultado seria bom.
       - Seria melhor falar com ele.
     a: bom
-    v: <AUX, lemma=ser, Mood=Cnd, surface=seria>
+    v: <AUX, lemma=ser, VerbForm=Fin, Mood=Cnd, surface=seria>
     i: <VERB, VerbForm=Inf>
 - name: Perguntar com tato se algo é possível
   kind: skill
@@ -1470,7 +1499,7 @@ concept_sets:
       - Seria bom marcar uma reunião.
       - Seria uma reunião possível?
     a: possível
-    r: <AUX, surface=seria, Mood=Cnd>
+    r: <AUX, surface=seria, VerbForm=Fin, Mood=Cnd>
     v: <VERB, VerbForm=Inf>
 - name: Apresentar e qualificar uma opinião
   kind: skill

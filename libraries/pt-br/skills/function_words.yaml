@@ -689,6 +689,8 @@ concept_sets:
       any_of:
       - n -[case]-> p; n -[nmod|obl]-> t; t -[case]-> f; p < n; n < f; f < t
       - h -[case]-> p; h -[nmod|obl]-> g; g -[case]-> f; p < h; h < f; f < g
+      - v -[obl]-> n; n -[case]-> p; v -[obl]-> t; t -[case]-> f; p < n; n < f; f < t
+      - v -[obl]-> h; h -[case]-> p; v -[obl]-> g; g -[case]-> f; p < h; h < f; f < g
     practice:
     - p
     examples:
@@ -696,17 +698,21 @@ concept_sets:
       - O banco abre das oito às cinco.
       - Tenho aula das duas às quatro.
       - A loja funciona das 9h às 18h.
+      - A loja abre das 10h às 15h.
       near_misses:
       - O banco abre às oito.
       - Ela gosta das aulas.
       - O ônibus das nove.
       - O banco fecha às 16h.
+      - A loja abre das duas até as cinco.
+      - O ônibus vai das casas às lojas.
     n: <NUM, surface!=uma|um>
     p: das
     f: às
     t: <NUM>
     h: <NOUN|PROPN|NUM, form_regex=/(0?[2-9]|1[0-9]|2[0-3])h([0-5][0-9])?/>
     g: <NOUN|PROPN|NUM, form_regex=/(0?[2-9]|1[0-9]|2[0-3])h([0-5][0-9])?/>
+    v: <VERB>
   - id: ate-as
     text: até as <hora>
     sense: usar até com o artigo as e um número que indica a hora limite
