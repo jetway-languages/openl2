@@ -1328,14 +1328,16 @@ concept_sets:
     sense: 말할 때 함께 행동하는 사람에게 이랑이나 랑을 붙인다.
     pattern:
       any_of:
-      - noun -[compound]-> word; predicate -[dep]-> noun; word < noun; noun < predicate
+      - noun -[compound]-> word; predicate -[dep]-> noun; word < noun; noun < predicate; !word -[compound]-> _
       - predicate -[ccomp|dep|compound]-> word; word << predicate
       - place -[compound]-> word; word < place
       - together -[advmod]-> word; word < together
       - predicate -[advcl|advmod|obl|xcomp]-> word; word << predicate
       - word -[conj]-> predicate; word << predicate
+      - predicate -[ccomp]-> marked; marked << predicate
     practice:
     - word
+    - marked
     examples:
       matches:
       - 친구랑 먹어요.
@@ -1346,17 +1348,21 @@ concept_sets:
       - 동생이랑 식당에 가요.
       - 친구랑 같이 먹을까요?
       - 선배랑 걸었어요.
+      - 저는 형이랑 왔어요.
       near_misses:
       - 사랑해요.
       - 혼자 가요.
       - 시내에서 사랑 노래를 들었어요.
       - 사랑 가득한 집이에요.
+      - 우리 고향 자랑 한번 해 볼까요?
+      - 사랑 노래를 불렀어요.
     explicit_annotation_required: true
     word: <NOUN|ADV|SCONJ|CCONJ, form_ends=랑>
     predicate: <VERB|ADJ|SCONJ|AUX, lemma_regex!=/.+[+](이[+].+|ㄴ|는|은)/>
     place: <ADV|NOUN, lemma_ends=+에|+에서>
     together: <SCONJ|ADV, surface=같이|함께>
     noun: <NOUN, lemma_regex=/[^+]+/>
+    marked: <VERB, lemma_ends=+이+랑, form_ends=이랑>
   - id: ko-with-spoken
     text: 하고
     sense: 대화에서 함께 행동하는 사람에게 하고를 붙인다. 같이를 덧붙여 함께한다는 뜻을 분명하게 밝힐 수 있다.

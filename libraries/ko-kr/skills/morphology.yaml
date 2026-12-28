@@ -695,6 +695,7 @@ concept_sets:
     pattern:
       any_of:
       - noun -[acl|amod]-> state; state < noun
+      - noun -[acl|amod]-> state; noun -[compound|acl|amod|det|nmod|nummod]-> attribute; state < attribute; attribute << noun
       - thing -[acl|amod]-> word; word -[nsubj]-> person; person << word; word < thing
       - noun -[acl|amod|nmod]-> action; action -[aux]-> auxiliary; action < auxiliary; auxiliary << noun
       - recipient -[acl|amod|ccomp]-> word; word << recipient
@@ -723,6 +724,8 @@ concept_sets:
       - 입구에서 내야 하는 돈이 얼마예요?
       - 어머니가 직접 만들고 보내 주는 음식은 맛있어요.
       - 이름을 찾아 주는 서비스예요.
+      - 창문이 없는 작은 방이에요.
+      - 재미있는 한국 영화를 보러 가요.
       near_misses:
       - 어제 걸은 길이에요.
       - 저는 학생이에요.
@@ -730,8 +733,10 @@ concept_sets:
       - 밥을 먹는 것은 중요해요.
       - 지금 학교에 가는지 몰라요.
       - 내일 살 책을 고르고 있어요.
+      - 그늘이 있는 한 여기서도 쉴 수 있어요.
+      - 재고가 있는 한 교환해 드려요.
     word: <VERB|AUX, lemma_ends=+는>
-    noun: <NOUN|PROPN|VERB|ADV, form_starts!=것|거예요>
+    noun: <NOUN|PROPN|VERB|ADV, form_starts!=것|거예요, surface!=한>
     action: <VERB|SCONJ, form_ends=고>
     auxiliary: <AUX, surface=있는|계시는>
     recipient: <SCONJ|CCONJ, form_ends=한테|에게|하고|랑>
@@ -741,6 +746,7 @@ concept_sets:
     joined: <CCONJ|SCONJ|VERB>
     attached: <AUX, form_ends=는>
     predicate: <VERB|ADJ|SCONJ>
+    attribute: <NOUN|ADJ|DET|PROPN|PRON|NUM, surface!=한>
   - id: ko-done-noun
     text: -은/ㄴ
     sense: 끝난 동작을 은이나 ㄴ으로 나타내어 뒤에 오는 명사를 꾸민다.
