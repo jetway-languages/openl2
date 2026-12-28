@@ -178,6 +178,7 @@ def _inventory_catalog(
             "ref": ref,
             "kind": concept.kind,
             "text": concept.text,
+            **({"features": concept.features} if getattr(concept, "features", None) else {}),
             **({"sense": concept.sense} if concept.sense else {}),
             **({"pos": str(concept.pos.value if hasattr(concept.pos, "value") else concept.pos)} if concept.pos else {}),
         }
@@ -512,6 +513,7 @@ def resolve_practice_segments_for_ref(
     *,
     hint_span: tuple[int, int] | None = None,
     competing_spans: Sequence[tuple[int, int, str, str, str]] = (),
+    lexical_occurrences: set[tuple[int, int, str]] | None = None,
 ) -> list[tuple[int, int]]:
     """Return character spans for a UD Skill Concept’s practice roles when analysis is available."""
     if context is None or context.analysis_store is None:
@@ -526,6 +528,13 @@ def resolve_practice_segments_for_ref(
         return []
     if isinstance(analysis, LinguisticAnalysis):
         analysis = interpreted_analysis(context.language, analysis)
+    # A lexical slot must use the selected sense, including on a presentation
+    # where overlapping annotations are allowed to share a practice role.
+    if lexical_occurrences is None:
+        lexical_occurrences = {
+            (start, end, ref) for start, end, _, _, ref in competing_spans
+            if context.catalog.get(ref, {}).get("kind") == "lexical"
+        }
     try:
         matches = match_dependencies(
             resolved_ref,
@@ -533,8 +542,9 @@ def resolve_practice_segments_for_ref(
             None,
             analysis,
             None,
-            set(),
+            lexical_occurrences,
             language=context.language,
+            lexical_features={ref: context.catalog[ref].get("features", {}) for _, _, ref in lexical_occurrences},
         )
     except ValueError:
         return []
@@ -658,6 +668,10 @@ def recall_opportunities(
                 spans.append((ref, ((0, len(text)),), "presentation"))
 
     authored_spans = {(ref, ranges) for ref, ranges, source in spans if source in {"annotation", "occurrence"}}
+    lexical = {
+        (start, end, ref) for ref, ranges in authored_spans for start, end in ranges
+        if context and context.catalog.get(ref, {}).get("kind") == "lexical"
+    }
     candidates = []
     for ref, ranges, source in spans:
         if (selected or targets) and ref not in selected:
@@ -665,7 +679,7 @@ def recall_opportunities(
         if context and ref in context.support_only_refs:
             continue
         practice = resolve_practice_segments_for_ref(
-            text, ref, context, hint_span=(ranges[0][0], ranges[-1][1])
+            text, ref, context, hint_span=(ranges[0][0], ranges[-1][1]), lexical_occurrences=lexical,
         ) if len(ranges) == 1 else []
         candidates.append((ref, tuple(practice) or ranges, source))
     if context and selected:
@@ -678,6 +692,7 @@ def recall_opportunities(
             # (e.g. adverb placement inside the present perfect).
             segments = resolve_practice_segments_for_ref(
                 text, ref, context, competing_spans=() if exercise.type == "presentation" else explicit,
+                lexical_occurrences=lexical,
             )
             if segments:
                 candidates.append((ref, tuple(segments), "analysis"))

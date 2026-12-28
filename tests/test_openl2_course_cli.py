@@ -12,7 +12,7 @@ from openl2.courses.analysis_store import AnalysisStore, CorrectionRecord, TextL
 from openl2.courses.audit_checks import AuditCheckResult, prepare_audit_check, submit_audit_result, task_check_id
 from openl2.courses.cli import _shared_practice_rows, app
 from openl2.courses.course_project import init_course, load_course_metadata
-from openl2.courses.libraries import init_library, library_summary, validate_library
+from openl2.courses.libraries import LexicalFeatureSpec, init_library, library_summary, validate_library
 from openl2.courses.linguistic_analysis import LinguisticAnalysis
 from openl2.courses.workspace import CourseWorkspace
 
@@ -465,12 +465,18 @@ OPENL2_ROOT = Path(__file__).resolve().parents[1]
 
 def test_init_and_validate_library(tmp_path: Path) -> None:
     lib_dir = tmp_path / "pt-br"
-    manifest = init_library(lib_dir, language="pt-br", description="Portuguese starter library.")
+    agent = LexicalFeatureSpec(values=("person", "organization"), pos=("noun",))
+    manifest = init_library(
+        lib_dir, language="pt-br", description="Portuguese starter library.",
+        closed_classes=True, lexical_features={"agent": agent},
+    )
     assert manifest.language == "pt-br"
     assert manifest.version == "1.0.0"
 
     loaded_manifest, issues = validate_library(lib_dir)
     assert loaded_manifest is not None
+    assert loaded_manifest.lexical_features["agent"] == agent
+    assert "month" in loaded_manifest.lexical_features["closed_class"].values
     assert not [i for i in issues if i.severity.value == "ERROR"]
 
     summary = library_summary(lib_dir)

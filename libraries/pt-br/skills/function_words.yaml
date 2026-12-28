@@ -1,9 +1,9 @@
 concept_sets:
-- name: Escolher o artigo indefinido pelo gênero
+- name: Introduzir um referente com artigo indefinido
   kind: skill
   skill:
     type: function_words
-    name: Escolher o artigo indefinido pelo gênero
+    name: Introduzir um referente com artigo indefinido
   concepts:
   - id: um
     text: um <nome masculino>
@@ -33,207 +33,11 @@ concept_sets:
       - Queria um café.
     d: uma
     n: <NOUN, Gender=Fem, Number=Sing>
-- name: Contrair preposições com o artigo definido
+- name: Retomar um referente com artigo definido
   kind: skill
   skill:
     type: function_words
-    name: Contrair preposições com o artigo definido
-  concepts:
-  - id: ao
-    text: ao <nome masculino>
-    sense: união de a com o artigo definido masculino singular
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Vou ao mercado.
-      - Vou ao banco.
-      - Vou ao novo restaurante.
-      near_misses:
-      - Vou à feira.
-      - Ao lado do hotel fica o banco.
-      - Ao longo do dia, choveu.
-      - Ao entrar, chame o gerente.
-    p: ao
-    n: <NOUN, Gender=Masc, Number=Sing, surface!=lado|longo>
-  - id: crase
-    text: à <nome feminino>
-    sense: união de a com o artigo definido feminino singular
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Vou à feira.
-      - Vou à escola.
-      near_misses:
-      - Vou ao mercado.
-    p: à
-    n: <NOUN, Gender=Fem, Number=Sing>
-  - id: 'no'
-    text: no <nome masculino>
-    sense: união de em com o artigo definido masculino singular
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Estou no mercado.
-      - Estou no banco.
-      near_misses:
-      - Estou na feira.
-    p: 'no'
-    n: <NOUN, Gender=Masc, Number=Sing>
-  - id: na
-    text: na <nome feminino>
-    sense: união de em com o artigo definido feminino singular
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Estou na feira.
-      - Estou na escola.
-      near_misses:
-      - Estou no mercado.
-    p: na
-    n: <NOUN, Gender=Fem, Number=Sing>
-  - id: do
-    text: do <nome masculino>
-    sense: união de de com o artigo definido masculino singular
-    pattern: n -[case]-> p; p << n; ! p -[fixed]-> <PRON|SCONJ|ADV, surface=que>
-    practice:
-    - p
-    examples:
-      matches:
-      - Vim do mercado.
-      - Vim do banco.
-      - Vim do supermercado.
-      near_misses:
-      - Vim da feira.
-      - O curso custa mais do que o livro.
-      - Ele trabalha menos do que o colega.
-      - A passagem é mais cara do que o almoço.
-    p: do
-    n: <NOUN, Gender=Masc, Number=Sing>
-  - id: da
-    text: da <nome feminino>
-    sense: união de de com o artigo definido feminino singular
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Vim da feira.
-      - Vim da escola.
-      near_misses:
-      - Vim do mercado.
-    p: da
-    n: <NOUN, Gender=Fem, Number=Sing>
-  - id: dos-n
-    text: dos <nome masculino plural>
-    sense: união de de com o artigo definido masculino plural
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - A casa dos alunos é aqui.
-      - O nome dos alunos está na lista.
-      near_misses:
-      - A casa das alunas é aqui.
-      - O livro do aluno está aqui.
-    p: dos
-    n: <NOUN, Gender=Masc, Number=Plur>
-  - id: das-n
-    text: das <nome feminino plural>
-    sense: união de de com o artigo definido feminino plural
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - A porta das salas é azul.
-      - O horário das aulas mudou.
-      near_misses:
-      - O nome dos alunos mudou.
-      - A data da aula mudou.
-    p: das
-    n: <NOUN, Gender=Fem, Number=Plur>
-  - id: nos-n
-    text: nos <nome masculino plural>
-    sense: união de em com o artigo definido masculino plural
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Nos mercados tem café.
-      - Ele trabalha nos hotéis.
-      near_misses:
-      - Ele trabalha nas lojas.
-      - Ele trabalha no banco.
-    p: nos
-    n: <NOUN, Gender=Masc, Number=Plur>
-  - id: nas-n
-    text: nas <nome feminino plural>
-    sense: união de em com o artigo definido feminino plural
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Nas escolas tem aula.
-      - Ele trabalha nas lojas.
-      near_misses:
-      - Ele trabalha nos mercados.
-      - Ele trabalha na farmácia.
-    p: nas
-    n: <NOUN, Gender=Fem, Number=Plur>
-  - id: aos
-    text: aos <nome masculino plural>
-    sense: usar aos para unir a e os diante de nome masculino plural
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Mandei o aviso aos alunos.
-      - Escrevi aos meus amigos.
-      near_misses:
-      - O aviso chegou às professoras.
-      - Enviei a carta ao diretor.
-      - O aviso chegou aos alunas.
-      - O recado é para os alunos.
-      - Os alunos chegaram.
-      - Vou aos poucos.
-    p: aos
-    n: <NOUN, Gender=Masc, Number=Plur, surface!=poucos>
-  - id: crase-pl
-    text: às <nome feminino plural>
-    sense: unir a e as diante de nome feminino plural com acento grave na contração às
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Mandei o aviso às alunas.
-      - Entreguei os mapas às famílias.
-      near_misses:
-      - Vou voltar à escola.
-      - O aviso chegou aos professores.
-      - Escrevi às alunos.
-      - Vou entregar os mapas as famílias.
-      - A aula termina às duas horas.
-      - Ela estuda às vezes.
-    p: às
-    n: <NOUN, Gender=Fem, Number=Plur, lemma!=hora|vez>
-- name: Escolher o artigo definido no singular
-  kind: skill
-  skill:
-    type: function_words
-    name: Escolher o artigo definido no singular
+    name: Retomar um referente com artigo definido
   concepts:
   - id: art-o
     text: o <nome masculino>
@@ -265,33 +69,6 @@ concept_sets:
       - Uma água.
     n: <NOUN, Gender=Fem, Number=Sing>
     d: a
-- name: Marcar localização com em antes de nome próprio
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar localização com em antes de nome próprio
-  concepts:
-  - id: em-nome
-    text: em <nome próprio>
-    sense: usar em sem artigo antes de um nome próprio de lugar
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu moro em Recife.
-      - Ela trabalha em Salvador.
-      near_misses:
-      - Sou de Recife.
-      - Moro no Brasil.
-    p: em
-    n: <PROPN>
-- name: Escolher o artigo definido no plural
-  kind: skill
-  skill:
-    type: function_words
-    name: Escolher o artigo definido no plural
-  concepts:
   - id: art-os
     text: os <nome masculino plural>
     sense: selecionar os para um conjunto definido de nomes masculinos no plural
@@ -322,205 +99,308 @@ concept_sets:
       - A loja está aberta.
     n: <NOUN, Gender=Fem, Number=Plur>
     d: as
-- name: Ligar nomes com de sem artigo
+- name: Combinar a com o artigo definido
   kind: skill
   skill:
     type: function_words
-    name: Ligar nomes com de sem artigo
+    name: Combinar a com o artigo definido
   concepts:
-  - id: tipo-de
-    text: <nome> de <nome sem artigo>
-    sense: especificar o tipo, o conteúdo ou a finalidade de um nome com outro sem artigo
-    pattern: h -[nmod]-> n; n -[case]-> p; h < p; p < n; ! n -[det]-> _
+  - id: ao
+    text: ao <nome masculino>
+    sense: união de a com o artigo definido masculino singular
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - m -[case]-> p; p << m
     practice:
     - p
     examples:
       matches:
-      - É um pão de queijo?
-      - Quero um copo de água.
+      - Vou ao mercado.
+      - Vou ao banco.
+      - Vou ao novo restaurante.
       near_misses:
-      - Quero um copo com água.
-      - O copo da Ana caiu.
-    h: <NOUN>
-    p: de
-    n: <NOUN>
-- name: Situar sem artigo em expressões de lugar e atividade
-  kind: skill
-  skill:
-    type: function_words
-    name: Situar sem artigo em expressões de lugar e atividade
-  concepts:
-  - id: em-sem
-    text: em <nome sem artigo>
-    sense: indicar situação ou local com em diante de nome comum sem artigo
-    pattern: v -[cop]-> c; v -[case]-> p; c < p; p < v; ! v -[det]-> _
+      - Vou à feira.
+      - Ao lado do hotel fica o banco.
+      - Ao longo do dia, choveu.
+      - Ao entrar, chame o gerente.
+    p: ao
+    n: <NOUN|PROPN, Gender=Masc, Number=Sing, surface!=lado|longo>
+    m: <NOUN|PROPN, citation_gender=masc, Number=Sing, surface!=lado|longo>
+  - id: crase
+    text: à <nome feminino>
+    sense: união de a com o artigo definido feminino singular
+    pattern: n -[case]-> p; p << n
     practice:
     - p
     examples:
       matches:
-      - Estou em casa.
-      - Estou em aula.
+      - Vou à feira.
+      - Vou à escola.
       near_misses:
+      - Vou ao mercado.
+    p: à
+    n: <NOUN|PROPN, Gender=Fem, Number=Sing>
+  - id: aos
+    text: aos <nome masculino plural>
+    sense: usar aos para unir a e os diante de nome masculino plural
+    pattern: n -[case]-> p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - Mandei o aviso aos alunos.
+      - Escrevi aos meus amigos.
+      near_misses:
+      - O aviso chegou às professoras.
+      - Enviei a carta ao diretor.
+      - O aviso chegou aos alunas.
+      - O recado é para os alunos.
+      - Os alunos chegaram.
+      - Vou aos poucos.
+    p: aos
+    n: <NOUN|PROPN, Gender=Masc, Number=Plur, surface!=poucos>
+  - id: crase-pl
+    text: às <nome feminino plural>
+    sense: unir a e as diante de nome feminino plural com acento grave na contração às
+    pattern: n -[case]-> p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - Mandei o aviso às alunas.
+      - Entreguei os mapas às famílias.
+      near_misses:
+      - Vou voltar à escola.
+      - O aviso chegou aos professores.
+      - Escrevi às alunos.
+      - Vou entregar os mapas as famílias.
+      - A aula termina às duas horas.
+      - Ela estuda às vezes.
+    p: às
+    n: <NOUN|PROPN, Gender=Fem, Number=Plur, lemma!=hora|vez>
+- name: Combinar em com o artigo definido
+  kind: skill
+  skill:
+    type: function_words
+    name: Combinar em com o artigo definido
+  concepts:
+  - id: 'no'
+    text: no <nome masculino>
+    sense: união de em com o artigo definido masculino singular
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - m -[case]-> p; p << m
+    practice:
+    - p
+    examples:
+      matches:
+      - Estou no mercado.
+      - Estou no banco.
+      - No Pix.
+      - Dez reais no Pix, por favor.
+      near_misses:
+      - Estou na feira.
+      - Posso pagar em dinheiro?
+    p: 'no'
+    n: <NOUN|PROPN, Gender=Masc, Number=Sing>
+    m: <PROPN|NOUN, Number=Sing, citation_gender=masc>
+  - id: na
+    text: na <nome feminino>
+    sense: união de em com o artigo definido feminino singular
+    pattern: n -[case]-> p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - Estou na feira.
       - Estou na escola.
-      - Vou para casa.
-    v: <NOUN>
-    p: em
-    c: <AUX, lemma=estar>
-  - id: em-atividade
-    text: <verbo de atividade> em <nome sem artigo>
-    sense: especificar o ambiente da ação sem indicar um estabelecimento definido
-    pattern:
-      any_of:
-      - c -[obl|obj]-> v; v -[case]-> p; c << p; p < v; ! v -[det]-> _
-      - a -[obl]-> n; n -[case]-> p; p < n; ! n -[det]-> _; ! n -[nmod]-> _
-      - a -[obj]-> o; o -[nmod]-> n; n -[case]-> p; a << o; o < p; p < n; ! n -[det]-> _; ! n -[nmod]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - Minha mãe trabalha em casa.
-      - Ela estuda em casa.
-      - Eu leio em casa.
-      - Eu deixei a carteira em casa.
-      - Em casa eu leio à noite.
       near_misses:
-      - Eu trabalho na escola.
-      - Ela vai para casa.
-      - Ela está em casa.
-      - Ele estuda em uma casa.
-      - Ela cozinha na casa da Ana.
-      - Ela lê um livro em inglês.
-    v: <NOUN>
-    p: em
-    c: <VERB, lemma=estudar|trabalhar|ficar|comer|dormir|morar|treinar>
-    a: <VERB, lemma!=entrar|chegar|estar>
-    n: <NOUN, Number=Sing, lemma=casa>
-    o: <NOUN>
-- name: Indicar o meio de transporte com de
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o meio de transporte com de
-  concepts:
-  - id: de-meio
-    text: de <meio de transporte>
-    sense: apresentar um meio de deslocamento sem artigo após um verbo de movimento
-    pattern:
-      any_of:
-      - v -[obl|nmod|obj]-> n; n -[case]-> p; v << p; p < n
-      - n -[cop]-> v; n -[case]-> p; v << p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu vou de ônibus.
-      - Ela vai de carro.
-      near_misses:
-      - Eu vou ao mercado.
-      - Ele vem da escola.
-    v: <VERB|AUX, lemma=ir|vir|voltar|andar|chegar|sair>
-    p: de
-    n: <NOUN, lemma=ônibus|carro|metrô|táxi|bicicleta|trem|avião|moto|barco>
-- name: Indicar destino com para
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar destino com para
-  concepts:
-  - id: para-dest
-    text: para <destino>
-    sense: usar para ao indicar o destino de um deslocamento
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v << p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela vai para casa.
-      - Eu vou para a escola.
-      near_misses:
-      - Ela vem de casa.
-      - Um café para ela.
-    v: <VERB, lemma=ir|vir|voltar|viajar|sair>
-    p: para
-    n: <NOUN|PROPN>
-- name: Indicar o período do dia com de
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o período do dia com de
-  concepts:
-  - id: de-parte
-    text: de <período do dia>
-    sense: referir-se ao período da manhã, tarde, noite ou madrugada sem artigo
+      - Estou no mercado.
+    p: na
+    n: <NOUN|PROPN, Gender=Fem, Number=Sing>
+  - id: nos-n
+    text: nos <nome masculino plural>
+    sense: união de em com o artigo definido masculino plural
     pattern: n -[case]-> p; p < n
     practice:
     - p
     examples:
       matches:
-      - Ela trabalha de manhã.
-      - Ele estuda de noite.
+      - Nos mercados tem café.
+      - Ele trabalha nos hotéis.
       near_misses:
-      - Ela sai à noite.
-      - Gosto de café.
-    p: de
-    n: <NOUN, lemma=manhã|tarde|noite|madrugada>
-- name: Indicar a hora marcada
+      - Ele trabalha nas lojas.
+      - Ele trabalha no banco.
+    p: nos
+    n: <NOUN|PROPN, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/>
+  - id: nas-n
+    text: nas <nome feminino plural>
+    sense: união de em com o artigo definido feminino plural
+    pattern: n -[case]-> p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Nas escolas tem aula.
+      - Ele trabalha nas lojas.
+      near_misses:
+      - Ele trabalha nos mercados.
+      - Ele trabalha na farmácia.
+    p: nas
+    n: <NOUN|PROPN, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/>
+- name: Combinar de com o artigo definido
   kind: skill
   skill:
     type: function_words
-    name: Indicar a hora marcada
+    name: Combinar de com o artigo definido
   concepts:
-  - id: as-hora
-    text: às <hora no plural>
-    sense: introduzir com às uma hora diferente de uma hora
-    pattern: q -[case]-> p; p < q
+  - id: do
+    text: do <nome masculino>
+    sense: união de de com o artigo definido masculino singular
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n; ! p -[fixed]-> <PRON|SCONJ|ADV, surface=que>
+      - m -[case]-> p; p << m; ! p -[fixed]-> <PRON|SCONJ|ADV, surface=que>
     practice:
     - p
     examples:
       matches:
-      - O ônibus sai às duas.
-      - A loja abre às oito.
+      - Vim do mercado.
+      - Vim do banco.
+      - Vim do supermercado.
       near_misses:
-      - O ônibus sai à uma.
-      - Comprei duas águas.
-    p: às
-    q: <NUM, surface!=uma|um>
-  - id: as-horas
-    text: às <número> horas
-    sense: usar a contração às com a indicação plural explícita de horas
-    pattern: n -[case]-> p; n -[nummod]-> q; p < q; q < n
+      - Vim da feira.
+      - O curso custa mais do que o livro.
+      - Ele trabalha menos do que o colega.
+      - A passagem é mais cara do que o almoço.
+    p: do
+    n: <NOUN|PROPN, Gender=Masc, Number=Sing>
+    m: <PROPN|NOUN, Number=Sing, citation_gender=masc>
+  - id: da
+    text: da <nome feminino>
+    sense: união de de com o artigo definido feminino singular
+    pattern: n -[case]-> p; p << n
     practice:
     - p
     examples:
       matches:
-      - A festa é às seis horas.
-      - O curso começa às nove horas.
+      - Vim da feira.
+      - Vim da escola.
       near_misses:
-      - A festa é à uma hora.
-      - São nove horas.
-    p: às
-    q: <NUM, surface!=um|uma>
-    n: <NOUN, lemma=hora, Number=Plur>
-  - id: a-uma
-    text: à <uma hora>
-    sense: usar à diante da hora no singular, em contraste com às duas
-    pattern: q -[case]-> p; p < q
+      - Vim do mercado.
+    p: da
+    n: <NOUN|PROPN, Gender=Fem, Number=Sing>
+  - id: dos-n
+    text: dos <nome masculino plural>
+    sense: união de de com o artigo definido masculino plural
+    pattern: n -[case]-> p; p < n
     practice:
     - p
     examples:
       matches:
-      - A aula é à uma.
-      - O filme começa à uma.
+      - A casa dos alunos é aqui.
+      - O nome dos alunos está na lista.
       near_misses:
-      - A aula é às duas.
-      - Vou à escola.
-    p: à
-    q: <NUM, surface=uma>
-- name: Combinar em com artigo indefinido
+      - A casa das alunas é aqui.
+      - O livro do aluno está aqui.
+    p: dos
+    n: <NOUN|PROPN, Gender=Masc, Number=Plur, form_regex!=/.*[0-9].*/>
+  - id: das-n
+    text: das <nome feminino plural>
+    sense: união de de com o artigo definido feminino plural
+    pattern: n -[case]-> p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - A porta das salas é azul.
+      - O horário das aulas mudou.
+      near_misses:
+      - O nome dos alunos mudou.
+      - A data da aula mudou.
+    p: das
+    n: <NOUN|PROPN, Gender=Fem, Number=Plur, form_regex!=/.*[0-9].*/>
+- name: Combinar por com o artigo definido
   kind: skill
   skill:
     type: function_words
-    name: Combinar em com artigo indefinido
+    name: Combinar por com o artigo definido
+  concepts:
+  - id: pelo
+    text: pelo <nome masculino>
+    sense: usar pelo para unir por e o antes de nome masculino singular
+    pattern:
+      any_of:
+      - n -[case]-> p; p << n
+      - m -[case]-> p; p << m
+    practice:
+    - p
+    examples:
+      matches:
+      - Vou pelo parque.
+      - Ele passou pelo centro.
+      near_misses:
+      - Vou pela praça.
+      - Vou ao mercado.
+      - Pelo menos dois alunos vieram.
+    n: <NOUN|PROPN, Number=Sing, Gender=Masc, surface!=menos>
+    p: pelo
+    m: <NOUN|PROPN, Number=Sing, citation_gender=masc, surface!=menos>
+  - id: pela
+    text: pela <nome feminino>
+    sense: usar pela para unir por e a antes de nome feminino singular
+    pattern: n -[case]-> p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - A gente passa pela praça.
+      - Ele entrou pela porta da frente.
+      near_misses:
+      - Vou pelo parque.
+      - Vou à praia.
+      - Elas andam pelas ruas.
+    n: <NOUN|PROPN, Number=Sing, Gender=Fem>
+    p: pela
+  - id: pelos
+    text: pelos <nome masculino plural>
+    sense: usar pelos para unir por e os diante de nome masculino plural
+    pattern: n -[case]-> p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - Passamos pelos bairros do sul.
+      - Eles passeiam pelos parques.
+      near_misses:
+      - Ando pelas ruas.
+      - Vou pelo parque.
+      - Eu gosto dos parques.
+    n: <NOUN|PROPN, Number=Plur, Gender=Masc>
+    p: pelos
+  - id: pelas
+    text: pelas <nome feminino plural>
+    sense: usar pelas para unir por e as diante de nome feminino plural
+    pattern: n -[case]-> p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu ando pelas ruas do centro.
+      - Passamos pelas lojas.
+      near_misses:
+      - Ando pela praça.
+      - Ele passa pelos parques.
+      - Ela mora nas ilhas.
+    n: <NOUN|PROPN, Number=Plur, Gender=Fem>
+    p: pelas
+- name: Combinar em com o artigo indefinido
+  kind: skill
+  skill:
+    type: function_words
+    name: Combinar em com o artigo indefinido
   concepts:
   - id: num-n
     text: num <nome masculino>
@@ -552,108 +432,111 @@ concept_sets:
       - Ela mora num apartamento.
     p: numa
     n: <NOUN, Gender=Fem, Number=Sing>
-- name: Combinar de e em com o artigo de um nome próprio
+- name: Localizar com em e demonstrativo
   kind: skill
   skill:
     type: function_words
-    name: Combinar de e em com o artigo de um nome próprio
+    name: Localizar com em e demonstrativo
   concepts:
-  - id: do-lugar
-    text: do <nome próprio masculino>
-    sense: selecionar do ao ligar por de um nome próprio masculino que leva artigo
+  - id: nesse-n
+    text: nesse <nome masculino>
+    sense: combinar em e esse diante de um nome masculino singular retomado na conversa
     pattern: n -[case]-> p; p < n
     practice:
     - p
     examples:
       matches:
-      - Sou do Brasil.
-      - Sou do Rio.
+      - Ele chegou nesse horário.
+      - Ela trabalha nesse bairro.
       near_misses:
-      - Sou de Recife.
-      - Moro no Brasil.
-    p: do
-    n: <PROPN, Gender=Masc, Number=Sing>
-  - id: no-lugar
-    text: no <nome próprio masculino>
-    sense: selecionar no ao situar uma atividade em lugar de nome masculino que leva artigo
-    pattern: v -[obl]-> n; n -[case]-> p; v << p; p < n
+      - Ele mora no centro.
+      - Ela trabalha nesta loja.
+    p: nesse
+    n: <NOUN, Gender=Masc, Number=Sing>
+  - id: nessa-n
+    text: nessa <nome feminino>
+    sense: combinar em e essa diante de um nome feminino singular retomado na conversa
+    pattern: n -[case]-> p; p < n
     practice:
     - p
     examples:
       matches:
-      - Você mora no Brasil?
-      - Ela mora no Rio.
+      - Ela trabalha nessa região.
+      - Ele mora nessa casa.
       near_misses:
-      - Moro em Salvador.
-      - Sou do Brasil.
-      - Vou pagar no Pix.
-    v: <VERB, lemma=morar|trabalhar|estudar|viver|nascer>
-    p: 'no'
-    n: <PROPN, Gender=Masc, Number=Sing>
-- name: Pedir mais uma unidade
-  kind: skill
-  skill:
-    type: function_words
-    name: Pedir mais uma unidade
-  concepts:
-  - id: uma-mais
-    text: mais uma <unidade feminina>
-    sense: acrescentar uma unidade de nome feminino a um pedido ou conjunto
-    pattern: n -[nummod|det]-> q; q -[advmod]-> a; a < q; q < n
-    practice:
-    - q
-    examples:
-      matches:
-      - Você tem mais uma água?
-      - Eu quero mais uma fatia.
-      near_misses:
-      - Mais um café.
-      - Uma água, por favor.
-    a: mais
-    q: uma
+      - Ela trabalha na escola.
+      - Ele mora nesse bairro.
+    p: nessa
     n: <NOUN, Gender=Fem, Number=Sing>
-  - id: um-mais
-    text: mais um <item masculino>
-    sense: acrescentar uma unidade de nome masculino a um pedido ou conjunto
-    pattern: n -[nummod|det]-> q; q -[advmod]-> a; a < q; q < n
+  - id: neste-n
+    text: neste <nome masculino>
+    sense: combinar em e este diante de um nome masculino singular com referência ao presente ou a algo próximo
+    pattern: n -[case]-> p; p < n
     practice:
-    - q
+    - p
     examples:
       matches:
-      - Mais um café.
-      - Quero mais um livro.
+      - Ela chega neste sábado.
+      - O médico trabalha neste hospital.
       near_misses:
-      - Mais uma água.
-      - Um café.
-    a: mais
-    q: um
+      - A aula é no sábado.
+      - O médico trabalha nessa clínica.
+    p: neste
     n: <NOUN, Gender=Masc, Number=Sing>
-- name: Pedir a identificação de uma informação
-  kind: skill
-  skill:
-    type: function_words
-    name: Pedir a identificação de uma informação
-  concepts:
-  - id: que-n
-    text: que <nome>
-    sense: destacar o tipo de informação solicitado com que antes do nome
-    pattern: n -[det]-> q; q < n
+  - id: nesta-n
+    text: nesta <nome feminino>
+    sense: combinar em e esta diante de um nome feminino singular com referência ao presente ou a algo próximo
+    pattern: n -[case]-> p; p < n
     practice:
-    - q
+    - p
     examples:
       matches:
-      - Que dia é hoje?
-      - Que horas são?
+      - Tem aula nesta sexta-feira.
+      - O banco abre nesta semana.
       near_misses:
-      - O que você quer?
-      - Eu acho que sim.
-    n: <NOUN>
-    q: que
-- name: Indicar o possuidor com de e pronome
+      - Tem aula na sexta-feira.
+      - Trabalho neste bairro.
+    p: nesta
+    n: <NOUN, Gender=Fem, Number=Sing>
+  - id: naquele-n
+    text: naquele <nome masculino>
+    sense: unir em e aquele diante de um nome masculino singular para retomar algo afastado ou já mencionado
+    pattern: n -[case]-> p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu trabalhava naquele bairro.
+      - Ela morava naquele prédio.
+      near_misses:
+      - Eu moro nesse bairro.
+      - Ela mora naquela rua.
+      - Eu trabalhava naquele rua.
+      - Aquele bairro mudou.
+    p: naquele
+    n: <NOUN, Gender=Masc, Number=Sing>
+  - id: naquela-n
+    text: naquela <nome feminino>
+    sense: unir em e aquela diante de um nome feminino singular com referência a algo afastado ou já mencionado
+    pattern: n -[case]-> p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela morava naquela rua.
+      - Eu estudava naquela escola.
+      near_misses:
+      - Eu moro naquela bairro.
+      - Eu estudo nessa escola.
+      - Aquela rua mudou.
+      - Ele morava naquele prédio.
+    p: naquela
+    n: <NOUN, Gender=Fem, Number=Sing>
+- name: Marcar posse com de e pronome pessoal
   kind: skill
   skill:
     type: function_words
-    name: Indicar o possuidor com de e pronome
+    name: Marcar posse com de e pronome pessoal
   concepts:
   - id: dele
     text: <nome> dele
@@ -717,54 +600,67 @@ concept_sets:
       - A casa é delas.
     n: <NOUN>
     p: delas
-- name: Marcar a ordem em relação a um evento
+- name: Indicar horas com a e o artigo
   kind: skill
   skill:
     type: function_words
-    name: Marcar a ordem em relação a um evento
+    name: Indicar horas com a e o artigo
   concepts:
-  - id: depois-de
-    text: depois de <evento>
-    sense: situar uma ação após o evento mencionado com depois e a preposição de, simples ou contraída
-    pattern: d -[obl|nmod]-> n; n -[case]-> p; d < p; p << n
+  - id: a-uma
+    text: à <uma hora>
+    sense: usar à diante da hora no singular, em contraste com às duas
+    pattern:
+      any_of:
+      - q -[case]-> p; p < q
+      - n -[case]-> p; n -[nummod|det]-> u; p < u; u < n
+      - p -[nmod]-> n; n -[nummod|det]-> u; p < u; u < n
+      - p -[fixed]-> u; p < u; ! u -[nmod]-> _
     practice:
     - p
     examples:
       matches:
-      - Depois da aula eu estudo.
-      - Eu te ligo depois do trabalho.
+      - A aula é à uma hora.
+      - O filme começa à uma hora.
+      - O ônibus sai à uma.
       near_misses:
-      - Antes da aula eu estudo.
-      - Depois eu te ligo.
-    d: depois
-    p: <ADP, surface=do|da|de|dos|das>
-    n: <NOUN>
-- name: Indicar o mês com em
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o mês com em
-  concepts:
-  - id: em-mes
-    text: em <mês>
-    sense: usar em sem artigo para o mês de um acontecimento
-    pattern: n -[case]-> p; p < n
+      - A aula é às duas.
+      - Vou à escola.
+      - O embarque é às uma hora.
+      - Uma hora da manhã.
+      - Entreguei o livro à menina.
+    p: à
+    q: <NUM, surface=uma>
+    n: <NOUN, lemma=hora, Number=Sing>
+    u: <NUM|DET, surface=uma>
+  - id: as-hora
+    text: às <hora no plural>
+    sense: usar às para indicar o horário no plural, mesmo quando se omite a palavra horas
+    pattern:
+      any_of:
+      - q -[case]-> p; p < q
+      - n -[case]-> p; n -[nummod]-> q; p < q; q < n
     practice:
     - p
     examples:
       matches:
-      - A aula começa em janeiro.
-      - Temos prova em março.
+      - O ônibus sai às duas.
+      - A loja abre às oito.
+      - A festa é às seis horas.
+      - O curso começa às nove horas.
       near_misses:
-      - A aula é em casa.
-      - A prova é dia dez de junho.
-    n: <NOUN|PROPN, surface=janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro>
-    p: em
-- name: Indicar o início de uma faixa de horário
+      - O ônibus sai à uma.
+      - Comprei duas águas.
+      - A festa é à uma hora.
+      - São nove horas.
+      - O texto é dedicado às duas equipes.
+    p: às
+    q: <NUM, surface!=uma|um>
+    n: <NOUN, lemma=hora, Number=Plur>
+- name: Delimitar um intervalo por horários
   kind: skill
   skill:
     type: function_words
-    name: Indicar o início de uma faixa de horário
+    name: Delimitar um intervalo por horários
   concepts:
   - id: as-intervalo
     text: das <hora inicial>
@@ -784,32 +680,179 @@ concept_sets:
     p: das
     f: às
     t: <NUM>
-- name: Indicar em que língua se fala
+  - id: ate-as
+    text: até as <hora>
+    sense: usar até com o artigo as e um número que indica a hora limite
+    pattern: n -[case]-> p; n -[det]-> d; p < d; d < n
+    practice:
+    - p
+    - d
+    examples:
+      matches:
+      - Posso ficar até as nove?
+      - Vou ficar até as dez.
+      near_misses:
+      - A loja abre às nove.
+      - Até amanhã!
+      - Vai até a praia.
+      - São nove horas.
+    n: <NUM, surface!=um|uma|zero>
+    p: até
+    d: as
+- name: Situar no calendário
   kind: skill
   skill:
     type: function_words
-    name: Indicar em que língua se fala
+    name: Situar no calendário
   concepts:
-  - id: em-idioma
-    text: em <idioma>
-    sense: indicar o idioma de uma fala ou de um texto sem artigo depois de em
+  - id: em-mes
+    text: em <mês>
+    sense: usar em sem artigo para o mês de um acontecimento
     pattern: n -[case]-> p; p < n
     practice:
     - p
     examples:
       matches:
-      - Como se diz isso em português?
-      - Ela escreve em inglês.
+      - A aula começa em janeiro.
+      - Temos prova em março.
       near_misses:
-      - Ela mora em Recife.
-      - Ela estuda português.
+      - A aula é em casa.
+      - A prova é dia dez de junho.
+    n: <NOUN|PROPN, closed_class=month>
     p: em
-    n: <NOUN|ADJ|PROPN, surface=português|inglês|espanhol|francês|italiano|alemão|japonês>
-- name: Localizar em relação a um ponto de referência
+- name: Contar ocorrências num período
   kind: skill
   skill:
     type: function_words
-    name: Localizar em relação a um ponto de referência
+    name: Contar ocorrências num período
+  concepts:
+  - id: vez-por
+    text: <quantidade> vez ou vezes por <período>
+    sense: ligar a contagem das ocorrências ao período de referência com por
+    pattern:
+      any_of:
+      - f -[det|nummod]-> q; f -[nmod]-> n; n -[case]-> p; q < f; f < p; p < n
+      - v -[obl|obj]-> f; f -[det|nummod]-> q; v -[obl]-> n; n -[case]-> p; q < f; f < p; p < n
+      - v -[obl]-> q; q -[fixed]-> f; v -[obl]-> n; n -[case]-> p; q < f; f < p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - O evento acontece uma vez por ano.
+      - A feira acontece uma vez por semana.
+      - Eu estudo uma vez por semana.
+      - Eu vou à feira duas vezes por semana.
+      - Eu leio uma vez por dia.
+      near_misses:
+      - O evento acontece uma vez.
+      - Ela trabalha por semana.
+      - Ele veio duas vezes no mês passado.
+      - Ele vem todos os dias.
+      - Eu vou à feira uma vez.
+      - Eu estudo duas vezes na semana.
+    v: <VERB|AUX>
+    f: <NOUN, lemma=vez>
+    q: <NUM|DET>
+    p: por
+    n: <NOUN, lemma=dia|semana|mês|ano|semestre|trimestre|hora|minuto>
+  - id: a-cada
+    text: a cada <quantidade de tempo>
+    sense: usar a antes de cada para indicar o intervalo regular de repetição
+    pattern: n -[case]-> p; n -[det]-> d; n -[nummod]-> q; p < d; d < q; q < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Tem ônibus a cada dez minutos.
+      - Um comprimido a cada seis horas.
+      near_misses:
+      - O ônibus sai em dez minutos.
+      - Cada aluno tem dois livros.
+      - Todos os dias.
+    p: a
+    d: cada
+    q: <NUM>
+    n: <NOUN, lemma=hora|minuto|dia|ano|mês|semana|segundo>
+- name: Indicar o meio de transporte
+  kind: skill
+  skill:
+    type: function_words
+    name: Indicar o meio de transporte
+  concepts:
+  - id: de-meio
+    text: de <meio de transporte>
+    sense: apresentar um meio de deslocamento sem artigo após um verbo de movimento
+    pattern:
+      any_of:
+      - v -[obl|nmod|obj]-> n; n -[case]-> p; v << p; p < n
+      - n -[cop|aux]-> v; n -[case]-> p; v << p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu vou de ônibus.
+      - Ela vai de carro.
+      near_misses:
+      - Eu vou ao mercado.
+      - Ele vem da escola.
+    v: <VERB|AUX, lemma=ir|vir|voltar|andar|chegar|sair>
+    p: de
+    n: <NOUN|PROPN, noun_class=vehicle>
+- name: Identificar o tipo ou conteúdo de um produto
+  kind: skill
+  skill:
+    type: function_words
+    name: Identificar o tipo ou conteúdo de um produto
+  concepts:
+  - id: tipo-de
+    text: <produto, estabelecimento ou evento> de <nome>
+    sense: caracterizar o tipo ou a finalidade de um produto, lugar de atendimento ou evento com de antes de um nome sem artigo
+    pattern:
+      any_of:
+      - h -[nmod]-> n; n -[case]-> p; h < p; p < n; ! n -[det]-> _
+      - h -[nmod]-> t; t -[case]-> p; h < p; p < t; ! t -[det]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - É um pão de queijo?
+      - Onde fica a loja de roupas?
+      - Eu gosto de sorvete de chocolate.
+      near_misses:
+      - Quero um copo com água.
+      - O copo da Ana caiu.
+      - Um pouco de água, por favor.
+      - Quero um copo de água.
+      - A casa de Pedro é bonita.
+    h: <NOUN, noun_class=product|facility|event>
+    p: de
+    n: <NOUN>
+    t: <PROPN, noun_class=vehicle>
+  - id: medida-de
+    text: <medida ou recipiente> de <conteúdo>
+    sense: usar de para indicar o que está sendo medido ou servido
+    pattern: n -[nmod]-> c; c -[case]-> p; n < p; p < c; ! c -[det]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - Quero um quilo de arroz.
+      - Tem dois litros de água?
+      near_misses:
+      - O quilo custa dez reais.
+      - Ela trouxe duas garrafas.
+      - Comprei um copo para o café.
+      - Vou de ônibus.
+      - Uma garrafa de vidro.
+      - Uma colher de sopa.
+    n: <NOUN, noun_class=measure>
+    c: <NOUN, lemma!=vidro|metal|plástico|pau|sopa>
+    p: de
+- name: Localizar um ponto por uma referência
+  kind: skill
+  skill:
+    type: function_words
+    name: Localizar um ponto por uma referência
   concepts:
   - id: perto-de
     text: perto de <lugar>
@@ -844,348 +887,6 @@ concept_sets:
     d: longe
     p: <ADP, surface=de|do|da|dos|das>
     n: <NOUN|PROPN>
-- name: Combinar em com demonstrativos
-  kind: skill
-  skill:
-    type: function_words
-    name: Combinar em com demonstrativos
-  concepts:
-  - id: nessa-n
-    text: nessa <nome feminino>
-    sense: combinar em e essa diante de um nome feminino singular retomado na conversa
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela trabalha nessa região.
-      - Ele mora nessa casa.
-      near_misses:
-      - Ela trabalha na escola.
-      - Ele mora nesse bairro.
-    p: nessa
-    n: <NOUN, Gender=Fem, Number=Sing>
-  - id: nesta-n
-    text: nesta <nome feminino>
-    sense: combinar em e esta diante de um nome feminino singular com referência ao presente ou a algo próximo
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Tem aula nesta sexta-feira.
-      - O banco abre nesta semana.
-      near_misses:
-      - Tem aula na sexta-feira.
-      - Trabalho neste bairro.
-    p: nesta
-    n: <NOUN, Gender=Fem, Number=Sing>
-  - id: neste-n
-    text: neste <nome masculino>
-    sense: combinar em e este diante de um nome masculino singular com referência ao presente ou a algo próximo
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela chega neste sábado.
-      - O médico trabalha neste hospital.
-      near_misses:
-      - A aula é no sábado.
-      - O médico trabalha nessa clínica.
-    p: neste
-    n: <NOUN, Gender=Masc, Number=Sing>
-  - id: nesse-n
-    text: nesse <nome masculino>
-    sense: combinar em e esse diante de um nome masculino singular retomado na conversa
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ele chegou nesse horário.
-      - Ela trabalha nesse bairro.
-      near_misses:
-      - Ele mora no centro.
-      - Ela trabalha nesta loja.
-    p: nesse
-    n: <NOUN, Gender=Masc, Number=Sing>
-  - id: naquele-n
-    text: naquele <nome masculino>
-    sense: unir em e aquele diante de um nome masculino singular para retomar algo afastado ou já mencionado
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu trabalhava naquele bairro.
-      - Ela morava naquele prédio.
-      near_misses:
-      - Eu moro nesse bairro.
-      - Ela mora naquela rua.
-      - Eu trabalhava naquele rua.
-      - Aquele bairro mudou.
-    p: naquele
-    n: <NOUN, Gender=Masc, Number=Sing>
-  - id: naquela-n
-    text: naquela <nome feminino>
-    sense: unir em e aquela diante de um nome feminino singular com referência a algo afastado ou já mencionado
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela morava naquela rua.
-      - Eu estudava naquela escola.
-      near_misses:
-      - Eu moro naquela bairro.
-      - Eu estudo nessa escola.
-      - Aquela rua mudou.
-      - Ele morava naquele prédio.
-    p: naquela
-    n: <NOUN, Gender=Fem, Number=Sing>
-- name: Indicar o prazo para uma ação
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o prazo para uma ação
-  concepts:
-  - id: ate-data
-    text: <ação> até <dia>
-    sense: marcar com até o último dia disponível para uma ação como confirmar, pagar ou entregar
-    pattern: v -[advmod|obl]-> n; n -[case]-> p; v < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Tenho que responder até amanhã.
-      - Ela pode confirmar até sexta-feira.
-      near_misses:
-      - Ela vai até a escola.
-      - Ela vai confirmar amanhã.
-      - Ela pode trabalhar até sábado.
-    v: <VERB, lemma=responder|confirmar|entregar|pagar|mandar|enviar|devolver|avisar|decidir|terminar>
-    p: até
-    n: <ADV|NOUN, surface=hoje|amanhã|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira|sábado|domingo>
-- name: Ordenar duas ações com antes de
-  kind: skill
-  skill:
-    type: function_words
-    name: Ordenar duas ações com antes de
-  concepts:
-  - id: antes-inf
-    text: antes de <infinitivo>
-    sense: ligar antes ao infinitivo com de, indicando a ação posterior
-    pattern:
-      any_of:
-      - i -[mark]-> a; a -[fixed]-> p; a < p; p < i
-      - i -[mark]-> a; i -[mark]-> p; a < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Vou estudar antes de viajar.
-      - Eu tenho que comer antes de sair.
-      near_misses:
-      - Vou dormir depois de comer.
-      - Vou estudar antes da viagem.
-    a: antes
-    p: de
-    i: <VERB, VerbForm=Inf>
-- name: Ordenar duas ações com depois de
-  kind: skill
-  skill:
-    type: function_words
-    name: Ordenar duas ações com depois de
-  concepts:
-  - id: depois-inf
-    text: depois de <infinitivo>
-    sense: ligar depois ao infinitivo com de, indicando a ação anterior
-    pattern:
-      any_of:
-      - i -[mark]-> a; a -[fixed]-> p; a < p; p < i
-      - i -[mark]-> a; i -[mark]-> p; a < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu vou para casa depois de comer.
-      - Vou descansar depois de trabalhar.
-      near_misses:
-      - Vou comer antes de sair.
-      - Eu vou para casa depois da aula.
-    a: depois
-    p: de
-    i: <VERB, VerbForm=Inf>
-- name: Marcar o início de uma atividade
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar o início de uma atividade
-  concepts:
-  - id: comecar-a
-    text: começar a <infinitivo>
-    sense: introduzir com a a ação iniciada
-    pattern: v -[xcomp]-> i; i -[mark]-> p; v < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Ele começou a estudar hoje.
-      - Ela começou a trabalhar.
-      near_misses:
-      - Ela começou a aula.
-      - Ela voltou a trabalhar.
-      - Ela começou cedo.
-    v: <VERB, lemma=começar>
-    p: a
-    i: <VERB, VerbForm=Inf>
-- name: Marcar a retomada de uma atividade
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar a retomada de uma atividade
-  concepts:
-  - id: voltar-a
-    text: voltar a <infinitivo>
-    sense: ligar voltar ao infinitivo com a para retomar uma atividade
-    pattern: v -[xcomp]-> i; i -[mark]-> p; v < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu voltei a estudar.
-      - Ela voltou a trabalhar.
-      near_misses:
-      - Ela voltou ao trabalho.
-      - Ela começou a trabalhar.
-      - Eu voltei para casa.
-    v: <VERB, lemma=voltar>
-    p: a
-    i: <VERB, VerbForm=Inf>
-- name: Indicar que uma atividade cessou
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar que uma atividade cessou
-  concepts:
-  - id: parar-de
-    text: parar de <infinitivo>
-    sense: usar de ao ligar parar à ação que deixou de acontecer
-    pattern: v -[xcomp]-> i; i -[mark]-> p; v < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela parou de trabalhar.
-      - Ele parou de estudar.
-      near_misses:
-      - Ele parou na escola.
-      - Ele gosta de estudar.
-      - Ele voltou a estudar.
-    v: <VERB, lemma=parar>
-    p: de
-    i: <VERB, VerbForm=Inf>
-- name: Dizer com que intervalo algo se repete
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer com que intervalo algo se repete
-  concepts:
-  - id: a-cada
-    text: a cada <quantidade de tempo>
-    sense: usar a antes de cada para indicar o intervalo regular de repetição
-    pattern: n -[case]-> p; n -[det]-> d; n -[nummod]-> q; p < d; d < q; q < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Tem ônibus a cada dez minutos.
-      - Um comprimido a cada seis horas.
-      near_misses:
-      - O ônibus sai em dez minutos.
-      - Cada aluno tem dois livros.
-      - Todos os dias.
-    p: a
-    d: cada
-    q: <NUM>
-    n: <NOUN, lemma=hora|minuto|dia|ano|mês|semana|segundo>
-- name: Contrair por com artigo definido
-  kind: skill
-  skill:
-    type: function_words
-    name: Contrair por com artigo definido
-  concepts:
-  - id: pelo
-    text: pelo <nome masculino>
-    sense: usar pelo para unir por e o antes de nome masculino singular
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Vou pelo parque.
-      - Ele passou pelo centro.
-      near_misses:
-      - Vou pela praça.
-      - Vou ao mercado.
-      - Pelo menos dois alunos vieram.
-    n: <NOUN, Number=Sing, Gender=Masc>
-    p: pelo
-  - id: pela
-    text: pela <nome feminino>
-    sense: usar pela para unir por e a antes de nome feminino singular
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - A gente passa pela praça.
-      - Ele entrou pela porta da frente.
-      near_misses:
-      - Vou pelo parque.
-      - Vou à praia.
-      - Elas andam pelas ruas.
-    n: <NOUN, Number=Sing, Gender=Fem>
-    p: pela
-  - id: pelos
-    text: pelos <nome masculino plural>
-    sense: usar pelos para unir por e os diante de nome masculino plural
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Passamos pelos bairros do sul.
-      - Eles passeiam pelos parques.
-      near_misses:
-      - Ando pelas ruas.
-      - Vou pelo parque.
-      - Eu gosto dos parques.
-    n: <NOUN, Number=Plur, Gender=Masc>
-    p: pelos
-  - id: pelas
-    text: pelas <nome feminino plural>
-    sense: usar pelas para unir por e as diante de nome feminino plural
-    pattern: n -[case]-> p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu ando pelas ruas do centro.
-      - Passamos pelas lojas.
-      near_misses:
-      - Ando pela praça.
-      - Ele passa pelos parques.
-      - Ela mora nas ilhas.
-    n: <NOUN, Number=Plur, Gender=Fem>
-    p: pelas
-- name: Indicar a posição atrás de um ponto
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar a posição atrás de um ponto
-  concepts:
   - id: atras-de
     text: atrás de <lugar>
     sense: ligar atrás ao ponto de referência usando de ou sua contração
@@ -1202,12 +903,6 @@ concept_sets:
     h: atrás
     n: <NOUN|PROPN>
     p: <ADP, surface=de|do|da|dos|das>
-- name: Localizar em frente a um ponto
-  kind: skill
-  skill:
-    type: function_words
-    name: Localizar em frente a um ponto
-  concepts:
   - id: em-frente-a
     text: em frente a <lugar>
     sense: unir em frente ao ponto de referência com a ou sua contração com o artigo
@@ -1230,66 +925,20 @@ concept_sets:
     n: <NOUN|PROPN>
     p: <ADP, surface=a|ao|à|aos|às>
     v: <VERB, lemma=ficar|estar|morar|parar>
-- name: Indicar a distância com a
+- name: Distinguir partida e chegada
   kind: skill
   skill:
     type: function_words
-    name: Indicar a distância com a
-  concepts:
-  - id: distancia-a
-    text: a <medida de distância>
-    sense: usar a antes de quantidade e unidade de medida para localizar um ponto
-    pattern:
-      any_of:
-      - n -[case]-> p; n -[nummod]-> q; p < q; q < n
-      - n -[case]-> p; n -[det]-> u; p < u; u < n
-    practice:
-    - p
-    examples:
-      matches:
-      - A escola fica a dois quarteirões daqui.
-      - A praia fica a sete quilômetros do centro.
-      near_misses:
-      - O ônibus sai às duas.
-      - Andei dois quilômetros.
-      - A viagem dura duas horas.
-      - Paradas a cada quilômetro.
-    p: a
-    q: <NUM>
-    n: <NOUN, lemma=metro|quilômetro|quarteirão>
-    u: <DET, surface=um>
-- name: Ligar uma ação à ocasião em que ocorre
-  kind: skill
-  skill:
-    type: function_words
-    name: Ligar uma ação à ocasião em que ocorre
-  concepts:
-  - id: ao-inf
-    text: ao <infinitivo>
-    sense: indicar o momento de uma ação com ao e o infinitivo, comum em instruções escritas
-    pattern: i -[mark|case]-> p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Ao entrar, pegue uma senha.
-      - Ao chegar, entre na sala.
-      near_misses:
-      - Vou ao mercado.
-      - Depois de entrar, fale com a Ana.
-      - Eu quero entrar.
-    i: <VERB, VerbForm=Inf>
-    p: ao
-- name: Marcar o ponto de saída
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar o ponto de saída
+    name: Distinguir partida e chegada
   concepts:
   - id: sair-de
     text: sair de <lugar>
     sense: indicar a origem do deslocamento com de ou sua contração depois de sair
-    pattern: v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p << n
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; v < p; p << n; ! n -[case]-> <ADP, surface=de>
+      - v -[obl]-> z; z -[case]-> p; v < p; p < z
+      - v -[obl]-> c; c -[case]-> p; v < p; p < c
     practice:
     - p
     examples:
@@ -1301,18 +950,14 @@ concept_sets:
       - Ela chegou em casa.
       - Ela saiu às cinco.
     v: <VERB, lemma=sair>
-    n: <NOUN, lemma=casa|escola|hotel|estação|cidade|loja|escritório|fábrica|trabalho|hospital|aeroporto|prédio|mercado|teatro|cinema|parque>
+    n: <NOUN>
     p: <ADP, surface=de|do|da|dos|das>
-- name: Indicar o destino com chegar em
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o destino com chegar em
-  concepts:
+    c: <NOUN, lemma=casa>
+    z: <PROPN>
   - id: chegar-em
     text: chegar em <lugar>
     sense: usar em e suas contrações na fala cotidiana para marcar o local de chegada
-    pattern: v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p << n
+    pattern: v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p << n; ! n -[nummod]-> _
     practice:
     - p
     examples:
@@ -1324,502 +969,193 @@ concept_sets:
       - Ele chegou à escola.
       - Ela chegou em dez minutos.
     v: <VERB, lemma=chegar>
-    n: <NOUN, lemma=casa|escola|hotel|estação|cidade|loja|escritório|fábrica|trabalho|hospital|aeroporto|prédio|mercado|teatro|cinema|parque>
+    n: <NOUN|PROPN, lemma!=minuto|hora|segundo|dia|semana|mês|ano>
     p: <ADP, surface=em|no|na|nos|nas>
-- name: Ligar uma comparação com do que
+  - id: chegar-a
+    text: chegar a <lugar>
+    sense: marcar o local de chegada com a e artigo na linguagem monitorada
+    pattern: v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p << n; ! n -[nummod]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - O avião chegou ao aeroporto.
+      - Ela chega à estação cedo.
+      near_misses:
+      - Ele chegou na escola.
+      - O avião chegou às três.
+      - Ele voltou ao aeroporto.
+      - Cheguei a tempo.
+    v: <VERB, lemma=chegar>
+    n: <NOUN|PROPN, lemma!=manhã|tarde|noite|hora|tempo|conclusão>
+    p: <ADP, surface=ao|à|aos|às>
+- name: Escolher a preposição conforme a direção
   kind: skill
   skill:
     type: function_words
-    name: Ligar uma comparação com do que
+    name: Escolher a preposição conforme a direção
   concepts:
-  - id: do-que
-    text: mais ou menos <adjetivo> do que <referência>
-    sense: empregar do que após um adjetivo modificado por mais ou menos, inclusive diante de nome feminino
-    pattern: a -[advmod]-> m; a -[obl|ccomp|advcl|nmod]-> n; n -[mark|case]-> d; d -[fixed]-> q; m < a; a < d; d < q; q << n
+  - id: entrar-em
+    text: entrar em <lugar ou sistema>
+    sense: introduzir com em ou uma contração de em o lugar ou sistema em que se entra
+    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - Pode entrar na sala?
+      - Quero entrar no grupo.
+      near_misses:
+      - Quero sair da sala.
+      - Ela vai entrar hoje.
+      - Posso entrar com você?
+      - Pode ir para a sala?
+      - A porta fica na sala.
+    v: <VERB, lemma=entrar>
+    p: <ADP, surface=em|no|na|nos|nas|num|numa>
+    n: <NOUN>
+  - id: rumo-a
+    text: rumo a <destino>
+    sense: indicar o destino de um movimento com a após rumo, combinando a com o artigo do lugar
+    pattern:
+      any_of:
+      - h -[obl|nmod]-> n; n -[case]-> d; h < d; d << n
+      - v -[obj|obl|advmod]-> h; v -[obl]-> n; n -[case]-> d; h < d; d << n
     practice:
     - d
-    - q
     examples:
       matches:
-      - O trem é mais barato do que o carro.
-      - O hotel é menos caro do que a pousada.
-      - Esse carro é mais caro do que o outro.
-      - A viagem é mais longa do que o curso.
-      - Este curso é menos difícil do que o outro.
-      - O curso é menos caro do que a viagem.
+      - Seguimos rumo ao centro.
+      - Siga rumo à praia.
       near_misses:
-      - O hotel é mais barato que a pousada.
-      - O preço do carro é alto.
-      - Não gostei do que ele disse.
-      - O curso custa mais do que a viagem.
-      - Este curso é menos difícil que o outro.
-      - O curso é mais caro do que eu pensava.
-    a: <ADJ>
-    m: <ADV, surface=mais|menos>
-    n: <NOUN|PROPN|PRON|ADJ>
-    d: do
-    q: que
-- name: Usar que após um comparativo sem mais
-  kind: skill
-  skill:
-    type: function_words
-    name: Usar que após um comparativo sem mais
-  concepts:
-  - id: irregular-que
-    text: <melhor, pior, maior ou menor> que <referência>
-    sense: ligar diretamente um comparativo irregular à opção usada como referência
-    pattern: a -[obl|ccomp|advcl]-> n; n -[mark|case]-> q; a < q; q << n
-    practice:
-    - q
-    examples:
-      matches:
-      - O ônibus é melhor que o carro.
-      - O quarto é menor que a sala.
-      near_misses:
-      - O quarto é pequeno.
-      - O café é mais caro que o suco.
-      - Acho que o hotel é melhor.
-      - O ônibus é muito melhor.
-    a: <ADJ, surface=melhor|pior|maior|menor|melhores|piores|maiores|menores>
-    n: <NOUN|PROPN|PRON>
-    q: que
-- name: Marcar semelhança com igual a
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar semelhança com igual a
-  concepts:
-  - id: igual-a
-    text: igual a <referência>
-    sense: usar a ou a sua contração com artigo após igual
-    pattern:
-      any_of:
-      - a -[obl|nmod|obj]-> n; n -[case]-> p; a < p; p << n
-      - a -[obl]-> p; p -[nmod|advmod]-> n; n -[case]-> d; a < p; p < d; d << n
-    practice:
-    - p
-    examples:
-      matches:
-      - O aluguel é igual ao salário.
-      - A casa é igual à escola.
-      near_misses:
-      - Os preços são iguais.
-      - O preço é parecido com o outro.
-      - Ele vai ao banco.
-    a: <ADJ, lemma=igual>
-    p: <ADP|PRON, surface=a|ao|à|aos|às>
-    n: <NOUN|PROPN|PRON|ADV>
-    d: <ADP, surface=de|do|da|dos|das>
-- name: Marcar contraste com diferente de
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar contraste com diferente de
-  concepts:
-  - id: diferente-de
-    text: diferente de <referência>
-    sense: usar de ou a sua contração com artigo após diferente
-    pattern:
-      any_of:
-      - a -[obl|nmod|obj]-> n; n -[case]-> p; a < p; p << n
-      - a -[obl]-> p; p -[nmod|advmod]-> n; n -[case]-> d; a < p; p < d; d << n
-    practice:
-    - p
-    examples:
-      matches:
-      - O preço é diferente do total.
-      - A praia é diferente da foto.
-      near_misses:
-      - A casa é diferente.
-      - A casa é igual à escola.
-      - É uma foto da praia.
-    a: <ADJ, lemma=diferente>
-    p: <ADP|PRON, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN|PRON|ADV>
-    d: <ADP, surface=de|do|da|dos|das>
-- name: Apontar a alternativa com preferir
-  kind: skill
-  skill:
-    type: function_words
-    name: Apontar a alternativa com preferir
-  concepts:
-  - id: preferir-a
-    text: preferir <opção> a <alternativa>
-    sense: apresentar a opção preferida primeiro e introduzir a outra com a ou uma contração
-    pattern:
-      any_of:
-      - v -[obj|xcomp]-> n; v -[obl|iobj]-> m; m -[case]-> p; v << n; n < p; p << m
-      - v -[obj|xcomp]-> n; n -[nmod|obl]-> m; m -[case]-> p; v << n; n < p; p << m
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu prefiro o ônibus ao carro.
-      - Ela prefere a praia ao parque.
-      near_misses:
-      - Eu prefiro o ônibus.
-      - Eu prefiro ir ao mercado.
-      - Eu vou à escola.
-      - Eu pego o ônibus à noite.
-      - Eu prefiro o ônibus à noite.
-    v: <VERB, lemma=preferir|prefiro>
+      - O rumo da viagem mudou.
+      - O carro mudou de rumo.
+      - Seguimos para o centro.
+      - Seguimos rumo do centro.
+    h: rumo
     n: <NOUN|PROPN>
-    m: <NOUN|PROPN, lemma!=manhã|tarde|noite|madrugada|domingo|sábado|segunda-feira|hora|minuto|ano|verão|inverno>
-    p: <ADP, surface=a|ao|à|aos|às>
-- name: Apresentar um valor em dinheiro
+    d: <ADP, surface=a|ao|à|aos|às>
+    v: <VERB>
+- name: Indicar quem recebe algo
   kind: skill
   skill:
     type: function_words
-    name: Apresentar um valor em dinheiro
+    name: Indicar quem recebe algo
   concepts:
-  - id: preco-de
-    text: <pagamento ou desconto> de <quantia>
-    sense: ligar uma quantia em reais ao nome que a identifica usando de
-    pattern: n -[nmod]-> r; r -[case]-> p; r -[nummod]-> q; n < p; p < q; q < r
-    practice:
-    - p
-    examples:
-      matches:
-      - Um desconto de vinte reais.
-      - Uma parcela de cem reais.
-      near_misses:
-      - Um desconto no Pix.
-      - Paguei vinte reais.
-      - Uma viagem de dois dias.
-      - Uma conta em reais.
-    n: <NOUN, lemma=desconto|parcela|pagamento|taxa|aluguel|compra|saque|depósito|transferência|salário|valor|recarga|tarifa|estorno|cobrança>
-    p: de
-    q: <NUM>
-    r: <NOUN, lemma=real>
-  - id: preco-por
-    text: por <quantia em reais>
-    sense: indicar com por o preço de troca numa compra ou venda
+  - id: para-dest
+    text: para <destino>
+    sense: usar para ao indicar o destino de um deslocamento
     pattern:
       any_of:
-      - v -[obl]-> r; r -[case]-> p; r -[nummod]-> q; v << p; p < q; q < r
-      - v -[obj]-> n; n -[nmod]-> r; r -[case]-> p; r -[nummod]-> q; v << n; n < p; p < q; q < r
+      - v -[obl|obj]-> n; n -[case]-> p; v << p; p << n
+      - n -[aux|cop]-> v; n -[case]-> p; v << p; p << n
     practice:
     - p
     examples:
       matches:
-      - Vou comprar a camisa por trinta reais.
-      - Quero vender o livro por dez reais.
+      - Ela vai para casa.
+      - Eu vou para a escola.
       near_misses:
-      - Quero vender o carro por uma razão.
-      - Foi uma taxa de dez reais.
-      - Vou alugar a casa por dois anos.
-      - Eu troquei o livro por uma bolsa.
-      - Vou comprar uma camisa por engano.
-    v: <VERB, lemma=comprar|vender|alugar|trocar>
-    p: por
-    q: <NUM|NOUN>
-    r: <NOUN, lemma=real>
+      - Ela vem de casa.
+      - Um café para ela.
+      - Ela vai para estudar.
+      - Vou comprar um café para a Bia.
+    v: <VERB|AUX, lemma=ir|vir|voltar|viajar|sair>
+    p: para
+    n: <NOUN|PROPN>
+  - id: para-mim
+    text: <algo> é para mim
+    sense: usar mim como complemento de para quando a pessoa que fala é a destinatária
+    pattern: m -[nsubj]-> n; m -[cop]-> v; m -[case]-> p; n < v; v < p; p < m
+    practice:
+    - m
+    examples:
+      matches:
+      - A ligação é para mim?
+      - Essa mensagem é para mim?
+      near_misses:
+      - A ligação é para ela?
+      - Esse pacote é dele.
+      - Ela pediu para eu ligar.
+      - Ele veio comigo.
+      - Para mim, isso está certo.
+      - É para mim ligar?
     n: <NOUN>
-- name: Indicar a divisão de um pagamento
+    v: é
+    m: <PRON, surface=mim>
+    p: <ADP, surface=para|pra>
+- name: Ligar para alguém ou falar com alguém
   kind: skill
   skill:
     type: function_words
-    name: Indicar a divisão de um pagamento
+    name: Ligar para alguém ou falar com alguém
   concepts:
-  - id: parcelas-em
-    text: em <número de parcelas ou vezes>
-    sense: indicar com em quantas vezes a pessoa vai pagar uma compra
-    pattern: n -[case]-> p; n -[nummod]-> q; p < q; q < n
+  - id: ligar-para
+    text: ligar para <destinatário>
+    sense: introduzir por para a pessoa ou serviço que se chama por telefone
+    pattern: v -[obj|obl]-> n; n -[case]-> p; v < p; p << n
     practice:
     - p
     examples:
       matches:
-      - Posso pagar em três vezes?
-      - Vou pagar em duas parcelas.
+      - Eu vou ligar para o médico.
+      - Você pode ligar para a escola?
       near_misses:
-      - Vou pagar duas parcelas.
-      - Vou pagar em dois dias.
-      - Uma parcela de cem reais.
-    p: em
-    q: <NUM>
-    n: <NOUN, lemma=parcela|vez, Number=Plur>
-- name: Indicar a forma de pagamento
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar a forma de pagamento
-  concepts:
-  - id: forma-no
-    text: pagar no <meio de pagamento>
-    sense: usar no antes de um meio de pagamento masculino depois de pagar
-    pattern: v -[obl]-> n; n -[case]-> p; v < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Vou pagar no Pix.
-      - Quero pagar no crédito.
-      near_misses:
-      - Vou pagar no banco.
-      - Vou pagar à vista.
-      - Vou pagar com cartão.
-      - Vou trabalhar no banco.
-    v: <VERB, lemma=pagar>
-    p: 'no'
-    n: <NOUN|PROPN, surface=crédito|débito|cartão|pix>
-- name: Indicar totalidade com artigo definido
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar totalidade com artigo definido
-  concepts:
-  - id: todo-dia-inteiro
-    text: todo ou toda <artigo definido singular> <nome>
-    sense: usar artigo definido depois de todo ou toda para indicar a totalidade de uma unidade e não a repetição
+      - Eu vou ligar o rádio.
+      - Você vai para a escola?
+    v: <VERB, lemma=ligar>
+    p: para
+    n: <NOUN|PROPN|PRON>
+  - id: falar-com
+    text: falar com <pessoa>
+    sense: identificar o interlocutor de uma conversa com a preposição com
     pattern:
       any_of:
-      - n -[det]-> t; n -[det]-> d; t < d; d < n
-      - n -[det]-> t; t -[fixed]-> d; t < d; d < n
-    practice:
-    - d
-    examples:
-      matches:
-      - Trabalhei toda a manhã.
-      - Ele estudou todo o dia.
-      near_misses:
-      - Ele estuda todo dia.
-      - A escola inteira.
-      - Hoje trabalhei de manhã.
-    t: <DET, surface=todo|toda>
-    d: <DET, surface=o|a>
-    n: <NOUN, Number=Sing>
-- name: Marcar a origem de um deslocamento
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar a origem de um deslocamento
-  concepts:
-  - id: de-origem
-    text: <verbo de deslocamento> de <nome próprio>
-    sense: usar de sem artigo para marcar a cidade de partida quando o nome não leva artigo
-    pattern: v -[obl|nmod]-> n; n -[case]-> p; v < p; p < n
+      - v -[obl|obj]-> n; n -[case]-> p; v < p; p << n; n -[det]-> art
+      - v -[obl|obj]-> s; s -[case]-> p; v < p; p << s
     practice:
     - p
     examples:
       matches:
-      - Ela veio de Salvador.
-      - O trem sai de Campinas.
+      - Eu falo com a professora.
+      - Ela falou com o diretor.
       near_misses:
-      - Ela é de Recife.
-      - Ele veio do Rio.
-      - O ônibus vai para Natal.
-      - Ele veio de carro.
-    v: <VERB, lemma=vir|sair|chegar|voltar|partir>
-    p: de
-    n: <PROPN>
-- name: Indicar o lado com à
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o lado com à
-  concepts:
-  - id: lado-a
-    text: à <direita ou esquerda>
-    sense: usar à para indicar o lado em que algo fica ou para o qual se vira
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - A farmácia fica à direita.
-      - A escola fica à esquerda.
-      near_misses:
-      - Escrevo com a mão direita.
-      - Vou à escola.
-      - Fica do lado esquerdo.
-    p: à
-    n: <NOUN|ADJ, surface=direita|esquerda>
-- name: Indicar onde se sente dor
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar onde se sente dor
-  concepts:
-  - id: dor-de
-    text: dor de <parte do corpo>
-    sense: ligar dor ao nome da região que dói com de sem artigo
-    pattern: h -[nmod]-> n; n -[case]-> p; h < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu tenho dor de cabeça.
-      - Ela está com dor de barriga.
-      near_misses:
-      - Ela está com dor no braço.
-      - É uma dor forte.
-      - O remédio é para dor.
-      - Tem um copo de água.
-    h: dor
-    p: de
-    n: <NOUN, lemma=cabeça|barriga|dente|garganta|ouvido|estômago>
-  - id: dor-em
-    text: dor no, na, nos ou nas <parte do corpo>
-    sense: marcar com em e artigo a região do corpo em que se sente a dor
-    pattern: h -[nmod]-> n; n -[case]-> p; h < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela está com dor no braço.
-      - Estou com dor nas pernas.
-      near_misses:
-      - Tenho dor de cabeça.
-      - Ela está com dor no trabalho.
-      - Estou com febre.
-      - Estou com uma mancha no braço.
-    h: dor
-    p: <ADP, surface=no|na|nos|nas>
-    n: <NOUN, surface=braço|braços|cabeça|peito|corpo|costas|perna|pernas|pé|pés|joelho|joelhos|mão|mãos|dedo|dedos|pescoço|ombro|ombros|ouvido|ouvidos|barriga|garganta|tornozelo>
-- name: Indicar o período do dia com à
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o período do dia com à
-  concepts:
-  - id: a-periodo
-    text: à <tarde ou noite>
-    sense: marcar a tarde ou a noite como horário de uma atividade usando à
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela estuda à noite.
-      - A loja abre à tarde.
-      near_misses:
-      - Vou à escola.
-      - Estudo de manhã.
-      - Boa noite!
-      - Ela dorme de tarde.
-    p: à
-    n: <NOUN, lemma=noite|tarde>
-- name: Indicar o conteúdo de uma medida
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o conteúdo de uma medida
-  concepts:
-  - id: medida-de
-    text: <medida ou recipiente> de <conteúdo>
-    sense: usar de para indicar o que está sendo medido ou servido
-    pattern: n -[nmod]-> c; c -[case]-> p; n < p; p < c; ! c -[det]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - Quero um quilo de arroz.
-      - Tem dois litros de água?
-      near_misses:
-      - O quilo custa dez reais.
-      - Ela trouxe duas garrafas.
-      - Comprei um copo para o café.
-      - Vou de ônibus.
-      - Uma garrafa de vidro.
-      - Uma colher de sopa.
-    n: <NOUN, lemma=quilo|litro|metro|dúzia|copo|garrafa|pacote|colher|xícara|fatia>
-    c: <NOUN, lemma!=vidro|metal|plástico|pau|sopa>
-    p: de
-- name: Indicar o motivo de uma preocupação
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o motivo de uma preocupação
-  concepts:
-  - id: preocupado-com
-    text: preocupado com <pessoa ou situação>
-    sense: ligar o adjetivo preocupado ao motivo da preocupação usando com
-    pattern: a -[obl|nmod]-> n; n -[case]-> p; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Estou preocupado com a prova.
-      - Ela está preocupada com o irmão.
-      near_misses:
-      - Ela está com o irmão.
-      - Falei com a Ana.
-      - Estou preocupada.
-      - Estou feliz com o curso.
-    a: <ADJ, lemma=preocupado>
+      - Ele chegou com a irmã.
+      - Ela falou com calma.
+      - Eu falo de futebol.
+      - Ele falou para os alunos.
+      - Ele fala com amor.
+      - Ela fala com carinho.
+    v: <VERB, lemma=falar>
     p: com
-    n: <NOUN|PRON|PROPN>
-- name: Expressar a causa do choro
+    n: <NOUN>
+    s: <PROPN|PRON>
+    art: <DET>
+- name: Apresentar a causa com por causa de
   kind: skill
   skill:
     type: function_words
-    name: Expressar a causa do choro
+    name: Apresentar a causa com por causa de
   concepts:
-  - id: chorar-de
-    text: chorar de <sentimento ou sensação>
-    sense: usar de para introduzir a emoção ou a dor que faz a pessoa chorar
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p < n
+  - id: por-causa-de
+    text: por causa de <motivo>
+    sense: introduzir o motivo com por causa e de, simples ou contraído com o artigo do nome
+    pattern: c -[case]-> p; c -[nmod]-> m; m -[case]-> d; p < c; c < d; d << m
     practice:
-    - p
-    examples:
-      matches:
-      - Ela chora de alegria.
-      - Ele chorou de dor.
-      near_misses:
-      - Ele morreu de medo.
-      - Ela chorou de manhã.
-      - A menina chora.
-    v: <VERB, lemma=chorar>
-    p: de
-    n: <NOUN, lemma=alegria|tristeza|dor|saudade|raiva|medo>
-- name: Indicar a hora em que termina um período
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar a hora em que termina um período
-  concepts:
-  - id: ate-as
-    text: até as <hora>
-    sense: usar até com o artigo as e um número que indica a hora limite
-    pattern: n -[case]-> p; n -[det]-> d; p < d; d < n
-    practice:
-    - p
     - d
     examples:
       matches:
-      - Posso ficar até as nove?
-      - Vou ficar até as dez.
+      - Cheguei tarde por causa do ônibus.
+      - O voo atrasou por causa de uma tempestade.
       near_misses:
-      - A loja abre às nove.
-      - Até amanhã!
-      - Vai até a praia.
-      - São nove horas.
-    n: <NUM, surface=duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte>
-    p: até
-    d: as
-- name: Atribuir uma responsabilidade
-  kind: skill
-  skill:
-    type: function_words
-    name: Atribuir uma responsabilidade
-  concepts:
-  - id: responsavel-por
-    text: responsável por <tarefa>
-    sense: introduzir a tarefa pela qual alguém responde com por ou uma forma contraída com artigo
-    pattern: a -[obl|nmod]-> n; n -[case]-> p; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ele é responsável pelo projeto.
-      - A Ana é responsável pela compra.
-      near_misses:
-      - Ela é responsável.
-      - A Ana pagou pela compra.
-      - Ele entrou pelo portão.
-    a: <ADJ, lemma=responsável>
-    p: <ADP, surface=por|pelo|pela|pelos|pelas>
-    n: <NOUN>
+      - A causa do problema é a água.
+      - Cheguei tarde porque choveu.
+      - Ela chegou por volta das três.
+      - A chuva causa trânsito.
+    c: <NOUN, surface=causa>
+    p: por
+    m: <NOUN|PROPN>
+    d: <ADP, surface=da|das|do|dos|de>
 - name: Indicar o motivo de um agradecimento
   kind: skill
   skill:
@@ -1861,495 +1197,89 @@ concept_sets:
     a: <INTJ|VERB|ADJ|NOUN, surface=obrigado|obrigada>
     p: <ADP, surface=pelo|pela|pelos|pelas>
     n: <NOUN>
-- name: Indicar um presente com dar de presente
+- name: Comparar com uma referência
   kind: skill
   skill:
     type: function_words
-    name: Indicar um presente com dar de presente
+    name: Comparar com uma referência
   concepts:
-  - id: dar-presente
-    text: dar <coisa> de presente
-    sense: usar de para indicar que se deu algo como presente
-    pattern: v -[obj]-> n; n -[nmod]-> h; h -[case]-> d; v << n; n < d; d < h
+  - id: do-que
+    text: mais ou menos <adjetivo> do que <referência>
+    sense: empregar do que após um adjetivo modificado por mais ou menos, inclusive diante de nome feminino
+    pattern:
+      any_of:
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nmod]-> n; n -[mark|case]-> d; d -[fixed]-> q; m < a; a < d; d < q; q << n
+      - a -[advmod]-> m; a -[obl|nmod]-> d; d -[fixed]-> q; d -[acl:relcl|nmod|obl]-> n; m < a; a < d; d < q; q << n
     practice:
     - d
+    - q
     examples:
       matches:
-      - Eu dei um livro de presente.
-      - A gente deu uma camisa de presente.
+      - O trem é mais barato do que o carro.
+      - O hotel é menos caro do que a pousada.
+      - Esse carro é mais caro do que o outro.
+      - A viagem é mais longa do que o curso.
+      - Este curso é menos difícil do que o outro.
+      - O curso é menos caro do que a viagem.
       near_misses:
-      - Comprei um livro de história.
-      - Ele ganhou um livro de presente.
-      - Eu dei um livro para a Ana.
-    v: <VERB, lemma=dar>
-    n: <NOUN>
-    d: de
-    h: presente
-- name: Dizer com quem se fala
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer com quem se fala
-  concepts:
-  - id: falar-com
-    text: falar com <pessoa>
-    sense: identificar o interlocutor de uma conversa com a preposição com
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu falo com a professora.
-      - Ela falou com o diretor.
-      near_misses:
-      - Ele chegou com a irmã.
-      - Ela falou com calma.
-      - Eu falo de futebol.
-      - Ele falou para os alunos.
-      - Ele fala com amor.
-      - Ela fala com carinho.
-    v: <VERB, lemma=falar>
-    p: com
-    n: <PRON|PROPN|NOUN, lemma!=calma|pressa|cuidado|medo|alegria|amor|carinho|entusiasmo|jeito|respeito|cautela|certeza|clareza|raiva|dificuldade>
-- name: Indicar a quem se dá algo
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar a quem se dá algo
-  concepts:
-  - id: dar-para-alguem
-    text: dar <coisa> para <pessoa>
-    sense: indicar depois do objeto a pessoa que recebe o que é dado
+      - O hotel é mais barato que a pousada.
+      - O preço do carro é alto.
+      - Não gostei do que ele disse.
+      - O curso custa mais do que a viagem.
+      - Este curso é menos difícil que o outro.
+      - O curso é mais caro do que eu pensava.
+    a: <ADJ>
+    m: <ADV, surface=mais|menos>
+    n: <NOUN|PROPN|PRON|ADJ>
+    d: do
+    q: que
+  - id: igual-a
+    text: igual a <referência>
+    sense: usar a ou a sua contração com artigo após igual
     pattern:
       any_of:
-      - v -[obj]-> n; n -[nmod]-> r; r -[case]-> p; v << n; n < p; p << r
-      - v -[obj]-> n; v -[obl|iobj|obj]-> r; r -[case]-> p; v << n; n < p; p << r
+      - a -[obl|nmod|obj]-> n; n -[case]-> p; a < p; p << n
+      - a -[obl]-> p; p -[nmod|advmod]-> n; n -[case]-> d; a < p; p < d; d << n
     practice:
     - p
     examples:
       matches:
-      - Eu dei um livro para a Ana.
-      - Ela deu uma foto para o irmão.
+      - O aluguel é igual ao salário.
+      - A casa é igual à escola.
       near_misses:
-      - Dá para entrar?
-      - Ela recebeu uma foto do irmão.
-      - Eu comprei um livro para a Ana.
-      - Ela deu um livro de presente.
-    v: <VERB, lemma=dar>
-    n: <NOUN>
-    p: <ADP, surface=para|pra>
-    r: <PROPN|PRON|NOUN, lemma!=viagem|festa|casa|trabalho|escola>
-- name: Indicar a chegada com a
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar a chegada com a
-  concepts:
-  - id: chegar-a
-    text: chegar a <lugar>
-    sense: marcar o local de chegada com a e artigo na linguagem monitorada
-    pattern: v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - O avião chegou ao aeroporto.
-      - Ela chega à estação cedo.
-      near_misses:
-      - Ele chegou na escola.
-      - O avião chegou às três.
-      - Ele voltou ao aeroporto.
-      - Cheguei a tempo.
-    v: <VERB, lemma=chegar>
-    n: <NOUN, lemma=escola|hotel|estação|cidade|loja|escritório|fábrica|trabalho|hospital|aeroporto|prédio|mercado|teatro|cinema|parque|terminal|portão|destino|rodoviária>
-    p: <ADP, surface=ao|à|aos|às>
-- name: Perguntar pela companhia ou pelo interlocutor
-  kind: skill
-  skill:
-    type: function_words
-    name: Perguntar pela companhia ou pelo interlocutor
-  concepts:
-  - id: com-quem
-    text: com quem <sujeito> <verbo>
-    sense: pôr com antes de quem para perguntar pela companhia ou pela pessoa com quem se fala
+      - Os preços são iguais.
+      - O preço é parecido com o outro.
+      - Ele vai ao banco.
+    a: <ADJ, lemma=igual>
+    p: <ADP|PRON, surface=a|ao|à|aos|às>
+    n: <NOUN|PROPN|PRON|ADV>
+    d: <ADP, surface=de|do|da|dos|das>
+  - id: diferente-de
+    text: diferente de <referência>
+    sense: usar de ou a sua contração com artigo após diferente
     pattern:
       any_of:
-      - v -[obl]-> q; q -[case]-> p; v -[nsubj]-> s; p < q; q << s; s < v
-      - v -[obj]-> q; v -[mark]-> p; v -[nsubj]-> s; p < q; q << s; s < v
+      - a -[obl|nmod|obj]-> n; n -[case]-> p; a < p; p << n
+      - a -[obl]-> p; p -[nmod|advmod]-> n; n -[case]-> d; a < p; p < d; d << n
     practice:
     - p
     examples:
       matches:
-      - Com quem você viaja?
-      - Com quem ela trabalha?
+      - O preço é diferente do total.
+      - A praia é diferente da foto.
       near_misses:
-      - De quem ela gosta?
-      - Quem viaja com ela?
-      - Para quem você trabalha?
-      - Com o que você trabalha?
-    v: <VERB, VerbForm=Fin>
-    p: com
-    q: quem
-    s: <PRON|PROPN|NOUN>
-- name: Ligar medo ao nome do que se teme
+      - A casa é diferente.
+      - A casa é igual à escola.
+      - É uma foto da praia.
+    a: <ADJ, lemma=diferente>
+    p: <ADP|PRON, surface=de|do|da|dos|das>
+    n: <NOUN|PROPN|PRON|ADV>
+    d: <ADP, surface=de|do|da|dos|das>
+- name: Escolher entre membros de um conjunto
   kind: skill
   skill:
     type: function_words
-    name: Ligar medo ao nome do que se teme
-  concepts:
-  - id: medo-de
-    text: medo de <nome>
-    sense: ligar medo àquilo que causa a sensação com de ou uma de suas contrações
-    pattern: n -[nmod]-> t; t -[case]-> p; n < p; p << t
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu tenho medo de avião.
-      - Ele tem medo de altura.
-      near_misses:
-      - Ele está com medo.
-      - Ele gosta de avião.
-      - Foi um dia de medo.
-      - Ela tem vontade de viajar.
-    n: <NOUN, lemma=medo>
-    p: <ADP, surface=de|do|da|dos|das>
-    t: <NOUN>
-- name: Identificar a causa de uma alergia
-  kind: skill
-  skill:
-    type: function_words
-    name: Identificar a causa de uma alergia
-  concepts:
-  - id: alergia-a
-    text: ter alergia a <alimento>
-    sense: usar a antes do nome do alimento que pode causar a reação
-    pattern:
-      any_of:
-      - v -[obj]-> n; n -[nmod]-> f; f -[case]-> p; v < n; n < p; p < f
-      - v -[obj]-> n; v -[obl]-> f; f -[case]-> p; v < n; n < p; p < f
-      - v -[obj]-> n; n -[obj]-> f; f -[case]-> p; v < n; n < p; p < f
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela tem alergia a peixe.
-      - Você tem alergia a leite?
-      - Minha irmã tem alergia a peixe.
-      near_misses:
-      - Ele tem medo de peixe.
-      - Ela gosta de leite.
-      - Você tem alergia?
-      - Ela comprou o peixe.
-      - Eu tenho uma pergunta a fazer.
-    v: <VERB, lemma=ter>
-    n: alergia
-    f: <NOUN>
-    p: a
-- name: Combinar dois ingredientes
-  kind: skill
-  skill:
-    type: function_words
-    name: Combinar dois ingredientes
-  concepts:
-  - id: misturar-com
-    text: misturar <ingrediente> com <ingrediente>
-    sense: introduzir o segundo elemento da mistura com a preposição com
-    pattern:
-      any_of:
-      - v -[obj]-> n; n -[nmod]-> f; f -[case]-> p; v << n; n < p; p << f
-      - v -[obj]-> n; v -[obl]-> f; f -[case]-> p; v << n; n < p; p << f
-    practice:
-    - p
-    examples:
-      matches:
-      - Agora misture o leite com a farinha.
-      - Ela misturou o leite com a farinha.
-      near_misses:
-      - Quero café com leite.
-      - Ela tomou café com a irmã.
-      - Misture o leite e a farinha.
-      - Ela gosta de sopa.
-    v: <VERB, lemma=misturar>
-    n: <NOUN>
-    p: com
-    f: <NOUN>
-- name: Dizer como se organiza uma atividade
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer como se organiza uma atividade
-  concepts:
-  - id: em-dupla
-    text: em dupla
-    sense: usar em sem artigo para indicar o trabalho com mais uma pessoa
-    pattern: v -[obl|nmod]-> n; n -[case]-> p; p < n; ! n -[det]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - Nós trabalhamos em dupla.
-      - Pode fazer o exercício em dupla?
-      near_misses:
-      - A dupla trabalha aqui.
-      - Vou chamar a dupla.
-      - Ele entrou na dupla.
-      - Vamos trabalhar em casa.
-    v: <VERB|NOUN>
-    p: em
-    n: <NOUN, Number=Sing, surface=dupla>
-- name: Qualificar a velocidade de uma ação
-  kind: skill
-  skill:
-    type: function_words
-    name: Qualificar a velocidade de uma ação
-  concepts:
-  - id: falar-rapido
-    text: <verbo> rápido
-    sense: usar rápido sem flexão ao descrever a velocidade de uma ação
-    pattern: v -[advmod|xcomp]-> d; v << d; ! v -[cop]-> _
-    practice:
-    - d
-    examples:
-      matches:
-      - Ela fala rápido.
-      - Eles falam muito rápido.
-      near_misses:
-      - O ônibus é rápido.
-      - Ela foi rápida.
-      - A resposta chegou.
-      - Eu quero um café rápido.
-    v: <VERB, lemma=falar|ler|andar|correr|bater|responder|escrever|comer>
-    d: <ADV|ADJ, surface=rápido>
-- name: Dar um horário aproximado
-  kind: skill
-  skill:
-    type: function_words
-    name: Dar um horário aproximado
-  concepts:
-  - id: por-volta-de
-    text: por volta de <hora>
-    sense: introduzir a hora aproximada com por volta e a preposição de contraída com o artigo
-    pattern: n -[case]-> p; n -[nmod]-> h; h -[case]-> d; p < n; n < d; d < h
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela saiu por volta das nove.
-      - Chegamos por volta do meio-dia.
-      near_misses:
-      - A volta das férias foi boa.
-      - Ela saiu às nove.
-      - Quero uma passagem de volta.
-      - Ela saiu por causa da chuva.
-    n: <NOUN, surface=volta>
-    p: por
-    h: <NOUN|NUM>
-    d: <ADP, surface=da|das|do>
-- name: Indicar o motivo com uma expressão nominal
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o motivo com uma expressão nominal
-  concepts:
-  - id: por-causa-de
-    text: por causa de <motivo>
-    sense: introduzir o motivo com por causa e de, simples ou contraído com o artigo do nome
-    pattern: c -[case]-> p; c -[nmod]-> m; m -[case]-> d; p < c; c < d; d << m
-    practice:
-    - d
-    examples:
-      matches:
-      - Cheguei tarde por causa do ônibus.
-      - O voo atrasou por causa de uma tempestade.
-      near_misses:
-      - A causa do problema é a água.
-      - Cheguei tarde porque choveu.
-      - Ela chegou por volta das três.
-      - A chuva causa trânsito.
-    c: <NOUN, surface=causa>
-    p: por
-    m: <NOUN|PROPN>
-    d: <ADP, surface=da|das|do|dos|de>
-- name: Indicar o alvo de um clique
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o alvo de um clique
-  concepts:
-  - id: clicar-em
-    text: clicar em <alvo>
-    sense: ligar clicar ao recurso selecionado com em ou sua contração
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu vou clicar no botão.
-      - Ela clicou na imagem.
-      near_misses:
-      - Ele clica o botão.
-      - Ele olha o botão.
-      - Vou clicar aqui.
-      - O link está no botão.
-      - Eu aperto a tecla.
-    v: <VERB, lemma=clicar>
-    n: <NOUN>
-    p: <ADP, surface=em|na|no|nas|nos>
-- name: Identificar o interlocutor numa conversa
-  kind: skill
-  skill:
-    type: function_words
-    name: Identificar o interlocutor numa conversa
-  concepts:
-  - id: conversar-com
-    text: conversar com <pessoa>
-    sense: introduzir com a pessoa ou grupo com quem se conversa
-    pattern: v -[obj|obl]-> p; p -[case]-> c; v < c; c << p
-    practice:
-    - c
-    examples:
-      matches:
-      - Eu quero conversar com a Ana.
-      - Ela conversou com a professora.
-      near_misses:
-      - Quero conversar sobre a escola.
-      - Ela caminhou com a professora.
-      - Ele conversou ontem.
-    v: <VERB, lemma=conversar>
-    p: <NOUN|PRON|PROPN>
-    c: com
-- name: Comparar o modo de fazer algo
-  kind: skill
-  skill:
-    type: function_words
-    name: Comparar o modo de fazer algo
-  concepts:
-  - id: melhor-adv
-    text: <verbo> melhor
-    sense: usar melhor para dizer que uma ação é feita de maneira mais eficaz
-    pattern:
-      any_of:
-      - v -[advmod|obj]-> m; v < m
-      - v -[advmod]-> h; h -[advmod|amod]-> m; v < m; m < h
-    practice:
-    - m
-    examples:
-      matches:
-      - Eles ouvem melhor aqui.
-      - Eu entendo melhor com a legenda.
-      - Ela dorme melhor aqui.
-      - Eles trabalham melhor de manhã.
-      - Elas ouvem melhor agora.
-      near_misses:
-      - É melhor sair agora.
-      - O filme é melhor.
-      - Ela se sente melhor.
-      - Ele trabalha muito.
-      - Acho o livro melhor.
-      - Quero comprar o melhor aqui.
-      - Eu me sinto melhor aqui.
-    v: <VERB, lemma!=sentir|ficar|estar|ser|parecer>
-    m: <ADV, surface=melhor>
-    h: <ADV, surface=aqui|ali|lá|agora|hoje|assim>
-- name: Identificar o substituto numa troca
-  kind: skill
-  skill:
-    type: function_words
-    name: Identificar o substituto numa troca
-  concepts:
-  - id: trocar-por
-    text: trocar <objeto> por <substituto>
-    sense: distinguir o item que sai do item recebido numa troca usando por
-    pattern: v -[obj]-> n; v -[obl]-> m; m -[case]-> p; v << n; n < p; p << m
-    practice:
-    - p
-    examples:
-      matches:
-      - Quero trocar o casaco por uma camisa.
-      - Posso trocar a blusa por uma saia?
-      near_misses:
-      - Vou comprar a bolsa por cem reais.
-      - Quero trocar a camisa.
-      - Posso trocar de lugar?
-      - Quero trocar a blusa com a Ana.
-    v: <VERB, lemma=trocar>
-    n: <NOUN>
-    m: <NOUN, lemma!=real|dinheiro>
-    p: por
-- name: Indicar aquilo a que se tem acesso
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar aquilo a que se tem acesso
-  concepts:
-  - id: acesso-ao
-    text: acesso ao <nome masculino>
-    sense: ligar acesso a um nome masculino definido com a contração ao
-    pattern: h -[nmod]-> n; n -[case]-> p; h < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eles têm acesso ao sistema.
-      - Tenho acesso ao grupo.
-      near_misses:
-      - Tenho acesso à escola.
-      - Eu acesso o site.
-      - Eles têm acesso no computador.
-      - O acesso do aluno está bloqueado.
-    h: <NOUN, lemma=acesso>
-    n: <NOUN, Gender=Masc, Number=Sing>
-    p: ao
-  - id: acesso-a-crase
-    text: acesso à <nome feminino>
-    sense: usar à antes do nome feminino definido que completa o sentido de acesso
-    pattern: h -[nmod]-> n; n -[case]-> p; h < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Você tem acesso à pasta?
-      - Tenho acesso à internet.
-      - Tenho acesso à aula.
-      near_misses:
-      - Eles têm acesso ao grupo.
-      - Tenho acesso a uma conta.
-      - Eu acesso a página.
-      - O acesso da aluna está bloqueado.
-    h: <NOUN, lemma=acesso>
-    n: <NOUN|PROPN, Gender=Fem, Number=Sing>
-    p: à
-- name: Indicar onde se entra
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar onde se entra
-  concepts:
-  - id: entrar-em
-    text: entrar em <lugar ou sistema>
-    sense: introduzir com em ou uma contração de em o lugar ou sistema em que se entra
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Pode entrar na sala?
-      - Quero entrar no grupo.
-      near_misses:
-      - Quero sair da sala.
-      - Ela vai entrar hoje.
-      - Posso entrar com você?
-      - Pode ir para a sala?
-      - A porta fica na sala.
-    v: <VERB, lemma=entrar>
-    p: <ADP, surface=em|no|na|nos|nas|num|numa>
-    n: <NOUN>
-- name: Perguntar qual elemento escolher de um grupo
-  kind: skill
-  skill:
-    type: function_words
-    name: Perguntar qual elemento escolher de um grupo
+    name: Escolher entre membros de um conjunto
   concepts:
   - id: qual-dos
     text: qual dos <nome masculino plural>
@@ -2387,159 +1317,184 @@ concept_sets:
     q: qual
     p: das
     n: <NOUN, Gender=Fem, Number=Plur>
-- name: Identificar quem recebe algo
+- name: Especificar a relação entre preço e unidade
   kind: skill
   skill:
     type: function_words
-    name: Identificar quem recebe algo
+    name: Especificar a relação entre preço e unidade
   concepts:
-  - id: para-mim
-    text: <algo> é para mim
-    sense: usar mim como complemento de para quando a pessoa que fala é a destinatária
-    pattern: m -[nsubj]-> n; m -[cop]-> v; m -[case]-> p; n < v; v < p; p < m
-    practice:
-    - m
-    examples:
-      matches:
-      - A ligação é para mim?
-      - Essa mensagem é para mim?
-      near_misses:
-      - A ligação é para ela?
-      - Esse pacote é dele.
-      - Ela pediu para eu ligar.
-      - Ele veio comigo.
-      - Para mim, isso está certo.
-      - É para mim ligar?
-    n: <NOUN>
-    v: é
-    m: <PRON, surface=mim>
-    p: <ADP, surface=para|pra>
-- name: Indicar o tipo de experiência de trabalho
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o tipo de experiência de trabalho
-  concepts:
-  - id: experiencia-com
-    text: experiência com <atividade ou grupo>
-    sense: usar com antes da atividade ou das pessoas com quem se tem prática
-    pattern: h -[nmod]-> n; n -[case]-> p; h < p; p << n
+  - id: preco-por
+    text: por <quantia em reais>
+    sense: indicar com por o preço de troca numa compra ou venda
+    pattern:
+      any_of:
+      - v -[obl]-> r; r -[case]-> p; r -[nummod]-> q; v << p; p < q; q < r
+      - v -[obj]-> n; n -[nmod]-> r; r -[case]-> p; r -[nummod]-> q; v << n; n < p; p < q; q < r
     practice:
     - p
     examples:
       matches:
-      - Tenho experiência com vendas.
-      - Ele tem experiência com crianças.
+      - Vou comprar a camisa por trinta reais.
+      - Quero vender o livro por dez reais.
       near_misses:
-      - Tenho experiência em loja.
-      - Quero trabalhar com crianças.
-      - Conversei com a gerente sobre a experiência.
-    h: <NOUN, lemma=experiência>
+      - Quero vender o carro por uma razão.
+      - Foi uma taxa de dez reais.
+      - Vou alugar a casa por dois anos.
+      - Eu troquei o livro por uma bolsa.
+      - Vou comprar uma camisa por engano.
+    v: <VERB, lemma=comprar|vender|alugar|trocar>
+    p: por
+    q: <NUM|NOUN>
+    r: <NOUN, lemma=real>
     n: <NOUN>
-    p: com
-- name: Dizer a função em que se trabalha
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer a função em que se trabalha
-  concepts:
-  - id: trabalhar-como
-    text: trabalhar como <profissão>
-    sense: introduzir a função de uma pessoa com como antes do nome da profissão
-    pattern: v -[xcomp|obl]-> n; n -[case]-> p; v < p; p < n; ! n -[det]-> _
+  - id: parcelas-em
+    text: em <número de parcelas ou vezes>
+    sense: indicar com em quantas vezes a pessoa vai pagar uma compra
+    pattern: n -[case]-> p; n -[nummod]-> q; p < q; q < n
     practice:
     - p
     examples:
       matches:
-      - Ela trabalha como cozinheira.
-      - Eu trabalho como vendedor.
+      - Posso pagar em três vezes?
+      - Vou pagar em duas parcelas.
       near_misses:
-      - Ela trabalha com o vendedor.
-      - Como ela trabalha?
-      - Ela é cozinheira.
-      - Ele trabalha como o irmão.
-    v: <VERB, lemma=trabalhar|trabalho>
-    n: <NOUN>
-    p: como
-- name: Dizer o que desperta interesse
+      - Vou pagar duas parcelas.
+      - Vou pagar em dois dias.
+      - Uma parcela de cem reais.
+    p: em
+    q: <NUM>
+    n: <NOUN, lemma=parcela|vez, Number=Plur>
+- name: Situar um fato antes ou depois de outro
   kind: skill
   skill:
     type: function_words
-    name: Dizer o que desperta interesse
+    name: Situar um fato antes ou depois de outro
   concepts:
-  - id: interessado-em
-    text: interessado em <nome>
-    sense: usar em ou a sua contração para indicar o que se quer conhecer ou obter
-    pattern: h -[obl|nmod]-> n; n -[case]-> p; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Estou interessado na vaga.
-      - Ela está interessada no trabalho.
-      near_misses:
-      - Estou interessado em trabalhar.
-      - Ele tem interesse no curso.
-      - Ela está preocupada com a vaga.
-    h: <ADJ|VERB, surface=interessado|interessada|interessados|interessadas>
-    n: <NOUN>
-    p: <ADP, surface=em|no|na|nos|nas>
-- name: Indicar os dias de funcionamento durante a semana
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar os dias de funcionamento durante a semana
-  concepts:
-  - id: de-dia-a-dia
-    text: de <dia da semana> a <dia da semana>
-    sense: usar a sem artigo depois de um dia introduzido apenas por de para fechar o intervalo semanal
-    pattern: n -[case]-> p; m -[case]-> q; p < n; n < q; q < m
-    practice:
-    - q
-    examples:
-      matches:
-      - Trabalho de segunda a sexta.
-      - A loja abre de terça a sábado.
-      near_misses:
-      - Eu trabalho na sexta.
-      - De segunda até sexta.
-      - A loja abre de terça e quarta.
-      - A loja abre das oito às dez.
-    n: <NOUN|ADV, surface=segunda|terça|quarta|quinta|sexta|sábado|domingo|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira>
-    p: de
-    m: <NOUN|ADV, surface=segunda|terça|quarta|quinta|sexta|sábado|domingo|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira>
-    q: a
-- name: Definir o início de um período
-  kind: skill
-  skill:
-    type: function_words
-    name: Definir o início de um período
-  concepts:
-  - id: a-partir-de
-    text: a partir de <data>
-    sense: marcar com a partir de o dia ou mês em que uma possibilidade começa
-    pattern: n -[case]-> p; p -[fixed]-> h; p -[fixed]-> d; p < h; h < d; d < n
+  - id: antes-de
+    text: antes de <nome>
+    sense: introduzir com de um ponto que ainda não se atingiu no espaço ou no tempo
+    pattern: h -[obl|nmod]-> n; n -[case]-> d; h < d; d << n
     practice:
     - d
     examples:
       matches:
-      - Posso começar a partir de abril.
-      - A turma começa a partir de amanhã.
+      - A entrada fica antes da ponte.
+      - A gente se vê antes da reunião?
       near_misses:
-      - Posso começar em abril.
-      - O trem vai partir de manhã.
-      - A partir de dez reais.
-      - Trabalho desde abril.
-    p: a
-    h: partir
-    d: de
-    n: <NOUN|ADV, surface=janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|hoje|amanhã|segunda|terça|quarta|quinta|sexta|sábado|domingo|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira>
-- name: Aproximar uma quantidade
+      - Cheguei antes.
+      - Ele saiu antes de comer.
+      - A escola fica depois da ponte.
+      - Antes eu morava aqui.
+    h: antes
+    d: <ADP, surface=de|do|da|dos|das>
+    n: <NOUN|PROPN>
+  - id: depois-de
+    text: depois de <evento>
+    sense: situar uma ação após o evento mencionado com depois e a preposição de, simples ou contraída
+    pattern: d -[obl|nmod]-> n; n -[case]-> p; d < p; p << n
+    practice:
+    - p
+    examples:
+      matches:
+      - Depois da aula eu estudo.
+      - Eu te ligo depois do trabalho.
+      near_misses:
+      - Antes da aula eu estudo.
+      - Depois eu te ligo.
+    d: depois
+    p: <ADP, surface=do|da|de|dos|das>
+    n: <NOUN>
+- name: Selecionar uma quantidade adicional
   kind: skill
   skill:
     type: function_words
-    name: Aproximar uma quantidade
+    name: Selecionar uma quantidade adicional
   concepts:
+  - id: um-mais
+    text: mais um <item masculino>
+    sense: acrescentar uma unidade de nome masculino a um pedido ou conjunto
+    pattern:
+      any_of:
+      - n -[det|nummod]-> q; q -[advmod]-> a; a < q; q < n
+      - n -[det|nummod]-> q; n -[advmod]-> a; a < q; q < n
+    practice:
+    - q
+    examples:
+      matches:
+      - Mais um café.
+      - Quero mais um livro.
+      near_misses:
+      - Mais uma água.
+      - Um café.
+    a: mais
+    q: um
+    n: <NOUN, Gender=Masc, Number=Sing>
+  - id: uma-mais
+    text: mais uma <unidade feminina>
+    sense: acrescentar uma unidade de nome feminino a um pedido ou conjunto
+    pattern:
+      any_of:
+      - n -[det|nummod]-> q; q -[advmod]-> a; a < q; q < n
+      - n -[det|nummod]-> q; n -[advmod]-> a; a < q; q < n
+    practice:
+    - q
+    examples:
+      matches:
+      - Você tem mais uma água?
+      - Eu quero mais uma fatia.
+      near_misses:
+      - Mais um café.
+      - Uma água, por favor.
+    a: mais
+    q: uma
+    n: <NOUN, Gender=Fem, Number=Sing>
+  - id: pouco-de
+    text: um pouco de <nome>
+    sense: empregar de para ligar um pouco àquilo que se mede
+    pattern:
+      any_of:
+      - u -[fixed]-> q; n -[case]-> p; u < q; q < p; p < n
+      - q -[det]-> u; n -[case]-> p; u < q; q < p; p < n
+      - u -[advmod]-> q; n -[case]-> p; u < q; q < p; p < n
+      - n -[det]-> u; n -[advmod]-> q; q -[fixed]-> p; u < q; q < p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu quero um pouco de água.
+      - Falo um pouco de português.
+      near_misses:
+      - Eu quero muita água.
+      - Eu espero um pouco.
+    u: um
+    q: pouco
+    p: de
+    n: <NOUN>
+- name: Indicar uma aproximação
+  kind: skill
+  skill:
+    type: function_words
+    name: Indicar uma aproximação
+  concepts:
+  - id: por-volta-de
+    text: por volta de <hora>
+    sense: introduzir a hora aproximada com por volta e a preposição de contraída com o artigo
+    pattern: n -[case]-> p; n -[nmod]-> h; h -[case]-> d; p < n; n < d; d < h
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela saiu por volta das nove.
+      - Chegamos por volta do meio-dia.
+      near_misses:
+      - A volta das férias foi boa.
+      - Ela saiu às nove.
+      - Quero uma passagem de volta.
+      - Ela saiu por causa da chuva.
+    n: <NOUN, surface=volta>
+    p: por
+    h: <NOUN|NUM>
+    d: <ADP, surface=da|das|do>
   - id: cerca-de
     text: cerca de <número> <unidade>
     sense: introduzir com cerca de uma quantidade aproximada antes de uma unidade de medida
@@ -2549,6 +1504,7 @@ concept_sets:
       - n -[advmod]-> a; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
       - q -[advmod]-> a; a -[fixed|dep]-> p; n -[nummod]-> q; a < p; p < q; q < n
       - q -[advmod]-> a; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
+      - h -[advmod]-> a; h -[obl|obj]-> n; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
     practice:
     - p
     examples:
@@ -2563,11 +1519,12 @@ concept_sets:
     p: de
     q: <NUM>
     n: <NOUN>
-- name: Comparar com uma quantidade limite
+    h: <VERB>
+- name: Comparar uma medida com um limite
   kind: skill
   skill:
     type: function_words
-    name: Comparar com uma quantidade limite
+    name: Comparar uma medida com um limite
   concepts:
   - id: mais-de-quantia
     text: mais de <número> <unidade>
@@ -2578,6 +1535,7 @@ concept_sets:
       - n -[advmod]-> a; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
       - q -[advmod]-> a; a -[fixed|dep]-> p; n -[nummod]-> q; a < p; p < q; q < n
       - q -[advmod]-> a; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
+      - h -[advmod]-> a; h -[obl|nmod|obj]-> n; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
     practice:
     - p
     examples:
@@ -2589,10 +1547,12 @@ concept_sets:
       - É mais caro que o ônibus.
       - Gosto mais de café.
       - Preciso de dez minutos.
+      - Gosto mais de dois livros.
     a: mais
     p: de
     q: <NUM>
     n: <NOUN>
+    h: <NOUN|VERB|ADJ, lemma!=gostar|precisar|falar|lembrar|duvidar|cuidar|depender>
   - id: menos-de-quantia
     text: menos de <número> <unidade>
     sense: indicar um valor abaixo de um número com menos de antes da medida
@@ -2602,6 +1562,7 @@ concept_sets:
       - n -[advmod]-> a; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
       - q -[advmod]-> a; a -[fixed|dep]-> p; n -[nummod]-> q; a < p; p < q; q < n
       - q -[advmod]-> a; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
+      - h -[advmod]-> a; h -[obl|nmod|obj]-> n; n -[case]-> p; n -[nummod]-> q; a < p; p < q; q < n
     practice:
     - p
     examples:
@@ -2613,1146 +1574,59 @@ concept_sets:
       - É menos caro do que o táxi.
       - Faltam dez minutos.
       - Gosto menos de café.
+      - Gosto menos de dois livros.
     a: menos
     p: de
     q: <NUM>
     n: <NOUN>
-- name: Indicar o benefício a que alguém tem direito
+    h: <NOUN|VERB|ADJ, lemma!=gostar|precisar|falar|lembrar|duvidar|cuidar|depender>
+- name: Introduzir o objeto de uma opinião
   kind: skill
   skill:
     type: function_words
-    name: Indicar o benefício a que alguém tem direito
+    name: Introduzir o objeto de uma opinião
   concepts:
-  - id: direito-ao
-    text: direito ao <nome masculino>
-    sense: ligar direito ao nome masculino definido de um benefício com ao
-    pattern:
-      any_of:
-      - n -[nmod]-> m; m -[case]-> p; n < p; p < m
-      - t -[obj]-> n; t -[obl|iobj]-> m; t < n; m -[case]-> p; n < p; p < m
+  - id: concordar-com
+    text: concordar com <referência>
+    sense: ligar concordar à proposta ou à pessoa por meio de com
+    pattern: v -[obj|obl]-> n; n -[case]-> m; v < m; m << n
     practice:
-    - p
+    - m
     examples:
       matches:
-      - Tenho direito ao desconto?
-      - Você tem direito ao transporte.
+      - Eu concordo com a proposta.
+      - Eu concordo com a Bia.
       near_misses:
-      - Tenho direito à refeição?
-      - Tenho direito a um desconto.
-      - O direito do aluno é claro.
-      - Vou ao trabalho.
-    n: <NOUN, lemma=direito>
-    m: <NOUN, Gender=Masc, Number=Sing>
-    p: ao
-    t: <VERB, lemma=ter>
-  - id: direito-a-crase
-    text: direito à <nome feminino>
-    sense: ligar direito ao nome feminino definido de um benefício com à
-    pattern:
-      any_of:
-      - n -[nmod]-> m; m -[case]-> p; n < p; p < m
-      - t -[obj]-> n; t -[obl|iobj]-> m; t < n; m -[case]-> p; n < p; p < m
-    practice:
-    - p
-    examples:
-      matches:
-      - Você tem direito à refeição?
-      - Tenho direito à passagem?
-      near_misses:
-      - Tenho direito ao transporte?
-      - Tenho direito a uma refeição.
-      - Tenho aula à noite.
-      - O direito da aluna é claro.
-    n: <NOUN, lemma=direito>
-    m: <NOUN, Gender=Fem, Number=Sing>
-    p: à
-    t: <VERB, lemma=ter>
-- name: Expressar um projeto desejado
-  kind: skill
-  skill:
-    type: function_words
-    name: Expressar um projeto desejado
-  concepts:
-  - id: sonhar-em
-    text: sonhar em <infinitivo>
-    sense: introduzir com em a ação que se deseja realizar
-    pattern: v -[xcomp|advcl]-> a; a -[mark]-> p; v < p; p < a
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela sonha em abrir uma loja.
-      - Você sonha em viajar?
-      near_misses:
-      - Ela sonha com a loja.
-      - Ela pensa em viajar.
-      - Quero abrir uma loja.
-      - Ela quer viajar.
-    v: <VERB, lemma=sonhar|sonho>
-    p: em
-    a: <VERB, VerbForm=Inf>
-- name: Indicar o motivo do orgulho
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o motivo do orgulho
-  concepts:
-  - id: orgulhoso-de
-    text: orgulhoso de <nome>
-    sense: ligar orgulhoso ao motivo com de ou a contração correspondente
-    pattern: h -[obl|nmod]-> n; n -[case]-> p; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Estou orgulhoso do resultado.
-      - Ela está orgulhosa da filha.
-      near_misses:
-      - Estou feliz com o resultado.
-      - Tenho orgulho da minha filha.
-      - O pai orgulhoso ligou.
-      - Estou cansado do curso.
-    h: <ADJ, lemma=orgulhoso>
-    n: <NOUN>
-    p: <ADP, surface=de|do|da|dos|das>
-- name: Identificar aquilo de que se procura proteção
-  kind: skill
-  skill:
-    type: function_words
-    name: Identificar aquilo de que se procura proteção
-  concepts:
-  - id: vacina-contra
-    text: vacina contra <doença>
-    sense: usar contra para identificar a doença que se quer prevenir
-    pattern: h -[nmod]-> n; n -[case]-> p; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Você quer uma vacina contra a gripe?
-      - A gente precisa de uma vacina contra a dengue.
-      near_misses:
-      - Uma vacina para a criança.
-      - Um remédio contra a gripe.
-      - O jogo contra a outra escola.
-      - A vacina da clínica.
-    h: <NOUN, lemma=vacina|vacinação>
-    p: contra
-    n: <NOUN>
-- name: Indicar em que lado fica um lugar
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar em que lado fica um lugar
-  concepts:
-  - id: lado-local
-    text: ficar do lado direito ou esquerdo
-    sense: usar do antes de lado seguido de direito ou esquerdo ao localizar um lugar
-    pattern: v -[obl]-> h; h -[case]-> p; h -[amod]-> a; v < p; p < h; h < a
-    practice:
-    - p
-    examples:
-      matches:
-      - O banco fica do lado direito.
-      - A loja fica do lado esquerdo.
-      near_misses:
-      - A loja fica ao lado do hotel.
-      - Ele está do lado direito.
-      - Fica do lado de fora.
-      - A loja fica à esquerda.
-    v: <VERB, lemma=ficar>
-    p: do
-    h: lado
-    a: <ADJ, surface=direito|esquerdo>
-- name: Situar um lugar em relação a outro no mapa
-  kind: skill
-  skill:
-    type: function_words
-    name: Situar um lugar em relação a outro no mapa
-  concepts:
-  - id: ponto-cardeal-de
-    text: a ou ao <ponto cardeal> de <referência>
-    sense: ligar uma direção do mapa ao lugar de referência com de ou a contração adequada
-    pattern: h -[case]-> a; h -[nmod]-> n; n -[case]-> p; a < h; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - A loja fica ao sul do parque.
-      - O banco fica a leste da praça.
-      near_misses:
-      - O banco fica perto da praça.
-      - A loja fica ao lado do parque.
-      - Vou para o sul.
-      - O norte do país é quente.
-    h: <NOUN, surface=norte|sul|leste|oeste>
-    a: <ADP, surface=a|ao>
-    n: <NOUN|PROPN>
-    p: <ADP, surface=de|do|da|dos|das>
-- name: Indicar semelhança
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar semelhança
-  concepts:
-  - id: parecido-com
-    text: parecido com <nome>
-    sense: ligar parecido à pessoa ou coisa que serve de referência usando com
-    pattern: a -[obl|nmod]-> n; n -[case]-> p; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - A porta é parecida com a janela.
-      - A rua é parecida com a avenida.
-      - Essa entrada é parecida com a do túnel.
-      near_misses:
-      - A rua é igual à avenida.
-      - A porta combina com a janela.
-      - A rua é parecida.
-      - A porta parece uma janela.
-    a: <ADJ|VERB, surface=parecido|parecida|parecidos|parecidas>
-    p: com
+      - Eu discordo da proposta.
+      - Eu concordo que o curso é bom.
+      - Eu concordo a proposta.
+      - Eu falei com a Bia.
+    v: <VERB, lemma=concordar>
     n: <NOUN|PROPN|PRON>
-- name: Indicar por onde se passa em relação a um obstáculo
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar por onde se passa em relação a um obstáculo
-  concepts:
-  - id: por-baixo-de
-    text: por baixo de <referência>
-    sense: usar de ou a sua contração depois de por baixo para indicar o obstáculo acima do caminho
-    pattern: h -[case]-> t; h -[obl|nmod]-> n; n -[case]-> p; t < h; h < p; p << n
+    m: com
+  - id: discordar-de
+    text: discordar de <referência>
+    sense: ligar discordar à proposta ou à pessoa por meio de de ou sua contração
+    pattern: v -[obj|obl|nmod]-> n; n -[case]-> m; v < m; m << n
     practice:
-    - p
+    - m
     examples:
       matches:
-      - Tem que passar por baixo da ponte.
-      - Pode passar por baixo do viaduto?
+      - Eu discordo da decisão.
+      - Você discorda de mim?
       near_misses:
-      - A loja fica embaixo da ponte.
-      - Vamos passar por cima do muro.
-      - A ponte fica perto do viaduto.
-      - Dá pra passar por baixo?
-    h: baixo
-    t: por
-    n: <NOUN>
-    p: <ADP, surface=de|do|da|dos|das>
-  - id: por-cima-de
-    text: por cima de <referência>
-    sense: ligar por cima ao obstáculo que fica abaixo do caminho usando de ou a sua contração
-    pattern:
-      any_of:
-      - h -[case]-> t; h -[obl|nmod]-> n; n -[case]-> p; t < h; h < p; p << n
-      - h -[case]-> t; v -[obl|advmod]-> h; v -[obl]-> n; v < t; n -[case]-> p; t < h; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Precisa passar por cima do muro?
-      - A bola passou por cima da casa.
-      near_misses:
-      - Ele passa por baixo da ponte.
-      - O livro está em cima da mesa.
-      - A sala de cima é maior.
-      - A gente pode ir por cima?
-    h: cima
-    t: por
-    n: <NOUN>
-    p: <ADP, surface=de|do|da|dos|das>
-    v: <VERB, lemma=passar|pular|andar|seguir|ir|voar>
-- name: Dar o ponto final de um percurso
-  kind: skill
-  skill:
-    type: function_words
-    name: Dar o ponto final de um percurso
-  concepts:
-  - id: ate-fim
-    text: até o fim de <lugar>
-    sense: indicar com até que é preciso percorrer um trecho inteiro
-    pattern: h -[case]-> p; h -[det]-> o; h -[nmod]-> n; n -[case]-> d; p < o; o < h; h < d; d << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Vá até o fim da rua.
-      - Vamos até o fim do corredor.
-      near_misses:
-      - Trabalho até o fim da tarde.
-      - Estou no fim da rua.
-      - Vou até a rua.
-      - Eu vou até o fim.
-    p: até
-    o: o
-    h: fim
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN, lemma=rua|corredor|estrada|avenida|ponte|fila|trilha|caminho|linha|plataforma|rampa|quadra|trecho|túnel|pista|passarela>
-- name: Orientar um deslocamento com direção
-  kind: skill
-  skill:
-    type: function_words
-    name: Orientar um deslocamento com direção
-  concepts:
-  - id: direcao-a
-    text: em direção a <lugar>
-    sense: ligar em direção ao destino com a ou sua contração
-    pattern: h -[case]-> e; h -[nmod]-> n; n -[case]-> p; e < h; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - O ônibus vai em direção ao centro.
-      - O trem segue em direção à praia.
-      near_misses:
-      - O ônibus vai para o centro.
-      - A direção da escola mudou.
-      - A direção é a mesma.
-      - O trem vai até a praia.
-    h: direção
-    e: em
-    n: <NOUN|PROPN>
-    p: <ADP, surface=a|ao|à|aos|às>
-- name: Dizer para onde se abre uma porta ou passagem
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer para onde se abre uma porta ou passagem
-  concepts:
-  - id: dar-acesso-para
-    text: <abertura> dá para <lugar>
-    sense: usar para depois de dar quando se apresenta o lugar a que uma abertura leva
-    pattern: v -[nsubj]-> s; v -[obl|iobj]-> n; n -[case]-> p; s << v; v < p; p << n; ! v -[obj]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - A saída dá para a rua.
-      - A porta dá para o corredor.
-      - A saída de emergência dá para a rua.
-      near_misses:
-      - Ela dá o livro para Maria.
-      - Dá para sair agora?
-      - A porta fica na rua.
-      - Dá para a rua?
-      - A moça da porta dá para o cliente um recibo.
-    v: <VERB, VerbForm=Fin, surface=dá|dão>
-    s: <NOUN, lemma=porta|portão|janela|saída|entrada|passagem|corredor|escada|rampa>
-    p: <ADP, surface=para|pra|pro>
-    n: <NOUN|PROPN>
-- name: Expressar a frequência de uma atividade
-  kind: skill
-  skill:
-    type: function_words
-    name: Expressar a frequência de uma atividade
-  concepts:
-  - id: vez-por
-    text: <quantidade> vez ou vezes por <período>
-    sense: ligar a contagem das ocorrências ao período de referência com por
-    pattern:
-      any_of:
-      - v -[obl]-> f; f -[det|nummod]-> q; v -[obl]-> n; n -[case]-> p; q < f; f < p; p < n
-      - n -[nmod]-> f; f -[det|nummod]-> q; v -[obl]-> n; n -[case]-> p; q < f; f < p; p < n
-      - v -[obl]-> f; f -[det|nummod]-> q; f -[nmod]-> n; n -[case]-> p; q < f; f < p; p < n
-      - v -[obl]-> q; q -[fixed]-> f; v -[obl]-> n; n -[case]-> p; q < f; f < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - O evento acontece uma vez por ano.
-      - A feira acontece uma vez por semana.
-      - Eu estudo uma vez por semana.
-      - Eu vou à feira duas vezes por semana.
-      - Eu leio uma vez por dia.
-      near_misses:
-      - O evento acontece uma vez.
-      - Ela trabalha por semana.
-      - Ele veio duas vezes no mês passado.
-      - Ele vem todos os dias.
-      - Eu vou à feira uma vez.
-      - Eu estudo duas vezes na semana.
-    v: <VERB|AUX>
-    f: <NOUN, lemma=vez>
-    q: <NUM|DET>
-    p: por
-    n: <NOUN, lemma=dia|semana|mês|ano|semestre|trimestre|hora|minuto>
-- name: Identificar a pessoa com quem se tem um vínculo
-  kind: skill
-  skill:
-    type: function_words
-    name: Identificar a pessoa com quem se tem um vínculo
-  concepts:
-  - id: casado-com
-    text: casado com <pessoa>
-    sense: ligar casado ou casada ao nome da outra pessoa com com
-    pattern: h -[obl|nmod]-> n; n -[case]-> p; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela é casada com o Rui.
-      - Ele é casado com a Ana.
-      near_misses:
-      - Ela é amiga do Rui.
-      - Ela se casou com Rui.
-      - Ela é casada.
-      - Ele vai com a Ana.
-    h: <ADJ|VERB, surface=casado|casada|casados|casadas>
+      - Eu concordo com a proposta.
+      - Eu discordo a decisão.
+      - Eu falei da proposta.
+      - Eu discordo com você.
+    v: <VERB, lemma=discordar>
     n: <NOUN|PROPN|PRON>
-    p: com
-  - id: casar-com
-    text: casar com <pessoa>
-    sense: escolher com para apresentar a outra pessoa numa união com o verbo casar
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ana se casou com Pedro.
-      - Eu me casei com a Bia.
-      near_misses:
-      - Ele é casado com a Ana.
-      - Eles se casaram em junho.
-      - Ela falou com o Rui.
-    v: <VERB, lemma=casar, VerbForm!=Part>
-    n: <NOUN|PROPN|PRON>
-    p: com
-- name: Marcar o alvo de um cuidado
+    m: <ADP, surface=de|do|da|dos|das|desse|dessa>
+- name: Atribuir uma informação a uma fonte
   kind: skill
   skill:
     type: function_words
-    name: Marcar o alvo de um cuidado
-  concepts:
-  - id: cuidar-de
-    text: cuidar de <pessoa ou coisa>
-    sense: usar de ou sua contração ao indicar quem ou o que recebe o cuidado
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela cuida dos filhos.
-      - Eu cuido da minha mãe.
-      near_misses:
-      - Cuidado com a mão!
-      - Ela gosta dos filhos.
-      - Ela cuida bem.
-      - Eu ajudo minha mãe.
-    v: <VERB, lemma=cuidar>
-    p: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN|PRON>
-  - id: tomar-conta-de
-    text: tomar conta de <pessoa ou coisa>
-    sense: ligar tomar conta ao ser ou lugar sob cuidado com de ou a sua contração
-    pattern: v -[obj]-> h; h -[nmod]-> n; n -[case]-> p; v < h; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Vou tomar conta das crianças.
-      - Você pode tomar conta da casa?
-      near_misses:
-      - Ela cuida das crianças.
-      - Vou pagar a conta da casa.
-      - Vou tomar um café.
-      - Vou tomar conta.
-    v: <VERB, lemma=tomar>
-    h: conta
-    p: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN|PRON>
-- name: Dizer em quem se confia
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer em quem se confia
-  concepts:
-  - id: confiar-em
-    text: confiar em <pessoa ou coisa>
-    sense: usar em ou a sua contração para indicar a pessoa ou coisa em que se deposita confiança
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu confio na minha irmã.
-      - Ela confia no irmão.
-      near_misses:
-      - Ela gosta do irmão.
-      - Ela fala com o irmão.
-      - Eu confio.
-      - Ela conta com o irmão.
-    v: <VERB, lemma=confiar>
-    p: <ADP, surface=em|no|na|nos|nas>
-    n: <NOUN|PROPN|PRON>
-  - id: confianca-em
-    text: confiança em <pessoa ou instituição>
-    sense: usar em após confiança ao nomear quem merece crédito
-    pattern: a -[nmod]-> n; n -[case]-> p; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela tem confiança no irmão.
-      - Tenho confiança na equipe.
-      near_misses:
-      - Tenho esperança na equipe.
-      - Ele tem a confiança da equipe.
-      - Você me dá confiança.
-      - Ela tem orgulho do irmão.
-    a: confiança
-    p: <ADP, surface=em|no|na|nos|nas>
-    n: <NOUN|PROPN|PRON>
-- name: Descrever a prática de um instrumento
-  kind: skill
-  skill:
-    type: function_words
-    name: Descrever a prática de um instrumento
-  concepts:
-  - id: tocar-instrumento-sem
-    text: tocar <instrumento sem artigo>
-    sense: omitir o artigo depois de tocar ao falar da habilidade ou da prática em geral
-    pattern: v -[obj]-> n; v < n; ! n -[det]-> _
-    practice:
-    - v
-    examples:
-      matches:
-      - Ela toca violão.
-      - Você toca piano?
-      near_misses:
-      - Ela toca o violão da irmã.
-      - Você toca a campainha?
-      - Eu ouço piano.
-      - O telefone toca.
-    v: <VERB, lemma=tocar>
-    n: <NOUN, lemma=violão|violino|guitarra|piano|flauta|saxofone|bateria|trompete|teclado|instrumento>
-- name: Dizer para qual equipe vai a torcida
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer para qual equipe vai a torcida
-  concepts:
-  - id: torcer-por
-    text: torcer por <time>
-    sense: apresentar a equipe com por, pelo ou pela ao falar de torcida
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ele torce pelo time da escola.
-      - Ela torce pela equipe da escola.
-      near_misses:
-      - Ele torce para o Brasil.
-      - Ela joga pela equipe.
-      - Ela gosta do time.
-      - Ele vai torcer.
-    v: <VERB, lemma=torcer>
-    n: <NOUN|PROPN|PRON>
-    p: <ADP, surface=por|pelo|pela|pelos|pelas>
-- name: Pedir a opinião sobre uma experiência
-  kind: skill
-  skill:
-    type: function_words
-    name: Pedir a opinião sobre uma experiência
-  concepts:
-  - id: achou-de
-    text: o que você achou de <coisa ou evento>
-    sense: introduzir com de ou sua contração o assunto de uma pergunta de opinião com achar
-    pattern: v -[obj]-> q; v -[nsubj]-> s; v -[obl|obj]-> n; n -[case]-> p; q < s; s < v; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - O que você achou do filme?
-      - O que você achou da exposição?
-      near_misses:
-      - Você achou o livro?
-      - O que você achou na rua?
-      - O que você viu na exposição?
-      - Você gostou do filme?
-    q: que
-    s: você
-    v: <VERB, lemma=achar, surface=achou|acha>
-    p: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Indicar a quantidade em milhões
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar a quantidade em milhões
-  concepts:
-  - id: milhao-de
-    text: <número> milhão ou milhões de <nome>
-    sense: ligar o número em milhões ao que se conta usando de sem artigo
-    pattern: q -[flat]-> m; q -[nmod]-> n; n -[case]-> p; q < m; m < p; p < n; ! n -[det]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - A cidade tem um milhão de habitantes.
-      - São dois milhões de pessoas.
-      near_misses:
-      - Tem mil pessoas.
-      - Há muitas pessoas.
-      - O preço é um milhão.
-      - São dois milhões pessoas.
-    q: <NUM>
-    m: <NUM|NOUN, lemma=milhão>
-    p: de
-    n: <NOUN, Number=Plur>
-- name: Dizer quanto um valor mudou
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer quanto um valor mudou
-  concepts:
-  - id: de-para-preco
-    text: de <valor anterior> para <valor novo>
-    sense: marcar com para o segundo valor de uma mudança de preço ou quantidade
-    pattern: v -[obj|obl]-> q; q -[case]-> d; q -[nmod]-> n; n -[case]-> p; v < d; d < q; q < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - O preço caiu de dez para oito reais.
-      - O preço passou de cinco para sete reais.
-      near_misses:
-      - O preço é de dez reais.
-      - O preço caiu dez por cento.
-      - A aula é de segunda a sexta.
-      - O ônibus vai de Recife para Natal.
-    v: <VERB, lemma=passar|cair|subir|aumentar|diminuir>
-    d: de
-    q: <NUM>
-    n: <NUM|NOUN>
-    p: para
-- name: Identificar a matéria de um objeto
-  kind: skill
-  skill:
-    type: function_words
-    name: Identificar a matéria de um objeto
-  concepts:
-  - id: feito-de
-    text: feito de <material>
-    sense: usar de depois de feito ou de uma forma que concorda com o objeto para indicar a matéria
-    pattern: v -[obl|nmod]-> n; n -[case]-> p; v < p; p < n; ! n -[det]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - Esse material é feito de papel.
-      - A garrafa é feita de vidro.
-      near_misses:
-      - Ela é feita no Brasil.
-      - A reunião foi feita de manhã.
-      - Comprei uma garrafa de vidro.
-      - Ela é de madeira.
-    v: <VERB|ADJ, surface=feito|feita|feitos|feitas>
-    p: de
-    n: <NOUN, lemma=papel|vidro|papelão|plástico|metal|madeira|ferro|algodão|tecido|couro|lã|ouro|prata|aço|borracha>
-- name: Dizer o que alguém ajuda a fazer
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer o que alguém ajuda a fazer
-  concepts:
-  - id: ajudar-a
-    text: ajudar a <infinitivo>
-    sense: introduzir a ação realizada com ajuda usando a antes do infinitivo
-    pattern: v -[xcomp|advcl]-> i; i -[mark]-> p; v < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Elas ajudam a limpar a sala.
-      - Vou ajudar a plantar uma árvore.
-      near_misses:
-      - Vou ajudar a professora.
-      - Vou tentar plantar uma árvore.
-      - Ele começou a escrever.
-      - Ela ajuda com a limpeza.
-    v: <VERB, lemma=ajudar>
-    p: a
-    i: <VERB, VerbForm=Inf>
-- name: Nomear a pessoa que recebe um voto
-  kind: skill
-  skill:
-    type: function_words
-    name: Nomear a pessoa que recebe um voto
-  concepts:
-  - id: votar-em
-    text: votar em <pessoa ou opção>
-    sense: escolher em ou a sua contração ao dizer quem recebe o voto
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu votei na Ana.
-      - Eles votaram no Rui.
-      near_misses:
-      - Eu votei contra a proposta.
-      - Eu votei na escola.
-      - Eles falaram com o Rui.
-      - Vou votar amanhã.
-    v: <VERB, lemma=votar>
-    p: <ADP, surface=em|no|na|nos|nas>
-    n: <PROPN|PRON>
-- name: Declarar apoio a uma proposta
-  kind: skill
-  skill:
-    type: function_words
-    name: Declarar apoio a uma proposta
-  concepts:
-  - id: a-favor-de
-    text: a favor de <ideia ou pessoa>
-    sense: ligar a favor àquilo que se apoia usando de ou sua contração
-    pattern: h -[case]-> a; h -[nmod]-> n; n -[case]-> p; a < h; h < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu sou a favor da mudança.
-      - Votamos a favor da proposta.
-      near_misses:
-      - Sou contra o aumento.
-      - Faça um favor para mim.
-      - Você pode me ajudar, por favor?
-      - O voto foi contra a proposta.
-    a: a
-    h: favor
-    p: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Declarar oposição a uma proposta
-  kind: skill
-  skill:
-    type: function_words
-    name: Declarar oposição a uma proposta
-  concepts:
-  - id: ser-contra
-    text: ser contra <ideia ou ação>
-    sense: usar contra depois de ser para indicar oposição
-    pattern: n -[cop]-> v; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Sou contra o aumento.
-      - Ela é contra a mudança.
-      near_misses:
-      - Uma vacina contra a gripe.
-      - Vamos jogar contra o time da escola.
-      - Sou a favor da mudança.
-      - Votamos contra o aumento.
-    v: <AUX, lemma=ser>
-    p: contra
-    n: <NOUN>
-- name: Nomear o que faz falta ou desperta saudade
-  kind: skill
-  skill:
-    type: function_words
-    name: Nomear o que faz falta ou desperta saudade
-  concepts:
-  - id: saudade-de
-    text: saudade de <pessoa ou lugar>
-    sense: usar de depois de saudade para identificar quem ou o que se deseja ter por perto
-    pattern: n -[nmod]-> m; m -[case]-> p; n < p; p << m
-    practice:
-    - p
-    examples:
-      matches:
-      - Tenho saudade da minha avó.
-      - Sinto saudade de casa.
-      near_misses:
-      - Tenho saudade.
-      - Sinto falta da minha avó.
-      - Tenho uma foto de casa.
-      - Ela viajou com saudade.
-    n: <NOUN, lemma=saudade>
-    p: <ADP, surface=de|do|da|dos|das>
-    m: <NOUN|PROPN|PRON>
-- name: Apresentar com quem se convive
-  kind: skill
-  skill:
-    type: function_words
-    name: Apresentar com quem se convive
-  concepts:
-  - id: conviver-com
-    text: conviver com <pessoa ou grupo>
-    sense: ligar conviver à pessoa ou ao grupo por meio de com
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela convive com a avó.
-      - Ele convive com os filhos.
-      near_misses:
-      - Ela mora com a avó.
-      - Ela convive na escola.
-      - Eles se dão bem.
-      - Ele conhece os filhos.
-    v: <VERB, lemma=conviver>
-    p: com
-    n: <NOUN|PROPN|PRON>
-- name: Explicar a origem do orgulho
-  kind: skill
-  skill:
-    type: function_words
-    name: Explicar a origem do orgulho
-  concepts:
-  - id: orgulho-de
-    text: orgulho de <pessoa ou coisa>
-    sense: introduzir com de o motivo do orgulho declarado
-    pattern: n -[nmod]-> r; r -[case]-> p; n < p; p << r
-    practice:
-    - p
-    examples:
-      matches:
-      - Tenho orgulho do meu filho.
-      - Ela tem orgulho da família.
-      near_misses:
-      - Ela está orgulhosa da família.
-      - Tenho medo do cachorro.
-      - Tenho orgulho.
-      - Tenho uma foto do meu filho.
-    n: <NOUN, lemma=orgulho>
-    p: <ADP, surface=de|do|da|dos|das>
-    r: <NOUN|PROPN|PRON>
-- name: Expressar a esperança de realizar algo
-  kind: skill
-  skill:
-    type: function_words
-    name: Expressar a esperança de realizar algo
-  concepts:
-  - id: esperanca-inf
-    text: esperança de <infinitivo>
-    sense: ligar esperança a uma ação possível do próprio sujeito por meio de de
-    pattern: n -[acl|xcomp]-> i; i -[mark]-> p; n < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Tenho esperança de voltar.
-      - Ela tem esperança de encontrar o irmão.
-      near_misses:
-      - Tenho vontade de voltar.
-      - Ela tem esperança.
-      - Preciso voltar.
-      - Tenho esperança que ele volte.
-    n: <NOUN, lemma=esperança>
-    p: de
-    i: <VERB, VerbForm=Inf>
-- name: Ligar uma reação a um fato com artigo masculino
-  kind: skill
-  skill:
-    type: function_words
-    name: Ligar uma reação a um fato com artigo masculino
-  concepts:
-  - id: reagir-ao
-    text: reagir ao <nome masculino>
-    sense: combinar a de reagir e o diante do nome do estímulo
-    pattern: v -[obl|obj|iobj]-> n; n -[case]-> p; v < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela reagiu ao convite.
-      - Ele reagiu ao susto.
-      near_misses:
-      - Ela reagiu à notícia.
-      - Ele aceitou o convite.
-      - Ele foi ao jogo.
-      - Ela reagiu ao proposta.
-    v: <VERB, lemma=reagir>
-    p: ao
-    n: <NOUN, Gender=Masc, Number=Sing>
-- name: Ligar uma reação a um fato com artigo feminino
-  kind: skill
-  skill:
-    type: function_words
-    name: Ligar uma reação a um fato com artigo feminino
-  concepts:
-  - id: reagir-a
-    text: reagir à <nome feminino>
-    sense: combinar a de reagir e o artigo feminino com crase antes do que provoca a resposta
-    pattern: v -[obl|obj|iobj]-> n; n -[case]-> p; v < p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ele reagiu à mudança.
-      - Ela reagiu à notícia.
-      near_misses:
-      - Ela reagiu ao convite.
-      - Ele voltou à escola.
-      - Ele reagiu a mudança.
-      - Ela reagiu à problema.
-    v: <VERB, lemma=reagir>
-    p: à
-    n: <NOUN, Gender=Fem, Number=Sing>
-- name: Nomear a decisão de que alguém se arrepende
-  kind: skill
-  skill:
-    type: function_words
-    name: Nomear a decisão de que alguém se arrepende
-  concepts:
-  - id: arrepender-inf
-    text: se arrepender de <infinitivo>
-    sense: ligar ao verbo pronominal a ação lamentada com de
-    pattern: v -[expl|obj|iobj]-> r; v -[xcomp|ccomp]-> i; i -[mark]-> p; r < v; v < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Ela se arrependeu de sair.
-      - Eles se arrependeram de ficar.
-      near_misses:
-      - Ela se arrependeu da viagem.
-      - Ela se arrependeu sair.
-      - Ela decidiu sair.
-      - Ele se esqueceu de ligar.
-    v: <VERB, lemma=arrepender>
-    r: se
-    p: de
-    i: <VERB, VerbForm=Inf>
-- name: Apresentar o motivo da gratidão
-  kind: skill
-  skill:
-    type: function_words
-    name: Apresentar o motivo da gratidão
-  concepts:
-  - id: grato-por
-    text: grato por <motivo>
-    sense: usar por e suas contrações para identificar a razão de estar grato
-    pattern: a -[obl|nmod]-> n; n -[case]-> p; a -[cop]-> v; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Sou grato pelo apoio.
-      - Ela é grata pela ajuda.
-      near_misses:
-      - Obrigado pela ajuda.
-      - Sou grato a você.
-      - Ela é grata.
-      - Sou responsável pelo projeto.
-    v: <AUX, lemma=ser|estar>
-    a: <ADJ|VERB, surface=grato|grata|gratos|gratas>
-    p: <ADP, surface=por|pelo|pela|pelos|pelas>
-    n: <NOUN>
-- name: Nomear o motivo do entusiasmo
-  kind: skill
-  skill:
-    type: function_words
-    name: Nomear o motivo do entusiasmo
-  concepts:
-  - id: empolgado-com
-    text: empolgado com <ideia ou evento>
-    sense: introduzir com a razão de estar empolgado
-    pattern: a -[obl|nmod]-> n; n -[case]-> p; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Estou empolgado com a viagem.
-      - Ela está empolgada com o curso.
-      near_misses:
-      - Estou preocupado com a viagem.
-      - Estou empolgado.
-      - Ela viajou com o pai.
-      - Ele está feliz com o resultado.
-    a: <ADJ|VERB, surface=empolgado|empolgada|empolgados|empolgadas>
-    p: com
-    n: <NOUN>
-- name: Combinar de com demonstrativos
-  kind: skill
-  skill:
-    type: function_words
-    name: Combinar de com demonstrativos
-  concepts:
-  - id: daquele-n
-    text: daquele <nome masculino>
-    sense: unir de e aquele ao retomar uma referência masculina singular distante ou já mencionada
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Lembro daquele dia.
-      - Tenho saudade daquele bairro.
-      near_misses:
-      - Lembro desse dia.
-      - Lembro daquela casa.
-      - Lembro daquele festa.
-      - Aquele dia foi muito bom.
-    p: daquele
-    n: <NOUN, Gender=Masc, Number=Sing>
-  - id: daquela-n
-    text: daquela <nome feminino>
-    sense: unir de e aquela na referência a um nome feminino singular afastado ou já mencionado
-    pattern: n -[case]-> p; p < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Lembro daquela escola.
-      - Tenho uma foto daquela rua.
-      near_misses:
-      - Lembro daquele prédio.
-      - Tenho uma foto dessa rua.
-      - Ela lembra daquela mês.
-      - Aquela rua mudou.
-    p: daquela
-    n: <NOUN, Gender=Fem, Number=Sing>
-- name: Dizer de que se sente falta
-  kind: skill
-  skill:
-    type: function_words
-    name: Dizer de que se sente falta
-  concepts:
-  - id: falta-de
-    text: sentir falta de <pessoa ou coisa>
-    sense: ligar falta por meio de de à pessoa ou coisa cuja ausência se sente
-    pattern: v -[obj]-> n; n -[nmod]-> m; m -[case]-> p; v < n; n < p; p << m
-    practice:
-    - p
-    examples:
-      matches:
-      - Sinto falta do meu irmão.
-      - Ela sente falta da escola.
-      near_misses:
-      - Ele sente medo da escola.
-      - Há falta de água.
-      - Eu sinto falta.
-      - Eu gosto da escola.
-    v: <VERB, lemma=sentir>
-    n: falta
-    p: <ADP, surface=de|do|da|dos|das>
-    m: <NOUN|PRON|PROPN>
-  - id: falta-inf
-    text: sentir falta de <infinitivo>
-    sense: ligar a falta que se sente a uma atividade com de seguido de infinitivo
-    pattern: v -[obj]-> n; n -[acl]-> m; m -[mark|case]-> p; v < n; n < p; p < m
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu sinto falta de conversar com a minha irmã.
-      - Ela sente falta de trabalhar aqui.
-      near_misses:
-      - Eu sinto falta da escola.
-      - Eu gosto de conversar.
-      - Eu sinto vontade de sair.
-      - Ele deixou de trabalhar.
-    v: <VERB, lemma=sentir>
-    n: falta
-    p: de
-    m: <VERB, VerbForm=Inf>
-- name: Relacionar uma pessoa a sua fama
-  kind: skill
-  skill:
-    type: function_words
-    name: Relacionar uma pessoa a sua fama
-  concepts:
-  - id: conhecido-por
-    text: conhecido por <motivo>
-    sense: especificar com por a razão de alguém ou algo ter fama
-    pattern: a -[obl|obl:agent]-> n; n -[case]-> p; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Ele é conhecido pela música.
-      - Ela ficou conhecida pelo trabalho.
-      near_misses:
-      - Ela é conhecida na cidade.
-      - Ele ficou famoso pela música.
-      - Ela passou pelo trabalho.
-      - Conheci o Pedro no curso.
-    a: <VERB|ADJ, surface=conhecido|conhecida|conhecidos|conhecidas>
-    p: <ADP, surface=por|pela|pelo|pelas|pelos>
-    n: <NOUN>
-- name: Nomear uma ação que exige coragem
-  kind: skill
-  skill:
-    type: function_words
-    name: Nomear uma ação que exige coragem
-  concepts:
-  - id: coragem-de
-    text: coragem de <infinitivo>
-    sense: indicar com de e um infinitivo a ação para a qual é preciso vencer o medo
-    pattern: a -[acl]-> v; v -[mark|case]-> p; a < p; p < v
-    practice:
-    - p
-    examples:
-      matches:
-      - Tenho coragem de falar.
-      - Ela tem coragem de trabalhar lá.
-      near_misses:
-      - Tenho vontade de falar.
-      - Ela falou com coragem.
-      - Ele tem coragem.
-      - Ela tem medo de trabalhar lá.
-    a: coragem
-    p: de
-    v: <VERB, VerbForm=Inf>
-- name: Apontar o destinatário da gratidão
-  kind: skill
-  skill:
-    type: function_words
-    name: Apontar o destinatário da gratidão
-  concepts:
-  - id: grato-a
-    text: grato a <pessoa>
-    sense: escolher a diante de quem recebe a gratidão
-    pattern: a -[obl|obj|iobj]-> n; n -[case]-> p; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Sou grato a você.
-      - Ela é grata ao irmão.
-      near_misses:
-      - Sou grato pelo apoio.
-      - Ela é grata.
-      - Falei com você.
-      - Ela é amiga do irmão.
-    a: <ADJ, surface=grato|grata|gratos|gratas>
-    p: <ADP, surface=a|ao|à|aos|às>
-    n: <NOUN|PRON|PROPN>
-- name: Abrir uma pergunta indireta sobre a causa
-  kind: skill
-  skill:
-    type: function_words
-    name: Abrir uma pergunta indireta sobre a causa
-  concepts:
-  - id: saber-por-que
-    text: saber ou entender por que <oração>
-    sense: escrever por que em duas palavras para indicar um motivo que se busca ou entende
-    pattern: v -[ccomp]-> x; x -[obl|obj|mark|advmod]-> q; q -[case]-> p; v < p; p < q; q << x
-    practice:
-    - p
-    - q
-    examples:
-      matches:
-      - Você sabe por que ela desistiu?
-      - Eu não entendi por que a aula mudou.
-      near_misses:
-      - Não sei porque ela desistiu.
-      - Por que ela saiu?
-      - Ela saiu porque estava cansada.
-      - Eu não sei se o voo atrasou.
-      - Não sei qual é a taxa.
-    v: <VERB, lemma=saber|entender, surface=sei|sabe|sabemos|saber|entendi|entende|entender>
-    p: por
-    q: que
-    x: <VERB, VerbForm=Fin>
-- name: Atribuir um relato a uma fonte
-  kind: skill
-  skill:
-    type: function_words
-    name: Atribuir um relato a uma fonte
+    name: Atribuir uma informação a uma fonte
   concepts:
   - id: segundo-nome
     text: segundo <fonte>
@@ -3772,318 +1646,11 @@ concept_sets:
     p: <ADP, surface=segundo>
     n: <NOUN|PROPN>
     v: <VERB|ADJ|AUX>
-- name: Explicitar o tema de uma dúvida
+- name: Indicar o agente da voz passiva
   kind: skill
   skill:
     type: function_words
-    name: Explicitar o tema de uma dúvida
-  concepts:
-  - id: duvida-sobre
-    text: dúvida sobre <assunto>
-    sense: apresentar depois de dúvida o tema que precisa de confirmação com sobre
-    pattern: n -[nmod]-> x; x -[case]-> p; n < p; p << x
-    practice:
-    - p
-    examples:
-      matches:
-      - Fiquei na dúvida sobre a data.
-      - Eu fiquei na dúvida sobre o horário.
-      near_misses:
-      - Eu tenho uma dúvida.
-      - Eu falei sobre a data.
-      - Não tenho dúvida de que ela vem.
-      - Eu li sobre a viagem.
-    n: <NOUN, lemma=dúvida>
-    p: sobre
-    x: <NOUN>
-- name: Indicar o motivo de uma reclamação
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o motivo de uma reclamação
-  concepts:
-  - id: reclamar-de
-    text: reclamar de <problema>
-    sense: introduzir o que motivou a queixa com de ou a forma combinada com artigo
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Eu gostaria de reclamar do atendimento.
-      - Ele decidiu reclamar da cobrança.
-      near_misses:
-      - Eu vou reclamar com o gerente.
-      - Eu preciso de ajuda.
-      - Vou fazer uma reclamação.
-      - Ela reclamou para o gerente.
-    v: <VERB, lemma=reclamar>
-    p: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN>
-- name: Atribuir a responsabilidade por uma despesa
-  kind: skill
-  skill:
-    type: function_words
-    name: Atribuir a responsabilidade por uma despesa
-  concepts:
-  - id: arcar-com
-    text: arcar com <despesa>
-    sense: usar com antes do custo que alguém deve assumir depois de arcar
-    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Os pais vão arcar com os custos.
-      - A empresa vai arcar com a despesa.
-      near_misses:
-      - Vou falar com o gerente.
-      - Quem vai pagar a conta?
-      - A empresa vai arcar os custos.
-      - Vou viajar com a família.
-    v: <VERB, lemma=arcar>
-    p: com
-    n: <NOUN>
-- name: Marcar a ação em que se insiste
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar a ação em que se insiste
-  concepts:
-  - id: insistir-em
-    text: insistir em <infinitivo>
-    sense: introduzir com em a ação que se mantém apesar da resistência
-    pattern: v -[xcomp|advcl]-> i; i -[mark]-> p; v < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - Vou insistir em falar com a empresa.
-      - Ele insistiu em pagar a conta.
-      near_misses:
-      - Vou insistir na troca.
-      - Ele começou a pagar.
-      - Vou insistir de falar com o gerente.
-      - Ela pensa em viajar.
-    v: <VERB, lemma=insistir>
-    p: em
-    i: <VERB, VerbForm=Inf>
-- name: Marcar a ação que não foi possível
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar a ação que não foi possível
-  concepts:
-  - id: impedir-de
-    text: me ou nos impediu de <infinitivo>
-    sense: introduzir com de a ação impedida quando a pessoa afetada aparece como pronome antes do verbo
-    pattern: v -[obj|iobj]-> m; v -[xcomp|advcl]-> i; i -[mark]-> p; m < v; v < p; p < i
-    practice:
-    - p
-    examples:
-      matches:
-      - O atraso me impediu de viajar.
-      - A chuva nos impediu de sair.
-      near_misses:
-      - O atraso impediu a viagem.
-      - Ele me pediu para viajar.
-      - O atraso me impediu viajar.
-      - Ela me avisou do atraso.
-    v: <VERB, lemma=impedir>
-    m: <PRON, surface=me|nos>
-    p: de
-    i: <VERB, VerbForm=Inf>
-- name: Localizar uma informação em um registro
-  kind: skill
-  skill:
-    type: function_words
-    name: Localizar uma informação em um registro
-  concepts:
-  - id: constar-em
-    text: constar em <fonte>
-    sense: indicar com em e suas contrações o documento ou a lista em que uma informação aparece
-    pattern: v -[obl]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - A assinatura consta no contrato.
-      - O nome consta na lista.
-      near_misses:
-      - O nome está na lista.
-      - Ela assinou o contrato.
-      - Não consta o nome.
-      - Vou conferir a lista.
-    v: <VERB, lemma=constar>
-    p: <ADP, surface=em|no|na|nos|nas>
-    n: <NOUN>
-- name: Medir um atraso
-  kind: skill
-  skill:
-    type: function_words
-    name: Medir um atraso
-  concepts:
-  - id: com-atraso
-    text: com <medida de tempo> de atraso
-    sense: usar com antes da duração do atraso e de antes da palavra atraso
-    pattern: v -[obl]-> n; n -[case]-> p; n -[nummod]-> q; n -[nmod]-> a; a -[case]-> d; v << p; p < q; q < n; n < d; d < a
-    practice:
-    - p
-    examples:
-      matches:
-      - Eles chegaram com duas horas de atraso.
-      - Ela chegou com vinte minutos de atraso.
-      near_misses:
-      - Eles chegaram com duas horas de antecedência.
-      - Ela chegou duas horas depois.
-      - Eles chegaram com atraso.
-      - Ele ficou com duas horas livres.
-    v: <VERB>
-    p: com
-    q: <NUM>
-    n: <NOUN, lemma=hora|minuto|dia>
-    d: de
-    a: atraso
-- name: Situar uma previsão no tempo
-  kind: skill
-  skill:
-    type: function_words
-    name: Situar uma previsão no tempo
-  concepts:
-  - id: previsto-para
-    text: previsto para <horário ou data>
-    sense: introduzir com para o momento previsto para um evento
-    pattern: a -[obl]-> n; n -[case]-> p; a < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - O pouso está previsto para as dez.
-      - As próximas aulas estão previstas para maio.
-      near_misses:
-      - O trem sai para Recife.
-      - O pouso foi adiado.
-      - O voo está previsto para Recife.
-      - As aulas estavam previstas no calendário.
-    a: <ADJ|VERB, surface=previsto|prevista|previstos|previstas>
-    p: para
-    n: <NOUN|NUM|PROPN, lemma=hora|mês|semana|ano|dia|segunda|terça|quarta|quinta|sexta|sábado|domingo|janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|uma|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze>
-- name: Reconhecer uma contribuição favorável
-  kind: skill
-  skill:
-    type: function_words
-    name: Reconhecer uma contribuição favorável
-  concepts:
-  - id: gracas-ao
-    text: graças ao <nome>
-    sense: atribuir um resultado favorável a um motivo com graças e a contração ao
-    pattern:
-      any_of:
-      - n -[case]-> q; n -[case|det]-> p; q < p; p << n
-      - q -[obl|nmod]-> n; n -[case]-> p; q < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Graças ao desconto, paguei menos.
-      - Graças ao professor, entendi a pergunta.
-      near_misses:
-      - Apesar do desconto, paguei muito.
-      - Graças à bolsa, terminei o curso.
-      - Graças o desconto, paguei menos.
-      - Vou ao banco.
-    n: <NOUN, Gender=Masc, Number=Sing>
-    q: graças
-    p: ao
-  - id: gracas-crase
-    text: graças à <nome>
-    sense: atribuir um resultado favorável a um motivo com graças e a contração à
-    pattern:
-      any_of:
-      - n -[case]-> q; n -[case|det]-> p; q < p; p << n
-      - q -[obl|nmod]-> n; n -[case]-> p; q < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Graças à bolsa, terminei o curso.
-      - Graças à sua ajuda, cheguei a tempo.
-      near_misses:
-      - Graças ao desconto, paguei menos.
-      - Por causa da bolsa, fiquei.
-      - Graças a bolsa, paguei menos.
-      - Fui à escola.
-    n: <NOUN, Gender=Fem, Number=Sing>
-    q: graças
-    p: à
-- name: Escolher a preposição ao introduzir uma referência
-  kind: skill
-  skill:
-    type: function_words
-    name: Escolher a preposição ao introduzir uma referência
-  concepts:
-  - id: relacao-a
-    text: em relação <contração> <nome>
-    sense: delimitar o assunto com em relação a e a contração adequada
-    pattern: n -[case|det]-> c; n -[nmod]-> b; b -[case]-> m; c < n; n < m; m << b
-    practice:
-    - m
-    examples:
-      matches:
-      - Em relação ao horário, prefiro a manhã.
-      - Em relação à bolsa, tenho uma dúvida.
-      near_misses:
-      - Em relação do preço, tenho uma dúvida.
-      - Em relação a isso, não sei.
-      - A respeito do curso, tenho uma dúvida.
-      - Tenho uma relação com o banco.
-    c: em
-    n: relação
-    m: <ADP, surface=ao|à|aos|às>
-    b: <NOUN|PROPN>
-  - id: respeito-de
-    text: a respeito <contração> <nome>
-    sense: introduzir o assunto da pergunta com a respeito de e artigo definido
-    pattern: n -[case|det]-> c; n -[nmod]-> b; b -[case]-> m; c < n; n < m; m << b
-    practice:
-    - m
-    examples:
-      matches:
-      - A respeito da proposta, tenho uma dúvida.
-      - A respeito do curso, preciso de uma informação.
-      near_misses:
-      - A respeito ao curso, não sei.
-      - Eu respeito a decisão.
-      - Em relação ao curso, tenho uma dúvida.
-      - A respeito disso, não sei.
-    c: a
-    n: respeito
-    m: <ADP, surface=do|da|dos|das>
-    b: <NOUN|PROPN>
-  - id: contrario-de
-    text: ao contrário <contração> <nome>
-    sense: contrastar uma pessoa ou situação com outra usando ao contrário de e artigo definido
-    pattern: n -[case|det]-> c; n -[nmod]-> b; b -[case]-> m; c < n; n < m; m << b
-    practice:
-    - m
-    examples:
-      matches:
-      - Ao contrário do irmão, ela gosta de cozinhar.
-      - Ao contrário da mãe, ela prefere ficar.
-      near_misses:
-      - Ao contrário, ele gostou.
-      - Ao lado do irmão, ela sorriu.
-      - Ao contrário ao irmão, ela foi.
-      - Ele fez o contrário.
-    c: ao
-    n: contrário
-    m: <ADP, surface=do|da|dos|das>
-    b: <NOUN|PROPN>
-- name: Identificar quem fez a ação na passiva
-  kind: skill
-  skill:
-    type: function_words
-    name: Identificar quem fez a ação na passiva
+    name: Indicar o agente da voz passiva
   concepts:
   - id: por-agente
     text: <passiva> por <agente sem artigo definido>
@@ -4107,600 +1674,32 @@ concept_sets:
     v: <VERB, VerbForm=Part>
     s: <NOUN>
     f: <AUX, lemma=ser, VerbForm=Fin>
-    n: <NOUN, lemma=aluno|aluna|funcionário|funcionária|escola|equipe|professor|professora|prefeitura|polícia|governo|gerente|secretaria|empresa|associação|clube|diretora|diretor|presidente|grupo|morador|moradora|engenheiro|engenheira|bombeiro|bombeira|médico|médica|cliente|técnico|técnica|guarda|testemunha|prefeito|prefeita|agência|conselho|organização|coordenação|jornal|motorista|comunidade|agente|artista|assistente|atendente|atleta|chefe|colega|comerciante|dentista|estudante|fiscal|intérprete|jornalista|paciente|participante|profissional|recepcionista|representante|responsável|turista|visitante|vizinho|vizinha|advogado|advogada|autor|autora|escritor|escritora|jovem|criança|família|pai|mãe|irmão|irmã|menino|menina|filha|filho|coordenador|coordenadora|vereador|vereadora|deputado|deputada|delegado|delegada|juiz|juíza|leitor|leitora|cidadão|cidadã|povo|eleitor|eleitora|voluntário|voluntária|usuário|usuária|policial|conselheiro|conselheira|enfermeiro|enfermeira|entregador|entregadora|jogador|jogadora|músico|cantora|cantor|colaborador|colaboradora|sindicato|universidade|ministério|instituto|diretoria|departamento|fabricante|produtor|produtora|vendedor|vendedora|líder|câmara|administração|estado|editora|comissão|biblioteca|hospital|banco|companhia|portaria|tribunal|diretório|time|loja|rede|cooperativa|fundação|partido|assembleia|município|setor>
+    n: <NOUN, noun_class=person|group>
     p: por
   - id: pelo-agente
-    text: <passiva> pelo <agente>
-    sense: usar pelo antes do nome masculino singular de quem foi responsável pela ação
-    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent]-> n; n -[case]-> p; v < p; p << n
+    text: <passiva> pelo/pela/pelos/pelas <agente>
+    sense: apresentar quem realizou a ação com por e o artigo de gênero e número adequados
+    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent]-> n; n -[case]-> p; v < p; p << n; p.Gender == n.Gender; p.Number == n.Number
     practice:
     - p
     examples:
       matches:
       - O aviso foi enviado pelo gerente.
-      - O curso foi aprovado pelo diretor.
+      - A escola foi fechada pela prefeitura.
+      - As entradas foram compradas pelos alunos.
+      - A pesquisa foi feita pelas estudantes.
       near_misses:
       - O pagamento foi feito pelo aplicativo.
       - O aluno passou pelo centro.
-      - A escola foi fechada pela prefeitura.
       - A conta foi paga pelo celular.
       - A sala foi pintada pelo professora.
       - O portão foi aberto pelo controle remoto.
       - O projeto foi enviado pelo correio.
       - A ponte foi fechada pelo risco de acidente.
+      - A conta foi paga por um cliente.
+      - A lista foi lida pelas meninos.
     v: <VERB, VerbForm=Part>
     s: <NOUN>
     f: <AUX, lemma=ser, VerbForm=Fin>
-    n: <NOUN, lemma=aluno|aluna|funcionário|funcionária|escola|equipe|professor|professora|prefeitura|polícia|governo|gerente|secretaria|empresa|associação|clube|diretora|diretor|presidente|grupo|morador|moradora|engenheiro|engenheira|bombeiro|bombeira|médico|médica|cliente|técnico|técnica|guarda|testemunha|prefeito|prefeita|agência|conselho|organização|coordenação|jornal|motorista|comunidade|agente|artista|assistente|atendente|atleta|chefe|colega|comerciante|dentista|estudante|fiscal|intérprete|jornalista|paciente|participante|profissional|recepcionista|representante|responsável|turista|visitante|vizinho|vizinha|advogado|advogada|autor|autora|escritor|escritora|jovem|criança|família|pai|mãe|irmão|irmã|menino|menina|filha|filho|coordenador|coordenadora|vereador|vereadora|deputado|deputada|delegado|delegada|juiz|juíza|leitor|leitora|cidadão|cidadã|povo|eleitor|eleitora|voluntário|voluntária|usuário|usuária|policial|conselheiro|conselheira|enfermeiro|enfermeira|entregador|entregadora|jogador|jogadora|músico|cantora|cantor|colaborador|colaboradora|sindicato|universidade|ministério|instituto|diretoria|departamento|fabricante|produtor|produtora|vendedor|vendedora|líder|câmara|administração|estado|editora|comissão|biblioteca|hospital|banco|companhia|portaria|tribunal|diretório|time|loja|rede|cooperativa|fundação|partido|assembleia|município|setor,
-      Gender=Masc, Number=Sing>
-    p: pelo
-  - id: pela-agente
-    text: <passiva> pela <agente>
-    sense: usar pela antes do nome feminino singular de quem foi responsável pela ação
-    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - A proposta foi aprovada pela equipe.
-      - O pedido foi feito pela comerciante.
-      near_misses:
-      - A aluna passou pela praça.
-      - A entrega foi feita pelo aluno.
-      - A visita foi marcada pela manhã.
-      - A escola foi fechada pela diretor.
-      - A aula foi cancelada pela falta de alunos.
-      - A ponte foi fechada pela metade do dia.
-      - O contrato foi enviado pela internet.
-    v: <VERB, VerbForm=Part>
-    s: <NOUN>
-    f: <AUX, lemma=ser, VerbForm=Fin>
-    n: <NOUN, lemma=aluno|aluna|funcionário|funcionária|escola|equipe|professor|professora|prefeitura|polícia|governo|gerente|secretaria|empresa|associação|clube|diretora|diretor|presidente|grupo|morador|moradora|engenheiro|engenheira|bombeiro|bombeira|médico|médica|cliente|técnico|técnica|guarda|testemunha|prefeito|prefeita|agência|conselho|organização|coordenação|jornal|motorista|comunidade|agente|artista|assistente|atendente|atleta|chefe|colega|comerciante|dentista|estudante|fiscal|intérprete|jornalista|paciente|participante|profissional|recepcionista|representante|responsável|turista|visitante|vizinho|vizinha|advogado|advogada|autor|autora|escritor|escritora|jovem|criança|família|pai|mãe|irmão|irmã|menino|menina|filha|filho|coordenador|coordenadora|vereador|vereadora|deputado|deputada|delegado|delegada|juiz|juíza|leitor|leitora|cidadão|cidadã|povo|eleitor|eleitora|voluntário|voluntária|usuário|usuária|policial|conselheiro|conselheira|enfermeiro|enfermeira|entregador|entregadora|jogador|jogadora|músico|cantora|cantor|colaborador|colaboradora|sindicato|universidade|ministério|instituto|diretoria|departamento|fabricante|produtor|produtora|vendedor|vendedora|líder|câmara|administração|estado|editora|comissão|biblioteca|hospital|banco|companhia|portaria|tribunal|diretório|time|loja|rede|cooperativa|fundação|partido|assembleia|município|setor,
-      Gender=Fem, Number=Sing>
-    p: pela
-  - id: pelos-agente
-    text: <passiva> pelos <agente>
-    sense: usar pelos antes do nome masculino plural de quem foi responsável pela ação
-    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - As fotos foram tiradas pelos alunos.
-      - O pedido foi feito pelos comerciantes.
-      near_misses:
-      - A sala foi pintada por alunos.
-      - A reclamação foi feita pelo aluno.
-      - O ônibus passa pelos bairros.
-      - A sala foi pintada pelos professoras.
-      - A entrada foi feita pelos fundos.
-      - O trajeto foi feito pelos bairros mais antigos.
-    v: <VERB, VerbForm=Part>
-    s: <NOUN>
-    f: <AUX, lemma=ser, VerbForm=Fin>
-    n: <NOUN, lemma=aluno|aluna|funcionário|funcionária|escola|equipe|professor|professora|prefeitura|polícia|governo|gerente|secretaria|empresa|associação|clube|diretora|diretor|presidente|grupo|morador|moradora|engenheiro|engenheira|bombeiro|bombeira|médico|médica|cliente|técnico|técnica|guarda|testemunha|prefeito|prefeita|agência|conselho|organização|coordenação|jornal|motorista|comunidade|agente|artista|assistente|atendente|atleta|chefe|colega|comerciante|dentista|estudante|fiscal|intérprete|jornalista|paciente|participante|profissional|recepcionista|representante|responsável|turista|visitante|vizinho|vizinha|advogado|advogada|autor|autora|escritor|escritora|jovem|criança|família|pai|mãe|irmão|irmã|menino|menina|filha|filho|coordenador|coordenadora|vereador|vereadora|deputado|deputada|delegado|delegada|juiz|juíza|leitor|leitora|cidadão|cidadã|povo|eleitor|eleitora|voluntário|voluntária|usuário|usuária|policial|conselheiro|conselheira|enfermeiro|enfermeira|entregador|entregadora|jogador|jogadora|músico|cantora|cantor|colaborador|colaboradora|sindicato|universidade|ministério|instituto|diretoria|departamento|fabricante|produtor|produtora|vendedor|vendedora|líder|câmara|administração|estado|editora|comissão|biblioteca|hospital|banco|companhia|portaria|tribunal|diretório|time|loja|rede|cooperativa|fundação|partido|assembleia|município|setor,
-      Gender=Masc, Number=Plur>
-    p: pelos
-  - id: pelas-agente
-    text: <passiva> pelas <agente>
-    sense: usar pelas antes do nome feminino plural de quem foi responsável pela ação
-    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - Os documentos foram entregues pelas alunas.
-      - O pedido foi feito pelas representantes.
-      near_misses:
-      - A proposta foi aprovada pelos alunos.
-      - A proposta foi aprovada pela escola.
-      - O ônibus passa pelas lojas.
-      - A carta foi enviada pelas alunos.
-      - A chegada foi anunciada pelas oito da noite.
-      - As compras foram feitas pelas professores.
-    v: <VERB, VerbForm=Part>
-    s: <NOUN>
-    f: <AUX, lemma=ser, VerbForm=Fin>
-    n: <NOUN, lemma=aluno|aluna|funcionário|funcionária|escola|equipe|professor|professora|prefeitura|polícia|governo|gerente|secretaria|empresa|associação|clube|diretora|diretor|presidente|grupo|morador|moradora|engenheiro|engenheira|bombeiro|bombeira|médico|médica|cliente|técnico|técnica|guarda|testemunha|prefeito|prefeita|agência|conselho|organização|coordenação|jornal|motorista|comunidade|agente|artista|assistente|atendente|atleta|chefe|colega|comerciante|dentista|estudante|fiscal|intérprete|jornalista|paciente|participante|profissional|recepcionista|representante|responsável|turista|visitante|vizinho|vizinha|advogado|advogada|autor|autora|escritor|escritora|jovem|criança|família|pai|mãe|irmão|irmã|menino|menina|filha|filho|coordenador|coordenadora|vereador|vereadora|deputado|deputada|delegado|delegada|juiz|juíza|leitor|leitora|cidadão|cidadã|povo|eleitor|eleitora|voluntário|voluntária|usuário|usuária|policial|conselheiro|conselheira|enfermeiro|enfermeira|entregador|entregadora|jogador|jogadora|músico|cantora|cantor|colaborador|colaboradora|sindicato|universidade|ministério|instituto|diretoria|departamento|fabricante|produtor|produtora|vendedor|vendedora|líder|câmara|administração|estado|editora|comissão|biblioteca|hospital|banco|companhia|portaria|tribunal|diretório|time|loja|rede|cooperativa|fundação|partido|assembleia|município|setor,
-      Gender=Fem, Number=Plur>
-    p: pelas
-- name: Dar uma posição em relação a um ponto
-  kind: skill
-  skill:
-    type: function_words
-    name: Dar uma posição em relação a um ponto
-  concepts:
-  - id: lado-de
-    text: à direita ou à esquerda de <referência>
-    sense: escolher de e a forma com artigo para o marco que serve de referência após à direita ou à esquerda
-    pattern: h -[case]-> e; h -[nmod]-> n; n -[case]-> d; e < h; h < d; d << n
-    practice:
-    - d
-    examples:
-      matches:
-      - O banco fica à direita da escola.
-      - A praça fica à esquerda do mercado.
-      near_misses:
-      - Vire à esquerda.
-      - A escola fica à direita.
-      - O posto fica em frente à igreja.
-      - O banco fica à direita para a escola.
-    e: à
-    h: <NOUN|ADJ, surface=direita|esquerda>
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Localizar algo do outro lado de um limite
-  kind: skill
-  skill:
-    type: function_words
-    name: Localizar algo do outro lado de um limite
-  concepts:
-  - id: outro-lado
-    text: do outro lado de <referência>
-    sense: marcar com do a posição oposta e com de o que separa os dois lados
-    pattern: h -[case]-> e; h -[nmod]-> n; n -[case]-> d; h -[det]-> o; e < o; o < h; h < d; d << n
-    practice:
-    - e
-    - d
-    examples:
-      matches:
-      - O posto fica do outro lado da rua.
-      - O hotel fica do outro lado do rio.
-      near_misses:
-      - O posto fica ao lado da rua.
-      - O posto fica do lado da rua.
-      - Fica do outro lado.
-      - O outro lado da praça está vazio.
-    e: do
-    h: lado
-    o: outro
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Indicar para onde se segue
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar para onde se segue
-  concepts:
-  - id: rumo-a
-    text: rumo a <destino>
-    sense: indicar o destino de um movimento com a após rumo, combinando a com o artigo do lugar
-    pattern: h -[obl|nmod]-> n; n -[case]-> d; h < d; d << n
-    practice:
-    - d
-    examples:
-      matches:
-      - Seguimos rumo ao centro.
-      - Siga rumo à praia.
-      near_misses:
-      - O rumo da viagem mudou.
-      - O carro mudou de rumo.
-      - Seguimos para o centro.
-      - Seguimos rumo do centro.
-    h: rumo
-    n: <NOUN|PROPN>
-    d: <ADP, surface=a|ao|à|aos|às>
-- name: Localizar na borda de um lugar
-  kind: skill
-  skill:
-    type: function_words
-    name: Localizar na borda de um lugar
-  concepts:
-  - id: beira-de
-    text: à beira de <lugar>
-    sense: usar à antes de beira e de antes do lugar em cuja borda se está
-    pattern: h -[case]-> e; h -[nmod]-> n; n -[case]-> d; e < h; h < d; d << n
-    practice:
-    - e
-    - d
-    examples:
-      matches:
-      - Moro à beira do rio.
-      - A casa fica à beira da estrada.
-      near_misses:
-      - A casa fica na estrada.
-      - A beira da estrada está limpa.
-      - Fica à direita da estrada.
-      - O rio passa perto.
-    h: beira
-    e: à
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Situar na margem de um curso de água
-  kind: skill
-  skill:
-    type: function_words
-    name: Situar na margem de um curso de água
-  concepts:
-  - id: margem-de
-    text: na margem de <lugar>
-    sense: usar na com margem como lugar e indicar a referência com de
-    pattern: h -[case]-> e; h -[nmod]-> n; n -[case]-> d; e < h; h < d; d << n
-    practice:
-    - e
-    - d
-    examples:
-      matches:
-      - A escola fica na margem do rio.
-      - O hotel fica na margem da lagoa.
-      near_misses:
-      - O hotel fica na lagoa.
-      - A margem do rio está seca.
-      - A escola fica no centro.
-      - Ele parou na margem.
-    h: margem
-    e: na
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Marcar a extensão de um percurso
-  kind: skill
-  skill:
-    type: function_words
-    name: Marcar a extensão de um percurso
-  concepts:
-  - id: longo-de
-    text: ao longo de <referência>
-    sense: ligar a extensão expressa por ao longo à referência com de ou uma contração de de
-    pattern: h -[case]-> e; h -[nmod]-> n; n -[case]-> d; e < h; h < d; d << n
-    practice:
-    - d
-    examples:
-      matches:
-      - Caminhamos ao longo do rio.
-      - Há bancos ao longo da avenida.
-      near_misses:
-      - O caminho é longo.
-      - O trecho mais longo da rua fica aqui.
-      - A casa fica ao lado do rio.
-      - Caminhamos pelo rio.
-    h: longo
-    e: ao
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Situar em volta de uma referência
-  kind: skill
-  skill:
-    type: function_words
-    name: Situar em volta de uma referência
-  concepts:
-  - id: redor-de
-    text: ao redor de <referência>
-    sense: introduzir com de ou uma contração o ponto central após ao redor
-    pattern: h -[case]-> e; h -[nmod]-> n; n -[case]-> d; e < h; h < d; d << n
-    practice:
-    - d
-    examples:
-      matches:
-      - Há árvores ao redor da casa.
-      - Há lojas ao redor do parque.
-      near_misses:
-      - Olhe ao redor.
-      - A loja fica ao lado do parque.
-      - Há árvores perto da casa.
-      - A casa fica no parque.
-    h: redor
-    e: ao
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Indicar o ponto final de algo
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar o ponto final de algo
-  concepts:
-  - id: no-fim-de
-    text: no fim de <referência>
-    sense: usar no para situar algo no ponto final e de para identificar o percurso ou o período
-    pattern: h -[case]-> e; h -[nmod]-> n; n -[case]-> d; e < h; h < d; d << n
-    practice:
-    - e
-    - d
-    examples:
-      matches:
-      - O parque fica no fim da rua.
-      - Tem uma porta no fim do corredor.
-      near_misses:
-      - Vá até o fim do corredor.
-      - Chegou ao fim da rua.
-      - O fim do filme foi triste.
-      - Vou no começo do mês.
-    h: fim
-    e: 'no'
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Situar antes de uma referência
-  kind: skill
-  skill:
-    type: function_words
-    name: Situar antes de uma referência
-  concepts:
-  - id: antes-de
-    text: antes de <nome>
-    sense: introduzir com de um ponto que ainda não se atingiu no espaço ou no tempo
-    pattern: h -[obl|nmod]-> n; n -[case]-> d; h < d; d << n
-    practice:
-    - d
-    examples:
-      matches:
-      - A entrada fica antes da ponte.
-      - A gente se vê antes da reunião?
-      near_misses:
-      - Cheguei antes.
-      - Ele saiu antes de comer.
-      - A escola fica depois da ponte.
-      - Antes eu morava aqui.
-    h: antes
-    d: <ADP, surface=de|do|da|dos|das>
-    n: <NOUN|PROPN>
-- name: Situar pela distância a um ponto
-  kind: skill
-  skill:
-    type: function_words
-    name: Situar pela distância a um ponto
-  concepts:
-  - id: a-distancia
-    text: ficar a <medida> de <referência>
-    sense: indicar com de o ponto a partir do qual se mede a distância já introduzida por a
-    pattern: v -[obl|obj]-> n; n -[case]-> p; n -[nummod]-> q; n -[nmod]-> r; r -[case]-> d; v < p; p < q; q < n; n < d; d << r
-    practice:
-    - d
-    examples:
-      matches:
-      - A casa fica a dois quilômetros da escola.
-      - Fica a três quadras do metrô.
-      near_misses:
-      - A escola fica perto da praça.
-      - Fica a três quadras.
-      - Fica no centro.
-      - Fica três quadras depois da escola.
-    v: <VERB, lemma=ficar>
-    p: a
-    n: <NOUN, lemma=quilômetro|metro|quadra|minuto|hora>
-    q: <NUM>
-    d: <ADP, surface=de|do|da|dos|das>
-    r: <NOUN|PROPN>
-- name: Indicar a regra ou fonte seguida
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar a regra ou fonte seguida
-  concepts:
-  - id: conforme-fonte
-    text: conforme <documento>
-    sense: indicar um documento ou uma regra de referência com conforme antes de um grupo nominal
-    pattern: n -[case]-> p; n -[det]-> d; p < d; d < n
-    practice:
-    - p
-    examples:
-      matches:
-      - Conforme o aviso, a rua continua fechada.
-      - Conforme a norma, o uso de capacete é obrigatório.
-      near_misses:
-      - A gente decide conforme o tempo.
-      - Conforme combinamos, saí cedo.
-      - Segundo o aviso, a loja abre cedo.
-      - Li o aviso.
-    p: conforme
-    d: <DET>
-    n: <NOUN, lemma=regra|norma|lei|aviso|regulamento|relatório|contrato|acordo|documento|resolução|edital|levantamento>
-- name: Nomear um risco
-  kind: skill
-  skill:
-    type: function_words
-    name: Nomear um risco
-  concepts:
-  - id: risco-de-n
-    text: risco de <nome>
-    sense: introduzir com de o acontecimento ou dano possível
-    pattern: h -[nmod]-> n; n -[case]-> d; h < d; d << n
-    practice:
-    - d
-    examples:
-      matches:
-      - Há risco de queda.
-      - Ainda há risco de incêndio.
-      near_misses:
-      - Há risco de cair.
-      - Há um risco no chão.
-      - Gosto de correr.
-      - O risco é pequeno.
-    h: <NOUN, lemma=risco>
-    n: <NOUN>
-    d: <ADP, surface=de|do|da|dos|das>
-- name: Explicar o que contribui para um resultado
-  kind: skill
-  skill:
-    type: function_words
-    name: Explicar o que contribui para um resultado
-  concepts:
-  - id: contribui-para-n
-    text: contribuir para <nome>
-    sense: introduzir com para o resultado expresso por um nome após contribuir
-    pattern: v -[obj|obl]-> n; n -[case]-> p; v < p; p << n
-    practice:
-    - p
-    examples:
-      matches:
-      - A chuva contribuiu para o aumento.
-      - O projeto contribui para a redução do lixo.
-      near_misses:
-      - O projeto ajuda a reduzir o lixo.
-      - A chuva contribuiu para aumentar a produção.
-      - Contribuí com dez reais.
-      - Ele viajou para a reunião.
-    v: <VERB, lemma=contribuir>
-    p: para
-    n: <NOUN>
-- name: Apresentar uma proporção
-  kind: skill
-  skill:
-    type: function_words
-    name: Apresentar uma proporção
-  concepts:
-  - id: em-cada
-    text: <número> em cada <número> <grupo>
-    sense: marcar com em cada o tamanho do grupo de referência em uma proporção
-    pattern: q -[nmod]-> n; n -[case]-> p; n -[det]-> c; n -[nummod]-> r; q < p; p < c; c < r; r < n
-    practice:
-    - p
-    - c
-    examples:
-      matches:
-      - Um em cada três alunos vem de ônibus.
-      - Duas em cada cinco pessoas usam bicicleta.
-      near_misses:
-      - O ônibus passa a cada dez minutos.
-      - Três de cada dez usam bicicleta.
-      - Há cinco cadeiras em cada sala.
-      - Ele chegou em dez minutos.
-    q: <NUM|DET>
-    p: em
-    c: cada
-    r: <NUM>
-    n: <NOUN, Number=Plur>
-  - id: de-cada
-    text: <número> de cada <número> <grupo>
-    sense: introduzir com de cada a quantidade total usada como base da comparação
-    pattern: q -[nmod]-> n; n -[case]-> p; n -[det]-> c; n -[nummod]-> r; q < p; p < c; c < r; r < n
-    practice:
-    - p
-    - c
-    examples:
-      matches:
-      - Três de cada dez moradores trabalham em casa.
-      - Dois de cada cinco alunos usam bicicleta.
-      near_misses:
-      - Comprei três de cada.
-      - Um em cada cinco vem de ônibus.
-      - O preço de cada livro subiu.
-      - Uma pessoa de cada sala vai ficar.
-    q: <NUM|DET>
-    p: de
-    c: cada
-    r: <NUM>
-    n: <NOUN, Number=Plur>
-- name: Relacionar valores da mesma ordem
-  kind: skill
-  skill:
-    type: function_words
-    name: Relacionar valores da mesma ordem
-  concepts:
-  - id: equivale-a
-    text: equivaler a <medida>
-    sense: usar a após equivaler antes de um número e uma unidade
-    pattern: v -[obj|obl]-> n; n -[case]-> a; n -[nummod]-> q; v < a; a < q; q < n
-    practice:
-    - a
-    examples:
-      matches:
-      - O valor equivale a cem reais.
-      - Um ano equivale a doze meses.
-      near_misses:
-      - A mesa tem dois metros.
-      - Equivale à metade do custo.
-      - Vi duas pessoas.
-      - O valor passou de cem reais.
-    v: <VERB, lemma=equivaler>
-    a: a
-    n: <NOUN>
-    q: <NUM>
-  - id: equivalente-a
-    text: equivalente a <referência>
-    sense: introduzir com a ou sua contração o valor de referência após o adjetivo equivalente
-    pattern: h -[obl|nmod|obj]-> n; n -[case]-> a; h < a; a << n
-    practice:
-    - a
-    examples:
-      matches:
-      - O volume é equivalente a duas garrafas.
-      - O desconto é equivalente ao preço de uma passagem.
-      near_misses:
-      - O preço é igual.
-      - São valores equivalentes.
-      - O preço equivale a cem reais.
-      - O total é de cem reais.
-    h: <ADJ, lemma=equivalente>
-    a: <ADP, surface=a|ao|à|aos|às>
-    n: <NOUN>
-- name: Especificar uma dimensão
-  kind: skill
-  skill:
-    type: function_words
-    name: Especificar uma dimensão
-  concepts:
-  - id: medida-de-dimensao
-    text: <medida> de <dimensão>
-    sense: indicar com de o que a medida descreve, como altura ou profundidade
-    pattern: n -[nummod]-> q; n -[nmod]-> r; r -[case]-> d; q < n; n < d; d < r
-    practice:
-    - d
-    examples:
-      matches:
-      - A casa tem dois metros de altura.
-      - A piscina tem um metro de profundidade.
-      near_misses:
-      - São dois metros de tecido.
-      - É um prédio de seis metros.
-      - Quero dois metros.
-      - São duas horas de viagem.
-      - A ponte tem dois metros quadrados.
-      - A ponte tem três metros.
-      - A piscina tem muita profundidade.
-    q: <NUM|DET>
-    n: <NOUN, lemma=centímetro|metro|milímetro|quilômetro>
-    d: de
-    r: <NOUN, lemma=altura|largura|comprimento|profundidade|altitude|extensão>
-- name: Indicar grande quantidade sem número exato
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar grande quantidade sem número exato
-  concepts:
-  - id: centenas-de
-    text: centenas ou milhares de <nome plural>
-    sense: ligar centenas e milhares a nomes contáveis no plural com de
-    pattern: h -[nmod]-> n; n -[case]-> p; h < p; p < n; ! n -[det]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - Centenas de pessoas ficaram sem luz.
-      - Milhares de casas ficaram sem água.
-      near_misses:
-      - Mil pessoas vieram.
-      - Uma centena de casas ficou sem luz.
-      - Centenas chegaram cedo.
-      - Vi milhares de pessoa.
-    h: <NUM|NOUN|PROPN|ADJ, surface=centenas|milhares>
-    p: de
-    n: <NOUN, Number=Plur>
-- name: Indicar a quantidade em bilhões
-  kind: skill
-  skill:
-    type: function_words
-    name: Indicar a quantidade em bilhões
-  concepts:
-  - id: bilhao-de
-    text: <número> bilhão ou bilhões de <nome>
-    sense: introduzir com de o que se conta em bilhões e conservar o plural no nome de unidade
-    pattern:
-      any_of:
-      - q -[flat]-> m; q -[nmod]-> n; n -[case]-> p; q < m; m < p; p < n; ! n -[det]-> _
-      - m -[nummod]-> q; m -[nmod]-> n; n -[case]-> p; q < m; m < p; p < n; ! n -[det]-> _
-    practice:
-    - p
-    examples:
-      matches:
-      - Dois bilhões de reais serão investidos.
-      - A obra custa um bilhão de reais.
-      near_misses:
-      - São dois milhões de reais.
-      - A cidade tem mil pessoas.
-      - São dois bilhões.
-      - Um bilhão reais.
-      - A notícia fala de um bilhão.
-      - A cidade tem dois mil habitantes.
-    q: <NUM>
-    m: <NUM|NOUN, lemma=bilhão>
-    p: de
-    n: <NOUN, Number=Plur>
+    n: <NOUN, noun_class=person|group>
+    p: <ADP, surface=pelo|pela|pelos|pelas>

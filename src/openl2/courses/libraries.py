@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from openl2.languages import require_canonical_study_language_code
 
 from .analyzers import AnalyzerConfig, get_analyzer, is_analyzer_registered, registered_analyzers
+from .construction_matching import lexical_citation_head
 from .dependency_patterns import (
     SLOT,
     PatternAlternatives,
@@ -1025,6 +1026,10 @@ def validate_skill_examples(
         cpos = getattr(concept, "pos", None)
         cpos_str = cpos.value if hasattr(cpos, "value") else cpos
         lexical_by_text.setdefault(concept.text.casefold(), []).append((ref, cpos_str, feats))
+        # A noun cited as "a empresa" is still empresa after "pela".
+        citation = lexical_citation_head(concept.text, language, cpos_str)
+        if citation:
+            lexical_by_text.setdefault(citation[1].casefold(), []).append((ref, cpos_str, feats))
 
     def _occurrences_for(analysis: Any) -> set[tuple[int, int, str]]:
         occs: set[tuple[int, int, str]] = set()
@@ -1285,6 +1290,7 @@ def init_library(
     description: str = "",
     overwrite: bool = False,
     closed_classes: bool = False,
+    lexical_features: dict[str, LexicalFeatureSpec] | None = None,
 ) -> LibraryManifest:
     """Scaffold a valid language library directory with ``library.yaml`` and starter shards."""
     import yaml
@@ -1301,7 +1307,7 @@ def init_library(
             "version": version,
             "description": description.strip() or f"Shared {canonical} language concept library.",
             "analyzer": {"provider": analyzer_provider, "model": model},
-            "lexical_features": (
+            "lexical_features": (lexical_features or {}) | (
                 {"closed_class": {"values": ["cardinal_number", "month", "weekday", "ordinal", "color"]}}
                 if closed_classes else {}
             ),

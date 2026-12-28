@@ -18,6 +18,7 @@ from openl2.courses.exercise_preview import (
 )
 from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
+from openl2.courses.libraries import validate_skill_examples
 from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.task_files import (
     ListeningTaskLesson,
@@ -574,6 +575,38 @@ def test_recall_respects_explicit_unspaced_words_inside_analysis_tokens(text, to
     option, = recall_opportunities(exercise, ctx)
     assert (option.answer, option.prompt) == (answer, prompt)
     assert option.blank_source == ("inferred" if answer == "works" else "authored")
+
+
+def test_lexical_feature_in_a_determined_noun_citation_selects_the_practice_role() -> None:
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "test", "language": "pt-br", "stable_ids": True, "concept_sets": [
+            {"kind": "lexical", "name": "Nomes", "concepts": [
+                {"id": "empresa", "text": "a empresa", "pos": "noun", "sense": "organização",
+                 "features": {"agent": "organization"}},
+                {"id": "internet", "text": "a internet", "pos": "noun", "sense": "rede mundial"},
+            ]},
+            {"kind": "skill", "name": "Agente", "skill": {"type": "function_words"}, "concepts": [
+                {"id": "pela", "text": "pela <organização>", "sense": "quem fez a ação",
+                 "pattern": "n -[case]-> p; p < n", "p": "pela", "n": "<NOUN, agent=organization>",
+                 "practice": ["p"], "examples": {"matches": ["pela empresa"], "near_misses": ["pela internet"]}},
+            ]},
+        ],
+    }).compile()
+
+    def parse(text: str) -> LinguisticAnalysis:
+        return LinguisticAnalysis(text=text, tokens=[
+            AnalysisToken(text="pela", start=0, end=4, pos="ADP", dependency="case", head_start=5),
+            AnalysisToken(text=text[5:], start=5, end=len(text), pos="NOUN", dependency="root", head_start=5),
+        ])
+
+    assert not validate_skill_examples(inventory, language="pt-br", analyze_fn=parse)
+    store = SimpleNamespace(resolve=lambda _, text, loc: SimpleNamespace(analysis=parse(text)))
+    ctx = build_exercise_preview_context([{"ref": "concept:pela"}], [], inventory=inventory, analysis_store=store)
+    exercise = UtteranceExercise(type="utterance", annotated_text="pela [empresa](concept:empresa)")
+    option, = recall_opportunities(exercise, ctx)
+    assert (option.prompt, option.answer) == ("_____ empresa", "pela")
+    for text in ("pela empresa", "pela [internet](concept:internet)", "pela [empresa](concept:internet)"):
+        assert not recall_opportunities(UtteranceExercise(type="utterance", annotated_text=text), ctx)
 
 
 def test_unspaced_word_and_its_suffix_have_distinct_recall_prompts() -> None:

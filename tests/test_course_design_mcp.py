@@ -2699,25 +2699,32 @@ def test_mcp_audit_preparation_uses_scope_aware_page_sizes(tmp_path: Path) -> No
     assert materials["returned"] == materials["count"] == 1
 
 
-def test_mcp_concept_audit_includes_dependency_evidence(tmp_path: Path) -> None:
+@pytest.fixture
+def action_complement(tmp_path: Path) -> dict:
     level = make_level(tmp_path)
     inventory_path = level.parent / "concepts.yaml"
     inventory = yaml.safe_load(inventory_path.read_text())
     pattern = {"any_of": ["verb -[obj]-> object", "verb -[xcomp]-> object"]}
     roles = {"verb": "<VERB>", "object": "<NOUN|VERB>"}
-    inventory["concept_sets"][0]["concepts"].append({
+    example = {
         "id": "verb-and-complement", "kind": "skill", "text": "Action Complement",
         "pattern": pattern, **roles,
-    })
+        "practice": ["object"],
+        "examples": {"matches": ["I read books.", "I want to read."], "near_misses": ["I sleep."]},
+    }
+    inventory["concept_sets"][0]["concepts"].append(example)
     inventory_path.write_text(yaml.safe_dump(inventory, sort_keys=False))
+    return example
 
+
+def test_mcp_concept_audit_includes_dependency_evidence(action_complement: dict) -> None:
     prepared = course_design.prepare_audit_checks(course=COURSE, level="all", track=TRACK, scope="concept")
     audited = next(check.content.objects[0].value for check in prepared.checks
                    if check.content.objects[0].value.authoring_id == "verb-and-complement")
     evidence = audited.model_dump(mode="json", exclude_none=True)
 
-    assert evidence["pattern"] == pattern
-    assert evidence["roles"] == roles
+    assert evidence["pattern"] == action_complement["pattern"]
+    assert evidence["roles"] == {"verb": "<VERB>", "object": "<NOUN|VERB>"}
 
 
 def test_mcp_batch_preparation_deduplicates_rules_and_empty_context(tmp_path: Path) -> None:
@@ -6363,11 +6370,14 @@ def test_analysis_and_media_follow_task_creation_in_one_preview(tmp_path: Path) 
     assert facts.source == "correction" and facts.analysis == analysis
 
 
-def test_skill_walkthrough_preserves_pattern_examples_and_practice() -> None:
+def test_skill_walkthrough_preserves_pattern_examples_and_practice(action_complement: dict) -> None:
     page = course_design.prepare_audit_checks(
-        "pt-br", scope="skill", level="all", only_needing_review=False, limit=1,
-        check_ids=["skill:apresentar-um-valor-em-reais-97db28318f"],
+        course=COURSE, track=TRACK, scope="skill", level="all", only_needing_review=False,
     )
-    concept = page.checks[0].content.objects[1].value
-    assert concept.practice
-    assert concept.examples.matches and concept.examples.near_misses
+    concept = next(
+        obj.value for check in page.checks for obj in check.content.objects[1:]
+        if obj.value.authoring_id == action_complement["id"]
+    )
+    evidence = concept.model_dump(mode="json", exclude_none=True)
+    assert evidence["practice"] == action_complement["practice"]
+    assert evidence["examples"] == action_complement["examples"]
