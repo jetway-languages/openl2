@@ -179,8 +179,10 @@ concept_sets:
       - Vou entregar os mapas as famílias.
       - A aula termina às duas horas.
       - Ela estuda às vezes.
+      - A loja funciona das 9h às 18h.
+      - Chego às 15h30.
     p: às
-    n: <NOUN|PROPN, Gender=Fem, Number=Plur, lemma!=hora|vez>
+    n: <NOUN|PROPN, Gender=Fem, Number=Plur, lemma!=hora|vez, form_regex!=/[0-9]+h[0-9]*/>
 - name: Combinar em com o artigo definido
   kind: skill
   skill:
@@ -651,6 +653,7 @@ concept_sets:
       any_of:
       - q -[case]-> p; p < q
       - n -[case]-> p; n -[nummod]-> q; p < q; q < n
+      - t -[case]-> p; p < t
     practice:
     - p
     examples:
@@ -659,15 +662,20 @@ concept_sets:
       - A loja abre às oito.
       - A festa é às seis horas.
       - O curso começa às nove horas.
+      - A loja fecha às 18h.
+      - A reunião começa às 8h30.
       near_misses:
       - O ônibus sai à uma.
       - Comprei duas águas.
       - A festa é à uma hora.
       - São nove horas.
       - O texto é dedicado às duas equipes.
+      - Vou à escola às vezes.
+      - O aviso é para as cinco turmas.
     p: às
     q: <NUM, surface!=uma|um>
     n: <NOUN, lemma=hora, Number=Plur>
+    t: <NOUN|PROPN|NUM, form_regex=/(0?[2-9]|1[0-9]|2[0-3])h([0-5][0-9])?/>
 - name: Delimitar um intervalo por horários
   kind: skill
   skill:
@@ -677,21 +685,28 @@ concept_sets:
   - id: as-intervalo
     text: das <hora inicial>
     sense: marcar o início expresso em horas no plural com das
-    pattern: n -[case]-> p; n -[nmod|obl]-> t; t -[case]-> f; p < n; n < f; f < t
+    pattern:
+      any_of:
+      - n -[case]-> p; n -[nmod|obl]-> t; t -[case]-> f; p < n; n < f; f < t
+      - h -[case]-> p; h -[nmod|obl]-> g; g -[case]-> f; p < h; h < f; f < g
     practice:
     - p
     examples:
       matches:
       - O banco abre das oito às cinco.
       - Tenho aula das duas às quatro.
+      - A loja funciona das 9h às 18h.
       near_misses:
       - O banco abre às oito.
       - Ela gosta das aulas.
       - O ônibus das nove.
+      - O banco fecha às 16h.
     n: <NUM, surface!=uma|um>
     p: das
     f: às
     t: <NUM>
+    h: <NOUN|PROPN|NUM, form_regex=/(0?[2-9]|1[0-9]|2[0-3])h([0-5][0-9])?/>
+    g: <NOUN|PROPN|NUM, form_regex=/(0?[2-9]|1[0-9]|2[0-3])h([0-5][0-9])?/>
   - id: ate-as
     text: até as <hora>
     sense: usar até com o artigo as e um número que indica a hora limite
@@ -1066,7 +1081,7 @@ concept_sets:
     name: Apresentar a causa com por causa de
   concepts:
   - id: por-causa-de
-    text: por causa de <motivo>
+    text: por causa de/da/do/das/dos <motivo>
     sense: introduzir o motivo com por causa e de, simples ou contraído com o artigo do nome
     pattern: c -[case]-> p; c -[nmod]-> m; m -[case]-> d; p < c; c < d; d << m
     practice:
@@ -1091,7 +1106,7 @@ concept_sets:
     name: Indicar o motivo de um agradecimento
   concepts:
   - id: obrigado-por
-    text: obrigado ou obrigada por <infinitivo>
+    text: obrigado/obrigada por <infinitivo>
     sense: ligar o agradecimento à ação que o motivou com por
     pattern: a -[xcomp|acl|advcl]-> v; v -[mark|case]-> p; a < p; p < v
     practice:
@@ -1395,7 +1410,7 @@ concept_sets:
     name: Indicar uma aproximação
   concepts:
   - id: por-volta-de
-    text: por volta de <hora>
+    text: por volta de/da/das/do <hora>
     sense: introduzir a hora aproximada com por volta e a preposição de, simples ou contraída com o artigo
     pattern:
       any_of:

@@ -693,6 +693,26 @@ concept_sets:
     q: <NUM|ADJ|DET, surface=meia>
     n: <NOUN, Gender=Fem, Number=Sing, noun_class=measure>
     h: hora
+  - id: hora-e-meia
+    text: <hora> e meia
+    sense: usar meia com a palavra hora subentendida para indicar trinta minutos depois da hora
+    pattern: h -[conj]-> m; m -[cc]-> c; h < c; c < m
+    practice:
+    - m
+    examples:
+      matches:
+      - A aula começa às sete e meia.
+      - São duas e meia.
+      - O ônibus sai às nove e meia.
+      near_misses:
+      - São duas e quinze.
+      - A reunião é às sete e meio.
+      - O ônibus chega em meia hora.
+      - Comprei um quilo e meia dúzia de ovos.
+      - A loja abre às sete.
+    h: <NUM>
+    c: e
+    m: meia
 - name: Concordar outro com o referente
   kind: skill
   skill:
@@ -1781,6 +1801,23 @@ concept_sets:
       - Ela abriu a escola.
       - Eles receberam a mensagem.
     v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+iram>
+  - id: passado-air
+    text: <radical de verbo em -air>-aí
+    sense: acentuar o i na primeira pessoa do singular do pretérito perfeito de verbos em -air
+    pattern: v; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu saí de casa cedo.
+      - Eu caí na rua.
+      - Saí do trabalho às seis.
+      near_misses:
+      - Ele saiu ontem.
+      - A loja abre aí.
+      - Eu abri a loja.
+      - Ele saí de casa.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-air:+aí>
 - name: Manter o som da consoante antes de ei
   kind: skill
   skill:
@@ -2176,7 +2213,7 @@ concept_sets:
   - id: fut-ar
     text: <verbo em -ar> depois de se ou quando
     sense: usar a forma igual ao infinitivo regular em ar numa oração de condição ou tempo futuro com sujeito no singular
-    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>; ! v -[aux]-> _
     practice:
     - v
     examples:
@@ -2189,12 +2226,16 @@ concept_sets:
       - Quando eu cheguei, ela saiu.
       - Se eu fazer isso, eu ligo.
       - Se eu fizer a reserva, eu ligo.
-    v: <VERB, future_stem=regular, form_from_lemma=-ar:+ar>
+      - Quando você vai chegar?
+      - É bom se lembrar da nossa amizade.
+      - Quando vamos assar o bolo?
+      - Quando você vai se mudar?
+    v: <VERB, Mood=Sub, future_stem=regular, form_from_lemma=-ar:+ar>
     q: <ADV|SCONJ, surface=quando|se>
   - id: fut-er
     text: <verbo em -er> depois de se ou quando
     sense: usar a forma igual ao infinitivo regular em er numa oração de condição ou tempo futuro com sujeito no singular
-    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>; ! v -[aux]-> _
     practice:
     - v
     examples:
@@ -2207,12 +2248,14 @@ concept_sets:
       - Quando eu cheguei, ela saiu.
       - Se eu fazer isso, eu ligo.
       - Se eu vir o ônibus, eu aviso.
-    v: <VERB, future_stem=regular, form_from_lemma=-er:+er>
+      - Quando você vai receber a resposta?
+      - Você quer se esconder?
+    v: <VERB, Mood=Sub, future_stem=regular, form_from_lemma=-er:+er>
     q: <ADV|SCONJ, surface=quando|se>
   - id: fut-ir
     text: <verbo em -ir> depois de se ou quando
     sense: usar a forma igual ao infinitivo regular em ir numa oração de condição ou tempo futuro com sujeito no singular
-    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>; ! v -[aux]-> _
     practice:
     - v
     examples:
@@ -2225,12 +2268,14 @@ concept_sets:
       - Quando eu cheguei, ela saiu.
       - Se eu fazer isso, eu ligo.
       - Se ela vier, eu vou.
-    v: <VERB, future_stem=regular, form_from_lemma=-ir:+ir>
+      - Quando ele vai sair?
+      - Preciso me despedir.
+    v: <VERB, Mood=Sub, future_stem=regular, form_from_lemma=-ir:+ir>
     q: <ADV|SCONJ, surface=quando|se>
   - id: fut-nos
     text: <infinitivo regular>-mos com nós
     sense: acrescentar mos ao infinitivo regular para nós numa condição ou referência futura
-    pattern: v -[mark|advmod]-> q; v -[nsubj]-> n; q < n; n < v
+    pattern: v -[mark|advmod]-> q; v -[nsubj]-> n; q < n; n < v; ! v -[aux]-> _
     practice:
     - v
     examples:
@@ -2246,11 +2291,11 @@ concept_sets:
       - Quando nós fazermos o curso, vamos viajar.
     q: <ADV|SCONJ, surface=quando|se>
     n: nós
-    v: <VERB, future_stem=regular, form_from_lemma=-ar:+armos|-er:+ermos|-ir:+irmos>
+    v: <VERB, Mood=Sub, future_stem=regular, form_from_lemma=-ar:+armos|-er:+ermos|-ir:+irmos>
   - id: fut-voces
     text: <infinitivo regular>-em com vocês, eles ou elas
     sense: acrescentar em ao infinitivo regular para indicar uma condição ou ação futura com o sujeito na terceira pessoa do plural
-    pattern: v -[mark|advmod]-> q; v -[nsubj]-> n; q < n; n < v
+    pattern: v -[mark|advmod]-> q; v -[nsubj]-> n; q < n; n < v; ! v -[aux]-> _
     practice:
     - v
     examples:
@@ -2271,7 +2316,7 @@ concept_sets:
       - Se vocês virem a Bia, avisem.
     q: <ADV|SCONJ, surface=quando|se>
     n: <PRON, surface=vocês|eles|elas>
-    v: <VERB, future_stem=regular, form_regex!=/.*(?:a|[^gq]u)irem/, form_from_lemma=-ar:+arem|-er:+erem|-ir:+irem|-air:+aírem|-uir:+uírem>
+    v: <VERB, Mood=Sub, future_stem=regular, form_regex!=/.*(?:a|[^gq]u)irem/, form_from_lemma=-ar:+arem|-er:+erem|-ir:+irem|-air:+aírem|-uir:+uírem>
 - name: Usar radicais irregulares no futuro do subjuntivo
   kind: skill
   skill:
