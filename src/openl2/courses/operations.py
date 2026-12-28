@@ -29,7 +29,7 @@ from uuid import uuid4
 from pydantic import TypeAdapter
 
 from .analysis_store import AnalysisStore, CorrectionRecord, SelectionRecord, TextLocation
-from .annotation_matches import AnnotationExclusion, AnnotationMatchReview, ExclusionReason, exclusion_record_revision
+from .annotation_matches import AnnotationExclusion, ExclusionReason, exclusion_record_revision
 from .annotation_validation import propose_annotations, validate_annotation
 from .build_session import build_session
 from .concept_occurrences import ConceptOccurrence
@@ -2823,14 +2823,11 @@ class ApplyAnnotationMatchExclusionOp(Operation):
         return f"{self.op}: {self.match_id}"
 
     def _record(self, course: CourseWorkspace) -> AnnotationExclusion:
-        context = resolve_level_context(_resolve_level(course, self.level))
-        review = next((item for item in inspect_annotation_matches(context) if item.match.match_id == self.match_id), None)
-        return self.record_for(review)
-
-    def record_for(self, review: AnnotationMatchReview | None) -> AnnotationExclusion:
         if self.reason not in ("different_sense", "incidental_surface_match") or not self.note.strip():
             raise OperationError("An annotation exclusion requires a supported reason and a non-empty note")
-        if review is None or review.match.match_id != self.match_id or review.state == "no_longer_applicable":
+        context = resolve_level_context(_resolve_level(course, self.level))
+        review = next((item for item in inspect_annotation_matches(context) if item.match.match_id == self.match_id), None)
+        if review is None or review.state == "no_longer_applicable":
             raise OperationError("Annotation match is no longer applicable; inspect annotation matches again")
         if review.match.revision != self.expected_revision:
             raise OperationError("Annotation match revision is stale; inspect annotation matches again")
@@ -2867,60 +2864,6 @@ class ApplyAnnotationMatchExclusionOp(Operation):
             path = level_dir / EXCLUSIONS_FILENAME
             write_yaml_atomic(path, AnnotationExclusionFile(exclusions=[*records, record]).model_dump(mode="json"))
             return [path]
-
-
-@dataclass(frozen=True)
-class ApplyAnnotationMatchExclusionsOp(Operation):
-    """Review several individual occurrence/candidate pairs at one revision per match."""
-
-    op: ClassVar[str] = "apply_annotation_match_exclusions"
-    reviews: tuple[ApplyAnnotationMatchExclusionOp, ...]
-    level: str = ""
-
-    def to_args(self) -> dict[str, Any]:
-        return {"level": self.level, "reviews": [review.to_args() for review in self.reviews]}
-
-    @classmethod
-    def from_args(cls, args: dict[str, Any]) -> ApplyAnnotationMatchExclusionsOp:
-        return cls(tuple(ApplyAnnotationMatchExclusionOp.from_args(row) for row in args["reviews"]), args.get("level", ""))
-
-    def describe(self) -> str:
-        return f"{self.op}: {len(self.reviews)} occurrences"
-
-    def _new_records(self, level_dir: Path) -> list[AnnotationExclusion]:
-        if not self.reviews:
-            raise OperationError("An annotation review batch cannot be empty")
-        if len({r.match_id for r in self.reviews}) != len(self.reviews):
-            raise OperationError("Each annotation match can be reviewed only once in a batch")
-        if any(r.level and r.level != level_dir.name for r in self.reviews):
-            raise OperationError("All annotation reviews must refer to the same level")
-        current = {r.match.match_id: r for r in inspect_annotation_matches(resolve_level_context(level_dir))}
-        records = []
-        for request in self.reviews:
-            review = current.get(request.match_id)
-            record = request.record_for(review)
-            if review is not None and review.exclusion is None:
-                records.append(record)
-        return records
-
-    def validate(self, course: CourseWorkspace) -> list[str]:
-        try:
-            self._new_records(_resolve_level(course, self.level))
-        except ValueError as error:
-            return [str(error)]
-        return []
-
-    def apply(self, course: CourseWorkspace) -> list[Path]:
-        level_dir = _resolve_level(course, self.level)
-        with annotation_exclusion_lock(level_dir):
-            additions = self._new_records(level_dir)
-            if not additions:
-                return []
-            records = load_annotation_exclusions(level_dir)
-            path = level_dir / EXCLUSIONS_FILENAME
-            write_yaml_atomic(path, AnnotationExclusionFile(exclusions=[*records, *additions]).model_dump(mode="json"))
-            return [path]
-
 
 
 @dataclass(frozen=True)

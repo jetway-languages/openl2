@@ -8,11 +8,7 @@ from pydantic import Field
 
 from openl2.courses.annotation_matches import AnnotationMatchReview, ExclusionReason, MatchState, ReviewModel, revision_hash
 from openl2.courses.context import resolve_level_context
-from openl2.courses.operations import (
-    ApplyAnnotationMatchExclusionOp,
-    ApplyAnnotationMatchExclusionsOp,
-    ClearAnnotationMatchExclusionOp,
-)
+from openl2.courses.operations import ApplyAnnotationMatchExclusionOp, ClearAnnotationMatchExclusionOp
 from openl2.courses.task_annotation_matches import inspect_annotation_matches
 from openl2.courses.targets import resolve_course
 
@@ -140,44 +136,6 @@ def apply_annotation_match_exclusion(
         item for item in inspect_annotation_matches(resolve_level_context(workspace.focus_level_dir)) if item.match.match_id == match_id
     )
     return ApplyAnnotationExclusionResponse(review=review, changed=bool(changed))
-
-
-class AnnotationExclusionRequest(ReviewModel):
-    match_id: str
-    expected_revision: str
-    reason: ExclusionReason
-    note: str = Field(min_length=1)
-
-
-class ApplyAnnotationExclusionsResponse(ReviewModel):
-    ok: Literal[True] = True
-    changed: bool
-    reviewed: int
-
-
-def apply_annotation_match_exclusions(
-    course: str,
-    level: str,
-    reviews: Annotated[list[AnnotationExclusionRequest], Field(min_length=1, max_length=100)],
-    track: str = "",
-) -> ApplyAnnotationExclusionsResponse:
-    """Atomically reject individually reviewed candidates at occurrences in one level.
-
-    Provide the exact match ID, expected revision, semantic reason and explanatory
-    note for each item, just as for apply_annotation_match_exclusion. Any duplicate,
-    stale or conflicting item prevents the entire batch. Identical retries are safe.
-    This cannot license a provider, award teaching credit or approve an audit.
-    """
-    workspace = resolve_course(course, level, track=track)
-    requests = tuple(
-        ApplyAnnotationMatchExclusionOp(
-            match_id=row.match_id, expected_revision=row.expected_revision, reason=row.reason, note=row.note,
-        )
-        for row in reviews
-    )
-    changed = workspace.apply(ApplyAnnotationMatchExclusionsOp(requests, level=workspace.focus))
-    return ApplyAnnotationExclusionsResponse(changed=bool(changed), reviewed=len(requests))
-
 
 
 def clear_annotation_match_exclusion(
