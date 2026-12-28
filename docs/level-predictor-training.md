@@ -69,14 +69,17 @@ PYTHONPATH=src python scripts/train_cefr_level_model.py \
 ## Portuguese reading model
 
 Run the Portuguese trainer separately from the UniversalCEFR pipeline. Install
-NumPy, Stanza 1.15.1 and `wordfreq` 3.1.1 for training. Download the Stanza
-`pt` resources for tokenization, multiword tokens, POS, lemmas and dependencies.
-At inference the same parser is used for both Portuguese varieties. Without
-`wordfreq`, scoring uses the core coefficients.
+NumPy, Stanza 1.15.1 and `wordfreq` 3.1.1 for training. Set
+`STANZA_RESOURCES_DIR` to the directory containing `resources.json` and
+the `pt` resources for tokenization, multiword tokens, POS, lemmas and
+dependencies. Both Portuguese varieties use the same parser. Scoring
+uses the core coefficients when `wordfreq` is unavailable.
 
 ```bash
 PYTHONPATH=src python scripts/train_portuguese_cefr.py
 # Add --write to replace the pt entry in the bundled weights.
+PYTHONPATH=src python scripts/train_portuguese_cefr.py --external
+PYTHONPATH=src python scripts/train_portuguese_cefr.py --fresh
 openl2 estimate-level courses/cefr/pt-br example.txt --json
 ```
 
@@ -89,10 +92,12 @@ The trainer keeps raw data, feature rows with IDs and hashes, and confusion
 matrices under `.openl2/cefr_training_data/portuguese/`.
 
 The classifier uses sentence length, subordinate clauses, word length, tense,
-mood and moving-average type-token ratio. The optional model adds two lexical
-frequency features. Course coverage is reported separately and does not drive
-the Portuguese score. Transcript scores measure textual difficulty. The
-profiler reports observed timing when usable and leaves speech difficulty unset.
+mood and moving-average type-token ratio. It blends whole-text predictions
+with estimates for short passages, single sentences and exchanges with
+several short turns. The optional model adds two lexical frequency features.
+Course coverage is reported separately and does not drive the Portuguese
+score. Transcript scores measure textual difficulty. The profiler reports
+observed timing when usable and leaves speech difficulty unset.
 
 The split reserves odd zero-based reading indices within each file and two
 whole Brazilian topics (time and family). This leaves 121 training readings,
@@ -100,21 +105,31 @@ whole Brazilian topics (time and family). This leaves 121 training readings,
 `--external` and `--fresh` score separate curricula against the saved weights.
 Neither option trains the model.
 
-The current calibration used a local Stanza 1.15.1 pipeline trained on UD
-Portuguese Bosque. The official Portuguese package has different weights.
-Repeat training and evaluation with the same installed resources before
-comparing scores across environments. The table gives exact agreement
-on the four bands.
+The bundled fit used the local Stanza package `local_br_9d2f15fe90f9`,
+trained with UD Portuguese Bosque and Porttinari, morphological lexicons
+and generated examples. The package name identifies the first 12 hex
+digits of the SHA-256 of its weights manifest. These parser weights are
+separate from the CEFR coefficients and are not in the repository. With
+other Stanza resources, including the standard Portuguese download, rerun
+feature extraction and evaluation before comparing results. The table
+shows exact agreement with the four curriculum labels.
 
 | Test set | Texts | Core | With frequency |
 | --- | ---: | ---: | ---: |
-| Both sources | 127 | 93.7% | 93.7% |
-| Brazilian | 72 | 90.3% | 90.3% |
-| European | 55 | 98.2% | 98.2% |
-| Brazilian source withheld | 128 | 70.3% | 70.3% |
-| European source withheld | 120 | 85.8% | 85.8% |
-| External curricula | 96 | 66.7% | 66.7% |
-| Second external set | 213 | 75.1% | 74.6% |
+| Both sources | 127 | 92.9% | 92.9% |
+| Brazilian | 72 | 87.5% | 87.5% |
+| European | 55 | 100.0% | 100.0% |
+| Brazilian source withheld | 128 | 73.4% | 73.4% |
+| European source withheld | 120 | 86.7% | 86.7% |
+| External curricula | 96 | 66.7% | 67.7% |
+| Second external set | 213 | 67.6% | 69.0% |
+
+The first three rows share sources with the training data. In the two
+source-withheld runs, the classifier trains on the other reading source
+alone, without the calibration dialogues. Use the external rows to gauge
+transfer. Short conversations can score too low even when the situation
+requires sustained negotiation or inference. Review the task demands
+separately before assigning a learner level.
 
 ## Spanish research candidate
 
