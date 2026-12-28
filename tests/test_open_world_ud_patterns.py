@@ -16,7 +16,11 @@ from openl2.courses.annotation_validation import propose_annotations, validate_a
 from openl2.courses.construction_matching import lexical_citation_head
 from openl2.courses.construction_providers import ProviderGraph
 from openl2.courses.dependency_patterns import match_dependencies, match_exported_matcher_definition
-from openl2.courses.exercise_preview import ExercisePreviewContext, resolve_practice_segments_for_ref
+from openl2.courses.exercise_preview import (
+    ExercisePreviewContext,
+    build_exercise_preview_context,
+    resolve_practice_segments_for_ref,
+)
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
 from openl2.courses.learning_units import placeholder_ranges
 from openl2.courses.libraries import load_library, validate_skill_examples
@@ -798,24 +802,42 @@ def test_stanza_word_evidence_uses_lemma_when_a_word_has_no_text():
 
 def test_portuguese_stanza_contractions_practice_the_whole_spelling_and_exclude_the_free_article(tmp_path):
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "pt-br")
-    graph = ProviderGraph(source.compile())
+    inventory = source.compile()
+    graph = ProviderGraph(inventory)
     store = AnalysisStore(tmp_path)
-    context = ExercisePreviewContext(language="pt-br", skill_definitions=graph.concepts, analysis_store=store)
-    for form, preposition, noun, gender, target in [
-        ("ao", "a", "parque", "Masc", "ao"), ("do", "de", "livro", "Masc", "do"),
-        ("no", "em", "mercado", "Masc", "no"), ("ao", "a", "feira", "Fem", None),
+    context = build_exercise_preview_context([], [], inventory=inventory, analysis_store=store, language="pt-br")
+    for form, prep, article, noun, gender, target in [
+        ("ao", "a", "o", "parque", "Masc", "ao"),
+        ("do", "de", "o", "livro", "Masc", "do"),
+        ("da", "de", "a", "feira", "Fem", "da"),
+        ("no", "em", "o", "mercado", "Masc", "no"),
+        ("nas", "em", "as", "ruas", "Fem", "nas-n"),
+        ("ao", "a", "o", "feira", "Fem", None),
     ]:
         text = f"{form} {noun}"
-        words = _stanza_phrase(preposition, "o", form, noun, gender, "Sing", spans="split" if form == "ao" else "parent")
-        words[0].words[1].feats = "Gender=Masc|Number=Sing|PronType=Art|Definite=Def"
+        number = "Plur" if article == "as" else "Sing"
+        lemma = "rua" if noun == "ruas" else noun
+        spans = {"ao": "split", "do": "same", "nas": "same"}.get(form, "parent")
+        words = _stanza_phrase(prep, article, form, noun, gender, number, spans=spans)
+        words[1].words[0].lemma = lemma
+        if article == "o":
+            words[0].words[1].feats = "Gender=Masc|Number=Sing|PronType=Art|Definite=Def"
         analysis = _stanza_analysis(text, [words])
         store.save_prediction("pt-br", analysis)
-        for label in ("ao", "do", "no", "art-o"):
+        # The ending of parque does not establish its gender. Supply the
+        # selected lexical sense from the library as a real exercise does.
+        selected = {(len(form) + 1, len(text), graph.resolve_ref(lemma))}
+        if noun == "parque":
+            assert not resolve_practice_segments_for_ref(text, graph.resolve_ref("ao"), context)
+        for label in ("ao", "do", "da", "no", "nas-n", "art-o", "art-a", "art-as"):
             ref = graph.resolve_ref(label)
-            matches = match_dependencies(ref, graph.concepts[ref], None, analysis, None, set(), language="pt-br")
+            matches = match_dependencies(
+                ref, graph.concepts[ref], None, analysis, None, selected,
+                language="pt-br", lexical_features=graph.lexical_features,
+            )
             assert bool(matches) is (label == target)
-            if matches:
-                assert resolve_practice_segments_for_ref(text, ref, context) == [(0, len(form))]
+            segments = resolve_practice_segments_for_ref(text, ref, context, lexical_occurrences=selected)
+            assert segments == ([(0, len(form))] if label == target else [])
 
 
 
