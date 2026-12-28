@@ -40,6 +40,7 @@ def compile_slot_regex(pattern: str) -> re.Pattern[str]:
     return re.compile(pattern, re.IGNORECASE)
 
 
+@lru_cache(maxsize=1024)
 def parse_slot_features(feature_str: str) -> tuple[tuple[str, bool, str], ...]:
     """Parse ``', k=v, k!=v, form_regex=/.../'`` into ``(key, negated, value)`` tuples."""
     parsed: list[tuple[str, bool, str]] = []

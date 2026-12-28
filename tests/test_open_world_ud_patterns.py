@@ -2556,6 +2556,28 @@ def test_lexical_features_fail_closed_and_disambiguate_quantifiers_and_polysemy(
     assert len(match_dependencies("concept:test.not-mass", neg_skill, None, paper_analysis, None, count_only, lexical_features=disagree_feats)) == 1
 
 
+def test_pattern_alternatives_use_the_current_literals_and_slot_features():
+    sentence = _ud_sentence("Moro em casa", [
+        ("Moro", "morar", "VERB", {}, "root", 0),
+        ("em", "em", "ADP", {}, "case", 2),
+        ("casa", "casa", "NOUN", {"Gender": "Fem"}, "obl", 0),
+    ])
+    branches = ["verb -[obl]-> place; place -[case]-> prep", "place -[cop]-> cop; place -[case]-> prep"]
+    roles = {"verb": "moro", "cop": "estou", "prep": "em", "place": "<NOUN, Gender=Fem>"}
+    rule = {"pattern": {"any_of": branches}, "roles": roles}
+
+    def matches():
+        return match_exported_matcher_definition("concept:location", rule, sentence, language="pt-br")
+
+    assert [m.matched_pattern for m in matches()] == [branches[0]]
+    roles["place"] = "<NOUN, Gender=Masc>"
+    assert not matches()
+    roles.update(place="<NOUN, Gender=Fem>", prep="de")
+    assert not matches()
+    roles["prep"] = "em"
+    assert [m.matched_pattern for m in matches()] == [branches[0]]
+
+
 def test_negative_dependent_uses_the_selected_lexical_features():
     rule = {
         "roles": {"v": "<VERB, lemma=chegar>"},

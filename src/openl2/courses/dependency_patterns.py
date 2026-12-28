@@ -32,6 +32,7 @@ UD_POS_TAGS: frozenset[str] = frozenset({
 })
 
 
+@lru_cache(maxsize=256)
 def ud_pos_constraint(target: str) -> frozenset[str] | None:
     """Return a set of UPOS tags if target is a UD POS constraint like 'NOUN|PROPN|PRON'."""
     parts = [part.strip() for part in target.split("|")]
@@ -458,6 +459,13 @@ def _concept_set_members(
     return {candidate.ref for candidate in graph.candidates(key)}
 
 
+@lru_cache(maxsize=1024)
+def _alternative_roles(branches: tuple[str, ...], role_items: tuple[tuple[str, str], ...]):
+    """Cache only rule data. A role edit changes the key and each match gets its own dict."""
+    roles = dict(role_items)
+    return tuple((branch, tuple(branch_roles(branch, roles).items())) for branch in branches)
+
+
 def match_dependencies(
     ref,
     definition,
@@ -481,8 +489,8 @@ def match_dependencies(
         lexical_features = getattr(matcher.graph, "lexical_features", None)
     if isinstance(definition.pattern, PatternAlternatives):
         matches = []
-        for branch in definition.pattern.any_of:
-            local = definition.model_copy(update={"pattern": branch, "roles": branch_roles(branch, definition.roles)})
+        for branch, roles in _alternative_roles(definition.pattern.any_of, tuple(definition.roles.items())):
+            local = definition.model_copy(update={"pattern": branch, "roles": dict(roles)})
             for match in match_dependencies(
                 ref,
                 local,

@@ -1921,6 +1921,9 @@ def _validate_annotation(
                 )
                 if belongs_to_reading(ref, definition, match)
             ]
+            has_bracketed_ref = ref in annotated_refs
+            if not matches and not has_bracketed_ref:
+                continue
             all_slot_roles = bool(definition.roles) and all(
                 str(role_value).strip().startswith("<") for role_value in definition.roles.values()
             )
@@ -1953,7 +1956,6 @@ def _validate_annotation(
                 )
             )
             explicit_annotation_required = bool(getattr(definition, "explicit_annotation_required", False))
-            has_bracketed_ref = any(r == ref for _, _, r in occurrences)
             if (
                 fixed_expression
                 or punctuation_only_construction
@@ -1975,7 +1977,7 @@ def _validate_annotation(
                           concept_ref=ref, start=start, end=end)
             if matches:
                 pending_matches.append((ref, matches))
-                if ref in annotated_refs:
+                if has_bracketed_ref:
                     for m in matches:
                         annotated_covered_edges.update(match_covered_edges(m, graph, analysis))
         fixed_lexical_spans = {

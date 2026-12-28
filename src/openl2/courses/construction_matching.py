@@ -748,16 +748,23 @@ class Resolver:
             return not choices or key in choices or self.concepts[key]["kind"] not in {"lexical", "orthography"}
 
         eligible = set()
-        for token in doc:
-            eligible.update(self.literal_index.get(literal_key(token.text), ()))
+        present = set(raw)
+        inflected = []
+        for token, surface in zip(doc, raw, strict=True):
+            eligible.update(self.literal_index.get(surface, ()))
             eligible.update(self.source_index.get(initial_key(text[token.idx]), ()))
             if self.linguistic:
-                eligible.update(self.lemma_index.get(literal_key(token.lemma_), ()))
+                lemma = literal_key(token.lemma_)
+                eligible.update(self.lemma_index.get(lemma, ()))
+                if lemma != surface:
+                    inflected.append((token, lemma))
         for key in self.literals:
             if key not in eligible:
                 continue
             spans = set()
             for variant in self.literals[key]:
+                if variant and variant[0] not in present:
+                    continue
                 width = len(variant)
                 spans.update((start, start + width) for start in range(n - width + 1)
                              if tuple(raw[start:start + width]) == variant)
@@ -772,9 +779,8 @@ class Resolver:
                     chart[start, end].add(Node(key, start, end, features=self.leaf_features(doc, start, end, key)))
             if self.linguistic and key in self.lexical_lemmas:
                 lemmas = self.lexical_lemmas[key]
-                for t in doc:
-                    lemma = literal_key(t.lemma_)
-                    if lemma in lemmas and literal_key(t.text) != lemma and selected(key, t.i, t.i + 1):
+                for t, lemma in inflected:
+                    if lemma in lemmas and selected(key, t.i, t.i + 1):
                         node = Node(
                             key,
                             t.i,
