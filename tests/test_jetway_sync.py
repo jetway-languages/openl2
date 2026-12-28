@@ -1121,8 +1121,11 @@ def test_inferred_practice_respects_atomic_lexical_boundaries() -> None:
     assert not _span_covered_by_competing_explicit_annotation([(6, 10)], ref, [phrase, unit], None)
 
 
-def test_export_projects_practice_roles_in_presentations_and_transfer(tmp_path: Path) -> None:
+def test_export_projects_practice_roles_in_presentations_and_transfer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
     # Keep this exercise export independent of the order and wording of the live course.
+    monkeypatch.delenv("OPENL2_LIBRARIES_DIR", raising=False)
     track = tmp_path / "courses" / "cefr" / "pt-br"
     level = track / "a1"
     task_id = "cefr.a1.pt-br.planos"

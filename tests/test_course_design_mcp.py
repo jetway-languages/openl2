@@ -5423,10 +5423,12 @@ def test_prepared_batches_reject_invalid_handles_and_wrong_context(tmp_path: Pat
         with pytest.raises(ValueError, match=message):
             course_design.apply_refactor_batch(COURSE, LEVEL, ids)
     stored = course_design._PREPARED_REFACTOR_BATCHES[batch_id]
-    monkeypatch.setattr(course_design, "_context_payload", lambda *args: {"course": "other", "level": LEVEL, "track": TRACK})
-    with pytest.raises(ValueError, match="different course"):
-        course_design.apply_refactor_batch(COURSE, LEVEL, [batch_id])
-    monkeypatch.undo()
+    with monkeypatch.context() as wrong_course:
+        wrong_course.setattr(
+            course_design, "_context_payload", lambda *args: {"course": "other", "level": LEVEL, "track": TRACK},
+        )
+        with pytest.raises(ValueError, match="different course"):
+            course_design.apply_refactor_batch(COURSE, LEVEL, [batch_id])
     monkeypatch.setattr(course_design, "monotonic", lambda: stored.expires_at + 1)
     with pytest.raises(ValueError, match="Unknown or expired"):
         course_design.apply_refactor_batch(COURSE, LEVEL, [batch_id])

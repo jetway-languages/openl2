@@ -224,7 +224,10 @@ def test_load_and_validate_library_globs_and_collisions(tmp_path: Path) -> None:
     assert "literal-chunk" in decomp_warnings[0].message
 
 
-def test_course_uses_library_with_local_concepts_overlay(tmp_path: Path) -> None:
+def test_course_uses_library_with_local_concepts_overlay(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("OPENL2_LIBRARIES_DIR", raising=False)
     libs_root = tmp_path / "libraries"
     _write_mini_library(libs_root, lang="de", version="1.2.0")
 
