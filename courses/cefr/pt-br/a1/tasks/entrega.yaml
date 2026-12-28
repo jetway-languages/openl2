@@ -1,5 +1,5 @@
 task: cefr.a1.pt-br.entrega
-outcome: Direct a delivery to the correct entrance and apartment.
+outcome: Give a delivery driver the street number and apartment separately.
 level_outcome_refs:
 - detail
 - repair
@@ -11,16 +11,16 @@ lessons:
   - tem-posse
   - rua
   - apartamento
-  - entrada
   - seis
   - oito
+  - entrada
   exercises:
   - type: presentation
     presentation_concepts:
     - endereco
     - tem-posse
     id: E01
-    explanation: Use você tem to ask whether the person has something. Here you're checking for the address.
+    explanation: O endereço is the address. With você, tem asks what the other person has. Compare Tem uma farmácia aqui? to ask if a place exists.
     text: Você tem o endereço?
     annotated_text: '[Você](concept:voce) tem o [endereço](concept:endereco)?'
   - type: presentation
@@ -28,59 +28,77 @@ lessons:
     - rua
     - apartamento
     id: E02
-    explanation: Give the street after rua and the flat number after apartamento. The building number comes before the flat.
-    text: Rua Ana Lima, apartamento dois.
-    annotated_text: '[Rua](concept:rua) Ana Lima, [apartamento](concept:apartamento) [dois](concept:dois).'
+    explanation: Rua is the street. The apartment number follows apartamento. Say the building number before the apartment.
+    text: Rua do Sol, apartamento dois.
+    annotated_text: '[Rua](concept:rua) do Sol, [apartamento](concept:apartamento) [dois](concept:dois).'
   - type: presentation
     presentation_concepts:
-    - entrada
     - seis
     - oito
     id: E03
-    explanation: Seis is six and oito is eight. On the phone you may hear meia for six, short for half a dozen. Entrada is the entrance.
-    text: Entrada seis, apartamento oito.
-    annotated_text: '[Entrada](concept:entrada) [seis](concept:seis), [apartamento](concept:apartamento) [oito](concept:oito).'
-  - type: utterance
+    explanation: Seis is six. You may hear meia for the digit six on the phone. Oito is eight.
+    text: Rua do Sol, seis. Apartamento oito.
+    annotated_text: '[Rua](concept:rua) do Sol, [seis](concept:seis). [Apartamento](concept:apartamento) [oito](concept:oito).'
+  - type: presentation
+    presentation_concepts:
+    - entrada
     id: E04
-    text: Você tem o telefone?
-    annotated_text: '[Você](concept:voce) tem o [telefone](concept:telefone)?'
+    explanation: A entrada is the way in. A large building can have more than one.
+    text: Qual é a entrada?
+    annotated_text: '[Qual](concept:qual) [é](concept:eh) a [entrada](concept:entrada)?'
   - type: utterance
     id: E05
-    text: Meu endereço é Rua Lima, oito.
-    annotated_text: '[Meu](concept:meu) [endereço](concept:endereco) [é](concept:eh) [Rua](concept:rua) Lima, [oito](concept:oito).'
+    text: Você tem o número?
+    annotated_text: '[Você](concept:voce) tem o [número](concept:numero)?'
   - type: utterance
     id: E06
-    text: Apartamento seis.
-    annotated_text: '[Apartamento](concept:apartamento) [seis](concept:seis).'
+    text: Você tem o meu endereço?
+    annotated_text: '[Você](concept:voce) tem o [meu](concept:meu) [endereço](concept:endereco)?'
   - type: utterance
     id: E07
-    text: É a entrada dois?
-    annotated_text: '[É](concept:eh) a [entrada](concept:entrada) [dois](concept:dois)?'
+    text: Rua da Escola ou Rua do Sol?
+    annotated_text: '[Rua](concept:rua) da [Escola](concept:escola) [ou](concept:ou) [Rua](concept:rua) do Sol?'
+  - type: utterance
+    id: E08
+    text: O apartamento é o seis?
+    annotated_text: O [apartamento](concept:apartamento) [é](concept:eh) o [seis](concept:seis)?
+  - type: utterance
+    id: E09
+    text: A entrada é aqui?
+    annotated_text: A [entrada](concept:entrada) [é](concept:eh) [aqui](concept:aqui)?
+  - type: utterance
+    id: E10
+    text: Rua da Escola, oito.
+    annotated_text: '[Rua](concept:rua) da [Escola](concept:escola), [oito](concept:oito).'
+  - type: utterance
+    id: E11
+    text: A entrada é perto do banco.
+    annotated_text: A [entrada](concept:entrada) [é](concept:eh) [perto](concept:perto) do [banco](concept:banco).
 - type: perform
   modalities:
   - listening_speaking
   scenario:
-    title: A entrega
-    setting: A courier calls. Check if he has the address, then correct the entrance to 6 and give apartment 8.
+    title: Qual é a entrada?
+    setting: A courier has swapped your two numbers. You live at 8 Rua do Sol, apartment 6. Your entrance is near the bakery.
     turns:
-    - role: Caio
-      text: Oi, é da entrega.
-      annotated_text: '[Oi](concept:oi), [é](concept:eh) da entrega.'
+    - role: Beto
+      text: Oi! Rua do Sol, seis?
+      annotated_text: '[Oi](concept:oi)! [Rua](concept:rua) do Sol, [seis](concept:seis)?'
     - role: learner
-      expect: Oi! Você tem o endereço?
-      expect_annotated_text: '[Oi](concept:oi)! [Você](concept:voce) tem o [endereço](concept:endereco)?'
-    - role: Caio
-      text: Tenho. Entrada dois?
-      annotated_text: '[Tenho](concept:tenho). [Entrada](concept:entrada) [dois](concept:dois)?'
+      expect: Não, Rua do Sol, oito.
+      expect_annotated_text: '[Não](concept:nao), [Rua](concept:rua) do Sol, [oito](concept:oito).'
+    - role: Beto
+      text: E o apartamento?
+      annotated_text: '[E](concept:e) o [apartamento](concept:apartamento)?'
     - role: learner
-      expect: Não, entrada seis.
-      expect_annotated_text: '[Não](concept:nao), [entrada](concept:entrada) [seis](concept:seis).'
-    - role: Caio
-      text: Qual é o apartamento?
-      annotated_text: '[Qual](concept:qual) [é](concept:eh) o [apartamento](concept:apartamento)?'
+      expect: Apartamento seis.
+      expect_annotated_text: '[Apartamento](concept:apartamento) [seis](concept:seis).'
+    - role: Beto
+      text: A entrada é perto do banco?
+      annotated_text: A [entrada](concept:entrada) [é](concept:eh) [perto](concept:perto) do [banco](concept:banco)?
     - role: learner
-      expect: Oito.
-      expect_annotated_text: '[Oito](concept:oito).'
-    - role: Caio
+      expect: Não, perto da padaria.
+      expect_annotated_text: '[Não](concept:nao), [perto](concept:perto) da [padaria](concept:padaria).'
+    - role: Beto
       text: Tá bom!
-      annotated_text: '[Tá](concept:ta-acordo) bom!'
+      annotated_text: '[Tá bom](concept:ta-bom)!'

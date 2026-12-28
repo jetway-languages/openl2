@@ -8,7 +8,7 @@ concept_sets:
   - id: plural
     text: <número> <nome no plural>
     sense: usar o plural com uma quantidade maior que um
-    pattern: n -[nummod]-> q; q < n
+    pattern: n -[nummod]-> q; q << n
     practice:
     - n
     examples:
@@ -346,22 +346,24 @@ concept_sets:
   - id: minha-n
     text: minha <nome feminino>
     sense: usar minha com um nome feminino singular de quem fala
-    pattern: n -[det]-> d; d < n
+    pattern: n -[det]-> d; d << n
     practice:
     - d
     examples:
       matches:
       - Minha irmã mora aqui.
       - Minha casa é pequena.
+      - Minha outra bolsa é maior.
       near_misses:
       - Meu irmão mora aqui.
       - Seu pai mora aqui.
+      - Meu outro livro está aqui.
     n: <NOUN, Gender=Fem, Number=Sing>
     d: minha
   - id: sua-n
     text: sua <nome feminino>
     sense: usar sua com um nome feminino singular ligado à pessoa com quem se fala
-    pattern: n -[det]-> d; d < n
+    pattern: n -[det]-> d; d << n
     practice:
     - d
     examples:
@@ -378,8 +380,8 @@ concept_sets:
     sense: indicar posse de vários itens por quem fala
     pattern:
       any_of:
-      - nm -[det]-> dm; dm < nm
-      - nf -[det]-> df; df < nf
+      - nm -[det]-> dm; dm << nm
+      - nf -[det]-> df; df << nf
     practice:
     - dm
     - df
@@ -403,8 +405,8 @@ concept_sets:
     sense: indicar posse de vários itens pelo interlocutor ou por outra pessoa
     pattern:
       any_of:
-      - nm -[det]-> dm; dm < nm
-      - nf -[det]-> df; df < nf
+      - nm -[det]-> dm; dm << nm
+      - nf -[det]-> df; df << nf
     practice:
     - dm
     - df
@@ -434,8 +436,8 @@ concept_sets:
     sense: indicar posse coletiva de uma coisa
     pattern:
       any_of:
-      - nm -[det]-> dm; dm < nm
-      - nf -[det]-> df; df < nf
+      - nm -[det]-> dm; dm << nm
+      - nf -[det]-> df; df << nf
     practice:
     - dm
     - df
@@ -491,11 +493,11 @@ concept_sets:
   concepts:
   - id: esse-sg
     text: esse/essa <nome>
-    sense: indicar algo que se indica ou retoma respeitando a concordância no singular
+    sense: concordar esse ou essa com o que se aponta ou retoma na conversa
     pattern:
       any_of:
-      - nm -[det|amod]-> dm; dm < nm
-      - nf -[det|amod]-> df; df < nf
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
     practice:
     - dm
     - df
@@ -516,7 +518,7 @@ concept_sets:
     df: <DET|ADJ|PRON, surface=essa>
   - id: esse-pl
     text: esses/essas <nome ou indicação de lugar>
-    sense: indicar algo que se indica ou retoma respeitando a concordância no plural
+    sense: concordar esses ou essas com o que se aponta ou retoma na conversa
     pattern:
       any_of:
       - nm -[det|amod]-> dm; dm << nm
@@ -562,8 +564,8 @@ concept_sets:
     sense: indicar algo que está mais distante respeitando a concordância no singular
     pattern:
       any_of:
-      - nm -[det|amod]-> dm; dm < nm
-      - nf -[det|amod]-> df; df < nf
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
     practice:
     - dm
     - df
@@ -702,8 +704,8 @@ concept_sets:
     sense: indicar uma alternativa respeitando a concordância no singular
     pattern:
       any_of:
-      - nm -[det|amod]-> dm; dm < nm
-      - nf -[det|amod]-> df; df < nf
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
     practice:
     - dm
     - df
@@ -728,8 +730,8 @@ concept_sets:
     sense: indicar uma alternativa respeitando a concordância no plural
     pattern:
       any_of:
-      - nm -[det|amod]-> dm; dm < nm
-      - nf -[det|amod]-> df; df < nf
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
     practice:
     - dm
     - df
@@ -895,7 +897,7 @@ concept_sets:
   concepts:
   - id: sou
     text: sou
-    sense: forma de ser para eu
+    sense: forma de ser na primeira pessoa do singular
   - id: eh
     text: é
     sense: forma de ser para você ou um referente singular
@@ -913,7 +915,7 @@ concept_sets:
   concepts:
   - id: estou
     text: estou
-    sense: forma de estar para eu
+    sense: forma de estar na primeira pessoa do singular
   - id: esta
     text: está
     sense: forma de estar para você ou um referente singular
@@ -946,7 +948,7 @@ concept_sets:
   concepts:
   - id: tenho
     text: tenho
-    sense: forma de ter para eu
+    sense: forma de ter na primeira pessoa do singular
   - id: temos
     text: temos
     sense: forma de ter para nós
@@ -961,7 +963,7 @@ concept_sets:
   concepts:
   - id: vou
     text: vou
-    sense: forma de ir para eu
+    sense: forma de ir na primeira pessoa do singular
   - id: vai
     text: vai
     sense: forma de ir para você ou um referente singular
@@ -979,7 +981,7 @@ concept_sets:
   concepts:
   - id: posso
     text: posso
-    sense: forma de poder para eu
+    sense: forma de poder na primeira pessoa do singular
   - id: pode
     text: pode
     sense: forma de poder para você ou um referente singular
@@ -997,7 +999,7 @@ concept_sets:
   concepts:
   - id: quero
     text: quero
-    sense: forma de querer para eu
+    sense: forma de querer na primeira pessoa do singular
   - id: quer
     text: quer
     sense: forma de querer para você ou outra pessoa no singular
@@ -1064,19 +1066,26 @@ concept_sets:
   - id: ar-eles
     text: <radical de verbo em -ar>-am
     sense: presente do indicativo na terceira pessoa do plural
-    pattern: v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON, Number=Sing>
+    pattern:
+      any_of:
+      - v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - v -[nsubj]-> s; s -[conj]-> t; s << t; t << v
     practice:
     - v
     examples:
       matches:
       - Vocês trabalham amanhã?
       - Vocês estudam português?
+      - O aluno e a irmã estudam à noite.
       near_misses:
       - Você estuda português?
       - Vocês comem aqui?
       - Você estudam aqui.
       - Nós estudam aqui.
+      - A vizinha compram frutas.
     v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-ar:+am>
+    s: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+    t: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
 - name: Conjugar verbos regulares em er no presente
   kind: skill
   skill:
@@ -1134,19 +1143,26 @@ concept_sets:
   - id: er-eles
     text: <radical de verbo em -er>-em
     sense: presente do indicativo na terceira pessoa do plural
-    pattern: v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON, Number=Sing>
+    pattern:
+      any_of:
+      - v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - v -[nsubj]-> s; s -[conj]-> t; s << t; t << v
     practice:
     - v
     examples:
       matches:
       - Eles comem cedo.
       - Vocês recebem o pedido?
+      - O pai e a mãe comem juntos.
       near_misses:
       - Ela come cedo.
       - Vocês abrem a porta.
       - Você comem cedo.
       - Nós comem cedo.
+      - O vendedor comem aqui.
     v: <VERB, VerbForm=Fin, Mood!=Imp, lemma!=poder|querer|saber|ter|ser, form_from_lemma=-er:+em>
+    s: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+    t: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
 - name: Conjugar verbos regulares em ir no presente
   kind: skill
   skill:
@@ -1206,7 +1222,10 @@ concept_sets:
   - id: ir-eles
     text: <radical de verbo em -ir>-em
     sense: presente do indicativo na terceira pessoa do plural
-    pattern: v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON, Number=Sing>
+    pattern:
+      any_of:
+      - v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - v -[nsubj]-> s; s -[conj]-> t; s << t; t << v
     practice:
     - v
     examples:
@@ -1214,12 +1233,16 @@ concept_sets:
       - Eles abrem a loja cedo.
       - Eles dividem a conta.
       - Vocês abrem a porta?
+      - Ana e Lucas dividem o apartamento.
       near_misses:
       - Você abre a loja.
       - Vocês comem pão?
       - Você abrem a loja.
       - Nós abrem a loja.
+      - O amigo dividem a conta.
     v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-ir:+em>
+    s: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+    t: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
 - name: Usar as formas irregulares de saber no presente
   kind: skill
   skill:
@@ -1228,7 +1251,7 @@ concept_sets:
   concepts:
   - id: sei
     text: sei
-    sense: forma de saber para eu
+    sense: forma de saber na primeira pessoa do singular
   - id: sabe
     text: sabe
     sense: forma de saber para você ou outra pessoa no singular
@@ -1240,7 +1263,7 @@ concept_sets:
   concepts:
   - id: dou
     text: dou
-    sense: forma de dar para eu
+    sense: forma de dar na primeira pessoa do singular
   - id: da-verbo
     text: <sujeito singular> dá
     sense: conjugar dar ao dizer o que uma pessoa dá a outra
@@ -1266,7 +1289,7 @@ concept_sets:
     q: <PRON, lemma=quem>
   - id: faco
     text: faço
-    sense: forma de fazer para eu
+    sense: forma de fazer na primeira pessoa do singular
   - id: faz
     text: faz
     sense: conjugar fazer na terceira pessoa do singular do presente, inclusive em usos impessoais
@@ -1284,7 +1307,7 @@ concept_sets:
     sense: forma de preferir para você ou outra pessoa no presente
   - id: peco
     text: peço
-    sense: forma de pedir para eu no presente do indicativo
+    sense: forma de pedir na primeira pessoa do singular no presente do indicativo
   - id: pede
     text: pede
     sense: forma de pedir para você ou outra pessoa no presente do indicativo
@@ -1296,13 +1319,13 @@ concept_sets:
   concepts:
   - id: vejo
     text: vejo
-    sense: forma de ver para eu
+    sense: forma de ver na primeira pessoa do singular
   - id: ve
     text: vê
     sense: forma de ver para você ou outra pessoa no singular
   - id: digo
     text: digo
-    sense: forma de dizer para eu
+    sense: forma de dizer na primeira pessoa do singular
   - id: diz
     text: diz
     sense: forma de dizer para você ou outra pessoa no singular
@@ -1314,13 +1337,13 @@ concept_sets:
   concepts:
   - id: venho
     text: venho
-    sense: forma de vir para eu
+    sense: forma de vir na primeira pessoa do singular
   - id: vem
     text: vem
     sense: forma de vir para você ou uma pessoa no singular
   - id: vim
     text: vim
-    sense: forma de vir para eu no passado
+    sense: forma de vir na primeira pessoa do singular no pretérito perfeito
   - id: veio
     text: veio
     sense: forma de vir para você ou outra pessoa no singular no pretérito perfeito
@@ -1335,17 +1358,19 @@ concept_sets:
     sense: falar em nome do grupo com a terceira pessoa do singular
     pattern:
       any_of:
-      - v -[nsubj]-> s; s -[det]-> d; d < s; s < v
-      - c -[nsubj]-> s; c -[aux|cop]-> v; s -[det]-> d; d < s; s < v; v < c
+      - v -[nsubj]-> s; s -[det]-> d; d < s; s << v
+      - c -[nsubj]-> s; c -[aux|cop]-> v; s -[det]-> d; d < s; s << v; v < c
     practice:
     - v
     examples:
       matches:
       - A gente vai amanhã.
       - A gente trabalha aqui.
+      - A gente não trabalha hoje.
       near_misses:
       - Nós vamos amanhã.
       - A gente vamos amanhã.
+      - A gente não vamos ao mercado.
     d: a
     s: gente
     v: <VERB|AUX, Person=3, Number=Sing, VerbForm=Fin>
@@ -1355,33 +1380,37 @@ concept_sets:
     sense: concordar com nós usando a primeira pessoa do plural
     pattern:
       any_of:
-      - v -[nsubj]-> s; s < v
-      - c -[nsubj]-> s; c -[aux|cop]-> v; s < v; v < c
+      - v -[nsubj]-> s; s << v
+      - c -[nsubj]-> s; c -[aux|cop]-> v; s << v; v < c
     practice:
     - v
     examples:
       matches:
       - Nós vamos amanhã.
       - Nós trabalhamos aqui.
+      - Nós nunca falamos com a diretora.
       near_misses:
       - A gente vai amanhã.
       - Nós vai amanhã.
+      - Nós não fala português.
     s: nós
     v: <VERB|AUX, Person=1, Number=Plur, VerbForm=Fin>
     c: <ADV|ADJ|NOUN|VERB>
   - id: a-gente-inf
     text: a gente vai <infinitivo>
     sense: usar vai, no singular, com a gente para anunciar um plano
-    pattern: i -[nsubj]-> s; i -[aux]-> v; s -[det]-> d; d < s; s < v; v < i
+    pattern: i -[nsubj]-> s; i -[aux]-> v; s -[det]-> d; d < s; s << v; v < i
     practice:
     - v
     examples:
       matches:
       - A gente vai trabalhar.
       - A gente vai viajar.
+      - A gente já vai sair.
       near_misses:
       - Nós vamos viajar.
       - A gente vamos viajar.
+      - A gente já vamos sair.
     d: a
     s: gente
     v: vai
@@ -1809,7 +1838,7 @@ concept_sets:
   concepts:
   - id: fiz
     text: fiz
-    sense: forma de fazer para eu no pretérito perfeito
+    sense: forma de fazer na primeira pessoa do singular no pretérito perfeito
   - id: fez
     text: fez
     sense: forma de fazer para você ou outro sujeito singular no pretérito perfeito
@@ -1827,7 +1856,7 @@ concept_sets:
   concepts:
   - id: tive
     text: tive
-    sense: forma de ter para eu no pretérito perfeito
+    sense: forma de ter na primeira pessoa do singular no pretérito perfeito
   - id: teve
     text: teve
     sense: forma de ter para você, ele, ela ou a gente no pretérito perfeito
@@ -1851,7 +1880,7 @@ concept_sets:
     sense: forma de dizer para várias pessoas no passado, inclusive para transmitir informação sem identificar quem falou
   - id: trouxe
     text: trouxe
-    sense: forma de trazer para eu, você ou outra pessoa no pretérito perfeito
+    sense: forma de trazer na primeira e na terceira pessoa do singular no pretérito perfeito
   - id: trouxeram
     text: trouxeram
     sense: forma de trazer para vocês ou outras pessoas no pretérito perfeito
@@ -1964,7 +1993,7 @@ concept_sets:
   concepts:
   - id: era
     text: era
-    sense: forma de ser para eu, você, ele, ela ou a gente na descrição de uma situação passada
+    sense: forma de ser na primeira e na terceira pessoa do singular na descrição de uma situação passada
   - id: eram
     text: eram
     sense: forma de ser para vocês, eles ou elas na descrição de uma situação passada
@@ -1976,7 +2005,7 @@ concept_sets:
   concepts:
   - id: estava
     text: estava
-    sense: forma de estar para eu, você, ele, ela ou a gente no imperfeito
+    sense: forma de estar na primeira e na terceira pessoa do singular no imperfeito
   - id: estavam
     text: estavam
     sense: forma de estar para vocês, eles ou elas no imperfeito
@@ -1988,7 +2017,7 @@ concept_sets:
   concepts:
   - id: tinha
     text: tinha
-    sense: forma de ter para eu, você, ele, ela ou a gente no imperfeito
+    sense: forma de ter na primeira e na terceira pessoa do singular no imperfeito
   - id: tinham
     text: tinham
     sense: forma de ter para vocês, eles ou elas no imperfeito
@@ -2000,7 +2029,7 @@ concept_sets:
   concepts:
   - id: ia
     text: ia
-    sense: forma de ir para eu, você, ele, ela ou a gente no imperfeito
+    sense: forma de ir na primeira e na terceira pessoa do singular no imperfeito
   - id: iam
     text: iam
     sense: forma de ir para vocês, eles ou elas no imperfeito
@@ -2971,11 +3000,13 @@ concept_sets:
     sense: escolher a forma do numeral dois de acordo com o gênero do nome
     pattern:
       any_of:
-      - n -[nummod]-> q; q < n
-      - u -[nummod]-> d; d < u
-      - s -[nummod]-> q; q < s
-      - f -[nummod]-> d; d < f
-      - z -[nummod]-> d; d < z
+      - n -[nummod]-> q; q << n
+      - u -[nummod]-> d; d << u
+      - s -[nummod]-> q; q << s
+      - f -[nummod]-> d; d << f
+      - z -[nummod]-> d; d << z
+      - xm -[det]-> d1; xm -[nummod]-> q; d1 < q; q << xm
+      - xf -[det]-> d2; xf -[nummod]-> d; d2 < d; d << xf
     practice:
     - q
     - d
@@ -2986,6 +3017,8 @@ concept_sets:
       - São duas amigas.
       - Tenho duas fotos.
       - São dois problemas.
+      - Comprei duas boas camisas.
+      - Os dois rapazes comem.
       near_misses:
       - Dois alunas vieram.
       - Duas carros.
@@ -2994,6 +3027,10 @@ concept_sets:
       - Uma ou duas?
       - Dois fotos.
       - Duas problemas.
+      - Tenho dois boas amigas.
+      - Os duas rapazes comem.
+      - As dois professoras chegaram.
+      - As duas problemas foram resolvidas.
     n: <NOUN, Number=Plur, citation_gender=masc>
     q: dois
     u: <NOUN, Number=Plur, citation_gender=fem>
@@ -3001,13 +3038,17 @@ concept_sets:
     s: <NOUN, Number=Plur, Gender=Masc, noun_class=person>
     f: <NOUN, Number=Plur, Gender=Fem, noun_class=person>
     z: <NOUN, Gender=Fem, Number=Plur, form_from_lemma=-a:+as>
+    xm: <NOUN, Gender=Masc, Number=Plur>
+    xf: <NOUN, Gender=Fem, Number=Plur>
+    d1: <DET, Gender=Masc, Number=Plur>
+    d2: <DET, Gender=Fem, Number=Plur>
   - id: centena-masc
     text: <centena em -os> <nome plural>
     sense: concordar o numeral de duzentos a novecentos com o gênero masculino do nome
     pattern:
       any_of:
-      - n -[nummod|amod]-> q; q < n
-      - s -[nummod|amod]-> q; q < s
+      - n -[nummod|amod]-> q; q << n
+      - s -[nummod|amod]-> q; q << s
     practice:
     - q
     examples:
@@ -3030,9 +3071,9 @@ concept_sets:
     sense: concordar o numeral de duzentos a novecentos com o gênero feminino do nome
     pattern:
       any_of:
-      - n -[nummod|amod]-> q; q < n
-      - s -[nummod|amod]-> q; q < s
-      - z -[nummod|amod]-> q; q < z
+      - n -[nummod|amod]-> q; q << n
+      - s -[nummod|amod]-> q; q << s
+      - z -[nummod|amod]-> q; q << z
     practice:
     - q
     examples:
@@ -3060,7 +3101,7 @@ concept_sets:
   concepts:
   - id: vi
     text: vi
-    sense: forma de ver para eu no pretérito perfeito
+    sense: forma de ver na primeira pessoa do singular no pretérito perfeito
   - id: viu
     text: viu
     sense: forma de ver para você ou outra pessoa no singular no pretérito perfeito
@@ -3078,7 +3119,7 @@ concept_sets:
   concepts:
   - id: pude
     text: pude
-    sense: forma de poder para eu ao falar de uma oportunidade ou possibilidade passada
+    sense: forma de poder na primeira pessoa do singular ao falar de uma oportunidade ou possibilidade passada
   - id: pode-passado
     text: pôde
     sense: forma de poder para você ou outra pessoa no pretérito perfeito, com acento que distingue a forma de presente

@@ -1,5 +1,5 @@
 task: cefr.a1.pt-br.preco
-outcome: Check the price of a drink.
+outcome: Check two prices and order the less expensive drink.
 level_outcome_refs:
 - buy
 - hear
@@ -12,6 +12,8 @@ lessons:
   - dez
   - art-o
   - art-a
+  - coisa
+  - mais-quantidade
   exercises:
   - type: presentation
     presentation_concepts:
@@ -36,54 +38,69 @@ lessons:
     explanation: For a specific drink, use o with masculine café and a with feminine água. Keep the article when asking the price.
     text: O café é dez reais? E a água?
     annotated_text: O [café](concept:cafe) [é](concept:eh) [dez](concept:dez) [reais](concept:real)? [E](concept:e) a [água](concept:agua)?
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - coisa
+    - mais-quantidade
     id: E04
+    explanation: Mais adds to the order. Coisa stands for a thing. When a server checks whether you want anything else, you can add one more item or say Só isso.
+    text: Mais alguma coisa?
+    annotated_text: '[Mais](concept:mais-quantidade) alguma [coisa](concept:coisa)?'
+  - type: utterance
+    id: E05
     text: Quanto é o café?
     annotated_text: '[Quanto](concept:quanto) [é](concept:eh) o [café](concept:cafe)?'
   - type: utterance
-    id: E05
+    id: E06
     text: Quanto é a água?
     annotated_text: '[Quanto](concept:quanto) [é](concept:eh) a [água](concept:agua)?'
   - type: utterance
-    id: E06
+    id: E07
     text: O café é cinco reais?
     annotated_text: O [café](concept:cafe) [é](concept:eh) [cinco](concept:cinco) [reais](concept:real)?
   - type: utterance
-    id: E07
+    id: E08
     text: O suco é dez reais?
     annotated_text: O [suco](concept:suco) [é](concept:eh) [dez](concept:dez) [reais](concept:real)?
   - type: utterance
-    id: E08
-    text: Três reais?
-    annotated_text: '[Três](concept:tres) [reais](concept:real)?'
+    id: E09
+    text: A água é três reais?
+    annotated_text: A [água](concept:agua) [é](concept:eh) [três](concept:tres) [reais](concept:real)?
+  - type: utterance
+    id: E10
+    text: E mais alguma coisa?
+    annotated_text: '[E](concept:e) [mais](concept:mais-quantidade) alguma [coisa](concept:coisa)?'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
-    title: No caixa
-    setting: At a snack bar check the price of juice. It sounds high, so ask about coffee instead and order one.
+    title: Quanto é?
+    setting: At a snack bar check the price of juice. It sounds high, so ask about coffee instead and order one. You want nothing else.
     turns:
-    - role: Eva
+    - role: Joana
       text: Oi!
       annotated_text: '[Oi](concept:oi)!'
     - role: learner
       expect: Quanto é o suco?
       expect_annotated_text: '[Quanto](concept:quanto) [é](concept:eh) o [suco](concept:suco)?'
-    - role: Eva
+    - role: Joana
       text: Dez reais.
       annotated_text: '[Dez](concept:dez) [reais](concept:real).'
     - role: learner
       expect: E o café?
       expect_annotated_text: '[E](concept:e) o [café](concept:cafe)?'
-    - role: Eva
+    - role: Joana
       text: Cinco.
       annotated_text: '[Cinco](concept:cinco).'
     - role: learner
       expect: Um café, por favor.
       expect_annotated_text: Um [café](concept:cafe), [por favor](concept:por-favor).
-    - role: Eva
-      text: Tá bom!
-      annotated_text: '[Tá](concept:ta-acordo) bom!'
+    - role: Joana
+      text: Mais alguma coisa?
+      annotated_text: '[Mais](concept:mais-quantidade) alguma [coisa](concept:coisa)?'
+    - role: learner
+      expect: Só isso, obrigada.
+      expect_annotated_text: '[Só isso](concept:so-isso), [obrigada](concept:obrigada).'
 - type: listening
   name: preco-listening
   title: No caixa

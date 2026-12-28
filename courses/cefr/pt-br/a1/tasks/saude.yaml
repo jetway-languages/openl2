@@ -1,87 +1,107 @@
 task: cefr.a1.pt-br.saude
-outcome: Call for help and describe an immediate medical need.
+outcome: Tell someone where it hurts and ask them to call a doctor.
 level_outcome_refs:
-- repair
 - day
+- repair
 lessons:
 - type: core
-  title: Socorro!
+  title: Estou doente. Preciso de um médico.
   concepts:
-  - socorro
-  - preciso
+  - doente
   - medico
-  - precisar-de
   - dor
   - cabeca
-  - dor-de
+  - doi
+  - pe
+  - melhoras
   exercises:
   - type: presentation
     presentation_concepts:
-    - socorro
-    id: E01
-    explanation: Call out socorro for urgent help. For an ordinary request, use com licença instead.
-    text: Socorro!
-    annotated_text: '[Socorro](concept:socorro)!'
-  - type: presentation
-    presentation_concepts:
-    - preciso
+    - doente
     - medico
-    - precisar-de
-    id: E02
-    explanation: Use preciso de before something you need. Um médico is a doctor. Ask the person nearby to help you reach one.
-    text: Preciso de um médico.
-    annotated_text: '[Preciso](concept:preciso) de um [médico](concept:medico).'
+    id: E01
+    explanation: Use estou doente when you're ill. Um médico is a male doctor and uma médica is a female doctor.
+    text: Estou doente. Preciso de um médico.
+    annotated_text: '[Estou](concept:estou) [doente](concept:doente). [Preciso](concept:precisar) de um [médico](concept:medico).'
   - type: presentation
     presentation_concepts:
     - dor
     - cabeca
-    - dor-de
-    id: E03
-    explanation: When asked O que você está sentindo? (what are you feeling?), use estou com for a symptom you're feeling. Dor means pain. Add de cabeça for a headache. The de in dor de cabeça connects the pain to the part of your body. You will hear it in familiar combinations for other aches too.
+    id: E02
+    explanation: Dor is pain and cabeça means head. Use com dor de cabeça for a headache.
     text: Estou com dor de cabeça.
     annotated_text: '[Estou](concept:estou) [com](concept:com) [dor](concept:dor) de [cabeça](concept:cabeca).'
-  - type: utterance
+  - type: presentation
+    presentation_concepts:
+    - doi
+    - pe
+    id: E03
+    explanation: O pé means foot. Use dói for one part that hurts. Ask where it hurts with Onde dói?
+    text: Meu pé dói.
+    annotated_text: '[Meu](concept:meu) [pé](concept:pe) [dói](concept:doi).'
+  - type: presentation
+    presentation_concepts:
+    - melhoras
     id: E04
-    text: É dor de cabeça?
-    annotated_text: '[É](concept:eh) [dor](concept:dor) de [cabeça](concept:cabeca)?'
+    explanation: Say melhoras to wish someone a quick recovery. Obrigado or obrigada is a natural reply.
+    text: Melhoras!
+    annotated_text: '[Melhoras](concept:melhoras)!'
   - type: utterance
     id: E05
-    text: Socorro! Pode me ajudar?
-    annotated_text: '[Socorro](concept:socorro)! [Pode](concept:pode) [me](concept:me) [ajudar](concept:ajudar)?'
+    text: Ela está doente?
+    annotated_text: '[Ela](concept:ela) [está](concept:esta) [doente](concept:doente)?'
   - type: utterance
     id: E06
-    text: Preciso de água.
-    annotated_text: '[Preciso](concept:preciso) de [água](concept:agua).'
+    text: Onde está a médica?
+    annotated_text: '[Onde](concept:onde) [está](concept:esta) a [médica](concept:medico)?'
   - type: utterance
     id: E07
-    text: Tem um médico aqui?
-    annotated_text: Tem um [médico](concept:medico) [aqui](concept:aqui)?
+    text: Estou com dor no pé.
+    annotated_text: '[Estou](concept:estou) [com](concept:com) [dor](concept:dor) no [pé](concept:pe).'
   - type: utterance
     id: E08
-    text: Ela está com dor de cabeça.
-    annotated_text: '[Ela](concept:ela) [está](concept:esta) [com](concept:com) [dor](concept:dor) de [cabeça](concept:cabeca).'
+    text: A minha cabeça dói.
+    annotated_text: A [minha](concept:meu) [cabeça](concept:cabeca) [dói](concept:doi).
+  - type: utterance
+    id: E09
+    text: Onde dói, Ana?
+    annotated_text: '[Onde](concept:onde) [dói](concept:doi), Ana?'
+  - type: utterance
+    id: E10
+    text: Você está com dor de cabeça?
+    annotated_text: '[Você](concept:voce) [está](concept:esta) [com](concept:com) [dor](concept:dor) de [cabeça](concept:cabeca)?'
+  - type: utterance
+    id: E11
+    text: Melhoras, Lia!
+    annotated_text: '[Melhoras](concept:melhoras), Lia!'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
-    title: Na recepção
-    setting: You feel ill at reception. Ask for help and a doctor. When asked what you feel, describe your headache.
+    title: Onde dói?
+    setting: You're unwell in class. You have a headache. Lia thinks you hurt your foot. Correct her and ask her to call the doctor.
     turns:
+    - role: Lia
+      text: Tudo bem?
+      annotated_text: '[Tudo bem](concept:tudo-bem)?'
     - role: learner
-      expect: Com licença, pode me ajudar?
-      expect_annotated_text: '[Com licença](concept:com-licenca), [pode](concept:pode) [me](concept:me) [ajudar](concept:ajudar)?'
-    - role: Bia
-      text: Claro!
-      annotated_text: '[Claro](concept:claro)!'
+      expect: Não, estou doente.
+      expect_annotated_text: '[Não](concept:nao), [estou](concept:estou) [doente](concept:doente).'
+    - role: Lia
+      text: É o pé que dói?
+      annotated_text: '[É](concept:eh) o [pé](concept:pe) que [dói](concept:doi)?'
     - role: learner
-      expect: Preciso de um médico.
-      expect_annotated_text: '[Preciso](concept:preciso) de um [médico](concept:medico).'
-    - role: Bia
-      text: O que você está sentindo?
-      annotated_text: '[O que](concept:o-que) [você](concept:voce) [está](concept:esta) sentindo?'
+      expect: Não, estou com dor de cabeça.
+      expect_annotated_text: '[Não](concept:nao), [estou](concept:estou) [com](concept:com) [dor](concept:dor) de [cabeça](concept:cabeca).'
+    - role: Lia
+      text: Precisa de ajuda?
+      annotated_text: '[Precisa](concept:precisar) de [ajuda](concept:ajuda)?'
     - role: learner
-      expect: Estou com dor de cabeça.
-      expect_annotated_text: '[Estou](concept:estou) [com](concept:com) [dor](concept:dor) de [cabeça](concept:cabeca).'
-    - role: Bia
-      text: O médico já vem.
-      annotated_text: O [médico](concept:medico) [já](concept:ja) [vem](concept:vem).
+      expect: Pode ligar para o médico, por favor?
+      expect_annotated_text: '[Pode](concept:pode) [ligar](concept:ligar) [para](concept:para-chamada) o [médico](concept:medico), [por favor](concept:por-favor)?'
+    - role: Lia
+      text: Posso, sim. Melhoras!
+      annotated_text: '[Posso](concept:posso), [sim](concept:sim). [Melhoras](concept:melhoras)!'
+    - role: learner
+      expect: Obrigada.
+      expect_annotated_text: '[Obrigada](concept:obrigada).'
