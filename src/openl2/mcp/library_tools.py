@@ -199,6 +199,14 @@ class ReplaceProviderMembersOp(BaseModel):
     create_if_missing: bool = False
 
 
+class SetLexicalSupportOp(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["set_lexical_support"]
+    name: str = Field(min_length=1)
+    support_only: bool
+
+
 class ReplaceConstructionPatternOp(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -216,7 +224,7 @@ class RetireLibraryConceptOp(BaseModel):
 
 LibraryOperation = Annotated[
     UpsertLibraryConceptOp | UpsertLibrarySkillOp | AddLibraryAliasOp | RetireLibraryConceptOp
-    | ReplaceProviderMembersOp | ReplaceConstructionPatternOp,
+    | ReplaceProviderMembersOp | ReplaceConstructionPatternOp | SetLexicalSupportOp,
     Field(discriminator="op"),
 ]
 
@@ -822,6 +830,7 @@ def apply_library_concepts(
 ) -> LibraryMutationResponse:
     """Atomically upsert Concepts, Skills, or aliases, or retire unused Concepts by exact ID.
 
+    Use set_lexical_support to mark a named lexical set as context or restore it to teaching.
     Use replace_provider_members for an existing lexical set made entirely of
     references. Supply its exact name and the complete ordered list of Concept IDs.
     Set create_if_missing to create a new reference set in lexicon/_providers.yaml.
@@ -901,12 +910,12 @@ def apply_library_concepts(
                     groups.pop(group_idx)
                 dirty_shards.add(rel)
 
-            elif isinstance(op, ReplaceProviderMembersOp):
+            elif isinstance(op, (ReplaceProviderMembersOp, SetLexicalSupportOp)):
                 matches = [
                     (rel, group) for rel, doc in docs.items() for group in doc["concept_sets"]
                     if group.get("name") == op.name
                 ]
-                if not matches and op.create_if_missing:
+                if not matches and isinstance(op, ReplaceProviderMembersOp) and op.create_if_missing:
                     rel = "lexicon/_providers.yaml"
                     group = {"name": op.name, "kind": "lexical", "concepts": [f"concept:{cid}" for cid in op.concept_ids]}
                     docs.setdefault(rel, {"concept_sets": []})["concept_sets"].append(group)
@@ -917,8 +926,18 @@ def apply_library_concepts(
                         error=f"Expected one provider named {op.name!r}, found {len(matches)}.",
                     )
                 rel, group = matches[0]
+                if isinstance(op, SetLexicalSupportOp):
+                    if group.get("kind") != "lexical":
+                        return LibraryMutationResponse(ok=False, language=canonical, revision=current_revision,
+                                                       error=f"Expected a lexical set named {op.name!r}.")
+                    if op.support_only:
+                        group["support_only"] = True
+                    else:
+                        group.pop("support_only", None)
+                    dirty_shards.add(rel)
+                    continue
                 members = group.get("concepts")
-                if (group.get("kind") != "lexical" or set(group) != {"name", "concepts", "kind"}
+                if (group.get("kind") != "lexical" or set(group) - {"name", "concepts", "kind", "support_only"}
                         or not members or not all(isinstance(m, str) and m.startswith("concept:") for m in members)):
                     return LibraryMutationResponse(
                         ok=False, language=canonical, revision=current_revision,
@@ -1016,6 +1035,13 @@ def apply_library_concepts(
                     ),
                     None,
                 )
+                # A display-name change keeps the stable Skill and its other Concepts.
+                if target_group is None and op.skill_id and not op.move_concept_ids:
+                    target_group = next(
+                        (group for group in doc["concept_sets"]
+                         if isinstance(group.get("skill"), dict) and group["skill"].get("id") == op.skill_id),
+                        None,
+                    )
                 if op.move_concept_ids and target_group is not None:
                     target_skill = target_group.get("skill") or {}
                     if (target_skill.get("type") != skill_type_str or target_skill.get("name") != op.name.strip()

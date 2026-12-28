@@ -24,6 +24,7 @@ from .dependency_patterns import (
     prune_shadowed_matches,
 )
 from .inventory_models import TargetCourseInventory, explicit_support_only_concept_refs
+from .kaist import predicate_citation
 from .linguistic_analysis import LinguisticAnalysis
 from .spanish_analysis import spanish_interpretation
 from .ud_enrichment import UD_PERIPHERAL_RELATIONS, is_peripheral_ud_relation
@@ -197,6 +198,11 @@ def _pos_compatible(concept_pos: object | None, token_pos: str | None, language:
     raw = str(getattr(concept_pos, "value", concept_pos)).casefold()
     if language.startswith("zh") and raw in _ZH_POS_OVERRIDES:
         return token_pos in _ZH_POS_OVERRIDES[raw]
+    if language == "ko-kr":
+        if raw == "proper_noun" and token_pos == "NOUN":
+            return True
+        if raw in {"verb", "adjective"} and token_pos in {"VERB", "ADJ", "SCONJ", "CCONJ"}:
+            return True
     allowed = OPENL2_POS_TO_UD.get(raw)
     return True if allowed is None else token_pos in allowed
 
@@ -470,14 +476,10 @@ def analyze_passage(
         if inventory.language == "ko-kr" and lemma_key:
             # KAIST gives a whole word one lemma (물+을, 마시+어+요).
             # Look up the citation without changing the tokens used by UD rules.
-            root, separator, tail = lemma_key.partition("+")
-            if root and tok.pos in {"VERB", "ADJ", "AUX"}:
-                # KAIST tags a derivational suffix separately in 공부+하+어+요.
-                if separator and (tok.tag or "").split("+")[1:2] in (["xsv"], ["xsm"]):
-                    probes.append(root + tail.partition("+")[0] + "다")
-                probes.append(root + "다")
-            elif separator and root:
-                probes.append(root)
+            if citation := predicate_citation(tok):
+                probes.append(citation)
+            elif "+" in lemma_key:
+                probes.append(lemma_key.partition("+")[0])
         for probe in probes:
             for ref, concept in lexical_index.get(probe, ()):
                 if ref not in seen_refs and _pos_compatible(getattr(concept, "pos", None), tok.pos, inventory.language):

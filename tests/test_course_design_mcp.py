@@ -19,7 +19,7 @@ from mcp.client.stdio import stdio_client
 
 from openl2.mcp import course_design
 from openl2.mcp import authoring_guidance
-from openl2.mcp.payloads import TaskDiagnosticDetails
+from openl2.mcp.payloads import PreparedBatchResponse, TaskDiagnosticDetails
 from openl2.courses.context import resolve_level_context
 from openl2.courses.exports.compiler import compile_level_export
 from openl2.courses.gloss_sources import GlossCandidate, GlossLookupResult
@@ -6169,6 +6169,8 @@ def test_new_task_and_pack_handles_validate_final_ownership_together(tmp_path: P
         "title": "Extra times", "category": "topical", "topic": "Times",
         "concepts": ["morning"], "exercises": [],
     }])
+    for prepared in (new, remove, rewrite):
+        PreparedBatchResponse.model_validate(prepared)
     invalid = course_design.apply_refactor_batch(**options, batch_ids=[new["batch_id"], rewrite["batch_id"]])
     assert not invalid["ok"] and invalid["report_id"]
     batches = [new["batch_id"], remove["batch_id"]]

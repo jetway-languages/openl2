@@ -57,6 +57,21 @@ def _ud_sentence(text: str, specs: list[tuple[str, str, str, dict[str, str], str
     return LinguisticAnalysis(text=text, tokens=tokens, provenance="udpipe:en:ud2")
 
 
+def test_branch_specific_token_constraints_do_not_disqualify_other_readings():
+    analysis = _ud_sentence("She runs", [
+        ("She", "she", "PRON", {}, "nsubj", 1),
+        ("runs", "run", "VERB", {}, "root", 1),
+    ])
+    matcher = {
+        "pattern": {"any_of": ["v -[aux]-> aux", "v -[nsubj]-> actor"]},
+        "roles": {"aux": "<AUX, lemma=do>", "v": "<VERB, lemma=run>", "actor": "<PRON, surface=she>"},
+    }
+    hits = match_exported_matcher_definition("concept:run", matcher, analysis)
+    assert [m.matched_pattern for m in hits] == ["v -[nsubj]-> actor"]
+    matcher["roles"]["v"] = "<VERB, lemma=walk>"
+    assert not match_exported_matcher_definition("concept:walk", matcher, analysis)
+
+
 @pytest.fixture(scope="module")
 def english_graph():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "en")
@@ -956,6 +971,7 @@ def test_korean_citation_lookup_preserves_whole_words_and_grammar_evidence():
                 {"id": "water", "text": "물", "sense": "마시는 물", "pos": "noun"},
                 {"id": "drink", "text": "마시다", "sense": "물 등을 삼키다", "pos": "verb"},
                 {"id": "give", "text": "주다", "sense": "건네다", "pos": "verb"},
+                {"id": "junho", "text": "준호", "sense": "사람 이름", "pos": "proper_noun"},
                 {"id": "study", "text": "공부하다", "sense": "배우다", "pos": "verb"},
             ]},
             {"name": "목적어", "kind": "skill", "skill": {"name": "목적어", "type": "function_words"},
@@ -964,14 +980,14 @@ def test_korean_citation_lookup_preserves_whole_words_and_grammar_evidence():
         ],
     }).compile()
     analysis = _ud_sentence("준호가 물을 마시고 공부해요", [
-        ("준호가", "준호+가", "PROPN", {}, "nsubj", 2),
+        ("준호가", "준호+가", "NOUN", {}, "nsubj", 2),
         ("물을", "물+을", "NOUN", {}, "obj", 2),
         ("마시고", "마시+고", "VERB", {}, "root", 2),
         ("공부해요", "공부+하+어+요", "VERB", {}, "conj", 2),
     ])
     analysis.tokens[-1].tag = "ncpa+xsv+ef"
     report = analyze_passage(inventory, analysis)
-    assert set(report.matched_lexical_refs) == {"concept:water", "concept:drink", "concept:study"}
+    assert set(report.matched_lexical_refs) == {"concept:junho", "concept:water", "concept:drink", "concept:study"}
     assert [b.text for match in report.matched_skills for b in match.bindings] == ["물을"]
     assert analysis.tokens[1].lemma == "물+을"
 

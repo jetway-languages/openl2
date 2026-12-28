@@ -67,12 +67,15 @@ concept_sets:
     sense: 동사나 형용사 어간에 지를 붙이고 않다로 끝맺어 행동이나 상태를 부정한다.
     pattern:
       any_of:
+      - action -[aux]-> link; action -[conj|ccomp]-> event; action < link; link << event
+      - noun -[acl|amod]-> action; action -[aux]-> auxiliary; action < auxiliary; auxiliary < noun
       - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
       - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
       - action < auxiliary
     practice:
     - action
     - auxiliary
+    - link
     examples:
       matches:
       - 맵지 않아요.
@@ -83,11 +86,15 @@ concept_sets:
       - 매워요.
     action: <VERB|ADJ|AUX, form_ends=지>
     auxiliary: <VERB|ADJ|AUX, form_starts=않>
+    noun: <NOUN|ADV|VERB>
+    link: <AUX|SCONJ, form_ends=고, form_starts=않>
+    event: <VERB|ADJ|AUX>
   - id: ko-unable
     text: -지 못하다
     sense: 능력이나 사정 때문에 할 수 없는 행동을 지 못하다로 나타낸다.
     pattern:
       any_of:
+      - event -[ccomp|advcl|xcomp]-> action; action -[mark|aux|compound]-> auxiliary; action < auxiliary; auxiliary << event
       - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
       - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
       - action < auxiliary
@@ -102,4 +109,128 @@ concept_sets:
       - 집에 가지 않아요.
       - 한국어를 못해요.
     action: <VERB|ADJ|AUX, form_ends=지>
-    auxiliary: <VERB|ADJ|AUX, form_starts=못하|못해|못했|못합|못할>
+    auxiliary: <VERB|ADJ|AUX|SCONJ, form_starts=못하|못해|못했|못합|못할>
+    event: <VERB|ADJ|SCONJ|AUX>
+- name: 명사 앞에서 대상 좁히기
+  kind: skill
+  skill:
+    type: syntax
+    name: 명사 앞에서 대상 좁히기
+    id: ko-modifiers
+    description: 가리키거나 물어보는 말과 짧은 소유 표현을 뒤의 명사에 연결한다.
+  concepts:
+  - id: ko-pointer
+    text: 지시 관형사와 명사
+    sense: 가까이 있거나 이미 말한 대상을 가리키는 말을 명사 앞에 둔다.
+    pattern: noun -[det|amod|nmod|compound]-> modifier; modifier << noun
+    practice:
+    - modifier
+    examples:
+      matches:
+      - 이 사람은 누구예요?
+      - 그 가방이에요?
+      near_misses:
+      - 저는 학생이에요.
+      - 누가 와요?
+    noun: <NOUN|PROPN|VERB|ADV>
+    modifier: <DET|PRON, surface=이|그|저>
+  - id: ko-short-owner
+    text: 명사 앞에서 소유를 나타내는 말
+    sense: 명사 앞에서 제나 내로 소유를 나타내거나 우리로 소속을 나타낸다.
+    pattern: noun -[det|amod|nmod|compound]-> modifier; modifier << noun
+    practice:
+    - modifier
+    examples:
+      matches:
+      - 제 가방이에요.
+      - 그 가방은 제 가방이에요.
+      - 오늘은 제 첫 대회예요.
+      near_misses:
+      - 친구의 가방이에요.
+      - 저는 학생이에요.
+    noun: <NOUN|PROPN|VERB|ADV>
+    modifier: <ADJ|NOUN|PRON|DET, surface=제|내|우리>
+  - id: ko-which-noun
+    text: 의문 관형사와 명사
+    sense: 여럿 가운데 어느 것인지, 무슨 종류인지, 몇 개인지 명사 앞에서 묻는다.
+    pattern: noun -[det|amod|nmod|compound]-> modifier; modifier < noun
+    practice:
+    - modifier
+    examples:
+      matches:
+      - 어느 나라 사람이에요?
+      - 몇 명이에요?
+      - 어떤 곳이 좋아요?
+      near_misses:
+      - 이 사람은 누구예요?
+      - 오늘 누가 와요?
+    noun: <NOUN|PROPN|VERB|ADV>
+    modifier: <DET|ADJ|VERB|NUM, surface=어느|무슨|몇|어떤>
+  - id: ko-colour-noun
+    text: 색 이름과 명사
+    sense: 색을 나타내는 명사를 물건 이름 앞에 두어 같은 종류의 물건 가운데 하나를 가려낸다.
+    pattern: noun -[acl|compound|amod|nmod]-> colour; colour < noun
+    practice:
+    - colour
+    examples:
+      matches:
+      - 검은색 가방을 봤어요?
+      - 저 남자도 검은색 옷을 입고 있어요.
+      - 어제 빨간색 가방을 봤어요.
+      near_misses:
+      - 색이 같아요.
+      - 작은 가방이 있어요.
+    noun: <NOUN|PROPN|ADV|VERB>
+    colour: <NOUN|VERB|ADJ, form_ends=색>
+  - id: ko-attributive
+    text: 성상 관형사와 명사
+    sense: 새, 이런, 사회적처럼 명사 바로 앞에서 모양을 바꾸지 않고 그 성질이나 유형을 알려 주는 말을 쓴다.
+    pattern:
+      any_of:
+      - noun -[amod]-> property; property < noun
+      - noun -[amod|det]-> pointing; pointing < noun
+      - noun -[amod|det]-> modifier; modifier < noun
+    practice:
+    - modifier
+    - pointing
+    - property
+    examples:
+      matches:
+      - 새 안내문을 붙여 주세요.
+      - 새 그림을 여기에 붙일까요?
+      - 이것은 사회적 문제예요.
+      - 경제적 문제가 있어요.
+      near_misses:
+      - 그 안내문을 읽어요.
+      - 큰 집이 좋아요.
+      - 몇 권 빌려요?
+      - 한국에 간 적이 있어요.
+    explicit_annotation_required: true
+    noun: <NOUN|PROPN|ADV|VERB>
+    modifier: <ADJ|DET, lemma_regex=/[^+]+/, surface!=그|이|저|어떤|무슨|어느|몇>
+    pointing: <VERB|ADJ|DET, surface=이런|그런|저런>
+    property: <NOUN|ADJ|DET, lemma_ends=+적>
+  - id: ko-noun-modifier
+    text: 명사 + 명사
+    sense: 명사 또는 기로 명사처럼 만든 말을 다른 명사 앞에 두어 그 종류나 용도를 좁힌다. 뒤의 명사에 조사가 붙을 수 있다.
+    pattern:
+      any_of:
+      - head -[nmod]-> activity; activity < head
+      - head -[nmod|compound]-> modifier; modifier < head
+    practice:
+    - modifier
+    - activity
+    examples:
+      matches:
+      - 지금 전화 연결이 안 돼요.
+      - 그럼 회의 자료를 보내 주세요.
+      - 듣기 연습을 하고 있어요.
+      - 오전에는 읽기 수업이 있어요.
+      - 쓰기 연습이 필요해요.
+      near_misses:
+      - 학생의 책이에요.
+      - 집에 가요.
+    explicit_annotation_required: true
+    head: <NOUN|ADV|VERB>
+    modifier: <NOUN, lemma_regex=/[^+]+/>
+    activity: <VERB|NOUN, lemma_ends=+기>

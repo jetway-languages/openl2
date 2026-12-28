@@ -1,5 +1,5 @@
 task: topik.1.ko-kr.choose-a-drink
-outcome: ask what someone is drinking and clarify your own choice
+outcome: check a friend’s choice of drink and say what you’re having
 level_outcome_refs:
 - refreshments
 lessons:
@@ -11,6 +11,8 @@ lessons:
   - ko-drink
   - ko-coffee
   - ko-what
+  - ko-milk
+  - ko-what-full
   exercises:
   - type: presentation
     presentation_concepts:
@@ -41,55 +43,69 @@ lessons:
   - type: utterance
     id: recall-6
     annotated_text: '[[동생](concept:ko-sibling)은](concept:ko-topic) [뭐](concept:ko-what) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
+  - type: presentation
+    presentation_concepts:
+    - ko-milk
+    id: model-milk
+    explanation: 우유 is milk. Its final syllable ends in a vowel, so the object marker is 를. Compare 물을 with 우유를.
+    annotated_text: '[[우유](concept:ko-milk)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite).'
   - type: utterance
-    id: recall-7
-    annotated_text: '[[공원](concept:ko-park)에서](concept:ko-at) [[물](concept:ko-water)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite).'
+    id: recall-10
+    annotated_text: '[[친구](concept:ko-friend)는](concept:ko-topic) [[우유](concept:ko-milk)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite). [[저](concept:ko-i)는](concept:ko-topic) [[물](concept:ko-water)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite).'
+  - type: presentation
+    presentation_concepts:
+    - ko-what-full
+    id: model-what-full
+    explanation: 무엇 means “what.” It is the full form of 뭐. In careful speech or writing, use 무엇을 to ask about the object. Compare 뭐 마셔요? with 무엇을 마셔요?
+    annotated_text: '[지금](concept:ko-now) [[무엇](concept:ko-what-full)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
   - type: utterance
-    id: recall-8
-    annotated_text: '[[학교](concept:ko-school)에서](concept:ko-at) [[커피](concept:ko-coffee)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite).'
+    id: recall-12
+    annotated_text: '[[친구](concept:ko-friend)는](concept:ko-topic) [[무엇](concept:ko-what-full)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
 - type: listening
-  name: exchange-choose-a-drink
-  title: 커피와 물
-  introduction: Listen to the two people at a drinks table. Find out whether they make the same choice.
+  name: listen-choose-a-drink
+  title: 쉬는 시간
+  introduction: Two classmates are choosing drinks. Listen for the last speaker’s choice.
   speakers:
-  - id: min
-    name: 미나
+  - id: a
+    name: 지은
     voice_gender: female
-  - id: jun
-    name: 민준
+  - id: b
+    name: 태호
     voice_gender: male
   cues:
   - id: cue-1
-    speaker: min
+    speaker: a
     annotated_text: '[뭐](concept:ko-what) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
+    transcribe: false
   - id: cue-2
-    speaker: jun
-    annotated_text: '[[물](concept:ko-water)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite). [[커피](concept:ko-coffee)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
+    speaker: b
+    annotated_text: '[[저](concept:ko-i)는](concept:ko-topic) [[우유](concept:ko-milk)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite). [[커피](concept:ko-coffee)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
+    transcribe: false
   - id: cue-3
-    speaker: min
-    annotated_text: '[아니요](concept:ko-no), [[저](concept:ko-i)도](concept:ko-also) [[물](concept:ko-water)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite).'
+    speaker: a
+    annotated_text: '[아니요](concept:ko-no). [[물](concept:ko-water)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite).'
   comprehension_questions:
   - question_language: instruction
     response_format: multiple_choice
     response_language: instruction
     choices_language: instruction
-    question: What do they choose?
-    reference_answer: Both choose water.
+    question: What does the first speaker decide to have?
+    reference_answer: Water
     choices:
-    - Both choose coffee.
-    - Both choose water.
-    - Each chooses a different drink.
+    - Coffee
+    - Milk
+    - Water
 - type: perform
   modalities:
   - listening_speaking
   - reading_writing
   scenario:
-    title: 커피와 물
-    setting: At a drinks table a friend thinks you are having coffee. Say you are having water and ask what they are drinking.
+    title: 카페에서
+    setting: A friend assumes you both drink coffee. Explain that you drink milk and ask what your friend is having.
     turns:
     - role: partner
       annotated_text: '[[커피](concept:ko-coffee)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
     - role: learner
-      expect_annotated_text: '[아니요](concept:ko-no), [[저](concept:ko-i)는](concept:ko-topic) [[물](concept:ko-water)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite). [뭐](concept:ko-what) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
+      expect_annotated_text: '[[저](concept:ko-i)는](concept:ko-topic) [[우유](concept:ko-milk)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite). [뭐](concept:ko-what) [[마셔](concept:ko-drink)요](concept:ko-polite)?'
     - role: partner
-      annotated_text: '[[저](concept:ko-i)도](concept:ko-also) [[물](concept:ko-water)을](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite).'
+      annotated_text: '[[저](concept:ko-i)는](concept:ko-topic) [[커피](concept:ko-coffee)를](concept:ko-object) [[마셔](concept:ko-drink)요](concept:ko-polite).'
