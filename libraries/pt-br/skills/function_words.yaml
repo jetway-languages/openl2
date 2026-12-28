@@ -819,7 +819,10 @@ concept_sets:
   - id: perto-de
     text: perto de <lugar>
     sense: combinar perto com de ou uma contração de de para identificar um ponto de referência
-    pattern: d -[obl|nmod]-> n; n -[case]-> p; d < p; p << n
+    pattern:
+      any_of:
+      - d -[obl|nmod]-> n; n -[case]-> p; d < p; p << n
+      - v -[advmod]-> d; v -[obl]-> n; n -[case]-> p; d < p; p << n
     practice:
     - p
     examples:
@@ -829,13 +832,18 @@ concept_sets:
       near_misses:
       - Moro na praça.
       - A escola fica longe da praça.
+      - Moro perto, de manhã vou a pé.
     d: perto
     p: <ADP, surface=de|do|da|dos|das>
     n: <NOUN|PROPN>
+    v: <VERB|AUX>
   - id: longe-de
     text: longe de <lugar>
     sense: introduzir o ponto de referência com de ou sua contração depois de longe
-    pattern: d -[obl|nmod]-> n; n -[case]-> p; d < p; p << n
+    pattern:
+      any_of:
+      - d -[obl|nmod]-> n; n -[case]-> p; d < p; p << n
+      - v -[advmod]-> d; v -[obl]-> n; n -[case]-> p; d < p; p << n
     practice:
     - p
     examples:
@@ -849,10 +857,14 @@ concept_sets:
     d: longe
     p: <ADP, surface=de|do|da|dos|das>
     n: <NOUN|PROPN>
+    v: <VERB|AUX>
   - id: atras-de
     text: atrás de <lugar>
     sense: ligar atrás ao ponto de referência usando de ou sua contração
-    pattern: h -[obl|nmod]-> n; n -[case]-> p; h < p; p << n
+    pattern:
+      any_of:
+      - h -[obl|nmod]-> n; n -[case]-> p; h < p; p << n
+      - v -[advmod]-> h; v -[obl]-> n; n -[case]-> p; h < p; p << n
     practice:
     - p
     examples:
@@ -865,6 +877,7 @@ concept_sets:
     h: atrás
     n: <NOUN|PROPN>
     p: <ADP, surface=de|do|da|dos|das>
+    v: <VERB|AUX>
   - id: em-frente-a
     text: em frente a <lugar>
     sense: unir em frente ao ponto de referência com a ou sua contração com o artigo
@@ -1017,6 +1030,7 @@ concept_sets:
       near_misses:
       - Eu vou ligar o rádio.
       - Você vai para a escola?
+      - Eu vou ligar para que você saiba a hora.
     v: <VERB, lemma=ligar>
     p: para
     n: <NOUN|PROPN|PRON>
@@ -1240,7 +1254,10 @@ concept_sets:
   - id: antes-de
     text: antes de <nome>
     sense: introduzir com de um ponto que ainda não se atingiu no espaço ou no tempo
-    pattern: h -[obl|nmod]-> n; n -[case]-> d; h < d; d << n
+    pattern:
+      any_of:
+      - h -[obl|nmod]-> n; n -[case]-> d; h < d; d << n
+      - v -[advmod]-> h; v -[obl]-> n; n -[case]-> d; h < d; d << n
     practice:
     - d
     examples:
@@ -1252,13 +1269,18 @@ concept_sets:
       - Ele saiu antes de comer.
       - A escola fica depois da ponte.
       - Antes eu morava aqui.
+      - Ele vem antes, de carro.
     h: antes
     d: <ADP, surface=de|do|da|dos|das>
     n: <NOUN|PROPN>
+    v: <VERB|AUX>
   - id: depois-de
     text: depois de <evento>
     sense: situar uma ação após o evento mencionado com depois e a preposição de, simples ou contraída
-    pattern: d -[obl|nmod]-> n; n -[case]-> p; d < p; p << n
+    pattern:
+      any_of:
+      - d -[obl|nmod]-> n; n -[case]-> p; d < p; p << n
+      - v -[advmod]-> d; v -[obl]-> n; n -[case]-> p; d < p; p << n
     practice:
     - p
     examples:
@@ -1268,9 +1290,11 @@ concept_sets:
       near_misses:
       - Antes da aula eu estudo.
       - Depois eu te ligo.
+      - Eu volto depois, de ônibus.
     d: depois
     p: <ADP, surface=do|da|de|dos|das>
     n: <NOUN>
+    v: <VERB|AUX>
 - name: Selecionar uma quantidade adicional
   kind: skill
   skill:
@@ -1526,6 +1550,7 @@ concept_sets:
       any_of:
       - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent|obl]-> n; n -[case]-> p; v < p; p << n; ! n -[det]-> <DET, surface=a|o|as|os>
       - u -[nsubj:pass]-> s; u -[aux:pass]-> f; s << f; f < u; s.Number == f.Number; s.Number == u.Number; u -[obl:agent|obl]-> n; n -[case]-> p; u < p; p << n; ! n -[det]-> <DET, surface=a|o|as|os>
+      - vf -[nsubj:pass]-> s; vf -[aux:pass]-> f; s << f; f < vf; s.Number == f.Number; s.Number == vf.Number; s.Gender == vf.Gender; vf -[obl:agent|obl]-> n; n -[case]-> p; vf < p; p << n; ! n -[det]-> <DET, surface=a|o|as|os>
     practice:
     - p
     examples:
@@ -1541,12 +1566,14 @@ concept_sets:
       - O trabalho foi feito por telefone.
       - A pesquisa foi feita por acaso.
       - Os clientes foram atendidos por ordem de chegada.
-    v: <VERB, VerbForm=Part>
+      - Os resultados foram divulgadas por jornalistas.
+    v: <VERB, VerbForm=Part, Gender=Masc, form_ends=o|os>
     s: <NOUN>
     f: <AUX, lemma=ser, VerbForm=Fin>
     n: <NOUN, noun_class=person|group>
     p: por
     u: <VERB, VerbForm=Part, form_ends=e|es>
+    vf: <VERB, VerbForm=Part, Gender=Fem, form_ends=a|as>
   - id: pelo-agente
     text: <passiva> pelo/pela/pelos/pelas <agente>
     sense: apresentar quem realizou a ação com por e o artigo de gênero e número adequados
@@ -1556,6 +1583,8 @@ concept_sets:
       - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender; v -[obl:agent|obl]-> nf; nf -[case]-> p; v < p; p << nf; p.Gender == nf.Gender; p.Number == nf.Number
       - u -[nsubj:pass]-> s; u -[aux:pass]-> f; s << f; f < u; s.Number == f.Number; s.Number == u.Number; u -[obl:agent|obl]-> n; n -[case]-> p; u < p; p << n; p.Gender == n.Gender; p.Number == n.Number
       - u -[nsubj:pass]-> s; u -[aux:pass]-> f; s << f; f < u; s.Number == f.Number; s.Number == u.Number; u -[obl:agent|obl]-> nf; nf -[case]-> p; u < p; p << nf; p.Gender == nf.Gender; p.Number == nf.Number
+      - vf -[nsubj:pass]-> s; vf -[aux:pass]-> f; s << f; f < vf; s.Number == f.Number; s.Number == vf.Number; s.Gender == vf.Gender; vf -[obl:agent|obl]-> n; n -[case]-> p; vf < p; p << n; p.Gender == n.Gender; p.Number == n.Number
+      - vf -[nsubj:pass]-> s; vf -[aux:pass]-> f; s << f; f < vf; s.Number == f.Number; s.Number == vf.Number; s.Gender == vf.Gender; vf -[obl:agent|obl]-> nf; nf -[case]-> p; vf < p; p << nf; p.Gender == nf.Gender; p.Number == nf.Number
     practice:
     - p
     examples:
@@ -1580,13 +1609,15 @@ concept_sets:
       - A carta foi enviada pela manhã.
       - A carta passou pela escola.
       - O relatório foi feito pelas alunos.
-    v: <VERB, VerbForm=Part>
+      - As portas foram abertos pelo diretor.
+    v: <VERB, VerbForm=Part, Gender=Masc, form_ends=o|os>
     s: <NOUN>
     f: <AUX, lemma=ser, VerbForm=Fin>
     n: <NOUN, noun_class=person|group, Gender=Masc, form_from_lemma!=-o:+a|-o:+as|-or:+ora|-or:+oras>
     p: <ADP, surface=pelo|pela|pelos|pelas>
     nf: <NOUN, noun_class=person|group, Gender=Fem, form_from_lemma!=-o:+o|-o:+os>
     u: <VERB, VerbForm=Part, form_ends=e|es>
+    vf: <VERB, VerbForm=Part, Gender=Fem, form_ends=a|as>
 - name: Indicar o preço e as condições de pagamento
   kind: skill
   skill:
