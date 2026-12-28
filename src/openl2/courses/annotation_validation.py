@@ -50,6 +50,7 @@ from .dependency_patterns import (
 )
 from .inventory_models import TargetCourseInventory
 from .japanese_word_forms import japanese_inflection
+from .kaist import predicate_citation
 from .learning_units import english_literal_pattern, is_unrealized_literal_alternative, literal_spelling_pattern, project_literal_range
 from .linguistic_analysis import AnalysisToken, LinguisticAnalysis, TextAnalyzer, project_analysis, transcription_pauses
 from .matching_diagnostics import MatchDiagnostic, explain_no_match, explain_teaching
@@ -1202,6 +1203,8 @@ def _validate_annotation(
                                 if len(surface_tokens) == 1:
                                     pos = getattr(concept, "pos", None)
                                     if fact is not None:
+                                        if language == "ko" and pos in {"verb", "adjective", "auxiliary"} and ancestors:
+                                            variant_lemma = predicate_citation(fact.data) == expected_text
                                         if language == "ja":
                                             following = doc[fact.i + 1].data if fact.i + 1 < len(doc) else None
                                             variant_lemma = japanese_inflection(fact.data, expected_text, pos, following)
@@ -1216,6 +1219,12 @@ def _validate_annotation(
                                             form_checked = spanish_ordinal_evidence(fact.data, alternatives, analysis.tokens)
                                         if not form_checked and language in {"de", "nl"} and pos == "verb":
                                             form_checked = split_verb_checked(fact, ref, alternatives)
+                                    elif language == "ko" and ancestors and pos in {"verb", "adjective", "auxiliary"}:
+                                        form_checked = any(
+                                            t.idx == left and t.text.startswith(realized.text)
+                                            and realized.text + "다" == expected_text == predicate_citation(t.data)
+                                            for t in doc
+                                        )
                                     elif language in {"de", "nl", "it", "fr"} and any(skill_types.get(a) == "morphology" for a in ancestors):
                                         form_checked = any(
                                             annotated_stem_evidence(t.data, language, alternatives, left, right, pos) for t in doc
@@ -1914,6 +1923,9 @@ def _validate_annotation(
         pending_matches: list[tuple[str, list[DependencyMatch]]] = []
         annotated_covered_edges: set[tuple[int | None, str, int | None]] = set()
         for ref, definition in graph.dependency_definitions.items():
+            # An explicit sense has no possible binding without a selected span.
+            if ref not in annotated_refs and getattr(definition, "explicit_annotation_required", False):
+                continue
             matches = [
                 match
                 for match in match_dependencies(

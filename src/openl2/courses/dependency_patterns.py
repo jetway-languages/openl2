@@ -334,6 +334,11 @@ class Filler:
     features: tuple[tuple[str, str], ...] = ()
 
 
+@lru_cache(maxsize=512)
+def _affixes(expected: str) -> tuple[str, ...]:
+    return tuple(expected.casefold().split("|"))
+
+
 def _feature_matches(
     observed: str | None,
     expected: str,
@@ -347,10 +352,10 @@ def _feature_matches(
         expected = expected[1:]
     k = key.casefold()
     if k in {"form_ends", "lemma_ends"}:
-        matched = observed is not None and any(observed.endswith(opt.casefold()) for opt in expected.split("|"))
+        matched = observed is not None and observed.endswith(_affixes(expected))
         return (not matched) if negated else matched
     if k in {"form_starts", "lemma_starts"}:
-        matched = observed is not None and any(observed.startswith(opt.casefold()) for opt in expected.split("|"))
+        matched = observed is not None and observed.startswith(_affixes(expected))
         return (not matched) if negated else matched
     if k in {"form_regex", "lemma_regex"}:
         matched = observed is not None and _compile_slot_regex(expected).fullmatch(observed) is not None
@@ -436,6 +441,24 @@ def _token_feature(
     return analysis.tokens[token_index].morphology.get(key.capitalize())
 
 
+@lru_cache(maxsize=2048)
+def _required_token_test(pattern, roles):
+    """Find a token-local requirement common to every alternative, if any."""
+    slots = dict(roles)
+    required = slots.keys()
+    if isinstance(pattern, PatternAlternatives):
+        required = set.intersection(*(set(branch_roles(branch, slots)) for branch in pattern.any_of))
+    for name, value in roles:
+        if name not in required or not (slot := SLOT.fullmatch(value)):
+            continue
+        tags = ud_pos_constraint(slot[1].strip())
+        if tags is not None:
+            for key, negated, expected in _parse_slot_features(slot[2]):
+                if not negated and (key in _AFFIX_FEATURE_KEYS or key in {"surface", "lemma"}):
+                    return tags, key, expected
+    return None
+
+
 def _concept_set_members(
     matcher,
     ref: str,
@@ -485,6 +508,16 @@ def match_dependencies(
     roles (UPOS constraints like '<NOUN|PROPN|PRON, effective_number=Sing>' or
     lexical/semantic Concept Set filters over matched occurrences).
     """
+    # Reject impossible UD matches before copying branches or building dependency indexes.
+    if analysis is not None and check_features:
+        test = _required_token_test(definition.pattern, tuple(definition.roles.items()))
+        if test is not None:
+            tags, key, expected = test
+            if not any(
+                t.pos in tags and _feature_matches(_token_feature(analysis, i, key, {}, {}), expected, key=key)
+                for i, t in enumerate(analysis.tokens)
+            ):
+                return []
     if lexical_features is None and matcher is not None and getattr(matcher, "graph", None) is not None:
         lexical_features = getattr(matcher.graph, "lexical_features", None)
     if isinstance(definition.pattern, PatternAlternatives):

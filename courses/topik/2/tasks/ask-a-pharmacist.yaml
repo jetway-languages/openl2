@@ -1,0 +1,162 @@
+task: topik.2.ko-kr.ask-a-pharmacist
+outcome: tell a pharmacist about two symptoms and check an instruction before leaving
+level_outcome_refs:
+- health
+- listening
+lessons:
+- type: core
+  title: 약국에 약사가 있어요?
+  concepts:
+  - ko-medicine
+  - ko-take-medicine
+  - ko-pharmacy
+  - ko-pharmacist
+  - ko-fever
+  - ko-cough
+  - ko-headache
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - ko-pharmacy
+    - ko-pharmacist
+    id: model-pharmacy
+    explanation: 약국 is a pharmacy and 약사 is a pharmacist. The final syllable distinguishes the place from the professional. Use 에 after the place and 가 after the person here.
+    annotated_text: '[[약국](concept:ko-pharmacy)에](concept:ko-located) [[약사](concept:ko-pharmacist)가](concept:ko-subject) [[있](concept:ko-exist)어요](concept:ko-describe).'
+  - type: utterance
+    id: recall-2
+    annotated_text: '[지금](concept:ko-now) [[약국](concept:ko-pharmacy)에](concept:ko-located) [[약사](concept:ko-pharmacist)가](concept:ko-subject) [[있](concept:ko-exist)어요](concept:ko-describe)?'
+  - type: presentation
+    presentation_concepts:
+    - ko-fever
+    - ko-cough
+    id: model-fever
+    explanation: 열 here is a fever and 기침 is a cough. For either symptom you can use 나다. 열이 나요 means “I have a fever.” Use 도 to add a second symptom.
+    annotated_text: '[[열](concept:ko-fever)이](concept:ko-subject) [[나](concept:ko-appear)요](concept:ko-polite). [[기침](concept:ko-cough)도](concept:ko-also) [[나](concept:ko-appear)요](concept:ko-polite).'
+  - type: utterance
+    id: recall-4
+    annotated_text: '[[어제](concept:ko-yesterday)부터](concept:ko-start-time) [[기침](concept:ko-cough)이](concept:ko-subject) [[나](concept:ko-appear)요](concept:ko-polite).'
+  - type: presentation
+    presentation_concepts:
+    - ko-headache
+    id: model-headache
+    explanation: 두통 means a headache. Say 두통이 있어요 to name the symptom. Put the time it began before 부터 if the pharmacist asks how long it has lasted.
+    annotated_text: '[[두통](concept:ko-headache)이](concept:ko-subject) [[있](concept:ko-exist)어요](concept:ko-describe).'
+  - type: utterance
+    id: recall-6
+    annotated_text: '[[아침](concept:ko-morning)부터](concept:ko-start-time) [[두통](concept:ko-headache)이](concept:ko-subject) [[있](concept:ko-exist)어요](concept:ko-describe).'
+  - type: presentation
+    presentation_concepts:
+    - ko-medicine
+    - ko-take-medicine
+    id: model-medicine
+    explanation: 약 is medicine. For medicine taken by mouth, Korean normally uses 먹다. 이 약은 식사 후에 먹어요? checks whether this medicine is taken after a meal. Ask about the specific instructions for your own medicine.
+    annotated_text: '[이](concept:ko-this) [[약](concept:ko-medicine)은](concept:ko-topic) [식사](concept:ko-meal) [[후](concept:ko-after)에](concept:ko-time) [[먹](concept:ko-take-medicine)어요](concept:ko-polite)?'
+  - type: utterance
+    id: recall-8
+    annotated_text: '[[약](concept:ko-medicine)을](concept:ko-object) [언제](concept:ko-when) [[먹](concept:ko-take-medicine)어야 돼요](concept:ko-must)?'
+  - type: utterance
+    id: review-fever
+    annotated_text: '[[지금](concept:ko-now)도](concept:ko-also) [[열](concept:ko-fever)이](concept:ko-subject) [[나](concept:ko-appear)요](concept:ko-polite)?'
+- type: listening
+  name: listen-ask-a-pharmacist
+  title: 약국에서
+  introduction: Listen to the customer describing the problem and checking the directions for their own medicine.
+  speakers:
+  - id: a
+    name: 지은
+    voice_gender: female
+  - id: b
+    name: 태호
+    voice_gender: male
+  cues:
+  - id: cue-1
+    speaker: a
+    annotated_text: '[[어디](concept:ko-where)가](concept:ko-subject) [[아파](concept:ko-hurt)요](concept:ko-describe)?'
+    transcribe: false
+  - id: cue-2
+    speaker: b
+    annotated_text: '[[어제](concept:ko-yesterday)부터](concept:ko-start-time) [[기침](concept:ko-cough)이](concept:ko-subject) [[나](concept:ko-appear)요](concept:ko-polite). [[오늘](concept:ko-today)은](concept:ko-topic) [[두통](concept:ko-headache)도](concept:ko-also) [[있](concept:ko-exist)어요](concept:ko-describe).'
+    transcribe: false
+  - id: cue-3
+    speaker: a
+    annotated_text: '[[열](concept:ko-fever)도](concept:ko-also) [[나](concept:ko-appear)요](concept:ko-polite)?'
+    transcribe: false
+  - id: cue-4
+    speaker: b
+    annotated_text: '[아니요](concept:ko-no). [이](concept:ko-this) [[약](concept:ko-medicine)은](concept:ko-topic) [언제](concept:ko-when) [[먹](concept:ko-take-medicine)어요](concept:ko-polite)?'
+    transcribe: false
+  - id: cue-5
+    speaker: a
+    annotated_text: '[식사](concept:ko-meal) [[후](concept:ko-after)에](concept:ko-time) [[먹](concept:ko-take-medicine)는](concept:ko-ongoing-noun) [[약](concept:ko-medicine)이에요](concept:ko-copula).'
+  - id: cue-6
+    speaker: b
+    annotated_text: '[감사합니다](concept:ko-thanks).'
+    transcribe: false
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Which symptom started yesterday?
+    reference_answer: A cough
+    choices:
+    - A cough
+    - A headache
+    - A fever
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: What does the pharmacist confirm about the customer’s medicine?
+    reference_answer: Take it after a meal
+    choices:
+    - Take it before a meal
+    - Take it after a meal
+    - Take it before bed
+- type: role_play
+  modalities:
+  - listening_speaking
+  - reading_writing
+  role_play:
+    title: 약사와 이야기하기
+    setting: You have had a cough since yesterday and a headache since this morning. You have no fever. Describe the symptoms to a pharmacist and check the timing on the label of your own medicine.
+    character_name: 유나
+    character_role: Pharmacist
+    partner_instructions: Ask about symptoms and when they started. Ask about fever. The customer’s existing label says after meals. Help them confirm that wording without diagnosing or choosing a treatment.
+    opening_question: 어디가 아파요?
+    annotated_text: '[[어디](concept:ko-where)가](concept:ko-subject) [[아파](concept:ko-hurt)요](concept:ko-describe)?'
+    goals:
+    - Describe two symptoms and their timing.
+    - Answer the question about fever.
+    - Ask when to take the medicine.
+    example_scenario:
+      title: 약사와 이야기하기
+      setting: You have had a cough since yesterday and a headache since this morning. You have no fever. Describe the symptoms to a pharmacist and check the timing on the label of your own medicine.
+      turns:
+      - role: interlocutor
+        annotated_text: '[[어디](concept:ko-where)가](concept:ko-subject) [[아파](concept:ko-hurt)요](concept:ko-describe)?'
+        concept_occurrences: []
+      - role: learner
+        expect_annotated_text: '[[어제](concept:ko-yesterday)부터](concept:ko-start-time) [[기침](concept:ko-cough)이](concept:ko-subject) [[나](concept:ko-appear)요](concept:ko-polite). [[아침](concept:ko-morning)부터](concept:ko-start-time) [[두통](concept:ko-headache)도](concept:ko-also) [[있](concept:ko-exist)어요](concept:ko-describe).'
+        concept_occurrences: []
+        achieved_goals:
+        - Describe two symptoms and their timing.
+      - role: interlocutor
+        annotated_text: '[[열](concept:ko-fever)도](concept:ko-also) [[나](concept:ko-appear)요](concept:ko-polite)?'
+        concept_occurrences: []
+      - role: learner
+        expect_annotated_text: '[아니요](concept:ko-no). [[열](concept:ko-fever)은](concept:ko-topic) [안](concept:ko-not) [[나](concept:ko-appear)요](concept:ko-polite).'
+        concept_occurrences: []
+        achieved_goals:
+        - Answer the question about fever.
+      - role: interlocutor
+        annotated_text: '[[약](concept:ko-medicine)이](concept:ko-subject) [[있](concept:ko-exist)어요](concept:ko-describe)?'
+        concept_occurrences: []
+      - role: learner
+        expect_annotated_text: '[네](concept:ko-yes). [이](concept:ko-this) [[약](concept:ko-medicine)은](concept:ko-topic) [식사](concept:ko-meal) [[후](concept:ko-after)에](concept:ko-time) [[먹](concept:ko-take-medicine)어요](concept:ko-polite)?'
+        concept_occurrences: []
+        achieved_goals:
+        - Ask when to take the medicine.
+      - role: interlocutor
+        annotated_text: '[네](concept:ko-yes), [[맞](concept:ko-correct)아요](concept:ko-polite).'
+        concept_occurrences: []

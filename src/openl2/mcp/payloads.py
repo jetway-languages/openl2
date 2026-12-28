@@ -1006,6 +1006,7 @@ class AuditConceptValue(WireModel):
     realizes_concept: str | None = None
     owning_skill: str | None = None
     dependency_only: bool | None = None
+    explicit_annotation_required: bool | None = None
     roles: dict[str, str] | None = None
     pattern: str | PatternAlternatives | None = None
     practice: list[str] | None = None
@@ -1046,7 +1047,9 @@ class AuditPracticeMentions(WireModel):
     illustrative_reply: list[int] | None = None
     partner: list[int] | None = None
     passage: list[int] | None = None
+    reading_question: list[int] | None = None
     recording: list[int] | None = None
+    writing_support: list[int] | None = None
 
 
 class AuditSequenceTask(WireModel):

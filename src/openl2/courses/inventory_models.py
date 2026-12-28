@@ -430,9 +430,9 @@ class GenuineSkillInput(BaseModel):
     description: NonEmptyString | None = None
     concepts: list[SkillConceptInput] = Field(default_factory=list)
 
-    def resolve(self, language: str, *, stable_ids: bool = False) -> "GenuineSkill":
+    def resolve(self, language: str, *, stable_ids: bool = False, skill_id: str | None = None) -> "GenuineSkill":
         return GenuineSkill(
-            key=skill_key(language, self.name, self.type),
+            key=skill_id or skill_key(language, self.name, self.type),
             language=language,
             name=self.name,
             type=self.type,
@@ -447,8 +447,11 @@ class CourseConceptSetSkillInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     type: SkillType
+    id: NonEmptyString | None = Field(default=None, exclude_if=lambda v: v is None)
     name: NonEmptyString | None = None
     description: NonEmptyString | None = None
+
+    _validate_id = field_validator("id")(validate_authoring_id)
 
 
 ConceptInput = Annotated[
@@ -1176,9 +1179,9 @@ def normalize_course_concept_sets(
         concepts_by_identity[identity] = concept
         return concept
 
-    def resolve_skill(skill_input: GenuineSkillInput) -> GenuineSkill:
+    def resolve_skill(skill_input: GenuineSkillInput, skill_id: str | None) -> GenuineSkill:
         identity = (normalize_identity_part(skill_input.name), normalize_identity_part(skill_input.type))
-        proposed = skill_input.resolve(language, stable_ids=stable_ids)
+        proposed = skill_input.resolve(language, stable_ids=stable_ids, skill_id=skill_id)
         existing = skills_by_identity.get(identity)
         if existing is None:
             skills_by_identity[identity] = proposed
@@ -1226,7 +1229,8 @@ def normalize_course_concept_sets(
                     type=concept_set.skill.type,
                     description=concept_set.skill.description,
                     concepts=[concept for concept in concept_set.concepts if isinstance(concept, SkillConceptInput)],
-                )
+                ),
+                concept_set.skill.id,
             )
             members = [f"{skill.key}.{concept.key}" for concept in skill.concepts]
             set_skill = skill.key

@@ -37,6 +37,10 @@ def cumulative_levels(inventory: TargetCourseInventory, level: str | None) -> se
         known_levels.update(inventory.concept_levels.values())
     all_levels = known_levels | {level}
     scale = get_framework_scale(getattr(inventory, "course", "") or "")
+    # Bare digits are aliases in both ascending and descending frameworks.
+    # An unregistered numeric progression must not inherit JLPT's order.
+    if scale is None and all(lv.isdecimal() for lv in all_levels):
+        return {None, *(lv for lv in all_levels if int(lv) <= int(level))}
     if scale is None:
         for candidate in DEFAULT_SCALES.values():
             if all(candidate.level_to_band(lv) is not None for lv in all_levels):

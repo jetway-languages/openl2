@@ -1,0 +1,124 @@
+task: topik.1.ko-kr.meet-a-student
+outcome: return a greeting and confirm whether you are a student
+level_outcome_refs:
+- introductions
+lessons:
+- type: core
+  title: 학생이에요.
+  introduction: You are checking in for an event. Listen for a greeting and a question about your role. Try saying the same word with rising and falling intonation.
+  concepts:
+  - ko-hello
+  - ko-student
+  - ko-copula
+  - ko-doctor
+  - ko-yes
+  - ko-student-id
+  - ko-staff
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - ko-hello
+    id: model-hello
+    explanation: Greet someone politely with `안녕하세요`. Read the five syllable blocks from left to right, 안 녕 하 세 요. In 녕, ㅕ gives the vowel of 여우 and final ㅇ adds “ng”. The upward strokes under ㅇ in 요 add a y sound to “oh”.
+    annotated_text: '[안녕하세요](concept:ko-hello).'
+  - type: utterance
+    id: recall-2
+    annotated_text: '[안녕하세요](concept:ko-hello)!'
+  - type: presentation
+    presentation_concepts:
+    - ko-student
+    - ko-copula
+    id: model-student
+    explanation: '`학생` means “student.” The bottom ㅇ in 생 closes the syllable. After that final consonant, attach `이에요` to say “I’m a student.” Korean can leave out “I” when it is clear who is speaking.'
+    annotated_text: '[[학생](concept:ko-student)이에요](concept:ko-copula).'
+  - type: utterance
+    id: recall-4
+    annotated_text: '[[학생](concept:ko-student)이에요](concept:ko-copula)?'
+  - type: presentation
+    presentation_concepts:
+    - ko-doctor
+    id: model-doctor
+    explanation: An `의사` is a doctor. The last syllable 사 ends in a vowel, so the ending shortens to `예요`. Raise your voice at the end to ask “Are you a doctor?”
+    annotated_text: '[[의사](concept:ko-doctor)예요](concept:ko-copula)?'
+  - type: utterance
+    id: recall-6
+    annotated_text: '[[의사](concept:ko-doctor)예요](concept:ko-copula).'
+  - type: presentation
+    presentation_concepts:
+    - ko-yes
+    id: model-yes
+    explanation: Use `네` to confirm a correct guess. Here the speaker agrees that they are a doctor.
+    annotated_text: '[네](concept:ko-yes), [[의사](concept:ko-doctor)예요](concept:ko-copula).'
+  - type: utterance
+    id: recall-8
+    annotated_text: '[네](concept:ko-yes), [[학생](concept:ko-student)이에요](concept:ko-copula).'
+  - type: presentation
+    presentation_concepts:
+    - ko-student-id
+    id: model-student-id
+    explanation: 학생증 is a student ID card. At check-in, the same question ending can check a document instead of a person’s role. In the final block 증, put ㅡ between the j sound of ㅈ and the ng sound of ㅇ.
+    annotated_text: '[[학생증](concept:ko-student-id)이에요](concept:ko-copula)?'
+  - type: utterance
+    id: recall-student-card
+    annotated_text: '[네](concept:ko-yes), [[학생증](concept:ko-student-id)이에요](concept:ko-copula).'
+  - type: presentation
+    presentation_concepts:
+    - ko-staff
+    id: model-staff
+    explanation: 직원 is a member of staff. At an event, you can use this question to find a person who works there.
+    annotated_text: '[[직원](concept:ko-staff)이에요](concept:ko-copula)?'
+  - type: utterance
+    id: recall-member
+    annotated_text: '[네](concept:ko-yes), [[직원](concept:ko-staff)이에요](concept:ko-copula).'
+- type: listening
+  name: welcome
+  title: 처음 만난 두 사람
+  speakers:
+  - id: min
+    name: 민지
+    voice_gender: female
+  - id: jun
+    name: 준호
+    voice_gender: male
+  cues:
+  - id: line-1
+    speaker: min
+    annotated_text: '[안녕하세요](concept:ko-hello).'
+    transcribe: false
+  - id: line-2
+    speaker: jun
+    annotated_text: '[안녕하세요](concept:ko-hello). [[의사](concept:ko-doctor)예요](concept:ko-copula)?'
+    transcribe: false
+  - id: line-3
+    speaker: min
+    annotated_text: '[네](concept:ko-yes), [[의사](concept:ko-doctor)예요](concept:ko-copula). [[학생](concept:ko-student)이에요](concept:ko-copula)?'
+  - id: line-4
+    speaker: jun
+    annotated_text: '[네](concept:ko-yes), [[학생](concept:ko-student)이에요](concept:ko-copula).'
+    transcribe: false
+  comprehension_questions:
+  - question_language: instruction
+    response_format: multiple_choice
+    response_language: instruction
+    choices_language: instruction
+    question: Which role does the woman confirm?
+    reference_answer: Doctor
+    choices:
+    - Student
+    - Doctor
+- type: perform
+  modalities:
+  - listening_speaking
+  - reading_writing
+  scenario:
+    title: 첫인사
+    setting: You are a student arriving at a campus welcome desk. Greet the person at the desk and confirm your role.
+    turns:
+    - role: partner
+      annotated_text: '[안녕하세요](concept:ko-hello).'
+    - role: learner
+      expect_annotated_text: '[안녕하세요](concept:ko-hello).'
+    - role: partner
+      annotated_text: '[[학생](concept:ko-student)이에요](concept:ko-copula)?'
+    - role: learner
+      expect_annotated_text: '[네](concept:ko-yes), [[학생](concept:ko-student)이에요](concept:ko-copula).'

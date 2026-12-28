@@ -1,0 +1,2506 @@
+concept_sets:
+- name: 바람의 주체 나타내기
+  kind: skill
+  skill:
+    type: construction
+    name: 바람의 주체 나타내기
+    id: ko-desire
+    description: 자신의 소망과 다른 사람이 보이는 희망을 구분하고 바라는 상황을 말한다.
+  concepts:
+  - id: ko-want
+    text: -고 싶다
+    sense: 자신이 하고 싶은 일을 말하거나 상대방의 희망을 묻는다.
+    pattern:
+      any_of:
+      - action -[aux]-> short; short -[punct]-> end; action < short; short < end
+      - linked < auxiliary
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    - linked
+    - short
+    examples:
+      matches:
+      - 빵을 먹고 싶어요.
+      - 그 사람을 다시 만나고 싶었어요.
+      - 오늘은 집에 있고 싶어요.
+      - 저는 오전에 학교에 있고 싶어요.
+      - 가만히 있고 싶다.
+      - 커피를 마시고 싶어.
+      - 어딜 가고 싶어?
+      near_misses:
+      - 빵을 먹고 가요.
+      - 춥다고 생각해요.
+      - 걷고 있어요.
+      - 늦은가 싶어 서둘렀어요.
+      - 동생도 가고 싶어 해요.
+      - 할머니도 집에 있고 싶어 하세요.
+    action: <VERB|ADJ|CCONJ, lemma_ends=+고>
+    auxiliary: <VERB|ADJ|AUX, form_starts=싶, surface!=싶어>
+    linked: <AUX, form_ends=고>
+    short: <AUX, surface=싶어>
+    end: <PUNCT, form_regex=/[.?!…]+/>
+  - id: ko-other-wants
+    text: -고 싶어 하다
+    sense: 다른 사람이 원하는 행동을 고 싶어 하다로 나타낸다.
+    pattern:
+      any_of:
+      - linked < bound; bound < state
+      - action -[obl|advmod]-> bound; bound -[fixed]-> state; action < bound; bound < state
+      - bound -[acl|amod]-> action; state -[nsubj|obl|obj]-> bound; action < bound; bound < state
+      - action -[aux]-> bound; state -[ccomp]-> action; action < bound; bound < state
+      - action -[aux]-> bound; action -[aux]-> state; action < bound; bound < state
+      - action < bound; bound < state
+    practice:
+    - action
+    - bound
+    - state
+    - linked
+    examples:
+      matches:
+      - 동생도 가고 싶어 해요.
+      - 아이가 직접 보고 싶어 했어요.
+      - 할머니도 집에 있고 싶어 하세요.
+      - 언니는 당분간 혼자 있고 싶어 해요.
+      - 동생은 방에 있고 싶어 했어.
+      near_misses:
+      - 제가 가고 싶어요.
+      - 동생이 갈 거예요.
+      - 나도 가고 싶어.
+      - 집에 있고 싶어요.
+    action: <VERB|ADJ|CCONJ, lemma_ends=+고>
+    bound: <AUX|VERB, surface=싶어>
+    state: <VERB|AUX, form_starts=하|해|했|합|한>
+    linked: <AUX, form_ends=고>
+  - id: ko-hope
+    text: -으면/면 좋겠다
+    sense: 기대하는 상황에 으면 좋겠다나 면 좋겠다를 붙여 자신의 바람을 드러낸다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 내일은 맑으면 좋겠어요.
+      - 모두 함께 갔으면 좋겠습니다.
+      near_misses:
+      - 내일은 맑을 거예요.
+      - 비가 오면 쉬어요.
+    action: <VERB|ADJ|SCONJ, form_ends=면>
+    auxiliary: <VERB|ADJ|AUX, form_starts=좋겠>
+- name: 가능성과 불가피성 판단하기
+  kind: skill
+  skill:
+    type: construction
+    name: 가능성과 불가피성 판단하기
+    id: ko-capacity
+    description: 행동이 가능한지, 다른 선택의 여지가 없는지를 구분해 말한다.
+  concepts:
+  - id: ko-can
+    text: -을 수 있다/ㄹ 수 있다
+    sense: 가능한 행동을 수 앞에 놓고 있다를 쓴다. 할 수 없는 일에는 없다를 쓴다.
+    pattern:
+      any_of:
+      - action -[obl|advmod]-> bound; bound -[fixed]-> state; action < bound; bound < state
+      - bound -[acl|amod]-> action; state -[nsubj|obl|obj]-> bound; action < bound; bound < state
+      - action < bound; bound < state
+    practice:
+    - action
+    - bound
+    - state
+    examples:
+      matches:
+      - 내일 올 수 있어요?
+      - 책을 읽을 수 없어요.
+      - 혼자서 해낼 수 없어서 동생을 불렀습니다.
+      - 약을 살 수 있으면 연락해 줘요.
+      - 두 사람이 탈 수 있어도 불편할 거예요.
+      - 다른 방법을 찾을 수 있는지 알아볼게요.
+      near_misses:
+      - 책이 있어요.
+      - 친구가 올 거예요.
+      - 읽을 책이 있어서 다행이에요.
+      - 사람 수가 없어서 계산을 못 했어요.
+      - 어쩔 수 없이 돌아왔어요.
+      - 할 수 없이 돌아왔어요.
+      - 그럴 수밖에 없어요.
+    action: <VERB|ADJ|AUX, lemma_ends=+을|+ㄹ>
+    bound: <NOUN, surface=수|수가>
+    state: <VERB|ADJ|AUX|SCONJ|CCONJ, form_starts=있|없, form_starts!=없이>
+  - id: ko-no-choice
+    text: -을/ㄹ 수밖에 없다
+    sense: 동사에 을 수밖에 없다나 ㄹ 수밖에 없다를 이어 유일한 선택임을 말한다.
+    pattern:
+      any_of:
+      - action -[obl|advmod]-> bound; bound -[fixed]-> state; action < bound; bound < state
+      - bound -[acl|amod]-> action; state -[nsubj|obl|obj]-> bound; action < bound; bound < state
+      - action < bound; bound < state
+    practice:
+    - action
+    - bound
+    - state
+    examples:
+      matches:
+      - 다음 차를 탈 수밖에 없어요.
+      - 집에서 먹을 수밖에 없어요.
+      near_misses:
+      - 다음 차를 탈 수 있어요.
+      - 한 자리밖에 없어요.
+    action: <VERB|ADJ|AUX, lemma_ends=+을|+ㄹ>
+    bound: <ADV|NOUN, surface=수밖에>
+    state: <VERB|ADJ|AUX, form_starts=없>
+- name: 진행과 결과 구별하기
+  kind: skill
+  skill:
+    type: construction
+    name: 진행과 결과 구별하기
+    id: ko-states
+    description: 진행 중인 동작과 동작이 끝난 뒤 이어지는 상태를 구분한다.
+  concepts:
+  - id: ko-progress
+    text: -고 있다
+    sense: 지금 하고 있는 동작을 어간에 고를 붙이고 있다로 이어 말한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 지금 기다리고 있어요.
+      - 책을 읽고 있어요.
+      - 어머니께서 일하고 계세요.
+      near_misses:
+      - 책을 읽고 싶어요.
+      - 집에 있어요.
+    action: <VERB|AUX|CCONJ|SCONJ, lemma_ends=+고>
+    auxiliary: <VERB|ADJ|AUX, form_starts=있|계>
+  - id: ko-mid-action
+    text: -는 중이다
+    sense: 동사에 는 중이다를 붙여 일이 시작되어 아직 진행 중임을 설명한다.
+    pattern:
+      any_of:
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 지금 포장하는 중이에요.
+      - 자료를 확인하는 중입니다.
+      near_misses:
+      - 지금 확인했어요.
+      - 수업 중입니다.
+    clause: <VERB|ADJ|AUX, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/중(이에요|이다|입니다|이었다|이었어요|이세요|이죠)/>
+  - id: ko-result-state
+    text: -아/어 있다
+    sense: 상태가 달라진 뒤 그 결과가 이어짐을 아 있다나 어 있다로 말한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+      - head -[conj|compound]-> action; head -[conj|compound]-> auxiliary; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 문이 열려 있어요.
+      - 모두 자리에 앉아 있어요.
+      - 불이 켜져 있습니다.
+      - 그분은 앉아 계세요.
+      - 차가 서 있으면 불편해요.
+      - 문 앞에 사람들이 모여 있었다.
+      near_misses:
+      - 문을 열고 있어요.
+      - 가방이 있어요.
+      - 자신 있으세요?
+      - 모임을 준비할 계획입니다.
+      - 자리 있어요?
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX|ADJ, lemma_regex=/(있|계시|계세)([+].*)?/>
+    head: <VERB|SCONJ|CCONJ>
+- name: 허용과 의무 구별하기
+  kind: skill
+  skill:
+    type: construction
+    name: 허용과 의무 구별하기
+    id: ko-rules
+    description: 어떤 행위가 가능한지, 반드시 해야 하는지, 해서는 안 되는지를 밝힌다.
+  concepts:
+  - id: ko-permission
+    text: -아/어도 되다
+    sense: 동작에 아도 되다나 어도 되다를 붙여 허락을 구하거나 허용되는 일을 알려 준다.
+    pattern:
+      any_of:
+      - auxiliary -[advcl]-> action; action -[obj|iobj|obl]-> complement; complement << action; action < auxiliary
+      - auxiliary -[advcl]-> action; auxiliary -[obl|advcl]-> adjunct; adjunct < action; action < auxiliary
+      - auxiliary -[advcl]-> short; auxiliary -[advmod]-> adverb; adverb < short; short < auxiliary
+      - preceding -[conj]-> auxiliary; auxiliary -[advcl]-> action; preceding < action; action < auxiliary
+      - auxiliary -[ccomp|xcomp]-> base; base -[advmod|aux|compound|mark]-> action; base < action; action < auxiliary
+      - action -[advcl|aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|conj|acl|obl]-> action; action < auxiliary
+      - auxiliary -[advcl|advmod]-> connector; connector < auxiliary
+    practice:
+    - action
+    - auxiliary
+    - connector
+    - short
+    examples:
+      matches:
+      - 들어가도 돼요?
+      - 여기에 앉아도 됩니다.
+      - 사진을 찍어도 돼요?
+      - 날짜를 바꿔도 될까요?
+      - 이 자리에 앉아도 돼요?
+      - 카드로 내도 돼요?
+      - 다른 분에게 물어봐도 되나요?
+      - 한번 입어 보셔도 돼요.
+      - 사진을 찍어 봐도 돼요?
+      - 물에 손을 담가도 돼요?
+      - 여기에 서도 돼요?
+      - 아이를 데리고 와도 돼요?
+      near_misses:
+      - 여기에 앉아야 돼요.
+      - 여기에 앉아요.
+      - 카드도 돼요?
+      - 저도 돼요?
+      - 내일도 될까요?
+      - 비가 와도 갈 거예요.
+      - 커피 한 잔도 되나요?
+    action: <ADV|SCONJ|VERB|AUX, form_ends=도>
+    auxiliary: <VERB|ADJ|AUX, lemma_regex=/되(나)?([+].*)?/>
+    connector: <ADV|SCONJ, form_ends=도, lemma_regex=/([^+]+|.+[+](아|어|여)[+]?도)/>
+    base: <VERB|SCONJ, lemma_ends=+아|+어|+여>
+    complement: <NOUN|PRON|ADV|PROPN>
+    adjunct: <ADV|NOUN, lemma_ends=+에|+로|+으로>
+    adverb: <ADV, lemma_regex=/[^+]+/>
+    preceding: <CCONJ|VERB|SCONJ, lemma_ends=+고>
+    short: <ADV, lemma_regex=/[가-힣][+]도/>
+  - id: ko-must
+    text: -아/어야 하다·되다
+    sense: 의무가 있거나 꼭 필요한 행동의 어간에 아야나 어야를 붙이고 하다나 되다로 잇는다.
+    pattern:
+      any_of:
+      - base -[compound|aux|mark]-> action; base -[compound|aux]-> auxiliary; base < action; action < auxiliary
+      - noun -[acl]-> action; action -[aux]-> auxiliary; action < auxiliary; auxiliary < noun
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 일찍 가야 돼요.
+      - 약을 먹어야 돼요.
+      - 숙제를 해야 해요.
+      - 내일은 학교에 가야 합니다.
+      - 천천히 설명해 줘야 돼요.
+      - 한 번만 더 읽어 봐야 해요.
+      - 이제 가야 해요.
+      - 언제까지 계셔야 해요?
+      near_misses:
+      - 약을 먹고 싶어요.
+      - 선생님이 돼요.
+      - 이제야 됐어요.
+      - 왜 이제야 하는 거야?
+      - 점심을 먹어야겠어요.
+    action: <VERB|ADJ|SCONJ, form_ends=야, lemma_ends=+어야|+아야|+여야|+야>
+    auxiliary: <VERB|ADJ|AUX, lemma_regex=/(되|하|한대)([+].*)?/>
+    noun: <NOUN|ADV|VERB>
+    base: <VERB|SCONJ, lemma_ends=+아|+어|+여>
+  - id: ko-avoid
+    text: -지 말다
+    sense: 동사 어간에 지 말다를 붙여 어떤 행동을 하지 말라고 이른다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 여기 주차하지 마세요.
+      - 걱정하지 마요.
+      - 사진을 찍지 마십시오.
+      near_misses:
+      - 주차하지 않아요.
+      - 주차하세요.
+    action: <VERB|ADJ|AUX, form_ends=지>
+    auxiliary: <VERB|ADJ|AUX, form_starts=말|마|맙>
+  - id: ko-forbidden
+    text: -으면/면 안 되다
+    sense: 금지된 동작에 으면 안 되다나 면 안 되다를 붙여 규칙을 말한다.
+    pattern:
+      any_of:
+      - action -[obl|advmod]-> bound; bound -[fixed]-> state; action < bound; bound < state
+      - bound -[acl|amod]-> action; state -[nsubj|obl|obj]-> bound; action < bound; bound < state
+      - state -[ccomp|xcomp]-> action; state -[advmod]-> bound; action < bound; bound < state
+      - action < bound; bound < state
+    practice:
+    - action
+    - bound
+    - state
+    examples:
+      matches:
+      - 여기서 사진을 찍으면 안 돼요.
+      - 밖으로 나가면 안 됩니다.
+      near_misses:
+      - 밖으로 나가도 돼요.
+      - 사진을 안 찍어요.
+    action: <VERB|ADJ|SCONJ, form_ends=면>
+    bound: <ADV, surface=안>
+    state: <VERB|ADJ|AUX, form_starts=돼|되|됩|됐>
+  - id: ko-written-order
+    text: -을/ㄹ 것
+    sense: 해야 하는 동작에 을 것 또는 ㄹ 것을 붙여 지시문을 간결하게 끝낸다.
+    pattern:
+      any_of:
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 출입증을 착용할 것.
+      - 문을 닫을 것.
+      near_misses:
+      - 읽을 책이에요.
+      - 여기서 기다릴 거예요.
+    explicit_annotation_required: true
+    clause: <VERB|ADJ|AUX, lemma_ends=+을|+ㄹ>
+    nominal: <NOUN|ADV|VERB, form_regex=/것/>
+- name: 상대를 위해 한 일 전하기
+  kind: skill
+  skill:
+    type: construction
+    name: 상대를 위해 한 일 전하기
+    id: ko-favour
+    description: 도움을 받는 사람과의 관계를 살펴 보조 용언을 선택한다.
+  concepts:
+  - id: ko-do-for
+    text: -아/어 주다
+    sense: 동작에 아 주다나 어 주다를 붙여 다른 사람을 위해 하는 일임을 드러낸다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+      - head -[conj|compound]-> action; head -[conj|compound]-> auxiliary; action < auxiliary
+      - short -[compound|aux|mark]-> auxiliary; short < auxiliary
+      - auxiliary -[xcomp|ccomp]-> short; short < auxiliary
+      - head -[aux]-> link; head -[compound|aux]-> auxiliary; head < link; link < auxiliary
+      - action -[aux|mark|compound|advcl]-> contracted; action < contracted
+      - contracted -[xcomp|ccomp|advcl]-> action; action < contracted
+    practice:
+    - action
+    - auxiliary
+    - short
+    - link
+    - contracted
+    examples:
+      matches:
+      - 문을 열어 주세요.
+      - 친구가 길을 알려 줬어요.
+      - 짐을 들어 줄까요?
+      - 내 우산 좀 들어 줄래?
+      - 문을 열어 주면 바람이 들어올 거예요.
+      - 어머니께서 도와 주시면 좋겠어요.
+      - 문을 닫아 주셨으면 좋겠어요.
+      - 새 길을 터 줬습니다.
+      - 누구를 뽑아 준대요?
+      near_misses:
+      - 꽃을 주세요.
+      - 책을 읽고 있어요.
+      - 그 약 주세요.
+      - 아이를 위해 준비했습니다.
+      - 사용 시간을 최대한 줄였습니다.
+      - 공부하지 않는다고 주장했다.
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX, lemma_regex=/(주|주시|줄(래)?|줍|주신대|준(대)?|줬)([+].*)?/>
+    head: <VERB|SCONJ|CCONJ>
+    short: <VERB, form_regex=/[가-힣]/>
+    link: <AUX, surface=해|있어>
+    contracted: <VERB|SCONJ, form_starts=줬>
+  - id: ko-offer-respect
+    text: -아/어 드리다
+    sense: 도움을 받는 사람을 높여 동작 뒤에 아 드리다나 어 드리다를 쓴다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 제가 짐을 들어 드릴게요.
+      - 할머니께 사진을 보여 드렸어요.
+      - 내일 사진을 보내 드리면 될까요?
+      near_misses:
+      - 선물을 드릴게요.
+      - 문을 열어 줄게요.
+      - 부모님께 선물 드려요.
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX, lemma_regex=/(드리)([+].*)?/>
+- name: 계획을 결정하거나 유보하기
+  kind: skill
+  skill:
+    type: construction
+    name: 계획을 결정하거나 유보하기
+    id: ko-deciding
+    description: 계획을 확정할지, 생각 중인 방안으로 남겨 둘지 표현한다.
+  concepts:
+  - id: ko-decision
+    text: -기로 하다
+    sense: 동사에 기로 하다를 붙여 하기로 결정한 일을 전한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 금요일에 만나기로 했어요.
+      - 걸어서 가기로 해요.
+      near_misses:
+      - 금요일에 만나요.
+      - 걷기 좋아요.
+    action: <ADV|VERB|NOUN, form_ends=기로>
+    auxiliary: <VERB|ADJ|AUX, form_starts=하|해|했|합>
+  - id: ko-tentative
+    text: -을까/ㄹ까 보다
+    sense: 화자가 생각 중인 행동을 을까 보다나 ㄹ까 보다로 조심스럽게 밝힌다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 그냥 걸어갈까 봐요.
+      - 여기서 먹을까 봐요.
+      near_misses:
+      - 같이 갈까요?
+      - 여기서 먹기로 했어요.
+    action: <VERB|AUX|SCONJ, form_ends=까>
+    auxiliary: <VERB|ADJ|AUX, form_starts=보|봐|봤|봅>
+- name: 시도와 경험 구별하기
+  kind: skill
+  skill:
+    type: construction
+    name: 시도와 경험 구별하기
+    id: ko-trying
+    description: 처음 해 보려는 행동과 해 본 경험을 구분한다.
+  concepts:
+  - id: ko-try-action
+    text: -아/어 보다
+    sense: 동사에 아 보다나 어 보다를 붙여 시험 삼아 하는 행동을 말하거나 권한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|advmod|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+      - head -[conj|compound]-> action; head -[conj|compound]-> auxiliary; action < auxiliary
+      - short -[compound|aux|mark]-> auxiliary; short < auxiliary
+      - auxiliary -[xcomp|ccomp]-> short; short < auxiliary
+    practice:
+    - action
+    - auxiliary
+    - short
+    examples:
+      matches:
+      - 한번 입어 보세요.
+      - 제가 먹어 볼게요.
+      - 다른 길로 가 봐요.
+      - 더 큰 사이즈를 입어 봐도 돼요?
+      - 안내판에 손을 대 보세요.
+      - 여러분도 나와 보시겠어요?
+      - 직접 해 보면 알아요.
+      - 직접 먹어 봐야 알아요.
+      near_misses:
+      - 사진을 보세요.
+      - 뭐 먹을까 봐요.
+      - 힘들어 보여요.
+      - 사진을 찍어 보내 주세요.
+      - 자리가 있나 봐요.
+      - 이게 제 보물이에요.
+      - 누구를 만나고 싶으신가 봐요.
+      - 짐을 부쳐 보냈어요.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX|ADV|ADJ, lemma_regex=/(보|보시|볼(래)?)([+].*)?/>
+    head: <VERB|SCONJ|CCONJ>
+    short: <VERB, form_regex=/[가-힣]/>
+  - id: ko-once-before
+    text: -은/ㄴ 적이 있다
+    sense: 동작을 나타내는 말 뒤에 은 적이나 ㄴ 적을 쓰고 있다나 없다로 경험 유무를 말한다.
+    pattern:
+      any_of:
+      - bound -[acl|amod]-> action; state -[dislocated]-> bound; action < bound; bound < state
+      - action -[obl|advmod]-> bound; bound -[fixed]-> state; action < bound; bound < state
+      - bound -[acl|amod]-> action; state -[nsubj|obl|obj]-> bound; action < bound; bound < state
+      - action < bound; bound < state
+    practice:
+    - action
+    - bound
+    - state
+    examples:
+      matches:
+      - 제주도에 간 적이 있어요.
+      - 이 음식을 먹은 적이 없어요.
+      - 섬에 간 적은 없어요.
+      near_misses:
+      - 제주도에 간 친구가 있어요.
+      - 어제 먹었어요.
+    action: <VERB|AUX, lemma_ends=+은|+ㄴ>
+    bound: <NOUN, surface=적이|적|적은|적도>
+    state: <VERB|ADJ|AUX, form_starts=있|없>
+- name: 변화를 설명하기
+  kind: skill
+  skill:
+    type: construction
+    name: 변화를 설명하기
+    id: ko-change
+    description: 상황이 바뀐 경위와 성질의 변화를 구별한다.
+  concepts:
+  - id: ko-new-situation
+    text: -게 되다
+    sense: 동사에 게 되다를 붙여 사정이나 계기에 따라 새로 하게 된 일을 전한다.
+    pattern:
+      any_of:
+      - action < question
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    - question
+    examples:
+      matches:
+      - 서울에서 일하게 됐어요.
+      - 다음 주부터 배우게 됩니다.
+      - 한국어를 배우게 된 계기가 뭐예요?
+      - 한국에 가게 될 친구가 있어요.
+      near_misses:
+      - 서울에서 일하기로 했어요.
+      - 직접 고르게 했어요.
+      - 자연스럽게 친구가 된 사람이에요.
+    action: <VERB|ADJ|SCONJ, form_ends=게>
+    auxiliary: <VERB|ADJ|AUX|SCONJ, lemma_regex=/되([+].*)?/>
+    question: <VERB|AUX, form_regex=/되(나|니)(요)?/>
+  - id: ko-quality-change
+    text: -아/어지다
+    sense: 형용사에 아지다나 어지다를 붙여 상태나 성질의 변화를 나타낸다.
+    pattern: word
+    practice:
+    - word
+    examples:
+      matches:
+      - 동네가 조용해졌어요.
+      - 요즘 날씨가 추워져요.
+      - 길이 넓어졌습니다.
+      - 길이 넓어져서 걷기 편해요.
+      near_misses:
+      - 조용한 동네예요.
+      - 길을 넓혔어요.
+      - 그곳에 가지 않았어요.
+      - 책을 가져왔어요.
+      - 두 사람은 왜 헤어졌어요?
+      - 열 시에 교실에 들어가십시오.
+    word: <VERB|ADJ|SCONJ, lemma_regex=/.+[+](아|어|여)[+]지[+].+/, form_regex=/.+(아|어|워|해|여|려|개)(지|져|졌|질|집|진).*/>
+- name: 행동의 시점과 기간 짚기
+  kind: skill
+  skill:
+    type: construction
+    name: 행동의 시점과 기간 짚기
+    id: ko-time-frame
+    description: 기준이 되는 사건의 시점과 지속 시간, 경과한 시간을 구별한다.
+  concepts:
+  - id: ko-occasion
+    text: -을/ㄹ 때
+    sense: 을 때나 ㄹ 때를 써서 뒤의 일이 일어나는 때를 동작으로 정한다.
+    pattern:
+      any_of:
+      - event -[dep|obl|advcl|advmod|compound]-> nominal; nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 여행할 때 사진을 찍어요.
+      - 밥을 먹을 때 전화가 왔어요.
+      - 여행할 때 사진을 많이 찍어요.
+      - 일을 시작할 때 마음가짐이 중요해요.
+      near_misses:
+      - 여행한 지 오래됐어요.
+      - 그때 사진을 찍어요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+을|+ㄹ>
+    nominal: <NOUN|ADV|VERB, form_regex=/때(에|는|도|가|까지)?/>
+    event: <VERB|ADJ|SCONJ|CCONJ>
+  - id: ko-interval
+    text: -는 동안에
+    sense: 동작이 이어지는 시간에 다른 일이 일어남을 는 동안에로 말한다.
+    pattern:
+      any_of:
+      - event -[dep|obl|advcl]-> nominal; nominal -[acl]-> adjunct; adjunct -[nsubj]-> subject; subject << adjunct; adjunct < nominal; nominal << event
+      - event -[dep|obl|advcl|advmod]-> nominal; nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    - adjunct
+    examples:
+      matches:
+      - 제가 자는 동안에 비가 왔어요.
+      - 기다리는 동안 책을 읽어요.
+      - 제가 청소하는 동안에 동생이 아기를 돌봐요.
+      - 아기가 자는 동안에 빨래를 해요.
+      near_misses:
+      - 한 시간 동안 걸었어요.
+      - 잘 때 비가 왔어요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/동안(에|은|에도|에는)?/>
+    event: <VERB|ADJ|SCONJ|CCONJ>
+    adjunct: <NOUN, lemma_ends=+는>
+    subject: <NOUN|PRON|PROPN, lemma_ends=+이|+가>
+  - id: ko-elapsed
+    text: -은/ㄴ 지
+    sense: ‘-(으)ㄴ 지’ 뒤에 기간을 두어 어떤 일이 있은 뒤 얼마나 지났는지 나타낸다.
+    pattern:
+      any_of:
+      - event -[dep|obl|advcl]-> nominal; nominal -[acl|amod]-> clause; event -[dep|obl|nsubj]-> length; length -[nummod]-> number; clause < nominal; nominal << number; number < length; length << event
+      - event -[obl|advcl|dep]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 이사한 지 한 달 됐어요.
+      - 약을 먹은 지 두 시간 됐어요.
+      near_misses:
+      - 이사하기 전에 만났어요.
+      - 언제 오는지 몰라요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+은|+ㄴ>
+    nominal: <NOUN|ADV|VERB, form_regex=/지(가|도)?/>
+    event: <VERB|ADJ, form_starts=되|됐|돼|됩|지나|지났>
+    length: <NOUN|ADV>
+    number: <NUM|NOUN>
+  - id: ko-event-window
+    text: -는 사이에
+    sense: 한 행동이 이어지는 도중에 다른 사건이 생긴 짧은 틈을 는 사이에로 나타낸다.
+    pattern:
+      any_of:
+      - event -[obl|advcl]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 잠깐 자리를 비우는 사이에 전화가 왔다.
+      - 안내문을 읽는 사이에 문이 닫혔어요.
+      - 제가 자는 사이에 눈이 왔어요.
+      near_misses:
+      - 두 건물 사이에 서 있어요.
+      - 잠깐 비운 뒤에 전화가 왔어요.
+      - 학교에 가는 길이에요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/사이(에|에도)?/>
+    event: <VERB|ADJ|AUX|SCONJ>
+  - id: ko-duration
+    text: 시간의 길이 + 동안
+    sense: 시간의 길이를 나타내는 명사 뒤에 동안을 붙여 일이 이어지는 기간을 말한다.
+    pattern:
+      any_of:
+      - action -[obl|dep|advmod]-> span; span -[compound|nmod]-> length; length < span; span << action
+      - length < span; span < action
+    practice:
+    - length
+    - span
+    examples:
+      matches:
+      - 한 주 동안 쉬어요.
+      - 두 주 동안 여행을 갈 거예요.
+      near_misses:
+      - 친구가 자는 동안에 책을 읽었어요.
+      - 한 번 봤어요.
+    explicit_annotation_required: true
+    span: <NOUN|ADV, surface=동안|동안에|동안은>
+    length: <NOUN|ADV|NUM>
+    action: <VERB|ADJ|SCONJ>
+- name: 설명의 주제와 근거 밝히기
+  kind: skill
+  skill:
+    type: construction
+    name: 설명의 주제와 근거 밝히기
+    id: ko-source-topic
+    description: 글의 논제, 근거가 되는 규정, 변화와 비교의 기준을 제시한다.
+  concepts:
+  - id: ko-discussion-topic
+    text: 에 대하여
+    sense: 주제를 나타내는 명사에 에 대하여나 에 대해를 이어 무엇에 관한 글이나 말인지 알린다.
+    pattern:
+      any_of:
+      - noun -[acl|amod]-> modifier; modifier -[obl|advcl]-> basis; basis < modifier; modifier << noun
+      - noun -[acl|amod]-> modifier; modifier -[obl|advcl]-> basis; basis < modifier; modifier < noun
+      - link -[conj|ccomp]-> predicate; link -[obl|advcl|compound]-> basis; basis < link; link << predicate
+      - predicate -[advcl|ccomp|obl]-> link; link -[obl|advcl|compound]-> basis; basis < link; link << predicate
+      - basis -[fixed|conj|compound]-> link; basis < link
+      - link -[obl|advcl|compound]-> basis; basis < link
+      - basis < link
+    practice:
+    - basis
+    - link
+    - modifier
+    examples:
+      matches:
+      - 공원 이용에 대하여 조사했다.
+      - 교통 문제에 대해 이야기했다.
+      near_misses:
+      - 공원에서 조사했다.
+      - 문제를 해결했다.
+    basis: <ADV|NOUN|PRON, lemma_ends=+에>
+    link: <VERB|SCONJ|ADJ|ADV, surface=대하여|대해|대해서|대한>
+    predicate: <VERB|ADJ|SCONJ|AUX>
+    noun: <NOUN|ADV|VERB>
+    modifier: <VERB|ADJ, surface=대한>
+  - id: ko-variable-factor
+    text: 에 따라
+    sense: 기준이나 조건을 나타내는 명사에 에 따라를 붙여 결과가 어떻게 달라지는지 설명한다.
+    pattern:
+      any_of:
+      - link -[conj]-> event; link -[obl|advcl]-> basis; basis < link; link << event
+      - event -[advcl|ccomp|obl|xcomp|advmod]-> link; link -[obl|advcl|compound]-> basis; basis < link; link << event
+      - basis -[fixed|conj|compound]-> link; basis < link
+      - link -[obl|advcl|compound]-> basis; basis < link
+      - basis < link
+    practice:
+    - basis
+    - link
+    examples:
+      matches:
+      - 지역에 따라 요금이 다르다.
+      - 근무 시간에 따라 참여 기회가 달라집니다.
+      - 인원에 따라서 비용이 바뀐다.
+      near_misses:
+      - 규칙에 따르면 신청이 가능하다.
+      - 자료에 의하면 수요가 줄었다.
+      - 표지판을 따라 걸었다.
+    basis: <ADV|NOUN|PRON, lemma_ends=+에>
+    link: <VERB|SCONJ|ADJ|ADV, surface=따라|따라서>
+    event: <VERB|ADJ|SCONJ|AUX>
+  - id: ko-baseline
+    text: 에 비하여/에 비해
+    sense: 비교의 기준 뒤에 에 비하여나 에 비해를 붙이고 다른 대상의 수치나 성질을 견준다.
+    pattern:
+      any_of:
+      - link -[conj]-> event; link -[obl|advcl]-> basis; basis < link; link << event
+      - event -[advcl|ccomp|obl|xcomp|advmod]-> link; link -[obl|advcl|compound]-> basis; basis < link; link << event
+      - basis -[fixed|conj|compound]-> link; basis < link
+      - link -[obl|advcl|compound]-> basis; basis < link
+      - basis < link
+    practice:
+    - basis
+    - link
+    examples:
+      matches:
+      - 작년에 비하여 수요가 늘었다.
+      - 첫 학교에 비해 둘째 학교는 학생 수가 적다.
+      - 평일에 비하면 주말은 조용해요.
+      near_misses:
+      - 작년과 수요가 비슷하다.
+      - 두 학교를 비교했다.
+      - 작년부터 수요가 늘었다.
+    basis: <ADV|NOUN|PRON, lemma_ends=+에>
+    link: <VERB|SCONJ|ADJ|ADV, surface=비해|비하여|비해서|비하면>
+    event: <VERB|ADJ|SCONJ|AUX>
+  - id: ko-rule-authority
+    text: 에 의하여/에 의해
+    sense: 공적인 결정의 근거가 된 제도나 규정에 에 의하여 또는 에 의해를 붙인다.
+    pattern:
+      any_of:
+      - event -[ccomp|advcl|xcomp]-> link; link -[obl|advcl|compound]-> basis; basis < link; link << event
+      - basis -[fixed|conj|compound]-> link; basis < link
+      - link -[obl|advcl|compound]-> basis; basis < link
+      - basis < link
+    practice:
+    - basis
+    - link
+    examples:
+      matches:
+      - 규정에 의하여 결정한다.
+      - 복무 규칙에 의해 휴가를 승인합니다.
+      - 조례에 의하여 주차가 제한됩니다.
+      near_misses:
+      - 폭설로 인해 취소됐다.
+      - 서로 의지하며 지냈다.
+    explicit_annotation_required: true
+    basis: <ADV|NOUN|PRON, lemma_ends=+에>
+    link: <VERB|SCONJ|ADJ|ADV, surface=의해|의하여|의해서>
+    event: <VERB|ADJ|AUX|SCONJ>
+- name: 발화 의도에 맞게 인용하기
+  kind: skill
+  skill:
+    type: construction
+    name: 발화 의도에 맞게 인용하기
+    id: ko-quote
+    description: 한 말을 그대로 옮기거나 진술, 질문, 요청, 제안으로 바꾸어 전달한다.
+  concepts:
+  - id: ko-quote-words
+    text: 이라고/라고
+    sense: 남의 말을 그대로 인용할 때 따옴표 뒤에 라고를 붙이고 말한 사람을 밝힌다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - “내일 보자”라고 했어요.
+      - “감사합니다”라고 말했어요.
+      - “여기서 만나요”라고 썼어요.
+      near_misses:
+      - 내일 보자고 했어요.
+      - 여기서 만나라고 했어요.
+      - 친구라고 말했어요.
+    action: <VERB|SCONJ|CCONJ, form_regex=/.*[”’"](이)?라고/>
+    auxiliary: <VERB|ADJ|AUX>
+  - id: ko-report-statement
+    text: -는다고/ㄴ다고/다고 하다
+    sense: 현재 동작에는 는다고나 ㄴ다고를 쓰고 상태나 지난 일에는 다고를 써서 평서문을 간접 인용한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj]-> auxiliary; action << auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action << auxiliary
+      - action < auxiliary
+      - action -[aux]-> light; action < light
+    practice:
+    - action
+    - auxiliary
+    - light
+    examples:
+      matches:
+      - 민수가 내일 온다고 했어요.
+      - 공사가 끝났다고 해요.
+      - 시간이 없다고 말했습니다.
+      - 선생님은 노력하면 된다고 격려했습니다.
+      - 저는 다시는 늦지 않겠다고 다짐했어요.
+      - 친구는 늦는다고 어제 분명히 말했어요.
+      near_misses:
+      - 민수가 오라고 했어요.
+      - 같이 가자고 했어요.
+      - 같이 운동하자고 권했어요.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|CCONJ|AUX, form_ends=다고>
+    auxiliary: <VERB|SCONJ>
+    light: <AUX, lemma_regex=/하([+].*)?/>
+  - id: ko-report-question
+    text: -냐고 묻다
+    sense: 궁금해한 내용을 냐고로 끝내고 묻다 등을 써서 누가 무엇을 물었는지 전한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj]-> auxiliary; action << auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action << auxiliary
+      - action < auxiliary
+      - action -[aux]-> light; action < light
+    practice:
+    - action
+    - auxiliary
+    - light
+    examples:
+      matches:
+      - 언제 오냐고 물었어요.
+      - 자리가 있느냐고 했어요.
+      - 어디가 좋으냐고 물었습니다.
+      - 얼마나 걸리냐고 문의했어요.
+      - 언제 떠나냐고 제가 먼저 물었어요.
+      near_misses:
+      - 언제 오라고 했어요.
+      - 자리가 있다고 했어요.
+      - 같이 운동하자고 권했어요.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|CCONJ|AUX, form_ends=냐고>
+    auxiliary: <VERB|SCONJ>
+    light: <AUX, lemma_regex=/하([+].*)?/>
+  - id: ko-report-request
+    text: -으라고/라고 하다
+    sense: 동사에 으라고나 라고를 붙여 다른 사람이 한 명령이나 부탁을 간접적으로 전한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj]-> auxiliary; action << auxiliary; !action -[nummod]-> _; !action -[compound]-> <NOUN>
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action << auxiliary; !action -[nummod]-> _; !action -[compound]-> <NOUN>
+      - action < auxiliary; !action -[nummod]-> _; !action -[compound]-> <NOUN>
+      - action -[aux]-> light; action < light; !action -[nummod]-> _; !action -[compound]-> <NOUN>
+      - state -[aux]-> action; auxiliary -[advmod]-> state; state < action; action << auxiliary; !action -[nummod]-> _; !action -[compound]-> <NOUN>
+    practice:
+    - action
+    - auxiliary
+    - light
+    examples:
+      matches:
+      - 일찍 오라고 했어요.
+      - 약을 먹으라고 하셨어요.
+      - 의사가 쉬라고 했어요.
+      - 아이에게 물을 마시라고 했어요.
+      - 약을 꼭 먹으라고 당부했습니다.
+      - 조용히 하라고 주의를 줬습니다.
+      near_misses:
+      - 일찍 온다고 했어요.
+      - 일찍 오자고 했어요.
+      - 의사가 식중독이라고 했어요.
+      - 의사가 과로라고 했어요.
+      - 친구가 “고마워”라고 했어요.
+      - 아이를 돌보느라고 늦었어요.
+      - 열두 시라고 했어요.
+      - 이런 그림을 추상적이라고 한다.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|CCONJ|AUX, form_regex=/.+라고/, form_ends!=느라고|더라고, surface!=아니라고, form_regex!=/.*[”’"](이)?라고/, lemma_regex!=/.+[+]이[+]라[+]?고/>
+    auxiliary: <VERB|SCONJ>
+    light: <AUX, lemma_regex=/하([+].*)?/>
+    state: <ADV>
+  - id: ko-report-proposal
+    text: -자고 하다
+    sense: 동사에 자고를 붙여 같이 행동하자는 제안이 있었음을 전한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj]-> auxiliary; action << auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action << auxiliary
+      - action < auxiliary
+      - action -[aux]-> light; action < light
+    practice:
+    - action
+    - auxiliary
+    - light
+    examples:
+      matches:
+      - 같이 가자고 했어요.
+      - 다음 주에 만나자고 합니다.
+      - 동생이 산에 가자고 졸라요.
+      - 집에서 같이 먹자고 친구가 먼저 연락했어요.
+      - 우리 동네에서 같이 살자고 했다.
+      near_misses:
+      - 다음 주에 만나라고 합니다.
+      - 같이 갔다고 했어요.
+      - 아이가 자고 있어요.
+      - 아이가 벌써 잠자고 있어요.
+      - 어제 잘 자고 왔어요?
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|CCONJ|AUX, form_regex=/.+자고/>
+    auxiliary: <VERB|SCONJ>
+    light: <AUX, lemma_regex=/하([+].*)?/>
+  - id: ko-report-noun
+    text: 명사 + 이라고/라고 하다
+    sense: 명사로 끝나는 말을 간접적으로 전한다. 받침이 있으면 이라고를, 없으면 라고를 붙이고 부정할 때는 아니라고를 쓴다.
+    pattern:
+      any_of:
+      - nominal -[aux|compound|conj]-> report; nominal << report
+      - nominal < report
+      - report -[xcomp|ccomp|advcl|acl]-> nominal; nominal << report
+      - unit -[nummod]-> number; unit -[aux|conj]-> report; number < unit; unit << report
+      - name -[dislocated|compound|nmod|nsubj]-> topic; name -[conj|aux]-> report; topic < name; name << report
+    practice:
+    - nominal
+    - name
+    - unit
+    - report
+    examples:
+      matches:
+      - 의사가 식중독이라고 했어요.
+      - 의사가 과로라고 했어요.
+      - 준호 씨가 일요일이라고 했어요.
+      - 유미 씨가 도서관 앞이라고 했어요.
+      - 유미 씨가 여섯 시라고 했어요.
+      - 친구가 학생이라고 했어요.
+      - 저는 민수라고 합니다.
+      - 제 이름은 지수라고 합니다.
+      - 이런 그림을 추상적이라고 한다.
+      near_misses:
+      - 의사가 쉬라고 했어요.
+      - 친구가 “고마워”라고 했어요.
+      - 아이에게 물을 마시라고 했어요.
+      - 선생님이 책을 읽으라고 했어요.
+      - 어머니께서 빨리 오라고 하셨어요.
+      - 아이를 돌보느라고 늦었어요.
+      - 잠깐만 기다리라고 했어요.
+    explicit_annotation_required: true
+    nominal: <VERB|SCONJ, lemma_regex=/(.+[+]이|아니)[+]라[+]?고/, form_ends=라고, form_regex!=/.*[”’"](이)?라고/>
+    unit: <VERB, lemma_ends=+라+고, form_ends=라고>
+    number: <NUM>
+    report: <VERB|SCONJ>
+    name: <VERB, lemma_ends=+라고, form_regex!=/.*[”’"](이)?라고/>
+    topic: <NOUN|PROPN>
+- name: 허락과 지시 구별하기
+  kind: skill
+  skill:
+    type: construction
+    name: 허락과 지시 구별하기
+    id: ko-causative
+    description: 누가 행동하는지 밝히고 기회를 준 경우와 시킨 경우를 구별한다.
+  concepts:
+  - id: ko-enable
+    text: -게 하다
+    sense: 다른 사람이 원하는 일을 할 수 있도록 허락한다는 뜻으로 게 하다를 쓴다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 아이들이 직접 고르게 했어요.
+      - 원하는 자리에 앉게 해 주세요.
+      near_misses:
+      - 아이들이 직접 고르게 됐어요.
+      - 직접 골랐어요.
+    explicit_annotation_required: true
+    action: <VERB|ADJ|SCONJ, form_ends=게>
+    auxiliary: <VERB|ADJ|AUX, form_starts=해|하|했|합>
+  - id: ko-require-action
+    text: -게 하다
+    sense: 다른 사람이 특정 행동을 하도록 시킨 일을 게 하다로 설명한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 감독이 선수들을 뛰게 했어요.
+      - 교사는 학생들에게 글을 다시 쓰게 했습니다.
+      near_misses:
+      - 다시 쓰게 됐어요.
+      - 감독이 직접 뛰었어요.
+    explicit_annotation_required: true
+    action: <VERB|ADJ|SCONJ, form_ends=게>
+    auxiliary: <VERB|ADJ|AUX, form_starts=해|하|했|합>
+- name: 대조하거나 대신할 행동 고르기
+  kind: skill
+  skill:
+    type: construction
+    name: 대조하거나 대신할 행동 고르기
+    id: ko-contrast
+    description: 두 선택지의 차이를 드러내거나 한 행동을 다른 행동으로 대신한다.
+  concepts:
+  - id: ko-two-sides
+    text: -는 반면에/은 반면에/ㄴ 반면에
+    sense: 동작이나 성질을 나타내는 관형형 뒤에 반면이나 반면에를 써서 반대되는 특징을 보여 준다.
+    pattern:
+      any_of:
+      - event -[obl|advcl]-> nominal; nominal -[acl|amod|ccomp]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 교통은 편한 반면 집값은 비싸요.
+      - 여름에는 바람이 잘 부는 반면 겨울에는 추워요.
+      near_misses:
+      - 교통이 편하고 집값도 싸요.
+      - 반면에 집값은 비싸요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+은|+ㄴ|+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/반면(에)?/>
+    event: <VERB|ADJ|SCONJ|AUX>
+  - id: ko-substitute
+    text: -는 대신에
+    sense: 동사에 는 대신에를 붙여 원래 할 일과 그것을 대신할 일을 나란히 말한다.
+    pattern:
+      any_of:
+      - event -[obl|advcl]-> nominal; nominal -[acl|amod|ccomp]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 외식하는 대신에 집에서 요리해요.
+      - 버스를 타는 대신 걸어요.
+      near_misses:
+      - 버스 대신 지하철을 타요.
+      - 걷는 동안 이야기해요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/대신(에)?/>
+    event: <VERB|ADJ|AUX|SCONJ>
+- name: 조건을 가정해 결과 말하기
+  kind: skill
+  skill:
+    type: construction
+    name: 조건을 가정해 결과 말하기
+    id: ko-contingency
+    description: 한 가지 제약을 없애거나 상황을 바꿔 보며 주장이 성립하는 범위를 밝힌다.
+  concepts:
+  - id: ko-sole-obstacle
+    text: 만 아니면
+    sense: 명사에 만 아니면을 이어 유일하게 문제가 되는 전제나 예외를 지적한다.
+    pattern:
+      any_of:
+      - event -[xcomp|ccomp|advcl]-> auxiliary; auxiliary -[obl|advcl|nsubj]-> action; action < auxiliary; auxiliary << event
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 비만 아니면 갈 수 있어요.
+      - 오늘만 아니면 괜찮습니다.
+      near_misses:
+      - 비가 아니에요.
+      - 오늘만 쉬어요.
+    action: <ADV|NOUN|PRON, form_ends=만>
+    auxiliary: <VERB|ADJ|SCONJ, surface=아니면>
+    event: <VERB|ADJ|AUX|SCONJ>
+  - id: ko-alternate-time
+    text: 만 같아도
+    sense: 다른 때나 상황에 만 같아도를 붙여 그때라면 가능했을 일을 가정한다.
+    pattern:
+      any_of:
+      - event -[amod|advmod|advcl]-> auxiliary; auxiliary -[advcl|obl|compound]-> action; action < auxiliary; auxiliary << event
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 작년만 같아도 걸어갔을 거예요.
+      - 어제만 같아도 표가 남았을 텐데요.
+      - 예전만 같아도 이 돈이면 충분했어요.
+      near_misses:
+      - 작년과 같아요.
+      - 나만 갈 거예요.
+      - 작년에도 걸어갔어요.
+    action: <ADV|NOUN|PRON, form_ends=만>
+    auxiliary: <ADV|ADJ|SCONJ, surface=같아도>
+    event: <VERB|ADJ|SCONJ>
+  - id: ko-promise-limit
+    text: -는 한
+    sense: 행동이나 상태가 유지되는 동안에만 뒤의 약속이나 판단이 성립함을 는 한으로 제한한다.
+    pattern:
+      any_of:
+      - event -[obl|advcl]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - item -[nummod]-> nominal; item -[acl|amod]-> clause; clause < nominal; nominal < item
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 시간이 허락하는 한 돕겠습니다.
+      - 규칙을 지키는 한 누구나 이용할 수 있다.
+      - 재고가 있는 한 교환해 드려요.
+      - 자리가 남아 있는 한 더 받겠습니다.
+      - 그늘이 있는 한 여기서도 쉴 수 있어요.
+      near_misses:
+      - 이 책은 한 권뿐이에요.
+      - 시간이 없더라도 갈게요.
+      - 규칙을 지키기로 했어요.
+      - 탁자에는 한 사람이 앉아 있었다.
+      - 종이는 한 장만 더 주세요.
+    clause: <VERB|ADJ|AUX, form_ends=는>
+    nominal: <NUM|NOUN|ADV|VERB, form_regex=/한/>
+    item: <NOUN|ADV|PRON>
+    event: <VERB|ADJ|AUX|SCONJ>
+- name: 결과를 미리 마련하거나 유지하기
+  kind: skill
+  skill:
+    type: construction
+    name: 결과를 미리 마련하거나 유지하기
+    id: ko-results
+    description: 나중을 위한 준비와 만들어 둔 상태의 유지를 구별한다.
+  concepts:
+  - id: ko-prepare-ahead
+    text: -아/어 두다
+    sense: 동사에 아 두다나 어 두다를 붙여 나중에 쓰려고 미리 한 일임을 밝힌다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|cc|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+      - action -[aux|mark|compound|advcl]-> contracted; action < contracted
+      - contracted -[xcomp|ccomp|advcl]-> action; action < contracted
+    practice:
+    - action
+    - auxiliary
+    - contracted
+    examples:
+      matches:
+      - 표를 미리 사 두었어요.
+      - 번호를 적어 두세요.
+      - 지금 받아 두고 내일 봐요.
+      - 돈을 모아 둬요.
+      - 열쇠를 숨겨 뒀어.
+      - 반찬을 미리 만들어 두려고요.
+      near_misses:
+      - 표를 두고 왔어요.
+      - 글을 적어 보세요.
+      - 잃을까 봐 두려워했어요.
+      - 먹지 않는 두부를 버렸어요.
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX|CCONJ, lemma_regex=/(두|뒀|둘)([+].*)?/>
+    contracted: <VERB|SCONJ, form_regex=/둬(요|도)?|두려(고|고요)/>
+  - id: ko-leave-state
+    text: -아/어 놓다
+    sense: 동사에 아 놓다나 어 놓다를 붙여 행동 뒤에 그 결과를 유지한다고 말한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 창문을 열어 놓았어요.
+      - 불을 켜 놓으세요.
+      - 종이를 넣어 놓았고 책도 펴 놓았어요.
+      - 비상구는 열어 놔요.
+      - 꺼내 놓으면 안 돼요.
+      near_misses:
+      - 창문이 열려 있어요.
+      - 책을 놓았어요.
+      - 꽃을 놓고 가세요.
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX, lemma_regex=/(놓|놨(더)?)([+].*)?/>
+- name: 동작이 끝난 결과 평가하기
+  kind: skill
+  skill:
+    type: construction
+    name: 동작이 끝난 결과 평가하기
+    id: ko-completion
+    description: 일을 끝낸 사실이나 그 결과에 대한 아쉬움과 후련함을 표현한다.
+  concepts:
+  - id: ko-regretted
+    text: -고 말다
+    sense: 결국 원치 않은 일이 일어났음을 동사 뒤의 고 말다로 드러낸다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 결국 기차를 놓치고 말았어요.
+      - 비밀번호를 잊고 말았습니다.
+      near_misses:
+      - 기차를 놓치지 마세요.
+      - 책을 읽고 말했어요.
+    action: <VERB|SCONJ|CCONJ, form_ends=고>
+    auxiliary: <VERB|ADJ|AUX, form_starts=말, form_starts!=말하|말했|말해>
+  - id: ko-completion
+    text: -고 나다
+    sense: 동사에 고 나다를 붙여 그 일을 끝낸 후에야 알 수 있는 상태나 다음 행동을 말한다.
+    pattern:
+      any_of:
+      - action -[mark]-> auxiliary; action < auxiliary
+      - action -[mark|aux]-> auxiliary; action -[conj|ccomp]-> event; action < auxiliary; auxiliary << event
+      - event -[ccomp|advcl]-> action; action -[mark|aux|compound]-> auxiliary; action < auxiliary; auxiliary << event
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 먹고 나니 졸렸어요.
+      - 수업을 듣고 나서 정했어요.
+      - 바꾸고 나서도 같았어요.
+      near_misses:
+      - 밥을 먹고 나갔어요.
+      - 수업을 듣고 싶어요.
+    action: <VERB|SCONJ|CCONJ, form_ends=고>
+    auxiliary: <VERB|ADV|SCONJ|AUX, form_regex=/나(니|니까|서|서도|면|자|요)?|난|났.*/>
+    event: <VERB|ADJ|SCONJ|AUX>
+  - id: ko-finished-feeling
+    text: -아 버리다/어 버리다
+    sense: 행동이 완전히 끝났음을 버리다로 강조하고 상황을 통해 아쉬움이나 후련함을 드러낸다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 실수로 사진을 지워 버렸어요.
+      - 남은 음식을 다 먹어 버렸어요.
+      - 마지막 버스가 떠나 버렸어.
+      - 불어 버리기 전에 먹자.
+      near_misses:
+      - 사진을 지우고 있어요.
+      - 빈 병을 버렸어요.
+      - 사진을 찍어 두었어요.
+      - 이 옷은 다 버려요?
+      - 종이를 다 버리세요.
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX, lemma_regex=/(버리)([+].*)?/>
+  - id: ko-close-call
+    text: -을 뻔하다/ㄹ 뻔하다
+    sense: 거의 일어났으나 실제로 일어나지 않은 사건을 을 뻔했다 등으로 말한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 계단에서 넘어질 뻔했어요.
+      - 막차를 놓칠 뻔했다.
+      - 저도 넘어질 뻔해서 놀랐어요.
+      - 다칠 뻔한 사람이 손을 들었다.
+      near_misses:
+      - 결과가 뻔했어요.
+      - 그것은 뻔한 이야기다.
+      - 계단에서 넘어졌어요.
+      - 꼭 넘어질 것 같아요.
+    action: <VERB|AUX, lemma_ends=+을|+ㄹ>
+    auxiliary: <VERB|ADJ|ADV|SCONJ, form_starts=뻔>
+- name: 관찰한 단서로 짐작하기
+  kind: skill
+  skill:
+    type: construction
+    name: 관찰한 단서로 짐작하기
+    id: ko-inference
+    description: 관찰한 행동, 상태, 정황과 앞일에 대한 짐작을 알맞은 형태로 드러낸다.
+  concepts:
+  - id: ko-seems-now
+    text: -는 것 같다
+    sense: 동작에 는 것 같다를 붙여 지금 일어나는 일을 확실하지 않은 판단으로 전한다.
+    pattern:
+      any_of:
+      - action -[obl|advmod]-> bound; bound -[fixed]-> state; action < bound; bound < state
+      - bound -[acl|amod]-> action; state -[nsubj|obl|obj]-> bound; action < bound; bound < state
+      - action < bound; bound < state
+    practice:
+    - action
+    - bound
+    - state
+    examples:
+      matches:
+      - 밖에 비가 오는 것 같아요.
+      - 벌써 문을 닫는 것 같습니다.
+      near_misses:
+      - 비가 올 것 같아요.
+      - 비가 오는 것을 봤어요.
+    action: <VERB|AUX, lemma_ends=+는>
+    bound: <NOUN, surface=것|거>
+    state: <VERB|ADJ|AUX, form_starts=같>
+  - id: ko-infer-action
+    text: -는가 보다
+    sense: 정황을 살펴 누군가가 하는 일을 는가 보다로 조심스럽게 추정한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 차들이 멈추는가 봐요.
+      - 행사가 끝나는가 봅니다.
+      near_misses:
+      - 행사가 끝났나 봐요.
+      - 차들이 멈추는군요.
+    action: <VERB|ADJ|SCONJ, form_ends=는가>
+    auxiliary: <VERB|ADJ|AUX, form_starts=봐|보|봅>
+  - id: ko-infer-clue
+    text: -나 보다
+    sense: 직접 확인하지 못한 일을 눈이나 귀로 얻은 단서에 기대어 나 보다로 추측한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 다들 자나 봐요.
+      - 비가 왔나 봅니다.
+      near_misses:
+      - 집에 갈까 봐요.
+      - 사람들을 봤어요.
+    explicit_annotation_required: true
+    action: <ADV|VERB|ADJ|SCONJ, form_ends=나>
+    auxiliary: <VERB|ADJ|AUX, form_starts=봐|보|봅>
+  - id: ko-infer-scene
+    text: -는 모양이다
+    sense: 관찰한 정황으로 추정한 상황을 동사 뒤의 는 모양이다로 전한다.
+    pattern:
+      any_of:
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 비가 오는 모양이에요.
+      - 모두 서두르는 모양입니다.
+      near_misses:
+      - 비가 오고 있어요.
+      - 이상한 모양이에요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/모양(이에요|입니다|이다|이야|이네요)/>
+  - id: ko-infer-future
+    text: -을 모양이다/ㄹ 모양이다
+    sense: 현재의 단서를 들어 앞으로 할 행동이나 벌어질 일을 을 모양이다 등으로 추측한다.
+    pattern:
+      any_of:
+      - nominal -[xcomp|advmod]-> stance; nominal -[acl|ccomp|amod]-> clause; stance << clause; clause < nominal
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 떠날 모양이에요.
+      - 곧 비가 올 모양입니다.
+      - 여기서 점심을 먹을 모양이야.
+      near_misses:
+      - 이미 떠난 모양이에요.
+      - 짐을 싸는 모양이에요.
+      - 모양이 예뻐요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+을|+ㄹ>
+    nominal: <NOUN|ADV|VERB, form_regex=/모양(이에요|입니다|이다|이야|이네요)/>
+    stance: <SCONJ, lemma_ends=+어도|+아도|+여도>
+  - id: ko-likely-trouble
+    text: -을/ㄹ 텐데
+    sense: 앞으로 생길 법한 일을 을 텐데나 ㄹ 텐데로 제시한 뒤 우려나 대안을 밝힌다.
+    pattern:
+      any_of:
+      - event -[obl|advcl|ccomp]-> nominal; nominal -[acl|amod|ccomp]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 길이 막힐 텐데 일찍 나가요.
+      - 추울 텐데 옷을 더 입으세요.
+      near_misses:
+      - 추울 테니 옷을 입으세요.
+      - 길이 막히면 연락해요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+을|+ㄹ>
+    nominal: <ADV|SCONJ|VERB|NOUN, form_regex=/텐데(요)?/>
+    event: <VERB|ADJ|SCONJ|AUX>
+  - id: ko-future-guess
+    text: -을/ㄹ 거예요
+    sense: 앞으로 일어날 일이나 아직 확인하지 못한 일에 대해 추측한다. 과거형 뒤에 쓰면 이미 일어났을 법한 일이나 다른 상황에서 예상되는 결과를 말할 수 있다.
+    pattern:
+      any_of:
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 비가 올 거예요.
+      - 지금쯤 집에 도착했을 거예요.
+      - 지난달만 같아도 한 시간이 걸렸을 거예요.
+      - 작년만 같아도 직접 갔을 거예요.
+      near_misses:
+      - 내일 만날까요?
+      - 학생이에요.
+      - 열 시에 도착하겠어요.
+    explicit_annotation_required: true
+    clause: <VERB|ADJ|AUX, lemma_ends=+을|+ㄹ>
+    nominal: <NOUN|ADV|VERB, form_regex=/거(예요|야|다)|것(입니다|이다)/>
+- name: 겉모습과 일반적인 경향 설명하기
+  kind: skill
+  skill:
+    type: construction
+    name: 겉모습과 일반적인 경향 설명하기
+    id: ko-impression
+    description: 눈에 보이는 모습과 반복되는 경향, 겉으로 드러난 인상을 구별한다.
+  concepts:
+  - id: ko-tendency
+    text: -는 편이다
+    sense: 행동에 는 편이다를 붙여 다른 사람이나 일반적인 경우와 비교한 경향을 말한다.
+    pattern:
+      any_of:
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 저는 일찍 자는 편이에요.
+      - 도서관을 자주 찾는 편입니다.
+      near_misses:
+      - 저는 일찍 자요.
+      - 저는 같은 편이에요.
+    clause: <NOUN|VERB|ADJ|AUX, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/편(이에요|이다|입니다|이야)/>
+  - id: ko-appears
+    text: -아/어 보이다
+    sense: 형용사 뒤에 아 보이다나 어 보이다를 써서 눈으로 판단한 인상을 말한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 피곤해 보여요.
+      - 얼굴이 밝아 보입니다.
+      - 쓸쓸해 보여서 말을 걸었어요.
+      near_misses:
+      - 피곤한 것 같아요.
+      - 얼굴이 잘 보입니다.
+      - 편지를 읽어 봅니다.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX, lemma_regex=/(보이)([+].*)?/>
+  - id: ko-outward-sign
+    text: -는 듯/은 듯/ㄴ 듯
+    sense: 관찰한 태도나 모습이 그러해 보인다는 판단을 듯으로 나타낸다.
+    pattern:
+      any_of:
+      - event -[obl|advcl|advmod]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 아이는 아무것도 모르는 듯 웃었다.
+      - 모두 지친 듯 조용했다.
+      - 무슨 일이 있는 듯 보였다.
+      near_misses:
+      - 아무것도 모른다고 했다.
+      - 학생들이 오듯이 교사들도 온다.
+      - 비가 올 것 같다.
+    clause: <VERB|ADJ|AUX, lemma_ends=+은|+ㄴ|+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/듯(이)?/>
+    event: <VERB|ADJ|AUX|SCONJ>
+- name: 시간에 따른 변화 추적하기
+  kind: skill
+  skill:
+    type: construction
+    name: 시간에 따른 변화 추적하기
+    id: ko-direction
+    description: 지금까지 이어진 과정과 앞으로 이어질 변화를 구분한다.
+  concepts:
+  - id: ko-until-now
+    text: -아/어 오다
+    sense: 과거에 시작한 행동이 지금까지 이어졌음을 ‘-아/어 오다’로 나타낸다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 오랫동안 이곳을 지켜 왔어요.
+      - 매년 행사를 열어 왔습니다.
+      - 여기서 살아 온 지 오래됐어요.
+      near_misses:
+      - 매년 행사를 열었어요.
+      - 회사에 걸어서 왔어요.
+      - 이쪽은 제 오빠예요.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX, lemma_regex=/(오|올)([+].*)?/>
+  - id: ko-onward
+    text: -아/어 가다
+    sense: 동작이나 변화가 현재를 지나 앞으로 이어짐을 ‘-아/어 가다’로 나타낸다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 사람들이 조금씩 적응해 가요.
+      - 새로운 문화를 배워 갑니다.
+      - 거의 다 끝나 가요.
+      near_misses:
+      - 문화를 배워 왔어요.
+      - 학교에 가요.
+      - 제 가방이에요.
+      - 올해 갔어요.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX, lemma_regex=/(가|갈)([+].*)?/>
+- name: 분석 결과와 한계 밝히기
+  kind: skill
+  skill:
+    type: construction
+    name: 분석 결과와 한계 밝히기
+    id: ko-result-report
+    description: 조사 결과를 제시하고 해석이나 주장의 범위를 제한한다.
+  concepts:
+  - id: ko-study-result
+    text: -은/ㄴ 결과
+    sense: 조사나 확인을 마친 동작에 ‘-(으)ㄴ 결과’를 이어 밝혀진 사실을 보고한다.
+    pattern:
+      any_of:
+      - event -[obl|dep|advcl|compound]-> nominal; nominal -[acl|ccomp|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 조사한 결과 이용자가 늘었다.
+      - 의견을 모은 결과 계획이 바뀌었다.
+      near_misses:
+      - 조사 결과를 발표했다.
+      - 조사를 마친 다음에 연락했다.
+    clause: <VERB|ADJ|AUX, lemma_ends=+은|+ㄴ>
+    nominal: <NOUN|ADV|VERB, form_regex=/결과/>
+    event: <VERB|ADJ|SCONJ|AUX>
+  - id: ko-limited-claim
+    text: -을 따름이다/ㄹ 따름이다
+    sense: 격식을 갖춘 자리에서 을 따름이다 등을 써 자신이 한 일이나 느끼는 바를 한정한다.
+    pattern:
+      any_of:
+      - clause -[advcl]-> nominal; clause < nominal
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 저는 사실을 전했을 따름입니다.
+      - 규정에 따랐을 따름이다.
+      - 그저 감사할 따름입니다.
+      near_misses:
+      - 규정을 따릅니다.
+      - 말한 대로 했어요.
+      - 감사할 일이 많습니다.
+    clause: <VERB|ADJ|AUX, lemma_ends=+을|+ㄹ>
+    nominal: <NOUN|ADV|VERB, form_regex=/따름(이다|입니다|이에요)/>
+- name: 지식과 추측의 경계 밝히기
+  kind: skill
+  skill:
+    type: construction
+    name: 지식과 추측의 경계 밝히기
+    id: ko-uncertainty
+    description: 모르는 내용, 잘못 알았던 사실과 조심스러운 추측을 구별한다.
+  concepts:
+  - id: ko-embedded-unknown
+    text: -는지/은지/ㄴ지
+    sense: 의문이 남은 내용을 -는지 등으로 맺고 그 내용을 묻거나 확인하거나 잘 모른다고 말한다. 명사 뒤에서는 인지를 쓴다.
+    pattern:
+      any_of:
+      - predicate -[advcl|ccomp|xcomp]-> copula; copula << predicate
+      - predicate -[ccomp|obj]-> nominal; nominal << predicate; !predicate -[obj|nsubj|xcomp]-> _
+      - nominal -[conj]-> predicate; nominal << predicate; !predicate -[obj|nsubj|xcomp|advcl]-> _; !nominal -[advmod|obl]-> _
+      - predicate -[ccomp|obj]-> nominal; predicate -[nsubj]-> subject; subject << nominal; nominal << predicate
+      - contracted -[conj|compound]-> predicate; contracted << predicate
+      - predicate -[ccomp|xcomp]-> contracted; contracted << predicate
+      - predicate -[ccomp|advcl|xcomp|amod]-> negated; negated -[aux|mark]-> negative; negated < negative; negative << predicate
+      - predicate -[ccomp|advcl]-> modifier; modifier -[obl]-> possibility; possibility -[fixed]-> auxiliary; modifier < possibility; possibility < auxiliary; auxiliary << predicate
+      - predicate -[ccomp|advcl|xcomp|obj|nsubj|dislocated|advmod]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    - negative
+    - auxiliary
+    - nominal
+    - copula
+    - contracted
+    examples:
+      matches:
+      - 어디서 만나는지 확인해요.
+      - 누가 왔는지 몰라요.
+      - 어느 쪽이 좋은지 물어보세요.
+      - 학생인지 확인하세요.
+      - 왜 늦었는지 설명했습니다.
+      - 무슨 일이 있었는지 밝혀냈습니다.
+      - 둘이 같은지 자료를 대조해 봅시다.
+      - 어느 것이 진짜인지 모릅니다.
+      - 언제부터 관심이 생겼는지 말씀해 주세요.
+      - 누구에게 유리한지 따져 봅시다.
+      - 어느 보고서인지 확인했습니다.
+      - 왜 참여하지 않았는지 물어봤습니다.
+      - 버스를 이용하지 않는지 확인해 주세요.
+      - 내일은 일을 할 수 있는지 확인해 주세요.
+      - 지금 몇 시인지 모르겠어.
+      - 누가 학생인지 물어보세요.
+      - 사람들이 왜 웃는지도 모르겠어요.
+      - 모임이 언제인지를 알려 주세요.
+      - 누가 사진을 찍었는지는 확인하지 못했어요.
+      - 방 안이 얼마나 추운지 아세요?
+      - 이 서류가 신청서인지 확인합시다.
+      - 어떤 교과서인지 모르겠어요.
+      near_misses:
+      - 언제든지 알려 주세요.
+      - 가끔씩이라도 말씀해 주세요.
+      - 일을 시작한 지 오래됐다고 말씀하셨어요.
+      - 만난 지 이틀 됐어요.
+      - 어디에서 만나요?
+      - 만나기로 했어요.
+      - 언제 버스 운행을 시작할지 아직 모릅니다.
+      - 어떤 옷을 입을지 결정했어?
+      - 더워서인지 사람이 없었어요.
+      - 공사를 해서인지 시끄러워요.
+      - 인지 능력을 평가해요.
+      - 불안해서인지 자꾸 깨요.
+    explicit_annotation_required: true
+    word: <VERB|ADJ|SCONJ|NOUN|ADV|PRON, lemma_regex=/.+[+](ㄴ지|는지|은지|인지)([+](는|도|를|가|부터|까지|만))?/, form_ends!=서인지>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    negated: <VERB|ADJ, lemma_ends=+지>
+    negative: <AUX|SCONJ, form_ends=는지|은지>
+    possibility: <NOUN, surface=수>
+    modifier: <VERB|ADJ, lemma_ends=+ㄹ|+을>
+    auxiliary: <SCONJ|VERB|ADJ, lemma_ends=+는지|+은지>
+    subject: <NOUN|PRON|PROPN>
+    copula: <ADV|NOUN, form_regex=/(.+인지|누군지|뭔지|어딘지|언젠지)(는|도|를|가|부터|까지|만)?/, form_ends!=서인지>
+    nominal: <VERB|SCONJ|ADV, form_ends=서인지, lemma_regex!=/.*(아|어|여|하|해|와|돼|라)서.*/>
+    contracted: <VERB|ADJ, form_ends=운지, lemma_ends=우+지>
+  - id: ko-mistaken-belief
+    text: -는 줄 알다
+    sense: 예전에 사실로 믿었던 내용을 줄 알았다로 나타내고 실제와 다른 점을 밝힌다.
+    pattern:
+      any_of:
+      - action -[obl|advmod]-> bound; bound -[fixed]-> state; action < bound; bound < state
+      - bound -[acl|amod]-> action; state -[nsubj|obl|obj]-> bound; action < bound; bound < state
+      - action < bound; bound < state
+    practice:
+    - action
+    - bound
+    - state
+    examples:
+      matches:
+      - 오늘 쉬는 줄 알았어요.
+      - 벌써 떠난 줄 알았어.
+      - 입구가 여기인 줄 알았습니다.
+      - 저도 그런 줄 알았어요.
+      - 다음 주인 줄 알았는데 벌써 내일이네요.
+      - 제가 활동할 의욕을 잃은 줄 아셨죠?
+      - 통행이 가능해진 줄 알았다는 분들이 계십니다.
+      near_misses:
+      - 수영할 줄 알아요.
+      - 매표소 앞의 긴 줄을 봤어요.
+      - 오늘 쉬는지 몰라요.
+      - 여기서 줄을 섰어요.
+    action: <VERB|ADJ|AUX, lemma_regex=/.+([+](은|ㄴ|는)|인)/>
+    bound: <NOUN, surface=줄|줄을>
+    state: <SCONJ|VERB|ADJ|AUX, form_starts=알|몰|모르|아셨>
+  - id: ko-uncertain-thought
+    text: -나 싶다
+    sense: 확실하지 않은 생각을 나 싶다로 나타내어 단정을 피한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 날짜를 잘못 봤나 싶어요.
+      - 혹시 시간이 모자라나 싶었다.
+      - 사람이 없나 싶습니다.
+      - 시간을 잘못 봤나 싶어서 다시 확인했어요.
+      near_misses:
+      - 지금 가고 싶어요.
+      - 누구나 쉬고 싶어요.
+      - 날짜를 잘못 봤나 봐요.
+      - 날짜를 잘못 봤나요?
+      - 문을 닫은 것 같아요.
+    action: <VERB|ADJ|SCONJ, form_ends=나>
+    auxiliary: <SCONJ|VERB|ADJ|AUX, form_starts=싶>
+  - id: ko-future-question
+    text: -을지/ㄹ지
+    sense: 아직 정하지 않았거나 앞으로 어떻게 될지 모르는 내용을 다른 문장 안의 질문으로 넣는다. 결과를 단정하지 않고 가능한 선택이나 일을 묻는다.
+    pattern:
+      any_of:
+      - predicate -[conj]-> contracted; contracted < predicate
+      - choice -[compound|conj]-> predicate; choice -[obj|advcl|obl|dep|nsubj]-> query; query << choice; choice < predicate
+      - choice -[compound|conj]-> predicate; choice -[nsubj|obj]-> noun; noun -[amod|det]-> count; count < noun; noun < choice; choice < predicate
+      - predicate -[ccomp|xcomp|advcl|dislocated|obj|nsubj]-> word; word << predicate
+      - predicate -[ccomp|xcomp]-> contracted; contracted << predicate; !contracted -[aux]-> _
+      - word -[compound|conj]-> predicate; word < predicate
+    practice:
+    - word
+    - contracted
+    - choice
+    examples:
+      matches:
+      - 언제 버스 운행을 시작할지 아직 모릅니다.
+      - 어느 건물에서 만날지 아직 몰라요.
+      - 비가 올지 아직 몰라요.
+      - 시간이 얼마나 걸릴지 알아볼게요.
+      - 어떤 옷을 입을지 결정했어?
+      - 언제 다시 운행할지는 아직 모릅니다.
+      - 날짜가 맞을지 모르겠어요.
+      - 내일 누가 먼저 전화할지를 알려 줘.
+      - 내일 누가 먼저 출발할지는 나중에 정할까요?
+      - 몇 명이 올지 모르겠어요.
+      - 다음 주에 어디서 만날지 정했어요?
+      near_misses:
+      - 오늘 회의를 하는지 확인해 주세요.
+      - 비가 왔는지 모르겠어요.
+      - 여기 온 지 세 달 됐어요.
+      - 가격이 비쌀지라도 꼭 살 거예요.
+      - 날씨가 춥더라도 출발합니다.
+      - 아직 결정하지 못했습니다.
+      - 그걸 알지 못해요.
+      - 내일은 집에 가지 않습니다.
+      - 방 안이 얼마나 추운지 아세요?
+      - 사람들이 왜 웃는지도 모르겠어요.
+      - 문을 한동안 열지 말아 주세요.
+      - 이 버스는 공항에 가지 못해요.
+    explicit_annotation_required: true
+    word: <SCONJ|VERB|ADJ|NOUN|ADV, lemma_regex=/.+[+](ㄹ지|을지)([+](는|도|를|가|부터|까지|만))?/>
+    contracted: <SCONJ, lemma_ends=+지|+지+는, form_ends=지|지는>
+    predicate: <VERB|ADJ, lemma_regex!=/(말|않|못하)([+].*)?/>
+    choice: <VERB, lemma_ends=+지|+지+는, form_ends=지|지는>
+    query: <PRON|ADV|NOUN, lemma_starts=어디+|누구+|무엇+|언제|누가|뭐+>
+    noun: <NOUN, lemma_ends=+이|+가|+을|+를>
+    count: <DET|ADJ|NUM, surface=몇|어떤|무슨|어느>
+- name: 원인을 제시하는 말투 고르기
+  kind: skill
+  skill:
+    type: construction
+    name: 원인을 제시하는 말투 고르기
+    id: ko-reason
+    description: 대화와 격식 있는 글에서 원인을 나타내거나 여러 이유 중 하나를 제시한다.
+  concepts:
+  - id: ko-explicit-cause
+    text: -기 때문에
+    sense: 동작이나 상태를 이유로 들 때 어간에 기 때문에를 붙인다. 과거가 원인이면 았기나 었기를 쓰며, 이유를 끝에 놓으면 기 때문이다처럼 쓴다.
+    pattern:
+      any_of:
+      - event -[obl|advcl]-> nominal; nominal -[nmod|acl|advcl]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 길이 막혔기 때문에 늦었어요.
+      - 거리가 멀기 때문에 버스를 타요.
+      - 차가 많기 때문에 지하철로 가요.
+      - 비가 오기 때문에 행사를 취소했어요.
+      - 돈이 없었기 때문이에요.
+      - 버스가 오지 않기 때문에 택시를 불렀어요.
+      near_misses:
+      - 비 때문에 늦었어요.
+      - 걷기 좋아요.
+      - 어제는 감기 때문에 회사에 못 갔어요.
+      - 비행기 때문에 잠을 못 잤습니다.
+      - 이야기 때문에 잠을 설쳤어요.
+    clause: <VERB|ADJ|AUX, form_ends=기>
+    nominal: <NOUN|ADV|VERB, lemma_regex=/때문[+](에|이[+].+)/>
+    event: <VERB|ADJ|SCONJ|CCONJ>
+  - id: ko-spoken-cause
+    text: -아/어 가지고
+    sense: 평소 대화에서 앞의 상황이 원인이 된다는 뜻으로 아 가지고나 어 가지고를 쓴다.
+    pattern:
+      any_of:
+      - auxiliary -[xcomp|ccomp|advcl|advmod]-> action; auxiliary -[conj|compound|ccomp]-> event; action < auxiliary; auxiliary << event
+      - event -[advcl|xcomp|ccomp]-> auxiliary; auxiliary -[xcomp|ccomp|advcl|advmod]-> action; action < auxiliary; auxiliary << event
+      - action -[aux|compound|conj]-> auxiliary; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 길이 막혀 가지고 걸어왔어요.
+      - 몸이 아파 가지고 못 갔어요.
+      - 지갑을 잃어버려 가지고 걸어왔어요.
+      near_misses:
+      - 우산을 가지고 나갔어요.
+      - 늦잠을 잤어요.
+      - 친구가 차를 가지고 왔어요.
+      - 책을 많이 가지고 있어요.
+    explicit_annotation_required: true
+    action: <SCONJ|VERB|ADJ|ADV|AUX, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|AUX|CCONJ, surface=가지고|갖고>
+    event: <VERB|AUX|ADJ>
+  - id: ko-partial-reason
+    text: -고 해서
+    sense: 결정에 영향을 준 이유가 더 있음을 남겨 두고 한 가지를 고 해서로 제시한다.
+    pattern:
+      any_of:
+      - event -[ccomp|dep|advcl]-> action; action -[conj|aux|compound]-> auxiliary; action < auxiliary; auxiliary << event
+      - auxiliary -[ccomp|xcomp]-> action; auxiliary -[conj]-> event; action < auxiliary; auxiliary << event
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 비도 오고 해서 집에 있었어요.
+      - 길도 멀고 해서 일찍 나왔다.
+      - 시간도 남고 해서 잠깐 들렀어요.
+      - 안내대가 좁기도 하고 해서요.
+      near_misses:
+      - 비가 온다고 해서 우산을 챙겼어요.
+      - 사고 후에 집에 있었어요.
+      - 일찍 가라고 해서 나왔어요.
+    action: <VERB|SCONJ|CCONJ, form_ends=고, form_ends!=다고|라고|냐고>
+    auxiliary: <SCONJ|VERB|AUX, surface=해서|해서요>
+    event: <VERB|ADJ|SCONJ>
+  - id: ko-formal-disruption
+    text: 으로 인하여/로 인하여
+    sense: 사건이나 상황을 나타내는 명사에 으로 인하여나 로 인해 등을 붙여 결과의 원인을 밝힌다.
+    pattern:
+      any_of:
+      - link -[conj]-> event; link -[obl|advcl]-> basis; basis < link; link << event
+      - event -[advcl|ccomp|obl|xcomp|advmod]-> link; link -[obl|advcl|compound]-> basis; basis < link; link << event
+      - basis -[fixed|conj|compound]-> link; basis < link
+      - link -[obl|advcl|compound]-> basis; basis < link
+      - basis < link
+    practice:
+    - basis
+    - link
+    examples:
+      matches:
+      - 폭설로 인하여 운행이 중단됐다.
+      - 공사로 인해 출입이 어렵습니다.
+      - 사고로 인한 지연을 알려 드립니다.
+      near_misses:
+      - 규정에 의하여 승인됐다.
+      - 폭설이 올지도 모릅니다.
+      - 공사 때문에 문을 닫았어요.
+    basis: <ADV|NOUN|PRON, lemma_ends=+으로|+로>
+    link: <VERB|SCONJ|ADJ|ADV, surface=인하여|인해|인한>
+    event: <VERB|ADJ|SCONJ|AUX>
+  - id: ko-noun-cause
+    text: 명사 + 때문에
+    sense: 원인이나 영향을 준 사람, 일, 사물 이름에 때문에를 붙인다. 문장을 끝낼 때는 때문이에요처럼 쓴다.
+    pattern:
+      any_of:
+      - event -[obl|advcl]-> nominal; nominal -[compound|det|nmod]-> reason; reason < nominal; nominal << event
+      - nominal -[compound|det|nmod]-> reason; reason < nominal
+    practice:
+    - reason
+    - nominal
+    examples:
+      matches:
+      - 비 때문에 늦었어요.
+      - 어제는 감기 때문에 회사에 못 갔어요.
+      - 갑자기 추워진 날씨 때문이에요.
+      - 그건 저 때문이에요.
+      - 그 사람 때문에 많이 웃었다.
+      - 그건 이 기계 때문입니다.
+      near_misses:
+      - 길이 막히기 때문에 버스가 늦어요.
+      - 비가 오기 때문에 행사를 취소했어요.
+      - 돈이 없었기 때문이에요.
+      - 감기에 걸렸어요.
+      - 집에 가기 전에 만나요.
+    reason: <NOUN|PROPN|PRON|DET, lemma_ends!=+기>
+    nominal: <NOUN|ADV|VERB, lemma_regex=/때문[+](에|이[+].+)/>
+    event: <VERB|ADJ|SCONJ>
+- name: 뜻밖의 결과가 생긴 까닭 말하기
+  kind: skill
+  skill:
+    type: construction
+    name: 뜻밖의 결과가 생긴 까닭 말하기
+    id: ko-disruption
+    description: 갑작스러운 사건, 주변의 소란, 책임 소재를 가려 결과를 설명한다.
+  concepts:
+  - id: ko-sudden-disruption
+    text: -는 바람에
+    sense: 예상하지 못한 사건이 불리한 결과를 가져왔을 때 그 사건에 는 바람에를 붙인다.
+    pattern:
+      any_of:
+      - event -[advcl|obl|advmod]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 버스가 고장 나는 바람에 늦었어요.
+      - 전기가 끊기는 바람에 파일을 잃었다.
+      - 갑자기 비가 내리는 바람에 공연이 취소됐습니다.
+      near_misses:
+      - 찬 바람에 창문이 닫혔어요.
+      - 비가 오기 전에 들어왔어요.
+      - 비가 오는 날에 만났어요.
+    clause: <VERB|NOUN|PRON, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/바람에/>
+    event: <VERB|ADJ|SCONJ|CCONJ|AUX>
+  - id: ko-commotion
+    text: -는 통에
+    sense: 주변의 소란이나 계속되는 일이 방해가 된 상황을 는 통에로 나타낸다.
+    pattern:
+      any_of:
+      - event -[advcl|obl|advmod]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 옆에서 떠드는 통에 방송을 놓쳤다.
+      - 전화가 계속 오는 통에 일을 못 했어요.
+      - 사람들이 밀려드는 통에 출구가 막혔어요.
+      near_misses:
+      - 사람들이 오는 동안 기다렸어요.
+      - 남은 물은 큰 통에 담았어요.
+      - 갑자기 문이 닫히는 바람에 늦었어요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/통에/>
+    event: <VERB|ADJ|SCONJ|CCONJ|AUX>
+  - id: ko-fault
+    text: -는 탓에/은 탓에/ㄴ 탓에
+    sense: 좋지 않은 결과를 낳은 원인을 탓에 앞에 놓아 그 원인에 책임을 돌린다.
+    pattern:
+      any_of:
+      - event -[advcl|obl|advmod]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 준비가 부족한 탓에 실패했습니다.
+      - 길이 좁은 탓에 차가 못 들어왔다.
+      - 안내를 자꾸 바꾸는 탓에 사람들이 헷갈려요.
+      near_misses:
+      - 날씨 탓을 했어요.
+      - 안내해 준 덕분에 찾았어요.
+      - 비가 와서인지 사람이 적어요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+은|+ㄴ|+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/탓에/>
+    event: <VERB|ADJ|SCONJ|CCONJ|AUX>
+- name: 기회와 시점에 맞춰 행동하기
+  kind: skill
+  skill:
+    type: construction
+    name: 기회와 시점에 맞춰 행동하기
+    id: ko-opportunity
+    description: 다른 일을 하는 기회에 함께 한 일과 바로 이어서 한 일을 구별한다.
+  concepts:
+  - id: ko-same-errand
+    text: -는 김에/은 김에/ㄴ 김에
+    sense: 이미 하거나 하기로 한 일을 기회로 삼아 관련된 일을 하나 더 한다.
+    pattern:
+      any_of:
+      - event -[obl|advcl|advmod]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 나가는 김에 우편물도 가져와요.
+      - 여기까지 온 김에 구경하고 가자.
+      - 문을 연 김에 환기도 했어요.
+      near_misses:
+      - 나가는 대로 알려 주세요.
+      - 구운 김을 먹었어요.
+      - 친구 집에 가는 길이에요.
+    clause: <VERB|ADJ|AUX, lemma_ends=+은|+ㄴ|+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/김에/>
+    event: <VERB|ADJ|SCONJ|CCONJ|AUX>
+  - id: ko-immediate-followup
+    text: -는 대로
+    sense: 어떤 일이 이루어진 직후에 다른 행동을 하겠다는 뜻으로 는 대로를 쓴다.
+    pattern:
+      any_of:
+      - event -[obl|advcl|advmod]-> nominal; nominal -[acl|amod]-> clause; clause < nominal; nominal << event
+      - clause -[obl|compound|advmod|fixed]-> nominal; clause < nominal
+      - nominal -[acl|amod|ccomp|advcl]-> clause; clause < nominal
+      - clause < nominal
+    practice:
+    - clause
+    - nominal
+    examples:
+      matches:
+      - 결과가 나오는 대로 알려 드릴게요.
+      - 도착하는 대로 전화해 주세요.
+      - 승인이 나는 대로 보내겠습니다.
+      near_misses:
+      - 약속대로 보내겠습니다.
+      - 말한 대로 보냈어요.
+    explicit_annotation_required: true
+    clause: <VERB|ADJ|AUX, lemma_ends=+는>
+    nominal: <NOUN|ADV|VERB, form_regex=/대로/>
+    event: <VERB|ADJ|SCONJ|CCONJ|AUX>
+- name: 행동 방식에 대한 태도 드러내기
+  kind: skill
+  skill:
+    type: construction
+    name: 행동 방식에 대한 태도 드러내기
+    id: ko-insistence
+    description: 되풀이되는 일, 고집스러운 행동과 일단 해 보는 태도를 구분한다.
+  concepts:
+  - id: ko-repeated-irritation
+    text: -아 대다/어 대다
+    sense: 행동이 심하게 반복되는 모습을 대다로 나타내 불만이나 불편을 드러낸다.
+    pattern:
+      any_of:
+      - action -[aux|compound|mark|conj|advcl]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl]-> action; action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 전화가 쉬지 않고 울려 댔다.
+      - 밤새 개가 짖어 댔어요.
+      - 아무 때나 문을 두드려 댄다.
+      near_misses:
+      - 버스를 길가에 댔어요.
+      - 개가 한 번 짖었어요.
+      - 말을 계속했어요.
+      - 아무렇지 않게 대답하셨어요.
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여>
+    auxiliary: <VERB|SCONJ|AUX, lemma_regex=/(대)([+].*)?/>
+  - id: ko-press-a-point
+    text: -고 들다
+    sense: 다른 사람이 물러서지 않고 달려들어 하는 행동을 고 들다로 묘사한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 그는 사소한 일도 따지고 들었다.
+      - 왜 그렇게 따지고 들어요?
+      - 무조건 자기 말이 맞다고 우기고 든다.
+      - 그는 내 제안을 거부하고 들었다.
+      - 어머니는 무슨 일이든 말리고 드셨다.
+      near_misses:
+      - 가방을 들고 왔다.
+      - 이유를 물었어요.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ|CCONJ, form_ends=고>
+    auxiliary: <VERB|AUX, lemma_regex=/들([+].+)?/>
+  - id: ko-act-first
+    text: -고 보다
+    sense: 뒷일은 나중에 생각하고 우선 실행하자는 뜻을 고 보자 등으로 전한다.
+    pattern:
+      any_of:
+      - action -[aux|compound|conj|fixed]-> auxiliary; action < auxiliary
+      - auxiliary -[xcomp|ccomp|advcl|acl|obl]-> action; action < auxiliary
+      - action < auxiliary
+    practice:
+    - action
+    - auxiliary
+    examples:
+      matches:
+      - 일단 신청하고 보자.
+      - 우선 대피하고 봅시다.
+      - 먼저 자리를 잡고 봐야 해요.
+      near_misses:
+      - 신청하고 보니 날짜가 달랐어요.
+      - 일단 신청해 보자.
+      - 표를 사고 영화를 보자.
+    action: <VERB|SCONJ|CCONJ, form_ends=고>
+    auxiliary: <VERB|ADJ|AUX, form_starts=보|봅|봐>
+- name: 단위에 맞춰 수 세기
+  kind: skill
+  skill:
+    type: construction
+    name: 단위에 맞춰 수 세기
+    id: ko-quantity
+    description: 수량을 말할 때 뒤에 오는 단위에 따라 고유어 수와 한자어 수를 구별해 쓴다.
+  concepts:
+  - id: ko-native-count
+    text: 고유어 수와 단위
+    sense: 마리나 권처럼 고유어 수와 어울리는 단위 앞에서는 하나, 둘, 셋, 넷이 한, 두, 세, 네로 바뀐다.
+    pattern:
+      any_of:
+      - event -[dep|obj|obl]-> counted; counted -[nummod]-> short; short < counted; counted << event
+      - event -[dep|obj|obl]-> unit; unit -[nummod]-> number; number < unit; unit << event
+      - unit -[compound]-> native; native < unit
+      - rate -[compound]-> item; rate -[nummod]-> one; item < one; one < rate
+      - standalone -[nummod]-> one; one < standalone
+      - counted -[compound]-> item; counted -[nummod|compound]-> native; item < native; native < counted
+      - event -[obj]-> object; event -[dep]-> classifier; classifier -[nummod]-> one; object < one; one < classifier; classifier < event
+      - unit -[amod|det]-> query; query < unit
+      - ending -[nummod|compound]-> short; short < ending
+      - annex -[nummod]-> one; one < annex
+      - limit -[acl|ccomp|compound]-> age; age -[dep|nummod]-> ageValue; ageValue < age; age < limit
+      - age -[obl]-> threshold; age -[dep]-> ageValue; threshold < ageValue; ageValue < age
+      - limit -[obl]-> threshold; limit -[compound|ccomp]-> age; age -[nummod|dep]-> ageValue; threshold < ageValue; ageValue < age; age < limit
+      - event -[dep|obj|obl|nsubj]-> counted; counted -[amod]-> query; query < counted; counted << event
+      - dependent -[dep|obj|obl]-> counted; counted -[nummod|compound]-> numeral; numeral < counted; counted << dependent
+      - counted -[nummod|compound]-> short; short < counted
+      - unit -[nummod|compound]-> number; number < unit
+    practice:
+    - number
+    - unit
+    - short
+    - counted
+    - query
+    - numeral
+    - age
+    - ageValue
+    - one
+    - standalone
+    - native
+    - ending
+    - classifier
+    - annex
+    - rate
+    examples:
+      matches:
+      - 두 마리
+      - 세 권
+      - 다섯 권
+      - 커피 한 잔 주세요.
+      - 책을 네 권 빌려도 돼요?
+      - 계단이 마흔 개 있어요.
+      - 여든 살 미만도 신청할 수 있습니까?
+      - 종이컵을 몇 개 가져올까요?
+      - 국화 한 송이를 주세요.
+      - 몇 송이가 필요해요?
+      - 꽃 네 송이가 있어요.
+      - 삼촌에게 편지를 한 장 보냈어요.
+      - 열 살이에요.
+      - 오전 두 시에 일어났어요.
+      - 행사는 여덟 시부터 시작합니다.
+      - 매일 다섯 시간씩 공부해요.
+      - 내일 세 시하고 네 시 중 언제가 좋아요?
+      - 나는 일곱 살이고 동생은 다섯 살이야.
+      - 세 시간이면 충분합니다.
+      - 여든 살까지 일하셨어요.
+      - 표 한 장에 얼마예요?
+      - 책을 다섯 권이나 샀습니다.
+      - 한 명만 더 오면 돼요.
+      near_misses:
+      - 십 년
+      - 십 미터
+      - 그때 제가 한 말은 진심이었어요.
+      - 나쁜 짓을 한 사람을 찾았어요.
+      - 그가 한 일을 기억해요.
+      - 친구가 한 말은 기억해요.
+      - 그 친구가 한 얘기예요.
+      - 내가 한 질문이에요.
+      - 이건 선생님이 한 말이에요.
+      - 언니가 한 질문에 대답했어.
+      - 네 책이에요?
+      - 네 친구하고 같이 갈까?
+      - 네 이름은 뭐야?
+      - 네 집까지 걸어갈 거야.
+    explicit_annotation_required: true
+    number: <NUM, form_regex!=/[일이삼사오육칠팔구십백천만억조]+/>
+    unit: <NOUN|ADV|VERB|PRON, counter_series=native>
+    event: <VERB|ADJ|SCONJ|CCONJ>
+    counted: <NOUN>
+    short: <NUM|NOUN, form_regex=/((열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)(한|두|세|네|다섯|여섯|일곱|여덟|아홉)?|스무|두세|두|세|네|다섯|여섯|일곱|여덟|아홉)/>
+    query: <ADJ|DET|NUM, surface=몇>
+    dependent: <ADV, form_ends=도|기로>
+    numeral: <NUM|PRON, surface=두|세|네>
+    age: <VERB|NOUN, surface=살>
+    ageValue: <NUM|NOUN>
+    limit: <NOUN|ADV|VERB, lemma_starts=이상+|미만+|이하+|초과+>
+    threshold: <NOUN, surface=이상|초과>
+    standalone: <NOUN, lemma_regex=/[^+]+([+]씩)?/>
+    one: <NUM, surface=한>
+    item: <NOUN|PROPN, lemma_regex=/[^+]+/>
+    native: <NUM|PRON, surface=한|두|세|네>
+    ending: <ADV|VERB|CCONJ|SCONJ, lemma_regex=/[^+]+[+](이|에|도|만|부터|까지|로|보다|씩|하|이나)([+].+)?/>
+    object: <NOUN, lemma_ends=+을|+를>
+    classifier: <NOUN|PRON|PROPN, lemma_regex=/[^+]+/>
+    annex: <ADV|NOUN, lemma_ends=+만|+씩|+쯤|+가량>
+    rate: <ADV, lemma_ends=+에>
+  - id: ko-sino-count
+    text: 한자어 수와 단위
+    sense: 년이나 미터처럼 한자어 수와 어울리는 단위 앞에서는 일, 이, 삼의 방식으로 센다.
+    pattern:
+      any_of:
+      - predicate -[dep|obl]-> label; label -[nummod]-> digit; digit < label; label << predicate
+      - predicate -[dep|obl]-> unit; unit -[nummod]-> digit; digit < unit; unit << predicate
+      - boundary -[obl|nmod|compound]-> label; label -[nummod]-> digit; digit < label; label < boundary
+      - quantity -[amod|det]-> approximation; quantity -[nummod]-> digit; approximation < digit; digit < quantity
+      - unit -[det|amod|acl]-> modifier; modifier < unit
+      - unit -[nummod|compound]-> digit; digit < unit
+      - quantity -[nummod]-> digit; digit < quantity
+      - quantity -[compound]-> multiple; multiple < quantity
+      - state -[nummod]-> digit; digit < state
+      - state -[compound]-> multiple; multiple < state
+      - section -[compound]-> digit; digit < section
+      - label -[nummod|compound]-> digit; digit < label
+      - price -[advmod|advcl]-> tens; tens < price
+      - price -[nummod|compound]-> amount; amount < price
+      - inflected -[compound]-> number; number < inflected
+      - object -[compound]-> digit; digit < object
+    practice:
+    - number
+    - unit
+    - price
+    - amount
+    - label
+    - digit
+    - tens
+    - quantity
+    - section
+    - inflected
+    - modifier
+    - state
+    - multiple
+    - object
+    examples:
+      matches:
+      - 십 년
+      - 십 미터
+      - 물은 천 원이에요.
+      - 김밥은 삼천 원이에요.
+      - 택시로 십 분 걸려요.
+      - 사 번 버스를 타세요.
+      - 삼십 분 걸려요.
+      - 현금이 천 원밖에 없어요.
+      - 약 칠십 명이 응답했습니다.
+      - 십 분 이하는 이십 명입니다.
+      - 사업 예산을 천만 원에서 일억 원으로 늘렸습니다.
+      - 십 쪽을 보세요.
+      - 일 교시는 국어예요.
+      - 십 자를 써요.
+      - 삼 박을 예약해요.
+      - 사 층에 있어요.
+      - 오 킬로미터를 달렸어요.
+      - 동생은 이십 세입니다.
+      - 세 시 십 분에 끝나요.
+      - 십 미터만 가세요.
+      - 정답률은 육십 퍼센트였어요.
+      - 백 명이 넘게 모였습니다.
+      - 오백 원짜리 동전을 모아요.
+      - 모두 삼천 원쯤 돼요.
+      - 회의실은 십 층이에요.
+      - 발표 시간이 삼십 초입니다.
+      - 총인원은 이십 명이에요.
+      - 길이는 오십 센티미터였습니다.
+      - 수업은 사십 분이며 쉬는 시간은 십 분입니다.
+      - 오 층으로 가시면 됩니다.
+      - 삼십 명에게 문자를 보냈어요.
+      - 칠십 퍼센트로 올랐습니다.
+      - 판매량이 백 개를 넘었어요.
+      - 학생이 열 시 이십 분에도 안 왔어요.
+      - 오후 두 시 삼십 분까지는 돌아오세요.
+      - 진료는 세 시 오 분에는 끝납니다.
+      - 오십 세부터는 신청할 수 있어요.
+      near_misses:
+      - 한 마리
+      - 세 권
+      - 세 개 주세요.
+      - 기차가 출발해요.
+      - 두 번 만나요.
+      - 이 일을 먼저 끝내자.
+      - 이 사람은 누구예요?
+      - 이 시간에 집에 온다고요?
+      - 네 살이 빠졌어.
+      - 일 때문에 바빠요.
+      - 일 하나만 더 부탁해요.
+      - 집에 오신 분은 누구세요?
+      - 지금 몇 분이나 오셨어요?
+      - 손님 세 분이 왔어요.
+    explicit_annotation_required: true
+    number: <NOUN, surface=삼|사|오|육|칠|팔|구|십|백|천>
+    unit: <NOUN|ADV|VERB, counter_series=sino>
+    price: <NOUN|VERB|ADV|SCONJ, form_regex=/원(짜리|쯤)?(에서|으로|이에요|입니다|이야|이다|이지만|이면|이죠|이지요|이|은|을|도|만|밖에|로|는)?/>
+    amount: <NUM|NOUN|PROPN|ADV, form_regex=/[일이삼사오육칠팔구십백천만억조0-9]+/>
+    label: <NOUN|VERB|ADV, form_regex=/(분|번|세)(입니다|이에요|이다|만|(에|까지|부터)(는|도)?)?/>
+    digit: <NUM|NOUN, form_regex=/[0-9]+|[일이삼사오육칠팔구]|[일이삼사오육칠팔구십백천]*[십백천][일이삼사오육칠팔구]?/>
+    tens: <ADV, form_regex=/[일이삼사오육칠팔구십백천]+만/>
+    quantity: <NOUN|ADV, lemma_regex=/[^+]+([+](이|가|은|는|을|를|에|도|만|에서|까지|부터|씩|에게|로|으로|쯤))?/>
+    section: <NOUN|ADV|VERB, lemma_regex=/(교시|절|박)([+].+)?/>
+    inflected: <ADV, lemma_ends=+에|+부터|+까지|+에서|+로|+으로>
+    modifier: <DET|ADJ|VERB, form_regex=/몇|[일이삼사오육칠팔구십백천]+/>
+    state: <VERB|SCONJ|CCONJ, lemma_regex=/.+[+]이[+].+/>
+    multiple: <NOUN, form_regex=/[일이삼사오육칠팔구십백천]+[십백천][일이삼사오육칠팔구]?/>
+    object: <NOUN, lemma_ends=+을|+를>
+    predicate: <VERB|ADJ|SCONJ>
+    boundary: <NOUN|ADV|VERB, lemma_starts=이상+|이하+, form_starts=이상|이하>
+    approximation: <ADJ|DET|ADV, surface=약>

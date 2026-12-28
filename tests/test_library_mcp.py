@@ -124,19 +124,22 @@ def test_split_library_skill_preserves_members_and_qualified_references(tmp_path
             "language": "es-mx", "expected_revision": revision, "operations": list(ops),
         })
 
-    primary = move("Expresar una causa", [first])
+    primary = dict(move("Expresar una causa", [first]), skill_id="explain-cause")
     for bad in (move("Otra causa", [first]), move("Otro grupo", ["missing-member"]),
                 move("Otro grupo", ["el-agua"]), move(old["name"], others)):
         assert not apply(primary, bad)["ok"]
         assert _run("inspect_library", {"language": "es-mx"})["revision"] == revision
 
-    response = apply(primary, move("Contrastes y consecuencias", others, "construction"))
+    destination = move("Contrastes y consecuencias", others, "construction")
+    assert not apply(primary, dict(destination, skill_id="explain-cause"))["ok"]
+    response = apply(primary, destination)
     assert response["ok"], response
     assert set(response["changed_shards"]) == {"skills/clause_linking.yaml", "skills/construction.yaml"}
     assert old["name"] not in {g["name"] for g in load_yaml(shard)["concept_sets"]}
     inventory = load_library(root)[1].compile()
     graph = ProviderGraph(inventory)
     resolver = CourseConceptReferenceResolver(inventory)
+    assert resolver.resolve(first) == f"concept:explain-cause.{first}"
     for cid, old_ref in previous.items():
         new_ref = resolver.resolve(cid)
         assert new_ref != old_ref
@@ -151,6 +154,8 @@ def test_split_library_skill_preserves_members_and_qualified_references(tmp_path
     row["roles"] = {k: row.pop(k) for k in ("principal", "causa", "enlace")}
     for operation in (
         {"op": "upsert_skill", "name": primary["name"], "skill_type": "clause_linking", "concepts": [row]},
+        {"op": "upsert_skill", "name": "Explicar el motivo", "skill_id": "explain-cause",
+         "skill_type": "clause_linking", "concepts": [row]},
         {"op": "upsert_concept", "kind": "skill", **row},
     ):
         revision = _run("inspect_library", {"language": "es-mx"})["revision"]
@@ -1041,3 +1046,27 @@ def test_replace_provider_members_preserves_owners_and_rejects_invalid_reference
     assert changed == [dict(provider, concepts=[f"concept:{cid}" for cid in ids]), other]
     assert owner_file.read_bytes() == original
     assert "revision conflict" in apply(name, ["bus"])["error"]
+    created = _run("apply_library_concepts", {
+        "language": "en", "expected_revision": result["revision"],
+        "operations": [{"op": "replace_provider_members", "name": "Road vehicles",
+                        "create_if_missing": True, "concept_ids": ["car", "bus"]}],
+    })
+    assert created["ok"], created
+    updated = load_yaml(root / "lexicon/_providers.yaml")["concept_sets"]
+    assert updated == [*changed, {"name": "Road vehicles", "kind": "lexical", "concepts": ["concept:car", "concept:bus"]}]
+    assert owner_file.read_bytes() == original
+    context = _run("apply_library_concepts", {
+        "language": "en", "expected_revision": created["revision"],
+        "operations": [{"op": "set_lexical_support", "name": "Road vehicles", "support_only": True}],
+    })
+    assert context["ok"], context
+    assert load_yaml(root / "lexicon/_providers.yaml")["concept_sets"] == [
+        *changed, dict(updated[-1], support_only=True)
+    ]
+    restored = _run("apply_library_concepts", {
+        "language": "en", "expected_revision": context["revision"],
+        "operations": [{"op": "set_lexical_support", "name": "Road vehicles", "support_only": False}],
+    })
+    assert restored["ok"], restored
+    assert load_yaml(root / "lexicon/_providers.yaml")["concept_sets"] == updated
+    assert owner_file.read_bytes() == original

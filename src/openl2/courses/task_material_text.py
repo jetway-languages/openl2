@@ -101,6 +101,7 @@ def build_target_concept_catalog(
     """Build the runtime catalog directly from immutable target identities."""
 
     concept_catalog: ConceptCatalog = {}
+    decompositions: dict[str, str] = {}
     support_only_refs = explicit_support_only_concept_refs(inventory)
     set_names_by_ref: dict[str, list[str]] = {}
     for concept_set in inventory.concept_sets:
@@ -111,6 +112,8 @@ def build_target_concept_catalog(
             set_names_by_ref.setdefault(f"concept:{concept_key}", []).extend(names)
     for concept in inventory.concepts:
         ref = f"{CONCEPT_REF_PREFIX}{concept.key}"
+        if concept.decomposition is not None:
+            decompositions[ref] = concept.decomposition
         support_only = ref in support_only_refs
         teaching = "targetable" if teaching_refs is None or ref in teaching_refs else "unassigned"
         kind = concept.kind
@@ -132,6 +135,8 @@ def build_target_concept_catalog(
     for skill in inventory.skills:
         for concept in skill.concepts:
             ref = f"{CONCEPT_REF_PREFIX}{skill.key}.{concept.key}"
+            if concept.decomposition is not None:
+                decompositions[ref] = concept.decomposition
             teaching = "targetable" if teaching_refs is None or ref in teaching_refs else "unassigned"
             concept_catalog[ref] = {
                 "language": inventory.language,
@@ -151,9 +156,12 @@ def build_target_concept_catalog(
                 "realizes_concept": concept.realizes_concept or "",
                 "concept_sets": list(set_names_by_ref.get(ref, ())),
             }
+    if not decompositions:
+        return concept_catalog
     resolver = CourseConceptReferenceResolver(inventory)
-    for ref, entry in concept_catalog.items():
-        parts = concept_decomposition_parts(inventory, ref, resolver)
+    for ref, decomposition in decompositions.items():
+        entry = concept_catalog[ref]
+        parts = decomposition_parts(entry["concept"], decomposition, resolver.resolve, ref)
         if parts:
             entry["components"] = [
                 {

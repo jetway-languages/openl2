@@ -2566,6 +2566,12 @@ def test_mcp_course_audit_uses_a_compact_progression_projection(tmp_path: Path) 
         document = json.loads(json.dumps(original))
         document["task"] = task_id
         document["outcome"] = f"complete communicative outcome {index}"
+        if index == 1:
+            document["lessons"].append({
+                "type": "writing", "name": "reply", "title": "Reply", "estimated_minutes": 3,
+                "prompt": "Write a welcome message.",
+                "support_blocks": [{"id": "greeting", "annotated_text": "[Hello](concept:hello)!"}],
+            })
         if index == 2:
             document["lessons"][0]["concepts"] = ["phone"]
         (level_dir / "tasks" / f"task-{index:02d}.yaml").write_text(
@@ -2593,6 +2599,7 @@ def test_mcp_course_audit_uses_a_compact_progression_projection(tmp_path: Path) 
     phone_id = ids_by_text["phone"]
     assert len(content["context"]["tasks"]) == 20
     assert content["context"]["tasks"][0]["new_target_ids"] == [hello_id]
+    assert content["context"]["tasks"][0]["practice_mentions"]["writing_support"] == [hello_id]
     assert content["context"]["tasks"][1]["new_target_ids"] == [phone_id]
     assert {target["id"] for target in content["context"]["targets"]} == {
         hello_id,
@@ -2674,6 +2681,33 @@ def test_mcp_level_audit_uses_a_compact_normalized_sequence_projection(tmp_path:
     assert all(set(target) <= {"id", "text", "sense", "skill"} for target in content["context"]["targets"])
     assert [target["id"] for target in content["context"]["targets"]] == [1, 2]
     assert [concept_set["id"] for concept_set in content["context"]["concept_sets"]] == [1, 2]
+
+
+def test_audit_preserves_sense_requirements_in_each_projection(tmp_path: Path) -> None:
+    path = make_level(tmp_path).parent / "concepts.yaml"
+    inventory = yaml.safe_load(path.read_text())
+    evidence = {
+        "practice": ["verb"],
+        "examples": {"matches": ["Bring water."], "near_misses": ["Sit."]},
+        "explicit_annotation_required": True,
+    }
+    inventory["concept_sets"][0]["concepts"].append({
+        "id": "verb-object", "kind": "skill", "text": "Transitive use",
+        "pattern": "verb -[obj]-> object", "verb": "<VERB>", "object": "<NOUN>", **evidence,
+    })
+    path.write_text(yaml.safe_dump(inventory, sort_keys=False))
+
+    @build_session
+    def projections():
+        for scope in ("skill", "concept"):
+            page = course_design.prepare_audit_checks(course=COURSE, level="all", track=TRACK, scope=scope)
+            concept = next(
+                obj.value for check in page.checks for obj in check.content.objects
+                if getattr(obj.value, "authoring_id", None) == "verb-object"
+            )
+            assert concept.model_dump(mode="json", include=set(evidence)) == evidence
+
+    projections()
 
 
 def test_mcp_audit_preparation_uses_scope_aware_page_sizes(tmp_path: Path) -> None:

@@ -1,0 +1,2282 @@
+concept_sets:
+- name: 문장의 주제와 참여자 표시하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 문장의 주제와 참여자 표시하기
+    id: ko-roles
+    description: 말할 대상, 동작의 주체, 동작이 미치는 대상을 구분해 조사를 고른다.
+  concepts:
+  - id: ko-topic
+    text: 은/는
+    sense: 말할 대상을 정하거나 다른 대상과 대조한다.
+    pattern:
+      any_of:
+      - word -[nummod]-> number; number < word
+      - decision -[dislocated]-> word; word << decision
+      - predicate -[dislocated|nsubj|obl]-> first; first -[conj]-> word; first << word; word << predicate
+      - predicate -[dislocated|nsubj|obl]-> first; first -[conj]-> added; first << added; added << predicate
+      - nominal -[dislocated]-> word; word << nominal
+      - predicate -[dislocated|nsubj|obl]-> word; word << predicate
+      - word
+    practice:
+    - word
+    examples:
+      matches:
+      - 저는 학생이에요.
+      - 동생은 의사예요.
+      - 토요일과 일요일에는 쉽니다.
+      - 월요일이나 화요일은 어때요?
+      - 열한 시에는 점심을 먹어요.
+      - 열두 시에는 직원이 없어요.
+      - 두 명은 내일 출발합니다.
+      near_misses:
+      - 저도 학생이에요.
+      - 재미없는 이야기
+      - 열한 시에 출발해요.
+    word: <NOUN|PROPN|PRON|NUM, lemma_ends=+은|+는>
+    predicate: <VERB|ADJ|AUX|SCONJ|CCONJ>
+    first: <CCONJ|NOUN|SCONJ, lemma_ends=+와|+과|+하고|+랑|+이랑|+이나|+나>
+    added: <NOUN|ADV, form_ends=에는>
+    nominal: <NOUN>
+    decision: <ADV, form_ends=기로>
+    number: <NUM>
+  - id: ko-subject
+    text: 이/가
+    sense: 받침에 따라 ‘이’나 ‘가’를 골라 누가 행동하는지 또는 무엇이 어떤 상태인지 밝힌다.
+    pattern:
+      any_of:
+      - clause -[obl|dep|nsubj]-> who; who << clause
+      - reason -[nsubj]-> word; word << reason
+      - transition -[nsubj]-> word; word << transition
+      - nominal -[acl]-> embedded; embedded -[nsubj]-> word; word << embedded; embedded < nominal
+      - predicate -[compound]-> who; who << predicate
+      - predicate -[obl]-> who; who << predicate
+      - predicate -[nsubj]-> first; first -[conj]-> word; first << word; word << predicate
+      - predicate -[nsubj|csubj]-> word; word << predicate
+      - predicate -[dep|nsubj]-> who; who << predicate
+      - predicate -[nsubj]-> host; host -[case]-> marker; host << marker; marker << predicate
+      - secondary -[nsubj]-> first; first -[conj]-> word; first << word; word << secondary
+    practice:
+    - word
+    - who
+    - marker
+    examples:
+      matches:
+      - 누가 가요?
+      - 학생이 와요.
+      - 친구가 의사가 됐어요.
+      - 카드가 돼요?
+      - 고기가 다 됐어요?
+      - 여권과 사진이 필요합니다.
+      - 오늘 공연에서 누가 춤을 춰요?
+      - 누가 예약할까요?
+      - 산 너머로 바다가 보여요.
+      - 내일 누가 먼저 출발할지는 나중에 정할까요?
+      - 누가 마지막으로 나갔는지는 몰라요.
+      - 사람과 차가 같이 다녀야만 하는 길이에요.
+      - 형이나 누나가 먼저 가야만 합니다.
+      - 사용자(학생)가 직접 씁니다.
+      - 친구와 이웃이 찾아오기도 했어요.
+      near_misses:
+      - 학생은 와요.
+      - 아기와 가요.
+      - 물을 마셔요.
+      - 누구를 추천할지 정하자.
+      - 누구한테 전화를 했어요?
+      - 차와 주스를 마십니다.
+    explicit_annotation_required: true
+    predicate: <VERB|ADJ|AUX|SCONJ|CCONJ>
+    word: <NOUN|PROPN|PRON|NUM, lemma_ends=+이|+가>
+    who: <PRON, surface=누가>
+    first: <CCONJ|NOUN|SCONJ, lemma_ends=+와|+과|+하고|+랑|+이랑|+이나|+나>
+    nominal: <NOUN|ADV>
+    embedded: <NOUN, lemma_ends=+는>
+    transition: <ADV, form_ends=다가도|고도|는데도|더라도>
+    reason: <ADV, lemma_ends=+기+에>
+    clause: <NOUN, form_regex=/.+지(는|를|도|가|부터|까지|만)?/>
+    host: <NOUN|PROPN|PRON>
+    marker: <ADP, surface=이|가>
+    secondary: <ADV, form_ends=기도|야만|기에>
+  - id: ko-object
+    text: 을/를
+    sense: 받침에 따라 을이나 를 골라 동작의 대상을 표시한다.
+    pattern:
+      any_of:
+      - predicate -[obj]-> marked; marked << predicate
+      - dependent -[obj]-> word; word << dependent
+      - predicate -[obj]-> first; first -[conj]-> word; first << word; word << predicate
+      - predicate -[obj]-> word; word << predicate
+      - predicate -[obj]-> host; host -[case]-> marker; host << marker; marker << predicate
+      - secondary -[obj]-> first; first -[conj]-> word; first << word; word << secondary
+    practice:
+    - word
+    - marked
+    - marker
+    examples:
+      matches:
+      - 물을 마셔요.
+      - 커피를 마셔요.
+      - 빵을 먹고 싶어요.
+      - 이름과 전화번호를 씁니다.
+      - 커피나 우유를 마실까요?
+      - 시월에 소풍을 가기로 했어요.
+      - 책이나 잡지를 읽기도 합니다.
+      - 수술(手術)을 받았다.
+      - 수신자(학생)를 확인합니다.
+      - 날짜와 시간을 확인해야만 해요.
+      near_misses:
+      - 물이 있어요.
+      - 오늘 가요.
+      - 가을 날씨가 좋아요.
+    word: <NOUN|PROPN|PRON|NUM, lemma_ends=+을|+를>
+    predicate: <VERB|ADJ|SCONJ|CCONJ>
+    first: <CCONJ|NOUN|SCONJ, lemma_ends=+와|+과|+하고|+랑|+이랑|+이나|+나>
+    dependent: <ADV, form_ends=도|러|서|기로|려고|고|지>
+    marked: <NOUN|PROPN|PRON|NUM, form_ends=를>
+    host: <NOUN|PROPN|PRON>
+    marker: <ADP, surface=을|를>
+    secondary: <ADV, form_ends=기도|야만|기에>
+  - id: ko-zero-case
+    text: 격 조사 생략
+    sense: 대화에서 문맥으로 역할이 분명한 명사나 수량 표현 뒤에는 이·가, 을·를, 에 같은 격 조사를 생략할 수 있다.
+    pattern:
+      any_of:
+      - activity -[dep|compound|obj]-> nominal; nominal < activity
+      - predicate -[dep|obj|nsubj]-> nominal; nominal << predicate
+    practice:
+    - nominal
+    examples:
+      matches:
+      - 김밥 주세요.
+      - 커피 한 잔 주세요.
+      - 고기 먹을까요?
+      - 커피 몇 잔 마셔요?
+      - 여기 앉으세요.
+      - 한 시간 걸려요?
+      - 사진 찍기가 어려워요.
+      - 노래 부르기는 어때요?
+      - 음악 듣기를 좋아해요.
+      near_misses:
+      - 고기를 먹어요.
+      - 학생이 와요.
+      - 친구는 학교에 가요.
+      - 왼손으로 글씨를 쓰기가 정말 불편해요.
+      - 그림을 그리기가 좀 어려워요.
+      - 책을 읽기가 쉽지 않아요.
+    explicit_annotation_required: true
+    nominal: <NOUN|PROPN|PRON, lemma_regex=/[^+]+/>
+    predicate: <VERB|ADJ>
+    activity: <NOUN|VERB, lemma_regex=/.+[+]기([+](가|는|를|도)|[+](예|이)[+].+)?/>
+  - id: ko-address-group
+    text: 청자 부르기
+    sense: 여러분이나 직함 등으로 듣는 사람을 부를 때는 조사 없이 문장 앞에 두고 잠시 쉰다.
+    pattern:
+      any_of:
+      - event -[compound|vocative|obl|dep|dislocated]-> address; address -[punct]-> pause; address < pause; pause << event
+      - event -[compound|vocative|obl|dep|dislocated]-> address; event -[punct]-> pause; address < pause; pause << event
+    practice:
+    - address
+    examples:
+      matches:
+      - 여러분, 꼭 여기에서 내리세요.
+      - 여러분, 오늘은 이 버스가 공항에 가지 않습니다.
+      - 부장님, 감사합니다. 제 명함입니다.
+      - 사장님, 안녕하세요?
+      - 팀장님, 잠시만 기다려 주십시오.
+      - 여러분, 반갑습니다.
+      - 교수님, 혹시 지금 시간 있으세요?
+      near_misses:
+      - 여러분은 학생입니다.
+      - 선생님이 오세요.
+      - 어머님이 먼저 오셨어요.
+      - 부장님은 제 선배입니다.
+      - 선생님 옆에 앉으세요.
+      - 아버님과 어머님은 집에 계세요.
+      - 부장님을 잘 아십니까?
+    explicit_annotation_required: true
+    event: <VERB|ADJ|SCONJ>
+    address: <PRON|NOUN|PROPN, form_regex=/여러분|.+님/>
+    pause: <PUNCT, form_regex=/[,]/>
+  - id: ko-stance-target
+    text: 에
+    sense: 찬성하거나 반대하거나 동의하는 대상에 에를 붙인다.
+    pattern: opinion -[obl|advcl]-> proposal; proposal << opinion
+    practice:
+    - proposal
+    examples:
+      matches:
+      - 이 제안에 찬성해요?
+      - 그 제안에 반대했어요.
+      - 그럼 이 방안에 동의합니까?
+      near_misses:
+      - 학교에 가요.
+      - 오늘 제안을 했어요.
+    explicit_annotation_required: true
+    opinion: <VERB|SCONJ|CCONJ, lemma_regex=/.+[+]하[+].+/>
+    proposal: <ADV|NOUN, lemma_ends=+에>
+  - id: ko-institutional-subject
+    text: 단체 이름 + 에서
+    sense: 학교나 회사 같은 조직이 직접 하는 일이라면 그 조직의 이름에 에서를 붙여 주체를 표시할 수 있다. 장소와 달리 누가 결정하거나 행동했는지에 답한다.
+    pattern:
+      any_of:
+      - verb -[advcl|obl|dislocated]-> agent; agent << verb; !verb -[nsubj|csubj]-> _; !verb -[dislocated]-> <PRON>
+      - decision -[advcl|obl]-> agent; agent << decision; !decision -[nsubj|csubj]-> _
+      - action -[advcl|obl|dislocated]-> body; action -[obj]-> target; body << action; target << action; !action -[nsubj|csubj]-> _; !body -[nummod]-> _; !action -[dislocated]-> <PRON>
+      - official -[advcl|obl|dislocated]-> body; body << official; !official -[nsubj|csubj]-> _; !official -[obj]-> _; !body -[nummod]-> _; !official -[dislocated]-> <PRON>
+      - verb -[advcl|obl]-> body; verb -[obj]-> target; verb -[advcl|obl]-> instrument; body << verb; target << verb; instrument << verb; !verb -[nsubj|csubj]-> _; !body -[nummod]-> _; !verb -[dislocated]-> <PRON>
+      - verb -[advcl|obl]-> qualified; qualified -[compound|nmod]-> group; group < qualified; qualified << verb; !verb -[nsubj|csubj]-> _
+      - ongoing -[advcl|obl]-> body; ongoing -[obj]-> target; ongoing -[aux]-> aux; body << ongoing; target << ongoing; ongoing < aux; !ongoing -[nsubj|csubj]-> _; !body -[nummod]-> _; !ongoing -[dislocated]-> <PRON>
+    practice:
+    - body
+    - agent
+    - qualified
+    examples:
+      matches:
+      - 시청에서 환경 개선을 시작했습니다.
+      - 어느 기관에서 담당합니까?
+      - 시청에서 결정합니다.
+      - 회사에서도 기부합니까?
+      - 학교에서 신문을 발행해요.
+      - 학교 측에서 의견을 보냈어요.
+      - 정부에서 긴급 대책을 발표했다.
+      - 경찰에서 사건을 조사하고 있어요.
+      - 병원에서 무료 검진을 제공합니다.
+      near_misses:
+      - 어제 도서관에서 동생이 공부했어요.
+      - 학생들이 학교에서 발표해요.
+      - 우리 회사에서 제가 직접 발표합니다.
+      - 아버지가 은행에서 근무합니다.
+      - 시청에서 회의가 열립니다.
+      - 회사에 지원서를 보냈어요.
+      - 시청이 사업을 추진합니다.
+      - 우리 시청은 이 사업을 담당합니다.
+      - 지방에서 왔어요.
+      - 식당에서 밥을 먹어요.
+      - 공원에서 산책했어요.
+      - 교실에서 한국어를 배웁니다.
+    explicit_annotation_required: true
+    action: <VERB|SCONJ, lemma_regex=/.+([+]하|시키)[+].+/>
+    body: <ADV|NOUN, lemma_ends=+에서|+에서+는|+에서+도, lemma_starts!=여기+|거기+|저기+|어디+>
+    verb: <VERB|SCONJ>
+    target: <NOUN|PROPN, lemma_ends=+을|+를>
+    official: <VERB, lemma_regex=/.+[+]하[+]((었|겠)[+])?(ㅂ니다|습니다|ㅂ니까|습니까|지|는)/>
+    instrument: <ADV|NOUN, lemma_ends=+으로|+로>
+    group: <NOUN|PROPN>
+    aux: <AUX,lemma_starts=있>
+    agent: <ADV|NOUN, collective_type=institution|company|group, lemma_ends=+에서|+에서+는|+에서+도>
+    decision: <ADV, lemma_ends=+기+로>
+    qualified: <ADV|NOUN, lemma_regex=/측[+]에서([+](도|는))?/>
+    ongoing: <VERB,lemma_ends=+고>
+- name: 더하거나 한정하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 더하거나 한정하기
+    id: ko-focus
+    description: 다른 대상을 포함할지, 한 대상을 강조하거나 범위를 좁힐지에 따라 조사를 고른다.
+  concepts:
+  - id: ko-also
+    text: 도
+    sense: 앞에서 말한 내용이 또 다른 대상에도 해당함을 나타낸다.
+    pattern:
+      any_of:
+      - host -[conj]-> word; host << word
+      - predicate -[advcl]-> attached; attached < predicate; !predicate -[advmod]-> 아무리
+      - predicate -[advcl]-> attached; predicate -[nsubj]-> subject; attached < subject; subject << predicate
+      - link -[advcl|obl]-> word; word << link
+      - predicate -[advcl|obl]-> word; word << predicate; !predicate -[advmod]-> 아무리
+    practice:
+    - word
+    - attached
+    examples:
+      matches:
+      - 저도 학생이에요.
+      - 민수 씨도 오면 넷이에요.
+      - 전문직도 경력이 필요해요?
+      - 사무직도 지원할 수 있어요?
+      - 연구직도 있어요?
+      - 학교에서도 좋은 일이 있어요.
+      near_misses:
+      - 저는 학생이에요.
+      - 포도 먹어요.
+      - 태권도 배울까요?
+      - 제주도 여행을 계획하고 있어요.
+      - 약속이 있어도 전화하세요.
+      - 그래도 좋아요.
+      - 아무리 바빠도 운동합니다.
+      - 운동을 해도 피곤해요.
+      - 들어가도 됩니다.
+      - 아무도 오지 않았어요.
+      - 그때라도 갈까요?
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+도, surface!=아무도>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    link: <CCONJ|SCONJ>
+    subject: <NOUN|PRON|PROPN, form_ends=이|가|은|는>
+    attached: <ADV, form_regex=/..+도/, lemma_regex=/.+[^+]도/, lemma_regex!=/.*[+](라|이라|아|어|여|려|해|더라)도/>
+    host: <CCONJ|NOUN|ADV>
+  - id: ko-only
+    text: 만
+    sense: 해당하는 대상 외에는 모두 제외한다.
+    pattern:
+      any_of:
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word
+    practice:
+    - word
+    examples:
+      matches:
+      - 물만 주세요.
+      - 친구만 와요.
+      - 동생만 왔어요.
+      near_misses:
+      - 물도 주세요.
+      - 오랜만이에요.
+      - 월세는 사십만 원이에요.
+      - 보증금은 이백만 원이에요.
+    word: <ADV|PRON|NOUN|VERB, lemma_ends=+만, form_regex!=/[0-9일이삼사오육칠팔구십백천]+만/>
+    predicate: <VERB|ADJ|NOUN|AUX|SCONJ|CCONJ>
+  - id: ko-shortfall
+    text: 밖에
+    sense: 명사에 밖에를 붙이고 뒤에 부정 표현을 두어 한정된 양이나 대상을 드러낸다.
+    pattern:
+      any_of:
+      - action -[advcl|obl]-> limit; action -[advmod]-> neg; limit << neg; neg < action
+      - predicate -[advcl|obl]-> limit; limit << predicate
+      - limit < neg; neg < action
+    practice:
+    - limit
+    examples:
+      matches:
+      - 한 자리밖에 없어요.
+      - 천 원밖에 없어요.
+      - 한국어밖에 몰라요.
+      - 한 개밖에 안 남았어요.
+      - 한 명밖에 못 와요.
+      - 하나밖에 안 남았어요.
+      near_misses:
+      - 문 밖에 있어요.
+      - 한 자리만 있어요.
+      - 창밖에 앉았어요.
+      - 창밖에 안개가 보여요.
+    explicit_annotation_required: true
+    limit: <ADV|NOUN|PRON, lemma_ends=+밖에>
+    predicate: <VERB|ADJ|AUX, lemma_starts=없+|모르+|못하+|않+>
+    neg: <ADV, surface=안|못>
+    action: <VERB|ADJ|AUX>
+  - id: ko-last-option
+    text: 뿐
+    sense: 명사에 뿐을 붙여 그 대상 이외에는 다른 것이 없다고 밝힌다.
+    pattern: word
+    practice:
+    - word
+    examples:
+      matches:
+      - 지금은 이 방법뿐이에요.
+      - 남은 사람은 저뿐입니다.
+      near_misses:
+      - 지금은 이 방법만 써요.
+      - 할 수 있을 뿐이에요.
+    word: <VERB|ADJ|AUX, form_regex=/.+뿐(이에요|입니다|이다|이었다|이야|이죠)/>
+  - id: ko-emphatic-topic
+    text: 이야/야
+    sense: 명사에 이야나 야를 붙여 그 부분을 두드러지게 인정한 뒤 다른 문제와 구분한다.
+    pattern: predicate -[advcl|advmod]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 시간이야 많죠.
+      - 비용이야 저렴하지만 너무 멀다.
+      - 장소야 얼마든지 바꿀 수 있어요.
+      - 음식이야 맛있지만 양이 적어요.
+      - 거리가 멀어도 버스야 자주 오죠.
+      - 가격이야 싸죠. 오래 쓸 수 있을지가 문제예요.
+      - 방법이야 얼마든지 있어요.
+      near_misses:
+      - 시간이 많아요.
+      - 내 친구야.
+      - 먼저 해야 합니다.
+      - 제가 직접 가야 해요.
+      - 신청한 뒤에야 연락이 왔죠.
+      - 다음 달에 얼마를 내야 하죠?
+    explicit_annotation_required: true
+    word: <ADV, form_regex=/.+야/, form_ends!=에야|어야|아야|해야>
+    predicate: <VERB|ADJ|SCONJ>
+- name: 장소의 역할 구별하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 장소의 역할 구별하기
+    id: ko-place
+    description: 이동할 곳, 머무는 곳, 행동하는 곳과 출발점을 구별한다.
+  concepts:
+  - id: ko-to
+    text: 에
+    sense: 이동하는 목적지나 동작이 향하는 대상을 에로 나타낸다. 장소 외에 신청하거나 참여하는 활동 등에도 쓴다.
+    pattern:
+      any_of:
+      - decision -[obl|advcl]-> word; word << decision
+      - dependent -[obl|advcl]-> word; word << dependent
+      - linked -[obl|advcl]-> word; word << linked
+      - predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 학교에 가요.
+      - 집에 가요.
+      - 독일에 가요.
+      - 저녁에 학교에 갈 수 있어요?
+      - 대학교에 다니게 됐어요.
+      - 도서관에 가요.
+      - 시장에 다녀왔습니다.
+      - 친구가 회사에 왔습니다.
+      - 공원에 자주 갑니다.
+      - 의자에 앉아요.
+      - 가방에 공책을 넣어요.
+      - 친구 옆에 앉으세요.
+      - 병원에 같이 갈까요?
+      - 집에 가서 김밥을 만들어요.
+      - 이 자리에 앉아도 돼요?
+      - 문 앞에 서지 마세요.
+      - 모임에 신청하고 싶어요.
+      - 수영 대회에 참가하고 싶어요.
+      near_misses:
+      - 학교에서 만나요.
+      - 집에 있어요.
+      - 기숙사에 있어요.
+      - 교실에 있어요.
+      - 집에 있는 사람이 가요.
+      - 공원에 여러 가지 꽃이 있어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+에>
+    predicate: <VERB|AUX, lemma_starts!=있+|없+>
+    linked: <SCONJ|CCONJ, lemma_starts!=있+|없+>
+    dependent: <ADV, form_ends=도|면|러|서>
+    decision: <ADV, form_ends=기로>
+  - id: ko-located
+    text: 에
+    sense: 사람이나 물건이 있는 장소 또는 어떤 상태나 문제가 나타나는 대상에 에를 붙인다.
+    pattern:
+      any_of:
+      - reason -[obl|advcl]-> place; place << reason
+      - event -[obl|advcl]-> place; event -[nsubj]-> thing; place << thing; thing << event
+      - honorific -[obl|advcl]-> place; place << honorific
+      - state -[obl|advcl]-> place; place << state
+      - verb -[obl|advcl]-> place; verb -[aux]-> aux; place << verb; verb < aux
+      - place << state
+    practice:
+    - place
+    examples:
+      matches:
+      - 집에 있어요.
+      - 가방 안에 있어요.
+      - 게시판에 주소와 전화번호가 나와 있어요.
+      - 책상에 제가 좋아하는 책이 있어요.
+      - 숲에 사는 동물이에요.
+      - 번호가 종이에 쓰여 있어요.
+      - 가방에 연필이 세 자루 있어요.
+      - 기숙사에 있었습니다.
+      - 학생이 교실에 없어요.
+      - 책상 위에 시계가 있어요.
+      - 어머니가 서울에 사세요.
+      - 사진에 눈이 많이 보여요.
+      near_misses:
+      - 학교에 가요.
+      - 학교에서 공부해요.
+      - 두 시에 만나요.
+      - 오랜만에 친구를 만났어요.
+      - 봄에 만나요.
+      - 병원에 가고 싶어요.
+      - 집에 늦게 가는 날이 많아요.
+    explicit_annotation_required: true
+    place: <ADV|NOUN|PRON, lemma_ends=+에>
+    state: <VERB|ADJ|AUX, lemma_starts=있+|없+|계시+|살+|생기+>
+    verb: <VERB|ADJ|AUX>
+    aux: <AUX, surface=있어요|있습니다|있다>
+    honorific: <VERB|ADJ, form_ends=세요|셨어요|십니다>
+    event: <VERB|ADJ>
+    thing: <NOUN|PRON|PROPN, lemma_ends=+이|+가>
+    reason: <ADV, lemma_starts=있+|없+, lemma_ends=+기+에>
+  - id: ko-at
+    text: 에서
+    sense: 행동이나 사건이 일어나는 장소와 상황 또는 일이 이루어지는 범위에 에서를 붙인다.
+    pattern:
+      any_of:
+      - dependent -[advcl|obl]-> word; word << dependent
+      - concessive -[obl|advcl]-> word; word << concessive
+      - noun -[obl|advcl]-> word; word << noun
+      - predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 학교에서 만나요.
+      - 도서관에서 책을 읽어요.
+      - 동생은 부엌에서 밥을 먹어요.
+      - 공원에서 한 시간 동안 걸었어요.
+      - 학교에서 친구를 기다렸어요.
+      - 집에서 자주 영화를 봐요.
+      - 안전한 곳에서 차를 돌리세요.
+      - 안내서에서 돌아가는 교통편을 찾았어요.
+      - 교실 안에서 전화 금지.
+      - 여기에서 기다려도 돼요.
+      - 학교 앞에서 만나기로 했어요.
+      - 어떤 상황에서 다쳤어요?
+      near_misses:
+      - 학교에 가요.
+      - 사무실에 있어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+에서|+서>
+    predicate: <VERB|ADJ|SCONJ|CCONJ>
+    concessive: <ADV, form_ends=도|러|서>
+    noun: <NOUN>
+    dependent: <ADV, form_ends=도|러|서|기로|려고|고|지>
+  - id: ko-origin
+    text: 에서
+    sense: 이동이나 수치 변화의 출발점, 물건이나 소식의 출처, 고르거나 빼내는 범위 또는 생각의 출발점이 되는 관점에 에서를 붙인다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 집에서 출발해요.
+      - 학교에서 왔어요.
+      - 집에서 시장까지 걸어요.
+      - 집에서 학교까지 얼마나 걸려요?
+      - 공항에서 시내까지 얼마나 걸려요?
+      - 집에서 나온 후에 전화했어요.
+      - 프랑스에서 왔습니다.
+      - 미국에서 왔어요.
+      - 공원에서 오면 백 미터예요.
+      - 집에서 나갈 때 전화해 주세요.
+      - 소방서에서 오신 분이에요.
+      - 역에서 걸어서 십 분이에요.
+      - 역에서 걸어서 200미터예요.
+      - 위에서 돌이 떨어져요.
+      - 남에서 북으로 바람이 불어요.
+      - 이 강은 북에서 남으로 흘러요.
+      - 문에서 물러나 주세요.
+      - 다들 여기에서 돌아가요.
+      - 비율이 사십 퍼센트에서 육십 퍼센트로 증가했어요.
+      - 보기에서 하나를 골라요.
+      - 명단에서 제 이름을 제외했어요.
+      - 은행에서 대출을 받았어요.
+      - 학생의 관점에서 생각해요.
+      near_misses:
+      - 집에 있어요.
+      - 고향에 돌아가요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+에서|+서>
+    predicate: <VERB|ADJ|SCONJ>
+- name: 서술어에 맞는 조사 선택하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 서술어에 맞는 조사 선택하기
+    id: ko-complements
+    description: 자리나 병의 이름, 피동문에서 어떤 일의 원인을 나타내는 말에 맞는 조사를 고른다.
+  concepts:
+  - id: ko-put-at
+    text: 에다가
+    sense: 명사에 에다가를 붙여 물건을 놓거나 무엇을 적을 자리를 짚어 준다.
+    pattern: predicate -[advcl|obl|nsubj]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 상자를 문 앞에다가 놓으세요.
+      - 여기에다가 이름을 써 주세요.
+      - 책상 아래에다가 놓아 주세요.
+      near_misses:
+      - 문 앞에 있어요.
+      - 집에 가다가 만났어요.
+    word: <ADV|NOUN|PRON, form_ends=에다가>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-condition
+    text: 에
+    sense: 걸리다 앞에서 병의 이름에 에를 붙여 어떤 병이 생겼는지 나타낸다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 감기에 걸렸어요.
+      - 친구가 감기에 걸려서 쉬어요.
+      near_misses:
+      - 감기가 있어요.
+      - 아침에 일어났어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+에>
+    predicate: <VERB|SCONJ, lemma_starts=걸리+>
+  - id: ko-inanimate-agent
+    text: 에 + 피동사
+    sense: 사람이 아닌 것이 어떤 작용을 할 때 그 영향을 받은 쪽을 주어로 놓고 작용의 원인이나 힘을 나타내는 말 뒤에 에를 붙인다.
+    pattern:
+      any_of:
+      - passive -[obl]-> agent; passive -[dislocated|nsubj]-> patient; agent << passive; patient << passive; !passive -[obj]-> _; !agent -[nummod|compound]-> _
+      - passive -[obl]-> agent; agent < passive; !passive -[obj]-> _; !agent -[nummod|compound|acl]-> _
+      - other_passive -[obl]-> agent; other_passive -[nsubj|dislocated]-> patient; patient << agent; agent < other_passive; !other_passive -[obj]-> _; !agent -[nummod|compound]-> _
+      - other_passive -[obl]-> agent; agent < other_passive; !other_passive -[nsubj|dislocated|obj|aux]-> _; !agent -[nummod|compound]-> _
+    practice:
+    - agent
+    examples:
+      matches:
+      - 요즘 스트레스에 시달려요.
+      - 바람에 문이 닫혔어요.
+      - 문이 바람에 열렸어요.
+      - 태풍에 길이 막혔어요.
+      - 버스가 다른 차에 막혔어요.
+      - 손이 문에 끼였어요.
+      - 돌풍에 우산이 뒤집혔어요.
+      near_misses:
+      - 비 때문에 늦었어요.
+      - 그 사람에게 속았어요.
+      - 학교에 왔어요.
+      - 학교에 있어요.
+      - 아이가 사람들에게 밀렸어요.
+      - 의자에 앉아요.
+      - 학교에 있어요.
+      - 세 시에 만났어요.
+      - 설문에 참여했어요.
+      - 내일 아침에 연락할게요.
+      - 음식에 물을 넣어요.
+      - 동생이 오는 바람에 늦었어요.
+      - 사진에 아이가 보여요.
+      - 문에 안내문을 붙였어요.
+    explicit_annotation_required: true
+    agent: <ADV|NOUN, lemma_ends=+에, surface!=때문에|반면에|어디에|여기에|거기에|저기에>
+    patient: <NOUN|PROPN|PRON, form_ends=이|가|은|는|도>
+    passive: <VERB|SCONJ, lemma_regex=/[^+]+(히|리)[+].+/, form_ends!=세요|십시오|려다가>
+    other_passive: <VERB|SCONJ, lemma_regex=/[^+]+(이|기|키)[+].+/, form_ends!=세요|십시오|려다가>
+- name: 시간과 반복의 기준 정하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 시간과 반복의 기준 정하기
+    id: ko-time-unit
+    description: 사건이 일어나는 때나 되풀이되는 간격, 수량을 세는 단위를 밝힌다.
+  concepts:
+  - id: ko-time
+    text: 에
+    sense: 행동이 일어나는 때를 나타낸다.
+    pattern:
+      any_of:
+      - predicate -[obl|advcl]-> clock; clock -[nummod]-> hour; hour < clock; clock << predicate
+      - dependent -[advcl|obl]-> word; word << dependent
+      - predicate -[obl|advcl]-> first; first -[conj]-> word; first << word; word << predicate
+      - predicate -[obl|advcl]-> period; period -[flat|compound]-> day; period < day; day << predicate
+      - predicate -[obl|advcl]-> relative; relative -[nmod|compound]-> event; event < relative; relative << predicate
+      - link -[obl|advcl]-> word; word << link
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word
+    practice:
+    - word
+    - day
+    - relative
+    - clock
+    examples:
+      matches:
+      - 내일 아침에 만나요.
+      - 오후에 가요.
+      - 오월에 가요.
+      - 다음 달에 만나요.
+      - 한 시간 뒤에 시작해요.
+      - 최근에 운동을 시작했어요.
+      - 처음에 물을 넣어요.
+      - 지난번에 같이 왔어요.
+      - 이번에 가요.
+      - 토요일에 일해요.
+      - 토요일에 같이 점심 먹을까요?
+      - 유월 육일에 만날 수 있어요?
+      - 회의 후에 선물을 드릴 거예요.
+      - 월요일이나 화요일에 갈까요?
+      near_misses:
+      - 학교에서 만나요.
+      - 학생이 아니에요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+에>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    link: <SCONJ|CCONJ>
+    period: <NOUN|PROPN, form_ends=월|년>
+    day: <NOUN|ADV, form_ends=일에|일에는|월에|월에는>
+    relative: <ADV|NOUN, surface=전에|후에|전에는|후에는>
+    event: <NOUN|PROPN>
+    first: <CCONJ|NOUN|SCONJ, lemma_ends=+와|+과|+하고|+랑|+이랑|+이나|+나>
+    dependent: <ADV, form_ends=도|러|서|기로|려고|고|지>
+    clock: <ADV|NOUN, lemma_starts=시+|분+, form_ends=에>
+    hour: <NUM>
+  - id: ko-recurring
+    text: 마다
+    sense: 시간을 나타내는 명사에 마다를 붙여 그때마다 같은 일을 한다고 말한다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 주말마다 수영해요.
+      - 아침마다 신문을 읽어요.
+      near_misses:
+      - 주말에 수영해요.
+      - 주말이면 산에 가요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+마다>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-rate
+    text: 에
+    sense: 횟수나 값을 말할 때 기준이 되는 기간이나 단위에 에를 붙인다.
+    pattern:
+      any_of:
+      - event -[obl|advcl]-> unit; event -[obj|obl|dep]-> amount; amount -[nummod|amod]-> quantity; unit << quantity; quantity < amount; amount << event
+      - event -[obl|advcl]-> unit; unit -[nummod]-> count; event -[advmod]-> query; count < unit; unit << query; query << event
+      - total -[obl|advcl]-> unit; total -[nummod|compound|amod|advcl]-> quantity; unit << quantity; quantity < total
+      - event -[obl]-> unit; event -[advcl]-> large_amount; unit < large_amount; large_amount < event
+      - event -[obl|advcl]-> unit; event -[obl|advcl|dep]-> amount; amount -[nummod]-> number; unit << number; number < amount; amount << event
+      - event -[obl|advcl]-> unit; event -[dep]-> frequency; unit << frequency; frequency << event
+      - event -[obl|advcl]-> unit; unit -[nummod]-> count; event -[obl|advcl|dep]-> amount; amount -[nummod]-> number; count < unit; unit << number; number < amount; amount << event
+      - event -[obl|advcl]-> unit; event -[obl|compound|advmod]-> frequency; unit << frequency; frequency << event
+      - count < unit; unit < price
+      - unit < number
+    practice:
+    - unit
+    examples:
+      matches:
+      - 하루에 두 번 가요.
+      - 한 개에 천 원이에요.
+      - 주스 한 병에 얼마예요?
+      - 표 한 장에 오천 원이에요.
+      - 한 사람에 하나씩 줘요.
+      - 물 한 병에 이천 원이에요.
+      - 장미 한 송이에 얼마예요?
+      - 연필 한 자루에 천 원이에요.
+      - 일주일에 몇 번 운동해요?
+      - 하루에 한 번 한국어를 연습해요.
+      - 책은 한 사람에 세 권만 빌릴 수 있습니다.
+      - 일 년에 한 번 와요.
+      - 한 달에 얼마나 벌어요?
+      - 하루에 세 끼를 먹어요.
+      - 하루에 몇 끼를 먹어요?
+      near_misses:
+      - 학교에 가요.
+      - 다음 주에 만나요.
+    explicit_annotation_required: true
+    unit: <ADV|NOUN|PRON, lemma_ends=+에>
+    count: <NUM>
+    price: <NUM|NOUN|PROPN|VERB>
+    number: <NUM>
+    event: <VERB|ADJ|SCONJ>
+    frequency: <NOUN|ADV, surface=번|번씩|회|회씩>
+    amount: <ADV|NOUN>
+    total: <VERB|SCONJ, form_starts=원|번|회>
+    quantity: <NUM|PROPN|ADJ|ADV|NOUN, form_regex=/[일이삼사오육칠팔구십백천만억조0-9]+|몇|한|두|세|네/>
+    large_amount: <ADV, lemma_ends=+만, form_regex=/[일이삼사오육칠팔구십백천]+만/>
+    query: <ADV, surface=얼마나|얼마>
+  - id: ko-bare-day
+    text: 조사 없는 시간 부사어
+    sense: 오늘, 오전, 사흘 동안처럼 때나 기간을 나타내는 말은 조사 에 없이도 서술어를 꾸밀 수 있다.
+    pattern:
+      any_of:
+      - event -[advcl|obl]-> place; place -[compound]-> deictic; deictic << place; place << event
+      - event -[obl|advcl|dep]-> moment; moment -[compound|nmod]-> period; period < moment; moment << event
+      - event -[advcl|obl]-> place; place -[compound]-> time; time << place; place << event
+      - event -[dep|obl|nsubj|advmod|compound]-> deictic; deictic << event
+      - event -[dep|obl|nsubj|advmod|compound|advcl]-> time; time << event
+    practice:
+    - time
+    - deictic
+    - moment
+    examples:
+      matches:
+      - 내일 어디에서 만나요?
+      - 오늘 누가 와요?
+      - 좋아요. 토요일 오전 열 시에 가요.
+      - 이따가 보내요.
+      - 원래 일곱 시에 예약했어요.
+      - 언젠가 저희 집에서 차를 마셔요.
+      - 올해 서울에 가요.
+      - 삼 학년 때 같은 반이었어.
+      - 내일 공원에서 만나요.
+      - 사흘 쉬고 싶어요.
+      - 사흘 동안 서울에 있었어요.
+      - 그저께 친구가 왔어요.
+      - 담당자는 매달 모임의 횟수를 적는다.
+      - 어저께 학교에 갔어요?
+      - 어저께 수진 씨를 만났어요.
+      near_misses:
+      - 학교에 가요.
+      - 두 시에 가요.
+      - 아침에 일어나요.
+      - 사흘이 지났어요.
+      - 창문에 매달 풍선은 이쪽에 두세요.
+      - 선생님께 말씀드려야 됩니다.
+    time: <NOUN|ADV|PRON, time_reference=relative|period|duration|frequency, lemma_regex=/[^+]+/>
+    event: <VERB|ADJ|SCONJ|AUX>
+    deictic: <NOUN|PRON|ADV, surface=오늘|내일|어제|어저께|그저께|모레|지금|이따가|언젠가|원래>
+    place: <ADV|NOUN, lemma_ends=+에|+에서>
+    period: <NOUN|NUM>
+    moment: <NOUN|ADV, surface=때>
+- name: 시간과 거리, 수량의 범위 정하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 시간과 거리, 수량의 범위 정하기
+    id: ko-bounds
+    description: 시작점과 끝점을 구별하고 이동 범위나 수량의 한도를 나타낸다.
+  concepts:
+  - id: ko-start-time
+    text: 부터
+    sense: 일이 시작되는 시점에 부터를 붙인다.
+    pattern:
+      any_of:
+      - dependent -[advcl|obl]-> word; word << dependent
+      - clock -[nummod]-> number; number < clock
+      - predicate -[obl|advcl]-> clock; clock -[nummod]-> number; number < clock; clock << predicate
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word
+    practice:
+    - word
+    - clock
+    examples:
+      matches:
+      - 아침부터 일해요.
+      - 아홉 시부터 공부해요.
+      - 아홉 시부터 일해요.
+      - 다음부터 제가 할게요.
+      - 그때부터 공부했어요.
+      - 그럼 학교에서 여덟 시부터 아이들을 돌보면 어때요?
+      - 열한 시부터 수업을 들으면 돼요.
+      - 열두 시 이십오 분부터 다시 시작하겠습니다.
+      near_misses:
+      - 아침까지 일해요.
+      - 집에서 출발해요.
+      - 열한 시까지 열어요.
+      - 회사로부터 연락을 받았어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+부터, form_ends!=서부터|로부터>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    clock: <ADV|NOUN|VERB, lemma_regex=/(시|분|초)[+]부터([+]이[+].+)?/>
+    number: <NUM>
+    dependent: <SCONJ|CCONJ, lemma_regex=/.+[+](고|면|으면|아서|어서|더라도)/>
+  - id: ko-end-time
+    text: 까지
+    sense: 일이 이어지는 마지막 시점에 까지를 붙인다.
+    pattern:
+      any_of:
+      - clock -[nummod]-> number; number < clock
+      - predicate -[obl|advcl]-> clock; clock -[nummod]-> number; number < clock; clock << predicate
+      - condition -[advcl|obl]-> word; word << condition
+      - calendar
+      - predicate -[obl|advcl]-> relative; relative -[obl|nmod|compound]-> unit; unit -[nummod]-> count; count < unit; unit < relative; relative << predicate
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word
+    practice:
+    - word
+    - relative
+    - calendar
+    - clock
+    examples:
+      matches:
+      - 다섯 시까지 일해요.
+      - 금요일까지 쉬어요.
+      - 그때까지 기다려요.
+      - 아홉 시까지 일해요.
+      - 출발 이십 분 전까지 역에 오십시오.
+      - 오늘 정오까지 보내도 돼요?
+      - 내일 저녁까지 내도 괜찮을까요?
+      - 네, 아홉 시부터 열한 시까지 두 시간이나마 돕겠습니다.
+      - 열두 시까지 기다릴게요.
+      - 여덟 시까지 오면 같이 가요.
+      near_misses:
+      - 아침부터 일해요.
+      - 오후 다섯 시에 끝나요.
+      - 정오에 오면 돼요.
+      - 두 시부터 일해요.
+      - 공사 때문에 늦었어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+까지>
+    predicate: <VERB|ADJ|NOUN|AUX|SCONJ|CCONJ>
+    unit: <NOUN>
+    count: <NUM>
+    relative: <ADV|NOUN, surface=전까지|후까지>
+    calendar: <VERB, lemma_ends=+년+까지|+일+까지|+월+까지>
+    condition: <ADV, form_ends=도|면, lemma_regex=/.+[+](도|아도|어도|면|으면)/>
+    clock: <ADV|NOUN|VERB, lemma_regex=/(시|분|초)[+]까지([+]이[+].+)?/>
+    number: <NUM>
+  - id: ko-as-far
+    text: 까지
+    sense: 더 가지 않고 이동을 마칠 지점에 까지를 붙인다.
+    pattern:
+      any_of:
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word
+    practice:
+    - word
+    examples:
+      matches:
+      - 역까지 가요.
+      - 학교까지 걸어요.
+      - 은행까지 같이 걸어요.
+      near_misses:
+      - 역에 있어요.
+      - 도서관으로 걸어갔어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+까지>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-priority
+    text: 부터
+    sense: 여러 일이나 대상 중 무엇을 먼저 할지 말할 때 첫 대상으로 고른 명사에 부터를 붙인다.
+    pattern:
+      any_of:
+      - linked -[advcl|obl]-> word; word << linked
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word
+    practice:
+    - word
+    examples:
+      matches:
+      - 숙제부터 해요.
+      - 이름부터 쓰세요.
+      - 문부터 여세요.
+      near_misses:
+      - 먼저 하세요.
+      - 숙제를 하고 나가요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+부터, form_ends!=서부터|로부터>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    linked: <SCONJ|CCONJ>
+  - id: ko-route-start
+    text: 에서부터/서부터
+    sense: 어디에서 이동이나 구간이 시작되는지 에서부터나 서부터로 짚는다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 여기서부터 걸어요.
+      - 역에서부터 길이 막혀요.
+      near_misses:
+      - 역에서 내려요.
+      - 지금부터 걸어요.
+    word: <ADV|NOUN|PRON, form_ends=서부터>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-quantity-limit
+    text: 수량 + 까지
+    sense: 수를 세는 단위에 까지를 붙여 허용되는 수량의 한도를 나타낸다.
+    pattern:
+      any_of:
+      - event -[advcl|obl|dep]-> unit; unit -[nummod|amod|compound]-> count; count < unit; unit << event
+      - unit -[nummod|amod]-> count; count < unit
+      - count < unit
+    practice:
+    - unit
+    examples:
+      matches:
+      - 최대 네 개까지 빌릴 수 있어요.
+      - 최대 몇 명까지 신청할 수 있어요?
+      near_misses:
+      - 네 시까지 오세요.
+      - 학교까지 걸어요.
+      - 물도 마셨어요.
+    explicit_annotation_required: true
+    event: <VERB|ADJ|SCONJ|AUX>
+    unit: <ADV|NOUN, form_ends=까지, lemma_starts!=시+|시간+|분+|초+|일+|월+|년+>
+    count: <NUM|DET|ADJ|PRON>
+- name: 방향과 수단 구별하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 방향과 수단 구별하기
+    id: ko-means
+    description: 방향, 교통수단, 도구, 전달 매체에 따라 으로와 로의 쓰임을 가린다.
+  concepts:
+  - id: ko-direction
+    text: 으로/로
+    sense: 이동하는 쪽이나 방향에 ‘으로’나 ‘로’를 붙인다.
+    pattern:
+      any_of:
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word; !word -[aux]-> _
+    practice:
+    - word
+    examples:
+      matches:
+      - 오른쪽으로 가요.
+      - 밖으로 나가요.
+      - 동생이 외국으로 간다.
+      - 다른 곳으로 갑시다.
+      - 친구가 회사로 갔어요.
+      - 집으로 돌아오면 전화하세요.
+      - 의자를 안으로 옮겼어요.
+      near_misses:
+      - 왼쪽에 있어요.
+      - 앞으로도 잘 부탁합니다.
+      - 다 같이 가기로 했습니다.
+      - 일찍 오기로 했어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+으로|+로, lemma_ends!=+기+로>
+    predicate: <VERB|ADJ|NOUN|AUX|SCONJ>
+  - id: ko-means
+    text: 으로/로
+    sense: 이동에 쓰는 교통수단에 ‘으로’나 ‘로’를 붙인다.
+    pattern:
+      any_of:
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word; !word -[aux]-> _
+    practice:
+    - word
+    examples:
+      matches:
+      - 버스로 가요.
+      - 지하철로 가요.
+      - 전철로 출근해요.
+      - 버스로 갈까요?
+      - 택시로 몇 분 걸려요?
+      near_misses:
+      - 버스를 타요.
+      - 지하철을 이용해요.
+      - 다 같이 가기로 했습니다.
+      - 일찍 오기로 했어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+으로|+로, lemma_ends!=+기+로>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-instrument
+    text: 으로/로
+    sense: 일을 할 때 쓰는 도구나 수단, 물건을 만드는 데 쓰는 재료를 밝힌다. 받침이 없거나 ㄹ이면 로를 붙이고 다른 받침이면 으로를 붙인다.
+    pattern:
+      any_of:
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word; !word -[aux]-> _
+    practice:
+    - word
+    examples:
+      matches:
+      - 연필로 이름을 써요.
+      - 컴퓨터로 영화를 봐요.
+      - 카메라로 사진을 찍어요.
+      - 열쇠로 문을 열어요.
+      - 손으로 이름을 써요.
+      - 발로 공을 차요.
+      - 손가락으로 그림을 그려요.
+      - 이 승차권으로 대체 열차를 탈 수 있어요?
+      - 배추로 김치를 만들어요.
+      - 밀가루로 빵을 만들어요.
+      near_misses:
+      - 컴퓨터를 써요.
+      - 연필이 없어요.
+      - 다 같이 가기로 했습니다.
+      - 일찍 오기로 했어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+으로|+로, lemma_ends!=+기+로>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-medium
+    text: 으로/로
+    sense: 사용하는 언어나 연락 수단에 으로나 로를 붙여 대화 방법을 밝힌다.
+    pattern:
+      any_of:
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word; !word -[aux]-> _
+    practice:
+    - word
+    examples:
+      matches:
+      - 한국어로 말해요.
+      - 전화로 이야기해요.
+      - 인터넷으로 대화해요.
+      - 전화로 연락해요.
+      - 문자로 주문해요.
+      - 방송으로 소식을 알려요.
+      - 인터넷으로 예약했어요.
+      - 문자로 대답해요.
+      near_misses:
+      - 버스를 타요.
+      - 학교에서 만나요.
+      - 다 같이 가기로 했습니다.
+      - 일찍 오기로 했어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+으로|+로, lemma_ends!=+기+로>
+    predicate: <VERB|ADJ|NOUN|AUX|SCONJ>
+  - id: ko-change-result
+    text: 으로/로
+    sense: 달라진 상태나 바뀐 시점, 수량을 으로나 로 앞에 놓는다.
+    pattern: event -[advcl|obl]-> destination; destination << event
+    practice:
+    - destination
+    examples:
+      matches:
+      - 공사가 끝나고 학교가 공원으로 변했어요.
+      - 사업을 다음 달로 미뤘습니다.
+      - 파란색으로 바꿔 주세요.
+      - 금요일 수업으로 바꾸고 싶어요.
+      near_misses:
+      - 학교에 가요.
+      - 버스가 출발합니다.
+      - 다 같이 가기로 했습니다.
+      - 일찍 오기로 했어요.
+    explicit_annotation_required: true
+    destination: <ADV|NOUN|PRON, lemma_ends=+으로|+로, lemma_ends!=+기+로>
+    event: <VERB|ADJ|SCONJ|CCONJ>
+  - id: ko-manner-ro
+    text: 으로/로
+    sense: 행동하는 방식이나 조건을 나타내는 말 뒤에 으로나 로를 붙인다.
+    pattern: event -[obl|advcl|advmod]-> manner; manner << event
+    practice:
+    - manner
+    examples:
+      matches:
+      - 수영장을 무료로 이용할 수 있어요.
+      - 학생들이 적극적으로 질문했습니다.
+      - 작은 목소리로 말했어요.
+      near_misses:
+      - 이곳은 무료입니다.
+      - 학생들이 질문을 했어요.
+      - 다 같이 가기로 했습니다.
+      - 일찍 오기로 했어요.
+    explicit_annotation_required: true
+    event: <VERB|SCONJ|CCONJ|ADJ>
+    manner: <ADV|NOUN, lemma_ends=+으로|+로, lemma_ends!=+기+로>
+- name: 명사 이어 말하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 명사 이어 말하기
+    id: ko-enumeration
+    description: 대화와 글에서 여러 대상을 나열하는 방식을 고른다.
+  concepts:
+  - id: ko-and-talk
+    text: 하고
+    sense: 대화에서 두 명사를 나열할 때 첫째 명사에 하고를 붙인다.
+    pattern:
+      any_of:
+      - item -[conj]-> predicate; predicate -[nsubj|dislocated]-> next; item < next; next << predicate; !item -[obj|nsubj]-> _
+      - item -[conj]-> predicate; predicate -[obl]-> day; item < day; day << predicate; !item -[obj|nsubj]-> _
+      - predicate -[xcomp|ccomp]-> item; item -[conj]-> link; link -[obl]-> day; item < day; day < link; link < predicate; !item -[obj|nsubj]-> _
+      - item -[conj]-> predicate; predicate -[dep|obj]-> next; item < next; next << predicate; !item -[obj|nsubj]-> _
+      - predicate -[ccomp|conj]-> item; predicate -[dep|obj]-> next; item < next; next << predicate; !item -[obj|nsubj]-> _
+      - predicate -[ccomp|conj]-> item; unit -[compound]-> next; predicate -[dep|obj]-> unit; item < next; next << unit; unit < predicate; !item -[obj|nsubj]-> _
+      - item -[conj]-> next; item << next; !item -[obj|nsubj]-> _
+      - next -[conj]-> item; item << next; !item -[obj|nsubj]-> _
+      - item < next; !item -[obj|nsubj]-> _
+    practice:
+    - item
+    examples:
+      matches:
+      - 김밥하고 물 주세요.
+      - 빵하고 커피를 사요.
+      - 어머니하고 아버지가 왔어요.
+      - 어머니하고 동생이 왔어요.
+      - 빵하고 물을 사요.
+      - 두 번 운동해요. 화요일하고 목요일에 가요.
+      - 친구하고 저는 취향이 달라요.
+      - 빵하고 계란은 없어요.
+      near_misses:
+      - 빵만 주세요.
+      - 공부하고 자요.
+      - 친구하고 같이 가요.
+      - 수영하고 집에 가요.
+      - 친구하고 공원에 가요.
+      - 동생하고 이야기했어요.
+      - 식당을 예약하고 표를 샀어요.
+    explicit_annotation_required: true
+    item: <CCONJ|SCONJ|NOUN, form_regex=/.+하고/>
+    next: <NOUN|PROPN|PRON|NUM>
+    predicate: <VERB|ADJ>
+    unit: <NOUN, counter_series=native>
+    day: <ADV|NOUN, form_ends=요일에|월에|일에|시에>
+    link: <SCONJ|ADV, surface=같이|함께>
+  - id: ko-list-casual
+    text: 이랑/랑
+    sense: 일상 대화에서 두 가지를 나열할 때 첫째 명사의 받침에 따라 이랑이나 랑을 붙인다.
+    pattern:
+      any_of:
+      - object -[compound]-> item; item < object
+      - item -[conj]-> next; item << next
+      - next -[conj]-> item; item << next
+      - item < next
+    practice:
+    - item
+    examples:
+      matches:
+      - 커피랑 빵을 사요.
+      - 밥이랑 김치를 먹어요.
+      - 책이랑 가방을 샀어요.
+      - 차랑 빵도 샀어요.
+      - 김밥이랑 김치를 먹어요.
+      - 바나나랑 포도는 집에 있어요.
+      near_misses:
+      - 동생이랑 가요.
+      - 김밥하고 물 주세요.
+      - 이거랑 같은 옷이 있어요?
+      - 그거랑 같은 책이에요.
+      - 사랑 이야기예요.
+      - 그 사람은 자랑 한마디 안 해요.
+    explicit_annotation_required: true
+    item: <NOUN|PROPN|CCONJ|SCONJ|ADV, form_ends=랑>
+    next: <NOUN|PROPN|NUM|ADV, lemma_regex=/.+[+](이|가|은|는|도|을|를|과|와|만|에|에서)([+].+)?/>
+    object: <NOUN|PROPN, lemma_ends=+을|+를>
+  - id: ko-formal-list
+    text: 과/와
+    sense: 명사를 나열할 때 첫째 말에 받침이 있으면 과를 붙이고 없으면 와를 붙인다. 특히 문서나 안내에서 많이 쓴다.
+    pattern:
+      any_of:
+      - predicate -[obl|advcl|nmod]-> item; item -[conj]-> next; item < next; next << predicate
+      - item -[conj]-> next; item << next
+      - next -[conj]-> item; item << next
+      - item < next
+    practice:
+    - item
+    examples:
+      matches:
+      - 여권과 사진이 필요합니다.
+      - 학교와 도서관이 있습니다.
+      - 커피와 빵을 팝니다.
+      - 신분증과 여권
+      - 토요일과 일요일
+      - 언니와 동생이 왔어요.
+      - 아버지와 어머니의 사진입니다.
+      near_misses:
+      - 사과 주세요.
+      - 빵하고 물 주세요.
+      - 친구와 함께 갑니다.
+      - 형과 같이 가요.
+      - 친구와 같은 반이에요.
+      - 사과 두 개 주세요.
+      - 시험 결과 발표가 있어요.
+    explicit_annotation_required: true
+    item: <CCONJ|SCONJ|NOUN, lemma_ends=+와|+과>
+    next: <NOUN|PROPN|PRON|NUM>
+    predicate: <VERB|ADJ|NOUN|ADV|SCONJ>
+  - id: ko-list-nouns
+    text: 이며/며
+    sense: 같은 부류의 예를 나열하며 각각의 명사에 이며나 며를 붙인다.
+    pattern:
+      any_of:
+      - item -[conj]-> next; item << next
+      - next -[conj]-> item; item << next
+      - item < next
+    practice:
+    - item
+    - next
+    examples:
+      matches:
+      - 가구며 가전제품이며 모두 바꿨다.
+      - 옷이며 책이며 한꺼번에 보냈다.
+      - 버스며 택시며 다 끊겼어요.
+      near_misses:
+      - 가구와 책을 샀다.
+      - 책을 읽으며 기다렸다.
+      - 교실이 넓으며 환하다.
+    explicit_annotation_required: true
+    item: <CCONJ|SCONJ, form_ends=며>
+    next: <CCONJ|SCONJ, form_ends=며>
+  - id: ko-inclusive
+    text: 이고/고
+    sense: 두 명사에 이고나 고를 거듭 붙여 어느 쪽도 빠지지 않음을 나타낸다.
+    pattern:
+      any_of:
+      - item -[conj]-> next; item -[conj]-> event; item < next; next << event
+      - next -[conj]-> item; next -[conj]-> event; next < item; item << event
+      - item -[conj]-> next; item < next
+      - next -[conj]-> item; next < item
+    practice:
+    - item
+    - next
+    examples:
+      matches:
+      - 어른이고 아이고 모두 참여했다.
+      - 학생이고 선생님이고 다 왔다.
+      near_misses:
+      - 학생이고 선생님은 아니다.
+      - 어른과 아이가 참여했다.
+      - 먹고 자고 운동해요.
+    explicit_annotation_required: true
+    item: <CCONJ|SCONJ, lemma_ends=+이+고>
+    next: <CCONJ|SCONJ, lemma_ends=+고>
+    event: <VERB|ADJ|AUX>
+  - id: ko-choice-set
+    text: 명사 중에서
+    sense: 여러 대상 뒤에 중, 중에, 중에서를 붙여 고를 수 있는 범위를 정한다.
+    pattern:
+      any_of:
+      - choice -[obl|advcl|dep]-> range; range -[compound|nmod]-> first; first << range; range << choice
+      - choice -[obl|advcl|dep]-> range; range -[compound|nmod]-> item; item < range; range << choice
+    practice:
+    - range
+    examples:
+      matches:
+      - 두 시하고 세 시 중 몇 시에 볼래요?
+      - 커피와 우유 중에서 뭘 마실래요?
+      near_misses:
+      - 지금 일하는 중이에요.
+      - 학교에 가요.
+    explicit_annotation_required: true
+    choice: <VERB|ADJ>
+    range: <NOUN|ADV, surface=중|중에|중에서>
+    first: <CCONJ|SCONJ, form_ends=하고|과|와|랑>
+    item: <NOUN|PROPN|NUM>
+- name: 동반자와 상대 표시하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 동반자와 상대 표시하기
+    id: ko-companion
+    description: 함께하는 사람이나 상호 동작의 상대를 말투에 맞게 표시한다.
+  concepts:
+  - id: ko-with-talk
+    text: 이랑/랑
+    sense: 말할 때 함께 행동하는 사람에게 이랑이나 랑을 붙인다.
+    pattern:
+      any_of:
+      - noun -[compound]-> word; predicate -[dep]-> noun; word < noun; noun < predicate; !word -[compound]-> _
+      - predicate -[ccomp|dep|compound]-> word; word << predicate
+      - place -[compound]-> word; word < place
+      - together -[advmod]-> word; word < together
+      - predicate -[advcl|advmod|obl|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+      - predicate -[ccomp]-> marked; marked << predicate
+    practice:
+    - word
+    - marked
+    examples:
+      matches:
+      - 친구랑 먹어요.
+      - 동생이랑 가요.
+      - 누구랑 같이 가요?
+      - 딸이랑 책을 읽어요.
+      - 친구랑 식당에 가요.
+      - 동생이랑 식당에 가요.
+      - 친구랑 같이 먹을까요?
+      - 선배랑 걸었어요.
+      - 저는 형이랑 왔어요.
+      near_misses:
+      - 사랑해요.
+      - 혼자 가요.
+      - 시내에서 사랑 노래를 들었어요.
+      - 사랑 가득한 집이에요.
+      - 우리 고향 자랑 한번 해 볼까요?
+      - 사랑 노래를 불렀어요.
+    explicit_annotation_required: true
+    word: <NOUN|ADV|SCONJ|CCONJ, form_ends=랑>
+    predicate: <VERB|ADJ|SCONJ|AUX, lemma_regex!=/.+[+](이[+].+|ㄴ|는|은)/>
+    place: <ADV|NOUN, lemma_ends=+에|+에서>
+    together: <SCONJ|ADV, surface=같이|함께>
+    noun: <NOUN, lemma_regex=/[^+]+/>
+    marked: <VERB, lemma_ends=+이+랑, form_ends=이랑>
+  - id: ko-with-spoken
+    text: 하고
+    sense: 대화에서 함께 행동하는 사람에게 하고를 붙인다. 같이를 덧붙여 함께한다는 뜻을 분명하게 밝힐 수 있다.
+    pattern:
+      any_of:
+      - word -[conj]-> activity; activity -[aux]-> auxiliary; word << activity; activity < auxiliary; !word -[obj|nsubj|advmod]-> _
+      - predicate -[ccomp]-> participant; participant < predicate; !participant -[obj|nsubj|advmod]-> _
+      - word -[dep|compound]-> name; name < word; !word -[obj|nsubj|advmod]-> _
+      - predicate -[xcomp|advcl|obl]-> word; word << predicate; !word -[obj|nsubj|advmod]-> _
+      - word -[conj]-> predicate; word << predicate; !word -[obj|nsubj|advmod]-> _
+    practice:
+    - word
+    - participant
+    examples:
+      matches:
+      - 친구하고 같이 가요.
+      - 동생하고 같이 공부해요.
+      - 배우하고 함께 걸어요.
+      - 동생하고 자주 만나요.
+      - 친구하고 도서관에 가요.
+      - 유미 씨하고 약속이 있어요.
+      - 동료하고 나눠 먹었어요.
+      - 학생하고 이야기를 했어요.
+      near_misses:
+      - 친구한테서 들었어요.
+      - 문을 닫을까요?
+      - 방을 청소하고 설거지를 해요.
+      - 공부하고 싶어요.
+    explicit_annotation_required: true
+    word: <CCONJ|SCONJ|ADV, form_regex=/.+하고/>
+    predicate: <VERB|ADJ|ADV|SCONJ>
+    name: <NOUN|PROPN>
+    activity: <NOUN, lemma_ends=+을|+를>
+    auxiliary: <VERB|AUX, lemma=하>
+    participant: <VERB, form_regex=/.+하고/>
+  - id: ko-with-formal
+    text: 과/와
+    sense: 함께 행동하는 사람에게 과나 와를 붙인다. 받침이 있으면 과를 쓰고 없으면 와를 쓴다.
+    pattern:
+      any_of:
+      - predicate -[advmod|obl|advcl|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+      - word
+    practice:
+    - word
+    examples:
+      matches:
+      - 친구와 함께 갑니다.
+      - 선생님과 공부해요.
+      - 배우와 함께 걸어요.
+      - 동생과 자주 만나요.
+      - 친구와 도서관에 가요.
+      near_misses:
+      - 친구한테서 들었어요.
+      - 물만 주세요.
+    explicit_annotation_required: true
+    word: <CCONJ|ADV|SCONJ, lemma_ends=+과|+와>
+    predicate: <VERB|ADJ|ADV|SCONJ>
+  - id: ko-counterpart
+    text: 이랑/랑, 하고, 과/와
+    sense: 비교하거나 관계를 말할 때 기준이나 상대가 되는 말에 이랑이나 랑, 하고 또는 과나 와를 붙인다.
+    pattern:
+      any_of:
+      - comparison -[conj]-> predicate; predicate -[nsubj]-> attribute; comparison << attribute; attribute << predicate
+      - comparison -[conj]-> predicate; predicate -[nsubj]-> attribute; attribute << comparison; comparison << predicate
+      - comparison -[conj]-> predicate; predicate -[advmod]-> degree; comparison < degree; degree < predicate
+      - predicate -[advcl|obl|advmod|xcomp|ccomp]-> other; other << predicate
+      - other -[conj]-> predicate; other << predicate
+      - noun -[nmod|compound]-> other; other << noun
+      - other -[conj]-> noun; other << noun
+      - attribute -[compound]-> word; predicate -[nsubj]-> attribute; word < attribute; attribute << predicate
+      - predicate -[advcl|advmod|obl|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    - other
+    - comparison
+    examples:
+      matches:
+      - 동생이랑 반이 같아요.
+      - 누구랑 친해요?
+      - 저랑 아주 친해요.
+      - 언니랑 키가 달라요.
+      - 이거랑 같은 색이에요?
+      - 친구랑 대학교가 같아요.
+      - 이 정보는 공원과 관련이 있어요.
+      - 자전거와 부딪힐 뻔했어요.
+      - 자전거와 부딪히면 부상의 위험이 있어요.
+      - 지난달하고 몸무게가 같아요.
+      - 누구하고 가장 친해요?
+      near_misses:
+      - 김밥이랑 빵을 샀어요.
+      - 우리 반은 같아요.
+      - 사랑 이야기예요.
+      - 파랑 옷을 샀어요.
+    explicit_annotation_required: true
+    word: <NOUN|ADV|SCONJ|CCONJ, form_ends=랑>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    attribute: <NOUN|PROPN, lemma_ends=+이|+가>
+    other: <ADV|CCONJ|SCONJ|NOUN, lemma_ends=+과|+와|+하고>
+    noun: <NOUN|VERB|ADV|SCONJ, lemma_ends=+이|+가|+을|+를>
+    comparison: <CCONJ|SCONJ, form_regex=/.+하고/>
+    degree: <ADV, surface=더|가장|제일|덜>
+  - id: ko-joint-action
+    text: 공동 행동을 나타내는 부사와 동사
+    sense: 같이나 함께를 동작 앞에 놓아 여럿이 한 활동을 한다는 점을 드러낸다. 동반자를 먼저 밝힐 수도 있다.
+    pattern:
+      any_of:
+      - action -[advmod|xcomp]-> manner; manner << action
+      - action -[ccomp|xcomp|advmod|advcl|obl]-> participant; participant -[conj]-> manner; participant << manner; manner << action
+      - plan -[advmod|xcomp]-> manner; manner << plan
+    practice:
+    - manner
+    examples:
+      matches:
+      - 같이 읽을까요?
+      - 화요일하고 목요일에 같이 운동할까요?
+      - 집에서 함께 요리하기로 했어요.
+      - 아빠도 같이 가요?
+      - 가족과 함께 아침밥을 먹어요.
+      - 친구와 같이 공부합니다.
+      near_misses:
+      - 아이같이 웃어요.
+      - 두 사람은 나이가 같아요.
+      - 친구가 왔어요.
+    plan: <ADV, form_ends=기로>
+    manner: <ADV|SCONJ, surface=같이|함께>
+    action: <VERB|SCONJ|CCONJ>
+    participant: <CCONJ|SCONJ|ADV, form_ends=하고|랑|와|과>
+- name: 받는 사람과 도착할 상대 밝히기
+  kind: skill
+  skill:
+    type: function_words
+    name: 받는 사람과 도착할 상대 밝히기
+    id: ko-recipients
+    description: 말이나 물건을 받는 사람, 무엇을 가진 사람, 판단의 기준이 되는 사람과 피동문의 행위자를 서술어와 문맥에 맞게 표시한다.
+  concepts:
+  - id: ko-spoken-recipient
+    text: 한테
+    sense: 일상 대화에서 연락이나 물건을 받는 사람 뒤에 한테를 붙인다.
+    pattern:
+      any_of:
+      - predicate -[ccomp]-> word; predicate -[obj]-> target; word << predicate
+      - target -[compound]-> word; predicate -[obj]-> target; word < target; target << predicate
+      - predicate -[iobj|advcl|obl|nsubj|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 친구한테 전화해요.
+      - 동생한테 물을 줘요.
+      - 동생한테 책을 줬어요.
+      - 친구한테 소식을 알려요.
+      - 민수 씨한테 주소를 보내요.
+      near_misses:
+      - 친구랑 가요.
+      - 동생에게 전화해요.
+      - 선배한테 배웠어요.
+      - 나한테 있어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|SCONJ, form_ends=한테>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    target: <NOUN, lemma_ends=+을|+를>
+  - id: ko-recipient
+    text: 에게
+    sense: 물건이나 말을 받는 사람, 행동이나 감정이 향하는 대상에 에게를 붙인다.
+    pattern:
+      any_of:
+      - predicate -[iobj|advcl|obl|nsubj|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 동생에게 편지를 써요.
+      - 친구에게 선물을 보내요.
+      - 동생에게 책을 줬어요.
+      - 친구에게 소식을 알려요.
+      near_misses:
+      - 동생한테 전화해요.
+      - 우체국에 가요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+에게>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-respect-to
+    text: 께
+    sense: 말이나 물건을 받거나 행동의 대상이 되는 사람을 높여 께를 붙인다.
+    pattern:
+      any_of:
+      - predicate -[iobj|advcl|obl|nsubj|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 할머니께 꽃을 드렸어요.
+      - 선생님께 여쭤보세요.
+      near_misses:
+      - 할머니께서 오셨어요.
+      - 선생님에게 물어봐요.
+      - 그저께 친구가 왔어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, form_ends=께, lemma_ends=+께>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-towards-person
+    text: 에게로
+    sense: 사람 뒤에 에게로를 붙여 움직이는 방향을 나타낸다.
+    pattern:
+      any_of:
+      - predicate -[iobj|advcl|obl|nsubj|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 아이가 엄마에게로 달려갔어요.
+      - 강아지가 저에게로 왔어요.
+      near_misses:
+      - 엄마에게 선물을 줬어요.
+      - 집으로 왔어요.
+    word: <ADV|NOUN|PRON, form_ends=에게로>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-reported-to
+    text: 보고
+    sense: 말이나 부탁을 받은 사람에 보고를 붙여 그 말을 누구에게 했는지 밝힌다.
+    pattern:
+      any_of:
+      - instruction -[ccomp|obl|advcl]-> word; word << instruction
+      - predicate -[iobj|advcl|obl|nsubj|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 저보고 먼저 가래요.
+      - 동생보고 기다리라고 했어요.
+      near_misses:
+      - 보고 싶어요.
+      - 사진을 보고 웃었어요.
+    explicit_annotation_required: true
+    word: <CCONJ|SCONJ|ADV, form_regex=/.+보고/>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    instruction: <VERB|SCONJ|CCONJ, form_ends=라고|래요|랍니다>
+  - id: ko-possessor
+    text: 에게/한테 + 있다·없다
+    sense: 물건이나 권리를 가진 사람을 에게나 한테로 표시한다. 있는 장소는 에로 표시한다.
+    pattern: state -[iobj|advcl|advmod|dislocated|obl|xcomp|nsubj]-> person; person << state
+    practice:
+    - person
+    examples:
+      matches:
+      - 열쇠는 저에게 있어요.
+      - 표가 저한테 있어요.
+      - 친구에게 책이 없어요.
+      - 동생에게는 시간이 없어요.
+      near_misses:
+      - 누구에게 책을 줬어요?
+      - 동생에게 열쇠를 줘요.
+      - 친구에게 편지를 쓰고 있어요.
+      - 여기에 열쇠가 있었어요.
+    explicit_annotation_required: true
+    person: <ADV|NOUN|PRON|SCONJ, form_ends=에게|한테|께|에게는|한테는|께는|에게도|한테도|께도>
+    state: <VERB|ADJ, lemma_starts=있+|없+>
+  - id: ko-dative-perspective
+    text: 에게/한테 + 상태 표현
+    sense: 크기나 중요성 등을 판단할 때 기준이 되는 사람이나 어떤 상태가 영향을 미치는 사람 뒤에 에게나 한테를 붙인다.
+    pattern:
+      any_of:
+      - state -[iobj|advcl|advmod|dislocated|obl]-> person; state -[nsubj|dislocated]-> item; person << state; item << state
+      - property -[iobj|advcl|advmod|dislocated|obl]-> person; person << property
+    practice:
+    - person
+    examples:
+      matches:
+      - 이 사이즈는 저에게 잘 맞아요.
+      - 이 점퍼는 누구에게 잘 맞아요?
+      - 이 옷은 아이에게 너무 커요.
+      - 아이에게 잠이 필요해요.
+      near_misses:
+      - 누구에게 책을 줬어요?
+      - 동생에게 열쇠를 줘요.
+      - 친구에게 편지를 쓰고 있어요.
+      - 친구에게 책이 없어요.
+      - 아이가 사람들에게 밀렸어요.
+    explicit_annotation_required: true
+    person: <ADV|NOUN|PRON|SCONJ, form_ends=에게|한테|께|에게는|한테는|께는|에게도|한테도|께도>
+    item: <NOUN|PRON|PROPN, form_ends=은|는|이|가|건>
+    state: <VERB|ADJ, lemma_starts!=있+|없+, lemma_regex!=/[^+]+(이|히|리|기|키)[+][^하].*/>
+    property: <VERB|ADJ, lemma_regex=/[^+]+[+]이[+].+/>
+  - id: ko-passive-agent
+    text: 에게/한테 + 피동사
+    sense: 피동문에서 동작을 당한 쪽을 주어로 두고 실제로 그 동작을 한 사람이나 동물 뒤에 에게나 한테를 붙인다.
+    pattern:
+      any_of:
+      - passive -[iobj|advcl|advmod|dislocated|obl]-> agent; agent < passive; passive -[nsubj|dislocated|advcl]-> patient; patient << agent
+      - event -[nsubj]-> patient; event -[ccomp|xcomp|advcl]-> passive; passive -[iobj|advcl|advmod|obl]-> agent; patient << agent; agent < passive; passive << event
+      - passive -[iobj|advmod|obl]-> source; source < passive
+    practice:
+    - agent
+    - source
+    examples:
+      matches:
+      - 아이가 사람들에게 밀렸어요.
+      - 토끼가 여우에게 쫓겨요.
+      - 물고기가 새에게 먹혔어요.
+      - 범인이 경찰에게 잡혔어요.
+      near_misses:
+      - 누구에게 책을 줬어요?
+      - 동생에게 열쇠를 줘요.
+      - 강아지가 사람을 물었어요.
+      - 고양이가 쫓겨요.
+      - 사람들이 아이를 밀었어요.
+      - 친구에게 돈을 빌렸어요.
+      - 친구에게 일이 생겼어요.
+      - 친구에게 알려 줬어요.
+    explicit_annotation_required: true
+    event: <VERB|ADJ>
+    agent: <ADV|NOUN|PRON|SCONJ, form_ends=에게|한테|께|에게는|한테는|께는|에게도|한테도|께도>
+    patient: <NOUN|PRON|PROPN|ADV, form_ends=이|가|은|는|도>
+    source: <ADV|PRON, form_starts=누구, form_ends=에게|한테>
+    passive: <VERB|ADJ|SCONJ, lemma_regex=/[^+]+(이|히|리|기|키)[+][^하].*/>
+- name: 전달의 출처 밝히기
+  kind: skill
+  skill:
+    type: function_words
+    name: 전달의 출처 밝히기
+    id: ko-sources
+    description: 소식이나 물건이 누구에게서 왔는지 상황에 맞게 밝힌다.
+  concepts:
+  - id: ko-source-person
+    text: 에게서
+    sense: 사람 뒤에 에게서를 붙여 소식이나 물건이 누구에게서 왔는지 말한다.
+    pattern:
+      any_of:
+      - predicate -[iobj|advcl|obl|nsubj|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 언니에게서 편지가 왔어요.
+      - 친구에게서 책을 받았어요.
+      near_misses:
+      - 언니에게 편지를 보냈어요.
+      - 친구한테서 받았어요.
+    word: <ADV|NOUN|PRON, form_ends=에게서>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-from-caller
+    text: 한테서
+    sense: 일상 대화에서 한테서를 붙여 연락을 하거나 물건을 준 사람을 밝히거나 묻는다.
+    pattern:
+      any_of:
+      - predicate -[ccomp]-> word; word << predicate
+      - predicate -[iobj|advcl|obl|nsubj|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 누구한테서 전화가 왔어요?
+      - 형한테서 받았어요.
+      - 저기요. 아까 민수 씨한테서 전화가 왔어요.
+      near_misses:
+      - 누구한테 전화했어요?
+      - 형한테 보냈어요.
+    word: <ADV|NOUN|PRON|SCONJ, form_ends=한테서>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-formal-source
+    text: 으로부터/로부터
+    sense: 공식적인 글이나 발표에서 자료나 답을 받은 출처를 으로부터나 로부터로 표시한다.
+    pattern:
+      any_of:
+      - predicate -[iobj|advcl|obl|nsubj|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 구청으로부터 답을 받았다.
+      - 학교로부터 연락이 왔다.
+      near_misses:
+      - 구청에 답을 보냈다.
+      - 학교에서부터 걸었다.
+    word: <ADV|NOUN|PRON, form_ends=로부터>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-personal-source
+    text: 한테/에게/께 + 받다·듣다 등
+    sense: 받거나 듣거나 배운 내용의 출처인 사람에게 한테나 에게를 붙인다. 그 사람을 높일 때는 께를 쓴다. 주는 쪽과 받는 쪽은 서술어와 상황으로 구별한다.
+    pattern: predicate -[advcl|obl|nsubj|iobj|xcomp|ccomp]-> source; source << predicate
+    practice:
+    - source
+    examples:
+      matches:
+      - 유미 씨한테 들었어요.
+      - 선생님께 한국어를 배웠어요.
+      - 친구에게 선물을 받았어요.
+      - 누구한테 전화번호를 받았어요?
+      - 부장님께 연락을 받았어요.
+      - 먼저 직원한테 허락을 받으세요.
+      near_misses:
+      - 친구한테서 전화가 왔어요.
+      - 선생님께서 오셨어요.
+      - 학교에서 들었어요.
+      - 선배에게서 초대장을 받았어요.
+      - 회사로부터 답장을 받았어요.
+    explicit_annotation_required: true
+    source: <ADV|NOUN|PRON|SCONJ, form_ends=한테|에게|께, lemma_ends=+한테|+하+ㄴ테|+에게|+께>
+    predicate: <VERB|AUX|ADJ>
+- name: 닮은 점과 차이 드러내기
+  kind: skill
+  skill:
+    type: function_words
+    name: 닮은 점과 차이 드러내기
+    id: ko-comparison
+    description: 비교 대상이나 비슷한 모습을 제시해 정도와 방식을 나타낸다.
+  concepts:
+  - id: ko-compare
+    text: 보다
+    sense: 두 대상을 비교할 때 기준이 되는 대상에 보다를 붙인다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 차가 커피보다 싸요.
+      - 집이 학교보다 가까워요.
+      near_misses:
+      - 커피를 마셔요.
+      - 보다 좋은 곳이에요.
+    word: <ADV|NOUN|PRON, lemma_ends=+보다>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-like-image
+    text: 처럼
+    sense: 명사에 처럼을 붙여 그 대상과 비슷한 모습이나 방식을 나타낸다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 가족처럼 지내요.
+      - 새처럼 날아요.
+      near_misses:
+      - 가족하고 지내요.
+      - 가족이 왔어요.
+    word: <ADV|NOUN|PRON, lemma_ends=+처럼>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-similar-manner
+    text: 같이
+    sense: 명사에 같이를 붙여 그 대상과 비슷한 방식이나 모습을 나타낸다.
+    pattern: predicate -[advcl|advmod|obl|xcomp]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 아이같이 웃어요.
+      - 바람같이 달려요.
+      near_misses:
+      - 아이와 같이 웃어요.
+      - 같이 달려요.
+    word: <ADV|NOUN|PRON, form_regex=/.+같이/>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-benchmark
+    text: 만큼
+    sense: 명사나 대명사에 만큼을 붙여 정도나 양을 견주는 기준으로 삼는다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 동생도 저만큼 커요.
+      - 서울만큼 복잡해요.
+      near_misses:
+      - 공부하는 만큼 늘어요.
+      - 저보다 커요.
+    word: <ADV|NOUN|PRON, form_regex=/.+만큼/>
+    predicate: <VERB|ADJ|NOUN|AUX>
+- name: 명사의 관계와 자격 밝히기
+  kind: skill
+  skill:
+    type: function_words
+    name: 명사의 관계와 자격 밝히기
+    id: ko-noun-relation
+    description: 소속이나 기준, 자격을 나타내는 명사에 알맞은 조사를 붙인다.
+  concepts:
+  - id: ko-of
+    text: 의
+    sense: 물건의 주인이나 관계가 있는 사람 뒤에 의를 붙인다.
+    pattern:
+      any_of:
+      - possessed -[nmod]-> first; first -[conj]-> word; first < word; word << possessed
+      - joined -[nmod]-> word; word << joined
+      - possessed -[nmod]-> first; first -[conj]-> word; first < word; word < possessed
+      - possessed -[nmod|compound|det]-> word; word << possessed
+    practice:
+    - word
+    examples:
+      matches:
+      - 친구의 가방이에요.
+      - 선생님의 책이에요.
+      - 그 사람의 좋은 점과 나쁜 점을 말해 주세요.
+      - 마을의 주요 시설과 위치를 확인한다.
+      near_misses:
+      - 친구가 가요.
+      - 회의 시간이 있어요.
+      - 비용을 논의하고 날짜를 정했어요.
+      - 강의가 길어요.
+      - 회의 시간과 장소를 정한다.
+    explicit_annotation_required: true
+    word: <NOUN|PROPN|PRON|NUM, lemma_ends=+의>
+    possessed: <NOUN|PROPN|VERB|ADV>
+    joined: <CCONJ|SCONJ, lemma_ends=+과|+와|+하고|+이나|+나>
+    first: <CCONJ|SCONJ, lemma_ends=+과|+와|+하고>
+  - id: ko-as-agreed
+    text: 대로
+    sense: 계획이나 약속 등 기준이 되는 명사에 대로를 붙여 그대로 진행함을 밝힌다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 계획대로 진행했다.
+      - 약속대로 자료를 보냈습니다.
+      near_misses:
+      - 정한 대로 했어요.
+      - 계획을 세웠다.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, form_regex=/.+대로/>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-speaking-role
+    text: 으로서/로서
+    sense: 어떤 지위나 역할에서 말하거나 일하는지를 명사 뒤의 으로서나 로서로 밝힌다.
+    pattern: predicate -[advcl|obl|nmod]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 주민으로서 의견을 냅니다.
+      - 대표로서 책임을 느낀다.
+      - 학생으로서의 권리를 지켜야 한다.
+      near_misses:
+      - 대화로써 갈등을 풀었다.
+      - 대표로 뽑혔다.
+      - 학생이 됐다.
+    word: <ADV|NOUN|PRON, form_ends=로서|로서의>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-by-means
+    text: 으로써/로써
+    sense: 도구나 방법을 나타내는 명사에 으로써나 로써를 붙여 해결 수단을 강조한다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 대화로써 갈등을 풀었다.
+      - 법으로써 권리를 보호한다.
+      - 협력으로써 어려움을 이겨 냈다.
+      near_misses:
+      - 대표로서 나섰다.
+      - 글로만 뜻을 전했다.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, form_ends=로써>
+    predicate: <VERB|ADJ|NOUN|AUX>
+- name: 부름과 높임의 대상 구별하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 부름과 높임의 대상 구별하기
+    id: ko-social
+    description: 부르는 상대와 문장의 주체를 구별해 친밀도와 예의를 드러낸다.
+  concepts:
+  - id: ko-call-name
+    text: 아/야
+    sense: 가까운 사이에서 이름의 받침에 따라 ‘아’나 ‘야’를 붙여 상대를 부른다.
+    pattern:
+      any_of:
+      - copular < pause
+      - event -[compound|vocative|obl|dep]-> name; name -[punct]-> pause; name < pause; pause << event
+      - name < pause
+    practice:
+    - name
+    - copular
+    examples:
+      matches:
+      - 지민아, 잠깐만!
+      - 수아야, 이리 와.
+      - 준호야, 나 수진이야.
+      - 민수야!
+      near_misses:
+      - 지민 씨, 잠깐만요.
+      - 지민이 왔어.
+      - 나 준호야.
+    explicit_annotation_required: true
+    name: <NOUN|PROPN|INTJ, form_regex=/.+[아야]/>
+    pause: <PUNCT, form_regex=/[,!]/>
+    event: <VERB|ADJ|PRON|ADV>
+    copular: <VERB, lemma_ends=+이+야>
+  - id: ko-respected-subject
+    text: 께서
+    sense: 높여 말할 사람이 동작의 주체일 때 그 사람에게 께서를 붙인다.
+    pattern: predicate -[nsubj|dislocated]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 선생님께서 오세요.
+      - 할머니께서 주무세요.
+      near_misses:
+      - 선생님이 오세요.
+      - 친구에게 줘요.
+    word: <NOUN|PROPN|PRON, form_ends=께서>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-polite-fragment
+    text: 요
+    sense: 완전한 문장 대신 명사나 부사 또는 조사 뒤에 요를 덧붙여 공손하게 답한다.
+    pattern:
+      any_of:
+      - particle
+      - deictic
+      - noun -[det|amod|nummod]-> modifier; modifier < noun
+      - compound -[compound|nmod]-> owner; owner < compound
+      - echo; !echo -[nsubj|obj|obl|advmod|advcl|xcomp|ccomp|dislocated|aux|compound|dep]-> _
+    practice:
+    - particle
+    - noun
+    - compound
+    - deictic
+    - echo
+    examples:
+      matches:
+      - 저요?
+      - 내일 아침에요.
+      - 우리도요.
+      - 선생님이요?
+      - 저희도요.
+      - 어느 거요?
+      - 제 친구요.
+      - 정말요?
+      - 다음 주부터요.
+      - 두 개요.
+      near_misses:
+      - 지금 가요.
+      - 학생이에요.
+      - 학교에 가요.
+      - 한대요.
+      - 기분이 어때요?
+      - 여기서 자요.
+      - 내일부터 문을 연대요.
+      - 다음에 볼래요.
+      - 아니에요.
+      - 학교예요.
+    explicit_annotation_required: true
+    particle: <VERB|NOUN|ADV|PRON, form_ends=에요|에서요|은요|는요|이요|도요|만요|부터요|까지요|으로요|한테요|에게요, form_ends!=이에요|아니에요>
+    noun: <NOUN|PRON|VERB, form_regex=/.+요/, form_ends!=이에요|예요|해요|세요|대요|네요|군요>
+    modifier: <DET|NUM|ADJ|PRON>
+    deictic: <VERB|ADV|PRON, surface=저요|저희요|누구요|뭐요|언제요|어디요|왜요|여기요|거기요|저기요>
+    echo: <VERB, lemma_ends=+이+요, form_ends=요, form_ends!=대요|세요|래요|네요|지요|나요|군요|거든요|까요|예요|아요|어요|해요>
+    compound: <VERB, lemma_ends=+요, form_ends=요, form_ends!=이에요|예요|해요|세요|대요>
+    owner: <NOUN|PRON, surface=제|내|우리|저희>
+- name: 선택지와 차선책 제시하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 선택지와 차선책 제시하기
+    id: ko-choices
+    description: 가능한 후보를 들거나 선택을 열어 두고, 여의치 않을 때 대안을 제안한다.
+  concepts:
+  - id: ko-noun-options
+    text: 이나/나
+    sense: 명사 두 개 사이에 받침에 따라 이나 또는 나를 써서 선택할 수 있게 한다.
+    pattern:
+      any_of:
+      - item -[conj]-> next; item << next
+      - next -[conj]-> item; item << next
+      - item < next
+    practice:
+    - item
+    examples:
+      matches:
+      - 차나 커피 드릴까요?
+      - 토요일이나 일요일에 만나요.
+      - 물이나 우유를 주세요.
+      near_misses:
+      - 차도 커피도 있어요.
+      - 차를 마시거나 쉬어요.
+    explicit_annotation_required: true
+    item: <CCONJ|SCONJ|NOUN, lemma_ends=+이나|+나>
+    next: <NOUN|PROPN|NUM|ADV>
+  - id: ko-open-nouns
+    text: 이든/든
+    sense: 서로 바꿔도 괜찮은 두 명사에 이든이나 든을 각각 붙여 선택에 제한이 없음을 밝힌다.
+    pattern:
+      any_of:
+      - next -[advcl|conj|obl]-> item; next -[conj|ccomp]-> event; item < next; next << event
+      - event -[advcl|obl|ccomp]-> next; next -[advcl|conj|obl]-> item; item < next; next << event
+      - item -[conj]-> next; item << next
+      - next -[conj]-> item; item << next
+      - item < next
+    practice:
+    - item
+    - next
+    examples:
+      matches:
+      - 평일이든 주말이든 괜찮아요.
+      - 전화든 문자든 편한 방법으로 주세요.
+      - 책이든 잡지든 한 권 고르세요.
+      - 기차든 버스든 상관없습니다.
+      - 우유든 주스든 한 잔 드세요.
+      near_misses:
+      - 평일이나 주말에 만나요.
+      - 오든지 말든지 정하세요.
+      - 어제 본 영화가 좋거든.
+    explicit_annotation_required: true
+    item: <CCONJ|SCONJ|ADV, form_ends=든>
+    next: <CCONJ|SCONJ|ADV, form_ends=든>
+    event: <VERB|ADJ|SCONJ>
+  - id: ko-fallback-item
+    text: 이라도/라도
+    sense: 원하던 것이 없을 때 대신 쓸 수 있는 명사에 이라도나 라도를 붙여 권하거나 고른다.
+    pattern:
+      any_of:
+      - dependent -[advcl|obl]-> word; word << dependent
+      - predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 물이라도 드릴까요?
+      - 차라도 한잔 하실래요?
+      - 사진이라도 보내 주세요.
+      - 따뜻한 밥이 없으면 빵이라도 줄까요?
+      - 방이 없으면 거실이라도 빌릴게요.
+      - 그럼 사진이라도 보내고 서로 자세를 확인해 줘요.
+      - 과일이라도 먹고 가자.
+      - 오늘은 전화라도 하고 주무세요.
+      near_misses:
+      - 물이랑 차를 드려요.
+      - 비가 오더라도 갈게요.
+      - 마음에 드는 차를 골랐어요.
+      - 의견이 달라도 괜찮아요.
+      - 아무리 빨라도 한 시간쯤 걸려요.
+      - 힘들더라도 계속 해 보자.
+      - 연습을 하더라도 달라지지 않는다.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|SCONJ, form_ends=라도, lemma_regex!=/.*[+]더(라도|라?[+]도)/>
+    predicate: <VERB|ADJ|NOUN|AUX>
+    dependent: <CCONJ|SCONJ, lemma_regex=/.+[+](고|면|으면|아서|어서|더라도)/>
+  - id: ko-modest-offer
+    text: 이나마/나마
+    sense: 충분하지는 않아도 도움이 되기를 바라며 제공하는 대상에 ‘(이)나마’를 붙인다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 작은 힘이나마 보태겠습니다.
+      - 잠시나마 쉬세요.
+      - 사진이나마 보내 드립니다.
+      near_misses:
+      - 사진이라도 보내 주세요.
+      - 그나마 다행입니다.
+      - 힘을 보태고 싶어요.
+    word: <ADV|NOUN|PRON, form_ends=나마>
+    predicate: <VERB|ADJ|NOUN|AUX>
+- name: 기대를 넘는 정도 강조하기
+  kind: skill
+  skill:
+    type: function_words
+    name: 기대를 넘는 정도 강조하기
+    id: ko-emphasis
+    description: 기대에 못 미치거나 부담이 더 커질 때 기준이 되는 대상을 표시한다.
+  concepts:
+  - id: ko-last-resource
+    text: 마저
+    sense: 이미 좋지 않은 상황에서 마지막으로 남은 대상에도 같은 일이 생겼음을 마저로 나타낸다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 막차마저 끊겼어요.
+      - 유일한 증인마저 떠났다.
+      - 예비 열쇠마저 없어졌어요.
+      near_misses:
+      - 막차까지 기다렸어요.
+      - 남은 일을 마저 해요.
+      - 열쇠만 없어요.
+    word: <ADV|NOUN|PRON, lemma_ends=+마저>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-further-burden
+    text: 까지
+    sense: 이미 있는 어려움에 다른 부담이 더해졌음을 대상 뒤의 까지로 나타낸다.
+    pattern:
+      any_of:
+      - predicate -[advcl|obl]-> word; word << predicate
+      - word
+    practice:
+    - word
+    examples:
+      matches:
+      - 비에 눈까지 왔어요.
+      - 길도 막히고 차까지 고장 났어요.
+      - 수수료까지 내야 해요.
+      - 배가 늦었는데 짐까지 잃어버렸어요.
+      - 눈도 오고 바람까지 불어요.
+      - 배송비까지 따로 들어요.
+      - 바빠서 지쳤는데 친구까지 저를 힘들게 하네요.
+      near_misses:
+      - 눈만 왔어요.
+      - 오늘은 바람도 불어요.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|PRON, lemma_ends=+까지>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-lesser-expectation
+    text: 은커녕/는커녕
+    sense: 기대했던 일에 은커녕이나 는커녕을 붙이고 그보다 쉬운 일도 이루지 못했음을 말한다.
+    pattern: predicate -[advcl|obl]-> word; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 여행은커녕 산책도 못 했어요.
+      - 식사는커녕 물도 못 마셨다.
+      - 사과는커녕 연락조차 없었어요.
+      near_misses:
+      - 여행을 못 해도 산책은 해요.
+      - 산책도 하고 여행도 갑니다.
+      - 여행은 어렵지만 산책은 했어요.
+    word: <ADV|NOUN|PRON, form_ends=커녕>
+    predicate: <VERB|ADJ|ADV>
+- name: 범주와 판단 기준 세우기
+  kind: skill
+  skill:
+    type: function_words
+    name: 범주와 판단 기준 세우기
+    id: ko-criteria
+    description: 대상을 정의하거나 집단 안에서 비교하고, 충분한 조건을 제시한다.
+  concepts:
+  - id: ko-define-term
+    text: 이란/란
+    sense: 용어에 이란이나 란을 붙이고 그 말이 가리키는 대상이나 의미를 풀어 설명한다.
+    pattern:
+      any_of:
+      - predicate -[advcl|dislocated|nsubj]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 공공재란 무엇인가?
+      - 유급 휴가란 임금을 받으며 쉬는 휴가를 말한다.
+      - 소음이란 듣기 싫은 소리를 뜻한다.
+      - 신뢰란 상대를 믿는 마음이에요.
+      near_misses:
+      - 노란 모자를 썼다.
+      - 휴가를 받았어요.
+      - 공원에 관한 논란이 있다.
+      - 창밖에 파란 하늘이 보입니다.
+      - 조용한 마을에 소란이 일었다.
+    explicit_annotation_required: true
+    word: <ADV|NOUN|SCONJ, lemma_ends=+이란|+란>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-relative-to-group
+    text: 치고
+    sense: 비교 기준이 되는 부류에 치고를 붙여 일반적인 기대와 다른 점을 말한다.
+    pattern:
+      any_of:
+      - predicate -[advcl|dislocated|xcomp]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 초보자치고 잘해요.
+      - 겨울치고는 따뜻한 날이다.
+      - 중고차치고 상태가 좋네요.
+      - 여름 날씨치고는 선선하네요.
+      - 첫 공연치고 좋은 결과였어요.
+      near_misses:
+      - 박수를 치고 웃었다.
+      - 초보자도 잘해요.
+      - 남에게 피해를 끼치고 싶지 않아요.
+      - 친구에게 수학을 가르치고 있어요.
+    explicit_annotation_required: true
+    word: <CCONJ|SCONJ|ADV|NOUN, form_regex=/.+치고(는)?/>
+    predicate: <VERB|ADJ|NOUN|AUX>
+  - id: ko-sufficient-condition
+    text: 이면/면
+    sense: 필요한 양이나 조건을 나타내는 명사에 이면이나 면을 붙여 그 정도로 충분함을 밝힌다.
+    pattern:
+      any_of:
+      - predicate -[ccomp|advcl|xcomp|dep|compound]-> word; word << predicate
+      - word -[conj]-> predicate; word << predicate
+    practice:
+    - word
+    examples:
+      matches:
+      - 두 시간이면 충분해요.
+      - 세 명이면 됩니다.
+      - 이 정도면 괜찮아요.
+      - 복사용지는 서른여섯 장이면 된다.
+      - 의자는 두 개면 충분합니다.
+      - 십 초면 됩니다.
+      - 준비는 30초면 충분합니다.
+      near_misses:
+      - 두 시간이 걸려요.
+      - 늦으면 연락해요.
+      - 신청하면 됩니다.
+      - 문을 열면 돼요.
+      - 완성되면 보내 주세요.
+      - 보이면 됩니다.
+      - 시간이 남으면 충분히 쉬세요.
+      - 두 사람은 오늘 초면입니다.
+      - 삼십 초가 지났습니다.
+    explicit_annotation_required: true
+    word: <SCONJ|VERB|NOUN|ADV, form_ends=면, lemma_regex=/.+([+]이[+]면|[^+]면)|[^+]+면/>
+    predicate: <VERB|ADJ|AUX, lemma_starts=충분+|되+|넉넉+|괜찮+>

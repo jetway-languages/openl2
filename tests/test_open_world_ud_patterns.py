@@ -70,6 +70,21 @@ def _ud_sentence(text: str, specs: list[tuple[str, str, str, dict[str, str], str
     return LinguisticAnalysis(text=text, tokens=tokens, provenance="udpipe:en:ud2")
 
 
+def test_branch_specific_token_constraints_do_not_disqualify_other_readings():
+    analysis = _ud_sentence("She runs", [
+        ("She", "she", "PRON", {}, "nsubj", 1),
+        ("runs", "run", "VERB", {}, "root", 1),
+    ])
+    matcher = {
+        "pattern": {"any_of": ["v -[aux]-> aux", "v -[nsubj]-> actor"]},
+        "roles": {"aux": "<AUX, lemma=do>", "v": "<VERB, lemma=run>", "actor": "<PRON, surface=she>"},
+    }
+    hits = match_exported_matcher_definition("concept:run", matcher, analysis)
+    assert [m.matched_pattern for m in hits] == ["v -[nsubj]-> actor"]
+    matcher["roles"]["v"] = "<VERB, lemma=walk>"
+    assert not match_exported_matcher_definition("concept:walk", matcher, analysis)
+
+
 @pytest.fixture(scope="module")
 def english_graph():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "en")
@@ -1472,6 +1487,30 @@ def test_validate_annotation_passes_strict_closure_without_wrapper_sets():
     assert len(result.dependency_matches) == 5
 
 
+def test_explicit_reading_requires_both_a_selected_span_and_a_matching_dependency():
+    inventory = _wrapper_free_inventory()
+    concept = next(c for skill in inventory.skills for c in skill.concepts if c.authoring_id == "adjective-before-noun")
+    concept.explicit_annotation_required = True
+    ref = ProviderGraph(inventory).resolve_ref("adjective-before-noun")
+    words = "[new](concept:new) [colleague](concept:colleague)"
+    marked = f"[{words}]({ref})"
+    analysis = _ud_sentence("new colleague", [
+        ("new", "new", "ADJ", {}, "amod", 1),
+        ("colleague", "colleague", "NOUN", {}, "root", 1),
+    ])
+
+    implicit = validate_annotation(inventory, words, analysis=analysis)
+    assert not implicit.dependency_matches
+    assert "unmatched_dependency" in {issue.code for issue in implicit.issues}
+    selected = validate_annotation(inventory, marked, analysis=analysis)
+    assert not selected.issues
+    assert [m.concept_ref for m in selected.dependency_matches] == [ref]
+
+    analysis.tokens[0].dependency = "nmod"
+    unsupported = validate_annotation(inventory, marked, analysis=analysis)
+    assert "dependency_pattern_unresolved" in {issue.code for issue in unsupported.issues}
+
+
 def test_word_order_rule_cannot_accidentally_license_verb_conjugation():
     """Finding 1: a word_order rule checking VerbForm=Fin must not grant morphological credit."""
     inventory = CourseInventoryAuthoringSource.model_validate(
@@ -1529,6 +1568,35 @@ def test_word_order_rule_cannot_accidentally_license_verb_conjugation():
     markup = "[She](concept:she) [often](concept:often) [works](concept:work)."
     result = validate_annotation(inventory, markup, analysis=analysis)
     assert any(i.code == "unlicensed_verb_realization" for i in result.issues)
+
+
+def test_korean_citation_lookup_preserves_whole_words_and_grammar_evidence():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "numeric-track", "language": "ko-kr", "stable_ids": True,
+        "concept_sets": [
+            {"name": "어휘", "kind": "lexical", "concepts": [
+                {"id": "water", "text": "물", "sense": "마시는 물", "pos": "noun"},
+                {"id": "drink", "text": "마시다", "sense": "물 등을 삼키다", "pos": "verb"},
+                {"id": "give", "text": "주다", "sense": "건네다", "pos": "verb"},
+                {"id": "junho", "text": "준호", "sense": "사람 이름", "pos": "proper_noun"},
+                {"id": "study", "text": "공부하다", "sense": "배우다", "pos": "verb"},
+            ]},
+            {"name": "목적어", "kind": "skill", "skill": {"name": "목적어", "type": "function_words"},
+             "concepts": [{"id": "object", "text": "을/를", "pattern": "word",
+                           "word": "<NOUN, lemma_ends=+을|+를>"}]},
+        ],
+    }).compile()
+    analysis = _ud_sentence("준호가 물을 마시고 공부해요", [
+        ("준호가", "준호+가", "NOUN", {}, "nsubj", 2),
+        ("물을", "물+을", "NOUN", {}, "obj", 2),
+        ("마시고", "마시+고", "VERB", {}, "root", 2),
+        ("공부해요", "공부+하+어+요", "VERB", {}, "conj", 2),
+    ])
+    analysis.tokens[-1].tag = "ncpa+xsv+ef"
+    report = analyze_passage(inventory, analysis)
+    assert set(report.matched_lexical_refs) == {"concept:junho", "concept:water", "concept:drink", "concept:study"}
+    assert [b.text for match in report.matched_skills for b in match.bindings] == ["물을"]
+    assert analysis.tokens[1].lemma == "물+을"
 
 
 def test_passage_profiler_separates_inventory_recognition_from_level_preparation():
