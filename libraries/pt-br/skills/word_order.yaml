@@ -1,0 +1,442 @@
+concept_sets:
+- name: Antepor não ao verbo e situar a negação no tempo
+  kind: skill
+  skill:
+    type: word_order
+    name: Antepor não ao verbo e situar a negação no tempo
+  concepts:
+  - id: nao-verbo
+    text: não <verbo pessoal>
+    sense: colocar não imediatamente antes da ação negada na oração simples
+    pattern: v -[advmod]-> d; d < v
+    practice:
+    - d
+    examples:
+      matches:
+      - Eu não trabalho aqui.
+      - Ela não estuda hoje.
+      near_misses:
+      - Eu estudo aqui.
+      - Não, eu trabalho aqui.
+    d: não
+    v: <VERB, VerbForm=Fin>
+  - id: ainda-nao
+    text: ainda não <verbo>
+    sense: colocar ainda antes de não junto ao verbo para indicar pendência
+    pattern:
+      any_of:
+      - v -[advmod]-> n; n -[advmod]-> a; a < n; n < v
+      - v -[advmod]-> n; v -[advmod]-> a; a < n; n < v
+    practice:
+    - a
+    examples:
+      matches:
+      - Ele ainda não chegou.
+      - A loja ainda não abriu.
+      near_misses:
+      - Ele já chegou.
+      - Ele não chegou.
+      - Ele ainda trabalha.
+    a: ainda
+    n: não
+    v: <VERB, VerbForm=Fin>
+  - id: ja-nao
+    text: já não <verbo>
+    sense: colocar já antes de não para dizer que uma ação ou estado não continua
+    pattern: v -[advmod]-> a; v -[advmod]-> z; a < z; z < v
+    practice:
+    - a
+    examples:
+      matches:
+      - Eu já não trabalho aqui.
+      - Ele já não mora ali.
+      near_misses:
+      - Eu ainda não trabalho aqui.
+      - Ele não mora ali.
+      - Eu já trabalho aqui.
+    a: já
+    z: não
+    v: <VERB, VerbForm=Fin>
+- name: Colocar o pronome objeto antes do verbo
+  kind: skill
+  skill:
+    type: word_order
+    name: Colocar o pronome objeto antes do verbo
+  concepts:
+  - id: me-antes
+    text: me <verbo conjugado>
+    sense: pôr a forma de objeto me antes de um verbo conjugado que tem outra pessoa como sujeito
+    pattern: v -[obj|iobj]-> p; p < v; ! v -[nsubj]-> <PRON, surface=eu|nós>
+    practice:
+    - p
+    examples:
+      matches:
+      - Você me ajuda?
+      - Ela me chamou.
+      near_misses:
+      - Ela chamou você.
+      - Eu ajudo você.
+      - Eu me chamo Ana.
+      - Eu me levanto cedo.
+      - Pode me mostrar?
+      - Você pode me ajudar?
+    p: me
+    v: <VERB, VerbForm=Fin, Person!=1>
+  - id: te-antes
+    text: te <verbo conjugado>
+    sense: marcar o interlocutor como objeto de um verbo após um sujeito em conversa informal
+    pattern: v -[obj|iobj]-> p; v -[nsubj]-> s; s << p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu te ajudo.
+      - Ela te chamou.
+      near_misses:
+      - Ela me chamou.
+      - Eu ajudo você.
+      - Eu vou te ligar amanhã.
+    s: <PRON|NOUN|PROPN>
+    p: te
+    v: <VERB, VerbForm=Fin>
+- name: Posicionar o pronome antes de um infinitivo
+  kind: skill
+  skill:
+    type: word_order
+    name: Posicionar o pronome antes de um infinitivo
+  concepts:
+  - id: vou-me-inf
+    text: vou me <verbo pronominal>
+    sense: usar me entre vou e o infinitivo quando a ação envolve a própria pessoa que fala, com ou sem o pronome eu
+    pattern:
+      any_of:
+      - v -[aux]-> a; v -[obj|expl|iobj]-> m; v -[nsubj]-> s; s < a; a < m; m < v
+      - v -[aux]-> a; v -[obj|expl|iobj]-> m; ! v -[nsubj]-> _; a < m; m < v
+    practice:
+    - m
+    examples:
+      matches:
+      - Eu vou me mudar em julho.
+      - Eu vou me levantar cedo.
+      - Eu vou me organizar.
+      - Eu vou me concentrar.
+      - Vou me inscrever na oficina.
+      near_misses:
+      - Ela vai se mudar.
+      - Ela vai me chamar.
+      - Eu vou mudar o horário.
+      - Você vai me ajudar?
+      - Você precisa me organizar.
+      - Eu vou te apressar.
+      - Ela vai me comprometer.
+      - Quero organizar a festa.
+      - Ela quer saber se você vai.
+      - Vai me buscar na estação?
+      - Vou mudar a data.
+      - Eu vou se mudar.
+    s: eu
+    a: vou
+    m: me
+    v: <VERB, VerbForm=Inf>
+  - id: vai-se-inf
+    text: vai se <verbo pronominal>
+    sense: usar se entre vai e o infinitivo quando o sujeito de terceira pessoa do singular realiza uma ação voltada para si
+    pattern:
+      any_of:
+      - v -[aux]-> a; v -[obj|expl]-> m; v -[nsubj]-> s; s < a; a < m; m < v
+      - v -[aux]-> a; v -[obj|expl]-> m; ! v -[nsubj]-> _; a < m; m < v
+    practice:
+    - m
+    examples:
+      matches:
+      - Ela vai se vacinar no posto.
+      - Ele vai se mudar em junho.
+      - Ela vai se organizar.
+      - Você vai se comprometer?
+      - Ele vai se esquecer.
+      - Vai se mudar em dezembro?
+      near_misses:
+      - Ela vai me ajudar.
+      - Ela vai mudar o dia.
+      - Eu vou me sentar.
+      - Ela se mudou.
+      - Você precisa me organizar.
+      - Eu vou te apressar.
+      - Ela vai me comprometer.
+      - Quero organizar a festa.
+      - Ela quer saber se você vai.
+      - Vou se mudar em dezembro.
+      - Vai me esperar?
+      - Vai mudar o horário?
+    s: <PRON, surface=você|ele|ela>
+    a: vai
+    m: se
+    v: <VERB, VerbForm=Inf>
+  - id: te-inf
+    text: ir te <infinitivo>
+    sense: usar te antes do infinitivo quando quem ouve recebe a ação prevista
+    pattern: v -[aux]-> a; v -[obj|iobj]-> p; a < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu vou te ligar amanhã.
+      - Eu vou te chamar hoje.
+      near_misses:
+      - Ele vai me ligar.
+      - Vou ligar para você.
+      - Eu te ajudo.
+      - Eu vou me levantar.
+    a: <AUX, lemma=ir>
+    p: te
+    v: <VERB, VerbForm=Inf>
+- name: Colocar o pronome reflexivo nas ações de rotina
+  kind: skill
+  skill:
+    type: word_order
+    name: Colocar o pronome reflexivo nas ações de rotina
+  concepts:
+  - id: me-levanto
+    text: eu me levanto
+    sense: combinar me com a forma levanto quando a própria pessoa sai da cama ou se põe de pé
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> p; s < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu me levanto cedo.
+      - Eu me levanto às sete.
+      - Eu me levanto às seis e vinte.
+      near_misses:
+      - Eu levanto a mão.
+      - Ela se levanta cedo.
+      - Você me levanta?
+      - Eu me chamo Paula.
+      - Ela me levanta.
+    v: <VERB, lemma=levantar, surface=levanto>
+    s: eu
+    p: me
+  - id: se-levanta
+    text: você, ele ou ela se levanta
+    sense: usar se com levanta para dizer que a pessoa sai da cama ou se põe de pé
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> p; s < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Ele se levanta cedo.
+      - Ela se levanta às sete.
+      - O Tiago se levanta cedo.
+      near_misses:
+      - Ele levanta a mão.
+      - Eu me levanto cedo.
+      - Ela se chama Rita.
+      - Ele me levanta.
+      - O rapaz levanta a mala.
+    v: <VERB, lemma=levantar, surface=levanta>
+    s: <PRON|NOUN|PROPN, Number=Sing, Person!=1>
+    p: se
+- name: Indicar quem se machucou
+  kind: skill
+  skill:
+    type: word_order
+    name: Indicar quem se machucou
+  concepts:
+  - id: me-machuquei
+    text: eu me <verbo de ferimento no passado>
+    sense: usar me antes do verbo para dizer que a própria pessoa que fala se feriu
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> r; s < r; r < v
+    practice:
+    - r
+    examples:
+      matches:
+      - Eu me machuquei na cozinha.
+      - Eu me cortei ontem.
+      - Eu me cortei com a faca nova.
+      near_misses:
+      - Eu cortei o pão.
+      - Ela me cortou.
+      - Ela se machucou.
+      - Eu me levantei.
+      - Eu se machuquei.
+      - Ela me cortou da lista.
+    s: eu
+    r: me
+    v: <VERB, lemma=machucar|cortar|ferir|queimar, VerbForm=Fin, Tense=Past, Number=Sing, Person=1>
+  - id: se-machucou
+    text: você, ele ou ela se <verbo de ferimento no passado>
+    sense: usar se antes do verbo para falar de um ferimento da própria pessoa mencionada
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> r; s < r; r < v
+    practice:
+    - r
+    examples:
+      matches:
+      - Ela se machucou no treino.
+      - Você se cortou?
+      - O Sérgio se cortou com a tesoura.
+      near_misses:
+      - Eu me cortei.
+      - Ela me machucou.
+      - Ela machucou o braço.
+      - Você se mudou?
+      - Ela se machuca.
+      - O Sérgio cortou o pão.
+      - Eu se machucou.
+    s: <PRON|NOUN|PROPN, Number=Sing, Person!=1>
+    r: se
+    v: <VERB, lemma=machucar|cortar|ferir|queimar, VerbForm=Fin, Tense=Past, Number=Sing, Person=3>
+- name: Colocar o pronome nas formas de divertir-se
+  kind: skill
+  skill:
+    type: word_order
+    name: Colocar o pronome nas formas de divertir-se
+  concepts:
+  - id: me-diverti
+    text: eu me diverti
+    sense: usar me antes de diverti para dizer que a própria pessoa aproveitou uma ocasião
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> p; s < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu me diverti muito na viagem.
+      - Eu me diverti bastante.
+      - Eu me diverti no aniversário dela.
+      near_misses:
+      - Eu diverti as crianças.
+      - Ela se divertiu muito.
+      - Eu vou me divertir.
+      - Eu se diverti bastante.
+      - Eu diverti a turma.
+    s: eu
+    p: me
+    v: <VERB, surface=diverti>
+  - id: se-divertiu
+    text: <pessoa> se divertiu
+    sense: usar se antes de divertiu para contar que outra pessoa ou o grupo a gente aproveitou uma ocasião
+    pattern: v -[nsubj]-> s; v -[obj|iobj|expl]-> p; s < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela se divertiu no show.
+      - A gente se divertiu bastante.
+      near_misses:
+      - Eu me diverti muito.
+      - Ela divertiu os amigos.
+      - Você vai se divertir?
+      - Eu se divertiu.
+    s: <PRON|NOUN|PROPN, Number=Sing, Person!=1>
+    p: se
+    v: <VERB, surface=divertiu>
+- name: Marcar o sentido recíproco
+  kind: skill
+  skill:
+    type: word_order
+    name: Marcar o sentido recíproco
+  concepts:
+  - id: se-conheceu
+    text: a gente se conheceu
+    sense: usar se com a gente e conhecer no singular para dizer que duas pessoas se encontraram pela primeira vez
+    pattern: v -[nsubj]-> n; n -[det]-> a; v -[expl|obj]-> p; a < n; n < p; p < v; ! v -[obj]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - A gente se conheceu na escola.
+      - A gente se conheceu em Recife.
+      near_misses:
+      - A gente conheceu o Pedro.
+      - Eles se conheceram em Recife.
+      - A gente se conheceram na escola.
+      - A gente se mudou em maio.
+    a: a
+    n: gente
+    p: se
+    v: <VERB, surface=conheceu>
+  - id: se-conheceram
+    text: eles ou elas se conheceram
+    sense: combinar o pronome se com a terceira pessoa do plural para indicar um encontro recíproco no passado
+    pattern: v -[nsubj]-> s; v -[expl|obj]-> p; s < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Eles se conheceram no curso.
+      - Elas se conheceram na faculdade.
+      near_misses:
+      - Eles conheceram a professora.
+      - A gente se conheceu no curso.
+      - Eles se conheceu no curso.
+      - Eles se casaram em março.
+    s: <PRON, surface=eles|elas>
+    p: se
+    v: <VERB, surface=conheceram>
+  - id: nos-reciproco
+    text: nós nos <verbo na primeira pessoa do plural>
+    sense: usar nos antes de um verbo de encontro ou contato para indicar reciprocidade entre os participantes
+    pattern: v -[nsubj]-> s; v -[obj|expl|iobj|obl]-> p; ! p -[case]-> _; s < p; p < v
+    practice:
+    - p
+    examples:
+      matches:
+      - Nós nos encontramos na praça.
+      - Nós nos vemos aos domingos.
+      near_misses:
+      - Nós vemos os nossos amigos.
+      - Eles nos viram na praça.
+      - Nós se encontramos no centro.
+      - Nós moramos nos prédios novos.
+      - Nós nos livros vemos as fotos.
+      - Nós vemos nos carros um problema.
+    s: nós
+    p: <PRON, surface=nos>
+    v: <VERB, lemma=encontrar|conhecer|ver|abraçar|cumprimentar, Person=1, Number=Plur>
+- name: Posicionar o pronome em lembrar-se de
+  kind: skill
+  skill:
+    type: word_order
+    name: Posicionar o pronome em lembrar-se de
+  concepts:
+  - id: me-lembro-de
+    text: me lembro de <nome>
+    sense: combinar me antes de lembro com de ou sua contração antes da coisa lembrada
+    pattern: v -[expl|obj]-> r; v -[obj|obl|nmod]-> n; n -[case]-> p; r < v; v < p; p << n; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+    practice:
+    - r
+    - p
+    examples:
+      matches:
+      - Eu me lembro do número.
+      - Eu não me lembro da senha.
+      near_misses:
+      - Você se lembra do número?
+      - Eu lembro o endereço.
+      - Eu me esqueci da senha.
+      - Eu me lembro de ligar.
+      - Você me lembro da senha.
+    v: <VERB, lemma=lembrar, surface=lembro>
+    r: me
+    n: <NOUN>
+    p: <ADP, surface=do|da|dos|das|de>
+  - id: se-lembra-de
+    text: se lembra de <nome>
+    sense: combinar se antes de lembra com de ou sua contração antes da coisa lembrada
+    pattern: v -[expl|obj]-> r; v -[obj|obl|nmod]-> n; n -[case]-> p; r < v; v < p; p << n; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+    practice:
+    - r
+    - p
+    examples:
+      matches:
+      - Ela se lembra da senha.
+      - Você se lembra do número?
+      near_misses:
+      - Ela lembra a senha.
+      - Ele se esqueceu da senha.
+      - Você se lembra de ligar?
+      - Ela me lembra a senha.
+      - Eu se lembra do endereço.
+    v: <VERB, lemma=lembrar, surface=lembra>
+    r: se
+    n: <NOUN>
+    p: <ADP, surface=do|da|dos|das|de>

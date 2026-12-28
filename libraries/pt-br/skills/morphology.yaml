@@ -1,0 +1,3671 @@
+concept_sets:
+- name: Marcar o plural com quantidades e vogais finais
+  kind: skill
+  skill:
+    type: morphology
+    name: Marcar o plural com quantidades e vogais finais
+  concepts:
+  - id: plural
+    text: <número> <nome no plural>
+    sense: usar o plural com uma quantidade maior que um
+    pattern: n -[nummod]-> q; q << n
+    practice:
+    - n
+    examples:
+      matches:
+      - Dois pães, por favor.
+      - Três cafés.
+      near_misses:
+      - Um café.
+    q: <NUM, surface!=um|uma|zero>
+    n: <NOUN, Number=Plur>
+  - id: plural-vogal
+    text: <nome em vogal sem acento> + s
+    sense: formar o plural regular de nomes terminados em vogal sem acento com s
+    pattern:
+      any_of:
+      - n
+      - f
+    practice:
+    - n
+    - f
+    examples:
+      matches:
+      - As aulas são cedo.
+      - Que horas você sai?
+      - Hoje faz vinte graus.
+      - As alunas saíram.
+      - As professoras chegaram.
+      - Os táxis chegaram.
+      near_misses:
+      - A aula é cedo.
+      - Dois pães.
+      - Uma professora chegou.
+      - Comprei dois papéis.
+      - Os cafés estão na mesa.
+    n: <NOUN, Number=Plur, form_from_lemma=-a:+as|-e:+es|-o:+os|-u:+us|-i:+is>
+    f: <NOUN, Number=Plur, Gender=Fem, noun_class=person, form_from_lemma=-o:+as|-or:+oras>
+  - id: plural-tonica
+    text: <nome em vogal acentuada> + s
+    sense: conservar a vogal com acento e acrescentar s ao formar o plural
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Os cafés estão na mesa.
+      - Os pés estão frios.
+      - Os baús estão na sala.
+      near_misses:
+      - O café está na mesa.
+      - Os pães são meus.
+      - Os táxis chegaram.
+    n: <NOUN, Number=Plur, form_from_lemma=-é:+és|-á:+ás|-ó:+ós|-ô:+ôs|-ê:+ês|-ã:+ãs|-í:+ís|-ú:+ús>
+- name: Trocar o m final por ns no plural
+  kind: skill
+  skill:
+    type: morphology
+    name: Trocar o m final por ns no plural
+  concepts:
+  - id: plural-ns
+    text: <nome em -m> em -ns
+    sense: substituir o m final de um nome por ns ao formar o plural
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - As mensagens chegaram.
+      - Preciso comprar as passagens.
+      near_misses:
+      - A mensagem chegou.
+      - O ônibus chegou.
+      - Os alunos estudam.
+      - Ela faz uma viagem por ano.
+    n: <NOUN, Number=Plur, form_from_lemma=-m:+ns>
+- name: Distinguir os plurais mais comuns em ão
+  kind: skill
+  skill:
+    type: morphology
+    name: Distinguir os plurais mais comuns em ão
+  concepts:
+  - id: plural-aes
+    text: <nome em -ão> em -ães
+    sense: trocar o final ão por ães no grupo de pão, cão e alemão
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Os pães estão aqui.
+      - Os cães estão na rua.
+      near_misses:
+      - Ele comprou pão.
+      - Os irmãos moram juntos.
+    n: <NOUN, Number=Plur, form_from_lemma=-ão:+ães>
+  - id: plural-oes
+    text: <nome em -ão> em -ões
+    sense: trocar a terminação ão por ões em nomes como quarteirão, avião e reunião
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Dois quarteirões.
+      - Os aviões chegaram.
+      near_misses:
+      - Um quarteirão.
+      - Dois pães.
+      - Eles estão aqui.
+    n: <NOUN, Number=Plur, form_from_lemma=-ão:+ões>
+- name: Formar o plural dos nomes em al ou el tônico
+  kind: skill
+  skill:
+    type: morphology
+    name: Formar o plural dos nomes em al ou el tônico
+  concepts:
+  - id: plural-al
+    text: <nome em -al> em -ais
+    sense: trocar o l por is em nomes como real e jornal
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - São cinco reais.
+      - Os jornais chegaram.
+      near_misses:
+      - O jornal chegou.
+      - Os pães estão na mesa.
+    n: <NOUN, Number=Plur, form_from_lemma=-al:+ais>
+  - id: plural-el
+    text: <nome oxítono em -el> em -éis
+    sense: formar o plural em éis de um nome com el na sílaba final tônica
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Os hotéis estão abertos.
+      - Os papéis estão aqui.
+      near_misses:
+      - O hotel está aberto.
+      - Os jornais chegaram.
+    n: <NOUN, Number=Plur, form_from_lemma=-el:+éis>
+- name: Acrescentar es no plural após r ou z
+  kind: skill
+  skill:
+    type: morphology
+    name: Acrescentar es no plural após r ou z
+  concepts:
+  - id: plural-r
+    text: <nome em -r> + es
+    sense: acrescentar es ao final r do nome no plural
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - As flores estão na mesa.
+      - Os professores chegaram.
+      near_misses:
+      - A flor é bonita.
+      - Os jornais chegaram.
+    n: <NOUN, Number=Plur, form_from_lemma=-r:+res>
+  - id: plural-z
+    text: <nome em -z>-es
+    sense: acrescentar es a um nome terminado em z
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Os cartazes são novos.
+      - As vozes são diferentes.
+      near_misses:
+      - É um cartaz novo.
+      - Os livros são novos.
+    n: <NOUN, Number=Plur, form_from_lemma=-z:+zes>
+- name: Concordar o adjetivo com o nome
+  kind: skill
+  skill:
+    type: morphology
+    name: Concordar o adjetivo com o nome
+  concepts:
+  - id: adj-sing
+    text: <nome> <adjetivo no singular>
+    sense: fazer o adjetivo concordar com o gênero do nome no singular
+    pattern: n -[amod]-> a; n < a; n.Gender == a.Gender; n.Number == a.Number
+    practice:
+    - a
+    examples:
+      matches:
+      - Tenho um gato preto.
+      - É um livro novo.
+      - Uma casa bonita.
+      - Uma bolsa preta.
+      near_misses:
+      - Um gato é preto.
+      - A bolsa é preta.
+      - Casas bonitas.
+      - Um livro nova.
+    n: <NOUN, Number=Sing>
+    a: <ADJ, Number=Sing>
+  - id: adj-plur
+    text: <nome ou artigo> <adjetivo no plural>
+    sense: fazer a concordância do adjetivo no plural com um nome expresso ou subentendido
+    pattern:
+      any_of:
+      - n -[amod]-> a; n < a; n.Gender == a.Gender; n.Number == a.Number
+      - a -[det]-> d; d < a; a.Gender == d.Gender
+      - c -[det]-> d; d < c; c.Gender == d.Gender
+      - f -[det]-> d; d < f; f.Gender == d.Gender
+    practice:
+    - a
+    - c
+    - f
+    examples:
+      matches:
+      - Dois gatos pretos.
+      - Livros novos.
+      - Duas bolsas pretas.
+      - As casas novas são bonitas.
+      - Quero os vermelhos.
+      near_misses:
+      - Uma bolsa preta.
+      - Um gato preto.
+      - Os gatos são pretos.
+      - Livros novas.
+      - Os vermelhas.
+      - As novas lojas.
+      - Eu quero os papéis.
+      - Eu quero as cadeiras.
+      - Quero as vermelhos.
+    n: <NOUN, Number=Plur>
+    a: <ADJ, Number=Plur>
+    d: <DET, surface=os|as, Number=Plur>
+    c: <NOUN, closed_class=color, Number=Plur, Gender=Masc, form_from_lemma!=-o:+as>
+    f: <NOUN, closed_class=color, Number=Plur, Gender=Fem, form_from_lemma!=-o:+os>
+  - id: adj-pred-pl
+    text: <sujeito plural> <verbo> <adjetivo no plural>
+    sense: fazer o adjetivo concordar com o sujeito, inclusive em expressões como sair juntos
+    pattern:
+      any_of:
+      - a -[nsubj]-> n; a -[cop]-> v; n << v; v < a; n.Gender == a.Gender
+      - a -[nsubj]-> s; a -[cop]-> v; s << v; v < a; s.Gender == a.Gender
+      - j -[nsubj]-> n; j -[cop]-> v; n << v; v < j
+      - p -[nsubj]-> u; p -[xcomp]-> a; u << p; p < a; u.Gender == a.Gender
+      - p -[nsubj]-> r; p -[xcomp]-> a; r << p; p < a
+      - p -[nsubj]-> r; p -[xcomp]-> f; f -[xcomp]-> a; r << p; p << f; f < a
+      - p -[nsubj]-> first; first -[conj]-> second; p -[xcomp]-> a; first << second; second << p; p < a
+      - w -[xcomp]-> a; w < a; ! w -[nsubj]-> _
+      - p -[nsubj]-> u; p -[xcomp]-> b; u << p; p < b; u.Gender == b.Gender
+      - am -[nsubj]-> two; am -[cop]-> v; two << v; v << am
+      - af -[nsubj]-> pair; af -[cop]-> v; pair << v; v << af
+      - f -[aux]-> h; f -[xcomp]-> a; h << f; f << a; ! f -[nsubj]-> _
+      - b -[nsubj|nsubj:pass]-> u; b -[aux|cop]-> aux; u << aux; aux < b; u.Gender == b.Gender
+    practice:
+    - a
+    - j
+    - b
+    - am
+    - af
+    examples:
+      matches:
+      - Os carros são novos.
+      - As casas são pequenas.
+      - Os quartos estão livres.
+      - Eles estão juntos.
+      - Nós saímos juntos.
+      - Eles chegaram cansados.
+      - As salas eram pequenas.
+      - Os alunos estavam felizes.
+      - Duas eram pequenas.
+      - Dois eram muito grandes.
+      - Vamos trabalhar juntos.
+      - Vamos sair juntas?
+      - Aqueles ônibus estão atrasados.
+      - As janelas estavam fechadas.
+      near_misses:
+      - Elas estão junta na foto.
+      - Os quartos estão livre.
+      - Uma casa pequena.
+      - As meninas são bonitos.
+      - Dois carros novos.
+      - Eu cheguei cansado.
+      - Nós vamos junto.
+      - Nós compramos livros novos.
+      - Elas chegaram cansados.
+      - Os quartos eram pequenas.
+      - A aluna estava cansada.
+      - Duas eram pequenos.
+      - Dois eram pequenas.
+      - Eu vou sair juntos.
+      - Vamos escolher duas camisas azuis.
+      - Os trens estão atrasadas.
+      - As inscrições foram confirmadas.
+    n: <NOUN, Number=Plur>
+    v: <AUX, surface=estão|são|estavam|eram|foram>
+    a: <ADJ, Number=Plur>
+    s: <PRON, Number=Plur>
+    j: <ADJ, Number=Plur, form_regex=/.*(es|is|zes|ns|res)/>
+    p: <VERB, Number=Plur, VerbForm=Fin>
+    u: <NOUN|PRON, Number=Plur>
+    r: <PRON, surface=nós|vocês, Number=Plur>
+    f: <VERB, VerbForm=Inf>
+    first: <NOUN|PROPN|PRON>
+    second: <NOUN|PROPN|PRON>
+    w: <VERB, Number=Plur, VerbForm=Fin, Person=1>
+    b: <VERB, VerbForm=Part, Number=Plur>
+    am: <ADJ, Gender=Masc, Number=Plur>
+    af: <ADJ, Gender=Fem, Number=Plur>
+    two: dois
+    pair: duas
+    h: <AUX, lemma=ir, VerbForm=Fin, Number=Plur, Person=1>
+    aux: <AUX, lemma=estar, Number=Plur, VerbForm=Fin>
+  - id: ord-plur
+    text: <primeiros ou últimos> <nome no plural>
+    sense: concordar primeiro ou último em gênero e número com o nome plural que vem em seguida
+    pattern:
+      any_of:
+      - n -[amod]-> a; a < n; n.Gender == a.Gender
+      - n -[amod]-> f; f < n; n.Gender == f.Gender
+      - ni -[amod]-> a; ni -[det]-> d; d << a; a < ni; a.Gender == ni.Gender; d.Gender == a.Gender
+    practice:
+    - a
+    - f
+    examples:
+      matches:
+      - Vi as duas primeiras fotos.
+      - Os últimos ônibus já saíram.
+      - Li os últimos capítulos.
+      near_misses:
+      - Só vi a última foto.
+      - Vi os primeiras minutos.
+      - As duas bolsas novas chegaram.
+      - Os três últimos chegaram.
+      - O últimos ônibus parou.
+      - Li os últimas capítulos.
+      - Vi a primeira foto.
+    n: <NOUN, Number=Plur>
+    a: <ADJ, Gender=Masc, Number=Plur, lemma=primeiro|último, form_ends=os>
+    f: <ADJ, Gender=Fem, Number=Plur, lemma=primeiro|último, form_ends=as>
+    ni: <NOUN, Gender=Masc, lemma_regex=/.*[áâãéêíóôõú].*[iu]s/, form_from_lemma=-s:+s>
+    d: <DET, Number=Plur, surface=os>
+- name: Flexionar muito antes de um nome
+  kind: skill
+  skill:
+    type: morphology
+    name: Flexionar muito antes de um nome
+  concepts:
+  - id: muito-quantidade
+    text: muito/muita <nome>
+    sense: indicar grande quantidade de algo não contado, com o gênero do nome
+    pattern:
+      any_of:
+      - nm -[det|amod|advmod]-> dm; dm < nm
+      - nf -[det|amod|advmod]-> df; df < nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Tem muito movimento.
+      - Ela tem muito trabalho.
+      - Tem muita água.
+      - Tem muita gente na rua.
+      near_misses:
+      - Ela trabalha muito.
+      - Ela é muito boa.
+      - Tem muitas lojas.
+      - Tem muito água.
+    nm: <NOUN, Number=Sing, Gender=Masc>
+    dm: <DET|ADJ|PRON|ADV, surface=muito>
+    nf: <NOUN, Number=Sing, Gender=Fem>
+    df: <DET|ADJ|PRON|ADV, surface=muita>
+  - id: muitos-itens
+    text: muitos/muitas <nome>
+    sense: indicar muitos itens com o gênero do nome no plural
+    pattern:
+      any_of:
+      - nm -[det|amod|advmod]-> dm; dm < nm
+      - nf -[det|amod|advmod]-> df; df < nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Tem muitos alunos.
+      - Eu tenho muitos amigos.
+      - Ela tem muitas aulas.
+      - Tem muitas lojas na rua.
+      near_misses:
+      - Tem muito açúcar.
+      - Tem muita água.
+      - Eu trabalho muito.
+      - Tem muitos aulas.
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|ADJ|PRON|ADV, Number=Plur, surface=muitos>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|ADJ|PRON|ADV, Number=Plur, surface=muitas>
+- name: Fazer o possessivo concordar com o que se possui
+  kind: skill
+  skill:
+    type: morphology
+    name: Fazer o possessivo concordar com o que se possui
+  concepts:
+  - id: minha-n
+    text: minha <nome feminino>
+    sense: usar minha com um nome feminino singular de quem fala
+    pattern: n -[det]-> d; d << n
+    practice:
+    - d
+    examples:
+      matches:
+      - Minha irmã mora aqui.
+      - Minha casa é pequena.
+      - Minha outra bolsa é maior.
+      near_misses:
+      - Meu irmão mora aqui.
+      - Seu pai mora aqui.
+      - Meu outro livro está aqui.
+    n: <NOUN, Gender=Fem, Number=Sing>
+    d: minha
+  - id: sua-n
+    text: sua <nome feminino>
+    sense: usar sua com um nome feminino singular ligado à pessoa com quem se fala
+    pattern: n -[det]-> d; d << n
+    practice:
+    - d
+    examples:
+      matches:
+      - Qual é a sua rua?
+      - Sua mãe mora aqui?
+      near_misses:
+      - Seu pai mora aqui?
+      - Minha mãe mora aqui.
+    n: <NOUN, Gender=Fem, Number=Sing>
+    d: sua
+  - id: meus-pl
+    text: meus/minhas <nome>
+    sense: indicar posse de vários itens por quem fala
+    pattern:
+      any_of:
+      - nm -[det]-> dm; dm << nm
+      - nf -[det]-> df; df << nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Eu vejo meus amigos.
+      - Os meus filhos estão aqui.
+      - Minhas irmãs estão aqui.
+      - Minhas amigas estão aqui.
+      near_misses:
+      - Meu filho está aqui.
+      - Minha irmã está aqui.
+      - Essas amigas são minhas.
+      - Meus filhas estão aqui.
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|PRON, Number=Plur, surface=meus>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|PRON, Number=Plur, surface=minhas>
+  - id: seus-pl
+    text: seus/suas <nome>
+    sense: indicar posse de vários itens pelo interlocutor ou por outra pessoa
+    pattern:
+      any_of:
+      - nm -[det]-> dm; dm << nm
+      - nf -[det]-> df; df << nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Onde estão seus livros?
+      - Os seus amigos chegaram.
+      - Onde estão suas chaves?
+      - As suas amigas chegaram.
+      near_misses:
+      - Seu amigo chegou.
+      - Sua amiga chegou.
+      - Os livros são seus.
+      - Suas amigos saíram.
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|PRON, Number=Plur, surface=seus>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|PRON, Number=Plur, surface=suas>
+- name: Usar nosso de acordo com o nome
+  kind: skill
+  skill:
+    type: morphology
+    name: Usar nosso de acordo com o nome
+  concepts:
+  - id: nosso-sg
+    text: nosso/nossa <nome>
+    sense: indicar posse coletiva de uma coisa
+    pattern:
+      any_of:
+      - nm -[det]-> dm; dm << nm
+      - nf -[det]-> df; df << nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Nosso prédio é novo.
+      - O nosso carro é azul.
+      - Nossa casa é pequena.
+      - A nossa rua é tranquila.
+      near_misses:
+      - Nossos carros são novos.
+      - Meu prédio é novo.
+      - A sala é nossa.
+      - Nossas aulas são boas.
+      - Nosso rua é bonita.
+    nm: <NOUN, Number=Sing, Gender=Masc>
+    dm: <DET|PRON, surface=nosso>
+    nf: <NOUN, Number=Sing, Gender=Fem>
+    df: <DET|PRON, surface=nossa>
+  - id: nosso-pl
+    text: nossos/nossas <nome>
+    sense: indicar posse coletiva de várias coisas
+    pattern:
+      any_of:
+      - nm -[det]-> dm; dm << nm
+      - nf -[det]-> df; df << nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Os nossos filhos estão aqui.
+      - Nossos livros chegaram.
+      - Os nossos dois filhos chegaram.
+      - As nossas salas ficam no centro.
+      - Nossas amigas chegaram.
+      - Nossas duas filhas chegaram.
+      near_misses:
+      - Nosso livro está aqui.
+      - Os livros são nossos.
+      - Nossa casa é pequena.
+      - As salas são nossas.
+      - Nossos filhas chegaram.
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|PRON, Number=Plur, surface=nossos>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|PRON, Number=Plur, surface=nossas>
+- name: Concordar esse com o nome
+  kind: skill
+  skill:
+    type: morphology
+    name: Concordar esse com o nome
+  concepts:
+  - id: esse-sg
+    text: esse/essa <nome>
+    sense: concordar esse ou essa com o que se aponta ou retoma na conversa
+    pattern:
+      any_of:
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Esse pão é meu.
+      - Esse livro é seu?
+      - Essa água é minha.
+      - Essa rua é longa.
+      near_misses:
+      - O livro é dele.
+      - Essas casas são grandes.
+      - A rua é longa.
+      - Esse água é minha.
+    nm: <NOUN, Number=Sing, Gender=Masc>
+    dm: <DET|ADJ|PRON, surface=esse>
+    nf: <NOUN, Number=Sing, Gender=Fem>
+    df: <DET|ADJ|PRON, surface=essa>
+  - id: esse-pl
+    text: esses/essas <nome ou indicação de lugar>
+    sense: concordar esses ou essas com o que se aponta ou retoma na conversa
+    pattern:
+      any_of:
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
+      - d -[advmod]-> l; d < l
+      - l -[det]-> dp; dp < l
+    practice:
+    - dm
+    - df
+    - d
+    - dp
+    examples:
+      matches:
+      - Quanto custam esses casacos?
+      - Onde estão esses livros?
+      - Esses dois livros são meus.
+      - Quanto custam essas camisas?
+      - Onde estão essas caixas?
+      - Essas duas meninas são irmãs.
+      - Essas aqui?
+      near_misses:
+      - Tem esse casaco?
+      - Tenho uma pergunta.
+      - Tem essa camisa?
+      - Esses janelas estão aqui.
+      - Aquela lá?
+      - Esse aqui?
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|ADJ|PRON, Number=Plur, surface=esses>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|ADJ|PRON, Number=Plur, surface=essas>
+    d: <PRON, surface=esses|essas, Number=Plur>
+    l: <ADV, surface=aqui|aí|ali|lá>
+    dp: <DET, Number=Plur, surface=esses|essas>
+- name: Indicar um referente distante com aquele
+  kind: skill
+  skill:
+    type: morphology
+    name: Indicar um referente distante com aquele
+  concepts:
+  - id: aquele-sg
+    text: aquele/aquela <nome>
+    sense: indicar algo que está mais distante respeitando a concordância no singular
+    pattern:
+      any_of:
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Quanto custa aquele casaco?
+      - Onde está aquele livro?
+      - Quanto custa aquela camisa?
+      - Onde está aquela caixa?
+      near_misses:
+      - Tem aqueles casacos?
+      - Tenho uma pergunta.
+      - Tem aquelas camisas?
+      - Aquele mochila é pesada.
+    nm: <NOUN, Number=Sing, Gender=Masc>
+    dm: <DET|ADJ|PRON, surface=aquele>
+    nf: <NOUN, Number=Sing, Gender=Fem>
+    df: <DET|ADJ|PRON, surface=aquela>
+  - id: aquele-pl
+    text: aqueles/aquelas <nome ou indicação de lugar>
+    sense: indicar algo que está mais distante respeitando a concordância no plural
+    pattern:
+      any_of:
+      - nm -[det|amod]-> dm; dm < nm
+      - nf -[det|amod]-> df; df < nf
+      - d -[advmod]-> l; d < l
+      - l -[det]-> dp; dp < l
+    practice:
+    - dm
+    - df
+    - d
+    - dp
+    examples:
+      matches:
+      - Quanto custam aqueles casacos?
+      - Onde estão aqueles livros?
+      - Quanto custam aquelas camisas?
+      - Onde estão aquelas caixas?
+      - Aqueles lá?
+      near_misses:
+      - Tem aquele casaco?
+      - Tenho uma pergunta.
+      - Tem aquela camisa?
+      - Aquelas livros são novos.
+      - Aquela lá?
+      - Esse aqui?
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|ADJ|PRON, Number=Plur, surface=aqueles>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|ADJ|PRON, Number=Plur, surface=aquelas>
+    d: <PRON, surface=aqueles|aquelas, Number=Plur>
+    l: <ADV, surface=aqui|aí|ali|lá>
+    dp: <DET, Number=Plur, surface=aqueles|aquelas>
+- name: Perguntar a quantidade de itens
+  kind: skill
+  skill:
+    type: morphology
+    name: Perguntar a quantidade de itens
+  concepts:
+  - id: quantos-pl
+    text: quantos/quantas <nome>
+    sense: perguntar o número de itens com o gênero do nome
+    pattern:
+      any_of:
+      - nm -[det|amod|nummod]-> dm; dm < nm
+      - nf -[det|amod|nummod]-> df; df < nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Quantos anos você tem?
+      - Quantos livros ele tem?
+      - Quantas aulas você tem?
+      - Quantas pessoas vão?
+      near_misses:
+      - Quanto custa o livro?
+      - Você tem duas aulas.
+      - Quantas amigos você tem?
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|PRON|NUM, Number=Plur, surface=quantos>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|PRON|NUM, Number=Plur, surface=quantas>
+- name: Distinguir a metade de uma unidade inteira
+  kind: skill
+  skill:
+    type: morphology
+    name: Distinguir a metade de uma unidade inteira
+  concepts:
+  - id: meio-n
+    text: meio <unidade masculina>
+    sense: usar meio para a metade de uma unidade masculina
+    pattern: n -[nummod|amod|det]-> q; q < n
+    practice:
+    - q
+    examples:
+      matches:
+      - Quero meio quilo de carne.
+      - Só preciso de meio litro de leite.
+      near_misses:
+      - Quero um quilo.
+      - Ele está meio cansado.
+      - Preciso de meia hora.
+      - O almoço é ao meio-dia.
+    q: <NUM|ADJ|DET, surface=meio>
+    n: <NOUN, Gender=Masc, Number=Sing, noun_class=measure>
+  - id: meia-n
+    text: meia <unidade feminina>
+    sense: usar meia para a metade de uma unidade feminina
+    pattern:
+      any_of:
+      - n -[nummod|amod|det]-> q; q < n
+      - h -[nummod|amod|det]-> q; q < h
+    practice:
+    - q
+    examples:
+      matches:
+      - Esperei meia hora.
+      - Vou tomar meia garrafa de água.
+      near_misses:
+      - Vou tomar meio copo.
+      - Esta meia é branca.
+      - Ela está meio triste.
+      - São duas e meia.
+    q: <NUM|ADJ|DET, surface=meia>
+    n: <NOUN, Gender=Fem, Number=Sing, noun_class=measure>
+    h: hora
+  - id: hora-e-meia
+    text: <hora> e meia
+    sense: usar meia com a palavra hora subentendida para indicar trinta minutos depois da hora
+    pattern: h -[conj]-> m; m -[cc]-> c; h < c; c < m
+    practice:
+    - m
+    examples:
+      matches:
+      - A aula começa às sete e meia.
+      - São duas e meia.
+      - O ônibus sai às nove e meia.
+      near_misses:
+      - São duas e quinze.
+      - A reunião é às sete e meio.
+      - O ônibus chega em meia hora.
+      - Comprei um quilo e meia dúzia de ovos.
+      - A loja abre às sete.
+    h: <NUM>
+    c: e
+    m: meia
+- name: Concordar outro com o referente
+  kind: skill
+  skill:
+    type: morphology
+    name: Concordar outro com o referente
+  concepts:
+  - id: outro-sg
+    text: outro/outra <nome>
+    sense: indicar uma alternativa respeitando a concordância no singular
+    pattern:
+      any_of:
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Tem outro ônibus?
+      - Quero outro livro.
+      - Tem outra entrada?
+      - Quero outra sala.
+      near_misses:
+      - Tem outros livros?
+      - O outro já saiu.
+      - Quero outras bebidas.
+      - A outra chegou cedo.
+      - Outra livro?
+    nm: <NOUN, Number=Sing, Gender=Masc>
+    dm: <DET|ADJ|PRON, surface=outro>
+    nf: <NOUN, Number=Sing, Gender=Fem>
+    df: <DET|ADJ|PRON, surface=outra>
+  - id: outro-pl
+    text: outros/outras <nome ou quantidade>
+    sense: indicar uma alternativa respeitando a concordância no plural
+    pattern:
+      any_of:
+      - nm -[det|amod]-> dm; dm << nm
+      - nf -[det|amod]-> df; df << nf
+      - m -[det|amod]-> dm; dm < m
+      - q -[det|amod]-> df; df < q
+      - nmbr -[det|amod]-> dm; nmbr -[det]-> om; om < dm; dm < nmbr
+      - nmbr -[det|amod]-> df; nmbr -[det]-> of; of < df; df < nmbr
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Tem outros livros?
+      - Tem outras camisas?
+      - Preciso de outras canetas.
+      - Os outros carros chegaram.
+      - Vou levar os outros dois.
+      - Onde estão as outras duas?
+      - Os outros cinco estão aqui.
+      - Eu quero as outras quatro.
+      near_misses:
+      - Tem outro livro?
+      - Tem outra caixa?
+      - São as outras.
+      - As outras já estão aqui.
+      - Outras livros chegaram.
+      - Eu prefiro as outras dois.
+      - Um outro livro.
+      - As outros cinco chegaram.
+      - Os outras quatro estão na sala.
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|ADJ|PRON, Number=Plur, surface=outros>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|ADJ|PRON, Number=Plur, surface=outras>
+    m: <NUM, surface=dois>
+    q: <NUM, surface=duas>
+    nmbr: <NUM, surface!=dois|duas|um|uma>
+    om: os
+    of: as
+- name: Distinguir o conjunto inteiro de cada integrante
+  kind: skill
+  skill:
+    type: morphology
+    name: Distinguir o conjunto inteiro de cada integrante
+  concepts:
+  - id: todos-os
+    text: todos os <nome masculino plural>
+    sense: usar todos com os para indicar a totalidade de um grupo masculino plural
+    pattern:
+      any_of:
+      - n -[det]-> t; n -[det]-> d; t < d; d < n
+      - n -[det]-> t; t -[fixed]-> d; t < d; d < n
+      - n -[det]-> t; n -[det]-> d; n -[nummod]-> q; t < d; d < q; q < n
+      - n -[det]-> t; t -[fixed]-> d; n -[nummod]-> q; t < d; d < q; q < n
+    practice:
+    - t
+    examples:
+      matches:
+      - Todos os alunos têm uma prova.
+      - Todos os livros estão aqui.
+      - Todos os seis alunos passaram.
+      - Todos os cinco grupos receberam o convite.
+      near_misses:
+      - Todo aluno precisa estudar.
+      - Os alunos estudam.
+      - Todas as crianças brincam.
+      - Todos os duas meninos chegaram.
+      - Todos os quatro meninas chegaram.
+      - Todos os três chegaram.
+    n: <NOUN, Gender=Masc, Number=Plur>
+    t: <DET, Number=Plur, surface=todos>
+    d: os
+    q: <NUM, surface!=um|uma|zero|duas>
+  - id: todas-as
+    text: todas as <nome feminino plural>
+    sense: usar todas com as para indicar a totalidade de um grupo feminino plural
+    pattern:
+      any_of:
+      - n -[det]-> t; n -[det]-> d; t < d; d < n
+      - n -[det]-> t; t -[fixed]-> d; t < d; d < n
+      - n -[det]-> t; n -[det]-> d; n -[nummod]-> q; t < d; d < q; q < n
+      - n -[det]-> t; t -[fixed]-> d; n -[nummod]-> q; t < d; d < q; q < n
+    practice:
+    - t
+    examples:
+      matches:
+      - Todas as lojas abrem hoje.
+      - Todas as aulas começam cedo.
+      - Todas as doze vagas estão abertas.
+      - Todas as três salas estão abertas.
+      near_misses:
+      - A loja abre hoje.
+      - Toda semana eu trabalho.
+      - Todos os alunos saíram.
+      - Todas as dois portas estão abertas.
+      - Todas as três livros chegaram.
+      - Todas as três chegaram.
+    n: <NOUN, Gender=Fem, Number=Plur>
+    t: <DET, Number=Plur, surface=todas>
+    d: as
+    q: <NUM, surface!=um|uma|zero|dois>
+  - id: cada-singular
+    text: cada <nome singular> <verbo singular>
+    sense: deixar o nome e o verbo no singular ao indicar uma ação de cada pessoa do grupo
+    pattern: n -[det]-> q; v -[nsubj]-> n; q < n; n < v
+    practice:
+    - v
+    examples:
+      matches:
+      - Cada aluno traz um livro.
+      - Cada pessoa recebe uma ficha.
+      near_misses:
+      - Os alunos trazem um livro.
+      - Cada aluno trazem um livro.
+      - Cada alunos traz um livro.
+      - A cada dia eu estudo mais.
+    n: <NOUN, Number=Sing>
+    q: cada
+    v: <VERB, Person=3, Number=Sing, VerbForm=Fin>
+- name: Usar algum com nomes contáveis
+  kind: skill
+  skill:
+    type: morphology
+    name: Usar algum com nomes contáveis
+  concepts:
+  - id: algum-sg
+    text: algum/alguma <nome>
+    sense: indicar algo indefinido respeitando a concordância no singular
+    pattern:
+      any_of:
+      - nm -[det|amod]-> dm; dm < nm
+      - nf -[det|amod]-> df; df < nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Tem algum desconto?
+      - Você tem algum livro?
+      - Tem alguma taxa?
+      - Você tem alguma dúvida?
+      near_misses:
+      - Tem alguns livros?
+      - Não tem nenhum desconto.
+      - Tem algumas taxas?
+      - Não tem nenhuma taxa.
+      - Algum taxa?
+    nm: <NOUN, Number=Sing, Gender=Masc>
+    dm: <DET|ADJ|PRON, surface=algum>
+    nf: <NOUN, Number=Sing, Gender=Fem>
+    df: <DET|ADJ|PRON, surface=alguma>
+  - id: algum-pl
+    text: alguns/algumas <nome>
+    sense: indicar algo indefinido respeitando a concordância no plural
+    pattern:
+      any_of:
+      - nm -[det|amod]-> dm; dm < nm
+      - nf -[det|amod]-> df; df < nf
+    practice:
+    - dm
+    - df
+    examples:
+      matches:
+      - Comprei alguns livros.
+      - Tenho alguns amigos aqui.
+      - Ele fez algumas compras.
+      - Ela tem algumas amigas.
+      near_misses:
+      - Tenho um livro.
+      - Tem algum desconto?
+      - Tem alguma taxa?
+      - Tenho duas amigas.
+      - Tenho alguns amigas.
+    nm: <NOUN, Number=Plur, Gender=Masc>
+    dm: <DET|ADJ|PRON, Number=Plur, surface=alguns>
+    nf: <NOUN, Number=Plur, Gender=Fem>
+    df: <DET|ADJ|PRON, Number=Plur, surface=algumas>
+- name: Conjugar ser no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar ser no presente
+  concepts:
+  - id: sou
+    text: sou
+    sense: forma de ser na primeira pessoa do singular
+  - id: eh
+    text: é
+    sense: forma de ser para você ou um referente singular
+  - id: somos
+    text: somos
+    sense: forma de ser para nós
+  - id: sao
+    text: são
+    sense: forma de ser para vocês ou mais de um referente
+- name: Conjugar estar no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar estar no presente
+  concepts:
+  - id: estou
+    text: estou
+    sense: forma de estar na primeira pessoa do singular
+  - id: esta
+    text: está
+    sense: forma de estar para você ou um referente singular
+  - id: estamos
+    text: estamos
+    sense: forma de estar para nós
+  - id: estao
+    text: estão
+    sense: forma de estar para vocês ou mais de um referente
+- name: Reconhecer formas reduzidas de estar na fala
+  kind: skill
+  skill:
+    type: morphology
+    name: Reconhecer formas reduzidas de estar na fala
+  concepts:
+  - id: to-fala
+    text: tô
+    sense: redução de estou frequente em fala e mensagens informais
+  - id: ta-fala
+    text: tá
+    sense: redução de está frequente em fala e mensagens informais
+  - id: tava-fala
+    text: tava
+    sense: redução informal de estava na fala cotidiana
+- name: Conjugar ter no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar ter no presente
+  concepts:
+  - id: tenho
+    text: tenho
+    sense: forma de ter na primeira pessoa do singular
+  - id: temos
+    text: temos
+    sense: forma de ter para nós
+  - id: tem-pl
+    text: têm
+    sense: forma de ter para vocês ou mais de um referente, escrita com circunflexo
+- name: Conjugar ir no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar ir no presente
+  concepts:
+  - id: vou
+    text: vou
+    sense: forma de ir na primeira pessoa do singular
+  - id: vai
+    text: vai
+    sense: forma de ir para você ou um referente singular
+  - id: vamos
+    text: vamos
+    sense: forma de ir para nós, também usada para fazer um convite
+  - id: vao
+    text: vão
+    sense: forma de ir para vocês ou mais de um referente
+- name: Conjugar poder no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar poder no presente
+  concepts:
+  - id: posso
+    text: posso
+    sense: forma de poder na primeira pessoa do singular
+  - id: pode
+    text: pode
+    sense: forma de poder para você ou um referente singular
+  - id: podemos
+    text: podemos
+    sense: forma de poder para nós no presente do indicativo
+  - id: podem
+    text: podem
+    sense: forma de poder para vocês ou outras pessoas no presente do indicativo
+- name: Conjugar querer no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar querer no presente
+  concepts:
+  - id: quero
+    text: quero
+    sense: forma de querer na primeira pessoa do singular
+  - id: quer
+    text: quer
+    sense: forma de querer para você ou outra pessoa no singular
+  - id: queremos
+    text: queremos
+    sense: forma de querer para nós no presente
+  - id: querem
+    text: querem
+    sense: forma de querer para vocês ou outras pessoas no presente
+- name: Conjugar verbos regulares em ar no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar verbos regulares em ar no presente
+  concepts:
+  - id: ar-eu
+    text: <radical de verbo em -ar>-o
+    sense: presente do indicativo para quem fala no singular
+    pattern: v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu pago hoje.
+      - Eu volto amanhã.
+      near_misses:
+      - Ela trabalha aqui.
+      - Eu peço café.
+      - Eu saio cedo.
+      - Eu abro a loja cedo.
+      - Eu assisto ao jogo.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-ar:+o>
+  - id: ar-ela
+    text: <radical de verbo em -ar>-a
+    sense: presente do indicativo para você ou outra pessoa no singular
+    pattern: v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Ela trabalha aqui.
+      - Você estuda português?
+      near_misses:
+      - Eu estudo aqui.
+      - Vocês estuda aqui.
+      - Eu estuda aqui.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-ar:+a>
+  - id: ar-nos
+    text: <radical de verbo em -ar>-amos
+    sense: formar a primeira pessoa do plural dos verbos regulares em -ar com a terminação comum ao presente e ao pretérito perfeito
+    pattern: v; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós estudamos de manhã.
+      - Nós moramos no Brasil.
+      near_misses:
+      - Vocês estudam aqui.
+      - Nós comemos em casa.
+      - Nós estudam juntos.
+      - Vocês estudamos aqui.
+    v: <VERB, Person=1, Number=Plur, VerbForm=Fin, form_from_lemma=-ar:+amos>
+  - id: ar-eles
+    text: <radical de verbo em -ar>-am
+    sense: presente do indicativo na terceira pessoa do plural
+    pattern:
+      any_of:
+      - v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - v -[nsubj]-> s; s -[conj]-> t; s << t; t << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Vocês trabalham amanhã?
+      - Vocês estudam português?
+      - O aluno e a irmã estudam à noite.
+      near_misses:
+      - Você estuda português?
+      - Vocês comem aqui?
+      - Você estudam aqui.
+      - Nós estudam aqui.
+      - A vizinha compram frutas.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-ar:+am>
+    s: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+    t: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+- name: Conjugar verbos regulares em er no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar verbos regulares em er no presente
+  concepts:
+  - id: er-eu
+    text: <radical de verbo em -er>-o
+    sense: presente do indicativo na primeira pessoa do singular
+    pattern: v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu bebo café de manhã.
+      - Eu recebo um salário.
+      near_misses:
+      - Ela bebe água.
+      - Eu leio aqui.
+      - Eu quero água.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, lemma!=poder|querer|saber|ter|ser, form_from_lemma=-er:+o>
+  - id: er-ela
+    text: <radical de verbo em -er>-e
+    sense: presente do indicativo na terceira pessoa do singular
+    pattern: v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - A Lia come pão.
+      - Você aprende rápido.
+      near_misses:
+      - Nós comemos aqui.
+      - Você abre a loja?
+      - Você pode esperar?
+      - Vocês come cedo.
+      - Eu come cedo.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, lemma!=poder|querer|saber|ter|ser, form_from_lemma=-er:+e>
+  - id: er-nos
+    text: <radical de verbo em -er>-emos
+    sense: formar a primeira pessoa do plural dos verbos regulares em -er com a terminação comum ao presente e ao pretérito perfeito
+    pattern: v; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós comemos em casa.
+      - Nós bebemos água.
+      near_misses:
+      - Eles comem aqui.
+      - Nós estudamos juntos.
+      - Nós bebem água.
+      - Eles escrevemos aqui.
+    v: <VERB, Person=1, Number=Plur, VerbForm=Fin, lemma!=poder|querer|saber|ter|ser, form_from_lemma=-er:+emos>
+  - id: er-eles
+    text: <radical de verbo em -er>-em
+    sense: presente do indicativo na terceira pessoa do plural
+    pattern:
+      any_of:
+      - v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - v -[nsubj]-> s; s -[conj]-> t; s << t; t << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles comem cedo.
+      - Vocês recebem o pedido?
+      - O pai e a mãe comem juntos.
+      near_misses:
+      - Ela come cedo.
+      - Vocês abrem a porta.
+      - Você comem cedo.
+      - Nós comem cedo.
+      - O vendedor comem aqui.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, lemma!=poder|querer|saber|ter|ser, form_from_lemma=-er:+em>
+    s: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+    t: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+  - id: cer-eu
+    text: <radical de verbo em -cer>-ço
+    sense: trocar o c por ç antes do o ao conjugar verbos em -cer na primeira pessoa do singular do presente
+    pattern: v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu desço na próxima parada.
+      - Conheço bem a cidade.
+      - Eu ofereço ajuda.
+      - Onde eu desço?
+      near_misses:
+      - Ele desce aqui.
+      - Eu conheci a Bia.
+      - Eu peço um café.
+      - Eles conhecem a cidade.
+      - Eu desco aqui.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-cer:+ço>
+- name: Conjugar verbos regulares em ir no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar verbos regulares em ir no presente
+  concepts:
+  - id: ir-eu
+    text: <radical de verbo em -ir>-o
+    sense: presente do indicativo na primeira pessoa do singular com radical regular de um verbo em ir
+    pattern: v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu abro a loja cedo.
+      - Eu assisto ao jogo.
+      near_misses:
+      - Ela abre a escola.
+      - Eu saio cedo.
+      - Eu peço café.
+      - Eu assisti ao jogo.
+      - Eu trabalho de manhã.
+      - Nós abrimos às oito.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-ir:+o>
+  - id: ir-ela
+    text: <radical de verbo em -ir>-e
+    sense: presente do indicativo na terceira pessoa do singular
+    pattern: v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Você abre a escola?
+      - Ela divide a conta.
+      near_misses:
+      - Nós abrimos a loja.
+      - Ela come pão.
+      - Vocês abre a loja.
+      - Eu abre a loja.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-ir:+e>
+  - id: ir-nos
+    text: <radical de verbo em -ir>-imos
+    sense: formar a primeira pessoa do plural dos verbos regulares em -ir com a terminação comum ao presente e ao pretérito perfeito
+    pattern: v; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós assistimos ao filme.
+      - Nós dividimos o aluguel.
+      near_misses:
+      - Eles dividem a conta.
+      - Nós comemos em casa.
+      - Nós dividem o pão.
+      - Elas abrimos a porta.
+    v: <VERB, Person=1, Number=Plur, VerbForm=Fin, form_from_lemma=-ir:+imos>
+  - id: ir-eles
+    text: <radical de verbo em -ir>-em
+    sense: presente do indicativo na terceira pessoa do plural
+    pattern:
+      any_of:
+      - v; ! v -[nsubj]-> <PRON, Person=1|2, surface!=você|vocês>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - v -[nsubj]-> s; s -[conj]-> t; s << t; t << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles abrem a loja cedo.
+      - Eles dividem a conta.
+      - Vocês abrem a porta?
+      - Ana e Lucas dividem o apartamento.
+      near_misses:
+      - Você abre a loja.
+      - Vocês comem pão?
+      - Você abrem a loja.
+      - Nós abrem a loja.
+      - O amigo dividem a conta.
+    v: <VERB, VerbForm=Fin, Mood!=Imp, form_from_lemma=-ir:+em>
+    s: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+    t: <NOUN|PROPN|PRON, surface!=eu|nós|tu>
+- name: Usar as formas irregulares de saber no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Usar as formas irregulares de saber no presente
+  concepts:
+  - id: sei
+    text: sei
+    sense: forma de saber na primeira pessoa do singular
+  - id: sabe
+    text: sabe
+    sense: forma de saber para você ou outra pessoa no singular
+- name: Usar formas irregulares de fazer e dar no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Usar formas irregulares de fazer e dar no presente
+  concepts:
+  - id: dou
+    text: dou
+    sense: forma de dar na primeira pessoa do singular
+  - id: da-verbo
+    text: <sujeito singular> dá
+    sense: conjugar dar ao dizer o que uma pessoa dá a outra
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obj]-> n; s << v; v << n
+      - v -[nsubj]-> q; v -[obj]-> n; q << v; v << n
+    practice:
+    - v
+    examples:
+      matches:
+      - Ela dá um livro à Ana.
+      - Ele dá a chave ao porteiro.
+      - Quem dá o recibo?
+      near_misses:
+      - Dá pra trabalhar amanhã?
+      - Ele vai dar um livro.
+      - Eu dou um presente.
+      - Quem recebe a conta?
+    s: <PRON|NOUN|PROPN, Number=Sing>
+    v: <VERB, lemma=dar, surface=dá>
+    n: <NOUN|PRON>
+    q: <PRON, lemma=quem>
+  - id: faco
+    text: faço
+    sense: forma de fazer na primeira pessoa do singular
+  - id: faz
+    text: faz
+    sense: conjugar fazer na terceira pessoa do singular do presente, inclusive em usos impessoais
+- name: Alternar a vogal ou consoante de preferir e pedir
+  kind: skill
+  skill:
+    type: morphology
+    name: Alternar a vogal ou consoante de preferir e pedir
+  concepts:
+  - id: prefiro
+    text: prefiro
+    sense: forma de preferir na primeira pessoa do singular
+  - id: prefere
+    text: prefere
+    sense: forma de preferir para você ou outra pessoa no presente
+  - id: peco
+    text: peço
+    sense: forma de pedir na primeira pessoa do singular no presente do indicativo
+  - id: pede
+    text: pede
+    sense: forma de pedir para você ou outra pessoa no presente do indicativo
+- name: Usar formas irregulares de ver e dizer no presente
+  kind: skill
+  skill:
+    type: morphology
+    name: Usar formas irregulares de ver e dizer no presente
+  concepts:
+  - id: vejo
+    text: vejo
+    sense: forma de ver na primeira pessoa do singular
+  - id: ve
+    text: vê
+    sense: forma de ver para você ou outra pessoa no singular
+  - id: digo
+    text: digo
+    sense: forma de dizer na primeira pessoa do singular
+  - id: diz
+    text: diz
+    sense: forma de dizer para você ou outra pessoa no singular
+- name: Conjugar vir no presente e no passado
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar vir no presente e no passado
+  concepts:
+  - id: venho
+    text: venho
+    sense: forma de vir na primeira pessoa do singular
+  - id: vem
+    text: vem
+    sense: forma de vir para você ou uma pessoa no singular
+  - id: vim
+    text: vim
+    sense: forma de vir na primeira pessoa do singular no pretérito perfeito
+  - id: veio
+    text: veio
+    sense: forma de vir para você ou outra pessoa no singular no pretérito perfeito
+- name: Concordar com a gente ou nós
+  kind: skill
+  skill:
+    type: morphology
+    name: Concordar com a gente ou nós
+  concepts:
+  - id: gente
+    text: a gente <verbo no singular>
+    sense: falar em nome do grupo com a terceira pessoa do singular
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s -[det]-> d; d < s; s << v
+      - c -[nsubj]-> s; c -[aux|cop]-> v; s -[det]-> d; d < s; s << v; v < c
+    practice:
+    - v
+    examples:
+      matches:
+      - A gente vai amanhã.
+      - A gente trabalha aqui.
+      - A gente não trabalha hoje.
+      near_misses:
+      - Nós vamos amanhã.
+      - A gente vamos amanhã.
+      - A gente não vamos ao mercado.
+    d: a
+    s: gente
+    v: <VERB|AUX, Person=3, Number=Sing, VerbForm=Fin>
+    c: <ADV|ADJ|NOUN|VERB>
+  - id: nos
+    text: nós <verbo na primeira pessoa do plural>
+    sense: concordar com nós usando a primeira pessoa do plural
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s << v
+      - c -[nsubj]-> s; c -[aux|cop]-> v; s << v; v < c
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós vamos amanhã.
+      - Nós trabalhamos aqui.
+      - Nós nunca falamos com a diretora.
+      near_misses:
+      - A gente vai amanhã.
+      - Nós vai amanhã.
+      - Nós não fala português.
+    s: nós
+    v: <VERB|AUX, Person=1, Number=Plur, VerbForm=Fin>
+    c: <ADV|ADJ|NOUN|VERB>
+  - id: a-gente-inf
+    text: a gente vai <infinitivo>
+    sense: usar vai, no singular, com a gente para anunciar um plano
+    pattern: i -[nsubj]-> s; i -[aux]-> v; s -[det]-> d; d < s; s << v; v < i
+    practice:
+    - v
+    examples:
+      matches:
+      - A gente vai trabalhar.
+      - A gente vai viajar.
+      - A gente já vai sair.
+      near_misses:
+      - Nós vamos viajar.
+      - A gente vamos viajar.
+      - A gente já vamos sair.
+    d: a
+    s: gente
+    v: vai
+    i: <VERB, VerbForm=Inf>
+- name: Concordar com a parte do corpo que dói
+  kind: skill
+  skill:
+    type: morphology
+    name: Concordar com a parte do corpo que dói
+  concepts:
+  - id: doi
+    text: dói
+    sense: forma de doer quando uma parte do corpo é o sujeito no singular
+  - id: doem
+    text: doem
+    sense: forma de doer com sujeito na terceira pessoa do plural
+- name: Concordar com uma quantidade que falta
+  kind: skill
+  skill:
+    type: morphology
+    name: Concordar com uma quantidade que falta
+  concepts:
+  - id: falta-um
+    text: falta <período no singular>
+    sense: usar o singular de faltar quando resta uma unidade de tempo
+    pattern: v -[nsubj|obj]-> n; n -[det|nummod]-> d; v < d; d < n
+    practice:
+    - v
+    examples:
+      matches:
+      - Falta um minuto.
+      - Ainda falta uma hora.
+      near_misses:
+      - Faltam duas horas.
+      - Falta uma cadeira.
+      - Ele falta à aula.
+    v: <VERB, Number=Sing, surface=falta>
+    d: <DET|NUM, surface=um|uma>
+    n: <NOUN, Number=Sing, lemma=segundo|minuto|hora|dia|semana|mês|ano>
+  - id: faltam-varios
+    text: faltam <período no plural>
+    sense: usar o plural de faltar quando restam várias unidades de tempo
+    pattern: v -[nsubj|obj]-> n; n -[nummod]-> d; v < d; d < n
+    practice:
+    - v
+    examples:
+      matches:
+      - Faltam dez minutos.
+      - Só faltam dois dias.
+      near_misses:
+      - Falta um minuto.
+      - Faltam duas cadeiras.
+      - Eles faltam às aulas.
+    v: <VERB, Number=Plur, surface=faltam>
+    d: <NUM>
+    n: <NOUN, Number=Plur, lemma=segundo|minuto|hora|dia|semana|mês|ano>
+- name: Formar o gerúndio regular
+  kind: skill
+  skill:
+    type: morphology
+    name: Formar o gerúndio regular
+  concepts:
+  - id: ger-ar
+    text: <radical de verbo em -ar>-ando
+    sense: formar o gerúndio dos verbos regulares em -ar
+    pattern: g
+    practice:
+    - g
+    examples:
+      matches:
+      - Estou estudando.
+      - Eu estou esperando.
+      near_misses:
+      - Ela vai estudar.
+      - Eu estou lendo.
+    g: <VERB, VerbForm=Ger, form_from_lemma=-ar:+ando>
+  - id: ger-er
+    text: <radical de verbo em -er>-endo
+    sense: formar o gerúndio dos verbos regulares em -er
+    pattern: g
+    practice:
+    - g
+    examples:
+      matches:
+      - Ela está escrevendo.
+      - Eles estão comendo.
+      near_misses:
+      - Ele vai comer.
+      - Estou ouvindo.
+    g: <VERB, VerbForm=Ger, form_from_lemma=-er:+endo>
+  - id: ger-ir
+    text: <radical de verbo em -ir>-indo
+    sense: formar o gerúndio dos verbos regulares em -ir
+    pattern: g
+    practice:
+    - g
+    examples:
+      matches:
+      - Estou ouvindo.
+      - Ela está dormindo.
+      near_misses:
+      - Ela quer dormir.
+      - Ela está trabalhando.
+    g: <VERB, VerbForm=Ger, form_from_lemma=-ir:+indo>
+- name: Dar instruções a uma pessoa
+  kind: skill
+  skill:
+    type: morphology
+    name: Dar instruções a uma pessoa
+  concepts:
+  - id: ordem-ar
+    text: <radical de verbo em -ar>-e
+    sense: pedir uma ação a uma pessoa na forma de você com verbo regular em ar
+    pattern: v; ! v -[nsubj|mark]-> _; ! v -[advmod]-> talvez; ! v -[advmod]-> <ADV, surface=não>
+    practice:
+    - v
+    examples:
+      matches:
+      - Por favor, fale com a Ana.
+      - Por favor, espere aqui.
+      - Explique o problema.
+      - Entregue o formulário aqui.
+      near_misses:
+      - Ela fala aqui.
+      - Quero que você fale.
+      - Vocês esperam aqui.
+      - Talvez fale com ela.
+      - Espero que ela volte.
+      - Eu expliquei o problema.
+      - Ela entrega a mala.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+e|-car:+que|-gar:+gue>
+  - id: ordem-ir
+    text: <radical de verbo em -ir>-a
+    sense: pedir uma ação a uma pessoa na forma de você com verbo regular em ir
+    pattern: v; ! v -[nsubj|mark]-> _; ! v -[advmod]-> talvez; ! v -[advmod]-> <ADV, surface=não>
+    practice:
+    - v
+    examples:
+      matches:
+      - Por favor, abra a janela.
+      - Agora abra a porta.
+      near_misses:
+      - Ele abre a janela.
+      - Quero que ela abra a porta.
+      - Talvez abra a janela.
+      - Ela abriu o livro.
+      - Por favor, sirva a sopa.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+a>
+  - id: ordem-er
+    text: <radical de verbo em -er>-a
+    sense: orientar uma pessoa com a forma de você de um verbo regular em er
+    pattern: v; ! v -[nsubj|mark]-> _; ! v -[advmod]-> talvez; ! v -[advmod]-> <ADV, surface=não>
+    practice:
+    - v
+    examples:
+      matches:
+      - Escreva seu nome aqui.
+      - Escolha uma senha.
+      - Responda hoje, por favor.
+      near_misses:
+      - Ela escreve muito bem.
+      - Quero que você escreva.
+      - Não escolha agora.
+      - Abra a porta.
+      - Ele escolheu o azul.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-er:+a>
+- name: Dar instruções com formas irregulares
+  kind: skill
+  skill:
+    type: morphology
+    name: Dar instruções com formas irregulares
+  concepts:
+  - id: siga
+    text: siga
+    sense: instrução para você continuar na direção indicada
+  - id: va-direcao
+    text: vá
+    sense: forma de ir para orientar uma pessoa a se deslocar
+- name: Narrar ações concluídas com verbos em ar
+  kind: skill
+  skill:
+    type: morphology
+    name: Narrar ações concluídas com verbos em ar
+  concepts:
+  - id: passado-ar
+    text: <radical de verbo em -ar>-ei
+    sense: primeira pessoa do singular do pretérito perfeito regular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu trabalhei ontem.
+      - Eu estudei em Recife.
+      near_misses:
+      - Eu trabalhava lá.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+ei>
+  - id: passado-ele
+    text: <radical de verbo em -ar>-ou
+    sense: terceira pessoa do singular do pretérito perfeito regular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Ele chegou cedo.
+      - Ela trabalhou na feira.
+      near_misses:
+      - Eu trabalhei ontem.
+      - Ela chegava cedo.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+ou>
+  - id: perfeito-ar1p
+    text: <radical de verbo em -ar>-amos
+    sense: primeira pessoa do plural do pretérito perfeito regular em contexto marcado por uma referência explícita ao passado
+    pattern:
+      any_of:
+      - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> cal; cal -[case]-> p; cal -[amod]-> last; p < cal; cal < last; last.Gender == cal.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> unit; unit -[case]-> p; unit -[amod]-> last; p < unit; unit < last; last.Gender == unit.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl|nsubj]-> unit; unit -[det]-> det; unit -[amod]-> last; v -[nsubj]-> subj; det < unit; unit < last; last << subj; subj < v; det.Gender == unit.Gender; last.Gender == unit.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós trabalhamos ontem.
+      - Ontem nós voltamos.
+      - Na semana passada nós compramos pão.
+      - No sábado passado nós compramos pão.
+      - A semana passada nós alugamos uma casa.
+      near_misses:
+      - Nós trabalhamos aqui todo dia.
+      - Ontem eu trabalhei.
+      - Nós estudamos português.
+      - Nós aprendemos aqui.
+      - Nós dividimos o trabalho.
+      - Na próxima semana nós compramos pão.
+      - Todo sábado nós compramos pão.
+      - A semana que vem nós alugamos uma casa.
+      - O ano passado eles alugamos uma casa.
+    v: <VERB, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-ar:+amos>
+    t: <ADV, surface=ontem|anteontem>
+    ob: <NOUN>
+    p: <ADP, surface=no|na>
+    d: de
+    cal: <NOUN, closed_class=weekday>
+    unit: <NOUN, lemma=semana|mês|ano|trimestre|semestre>
+    last: <ADJ, lemma=passado, Number=Sing>
+    det: <DET, Definite=Def, Number=Sing>
+    subj: <PRON, surface=nós, Number=Plur>
+  - id: passado-eles
+    text: <radical de verbo em -ar>-aram
+    sense: terceira pessoa do plural do pretérito perfeito regular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles voltaram cedo.
+      - Elas trabalharam ontem.
+      near_misses:
+      - Ele chegou cedo.
+      - Eles chegam cedo.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+aram>
+- name: Narrar ações concluídas com verbos em er
+  kind: skill
+  skill:
+    type: morphology
+    name: Narrar ações concluídas com verbos em er
+  concepts:
+  - id: perfeito-er1s
+    text: <radical de verbo em -er>-i
+    sense: primeira pessoa do singular do pretérito perfeito regular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu aprendi a lição.
+      - Eu entendi a pergunta.
+      near_misses:
+      - Ela respondeu ontem.
+      - Eu estudei ontem.
+      - Eu ouvi a pergunta.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-er:+i>
+  - id: perfeito-er3s
+    text: <radical de verbo em -er>-eu
+    sense: terceira pessoa do singular do pretérito perfeito regular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - A gente aprendeu muito.
+      - Ela recebeu o pacote.
+      near_misses:
+      - Eu entendi a pergunta.
+      - Ela trabalhou em casa.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-er:+eu>
+  - id: perfeito-er1p
+    text: <radical de verbo em -er>-emos
+    sense: primeira pessoa do plural do pretérito perfeito regular em contexto marcado por uma referência explícita ao passado
+    pattern:
+      any_of:
+      - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> cal; cal -[case]-> p; cal -[amod]-> last; p < cal; cal < last; last.Gender == cal.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> unit; unit -[case]-> p; unit -[amod]-> last; p < unit; unit < last; last.Gender == unit.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl|nsubj]-> unit; unit -[det]-> det; unit -[amod]-> last; v -[nsubj]-> subj; det < unit; unit < last; last << subj; subj < v; det.Gender == unit.Gender; last.Gender == unit.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós perdemos a chave ontem.
+      - Ontem nós escrevemos muito.
+      - Nós comemos feijão no almoço de ontem.
+      - Na semana passada nós vendemos o carro.
+      - No sábado passado nós vendemos o carro.
+      - A semana passada nós vendemos a moto.
+      near_misses:
+      - Ela aprendeu a lição.
+      - Nós bebemos café todo dia.
+      - Nós estudamos português.
+      - Nós aprendemos aqui.
+      - Nós dividimos o trabalho.
+      - Hoje vendemos as sobras do almoço de ontem.
+      - Nós vendemos jornais no centro.
+      - Na próxima semana nós vendemos o carro.
+      - Todo sábado nós vendemos o carro.
+      - A semana que vem nós vendemos a moto.
+      - O ano passado eles vendemos a moto.
+    v: <VERB, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-er:+emos>
+    t: <ADV, surface=ontem|anteontem>
+    ob: <NOUN>
+    p: <ADP, surface=no|na>
+    d: de
+    cal: <NOUN, closed_class=weekday>
+    unit: <NOUN, lemma=semana|mês|ano|trimestre|semestre>
+    last: <ADJ, lemma=passado, Number=Sing>
+    det: <DET, Definite=Def, Number=Sing>
+    subj: <PRON, surface=nós, Number=Plur>
+  - id: perfeito-er3p
+    text: <radical de verbo em -er>-eram
+    sense: terceira pessoa do plural do pretérito perfeito regular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles responderam hoje.
+      - Eles aprenderam muito.
+      near_misses:
+      - Ela respondeu ontem.
+      - Eles abriram a escola.
+      - Eles vão receber o áudio.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-er:+eram>
+- name: Narrar ações concluídas com verbos em ir
+  kind: skill
+  skill:
+    type: morphology
+    name: Narrar ações concluídas com verbos em ir
+  concepts:
+  - id: perfeito-ir1s
+    text: <radical de verbo em -ir>-i
+    sense: primeira pessoa do singular do pretérito perfeito regular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu ouvi a mensagem.
+      - Eu decidi ontem.
+      near_misses:
+      - Ela ouviu a mensagem.
+      - Eu escrevi ontem.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+i>
+  - id: passado-air
+    text: <radical de verbo em -air>-aí
+    sense: acentuar o i na primeira pessoa do singular do pretérito perfeito de verbos em -air
+    pattern: v; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu saí de casa cedo.
+      - Eu caí na rua.
+      - Saí do trabalho às seis.
+      near_misses:
+      - Ele saiu ontem.
+      - A loja abre aí.
+      - Eu abri a loja.
+      - Ele saí de casa.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-air:+aí>
+  - id: perfeito-ir3s
+    text: <radical de verbo em -ir>-iu
+    sense: terceira pessoa do singular do pretérito perfeito regular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - A Lia ouviu a aula.
+      - Ela abriu a loja.
+      near_misses:
+      - A gente recebeu o áudio.
+      - Eu ouvi a mensagem.
+      - Ela viu o médico ontem.
+    v: <VERB, lemma!=vir, VerbForm=Fin, form_from_lemma=-ir:+iu>
+  - id: perfeito-ir1p
+    text: <radical de verbo em -ir>-imos
+    sense: primeira pessoa do plural do pretérito perfeito regular em contexto marcado por uma referência explícita ao passado
+    pattern:
+      any_of:
+      - v -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj]-> ob; ob -[advmod]-> t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> ob; ob -[case]-> p; ob -[advmod]-> t; t -[case]-> d; p < ob; ob < d; d < t; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> cal; cal -[case]-> p; cal -[amod]-> last; p < cal; cal < last; last.Gender == cal.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl]-> unit; unit -[case]-> p; unit -[amod]-> last; p < unit; unit < last; last.Gender == unit.Gender; ! v -[nsubj]-> <PRON, surface=eles|elas|vocês|ele|ela|você|eu|tu>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obl|nsubj]-> unit; unit -[det]-> det; unit -[amod]-> last; v -[nsubj]-> subj; det < unit; unit < last; last << subj; subj < v; det.Gender == unit.Gender; last.Gender == unit.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - Ontem nós dividimos a conta.
+      - Ontem nós pedimos o livro.
+      - Na semana passada nós dividimos a despesa.
+      - No sábado passado nós dividimos a despesa.
+      - A semana passada nós abrimos a loja.
+      near_misses:
+      - Eu decidi hoje.
+      - Nós dividimos a conta todo dia.
+      - Nós estudamos português.
+      - Nós aprendemos aqui.
+      - Nós dividimos o trabalho.
+      - Ontem vimos uma peça.
+      - Nós vimos de longe.
+      - Na próxima semana nós dividimos a despesa.
+      - Todo sábado nós dividimos a despesa.
+      - A semana que vem nós abrimos a loja.
+      - O ano passado eles abrimos a loja.
+    v: <VERB, lemma!=vir, VerbForm=Fin, Number=Plur, Person=1, form_from_lemma=-ir:+imos>
+    t: <ADV, surface=ontem|anteontem>
+    ob: <NOUN>
+    p: <ADP, surface=no|na>
+    d: de
+    cal: <NOUN, closed_class=weekday>
+    unit: <NOUN, lemma=semana|mês|ano|trimestre|semestre>
+    last: <ADJ, lemma=passado, Number=Sing>
+    det: <DET, Definite=Def, Number=Sing>
+    subj: <PRON, surface=nós, Number=Plur>
+  - id: perfeito-ir3p
+    text: <radical de verbo em -ir>-iram
+    sense: terceira pessoa do plural do pretérito perfeito em -iram, com í tônico em formas como saíram e construíram
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles ouviram as duas perguntas.
+      - Eles partiram ontem.
+      - As alunas saíram cedo.
+      - Eles construíram uma casa.
+      near_misses:
+      - Ela abriu a escola.
+      - Eles receberam a mensagem.
+      - Eles saíam da escola.
+      - Ele saiu ontem.
+      - Elas tinham saído.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+iram|-air:+aíram|-uir:+uíram>
+- name: Manter o som da consoante antes de ei
+  kind: skill
+  skill:
+    type: morphology
+    name: Manter o som da consoante antes de ei
+  concepts:
+  - id: passado-gar
+    text: <verbo em -gar> em -guei
+    sense: usar gu antes de ei na primeira pessoa do singular de verbos como chegar e pagar
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu cheguei cedo.
+      - Eu paguei no Pix.
+      near_misses:
+      - Eu chego cedo.
+      - Eu falei com ele.
+      - Eu consegui entrar.
+      - Ela pagou a conta.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-gar:+guei>
+  - id: passado-car
+    text: <verbo em -car> em -quei
+    sense: usar qu antes de ei na primeira pessoa do singular de verbos como ficar e marcar
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu fiquei em casa.
+      - Eu marquei uma consulta.
+      near_misses:
+      - Eu fico aqui.
+      - Eu paguei no Pix.
+      - Ela ficou em casa.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-car:+quei>
+  - id: passado-car-cedilha
+    text: <verbo em -çar> em -cei
+    sense: usar c sem cedilha antes de ei na primeira pessoa do singular de verbos como começar e dançar
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu comecei ontem.
+      - Eu dancei no sábado.
+      near_misses:
+      - Eu começo hoje.
+      - Eu passei por lá.
+      - Ela dançou ontem.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-çar:+cei>
+- name: Conjugar fazer no pretérito perfeito
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar fazer no pretérito perfeito
+  concepts:
+  - id: fiz
+    text: fiz
+    sense: forma de fazer na primeira pessoa do singular no pretérito perfeito
+  - id: fez
+    text: fez
+    sense: forma de fazer para você ou outro sujeito singular no pretérito perfeito
+  - id: fizemos
+    text: fizemos
+    sense: forma de fazer para nós no pretérito perfeito
+  - id: fizeram
+    text: fizeram
+    sense: forma de fazer para vocês ou várias pessoas no pretérito perfeito
+- name: Conjugar ter no pretérito perfeito
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar ter no pretérito perfeito
+  concepts:
+  - id: tive
+    text: tive
+    sense: forma de ter na primeira pessoa do singular no pretérito perfeito
+  - id: teve
+    text: teve
+    sense: forma de ter para você, ele, ela ou a gente no pretérito perfeito
+  - id: tivemos
+    text: tivemos
+    sense: forma de ter para nós no pretérito perfeito
+  - id: tiveram
+    text: tiveram
+    sense: forma de ter para vocês ou várias pessoas no pretérito perfeito
+- name: Conjugar dizer e trazer no pretérito perfeito
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar dizer e trazer no pretérito perfeito
+  concepts:
+  - id: disse
+    text: disse
+    sense: primeira ou terceira pessoa do singular para relatar uma fala
+  - id: disseram
+    text: disseram
+    sense: forma de dizer para várias pessoas no passado, inclusive para transmitir informação sem identificar quem falou
+  - id: trouxe
+    text: trouxe
+    sense: forma de trazer na primeira e na terceira pessoa do singular no pretérito perfeito
+  - id: trouxeram
+    text: trouxeram
+    sense: forma de trazer para vocês ou outras pessoas no pretérito perfeito
+- name: Marcar ações habituais ou em curso com ava
+  kind: skill
+  skill:
+    type: morphology
+    name: Marcar ações habituais ou em curso com ava
+  concepts:
+  - id: fundo-ar
+    text: <radical de verbo em -ar>-ava
+    sense: pretérito imperfeito regular do singular na primeira ou terceira pessoa
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu trabalhava lá.
+      - Eu estudava em casa.
+      near_misses:
+      - Eu estudei em Recife.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+ava>
+  - id: fundo-ar3p
+    text: <radical de verbo em -ar>-avam
+    sense: pretérito imperfeito regular na terceira pessoa do plural
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles trabalhavam juntos.
+      - Elas estudavam aqui.
+      near_misses:
+      - Eu trabalhava aqui.
+      - Eles trabalharam juntos.
+      - Eles estudam aqui.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ar:+avam>
+- name: Marcar ações habituais ou em curso com ia
+  kind: skill
+  skill:
+    type: morphology
+    name: Marcar ações habituais ou em curso com ia
+  concepts:
+  - id: fundo-er
+    text: <radical de verbo em -er>-ia
+    sense: pretérito imperfeito regular de verbos em -er na primeira ou terceira pessoa do singular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Ele vivia aqui.
+      - Ela escrevia cartas.
+      near_misses:
+      - Ela escreveu cartas.
+      - Eu trabalhava aqui.
+      - Ele tinha uma loja.
+      - Queria um café, por favor.
+    v: <VERB, VerbForm=Fin, lemma!=ter|querer|haver|poder|dever, form_from_lemma=-er:+ia>
+  - id: fundo-er3p
+    text: <radical de verbo em -er>-iam
+    sense: pretérito imperfeito regular de verbos em -er na terceira pessoa do plural
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles vendiam livros.
+      - Elas comiam aqui.
+      near_misses:
+      - Ela vendia livros.
+      - Elas comeram aqui.
+      - Eles tinham tempo.
+    v: <VERB, VerbForm=Fin, lemma!=ter|querer|haver|poder|dever, form_from_lemma=-er:+iam>
+  - id: fundo-ir
+    text: <radical de verbo em -ir>-ia
+    sense: pretérito imperfeito regular de verbos em -ir na primeira ou terceira pessoa do singular
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Ela permitia a entrada.
+      - Ele conseguia ler.
+      - Eu saía de manhã.
+      near_misses:
+      - Ele conseguiu ler.
+      - Ela vendia livros.
+      - Eu trabalhava aqui.
+      - Eu saí de manhã.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+ia|-air:+aía|-uir:+uía>
+  - id: fundo-ir3p
+    text: <radical de verbo em -ir>-iam
+    sense: pretérito imperfeito regular de verbos em -ir na terceira pessoa do plural
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles conseguiam estudar.
+      - As aulas existiam antes.
+      - Eles saíam às cinco.
+      near_misses:
+      - Ele conseguia ler.
+      - Eles conseguiram estudar.
+      - Elas vendiam livros.
+      - Eles saíram às cinco.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-ir:+iam|-air:+aíam|-uir:+uíam>
+- name: Descrever pessoas ou coisas no passado com ser
+  kind: skill
+  skill:
+    type: morphology
+    name: Descrever pessoas ou coisas no passado com ser
+  concepts:
+  - id: era
+    text: era
+    sense: forma de ser na primeira e na terceira pessoa do singular na descrição de uma situação passada
+  - id: eram
+    text: eram
+    sense: forma de ser para vocês, eles ou elas na descrição de uma situação passada
+- name: Descrever circunstâncias no passado com estar
+  kind: skill
+  skill:
+    type: morphology
+    name: Descrever circunstâncias no passado com estar
+  concepts:
+  - id: estava
+    text: estava
+    sense: forma de estar na primeira e na terceira pessoa do singular no imperfeito
+  - id: estavam
+    text: estavam
+    sense: forma de estar para vocês, eles ou elas no imperfeito
+- name: Falar do que se tinha
+  kind: skill
+  skill:
+    type: morphology
+    name: Falar do que se tinha
+  concepts:
+  - id: tinha
+    text: tinha
+    sense: forma de ter na primeira e na terceira pessoa do singular no imperfeito
+  - id: tinham
+    text: tinham
+    sense: forma de ter para vocês, eles ou elas no imperfeito
+- name: Flexionar ir no pretérito imperfeito
+  kind: skill
+  skill:
+    type: morphology
+    name: Flexionar ir no pretérito imperfeito
+  concepts:
+  - id: ia
+    text: ia
+    sense: forma de ir na primeira e na terceira pessoa do singular no imperfeito
+  - id: iam
+    text: iam
+    sense: forma de ir para vocês, eles ou elas no imperfeito
+- name: Formar o particípio regular
+  kind: skill
+  skill:
+    type: morphology
+    name: Formar o particípio regular
+  concepts:
+  - id: part-ar
+    text: <radical de verbo em -ar>-ado
+    sense: formar o particípio regular dos verbos em ar sem concordar com o sujeito nem com o objeto depois de ter
+    pattern: v -[aux]-> a; a < v
+    practice:
+    - v
+    examples:
+      matches:
+      - Ela já tinha comprado uma passagem.
+      - Eles tinham chegado cedo.
+      near_misses:
+      - Ela comprou a passagem.
+      - A loja estava fechada.
+      - Ele tinha perdido o voo.
+      - Elas tinham viajadas de manhã.
+      - Elas tinham feito uma reserva.
+    a: <AUX, lemma=ter>
+    v: <VERB, VerbForm=Part, form_from_lemma=-ar:+ado>
+  - id: part-er
+    text: <radical de verbo em -er>-ido
+    sense: trocar er por ido no particípio regular usado com ter
+    pattern: v -[aux]-> a; a < v
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós tínhamos perdido o voo.
+      - Elas já tinham recebido a carta.
+      near_misses:
+      - Elas venderam o carro.
+      - Ele já tinha dito isso.
+      - Ele tinha pedido o almoço.
+      - A casa foi vendida.
+      - Nós tínhamos comprado a casa.
+    a: <AUX, lemma=ter>
+    v: <VERB, VerbForm=Part, form_from_lemma=-er:+ido>
+  - id: part-ir
+    text: <radical de verbo em -ir>-ido
+    sense: trocar ir por ido no particípio de verbos regulares sem hiato depois de ter
+    pattern: v -[aux]-> a; a < v
+    practice:
+    - v
+    examples:
+      matches:
+      - A gente já tinha pedido o dinheiro.
+      - Ele já tinha dormido.
+      near_misses:
+      - Ele já tinha saído.
+      - Ela tinha aberto a porta.
+      - Já tinha perdido o voo.
+      - Elas tinham comprado a casa.
+      - Eu pedi o almoço.
+    a: <AUX, lemma=ter>
+    v: <VERB, VerbForm=Part, form_from_lemma=-ir:+ido>
+- name: Empregar particípios irregulares com ter
+  kind: skill
+  skill:
+    type: morphology
+    name: Empregar particípios irregulares com ter
+  concepts:
+  - id: part-feito
+    text: ter + feito
+    sense: usar feito como particípio de fazer sem mudar a terminação depois de ter
+    pattern:
+      any_of:
+      - v -[aux]-> a; a < v
+      - a -[xcomp]-> v; a < v
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu já tinha feito o pedido.
+      - Elas tinham feito duas reservas.
+      near_misses:
+      - O pedido foi feito.
+      - A ponte é feita de ferro.
+      - Nós fizemos duas reservas.
+      - Eu tinha fazido o pedido.
+      - Ela tinha feita uma reserva.
+    a: <AUX|VERB, lemma=ter>
+    v: <VERB, VerbForm=Part, surface=feito>
+  - id: part-visto
+    text: ter + visto
+    sense: usar visto como particípio de ver depois de ter distinguindo a forma verbal do documento para viajar
+    pattern:
+      any_of:
+      - v -[aux]-> a; a < v
+      - a -[xcomp]-> v; a < v
+      - z -[aux]-> a; a < z
+    practice:
+    - v
+    - z
+    examples:
+      matches:
+      - Eles tinham visto o aviso.
+      - Eu já tinha visto o filme.
+      near_misses:
+      - Eu tinha o visto.
+      - Eu preciso de um visto.
+      - Ele viu o aviso.
+      - Ela foi vista ontem.
+      - Ela tinha vido a mensagem.
+    a: <AUX|VERB, lemma=ter>
+    v: <VERB, VerbForm=Part, surface=visto>
+    z: <VERB, lemma=ver, surface=visto>
+  - id: part-dito
+    text: ter + dito
+    sense: usar dito como particípio de dizer com ter ao recuperar uma fala anterior
+    pattern:
+      any_of:
+      - v -[aux]-> a; a < v
+      - a -[xcomp]-> v; a < v
+    practice:
+    - v
+    examples:
+      matches:
+      - A gente tinha dito a verdade.
+      - Ela já tinha dito isso.
+      near_misses:
+      - Ele tinha falado comigo.
+      - Eles disseram isso.
+      - Ele tinha dizido isso.
+      - Isso foi dito ontem.
+    a: <AUX|VERB, lemma=ter>
+    v: <VERB, VerbForm=Part, surface=dito>
+- name: Conjugar verbos regulares no futuro do subjuntivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar verbos regulares no futuro do subjuntivo
+  concepts:
+  - id: fut-ar
+    text: <verbo em -ar> depois de se ou quando
+    sense: usar a forma igual ao infinitivo regular em ar numa oração de condição ou tempo futuro com sujeito no singular
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>; ! v -[aux]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Se você chegar antes, pode entrar.
+      - Quando a aula terminar, eu vou pra casa.
+      near_misses:
+      - Vou chegar amanhã.
+      - Para eu chegar, me ajude.
+      - Quando eu cheguei, ela saiu.
+      - Se eu fazer isso, eu ligo.
+      - Se eu fizer a reserva, eu ligo.
+      - Quando você vai chegar?
+      - É bom se lembrar da nossa amizade.
+      - Quando vamos assar o bolo?
+      - Quando você vai se mudar?
+    v: <VERB, Mood=Sub, future_stem=regular, form_from_lemma=-ar:+ar>
+    q: <ADV|SCONJ, surface=quando|se>
+  - id: fut-er
+    text: <verbo em -er> depois de se ou quando
+    sense: usar a forma igual ao infinitivo regular em er numa oração de condição ou tempo futuro com sujeito no singular
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>; ! v -[aux]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eu perder o voo, vou avisar.
+      - Quando eu receber o convite, eu te aviso.
+      near_misses:
+      - Vou receber amanhã.
+      - Para eu receber, me ajude.
+      - Quando eu cheguei, ela saiu.
+      - Se eu fazer isso, eu ligo.
+      - Se eu vir o ônibus, eu aviso.
+      - Quando você vai receber a resposta?
+      - Você quer se esconder?
+    v: <VERB, Mood=Sub, future_stem=regular, form_from_lemma=-er:+er>
+    q: <ADV|SCONJ, surface=quando|se>
+  - id: fut-ir
+    text: <verbo em -ir> depois de se ou quando
+    sense: usar a forma igual ao infinitivo regular em ir numa oração de condição ou tempo futuro com sujeito no singular
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>; ! v -[aux]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eu conseguir, eu ligo.
+      - Quando ele sair, eu fecho a porta.
+      near_misses:
+      - Vou abrir amanhã.
+      - Para eu abrir, me ajude.
+      - Quando eu cheguei, ela saiu.
+      - Se eu fazer isso, eu ligo.
+      - Se ela vier, eu vou.
+      - Quando ele vai sair?
+      - Preciso me despedir.
+    v: <VERB, Mood=Sub, future_stem=regular, form_from_lemma=-ir:+ir>
+    q: <ADV|SCONJ, surface=quando|se>
+  - id: fut-nos
+    text: <infinitivo regular>-mos com nós
+    sense: acrescentar mos ao infinitivo regular para nós numa condição ou referência futura
+    pattern: v -[mark|advmod]-> q; v -[nsubj]-> n; q < n; n < v; ! v -[aux]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Se nós chegarmos antes, vamos esperar aqui.
+      - Quando nós terminarmos, vamos ligar.
+      near_misses:
+      - É melhor nós chegarmos cedo.
+      - Se eles chegarem, eu ligo.
+      - Se nós chegar cedo, eu ligo.
+      - Quando nós chegamos, ela saiu.
+      - Quando nós vermos o preço, vamos decidir.
+      - Quando nós fazermos o curso, vamos viajar.
+    q: <ADV|SCONJ, surface=quando|se>
+    n: nós
+    v: <VERB, Mood=Sub, future_stem=regular, form_from_lemma=-ar:+armos|-er:+ermos|-ir:+irmos>
+  - id: fut-voces
+    text: <infinitivo regular>-em com um sujeito na terceira pessoa do plural
+    sense: acrescentar em ao infinitivo regular para indicar uma condição ou ação futura com o sujeito na terceira pessoa do plural
+    pattern:
+      any_of:
+      - v -[mark|advmod]-> q; v -[nsubj]-> n; q < n; n < v; ! v -[aux]-> _
+      - v -[mark|advmod]-> q; v -[nsubj]-> s; q << s; s << v; ! v -[aux]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Se vocês chegarem antes, podem entrar.
+      - Se eles decidirem hoje, eu compro as entradas.
+      - Quando vocês saírem, me avisem.
+      - Quando eles lerem a carta, eu explico.
+      - Se os alunos chegarem cedo, vou abrir a sala.
+      near_misses:
+      - Vou esperar vocês chegarem.
+      - Se eles chegar, eu vou.
+      - Se tiverem tempo, podem vir.
+      - Quando vocês chegaram, a loja fechou.
+      - Quando eles fazerem a entrega, eu pago.
+      - Quando eles verem o preço, vão desistir.
+      - Se eles sairem, eu aviso.
+      - Para eles fazerem isso, vou ajudar.
+      - Se vocês virem a Bia, avisem.
+      - Se a turma chegarem cedo, eu aviso.
+    q: <ADV|SCONJ, surface=quando|se>
+    n: <PRON, surface=vocês|eles|elas>
+    v: <VERB, Mood=Sub, future_stem=regular, form_regex!=/.*(?:a|[^gq]u)irem/, form_from_lemma=-ar:+arem|-er:+erem|-ir:+irem|-air:+aírem|-uir:+uírem>
+    s: <NOUN, Number=Plur>
+- name: Usar radicais irregulares no futuro do subjuntivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Usar radicais irregulares no futuro do subjuntivo
+  concepts:
+  - id: der
+    text: der <em condição ou referência futura>
+    sense: escolher der para falar de tempo disponível ou de um resultado ainda incerto no futuro
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se der tempo, eu passo aí.
+      - Se der certo, a gente viaja.
+      - Eu ligo se der tempo.
+      near_misses:
+      - Se dá tempo, eu passo aí.
+      - Quando deu tempo, a gente foi.
+      - Se dar tempo, eu ligo.
+      - Vou dar um livro.
+      - Se elas der um aviso, nós iremos.
+      - Vou ver se deram certo.
+    v: <VERB, lemma=dar, Number!=Plur, surface=der>
+    q: <SCONJ|ADV, surface=quando|se|enquanto|assim|depois>
+  - id: puder
+    text: puder <em condição ou referência futura>
+    sense: usar puder com eu, você ou outra pessoa para indicar uma condição ou um momento futuro com poder
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se puder, eu vou.
+      - Quando eu puder, vou visitar a cidade.
+      near_misses:
+      - Se posso, eu vou.
+      - Ela pode visitar a cidade.
+      - Se ela poder, eu vou.
+      - Se vocês puderem, eu vou.
+    v: <VERB, lemma=poder, Number=Sing, surface=puder>
+    q: <SCONJ|ADV, surface=quando|se|enquanto|assim|depois>
+  - id: tiver
+    text: tiver <em condição ou referência futura>
+    sense: usar tiver com eu, você ou outra pessoa para indicar uma condição ou um momento futuro com ter
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eu tiver tempo, eu passo aí.
+      - Quando você tiver tempo, me liga.
+      near_misses:
+      - Eu tenho tempo.
+      - Se eu ter dinheiro, eu pago.
+      - Quando eu tinha tempo, eu viajava.
+      - Se eles tiverem tempo, podem vir.
+      - Se eu estiver em casa, eu vou.
+    v: <VERB, lemma=ter, Number=Sing, surface=tiver>
+    q: <SCONJ|ADV, surface=quando|se|enquanto|assim|depois>
+  - id: fizer
+    text: fizer <em condição ou referência futura>
+    sense: usar fizer com eu, você ou outra pessoa para indicar uma condição ou um momento futuro com fazer
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eu fizer a reserva, eu ligo.
+      - Quando eu fizer aniversário, vou dar uma festa.
+      near_misses:
+      - Se eu fazer a reserva, eu aviso.
+      - Quando eu fiz a reserva, eu liguei.
+      - Vou fazer a compra.
+      - Se você fizerem a reserva, eu aviso.
+    v: <VERB, lemma=fazer, Number=Sing, surface=fizer>
+    q: <SCONJ|ADV, surface=quando|se|enquanto|assim|depois>
+  - id: quiser
+    text: quiser <em condição ou referência futura>
+    sense: usar quiser com eu, você ou outra pessoa para indicar uma condição ou um momento futuro com querer
+    pattern: v -[mark|advmod]-> q; q << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se ele quiser, pode vir.
+      - Quando você quiser, eu passo aí.
+      near_misses:
+      - Se ele querer, pode vir.
+      - Ele quis sair.
+      - Quando ele quer, ele vem.
+      - Se eles quiserem, podem sair.
+    v: <VERB, lemma=querer, Number=Sing, surface=quiser>
+    q: <SCONJ|ADV, surface=quando|se|enquanto|assim|depois>
+  - id: estiver
+    text: estiver <estado ou lugar>
+    sense: usar estiver com sujeito no singular ao condicionar uma decisão a uma localização ou estado futuro
+    pattern:
+      any_of:
+      - n -[mark|advmod]-> q; n -[cop]-> v; q << v; v << n; ! n -[nsubj]-> <PRON|NOUN, Number=Plur>
+      - e -[mark|advmod]-> q; e -[obl]-> l; l -[case]-> p; q << e; e << l; ! e -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! e -[aux]-> _
+    practice:
+    - v
+    - e
+    examples:
+      matches:
+      - Se a sala estiver livre, eu aviso.
+      - Quando a gente estiver lá, eu aviso.
+      - Quando você estiver em casa, me liga.
+      - Se eu estiver no trabalho, não vou atender.
+      near_misses:
+      - Se ela tiver tempo, eu vou.
+      - Se ele estar em casa, eu vou.
+      - Ele está em casa.
+      - Se eles estiverem lá, eu ligo.
+      - Se as lojas estiver aberta, eu vou.
+      - Se eles estiver em casa, eu ligo.
+      - Ele deve estar em casa.
+      - Se você estiver trabalhando, eu espero.
+    n: <ADJ|NOUN|ADV|PROPN>
+    v: <AUX, lemma=estar, surface=estiver>
+    q: <ADV|SCONJ, surface=quando|se|enquanto>
+    e: <VERB, lemma=estar, surface=estiver>
+    l: <NOUN|PROPN|PRON>
+    p: <ADP, surface=em|no|na|nos|nas>
+- name: Distinguir ser e ir no futuro do subjuntivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Distinguir ser e ir no futuro do subjuntivo
+  concepts:
+  - id: for-ir
+    text: for a <destino>
+    sense: usar for como forma de ir com um destino depois de se ou quando
+    pattern: v -[mark|advmod]-> q; v -[obl]-> n; n -[case]-> p; q << v; v < p; p << n; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Quando a gente for ao centro, eu te mostro.
+      - Se você for à feira, compre frutas.
+      near_misses:
+      - Se for à tarde, eu posso ir.
+      - Se for à vista, eu pago.
+      - Se eu for a diretora, vou ajudar.
+      - Se for preciso, eu ligo.
+      - Se eu ir ao centro, eu aviso.
+      - Vou ao centro.
+      - Quando ele foi ao mercado, eu liguei.
+    v: <VERB, lemma=ir, surface=for>
+    q: <ADV|SCONJ, surface=quando|se>
+    p: <ADP, surface=ao|aos|à|às|pra|pro|pras|pros|para>
+    n: <NOUN|PROPN, lemma!=manhã|noite|tarde|madrugada|hora|vista|fim>
+  - id: for-ser
+    text: se for <qualidade ou necessidade>
+    sense: usar for como forma de ser para uma situação que ainda pode se verificar
+    pattern: n -[mark]-> q; n -[cop]-> v; q << v; v < n; ! n -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se for preciso, eu ligo.
+      - Se for possível, eu volto cedo.
+      near_misses:
+      - Quando eu for ao centro, eu ligo.
+      - Se for ao mercado, compre frutas.
+      - Se é possível, eu vou.
+      - Se eu fosse você, eu ligaria.
+    n: <ADJ>
+    v: <AUX, lemma=ser, surface=for>
+    q: se
+- name: Conjugar verbos regulares no presente do subjuntivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar verbos regulares no presente do subjuntivo
+  concepts:
+  - id: sub-ar
+    text: <radical de verbo em -ar>-e no presente do subjuntivo
+    sense: usar a terminação e em formas regulares do singular do presente do subjuntivo depois de que, embora, caso ou talvez
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[advmod]-> d; d << v; v -[nsubj]-> s; d << s; s << v; s.Number == v.Number
+      - v -[advmod]-> d; d < v; ! v -[nsubj]-> _
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Quero que você volte.
+      - Eu quero que ela fale comigo.
+      - Espero que ela volte.
+      - Talvez ele volte hoje.
+      - Caso ela volte tarde, eu aviso.
+      near_misses:
+      - Você volta amanhã.
+      - Quero que ela leva o livro.
+      - Volte aqui!
+      - Quero que vocês volte.
+      - Quero que você receba o livro.
+      - Espero que ela chegue.
+      - Por favor, fale com a Ana.
+      - Não fale com ele.
+      - Agora fale com ela.
+      - Caso ela volta tarde, eu aviso.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, form_from_lemma=-ar:+e>
+    s: <NOUN|PROPN|PRON>
+    d: talvez
+    link: para
+  - id: sub-er
+    text: <sujeito> <radical de verbo em -er>-a no presente do subjuntivo
+    sense: usar a terminação a com sujeito no singular depois de que, embora ou caso para um verbo regular em er
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Quero que você escreva o nome.
+      - Quero que ela receba a carta.
+      near_misses:
+      - Eu quero escrever.
+      - Quero que você escreve.
+      - Escreva seu nome!
+      - Quero que vocês escreva.
+      - Quero que ela diga o nome.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, form_from_lemma=-er:+a>
+    s: <NOUN|PROPN|PRON>
+    link: para
+  - id: sub-ir
+    text: <sujeito> <radical de verbo em -ir>-a no presente do subjuntivo
+    sense: usar a terminação a com sujeito no singular depois de que, embora ou caso para um verbo regular em ir
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Quero que você divida a conta.
+      - Quero que ela decida hoje.
+      near_misses:
+      - Ela divide a conta.
+      - Quero que ela decide.
+      - Abra a porta!
+      - Quero que elas divida.
+      - Quero que você durma cedo.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, form_from_lemma=-ir:+a>
+    s: <NOUN|PROPN|PRON>
+    link: para
+  - id: sub-ar-pl
+    text: <sujeito> <radical de verbo em -ar>-em no presente do subjuntivo
+    sense: usar a terminação em com sujeito na terceira pessoa do plural depois de que, embora ou caso para um verbo regular em ar
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Quero que eles voltem cedo.
+      - Espero que vocês falem com a médica.
+      - Peço que vocês esperem aqui.
+      near_misses:
+      - Voltem amanhã!
+      - Quero que eles voltam cedo.
+      - Espero que ela voltem.
+      - Espero que ela volte.
+      - Espero que vocês falarão alto amanhã.
+      - Eles esperam que eu volte amanhã.
+      - Espero que vocês recebam o recado.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB, VerbForm=Fin, Tense=Pres, Mood=Sub, Person=3, Number=Plur, form_from_lemma=-ar:+em>
+    s: <NOUN|PROPN|PRON>
+    link: para
+- name: Flexionar verbos frequentes no presente do subjuntivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Flexionar verbos frequentes no presente do subjuntivo
+  concepts:
+  - id: seja
+    text: <sujeito> seja no presente do subjuntivo
+    sense: empregar seja para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de ser
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - h -[cop]-> v; h -[mark]-> q; h -[nsubj]-> s; q << s; s << v; v << h; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Espero que ela seja feliz.
+      - Quero que você seja o primeiro.
+      - Embora o curso seja caro, quero continuar.
+      near_misses:
+      - Seja pontual!
+      - Ele é o primeiro.
+      - Espero que elas seja felizes.
+      - Se ela for a primeira, eu aviso.
+      - Espero que ele esteja bem.
+      - Embora os cursos seja caros, eu quero continuar.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=ser, surface=seja>
+    s: <NOUN|PROPN|PRON>
+    h: <NOUN|ADJ|PROPN|ADV|PRON>
+    link: para
+  - id: esteja
+    text: <sujeito> esteja no presente do subjuntivo
+    sense: empregar esteja para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de estar
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - h -[cop]-> v; h -[mark]-> q; h -[nsubj]-> s; q << s; s << v; v << h; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Espero que você esteja bem.
+      - Quero que ela esteja em casa.
+      near_misses:
+      - Ela está feliz.
+      - Quero que elas esteja aqui.
+      - Se ela estiver bem, eu vou.
+      - Esteja aqui às oito.
+      - Espero que ele seja feliz.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=estar, surface=esteja>
+    s: <NOUN|PROPN|PRON>
+    h: <NOUN|ADJ|PROPN|ADV|PRON>
+    link: para
+  - id: tenha
+    text: <sujeito> tenha no presente do subjuntivo
+    sense: empregar tenha para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de ter
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - h -[aux]-> v; h -[mark]-> q; h -[nsubj]-> s; q << s; s << v; v < h; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Espero que você tenha tempo.
+      - Quero que ela tenha uma chance.
+      - Embora ela tenha tempo, prefere ficar em casa.
+      - Caso o Pedro tenha dúvidas, pode ligar.
+      - Espero que ela tenha recebido o convite.
+      - Embora a loja tenha fila, vale a pena entrar.
+      near_misses:
+      - Tenha calma!
+      - Espero que ela tem tempo.
+      - Quero que eles tenha tempo.
+      - Se ela tiver tempo, eu vou.
+      - Embora elas tenha tempo, preferem ficar em casa.
+      - Caso ele tem dúvidas, eu explico.
+      - Espero que elas tenha recebido o convite.
+      - Embora as lojas tenha fila, vale a pena entrar.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=ter, surface=tenha>
+    s: <NOUN|PROPN|PRON>
+    link: para
+    h: <VERB|NOUN|ADJ>
+  - id: possa
+    text: <sujeito> possa no presente do subjuntivo
+    sense: empregar possa para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de poder
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[xcomp]-> i; i -[mark]-> q; v -[nsubj]-> s; q << s; s << v; v < i; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Espero que ele possa vir.
+      - Quero que você possa estudar.
+      near_misses:
+      - Ela pode ir.
+      - Espero que eles possa ir.
+      - Se eu puder, eu vou.
+      - Eu poderia ir.
+      - Que horas você pode vir?
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=poder, surface=possa>
+    s: <NOUN|PROPN|PRON>
+    i: <VERB, VerbForm=Inf>
+    link: para
+  - id: venha
+    text: <sujeito> venha no presente do subjuntivo
+    sense: empregar venha para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de vir
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - i -[aux]-> v; i -[mark]-> q; i -[nsubj]-> s; q << s; s << v; v < i; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu quero que você venha.
+      - Espero que você venha.
+      - Quero que você venha trabalhar aqui.
+      near_misses:
+      - Venha cedo!
+      - Você vem amanhã.
+      - Se você vier, eu ligo.
+      - Quero que eles venha.
+      - Quero que vocês venham cedo.
+      - Quero que eles venha falar comigo.
+      - Quero que ele vem conhecer a cidade.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=vir, surface=venha>
+    s: <NOUN|PROPN|PRON>
+    link: para
+    i: <VERB, VerbForm=Inf>
+  - id: faca-sub
+    text: <sujeito> faça no presente do subjuntivo
+    sense: empregar faça para um sujeito no singular depois de que, embora ou caso no presente do subjuntivo de fazer
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Quero que ele faça a reserva.
+      - Espero que ela faça o curso.
+      near_misses:
+      - Faça uma pausa!
+      - Ela faz a reserva.
+      - Se ela fizer a reserva, eu vou.
+      - Quero que elas faça o curso.
+      - Espero que ele faz o curso.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB|AUX, Tense=Pres, Mood=Sub, Number=Sing, lemma=fazer, surface=faça>
+    s: <NOUN|PROPN|PRON>
+    link: para
+  - id: saiba-sub
+    text: <sujeito> saiba no presente do subjuntivo
+    sense: empregar saiba de saber no presente do subjuntivo depois de que, embora ou caso com um sujeito no singular
+    pattern:
+      any_of:
+      - v -[mark]-> q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; q << v; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Quero que você saiba a verdade.
+      - Espero que ele saiba o endereço.
+      - Vou mandar o endereço para que ela saiba onde descer.
+      near_misses:
+      - Você sabe a hora?
+      - Saiba mais.
+      - Espero que ele sabe o endereço.
+      - Quero que eles saibam a verdade.
+      - Quero que elas saiba a verdade.
+      - Vou telefonar para que ela sabe o endereço.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB, VerbForm=Fin, Tense=Pres, Mood=Sub, Number=Sing, lemma=saber, surface=saiba>
+    s: <NOUN|PROPN|PRON>
+    link: para
+  - id: diga-sub
+    text: <sujeito> diga no presente do subjuntivo
+    sense: usar diga depois de que, embora ou caso com sujeito no singular no presente do subjuntivo de dizer
+    pattern:
+      any_of:
+      - v -[mark]-> q; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+      - v -[mark]-> link; link -[fixed]-> q; link < q; v -[nsubj]-> s; q << s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Quero que ele diga a verdade.
+      - Você quer que eu diga isso?
+      near_misses:
+      - Diga seu nome.
+      - Você disse que ia voltar.
+      - Quero que eles diga a verdade.
+      - Quero que você diz isso.
+    q: <SCONJ, surface=que|embora|caso>
+    v: <VERB, lemma=dizer, VerbForm=Fin, Tense=Pres, Mood=Sub, Number=Sing, surface=diga>
+    s: <NOUN|PRON|PROPN>
+    link: para
+- name: Flexionar verbos regulares no imperfeito do subjuntivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Flexionar verbos regulares no imperfeito do subjuntivo
+  concepts:
+  - id: imp-sub-ar
+    text: <radical de verbo em -ar>-asse
+    sense: substituir ar por asse na condição imaginada de uma pessoa ou do grupo a gente
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark]-> s; s << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+      - v -[conj|parataxis]-> r; v -[mark]-> s; s << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eu morasse perto, iria a pé.
+      - Se a aula começasse cedo, eu chegaria tarde.
+      near_misses:
+      - Se eu morar aqui, vou a pé.
+      - Quando eu morava aqui, ia a pé.
+      - Se eles morasse aqui, iriam a pé.
+      - Se eu tivesse tempo, eu iria.
+      - E se você ensaiasse aqui primeiro?
+      - E se a gente comesse fora?
+      - E se ela abrisse a loja?
+    s: se
+    v: <VERB, VerbForm=Fin, Number=Sing, form_from_lemma=-ar:+asse>
+    r: <VERB|AUX|ADJ|NOUN>
+  - id: imp-sub-er
+    text: <radical de verbo em -er>-esse
+    sense: substituir er por esse na condição imaginada de uma pessoa ou do grupo a gente
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark]-> s; s << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+      - v -[conj|parataxis]-> r; v -[mark]-> s; s << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eu recebesse mais, faria a viagem.
+      - Se você vendesse o carro, economizaria dinheiro.
+      - Se a gente vendesse o apartamento, teria menos despesas.
+      near_misses:
+      - Se eu receber a resposta, eu aviso.
+      - Se a gente ganhasse a bolsa, faria o curso.
+      - Se ela pudesse, iria.
+      - Se vocês recebesse isso, o que fariam?
+      - E se você ensaiasse aqui primeiro?
+      - E se a gente comesse fora?
+      - E se ela abrisse a loja?
+      - E se vocês vendesse a casa?
+      - Vocês vendessem a casa.
+    s: se
+    v: <VERB, VerbForm=Fin, Number=Sing, form_from_lemma=-er:+esse>
+    r: <VERB|AUX|ADJ|NOUN>
+  - id: imp-sub-ir
+    text: <radical de verbo em -ir>-isse
+    sense: substituir ir por isse na condição imaginada de uma pessoa ou do grupo a gente
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark]-> s; s << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+      - v -[conj|parataxis]-> r; v -[mark]-> s; s << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se ela dividisse a casa, pagaria menos.
+      - Se ele abrisse a loja, eu entraria.
+      near_misses:
+      - Se eu dividir a casa, vou pagar menos.
+      - Se ela abrir a loja, eu vou.
+      - Se eu viesse, ajudaria.
+      - Se eles dividisse, seria melhor.
+      - E se você ensaiasse aqui primeiro?
+      - E se a gente comesse fora?
+      - E se ela abrisse a loja?
+    s: se
+    v: <VERB, VerbForm=Fin, Number=Sing, form_from_lemma=-ir:+isse>
+    r: <VERB|AUX|ADJ|NOUN>
+  - id: imp-sub-eles
+    text: <radical>-assem, -essem ou -issem
+    sense: combinar uma condição imaginada com um sujeito na terceira pessoa do plural, inclusive vocês
+    pattern:
+      any_of:
+      - v -[mark]-> m; v -[nsubj]-> s; m < s; s < v
+      - v -[mark]-> m; v -[nsubj]-> n; m << n; n << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eles estudassem mais, aprenderiam mais.
+      - Se vocês precisassem, eu ajudaria.
+      - Se os alunos chegassem cedo, eu abriria a sala.
+      near_misses:
+      - Se eu estudasse, passaria.
+      - Se eles estudarem, vão passar.
+      - Se nós estudássemos, passaríamos.
+      - Se eles estudasse, passariam.
+      - Se o aluno chegassem cedo, eu abriria a sala.
+    m: se
+    s: <PRON, surface=eles|elas|vocês, Number=Plur>
+    v: <VERB, Tense=Imp, VerbForm=Fin, Mood=Sub, Number=Plur, Person=3, form_from_lemma=-ar:+assem|-er:+essem|-ir:+issem>
+    n: <NOUN, Number=Plur>
+  - id: imp-sub-nos
+    text: nós <radical>-ássemos, -êssemos ou -íssemos
+    sense: acentuar o imperfeito do subjuntivo de verbos regulares com o sujeito nós
+    pattern: v -[mark]-> m; v -[nsubj]-> s; m < s; s < v
+    practice:
+    - v
+    examples:
+      matches:
+      - Se nós morássemos perto, iríamos a pé.
+      - Se nós saíssemos cedo, chegaríamos a tempo.
+      near_misses:
+      - Se nós morarmos aqui, vamos a pé.
+      - Se eles morassem, voltariam.
+      - Se eu morasse aqui, eu iria.
+      - Se nós morasse aqui, iríamos.
+    m: se
+    s: nós
+    v: <VERB, Tense=Imp, VerbForm=Fin, Mood=Sub, Number=Plur, Person=1, form_from_lemma=-ar:+ássemos|-er:+êssemos|-ir:+íssemos>
+- name: Usar radicais irregulares no imperfeito do subjuntivo
+  kind: skill
+  skill:
+    type: morphology
+    name: Usar radicais irregulares no imperfeito do subjuntivo
+  concepts:
+  - id: tivesse
+    text: tivesse depois de se
+    sense: usar tivesse ao imaginar uma situação com uma pessoa ou a gente depois de se
+    pattern: v -[mark]-> m; m << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eu tivesse tempo, faria outro curso.
+      - Se você tivesse dinheiro, compraria o carro?
+      near_misses:
+      - Se eu tiver tempo, vou passar aí.
+      - Eu tinha tempo.
+      - Se ele tinha tempo, ele ajudava.
+      - Se eles tivesse dinheiro, fariam a viagem.
+      - Se vocês tivesse tempo, fugiriam.
+      - Nós tivemos sorte.
+    m: <SCONJ, surface=se>
+    v: <VERB|AUX, surface=tivesse, lemma=ter, Number=Sing>
+  - id: pudesse
+    text: pudesse depois de se
+    sense: usar pudesse ao imaginar uma situação com uma pessoa ou a gente depois de se
+    pattern: v -[mark]-> m; m << v; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se a gente pudesse escolher, ficaria em casa.
+      - Se eu pudesse, viajaria amanhã.
+      near_misses:
+      - Se eu puder, vou ligar.
+      - Eu posso sair.
+      - Se eles pudessem, iriam.
+      - Se nós pudesse, faríamos isso.
+    m: <SCONJ, surface=se>
+    v: <VERB, surface=pudesse, lemma=poder, Number=Sing>
+  - id: fosse-ser
+    text: se <sujeito> fosse <predicado>
+    sense: usar fosse de ser com um adjetivo, um nome comum ou um pronome para imaginar uma condição ou identidade
+    pattern: a -[cop]-> v; a -[mark]-> q; a -[nsubj]-> s; q << s; s < v; v << a; ! a -[case]-> <ADP>
+    practice:
+    - v
+    examples:
+      matches:
+      - Se eu fosse rico, compraria uma casa.
+      - Se ela fosse a chefe, mudaria tudo.
+      - Se eu fosse você, eu ligaria.
+      - Se a sala fosse grande, eu compraria a mesa.
+      near_misses:
+      - Se ele fosse ao centro, pegaria o metrô.
+      - Se ela for a chefe, vai decidir.
+      - Se eu era o chefe, não lembro.
+      - Se eles fosse ricos, viajariam.
+      - Se eu fosse a Recife, visitaria o museu.
+      - Se ela fosse para casa, ficaria melhor.
+      - Se a menina fosse ao parque, eu iria também.
+    a: <ADJ|NOUN|PRON>
+    v: <AUX|VERB, lemma=ser, surface=fosse>
+    q: se
+    s: <PRON|NOUN, Number=Sing>
+- name: Formar o futuro do pretérito regular
+  kind: skill
+  skill:
+    type: morphology
+    name: Formar o futuro do pretérito regular
+  concepts:
+  - id: cnd-sg
+    text: <infinitivo>-ia com uma pessoa
+    sense: acrescentar ia ao infinitivo regular para exprimir uma possibilidade com sujeito no singular, inclusive com ter que
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s < v
+      - v; ! v -[nsubj|nsubj:pass]-> <NOUN|PRON|PROPN>
+      - v -[nsubj]-> n; n << v
+      - i -[aux]-> a; i -[mark]-> q; a < q; q < i; ! i -[nsubj]-> <PRON|NOUN, Number=Plur>
+      - a0 -[cop]-> a; ! a0 -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+    practice:
+    - v
+    - a
+    examples:
+      matches:
+      - Eu compraria o livro.
+      - Ela escolheria a turma da noite.
+      - Se eu tivesse uma bicicleta, chegaria cedo.
+      - No seu lugar, aceitaria a proposta.
+      - Eu teria mais tempo.
+      - Se eu fizesse a prova, teria uma chance.
+      - Eu teria que sair mais cedo.
+      - Se eu trabalhasse em casa, gastaria menos.
+      - Se a gente vendesse o apartamento, teria menos despesas.
+      - Ela iria de ônibus.
+      near_misses:
+      - Eu comprava isso.
+      - Eu faria isso.
+      - Ela vai comprar.
+      - Nós compraria o livro.
+      - Ele podia vir.
+      - Eu gostaria de saber se o curso já começou.
+      - Você deveria falar com a equipe.
+      - Eu poderia ajudar.
+      - Eles compraria o livro.
+      - A gente comprava aqui.
+      - Ela terá tempo.
+      - Nós teria tempo.
+      - Ele diria a mesma coisa.
+      - Eles teria que sair mais cedo.
+      - Ela ia à escola.
+      - A gente faria isso.
+      - Se eu tivesse tempo, seria voluntário.
+      - Elas iria de ônibus.
+      - Ela fazeria a compra.
+    v: <VERB, VerbForm=Fin, Number=Sing, lemma!=poder|dever|gostar|ser|fazer|dizer|trazer, form_from_lemma=:+ia|-ôr:+oria>
+    s: <PRON, surface=eu|ela|ele|você>
+    n: <NOUN|PROPN, Number=Sing>
+    a: <AUX, lemma=ter, VerbForm=Fin, Mood=Cnd, form_from_lemma=-er:+eria>
+    i: <VERB, VerbForm=Inf>
+    q: que
+    a0: <NOUN|ADJ>
+  - id: cnd-nos
+    text: <infinitivo>-íamos com nós
+    sense: acrescentar íamos ao infinitivo regular para indicar uma ação possível de nós
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s < v
+      - v; ! v -[nsubj|nsubj:pass]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós pagaríamos menos.
+      - Nós dividiríamos as despesas.
+      - Com o desconto, pagaríamos menos.
+      - Se nós trabalhássemos juntos, gastaríamos menos.
+      - Nós iríamos de ônibus.
+      near_misses:
+      - Nós pagávamos menos.
+      - Eles pagariam mais.
+      - Nós faríamos o curso.
+      - Eu pagaria menos.
+      - Eles pagaríamos menos.
+      - Vocês comprariam a casa.
+      - Eu pagaríamos mais.
+      - A gente gastaria menos.
+      - Nós gastaremos mais.
+      - Ele iríamos de ônibus.
+      - Nós fazeríamos a compra.
+    v: <VERB, VerbForm=Fin, lemma!=fazer|dizer|trazer, form_from_lemma=:+íamos|-ôr:+oríamos>
+    s: nós
+  - id: cnd-pl
+    text: <infinitivo>-iam com eles, elas ou vocês
+    sense: acrescentar iam ao infinitivo regular para indicar uma ação possível de eles, elas ou vocês
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s < v
+      - v; ! v -[nsubj|nsubj:pass]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles aceitariam a proposta.
+      - Vocês gastariam mais.
+      - Se eles viajassem antes, pagariam menos.
+      - Eles iriam de ônibus.
+      near_misses:
+      - Eles aceitavam isso.
+      - Eles fariam a troca.
+      - Eu aceitaria a proposta.
+      - Nós aceitaríamos.
+      - Ela aceitariam.
+      - Eles pagaram menos.
+      - Nós pagariam menos.
+      - Eu pagaria menos.
+      - Ele iriam de ônibus.
+      - Eles fazeriam a compra.
+    v: <VERB, VerbForm=Fin, Number=Plur, lemma!=fazer|dizer|trazer, form_from_lemma=:+iam|-ôr:+oriam>
+    s: <PRON, surface=eles|elas|vocês>
+  - id: seria-cop
+    text: qual seria <nome> / que <nome> seria <adjetivo>
+    sense: perguntar com seria sobre uma possibilidade ainda em discussão, com sujeito singular
+    pattern:
+      any_of:
+      - s -[cop]-> v; s -[nsubj]-> q; q < v; v << s
+      - a -[cop]-> v; a -[nsubj]-> s; s -[det]-> d; d < s; s < v; v << a
+      - q -[cop]-> v; q -[nsubj]-> s; q < v; v << s
+    practice:
+    - v
+    examples:
+      matches:
+      - Qual seria o preço?
+      - Que dia seria melhor?
+      - Qual seria a minha função?
+      near_misses:
+      - Qual é o preço?
+      - Quais seriam os horários?
+      - Que dias seria melhor?
+      - Qual será o preço dos ingressos?
+      - Que dia você escolheria?
+      - Seria possível chegar cedo?
+      - Ele seria o chefe.
+      - Qual seria os problemas?
+    v: <AUX, lemma=ser, surface=seria, VerbForm=Fin, Mood=Cnd, Number=Sing>
+    q: <PRON, surface=qual>
+    s: <NOUN, Number=Sing>
+    d: <DET, surface=que>
+    a: <ADJ, Number=Sing>
+- name: Usar radicais irregulares no futuro do pretérito
+  kind: skill
+  skill:
+    type: morphology
+    name: Usar radicais irregulares no futuro do pretérito
+  concepts:
+  - id: faria
+    text: faria como possibilidade
+    sense: usar faria para exprimir uma possibilidade de fazer com eu, você, ele, ela ou a gente
+    pattern: v; ! v -[nsubj]-> <NOUN|PRON, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu faria isso.
+      - Se eu tivesse tempo, faria outro curso.
+      near_misses:
+      - Eu fazia isso.
+      - Eu farei isso.
+      - Se eu fizesse isso, ele sairia.
+      - Eles faria isso.
+    v: <VERB|AUX, lemma=fazer, surface=faria, Mood=Cnd, Number=Sing>
+  - id: diria
+    text: diria numa hipótese
+    sense: usar o radical dir de dizer com ia para imaginar o que alguém diria numa situação
+    pattern: v; ! v -[nsubj]-> <NOUN|PRON, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu diria que sim.
+      - O que você diria ao seu chefe?
+      - No seu lugar, eu diria a verdade.
+      near_misses:
+      - Eu dizia que sim.
+      - Ela diz que sim.
+      - Você dirá isso.
+      - Nós diria a verdade.
+      - Eu faria a inscrição.
+    v: <VERB, lemma=dizer, surface=diria, Mood=Cnd, Number=Sing>
+- name: Concordar o particípio com o sujeito da voz passiva
+  kind: skill
+  skill:
+    type: morphology
+    name: Concordar o particípio com o sujeito da voz passiva
+  concepts:
+  - id: pass-ado
+    text: <nome masculino singular> <ser> <particípio em -ado ou -ido>
+    sense: marcar o masculino singular no particípio regular que concorda com o sujeito da passiva
+    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - O trecho foi fechado ontem.
+      - O horário foi definido ontem.
+      near_misses:
+      - A rua foi interditada.
+      - Eu tinha fechado o portão.
+      - O portão está fechado.
+      - A loja foi fechado.
+    v: <VERB, VerbForm=Part, form_ends=ado|ido>
+    s: <NOUN, Gender=Masc, Number=Sing>
+    f: <AUX, lemma=ser, VerbForm=Fin>
+  - id: pass-ada
+    text: <nome feminino singular> <ser> <particípio em -ada ou -ida>
+    sense: marcar o feminino singular no particípio regular que concorda com o sujeito da passiva
+    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - A pista foi liberada.
+      - A reunião foi definida ontem.
+      near_misses:
+      - O banco foi fechado.
+      - A rua está fechada.
+      - As ruas foram fechadas.
+      - O portão foi fechada.
+    v: <VERB, VerbForm=Part, form_ends=ada|ida>
+    s: <NOUN, Gender=Fem, Number=Sing>
+    f: <AUX, lemma=ser, VerbForm=Fin>
+  - id: pass-ados
+    text: <nome masculino plural> <ser> <particípio em -ados ou -idos>
+    sense: marcar o masculino plural no particípio regular que concorda com o sujeito da passiva
+    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - Os acessos foram fechados.
+      - Os horários foram definidos ontem.
+      near_misses:
+      - As ruas foram fechadas.
+      - Os avisos tinham chegado.
+      - O ônibus foi vendido.
+      - As portas foram fechados.
+    v: <VERB, VerbForm=Part, form_ends=ados|idos>
+    s: <NOUN, Gender=Masc, Number=Plur>
+    f: <AUX, lemma=ser, VerbForm=Fin>
+  - id: pass-adas
+    text: <nome feminino plural> <ser> <particípio em -adas ou -idas>
+    sense: marcar o feminino plural no particípio regular que concorda com o sujeito da passiva
+    pattern: v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - As ruas foram interditadas.
+      - As medidas serão definidas amanhã.
+      near_misses:
+      - A escola foi fechada.
+      - Os portões foram fechados.
+      - As portas estão fechadas.
+      - Os portões foram fechadas.
+    v: <VERB, VerbForm=Part, form_ends=adas|idas>
+    s: <NOUN, Gender=Fem, Number=Plur>
+    f: <AUX, lemma=ser, VerbForm=Fin>
+- name: Concordar o numeral com o nome
+  kind: skill
+  skill:
+    type: morphology
+    name: Concordar o numeral com o nome
+  concepts:
+  - id: dois-duas
+    text: dois ou duas <nome plural>
+    sense: escolher a forma do numeral dois de acordo com o gênero do nome
+    pattern:
+      any_of:
+      - n -[nummod]-> q; q << n
+      - u -[nummod]-> d; d << u
+      - s -[nummod]-> q; q << s
+      - f -[nummod]-> d; d << f
+      - z -[nummod]-> d; d << z
+      - xm -[det]-> d1; xm -[nummod]-> q; d1 < q; q << xm
+      - xf -[det]-> d2; xf -[nummod]-> d; d2 < d; d << xf
+    practice:
+    - q
+    - d
+    examples:
+      matches:
+      - Dois cafés, por favor.
+      - Duas moedas de um real.
+      - São duas amigas.
+      - Tenho duas fotos.
+      - São dois problemas.
+      - Comprei duas boas camisas.
+      - Os dois rapazes comem.
+      near_misses:
+      - Dois alunas vieram.
+      - Duas carros.
+      - Chegou às duas.
+      - Duas moeda.
+      - Uma ou duas?
+      - Dois fotos.
+      - Duas problemas.
+      - Tenho dois boas amigas.
+      - Os duas rapazes comem.
+      - As dois professoras chegaram.
+      - As duas problemas foram resolvidas.
+    n: <NOUN, Number=Plur, citation_gender=masc>
+    q: dois
+    u: <NOUN, Number=Plur, citation_gender=fem>
+    d: duas
+    s: <NOUN, Number=Plur, Gender=Masc, noun_class=person>
+    f: <NOUN, Number=Plur, Gender=Fem, noun_class=person>
+    z: <NOUN, Gender=Fem, Number=Plur, form_from_lemma=-a:+as>
+    xm: <NOUN, Gender=Masc, Number=Plur>
+    xf: <NOUN, Gender=Fem, Number=Plur>
+    d1: <DET, Gender=Masc, Number=Plur>
+    d2: <DET, Gender=Fem, Number=Plur>
+  - id: centena-masc
+    text: <centena em -os> <nome plural>
+    sense: concordar o numeral de duzentos a novecentos com o gênero masculino do nome
+    pattern:
+      any_of:
+      - n -[nummod|amod]-> q; q << n
+      - s -[nummod|amod]-> q; q << s
+    practice:
+    - q
+    examples:
+      matches:
+      - O aluguel custa oitocentos reais.
+      - A escola tem duzentos alunos.
+      - Ela pagou quinhentos reais.
+      - São duzentos dias.
+      near_misses:
+      - Comprei trezentas flores.
+      - Tenho duzentos fotos.
+      - São duzentos real.
+      - Paguei duzentas reais.
+      - São cem reais.
+    q: <NUM|ADJ, form_regex=/(duzent|trezent|quatrocent|quinhent|seiscent|setecent|oitocent|novecent)os/>
+    n: <NOUN, Number=Plur, citation_gender=masc>
+    s: <NOUN, Number=Plur, Gender=Masc, noun_class=person>
+  - id: centena-fem
+    text: <centena em -as> <nome plural>
+    sense: concordar o numeral de duzentos a novecentos com o gênero feminino do nome
+    pattern:
+      any_of:
+      - n -[nummod|amod]-> q; q << n
+      - s -[nummod|amod]-> q; q << s
+      - z -[nummod|amod]-> q; q << z
+    practice:
+    - q
+    examples:
+      matches:
+      - A escola tem duzentas vagas.
+      - Vieram trezentas pessoas.
+      - O livro tem quinhentas páginas.
+      - Ela enviou duzentas fotos.
+      near_misses:
+      - A escola tem duzentos vagas.
+      - Temos cento e dez vagas.
+      - Temos duzentas reais.
+      - Vieram trezentas pessoa.
+      - Elas vendem muitas camisas.
+      - São quinhentas dias.
+    q: <NUM|ADJ, form_regex=/(duzent|trezent|quatrocent|quinhent|seiscent|setecent|oitocent|novecent)as/>
+    n: <NOUN, Number=Plur, citation_gender=fem>
+    s: <NOUN, Number=Plur, Gender=Fem, noun_class=person>
+    z: <NOUN, Gender=Fem, Number=Plur, form_from_lemma=-a:+as>
+- name: Conjugar ver no pretérito perfeito
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar ver no pretérito perfeito
+  concepts:
+  - id: vi
+    text: vi
+    sense: forma de ver na primeira pessoa do singular no pretérito perfeito
+  - id: viu
+    text: viu
+    sense: forma de ver para você ou outra pessoa no singular no pretérito perfeito
+  - id: vimos
+    text: vimos
+    sense: forma de ver para nós no pretérito perfeito ao relatar o que se viu
+  - id: viram
+    text: viram
+    sense: forma de ver para vocês ou várias pessoas no pretérito perfeito
+- name: Conjugar poder no pretérito perfeito
+  kind: skill
+  skill:
+    type: morphology
+    name: Conjugar poder no pretérito perfeito
+  concepts:
+  - id: pude
+    text: pude
+    sense: forma de poder na primeira pessoa do singular ao falar de uma oportunidade ou possibilidade passada
+  - id: pode-passado
+    text: pôde
+    sense: forma de poder para você ou outra pessoa no pretérito perfeito, com acento que distingue a forma de presente
+- name: Alternar o radical no presente com eu
+  kind: skill
+  skill:
+    type: morphology
+    name: Alternar o radical no presente com eu
+  concepts:
+  - id: entir-eu
+    text: <verbo em -entir com eu>-into
+    sense: mudar entir para into ao dizer na primeira pessoa do singular o que se sente ou faz, sem o pronome me
+    pattern: v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[expl|obj|iobj]-> me
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu sinto saudade.
+      - Sinto muita fome.
+      - Eu não minto.
+      near_misses:
+      - Ela sente saudade.
+      - Eu me sinto bem.
+      - Senti muita fome.
+      - Ele sinto medo.
+      - Eu permito a entrada.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-entir:+into>
+  - id: air-eu
+    text: <verbo em -air com eu>-aio
+    sense: formar a primeira pessoa do presente dos verbos em air, como sair e cair
+    pattern: v; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[xcomp]-> <VERB, VerbForm=Fin>
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu saio cedo.
+      - Saio às oito.
+      - Eu sempre caio aqui.
+      - Saio de casa às nove.
+      near_misses:
+      - Eu saí cedo.
+      - Ela sai cedo.
+      - Eu abro a loja.
+      - Caio trabalha aqui.
+      - Nós saio cedo.
+      - Caio mora aqui.
+    v: <VERB, VerbForm=Fin, form_from_lemma=-air:+aio>
+- name: Dar instruções a um grupo
+  kind: skill
+  skill:
+    type: morphology
+    name: Dar instruções a um grupo
+  concepts:
+  - id: ordem-ar-pl
+    text: <radical de verbo em -ar>-em
+    sense: dirigir uma instrução afirmativa a várias pessoas com a terminação em
+    pattern: v; ! v -[nsubj|mark]-> _; ! v -[advmod]-> <ADV, surface=não|talvez>
+    practice:
+    - v
+    examples:
+      matches:
+      - Usem a outra entrada.
+      - Esperem aqui.
+      - Por favor, confirmem o horário.
+      near_misses:
+      - Use a outra entrada.
+      - Elas usam a porta.
+      - Quero que eles falem.
+      - Não esperem aqui.
+      - Talvez cheguem hoje.
+    v: <VERB, VerbForm=Fin, Number=Plur, form_from_lemma=-ar:+em|-car:+quem|-gar:+guem>

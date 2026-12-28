@@ -221,6 +221,24 @@ def test_vocab_pack_operations_anchors_validation_mcp_and_sync(
 
     loaded = load_level_vocab_packs(level_dir)
     assert loaded.pack_ids == ["bakery-and-dairy"]
+    review = course_design.render_course_material("demo-en", level="a1", pack_id="bakery-and-dairy")
+    assert [item.exercise_id for item in review.items] == ["vp-1", "vp-2"]
+    assert all(item.pack_id == "bakery-and-dairy" and not item.task_id for item in review.items)
+    single = course_design.render_course_material(
+        "demo-en", level="a1", pack_id="bakery-and-dairy", exercise_id="vp-2",
+    )
+    assert single.items == review.items[1:]
+    pack_page = course_design.render_course_material(
+        "demo-en", level="a1", pack_id="bakery-and-dairy", offset=1, limit=1,
+    )
+    assert pack_page.items == single.items
+    assert pack_page.total == 2 and pack_page.next_offset is None
+    with pytest.raises(ValueError, match="Choose a task"):
+        course_design.render_course_material(
+            "demo-en", level="a1", task_id="order-drink", pack_id="bakery-and-dairy",
+        )
+    with pytest.raises(KeyError, match="missing"):
+        course_design.render_course_material("demo-en", level="a1", pack_id="missing")
     task_sources = LevelRepository(level_dir).load_level_tasks(required=False).tasks
     assert earliest_valid_after_task(
         loaded.packs[0].document,

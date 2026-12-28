@@ -1486,13 +1486,14 @@ class SetRefactorTextAnalysisOp(Operation):
         if self.address.level != course.focus:
             raise OperationError("Text location level differs from the refactor level")
         try:
-            material = text_context(course, self.address, _session=session or self._source_session(course))
+            session = session or self._source_session(course)
+            material = text_context(course, self.address, _session=session)
         except (ValueError, KeyError, FileNotFoundError) as error:
             raise OperationError(str(error)) from error
         if material.text != self.analysis.text:
             raise OperationError("Analysis text differs from proposed text")
         return CorrectionRecord(
-            address=self.address, language=course.focus_view.context().language, analysis=self.analysis,
+            address=self.address, language=session.context.language, analysis=self.analysis,
             reason=self.reason, baseline_revision=material.linguistic_analysis.analysis_revision,
         )
 

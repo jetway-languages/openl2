@@ -1,0 +1,2192 @@
+concept_sets:
+- name: Fazer pedidos atenuados
+  kind: skill
+  skill:
+    type: construction
+    name: Fazer pedidos atenuados
+  concepts:
+  - id: queria
+    text: queria <item>
+    sense: pedido atenuado de algo em uma situação de atendimento
+    pattern: v -[obj]-> item; v << item; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface!=eu>; ! v -[advcl]-> _; ! v -[advmod]-> <ADV, surface=ontem|antes|antigamente>
+    practice:
+    - v
+    examples:
+      matches:
+      - Queria um café.
+      - Queria uma água, por favor.
+      - Eu queria um suco.
+      near_misses:
+      - Queria sair.
+      - Ela queria uma casa.
+      - Ontem queria um café.
+      - Você queria um suco?
+    v: queria
+    item: <NOUN>
+  - id: poderia-pedido
+    text: você poderia <infinitivo>
+    sense: atenuar um pedido dirigido a você com poderia antes da ação
+    pattern: v -[nsubj]-> s; v -[xcomp]-> i; s < v; v << i
+    practice:
+    - v
+    examples:
+      matches:
+      - Você poderia me ajudar?
+      - Você poderia repetir o horário?
+      near_misses:
+      - Você pode me ajudar?
+      - Eles poderiam sair.
+      - Eu poderia sair às quatro.
+      - Você queria pagar?
+    s: você
+    v: <VERB|AUX, lemma=poder, surface=poderia>
+    i: <VERB, VerbForm=Inf>
+- name: Distinguir existência e posse com ter
+  kind: skill
+  skill:
+    type: construction
+    name: Distinguir existência e posse com ter
+  concepts:
+  - id: tem-local
+    text: tem <algo> <circunstância>
+    sense: perguntar ou informar se algo existe ou está disponível em determinada situação, sem indicar um possuidor
+    pattern:
+      any_of:
+      - v -[obj]-> n; v << n; n << a; ! v -[nsubj]-> _; n -[advmod]-> a
+      - v -[obj]-> n; v << n; n << a; ! v -[nsubj]-> _; v -[advmod]-> a
+      - v -[obj]-> n; v -[obl]-> l; l -[case]-> p; v << n; n < p; p << l; ! v -[nsubj]-> _
+      - v -[obj]-> n; n -[nmod]-> l; l -[case]-> p; v << n; n < p; p << l; ! v -[nsubj]-> _
+      - v -[obj]-> n; n -[amod|advmod]-> b; b -[advmod]-> a; v << n; n < a; a < b; ! v -[nsubj]-> _
+      - v -[obj]-> n; v -[obl]-> l; l -[case]-> p; v << n; n -[amod]-> j; n < j; j < p; p << l; ! v -[nsubj]-> _
+      - v -[obj]-> n; n -[nmod]-> l; l -[case]-> p; v << n; n -[amod]-> j; n < j; j < p; p << l; ! v -[nsubj]-> _
+      - v -[obj]-> n; n -[det]-> d; v -[xcomp]-> a0; a0 -[obl]-> l; l -[case]-> p; v < d; d < n; n < a0; a0 < p; p << l; d.Gender == n.Gender; n.Gender == a0.Gender; n.Number == a0.Number; ! v -[nsubj]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Tem uma farmácia aqui perto?
+      - Tem uma padaria aqui?
+      - Tem sabonete no quarto?
+      - Tem água na geladeira?
+      - Tem alguma farmácia no bairro?
+      - Tem lugar na garagem?
+      - Tem uma praça bonita no bairro?
+      - Tem algum restaurante bom na rua?
+      - Tem uma padaria boa nessa avenida?
+      - Tem uma farmácia neste bairro?
+      - Tem uma farmácia aberta nessa rua?
+      - Tem um mercado aberto no bairro?
+      near_misses:
+      - Você tem uma casa aqui?
+      - Você tem água na geladeira?
+      - O hotel tem uma loja na garagem.
+      - Você tem o endereço?
+      - Tem que sair agora.
+      - Temos sabonete no quarto.
+      - A Bia tem uma loja pequena na rua.
+      - Ela tem um carro novo no bairro.
+      - A Rosa tem um apartamento nessa rua.
+      - Você tem um restaurante aberto no centro?
+      - Ele tem uma loja aberta nessa rua.
+      - Tem um apartamento alugado?
+    v: tem
+    n: <NOUN>
+    a: <ADV, surface=aqui|ali|lá|perto>
+    l: <NOUN|PROPN>
+    p: '<ADP, lemma_regex=/em(?: .+)?/>'
+    b: <ADV|ADJ, surface=perto|longe>
+    j: <ADJ>
+    d: <DET, surface=um|uma>
+    a0: <VERB, VerbForm=Part>
+  - id: tem-posse
+    text: você tem <algo>
+    sense: verificar se o interlocutor dispõe de algo
+    pattern: v -[nsubj]-> s; v -[obj]-> n; s << v; v << n
+    practice:
+    - v
+    examples:
+      matches:
+      - Você tem o endereço?
+      - Você tem um cartão?
+      near_misses:
+      - Tem uma farmácia aqui perto?
+    s: você
+    v: tem
+    n: <NOUN>
+- name: Localizar um evento ou uma pessoa
+  kind: skill
+  skill:
+    type: construction
+    name: Localizar um evento ou uma pessoa
+  concepts:
+  - id: local-evento
+    text: <evento> é <local>
+    sense: usar ser para indicar onde ocorre uma aula, reunião ou festa
+    pattern: n -[nsubj]-> s; n -[cop]-> v; n -[case]-> p; s << v; v < p; p << n
+    practice:
+    - v
+    examples:
+      matches:
+      - A reunião é na sala dois.
+      - A aula é na escola.
+      - O encontro é na biblioteca do bairro.
+      - O ensaio é no auditório.
+      - O treino é na quadra.
+      - A entrevista é no escritório.
+      - A cerimônia é na praça.
+      near_misses:
+      - A Ana é na sala dois.
+      - A reunião está na sala dois.
+      - Minha irmã é na biblioteca.
+      - A cantora está no teatro.
+      - O coordenador está no escritório.
+      - A visita está no hotel.
+    n: <NOUN>
+    s: <NOUN, noun_class=event>
+    v: é
+    p: <ADP, surface=no|na>
+  - id: local-referente
+    text: <nome ou pronome> está <local>
+    sense: usar está para indicar onde uma pessoa ou outro referente mencionado se encontra no momento
+    pattern:
+      any_of:
+      - n -[nsubj]-> s; n -[cop]-> v; n -[case]-> p; s << v; v < p; p << n
+      - n -[nsubj]-> t; n -[cop]-> v; n -[case]-> p; t << v; v < p; p << n
+    practice:
+    - v
+    examples:
+      matches:
+      - A Ana está na sala dois.
+      - Ela está na escola.
+      - A médica está na sala de espera.
+      - O coordenador está na escola.
+      - O treinador está na quadra.
+      near_misses:
+      - A Ana é na sala dois.
+      - A reunião está na sala dois.
+      - O professor é na sala.
+      - O treino está na escola.
+      - O coordenador é na escola.
+      - O treino está no clube.
+    n: <NOUN>
+    s: <PROPN|PRON>
+    v: está
+    p: <ADP, surface=no|na>
+    t: <NOUN, noun_class=person, Number=Sing>
+- name: Apresentar a si mesmo e outra pessoa
+  kind: skill
+  skill:
+    type: construction
+    name: Apresentar a si mesmo e outra pessoa
+  concepts:
+  - id: me-chamo
+    text: me chamo <nome>
+    sense: usar me ao dizer o próprio nome com a primeira pessoa do singular
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obj|expl]-> p; v -[obj|xcomp]-> n; s < p; p < v; v < n
+      - v -[obj|expl|nsubj]-> p; v -[obj|xcomp]-> n; p < v; v < n; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj]-> <PRON, surface!=me>
+    practice:
+    - p
+    - v
+    examples:
+      matches:
+      - Eu me chamo Ana.
+      - Eu me chamo Bruno.
+      - Me chamo Otávio.
+      - Me chamo Clara.
+      near_misses:
+      - Eu chamo a Ana.
+      - Ela se chama Carla.
+      - Ela me chama de Bia.
+      - Eu sou a Lara.
+      - Me chamo de médica.
+      - Ela me chamou de Paula.
+      - Você me chamo Marta.
+    s: eu
+    p: me
+    v: <VERB, lemma=chamar, surface=chamo, Person=1>
+    n: <PROPN>
+  - id: se-chama
+    text: você, ele ou ela se chama <nome>
+    sense: usar se para perguntar ou dizer o nome de alguém com a terceira pessoa do singular
+    pattern: v -[nsubj]-> s; v -[obj|expl]-> p; s < p; p < v
+    practice:
+    - p
+    - v
+    examples:
+      matches:
+      - Como você se chama?
+      - Ela se chama Bia.
+      near_misses:
+      - Você me chama amanhã?
+      - Eu me chamo Bruno.
+      - Ela chama a mãe.
+      - Ela se senta aqui.
+    s: <PRON, surface=você|ele|ela>
+    p: se
+    v: <VERB, lemma=chamar, surface=chama, Person=3>
+- name: Indicar procedência
+  kind: skill
+  skill:
+    type: construction
+    name: Indicar procedência
+  concepts:
+  - id: sou-de
+    text: sou de <nome próprio>
+    sense: ligar a apresentação da própria origem ao nome de um lugar sem artigo
+    pattern:
+      any_of:
+      - n -[case]-> p; n -[cop]-> s; s < p; p < n
+      - s -[obl|nmod]-> n; n -[case]-> p; s < p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Sou de Recife.
+      - Sou de Natal.
+      near_misses:
+      - Estou em Recife.
+      - Vim de Natal.
+      - Sou professor em Recife.
+      - Sou do Recife.
+    s: sou
+    p: de
+    n: <PROPN>
+  - id: de-origem
+    text: <verbo de deslocamento> de <nome próprio>
+    sense: usar de sem artigo para marcar a cidade de partida quando o nome não leva artigo
+    pattern: v -[obl|nmod]-> n; n -[case]-> p; v < p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela veio de Salvador.
+      - O trem sai de Campinas.
+      near_misses:
+      - Ela é de Recife.
+      - Ele veio do Rio.
+      - O ônibus vai para Natal.
+      - Ele veio de carro.
+    v: <VERB, lemma=vir|sair|chegar|voltar|partir>
+    p: de
+    n: <PROPN>
+- name: Expressar gosto por algo ou por uma atividade
+  kind: skill
+  skill:
+    type: construction
+    name: Expressar gosto por algo ou por uma atividade
+  concepts:
+  - id: gosto-de
+    text: gosto de <nome>
+    sense: ligar a forma verbal gosto ao objeto da preferência por meio de de
+    pattern: v -[nmod|obl|obj]-> n; n -[case]-> p; v < p; p < n; ! v -[det]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - Gosto de arroz.
+      - Gosto de música.
+      near_misses:
+      - Quero arroz.
+      - O gosto de açúcar é forte.
+    v: gosto
+    p: de
+    n: <NOUN>
+  - id: gostar-inf
+    text: gostar de <infinitivo>
+    sense: ligar gostar ao verbo que nomeia uma atividade por meio de de
+    pattern: v -[xcomp|acl]-> i; i -[mark|case]-> p; v << p; p < i; ! v -[det]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu gosto de estudar.
+      - Eles gostam de sair.
+      near_misses:
+      - Gosto de café.
+      - Quero estudar.
+      - O gosto de cozinhar vem de casa.
+    v: <VERB, lemma=gostar>
+    p: de
+    i: <VERB, VerbForm=Inf>
+- name: Expressar necessidade de algo ou de uma ação
+  kind: skill
+  skill:
+    type: construction
+    name: Expressar necessidade de algo ou de uma ação
+  concepts:
+  - id: precisar-de
+    text: precisar de <nome>
+    sense: selecionar de ao indicar a coisa de que se necessita
+    pattern: v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p << n; ! v -[det]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - Você precisa de ajuda?
+      - Ela precisa de dinheiro.
+      near_misses:
+      - Eu preciso pagar.
+      - Eu gosto de café.
+    v: <VERB, lemma=precisar>
+    p: de
+    n: <NOUN|PROPN>
+  - id: precisar-inf
+    text: precisar <infinitivo>
+    sense: ligar precisar diretamente ao infinitivo sem a preposição de para dizer o que é necessário fazer
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v < i
+      - i -[aux]-> v; v < i
+    practice:
+    - i
+    examples:
+      matches:
+      - Ela precisa sair.
+      - Ela precisa ligar para o médico.
+      near_misses:
+      - Ela precisa de ajuda.
+      - Você pode esperar?
+    v: <VERB|AUX, lemma=precisar>
+    i: <VERB|AUX, form_from_lemma=-r:+r>
+- name: Usar um modal com outro verbo no infinitivo
+  kind: skill
+  skill:
+    type: construction
+    name: Usar um modal com outro verbo no infinitivo
+  concepts:
+  - id: poder-inf
+    text: poder <infinitivo>
+    sense: usar o infinitivo sem preposição para aquilo que é possível ou permitido
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v < i
+      - i -[aux]-> v; v < i
+    practice:
+    - i
+    examples:
+      matches:
+      - Eu posso entrar?
+      - Você pode esperar?
+      near_misses:
+      - Eu quero esperar.
+      - Eu posso.
+    v: <VERB|AUX, lemma=poder>
+    i: <VERB|AUX, form_from_lemma=-r:+r>
+  - id: quero-inf
+    text: querer <infinitivo>
+    sense: ligar querer à ação desejada pelo mesmo sujeito sem preposição
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v < i
+      - i -[aux]-> v; v < i
+    practice:
+    - i
+    examples:
+      matches:
+      - Eu quero estudar.
+      - Ela quer viajar.
+      near_misses:
+      - Eu quero um café.
+      - Ela pode viajar.
+    v: <VERB|AUX, lemma=querer>
+    i: <VERB|AUX, form_from_lemma=-r:+r>
+  - id: dever-inf
+    text: dever <infinitivo>
+    sense: ligar uma forma de dever ao infinitivo sem preposição
+    pattern: v -[xcomp]-> i; v < i; ! i -[mark]-> _
+    practice:
+    - i
+    examples:
+      matches:
+      - Eu devo ligar agora?
+      - Ela deve voltar hoje.
+      near_misses:
+      - Ela quer voltar hoje.
+      - Ele deve dez reais.
+      - Eu voltei ontem.
+    v: <VERB, lemma=dever, VerbForm=Fin>
+    i: <VERB, VerbForm=Inf>
+  - id: queria-inf
+    text: queria <infinitivo>
+    sense: expressar um desejo com queria seguido da ação, inclusive para fazer uma proposta com delicadeza
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v < i; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+      - i -[aux]-> v; v < i; ! i -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Queria falar com você.
+      - Eu queria visitar a Ana.
+      - Ela queria ficar em casa.
+      near_misses:
+      - Queria um café.
+      - Ela quer viajar.
+      - Eu queria que ele viesse.
+      - Nós queria ficar em casa.
+    v: <VERB|AUX, lemma=querer, surface=queria, VerbForm=Fin>
+    i: <VERB, VerbForm=Inf>
+- name: Formular planos com ir e infinitivo
+  kind: skill
+  skill:
+    type: construction
+    name: Formular planos com ir e infinitivo
+  concepts:
+  - id: futuro-ir
+    text: ir no presente <infinitivo>
+    sense: anunciar uma ação planejada com ir como auxiliar e um infinitivo
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v < i
+      - i -[aux]-> v; v < i
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu vou viajar amanhã.
+      - Ele vai estudar aqui.
+      near_misses:
+      - Eu vou ao mercado.
+      - Ele quer estudar.
+    v: <VERB|AUX, lemma=ir, Tense=Pres, Mood=Ind>
+    i: <VERB|AUX, form_from_lemma=-r:+r>
+- name: Indicar obrigações com ter
+  kind: skill
+  skill:
+    type: construction
+    name: Indicar obrigações com ter
+  concepts:
+  - id: ter-que
+    text: ter que <infinitivo>
+    sense: marcar a necessidade de realizar uma ação com uma forma de ter seguida de que e do infinitivo
+    pattern:
+      any_of:
+      - i -[aux]-> a; i -[mark]-> q; a < q; q < i
+      - a -[xcomp|ccomp]-> i; i -[mark]-> q; a < q; q < i
+    practice:
+    - a
+    - q
+    examples:
+      matches:
+      - Ela tem que trabalhar.
+      - Eu tenho que estudar.
+      near_misses:
+      - Ela tem um trabalho.
+      - Ela pode trabalhar.
+      - Ela tem de trabalhar.
+    a: <AUX|VERB, lemma=ter>
+    q: que
+    i: <VERB, VerbForm=Inf>
+- name: Dizer se uma ação é viável
+  kind: skill
+  skill:
+    type: construction
+    name: Dizer se uma ação é viável
+  concepts:
+  - id: da-pra
+    text: dá pra <infinitivo>
+    sense: consultar ou declarar uma possibilidade prática sem sujeito expresso
+    pattern: v -[xcomp|ccomp]-> i; i -[case|mark]-> p; v < p; p < i; ! v -[nsubj]-> _
+    practice:
+    - v
+    - p
+    examples:
+      matches:
+      - Dá pra ir de ônibus?
+      - Dá pra pagar hoje?
+      near_misses:
+      - Ela dá um livro pra você.
+      - Pode pagar hoje?
+    v: dá
+    p: pra
+    i: <VERB, VerbForm=Inf>
+  - id: possivel-inf
+    text: é possível <infinitivo>
+    sense: usar é possível com a ação no infinitivo para avaliar uma possibilidade geral
+    pattern: a -[cop]-> v; a -[csubj]-> i; v < a; a < i
+    practice:
+    - a
+    examples:
+      matches:
+      - É possível começar amanhã?
+      - É possível pagar hoje?
+      near_misses:
+      - É impossível chegar cedo.
+      - É fácil começar.
+      - É possível que ela chegue.
+      - O acordo é possível.
+    v: é
+    a: possível
+    i: <VERB, VerbForm=Inf>
+  - id: da-viabilidade
+    text: dá <tempo disponível>
+    sense: confirmar se um plano é possível ou se o tempo é suficiente
+    pattern:
+      any_of:
+      - v; ! v -[nsubj|obj|iobj|xcomp|ccomp|advcl|csubj]-> _; ! v -[obl]-> <VERB>; ! v -[obl]-> <NOUN, noun_class=person>; ! v -[expl]-> _; ! v -[advmod]-> não
+      - v -[obj]-> t; v < t; ! v -[nsubj|iobj|expl]-> _; ! v -[advmod]-> não
+      - v -[nsubj]-> t; v < t; ! v -[obj|iobj|expl]-> _; ! v -[advmod]-> não
+    practice:
+    - v
+    examples:
+      matches:
+      - Hoje dá?
+      - Até as seis dá.
+      - Dá tempo?
+      - Dá, sim.
+      - Com esse dinheiro dá?
+      near_misses:
+      - Ela dá aulas na escola.
+      - Dá um tempo!
+      - Dá pra fazer?
+      - Não dá.
+      - Ele dá um livro à amiga.
+      - Isso dá trabalho.
+      - A professora dá tempo para a turma pensar.
+    v: <VERB, VerbForm=Fin, lemma=dar, surface=dá, Mood!=Imp>
+    t: tempo
+  - id: deu-viabilidade
+    text: deu <possibilidade passada>
+    sense: dizer se foi possível realizar uma ação em determinada ocasião
+    pattern:
+      any_of:
+      - v; ! v -[nsubj|obj|iobj|xcomp|ccomp|advcl|csubj]-> _; ! v -[obl]-> <VERB>; ! v -[obl]-> <NOUN, noun_class=person>; ! v -[expl]-> _
+      - v -[obj]-> t; v < t; ! v -[nsubj|iobj|expl]-> _
+      - v -[nsubj]-> t; v < t; ! v -[obj|iobj|expl]-> _
+      - v -[xcomp|ccomp|advcl|obl]-> i; i -[mark|case]-> p; v < p; p < i; ! v -[nsubj|obj|iobj]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Deu pra sair?
+      - Não deu tempo.
+      - No sábado deu para ir à praia.
+      - Deu, sim.
+      near_misses:
+      - Ela deu uma festa.
+      - Ele deu para a irmã.
+      - O Rui me deu uma carona.
+      - Dá pra sair?
+      - O pai deu tempo ao filho.
+    v: <VERB, VerbForm=Fin, lemma=dar, surface=deu>
+    t: tempo
+    p: <ADP|SCONJ, surface=pra|para>
+    i: <VERB, VerbForm=Inf>
+- name: Expressar necessidade ou proibição impessoal
+  kind: skill
+  skill:
+    type: construction
+    name: Expressar necessidade ou proibição impessoal
+  concepts:
+  - id: e-preciso-inf
+    text: é preciso <infinitivo>
+    sense: manter preciso no masculino singular ao apresentar a necessidade de uma ação em geral
+    pattern: a -[cop]-> c; a -[csubj]-> v; c < a; a < v
+    practice:
+    - a
+    examples:
+      matches:
+      - É preciso fazer a reserva?
+      - Não é preciso pagar agora.
+      near_misses:
+      - Eu preciso pagar agora.
+      - O valor é preciso.
+      - A resposta é precisa.
+      - É preciso que ele venha.
+      - A gente precisa sair.
+    a: <ADJ, surface=preciso>
+    c: é
+    v: <VERB, VerbForm=Inf>
+  - id: e-proibido-inf
+    text: é proibido <infinitivo>
+    sense: manter proibido no masculino singular para dizer que não se pode realizar uma atividade
+    pattern: a -[aux:pass|cop]-> c; a -[csubj|xcomp]-> i; c < a; a < i
+    practice:
+    - a
+    examples:
+      matches:
+      - É proibido jogar lixo aqui.
+      - É proibido fumar aqui.
+      near_misses:
+      - É proibida a entrada de carros.
+      - É permitido usar a rampa?
+      - É proibida jogar lixo aqui.
+      - É melhor esperar.
+    a: proibido
+    c: é
+    i: <VERB, VerbForm=Inf>
+- name: Descrever sensações físicas
+  kind: skill
+  skill:
+    type: construction
+    name: Descrever sensações físicas
+  concepts:
+  - id: estou-com
+    text: estar com <fome ou sede>
+    sense: usar com para indicar fome ou sede que se sente agora
+    pattern:
+      any_of:
+      - n -[cop]-> v; n -[case]-> p; v < p; p < n
+      - v -[obl]-> n; n -[case]-> p; v < p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - Estou com fome.
+      - Ela está com sede.
+      near_misses:
+      - Ele está com a mãe.
+      - Ela está com dor.
+      - Tenho fome.
+      - Ela está cansada.
+    v: <VERB|AUX, lemma=estar>
+    p: com
+    n: <NOUN, lemma=fome|sede>
+  - id: estar-sintoma
+    text: estar com <sintoma>
+    sense: usar com para apresentar um sintoma atual como febre ou tosse
+    pattern:
+      any_of:
+      - n -[cop]-> v; n -[case]-> p; v < p; p < n
+      - t -[obl]-> n; n -[case]-> p; t < p; p < n
+      - f -[cop]-> v; f -[case]-> p; v < p; f -[det|amod]-> a; p < a; a < f
+      - t -[obl]-> f; f -[case]-> p; t < p; f -[det|amod]-> a; p < a; a < f
+      - m -[cop]-> v; m -[case]-> p; v < p; m -[det|amod]-> o; p < o; o < m
+      - t -[obl]-> m; m -[case]-> p; t < p; m -[det|amod]-> o; p < o; o < m
+    practice:
+    - p
+    examples:
+      matches:
+      - Estou com febre.
+      - Eu estou com tosse.
+      - Eu estou com dor nas costas.
+      - Eu tô com dor no ombro.
+      - Ela está com muita febre.
+      - Estou com pouca dor agora.
+      - Estou com uma tosse seca.
+      - Ela está com uma dor no braço.
+      - Ele está com muito enjoo.
+      - Eu estou com coceira no braço.
+      near_misses:
+      - Eu tenho febre.
+      - Ela está com a irmã.
+      - Eu estou com fome.
+      - Ela está com um amigo.
+      - Eu tô com a minha tia.
+      - Eu estou com muita fome.
+      - Ele está com muito tosse.
+      - Estou com uma amiga.
+      - Estou com um dor no braço.
+      - Ele está com muita enjoo.
+      - Eu estou com uma chave.
+    v: <AUX, lemma=estar>
+    p: com
+    n: <NOUN, noun_class=symptom>
+    t: <VERB, lemma=estar, VerbForm=Fin>
+    f: <NOUN, noun_class=symptom, citation_gender=fem, Number=Sing>
+    m: <NOUN, noun_class=symptom, citation_gender=masc, Number=Sing>
+    a: <DET|ADJ, surface=uma|muita|pouca|tanta>
+    o: <DET|ADJ, surface=um|muito|pouco|tanto>
+- name: Distinguir a idade da duração de uma atividade
+  kind: skill
+  skill:
+    type: construction
+    name: Distinguir a idade da duração de uma atividade
+  concepts:
+  - id: ter-anos
+    text: ter <número> anos
+    sense: dizer a idade de uma pessoa com ter seguido da quantidade de anos
+    pattern:
+      any_of:
+      - v -[obj]-> n; n -[nummod]-> q; v < q; q << n
+      - v -[obj]-> n; v -[obj]-> q; n -[nummod]-> u; n -[cc]-> c; v < q; q < c; c < u; u < n
+    practice:
+    - v
+    examples:
+      matches:
+      - Ele tem vinte anos.
+      - Tenho quarenta e cinco anos.
+      near_misses:
+      - Ele trabalha há quatro anos.
+      - A aula tem duas horas.
+      - Tenho vinte reais.
+      - Ela tem muitos amigos.
+    v: <VERB, lemma=ter, Tense=Pres>
+    q: <NUM>
+    n: <NOUN, surface=anos>
+    u: <NUM>
+    c: e
+  - id: durar-periodo
+    text: durar <quantidade de tempo>
+    sense: dar a duração total de um evento com durar e uma quantidade de tempo sem preposição
+    pattern:
+      any_of:
+      - v -[obl|obj]-> n; n -[nummod|amod|det]-> q; v < q; q < n; ! n -[case]-> _
+      - v -[obl|obj]-> n; n -[amod]-> f; v < f; f < n; ! n -[case]-> _; f.Gender == n.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - A reunião durou meia hora.
+      - A greve durou três dias.
+      near_misses:
+      - A greve começou há três dias.
+      - A greve vai durar até sexta.
+      - A reunião foi às três horas.
+      - A reunião terminou.
+      - A feira durou o dia inteiro.
+      - A reunião durou meio hora.
+      - A greve durou longos dias.
+    v: <VERB, lemma=durar>
+    q: <NUM|DET, surface!=o|a|os|as>
+    n: <NOUN, lemma=hora|dia|minuto|semana|mês|ano|segundo>
+    f: <ADJ, surface=meio|meia, Number=Sing>
+- name: Perguntar pelo horário de um evento
+  kind: skill
+  skill:
+    type: construction
+    name: Perguntar pelo horário de um evento
+  concepts:
+  - id: que-horas-evento
+    text: que horas <verbo de início ou fim>
+    sense: colocar que antes de horas para perguntar quando algo começa ou termina
+    pattern:
+      any_of:
+      - v -[obl|advmod|obj|nsubj]-> n; n -[det]-> q; q < n; n < v
+      - v -[obl|advmod|obj|nsubj]-> n; v -[mark|advmod]-> q; q < n; n < v
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Que horas começa o filme?
+      - Que horas termina a aula?
+      near_misses:
+      - Que horas são?
+      - A aula termina às duas.
+      - Quanto tempo dura a aula?
+      - A que distância fica?
+    n: <NOUN, surface=horas>
+    v: <VERB, lemma=começar|terminar|acabar, Tense=Pres>
+    q: que
+- name: Medir o tempo decorrido
+  kind: skill
+  skill:
+    type: construction
+    name: Medir o tempo decorrido
+  concepts:
+  - id: ha-tempo
+    text: há <duração>
+    sense: antes de uma duração, situar o início de uma ação ou localizar um fato em relação ao presente
+    pattern: v -[obj]-> n; n -[nummod]-> q; v < q; q < n
+    practice:
+    - v
+    examples:
+      matches:
+      - Há três anos.
+      - Ele chegou há cinco minutos.
+      near_misses:
+      - Há dois livros aqui.
+      - Ele chegou em cinco minutos.
+      - Chegou às três horas.
+    v: há
+    q: <NUM>
+    n: <NOUN, lemma=hora|minuto|dia|semana|mês|ano|década|segundo>
+  - id: faz-duracao
+    text: faz <duração> que <oração>
+    sense: usar faz no singular e ligar uma oração com que para contar desde quando uma situação ocorre
+    pattern:
+      any_of:
+      - v -[obj]-> n; n -[nummod]-> q; v -[ccomp]-> a; a -[mark]-> k; v < q; q < n; n < k; k << a
+      - v -[obj]-> n; n -[nummod]-> q; n -[acl:relcl]-> a; a -[obj|nsubj|mark]-> k; v < q; q < n; n < k; k << a
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Faz dois anos que eu trabalho aqui.
+      - Faz três meses que ela estuda aqui.
+      near_misses:
+      - Faz frio aqui.
+      - Faz duas perguntas.
+      - Há dois anos.
+      - Fazem cinco anos que trabalho aqui.
+      - Faz duas horas.
+    v: faz
+    q: <NUM>
+    n: <NOUN, lemma=hora|minuto|dia|semana|mês|ano>
+    k: que
+    a: <VERB, VerbForm=Fin>
+- name: Propor uma atividade
+  kind: skill
+  skill:
+    type: construction
+    name: Propor uma atividade
+  concepts:
+  - id: que-tal-inf
+    text: que tal <infinitivo>
+    sense: introduzir com que tal uma ação proposta em forma de pergunta
+    pattern:
+      any_of:
+      - v -[mark|advmod]-> q; q -[fixed]-> t; q < t; t < v
+      - v -[mark|advmod]-> q; v -[nsubj|advmod]-> t; q < t; t < v
+    practice:
+    - q
+    - t
+    examples:
+      matches:
+      - Que tal sair agora?
+      - Que tal mudar o horário?
+      near_misses:
+      - Quero sair agora.
+      - Que tal um café?
+      - Quer sair agora?
+      - Que dia vamos sair?
+    q: que
+    t: tal
+    v: <VERB, form_from_lemma=-r:+r>
+  - id: convidar-para
+    text: convidar <pessoa> para <evento>
+    sense: introduzir com para o evento a que se convida alguém
+    pattern:
+      any_of:
+      - v -[obj]-> n; v -[obl|advcl]-> e; e -[case]-> p; v << n; n < p; p << e
+      - v -[obj]-> n; n -[nmod]-> e; e -[case]-> p; v << n; n < p; p << e
+      - v -[obj]-> n; v -[obl|advcl]-> f; f -[det]-> d; f -[mark|case]-> p; v << n; n < p; p < d; d < f
+    practice:
+    - p
+    examples:
+      matches:
+      - Vamos convidar a Ana para o jantar.
+      - Quero convidar meu vizinho para a festa.
+      near_misses:
+      - Quero convidar meu vizinho.
+      - Ele vai para o jantar.
+      - Quero chamar o Pedro para a festa.
+      - Vou convidar a Ana para falar.
+    v: <VERB, lemma=convidar>
+    n: <NOUN|PROPN|PRON>
+    p: para
+    e: <NOUN>
+    d: <DET, PronType=Art>
+    f: <VERB, VerbForm=Inf>
+- name: Pedir uma orientação ou confirmação
+  kind: skill
+  skill:
+    type: construction
+    name: Pedir uma orientação ou confirmação
+  concepts:
+  - id: como-faco
+    text: como faço para <infinitivo>
+    sense: pedir o procedimento com como faço e para ou pra antes de um infinitivo
+    pattern: v -[mark|advmod]-> q; v -[xcomp|advcl]-> i; i -[mark]-> p; q << v; v < p; p < i
+    practice:
+    - q
+    - v
+    - p
+    examples:
+      matches:
+      - Como faço para entrar no curso?
+      - Como eu faço pra pagar?
+      near_misses:
+      - Como faço um bolo?
+      - Onde faço o pagamento?
+      - Como faço isso?
+      - Você sabe como chegar?
+    v: <VERB, surface=faço>
+    q: como
+    i: <VERB, VerbForm=Inf>
+    p: <SCONJ|ADP, surface=pra|para>
+  - id: sera-que
+    text: será que <oração>
+    sense: perguntar se algo é possível ou provável introduzindo a dúvida com será que
+    pattern:
+      any_of:
+      - v -[ccomp]-> a; a -[mark]-> c; v < c; c << a
+      - a -[cop|aux|aux:pass|discourse]-> v; a -[mark]-> c; v < c; c << a
+    practice:
+    - v
+    - c
+    examples:
+      matches:
+      - Será que vai chover?
+      - Será que ele vem?
+      near_misses:
+      - Você sabe se ele vem?
+      - Ele disse que vai chover.
+      - O jogo será amanhã.
+    v: será
+    c: que
+    a: <VERB|ADJ|NOUN|ADV>
+- name: Descrever uma ação em curso com estar
+  kind: skill
+  skill:
+    type: construction
+    name: Descrever uma ação em curso com estar
+  concepts:
+  - id: acao-curso
+    text: estar <gerúndio>
+    sense: ligar estar no presente ao gerúndio de uma ação em curso
+    pattern:
+      any_of:
+      - g -[aux]-> v; v < g
+      - v -[xcomp]-> g; v < g
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu estou esperando.
+      - Eles estão comendo.
+      near_misses:
+      - Eu espero aqui.
+      - Eu vou trabalhar.
+      - Ela está cansada.
+    g: <VERB, VerbForm=Ger>
+    v: <VERB|AUX, lemma=estar, Tense=Pres>
+  - id: curso-passado
+    text: estar no imperfeito <gerúndio>
+    sense: ligar o imperfeito de estar ao gerúndio para apresentar uma ação que estava em curso
+    pattern: g -[aux]-> v; v < g
+    practice:
+    - v
+    examples:
+      matches:
+      - Ela estava lendo um livro.
+      - Eles estavam trabalhando.
+      near_misses:
+      - Eu estou lendo.
+      - Ela estava na escola.
+      - Eles trabalharam ontem.
+    g: <VERB, VerbForm=Ger>
+    v: <AUX, lemma=estar, Tense=Imp>
+- name: Marcar habitualidade ou continuidade
+  kind: skill
+  skill:
+    type: construction
+    name: Marcar habitualidade ou continuidade
+  concepts:
+  - id: costumar-inf
+    text: costumar <infinitivo>
+    sense: indicar uma ação habitual com costumar e o infinitivo sem preposição
+    pattern: v -[xcomp]-> i; v < i; ! i -[mark]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Ele costumava estudar aqui.
+      - Eles costumavam trabalhar juntos.
+      near_misses:
+      - Ele estudava aqui.
+      - Eles começaram a trabalhar.
+      - Eles preferem ler.
+    v: <VERB, lemma=costumar, VerbForm=Fin>
+    i: <VERB, VerbForm=Inf>
+  - id: continuar-ger
+    text: continuar <gerúndio>
+    sense: usar o gerúndio para indicar a atividade que se mantém
+    pattern: v -[xcomp]-> g; v < g
+    practice:
+    - g
+    examples:
+      matches:
+      - Ele continua trabalhando aqui.
+      - Ela continuou estudando.
+      near_misses:
+      - Ele está trabalhando.
+      - Ela continuou a estudar.
+      - Ela continua na escola.
+    v: <VERB, lemma=continuar>
+    g: <VERB, VerbForm=Ger>
+- name: Marcar o início ou a retomada de uma atividade
+  kind: skill
+  skill:
+    type: construction
+    name: Marcar o início ou a retomada de uma atividade
+  concepts:
+  - id: comecar-a
+    text: começar a <infinitivo>
+    sense: introduzir com a a ação iniciada
+    pattern: v -[xcomp]-> i; i -[mark]-> p; v < p; p < i
+    practice:
+    - p
+    examples:
+      matches:
+      - Ele começou a estudar hoje.
+      - Ela começou a trabalhar.
+      near_misses:
+      - Ela começou a aula.
+      - Ela voltou a trabalhar.
+      - Ela começou cedo.
+    v: <VERB, lemma=começar>
+    p: a
+    i: <VERB, VerbForm=Inf>
+  - id: voltar-a
+    text: voltar a <infinitivo>
+    sense: ligar voltar ao infinitivo com a para retomar uma atividade
+    pattern: v -[xcomp]-> i; i -[mark]-> p; v < p; p < i
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu voltei a estudar.
+      - Ela voltou a trabalhar.
+      near_misses:
+      - Ela voltou ao trabalho.
+      - Ela começou a trabalhar.
+      - Eu voltei para casa.
+    v: <VERB, lemma=voltar>
+    p: a
+    i: <VERB, VerbForm=Inf>
+- name: Marcar a interrupção ou conclusão de uma atividade
+  kind: skill
+  skill:
+    type: construction
+    name: Marcar a interrupção ou conclusão de uma atividade
+  concepts:
+  - id: parar-de
+    text: parar de <infinitivo>
+    sense: usar de ao ligar parar à ação que deixou de acontecer
+    pattern: v -[xcomp]-> i; i -[mark]-> p; v < p; p < i
+    practice:
+    - p
+    examples:
+      matches:
+      - Ela parou de trabalhar.
+      - Ele parou de estudar.
+      near_misses:
+      - Ele parou na escola.
+      - Ele gosta de estudar.
+      - Ele voltou a estudar.
+    v: <VERB, lemma=parar>
+    p: de
+    i: <VERB, VerbForm=Inf>
+  - id: terminar-de
+    text: terminar de <infinitivo>
+    sense: ligar terminar à atividade encerrada por meio de de
+    pattern: v -[xcomp]-> i; i -[mark]-> p; v < p; p < i
+    practice:
+    - p
+    examples:
+      matches:
+      - Já terminei de ler o aviso.
+      - Ele terminou de escrever a carta.
+      near_misses:
+      - Ele terminou o curso.
+      - Ela acabou de chegar.
+      - Ela começou a ler.
+      - Terminou cedo.
+    v: <VERB|AUX, lemma=terminar>
+    p: de
+    i: <VERB, VerbForm=Inf>
+  - id: acabar-de
+    text: acabar de <infinitivo>
+    sense: indicar com acabar e de que uma ação é muito recente
+    pattern: a -[xcomp]-> v; v -[mark]-> d; a < d; d < v
+    practice:
+    - d
+    examples:
+      matches:
+      - Eu acabei de chegar.
+      - O ônibus acabou de sair.
+      near_misses:
+      - Eu gosto de viajar.
+      - Ela acabou o trabalho.
+      - O ônibus vai sair.
+      - Ele acabou saindo.
+    a: <VERB|AUX, lemma=acabar, VerbForm=Fin>
+    d: de
+    v: <VERB, VerbForm=Inf>
+- name: Expressar a capacidade de realizar uma ação
+  kind: skill
+  skill:
+    type: construction
+    name: Expressar a capacidade de realizar uma ação
+  concepts:
+  - id: saber-inf
+    text: saber <infinitivo>
+    sense: usar saber com infinitivo para dizer que se domina uma atividade
+    pattern: v -[xcomp]-> i; v < i; ! i -[mark]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Eu sei usar o computador.
+      - Você sabe dirigir?
+      near_misses:
+      - Eu sei o endereço.
+      - Você sabe se a loja abre?
+      - Eu posso usar o computador.
+      - Eu quero aprender.
+    v: <VERB, lemma=saber, VerbForm=Fin>
+    i: <VERB, VerbForm=Inf>
+  - id: conseguir-inf
+    text: conseguir <infinitivo>
+    sense: ligar conseguir diretamente à ação que se consegue realizar
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v < i; ! i -[mark]-> _
+      - v -[xcomp]-> i; i -[obj|iobj|expl]-> c; v < c; c < i; ! i -[mark]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Ela consegue trabalhar.
+      - Eu consegui resolver o problema.
+      - Consigo te avisar às dez.
+      - Ela conseguiu me ligar.
+      near_misses:
+      - Ela conseguiu um emprego.
+      - Ela quer trabalhar.
+      - Eu resolvi o problema.
+      - Ele conseguiu um estágio.
+      - Consegui a bolsa para estudar.
+    v: <VERB, lemma=conseguir, VerbForm=Fin>
+    i: <VERB, VerbForm=Inf>
+    c: <PRON, surface=me|te|se|nos|lhe>
+- name: Comparar graus de uma característica
+  kind: skill
+  skill:
+    type: construction
+    name: Comparar graus de uma característica
+  concepts:
+  - id: mais-que
+    text: mais <adjetivo> que <referência>
+    sense: aumentar o grau de uma qualidade em relação à outra opção
+    pattern:
+      any_of:
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> n; n -[mark|case]-> q; m < a; a < q; q << n
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> j; j -[mark|case]-> q; m < a; a < q; j -[det]-> d; q < d; d < j; j.Number == d.Number; j.Gender == d.Gender
+    practice:
+    - m
+    examples:
+      matches:
+      - O metrô é mais rápido que o ônibus.
+      - O bairro é mais tranquilo que o centro.
+      - O vestido novo é mais bonito que o antigo.
+      near_misses:
+      - O hotel é mais barato.
+      - O hotel é menos caro que a pousada.
+      - Eu quero mais um café.
+      - O café que eu quero é caro.
+      - O vestido novo é mais bonito que a antigo.
+    a: <ADJ>
+    m: mais
+    n: <NOUN|PROPN|PRON>
+    q: que
+    j: <ADJ>
+    d: <DET, Definite=Def>
+  - id: menos-que
+    text: menos <adjetivo> que <referência>
+    sense: reduzir o grau de uma qualidade em relação à outra opção
+    pattern:
+      any_of:
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> n; n -[mark|case]-> q; m < a; a < q; q << n
+      - a -[advmod]-> m; a -[obl|ccomp|advcl|nsubj|nmod]-> j; j -[mark|case]-> q; m < a; a < q; j -[det]-> d; q < d; d < j; j.Number == d.Number; j.Gender == d.Gender
+    practice:
+    - m
+    examples:
+      matches:
+      - O táxi é menos caro que o carro.
+      - O metrô é menos confortável que o carro.
+      - O caminho novo é menos perigoso que o antigo.
+      near_misses:
+      - O hotel é menos caro.
+      - Ela estuda menos.
+      - O hotel é mais barato que o carro.
+      - Hoje eu quero menos açúcar.
+      - O caminho novo é menos perigoso.
+    a: <ADJ>
+    m: menos
+    n: <NOUN|PROPN|PRON>
+    q: que
+    j: <ADJ>
+    d: <DET, Definite=Def>
+  - id: tao-quanto
+    text: tão <adjetivo> quanto <referência>
+    sense: dizer que uma qualidade ocorre no mesmo grau nas duas opções
+    pattern: a -[advmod]-> t; a -[obl|ccomp|advcl|nsubj|nmod]-> n; n -[case|mark|advmod]-> q; t < a; a < q; q << n
+    practice:
+    - q
+    examples:
+      matches:
+      - A bicicleta é tão rápida quanto o ônibus.
+      - O hotel é tão bom quanto a pousada.
+      near_misses:
+      - O café é tão caro.
+      - O trem é mais rápido que o ônibus.
+      - Quanto custa o hotel?
+      - O café é tão bom como o suco.
+    a: <ADJ>
+    t: tão
+    n: <NOUN|PROPN|PRON>
+    q: quanto
+- name: Comparar alternativas com preferir
+  kind: skill
+  skill:
+    type: construction
+    name: Comparar alternativas com preferir
+  concepts:
+  - id: preferir-a
+    text: preferir <opção> a <alternativa>
+    sense: apresentar a opção preferida primeiro e introduzir a outra com a ou uma contração
+    pattern:
+      any_of:
+      - v -[obj|xcomp]-> n; v -[obl|iobj]-> m; m -[case]-> p; v << n; n < p; p << m
+      - v -[obj|xcomp]-> n; n -[nmod|obl]-> m; m -[case]-> p; v << n; n < p; p << m
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu prefiro o ônibus ao carro.
+      - Ela prefere a praia ao parque.
+      near_misses:
+      - Eu prefiro o ônibus.
+      - Eu prefiro ir ao mercado.
+      - Eu vou à escola.
+      - Eu pego o ônibus à noite.
+      - Eu prefiro o ônibus à noite.
+    v: <VERB, lemma=preferir>
+    n: <NOUN|PROPN>
+    m: <NOUN|PROPN, lemma!=manhã|tarde|noite|madrugada|hora>
+    p: <ADP, surface=a|ao|à|aos|às>
+- name: Narrar um deslocamento com ir no perfeito
+  kind: skill
+  skill:
+    type: construction
+    name: Narrar um deslocamento com ir no perfeito
+  concepts:
+  - id: fui-ir
+    text: fui a <destino>
+    sense: deslocamento concluído de quem fala até um destino
+    pattern:
+      any_of:
+      - v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p < n
+      - n -[cop]-> v; n -[case]-> p; v < p; p < n
+    practice:
+    - v
+    examples:
+      matches:
+      - Fui ao mercado.
+      - Fui à feira.
+      near_misses:
+      - Fui professor.
+    v: <VERB|AUX, surface=fui>
+    n: <NOUN|PROPN, lemma!=manhã|noite|tarde|madrugada|hora|vista|fim>
+    p: <ADP, surface=ao|à|aos|às>
+  - id: foi-ir
+    text: foi a <destino>
+    sense: deslocamento concluído de você, a gente ou uma pessoa até um destino
+    pattern:
+      any_of:
+      - v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p < n
+      - n -[cop]-> v; n -[case]-> p; v < p; p < n
+    practice:
+    - v
+    examples:
+      matches:
+      - Ele foi ao banco.
+      - A gente foi à praia.
+      near_misses:
+      - A viagem foi ótima.
+      - A aula foi à noite.
+      - Ele foi professor.
+    v: <VERB|AUX, surface=foi>
+    n: <NOUN|PROPN, lemma!=manhã|noite|tarde|madrugada|hora|vista|fim>
+    p: <ADP, surface=ao|à|aos|às>
+  - id: fomos-ir
+    text: fomos a <destino>
+    sense: deslocamento concluído de um grupo que inclui quem fala
+    pattern:
+      any_of:
+      - v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p < n
+      - n -[cop]-> v; n -[case]-> p; v < p; p < n
+    practice:
+    - v
+    examples:
+      matches:
+      - Nós fomos à feira.
+      - Ontem nós fomos ao cinema.
+      near_misses:
+      - Nós fomos colegas.
+      - Ela foi ao banco.
+    v: <VERB|AUX, surface=fomos>
+    n: <NOUN|PROPN, lemma!=manhã|noite|tarde|madrugada|hora|vista|fim>
+    p: <ADP, surface=ao|à|aos|às>
+  - id: foram-ir
+    text: foram a <destino>
+    sense: deslocamento concluído de vocês ou de outras pessoas até um destino
+    pattern:
+      any_of:
+      - v -[obl|obj|nmod]-> n; n -[case]-> p; v < p; p < n
+      - n -[cop]-> v; n -[case]-> p; v < p; p < n
+    practice:
+    - v
+    examples:
+      matches:
+      - Eles foram ao parque.
+      - Elas foram à escola.
+      near_misses:
+      - Eles foram colegas.
+      - Eu fui ao parque.
+    v: <VERB|AUX, surface=foram>
+    n: <NOUN|PROPN, lemma!=manhã|noite|tarde|madrugada|hora|vista|fim>
+    p: <ADP, surface=ao|à|aos|às>
+- name: Caracterizar uma experiência passada com ser
+  kind: skill
+  skill:
+    type: construction
+    name: Caracterizar uma experiência passada com ser
+  concepts:
+  - id: fui-ser
+    text: fui <função>
+    sense: identificar uma função exercida por quem fala no passado
+    pattern:
+      any_of:
+      - n -[cop]-> v; v < n; ! n -[case]-> _
+      - r -[cop]-> v; v < r; ! r -[case]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Fui professor.
+      - Fui aluno.
+      near_misses:
+      - Fui ao mercado.
+      - Fui à feira.
+      - Fui feliz.
+      - Eu fui recebido.
+    n: <NOUN>
+    v: <AUX, lemma=ser, surface=fui>
+    r: <ADJ, noun_class=person>
+  - id: foi-papel
+    text: foi <nome ou adjetivo>
+    sense: usar ser no passado para identificar ou caracterizar algo ou alguém
+    pattern: n -[cop]-> v; v << n; ! n -[case]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Ele foi professor.
+      - Ela foi aluna.
+      - Ela foi diretora do clube.
+      - A apresentação foi linda.
+      near_misses:
+      - Ela foi à escola.
+      - Ele foi ao médico.
+      - Ele foi ontem.
+      - A casa foi vendida ontem.
+      - A Ana foi para a escola.
+    n: <NOUN|ADJ>
+    v: <AUX, lemma=ser, surface=foi>
+- name: Expressar como alguém se sente
+  kind: skill
+  skill:
+    type: construction
+    name: Expressar como alguém se sente
+  concepts:
+  - id: me-sinto
+    text: eu me sinto <estado>
+    sense: escolher me ao dizer como a própria pessoa se sente
+    pattern:
+      any_of:
+      - v -[obj|iobj|expl]-> p; v -[advmod|amod|xcomp]-> d; p < v; v << d; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj|iobj|expl]-> p; v -[advmod]-> t; t -[advmod]-> d; p < v; v << d; d < t; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj|iobj|expl]-> p; v -[xcomp]-> j; p < v; v < j; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj|iobj|expl]-> p; v -[xcomp]-> b; p < v; v < b; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+      - v -[obj|iobj|expl]-> p; v -[advmod]-> q; q << p; p < v; ! v -[nsubj]-> <PRON, Person=2|3>; ! v -[nsubj]-> <PRON, Number=Plur>; ! v -[nsubj]-> <NOUN|PROPN>
+    practice:
+    - p
+    - v
+    examples:
+      matches:
+      - Eu me sinto bem.
+      - Eu me sinto melhor.
+      - Eu me sinto muito melhor hoje.
+      - Eu me sinto cansada no fim do dia.
+      - Eu me sinto feliz.
+      - Como eu me sinto hoje?
+      near_misses:
+      - Ela se sente bem.
+      - Eu sinto dor.
+      - Eu me chamo Ana.
+      - Ela me sinto mal.
+      - Eu sinto muito sono.
+      - Eu me sinto cansados.
+      - Como você se sente agora?
+    p: me
+    v: <VERB, VerbForm=Fin, surface=sinto, Person=1>
+    d: <ADV|ADJ, surface=bem|mal|melhor|pior>
+    t: <ADV>
+    j: <ADJ, Number=Sing>
+    b: <VERB, VerbForm=Part, Number=Sing>
+    q: como
+  - id: se-sente
+    text: você se sente <estado>
+    sense: usar se com você ou outro sujeito na terceira pessoa ao descrever como se sente
+    pattern:
+      any_of:
+      - v -[expl|obj]-> p; v -[advmod|amod|xcomp]-> d; p < v; v << d; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - v -[expl|obj]-> p; v -[advmod]-> t; t -[advmod]-> d; p < v; v << d; d < t; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - v -[expl|obj|iobj]-> p; v -[xcomp]-> j; p < v; v < j; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - v -[expl|obj|iobj]-> p; v -[xcomp]-> b; p < v; v < b; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - v -[expl|obj|iobj]-> p; v -[advmod]-> q; q << p; p < v; ! v -[nsubj]-> <PRON, Person=1>; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+    practice:
+    - p
+    - v
+    examples:
+      matches:
+      - Você se sente bem?
+      - Ela se sente mal.
+      - Você se sente melhor agora?
+      - Ela se sente sozinha.
+      - Como ela se sente agora?
+      - Como você se sente hoje?
+      near_misses:
+      - Eu me sinto bem.
+      - Ela sente dor.
+      - Sente aqui.
+      - Eu se sente mal.
+      - Ele sente um cheiro estranho.
+      - Ela se sente cansadas.
+      - Como você sente o cheiro?
+      - Como eu me sinto hoje?
+    p: se
+    v: <VERB, VerbForm=Fin, lemma=sentir, surface=sente>
+    d: <ADV|ADJ, surface=bem|mal|melhor|pior>
+    t: <ADV>
+    j: <ADJ, Number=Sing>
+    b: <VERB, VerbForm=Part, Number=Sing>
+    q: como
+- name: Pedir ou indicar que alguém faça algo
+  kind: skill
+  skill:
+    type: construction
+    name: Pedir ou indicar que alguém faça algo
+  concepts:
+  - id: pedir-para
+    text: pedir para <infinitivo>
+    sense: ligar o pedido à ação solicitada usando para ou pra e um infinitivo
+    pattern: v -[xcomp|advcl]-> i; i -[mark]-> p; v < p; p < i
+    practice:
+    - p
+    examples:
+      matches:
+      - Ele pediu para esperar.
+      - A gente pediu para sair mais cedo.
+      near_misses:
+      - Ele pediu um café.
+      - Ela veio para estudar.
+      - Ela quer esperar.
+      - Ela pediu ajuda para o filho.
+    v: <VERB, lemma=pedir>
+    p: <ADP|SCONJ, surface=para|pra>
+    i: <VERB, VerbForm=Inf>
+  - id: disse-para
+    text: me disse para <infinitivo>
+    sense: pôr me antes de dizer e introduzir a ação pedida com para ou pra sem repetir o sujeito
+    pattern: v -[obj|iobj]-> m; v -[xcomp|advcl|ccomp]-> i; i -[mark]-> p; m < v; v < p; p < i; ! i -[nsubj]-> _
+    practice:
+    - p
+    examples:
+      matches:
+      - A moça me disse pra voltar.
+      - Ele me disse para ir embora.
+      near_misses:
+      - Ele me disse que ia embora.
+      - Ele me pediu para ir embora.
+      - Ela disse para eu ligar.
+      - Ele me disse isso.
+    v: <VERB, lemma=dizer>
+    m: me
+    p: <SCONJ|ADP, surface=para|pra>
+    i: <VERB, VerbForm=Inf>
+- name: Negar a existência de algo
+  kind: skill
+  skill:
+    type: construction
+    name: Negar a existência de algo
+  concepts:
+  - id: nao-nenhum
+    text: não <verbo> nenhum <nome masculino>
+    sense: combinar não antes do verbo com nenhum antes de um nome masculino singular no objeto
+    pattern: v -[advmod]-> p; v -[obj]-> n; n -[det]-> d; p < v; v < d; d < n
+    practice:
+    - d
+    examples:
+      matches:
+      - O cartão não tem nenhum limite.
+      - Eu não tenho nenhum cartão.
+      near_misses:
+      - Eu não tenho nenhuma conta.
+      - Eu tenho um cartão.
+      - Nenhum aluno chegou.
+    v: <VERB>
+    p: não
+    n: <NOUN, Number=Sing, Gender=Masc>
+    d: nenhum
+  - id: nao-nenhuma
+    text: não <verbo> nenhuma <nome feminino>
+    sense: combinar não antes do verbo com nenhuma antes de um nome feminino singular no objeto
+    pattern: v -[advmod]-> p; v -[obj]-> n; n -[det]-> d; p < v; v < d; d < n
+    practice:
+    - d
+    examples:
+      matches:
+      - Não tenho nenhuma conta.
+      - Ela não tem nenhuma dúvida.
+      near_misses:
+      - Não tenho nenhum cartão.
+      - Ela tem uma dúvida.
+      - Nenhuma aluna chegou.
+    v: <VERB>
+    p: não
+    n: <NOUN, Number=Sing, Gender=Fem>
+    d: nenhuma
+- name: Fazer uma sugestão com tato
+  kind: skill
+  skill:
+    type: construction
+    name: Fazer uma sugestão com tato
+  concepts:
+  - id: deveria-inf
+    text: deveria <infinitivo>
+    sense: sugerir uma atitude com deveria seguido da forma não conjugada do verbo
+    pattern: v -[xcomp]-> i; v < i; ! v -[nsubj]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - v
+    examples:
+      matches:
+      - Você deveria descansar.
+      - Você deveria falar com o professor.
+      near_misses:
+      - Você deve descansar.
+      - Ele deveria uma resposta.
+      - Ela poderia descansar.
+      - Eles deveria dormir.
+      - Você deveria descansa.
+    v: <VERB, lemma=dever, Mood=Cnd, surface=deveria>
+    i: <VERB, VerbForm=Inf>
+  - id: seria-bom
+    text: seria bom <infinitivo>
+    sense: propor uma ação desejável com seria bom e o infinitivo
+    pattern: a -[cop]-> v; a -[csubj]-> i; v < a; a < i
+    practice:
+    - v
+    - a
+    examples:
+      matches:
+      - Seria bom esperar.
+      - Seria bom fazer um exame.
+      near_misses:
+      - É bom descansar.
+      - Seria bom que ele viesse.
+      - O resultado seria bom.
+      - Seria melhor falar com ele.
+    a: bom
+    v: <AUX, lemma=ser, VerbForm=Fin, Mood=Cnd, surface=seria>
+    i: <VERB, VerbForm=Inf>
+- name: Perguntar com tato se algo é possível
+  kind: skill
+  skill:
+    type: construction
+    name: Perguntar com tato se algo é possível
+  concepts:
+  - id: seria-possivel
+    text: seria possível <infinitivo>
+    sense: fazer um pedido indireto com seria possível antes de uma ação no infinitivo
+    pattern: a -[cop]-> r; a -[csubj]-> v; r < a; a < v
+    practice:
+    - r
+    - a
+    examples:
+      matches:
+      - Seria possível marcar uma reunião?
+      - Seria possível trocar o horário?
+      near_misses:
+      - É possível marcar uma reunião?
+      - Seria bom marcar uma reunião.
+      - Seria uma reunião possível?
+    a: possível
+    r: <AUX, surface=seria, VerbForm=Fin, Mood=Cnd>
+    v: <VERB, VerbForm=Inf>
+- name: Apresentar e qualificar uma opinião
+  kind: skill
+  skill:
+    type: construction
+    name: Apresentar e qualificar uma opinião
+  concepts:
+  - id: acho-que
+    text: achar que <opinião>
+    sense: ligar achar a uma opinião expressa por outra oração com que
+    pattern: v -[ccomp]-> h; h -[mark]-> c; v < c; c << h
+    practice:
+    - v
+    - c
+    examples:
+      matches:
+      - Eu acho que a aula é hoje.
+      - Acho que ela trabalha aqui.
+      near_misses:
+      - Acho a casa bonita.
+      - A casa que achei é bonita.
+      - Eu sei que ela trabalha aqui.
+      - Quero que você venha.
+    v: <VERB, lemma=achar>
+    c: que
+    h: <ADJ|VERB|NOUN|ADV>
+  - id: parece-que
+    text: parece que <oração>
+    sense: introduzir com parece que uma informação que ainda não se pode confirmar
+    pattern: v -[ccomp]-> a; a -[mark]-> q; v < q; q << a; ! v -[nsubj]-> _
+    practice:
+    - v
+    - q
+    examples:
+      matches:
+      - Parece que vai chover.
+      - Parece que o ônibus atrasou.
+      near_misses:
+      - Eu sei que vai chover.
+      - O céu parece escuro.
+      - Será que ela vem?
+    v: <VERB, surface=parece>
+    q: que
+    a: <VERB|ADJ|NOUN>
+- name: Reformular o que alguém disse
+  kind: skill
+  skill:
+    type: construction
+    name: Reformular o que alguém disse
+  concepts:
+  - id: se-entendi
+    text: se eu entendi bem, <interpretação>
+    sense: abrir com se eu entendi bem para deixar espaço para correção ao apresentar uma interpretação
+    pattern: x -[advcl]-> v; v -[mark]-> q; v -[nsubj]-> s; v -[advmod]-> a; q < s; s < v; v < a; a << x
+    practice:
+    - q
+    - s
+    - v
+    - a
+    examples:
+      matches:
+      - Se eu entendi bem, o curso é de graça.
+      - Se eu entendi bem, a aula mudou.
+      near_misses:
+      - Eu entendi bem a pergunta.
+      - Não sei se eu entendi bem.
+      - Se eu puder, eu vou.
+      - Eu entendi que a aula mudou.
+    q: se
+    s: eu
+    v: entendi
+    a: bem
+    x: <VERB|ADJ|NOUN|ADV|AUX>
+  - id: quer-dizer-que
+    text: quer dizer que <oração>
+    sense: abrir uma reformulação com quer dizer que para conferir a consequência da informação recebida
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; i -[ccomp]-> x; x -[mark]-> q; v < i; i < q; q << x
+      - v -[xcomp]-> i; v -[ccomp]-> x; x -[mark]-> q; v < i; i < q; q << x
+    practice:
+    - v
+    - i
+    - q
+    examples:
+      matches:
+      - Quer dizer que a aula foi cancelada?
+      - Você quer dizer que o voo atrasou?
+      near_misses:
+      - Eu quero dizer uma coisa.
+      - Ele disse que o voo atrasou.
+      - O que isso quer dizer?
+      - Eu não quis dizer isso.
+    v: quer
+    i: dizer
+    q: que
+    x: <VERB|ADJ|NOUN|ADV|AUX>
+- name: Indicar anterioridade com ter e particípio
+  kind: skill
+  skill:
+    type: construction
+    name: Indicar anterioridade com ter e particípio
+  concepts:
+  - id: anterior
+    text: tinha <particípio>
+    sense: usar tinha e um particípio invariável para indicar o que já havia acontecido com sujeito no singular
+    pattern:
+      any_of:
+      - v -[aux]-> a; a < v; ! v -[nsubj|nsubj:pass]-> <PRON|NOUN, Number=Plur>
+      - a -[xcomp]-> v; a < v; ! a -[nsubj|nsubj:pass]-> <PRON|NOUN, Number=Plur>
+    practice:
+    - a
+    examples:
+      matches:
+      - Eu já tinha saído.
+      - Eu já tinha comprado a passagem.
+      near_misses:
+      - Eu tinha uma casa.
+      - Elas tinha viajado de manhã.
+      - Eles tinham saído.
+      - Nós tínhamos viajado.
+      - Ela tem trabalhado muito.
+      - A passageira tinha comprada a passagem.
+    v: <VERB, VerbForm=Part, form_ends=do|to|so|go>
+    a: <AUX|VERB, surface=tinha>
+  - id: anterior-pl
+    text: tinham <particípio>
+    sense: retomar uma ação anterior com o auxiliar na terceira pessoa do plural e o particípio invariável
+    pattern: v -[aux]-> a; a < v; ! v -[nsubj]-> <PRON, surface=eu|ele|ela|você|nós>
+    practice:
+    - a
+    examples:
+      matches:
+      - Eles tinham vendido a casa.
+      - Elas já tinham enviado as fotos.
+      near_misses:
+      - Eles tinham uma reserva.
+      - Ela tinha perdido o voo.
+      - Nós tínhamos saído.
+      - Ela tinham comprado a passagem.
+      - Elas tinham viajadas de manhã.
+    v: <VERB, VerbForm=Part, form_ends=do|to|so|go>
+    a: <AUX, surface=tinham>
+- name: Falar de ações repetidas até o presente
+  kind: skill
+  skill:
+    type: construction
+    name: Falar de ações repetidas até o presente
+  concepts:
+  - id: tenho-part
+    text: tenho <particípio>
+    sense: usar tenho com um particípio invariável para expressar continuidade ou repetição recente com eu
+    pattern:
+      any_of:
+      - v -[aux]-> a; a < v; ! v -[nsubj|nsubj:pass]-> <PRON, surface=nós|ele|ela|vocês|eles|elas|você|tu>
+      - a -[xcomp]-> v; a < v; ! a -[nsubj|nsubj:pass]-> <PRON, surface=nós|ele|ela|vocês|eles|elas|você|tu>
+    practice:
+    - a
+    examples:
+      matches:
+      - Tenho estudado muito.
+      - Eu tenho trabalhado à noite.
+      near_misses:
+      - Eu tinha trabalhado muito.
+      - Eu tenho trabalho.
+      - Ela tem estudado muito.
+      - Eu tenho que estudar.
+      - Eu tenho trabalhando.
+      - Ela tenho estudado.
+    v: <VERB, VerbForm=Part, form_ends=do|to|so|go>
+    a: <AUX|VERB, surface=tenho, lemma=ter>
+  - id: tem-part
+    text: tem <particípio>
+    sense: usar tem com um particípio invariável para expressar continuidade ou repetição recente com uma pessoa ou a gente
+    pattern: v -[aux]-> a; a < v; ! v -[nsubj]-> <NOUN|PRON, Number=Plur>; ! v -[nsubj]-> <PRON, surface=eu|tu>
+    practice:
+    - a
+    examples:
+      matches:
+      - Ela tem trabalhado em casa.
+      - A gente tem saído cedo.
+      near_misses:
+      - Ela tinha trabalhado muito.
+      - Ela tem trabalho.
+      - Vocês têm trabalhado muito.
+      - Ela está trabalhando.
+      - Eles tem chegado cedo.
+    v: <VERB, VerbForm=Part, form_ends=do|to|so|go>
+    a: <AUX, surface=tem, lemma=ter>
+- name: Descrever uma evolução gradual com vir
+  kind: skill
+  skill:
+    type: construction
+    name: Descrever uma evolução gradual com vir
+  concepts:
+  - id: vem-ger
+    text: vem ou vêm <gerúndio>
+    sense: mostrar uma tendência ou uma ação que se desenvolve ao longo do tempo com vir e o gerúndio
+    pattern:
+      any_of:
+      - v -[xcomp|advcl]-> g; v -[nsubj]-> s; s.Number == v.Number; s << v; v < g; ! g -[mark]-> _
+      - g -[aux]-> v; g -[nsubj|nsubj:pass]-> s; s.Number == v.Number; s << v; v < g; ! g -[mark]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Ela vem estudando bastante.
+      - O aluguel vem subindo.
+      near_misses:
+      - Ela vem estudar.
+      - Ela está estudando.
+      - Ela veio ontem.
+      - Eles vem trabalhando muito.
+      - Ela vêm estudando.
+    v: <VERB|AUX, lemma=vir, surface=vem|vêm, Tense=Pres>
+    s: <NOUN|PRON|PROPN>
+    g: <VERB, VerbForm=Ger>
+- name: Descrever uma ação na voz passiva
+  kind: skill
+  skill:
+    type: construction
+    name: Descrever uma ação na voz passiva
+  concepts:
+  - id: foi-pass
+    text: <nome> foi <particípio>
+    sense: usar foi com um sujeito singular para dar destaque ao que recebe a ação no passado
+    pattern:
+      any_of:
+      - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender
+      - u -[nsubj:pass]-> s; u -[aux:pass]-> f; s << f; f < u; s.Number == f.Number; s.Number == u.Number
+      - vf -[nsubj:pass]-> s; vf -[aux:pass]-> f; s << f; f < vf; s.Number == f.Number; s.Number == vf.Number; s.Gender == vf.Gender
+    practice:
+    - f
+    examples:
+      matches:
+      - O trecho foi fechado ontem.
+      - A pista foi liberada.
+      near_misses:
+      - Ele foi ao mercado.
+      - A estrada estava fechada.
+      - A ponte foi fechado.
+      - Os portões foi fechados.
+      - A família foi feliz.
+    v: <VERB, VerbForm=Part, Gender=Masc, form_ends=o>
+    s: <NOUN>
+    f: <AUX, lemma=ser, Number=Sing, surface=foi>
+    u: <VERB, VerbForm=Part, form_ends=e>
+    vf: <VERB, VerbForm=Part, Gender=Fem, form_ends=a>
+  - id: foram-pass
+    text: <nome> foram <particípio>
+    sense: usar foram com um sujeito plural para dar destaque ao que recebe a ação no passado
+    pattern:
+      any_of:
+      - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender
+      - u -[nsubj:pass]-> s; u -[aux:pass]-> f; s << f; f < u; s.Number == f.Number; s.Number == u.Number
+      - vf -[nsubj:pass]-> s; vf -[aux:pass]-> f; s << f; f < vf; s.Number == f.Number; s.Number == vf.Number; s.Gender == vf.Gender
+    practice:
+    - f
+    examples:
+      matches:
+      - Os acessos foram fechados.
+      - As ruas foram interditadas.
+      near_misses:
+      - Eles foram ao mercado.
+      - As ruas foram fechado.
+      - A rua foram fechada.
+      - Os acessos foram fechadas.
+      - O acesso foi fechado.
+    v: <VERB, VerbForm=Part, Gender=Masc, form_ends=os>
+    s: <NOUN>
+    f: <AUX, lemma=ser, Number=Plur, surface=foram>
+    u: <VERB, VerbForm=Part, form_ends=es>
+    vf: <VERB, VerbForm=Part, Gender=Fem, form_ends=as>
+  - id: e-pass
+    text: <nome> é <particípio>
+    sense: usar é com um sujeito singular para dar destaque ao que recebe a ação no presente
+    pattern:
+      any_of:
+      - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender
+      - u -[nsubj:pass]-> s; u -[aux:pass]-> f; s << f; f < u; s.Number == f.Number; s.Number == u.Number
+      - vf -[nsubj:pass]-> s; vf -[aux:pass]-> f; s << f; f < vf; s.Number == f.Number; s.Number == vf.Number; s.Gender == vf.Gender
+    practice:
+    - f
+    examples:
+      matches:
+      - A ponte é usada pelos moradores.
+      - O ônibus é pago pela empresa.
+      near_misses:
+      - A ponte é antiga.
+      - As pontes é usadas por muita gente.
+      - A passagem é pago pela empresa.
+      - O ônibus foi pago pelo clube.
+      - É permitido entrar.
+    v: <VERB, VerbForm=Part, Gender=Masc, form_ends=o>
+    s: <NOUN>
+    f: <AUX, lemma=ser, Number=Sing, surface=é>
+    u: <VERB, VerbForm=Part, form_ends=e>
+    vf: <VERB, VerbForm=Part, Gender=Fem, form_ends=a>
+  - id: sao-pass
+    text: <nome> são <particípio>
+    sense: usar são com um sujeito plural para dar destaque ao que recebe a ação no presente
+    pattern:
+      any_of:
+      - v -[nsubj:pass]-> s; v -[aux:pass]-> f; s << f; f < v; s.Number == f.Number; s.Number == v.Number; s.Gender == v.Gender
+      - u -[nsubj:pass]-> s; u -[aux:pass]-> f; s << f; f < u; s.Number == f.Number; s.Number == u.Number
+      - vf -[nsubj:pass]-> s; vf -[aux:pass]-> f; s << f; f < vf; s.Number == f.Number; s.Number == vf.Number; s.Gender == vf.Gender
+    practice:
+    - f
+    examples:
+      matches:
+      - Os horários são definidos pela escola.
+      - As encomendas são entregues de manhã.
+      near_misses:
+      - A ponte é usada por todos.
+      - Os horários são bons.
+      - A pista são abertas hoje.
+      - As encomendas são enviado de manhã.
+      - As encomendas são entregue hoje.
+      - Os pedidos são entregadas em casa.
+    v: <VERB, VerbForm=Part, Gender=Masc, form_ends=os>
+    s: <NOUN>
+    f: <AUX, lemma=ser, Number=Plur, surface=são>
+    u: <VERB, VerbForm=Part, form_ends=es>
+    vf: <VERB, VerbForm=Part, Gender=Fem, form_ends=as>
+- name: Anunciar um serviço de modo impessoal
+  kind: skill
+  skill:
+    type: construction
+    name: Anunciar um serviço de modo impessoal
+  concepts:
+  - id: anuncio-se-sg
+    text: <verbo no singular>-se <nome singular>
+    sense: fazer o verbo do anúncio concordar com o nome singular do bem ou serviço, com se ligado por hífen
+    pattern: v -[obj|nsubj|nsubj:pass|ccomp]-> n; v << n; ! n -[case]-> _; ! v -[nsubj]-> <PRON>
+    practice:
+    - v
+    examples:
+      matches:
+      - Vende-se um carro.
+      - Aluga-se uma sala.
+      - Aluga-se uma casa com garagem.
+      - Vende-se uma geladeira usada.
+      near_misses:
+      - Vendem-se casas.
+      - Vende-se casas.
+      - Procura-se voluntários.
+      - Precisa-se de ajuda.
+      - Ele vende um carro.
+      - Ela se vende bem.
+      - Aluga-se duas casas com garagem.
+    v: <VERB, surface=vende-se|aluga-se|aceita-se|compra-se|procura-se|oferece-se>
+    n: <NOUN, Number=Sing>
+  - id: anuncio-se-pl
+    text: <verbo no plural>-se <nome plural>
+    sense: fazer o verbo do anúncio concordar com o nome plural do bem ou serviço, com se ligado por hífen
+    pattern: v -[obj|nsubj|nsubj:pass|ccomp]-> n; v << n; ! n -[case]-> _; ! v -[nsubj]-> <PRON>
+    practice:
+    - v
+    examples:
+      matches:
+      - Vendem-se casas.
+      - Alugam-se apartamentos.
+      near_misses:
+      - Vende-se uma casa.
+      - Vendem-se uma casa.
+      - Aceita-se cartões.
+      - Alugam apartamentos.
+      - Precisam-se de alunos.
+    v: <VERB, surface=vendem-se|alugam-se|aceitam-se|compram-se|procuram-se|oferecem-se>
+    n: <NOUN, Number=Plur>
+  - id: precisa-se-de
+    text: precisa-se de <nome>
+    sense: manter precisa-se no singular com o complemento introduzido por de, mesmo diante de um nome plural
+    pattern: v -[obj|obl]-> n; n -[case]-> p; v < p; p << n
+    practice:
+    - v
+    examples:
+      matches:
+      - Precisa-se de funcionários.
+      - Precisa-se de ajuda.
+      near_misses:
+      - Preciso de ajuda.
+      - Precisam-se de funcionários.
+      - Procura-se um funcionário.
+      - Precisa-se funcionários.
+    v: <VERB, surface=precisa-se>
+    p: de
+    n: <NOUN>
+- name: Expressar obrigação ou permissão sem nomear o agente
+  kind: skill
+  skill:
+    type: construction
+    name: Expressar obrigação ou permissão sem nomear o agente
+  concepts:
+  - id: nao-se-pode
+    text: não se pode <infinitivo>
+    sense: indicar uma proibição com se antes de pode e sem nomear a pessoa a quem a regra se aplica
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v -[dep|nsubj|expl|expl:impers|obj]-> s; i -[advmod]-> n; n < s; s < v; v < i; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj:pass]-> <NOUN>
+      - v -[xcomp]-> i; v -[dep|nsubj|expl|expl:impers|obj]-> s; v -[advmod]-> n; n < s; s < v; v < i; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj:pass]-> <NOUN>
+    practice:
+    - s
+    - v
+    examples:
+      matches:
+      - Não se pode estacionar aqui.
+      - Não se pode fumar aqui.
+      - Não se pode levar bebidas.
+      near_misses:
+      - Ele não pode entrar.
+      - Não se deve jogar lixo no chão.
+      - Pode estacionar aqui.
+      - Não se podem entrar.
+      - Você não pode levar bebidas.
+    v: <VERB|AUX, surface=pode>
+    s: se
+    i: <VERB, VerbForm=Inf>
+    n: não
+  - id: nao-se-deve
+    text: não se deve <infinitivo>
+    sense: apresentar uma orientação geral com se antes de deve e sem nomear a pessoa a quem a regra se aplica
+    pattern:
+      any_of:
+      - v -[xcomp]-> i; v -[dep|nsubj|expl|expl:impers|obj]-> s; i -[advmod]-> n; n < s; s < v; v < i; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj:pass]-> <NOUN>
+      - v -[xcomp]-> i; v -[dep|nsubj|expl|expl:impers|obj]-> s; v -[advmod]-> n; n < s; s < v; v < i; ! v -[nsubj]-> <NOUN|PROPN>; ! v -[nsubj:pass]-> <NOUN>
+    practice:
+    - s
+    - v
+    examples:
+      matches:
+      - Não se deve jogar lixo no chão.
+      - Não se deve correr na escola.
+      - Não se deve alimentar os animais.
+      near_misses:
+      - Não se pode entrar.
+      - Ela não deve pagar.
+      - Você deve esperar.
+      - Não se devem usar assim.
+      - O visitante não deve alimentar os animais.
+    v: <VERB|AUX, surface=deve>
+    s: se
+    i: <VERB, VerbForm=Inf>
+    n: não
+- name: Dar instruções negativas
+  kind: skill
+  skill:
+    type: construction
+    name: Dar instruções negativas
+  concepts:
+  - id: imperativo-neg
+    text: não <verbo no imperativo>
+    sense: dar uma orientação negativa a uma pessoa com não antes de uma forma igual à do presente do subjuntivo
+    pattern: v -[advmod]-> n; n < v; ! v -[nsubj]-> _; ! v -[mark]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Não vire à direita.
+      - Não pegue o ônibus.
+      - Não atravesse aqui.
+      - Não passe pela ponte.
+      - Não entre na garagem.
+      near_misses:
+      - Não virou à direita.
+      - Não vou ao banco.
+      - Eu quero que você não faça isso.
+      - Peça a conta.
+      - É melhor não entrar.
+      - Ela pediu que eu não atravessasse a rua.
+      - Se não passasse por aqui, não saberia.
+      - Se não virar agora, vai perder a saída.
+      - Ele não passa pela praça.
+    v: <VERB, VerbForm=Fin, Person=3, Number=Sing, Mood=Sub|Imp, Tense!=Imp|Fut, form_ends!=r>
+    n: não
+- name: Falar do tempo e da temperatura
+  kind: skill
+  skill:
+    type: construction
+    name: Falar do tempo e da temperatura
+  concepts:
+  - id: faz-tempo
+    text: faz <condição de tempo>
+    sense: usar faz sem sujeito ao falar do tempo, como em faz calor, faz frio e faz sol
+    pattern: v -[obj|xcomp]-> n; v << n; ! v -[nsubj]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Aqui faz calor.
+      - No inverno faz frio.
+      near_misses:
+      - Ele faz café.
+      - Estou com frio.
+    v: faz
+    n: <NOUN|ADJ, lemma=calor|frio|sol>
+  - id: faz-graus
+    text: faz <quantidade> graus
+    sense: dizer a temperatura com faz no singular mesmo diante de uma quantidade plural
+    pattern:
+      any_of:
+      - v -[obj]-> n; n -[nummod]-> q; v < q; q < n; ! v -[nsubj]-> _
+      - v -[obj]-> t; v -[conj|obj]-> n; n -[cc]-> e; n -[nummod]-> q; v < t; t < e; e < q; q < n; ! v -[nsubj]-> _
+      - v -[obj]-> t; v -[conj|obj]-> n; n -[cc]-> e; n -[det]-> u; v < t; t < e; e < u; u < n; ! v -[nsubj]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Faz vinte graus.
+      - Faz dez graus aqui.
+      - Em janeiro faz trinta e dois graus.
+      - Hoje faz trinta e um graus em Cuiabá.
+      - Lá faz vinte e sete graus.
+      near_misses:
+      - Faz vinte dias.
+      - Faz calor.
+      - A temperatura chegou a vinte graus.
+      - Fazem vinte graus.
+      - O forno marca trinta graus.
+      - O João faz vinte e três anos.
+      - Ela faz trinta e um anos amanhã.
+      - Ele faz vinte e sete anos.
+    v: faz
+    n: <NOUN, lemma=grau, Number=Plur>
+    q: <NUM>
+    t: <NUM>
+    e: e
+    u: <DET, surface=um>
+- name: Distinguir permanência e resultado com ficar
+  kind: skill
+  skill:
+    type: construction
+    name: Distinguir permanência e resultado com ficar
+  concepts:
+  - id: ficar-lugar
+    text: ficar em <local>
+    sense: usar ficar no pretérito perfeito e em com ou sem artigo para informar o lugar de permanência
+    pattern: v -[obl|obj]-> n; n -[case]-> p; v < p; p < n
+    practice:
+    - p
+    examples:
+      matches:
+      - A gente ficou no hotel.
+      - Eles ficaram na pousada.
+      near_misses:
+      - O hotel fica no centro.
+      - A menina ficou feliz.
+    v: <VERB, lemma=ficar, Tense=Past>
+    p: <ADP, surface=em|no|na|num|numa|nos|nas>
+    n: <NOUN|PROPN>
+  - id: ficar-resultado
+    text: <sujeito> ficou <adjetivo>
+    sense: descrever com ficou o estado observado como resultado de uma ação ou mudança
+    pattern:
+      any_of:
+      - v -[nsubj]-> n; v -[xcomp]-> a; n << v; v < a; a.Gender == n.Gender
+      - a -[cop]-> v; a -[nsubj]-> n; n << v; v < a; a.Gender == n.Gender
+      - v -[nsubj]-> n; v -[xcomp]-> b; n << v; v < b; b.Gender == n.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - A camisa ficou apertada.
+      - A calça ficou grande.
+      - A camisa marrom ficou grande.
+      near_misses:
+      - A camisa está apertada.
+      - A calça é grande.
+      - Ela ficou em casa.
+      - O casaco fica aqui.
+      - A camisa ficou apertado.
+      - A camisa ficou grandes.
+      - O copo ficou quebrada.
+      - A casa ficou vazios.
+      - A blusa verde ficou apertado.
+    v: <VERB|AUX, lemma=ficar, surface=ficou>
+    n: <NOUN|PRON, Number=Sing>
+    a: <ADJ, Number=Sing>
+    b: <VERB, VerbForm=Part, Number=Sing>

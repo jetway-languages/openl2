@@ -2,7 +2,7 @@
 
 OpenL2's difficulty predictor ([`src/openl2/courses/level_predictor.py`](../src/openl2/courses/level_predictor.py)) scores passages and transcripts on OpenL2's canonical **`0.0–100.0` proficiency scale**, then maps that score onto **any** course or framework's levels—CEFR (`A1–C2`), JLPT (`N5–N1`), HSK (`1–9`), or custom `proficiency_range` bands defined in `level.yaml` ([`src/openl2/courses/proficiency_scale.py`](../src/openl2/courses/proficiency_scale.py)).
 
-Pre-trained per-language weights live in [`src/openl2/courses/data/level_weights.json`](../src/openl2/courses/data/level_weights.json) and currently include calibrated models for `en`, `de`, `fr`, `nl`, `it` (CEFR bands `A1–B2+`) and `ja` (JLPT bands `N5–N1`).
+Pre-trained per-language weights live in [`src/openl2/courses/data/level_weights.json`](../src/openl2/courses/data/level_weights.json) and currently include models for `en`, `de`, `fr`, `nl`, `it`, `pt` (CEFR bands `A1–B2+`) and `ja` (JLPT bands `N5–N1`).
 
 Raw third-party training corpora are **not** committed to git. Use [`scripts/train_cefr_level_model.py`](../scripts/train_cefr_level_model.py) to download CEFR corpora locally and reproduce or retrain weights whenever a course's inventory or task progression changes.
 
@@ -14,7 +14,7 @@ Raw third-party training corpora are **not** committed to git. Use [`scripts/tra
 
 ## Datasets (UniversalCEFR)
 
-The bundled European-language weights train on passages from the open [UniversalCEFR](https://huggingface.co/UniversalCEFR) collection on HuggingFace:
+The following models train on passages from the open [UniversalCEFR](https://huggingface.co/UniversalCEFR) collection on HuggingFace:
 
 | Language | HuggingFace Dataset | File | Passages | Bands Trained | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -65,6 +65,71 @@ PYTHONPATH=src python scripts/train_cefr_level_model.py \
   --languages en de \
   --output /tmp/level_weights.json
 ```
+
+## Portuguese reading model
+
+Run the Portuguese trainer separately from the UniversalCEFR pipeline. Install
+NumPy, Stanza 1.15.1 and `wordfreq` 3.1.1 for training. Set
+`STANZA_RESOURCES_DIR` to the directory containing `resources.json` and
+the `pt` resources for tokenization, multiword tokens, POS, lemmas and
+dependencies. Both Portuguese varieties use the same parser. Scoring
+uses the core coefficients when `wordfreq` is unavailable.
+
+```bash
+PYTHONPATH=src python scripts/train_portuguese_cefr.py
+# Add --write to replace the pt entry in the bundled weights.
+PYTHONPATH=src python scripts/train_portuguese_cefr.py --external
+PYTHONPATH=src python scripts/train_portuguese_cefr.py --fresh
+openl2 estimate-level courses/cefr/pt-br example.txt --json
+```
+
+[The trainer](../scripts/train_portuguese_cefr.py) pins two sets of graded readings,
+[Brazilian stories](https://github.com/zhangerbocker/learn-portuguese-app/tree/5d94ec54498831abb0c5421de57df34ce9d97c9b/data/drafts/stories)
+and [Azulejo readings](https://github.com/beango2025/azulejo/tree/e9ea6c386eec46e39f408ad7270fadf94ea99d11/content).
+The labels reflect each curriculum. They have no independent exam calibration.
+The Brazilian set includes drafts. Only B2 readings represent the B2+ class.
+The trainer keeps raw data, feature rows with IDs and hashes, and confusion
+matrices under `.openl2/cefr_training_data/portuguese/`.
+
+The classifier uses sentence length, subordinate clauses, word length, tense,
+mood and moving-average type-token ratio. It blends whole-text predictions
+with estimates for short passages, single sentences and exchanges with
+several short turns. The optional model adds two lexical frequency features.
+Course coverage is reported separately and does not drive the Portuguese
+score. Transcript scores measure textual difficulty. The profiler reports
+observed timing when usable and leaves speech difficulty unset.
+
+The split reserves odd zero-based reading indices within each file and two
+whole Brazilian topics (time and family). This leaves 121 training readings,
+57 short calibration dialogues and 127 test readings. To test generalization,
+`--external` and `--fresh` score separate curricula against the saved weights.
+Neither option trains the model.
+
+The bundled fit used the local Stanza package `local_br_9d2f15fe90f9`,
+trained with UD Portuguese Bosque and Porttinari, morphological lexicons
+and generated examples. The package name identifies the first 12 hex
+digits of the SHA-256 of its weights manifest. These parser weights are
+separate from the CEFR coefficients and are not in the repository. With
+other Stanza resources, including the standard Portuguese download, rerun
+feature extraction and evaluation before comparing results. The table
+shows exact agreement with the four curriculum labels.
+
+| Test set | Texts | Core | With frequency |
+| --- | ---: | ---: | ---: |
+| Both sources | 127 | 92.9% | 92.9% |
+| Brazilian | 72 | 87.5% | 87.5% |
+| European | 55 | 100.0% | 100.0% |
+| Brazilian source withheld | 128 | 73.4% | 73.4% |
+| European source withheld | 120 | 86.7% | 86.7% |
+| External curricula | 96 | 66.7% | 67.7% |
+| Second external set | 213 | 67.6% | 69.0% |
+
+The first three rows share sources with the training data. In the two
+source-withheld runs, the classifier trains on the other reading source
+alone, without the calibration dialogues. Use the external rows to gauge
+transfer. Short conversations can score too low even when the situation
+requires sustained negotiation or inference. Review the task demands
+separately before assigning a learner level.
 
 ## Spanish research candidate
 

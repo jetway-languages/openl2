@@ -52,10 +52,10 @@ def _ud_sentence(text: str, specs: list[tuple[str, str, str, dict[str, str], str
     )
 
 
-def test_bundled_per_language_weights_load_all_five_cefr_languages():
+def test_bundled_per_language_weights_load_supported_languages():
     bundle = load_level_weights()
-    assert set(bundle["per_lang"].keys()) >= {"en", "de", "fr", "nl", "it", "ja"}
-    for lang in ("en", "de", "fr", "nl", "it", "ja"):
+    assert set(bundle["per_lang"].keys()) >= {"en", "de", "fr", "nl", "it", "ja", "pt"}
+    for lang in ("en", "de", "fr", "nl", "it", "ja", "pt"):
         entry = bundle["per_lang"][lang]
         assert "core" in entry and "zipf" in entry
         fcore = entry.get("features_core", bundle["features_core"])
@@ -544,6 +544,167 @@ def test_mattr_length_invariance_and_verb_morphosyntax_features():
     assert feats["non_present_verb_ratio"] == pytest.approx(0.75)
     assert feats["irrealis_mood_ratio"] == pytest.approx(0.25)
     assert feats["mattr_50"] == pytest.approx(0.8)
+
+
+@pytest.mark.parametrize("language", ["pt-br", "pt-pt"])
+@pytest.mark.parametrize("wordfreq", [False, True])
+def test_portuguese_scores_text_and_reports_observed_speech_only(language, wordfreq, monkeypatch):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "cefr", "language": language, "concept_sets": [],
+    }).compile()
+    sentence = _ud_sentence("Eu moro aqui", [
+        ("Eu", "eu", "PRON", {}, "nsubj", 1),
+        ("moro", "morar", "VERB", {"Tense": "Pres"}, "root", 1),
+        ("aqui", "aqui", "ADV", {}, "advmod", 1),
+    ])
+    monkeypatch.setattr(level_predictor, "_get_zipf_fn", lambda enabled: (lambda word, lang: 5.5) if enabled else None)
+    result = profile_analyses_difficulty(
+        [sentence], inventory=inventory, graph=ProviderGraph(inventory),
+        position_map={}, language=language, use_wordfreq=wordfreq,
+        cues=[TranscriptCue(start=0, duration=6, text="Eu moro aqui. Ela mora lá.")],
+    )
+    assert result.status == "scored"
+    assert result.model_variant == ("zipf" if wordfreq else "core")
+    assert result.bands == ("A1", "A2", "B1", "B2+")
+    assert result.overall_level == result.windows[0].level == "A1"
+    assert sum(result.band_probabilities.values()) == pytest.approx(1, abs=0.001)
+    assert result.listening.active_wpm == 60
+    assert result.listening.listening_score is result.listening.speech_rate_band is None
+
+
+def test_portuguese_window_uses_distinct_inflections_and_lexical_verbs():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "cefr", "language": "pt-br", "concept_sets": [],
+    }).compile()
+    first = _ud_sentence("Eles estavam esperando", [
+        ("Eles", "ele", "PRON", {}, "nsubj", 2),
+        ("estavam", "estar", "AUX", {"Tense": "Imp", "Mood": "Ind"}, "aux", 2),
+        ("esperando", "esperar", "VERB", {"VerbForm": "Ger"}, "root", 2),
+    ])
+    second = _ud_sentence("Ela esperou", [
+        ("Ela", "ela", "PRON", {}, "nsubj", 1),
+        ("esperou", "esperar", "VERB", {"Tense": "Past", "Mood": "Ind"}, "root", 1),
+    ])
+    result = profile_analyses_difficulty(
+        [first, second], inventory=inventory, graph=ProviderGraph(inventory),
+        position_map={}, language="pt-br", use_wordfreq=False, window_size=1,
+    )
+    # The same lexical verb appears twice. The auxiliary contributes tense only.
+    assert result.features["pt_verb_range"] == pytest.approx(1 / 5**0.75, abs=1e-4)
+    assert result.features["pt_tense_range"] == pytest.approx(2 / 30**0.25, abs=1e-4)
+    assert result.features["pt_complex_per_sentence"] == 1
+    assert [w.features["pt_complex_per_sentence"] for w in result.windows] == [2, 0]
+    assert result.features["pt_mattr"] < result.features["mattr_50"]
+    extended = profile_analyses_difficulty(
+        [first, second] * 20, inventory=inventory, graph=ProviderGraph(inventory),
+        position_map={}, language="pt-br", use_wordfreq=False, window_size=5,
+    )
+    assert extended.features["pt_sentence_count"] == 40
+    assert extended.features["pt_document_sentences"] == 30
+    assert extended.windows[0].features["pt_document_sentences"] == 5
+    assert result.windows[0].features["pt_effective_sentences"] == 1
+    assert extended.features["pt_effective_sentences"] == pytest.approx(
+        1.5 * extended.features["tok_per_sent"]
+    )
+    # The same three longer forms recur. More copies should not imply
+    # that the passage draws on a wider vocabulary.
+    assert extended.features["pt_long_word_range"] < result.features["pt_long_word_range"]
+
+
+def test_portuguese_linked_heads_are_counted_once_per_window_without_proper_names():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "cefr", "language": "pt-br", "concept_sets": [],
+    }).compile()
+    first = _ud_sentence("Quero sair e voltar", [
+        ("Quero", "querer", "VERB", {}, "root", 0),
+        ("sair", "sair", "VERB", {}, "xcomp", 0),
+        ("e", "e", "CCONJ", {}, "cc", 3),
+        ("voltar", "voltar", "VERB", {}, "conj", 1),
+    ])
+    second = _ud_sentence("Vi que Ana e Rui saíram", [
+        ("Vi", "ver", "VERB", {}, "root", 0),
+        ("que", "que", "SCONJ", {}, "mark", 5),
+        ("Ana", "Ana", "PROPN", {}, "nsubj", 5),
+        ("e", "e", "CCONJ", {}, "cc", 4),
+        ("Rui", "Rui", "PROPN", {}, "conj", 2),
+        ("saíram", "sair", "VERB", {}, "ccomp", 0),
+    ])
+    result = profile_analyses_difficulty(
+        [first, second], inventory=inventory, graph=ProviderGraph(inventory),
+        position_map={}, language="pt-br", use_wordfreq=False, window_size=1,
+    )
+    assert result.features["pt_linked_range"] == pytest.approx(2 / 20**0.65, abs=1e-4)
+    assert result.windows[1].features["pt_linked_range"] == pytest.approx(1 / 16**0.65, abs=1e-4)
+    assert result.features["pt_subordinate_share"] == pytest.approx(2.5 / 3, abs=1e-4)
+
+
+def test_excerpt_calibration_blends_probabilities_before_converting_to_cefr():
+    def classifier(bias):
+        return {"mean": [0], "std": [1], "W": [[0, 0, 0, 0]], "b": bias}
+
+    entry = {
+        "n_classes": 4, "bands": ["A1", "A2", "B1", "B2+"], "features_core": ["s"],
+        "core": classifier([0, 0, 30, 0]),
+        "short_text": {
+            "length_feature": "n", "blend_range": [20, 80], "core": classifier([30, 0, 0, 0]),
+        },
+    }
+
+    def score(n):
+        return _score_features(
+            "pt", {"n": n, "s": 0}, variant="core", weights_bundle={"per_lang": {"pt": entry}},
+            scale=DEFAULT_SCALES["cefr"],
+        )
+
+    assert score(5) == score(20)
+    assert score(90) == score(80)
+    assert score(20)[1] == "A1"
+    assert score(80)[1] == "B1"
+    value, level, probabilities, _ = score(50)
+    assert value == 30.0 and level == "A2"
+    assert probabilities["A1"] == probabilities["B1"] == 0.5
+    entry["sentence"] = {
+        "length_feature": "count", "blend_range": [1, 4], "core": classifier([0, 30, 0, 0]),
+    }
+    assert score(50)[2] == probabilities  # Absent sentence counts leave existing predictions intact.
+    for count, a2_probability in ((1, 1.0), (2, 0.6667), (3, 0.3333), (4, 0.0), (10, 0.0)):
+        _, _, probabilities, _ = _score_features(
+            "pt", {"n": 50, "s": 0, "count": count}, variant="core",
+            weights_bundle={"per_lang": {"pt": entry}}, scale=DEFAULT_SCALES["cefr"],
+        )
+        assert probabilities["A2"] == a2_probability
+        assert probabilities["A1"] == probabilities["B1"]
+
+
+def test_short_turn_calibration_requires_context_and_uses_its_own_predictors():
+    entry = {
+        "n_classes": 4, "bands": ["A1", "A2", "B1", "B2+"],
+        "features_core": ["words", "count"],
+        "core": {
+            "mean": [0, 0], "std": [1, 1], "W": [[0] * 4, [0] * 4], "b": [30, 0, 0, 0],
+        },
+        "short_turns": {
+            "length_feature": "words", "blend_range": [3, 8],
+            "context_feature": "count", "context_range": [1, 4],
+            "max_weight": 0.55, "features_core": ["marker"],
+            "core": {"mean": [0], "std": [1], "W": [[0, 0, 30, 0]], "b": [0] * 4},
+        },
+    }
+
+    def probability(**features):
+        result = _score_features(
+            "pt", {"marker": 1, **features}, variant="core",
+            weights_bundle={"per_lang": {"pt": entry}}, scale=DEFAULT_SCALES["cefr"],
+        )
+        return result[2]["B1"]
+
+    assert probability(words=2) == 0
+    assert probability(words=3, count=1) == 0
+    assert probability(words=3, count=2) == 0.1833
+    assert probability(words=3, count=4) == 0.55
+    assert probability(words=2, count=20) == 0.55
+    assert probability(words=5.5, count=6) == 0.275
+    assert probability(words=8, count=6) == 0
 
 
 def test_darija_question_and_short_response_keep_separate_timings():

@@ -8,7 +8,8 @@ Supports:
 - Declarative stem-transform predicate: ``form_from_lemma=RULE1|RULE2`` where each rule
   has the form ``[-strip_suffix]:[prefix]+[suffix]`` or ``[-strip_suffix]:(double)+[suffix]``
   (e.g., ``:+est``, ``-y:+iest``, ``-e:+est``, ``:(double)+est``, ``-en:+te|-en:+ten``,
-  ``-en:ge+t|-n:ge+t``, ``-ar:+o``).
+  ``-en:ge+t|-n:ge+t``, ``-ar:+o``). A suffix may include a hyphen between
+  letters for an attached pronoun, as in ``-ar:+á-lo`` (convidar → convidá-lo).
 """
 
 from __future__ import annotations
@@ -29,7 +30,9 @@ AFFIX_FEATURE_KEYS: frozenset[str] = frozenset({
     "form_from_lemma",
 })
 
-_FORM_FROM_LEMMA_RULE_RE = re.compile(r"^(?:-([^\W\d_]+))?:([^\W\d_]*)(\(double\))?\+([^\W\d_]*)$")
+_FORM_FROM_LEMMA_RULE_RE = re.compile(
+    r"^(?:-([^\W\d_]+))?:([^\W\d_]*)(\(double\))?\+((?:[^\W\d_]+(?:-[^\W\d_]+)?)?)$"
+)
 
 
 @lru_cache(maxsize=256)
@@ -37,6 +40,7 @@ def compile_slot_regex(pattern: str) -> re.Pattern[str]:
     return re.compile(pattern, re.IGNORECASE)
 
 
+@lru_cache(maxsize=1024)
 def parse_slot_features(feature_str: str) -> tuple[tuple[str, bool, str], ...]:
     """Parse ``', k=v, k!=v, form_regex=/.../'`` into ``(key, negated, value)`` tuples."""
     parsed: list[tuple[str, bool, str]] = []

@@ -1,0 +1,1442 @@
+concept_sets:
+- name: Situar um fato em relação a outro no passado
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Situar um fato em relação a outro no passado
+  concepts:
+  - id: quando-passado
+    text: quando <evento concluído no passado>
+    sense: introduzir com quando um acontecimento concluído que situa outra ação ou estado no passado
+    pattern:
+      any_of:
+      - v -[advcl]-> z; z -[mark|advmod]-> q; q << z; z << v
+      - v -[advmod]-> q; q -[fixed]-> z; q < z; z << v
+      - e -[advcl]-> z; z -[mark|advmod]-> q; e << q; q << z
+      - d -[aux|cop]-> i; d -[advcl]-> z; z -[mark|advmod]-> q; i << d; d << q; q << z
+      - g -[aux]-> i; g -[ccomp]-> z; z -[advmod|mark]-> q; i < g; g < q; q << z
+      - g -[aux]-> i; g -[obj]-> n; n -[acl]-> z; z -[advmod|mark]-> q; i < g; g << n; n < q; q << z
+    practice:
+    - q
+    examples:
+      matches:
+      - Quando voltei, eu liguei para ela.
+      - Quando cheguei, ela saiu.
+      - Eu esperava o ônibus quando conheci a Marta.
+      - Eu estava lavando o carro quando o telefone tocou.
+      - A janela estava fechada quando cheguei.
+      - Eu estava descansando quando o telefone tocou.
+      - Eu estava lendo o livro quando o João entrou.
+      near_misses:
+      - Quando eu voltar, vou ligar.
+      - Quando você chegou?
+      - Eu perguntei quando a Ana voltou.
+      - Eu me lembro de quando ela chegou.
+      - Ela saía quando o ônibus chegava.
+      - Eu estava perguntando quando a aula terminou.
+      - Eu estava dormindo quando o celular toca.
+    q: quando
+    z: <VERB, Tense=Past, Mood=Ind>
+    v: <VERB, Tense=Past, Mood=Ind>
+    e: <VERB, Tense=Imp|Past, Mood=Ind, lemma!=perguntar|saber>
+    d: <VERB, VerbForm=Ger|Part>
+    i: <AUX, Tense=Imp, Mood=Ind, lemma=estar>
+    g: <VERB, VerbForm=Ger, lemma!=perguntar|saber|descobrir|ver|dizer|decidir>
+    n: <NOUN>
+  - id: quando-fundo
+    text: quando <cenário passado>, <acontecimento>
+    sense: abrir o relato com uma situação habitual ou em curso no imperfeito antes de um fato no perfeito
+    pattern:
+      any_of:
+      - v -[advcl|ccomp:speech|parataxis]-> b; b -[mark|advmod]-> q; q << b; b << v
+      - b -[conj|parataxis]-> v; b -[mark|advmod]-> q; q << b; b << v
+    practice:
+    - q
+    examples:
+      matches:
+      - Quando eu morava em Recife, conheci o Rui.
+      - Quando eu estudava em São Paulo, conheci a Ana.
+      near_misses:
+      - Quando eu cheguei, o Rui saiu.
+      - Eu estudava aqui quando a escola fechou.
+      - Quando eu trabalhava lá, eu morava perto.
+      - Quando eu chegar, vou ligar.
+    q: quando
+    b: <VERB, Tense=Imp, form_regex!=/.*ss(e|em|es|eis|emos)/>
+    v: <VERB, Tense=Past, Mood=Ind>
+  - id: enquanto-acoes
+    text: enquanto <ação>, <outra ação>
+    sense: ligar ações com sujeitos próprios que acontecem ao mesmo tempo
+    pattern:
+      any_of:
+      - v -[advcl|ccomp:speech|parataxis]-> i; i -[advmod|mark]-> c; i -[nsubj]-> s; v -[nsubj]-> t; c << i; i << v
+      - i -[conj|parataxis]-> v; i -[advmod|mark]-> c; i -[nsubj]-> s; v -[nsubj]-> t; c << i; i << v
+    practice:
+    - c
+    examples:
+      matches:
+      - Enquanto ela trabalha, ele estuda.
+      - Enquanto ela estuda, eu preparo o jantar.
+      near_misses:
+      - Quando ela trabalha, ele estuda.
+      - Por enquanto, eu espero.
+      - Depois de trabalhar, ele estuda.
+    c: enquanto
+    i: <VERB, VerbForm=Fin>
+    s: <PRON|NOUN|PROPN>
+    v: <VERB, VerbForm=Fin>
+    t: <PRON|NOUN|PROPN>
+- name: Situar um hábito no tempo
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Situar um hábito no tempo
+  concepts:
+  - id: quando-habito
+    text: quando <presente>, <presente>
+    sense: apresentar com quando a situação em que algo acontece regularmente
+    pattern:
+      any_of:
+      - m -[advcl|ccomp:speech|parataxis]-> a; a -[mark|advmod]-> q; q << a; a << m
+      - a -[conj|parataxis]-> m; a -[mark|advmod]-> q; q << a; a << m
+    practice:
+    - q
+    examples:
+      matches:
+      - Quando faz calor, a gente sai cedo.
+      - Quando a aula acaba, eu volto pra casa.
+      near_misses:
+      - Quando a aula acabou, eu voltei pra casa.
+      - Quando você viaja?
+      - Se faz calor, a gente sai cedo.
+      - Quando eu chegar, eu ligo.
+    q: quando
+    a: <VERB, Mood=Ind, Tense=Pres>
+    m: <VERB, Mood=Ind, Tense=Pres>
+- name: Ordenar acontecimentos antes ou depois de uma ação
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Ordenar acontecimentos antes ou depois de uma ação
+  concepts:
+  - id: antes-inf
+    text: antes de <infinitivo>
+    sense: ligar antes ao infinitivo com de, indicando a ação posterior
+    pattern:
+      any_of:
+      - i -[mark]-> a; a -[fixed]-> p; a < p; p < i
+      - i -[mark]-> a; i -[mark]-> p; a < p; p < i
+      - h -[advmod]-> a; h -[xcomp|advcl|acl]-> i; i -[mark]-> p; a < p; p < i
+      - i -[advmod]-> a; i -[mark]-> p; a < p; p < i
+    practice:
+    - a
+    - p
+    examples:
+      matches:
+      - Vou estudar antes de viajar.
+      - Eu tenho que comer antes de sair.
+      near_misses:
+      - Vou dormir depois de comer.
+      - Vou estudar antes da viagem.
+    a: antes
+    p: de
+    i: <VERB, VerbForm=Inf>
+    h: <VERB|NOUN|ADJ>
+  - id: depois-inf
+    text: depois de <infinitivo>
+    sense: ligar depois ao infinitivo com de, indicando a ação anterior
+    pattern:
+      any_of:
+      - i -[mark]-> a; a -[fixed]-> p; a < p; p < i
+      - i -[mark]-> a; i -[mark]-> p; a < p; p < i
+      - h -[advmod]-> a; h -[xcomp|advcl|acl]-> i; i -[mark]-> p; a < p; p < i
+      - i -[advmod]-> a; i -[mark]-> p; a < p; p < i
+    practice:
+    - a
+    - p
+    examples:
+      matches:
+      - Eu vou para casa depois de comer.
+      - Vou descansar depois de trabalhar.
+      near_misses:
+      - Vou comer antes de sair.
+      - Eu vou para casa depois da aula.
+    a: depois
+    p: de
+    i: <VERB, VerbForm=Inf>
+    h: <VERB|NOUN|ADJ>
+- name: Explicar a finalidade de uma ação
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Explicar a finalidade de uma ação
+  concepts:
+  - id: para-inf
+    text: para <infinitivo>
+    sense: introduzir o objetivo de uma ação usando para e um verbo no infinitivo
+    pattern: v -[advcl|xcomp]-> i; i -[mark]-> p; v << p; p < i
+    practice:
+    - p
+    examples:
+      matches:
+      - Eu trabalho para pagar o aluguel.
+      - Ela trabalha para viajar.
+      near_misses:
+      - Ela vai para casa.
+      - Eu quero estudar.
+      - Ele pediu para esperar.
+      - Peço para repetir a pergunta.
+    v: <VERB, lemma!=pedir>
+    p: para
+    i: <VERB, VerbForm=Inf>
+  - id: para-que-sub
+    text: para que <sujeito> <subjuntivo>
+    sense: indicar o resultado desejado de uma ação com para que, um sujeito expresso e o presente do subjuntivo
+    pattern:
+      any_of:
+      - r -[advcl|ccomp]-> v; v -[mark]-> p; v -[mark]-> q; v -[nsubj]-> s; p < q; q << s; s << v; s.Number == v.Number
+      - r -[advcl|ccomp]-> v; v -[mark]-> p; p -[fixed]-> q; v -[nsubj]-> s; p < q; q << s; s << v; s.Number == v.Number
+    practice:
+    - p
+    - q
+    examples:
+      matches:
+      - Eu vou ligar para que você saiba a hora.
+      - Ela fala devagar para que todos entendam.
+      near_misses:
+      - Ela fala devagar para ajudar.
+      - Para que serve isso?
+      - Quero que você venha.
+      - Vou sair para você entrar.
+      - Eu ligo para que ela sabe a hora.
+    r: <VERB|AUX>
+    v: <VERB, VerbForm=Fin, Tense=Pres, Mood=Sub>
+    s: <PRON|NOUN|PROPN>
+    p: para
+    q: que
+- name: Marcar uma finalidade com sujeito expresso
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Marcar uma finalidade com sujeito expresso
+  concepts:
+  - id: para-voce-inf
+    text: para você <infinitivo>
+    sense: atribuir a ação a você depois de para sem usar uma oração com que
+    pattern:
+      any_of:
+      - v -[mark]-> m; v -[nsubj]-> s; m < s; s < v
+      - s -[case]-> m; v -[nsubj|obl]-> s; m < s; s < v
+    practice:
+    - m
+    - s
+    examples:
+      matches:
+      - Trouxe as fotos para você escolher.
+      - Deixei os papéis para você assinar.
+      near_misses:
+      - Trouxe as fotos para você.
+      - Trouxe as fotos para escolher.
+      - Trouxe as fotos para que você escolha.
+      - Trouxe as fotos para eles escolherem.
+    v: <VERB, VerbForm=Inf, form_ends=ar|er|ir>
+    s: você
+    m: <SCONJ|ADP, surface=para|pra>
+  - id: para-eles-inf
+    text: para eles, elas ou vocês <infinitivo>-em
+    sense: explicitar um sujeito plural depois de para e flexionar o infinitivo para indicar a finalidade
+    pattern:
+      any_of:
+      - v -[mark]-> m; v -[nsubj]-> s; m < s; s < v
+      - s -[case]-> m; v -[nsubj|obl]-> s; m < s; s < v
+    practice:
+    - v
+    examples:
+      matches:
+      - Deixei o recado para eles lerem.
+      - Para eles fazerem isso, vou ajudar.
+      near_misses:
+      - Trouxe as fotos para você escolher.
+      - Se eles fizerem isso, eu aviso.
+      - Para eles fazer isso, vou ajudar.
+      - Quando vocês chegarem, eu ligo.
+      - Para eles fizerem isso, vou ajudar.
+    v: <VERB, VerbForm=Inf, Number=Plur, Person=3, form_ends=rem, form_from_lemma=-r:+rem|-air:+aírem|-uir:+uírem>
+    s: <PRON, surface=eles|elas|vocês>
+    m: <SCONJ|ADP, surface=para|pra>
+  - id: para-nos-inf
+    text: para <infinitivo>-mos
+    sense: indicar com a terminação mos que a finalidade envolve o falante e mais alguém
+    pattern: v -[mark]-> m; m < v; ! v -[nsubj]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Para chegarmos cedo, temos que sair agora.
+      - Para comprarmos tudo, precisamos de dinheiro.
+      near_misses:
+      - Precisamos de dinheiro para comprar tudo.
+      - Quando nós comprarmos tudo, eu ligo.
+      - Para eles chegarem cedo, preciso do carro.
+      - Para chegar cedo, vou sair agora.
+    v: <VERB, VerbForm=Inf, Number=Plur, Person=1, form_ends=rmos, form_from_lemma=-r:+rmos>
+    m: <SCONJ|ADP, surface=para|pra>
+- name: Distinguir uma condição habitual de uma futura
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Distinguir uma condição habitual de uma futura
+  concepts:
+  - id: se-presente
+    text: se <presente>, <presente>
+    sense: apresentar uma consequência habitual com se e dois verbos no presente do indicativo
+    pattern: m -[advcl]-> a; a -[mark]-> s; s << a; a << m
+    practice:
+    - s
+    examples:
+      matches:
+      - Se chove, a água entra.
+      - Se a luz acaba, a gente usa a lanterna.
+      near_misses:
+      - Se der tempo, eu passo aí.
+      - Ela se chama Joana.
+      - Quero saber se a luz funciona.
+      - Quando chove, a água entra.
+    s: se
+    a: <VERB, Tense=Pres, Mood=Ind>
+    m: <VERB, Tense=Pres, Mood=Ind>
+  - id: condicao
+    text: se <condição futura>, <consequência>
+    sense: abrir a frase com se e o futuro do subjuntivo para indicar de que depende outra ação
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark|advmod]-> k; k << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - v -[conj|parataxis]-> r; v -[mark|advmod]-> k; k << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> w; w -[mark|advmod]-> k; k << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - w -[conj|parataxis]-> r; w -[mark|advmod]-> k; k << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> u; u -[mark|advmod]-> k; k << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - u -[conj|parataxis]-> r; u -[mark|advmod]-> k; k << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - r -[advcl|ccomp:speech|parataxis]-> z; z -[mark|advmod]-> k; k << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - z -[conj|parataxis]-> r; z -[mark|advmod]-> k; k << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+    practice:
+    - k
+    examples:
+      matches:
+      - Se der tempo, eu passo aí.
+      - Se a gente chegar cedo, vai dar tempo.
+      near_misses:
+      - Eu sei se ele vai.
+      - Se dá tempo, eu passo aí.
+      - Se eu fazer a reserva, eu ligo.
+      - Quando eu tiver tempo, eu ligo.
+      - Se eles tiver tempo, eu ligo.
+      - Eu volto se você quiser.
+      - Se eles sairem, eu aviso.
+      - Se eles verem a Bia, eu ligo.
+      - Se você vai chegar tarde, eu espero.
+    r: <VERB|AUX>
+    v: <VERB, future_stem=regular, form_from_lemma=-r:+r>
+    k: <SCONJ|ADV, surface=se>
+    w: <VERB, future_stem=regular, Number=Plur, form_regex!=/.*(?:a|[^gq]u)irem/, form_from_lemma=-r:+rmos|-ar:+arem|-er:+erem|-ir:+irem|-air:+aírem|-uir:+uírem>
+    u: <VERB|AUX, future_stem=irregular, Mood=Sub, form_ends=r, form_from_lemma!=-r:+r|-r:+rmos|-r:+rem>
+    z: <VERB|AUX, future_stem=irregular, Mood=Sub, form_ends=rem|rmos, form_from_lemma!=-r:+r|-r:+rmos|-r:+rem>
+- name: Ligar uma previsão a uma condição negativa
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Ligar uma previsão a uma condição negativa
+  concepts:
+  - id: se-nao
+    text: se <sujeito> não <ação futura>
+    sense: fazer a ação seguinte depender de algo que pode deixar de acontecer
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark]-> k; v -[advmod]-> a; k << a; a < v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - v -[conj|parataxis]-> r; v -[mark]-> k; v -[advmod]-> a; k << a; a < v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> w; w -[mark]-> k; w -[advmod]-> a; k << a; a < w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - w -[conj|parataxis]-> r; w -[mark]-> k; w -[advmod]-> a; k << a; a < w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> u; u -[mark]-> k; u -[advmod]-> a; k << a; a < u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - u -[conj|parataxis]-> r; u -[mark]-> k; u -[advmod]-> a; k << a; a < u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - r -[advcl|ccomp:speech|parataxis]-> z; z -[mark]-> k; z -[advmod]-> a; k << a; a < z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - z -[conj|parataxis]-> r; z -[mark]-> k; z -[advmod]-> a; k << a; a < z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+    practice:
+    - k
+    - a
+    examples:
+      matches:
+      - Se não chover, a gente joga.
+      - Se eu não receber a resposta, vou ligar.
+      near_misses:
+      - Se der tempo, eu não vou.
+      - Se não chove, a rua fica seca.
+      - Se não fazer sol, a gente fica em casa.
+      - Não sei se você vai.
+      - Se você não vai viajar, posso usar o carro?
+    r: <VERB|AUX>
+    v: <VERB, future_stem=regular, form_from_lemma=-r:+r>
+    k: se
+    a: não
+    w: <VERB, future_stem=regular, Number=Plur, form_regex!=/.*(?:a|[^gq]u)irem/, form_from_lemma=-r:+rmos|-ar:+arem|-er:+erem|-ir:+irem|-air:+aírem|-uir:+uírem>
+    u: <VERB|AUX, future_stem=irregular, Mood=Sub, form_ends=r, form_from_lemma!=-r:+r|-r:+rmos|-r:+rem>
+    z: <VERB|AUX, future_stem=irregular, Mood=Sub, form_ends=rem|rmos, form_from_lemma!=-r:+r|-r:+rmos|-r:+rem>
+- name: Indicar quando uma ação futura acontece
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Indicar quando uma ação futura acontece
+  concepts:
+  - id: quando-fut
+    text: quando <acontecimento futuro>, <ação>
+    sense: anunciar com quando e o futuro do subjuntivo o acontecimento que marca o momento de agir
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark|advmod]-> k; k << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - v -[conj|parataxis]-> r; v -[mark|advmod]-> k; k << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> w; w -[mark|advmod]-> k; k << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - w -[conj|parataxis]-> r; w -[mark|advmod]-> k; k << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> u; u -[mark|advmod]-> k; k << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - u -[conj|parataxis]-> r; u -[mark|advmod]-> k; k << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - r -[advcl|ccomp:speech|parataxis]-> z; z -[mark|advmod]-> k; k << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - z -[conj|parataxis]-> r; z -[mark|advmod]-> k; k << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+    practice:
+    - k
+    examples:
+      matches:
+      - Quando eu chegar, eu ligo.
+      - Quando a aula terminar, eu vou pra casa.
+      near_misses:
+      - Quando eu cheguei, ela saiu.
+      - Quando você vai chegar?
+      - Se eu tiver tempo, eu ligo.
+      - Quando eles chegar, eu ligo.
+      - Vou ligar quando eu chegar.
+      - Quando eles fazerem a entrega, eu pago.
+      - Quando nós vermos o preço, vamos decidir.
+      - Quando vai passar o ônibus?
+      - Quando você vai chegar, afinal?
+    r: <VERB|AUX>
+    v: <VERB, future_stem=regular, form_from_lemma=-r:+r>
+    k: <SCONJ|ADV, surface=quando>
+    w: <VERB, future_stem=regular, Number=Plur, form_regex!=/.*(?:a|[^gq]u)irem/, form_from_lemma=-r:+rmos|-ar:+arem|-er:+erem|-ir:+irem|-air:+aírem|-uir:+uírem>
+    u: <VERB|AUX, future_stem=irregular, Mood=Sub, form_ends=r, form_from_lemma!=-r:+r|-r:+rmos|-r:+rem>
+    z: <VERB|AUX, future_stem=irregular, Mood=Sub, form_ends=rem|rmos, form_from_lemma!=-r:+r|-r:+rmos|-r:+rem>
+  - id: assim-que
+    text: assim que <evento futuro>, <ação>
+    sense: marcar com assim que o acontecimento futuro que desencadeia uma ação imediata
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark|advmod]-> a; v -[mark]-> b; a < b; b << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - v -[conj|parataxis]-> r; v -[mark|advmod]-> a; v -[mark]-> b; a < b; b << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> w; w -[mark|advmod]-> a; w -[mark]-> b; a < b; b << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - w -[conj|parataxis]-> r; w -[mark|advmod]-> a; w -[mark]-> b; a < b; b << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> u; u -[mark|advmod]-> a; u -[mark]-> b; a < b; b << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - u -[conj|parataxis]-> r; u -[mark|advmod]-> a; u -[mark]-> b; a < b; b << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - r -[advcl|ccomp:speech|parataxis]-> z; z -[mark|advmod]-> a; z -[mark]-> b; a < b; b << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - z -[conj|parataxis]-> r; z -[mark|advmod]-> a; z -[mark]-> b; a < b; b << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark|advmod]-> a; a -[fixed]-> b; a < b; b << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - v -[conj|parataxis]-> r; v -[mark|advmod]-> a; a -[fixed]-> b; a < b; b << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> w; w -[mark|advmod]-> a; a -[fixed]-> b; a < b; b << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - w -[conj|parataxis]-> r; w -[mark|advmod]-> a; a -[fixed]-> b; a < b; b << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> u; u -[mark|advmod]-> a; a -[fixed]-> b; a < b; b << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - u -[conj|parataxis]-> r; u -[mark|advmod]-> a; a -[fixed]-> b; a < b; b << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - r -[advcl|ccomp:speech|parataxis]-> z; z -[mark|advmod]-> a; a -[fixed]-> b; a < b; b << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - z -[conj|parataxis]-> r; z -[mark|advmod]-> a; a -[fixed]-> b; a < b; b << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+      - r -[advcl|ccomp:speech|parataxis]-> v; r -[advmod]-> a; v -[mark]-> b; a < b; b << v; v << r; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>; ! v -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> w; r -[advmod]-> a; w -[mark]-> b; a < b; b << w; w << r; ! w -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>; ! w -[aux]-> _
+      - r -[advcl|ccomp:speech|parataxis]-> u; r -[advmod]-> a; u -[mark]-> b; a < b; b << u; u << r; ! u -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - r -[advcl|ccomp:speech|parataxis]-> z; r -[advmod]-> a; z -[mark]-> b; a < b; b << z; z << r; ! z -[nsubj]-> <PRON|NOUN|PROPN, Number=Sing>
+    practice:
+    - a
+    - b
+    examples:
+      matches:
+      - Assim que eu chegar, eu te ligo.
+      - Assim que eles chegarem, vou abrir a porta.
+      near_misses:
+      - Assim eu consigo.
+      - Assim que eu cheguei, ele saiu.
+      - Quando eu chegar, eu ligo.
+      - Assim eu quero que você faça.
+    r: <VERB|AUX>
+    v: <VERB, future_stem=regular, form_from_lemma=-r:+r>
+    a: assim
+    b: que
+    w: <VERB, future_stem=regular, Number=Plur, form_regex!=/.*(?:a|[^gq]u)irem/, form_from_lemma=-r:+rmos|-ar:+arem|-er:+erem|-ir:+irem|-air:+aírem|-uir:+uírem>
+    u: <VERB|AUX, future_stem=irregular, Mood=Sub, form_ends=r, form_from_lemma!=-r:+r|-r:+rmos|-r:+rem>
+    z: <VERB|AUX, future_stem=irregular, Mood=Sub, form_ends=rem|rmos, form_from_lemma!=-r:+r|-r:+rmos|-r:+rem>
+- name: Propor uma condição alternativa
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Propor uma condição alternativa
+  concepts:
+  - id: caso-sub
+    text: caso <subjuntivo>, <ação>
+    sense: introduzir uma eventualidade com caso e o presente do subjuntivo
+    pattern: v -[mark]-> k; k << v
+    practice:
+    - k
+    examples:
+      matches:
+      - Caso ele chegue antes, me avise.
+      - Caso você precise de ajuda, pode ligar.
+      near_misses:
+      - Nesse caso, eu ligo.
+      - Caso você precisar de ajuda, eu ligo.
+      - Se precisar de ajuda, pode ligar.
+      - Caso ela precisa de ajuda, eu vou.
+    k: <SCONJ, surface=caso>
+    v: <VERB, VerbForm=Fin, Mood=Sub, Tense=Pres>
+  - id: desde-que
+    text: desde que <subjuntivo>
+    sense: delimitar quando uma proposta vale com desde que e o presente do subjuntivo
+    pattern:
+      any_of:
+      - v -[mark|advmod]-> p; p -[fixed]-> q; p < q; q << v
+      - v -[mark|advmod]-> p; v -[mark]-> q; p < q; q << v
+    practice:
+    - p
+    - q
+    examples:
+      matches:
+      - Pode entrar desde que tenha o convite.
+      - Posso ir desde que ela venha comigo.
+      near_misses:
+      - Desde que cheguei, moro aqui.
+      - Ela trabalha aqui desde janeiro.
+      - Eu posso ir se ela vier.
+      - Mesmo que ele venha, eu vou.
+    p: desde
+    q: que
+    v: <VERB, Tense=Pres, VerbForm=Fin, Mood=Sub>
+- name: Ligar uma hipótese a uma consequência
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Ligar uma hipótese a uma consequência
+  concepts:
+  - id: se-irreal
+    text: se <situação imaginada>, <resultado no futuro do pretérito>
+    sense: ligar uma hipótese no imperfeito do subjuntivo ao resultado no futuro do pretérito
+    pattern:
+      any_of:
+      - r -[advcl]-> v; v -[mark]-> m; v -[nsubj]-> p; m << p; p < v; v << r
+      - r -[advcl]-> vn; vn -[mark]-> m; vn -[nsubj]-> pn; m << pn; pn < vn; vn << r
+      - r -[advcl]-> vp; vp -[mark]-> m; vp -[nsubj]-> pp; m << pp; pp < vp; vp << r
+      - rs -[advcl]-> v; v -[mark]-> m; v -[nsubj]-> p; m << p; p < v; v << rs
+      - rs -[advcl]-> vn; vn -[mark]-> m; vn -[nsubj]-> pn; m << pn; pn < vn; vn << rs
+      - rs -[advcl]-> vp; vp -[mark]-> m; vp -[nsubj]-> pp; m << pp; pp < vp; vp << rs
+      - n -[cop]-> r; n -[advcl]-> v; v -[mark]-> m; v -[nsubj]-> p; m << p; p < v; v << r
+      - n -[cop]-> r; n -[advcl]-> vn; vn -[mark]-> m; vn -[nsubj]-> pn; m << pn; pn < vn; vn << r
+      - n -[cop]-> r; n -[advcl]-> vp; vp -[mark]-> m; vp -[nsubj]-> pp; m << pp; pp < vp; vp << r
+      - r -[advcl]-> h; h -[mark]-> m; m << h; h << r; ! h -[nsubj]-> _
+      - n -[cop]-> r; n -[advcl]-> h; h -[mark]-> m; m << h; h << r; ! h -[nsubj]-> _
+    practice:
+    - m
+    examples:
+      matches:
+      - Se eu tivesse tempo, faria outro curso.
+      - Se ela dividisse a casa, pagaria menos.
+      - Se nós tivéssemos tempo, faríamos outra viagem.
+      - Se elas morassem aqui, viriam a pé.
+      - Se eu trabalhasse em casa, gastaria menos.
+      - Se a gente vendesse o apartamento, teria menos despesas.
+      - Se eu tivesse tempo, seria voluntário.
+      - Se soubesse o preço, eu diria.
+      - Se chegássemos antes, teríamos mais tempo.
+      near_misses:
+      - Se eu tiver tempo, faço o curso.
+      - Se eu tivesse tempo, eu fazia o curso.
+      - Eu faria o curso se tivesse tempo.
+      - Eu faria o curso.
+      - Se nós tivesse tempo, eu faria o curso.
+      - Se nós morassem perto, iríamos a pé.
+      - Se ele tivessem dinheiro, viajaria.
+      - Se eu trabalhasse em casa, gastava menos.
+      - Se eu tivesse tempo, era voluntário.
+      - Se tivesse mais tempo, eu ficava.
+      - Se chegar antes, eu espero.
+    r: <VERB|AUX, Mood=Cnd>
+    m: <SCONJ, surface=se>
+    v: <VERB|AUX, Mood=Sub, Tense=Imp, Number=Sing, form_ends=sse>
+    p: <NOUN|PRON|PROPN, Number=Sing, surface!=nós|vocês|eles|elas>
+    vn: <VERB|AUX, Mood=Sub, Tense=Imp, Number=Plur, form_ends=ssemos>
+    pn: <PRON, surface=nós>
+    vp: <VERB|AUX, Mood=Sub, Tense=Imp, Number=Plur, form_ends=ssem>
+    pp: <PRON|NOUN, Number=Plur, surface!=nós>
+    rs: <VERB, VerbForm=Fin, Number=Sing, form_from_lemma=-ar:+aria|-er:+eria|-ir:+iria>
+    n: <ADJ|NOUN>
+    h: <VERB|AUX, Mood=Sub, Tense=Imp, form_ends=sse|ssem|ssemos>
+- name: Expressar o que se gostaria que acontecesse
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Expressar o que se gostaria que acontecesse
+  concepts:
+  - id: queria-que
+    text: queria que <sujeito> <imperfeito do subjuntivo>
+    sense: apresentar um desejo ou pedido com queria que e o imperfeito do subjuntivo
+    pattern: r -[ccomp]-> v; v -[mark]-> m; v -[nsubj]-> s; s.Number == v.Number; r < m; m << s; s < v
+    practice:
+    - r
+    - m
+    examples:
+      matches:
+      - Eu queria que ela ficasse aqui.
+      - Eu queria que vocês viessem.
+      near_misses:
+      - Eu quero que ela fique aqui.
+      - Eu gostaria que ela ficasse aqui.
+      - Eu queria ficar aqui.
+      - Eu queria que vocês viesse.
+    r: <VERB, VerbForm=Fin, surface=queria>
+    v: <VERB, Tense=Imp, VerbForm=Fin, Mood=Sub>
+    m: que
+    s: <NOUN|PRON|PROPN>
+  - id: gostaria-que
+    text: gostaria que <sujeito> <imperfeito do subjuntivo>
+    sense: fazer um pedido cortês a outra pessoa com gostaria que e o imperfeito do subjuntivo
+    pattern: r -[ccomp]-> v; v -[mark]-> m; v -[nsubj]-> s; s.Number == v.Number; r < m; m << s; s < v
+    practice:
+    - r
+    - m
+    examples:
+      matches:
+      - Eu gostaria que ela chegasse cedo.
+      - Eu gostaria que ele ligasse amanhã.
+      near_misses:
+      - Eu gostaria de chegar cedo.
+      - Eu quero que ela chegue cedo.
+      - Eu gostaria que ela chega cedo.
+      - Eu queria que ele ligasse.
+    r: <VERB, VerbForm=Fin, surface=gostaria>
+    v: <VERB, Tense=Imp, VerbForm=Fin, Mood=Sub>
+    m: que
+    s: <NOUN|PRON|PROPN>
+- name: Contrastar uma ação com um obstáculo
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Contrastar uma ação com um obstáculo
+  concepts:
+  - id: embora-sub
+    text: embora <subjuntivo>, <conclusão>
+    sense: apresentar um fato que não impede a conclusão usando embora e o presente do subjuntivo
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark]-> q; q << v; v << r
+      - v -[conj|parataxis]-> r; v -[mark]-> q; q << v; v << r
+      - r -[advcl|ccomp:speech|parataxis]-> a; a -[cop|aux]-> v; a -[mark]-> q; q << v; v < a; a << r
+      - a -[conj|parataxis]-> r; a -[cop|aux]-> v; a -[mark]-> q; q << v; v < a; a << r
+    practice:
+    - q
+    examples:
+      matches:
+      - Embora o curso seja caro, vale a pena.
+      - Embora ela tenha dinheiro, prefere esperar.
+      near_misses:
+      - Embora ela tem dinheiro, prefere esperar.
+      - Embora é caro, vale a pena.
+      - Ela quer ir embora.
+      - Se ela tiver dinheiro, vai comprar.
+      - Apesar de ser caro, vale a pena.
+    r: <VERB|AUX>
+    q: embora
+    v: <VERB|AUX, VerbForm=Fin, Mood=Sub, Tense=Pres>
+    a: <ADJ|ADV|NOUN>
+  - id: mesmo-que
+    text: mesmo que <subjuntivo>
+    sense: afirmar que a decisão se mantém mesmo diante de uma situação possível
+    pattern:
+      any_of:
+      - v -[mark|advmod]-> p; p -[fixed]-> q; p < q; q << v
+      - v -[advmod|mark]-> p; v -[mark]-> q; p < q; q << v
+      - h -[mark|advmod]-> p; h -[mark]-> q; h -[aux|cop]-> v; p < q; q << v; v << h
+      - h -[advcl]-> v; h -[advmod]-> p; v -[mark]-> q; p < q; q << v; v << h
+    practice:
+    - p
+    - q
+    examples:
+      matches:
+      - Mesmo que ele não venha, a festa vai acontecer.
+      - Mesmo que faça frio, vamos sair.
+      near_misses:
+      - Eu mesmo vou.
+      - Desde que ela venha, eu vou.
+      - Ele sabe que eu vou.
+      - Mesmo que ele não vem, eu vou.
+    p: mesmo
+    q: que
+    v: <VERB|AUX, Tense=Pres, VerbForm=Fin, Mood=Sub>
+    h: <VERB|NOUN|ADJ|ADV>
+  - id: apesar-inf
+    text: apesar de <infinitivo>, <resultado>
+    sense: apresentar uma dificuldade com apesar de seguido de uma ação no infinitivo
+    pattern:
+      any_of:
+      - r -[advcl]-> v; v -[mark]-> q; q -[fixed]-> d; q < d; d < v; v << r
+      - r -[advcl]-> v; r -[advmod]-> q; v -[mark]-> d; q < d; d < v; v << r
+      - r -[advcl]-> v; v -[advmod]-> q; v -[mark]-> d; q < d; d < v; v << r
+    practice:
+    - q
+    - d
+    examples:
+      matches:
+      - Apesar de morar longe, ela chega cedo.
+      - Apesar de ganhar pouco, ele paga a conta.
+      near_misses:
+      - Apesar da chuva, fui ao parque.
+      - Por trabalhar à noite, ela dorme de manhã.
+      - Embora ele trabalhe, recebe pouco.
+      - Apesar trabalhar, ganha pouco.
+    q: apesar
+    d: de
+    v: <VERB, VerbForm=Inf>
+    r: <VERB|AUX>
+- name: Apresentar um motivo
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Apresentar um motivo
+  concepts:
+  - id: pois-causa
+    text: <oração> pois <justificativa>
+    sense: ligar com pois uma explicação posterior ao fato que ela justifica
+    pattern: v -[advcl|conj|parataxis|xcomp]-> u; u -[mark|cc|advmod]-> p; v << p; p << u
+    practice:
+    - p
+    examples:
+      matches:
+      - Preciso sair, pois tenho aula.
+      - Ela não pode vir, pois está doente.
+      near_misses:
+      - Pois não?
+      - Vou sair porque tenho aula.
+      - Como tenho aula, preciso sair.
+      - Pois é.
+    v: <VERB|AUX|ADJ|NOUN>
+    p: pois
+    u: <VERB|ADJ|NOUN>
+  - id: ja-que-causa
+    text: já que <causa>, <consequência>
+    sense: partir de uma situação conhecida com já que e indicativo para justificar uma ação
+    pattern:
+      any_of:
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[advmod|mark]-> j; v -[mark]-> q; j < q; q << v; v << r
+      - v -[conj|parataxis]-> r; v -[advmod|mark]-> j; v -[mark]-> q; j < q; q << v; v << r
+      - r -[advcl|ccomp:speech|parataxis]-> v; v -[mark]-> j; j -[fixed]-> q; j < q; q << v; v << r
+      - v -[conj|parataxis]-> r; v -[mark]-> j; j -[fixed]-> q; j < q; q << v; v << r
+    practice:
+    - j
+    - q
+    examples:
+      matches:
+      - Já que você tem tempo, me ajuda.
+      - Já que ela mora perto, pode vir a pé.
+      near_misses:
+      - Ela já mora aqui.
+      - Se você tiver tempo, me ajuda.
+      - Eu disse que você tem tempo.
+      - Como você tem tempo, vamos conversar.
+    v: <VERB, Mood=Ind, VerbForm=Fin>
+    r: <VERB|AUX>
+    j: já
+    q: que
+- name: Ligar grau e consequência
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Ligar grau e consequência
+  concepts:
+  - id: tao-que
+    text: tão <adjetivo> que <oração>
+    sense: marcar o grau de uma característica com tão e ligar o resultado com que
+    pattern: h -[advmod]-> a; h -[ccomp|advcl|csubj]-> v; v -[mark|nsubj]-> q; a < h; h < q; q << v
+    practice:
+    - q
+    examples:
+      matches:
+      - O filme foi tão bom que eu vi de novo.
+      - A música era tão boa que eu ouvi de novo.
+      near_misses:
+      - O filme é tão bom quanto o livro.
+      - Foi muito bom.
+      - A música era boa porque eu conhecia a letra.
+      - Ela disse que era bom.
+    h: <ADJ>
+    a: tão
+    q: que
+    v: <VERB, VerbForm=Fin>
+- name: Relatar o que alguém disse
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relatar o que alguém disse
+  concepts:
+  - id: relato
+    text: dizer que <oração>
+    sense: introduzir o conteúdo de uma fala em discurso indireto
+    pattern: v -[ccomp]-> c; c -[mark]-> k; v << k; k << c
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Ela disse que vai chegar cedo.
+      - Ela disse que perdeu o ônibus.
+      - Ela diz que a aula começa às seis.
+      near_misses:
+      - Quero que você volte.
+      - Ela pergunta se eu vou.
+    v: <VERB, lemma=dizer>
+    c: <VERB|AUX>
+    k: que
+  - id: dizer-ia
+    text: disse que <sujeito> ia <infinitivo>
+    sense: situar a intenção mais tarde que a fala com dizer no passado e ir no imperfeito antes do infinitivo
+    pattern:
+      any_of:
+      - d -[ccomp]-> i; i -[mark]-> q; i -[aux]-> a; d < q; q << a; a < i
+      - d -[ccomp]-> a; a -[mark]-> q; a -[xcomp]-> i; d < q; q << a; a < i
+    practice:
+    - a
+    examples:
+      matches:
+      - Ele disse que ia chegar cedo.
+      - Eles disseram que iam ajudar.
+      near_misses:
+      - Ela disse que foi ao banco.
+      - Ela disse que vai ligar.
+      - Ela disse que tinha pago.
+      - Eu acho que ela ia ligar.
+      - Ela disse que ia ao banco.
+    d: <VERB, surface=disse|disseram|dissemos>
+    q: que
+    a: <AUX|VERB, lemma=ir, Tense=Imp>
+    i: <VERB, VerbForm=Inf>
+  - id: dizer-anterior
+    text: disse que <sujeito> tinha <particípio>
+    sense: usar ter no imperfeito depois de dizer no passado para marcar o que já havia acontecido no momento da fala
+    pattern: d -[ccomp]-> i; i -[mark]-> q; i -[aux]-> a; d < q; q << a; a < i
+    practice:
+    - a
+    examples:
+      matches:
+      - Eu disse que tinha pago.
+      - Eu disse que tinha reservado a mesa.
+      near_misses:
+      - Ela disse que tinha aula.
+      - Ela disse que ia pagar.
+      - A gente disse que pagou.
+      - Ela achou que já tinha pago.
+      - Eu tinha dito isso.
+    d: <VERB, surface=disse|disseram|dissemos>
+    q: que
+    a: <AUX, lemma=ter, Tense=Imp>
+    i: <VERB, VerbForm=Part>
+- name: Relatar uma pergunta
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Relatar uma pergunta
+  concepts:
+  - id: perguntar-se
+    text: perguntar ou saber se <oração>
+    sense: introduzir a informação que se pretende confirmar com se depois de saber ou perguntar
+    pattern: v -[ccomp]-> x; x -[mark]-> s; v < s; s << x
+    practice:
+    - s
+    examples:
+      matches:
+      - Você sabe se a aula é hoje?
+      - Ela perguntou se eu tinha tempo.
+      near_misses:
+      - Você sabe onde fica o banco?
+      - Se der tempo, eu vou.
+      - Quero saber o preço.
+      - Ela se chama Bia.
+    v: <VERB, lemma=saber|perguntar>
+    s: se
+    x: <VERB|NOUN|ADJ|ADV>
+  - id: perguntar-onde
+    text: perguntar onde <oração>
+    sense: usar onde depois de perguntar para reproduzir uma pergunta de lugar sem citar a fala
+    pattern:
+      any_of:
+      - v -[ccomp|xcomp]-> x; x -[obl|advmod|mark]-> q; v < q; q << x
+      - v -[ccomp]-> a; v -[advmod]-> q; v < q; q << a
+    practice:
+    - q
+    examples:
+      matches:
+      - A moça perguntou onde eu morava.
+      - Ele perguntou onde ficava o banco.
+      - Meu chefe perguntou onde a equipe estava.
+      near_misses:
+      - Ela perguntou se eu morava aqui.
+      - Você sabe onde fica o banco?
+      - A casa onde eu morava fica ali.
+      - Onde ele mora?
+      - A equipe estava onde?
+    v: <VERB, lemma=perguntar>
+    q: onde
+    x: <VERB, VerbForm=Fin>
+    a: <AUX, VerbForm=Fin, lemma=estar|ser>
+  - id: perguntar-quem
+    text: perguntar quem <oração>
+    sense: introduzir com quem uma pergunta indireta pela identidade de uma pessoa
+    pattern: v -[ccomp]-> x; x -[nsubj|obj]-> q; v < q; q << x
+    practice:
+    - q
+    examples:
+      matches:
+      - Ela perguntou quem ligou.
+      - Ele perguntou quem assinou o contrato.
+      near_misses:
+      - Perguntou se alguém ligou.
+      - Você sabe quem chegou?
+      - Ela perguntou onde eu morava.
+      - Quem assinou o contrato?
+      - Ela perguntou quando ele ligou.
+    v: <VERB, lemma=perguntar>
+    q: quem
+    x: <VERB, VerbForm=Fin>
+- name: Perguntar indiretamente por uma informação
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Perguntar indiretamente por uma informação
+  concepts:
+  - id: saber-onde
+    text: saber onde <oração>
+    sense: usar onde para indicar um lugar que se sabe ou quer saber
+    pattern: v -[ccomp|xcomp]-> a; a -[obl|advmod|nsubj]-> q; v < q; q << a
+    practice:
+    - q
+    examples:
+      matches:
+      - Você sabe onde fica a escola?
+      - Eu sei onde mora a Ana.
+      near_misses:
+      - Você sabe se a escola abre hoje?
+      - Onde fica a escola?
+      - A rua onde ela mora é aqui.
+      - Você sabe a resposta?
+    v: <VERB, lemma=saber>
+    a: <VERB, VerbForm=Fin>
+    q: onde
+  - id: saber-como
+    text: saber como <infinitivo>
+    sense: usar como antes do infinitivo para indicar o procedimento a seguir
+    pattern: v -[xcomp|ccomp]-> i; i -[mark|advmod]-> q; v < q; q < i
+    practice:
+    - q
+    examples:
+      matches:
+      - Você sabe como chegar à praça?
+      - Eu sei como chegar ao banco.
+      near_misses:
+      - Você sabe chegar aqui?
+      - Como chegar ao banco?
+      - Eu sei que ele chegou.
+      - Eu sei onde fica a praça.
+    v: <VERB, lemma=saber>
+    i: <VERB, VerbForm=Inf>
+    q: como
+- name: Exprimir desejo ou expectativa com que
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Exprimir desejo ou expectativa com que
+  concepts:
+  - id: desejo
+    text: querer que <sujeito> <subjuntivo>
+    sense: ligar querer a uma oração com sujeito expresso e presente do subjuntivo
+    pattern:
+      any_of:
+      - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> i; i -[aux]-> c; i -[mark]-> k; i -[nsubj]-> s; v < k; k << s; s << c; c < i; s.Number == c.Number
+      - v -[ccomp]-> i; i -[aux]-> p; i -[mark]-> k; i -[nsubj]-> s; v < k; k << s; s << p; p < i; s.Number == p.Number
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Quero que você volte.
+      - Eu quero que você venha.
+      - Quero que vocês cheguem cedo.
+      - Quero que você venha trabalhar aqui.
+      near_misses:
+      - Quero que você volta.
+      - Espero que você volte.
+      - Quero que eles volte.
+      - Quero voltar.
+      - Você quer um café?
+      - Quero que você voltar.
+      - Quero que vocês possa vir.
+      - Quero que ela possam vir.
+      - Quero que você cheguem cedo.
+      - Quero que eles venha falar comigo.
+      - Quero que ele vem conhecer a cidade.
+    v: <VERB, lemma=querer, Mood=Ind, Tense=Pres>
+    k: que
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
+    s: <PRON|NOUN|PROPN>
+    i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
+  - id: esperar-que
+    text: esperar que <sujeito> <subjuntivo>
+    sense: manifestar esperança com esperar e uma oração no presente do subjuntivo
+    pattern:
+      any_of:
+      - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Espero que você venha.
+      - Espero que ele possa vir.
+      near_misses:
+      - Eu espero o ônibus.
+      - Eu espero chegar cedo.
+      - Espero que ela vem.
+      - Quero que você volte.
+      - Espero que eles venha.
+    v: <VERB, lemma=esperar, Mood=Ind, Tense=Pres>
+    k: que
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
+    s: <PRON|NOUN|PROPN>
+    i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
+- name: Transmitir pedidos e recomendações
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Transmitir pedidos e recomendações
+  concepts:
+  - id: pedir-que
+    text: pedir que <sujeito> <subjuntivo>
+    sense: pedir que outra pessoa faça algo, com o verbo da ação no presente do subjuntivo
+    pattern:
+      any_of:
+      - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Peço que você espere.
+      - Ele pede que você confirme a inscrição.
+      - Peço que elas venham.
+      near_misses:
+      - Ele pede um café.
+      - Peço para entrar.
+      - Peço que você espera.
+      - Quero que você espere.
+      - Peço que elas venha.
+    v: <VERB, lemma=pedir, Mood=Ind, Tense=Pres>
+    k: que
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
+    s: <PRON|NOUN|PROPN>
+    i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
+  - id: sugerir-que
+    text: sugerir que <sujeito> <subjuntivo>
+    sense: sugerir que uma pessoa ou um grupo realize uma ação, com o presente do subjuntivo
+    pattern:
+      any_of:
+      - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Sugiro que você fale com ele.
+      - Sugiro que a gente faça um intervalo.
+      near_misses:
+      - Sugiro fazer uma pausa.
+      - Sugiro que você fala.
+      - Recomendo que ele faça uma pausa.
+      - Ela sugeriu outro horário.
+    v: <VERB, lemma=sugerir, Mood=Ind, Tense=Pres>
+    k: que
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
+    s: <PRON|NOUN|PROPN>
+    i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
+  - id: recomendar-que
+    text: recomendar que <sujeito> <subjuntivo>
+    sense: apresentar uma orientação com recomendar que e o presente do subjuntivo
+    pattern:
+      any_of:
+      - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Recomendo que você faça uma pausa.
+      - Ela recomenda que a gente faça uma pausa.
+      near_misses:
+      - Recomendo o curso.
+      - Recomendo descansar.
+      - Eu recomendo que ele faz uma pausa.
+      - Peço que ele espere.
+    v: <VERB, lemma=recomendar, VerbForm=Fin, Mood=Ind, Tense=Pres>
+    k: que
+    c: <VERB|AUX, VerbForm=Fin, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
+    s: <PRON|NOUN|PROPN>
+    p: <VERB|AUX, VerbForm=Fin, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
+- name: Expressar possibilidade ou dúvida
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Expressar possibilidade ou dúvida
+  concepts:
+  - id: pode-ser-que
+    text: pode ser que <subjuntivo>
+    sense: introduzir uma possibilidade com pode ser que e uma ação no presente do subjuntivo
+    pattern:
+      any_of:
+      - p -[xcomp]-> i; i -[ccomp]-> v; v -[mark]-> q; p < i; i < q; q << v
+      - p -[ccomp]-> v; v -[cop|aux|discourse]-> i; v -[mark]-> q; p < i; i < q; q << v
+    practice:
+    - p
+    - i
+    - q
+    examples:
+      matches:
+      - Pode ser que ele venha.
+      - Pode ser que ela chegue tarde.
+      near_misses:
+      - Pode ser amanhã?
+      - Ele pode vir.
+      - Pode ser que ele vem.
+      - É possível que ela venha.
+    p: pode
+    i: <VERB|AUX, lemma=ser, VerbForm=Inf>
+    q: que
+    v: <VERB, VerbForm=Fin, Mood=Sub, Tense=Pres>
+  - id: duvidar-que
+    text: duvidar que <sujeito> <subjuntivo>
+    sense: apontar um acontecimento pouco provável por meio de duvidar que e o presente do subjuntivo
+    pattern:
+      any_of:
+      - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+    practice:
+    - v
+    - k
+    examples:
+      matches:
+      - Duvido que ele chegue a tempo.
+      - Duvido que ela aceite a proposta.
+      near_misses:
+      - Eu acredito que ela vai.
+      - Eu tenho uma dúvida.
+      - Espero que ela venha.
+      - Eu duvido disso.
+    v: <VERB, lemma=duvidar, Mood=Ind, Tense=Pres>
+    k: que
+    c: <VERB|AUX, VerbForm=Fin, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
+    s: <PRON|NOUN|PROPN>
+    i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, VerbForm=Fin, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
+  - id: talvez-sub
+    text: talvez <sujeito> <subjuntivo>
+    sense: sinalizar incerteza com talvez antes do sujeito e de uma ação no presente do subjuntivo
+    pattern:
+      any_of:
+      - v -[advmod]-> t; v -[nsubj]-> s; t < s; s << v; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - s -[advmod]-> t; v -[nsubj]-> s; t < s; s << v; ! v -[nsubj]-> <PRON|NOUN|PROPN, Number=Plur>
+      - z -[advmod]-> t; z -[nsubj]-> p; t < p; p << z
+      - p -[advmod]-> t; z -[nsubj]-> p; t < p; p << z
+    practice:
+    - t
+    examples:
+      matches:
+      - Talvez ela venha.
+      - Talvez vocês possam ajudar.
+      near_misses:
+      - Talvez amanhã.
+      - Ela vem amanhã.
+      - É possível que ele venha.
+      - Talvez eles venha.
+      - Talvez ele veio ontem.
+      - Talvez ela venham.
+    t: talvez
+    v: <VERB|AUX, VerbForm=Fin, Mood=Sub, Tense=Pres, form_ends=a|e|á|ê>
+    s: <NOUN|PRON|PROPN, Number=Sing>
+    p: <NOUN|PRON|PROPN, Number=Plur>
+    z: <VERB|AUX, VerbForm=Fin, Mood=Sub, Tense=Pres, form_ends=m|mos>
+- name: Avaliar a necessidade de uma ação
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Avaliar a necessidade de uma ação
+  concepts:
+  - id: importante-que
+    text: é importante que <sujeito> <subjuntivo>
+    sense: ressaltar a importância de uma ação ou condição e apresentar seu sujeito com o verbo no subjuntivo
+    pattern:
+      any_of:
+      - h -[cop]-> m; h -[csubj]-> v; v -[mark]-> q; v -[nsubj]-> s; m < h; h < q; q << s; s << v; s.Number == v.Number
+      - h -[cop]-> m; h -[csubj]-> pred; pred -[cop]-> aux; pred -[mark]-> q; pred -[nsubj]-> s; m < h; h < q; q << s; s << aux; aux << pred; s.Number == aux.Number; s.Number == pred.Number
+    practice:
+    - h
+    - q
+    examples:
+      matches:
+      - É importante que você venha.
+      - É importante que todos participem.
+      - É importante que o local seja seguro.
+      near_misses:
+      - É importante chegar cedo.
+      - É importante que ela vem.
+      - A aula é importante.
+      - É possível que você venha.
+      - É importante que o local é seguro.
+      - É importante que eles seja pontual.
+    m: <AUX, surface=é, lemma=ser>
+    h: importante
+    q: que
+    v: <VERB, Tense=Pres, VerbForm=Fin, Mood=Sub>
+    s: <PRON|NOUN|PROPN>
+    pred: <ADJ>
+    aux: <AUX, lemma=ser|estar, Mood=Sub, Tense=Pres, VerbForm=Fin>
+  - id: preciso-que
+    text: é preciso que <sujeito> <subjuntivo>
+    sense: apresentar uma ação ou condição necessária com que, sujeito expresso e verbo no subjuntivo
+    pattern:
+      any_of:
+      - h -[cop]-> c; h -[csubj]-> v; v -[mark]-> q; v -[nsubj]-> s; c < h; h < q; q << s; s << v; s.Number == v.Number
+      - h -[cop]-> c; h -[csubj]-> pred; pred -[cop]-> aux; pred -[mark]-> q; pred -[nsubj]-> s; c < h; h < q; q << s; s << aux; aux << pred; s.Number == aux.Number; s.Number == pred.Number
+    practice:
+    - h
+    - q
+    examples:
+      matches:
+      - É preciso que a prefeitura faça alguma coisa.
+      - É preciso que ela venha.
+      - É preciso que a sala esteja limpa.
+      near_misses:
+      - É preciso chegar cedo.
+      - Eu preciso que ela venha.
+      - É necessário que ele venha.
+      - É preciso que ela vem.
+      - É preciso que a sala está limpa.
+      - É preciso que as salas esteja limpa.
+    h: preciso
+    c: é
+    s: <NOUN|PROPN|PRON>
+    v: <VERB, Tense=Pres, VerbForm=Fin, Mood=Sub>
+    q: que
+    pred: <ADJ>
+    aux: <AUX, lemma=ser|estar, Mood=Sub, Tense=Pres, VerbForm=Fin>
+- name: Retomar o sujeito ou objeto com que
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Retomar o sujeito ou objeto com que
+  concepts:
+  - id: relativa
+    text: <nome> que <verbo>
+    sense: usar que como sujeito de uma oração que caracteriza o nome anterior
+    pattern:
+      any_of:
+      - n -[acl:relcl]-> v; v -[nsubj]-> q; n < q; q < v; n.Number == v.Number
+      - n -[acl:relcl]-> v; v -[nsubj]-> q; v -[advmod]-> a; n < q; q < a; a < v; n.Number == v.Number
+    practice:
+    - q
+    examples:
+      matches:
+      - A moça que mora aqui trabalha no centro.
+      - O ônibus que passa aqui vai ao centro.
+      - A menina que não gosta de suco chegou.
+      near_misses:
+      - Ela disse que vai chegar cedo.
+      - Quero que você volte.
+      - A moça que eu conheci saiu.
+      - O carro que ele comprou é caro.
+      - O café que você pediu chegou.
+    n: <NOUN>
+    q: que
+    v: <VERB, VerbForm=Fin>
+    a: <ADV>
+  - id: que-objeto
+    text: <nome> que <sujeito> <verbo>
+    sense: retomar com que um nome definido, objeto da ação expressa pelo verbo seguinte com sujeito explícito
+    pattern:
+      any_of:
+      - n -[det]-> d; d < n; n -[acl:relcl]-> v; v -[obj]-> q; v -[nsubj]-> s; n < q; q << s; s < v
+      - x -[det]-> d; d < x; x -[acl:relcl]-> v; v -[obj]-> q; v -[nsubj]-> s; x < q; q << s; s < v
+    practice:
+    - q
+    examples:
+      matches:
+      - O livro que você pediu chegou.
+      - O voo que eu peguei saiu às duas.
+      - O dia que eu escolhi foi sexta-feira.
+      - O curso que ela faz dura um ano.
+      near_misses:
+      - O avião que saiu cedo já chegou.
+      - A moça que trabalha aqui saiu.
+      - Eu sei que você chegou.
+      - Quero que você volte.
+      - Faz dois meses que ela estuda aqui.
+      - Faz uma semana que ele saiu.
+      - Há três dias que eu espero.
+      - O dia em que cheguei foi lindo.
+      - A moça que chegou ontem saiu.
+    d: <DET, PronType=Art|Dem>
+    n: <NOUN, head_lemma!=fazer|haver>
+    v: <VERB, VerbForm=Fin>
+    q: que
+    s: <PRON|PROPN|NOUN>
+    x: <NOUN, lemma!=hora|dia|mês|semana|ano|minuto|segundo>
+- name: Retomar um lugar ou momento
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Retomar um lugar ou momento
+  concepts:
+  - id: onde-rel
+    text: <lugar> onde <oração>
+    sense: usar onde em oração que caracteriza um lugar com localização estática ou habitual
+    pattern: n -[acl:relcl]-> v; v -[obl|advmod]-> q; n < q; q << v
+    practice:
+    - q
+    examples:
+      matches:
+      - O bairro onde eu morava mudou.
+      - A escola onde ela estudou fechou.
+      near_misses:
+      - Onde você estudou?
+      - A escola que ela visitou fechou.
+      - Eu sei onde ela mora.
+      - O dia onde ele nasceu foi lindo.
+      - Você sabe onde ela trabalha?
+      - O ano onde ela nasceu foi difícil.
+    n: <NOUN, lemma!=dia|mês|ano|hora|momento|tempo>
+    q: onde
+    v: <VERB, VerbForm=Fin>
+  - id: em-que-rel
+    text: <nome> em que <oração>
+    sense: retomar na oração seguinte uma circunstância introduzida por em
+    pattern:
+      any_of:
+      - n -[acl|acl:relcl]-> v; v -[obl|obj|iobj|advmod]-> q; n < h; h < q; q << v; q -[case]-> h
+      - n -[acl|acl:relcl]-> v; v -[obl|obj|iobj|advmod]-> q; n < h; h < q; q << v; v -[case|mark]-> h
+    practice:
+    - h
+    - q
+    examples:
+      matches:
+      - Conheço o bairro em que ela mora.
+      - A escola em que estudei fechou.
+      - O ano em que nasci foi difícil.
+      near_misses:
+      - A escola onde estudei fechou.
+      - Em que bairro ela mora?
+      - A cidade que eu visitei é pequena.
+      - A escola para onde vou fechou.
+    n: <NOUN>
+    h: em
+    q: que
+    v: <VERB, VerbForm=Fin>
+- name: Preservar a preposição antes do relativo
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Preservar a preposição antes do relativo
+  concepts:
+  - id: com-quem-rel
+    text: <pessoa> com quem <oração>
+    sense: retomar a pessoa que participa de uma ação ao lado de outra por meio de com quem
+    pattern:
+      any_of:
+      - n -[acl:relcl|acl]-> v; v -[obl|obj]-> q; q -[case]-> p; n < p; p < q; q << v
+      - n -[acl|acl:relcl]-> v; v -[mark]-> p; v -[obj|obl]-> q; n < p; p < q; q << v
+    practice:
+    - q
+    examples:
+      matches:
+      - A vizinha com quem eu morava saiu.
+      - O amigo com quem eu estudava chegou.
+      near_misses:
+      - Com quem você morava?
+      - Eu sei com quem ela mora.
+      - A menina que chegou saiu.
+      - Um amigo veio com a vizinha.
+    n: <NOUN|PROPN>
+    p: com
+    q: quem
+    v: <VERB>
+- name: Concordar o relativo depois de em
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Concordar o relativo depois de em
+  concepts:
+  - id: no-qual
+    text: <nome masculino> no qual <oração>
+    sense: retomar um nome masculino singular com no qual na escrita
+    pattern:
+      any_of:
+      - n -[acl|acl:relcl]-> v; v -[obl|obj|iobj|advmod]-> q; n < h; h < q; q << v; q -[case]-> h
+      - n -[acl|acl:relcl]-> v; v -[obl|obj|iobj|advmod]-> q; n < h; h < q; q << v; v -[case|mark]-> h
+    practice:
+    - h
+    - q
+    examples:
+      matches:
+      - O bairro no qual ela mora fica longe.
+      - O prédio no qual ele trabalha é novo.
+      near_misses:
+      - O bairro em que ele mora fica longe.
+      - A cidade na qual ela trabalha é pequena.
+      - A escola no qual ela estudou fechou.
+      - No bairro tem uma escola.
+    n: <NOUN, Gender=Masc, Number=Sing>
+    h: 'no'
+    q: qual
+    v: <VERB, VerbForm=Fin>
+  - id: na-qual
+    text: <nome feminino> na qual <oração>
+    sense: retomar um nome feminino singular com na qual na escrita
+    pattern:
+      any_of:
+      - n -[acl|acl:relcl]-> v; v -[obl|obj|iobj|advmod]-> q; n < h; h < q; q << v; q -[case]-> h
+      - n -[acl|acl:relcl]-> v; v -[obl|obj|iobj|advmod]-> q; n < h; h < q; q << v; v -[case|mark]-> h
+    practice:
+    - h
+    - q
+    examples:
+      matches:
+      - A cidade na qual ela mora é pequena.
+      - A escola na qual ela estudou fechou.
+      near_misses:
+      - A cidade em que ela mora é pequena.
+      - O bairro no qual ela mora fica longe.
+      - O bairro na qual ela mora fica longe.
+      - Na praça tem uma escola.
+    n: <NOUN, Gender=Fem, Number=Sing>
+    h: na
+    q: qual
+    v: <VERB, VerbForm=Fin>

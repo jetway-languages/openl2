@@ -35,6 +35,7 @@ from .inventory_layout import plan_level_migration, teaching_placements
 from .inventory_storage import load_inventory
 from .issues import Severity, ValidationIssue, sort_issues
 from .lesson_planning import prior_level_target_refs
+from .libraries import validate_library
 from .linguistic_analysis import LinguisticAnalysis
 from .linguistic_coverage import LinguisticCoverage, split_linguistic_coverage
 from .operations import MigrateLevelInventoryOp, MoveInventoryConceptsOp, SetExerciseSourceOp
@@ -762,7 +763,7 @@ def validate_command(
         typer.echo(f"Path is not a directory: {path}")
         raise typer.Exit(2)
 
-    from .libraries import is_library_dir, library_concept_files, validate_library
+    from .libraries import is_library_dir, library_concept_files
 
     if is_library_dir(path):
         manifest, lib_issues = validate_library(path)
@@ -2024,15 +2025,7 @@ def library_validate_command(
     library_dir: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True, help="Language library directory containing library.yaml"),
     run_examples: bool = typer.Option(False, "--run-examples", help="Run inline skill examples (matches/near_misses) using the library's analyzer"),
 ) -> None:
-    from .analyzers import get_analyzer
-    from .libraries import load_library_manifest, validate_library
-
-    analyze_fn = None
-    if run_examples:
-        manifest_for_analyzer = load_library_manifest(library_dir)
-        batch_analyzer = get_analyzer(manifest_for_analyzer.language, manifest_for_analyzer.analyzer)
-        analyze_fn = lambda sentence: batch_analyzer([sentence])[0]
-    manifest, issues = validate_library(library_dir, analyze_fn=analyze_fn)
+    manifest, issues = validate_library(library_dir, run_examples=run_examples)
     errors = [i for i in issues if i.severity == Severity.ERROR]
     warnings = [i for i in issues if i.severity == Severity.WARN]
     for issue in issues:
@@ -2082,6 +2075,7 @@ def library_init_command(
     model: str | None = typer.Option(None, "--model", help="Analyzer model name (defaults to primary language subtag)"),
     description: str = typer.Option("", "--description", help="Short library description"),
     version: str = typer.Option("1.0.0", "--version", help="Initial SemVer version"),
+    closed_classes: bool = typer.Option(False, "--closed-classes", help="Declare the closed_class feature for course weaving checks."),
     overwrite: bool = typer.Option(False, "--overwrite", help="Overwrite existing scaffold files"),
 ) -> None:
     from .libraries import init_library
@@ -2093,6 +2087,7 @@ def library_init_command(
             version=version,
             analyzer_provider=analyzer,
             analyzer_model=model,
+            closed_classes=closed_classes,
             description=description,
             overwrite=overwrite,
         )

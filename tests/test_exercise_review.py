@@ -13,10 +13,12 @@ from openl2.courses.exercise_preview import (
     preview_task_walkthrough,
     preview_vocab_pack_walkthrough,
     recall_opportunities,
+    resolve_practice_segments_for_ref,
     snap_segments_to_word_boundaries,
 )
 from openl2.courses.exercise_review import review_exercise, review_integrative_lesson
 from openl2.courses.inventory_models import CourseInventoryAuthoringSource
+from openl2.courses.libraries import validate_skill_examples
 from openl2.courses.linguistic_analysis import AnalysisToken, LinguisticAnalysis
 from openl2.courses.task_files import (
     ListeningTaskLesson,
@@ -575,6 +577,38 @@ def test_recall_respects_explicit_unspaced_words_inside_analysis_tokens(text, to
     assert option.blank_source == ("inferred" if answer == "works" else "authored")
 
 
+def test_lexical_feature_in_a_determined_noun_citation_selects_the_practice_role() -> None:
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "test", "language": "pt-br", "stable_ids": True, "concept_sets": [
+            {"kind": "lexical", "name": "Nomes", "concepts": [
+                {"id": "empresa", "text": "a empresa", "pos": "noun", "sense": "organização",
+                 "features": {"agent": "organization"}},
+                {"id": "internet", "text": "a internet", "pos": "noun", "sense": "rede mundial"},
+            ]},
+            {"kind": "skill", "name": "Agente", "skill": {"type": "function_words"}, "concepts": [
+                {"id": "pela", "text": "pela <organização>", "sense": "quem fez a ação",
+                 "pattern": "n -[case]-> p; p < n", "p": "pela", "n": "<NOUN, agent=organization>",
+                 "practice": ["p"], "examples": {"matches": ["pela empresa"], "near_misses": ["pela internet"]}},
+            ]},
+        ],
+    }).compile()
+
+    def parse(text: str) -> LinguisticAnalysis:
+        return LinguisticAnalysis(text=text, tokens=[
+            AnalysisToken(text="pela", start=0, end=4, pos="ADP", dependency="case", head_start=5),
+            AnalysisToken(text=text[5:], start=5, end=len(text), pos="NOUN", dependency="root", head_start=5),
+        ])
+
+    assert not validate_skill_examples(inventory, language="pt-br", analyze_fn=parse)
+    store = SimpleNamespace(resolve=lambda _, text, loc: SimpleNamespace(analysis=parse(text)))
+    ctx = build_exercise_preview_context([{"ref": "concept:pela"}], [], inventory=inventory, analysis_store=store)
+    exercise = UtteranceExercise(type="utterance", annotated_text="pela [empresa](concept:empresa)")
+    option, = recall_opportunities(exercise, ctx)
+    assert (option.prompt, option.answer) == ("_____ empresa", "pela")
+    for text in ("pela empresa", "pela [internet](concept:internet)", "pela [empresa](concept:internet)"):
+        assert not recall_opportunities(UtteranceExercise(type="utterance", annotated_text=text), ctx)
+
+
 def test_unspaced_word_and_its_suffix_have_distinct_recall_prompts() -> None:
     inventory = CourseInventoryAuthoringSource.model_validate({
         "course": "test", "language": "zh-cn", "concept_sets": [
@@ -852,6 +886,28 @@ def test_inferred_practice_skips_a_formula_and_finds_a_later_use(monkeypatch) ->
     annotated = UtteranceExercise(type="utterance", annotated_text="[[I](concept:clause.subject) see](concept:introduction).")
     option, = recall_opportunities(annotated, ctx)
     assert (option.source, option.prompt) == ("annotation", "_____ see.")
+
+
+def test_inferred_component_must_be_selectable_inside_its_parent(monkeypatch) -> None:
+    ref = "concept:article.une"
+    parent = "concept:une-table"
+    ctx = ExercisePreviewContext(
+        language="fr",
+        focus_targets={ref: {"text": "une"}},
+        decomposition_children={parent: frozenset({ref})},
+        skill_definitions={ref: SimpleNamespace(pattern="n -[det]-> a", practice=["a"])},
+        analysis_store=SimpleNamespace(resolve=lambda *_: SimpleNamespace(analysis=SimpleNamespace(tokens=[]))),
+    )
+    matches = [SimpleNamespace(bindings=[SimpleNamespace(role="a", start=0, end=3)])]
+    monkeypatch.setattr("openl2.courses.exercise_preview.match_dependencies", lambda *_a, **_kw: matches)
+    text = "Une table, une chaise."
+    explicit = [(0, 9, "Une table", parent, parent)]
+    assert not resolve_practice_segments_for_ref(text, ref, ctx, competing_spans=explicit)
+    matches.append(SimpleNamespace(bindings=[SimpleNamespace(role="a", start=11, end=14)]))
+    assert resolve_practice_segments_for_ref(text, ref, ctx, competing_spans=explicit) == [(11, 14)]
+    # A real nested annotation provides a selectable boundary within the parent.
+    explicit.append((0, 3, "Une", ref, ref))
+    assert resolve_practice_segments_for_ref(text, ref, ctx, competing_spans=explicit) == [(0, 3)]
 
 
 def test_walkthrough_uses_only_the_correction_for_each_material_address(tmp_path) -> None:

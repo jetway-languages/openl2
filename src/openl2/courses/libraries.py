@@ -13,7 +13,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from openl2.languages import require_canonical_study_language_code
 
-from .analyzers import AnalyzerConfig, is_analyzer_registered, registered_analyzers
+from .analyzers import AnalyzerConfig, get_analyzer, is_analyzer_registered, registered_analyzers
+from .construction_matching import lexical_citation_head
 from .dependency_patterns import (
     SLOT,
     PatternAlternatives,
@@ -987,6 +988,15 @@ def _lexical_feature_issues(root: Path, manifest: LibraryManifest, compiled: Any
     return issues
 
 
+def _example_sentences(compiled: Any) -> Iterator[str]:
+    for skill in compiled.skills:
+        for concept in skill.concepts:
+            examples = getattr(concept, "examples", None)
+            if examples is not None and concept.pattern and concept.roles:
+                yield from examples.matches
+                yield from examples.near_misses
+
+
 def validate_skill_examples(
     compiled: Any,
     *,
@@ -1016,6 +1026,10 @@ def validate_skill_examples(
         cpos = getattr(concept, "pos", None)
         cpos_str = cpos.value if hasattr(cpos, "value") else cpos
         lexical_by_text.setdefault(concept.text.casefold(), []).append((ref, cpos_str, feats))
+        # A noun cited as "a empresa" is still empresa after "pela".
+        citation = lexical_citation_head(concept.text, language, cpos_str)
+        if citation:
+            lexical_by_text.setdefault(citation[1].casefold(), []).append((ref, cpos_str, feats))
 
     def _occurrences_for(analysis: Any) -> set[tuple[int, int, str]]:
         occs: set[tuple[int, int, str]] = set()
@@ -1096,6 +1110,7 @@ def validate_library(
     library_dir: Path,
     *,
     analyze_fn: Any | None = None,
+    run_examples: bool = False,
 ) -> tuple[LibraryManifest | None, list[ValidationIssue]]:
     """Run Tier-1 library validation: manifest, analyzer, schema, UD patterns, unique IDs, graph closure."""
     root = Path(library_dir).resolve()
@@ -1146,6 +1161,20 @@ def validate_library(
     issues.extend(_skill_signature_warnings(root, language=manifest.language))
     issues.extend(_skill_pattern_warnings(root, compiled))
     issues.extend(_skill_metadata_warnings(root, language=manifest.language))
+    if run_examples and analyze_fn is None and is_analyzer_registered(manifest.analyzer.provider):
+        # Model startup dominates subprocess analyzers. Share only the parse,
+        # keeping positive and negative expectations separate for each concept.
+        analyze_batch = get_analyzer(manifest.language, manifest.analyzer)
+        sentences = list(dict.fromkeys(_example_sentences(compiled)))
+        analyses = {}
+        batch_size = 128
+        for start in range(0, len(sentences), batch_size):
+            batch = sentences[start : start + batch_size]
+            for sentence, analysis in zip(batch, analyze_batch(batch), strict=True):
+                if analysis.text != sentence:
+                    raise ValueError(f"Analyzer returned a different text for library example {sentence!r}")
+                analyses[sentence] = analysis
+        analyze_fn = analyses.__getitem__
     if analyze_fn is not None:
         issues.extend(validate_skill_examples(compiled, language=manifest.language, analyze_fn=analyze_fn, location=str(root)))
     return manifest, issues
@@ -1260,6 +1289,8 @@ def init_library(
     analyzer_model: str | None = None,
     description: str = "",
     overwrite: bool = False,
+    closed_classes: bool = False,
+    lexical_features: dict[str, LexicalFeatureSpec] | None = None,
 ) -> LibraryManifest:
     """Scaffold a valid language library directory with ``library.yaml`` and starter shards."""
     import yaml
@@ -1276,6 +1307,10 @@ def init_library(
             "version": version,
             "description": description.strip() or f"Shared {canonical} language concept library.",
             "analyzer": {"provider": analyzer_provider, "model": model},
+            "lexical_features": (lexical_features or {}) | (
+                {"closed_class": {"values": ["cardinal_number", "month", "weekday", "ordinal", "color"]}}
+                if closed_classes else {}
+            ),
         }
     )
 
@@ -1297,6 +1332,8 @@ def init_library(
             "model": manifest.analyzer.model,
         },
     }
+    if manifest.lexical_features:
+        manifest_payload["lexical_features"] = manifest.model_dump(mode="json", exclude_defaults=True)["lexical_features"]
     manifest_path.write_text(
         yaml.safe_dump(manifest_payload, sort_keys=False, allow_unicode=True),
         encoding="utf-8",

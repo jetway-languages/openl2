@@ -147,13 +147,14 @@ def lexical_citation_head(text, language, pos):
     base_language = language.split("-")[0]
     if pos is not None and pos not in {"noun", "proper_noun"}:
         return None
-    if base_language == "es" and pos == "proper_noun":
+    if base_language in {"es", "pt"} and pos == "proper_noun":
         return None
     pattern = {
         "de": r"(?:der|die|das)\s+",
         "es": r"(?:el|la|los|las|un|una|unos|unas)\s+",
         "fr": r"(?:(?:le|la|les|un|une|des)\s+|l['’])",
         "nl": r"(?:de|het|een)\s+",
+        "pt": r"(?:o|a|os|as)\s+",
         "it": r"(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|l['’]|un['’])",
     }.get(base_language)
     match = re.match(pattern, text, re.IGNORECASE) if pattern else None
@@ -747,16 +748,23 @@ class Resolver:
             return not choices or key in choices or self.concepts[key]["kind"] not in {"lexical", "orthography"}
 
         eligible = set()
-        for token in doc:
-            eligible.update(self.literal_index.get(literal_key(token.text), ()))
+        present = set(raw)
+        inflected = []
+        for token, surface in zip(doc, raw, strict=True):
+            eligible.update(self.literal_index.get(surface, ()))
             eligible.update(self.source_index.get(initial_key(text[token.idx]), ()))
             if self.linguistic:
-                eligible.update(self.lemma_index.get(literal_key(token.lemma_), ()))
+                lemma = literal_key(token.lemma_)
+                eligible.update(self.lemma_index.get(lemma, ()))
+                if lemma != surface:
+                    inflected.append((token, lemma))
         for key in self.literals:
             if key not in eligible:
                 continue
             spans = set()
             for variant in self.literals[key]:
+                if variant and variant[0] not in present:
+                    continue
                 width = len(variant)
                 spans.update((start, start + width) for start in range(n - width + 1)
                              if tuple(raw[start:start + width]) == variant)
@@ -771,9 +779,8 @@ class Resolver:
                     chart[start, end].add(Node(key, start, end, features=self.leaf_features(doc, start, end, key)))
             if self.linguistic and key in self.lexical_lemmas:
                 lemmas = self.lexical_lemmas[key]
-                for t in doc:
-                    lemma = literal_key(t.lemma_)
-                    if lemma in lemmas and literal_key(t.text) != lemma and selected(key, t.i, t.i + 1):
+                for t, lemma in inflected:
+                    if lemma in lemmas and selected(key, t.i, t.i + 1):
                         node = Node(
                             key,
                             t.i,
@@ -793,6 +800,8 @@ class Resolver:
         analysis = getattr(self.nlp, "analyses", {}).get(text)
         if analysis and analysis.alignments:
             for number, alignment in enumerate(analysis.alignments):
+                if alignment.evidence_only:
+                    continue
                 logical = LinguisticAnalysis(text=alignment.text, tokens=alignment.tokens, provenance="alignment")
                 local = self.with_analyzer(TextAnalyzer(self.nlp.language, [logical], logical=True))
                 resolved = local.resolve(logical.text)
