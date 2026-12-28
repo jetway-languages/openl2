@@ -26,6 +26,12 @@ concept_sets:
     text: 이윽고
     sense: 얼마간 시간이 흐른 다음 마침내
     pos: adverb
+  - id: ko-afternoon
+    text: 오후
+    sense: 낮 열두 시부터 저녁까지의 시간
+    pos: noun
+    features:
+      time_reference: period
   - id: ko-ahead-of-others
     text: 앞서
     sense: 다른 사람보다 미리
@@ -130,7 +136,7 @@ concept_sets:
     pos: noun
   - id: ko-before-and-after
     text: 전후
-    sense: 앞과 뒤 양쪽의 사정이나 흐름
+    sense: 어떤 일이나 시점을 중심으로 그 앞과 뒤의 때
     pos: noun
   - id: ko-before-one-knows
     text: 어느새
@@ -171,7 +177,9 @@ concept_sets:
   - id: ko-century
     text: 세기
     sense: 백 년씩 나누어 보는 시간의 단위
-    pos: noun
+    pos: classifier
+    features:
+      counter_series: sino
   - id: ko-clock-time
     text: 시각
     sense: 하루 가운데 어느 한 시점
@@ -204,7 +212,7 @@ concept_sets:
     pos: verb
   - id: ko-current-year
     text: 금년
-    sense: 지금 지나고 있는 해
+    sense: 지금 지나고 있는 해를 문서나 공식 발표 등에서 이르는 말
     pos: noun
     features:
       time_reference: relative
@@ -225,7 +233,9 @@ concept_sets:
   - id: ko-date-day
     text: 일
     sense: 날수를 세거나 한 달의 날짜를 나타내는 단위
-    pos: noun
+    pos: classifier
+    features:
+      counter_series: sino
   - id: ko-dawn
     text: 새다
     sense: 밤이 끝나고 날이 밝아 오다
@@ -264,6 +274,12 @@ concept_sets:
     pos: noun
     features:
       time_reference: period
+  - id: ko-days
+    text: 며칠
+    sense: 하루가 몇 번 이어지는 동안
+    pos: noun
+    features:
+      time_reference: duration
   - id: ko-days-ahead
     text: 앞날
     sense: 앞으로 올 시간이나 살아갈 길
@@ -310,6 +326,14 @@ concept_sets:
     text: 이르다
     sense: 일정한 때보다 앞서 있거나 시간이 덜 지나다
     pos: adjective
+  - id: ko-early-stage
+    text: 조기
+    sense: 일이 시작된 지 얼마 안 된 때
+    pos: noun
+  - id: ko-elapse
+    text: 지나다
+    sense: 정해진 때가 끝나거나 시간이 흐르다
+    pos: verb
   - id: ko-end-of-period
     text: 말
     sense: 어떤 기간에서 끝에 가까운 때
@@ -434,6 +458,10 @@ concept_sets:
     text: 영원히
     sense: 시간이 아무리 지나도 끝없이
     pos: adverb
+  - id: ko-former
+    text: 전
+    sense: 지금보다 앞서 그 자리에 있었음을 나타내는 말
+    pos: determiner
   - id: ko-former-days
     text: 지난날
     sense: 이미 지나가 버린 시간이나 시절
@@ -484,8 +512,10 @@ concept_sets:
     pos: verb
   - id: ko-hour
     text: 시간
-    sense: 하루를 스물넷으로 나눈 것 하나를 기준으로 시간을 세는 단위
-    pos: noun
+    sense: 60분을 한 단위로 하여 얼마나 오래 걸리는지 세는 말
+    pos: classifier
+    features:
+      counter_series: native
   - id: ko-immediately-after
     text: 곧이어
     sense: 앞의 일이 있고 곧바로 뒤를 이어
@@ -602,6 +632,14 @@ concept_sets:
     pos: adverb
     features:
       time_reference: relative
+  - id: ko-latter-half
+    text: 후반
+    sense: 경기나 어떤 기간을 둘로 나눈 뒤쪽
+    pos: noun
+  - id: ko-long
+    text: 길다
+    sense: 어떤 일이 시작해서 끝날 때까지 걸리는 시간이 많다
+    pos: adjective
   - id: ko-long-ago
     text: 옛날
     sense: 지금과 멀리 떨어진 지난 시절
@@ -629,6 +667,10 @@ concept_sets:
   - id: ko-lunch-break
     text: 점심시간
     sense: 점심을 먹기 위해 정해 둔 시간
+    pos: noun
+  - id: ko-lunchtime
+    text: 점심
+    sense: 한낮에 끼니를 먹는 무렵
     pos: noun
   - id: ko-make-it-on-time
     text: 대다
@@ -680,6 +722,10 @@ concept_sets:
     text: 순간
     sense: 어떤 일이 일어나는 아주 짧은 때
     pos: noun
+  - id: ko-momentary
+    text: 순간적
+    sense: 아주 짧은 동안에 일어나는
+    pos: determiner
   - id: ko-mon
     text: 월
     sense: 월요일을 줄여 부르는 말
@@ -701,7 +747,15 @@ concept_sets:
   - id: ko-month-number
     text: 월
     sense: 한 해 가운데 몇 번째 달인지 밝히는 단위
+    pos: classifier
+    features:
+      counter_series: sino
+  - id: ko-morning
+    text: 아침
+    sense: 하루 중 해가 뜰 무렵부터 낮이 되기 전까지의 시간
     pos: noun
+    features:
+      time_reference: period
   - id: ko-morning-and-evening
     text: 아침저녁
     sense: 하루의 아침과 저녁을 함께 이르는 말
@@ -767,7 +821,9 @@ concept_sets:
   - id: ko-oclock
     text: 시
     sense: 하루 중 시각을 나타내는 단위
-    pos: noun
+    pos: classifier
+    features:
+      counter_series: native
   - id: ko-october
     text: 시월
     sense: 한 해의 열 번째 달
@@ -826,7 +882,7 @@ concept_sets:
     pos: adverb
   - id: ko-pass-by
     text: 지나가다
-    sense: 시간이 흘러 어느 동안이 끝나다
+    sense: 어떤 장소를 거쳐 가거나 사람이나 사물의 곁을 지나서 가다
     pos: verb
   - id: ko-passing-years
     text: 세월
@@ -946,6 +1002,10 @@ concept_sets:
     pos: noun
     features:
       closed_class: weekday
+  - id: ko-scheduled-time
+    text: 시간
+    sense: 어떤 일이 이루어지는 때나 그 일에 걸리는 동안
+    pos: noun
   - id: ko-september
     text: 구월
     sense: 한 해의 아홉 번째 달
@@ -1008,6 +1068,14 @@ concept_sets:
     pos: noun
     features:
       closed_class: weekday
+  - id: ko-take-time
+    text: 걸리다
+    sense: 어떤 일을 마치기까지 시간이 들다
+    pos: verb
+  - id: ko-temporary
+    text: 일시적
+    sense: 잠깐만 생겼다가 사라지는
+    pos: determiner
   - id: ko-ten-days
     text: 열흘
     sense: 열 날 동안의 시간
@@ -1016,7 +1084,7 @@ concept_sets:
       time_reference: duration
   - id: ko-that-day
     text: 그날
-    sense: 앞에서 말한 바로 그날
+    sense: 앞에서 말했거나 서로 알고 있는 특정한 날
     pos: noun
     features:
       time_reference: relative
@@ -1038,7 +1106,7 @@ concept_sets:
       time_reference: relative
   - id: ko-third-year-ahead
     text: 내후년
-    sense: 내년과 후년을 지난 다음 해
+    sense: 올해를 기준으로 세 해 뒤 또는 두 해 뒤를 이르는 말. 계획을 세울 때는 연도를 확인하는 편이 좋다
     pos: noun
     features:
       time_reference: relative
@@ -1084,6 +1152,12 @@ concept_sets:
     text: 올
     sense: 지금 지나고 있는 해를 짧게 이르는 말
     pos: noun
+  - id: ko-three-days
+    text: 사흘
+    sense: 세 날 동안
+    pos: noun
+    features:
+      time_reference: duration
   - id: ko-throughout
     text: 내내
     sense: 처음부터 마지막까지 계속
@@ -1114,10 +1188,26 @@ concept_sets:
     text: 시간대
     sense: 하루 중 일정한 시간의 범위
     pos: noun
+  - id: ko-time-to-spare
+    text: 시간
+    sense: 다른 일을 할 수 있는 여유
+    pos: noun
   - id: ko-timetable
     text: 시간표
     sense: 수업이나 교통편 등의 시간을 순서대로 정리한 표
     pos: noun
+  - id: ko-today
+    text: 오늘
+    sense: 지금 지나고 있는 이날에
+    pos: adverb
+    features:
+      time_reference: relative
+  - id: ko-tomorrow
+    text: 내일
+    sense: 오늘의 바로 다음 날에
+    pos: adverb
+    features:
+      time_reference: relative
   - id: ko-tue
     text: 화
     sense: 화요일을 줄여 부르는 말
@@ -1128,6 +1218,12 @@ concept_sets:
     pos: noun
     features:
       closed_class: weekday
+  - id: ko-two-days
+    text: 이틀
+    sense: 두 날 동안
+    pos: noun
+    features:
+      time_reference: duration
   - id: ko-two-days-ahead
     text: 낼모레
     sense: 내일의 바로 다음 날에

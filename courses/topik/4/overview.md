@@ -1,118 +1,89 @@
 # TOPIK Level 4 · Resolve a disagreement and defend a decision
 
-**내일 문을 닫는대요.** Someone has passed on news of a closure. **내일 문을 닫는다면서요?** Now the listener can confirm it or put it right. **내일 문을 닫는 줄 알았어요.** What made the speaker change their mind?
+**내일 도서관이 문을 닫는대요.** A friend has heard the library is closing tomorrow. **정원은 당분간 오후에만 개방한대요.** Now you know which part has restricted hours. Can you still borrow a book in the morning? Find the line in [the library notice](tasks/relay-a-closure.yaml) that settles the question.
 
-At 4급, small differences like these change what you can tell another person. Look for the source of the information, the part that is still uncertain and the decision that depends on it. In the final case, a passenger’s account and the operator’s notice will give you different pieces of the same story.
+At Level 4 (4급), you will often need two sources to make a decision. Keep three short notes as you work. What do you know? Who said it? What would change your mind?
 
-TOPIK II tests listening, reading and writing. The conversations here give you additional practice in asking a second question, changing register and reaching an agreement. If you need practice relaying a decision before you question one, start with [the last meeting at Level 3](../3/tasks/transfer-a-meeting-decision.yaml).
+TOPIK II tests listening, reading and writing. The [55 tasks](tasks.yaml) also give you a role play each time, so you can find out whether someone else can act on your account. There are 27 listening lessons, 30 readings and 32 writing assignments. Six tasks combine listening and reading. Try the [final meeting at Level 3](../3/tasks/transfer-a-meeting-decision.yaml) first if you want more practice passing on a decision.
 
-## Start with three messages
+## Begin with two voices
 
-| Try | Listen for | What should the listener do? |
+In [the visit to an event](tasks/pass-along-an-instruction.yaml), a staff member tells visitors what to do. A friend wants to eat together. Listen once with the script covered. Write down what must happen first. Listen again for **받으래요** and **먹재요**. Which speaker is relaying a requirement? Who wants you to join a plan?
+
+In a role play, cover the example and let your partner read the private instructions. Try giving two different replies. If your partner suggests coffee before you collect the tickets, explain which part of the plan has to wait. Then try the conversation with a different suggestion from your friend.
+
+## Work through seven decisions
+
+| Tasks | Question | Try it yourself |
 |---|---|---|
-| [A library closure](tasks/relay-a-closure.yaml) | **-대요** in a report | Identify what will close and check the date. |
-| [An instruction](tasks/pass-along-an-instruction.yaml) | **-(으)래요** after an action | Work out who is expected to act. |
-| [A proposal](tasks/pass-on-a-group-plan.yaml) | **-재요** | Find out who is invited to join in and whether anyone has agreed. |
-
-Hide the example conversation before you answer. Ask a partner to read the listening script at a natural pace while you keep the text covered. On the first pass write down who said what. On the second pass add a time, condition or exception. If a partner is available for a role play, leave the private character instructions to them. Give your answer in your own words and compare it with the example afterwards.
-
-## Six questions to carry through the course
-
-The [300 tasks](tasks.yaml) include 170 scripted conversations and 130 role plays. There are 139 listening lessons, 168 readings and 219 writing assignments. Seven tasks use both listening and reading. Keep your notes from one source when you open the next. The course uses invented situations and figures. Treat the policies, timetables and examples as conditions for the exercise.
-
-| Tasks | Question | Try it in a new setting |
-|---|---|---|
-| 1–50 | Who actually said it? Check a timetable, identify the voice behind an interview and correct a report without exaggerating it. | [Write to a classmate about the closure](tasks/transfer-a-closure.yaml). |
-| 51–99 | What could each person see? Reconstruct an event, notice a change of viewpoint and separate a near miss from an accident. | [Compare accounts from the riverbank](tasks/transfer-a-riverside-account.yaml). |
-| 100–150 | How sure are we of the cause? Follow a missed connection, weigh a complaint and identify the evidence that would settle it. | [Explain a failed meeting](tasks/transfer-a-missed-meeting.yaml). |
-| 151–200 | What can we promise? Compare courses, check a guarantee, concede a risk and revise a proposal. | [Rebook a festival after the numbers change](tasks/transfer-a-festival-booking.yaml). |
-| 201–250 | Who should act next? Direct a team, check an authorisation and choose the tone of a reminder. | [Stop a recording and seek permission](tasks/transfer-a-recording-decision.yaml). |
-| 251–296 | What justifies a public decision? Read a regulation, compare groups, interpret a historical source and answer a serious objection. | [Explain the hours for a riverside path](tasks/review-a-public-decision.yaml). |
+| 1–12 | Who said it? | [Compare two dates](tasks/notice-a-date-mismatch.yaml). Before passing on the change, check what the latest notice actually moved. |
+| 13–23 | What could a witness see? | [Reconcile two clock times](tasks/reconcile-two-clock-times.yaml). Identify the event that each clock time refers to. |
+| 24–31 | How sure are we of the cause? | [Account for low attendance](tasks/leave-a-cause-open.yaml). Write one sentence that would still be true if your explanation turned out to be wrong. |
+| 32–39 | Whose problem would a change solve? | [Discuss a later start to school](tasks/explore-a-later-school-start.yaml). Work out who would be with the younger children early in the morning. |
+| 40–43 | When should someone act? | [Brief a colleague](tasks/set-an-approval-trigger.yaml). Have them tell you when they will announce the training. |
+| 44–52 | What can the numbers support? | [Evaluate a waste policy](tasks/evaluate-a-waste-policy.yaml). Find the two measures that point in different directions. |
+| 53–55 | Can someone act on your advice? | Defend a proposal, recommend a change at work and agree on a new route. Try the three tasks below before looking at the sample answers. |
 
 ### Hear the difference
 
-Try both sentences in each pair. Ask a partner which question could come next.
+- **내일은 내가 해야지.** Say this as a decision about your own conduct. **너도 집안일을 도와야지.** What happens if you use this tone with a colleague? Try the [family conversation](tasks/remind-a-sibling.yaml) first.
+- **일단 신청하고 보자.** The speaker wants to act now. **신청하고 보니 비용이 많이 들어요.** The speaker has already applied. In [the club booking](tasks/revisit-a-hasty-choice.yaml), work out how much two months will cost and when you need to cancel.
+- **신청서인지 확인해 주세요.** Check whether the document is an application form. **비가 와서인지 사람이 적어요.** The speaker wonders if the rain explains the small crowd. The two sentences end a clause with the same syllables. Try replacing the document with a ticket and the rain with cold weather.
 
-- **학교에 가는 김에 책도 돌려줄게요.** The trip is an opportunity to return the book. **학교에 도착하는 대로 전화할게요.** Arrival triggers the call. Can you [commit to a precise action](tasks/set-an-approval-trigger.yaml)?
-- **일단 신청하고 보자.** The speaker wants to act now. **신청하고 보니 날짜가 달랐다.** The speaker has already applied and noticed a problem. Compare [the first decision](tasks/make-a-safe-first-move.yaml) with [the later discovery](tasks/revisit-a-hasty-choice.yaml).
-- **내가 먼저 확인해야지.** Say it as a decision about your own conduct. **너도 확인해야지.** Try it as a reminder to a younger sibling. Compare [your resolution](tasks/resolve-to-change.yaml) and [your reminder](tasks/remind-a-sibling.yaml). How would you put the reminder to a customer?
-- **규정에 의하여 승인했습니다.** Which rule gives the office authority? **폭설로 인하여 운행을 중단했습니다.** What caused the interruption? Check [the leave decision](tasks/read-a-leave-decision.yaml) and [the shuttle notice](tasks/write-a-service-interruption.yaml).
+## Two missing lines
 
-### Read a story twice
+Practise short completions before writing a whole paragraph. Use a courteous question for the message and plain written Korean in the report. Read the words after each gap before deciding how to finish it.
 
-Begin [The Last Light at the Post Office](tasks/choose-a-character-for-a-scene.yaml) at task 238. On the first reading, follow the letter. Who is allowed to receive it? What changes when the record is found? On the second reading, follow the names. In [the last scene](tasks/rehearse-a-reversal.yaml), identify the rule that allows a decision and the clue that prompts it. In [the letter](tasks/read-the-moral.yaml), find the detail that changes your understanding of the father’s wish. Quote only the words you can support.
+1. [An inquiry](tasks/check-a-missing-detail.yaml) — 내일 오전 열 시에 학교에서 행사가 시작된다고 들었습니다. 그런데 아직 어느 건물에서 만나는지 모릅니다. 손님이 오늘 밤에 도착하십니다. **(　　　　)** 알려 주시면 손님께 바로 연락하겠습니다.
+2. [A change in applications](tasks/transfer-a-data-brief.yaml) — 오전 근무자 중 신청한 사람은 20명 늘었다. 반면 야간 근무자 중 신청한 사람은 **(　　　　)**. 따라서 전체 신청자 수에는 변화가 없었다.
 
-### Keep the unit beside the number
+## Three independent tasks
 
-Underline what is counted before calculating anything. In [the housing survey](tasks/distinguish-families-from-households.yaml), **한 세대** can be a household. In a family history, **세 세대** can describe three generations. In [the library comparison](tasks/set-a-school-baseline.yaml), add the year to the name of the school before reversing the comparison. In [the delivery report](tasks/submit-a-comparison-report.yaml), a single customer may account for several transactions.
+Try each task using only its sources. Write a first draft, then put your evidence beside it and check every number. The suggested lengths below are optional TOPIK II writing practice. Count Korean characters, spaces and punctuation.
 
-## Four independent tasks
+1. [53 · Answer an objection](tasks/write-a-counterargument.yaml). Make the best case for group visits before you explain the cost to an individual visitor. Propose a one-month trial. How will you decide whether it worked? Expand your three paragraphs to 600–700 characters.
+2. [54 · Brief a manager](tasks/transfer-a-data-brief.yaml). Compare applications by shift, listen to the worker and recommend a safeguard. Write 200–300 characters. Underline the sentence that limits what you can conclude from one interview.
+3. [55 · Catch a different service](tasks/transfer-a-cancelled-train.yaml). Listen to the announcement. Find the exchange rule in the written notice and confirm it with the clerk. Send a friend a message with enough information to meet you and use the right ticket.
 
-Cover the example responses. Complete these in order. The first three practise writing formats used in TOPIK II. The fourth combines the decisions you have made throughout Level 4.
+## Check your work
 
-1. [Restore four missing lines](tasks/check-two-missing-sentences.yaml). Read the sentence after each gap first. Complete the request politely and the explanation in plain written Korean.
-2. [Report on a new table](tasks/transfer-a-data-brief.yaml). Write 200–300 characters about bicycle rentals. Check people against transactions and weekdays against weekends.
-3. [Defend your view](tasks/transfer-an-extended-argument.yaml). Address every question about shared study space. Try a short guided version, then expand your argument to 600–700 characters including spaces. Give a reason, a concrete example, a serious objection and a way to evaluate your proposal.
-4. [Respond to a cancellation](tasks/transfer-a-cancelled-train.yaml). Listen to the passenger before reading the operator’s notice. Offer a route the passenger can use, obtain agreement, and write separate public and personal messages. Include the remaining uncertainty and a fallback.
+For the gaps, possible answers are **오늘 저녁에 건물 이름을 알려 주실 수 있습니까?** and **20명 줄었다**. Other wording can work. The first needs to elicit a place before the visitor arrives. The second has to account for an unchanged total.
 
-### Check your work after your first attempt
+These sample answers count spaces and punctuation and omit paragraph breaks from the count. Keep your own wording where it serves the reader.
 
-For task 297, possible completions for the email are **온라인으로 강연을 들을 수 있습니까?** and **접속할 주소를 보내 주시겠습니까?** The explanation could continue **신호를 기다리는 시간이 길수록 도착이 늦어진다.** and finish **거리와 신호 대기 시간을 함께 고려해야 한다.** Different wording is fine if the meaning, connection and register fit.
+### 53 · An argument for a shared schedule (639 characters)
 
-For task 298, check the arithmetic before correcting your prose. There were 20 fewer users. Weekday rentals fell by 50 and weekend rentals rose by 200, so total rentals rose by 150. Two conditions changed at once. Which sentence in your report makes that clear?
-
-For task 299, underline the sentence in which you take another library user’s concern seriously. Circle the practical change you make in response. What would you measure before deciding whether to keep that arrangement?
-
-For task 300, the 17:16 train reaches 솔밭역 at 17:36. A four-minute connection is too short. The 17:52 train reaches 물빛역 at 18:12. The walk to the hall takes eight minutes. You reach the hall at 18:20. The bus would get you there at 18:28. Check that your announcement cancels only one service, distinguishes the safety inspection from its unknown cause, and tells passengers when to expect an update.
-
-### Compare your writing
-
-The examples below count characters including spaces and punctuation, excluding paragraph breaks. Keep your own wording where it does the same job. These are practice responses. The test uses its own writing grid.
-
-*Task 298 · A report, 243 characters*
-
-> 해솔시의 공공 자전거 대여소 다섯 곳에서 2024년과 2025년의 5월 이용 기록을 비교했다. 이용자는 300명에서 280명으로 줄었지만 대여 건수는 600건에서 750건으로 늘었다. 평일에는 400건에서 350건으로 줄어든 반면 주말에는 200건에서 400건으로 늘어 전체 대여 건수가 증가한 것이다. 주말 이용료를 낮추고 반납 시간도 늦춘 시기와 겹치지만 이용 이유를 조사하지 않아 어느 변화가 얼마나 영향을 미쳤는지 알 수 없다.
-
-Cover the last sentence. The numbers still explain the increase. Why does the writer need that last sentence to discuss the change in policy?
-
-*Task 299 · Short argument against the proposal, 332 characters*
-
-> 나는 도서관 한 층을 매일 두 시간씩 공동 학습 공간으로 바꾸자는 의견에 반대한다. 가령 퇴근 후 그 두 시간에만 도서관에 올 수 있는 사람이 있다고 하자. 다른 층에 빈자리가 없으면 그 사람은 하루도 조용히 공부할 수 없다.
+> 학교 단체가 오전에 전시회를 관람할 수 있도록 하자는 의견에 동의한다. 다만 오전에는 단체만 입장할 수 있게 하자는 제안에는 반대한다. 지난달에 학교 세 곳이 단체 관람을 신청했고 오전에 해설을 들은 학생들은 적극적으로 질문했다고 한다. 학생들이 전시된 작품에 대해 궁금한 점을 그 자리에서 묻고 답을 들을 수 있었다는 점에서 오전 해설을 계속할 만한 이유가 있다.
 >
-> 물론 친구와 함께 자료를 찾다가 궁금한 점이 생기면 바로 옆에서 이야기를 나누고 싶을 것이다. 그런 모임에는 도서관 안의 작은 회의실을 예약해 쓸 수 있게 하면 어떨까?
+> 그렇다면 오전 시간 전체를 단체에 배정해야 할까? 가령 오후부터 밤까지 일하는 주민이라면 오전에만 전시회를 볼 수 있을 것이다. 이런 주민에게 오후에 오라고 하면 사실상 관람할 기회를 빼앗는 셈이다. 게다가 학생들이 질문을 많이 한 것은 해설이 그만큼 흥미로웠기 때문일 수도 있다. 혼자 온 관람객이 몇 명이었는지, 그들과 함께 해설을 들으면 학생들이 질문하기가 어려워지는지에 대해서는 알려진 바가 없다.
 >
-> 한 달 동안 회의실을 빌리지 못한 모임이 몇 팀이나 되는지, 혼자 온 사람은 자리를 얼마나 기다리는지 조사해 보자. 그 결과에 따라 회의실 이용 시간을 조정하면 두 집단의 불편을 줄일 수 있을 것이다.
+> 한 달 동안 오전 아홉 시에는 단체를 대상으로, 열한 시에는 개인을 대상으로 해설을 진행해 보자. 우선 학생들이 한 번의 해설에서 평균 몇 번이나 질문했는지 지난달과 비교하자. 개인 관람객 중 오전 해설을 듣고 싶어도 자리가 없어 돌아간 사람이 몇 명인지도 기록하자. 학생들의 질문이 줄지 않고 개인 관람객도 원하는 해설을 들을 수 있다면 이 시간표를 유지하는 것이 좋겠다.
 
-What changes if the reader can only visit after work? Mark the condition that makes the example persuasive. Expand one paragraph by developing the case for group study before giving your reply.
+Which sentence acknowledges a real benefit for students? Cover the last paragraph and design a different trial. Decide in advance what result would make you abandon it.
 
-*Task 299 · Longer argument in favour, 626 characters*
+### 54 · A workplace briefing (261 characters)
 
-> 나는 도서관 한 층에서 하루 두 시간 동안 대화를 허용하는 방안에 찬성한다. 도서관에서 함께 책을 찾아 읽고 그 자리에서 서로의 해석을 확인하는 일도 중요한 공부가 되기 때문이다.
->
-> 예를 들어 중학생 세 명이 마을의 옛 모습을 조사한다고 하자. 한 학생은 옛 지도에서 시장을 찾고 다른 학생은 시장이 옮겨 간 해를 신문 기사에서 알아냈다. 두 자료를 나란히 놓고 이야기하면 같은 이름의 시장이 왜 서로 다른 곳에 표시되어 있는지 바로 확인할 수 있다. 대화할 곳이 없어 자료를 두고 밖으로 나가야 한다면 이러한 기회를 놓치기 쉽다.
->
-> 물론 다른 층이 조용하더라도 빈자리가 없다면 혼자 공부하러 온 사람은 돌아가야 할 수도 있다. 대화하는 사람들의 목소리가 계단을 통해 위층까지 들릴 가능성도 있다. 그래서 처음부터 한 층 전체를 바꾸기보다는 빈자리가 많은 시간에 문을 닫을 수 있는 방부터 한 달 동안 개방하면 좋겠다.
->
-> 시작하기 전과 한 달 뒤에 같은 요일과 시간에 조용한 좌석이 얼마나 남는지 조사하고 두 공간의 이용자에게 불편한 점을 물으면 상황을 파악할 수 있다. 함께 공부할 기회가 늘고 혼자 온 사람도 자리를 쉽게 구할 수 있다면 대화 공간을 넓혀도 된다. 그렇지 않다면 운영 시간을 바꾸거나 규모를 줄이는 편이 낫다.
+> 교육 신청 제도를 바꾼 뒤에도 전체 신청자는 100명으로 같았다. 오전 근무자 중 신청한 사람은 40명에서 60명으로 늘어난 반면 야간 근무자 중 신청한 사람은 60명에서 40명으로 줄었다. 야간 근무자 한 명은 근무 중에 온라인으로 신청할 수 없었다고 했다. 다른 사람의 사정은 아직 모른다. 근무 시간과 관계없이 교육을 받을 수 있도록 한 달 동안 전화 신청도 받아 보자. 한 달 뒤에 시간대별 신청자 수와 신청하지 않은 이유를 다시 조사해 비교하는 것이 좋겠다.
 
-These two writers disagree about the proposal, yet they recommend similar trials. What would each measure after a month? Find one detail that might change either writer’s mind.
+Calculate the change in each group before checking the total. The interview gives a reason to investigate access. What would you ask other night workers to find out why fewer of them applied?
 
-*Task 300 · Public notice, 237 characters*
+### 55 · A message to a friend
 
-> 해솔역에서 알려 드립니다. 선로 안전 점검으로 오늘 17시 10분에 출발하는 물빛역행 직행 열차 한 편의 운행을 취소합니다. 점검이 필요해진 원인은 확인 중입니다. 동쪽 출구에서 17시 20분에 출발하는 대체 버스나 17시 16분에 출발해 솔밭역에서 갈아타는 열차를 이용하실 수 있습니다. 해당 승객은 출발 전 창구에서 대체편으로 무료 교환하시거나 전액을 환불받으실 수 있습니다. 다음 공지는 17시 30분에 게시하겠습니다.
+> 폭설 때문에 아홉 시 부산행 열차가 취소됐어. 우리 한 시까지는 도착해야 하는데 대체 열차는 두 시에야 도착한대. 아홉 시 반에 출발하는 버스를 타면 한 시에 도착해. 안내소에서 승차권을 버스 표로 바꾸면 돼. 돈은 더 안 내도 돼. 우리 지금 안내소 앞에서 만나자.
 
-*Task 300 · Reply to one passenger, 152 characters*
-
-> 17시 16분 열차를 타고 솔밭역에서 17시 52분 열차로 갈아타시면 회관까지 걸어서 18시 20분에 도착합니다. 17시 40분 열차는 환승 시간이 4분뿐이고 버스에서 내려 걸으면 18시 28분에야 도착합니다. 환승 시간이 8분보다 짧아지면 솔밭역 안내원에게 알려 주세요.
-
-The notice gives everyone the available options. The reply rules out two routes using this passenger’s deadline. Which parts would change if the meeting began half an hour later?
+Does the bus meet the deadline? The traveller has no time to spare. Try again with a new deadline of half past two. Which option would let you keep your original ticket?
 
 ## Choose extra vocabulary
 
-The [97 optional packs](vocab_packs.yaml) each open after a related task. Pick one that changes what you can describe. Try [movement through a crowd](vocab_packs/which-way-were-they-going.yaml) with a witness account, [a fundraising event](vocab_packs/at-a-fundraiser.yaml) with a budget discussion, [a narrator’s choice of labels](vocab_packs/an-unlikely-hero.yaml) with the story, or [measurements](vocab_packs/measuring-a-container.yaml) with the reporting tasks. After each model, cover it and try the next sentence aloud.
+The [295 optional packs](vocab_packs.yaml) open as you progress. Try the high-priority pack after a task if you want to extend that conversation. You can continue along the course without completing any packs.
 
-## Check your progress
+| After task | Try a pack | Use the new words to… |
+|---|---|---|
+| 8 | [College applications](vocab_packs/college-applications.yaml) | Ask which document to attach. |
+| 19 | [Correcting the record](vocab_packs/correcting-the-record.yaml) | Correct a time in a news story and identify the source. |
+| 28 | [At a service desk](vocab_packs/requests-to-a-service-desk.yaml) | Agree when to call back and who will call. |
+| 47 | [Comparing groups](vocab_packs/comparing-groups.yaml) | Describe a difference that an overall figure conceals. |
+| 53 | [Different viewpoints](vocab_packs/explaining-why-views-differ.yaml) | Retell the exhibition dispute from a visitor’s perspective. |
+| 54 | [Reviewing a survey](vocab_packs/reviewing-a-survey.yaml) | Separate the workers’ responses from your own interpretation. |
 
-Give the learner two accounts of the same proposal. Check that the reply distinguishes an established fact, a reported claim and the writer’s own recommendation.
-
-Compare your answer with the [level outcomes](level.yaml). The [six-level progression](../grammar_spine.md) links the grammar to the National Institute of Korean Language’s graded inventory. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes the language abilities expected at each level.
+Compare your work with the [level outcomes](level.yaml). The [six-level progression](../grammar_spine.md) connects the grammar to the National Institute of Korean Language’s graded inventory. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes the abilities expected at each level.

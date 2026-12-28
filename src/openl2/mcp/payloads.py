@@ -25,6 +25,7 @@ from openl2.courses.inventory_models import (
     OrthographyConcept,
     PhraseResult,
     SkillConcept,
+    SkillExamples,
 )
 from openl2.courses.json_types import JsonValue
 from openl2.courses.level_files import LevelOutcome
@@ -1005,8 +1006,12 @@ class AuditConceptValue(WireModel):
     realizes_concept: str | None = None
     owning_skill: str | None = None
     dependency_only: bool | None = None
+    explicit_annotation_required: bool | None = None
     roles: dict[str, str] | None = None
     pattern: str | PatternAlternatives | None = None
+    practice: list[str] | None = None
+    examples: SkillExamples | None = None
+    features: dict[str, str] | None = None
     coverage_anchors: list[str] | None = None
     result: PhraseResult | None = None
 
@@ -1042,7 +1047,9 @@ class AuditPracticeMentions(WireModel):
     illustrative_reply: list[int] | None = None
     partner: list[int] | None = None
     passage: list[int] | None = None
+    reading_question: list[int] | None = None
     recording: list[int] | None = None
+    writing_support: list[int] | None = None
 
 
 class AuditSequenceTask(WireModel):
@@ -1295,9 +1302,6 @@ class PreparedBatchResponse(WireModel):
             "set_task_level_outcomes",
             "set_integrative_lesson_modalities",
             "move_task",
-            "create_task",
-            "upsert_vocab_pack",
-            "remove_vocab_pack",
             "update_lesson_targets",
             "move_lesson_targets",
             "update_exercise_targets",
@@ -1310,6 +1314,9 @@ class PreparedBatchResponse(WireModel):
             "set_turn_occurrences",
             "set_text_analysis",
             "rehome_lesson_targets",
+            "create_task",
+            "upsert_vocab_pack",
+            "remove_vocab_pack",
         ]
     ]
     summaries: list[str]

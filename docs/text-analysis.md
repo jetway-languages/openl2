@@ -41,9 +41,30 @@ openl2 analyze-text courses/topik/1 "저는 물을 마셔요." --analyzer stanza
 
 A token such as **물을** has the lemma **물+을**. The passage report can
 look up **물** while a grammar pattern tests the full lemma for the object
-particle. An ending alone can admit several readings. For **만나서**,
+particle. KAIST labels **수영장에** as an adverbial word. Its XPOS tags
+(`ncn+jca`) identify **수영장** as a noun. Dictionary lookup uses that
+information and preserves compounds such as **전화번호** in **전화+번호+만**.
+All grammar matchers still see the original words, tags and dependencies.
+
+An ending alone can admit several readings. For **만나서**,
 check whether the second event follows the meeting or describes a reaction
 to it before selecting a meaning in an authored example.
+
+KAIST sometimes leaves the past marker inside a syllable. For example,
+**갔어요** can contain **가+ㅆ** in the lemma, while **줬어요** can start with
+**줬**. The fallback in the past and present patterns tests a single written
+syllable immediately before the ending. In precomposed Hangul it covers every
+onset with ㅏ, ㅐ, ㅓ, ㅔ, ㅕ, ㅘ, ㅙ or ㅝ and final ㅆ, except **겠**.
+This also keeps present **있어요** out of the past tense. Check contractions
+against both the past and present readings when changing either pattern.
+
+Some counters need a sense before the number system can be identified.
+For **몇 분만 기다리세요**, the time sense of **분** supplies
+`counter_series=sino`. In **두 분이 오셨어요**, **분** counts people.
+When testing a matcher with lexical features, pass the selected reference
+on the whole token (**분만** or **분이**). A range covering just **분** does
+not supply a feature to the longer token. Check the raw parse separately
+to see which readings are possible without that information.
 
 ## Check subject agreement
 

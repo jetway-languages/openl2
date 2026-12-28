@@ -2,83 +2,62 @@
 
 **언제 만나냐고 물었어요.** Someone asked when to meet. Can you put a time in the calendar yet? Try **세 시에 만나자고 했어요.** Now there is a proposal. You still need an answer. With **세 시에 만나기로 했어요**, you have a decision to pass on.
 
-At Level 3 (3급), follow what each speaker knows, what they want and what they have agreed to do. Practise with familiar situations at work, school and in the community. Then take the same skills into short reports, interviews and public notices.
+At Level 3 (3급), follow what each speaker knows, what they want and what they have agreed to do. Practise at work, at school and in the community. Then take the same skills into short reports, interviews and public notices.
 
 Level 3 is the first grade assessed by TOPIK II. The exam includes listening, reading and writing. Spoken practice helps you test whether somebody else can act on your account. Start with the [last two situations at Level 2](../2/overview.md#two-final-situations) if you need a refresher on changes of plan, polite requests and short written messages.
 
-## Change how you address each person
+## Start with two calls
 
-1. [Call an old friend](tasks/call-an-old-friend.yaml). Try **지수야** and **민준아**. Notice the final sound in each name. Before using a familiar ending, check the relationship in the scene.
-2. [Pass on an unanswered question](tasks/preserve-an-unanswered-question.yaml). With a colleague, say who asked, what they asked and whether anyone has answered. If the original question was **언제 만나요?**, try **지수가 언제 만나냐고 물었어요.**
-3. [Write to the organiser](tasks/sort-out-the-delegation.yaml). Identify who issued the instruction, who will lead the event and who can step in. A reader should be able to print a correct programme from your final line.
+1. [Call an old friend](tasks/call-an-old-friend.yaml). Try **준호야** and **수진아**. Listen to the last sound of the name before choosing the ending. Your friend may need a reminder of how you know each other.
+2. [Handle a call at work](tasks/end-a-long-call.yaml). A caller wants to speak to someone who is busy. Explain the delay. Who will contact whom? Compare **부장님께 연락했어요** with **부장님께 연락을 받았어요**.
 
-For each task, first try the listening or reading without the answer key. Ask a partner to read the listening turns while you keep the script covered. Jot down the speaker, action and time. Cover the conversation model before responding. In a role play, only the partner should read the character instructions. For writing, use the details in the assignment. Several tasks give you a different order, timetable or data set from the one you just discussed.
+For each role play, give a partner the private instructions and keep the sample conversation covered. Ask them to change a detail when you try again. Can you agree on what happens next without repeating the example?
 
 ## Follow the course
 
-The [208 tasks](tasks.yaml) include 118 scripted conversations and 90 role plays. There are 108 listening lessons, 111 readings and 123 writing assignments. Eleven tasks combine both input skills. Work through the sequence in order and add [extra vocabulary](vocab_packs.yaml) as needed.
+Each of the [55 tasks](tasks.yaml) has a role play. There are also 27 listening activities, 23 readings and 21 writing assignments. When listening, first work out what the speaker wants. On a second hearing, listen for the detail that changes your answer. When reading, find the line that supports your conclusion.
 
-| Tasks | Decisions to practise | Try it |
+| Tasks | What to try | How to check your answer |
 |---|---|---|
-| 1–21 | Match the relationship, preserve a speaker’s intention and distinguish a rule from a choice. | [Ask about a guest’s preferences](tasks/introduce-the-host.yaml), [welcome a colleague](tasks/suggest-a-welcome.yaml) and [report a local interview](tasks/relay-a-local-interview.yaml). |
-| 22–42 | Interpret eligibility, handle exceptions and explain the steps in a service. | [Check two refunds](tasks/claim-two-refunds.yaml) and [recover a working copy](tasks/recover-a-working-copy.yaml). |
-| 43–65 | Explain delays, divide responsibilities and check a decision against two sources. | [Compare shifts](tasks/compare-two-shifts.yaml) and [check a scholarship announcement](tasks/check-an-award-update.yaml). |
-| 66–85 | Compare travel costs, reconstruct a route and explain the effect of changing weather. | [Check a gate change](tasks/interpret-a-flight-change.yaml) and [separate sunrise from first sight of the sun](tasks/decide-when-to-climb.yaml). |
-| 86–106 | Decide what to trade off, explain a complaint and check the conditions of a booking. | [Compare utility costs](tasks/calculate-utility-costs.yaml) and [revise a visitor itinerary](tasks/check-a-visitor-plan.yaml). |
-| 107–116 | Attribute a first impression, handle family relationships and adjust a formal message. | [Describe a new member fairly](tasks/describe-someone-fairly.yaml) and [choose a formal closing](tasks/recognise-a-formal-message.yaml). |
-| 117–136 | Compare rates and amounts, follow a sequence and label the unit behind a score. | [Explain trade figures](tasks/explain-import-figures.yaml) and [interpret a sleep diary](tasks/explain-a-sleepless-night.yaml). |
-| 137–155 | Retell a sequence, separate observation from a possible explanation and ask someone to check a detail. | [Read a practice label](tasks/check-a-pharmacy-label.yaml) and [correct an incident report](tasks/check-a-club-incident.yaml). |
-| 156–171 | Distinguish an ongoing effort from a new proposal and explain who benefits. | [Plan a garden](tasks/outline-a-community-plan.yaml) and [request a change to street lighting](tasks/improve-evening-access.yaml). |
-| 172–184 | Compare survey results, describe a scene and support a reaction with evidence. | [Compare rates](tasks/compare-rates.yaml) and [review a short passage](tasks/present-a-book-review.yaml). |
-| 185–202 | Describe a custom with care, compare accounts of the past and trace a public claim. | [Read museum labels](tasks/read-a-museum-label.yaml), [retell a legend](tasks/retell-a-legend.yaml) and [write up a debate](tasks/synthesise-a-debate.yaml). |
-| 203–208 | Use a second source to correct the first account. Choose details for a different audience. | Try the final six situations below without looking at the worked exchanges. |
+| 1–6 | [Correct a shared memory](tasks/recognise-a-classmate.yaml) and [introduce a visitor](tasks/introduce-the-host.yaml). | Does the way you speak fit the person listening? |
+| 7–11 | [Quote a change of venue](tasks/pass-on-a-precise-message.yaml) and [relay a proposal](tasks/suggest-a-welcome.yaml). | Can your partner tell what still needs agreement? |
+| 12–19 | [Divide up the work](tasks/divide-the-room.yaml) and [guide a visitor through a form](tasks/offer-help-with-a-form.yaml). | Make the person responsible and the order of steps clear. |
+| 20–29 | [Find an exception](tasks/find-an-exception.yaml) and [describe a fault that comes and goes](tasks/describe-a-recurring-fault.yaml). | Could a visitor follow your advice or a technician reproduce the problem? |
+| 30–38 | [Check a university notice](tasks/read-a-scholarship-letter.yaml) and [decide when it is safe to walk](tasks/wait-out-the-rain.yaml). | Which information came from a source and which did you infer? |
+| 39–46 | [Describe changes in a park](tasks/describe-a-park-change.yaml) and [compare survey results](tasks/report-survey-findings.yaml). | Keep a rough headcount separate from a percentage. |
+| 47–51 | [Explain a family custom](tasks/explain-a-host-custom.yaml) and [check a headline](tasks/trace-a-news-story.yaml). | Would your explanation still hold for another family or a different source? |
+| 52–55 | [Brief an absent neighbour](tasks/synthesise-a-debate.yaml) and [report a meeting decision](tasks/transfer-a-meeting-decision.yaml). | Attribute each claim. Distinguish a decision from an agreed next step. |
 
-### Report what someone said
+## Try a message relay
 
-Imagine that your friend missed a meeting. These four messages would lead to different next steps.
+Ask a partner to choose one line from the first column. Look away while they read it. Tell a colleague what you heard and ask what needs checking. Compare your answer with the middle column afterwards.
 
-| Original words | A report | What should your friend check? |
+| Original words | One possible report | What still matters? |
 |---|---|---|
-| 일부러 그런 게 아니었어요. | [민수가 일부러 그런 게 아니었다고 했어요.](tasks/correct-an-apology.yaml) | Whose explanation is this? |
-| 언제 만나요? | [지수가 언제 만나냐고 물었어요.](tasks/preserve-an-unanswered-question.yaml) | Who still needs an answer? |
-| 회의실로 오세요. | [과장님이 회의실로 오라고 하셨어요.](tasks/send-the-new-arrival.yaml) | Who is meant to go there? |
-| 금요일에 환영회를 해요. | [선배가 금요일에 환영회를 하자고 했어요.](tasks/suggest-a-welcome.yaml) | Was this a proposal? Who else needs to agree? |
+| 늦잠을 잤어요. | [유미 씨가 늦잠을 잤다고 했어요.](tasks/correct-an-apology.yaml) | Whose explanation is this? |
+| 자리가 있어요? | [자리가 있느냐고 물었어요.](tasks/preserve-an-unanswered-question.yaml) | Has the school replied? |
+| 서류를 가져오세요. | [담당 직원이 저보고 서류를 가져오라고 했어요.](tasks/send-the-new-arrival.yaml) | Who should take the papers to the counter? |
+| 금요일에 환영회를 해요. | [준호 씨가 금요일에 환영회를 하자고 했어요.](tasks/suggest-a-welcome.yaml) | Was this a suggestion or an announcement? |
 
-The last direct sentence could also describe a scheduled event. Say it as a suggestion, then as a statement about a fixed date. Ask your partner to report each version. Compare **하자고** with **한다고**.
-
-### Keep the meaning when the setting changes
-
-At [the library](tasks/check-the-attendance-list.yaml), the organiser can say **저한테 명단 확인을 맡겼어요**. You have a job to do. At [the parcel desk](tasks/leave-a-parcel.yaml), **상자를 맡겼어요** means you expect to collect the box later. Try changing the object and explain who has to do what next.
-
-In **팔십 점**, 점 counts points. In [a notice](tasks/revise-a-shift-notice.yaml), **좋은 점** is a strength. On [a practice map](tasks/explain-a-drill-map.yaml), **점 두 개** means two dots. Point to the clue for each reading, then give a partner a new example.
-
-### Read the unit before the number
-
-In [the membership comparison](tasks/compare-rates.yaml), one village has 1,000 residents and a membership rate of 40%. The other has 2,000 residents and a rate of 30%. The first village has the higher rate. The second has more members, 600 compared with 400. A concise way to report that difference is **첫 번째 마을의 가입률이 더 높지만 회원 수는 두 번째 마을이 더 많다.**
-
-Try the writing assignment with the new figures in its table. Label each number with **명** or **퍼센트** before writing. In [the wellbeing survey](tasks/read-a-wellbeing-survey.yaml), count blank responses separately for each question. Here **중** is the middle category. The same spelling in **응답자 중** introduces a group.
-
-### Six final situations
-
-| Task | What to produce | Check your work |
-|---|---|---|
-| [203 · Library trial](tasks/check-a-local-trial.yaml) | A correction for the local news page | Check the difference between everyone who lives there and everyone who answered. Identify which decision still depends on the trial. |
-| [204 · A friend’s request](tasks/transfer-a-friends-request.yaml) | Two sentences to complete a formal email | Keep the request for information separate from the request for a form. Preserve the friend’s right to decide. |
-| [205 · An interrupted shift](tasks/review-an-interrupted-shift.yaml) | A handover of 150–200 Korean characters | Put the pages in order. Separate what the caller heard from what they saw. |
-| [206 · A cancelled place](tasks/check-a-service-explanation.yaml) | Two missing sentences in an explanation | Read across each gap. Make sure the order of contact and the exception both make sense. |
-| [207 · Library loans](tasks/transfer-a-survey-report.yaml) | A factual report of 200–300 Korean characters | Compare people and books in their own units. Add the categories for each year. Check which possible explanation the table leaves open. |
-| [208 · The courtyard meeting](tasks/transfer-a-meeting-decision.yaml) | A public notice, then a short personal opinion | Correct the rumour in conversation. Give only confirmed practical details in the notice. Give reasons and consider a different view in the opinion. |
-
-Tasks 204 and 206 practise the two kinds of sentence completion in the paper-based TOPIK II writing section (51 and 52). Task 207 practises the data report (53). Task 208 starts with a shorter supported argument. For an optional essay challenge (54), expand just the opinion to 600–700 Korean characters, including spaces. Budget separate time for that extension. The examples are original practice material. Completing them does not predict an exam score.
-
-When you can report a decision and name who made it, continue to [Level 4](../4/overview.md). Start with a report that a library is closing. Check the details before you pass the news on.
+Say the last line twice. First propose a date, then announce one that is already fixed. Try reporting the two versions with **하자고** and **한다고**. What would you put in a message to the rest of the group?
 
 ## Choose extra vocabulary
 
-The 60 optional packs let you change the subject while keeping the same task. After task 10, use [first impressions](vocab_packs/first-impressions.yaml) to introduce a new speaker. After task 72, add a clue from [road markings](vocab_packs/road-markings.yaml). After task 99, try explaining a problem with [a scarf you are making](vocab_packs/knitting-basket.yaml). The main sequence supplies the language needed to continue without these packs.
+The [237 optional packs](vocab_packs.yaml) are available once you have learnt the language they rely on. Start with a high-priority pack that serves a real purpose for you. You can continue with the next task without doing any of the packs.
+
+| After task | Choose a pack | Give yourself a reason to use it |
+|---|---|---|
+| 5 | [Forms of address](vocab_packs/the-right-register.yaml) | Introduce a visitor to two people with different roles. |
+| 25 | [A power problem](vocab_packs/no-power.yaml) | Describe what stopped working and what you checked. |
+| 33 | [Travel costs](vocab_packs/the-cost-of-travel.yaml) | Check the exchange rate and ask whether the airfare includes insurance. |
+| 45 | [Survey forms](vocab_packs/a-survey-form.yaml) | Explain how you will count a blank answer. |
+| 50 | [News sources](vocab_packs/checking-news-reports.yaml) | Compare an interview with an official statement. |
+| 55 | [Monthly spending](vocab_packs/planning-a-budget.yaml) | Explain which cost you can reduce next month. |
 
 ## Check your progress
 
-Ask the learner to pass a change of plan on to someone who missed the conversation. Check which details the learner attributes to each speaker.
+In [the walking survey](tasks/transfer-a-survey-report.yaml), decide how to count someone who walked **exactly** ten minutes. What about someone who walked exactly thirty? Check that the groups add up to the number of respondents, then write your account in plain written style.
 
-Compare your answer with the [level outcomes](level.yaml). The [six-level progression](../grammar_spine.md) links the grammar to the National Institute of Korean Language’s graded inventory. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes the language abilities expected at each level.
+In [the final meeting](tasks/transfer-a-meeting-decision.yaml), note three dates separately. Which is a deadline, which is a meeting and which is the new time for a decision? Write a formal email. Have the reader tell you what to do by Friday. If they can tell you only when the meeting is, revise the request.
+
+Compare your work with the [level outcomes](level.yaml). The [grammar progression](../grammar_spine.md) connects the course to the National Institute of Korean Language’s graded inventory. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes the language abilities expected at each level.

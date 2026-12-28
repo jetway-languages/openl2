@@ -1895,6 +1895,9 @@ def _validate_annotation(
         pending_matches: list[tuple[str, list[DependencyMatch]]] = []
         annotated_covered_edges: set[tuple[int | None, str, int | None]] = set()
         for ref, definition in graph.dependency_definitions.items():
+            # An explicit sense has no possible binding without a selected span.
+            if ref not in annotated_refs and getattr(definition, "explicit_annotation_required", False):
+                continue
             matches = [
                 match
                 for match in match_dependencies(
@@ -1902,6 +1905,9 @@ def _validate_annotation(
                 )
                 if belongs_to_reading(ref, definition, match)
             ]
+            has_bracketed_ref = ref in annotated_refs
+            if not matches and not has_bracketed_ref:
+                continue
             all_slot_roles = bool(definition.roles) and all(
                 str(role_value).strip().startswith("<") for role_value in definition.roles.values()
             )
@@ -1934,7 +1940,6 @@ def _validate_annotation(
                 )
             )
             explicit_annotation_required = bool(getattr(definition, "explicit_annotation_required", False))
-            has_bracketed_ref = any(r == ref for _, _, r in occurrences)
             if (
                 fixed_expression
                 or punctuation_only_construction

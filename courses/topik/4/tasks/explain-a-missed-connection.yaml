@@ -13,6 +13,7 @@ lessons:
   - ko-miss-service
   - ko-employed-driver
   - ko-last-service
+  - ko-inanimate-agent
   exercises:
   - type: presentation
     presentation_concepts:
@@ -20,7 +21,7 @@ lessons:
     - ko-transport-service
     id: model-last-service
     explanation: 막차 means the last service of the day on a route. 운행 refers to running a vehicle on its route. Confirm whether a posted time is a departure or the end of service.
-    annotated_text: '[막차](concept:ko-last-service) [[운행](concept:ko-transport-service)은](concept:ko-topic) [밤](concept:ko-night) [열](concept:ko-ten-native)[한](concept:ko-one-before) [[시](concept:ko-oclock)에](concept:ko-time) [[끝나](concept:ko-end)요](concept:ko-polite).'
+    annotated_text: '[막차](concept:ko-last-service) [[운행](concept:ko-transport-service)은](concept:ko-topic) [밤](concept:ko-night) [[열](concept:ko-ten-native)[한](concept:ko-one-before) [[시](concept:ko-oclock)에](concept:ko-time)](concept:ko-native-count) [[끝나](concept:ko-end)요](concept:ko-polite).'
   - type: utterance
     id: recall-2
     annotated_text: '[[주말](concept:ko-weekend)에도](concept:ko-also) [[운행](concept:ko-transport-service)해요](concept:ko-ha)?'
@@ -43,6 +44,15 @@ lessons:
   - type: utterance
     id: recall-8
     annotated_text: '[[오늘](concept:ko-today)은](concept:ko-topic) [[막차](concept:ko-last-service)를](concept:ko-object) [[놓치](concept:ko-miss-service)지 않았어요](concept:ko-deny).'
+  - type: presentation
+    presentation_concepts:
+    - ko-inanimate-agent
+    id: model-inanimate-agent
+    explanation: An inanimate force can take 에 with a passive verb. In 바람에 문이 닫혔어요 the wind caused the door to shut. The door is the subject. Compare 아이에게 밀렸어요, where the person responsible takes 에게.
+    annotated_text: '[[바람](concept:ko-wind)에](concept:ko-inanimate-agent) [[문](concept:ko-door)이](concept:ko-subject) [[닫혔](concept:ko-be-shut)어요](concept:ko-past).'
+  - type: utterance
+    id: use-inanimate-agent
+    annotated_text: '[[태풍](concept:ko-typhoon)에](concept:ko-inanimate-agent) [[길](concept:ko-road)이](concept:ko-subject) [[막혔](concept:ko-blocked)어요](concept:ko-past).'
   - type: presentation
     presentation_concepts:
     - ko-sudden-disruption
@@ -88,7 +98,7 @@ lessons:
     transcribe: false
   - id: cue-6
     speaker: b
-    annotated_text: '[좋아요](concept:ko-okay). [정문](concept:ko-main-gate) [[앞](concept:ko-front)에서](concept:ko-at) [[기다릴](concept:ko-wait)게요](concept:ko-promise).'
+    annotated_text: '[좋아요](concept:ko-okay). [역](concept:ko-station) [[입구](concept:ko-entrance)에서](concept:ko-at) [[기다릴](concept:ko-wait)게요](concept:ko-promise).'
     transcribe: false
   comprehension_questions:
   - question_language: instruction
@@ -105,12 +115,12 @@ lessons:
     response_format: multiple_choice
     response_language: instruction
     choices_language: instruction
-    question: Where will the passenger meet the other person?
-    reference_answer: At the main gate
+    question: Where will they meet for the shared ride?
+    reference_answer: At the station entrance
     choices:
     - At the bus company
-    - In the train
-    - At the main gate
+    - On the train
+    - At the station entrance
 - type: role_play
   modalities:
   - listening_speaking
@@ -120,7 +130,7 @@ lessons:
     setting: You left early. Your bus arrived ten minutes late and traffic near the station cost more time. You missed the last subway. Explain this to a colleague and arrange to share a ride from the station.
     character_name: 유미
     character_role: Colleague
-    partner_instructions: You thought the learner had left home late. Ask what the driver said and what happened near the station. You can share a taxi and need an exact meeting place.
+    partner_instructions: You think your colleague left home late. Ask what time they reached the station and whether they made the connection. Offer to share a taxi if needed and agree on a meeting point.
     opening_question: 집에서 늦게 출발했어요?
     annotated_text: '[[집](concept:ko-home)에서](concept:ko-origin) [[늦](concept:ko-late)게](concept:ko-adverbial-ge) [[출발](concept:ko-departure)했어요](concept:ko-past)?'
     goals:
@@ -140,7 +150,7 @@ lessons:
         achieved_goals:
         - Correct the assumption about your departure.
       - role: interlocutor
-        annotated_text: '[[운전기사](concept:ko-employed-driver)한테서](concept:ko-from-caller) [[이유](concept:ko-reason)를](concept:ko-object) [[들었](concept:ko-hear-news)어요](concept:ko-past)?'
+        annotated_text: '[그럼](concept:ko-then) [[역](concept:ko-station)에](concept:ko-to) [[늦](concept:ko-late)게](concept:ko-adverbial-ge) [[도착](concept:ko-arrival)했어요](concept:ko-past)?'
         concept_occurrences: []
       - role: learner
         expect_annotated_text: '[네](concept:ko-yes). [역](concept:ko-station) [[앞](concept:ko-front)에서](concept:ko-at) [[길](concept:ko-road)이](concept:ko-subject) [[막히](concept:ko-blocked)는 바람에](concept:ko-sudden-disruption) [[막차](concept:ko-last-service)를](concept:ko-object) [[놓쳤](concept:ko-miss-service)어요](concept:ko-past).'
@@ -151,7 +161,7 @@ lessons:
         annotated_text: '[그럼](concept:ko-then) [[같이](concept:ko-together)](concept:ko-joint-action) [[택시](concept:ko-taxi)를](concept:ko-object) [[탈](concept:ko-ride)까요](concept:ko-suggest)? [[어디](concept:ko-where)에서](concept:ko-at) [[만날](concept:ko-meet)까요](concept:ko-suggest)?'
         concept_occurrences: []
       - role: learner
-        expect_annotated_text: '[역](concept:ko-station) [[정문](concept:ko-main-gate)에서](concept:ko-at) [[만나](concept:ko-meet)요](concept:ko-polite).'
+        expect_annotated_text: '[좋아요](concept:ko-okay). [역](concept:ko-station) [[입구](concept:ko-entrance)에서](concept:ko-at) [[만나](concept:ko-meet)요](concept:ko-polite).'
         concept_occurrences: []
         achieved_goals:
         - Agree on a ride and meeting place.

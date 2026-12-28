@@ -66,11 +66,18 @@ concept_sets:
       matches:
       - 쓰레기를 줄이기 위해 컵을 바꿨다.
       - 환경을 지키기 위하여 나무를 심었다.
+      - 친구들을 만나기 위해 왔어요.
+      - 쓰레기를 줄이기 위하여 장바구니를 씁니다.
+      - 집에서 먹기 위해서요.
+      - 시험을 보기 위해서요?
       near_misses:
       - 환경을 위해 나무를 심었다.
       - 쓰레기를 줄이기로 했다.
+      - 안전을 위하여 운행을 중단합니다.
+      - 더 나은 결과를 위해 같이 해 봅시다.
+      - 저를 위해서요?
     clause: <VERB|NOUN, form_ends=기>
-    nominal: <VERB|SCONJ, form_regex=/위해|위하여|위해서/>
+    nominal: <VERB|SCONJ, surface=위해|위하여|위해서|위해서요>
     event: <VERB|ADJ|SCONJ|AUX>
   - id: ko-stated-purpose
     text: -고자
@@ -97,11 +104,14 @@ concept_sets:
     sense: 누구에게 도움이 되거나 어떤 목적에 쓰이는지 명사 뒤에 을/를 위한을 붙여 밝힌다. 동작 앞에는 을/를 위해나 을/를 위하여를 쓴다.
     pattern:
       any_of:
+      - modifier -[advcl|ccomp|conj|obl]-> reference; modifier -[obj]-> target; target < modifier; modifier < reference
+      - event -[ccomp|advcl|xcomp]-> purpose; purpose -[obj]-> target; target < purpose; purpose << event
       - head -[acl|amod|ccomp]-> modifier; modifier -[obj]-> target; target < modifier; modifier << head
       - purpose -[obj]-> target; target < purpose
     practice:
     - modifier
     - purpose
+    - target
     examples:
       matches:
       - 아이들을 위한 공간이 필요해요.
@@ -109,16 +119,27 @@ concept_sets:
       - 손님을 위한 방이에요.
       - 가족을 위해 일해요.
       - 건강을 위해 운동해요.
+      - 안전을 위해 접근을 금합니다.
+      - 안전을 위하여 운행을 중단합니다.
+      - 더 나은 결과를 위해 같이 해 봅시다.
+      - 저를 위해서요?
+      - 이 모임은 누구를 위한 것인가요?
       near_misses:
       - 책상 위에 책이 있어요.
       - 한국어를 배우기 위해 왔어요.
       - 누구를 도와요?
       - 가족을 좋아해요.
+      - 친구들을 만나기 위해 왔어요.
+      - 쓰레기를 줄이기 위하여 장바구니를 씁니다.
+      - 그는 가족을 위한다.
+      - 집에서 먹기 위해서요.
     explicit_annotation_required: true
     head: <NOUN|PRON|VERB|ADJ>
     target: <NOUN|PRON|PROPN, form_ends=을|를>
     modifier: <VERB, surface=위한>
-    purpose: <VERB|SCONJ, surface=위해|위하여|위해서>
+    purpose: <VERB|SCONJ, surface=위해|위하여|위해서|위해서요>
+    event: <VERB|ADJ|AUX|SCONJ>
+    reference: <NOUN|VERB|ADJ, lemma_regex=/(것|거)([+].*)?/>
 - name: 행동의 앞뒤 관계 밝히기
   kind: skill
   skill:
@@ -255,11 +276,16 @@ concept_sets:
     sense: 동작이나 상태를 나란히 말할 때 첫 서술어의 어간에 고를 붙인다. 동작을 시간 순서대로 이어 말할 수도 있다.
     pattern:
       any_of:
+      - linked -[conj]-> coordinated; linked -[obj|nsubj|obl|advmod|advcl|dislocated|compound]-> dependent; dependent << linked; linked << coordinated; !linked -[conj]-> 같이/함께
+      - linked -[conj]-> coordinated; coordinated -[obl]-> setting; linked < setting; setting << coordinated
+      - linked -[conj]-> coordinated; linked < coordinated
+      - main -[advcl|ccomp|conj]-> linked; linked << main; !linked -[mark]-> 나서
       - word -[compound]-> motion; word < motion
-      - main -[advcl|ccomp|xcomp|conj]-> word; word << main
-      - word -[conj|ccomp]-> main; word << main
+      - main -[advcl|ccomp|xcomp|conj]-> word; word << main; !word -[mark]-> 나서
+      - word -[conj|ccomp]-> main; word << main; !word -[mark]-> 나서
     practice:
     - word
+    - linked
     examples:
       matches:
       - 장을 보고 요리했어요.
@@ -267,6 +293,8 @@ concept_sets:
       - 손을 씻고 밥을 먹어요.
       - 부엌을 청소하고 쉬었어요.
       - 동네가 깨끗하고 조용해요.
+      - 졸업하고 회사에 취직했어요.
+      - 날씨가 따뜻하고 바람도 없어요.
       near_misses:
       - 밥을 먹고 싶어요.
       - 밥을 먹고 있어요.
@@ -276,21 +304,33 @@ concept_sets:
       - 그리고 집에 갔어요.
       - 준호가 내일 온대요.
       - 저는 한국어를 공부해요.
+      - 집을 청소하고 나서 잤어요.
+      - 사과하고 배를 주세요.
+      - 친구하고 같이 걸어요.
     explicit_annotation_required: true
-    word: <CCONJ|VERB|SCONJ, form_ends=고, lemma_ends=+고, form_ends!=다고|자고|냐고|라고|려고>
-    main: <VERB|ADJ|NOUN|AUX>
+    word: <CCONJ|VERB|SCONJ, form_ends=고, lemma_ends=+고, form_ends!=다고|자고|냐고|라고|려고|하고>
+    main: <VERB|ADJ|NOUN|AUX, lemma_regex!=/(계시|계세)([+].*)?/>
     motion: <VERB, lemma_starts=오+|가+>
+    linked: <CCONJ|VERB|SCONJ, form_ends=하고, lemma_ends=+고>
+    dependent: <NOUN|PRON|ADV|PROPN|NUM>
+    setting: <ADV|NOUN, lemma_ends=+에|+로|+으로>
+    coordinated: <VERB|ADJ, lemma_regex!=/(계시|계세)([+].*)?/>
   - id: ko-cause
     text: -아서/어서/해서
     sense: 상태나 사건에 아서나 어서를 붙여 뒤에 오는 결과의 원인을 밝힌다.
     pattern:
       any_of:
+      - main -[advmod]-> adverbial; adverbial << main
+      - main -[advcl|ccomp|xcomp|advmod]-> connector; connector << main
+      - connector -[conj|ccomp]-> main; connector << main
       - action -[aux]-> auxiliary; action -[conj|ccomp]-> main; action < auxiliary; auxiliary << main
       - main -[advcl|ccomp|xcomp|advmod]-> word; word << main
       - word -[conj|ccomp]-> main; word << main
     practice:
     - word
     - auxiliary
+    - connector
+    - adverbial
     examples:
       matches:
       - 아파서 쉬었어요.
@@ -298,6 +338,7 @@ concept_sets:
       - 배가 고파서 밥을 먹어요.
       - 비가 와서 집에 있었어요.
       - 친구를 도와주고 있어서 조금 늦어요.
+      - 길이 막혀서 한 시간 늦었어요.
       near_misses:
       - 바쁘지만 만나요.
       - 어서 오세요.
@@ -308,53 +349,90 @@ concept_sets:
       - 신청서를 쓰세요.
       - 독서 모임에 갔어요.
       - 문을 열고 들어왔어요.
+      - 어디서 샀어요?
+      - 우리 둘이서 같이 가요.
+      - 혼자서 공부했어요.
     explicit_annotation_required: true
-    word: <SCONJ|VERB|ADV, form_ends=서, lemma_ends=+아서|+어서|+서|+여서>
+    word: <SCONJ|VERB, form_ends=서, lemma_ends=+아서|+어서|+서|+여서|+러서>
     main: <VERB|ADJ|NOUN|AUX>
     action: <VERB|ADJ, form_ends=고>
     auxiliary: <AUX, form_ends=아서|어서|여서|해서>
+    connector: <ADV, form_ends=서, lemma_ends=+아서|+어서|+여서>
+    adverbial: <ADV, form_ends=서, lemma_ends=+서>
   - id: ko-then-there
     text: -아서/어서/해서
     sense: 먼저 한 동작의 결과를 이용하거나 도착한 장소에서 다음 동작을 이어 간다.
     pattern:
       any_of:
+      - main -[advmod]-> adverbial; adverbial << main
+      - main -[advcl|ccomp|xcomp|advmod]-> connector; connector << main
+      - connector -[conj|ccomp]-> main; connector << main
       - action -[aux]-> auxiliary; action -[conj|ccomp]-> main; action < auxiliary; auxiliary << main
       - main -[advcl|ccomp|xcomp|advmod]-> word; word << main
       - word -[conj|ccomp]-> main; word << main
     practice:
     - word
     - auxiliary
+    - connector
+    - adverbial
     examples:
       matches:
       - 집에 가서 잤어요.
       - 친구를 만나서 밥을 먹어요.
       - 은행을 지나서 오른쪽으로 가세요.
       - 집에 가서 쉬었어요.
+      - 약국에 들러서 물어봤어요.
       near_misses:
       - 친구를 만나고 싶어요.
       - 문을 열고 들어왔어요.
+      - 어디서 샀어요?
+      - 우리 둘이서 같이 가요.
+      - 혼자서 공부했어요.
     explicit_annotation_required: true
-    word: <SCONJ|VERB|ADV, form_ends=서, lemma_ends=+아서|+어서|+서|+여서>
+    word: <SCONJ|VERB, form_ends=서, lemma_ends=+아서|+어서|+서|+여서|+러서>
     main: <VERB|ADJ|NOUN|AUX>
     action: <VERB|ADJ, form_ends=고>
     auxiliary: <AUX, form_ends=아서|어서|여서|해서>
+    connector: <ADV, form_ends=서, lemma_ends=+아서|+어서|+여서>
+    adverbial: <ADV, form_ends=서, lemma_ends=+서>
   - id: ko-take-result
     text: -아/어다가
     sense: 한 곳에서 한 행동의 결과를 다른 곳으로 옮겨 이용할 때 ‘-아/어다가’를 쓴다.
     pattern:
       any_of:
-      - main -[advcl|ccomp|xcomp|conj|advmod]-> word; word << main
-      - word -[conj|ccomp]-> main; word << main
+      - main -[advcl|ccomp|xcomp|conj]-> transfer; transfer << main
+      - main -[advcl|ccomp|xcomp|conj]-> word; main -[obl|iobj|advmod]-> destination; word << destination; destination << main; word -[obj]-> patient; patient << word
+      - main -[ccomp|advcl|xcomp|conj]-> contracted; contracted -[obj]-> patient; contracted -[advcl|obl]-> source; source << contracted; patient << contracted; contracted << main
+      - main -[ccomp|advcl|xcomp|conj]-> contracted; contracted -[obj]-> patient; main -[advcl|obl]-> source; source << contracted; patient << contracted; contracted << main
     practice:
+    - transfer
     - word
+    - contracted
     examples:
       matches:
       - 물을 떠다가 화분에 줬어요.
+      - 고기를 구워다가 동생에게 줬어요.
+      - 종이를 받아다가 책상 위에 놓았어요.
+      - 사무실에서 상자를 받아다가 창고에 두세요.
+      - 도서관에서 책을 빌려다가 아이에게 읽어 줬어요.
+      - 꽃을 꺾어다가 꽃병에 꽂았어요.
+      - 도서관에서 자료를 찾아다가 발표에 썼어요.
       near_misses:
       - 빵을 사려다가 집에 왔어요.
+      - 편지를 쓰다가 잠이 들었어요.
+      - 차를 마시다가 전화를 받았어요.
+      - 걷다가 길에 넘어졌어요.
+      - 아이가 뛰다가 바닥에 넘어졌어요.
+      - 몸이 아파서 걷다가 벤치에 앉았어요.
+      - 도서관에서 책을 빌리려다가 인터넷으로 샀어요.
     explicit_annotation_required: true
     word: <VERB|SCONJ|CCONJ, form_ends=다가, form_ends!=려다가>
     main: <VERB|ADJ|NOUN|AUX>
+    transfer: <VERB|SCONJ|CCONJ, lemma_ends=+아다가|+어다가|+여다가, form_ends!=려다가>
+    destination: <ADV|NOUN|PROPN|PRON, form_ends=에|에게|한테|께|로>
+    patient: <NOUN|PRON, lemma_ends=+을|+를>
+    source: <ADV|NOUN, lemma_ends=+에서|+에게서|+한테서>
+    contracted: <VERB|SCONJ, form_ends=려다가, lemma_ends=+어다가>
 - name: 이유를 들어 다음 행동 제안하기
   kind: skill
   skill:
@@ -482,19 +560,27 @@ concept_sets:
     sense: 보고문에서 두 사실의 대립을 ‘-(으)나’로 간결하게 나타낸다.
     pattern:
       any_of:
-      - main -[advcl|ccomp|xcomp|conj|advmod]-> word; word << main
-      - word -[conj|ccomp]-> main; word << main
+      - main -[advcl|ccomp|xcomp|conj|advmod]-> strong; strong << main
+      - strong -[conj|ccomp]-> main; strong << main
+      - main -[advcl|ccomp|xcomp|conj]-> word; main -[dislocated|nsubj|obj|obl]-> focus; word << focus; focus << main
+      - word -[conj|ccomp]-> main; main -[dislocated|nsubj|obj|obl]-> focus; word << focus; focus << main
     practice:
     - word
+    - strong
     examples:
       matches:
       - 비가 왔으나 행사는 계속됐다.
       - 비용은 줄었으나 시간은 늘었다.
+      - 그 집은 작으나 마당은 넓다.
       near_misses:
       - 비가 오거나 눈이 온다.
+      - 언제 떠나나 궁금해요.
+      - 그 사람이 언제 오나 기다렸어요.
     explicit_annotation_required: true
     word: <VERB|ADJ|SCONJ|CCONJ, form_ends=으나|나, form_ends!=거나|잖아|더구나|려나|구나>
     main: <VERB|ADJ|NOUN|AUX>
+    focus: <NOUN|PROPN|PRON|ADV|NUM>
+    strong: <VERB|ADJ|SCONJ|CCONJ, form_ends=으나>
   - id: ko-contrary-result
     text: -고도
     sense: 앞의 행동을 사실로 두고 예상에서 벗어난 결과를 ‘고도’로 이어 말한다.
@@ -619,6 +705,8 @@ concept_sets:
     sense: 어떤 일이 일어난다고 가정하고 그때 할 일을 으면이나 면으로 연결한다.
     pattern:
       any_of:
+      - main -[advcl|ccomp|xcomp]-> action; action -[mark|aux]-> condition; action < condition; condition << main
+      - action -[mark|aux]-> condition; action -[conj]-> main; action < condition; condition << main
       - first -[ccomp|advcl]-> word; first -[conj]-> main; word << first; first << main
       - main -[advcl|ccomp|xcomp]-> option; option -[conj]-> word; option << word; word << main
       - first -[conj]-> word; first -[conj]-> main; first < word; word << main
@@ -626,19 +714,28 @@ concept_sets:
       - word -[conj|ccomp]-> main; word << main
     practice:
     - word
+    - condition
     examples:
       matches:
       - 비가 오면 집에서 만나요.
       - 시간이 있으면 연락하세요.
       - 밤에 잘 자면 기분이 좋아요.
+      - 이거 하나만 들어 주면 안 돼요?
+      - 다 읽어 보시면 알 겁니다.
+      - 계속 앉아 있으면 허리가 아파요.
+      - 어디에 적어 두면 되나요?
       near_misses:
       - 비가 오니까 집에 있어요.
       - 가려면 일찍 나가세요.
+      - 이야기를 들어 주려면 참을성이 필요해요.
+      - 선생님이 보여 주신다면 갈게요.
     explicit_annotation_required: true
     word: <VERB|SCONJ|CCONJ, form_ends=면, form_ends!=려면|다면|라면>
     main: <VERB|ADJ|NOUN|AUX>
     first: <CCONJ, lemma_ends=+와|+과|+며>
     option: <CCONJ|SCONJ, form_ends=다거나|든지|거나>
+    action: <VERB|SCONJ|ADJ, lemma_ends=+아|+어|+여|+고|+지>
+    condition: <SCONJ|AUX, form_ends=면, form_ends!=려면|다면|라면>
   - id: ko-goal-condition
     text: -으려면/려면
     sense: 원하는 행동에 으려면이나 려면을 붙여 필요한 조건이나 방법을 이어 말한다.
@@ -726,20 +823,25 @@ concept_sets:
     sense: 바라는 결과에 게를 붙여 그 결과가 나도록 하는 행동과 연결한다.
     pattern:
       any_of:
-      - main -[advcl|ccomp|xcomp|conj]-> word; word << main
-      - word -[conj|ccomp]-> main; word << main
-      - word
+      - main -[advcl|ccomp]-> word; word << main
+      - main -[xcomp|conj]-> word; word -[nsubj|obj|nmod|ccomp]-> argument; word << main
+      - main -[advcl|ccomp|xcomp|conj|amod]-> negative; negative -[aux]-> word; negative < word; word << main
     practice:
     - word
     examples:
       matches:
       - 잘 보이게 불을 켜 주세요.
       - 늦지 않게 일찍 나가요.
+      - 아이가 다치지 않게 조심하세요.
       near_misses:
       - 문을 열고 나가요.
+      - 꽃이 예쁘게 피었어요.
+      - 꽃이 쉽게 뽑혀요?
     explicit_annotation_required: true
     word: <ADV|SCONJ|VERB|AUX, form_ends=게>
     main: <VERB|ADJ|NOUN|AUX>
+    negative: <VERB|ADJ|SCONJ, form_ends=지>
+    argument: <NOUN|PRON|PROPN|VERB|ADJ|NUM>
   - id: ko-outcome-link
     text: -도록
     sense: 누군가가 어떤 일을 할 수 있게 하려는 목적을 도록으로 나타내고 그에 따른 조치를 말한다.
@@ -803,6 +905,7 @@ concept_sets:
       - 등록은 끝났으며 다음 주에는 수업이 시작됩니다.
       near_misses:
       - 학교가 넓고 밝다.
+      - 날씨가 풀리면 갈게요.
     explicit_annotation_required: true
     word: <VERB|SCONJ|CCONJ, form_ends=며>
     main: <VERB|ADJ|NOUN|AUX>
@@ -830,6 +933,7 @@ concept_sets:
       - 두 사람은 웃으며 집까지 걸어갔다.
       near_misses:
       - 걸은 뒤에 대답했다.
+      - 걸으면서 이야기했어요.
     explicit_annotation_required: true
     word: <VERB|SCONJ|CCONJ, form_ends=며>
     main: <VERB|ADJ|NOUN|AUX>
@@ -857,8 +961,13 @@ concept_sets:
       near_misses:
       - 전화를 하려다가 문자를 보냈어요.
       - 읽고 잤어요.
+      - 종이를 받아다가 책상 위에 놓았어요.
+      - 사무실에서 상자를 받아다가 창고에 두세요.
+      - 도서관에서 책을 빌려다가 아이에게 읽어 줬어요.
+      - 꽃을 꺾어다가 꽃병에 꽂았어요.
+      - 도서관에서 자료를 찾아다가 발표에 썼어요.
     explicit_annotation_required: true
-    word: <VERB|SCONJ|CCONJ, form_ends=다가, form_ends!=려다가>
+    word: <VERB|SCONJ|CCONJ, form_ends=다가, form_ends!=려다가, lemma_ends!=+아다가|+어다가|+여다가>
     main: <VERB|ADJ|NOUN|AUX>
   - id: ko-change-intent
     text: -으려다가/려다가
@@ -873,9 +982,14 @@ concept_sets:
       matches:
       - 전화하려다가 문자를 보냈어요.
       - 책을 읽으려다가 잠이 들었어요.
+      - 도서관에서 책을 빌리려다가 인터넷으로 샀어요.
+      - 물을 마시려다가 손을 씻었어요.
       near_misses:
       - 책을 읽다가 잠이 들었어요.
       - 책을 읽으려고 왔어요.
+      - 종이를 받아다가 책상 위에 놓았어요.
+      - 도서관에서 자료를 찾아다가 발표에 썼어요.
+    explicit_annotation_required: true
     word: <VERB|SCONJ|CCONJ, form_ends=려다가>
     main: <VERB|ADJ|NOUN|AUX>
   - id: ko-switch-back
@@ -1011,6 +1125,7 @@ concept_sets:
       - 비가 와도 경기는 계속됩니다.
       near_misses:
       - 비가 오면 쉬어요.
+      - 겨울에도 이 길로 다녀요.
     explicit_annotation_required: true
     word: <ADV|SCONJ|VERB, form_ends=도, lemma_regex=/.+[+](아|어|여)([+])?도/>
     main: <VERB|ADJ|NOUN|AUX>
@@ -1196,25 +1311,45 @@ concept_sets:
     main: <VERB|ADJ|NOUN|AUX>
   - id: ko-possible-cause
     text: -아서인지/어서인지
-    sense: 관찰한 결과에 대해 원인으로 짐작한 일을 아서인지나 어서인지로 이어 말한다.
+    sense: 관찰한 결과의 원인을 짐작할 때 동사나 형용사 뒤에 -아서인지나 -어서인지를, 명사 뒤에 -(이)라서인지를 쓴다.
     pattern:
       any_of:
+      - main -[advcl]-> circumstantial; circumstantial << main
+      - fused -[conj]-> main; fused -[advmod|obl]-> adjunct; adjunct << fused; fused << main
+      - main -[ccomp|advcl|xcomp]-> fused; main -[obj|nsubj|advcl]-> argument; fused << argument; argument << main
+      - main -[ccomp|advcl]-> fused; main -[xcomp|ccomp]-> state; state -[nsubj]-> argument; fused << argument; argument << state; state < main
+      - fused -[conj]-> main; main -[obj|nsubj|advcl]-> argument; fused << argument; argument << main
       - main -[advcl|ccomp|xcomp|conj]-> word; word << main
       - word -[conj|ccomp]-> main; word << main
     practice:
     - word
+    - fused
+    - circumstantial
     examples:
       matches:
       - 추워서인지 사람이 적어요.
       - 비가 와서인지 길이 한산했다.
       - 날씨가 좋아서인지 다들 나왔네요.
       - 공사를 해서인지 시끄러워요.
+      - 방학이라서인지 교실이 조용하다.
+      - 어려서인지 잘 몰라요.
+      - 스트레스를 많이 받아서인지 잠이 오지 않아요.
+      - 아이들이 커서인지 집이 좁아 보이네요.
       near_misses:
       - 왜 사람이 적은지 물었다.
       - 공사를 하므로 길을 막았다.
+      - 어떤 교과서인지 모르겠어요.
+      - 이 서류가 신청서인지 확인합시다.
+      - 이게 무슨 보고서인지 알려 주세요.
+      - 누구의 진단서인지 확인하세요.
     explicit_annotation_required: true
-    word: <ADV|VERB|SCONJ, form_ends=서인지>
+    word: <ADV|SCONJ, form_ends=서인지, lemma_regex=/.*(아|어|여|하|해|와|돼|라)서.*/>
     main: <VERB|ADJ|NOUN|AUX>
+    state: <VERB|SCONJ|ADJ>
+    fused: <SCONJ|ADV, form_ends=서인지>
+    argument: <NOUN|PRON|PROPN|ADV, lemma_ends=+이|+가|+을|+를|+도>
+    circumstantial: <ADV, form_ends=서인지>
+    adjunct: <ADV|NOUN>
   - id: ko-reasoned-result
     text: -으므로/므로
     sense: 앞의 사실이 뒤에 제시할 결론이나 조치의 근거임을 으므로 또는 므로로 명시한다.
@@ -1222,19 +1357,38 @@ concept_sets:
       any_of:
       - main -[advcl|ccomp|xcomp|conj|advmod]-> word; word << main
       - word -[conj|ccomp]-> main; word << main
+      - main -[xcomp|advcl|ccomp]-> link; link -[conj]-> word; link << word; word << main
+      - link -[conj]-> word; link -[conj|ccomp]-> main; link << word; word << main
+      - main -[xcomp|advcl|ccomp|conj|dep]-> dependent; dependent -[aux|mark]-> auxiliary; dependent < auxiliary; auxiliary << main
+      - main -[xcomp|ccomp|advcl]-> link; link -[conj]-> dependent; dependent -[aux|mark]-> auxiliary; dependent < auxiliary; auxiliary << main
+      - main -[ccomp|xcomp|advcl]-> dependent; dependent -[obl|advmod]-> bound; bound -[fixed]-> word; dependent < bound; bound < word; word << main
     practice:
     - word
+    - auxiliary
     examples:
       matches:
       - 위험하므로 출입을 금합니다.
       - 신청자가 많으므로 반을 나눈다.
       - 표본이 작으므로 해석에 주의해야 한다.
+      - 가격에 따라 배송료가 다르므로 주문하기 전에 확인하세요.
+      - 날씨에 따라 길이 얼 수 있으므로 천천히 운전하세요.
+      - 신청자가 많고 장소가 좁으므로 두 반으로 나눕니다.
+      - 회원은 무료이고 자리가 제한되어 있으므로 미리 예약하십시오.
+      - 사람마다 속도가 다르고 공부 시간이 다르므로 진도도 다릅니다.
       near_misses:
       - 신청함으로써 기회를 얻는다.
       - 지원금으로 비용을 냈다.
       - 신청자가 많지만 반을 유지한다.
-    word: <VERB|SCONJ|CCONJ, form_ends=므로>
+      - 손으로 연필을 잡아요.
+      - 어른이 됨으로써 더 자유로워졌어요.
+      - 낮에는 덥습니다. 그러므로 아침에 걸읍시다.
+      - 그러므로 연락을 미리 해야 합니다.
+    word: <VERB|SCONJ|CCONJ, form_ends=므로, lemma_ends=+므로|+으므로>
     main: <VERB|ADJ|NOUN|AUX>
+    link: <SCONJ|CCONJ>
+    bound: <NOUN, surface=수|수가>
+    dependent: <VERB|ADJ|SCONJ>
+    auxiliary: <AUX|SCONJ, form_ends=므로>
 - name: 변화가 이어지는 양상 말하기
   kind: skill
   skill:

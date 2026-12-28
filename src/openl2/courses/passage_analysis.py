@@ -24,7 +24,7 @@ from .dependency_patterns import (
     prune_shadowed_matches,
 )
 from .inventory_models import TargetCourseInventory, explicit_support_only_concept_refs
-from .kaist import predicate_citation
+from .kaist import lexical_probes as kaist_lexical_probes
 from .linguistic_analysis import LinguisticAnalysis
 from .spanish_analysis import spanish_interpretation
 from .ud_enrichment import UD_PERIPHERAL_RELATIONS, is_peripheral_ud_relation
@@ -470,19 +470,14 @@ def analyze_passage(
         seen_refs: set[str] = set()
         surface_key = _normalize_apostrophes(tok.text).casefold()
         lemma_key = _normalize_apostrophes(tok.lemma or "").casefold()
-        probes = [surface_key] if surface_key else []
+        probes = [(surface_key, tok.pos)] if surface_key else []
         if lemma_key and lemma_key != surface_key:
-            probes.append(lemma_key)
+            probes.append((lemma_key, tok.pos))
         if inventory.language == "ko-kr" and lemma_key:
-            # KAIST gives a whole word one lemma (물+을, 마시+어+요).
-            # Look up the citation without changing the tokens used by UD rules.
-            if citation := predicate_citation(tok):
-                probes.append(citation)
-            elif "+" in lemma_key:
-                probes.append(lemma_key.partition("+")[0])
-        for probe in probes:
+            probes.extend(kaist_lexical_probes(tok))
+        for probe, pos in probes:
             for ref, concept in lexical_index.get(probe, ()):
-                if ref not in seen_refs and _pos_compatible(getattr(concept, "pos", None), tok.pos, inventory.language):
+                if ref not in seen_refs and _pos_compatible(getattr(concept, "pos", None), pos, inventory.language):
                     seen_refs.add(ref)
                     candidates.append(ref)
             if candidates:

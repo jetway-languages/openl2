@@ -12,6 +12,7 @@ concept_sets:
     sense: 동사에 해요체 어미를 붙여 지금 하는 일이나 습관을 말하거나 묻는다.
     pattern:
       any_of:
+      - liquid
       - short -[obj]-> object; object << short
       - verb -[obl]-> place; place << verb
       - compound
@@ -21,6 +22,7 @@ concept_sets:
     - compound
     - verb
     - short
+    - liquid
     examples:
       matches:
       - 학교에 가요.
@@ -38,6 +40,10 @@ concept_sets:
       - 지금도 목이 말라요?
       - 사진을 다시 세요.
       - 가로를 먼저 재요.
+      - 한 번 더 들러요.
+      - 오늘은 제가 골라요.
+      - 소나기가 잇따라요.
+      - 어서 서둘러요.
       near_misses:
       - 학생이에요.
       - 같이 갈까요?
@@ -59,18 +65,28 @@ concept_sets:
       - 영업을 한대요.
       - 문을 닫는대요.
       - 저 멀리 보이는 등대요.
+      - 금요일 수업으로 바꿨어요?
+      - 갑자기 경기가 멈췄어요.
+      - 아이가 갑자기 놀랐어요.
+      - 반가웠습니다.
+      - 말해 줄래요?
+      - 친구가 고르래요.
+      - 거기로 곧 가래요.
     explicit_annotation_required: true
-    predicate: <VERB|ADJ|AUX, lemma_regex=/[^+]+([+](아|어|여|이|라|러))?[+]요/, form_ends!=대요|이요|래요|재요|해요|에요|예요|세요|네요|게요|까요|지요|고요|군요|았어요|었어요|였어요|했어요>
-    compound: <VERB|AUX, lemma_regex=/[^+]+[+](아|어|여)[+][^+]+([+](아|어|ㅁ))?[+](어|아)?요|[^+]+[+](아|어)요/, form_ends!=대요|래요|세요|지요|해요|게요|나요>
+    predicate: <VERB|ADJ|AUX, lemma_regex=/[^+]+([+](아|어|여|이|라|러))?[+]요/, form_ends!=대요|이요|래요|재요|해요|에요|예요|세요|네요|게요|까요|지요|고요|군요, form_regex!=/.*[갔깠났닸땄랐맜밨빴샀쌌았잤짰찼캈탔팠핬갰깼냈댔땠랬맸뱄뺐샜쌨앴쟀쨌챘캤탰팼했겄껐넜덨떴렀멌벘뻤섰썼었젔쩠첬컸텄펐헜껬넸뎄뗐렜멨벴뼀셌쎘엤젰쩼쳈켔텠펬헸겼꼈녔뎠뗬렸몄볐뼜셨쎴였졌쪘쳤켰텼폈혔괐꽜놨돴뙀뢌뫘봤뽰솼쐈왔좠쫬촸쾄퇐퐜홨괬꽸뇄됐뙜뢨뫴뵀뾌쇘쐤왰좼쬈쵔쾠퇬퐸횄궜꿨눴뒀뛌뤘뭤붰뿼쉈쒔웠줬쭸췄퀐퉜풨훴]어요/>
+    compound: <VERB|AUX, lemma_regex=/[^+]+[+](아|어|여)[+][^+]+([+](아|어|ㅁ))?[+](어|아)?요|[^+]+[+](아|어)요/, form_ends!=대요|래요|세요|지요|해요|게요|나요, form_regex!=/.*[갔깠났닸땄랐맜밨빴샀쌌았잤짰찼캈탔팠핬갰깼냈댔땠랬맸뱄뺐샜쌨앴쟀쨌챘캤탰팼했겄껐넜덨떴렀멌벘뻤섰썼었젔쩠첬컸텄펐헜껬넸뎄뗐렜멨벴뼀셌쎘엤젰쩼쳈켔텠펬헸겼꼈녔뎠뗬렸몄볐뼜셨쎴였졌쪘쳤켰텼폈혔괐꽜놨돴뙀뢌뫘봤뽰솼쐈왔좠쫬촸쾄퇐퐜홨괬꽸뇄됐뙜뢨뫴뵀뾌쇘쐤왰좼쬈쵔쾠퇬퐸횄궜꿨눴뒀뛌뤘뭤붰뿼쉈쒔웠줬쭸췄퀐퉜풨훴]어요/>
     verb: <VERB, lemma_regex=/[^+]*대([+]이)?[+]요/, form_ends=대요, form_ends!=한대요>
     place: <ADV|NOUN|PRON, lemma_ends=+에>
     short: <VERB, form_regex=/[가-힣]요/, lemma_regex=/[^+][+]이[+]요/>
     object: <NOUN|PRON|PROPN, lemma_ends=+을|+를>
+    liquid: <VERB|ADJ, form_ends=라요|러요, lemma_regex=/.+[+].*요/>
   - id: ko-describe
     text: -아요/어요
     sense: 형용사에 어간 끝 모음에 맞는 해요체 어미를 붙여 성질이나 상태를 말한다.
     pattern:
       any_of:
+      - liquid
+      - contraction
       - derived
       - complex
       - predicate
@@ -80,6 +96,8 @@ concept_sets:
     - question
     - complex
     - derived
+    - contraction
+    - liquid
     examples:
       matches:
       - 빵이 싸요.
@@ -93,6 +111,13 @@ concept_sets:
       - 배가 고파요. 많이 먹고 싶어요.
       - 이 가방은 제가 본 가방이랑 달라요.
       - 지금도 고통스러워요?
+      - 이 모자는 너무 커요.
+      - 옆집에서 들리는 음악 소리가 커요.
+      - 발이 커요?
+      - 지금은 배불러요.
+      - 그 아이는 아직 서툴러요.
+      - 벌써 목말라요.
+      - 건물 모양이 아주 색달라요.
       near_misses:
       - 공원에 가세요.
       - 학생이에요.
@@ -101,12 +126,25 @@ concept_sets:
       - 한대요.
       - 개방한대요.
       - 내일부터 문을 닫는대요.
+      - 금요일 수업으로 바꿨어요?
+      - 갑자기 경기가 멈췄어요.
+      - 아이가 갑자기 놀랐어요.
+      - 반가웠습니다.
+      - 잠깐만요.
+      - 지금 회의해요.
+      - 먹을 게 있나요?
+      - 우리 형은 키가 컸어요.
+      - 잘한 일이래요.
+      - 우리는 함께 먹기로 했대요.
+      - 먼저 가려고요.
     explicit_annotation_required: true
-    predicate: <VERB|ADJ|AUX, lemma_regex=/[^+]+([+](아|어|여|이|파|빠|퍼|뻐|라|러))?[+]요|[^+]+[+](아|어)요/, form_ends!=대요|이요|래요|재요|해요|에요|예요|세요|네요|게요|까요|지요|고요|군요|나요|았어요|었어요|였어요|했어요>
+    predicate: <VERB|ADJ|AUX, lemma_regex=/[^+]+([+](아|어|여|이|파|빠|퍼|뻐|라|러))?[+]요|[^+]+[+](아|어)요/, form_ends!=대요|이요|래요|재요|해요|에요|예요|세요|네요|게요|까요|지요|고요|군요|나요, form_regex!=/.*[갔깠났닸땄랐맜밨빴샀쌌았잤짰찼캈탔팠핬갰깼냈댔땠랬맸뱄뺐샜쌨앴쟀쨌챘캤탰팼했겄껐넜덨떴렀멌벘뻤섰썼었젔쩠첬컸텄펐헜껬넸뎄뗐렜멨벴뼀셌쎘엤젰쩼쳈켔텠펬헸겼꼈녔뎠뗬렸몄볐뼜셨쎴였졌쪘쳤켰텼폈혔괐꽜놨돴뙀뢌뫘봤뽰솼쐈왔좠쫬촸쾄퇐퐜홨괬꽸뇄됐뙜뢨뫴뵀뾌쇘쐤왰좼쬈쵔쾠퇬퐸횄궜꿨눴뒀뛌뤘뭤붰뿼쉈쒔웠줬쭸췄퀐퉜풨훴]어요/>
     question: <VERB|ADJ|AUX, lemma_regex=/[^+]+[+]이[+]요/, form_ends=때요>
     stop: <PUNCT, form_regex=/[?]/>
     complex: <VERB|ADJ, lemma_ends=+없+어+요|+있+어+요>
     derived: <VERB|ADJ, lemma_ends=+스럽+어+요|+롭+어+요|+답+아+요, form_ends=스러워요|로워요|다워요>
+    contraction: <ADJ, form_regex=/[가-힣]요/, lemma_regex=/[^+]요/>
+    liquid: <VERB|ADJ, form_ends=라요|러요, lemma_regex=/.+[+].*요/>
   - id: ko-ha
     text: 해요
     sense: 하다로 끝나는 동작이나 상태를 일상적인 높임말로 말할 때 해요로 바꾼다.
@@ -172,18 +210,31 @@ concept_sets:
   - id: ko-plain-report
     text: -는다/ㄴ다
     sense: 글에서 현재의 행동을 받침에 따라 는다나 ㄴ다로 서술한다.
-    pattern: predicate
+    pattern:
+      any_of:
+      - predicate
+      - action -[aux]-> auxiliary; action << auxiliary
     practice:
     - predicate
+    - auxiliary
     examples:
       matches:
       - 주민들이 공원을 청소한다.
       - 아이들이 책을 읽는다.
       - 사람들이 길을 건넌다.
+      - 날씨를 확인해야 한다.
+      - 우리는 주말에 등산을 하곤 한다.
+      - 여기서는 지도를 보지 못하게 한다.
+      - 정확한 시간을 정해야 한다.
       near_misses:
       - 아이들이 책을 읽었다.
       - 아이들이 책을 읽습니다.
+      - 가게 문을 닫아야 합니다.
+      - 신청을 한다고 했어요.
+      - 번호를 알아야 하니까 전화하세요.
     predicate: <VERB|AUX, lemma_ends=+ㄴ다|+는다>
+    action: <VERB|ADJ|SCONJ|ADV>
+    auxiliary: <AUX, surface=한다, lemma=하>
   - id: ko-plain-state
     text: -다/이다
     sense: 글에서 상태를 나타내는 말은 다로 끝맺고 명사로 설명할 때는 이다를 붙인다.
@@ -230,6 +281,7 @@ concept_sets:
       - 책을 읽을까요?
       near_misses:
       - 학교에 가요.
+      - 같이 읽어요.
     explicit_annotation_required: true
     predicate: <VERB|ADJ|AUX, form_ends=까요>
     together: <SCONJ|ADV, surface=같이|함께>
@@ -395,22 +447,42 @@ concept_sets:
     explicit_annotation_required: true
     predicate: <VERB|AUX, form_ends=래요>
   - id: ko-promise
-    text: -을게요/ㄹ게요
-    sense: 화자가 상대를 생각해 자신이 맡을 일을 을게요나 ㄹ게요로 약속한다.
-    pattern: word
+    text: -을게요/ㄹ게요·-을게/ㄹ게
+    sense: 상대방을 위해 자신이 맡을 행동을 약속한다. 친한 사이에서는 끝의 요를 생략할 수 있다.
+    pattern:
+      any_of:
+      - ending
+      - supplement
+      - word < stop
     practice:
+    - ending
     - word
+    - supplement
     examples:
       matches:
       - 제가 예약할게요.
       - 제가 먼저 읽을게요.
       - 역 앞에서 기다릴게요.
       - 식당 앞으로 갈게요.
+      - 내가 먼저 할게.
+      - 내가 알아볼게.
+      - 오늘은 내가 도와줄게.
+      - 문은 내가 닫을게.
+      - 제가 전화드릴게요.
+      - 기다릴게요.
       near_misses:
       - 먼저 읽으세요.
       - 저는 갈래요.
+      - 할 게 없어요.
+      - 웃게 만들어요.
+      - 오늘 누가 왔게요?
+      - 가게요?
+      - 여기서 오래 살게 해 주세요.
     explicit_annotation_required: true
-    word: <VERB|AUX, lemma_regex=/.+[+](을|ㄹ|으)?게([+]요|요)/, form_ends=게요>
+    supplement: <AUX, form_ends=을게요|을게>
+    ending: <VERB|AUX, lemma_regex=/.+[+](을|ㄹ)게([+]?요)?/, form_ends=게요|게>
+    word: <VERB|AUX, form_ends=게요|게, lemma_regex=/.+[+]([가-힣ㅂ]?게([+]?요)?|ㄹ요?)/>
+    stop: <PUNCT, form_regex=/[.!…’”]+/>
   - id: ko-volunteer
     text: -겠-
     sense: 하겠다는 뜻을 정중하게 밝힐 때 동사 어간에 겠을 넣는다.
@@ -479,6 +551,16 @@ concept_sets:
       - 선생님이 편지를 받으셨어요.
       - 어제 파마를 했어요.
       - 어제 뭐 했어요?
+      - 아이가 갑자기 놀랐어요.
+      - 아이들이 많이 자랐어요.
+      - 합창단에서 노래를 불렀어요.
+      - 강아지는 귀여웠어요.
+      - 반가웠습니다.
+      - 금요일 수업으로 바꿨어요?
+      - 갑자기 경기가 멈췄어요.
+      - 뭘 샀어요?
+      - 친구하고 다퉜어요.
+      - 병원에 갔습니다.
       near_misses:
       - 지금 영화를 봐요.
       - 물이 있어요.
@@ -487,8 +569,17 @@ concept_sets:
       - 그 일을 해요.
       - 선생님이 편지를 받으세요.
       - 오늘 만난대요.
+      - 노래를 불러요.
+      - 갑자기 놀라요.
+      - 미리 골라 두세요.
+      - 편하게 누워요.
+      - 반가워요.
+      - 제가 빨리 갈게요.
+      - 이제 알겠어요.
+      - 정말 맛있어요.
+      - 재미있습니다.
     predicate: <VERB|ADJ|AUX|SCONJ, lemma_regex=/.+[+](았|었|였|셨|으셨|ㅆ)[+].+/, form_ends!=래요|게요>
-    finite: <VERB|ADJ|AUX, form_regex=/.*(았|었|였|했|셨)(다|어|어요|습니다|습니까)/>
+    finite: <VERB|ADJ|AUX, form_regex=/.*[갔깠났닸땄랐맜밨빴샀쌌았잤짰찼캈탔팠핬갰깼냈댔땠랬맸뱄뺐샜쌨앴쟀쨌챘캤탰팼했겄껐넜덨떴렀멌벘뻤섰썼었젔쩠첬컸텄펐헜껬넸뎄뗐렜멨벴뼀셌쎘엤젰쩼쳈켔텠펬헸겼꼈녔뎠뗬렸몄볐뼜셨쎴였졌쪘쳤켰텼폈혔괐꽜놨돴뙀뢌뫘봤뽰솼쐈왔좠쫬촸쾄퇐퐜홨괬꽸뇄됐뙜뢨뫴뵀뾌쇘쐤왰좼쬈쵔쾠퇬퐸횄궜꿨눴뒀뛌뤘뭤붰뿼쉈쒔웠줬쭸췄퀐퉜풨훴](다|어|어요|습니다|습니까)/>
   - id: ko-former-state
     text: -았/었었-
     sense: ‘-았었-’이나 ‘-었었-’처럼 과거 표시를 거듭 써서 지금과 이어지지 않는 지난 일을 돌아본다.
@@ -530,14 +621,19 @@ concept_sets:
       - 어디에 가세요?
       - 어머니도 일하세요?
       - 무엇을 찾으세요?
+      - 다녀오셨습니까?
+      - 할아버지께서 방금 돌아오셨어요.
       near_misses:
       - 제가 일해요.
       - 친구는 물을 마셔요.
       - 같이 갑시다.
       - 사진을 다시 세요.
+      - 제가 물을 마셨어요.
+      - 저는 우유를 마셨습니다.
+      - 저는 어제 손님을 모셨습니다.
     explicit_annotation_required: true
     verb: <VERB|ADJ|AUX|SCONJ|CCONJ, lemma_regex=/.+[+](으시|시)[+].+/>
-    request: <VERB|ADJ|AUX, form_regex=/.+(세요|십니다|셨습니다|셨어요)/>
+    request: <VERB|ADJ|AUX, form_regex=/.+(세요|십니다|셨습니다|셨어요|셨습니까)/, lemma_regex!=/[^+]*시[+].+/>
   - id: ko-title-suffix
     text: -님
     sense: 직함이나 가족 관계를 나타내는 말 뒤에 님을 붙여 상대나 제삼자를 높인다.
@@ -569,6 +665,7 @@ concept_sets:
       any_of:
       - recipient -[acl|amod|ccomp]-> word; word << recipient
       - noun -[acl|amod|ccomp|nmod]-> word; word << noun
+      - noun -[amod]-> joined; joined -[conj]-> word; joined << word; word << noun
     practice:
     - word
     examples:
@@ -577,12 +674,21 @@ concept_sets:
       - 이건 긴 치마예요.
       - 파란 우산이 좋아요.
       - 친한 친구와 소풍을 가요.
+      - 신중한 선택이 필요해요?
+      - 작고 가벼운 가방을 주세요.
+      - 사람들은 자유롭고 안전한 환경을 원한다.
       near_misses:
       - 작은데 좋아요.
+      - 가방은 작아요.
+      - 한국의 전통 옷인 한복을 입어요.
+      - 전문적인 조언을 듣고 싶어요.
+      - 의사인 친구를 만났어요.
+      - 그 식당은 넓고 깨끗해요.
     explicit_annotation_required: true
-    word: <ADJ|VERB, lemma_ends=+ㄴ|+은>
+    word: <ADJ|VERB, lemma_ends=+ㄴ|+은, lemma_ends!=+이+ㄴ>
     noun: <NOUN|PROPN|VERB|ADV, form_starts!=것|거예요>
     recipient: <SCONJ|CCONJ, form_ends=한테|에게|하고|랑|와|과>
+    joined: <CCONJ|SCONJ|VERB>
   - id: ko-ongoing-noun
     text: -는
     sense: 동사나 있다, 없다에 는을 붙여 지금 하는 일이나 현재 상태로 사람이나 사물을 가려낸다.
@@ -593,10 +699,15 @@ concept_sets:
       - noun -[acl|amod|nmod]-> action; action -[aux]-> auxiliary; action < auxiliary; auxiliary << noun
       - recipient -[acl|amod|ccomp]-> word; word << recipient
       - noun -[acl|amod|ccomp|nmod]-> word; word << noun
+      - noun -[acl|ccomp]-> joined; joined -[conj]-> word; joined << word; word << noun
+      - noun -[acl|amod]-> predicate; predicate -[aux]-> attached; predicate < attached; attached << noun
+      - noun -[acl|amod|ccomp]-> predicate; predicate -[compound]-> word; predicate < word; word << noun
+      - noun -[acl|ccomp]-> joined; joined -[conj]-> predicate; predicate -[compound]-> word; joined << predicate; predicate < word; word << noun
     practice:
     - word
     - auxiliary
     - state
+    - attached
     examples:
       matches:
       - 저기 걷는 사람이에요.
@@ -606,9 +717,19 @@ concept_sets:
       - 저기 검은색 옷을 입고 있는 사람이 친구예요?
       - 제가 좋아하는 것은 한국어 책이에요.
       - 유머가 있는 사람을 좋아해요.
+      - 농부가 직접 기르고 파는 채소예요.
+      - 사람들이 먹고 사는 문제를 다룹니다.
+      - 저는 아이가 읽지 않는 책을 정리했어요.
+      - 입구에서 내야 하는 돈이 얼마예요?
+      - 어머니가 직접 만들고 보내 주는 음식은 맛있어요.
+      - 이름을 찾아 주는 서비스예요.
       near_misses:
       - 어제 걸은 길이에요.
       - 저는 학생이에요.
+      - 책은 학생이 읽어요.
+      - 밥을 먹는 것은 중요해요.
+      - 지금 학교에 가는지 몰라요.
+      - 내일 살 책을 고르고 있어요.
     word: <VERB|AUX, lemma_ends=+는>
     noun: <NOUN|PROPN|VERB|ADV, form_starts!=것|거예요>
     action: <VERB|SCONJ, form_ends=고>
@@ -617,13 +738,19 @@ concept_sets:
     thing: <NOUN|ADV, lemma_starts=것+>
     person: <PRON|NOUN|PROPN>
     state: <ADJ, lemma_ends=+는>
+    joined: <CCONJ|SCONJ|VERB>
+    attached: <AUX, form_ends=는>
+    predicate: <VERB|ADJ|SCONJ>
   - id: ko-done-noun
     text: -은/ㄴ
     sense: 끝난 동작을 은이나 ㄴ으로 나타내어 뒤에 오는 명사를 꾸민다.
     pattern:
       any_of:
+      - noun -[acl|amod]-> action; action -[compound|aux]-> word; action < word; word << noun
       - recipient -[acl|amod|ccomp]-> word; word << recipient
       - noun -[acl|amod|ccomp|nmod]-> word; word << noun
+      - noun -[acl|ccomp]-> joined; joined -[conj]-> word; joined << word; word << noun
+      - pronoun -[acl]-> word; word < pronoun
     practice:
     - word
     examples:
@@ -632,13 +759,26 @@ concept_sets:
       - 동생이 만든 빵이에요.
       - 어제 먹은 음식이 맛있었어요.
       - 제가 본 가방이랑 같아요?
+      - 사람들이 모인 곳에 갔어요.
+      - 제가 끓인 국이에요.
+      - 한국어를 배우게 된 계기가 뭐예요?
+      - 친구가 직접 만들고 포장한 선물이에요.
+      - 그 책을 쓰고 출판한 사람을 만났어요.
+      - 이번에 이사한 그가 전화를 걸었다.
       near_misses:
       - 지금 읽는 편지예요.
       - 작은 가방이에요.
+      - 한국의 전통 옷인 한복을 입어요.
+      - 전문적인 조언을 듣고 싶어요.
+      - 다음에 볼 영화예요.
+      - 학생인 친구가 왔어요.
     explicit_annotation_required: true
-    word: <VERB|AUX, lemma_ends=+은|+ㄴ>
+    word: <VERB|AUX, lemma_ends=+은|+ㄴ, lemma_ends!=+이+ㄴ>
     noun: <NOUN|PROPN|VERB|ADV, form_starts!=것|거예요>
     recipient: <SCONJ|CCONJ, form_ends=한테|에게|하고|랑>
+    action: <VERB|SCONJ, form_ends=게>
+    joined: <CCONJ|SCONJ|VERB>
+    pronoun: <PRON, lemma_ends=+은|+는|+이|+가>
   - id: ko-next-noun
     text: -을/ㄹ
     sense: 동사의 을이나 ㄹ로 앞으로 할 일을 나타내 뒤에 오는 명사를 한정한다.
@@ -677,13 +817,40 @@ concept_sets:
       - 쉽게 설명해 주세요.
       - 주소를 어떻게 보냅니까?
       - 어떻게 읽어요?
+      - 꽃이 쉽게 뽑혀요?
       near_misses:
       - 집에 갈게요.
       - 오늘은 늦었어요.
       - 학생에게 물어봤어요.
+      - 공부할게요.
     explicit_annotation_required: true
     action: <VERB|ADJ|SCONJ|CCONJ>
     manner: <SCONJ|ADV|VERB|ADJ, lemma_ends=+게>
+  - id: ko-identifying-noun
+    text: 명사 + 인
+    sense: 명사에 인을 붙여 뒤의 명사가 누구인지, 무엇인지 또는 어떤 범위에 속하는지 알려 준다.
+    pattern:
+      any_of:
+      - noun -[acl|amod|nmod|ccomp]-> word; word << noun
+      - recipient -[acl|amod|ccomp]-> word; word << recipient
+    practice:
+    - word
+    examples:
+      matches:
+      - 한국의 전통 옷인 한복을 입어요.
+      - 명절 음식인 떡을 같이 만들어요.
+      - 내 고향인 서울은 큰 도시야.
+      - 전문적인 조언을 듣고 싶어요.
+      near_misses:
+      - 사람들이 모인 곳에 갔어요.
+      - 제가 끓인 국이에요.
+      - 우리가 만든 음식이에요.
+      - 전통 옷을 입은 사람이 제 동생이에요.
+      - 신중한 선택이 필요해요?
+    explicit_annotation_required: true
+    word: <VERB|ADJ, form_regex=/.+인/, lemma_ends=+이+ㄴ>
+    noun: <NOUN|PROPN|PRON|VERB|ADV>
+    recipient: <SCONJ|CCONJ, form_ends=한테|에게|께|하고|랑|와|과>
 - name: 동작과 상태를 명사로 나타내기
   kind: skill
   skill:
@@ -715,13 +882,16 @@ concept_sets:
     nominal: <NOUN|VERB|ADV, form_regex=/것.*|거(예요|야|죠|다)?/>
   - id: ko-activity-ki
     text: -기
-    sense: 동사에 기를 붙여 하기 쉬운지 알맞은지 등을 평가할 대상으로 삼는다.
+    sense: 동사에 기를 붙여 활동의 이름을 만들거나 그 활동을 하기 쉬운지, 어디에 알맞은지 등을 말한다.
     pattern:
       any_of:
-      - judgement -[nmod|nsubj|obl|obj|advcl]-> word; word << judgement
-      - word
+      - judgement -[nmod|nsubj|dislocated|obj|obl|advcl]-> word; word << judgement
+      - word < judgement
+      - degree -[nmod]-> word; judgement -[advmod]-> degree; word < degree; degree < judgement
+      - named
     practice:
     - word
+    - named
     examples:
       matches:
       - 이 길은 걷기 좋아요.
@@ -729,12 +899,27 @@ concept_sets:
       - 이 의자는 앉기 편해요.
       - 이 책은 읽기 어려워요?
       - 찾기 쉽게 그림을 붙여 주세요.
+      - 사진 찍기가 어려워요.
+      - 노래 부르기는 어때요?
+      - 제 특기는 가방 만들기예요.
+      - 외국어로 주문하기는 아직 어려워요.
+      - 책을 읽기가 쉽지 않아요.
+      - 이 공원은 걷기 딱 좋아요.
       near_misses:
       - 그 길에서 걸어요.
       - 걷기로 했어요.
+      - 비가 오기 전에 집에 가요.
+      - 입장하기 위해 줄을 섰어요.
+      - 할머니 댁에 가기 때문입니다.
+      - 외국에서 살기 위해서 공부해요.
+      - 기차를 타기 전에 표를 사야 해요.
+      - 갓 구운 빵에 고소한 향기가 나요.
+      - 시작하기 전에 설명해 주세요.
     explicit_annotation_required: true
-    word: <NOUN|VERB|ADV, lemma_regex=/.+[+]기([+](가|는|를|도))?/>
-    judgement: <VERB|ADJ|SCONJ>
+    word: <NOUN|VERB, lemma_regex=/.+[+]기([+](가|는|를|도))?/>
+    judgement: <VERB|ADJ|SCONJ, lemma_regex!=/(위하|때문)[+].*/>
+    degree: <ADV, lemma_regex=/[^+]+/>
+    named: <VERB, lemma_regex=/.+[+]기[+](예|이)[+].+/, form_regex=/.+기(예요|입니다|였어요|야|다)/>
   - id: ko-status-note
     text: -음/ㅁ
     sense: 동사나 형용사에 음이나 ㅁ을 붙여 알림이나 기록을 짧게 끝낸다.
@@ -782,7 +967,7 @@ concept_sets:
   - id: ko-quality-derive
     text: -하다
     sense: 건강 같은 말에 하다를 붙여 상태나 성질을 나타내는 형용사를 만든다.
-    pattern: word
+    pattern: word; !word -[obj]-> _
     practice:
     - word
     examples:
@@ -790,8 +975,12 @@ concept_sets:
       - 아버지는 건강하세요.
       - 정말 복잡한 길이에요.
       - 조용합니다.
+      - 옷이 깨끗하네요.
       near_misses:
       - 건강을 지켜요.
+      - 운동을 했어요.
+      - 학교에서 영어를 공부해요.
+      - 지금부터 시험을 시작합니다.
     explicit_annotation_required: true
     word: <ADJ|VERB, lemma_regex=/.+[+]하[+].+/>
 - name: 공유하는 정보 확인하기
@@ -814,6 +1003,7 @@ concept_sets:
       - 여기는 겨울에 춥죠.
       near_misses:
       - 오늘은 쉽니다.
+      - 오늘은 쉬지 않고 일해요.
     explicit_annotation_required: true
     predicate: <VERB|ADJ|AUX, form_ends=지요|죠, form_ends!=시지요|시죠>
   - id: ko-confirm-fact
@@ -1160,6 +1350,7 @@ concept_sets:
       - 매일 타던 버스가 없어졌어요.
       near_misses:
       - 오늘 타는 버스예요.
+      - 지난주에 만난 친구예요.
     explicit_annotation_required: true
     word: <VERB|AUX, lemma_ends=+던>
     noun: <NOUN|PROPN|VERB|ADV, form_starts!=것|거예요>
@@ -1577,11 +1768,17 @@ concept_sets:
     sense: 전해 들은 사실을 말할 때 ‘다고 해요’ 등을 줄여서 쓴다.
     pattern:
       any_of:
-      - report
+      - report; !report -[amod|acl|compound|dep]-> _; !report -[ccomp]-> <VERB|ADJ|SCONJ, lemma_ends=+ㄴ|+은|+는|+던|+을|+ㄹ>
+      - inflected
       - contracted
+      - auxiliary
+      - quotative -[nsubj|obj|advmod|advcl]-> dependent; dependent << quotative; !quotative -[amod|acl|compound|ccomp]-> _; !quotative -[obl|advmod]-> <ADV|NOUN|PRON, lemma_ends=+에|+한테|+에게>
     practice:
     - report
+    - inflected
     - contracted
+    - auxiliary
+    - quotative
     examples:
       matches:
       - 다음 주에 문을 닫는대요.
@@ -1591,14 +1788,30 @@ concept_sets:
       - 공원을 개방한대요.
       - 한대요.
       - 내일부터 문을 닫는대요.
+      - 드디어 박물관이 문을 연대요.
+      - 그분은 아이를 만나고 싶대요.
+      - 누나는 그 책을 산대요.
+      - 그 사람이 먼저 간대요.
+      - 휴일에도 문을 연대요.
       near_misses:
       - 가게가 문을 닫는데요.
       - 가게가 문을 닫아요.
       - 개방해요.
       - 내일 만날까요?
+      - 의자에 등을 기대요.
+      - 이거 우리 집 세면대요.
+      - 제가 쓰던 휴대폰 거치대요.
+      - 집에 있는 세면대요.
+      - 저는 바다가 보이는 전망대요.
+      - 손을 이마에 대요.
+      - 자전거 한 대요.
     explicit_annotation_required: true
-    report: <VERB|ADJ|AUX, lemma_regex=/.+[+](는대|ㄴ대|대)([+])?요/, form_ends=대요>
-    contracted: <VERB|ADJ, form_ends=한대요>
+    report: <VERB|ADJ, lemma_regex=/.+[+]대([+])?요/, form_ends=대요>
+    inflected: <VERB|ADJ, lemma_regex=/.+[+](는대|ㄴ대|[ㅆ았었겠][+]대)([+])?요/, form_ends=대요>
+    contracted: <VERB|ADJ, form_ends=한대요|신대요|는대요|었대요|았대요|했대요|셨대요|겠대요>
+    auxiliary: <AUX, form_regex=/.+대요/>
+    quotative: <VERB|ADJ, form_regex=/.+대요/, lemma_ends=+이+요>
+    dependent: <NOUN|PROPN|PRON|ADV>
   - id: ko-order-short
     text: -으래요/래요
     sense: 다른 사람이 시킨 일을 어간에 으래요나 래요를 붙여 전한다.

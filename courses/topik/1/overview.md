@@ -1,8 +1,8 @@
 # TOPIK Level 1 · A day in Korean
 
-At the welcome desk, someone asks **학생이에요?** You can confirm with **네, 학생이에요.** If you have the wrong badge, try **아니요, 학생이 아니에요. 회사원이에요.** By the end of the level you will be the person behind the desk, asking visitors their names, checking documents and helping them register.
+At the welcome desk, someone asks **학생이에요?** You can confirm with **네, 학생이에요.** If you have the wrong badge, try **아니요, 학생이 아니에요. 회사원이에요.** Later you’ll be able to ask the clerk a question of your own, **사진도 필요합니까?** Do you also need a photo?
 
-Level 1 (1급) is the first of the two grades assessed by TOPIK I. Practise listening and reading in every part of the course. Speaking with a partner and writing short replies give you another way to check what you understood. They are additional course activities. There is no predicted exam score.
+Level 1 (1급) is the first of the two grades assessed by TOPIK I. The exam tests listening and reading. Here you also take part in conversations and write short replies so that you can use what you understand.
 
 ## Start with Hangul
 
@@ -39,56 +39,41 @@ Start each task by reading or listening to the example, then try the short exerc
 
 | Tasks | Start here | Check yourself before moving on |
 |---|---|---|
-| 5–13 | [Meet a classmate](tasks/meet-a-student.yaml) | Correct a mistaken role, choose lunch and move a meeting to a different place. |
-| 14–21 | [Find the right guest](tasks/check-the-guest.yaml) | Say who is coming, who owns a bag and where the missing card is. |
-| 22–31 | [Place an order](tasks/choose-two-items.yaml) | Order two things, limit one quantity and check the total before paying. |
-| 32–43 | [Find a bus stop](tasks/find-a-stop.yaml) | Follow a route with a transfer. Separate the departure point, journey time and place to get off. |
-| 44–49 | [Agree on a day](tasks/set-a-study-day.yaml) | Work out when two people are free and how often they can meet. |
-| 50–56 | [Call from a stop](tasks/call-from-a-stop.yaml) | Ask for repetition, catch a corrected phone number and give the right person a message. |
-| 57–65 | [Compare routines](tasks/compare-morning-routines.yaml) | Say which job to do first, which one is finished and what still needs doing. |
-| 66–76 | [Talk about parents](tasks/share-a-family-photo.yaml) | Describe a family, greet a visitor and adapt the way you speak to a close friend. |
-| 77–82 | [Read a date](tasks/read-a-calendar-date.yaml) | Find the right month and day after a party changes date. |
-| 83–92 | [Read a forecast](tasks/read-the-forecast.yaml) | Explain why a plan changed, describe a symptom and find an open pharmacy. |
-| 93–98 | [Take a lunch break](tasks/take-a-lunch-break.yaml) | Order for two people with different tastes and compare the price per bottle. |
-| 99–105 | [Introduce yourself at work](tasks/introduce-yourself-at-work.yaml) | Answer a receptionist, catch a revised departure time and propose an activity to a group. |
-| 106–118 | [Compare films](tasks/compare-films.yaml) | Choose a screening, ask about a club and discuss something you have read. |
-| 119–132 | [Choose a department](tasks/ask-where-to-shop.yaml) | Compare clothing, rent and fares. Reroute a trip, check on a relative and end a visit politely. |
-| 133–152 | [Discuss a class article](tasks/discuss-a-class-article.yaml) | Combine earlier skills in twenty new situations. The review tasks introduce no new targets. |
+| 5–10 | [Meet a student](tasks/meet-a-student.yaml) | Correct a mistaken role. Ask about a destination, a meeting place and a choice of drink. |
+| 11–17 | [Find out who is coming](tasks/check-the-guest.yaml) | Tell people apart, set a meeting time, trace a lost card and explain where you live. |
+| 18–23 | [Order two things](tasks/choose-two-items.yaml) | Choose the right quantity, check a food restriction and stay within a budget. |
+| 24–31 | [Find a bus stop](tasks/find-a-stop.yaml) | Follow directions, compare fares and travel times, then work out where to change buses. |
+| 32–35 | [Choose a study day](tasks/set-a-study-day.yaml) | Work round a class, agree on a meeting time and say how often you practise. |
+| 36–40 | [Call from a stop](tasks/call-from-a-stop.yaml) | Ask for repetition, catch a corrected number and pass information to two different people. |
+| 41–44 | [Compare morning routines](tasks/compare-morning-routines.yaml) | Explain what happens first, what must wait and why you’ll be late. |
+| 45–47 | [Show a family photo](tasks/share-a-family-photo.yaml) | Speak respectfully about a parent and distinguish a change of job from a future plan. |
+| 48–51 | [Change an outing](tasks/read-the-forecast.yaml) | Give a reason, suggest a different time or place and offer to help with a meal. |
+| 52–55 | [Register for a course](tasks/introduce-yourself-at-work.yaml) | Read formal instructions, volunteer at a meeting, invite peers to study and check a changed date. |
 
 ### Four decisions worth practising
 
 1. **Who is doing what?** **친구가 의사가 됐어요** means a friend became a doctor. The first 가 marks who changed. The second marks the new role. Say it again with **선생님** as the new role.
 2. **Where, when or how often?** In **학교에 가요**, 에 marks the destination. In **학교에서 공부해요**, 에서 marks where the studying happens. Compare **집에서 출발해요**, **집에 있어요**, **아침에 가요** and **하루에 두 번 가요**. Point out the starting place, present location, time and rate.
 3. **Company or a list?** **친구랑 빵을 사요** leaves you with bread. **커피랑 빵을 사요** leaves you with two purchases. Which person would you ask to share the bread?
-4. **A question or directions?** A visitor hears **어디에 가세요?** and says **시청에 가요.** The reply is **오른쪽으로 가세요.** Recognise the respectful question before you act on the instruction.
+4. **A question or directions?** A visitor hears **어디에 가세요?** and says **학교에 가요.** The reply is **오른쪽으로 가세요.** Recognise the respectful question before you act on the instruction.
 
-### Try three final situations
+### Try a new situation
 
-- [At the welcome desk](tasks/staff-a-welcome-desk.yaml), ask for a name and nationality. Offer help when the visitor runs into trouble. Do it again with a different occupation.
-- [On the way to an island](tasks/reroute-an-island-holiday.yaml), identify the cancelled departure. Explain the cause and choose a way to travel without a car.
-- [At the end of a visit](tasks/reciprocate-an-invitation.yaml), agree on a new date and say goodbye. As the host, say **안녕히 가세요** to the person leaving. Exchange roles. The visitor says **안녕히 계세요** to the person staying.
+You and a friend are meeting before class. The class starts at ten, and the trip takes thirty minutes. Your friend wants to meet at the station at half past nine. You would like time for coffee. Suggest a different time, give a reason and agree on a precise meeting point.
 
-A useful check is whether your partner can act on your answer. Ask them to point to the route, write down the date or pick the correct document. If they need another detail, give it in Korean.
+Try the exchange again. This time your friend can only leave home at nine. Is there time for coffee? Ask one more question before deciding. A good answer leaves both of you able to mark the same place and time on a calendar.
 
-## Choose extra vocabulary
+## Optional vocabulary
 
-Each optional pack opens after a task that prepares its language. For example, after task 21, use [Places in Asia](vocab_packs/places-in-asia.yaml) to change the answer to **어느 나라 사람이에요?** You can continue on the main path without doing the packs.
+Pick a pack when you want to say more on a particular subject. Each one uses language you have already met. For example, after task 17, use [Places in Asia](vocab_packs/places-in-asia.yaml) to change your answer to **어느 나라 사람이에요?** After task 18, use [Drinks and desserts](vocab_packs/drinks-and-desserts.yaml) to order a different drink.
 
-| After task | Pack | After task | Pack |
-|---|---|---|---|
-| 21 | [Places in Asia](vocab_packs/places-in-asia.yaml) | 42 | [Seoul landmarks](vocab_packs/seoul-landmarks.yaml) |
-| 53 | [International visitors](vocab_packs/international-visitors.yaml) | 56 | [Local errands](vocab_packs/neighbourhood-errands.yaml) |
-| 57 | [Classroom supplies](vocab_packs/classroom-items.yaml) | 91 | [Body and face](vocab_packs/body-and-face.yaml) |
-| 95 | [Menu favourites](vocab_packs/menu-favourites.yaml) | 96 | [Fruit stall](vocab_packs/fruit-stall.yaml) |
-| 97 | [Drinks and desserts](vocab_packs/drinks-and-desserts.yaml) | 99 | [People in town](vocab_packs/people-in-town.yaml) |
-| 109 | [Sports](vocab_packs/sports-and-training.yaml) | 112 | [Evening activities](vocab_packs/evening-activities.yaml) |
-| 118 | [School events](vocab_packs/plan-a-school-event.yaml) | 120 | [Clothes and accessories](vocab_packs/clothes-and-accessories.yaml) |
-| 121 | [Ski rental](vocab_packs/ski-rental.yaml) | 122 | [Office supplies](vocab_packs/at-the-office-desk.yaml) |
-| 127 | [Repair shop](vocab_packs/at-the-repair-shop.yaml) | 128 | [Length of a trip](vocab_packs/check-the-stay.yaml) |
-| 130 | [Birthday preparations](vocab_packs/birthday-candles.yaml) | 131 | [By the river](vocab_packs/by-the-river.yaml) |
+| After task | Try this pack | Change one detail |
+|---|---|---|
+| 22 | [Ordering a shared meal](vocab_packs/table-orders.yaml) | Ask what two portions cost. |
+| 25 | [Classroom supplies](vocab_packs/classroom-items.yaml) | Name an item you are looking for and ask if it is in your bag. |
+| 31 | [Travel in Korea](vocab_packs/travel-in-korea.yaml) | Ask the journey time to a different destination. |
+| 35 | [Playing a sport](vocab_packs/play-a-sport.yaml) | Ask when a friend can play table tennis. |
+| 46 | [Family terms](vocab_packs/family-terms.yaml) | Introduce an older sibling from a different speaker’s point of view. |
+| 50 | [Body and face](vocab_packs/body-and-face.yaml) | Tell someone which part hurts. |
 
-## Check your progress
-
-Use a fresh exchange to check whether a learner can correct a time or an order. Play the whole exchange before asking for the final detail.
-
-Compare your answer with the [level outcomes](level.yaml). The [six-level progression](../grammar_spine.md) links the grammar to the National Institute of Korean Language’s graded inventory. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes the language abilities expected at each level.
+Use the [level outcomes](level.yaml) to choose a situation to try again. The [six-level progression](../grammar_spine.md) explains the grammar choices. The [Korean standard curriculum](https://www.law.go.kr/행정규칙/한국어표준교육과정) describes language abilities by level.

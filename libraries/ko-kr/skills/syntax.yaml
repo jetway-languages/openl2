@@ -19,6 +19,7 @@ concept_sets:
       - 저는 의사예요.
       near_misses:
       - 학생이 아니에요.
+      - 수업을 끝내요.
     predicate: <VERB|ADJ, form_ends=이에요|예요, form_ends!=아니에요|거예요>
   - id: ko-negative
     text: 이/가 아니에요
@@ -33,6 +34,7 @@ concept_sets:
       - 선생님이 아니에요.
       near_misses:
       - 의사예요.
+      - 오늘은 시간이 없어요.
     word: <NOUN|PROPN|PRON|NUM, lemma_ends=+가|+이>
     predicate: <VERB|ADJ|AUX, form_starts=아니>
   - id: ko-new-role
@@ -122,22 +124,34 @@ concept_sets:
   - id: ko-pointer
     text: 지시 관형사와 명사
     sense: 가까이 있거나 이미 말한 대상을 가리키는 말을 명사 앞에 둔다.
-    pattern: noun -[det|amod|nmod|compound]-> modifier; modifier << noun
+    pattern:
+      any_of:
+      - coordinated -[det|amod|nmod|compound]-> modifier; modifier < coordinated
+      - noun -[det|amod|nmod|compound]-> modifier; modifier << noun
     practice:
     - modifier
     examples:
       matches:
       - 이 사람은 누구예요?
       - 그 가방이에요?
+      - 저 산과 바다를 봐요.
+      - 이 작품과 비슷한 사진이 있나요?
       near_misses:
       - 저는 학생이에요.
       - 누가 와요?
+      - 갈비 이 인분하고 밥 한 그릇 주세요.
+      - 물하고 커피를 마셨어요.
+      - 저, 먼저 가겠습니다.
     noun: <NOUN|PROPN|VERB|ADV>
     modifier: <DET|PRON, surface=이|그|저>
+    coordinated: <CCONJ, lemma_regex=/.+[+](와|과)/>
   - id: ko-short-owner
     text: 명사 앞에서 소유를 나타내는 말
     sense: 명사 앞에서 제나 내로 소유를 나타내거나 우리로 소속을 나타낸다.
-    pattern: noun -[det|amod|nmod|compound]-> modifier; modifier << noun
+    pattern:
+      any_of:
+      - coordinated -[det|amod|nmod|compound]-> modifier; modifier < coordinated
+      - noun -[det|amod|nmod|compound]-> modifier; modifier << noun
     practice:
     - modifier
     examples:
@@ -145,15 +159,24 @@ concept_sets:
       - 제 가방이에요.
       - 그 가방은 제 가방이에요.
       - 오늘은 제 첫 대회예요.
+      - 제 친구와 산책했어요.
+      - 우리 도서관과 협력했어요.
       near_misses:
       - 친구의 가방이에요.
       - 저는 학생이에요.
+      - 우리 같이 가요.
+      - 내가 고른 빵이야.
     noun: <NOUN|PROPN|VERB|ADV>
     modifier: <ADJ|NOUN|PRON|DET, surface=제|내|우리>
+    coordinated: <CCONJ, form_regex=/.+(와|과|하고|나)/>
   - id: ko-which-noun
     text: 의문 관형사와 명사
     sense: 여럿 가운데 어느 것인지, 무슨 종류인지, 몇 개인지 명사 앞에서 묻는다.
-    pattern: noun -[det|amod|nmod|compound]-> modifier; modifier < noun
+    pattern:
+      any_of:
+      - coordinated -[det|amod|nmod|compound]-> modifier; modifier < coordinated
+      - noun -[det]-> modifier; coordinated -[conj]-> noun; modifier < coordinated; coordinated < noun
+      - noun -[det|amod|nmod|compound]-> modifier; modifier << noun
     practice:
     - modifier
     examples:
@@ -161,11 +184,19 @@ concept_sets:
       - 어느 나라 사람이에요?
       - 몇 명이에요?
       - 어떤 곳이 좋아요?
+      - 어느 사람하고 친해요?
+      - 무슨 과일과 채소를 좋아해요?
+      - 어떤 심리적 요인이 있습니까?
+      - 무슨 좋은 일이 있었어요?
       near_misses:
       - 이 사람은 누구예요?
       - 오늘 누가 와요?
+      - 선생님과 이야기하세요.
+      - 어떻게 큰 오해가 생겼어요?
+      - 누구의 새 가방이에요?
     noun: <NOUN|PROPN|VERB|ADV>
     modifier: <DET|ADJ|VERB|NUM, surface=어느|무슨|몇|어떤>
+    coordinated: <CCONJ, form_regex=/.+(와|과|하고|나)/>
   - id: ko-colour-noun
     text: 색 이름과 명사
     sense: 색을 나타내는 명사를 물건 이름 앞에 두어 같은 종류의 물건 가운데 하나를 가려낸다.
@@ -183,43 +214,84 @@ concept_sets:
     noun: <NOUN|PROPN|ADV|VERB>
     colour: <NOUN|VERB|ADJ, form_ends=색>
   - id: ko-attributive
-    text: 성상 관형사와 명사
-    sense: 새, 이런, 사회적처럼 명사 바로 앞에서 모양을 바꾸지 않고 그 성질이나 유형을 알려 주는 말을 쓴다.
+    text: 명사나 수량 표현 앞의 수식어
+    sense: 새 옷, 여러 사람, 약 세 시간처럼 명사나 수량 표현 앞에 형태가 바뀌지 않는 말을 두어 성질이나 범위, 수량을 한정한다.
     pattern:
       any_of:
+      - quantity -[amod|compound|det]-> bound; quantity -[nummod]-> numeral; bound < numeral; numeral < quantity
+      - quantity -[amod|compound|det]-> bound; quantity -[amod|det|compound]-> amount; bound < amount; amount < quantity
+      - numeral -[amod|det|compound]-> bound; bound < numeral
+      - amount -[amod|det|compound]-> bound; bound < amount
+      - figures -[amod|compound|det]-> bound; bound < figures
+      - duration -[amod|compound|det]-> bound; bound < duration
       - noun -[amod]-> property; property < noun
-      - noun -[amod|det]-> pointing; pointing < noun
+      - noun -[amod|det]-> pointing; pointing << noun
       - noun -[amod|det]-> modifier; modifier < noun
+      - recipient -[amod|det]-> pointing; pointing < recipient
     practice:
     - modifier
     - pointing
     - property
+    - bound
     examples:
       matches:
       - 새 안내문을 붙여 주세요.
       - 새 그림을 여기에 붙일까요?
       - 이것은 사회적 문제예요.
       - 경제적 문제가 있어요.
+      - 다른 가방도 있어요?
+      - 다른 사람하고 통화 중입니다.
+      - 다른 연락 수단도 있어요?
+      - 비용은 총 십만 원입니다.
+      - 총 몇 명이 신청했습니까?
+      - 이번 대회에는 총 세 팀이 출전했다.
+      - 약 칠십 명이 왔어요.
+      - 최대 몇 명까지 신청할 수 있어요?
+      - 학생 한 명당 최대 열 권까지 빌릴 수 있습니다.
+      - 단 세 명만 참석했습니다.
       near_misses:
       - 그 안내문을 읽어요.
       - 큰 집이 좋아요.
       - 몇 권 빌려요?
       - 한국에 간 적이 있어요.
+      - 값이 달라요.
+      - 다르게 말할 수 있어요?
+      - 약 먹을 시간이야.
+      - 약 좀 주세요.
+      - 약 봉투를 버리지 마세요.
+      - 총 소리가 났어요.
+      - 단 음식을 좋아해요.
+      - 비용을 최소로 줄입니다.
+      - 올해 최대 관심사입니다.
+      - 이미 다섯 개나 먹었어요.
     explicit_annotation_required: true
     noun: <NOUN|PROPN|ADV|VERB>
-    modifier: <ADJ|DET, lemma_regex=/[^+]+/, surface!=그|이|저|어떤|무슨|어느|몇>
-    pointing: <VERB|ADJ|DET, surface=이런|그런|저런>
+    modifier: <ADJ|DET, lemma_regex=/[^+]+/, surface!=그|이|저|어떤|무슨|어느|몇|약|총|단>
+    pointing: <VERB|ADJ|DET, surface=이런|그런|저런|다른>
     property: <NOUN|ADJ|DET, lemma_ends=+적>
+    recipient: <SCONJ|CCONJ, form_ends=한테|에게|하고|랑|와|과>
+    duration: <NOUN|VERB|ADV, time_reference=duration>
+    quantity: <NOUN|VERB|ADV|SCONJ>
+    bound: <ADJ|DET|NOUN, surface=약|총|단|최소|최대>
+    numeral: <NUM>
+    amount: <NOUN|ADJ|ADV|DET|PRON, form_regex=/몇|네|[일이삼사오육칠팔구십백천만억조]+/>
+    figures: <NOUN|VERB|ADV, form_regex=/[0-9]+.+/>
   - id: ko-noun-modifier
     text: 명사 + 명사
     sense: 명사 또는 기로 명사처럼 만든 말을 다른 명사 앞에 두어 그 종류나 용도를 좁힌다. 뒤의 명사에 조사가 붙을 수 있다.
     pattern:
       any_of:
+      - head -[nmod|compound]-> middle; middle -[compound]-> modifier; modifier < middle; middle < head
       - head -[nmod]-> activity; activity < head
       - head -[nmod|compound]-> modifier; modifier < head
+      - place -[nmod|compound]-> modifier; modifier < place
+      - copula -[nmod|compound]-> modifier; modifier < copula
+      - place -[obl]-> respectful; respectful < place
     practice:
     - modifier
     - activity
+    - respectful
+    - middle
     examples:
       matches:
       - 지금 전화 연결이 안 돼요.
@@ -227,10 +299,32 @@ concept_sets:
       - 듣기 연습을 하고 있어요.
       - 오전에는 읽기 수업이 있어요.
       - 쓰기 연습이 필요해요.
+      - 도서관 직원이에요.
+      - 한국어 책이 있어요.
+      - 회의 초반에 비용을 확인했어요.
+      - 저희는 늘 부모님 댁에 가요.
+      - 사장님 사무실에서 기다리세요.
+      - 겨울 방학 계획을 세웠어요.
+      - 기초 강의 자료를 확인했어요.
+      - 어린이 안전 교육이 필요합니다.
+      - 노인 복지 정책을 연구합니다.
+      - 국제 회의 장소는 어디입니까?
       near_misses:
       - 학생의 책이에요.
       - 집에 가요.
+      - 지금 전화하는 사람은 제 친구예요.
+      - 민수 씨도 와요?
+      - 점심을 먹는 친구예요.
+      - 선생님, 오늘 어디로 가세요?
+      - 부모님하고 산에 가요.
+      - 한국어를 배우는 학생이 왔어요.
+      - 회의가 아직 안 끝났어요.
+      - 친구의 가방이 예뻐요.
     explicit_annotation_required: true
-    head: <NOUN|ADV|VERB>
-    modifier: <NOUN, lemma_regex=/[^+]+/>
+    head: <NOUN, lemma_regex!=/씨([+].*)?/>
+    modifier: <NOUN, lemma_regex=/[^+]+([+]님)?/>
     activity: <VERB|NOUN, lemma_ends=+기>
+    place: <ADV, lemma_regex=/.+[+](에|에서|으로|로)([+].+)?/>
+    copula: <VERB, lemma_regex=/.+[+]이[+].+/>
+    respectful: <NOUN, lemma_ends=+님>
+    middle: <NOUN>

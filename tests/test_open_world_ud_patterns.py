@@ -904,6 +904,30 @@ def test_validate_annotation_passes_strict_closure_without_wrapper_sets():
     assert len(result.dependency_matches) == 5
 
 
+def test_explicit_reading_requires_both_a_selected_span_and_a_matching_dependency():
+    inventory = _wrapper_free_inventory()
+    concept = next(c for skill in inventory.skills for c in skill.concepts if c.authoring_id == "adjective-before-noun")
+    concept.explicit_annotation_required = True
+    ref = ProviderGraph(inventory).resolve_ref("adjective-before-noun")
+    words = "[new](concept:new) [colleague](concept:colleague)"
+    marked = f"[{words}]({ref})"
+    analysis = _ud_sentence("new colleague", [
+        ("new", "new", "ADJ", {}, "amod", 1),
+        ("colleague", "colleague", "NOUN", {}, "root", 1),
+    ])
+
+    implicit = validate_annotation(inventory, words, analysis=analysis)
+    assert not implicit.dependency_matches
+    assert "unmatched_dependency" in {issue.code for issue in implicit.issues}
+    selected = validate_annotation(inventory, marked, analysis=analysis)
+    assert not selected.issues
+    assert [m.concept_ref for m in selected.dependency_matches] == [ref]
+
+    analysis.tokens[0].dependency = "nmod"
+    unsupported = validate_annotation(inventory, marked, analysis=analysis)
+    assert "dependency_pattern_unresolved" in {issue.code for issue in unsupported.issues}
+
+
 def test_word_order_rule_cannot_accidentally_license_verb_conjugation():
     """Finding 1: a word_order rule checking VerbForm=Fin must not grant morphological credit."""
     inventory = CourseInventoryAuthoringSource.model_validate(
