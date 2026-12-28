@@ -1909,15 +1909,16 @@ concept_sets:
     sense: descrever com ficou o estado observado como resultado de uma ação ou mudança
     pattern:
       any_of:
-      - v -[nsubj]-> n; v -[xcomp]-> a; n < v; v < a; a.Gender == n.Gender
-      - a -[cop]-> v; a -[nsubj]-> n; n < v; v < a; a.Gender == n.Gender
-      - v -[nsubj]-> n; v -[xcomp]-> b; n < v; v < b; b.Gender == n.Gender
+      - v -[nsubj]-> n; v -[xcomp]-> a; n << v; v < a; a.Gender == n.Gender
+      - a -[cop]-> v; a -[nsubj]-> n; n << v; v < a; a.Gender == n.Gender
+      - v -[nsubj]-> n; v -[xcomp]-> b; n << v; v < b; b.Gender == n.Gender
     practice:
     - v
     examples:
       matches:
       - A camisa ficou apertada.
       - A calça ficou grande.
+      - A camisa marrom ficou grande.
       near_misses:
       - A camisa está apertada.
       - A calça é grande.
@@ -1927,6 +1928,7 @@ concept_sets:
       - A camisa ficou grandes.
       - O copo ficou quebrada.
       - A casa ficou vazios.
+      - A blusa verde ficou apertado.
     v: <VERB|AUX, lemma=ficar, surface=ficou>
     n: <NOUN|PRON, Number=Sing>
     a: <ADJ, Number=Sing>

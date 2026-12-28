@@ -1168,20 +1168,27 @@ concept_sets:
       any_of:
       - a -[obl|nmod|obj]-> n; n -[case]-> p; a < p; p << n
       - a -[obl]-> p; p -[nmod|advmod]-> n; n -[case]-> d; a < p; p < d; d << n
+      - a -[obl|nmod]-> o; o -[case]-> p; a < p; p < o; p.Number == o.Number; p.Gender == o.Gender
+      - a -[obl|nmod]-> of; of -[case]-> p; a < p; p < of; p.Number == of.Number; p.Gender == of.Gender
     practice:
     - p
     examples:
       matches:
       - O aluguel é igual ao salário.
       - A casa é igual à escola.
+      - O segundo horário é igual ao primeiro?
       near_misses:
       - Os preços são iguais.
       - O preço é parecido com o outro.
       - Ele vai ao banco.
+      - O segundo horário é igual do primeiro.
+      - A sala é igual ao primeira.
     a: <ADJ, lemma=igual>
     p: <ADP|PRON, surface=a|ao|à|aos|às>
     n: <NOUN|PROPN|PRON|ADV>
     d: <ADP, surface=de|do|da|dos|das>
+    o: <ADJ, Gender=Masc, form_from_lemma!=-o:+a|-o:+as>
+    of: <ADJ, Gender=Fem, form_from_lemma!=-o:+o|-o:+os>
   - id: diferente-de
     text: diferente de <referência>
     sense: usar de ou a sua contração com artigo após diferente
@@ -1189,20 +1196,27 @@ concept_sets:
       any_of:
       - a -[obl|nmod|obj]-> n; n -[case]-> p; a < p; p << n
       - a -[obl]-> p; p -[nmod|advmod]-> n; n -[case]-> d; a < p; p < d; d << n
+      - a -[obl|nmod]-> o; o -[case]-> p; a < p; p < o; p.Number == o.Number; p.Gender == o.Gender
+      - a -[obl|nmod]-> of; of -[case]-> p; a < p; p < of; p.Number == of.Number; p.Gender == of.Gender
     practice:
     - p
     examples:
       matches:
       - O preço é diferente do total.
       - A praia é diferente da foto.
+      - O caminho é diferente do primeiro.
       near_misses:
       - A casa é diferente.
       - A casa é igual à escola.
       - É uma foto da praia.
+      - A casa é diferente à outra.
+      - O caminho é diferente da primeiro.
     a: <ADJ, lemma=diferente>
     p: <ADP|PRON, surface=de|do|da|dos|das>
     n: <NOUN|PROPN|PRON|ADV>
     d: <ADP, surface=de|do|da|dos|das>
+    o: <ADJ, Gender=Masc, form_from_lemma!=-o:+a|-o:+as>
+    of: <ADJ, Gender=Fem, form_from_lemma!=-o:+o|-o:+os>
 - name: Escolher entre membros de um conjunto
   kind: skill
   skill:
@@ -1212,25 +1226,37 @@ concept_sets:
   - id: qual-dos
     text: qual dos <nome masculino plural>
     sense: usar dos para apresentar o conjunto masculino plural de onde se escolhe um elemento
-    pattern: q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n
+    pattern:
+      any_of:
+      - q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n
+      - q -[obl|nmod]-> ni; ni -[case]-> p; q < p; p < ni
     practice:
     - p
     examples:
       matches:
       - Qual dos arquivos você quer?
       - Qual dos horários você prefere?
+      - Qual dos ônibus vai ao centro?
+      - Qual dos lápis você quer?
       near_misses:
       - Qual das versões você prefere?
       - Quais dos arquivos você quer?
       - Qual arquivo você quer?
       - Esse é um dos arquivos.
+      - Qual dos horário você prefere?
+      - Qual dos cidades você conhece?
+      - Qual dos país você conhece?
     q: qual
     p: dos
     n: <NOUN, Gender=Masc, Number=Plur>
+    ni: <NOUN, Gender=Masc, lemma_regex=/.*[áâãéêíóôõú].*[iu]s/, form_from_lemma=-s:+s, citation_gender=masc>
   - id: qual-das
     text: qual das <nome feminino plural>
     sense: usar das para apresentar o conjunto feminino plural de onde se escolhe um elemento
-    pattern: q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n
+    pattern:
+      any_of:
+      - q -[obl|nmod]-> n; n -[case]-> p; q < p; p < n
+      - q -[obl|nmod]-> ni; ni -[case]-> p; q < p; p < ni
     practice:
     - p
     examples:
@@ -1245,6 +1271,7 @@ concept_sets:
     q: qual
     p: das
     n: <NOUN, Gender=Fem, Number=Plur>
+    ni: <NOUN, Gender=Fem, lemma_regex=/.*[áâãéêíóôõú].*[iu]s/, form_from_lemma=-s:+s, citation_gender=fem>
 - name: Situar um fato antes ou depois de outro
   kind: skill
   skill:
