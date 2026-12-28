@@ -5635,10 +5635,12 @@ def test_failed_refactor_report_is_bounded_addressable_and_immutable(mcp_server:
         with pytest.raises(ValueError):
             course_design.inspect_refactor_preview(**args, **invalid)
     stored = course_design._REFACTOR_PREVIEW_REPORTS[result["report_id"]]
-    monkeypatch.setattr(course_design, "_context_payload", lambda *args: {"course": "other", "track": TRACK, "level": LEVEL})
-    with pytest.raises(ValueError, match="different course"):
-        course_design.inspect_refactor_preview(**args)
-    monkeypatch.undo()
+    with monkeypatch.context() as wrong_course:
+        wrong_course.setattr(
+            course_design, "_context_payload", lambda *args: {"course": "other", "track": TRACK, "level": LEVEL},
+        )
+        with pytest.raises(ValueError, match="different course"):
+            course_design.inspect_refactor_preview(**args)
     monkeypatch.setattr(course_design, "monotonic", lambda: stored.expires_at + 1)
     with pytest.raises(ValueError, match="expired"):
         course_design.inspect_refactor_preview(**args)
