@@ -808,6 +808,33 @@ def test_portuguese_citation_articles_preserve_lexical_identity():
     assert lexical_citation_head("A Tarde", "pt-br", "proper_noun") is None
 
 
+@pytest.mark.parametrize(("citation", "pos", "lemma", "surface", "upos", "gender", "valid"), [
+    ("meu", "determiner", "meu", "minha", "DET", "Fem", True),
+    ("meu", "determiner", "meu", "minha", "DET", "Masc", False),
+    ("meu", "determiner", "meu", "mea", "DET", "Fem", False),
+    ("meu", "determiner", "seu", "sua", "DET", "Fem", False),
+    ("esse", "determiner", "esse", "essa", "PRON", "Fem", True),
+    ("branco", "adjective", "branco", "branca", "ADJ", "Fem", True),
+    ("branco", "adjective", "branco", "branca", "NOUN", "Fem", False),
+    ("o filho", "noun", "filho", "filha", "NOUN", "Fem", True),
+    ("o prato", "noun", "prato", "prata", "NOUN", "Fem", False),
+    ("dois", "numeral", "dois", "duas", "NUM", None, True),
+    ("dois", "numeral", "dois", "doas", "NUM", None, False),
+])
+def test_portuguese_agreement_requires_lemma_form_and_part_of_speech(citation, pos, lemma, surface, upos, gender, valid):
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "portuguese-forms", "language": "pt-br",
+        "concept_sets": [{"name": "Palavras", "kind": "lexical", "concepts": [
+            {"id": "item", "text": citation, "pos": pos, "sense": "teste",
+             "features": {"noun_class": "person"} if citation == "o filho" else {}},
+        ]}],
+    }).compile()
+    morph = {"Gender": gender, "Number": "Sing"} if gender else {"NumType": "Card"}
+    analysis = _ud_sentence(surface, [(surface, lemma, upos, morph, "root", 0)])
+    result = validate_annotation(inventory, f"[{surface}](concept:item)", analysis=analysis, validation_closure="open")
+    assert (not result.unchecked and not result.issues) == valid
+
+
 @pytest.mark.parametrize(("noun", "adjective", "lemma", "surface", "valid"), [
     ("tarefa", "doméstica", "doméstico", "domésticas", True),
     ("conta", "bancária", "bancário", "bancárias", True),

@@ -889,6 +889,8 @@ concept_sets:
       any_of:
       - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
       - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
     practice:
     - v
     - k
@@ -896,6 +898,7 @@ concept_sets:
       matches:
       - Quero que você volte.
       - Eu quero que você venha.
+      - Quero que vocês cheguem cedo.
       near_misses:
       - Quero que você volta.
       - Espero que você volte.
@@ -905,11 +908,13 @@ concept_sets:
       - Quero que você voltar.
       - Quero que vocês possa vir.
       - Quero que ela possam vir.
+      - Quero que você cheguem cedo.
     v: <VERB, lemma=querer, Mood=Ind, Tense=Pres>
     k: que
-    c: <VERB|AUX, Mood=Sub, Tense=Pres>
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
     s: <PRON|NOUN|PROPN>
     i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
   - id: esperar-que
     text: esperar que <sujeito> <subjuntivo>
     sense: manifestar esperança com esperar e uma oração no presente do subjuntivo
@@ -917,6 +922,8 @@ concept_sets:
       any_of:
       - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
       - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
     practice:
     - v
     - k
@@ -932,9 +939,10 @@ concept_sets:
       - Espero que eles venha.
     v: <VERB, lemma=esperar, Mood=Ind, Tense=Pres>
     k: que
-    c: <VERB|AUX, Mood=Sub, Tense=Pres>
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
     s: <PRON|NOUN|PROPN>
     i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
 - name: Transmitir pedidos e recomendações
   kind: skill
   skill:
@@ -948,6 +956,8 @@ concept_sets:
       any_of:
       - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
       - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
     practice:
     - v
     - k
@@ -955,6 +965,7 @@ concept_sets:
       matches:
       - Peço que você espere.
       - Ele pede que você confirme a inscrição.
+      - Peço que elas venham.
       near_misses:
       - Ele pede um café.
       - Peço para entrar.
@@ -963,9 +974,10 @@ concept_sets:
       - Peço que elas venha.
     v: <VERB, lemma=pedir, Mood=Ind, Tense=Pres>
     k: que
-    c: <VERB|AUX, Mood=Sub, Tense=Pres>
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
     s: <PRON|NOUN|PROPN>
     i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
   - id: sugerir-que
     text: sugerir que <sujeito> <subjuntivo>
     sense: sugerir que uma pessoa ou um grupo realize uma ação, com o presente do subjuntivo
@@ -973,6 +985,8 @@ concept_sets:
       any_of:
       - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
       - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
     practice:
     - v
     - k
@@ -987,13 +1001,17 @@ concept_sets:
       - Ela sugeriu outro horário.
     v: <VERB, lemma=sugerir, Mood=Ind, Tense=Pres>
     k: que
-    c: <VERB|AUX, Mood=Sub, Tense=Pres>
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
     s: <PRON|NOUN|PROPN>
     i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
   - id: recomendar-que
     text: recomendar que <sujeito> <subjuntivo>
     sense: apresentar uma orientação com recomendar que e o presente do subjuntivo
-    pattern: v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+    pattern:
+      any_of:
+      - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
     practice:
     - v
     - k
@@ -1008,8 +1026,9 @@ concept_sets:
       - Peço que ele espere.
     v: <VERB, lemma=recomendar, Mood=Ind, Tense=Pres>
     k: que
-    c: <VERB|AUX, Mood=Sub, Tense=Pres>
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
     s: <PRON|NOUN|PROPN>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
 - name: Expressar possibilidade ou dúvida
   kind: skill
   skill:
@@ -1047,6 +1066,8 @@ concept_sets:
       any_of:
       - v -[ccomp]-> c; c -[mark]-> k; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
       - v -[ccomp]-> c; c -[xcomp]-> i; i -[mark]-> k; c < i; c -[nsubj]-> s; v < k; k << s; s << c; s.Number == c.Number
+      - v -[ccomp]-> p; p -[mark]-> k; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
+      - v -[ccomp]-> p; p -[xcomp]-> i; i -[mark]-> k; p < i; p -[nsubj]-> s; v < k; k << s; s << p; s.Number == p.Number
     practice:
     - v
     - k
@@ -1061,9 +1082,10 @@ concept_sets:
       - Eu duvido disso.
     v: <VERB, lemma=duvidar, Mood=Ind, Tense=Pres>
     k: que
-    c: <VERB|AUX, Mood=Sub, Tense=Pres>
+    c: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Sing, form_ends!=m|mos>
     s: <PRON|NOUN|PROPN>
     i: <VERB, VerbForm=Inf>
+    p: <VERB|AUX, Mood=Sub, Tense=Pres, Number=Plur, form_ends=m|mos>
   - id: talvez-sub
     text: talvez <sujeito> <subjuntivo>
     sense: sinalizar incerteza com talvez antes do sujeito e de uma ação no presente do subjuntivo

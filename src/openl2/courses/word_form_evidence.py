@@ -155,6 +155,34 @@ def spanish_ordinal_evidence(token: AnalysisToken, lemmas: Collection[str], toke
     )
 
 
+def portuguese_agreement_evidence(token: AnalysisToken, pos: str | None, *, person_noun: bool) -> bool:
+    """Check spelling after lemma identity. Agreement with a head is a separate grammar check."""
+    lemma, word = (token.lemma or "").casefold(), token.text.casefold()
+    gender = token.morphology.get("Gender")
+    number = token.morphology.get("Number")
+    if pos == "numeral" and token.pos == "NUM":
+        # Portuguese UD often supplies only NumType on cardinals.
+        if token.morphology.get("NumType") != "Card" or gender == "Masc" or number == "Sing":
+            return False
+        return (lemma == "dois" and word == "duas") or (lemma.endswith("entos") and word == lemma[:-2] + "as")
+    if number not in {"Sing", "Plur"}:
+        return False
+    ending = "s" if number == "Plur" else ""
+    if pos == "noun" and token.pos == "NOUN" and person_noun and gender == "Fem":
+        if lemma.endswith("or"):
+            return word == lemma + "a" + ending
+        return lemma.endswith("o") and word == lemma[:-1] + "a" + ending
+    if pos == "determiner" and (token.pos == "DET" or (token.pos == "PRON" and lemma in {"esse", "este", "aquele"})):
+        feminine = {"meu": "minha", "seu": "sua", "teu": "tua", "esse": "essa", "este": "esta", "aquele": "aquela"}
+    elif pos == "adjective" and token.pos == "ADJ":
+        feminine = {"bom": "boa", "mau": "má"}
+    else:
+        return False
+    if gender == "Fem" and (lemma.endswith("o") or lemma in feminine):
+        return word == feminine.get(lemma, lemma[:-1] + "a") + ending
+    return number == "Plur" and (gender == "Masc" or lemma.endswith("e")) and word == lemma + ending
+
+
 def portuguese_feminine_modifier(
     noun: AnalysisToken, adjective: AnalysisToken, citation: str,
 ) -> bool | None:

@@ -68,6 +68,7 @@ from .word_form_evidence import (
     declension_evidence,
     french_determined_noun,
     italian_cardinal_evidence,
+    portuguese_agreement_evidence,
     portuguese_feminine_modifier,
     portuguese_pronominal_head,
     separable_evidence,
@@ -1206,6 +1207,10 @@ def _validate_annotation(
                                             variant_lemma = japanese_inflection(fact.data, expected_text, pos, following)
                                         if language == "es" and pos == "verb" and expected_text.lower().endswith("se"):
                                             variant_lemma = spanish_pronominal_evidence(fact.data, expected_text, analysis.tokens)
+                                        if language == "pt" and literal_key(fact.lemma_) in alternatives:
+                                            variant_lemma = portuguese_agreement_evidence(
+                                                fact.data, pos, person_noun=concept.features.get("noun_class") == "person",
+                                            )
                                         form_checked = variant_lemma or _has_inflection_evidence(fact.data, alternatives, pos, language)
                                         if not form_checked and language == "es" and pos == "numeral":
                                             form_checked = spanish_ordinal_evidence(fact.data, alternatives, analysis.tokens)
