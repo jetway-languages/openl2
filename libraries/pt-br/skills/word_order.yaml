@@ -106,9 +106,12 @@ concept_sets:
     name: Posicionar o pronome antes de um infinitivo
   concepts:
   - id: vou-me-inf
-    text: eu vou me <verbo pronominal>
-    sense: usar me antes do infinitivo quando eu é o sujeito e a ação envolve a própria pessoa
-    pattern: v -[aux]-> a; v -[obj|expl|iobj]-> m; v -[nsubj]-> s; s < a; a < m; m < v
+    text: vou me <verbo pronominal>
+    sense: usar me entre vou e o infinitivo quando a ação envolve a própria pessoa que fala, com ou sem o pronome eu
+    pattern:
+      any_of:
+      - v -[aux]-> a; v -[obj|expl|iobj]-> m; v -[nsubj]-> s; s < a; a < m; m < v
+      - v -[aux]-> a; v -[obj|expl|iobj]-> m; ! v -[nsubj]-> _; a < m; m < v
     practice:
     - m
     examples:
@@ -117,6 +120,7 @@ concept_sets:
       - Eu vou me levantar cedo.
       - Eu vou me organizar.
       - Eu vou me concentrar.
+      - Vou me inscrever na oficina.
       near_misses:
       - Ela vai se mudar.
       - Ela vai me chamar.
@@ -127,14 +131,20 @@ concept_sets:
       - Ela vai me comprometer.
       - Quero organizar a festa.
       - Ela quer saber se você vai.
+      - Vai me buscar na estação?
+      - Vou mudar a data.
+      - Eu vou se mudar.
     s: eu
     a: vou
     m: me
     v: <VERB, VerbForm=Inf>
   - id: vai-se-inf
-    text: você, ele ou ela vai se <verbo pronominal>
-    sense: usar se antes do infinitivo quando você, ele ou ela realiza uma ação voltada para si
-    pattern: v -[aux]-> a; v -[obj|expl]-> m; v -[nsubj]-> s; s < a; a < m; m < v
+    text: vai se <verbo pronominal>
+    sense: usar se entre vai e o infinitivo quando o sujeito de terceira pessoa do singular realiza uma ação voltada para si
+    pattern:
+      any_of:
+      - v -[aux]-> a; v -[obj|expl]-> m; v -[nsubj]-> s; s < a; a < m; m < v
+      - v -[aux]-> a; v -[obj|expl]-> m; ! v -[nsubj]-> _; a < m; m < v
     practice:
     - m
     examples:
@@ -144,6 +154,7 @@ concept_sets:
       - Ela vai se organizar.
       - Você vai se comprometer?
       - Ele vai se esquecer.
+      - Vai se mudar em dezembro?
       near_misses:
       - Ela vai me ajudar.
       - Ela vai mudar o dia.
@@ -154,6 +165,9 @@ concept_sets:
       - Ela vai me comprometer.
       - Quero organizar a festa.
       - Ela quer saber se você vai.
+      - Vou se mudar em dezembro.
+      - Vai me esperar?
+      - Vai mudar o horário?
     s: <PRON, surface=você|ele|ela>
     a: vai
     m: se

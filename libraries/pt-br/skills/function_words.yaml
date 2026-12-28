@@ -1396,23 +1396,39 @@ concept_sets:
   concepts:
   - id: por-volta-de
     text: por volta de <hora>
-    sense: introduzir a hora aproximada com por volta e a preposição de contraída com o artigo
-    pattern: n -[case]-> p; n -[nmod]-> h; h -[case]-> d; p < n; n < d; d < h
+    sense: introduzir a hora aproximada com por volta e a preposição de, simples ou contraída com o artigo
+    pattern:
+      any_of:
+      - n -[case]-> p; n -[nmod]-> h; h -[case]-> d; p < n; n < d; d < h
+      - n -[case]-> p; n -[nmod]-> t; t -[case]-> d; p < n; n < d; d < t
+      - n -[case]-> p; n -[nmod]-> h; h -[case]-> b; h -[nmod]-> f; f -[case]-> j; p < n; n < b; b < h; h < j; j < f
+      - n -[case]-> p; n -[nmod]-> u; u -[case]-> g; u -[nummod]-> h; p < n; n < g; g < h; h < u
     practice:
     - p
     examples:
       matches:
       - Ela saiu por volta das nove.
       - Chegamos por volta do meio-dia.
+      - A consulta começa por volta de uma da tarde.
+      - O encontro foi por volta de três horas.
       near_misses:
       - A volta das férias foi boa.
       - Ela saiu às nove.
       - Quero uma passagem de volta.
       - Ela saiu por causa da chuva.
+      - Chegaram por volta de vinte alunos.
+      - Trabalhei por volta de dois meses.
+      - Passou por volta da praça.
     n: <NOUN, surface=volta>
     p: por
-    h: <NOUN|NUM>
+    h: <NUM>
     d: <ADP, surface=da|das|do>
+    t: <NOUN, lemma=meio-dia|meia-noite>
+    b: <ADP, surface=de>
+    j: <ADP, surface=da>
+    f: <NOUN, lemma=manhã|tarde|noite|madrugada>
+    u: <NOUN, lemma=hora>
+    g: <ADP, surface=de|das|da>
   - id: cerca-de
     text: cerca de <número> <unidade>
     sense: introduzir com cerca de uma quantidade aproximada antes de uma unidade de medida
