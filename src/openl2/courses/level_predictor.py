@@ -894,12 +894,16 @@ def _portuguese_window_features(
         "pt_tense_range": len(tenses) / max(30, n) ** 0.25,
         "pt_word_range": len(set(words)) / max(1, n) ** 0.65,
         "pt_verb_range": len(lemmas) / max(1, n) ** 0.75,
+        # Distinguish a varied vocabulary from many different short function
+        # words, and repeated subordination from a single complex sentence.
+        "pt_long_word_range": (1 + len({w for w in words if len(w) >= 5})) / (n ** 0.7 + 6),
+        "pt_subordinate_share": (0.5 + sum(s["subord"] > 0 for s in stats)) / (1 + len(stats)),
         # Repetitions of the same coordinated or embedded head count once
         # per window. Regularize short turns more heavily than whole texts.
         "pt_linked_range": len(linked) / (n + 10) ** 0.65,
-        # A long conversation with many very short turns behaves more like
-        # a short excerpt than a single stretch of continuous prose.
-        "pt_effective_span": min(float(n), 12.0 * features["tok_per_sent"]),
+        # One long sentence is still a short excerpt. Terse exchanges also
+        # reach the full-reading model more slowly than continuous prose.
+        "pt_effective_sentences": min(float(len(stats)), 1.5 * features["tok_per_sent"]),
         "pt_sentence_count": float(len(stats)),
         # The full-reading classifier can use document length as evidence.
         # Beyond a page, another sentence should add no further length credit.

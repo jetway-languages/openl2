@@ -1,7 +1,9 @@
 """Fit the Portuguese text model from public, curriculum-tagged readings.
 
 Run PYTHONPATH=src python scripts/train_portuguese_cefr.py --write from the
-repository root with NumPy, Stanza 1.15.1 with Portuguese resources and wordfreq 3.1.1.
+repository root with NumPy, Stanza 1.15.1 and wordfreq 3.1.1. For the shipped
+fit, STANZA_RESOURCES_DIR contained the local_br_9d2f15fe90f9 Portuguese
+package. Changing Stanza weights can change the extracted features.
 Raw material stays in the ignored training cache. The Brazilian B1/B2
 materials are draft readings. The score estimates the level of the written
 material. The top class has B2 training examples only.
@@ -404,7 +406,7 @@ def featurize(documents: list[dict], *, training: bool = False) -> list[dict]:
         if training and not doc.get("calibration_only"):
             # Split by reading, never by excerpt. All windows inherit the split
             # of the complete text, including in the source transfer diagnostic.
-            doc["excerpts"] = excerpt_features(whole, (3, 7))
+            doc["excerpts"] = excerpt_features(whole, (3, 7, 10, 14))
             doc["brief"] = excerpt_features(whole, (2, 3, 4))
             doc["sentence"] = excerpt_features(whole, (1, 2))
         offset += n
@@ -438,8 +440,10 @@ def fit(rows: list[dict]) -> dict:
     for row in train:
         if not row.get("calibration_only"):
             continue
+        # A passage contributes up to three windows of each length. Balance
+        # those windows with independent conversations of both lengths.
+        excerpts.extend([(row["band"], row["features"])] * 3)
         if row["calibration"] == "short":
-            excerpts.append((row["band"], row["features"]))
             turns.append((row["band"], row["features"]))
         elif row["calibration"] == "brief":
             # A full reading supplies up to nine brief windows. Give each
@@ -448,27 +452,29 @@ def fit(rows: list[dict]) -> dict:
             turns.extend([(row["band"], row["features"])] * 5)
         else:
             raise ValueError(f"Unknown calibration set for {row['id']}")
-    short = {"length_feature": "pt_effective_span", "blend_range": [55, 120]}
-    brief = {"length_feature": "pt_sentence_count", "blend_range": [4, 10]}
+    # The longer excerpts overlap the transition to whole documents. Keep
+    # this transition independent of how many tokens a long sentence has.
+    short = {"length_feature": "pt_effective_sentences", "blend_range": [7, 14]}
+    brief = {"length_feature": "pt_sentence_count", "blend_range": [3, 7]}
     # Whole dialogues are a poor proxy for an isolated sentence. Fit on
     # excerpts only, using the grade of their parent reading as a weak label.
     sentence = {"length_feature": "pt_sentence_count", "blend_range": [1, 4]}
-    # The source readings and dialogue curricula differ substantially in
-    # length. Cap this secondary estimate and fade it out for long sentences.
+    # Use conversational calibration for several terse turns. Fade it out
+    # for longer sentences and for isolated lines without dialogue context.
     short_turns = {
         "length_feature": "tok_per_sent", "blend_range": [3, 8],
         "context_feature": "pt_sentence_count", "context_range": [1, 4],
-        "max_weight": 0.55,
     }
-    for variant, names in (("core", CORE), ("zipf", ZIPF)):
-        # Excerpt lengths are chosen by the sampler. Allow the sentence
-        # count to inform only the classifier trained on whole documents.
-        full_names = [*names, "pt_document_sentences"]
+    for variant, base in (("core", CORE), ("zipf", ZIPF)):
+        # Only whole documents have meaningful lengths. Short windows
+        # instead use lexical variety and the spread of subordination.
+        full_names = [*base, "pt_document_sentences"]
+        names = [*base, "pt_long_word_range", "pt_subordinate_share"]
         entry["features_" + variant] = full_names
         entry[variant] = fit_variant(texts, full_names, penalty=3.0)
         for layer in (short, brief, sentence, short_turns):
             layer["features_" + variant] = names
-        short[variant] = fit_variant(excerpts, names, penalty=12.0)
+        short[variant] = fit_variant(excerpts, names, penalty=18.0)
         brief[variant] = fit_variant(brief_samples, names, penalty=4.0)
         sentence[variant] = fit_variant(sentence_samples, names, penalty=3.0)
         short_turns[variant] = fit_variant(turns, names, penalty=6.0)

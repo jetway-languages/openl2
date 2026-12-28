@@ -602,6 +602,13 @@ def test_portuguese_window_uses_distinct_inflections_and_lexical_verbs():
     assert extended.features["pt_sentence_count"] == 40
     assert extended.features["pt_document_sentences"] == 30
     assert extended.windows[0].features["pt_document_sentences"] == 5
+    assert result.windows[0].features["pt_effective_sentences"] == 1
+    assert extended.features["pt_effective_sentences"] == pytest.approx(
+        1.5 * extended.features["tok_per_sent"]
+    )
+    # The same three longer forms recur. More copies should not imply
+    # that the passage draws on a wider vocabulary.
+    assert extended.features["pt_long_word_range"] < result.features["pt_long_word_range"]
 
 
 def test_portuguese_linked_heads_are_counted_once_per_window_without_proper_names():
@@ -628,6 +635,7 @@ def test_portuguese_linked_heads_are_counted_once_per_window_without_proper_name
     )
     assert result.features["pt_linked_range"] == pytest.approx(2 / 20**0.65, abs=1e-4)
     assert result.windows[1].features["pt_linked_range"] == pytest.approx(1 / 16**0.65, abs=1e-4)
+    assert result.features["pt_subordinate_share"] == pytest.approx(2.5 / 3, abs=1e-4)
 
 
 def test_excerpt_calibration_blends_probabilities_before_converting_to_cefr():
