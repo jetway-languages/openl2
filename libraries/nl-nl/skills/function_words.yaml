@@ -4,7 +4,8 @@ concept_sets:
   skill:
     type: function_words
     name: Bepaalde lidwoorden en determinatoren voor naamwoorden
-    description: Plaats Nederlandse bepaalde lidwoorden (de, het) en basisdeterminatoren (enkele, veel) vóór een zelfstandig naamwoord.
+    description: Plaats Nederlandse bepaalde lidwoorden (de, het) en basisdeterminatoren (enkele, veel)
+      vóór een zelfstandig naamwoord.
   concepts:
   - id: nl-definite-article
     sense: bepaald lidwoord of basisdeterminator vóór een zelfstandig naamwoord
@@ -26,7 +27,10 @@ concept_sets:
   skill:
     type: function_words
     name: Een tijdstip met om aangeven
-    description: Kies om om het kloktijdstip van een gebeurtenis te noemen. Gebruik bij hele uren een uurgetal gevolgd door het vaste enkelvoud uur, en bij halve uren of kwartieren vormen zoals half drie of kwart voor drie zonder extra uur. Op bij een kalenderdag en in bij een periode zijn andere tijdrelaties.
+    description: Kies om om het kloktijdstip van een gebeurtenis te noemen. Gebruik bij hele uren een
+      uurgetal gevolgd door het vaste enkelvoud uur, en bij halve uren of kwartieren vormen zoals half
+      drie of kwart voor drie zonder extra uur. Op bij een kalenderdag en in bij een periode zijn andere
+      tijdrelaties.
   concepts:
   - id: om-uur
     text: om <uur> uur
@@ -107,7 +111,8 @@ concept_sets:
   - id: keer-per-dag
     text: <aantal> keer per dag
     sense: zeggen hoe vaak iets op één dag gebeurt of moet gebeuren
-    pattern: keer -[nummod]-> num; keer -[nmod]-> dag; dag -[case]-> per; num << keer; keer << per; per << dag
+    pattern: keer -[nummod]-> num; keer -[nmod]-> dag; dag -[case]-> per; num << keer; keer << per; per
+      << dag
     practice:
     - num
     - keer
@@ -124,20 +129,38 @@ concept_sets:
   skill:
     type: function_words
     name: Een kalenderdag met op aangeven
-    description: Kies op wanneer een gebeurtenis op een genoemde kalenderdag plaatsvindt. De eerste kalenderdatumvorm gebruikt een voorbereid dagnummer met maand; de latere weekdagvorm gebruikt een dagnaam. Om hoort bij een kloktijd en in bij een ruimere periode. Beide voorbereide complementvormen delen deze keuze; ze voegen geen vervoeging of datumvorming toe.
+    description: Kies op wanneer een gebeurtenis op een genoemde kalenderdag plaatsvindt. De eerste kalenderdatumvorm
+      gebruikt een voorbereid dagnummer met maand; de latere weekdagvorm gebruikt een dagnaam. Om hoort
+      bij een kloktijd en in bij een ruimere periode. Beide voorbereide complementvormen delen deze keuze;
+      ze voegen geen vervoeging of datumvorming toe.
   concepts:
   - id: op
     text: op <dag>
     sense: een gebeurtenis aan een bepaalde dag van de week koppelen
     construction: nl.prep-obj
     prep: op
-    obj: maandag/dinsdag/woensdag/donderdag/vrijdag/zaterdag/zondag
+    obj: <NOUN|PROPN, lemma=maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag>
+    examples:
+      matches:
+      - De cursus begint op maandag.
+      - Op vrijdag ben ik vrij.
+      near_misses:
+      - Ik ben jarig op vijf mei.
+      - We wachten op het station.
   - id: on-calendar-date
     text: op <datum>
-    sense: een gebeurtenis op de genoemde kalenderdatum situeren; gebruik de voorbereide combinatie van dagnummer en maand
+    sense: een gebeurtenis op de genoemde kalenderdatum situeren; gebruik de voorbereide combinatie van
+      dagnummer en maand
     construction: nl.prep-obj
     prep: op
-    obj: <NUM|NOUN|PROPN>
+    obj: <NUM|NOUN|PROPN, lemma!=maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|tafel|stoel|station|straat|vloer|bed|bank|trap|brug|hoek|fiets|trein|bus|auto|vliegtuig|kantoor|school|werk|kamer|keuken|winkel|park|huis|museum|restaurant|ziekenhuis>
+    examples:
+      matches:
+      - De afspraak is op vijf mei.
+      - We vertrekken op zestien januari.
+      near_misses:
+      - De winkel is open op maandag.
+      - Het boek ligt op de tafel.
 - name: Een ingrediënt met zonder weglaten
   kind: skill
   skill:
@@ -155,20 +178,31 @@ concept_sets:
   skill:
     type: function_words
     name: Een locatie met bij aangeven
-    description: Kies bij met een plaatsnaam of plaatsaanduiding om de locatie op of vlak bij een herkenningspunt aan te geven. Bij zegt niet vanzelf dat iemand binnen is. De persoonsvorm en het onderwerp worden afzonderlijk gekozen; naar geeft een bestemming aan.
+    description: Kies bij met een plaatsnaam of plaatsaanduiding om de locatie op of vlak bij een herkenningspunt
+      aan te geven. Bij zegt niet vanzelf dat iemand binnen is. De persoonsvorm en het onderwerp worden
+      afzonderlijk gekozen; naar geeft een bestemming aan.
   concepts:
   - id: location-bij
     text: bij <plaats>
     sense: op of vlak bij de genoemde plaats; geen garantie dat iemand binnen is
     construction: nl.prep-obj
     prep: bij
-    obj: <NOUN|PROPN|PRON|NUM|ADV>
+    obj: <NOUN|PROPN|PRON|NUM|ADV, lemma!=koorts|hoofdpijn|buikpijn|keelpijn|hoest|verkoudheid|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december>
+    examples:
+      matches:
+      - We wachten bij het station.
+      - Ik meld mij bij de receptie.
+      near_misses:
+      - Bij koorts moet u bellen.
 - name: Een onbepaalde naamwoordgroep vormen
   kind: skill
   skill:
     type: function_words
     name: Een onbepaalde naamwoordgroep vormen
-    description: Gebruik een voor een onbepaald enkelvoudig telbaar naamwoord. Gebruik geen om een onbepaalde naamwoordgroep te ontkennen, ook bij stofnamen en meervoudige naamwoorden zonder een. Combineer geen niet met de of het. Predicatieve eigenschappen en bepaalde lijdende voorwerpen hebben hun afzonderlijk voorbereide niet-patronen.
+    description: Gebruik een voor een onbepaald enkelvoudig telbaar naamwoord. Gebruik geen om een onbepaalde
+      naamwoordgroep te ontkennen, ook bij stofnamen en meervoudige naamwoorden zonder een. Combineer
+      geen niet met de of het. Predicatieve eigenschappen en bepaalde lijdende voorwerpen hebben hun afzonderlijk
+      voorbereide niet-patronen.
   concepts:
   - id: een-2
     text: een <zelfstandig naamwoord>
@@ -185,14 +219,25 @@ concept_sets:
   skill:
     type: function_words
     name: Een locatie binnen een gebied aangeven
-    description: Kies in om een locatie binnen een gebied zoals een stad, dorp of buurt aan te geven. Behoud het passende lidwoord bij gewone naamwoorden; deze betekenis is niet de bestemming naar een gebied.
+    description: Kies in om een locatie binnen een gebied zoals een stad, dorp of buurt aan te geven.
+      Behoud het passende lidwoord bij gewone naamwoorden; deze betekenis is niet de bestemming naar een
+      gebied.
   concepts:
   - id: in
     text: in <gebied>
     sense: locatie binnen een genoemd gebied of ruimte, zoals een stad, dorp of buurt
     construction: nl.prep-obj
     prep: in
-    obj: <NOUN|PROPN|PRON|NUM|ADV>
+    obj: <NOUN|PROPN|PRON|NUM|ADV, lemma!=januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|tijd|zomer|winter|lente|herfst|vakantie|weekend|ochtend|middag|avond|nacht|maand|week|jaar|seizoen|toekomst|eeuw|minuut|uur|dag|periode>
+    examples:
+      matches:
+      - Ik woon in Amsterdam.
+      - We eten in het restaurant.
+      - De kinderen spelen in het park.
+      near_misses:
+      - Ik ben in januari jarig.
+      - In de winter is het koud.
+      - We zien elkaar in die week.
 - name: Begin en einde van een tijdsbereik
   kind: skill
   skill:
@@ -204,7 +249,8 @@ concept_sets:
     sense: zowel het begin als het einde van een tijdsperiode noemen
     pattern:
       any_of:
-      - t1 -[case]-> van; t2 -[case|cc]-> tot; t1 -[nmod|obl|conj]-> t2; van << t1; t1 << tot; tot << t2
+      - t1 -[case]-> van; t2 -[case|cc]-> tot; t1 -[nmod|obl|conj]-> t2; van << t1; t1 << tot; tot <<
+        t2
       - t1 -[case]-> van; t2 -[case|cc]-> tot; van << t1; t1 << tot; tot << t2
     practice:
     - van
@@ -237,7 +283,13 @@ concept_sets:
   skill:
     type: function_words
     name: Een bezittelijk voornaamwoord voor een naamwoord kiezen
-    description: Kies een bezittelijk voornaamwoord vóór een zelfstandig naamwoord voor de bedoelde eigenaar of persoonlijke relatie; het vervangt het lidwoord. Onderscheid spreker, informele en beleefde aanspreking, genoemde personen en groepen. Je is onbeklemtoond; jouw kan bij één aangesprokene contrast dragen, terwijl jullie de aangesproken groep duidelijk maakt. Bij een groep met de spreker selecteert het bezitsnaamwoord ons voor het-enkelvoud en onze voor de-enkelvoud of meervoud. Hun verwijst hier naar een eerder geïdentificeerde andere groep personen. Persoonsvorm, zelfstandige voornaamwoorden en bijvoeglijke verbuiging worden afzonderlijk gekozen of voorbereid.
+    description: Kies een bezittelijk voornaamwoord vóór een zelfstandig naamwoord voor de bedoelde eigenaar
+      of persoonlijke relatie; het vervangt het lidwoord. Onderscheid spreker, informele en beleefde aanspreking,
+      genoemde personen en groepen. Je is onbeklemtoond; jouw kan bij één aangesprokene contrast dragen,
+      terwijl jullie de aangesproken groep duidelijk maakt. Bij een groep met de spreker selecteert het
+      bezitsnaamwoord ons voor het-enkelvoud en onze voor de-enkelvoud of meervoud. Hun verwijst hier
+      naar een eerder geïdentificeerde andere groep personen. Persoonsvorm, zelfstandige voornaamwoorden
+      en bijvoeglijke verbuiging worden afzonderlijk gekozen of voorbereid.
   concepts:
   - id: mijn
     text: mijn <bezit>
@@ -246,7 +298,8 @@ concept_sets:
     det: mijn
   - id: possessive-je-jouw
     text: je/jouw <bezit>
-    sense: bezit of persoonlijke relatie van één informeel aangesproken persoon; je is onbeklemtoond en jouw kan beklemtoond zijn
+    sense: bezit of persoonlijke relatie van één informeel aangesproken persoon; je is onbeklemtoond en
+      jouw kan beklemtoond zijn
     construction: nl.det-noun
     det: je/jouw
   - id: possessive-uw
@@ -271,17 +324,20 @@ concept_sets:
     det: ons
   - id: possessive-onze
     text: onze <bezit>
-    sense: bezit of persoonlijke relatie van een groep met de spreker vóór een enkelvoudig de-woord of meervoudig naamwoord
+    sense: bezit of persoonlijke relatie van een groep met de spreker vóór een enkelvoudig de-woord of
+      meervoudig naamwoord
     construction: nl.det-noun
     det: onze
   - id: possessive-jullie-je
     text: jullie/je <bezit>
-    sense: bezit of persoonlijke relatie van de informeel aangesproken groep; je is onbeklemtoond bij duidelijke meervoudige verwijzing
+    sense: bezit of persoonlijke relatie van de informeel aangesproken groep; je is onbeklemtoond bij
+      duidelijke meervoudige verwijzing
     construction: nl.det-noun
     det: jullie/je
   - id: possessive-hun
     text: hun <bezit>
-    sense: bezit of persoonlijke relatie van een eerder geïdentificeerde groep personen buiten spreker en aangesproken groep
+    sense: bezit of persoonlijke relatie van een eerder geïdentificeerde groep personen buiten spreker
+      en aangesproken groep
     construction: nl.det-noun
     det: hun
 - name: Persoonlijke onderwerpen kiezen
@@ -298,22 +354,28 @@ concept_sets:
     sense: persoonlijk onderwerp in de derde persoon enkelvoud, verwijzend naar één vrouwelijke persoon
   - id: subject-jij-je
     text: jij/je
-    sense: 'persoonlijk onderwerp in de tweede persoon enkelvoud: de aangesproken persoon; jij is beklemtoond, je meestal onbeklemtoond'
+    sense: 'persoonlijk onderwerp in de tweede persoon enkelvoud: de aangesproken persoon; jij is beklemtoond,
+      je meestal onbeklemtoond'
   - id: subject-wij-we
     text: wij/we
-    sense: 'persoonlijk onderwerp in de eerste persoon meervoud: een groep met de spreker; wij kan beklemtoond zijn, we is onbeklemtoond'
+    sense: 'persoonlijk onderwerp in de eerste persoon meervoud: een groep met de spreker; wij kan beklemtoond
+      zijn, we is onbeklemtoond'
   - id: subject-jullie
     text: jullie
     sense: 'persoonlijk onderwerp in de tweede persoon meervoud: de aangesproken groep'
   - id: subject-zij-ze-meervoud
     text: zij/ze
-    sense: 'persoonlijk onderwerp in de derde persoon meervoud: een andere groep, niet de spreker of de aangesproken groep; zij kan beklemtoond zijn, ze is onbeklemtoond'
+    sense: 'persoonlijk onderwerp in de derde persoon meervoud: een andere groep, niet de spreker of de
+      aangesproken groep; zij kan beklemtoond zijn, ze is onbeklemtoond'
   - id: subject-u
     text: u
-    sense: beleefd persoonlijk onderwerp voor de aangesproken persoon of groep; hier gebruikt tegenover een onbekende volwassene
+    sense: beleefd persoonlijk onderwerp voor de aangesproken persoon of groep; hier gebruikt tegenover
+      een onbekende volwassene
   - id: subject-het
     text: het
-    sense: persoonlijk onderwerp in de derde persoon enkelvoud dat terugverwijst naar de referent van een eerder genoemd onzijdig zelfstandig naamwoord, bijvoorbeeld het vliegtuig of het kind; geen lidwoord of onpersoonlijk onderwerp
+    sense: persoonlijk onderwerp in de derde persoon enkelvoud dat terugverwijst naar de referent van
+      een eerder genoemd onzijdig zelfstandig naamwoord, bijvoorbeeld het vliegtuig of het kind; geen
+      lidwoord of onpersoonlijk onderwerp
   - id: subject-ik
     text: ik
     sense: persoonlijk onderwerp in de eerste persoon enkelvoud; verwijst naar de spreker
@@ -322,7 +384,9 @@ concept_sets:
   skill:
     type: function_words
     name: Een vervoermiddel met met aangeven
-    description: Kies met bij het vervoermiddel waarmee iemand zich verplaatst. Gebruik een passende naamwoordgroep met lidwoord, zoals de trein, de bus of de fiets. Combineer met verschillende voorbereide bewegingswerkwoorden en personen; persoon, werkwoordsvorm en vraagvolgorde horen niet bij dit Concept.
+    description: Kies met bij het vervoermiddel waarmee iemand zich verplaatst. Gebruik een passende naamwoordgroep
+      met lidwoord, zoals de trein, de bus of de fiets. Combineer met verschillende voorbereide bewegingswerkwoorden
+      en personen; persoon, werkwoordsvorm en vraagvolgorde horen niet bij dit Concept.
   concepts:
   - id: met-2
     text: met <vervoermiddel>
@@ -335,51 +399,74 @@ concept_sets:
   skill:
     type: function_words
     name: Een bestemming met naar aangeven
-    description: Geef met naar plus een plaats of plaatsnaam aan waar een beweging naartoe gaat. Kies een passende bestemming; behoud het lidwoord van een plaatsnaamwoord. Deze relatie staat los van persoonsvorm en zinsvolgorde. Met geeft hier het vervoermiddel aan, naar de bestemming.
+    description: Geef met naar plus een plaats of plaatsnaam aan waar een beweging naartoe gaat. Kies
+      een passende bestemming; behoud het lidwoord van een plaatsnaamwoord. Deze relatie staat los van
+      persoonsvorm en zinsvolgorde. Met geeft hier het vervoermiddel aan, naar de bestemming.
   concepts:
   - id: naar
     text: naar <bestemming>
-    sense: richting naar een concrete bestemming, zoals naar het station of naar Amsterdam; geen stilstaande locatie of vervoermiddel
+    sense: richting naar een concrete bestemming, zoals naar het station of naar Amsterdam; geen stilstaande
+      locatie of vervoermiddel
     construction: nl.prep-obj
     prep: naar
-    obj: <NOUN|PROPN|PRON|NUM|ADV>
+    obj: <NOUN|PROPN|PRON|NUM|ADV, lemma!=koorts|hoofdpijn|buikpijn|keelpijn|hoest|verkoudheid|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december>
+    examples:
+      matches:
+      - Ik ga naar Amsterdam.
+      - We lopen naar het station.
+      near_misses:
+      - Ik woon in Amsterdam.
 - name: Persoonlijke voornaamwoorden volgens hun objectrol kiezen
   kind: skill
   skill:
     type: function_words
     name: Persoonlijke voornaamwoorden volgens hun objectrol kiezen
-    description: Kies het persoonlijke voornaamwoord volgens zijn objectrol en de bedoelde persoon, groep of zaak, waaronder persoonlijke lijdende voorwerpen, onzijdig het en de volle groepsvormen hen/hun met het traditionele verzorgde onderscheid tussen direct object, voorzetselobject en ontvanger zonder voorzetsel. Gewoon onbeklemtoond ze blijft een aanvaard alternatief; regionaal en informeel gebruik volgt niet altijd de geschreven hen/hun-regel. Wederkerende vormen en complexe plaatsing staan apart.
+    description: Kies het persoonlijke voornaamwoord volgens zijn objectrol en de bedoelde persoon, groep
+      of zaak, waaronder persoonlijke lijdende voorwerpen, onzijdig het en de volle groepsvormen hen/hun
+      met het traditionele verzorgde onderscheid tussen direct object, voorzetselobject en ontvanger zonder
+      voorzetsel. Gewoon onbeklemtoond ze blijft een aanvaard alternatief; regionaal en informeel gebruik
+      volgt niet altijd de geschreven hen/hun-regel. Wederkerende vormen en complexe plaatsing staan apart.
   concepts:
   - id: object-me-mij
     text: me/mij
-    sense: lijdend voorwerp in de eerste persoon enkelvoud, verwijzend naar de spreker; me is onbeklemtoond en mij kan contrastief beklemtoond zijn
+    sense: lijdend voorwerp in de eerste persoon enkelvoud, verwijzend naar de spreker; me is onbeklemtoond
+      en mij kan contrastief beklemtoond zijn
   - id: object-je-jou
     text: je/jou
-    sense: lijdend voorwerp in de tweede persoon enkelvoud bij informele aanspreking; je is onbeklemtoond en jou kan contrastief beklemtoond zijn; geen onderwerp of bezittelijk voornaamwoord
+    sense: lijdend voorwerp in de tweede persoon enkelvoud bij informele aanspreking; je is onbeklemtoond
+      en jou kan contrastief beklemtoond zijn; geen onderwerp of bezittelijk voornaamwoord
   - id: object-hem
     text: hem
-    sense: lijdend voorwerp in de derde persoon enkelvoud, hier verwijzend naar een eerder genoemde mannelijke persoon
+    sense: lijdend voorwerp in de derde persoon enkelvoud, hier verwijzend naar een eerder genoemde mannelijke
+      persoon
   - id: object-haar
     text: haar
-    sense: lijdend voorwerp in de derde persoon enkelvoud, hier verwijzend naar een eerder genoemde vrouwelijke persoon; geen bezittelijk voornaamwoord
+    sense: lijdend voorwerp in de derde persoon enkelvoud, hier verwijzend naar een eerder genoemde vrouwelijke
+      persoon; geen bezittelijk voornaamwoord
   - id: object-u
     text: u
-    sense: lijdend voorwerp bij beleefde aanspreking van een persoon of groep; geen onderwerp of bezittelijk voornaamwoord
+    sense: lijdend voorwerp bij beleefde aanspreking van een persoon of groep; geen onderwerp of bezittelijk
+      voornaamwoord
   - id: object-ons
     text: ons
-    sense: lijdend voorwerp in de eerste persoon meervoud, verwijzend naar een groep met de spreker; geen bezittelijk voornaamwoord
+    sense: lijdend voorwerp in de eerste persoon meervoud, verwijzend naar een groep met de spreker; geen
+      bezittelijk voornaamwoord
   - id: object-jullie
     text: jullie
-    sense: lijdend voorwerp in de tweede persoon meervoud, verwijzend naar de informeel aangesproken groep; geen onderwerp of bezit
+    sense: lijdend voorwerp in de tweede persoon meervoud, verwijzend naar de informeel aangesproken groep;
+      geen onderwerp of bezit
   - id: object-ze-meervoud
     text: ze
-    sense: onbeklemtoond lijdend voorwerp in de derde persoon meervoud, hier verwijzend naar een eerder geïdentificeerde groep personen buiten spreker en aangesproken groep; geen onderwerp of enkelvoudige verwijzing
+    sense: onbeklemtoond lijdend voorwerp in de derde persoon meervoud, hier verwijzend naar een eerder
+      geïdentificeerde groep personen buiten spreker en aangesproken groep; geen onderwerp of enkelvoudige
+      verwijzing
   - id: object-het-neuter
     text: het
     sense: onbeklemtoond lijdend voorwerp voor een eerder genoemde onzijdige zaak; geen onderwerp of lidwoord
   - id: object-hen-group
     text: hen
-    sense: volle verwijzing naar een groep personen als lijdend voorwerp of na een voorzetsel in verzorgd gebruik
+    sense: volle verwijzing naar een groep personen als lijdend voorwerp of na een voorzetsel in verzorgd
+      gebruik
   - id: recipient-hun-group
     text: hun
     sense: volle verwijzing naar een groep ontvangers zonder voorzetsel in verzorgd gebruik; geen bezit
@@ -388,7 +475,9 @@ concept_sets:
   skill:
     type: function_words
     name: Een predicatieve eigenschap ontkennen
-    description: Plaats niet direct vóór het predicatieve bijvoeglijk naamwoord om die eigenschap of beoordeling te ontkennen. Dit is geen regel voor alle plaatsingen van niet; ontkenning van onbepaalde naamwoordgroepen gebruikt geen.
+    description: Plaats niet direct vóór het predicatieve bijvoeglijk naamwoord om die eigenschap of beoordeling
+      te ontkennen. Dit is geen regel voor alle plaatsingen van niet; ontkenning van onbepaalde naamwoordgroepen
+      gebruikt geen.
   concepts:
   - id: niet-predicate
     text: niet <predicatieve eigenschap>
@@ -406,7 +495,9 @@ concept_sets:
   skill:
     type: function_words
     name: Het bepaalde lidwoord in het meervoud kiezen
-    description: Gebruik de voor een bepaalde meervoudige naamwoordgroep, zowel bij een enkelvoudig de-woord als bij een het-woord. Kies de meervoudsvorm afzonderlijk. Een onbepaalde hoeveelheid zoals twee boeken heeft hier geen bepaald lidwoord; een kan niet voor een meervoud staan.
+    description: Gebruik de voor een bepaalde meervoudige naamwoordgroep, zowel bij een enkelvoudig de-woord
+      als bij een het-woord. Kies de meervoudsvorm afzonderlijk. Een onbepaalde hoeveelheid zoals twee
+      boeken heeft hier geen bepaald lidwoord; een kan niet voor een meervoud staan.
   concepts:
   - id: definite-plural-de
     text: de <meervoudig zelfstandig naamwoord>
@@ -423,7 +514,10 @@ concept_sets:
   skill:
     type: function_words
     name: Een vergelijkingspunt bij een eigenschap verbinden
-    description: Verbind een eigenschap met een genoemde naamwoordgroep als vergelijkingspunt. Kies dan na een vergrotende trap en even met als bij een gelijke mate. Dit is de neutrale standaardkeuze; vergelijkend als na een vergrotende trap komt ook in informele gesproken taal voor. Voornaamwoordkeuze, volledige vergelijkingszinnen en kwantiteitsvergelijkingen vallen buiten dit patroon.
+    description: Verbind een eigenschap met een genoemde naamwoordgroep als vergelijkingspunt. Kies dan
+      na een vergrotende trap en even met als bij een gelijke mate. Dit is de neutrale standaardkeuze;
+      vergelijkend als na een vergrotende trap komt ook in informele gesproken taal voor. Voornaamwoordkeuze,
+      volledige vergelijkingszinnen en kwantiteitsvergelijkingen vallen buiten dit patroon.
   concepts:
   - id: comparison-dan-noun
     text: dan <vergelijkingspunt>
@@ -461,7 +555,11 @@ concept_sets:
   skill:
     type: function_words
     name: Een naamwoord aanwijzen met deze dit die of dat
-    description: Kies vóór een genoemd zelfstandig naamwoord deze of dit voor iets dichtbij, en die of dat voor iets verder weg in een concrete aanwijscontext. Deze en die horen bij enkelvoudige de-woorden en alle meervouden; dit en dat bij enkelvoudige het-woorden. Het aanwijzende woord vervangt het lidwoord. Zelfstandig gebruik, tekstverwijzing, betrekkelijke voornaamwoorden en bijvoeglijke verbuiging worden afzonderlijk voorbereid.
+    description: Kies vóór een genoemd zelfstandig naamwoord deze of dit voor iets dichtbij, en die of
+      dat voor iets verder weg in een concrete aanwijscontext. Deze en die horen bij enkelvoudige de-woorden
+      en alle meervouden; dit en dat bij enkelvoudige het-woorden. Het aanwijzende woord vervangt het
+      lidwoord. Zelfstandig gebruik, tekstverwijzing, betrekkelijke voornaamwoorden en bijvoeglijke verbuiging
+      worden afzonderlijk voorbereid.
   concepts:
   - id: demonstrative-deze-noun
     text: deze <zelfstandig naamwoord>
@@ -488,20 +586,34 @@ concept_sets:
   skill:
     type: function_words
     name: Een periode met in aangeven
-    description: Kies in vóór een periode waarbinnen iets plaatsvindt, zoals een maand of vrije tijd. Behoud een voorbereide bezitsbepaling bij de naamwoordgroep. Gebruik op bij één kalenderdag en om bij een kloktijd; de werkwoordsvorm en hoofdzinvolgorde worden apart gekozen.
+    description: Kies in vóór een periode waarbinnen iets plaatsvindt, zoals een maand of vrije tijd.
+      Behoud een voorbereide bezitsbepaling bij de naamwoordgroep. Gebruik op bij één kalenderdag en om
+      bij een kloktijd; de werkwoordsvorm en hoofdzinvolgorde worden apart gekozen.
   concepts:
   - id: in-time-period
     text: in <periode>
-    sense: binnen een genoemde tijdsruimte, zoals een maand of vrije tijd, zonder een precies moment vast te leggen
+    sense: binnen een genoemde tijdsruimte, zoals een maand of vrije tijd, zonder een precies moment vast
+      te leggen
     construction: nl.prep-obj
     prep: in
-    obj: <NOUN|PROPN|PRON|NUM|ADV>
+    obj: <NOUN|PROPN, lemma=januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|tijd|zomer|winter|lente|herfst|vakantie|weekend|ochtend|middag|avond|nacht|maand|week|jaar|seizoen|toekomst|eeuw|minuut|uur|dag|periode>
+    examples:
+      matches:
+      - In januari is het koud.
+      - Ik lees graag in mijn vrije tijd.
+      - In die week heb ik vakantie.
+      near_misses:
+      - Ik woon in Amsterdam.
+      - We eten in het restaurant.
+      - Hij zit in de trein.
 - name: Het als onpersoonlijk weeronderwerp gebruiken
   kind: skill
   skill:
     type: function_words
     name: Het als onpersoonlijk weeronderwerp gebruiken
-    description: Kies het als vast niet-verwijzend onderwerp bij weerwerkwoorden en weersbeschrijvingen zoals regenen of koud zijn. Het benoemt geen persoon of zaak en is geen lidwoord. Andere onpersoonlijke of voorlopige onderwerpen vallen buiten dit patroon.
+    description: Kies het als vast niet-verwijzend onderwerp bij weerwerkwoorden en weersbeschrijvingen
+      zoals regenen of koud zijn. Het benoemt geen persoon of zaak en is geen lidwoord. Andere onpersoonlijke
+      of voorlopige onderwerpen vallen buiten dit patroon.
   concepts:
   - id: weather-impersonal-het
     text: het
@@ -516,7 +628,9 @@ concept_sets:
   skill:
     type: function_words
     name: Met er naar een genoemde plaats verwijzen
-    description: Gebruik onbeklemtoond er in een voorbereide eenvoudige hoofdzin voor een al genoemde plaats. Het verwijst niet naar een voorwerp of een hoeveelheid. Plaatsing na de persoonsvorm wordt expliciet voorbereid; geen opeenstapeling van er-functies.
+    description: Gebruik onbeklemtoond er in een voorbereide eenvoudige hoofdzin voor een al genoemde
+      plaats. Het verwijst niet naar een voorwerp of een hoeveelheid. Plaatsing na de persoonsvorm wordt
+      expliciet voorbereid; geen opeenstapeling van er-functies.
   concepts:
   - id: locative-er
     text: er
@@ -531,7 +645,9 @@ concept_sets:
   skill:
     type: function_words
     name: Een genoemd aantal met kwantitatief er uitdrukken
-    description: Verwijs met er en een positief geheel aantal terug naar eerder genoemde telbare zaken. Behoud het passende getal en laat de herhaalde naamwoordgroep weg. Hoeveelheden van ongetelde stoffen vallen buiten dit patroon.
+    description: Verwijs met er en een positief geheel aantal terug naar eerder genoemde telbare zaken.
+      Behoud het passende getal en laat de herhaalde naamwoordgroep weg. Hoeveelheden van ongetelde stoffen
+      vallen buiten dit patroon.
   concepts:
   - id: quantitative-er
     text: er <aantal>
@@ -554,20 +670,32 @@ concept_sets:
   skill:
     type: function_words
     name: Een gebruikt middel met met verbinden
-    description: Noem met en een niet-menselijke zaak als gebruikt middel of betaalmiddel; onderscheid dit van menselijke begeleiding.
+    description: Noem met en een niet-menselijke zaak als gebruikt middel of betaalmiddel; onderscheid
+      dit van menselijke begeleiding.
   concepts:
   - id: instrumental-met
     text: met <middel>
     sense: een niet-menselijk middel waarmee een handeling wordt uitgevoerd
     construction: nl.prep-obj
     prep: met
-    obj: <NOUN|PROPN|PRON|NUM|ADV>
+    obj: <NOUN|PRON|NUM|ADV, lemma!=trein|bus|fiets|auto|tram|metro|vliegtuig|boot|ambulance|moeder|vader|broer|zus|zoon|dochter|kind|partner|docent|student|kok|verpleegkundige|ontvanger|vriend|vriendin|collega|baas|politie|brandweer>
+    examples:
+      matches:
+      - Ik betaal met de pinpas.
+      - Zij snijdt het brood met een mes.
+      near_misses:
+      - Ik ga met de trein.
+      - Hallo, met Thomas.
+      - Ik praat met mijn moeder.
 - name: Met er en een voorzetsel naar een genoemde zaak verwijzen
   kind: skill
   skill:
     type: function_words
     name: Met er en een voorzetsel naar een genoemde zaak verwijzen
-    description: 'Kies bij een genoemde niet-menselijke zaak het voorzetselbijwoord dat de voorbereide relatie behoudt: op bij wachten, over bij praten, met wordt mee. Het kan aaneengeschreven worden of in een afzonderlijk voorbereide woordvolgorde gesplitst staan. Geen menselijke wie-verwijzing of gestapelde er-functies.'
+    description: 'Kies bij een genoemde niet-menselijke zaak het voorzetselbijwoord dat de voorbereide
+      relatie behoudt: op bij wachten, over bij praten, met wordt mee. Het kan aaneengeschreven worden
+      of in een afzonderlijk voorbereide woordvolgorde gesplitst staan. Geen menselijke wie-verwijzing
+      of gestapelde er-functies.'
   concepts:
   - id: pronominal-erop
     text: erop
@@ -592,20 +720,31 @@ concept_sets:
   skill:
     type: function_words
     name: Een ontvanger met aan noemen
-    description: Verbind aan met de persoon of groep die iets ontvangt bij geven. Onderscheid ontvanger van gegeven zaak en van plaats; gebruik bekende namen en voorbereide objectvormen.
+    description: Verbind aan met de persoon of groep die iets ontvangt bij geven. Onderscheid ontvanger
+      van gegeven zaak en van plaats; gebruik bekende namen en voorbereide objectvormen.
   concepts:
   - id: recipient-aan
     text: aan <ontvanger>
     sense: de ontvanger van een overdracht aangeven
     construction: nl.prep-obj
     prep: aan
-    obj: <NOUN|PROPN|PRON|NUM|ADV>
+    obj: <NOUN|PROPN|PRON, lemma!=stoel|tafel|muur|deur|raam|station|park|straat|huis|winkel|gebouw|receptie|trap|brug|hoek>
+    examples:
+      matches:
+      - Ik geef het boek aan Anna.
+      - Zij geeft het bericht aan de docent.
+      near_misses:
+      - De tas hangt aan de stoel.
+      - We zijn aan het station.
 - name: Een wederkerend voornaamwoord bij het onderwerp kiezen
   kind: skill
   skill:
     type: function_words
     name: Een wederkerend voornaamwoord bij het onderwerp kiezen
-    description: Kies het wederkerende voornaamwoord dat in de geselecteerde vergissen- of meldenzin naar hetzelfde onderwerp verwijst. Houd eerste en tweede persoon, enkelvoud en meervoud, derde persoon en beleefde aanspreking afzonderlijk. Me/mij en beleefd u/zich zijn contextuele vormalternatieven. Geen gewone objectidentiteit of wederkerige elkaar.
+    description: Kies het wederkerende voornaamwoord dat in de geselecteerde vergissen- of meldenzin naar
+      hetzelfde onderwerp verwijst. Houd eerste en tweede persoon, enkelvoud en meervoud, derde persoon
+      en beleefde aanspreking afzonderlijk. Me/mij en beleefd u/zich zijn contextuele vormalternatieven.
+      Geen gewone objectidentiteit of wederkerige elkaar.
   concepts:
   - id: reflexive-ik
     text: me/mij
@@ -630,7 +769,9 @@ concept_sets:
   skill:
     type: function_words
     name: Een verkeerd tijdstip met niet afwijzen
-    description: Plaats contrastief niet vóór een genoemd verkeerd tijdstip nadat het juiste tijdstip is gegeven, zoals bij om plus een kloktijd. Dit is afwijzing van één zinsdeel, geen algemene regel voor alle negatieposities.
+    description: Plaats contrastief niet vóór een genoemd verkeerd tijdstip nadat het juiste tijdstip
+      is gegeven, zoals bij om plus een kloktijd. Dit is afwijzing van één zinsdeel, geen algemene regel
+      voor alle negatieposities.
   concepts:
   - id: contrastive-time-niet
     text: niet <tijdsbepaling>
@@ -648,7 +789,8 @@ concept_sets:
   skill:
     type: function_words
     name: Een tijd na een heel uur aangeven
-    description: Gebruik na voor een tijd die later ligt dan het genoemde uur. Het precieze tijdstip blijft open.
+    description: Gebruik na voor een tijd die later ligt dan het genoemde uur. Het precieze tijdstip blijft
+      open.
   concepts:
   - id: na-uur
     text: na <uur> uur
@@ -669,14 +811,21 @@ concept_sets:
   skill:
     type: function_words
     name: Twee plaatsen naast elkaar aanduiden
-    description: Gebruik naast voor een plaats direct aan de ene of de andere kant van de genoemde plek. Bij is minder precies.
+    description: Gebruik naast voor een plaats direct aan de ene of de andere kant van de genoemde plek.
+      Bij is minder precies.
   concepts:
   - id: location-naast
     text: naast <plaats>
     sense: direct aan de linker- of rechterkant van een plaats
     construction: nl.prep-obj
     prep: naast
-    obj: <NOUN|PROPN>
+    obj: <NOUN|PROPN, lemma!=koorts|hoofdpijn|buikpijn|keelpijn|hoest|verkoudheid|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december>
+    examples:
+      matches:
+      - De lift is naast de trap.
+      - Het hotel ligt naast het station.
+      near_misses:
+      - De winkel is bij het park.
 - name: Twee namen met en verbinden
   kind: skill
   skill:
