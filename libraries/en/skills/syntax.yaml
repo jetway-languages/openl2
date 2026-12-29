@@ -987,7 +987,7 @@ concept_sets:
     pattern:
       any_of:
       - verb -[aux]-> have_aux; verb -[obl]-> dur; dur -[case]-> for_prep; for_prep << dur
-      - verb -[aux]-> have_aux; verb -[obl]-> core_dur; core_dur -[case]-> for_prep; for_prep << core_dur
+      - verb -[aux]-> have_aux; verb -[obl]-> core_dur; core_dur -[case]-> for_prep; for_prep << core_dur; ! verb -[obl]-> <NOUN, noun_class=time_unit>
     practice:
     - have_aux
     - verb
@@ -999,13 +999,15 @@ concept_sets:
     verb: <VERB, VerbForm=Part, Tense=Past>
     for_prep: for
     dur: <NOUN, noun_class=time_unit>
-    core_dur: <NOUN, lemma=second|minute|hour|day|week|month|year>
+    core_dur: <NOUN, lemma=second|minute|hour|day|week|month|year|while|age>
     examples:
       matches:
       - I have lived here for three years.
       - She has worked there for two weeks.
+      - I have waited for a while.
       near_misses:
       - I have bought a gift for my friend.
+      - I have booked for noon.
   - id: starting-point-since
     text: have/has <past participle> since <point in time>
     sense: state the starting point of an action or state continuing up to now
