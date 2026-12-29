@@ -136,6 +136,7 @@ class LibrarySkillConceptInput(BaseModel):
     practice: list[str] | None = None
     slots: dict[str, str] | None = None
     examples: dict[str, list[str]] | None = None
+    specializes: list[str] | None = None
     coverage_anchors: tuple[str, ...] = ()
     explicit_annotation_required: bool = False
 
@@ -161,6 +162,7 @@ class UpsertLibraryConceptOp(BaseModel):
     practice: list[str] | None = None
     slots: dict[str, str] | None = None
     examples: dict[str, list[str]] | None = None
+    specializes: list[str] | None = None
     coverage_anchors: tuple[str, ...] = ()
     explicit_annotation_required: bool = False
     concept_set: str | None = None
@@ -494,6 +496,8 @@ def _concept_dict_from_upsert(op: UpsertLibraryConceptOp, *, omit_kind: bool) ->
         entry["slots"] = dict(op.slots)
     if op.examples:
         entry["examples"] = dict(op.examples)
+    if op.specializes:
+        entry["specializes"] = list(dict.fromkeys(op.specializes))
     if op.coverage_anchors:
         entry["coverage_anchors"] = list(op.coverage_anchors)
     if op.explicit_annotation_required:
@@ -526,6 +530,8 @@ def _skill_concept_dict(item: LibrarySkillConceptInput) -> dict[str, Any]:
         entry["slots"] = dict(item.slots)
     if item.examples:
         entry["examples"] = dict(item.examples)
+    if item.specializes:
+        entry["specializes"] = list(dict.fromkeys(item.specializes))
     if item.coverage_anchors:
         entry["coverage_anchors"] = list(item.coverage_anchors)
     if item.explicit_annotation_required:
@@ -964,10 +970,13 @@ def apply_library_concepts(
 
             elif isinstance(op, UpsertLibraryConceptOp):
                 existing = find_concept_location(op.id.strip())
-                if existing is not None and op.aliases is None:
+                if existing is not None:
                     rel, group_idx, concept_idx = existing
                     previous = docs[rel]["concept_sets"][group_idx]["concepts"][concept_idx]
-                    op = op.model_copy(update={"aliases": previous.get("aliases")})
+                    op = op.model_copy(update={
+                        key: previous[key] for key in ("aliases", "specializes")
+                        if getattr(op, key) is None and key in previous
+                    })
                 if existing is not None and op.shard is None and op.concept_set is None:
                     rel, group_idx, concept_idx = existing
                     group = docs[rel]["concept_sets"][group_idx]
@@ -1077,6 +1086,8 @@ def apply_library_concepts(
                         index = index_by_id[new_item["id"]]
                         if item.aliases is None and merged_concepts[index].get("aliases"):
                             new_item["aliases"] = merged_concepts[index]["aliases"]
+                        if item.specializes is None and merged_concepts[index].get("specializes"):
+                            new_item["specializes"] = merged_concepts[index]["specializes"]
                         merged_concepts[index] = new_item
                     else:
                         index_by_id[new_item["id"]] = len(merged_concepts)

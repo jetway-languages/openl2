@@ -1249,9 +1249,30 @@ def test_library_specialization_survives_rename_and_merge(tmp_path):
         _, source = load_library(workspace.library_dir)
         return next(c.specializes for s in source.compile().skills for c in s.concepts if c.key == "accusative")
 
+    course = workspace.courses_root / "cefr" / "de"
+    (course / "a1").mkdir(parents=True)
+    (course / "course.yaml").write_text("uses_library: de@^1.0\n")
+    overlays = [base / "local_concepts.yaml" for base in (course, course / "a1")]
+    for index, path in enumerate(overlays):
+        path.write_text(yaml.safe_dump({
+            "concept_sets": [{
+                "name": f"Local {index}", "kind": "skill",
+                "skill": {"name": f"Local {index}", "type": "syntax"},
+                "concepts": [{
+                    "id": f"local-{index}", "sense": "Pronomen", "specializes": ["verb-obj"],
+                    "pattern": "v -[obj]-> n", "v": "<VERB>", "n": "<PRON>", "practice": ["n"],
+                }],
+            }],
+        }))
+
+    def overlay_parents():
+        return [yaml.safe_load(p.read_text())["concept_sets"][0]["concepts"][0]["specializes"] for p in overlays]
+
     workspace.apply(operation)
     assert parents() == ("verb-obj",)
     workspace.apply(RenameLibraryConceptOp(old_id="verb-obj", new_id="verb-object"))
     assert parents() == ("verb-object",)
+    assert overlay_parents() == [["verb-object"], ["verb-object"]]
     workspace.apply(MergeLibraryConceptsOp(source_id="verb-object", target_id="object"))
     assert parents() == ("object",)
+    assert overlay_parents() == [["object"], ["object"]]

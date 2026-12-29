@@ -30,11 +30,35 @@ lessons:
   - type: utterance
     id: E03
     text: У меня болит горло с утра.
-    annotated_text: У меня болит [горло](concept:lex-gorlo) с утра.
+    annotated_text: У меня [болит](concept:lex-bolet-v) [горло](concept:lex-gorlo) с утра.
   - type: utterance
     id: E04
     text: Здесь есть врач?
     annotated_text: '[Здесь](concept:lex-zdes) есть [врач](concept:lex-vrach)?'
+  - type: utterance
+    id: E05
+    text: У вас болит горло?
+    annotated_text: У вас [болит](concept:lex-bolet-v) [горло](concept:lex-gorlo)?
+  - type: utterance
+    id: E06
+    text: Да, особенно утром.
+    annotated_text: '[Да](concept:lex-da), особенно [утром](concept:lex-utrom).'
+  - type: utterance
+    id: E07
+    text: Врач далеко отсюда?
+    annotated_text: '[Врач](concept:lex-vrach) [далеко](concept:lex-daleko) отсюда?'
+  - type: utterance
+    id: E08
+    text: Врач сегодня принимает?
+    annotated_text: '[Врач](concept:lex-vrach) [сегодня](concept:lex-segodnya) принимает?'
+  - type: utterance
+    id: E09
+    text: Где кабинет врача?
+    annotated_text: '[Где](concept:lex-gde) кабинет [врача](concept:lex-vrach)?'
+  - type: utterance
+    id: E10
+    text: Можно к врачу сейчас?
+    annotated_text: '[Можно](concept:lex-mozhno) к [врачу](concept:lex-vrach) [сейчас](concept:lex-sejchas)?'
 - type: role_play
   modalities:
   - listening_speaking
@@ -45,7 +69,7 @@ lessons:
     character_role: pharmacist
     partner_instructions: Ask about the symptom. Offer to help find someone nearby.
     opening_question: Что у вас болит?
-    annotated_text: Что у вас болит?
+    annotated_text: Что у вас [болит](concept:lex-bolet-v)?
     goals:
     - Describe the symptom
     - Ask for help
@@ -55,25 +79,29 @@ lessons:
       turns:
       - role: interlocutor
         text: Что у вас болит?
-        annotated_text: Что у вас болит?
+        annotated_text: Что у вас [болит](concept:lex-bolet-v)?
         concept_occurrences: []
       - role: learner
-        expect: Горло.
-        expect_annotated_text: '[Горло](concept:lex-gorlo).'
+        expect: У меня болит горло.
+        expect_annotated_text: У меня [болит](concept:lex-bolet-v) [горло](concept:lex-gorlo).
         concept_occurrences: []
         achieved_goals:
         - Describe the symptom
       - role: interlocutor
-        text: Вам нужна помощь?
-        annotated_text: Вам [нужна](concept:lex-nuzhnyj) помощь?
+        text: Давно?
+        annotated_text: Давно?
         concept_occurrences: []
       - role: learner
-        expect: Да, здесь есть врач?
-        expect_annotated_text: '[Да](concept:lex-da), [здесь](concept:lex-zdes) есть [врач](concept:lex-vrach)?'
+        expect: С утра. Подскажите, где здесь врач?
+        expect_annotated_text: С утра. Подскажите, [где](concept:lex-gde) [здесь](concept:lex-zdes) [врач](concept:lex-vrach)?
         concept_occurrences: []
         achieved_goals:
         - Ask for help
       - role: interlocutor
-        text: Да, врач в соседнем кабинете.
-        annotated_text: '[Да](concept:lex-da), [врач](concept:lex-vrach) в соседнем кабинете.'
+        text: В поликлинике напротив.
+        annotated_text: В поликлинике напротив.
+        concept_occurrences: []
+      - role: learner
+        expect: Спасибо за помощь!
+        expect_annotated_text: '[Спасибо за помощь](concept:say-spasibo-za-pomoshch)!'
         concept_occurrences: []

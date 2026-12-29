@@ -107,6 +107,7 @@ class UpdateLibraryConceptOp(BaseModel):
     practice: list[str] | None = None
     slots: dict[str, str] | None = None
     examples: dict[str, list[str]] | None = None
+    specializes: list[str] | None = None
 
 
 LibraryOperation = Annotated[
@@ -176,25 +177,7 @@ def _collapse_self_nested(text: str, concept_id: str) -> str:
 
 def _discover_dependent_courses(courses_root: Path, language: str) -> list[Path]:
     """Return all course directories under ``courses_root`` whose ``course.yaml`` declares ``uses_library`` for ``language``."""
-    if not courses_root.is_dir():
-        return []
     found: list[Path] = []
-    for course_yaml in sorted(courses_root.rglob("course.yaml")):
-        raw = load_yaml(course_yaml)
-        if not isinstance(raw, dict):
-            continue
-        spec = raw.get("uses_library")
-        if not isinstance(spec, str) or not spec.strip():
-            continue
-        spec_lang, _ = parse_library_spec(spec)
-        if spec_lang == language:
-            found.append(course_yaml.parent)
-    return found
-
-
-def _dependent_overlays(courses_root: Path, language: str) -> list[Path]:
-    """Include level overlays and explicit tracks, respecting track-specific libraries."""
-    overlays: list[Path] = []
     for manifest in sorted(courses_root.rglob("course.yaml")):
         root = manifest.parent
         metadata = load_course_metadata(root)
@@ -202,8 +185,8 @@ def _dependent_overlays(courses_root: Path, language: str) -> list[Path]:
             spec = metadata.uses_library_for_track(track)
             if spec and parse_library_spec(spec)[0] == language:
                 track_root = root / track if metadata.track_axis == EXPLICIT_AXIS else root
-                overlays.extend(_local_concept_paths(track_root))
-    return overlays
+                found.append(track_root)
+    return found
 
 
 def _rewrite_specializations(concept: dict, old: str, new: str) -> bool:
@@ -340,7 +323,7 @@ class LibraryWorkspace:
         shard = directory / f"{op.name}.yaml"
         if shard.exists():
             raise FileExistsError(shard)
-        overlays = _dependent_overlays(self.courses_root, self.manifest.language)
+        overlays = [path for root in self.dependent_courses for path in _local_concept_paths(root)]
         paths = (*library_concept_files(self.library_dir), *overlays)
         reserved = {normalize_identity_part(key) for key in self._inventory_ids(paths, include_aliases=True)}
         for group in op.concept_sets:
@@ -587,6 +570,12 @@ class LibraryWorkspace:
                             else:
                                 c.pop("slots", None)
                             modified = True
+                        if op.specializes is not None:
+                            if op.specializes:
+                                c["specializes"] = list(dict.fromkeys(op.specializes))
+                            else:
+                                c.pop("specializes", None)
+                            modified = True
                         if op.examples is not None:
                             if op.examples:
                                 c["examples"] = dict(op.examples)
@@ -610,6 +599,18 @@ class LibraryWorkspace:
         merge: bool,
         warnings: list[str],
     ) -> None:
+        for overlay in _local_concept_paths(course_dir):
+            data = load_yaml(overlay) or {}
+            modified = False
+            for group in data.get("concept_sets") or []:
+                for concept in group.get("concepts") or []:
+                    if isinstance(concept, dict) and _rewrite_specializations(concept, old_id, new_id):
+                        modified = True
+            if modified:
+                _dump_yaml(overlay, data)
+                changed_files.append(str(overlay))
+                updated_courses.add(str(course_dir))
+
         # Also rewrite course-root files (e.g. local_concepts.yaml, inventory.yaml) for multi-level courses.
         for root_file in (course_dir / "local_concepts.yaml", course_dir / "inventory.yaml"):
             if root_file.is_file():

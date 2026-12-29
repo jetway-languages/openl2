@@ -341,9 +341,13 @@ concept_sets:
   - id: elapsed
     text: <несовершенный вид> <интервал>
     sense: длительность без указания результата
-    pattern: v -[obl:tmod|obl|obj]-> n; v << n; ! n -[case]-> _; ! n -[advmod]-> <ADV, surface=назад>
+    pattern:
+      any_of:
+      - v -[obl:tmod|obl]-> n; v << n; ! n -[case]-> _; ! n -[advmod]-> <ADV, surface=назад>
+      - activity -[obj]-> n; activity << n; ! n -[case]-> _; ! n -[advmod]-> <ADV, surface=назад>
     practice:
     - v
+    - activity
     - n
     examples:
       matches:
@@ -356,11 +360,14 @@ concept_sets:
       - Я работал два дня назад.
       - Мы работаем с утра.
       - Он был дома два дня назад.
+      - Я помню этот день.
+      - Я люблю летние вечера.
     specializes:
     - inanimate
     v: <VERB, Aspect=Imp>
     n: <NOUN, lemma=секунда|минута|час|полчаса|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век,
       Case=Gen|Acc>
+    activity: <VERB, Aspect=Imp, lemma=читать|писать|учиться|заниматься|ждать|работать|гулять|спать|отдыхать|бежать|идти|ехать|лететь|играть|разговаривать|говорить|смотреть|слушать|готовить|плавать|тренироваться>
   - id: completion
     text: <совершенный вид> за <интервал>
     sense: срок достижения результата
@@ -577,7 +584,7 @@ concept_sets:
       any_of:
       - v -[obl]-> n; n -[case]-> p; p << n
       - v -[advmod]-> direction
-      - bare
+      - bare; ! bare -[advmod]-> <ADV, surface=замуж>; ! bare -[nsubj]-> <NOUN, Animacy=Inan>
     practice:
     - v
     - bare
@@ -588,6 +595,8 @@ concept_sets:
       - Я вышел.
       near_misses:
       - Он вошёл в комнату.
+      - Она вышла замуж.
+      - Газета вышла в пятницу.
     specializes:
     - past-pf
     - future-pf
@@ -921,8 +930,8 @@ concept_sets:
     sense: вертикальное положение или опора на основание
     pattern:
       any_of:
-      - v -[obl]-> n; n -[case]-> p; p << n
-      - st -[obl]-> n; n -[case]-> p; p << n; st << p
+      - v -[obl]-> n; n -[case]-> p; p << n; ! v -[obj]-> _; ! v -[advmod]-> <ADV|NUM, surface=сколько|дорого|дёшево|дешево>
+      - st -[obl]-> n; n -[case]-> p; p << n; st << p; ! st -[obj]-> _; ! st -[advmod]-> <ADV|NUM, surface=сколько|дорого|дёшево|дешево>
     practice:
     - v
     - p
@@ -935,6 +944,8 @@ concept_sets:
       - Я поставил чашку на стол.
       - Чашка стоит сто рублей.
       - В магазине чашка стоит сто рублей.
+      - Чашка стоит в магазине сто рублей.
+      - Сколько стоит в магазине эта чашка?
     v: <VERB, lemma=стоять>
     p: <ADP, surface=на|в|во>
     n: <NOUN|PROPN, Case=Loc, lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство>
