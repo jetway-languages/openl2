@@ -32,6 +32,7 @@ from openl2.courses.libraries import (
 )
 from openl2.courses.library_operations import (
     CreateLibraryOp,
+    CreateLibraryShardOp,
     LibraryWorkspace,
     MergeLibraryConceptsOp,
     MoveLibrarySkillToLocalOp,
@@ -1138,3 +1139,140 @@ def test_create_library_preserves_russian_case_templates_and_feature_schema(tmp_
     assert load_library_constructions(workspace.library_dir) == templates
     with pytest.raises(FileExistsError):
         LibraryWorkspace.create(workspace.library_dir, workspace.courses_root, op)
+
+
+def test_create_library_shard_round_trips_russian_case_matchers(tmp_path: Path) -> None:
+    manifest, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    groups = [group for group in source.concept_sets if any(c.id == "poss-dat" for c in group.concepts)]
+    workspace = LibraryWorkspace.create(tmp_path / "ru", tmp_path / "courses", CreateLibraryOp(manifest=manifest))
+    operation = CreateLibraryShardOp(section="skills", name="possessives", concept_sets=tuple(groups))
+    result = workspace.apply(operation)
+    assert result.changed_files == (str(workspace.library_dir / "skills" / "possessives.yaml"),)
+    with pytest.raises(FileExistsError):
+        workspace.apply(operation)
+    with pytest.raises(ValueError, match="Duplicate"):
+        workspace.apply(operation.model_copy(update={"name": "more"}))
+    assert not (workspace.library_dir / "skills" / "more.yaml").exists()
+
+    _, saved = load_library(workspace.library_dir)
+    skill = next(s for s in saved.compile().skills if any(c.key == "poss-dat" for c in s.concepts))
+    target = next(c for c in skill.concepts if c.key == "poss-dat")
+    for number, det, noun in [("Sing", "нашему", "архивисту"), ("Plur", "нашим", "архивистам")]:
+        for case in ("Dat", "Gen"):
+            features = {"Case": "Dat", "Number": number}
+            if number == "Sing":
+                features["Gender"] = "Masc"
+            offset = len(det) + 1
+            analysis = LinguisticAnalysis(text=f"{det} {noun}", provenance="test", tokens=[
+                AnalysisToken(text=det, lemma="наш", pos="DET", morphology=features, start=0, end=len(det),
+                              dependency="det", head_start=offset),
+                AnalysisToken(text=noun, lemma="архивист", pos="NOUN", morphology={**features, "Case": case},
+                              start=offset, end=offset + len(noun), dependency="root", head_start=offset),
+            ])
+            matches = match_dependencies(f"concept:{skill.key}.{target.key}", target, None, analysis, None, set(), language="ru")
+            assert len(matches) == int(case == "Dat")
+
+
+def _expression_shard(key, *aliases):
+    return CreateLibraryShardOp.model_validate({
+        "section": "expressions",
+        "name": "farewells",
+        "concept_sets": [{
+            "name": "Farewells",
+            "kind": "communicative_expression",
+            "concepts": [{"id": key, "aliases": aliases, "text": "Tschüss", "sense": "informal farewell"}],
+        }],
+    })
+
+
+def test_new_library_shard_reserves_dependent_course_and_track_overlays(tmp_path):
+    workspace = LibraryWorkspace(_write_mini_library(tmp_path / "libraries"), tmp_path / "courses")
+    course = workspace.courses_root / "cefr" / "de"
+    tracks = workspace.courses_root / "multilingual"
+    course.mkdir(parents=True)
+    tracks.mkdir()
+    (course / "course.yaml").write_text("uses_library: de@^1.0\n")
+    (tracks / "course.yaml").write_text(yaml.safe_dump({
+        "uses_library": "en@^1.0",
+        "tracks": {"german": {"uses_library": "de@^1.0"}, "english": {}},
+    }))
+    for root, key in [(course, "root"), (course / "a1", "level"), (tracks / "german" / "a2", "track"),
+                      (tracks / "english", "unrelated")]:
+        root.mkdir(exist_ok=True, parents=True)
+        (root / "local_concepts.yaml").write_text(yaml.safe_dump({
+            "concept_sets": [{
+                "name": "Local", "kind": "lexical",
+                "concepts": [{"id": key, "aliases": [f"{key}-legacy"], "text": "heute", "pos": "adverb", "sense": "today"}],
+            }],
+        }))
+
+    for key in ("root", "level", "track"):
+        for op in (_expression_shard(key), _expression_shard(f"{key}-legacy"), _expression_shard("bye", key.upper()),
+                   _expression_shard("bye", f"{key}-LEGACY")):
+            with pytest.raises(ValueError, match="Duplicate"):
+                workspace.apply(op)
+            assert not (workspace.library_dir / "expressions" / "farewells.yaml").exists()
+    workspace.apply(_expression_shard("unrelated", "unrelated-legacy"))
+
+
+def test_new_library_shard_normalizes_existing_and_incoming_identities(tmp_path):
+    workspace = LibraryWorkspace(_write_mini_library(tmp_path / "libraries"), tmp_path / "courses")
+    for op in (
+        _expression_shard("bye", "V-O-LEGACY"),
+        _expression_shard("bye", "KAFFEE"),
+        _expression_shard("bye", "BYE"),
+        _expression_shard("bye", "LEGACY", "legacy"),
+        _expression_shard("bye", "HÉ", "he\u0301"),
+    ):
+        with pytest.raises(ValueError, match="Duplicate"):
+            workspace.apply(op)
+        assert not (workspace.library_dir / "expressions" / "farewells.yaml").exists()
+
+
+def test_library_specialization_survives_rename_and_merge(tmp_path):
+    workspace = LibraryWorkspace(_write_mini_library(tmp_path / "libraries"), tmp_path / "courses")
+    operation = CreateLibraryShardOp.model_validate({
+        "section": "skills", "name": "objects",
+        "concept_sets": [{
+            "name": "Objects", "kind": "skill", "skill": {"name": "Objects", "type": "syntax"},
+            "concepts": [{
+                "id": "accusative", "sense": "Akkusativobjekt", "specializes": ["verb-obj"],
+                "pattern": "v -[obj]-> n", "v": "<VERB>", "n": "<NOUN, Case=Acc>", "practice": ["n"],
+            }, {
+                "id": "object", "sense": "direktes Objekt",
+                "pattern": "v -[obj]-> n", "v": "<VERB>", "n": "<NOUN>", "practice": ["n"],
+            }],
+        }],
+    })
+
+    def parents():
+        _, source = load_library(workspace.library_dir)
+        return next(c.specializes for s in source.compile().skills for c in s.concepts if c.key == "accusative")
+
+    course = workspace.courses_root / "cefr" / "de"
+    (course / "a1").mkdir(parents=True)
+    (course / "course.yaml").write_text("uses_library: de@^1.0\n")
+    overlays = [base / "local_concepts.yaml" for base in (course, course / "a1")]
+    for index, path in enumerate(overlays):
+        path.write_text(yaml.safe_dump({
+            "concept_sets": [{
+                "name": f"Local {index}", "kind": "skill",
+                "skill": {"name": f"Local {index}", "type": "syntax"},
+                "concepts": [{
+                    "id": f"local-{index}", "sense": "Pronomen", "specializes": ["verb-obj"],
+                    "pattern": "v -[obj]-> n", "v": "<VERB>", "n": "<PRON>", "practice": ["n"],
+                }],
+            }],
+        }))
+
+    def overlay_parents():
+        return [yaml.safe_load(p.read_text())["concept_sets"][0]["concepts"][0]["specializes"] for p in overlays]
+
+    workspace.apply(operation)
+    assert parents() == ("verb-obj",)
+    workspace.apply(RenameLibraryConceptOp(old_id="verb-obj", new_id="verb-object"))
+    assert parents() == ("verb-object",)
+    assert overlay_parents() == [["verb-object"], ["verb-object"]]
+    workspace.apply(MergeLibraryConceptsOp(source_id="verb-object", target_id="object"))
+    assert parents() == ("object",)
+    assert overlay_parents() == [["object"], ["object"]]

@@ -1,0 +1,188 @@
+concept_sets:
+- name: Выбирать форму винительного множественного числа по одушевлённости
+  kind: skill
+  skill:
+    type: morphology
+    name: Выбирать форму винительного множественного числа по одушевлённости
+  concepts:
+  - id: object-pl-animate
+    text: <одушевлённое существительное во множественном числе>
+    sense: винительный совпадает с родительным при обозначении лиц
+    pattern:
+      any_of:
+      - n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Animacy == n.Animacy; ! n -[amod]->
+        <ADJ, Animacy=Inan>
+      - n; ! n -[amod]-> <ADJ>
+    practice:
+    - a
+    - n
+    examples:
+      matches:
+      - Я вижу новых учителей.
+      - Я вижу учителей.
+      - Я вижу врачей.
+      near_misses:
+      - Я вижу новые дома.
+      - Я вижу новые учителей.
+    specializes:
+    - plural-acc
+    n: <NOUN, Number=Plur, Case=Acc, Animacy=Anim>
+    a: <ADJ>
+  - id: object-pl-inanimate
+    text: <неодушевлённое существительное во множественном числе>
+    sense: винительный совпадает с именительным при обозначении предметов
+    pattern:
+      any_of:
+      - n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Animacy == n.Animacy; ! n -[amod]->
+        <ADJ, Animacy=Anim>
+      - n; ! n -[amod]-> <ADJ>
+    practice:
+    - a
+    - n
+    examples:
+      matches:
+      - Я вижу новые дома.
+      - Я купил билеты.
+      - Я вижу деревья.
+      near_misses:
+      - Я вижу новых учителей.
+      - Я вижу новых дома.
+    specializes:
+    - plural-acc
+    n: <NOUN, Number=Plur, Case=Acc, Animacy=Inan>
+    a: <ADJ>
+- name: Выбирать форму числительного по роду существительного
+  kind: skill
+  skill:
+    type: morphology
+    name: Выбирать форму числительного по роду существительного
+  concepts:
+  - id: one-masc
+    text: один <существительное>
+    sense: согласование при счёте, мужской род
+    pattern: n -[nummod|det]-> q; q << n; q.Gender == n.Gender
+    practice:
+    - q
+    examples:
+      matches:
+      - Один билет остался.
+      near_misses:
+      - Одна книга осталась.
+    q: <NUM|DET|ADJ, surface=один, Case=Nom>
+    n: <NOUN, Number=Sing, Case=Nom>
+  - id: one-fem
+    text: одна <существительное>
+    sense: согласование при счёте, женский род
+    pattern: n -[nummod|det]-> q; q << n; q.Gender == n.Gender
+    practice:
+    - q
+    examples:
+      matches:
+      - Одна книга осталась.
+      near_misses:
+      - Одно письмо пришло.
+    q: <NUM|DET|ADJ, surface=одна, Case=Nom>
+    n: <NOUN, Number=Sing, Case=Nom>
+  - id: one-neut
+    text: одно <существительное>
+    sense: согласование при счёте, средний род
+    pattern: n -[nummod|det]-> q; q << n; q.Gender == n.Gender
+    practice:
+    - q
+    examples:
+      matches:
+      - Одно письмо пришло.
+      near_misses:
+      - Один билет остался.
+    q: <NUM|DET|ADJ, surface=одно, Case=Nom>
+    n: <NOUN, Number=Sing, Case=Nom>
+- name: Согласовывать порядковое числительное с датой
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать порядковое числительное с датой
+  concepts:
+  - id: date
+    text: <порядковое числительное в именительном падеже> <месяц>
+    sense: название сегодняшней даты
+    pattern:
+      any_of:
+      - d << m; d -[nmod]-> m
+      - m -[amod]-> d; d << m
+    practice:
+    - d
+    - m
+    examples:
+      matches:
+      - Сегодня первое мая.
+      near_misses:
+      - Мы приедем первого мая.
+      - Сегодня первое май.
+      - Мы приедем первого май.
+    d: <ADJ|NUM, lemma=первый|второй|третий|четвёртый|четвертый|пятый|шестой|седьмой|восьмой|девятый|десятый|одиннадцатый|двенадцатый|тринадцатый|четырнадцатый|пятнадцатый|шестнадцатый|семнадцатый|восемнадцатый|девятнадцатый|двадцатый|тридцатый,
+      Case=Nom, form_ends=ое|ье>
+    m: <NOUN, Case=Gen, lemma=январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь>
+  - id: date-gen
+    text: <порядковое числительное в родительном падеже> <месяц>
+    sense: дата события
+    pattern:
+      any_of:
+      - d << m; d -[nmod]-> m
+      - m -[amod]-> d; d << m
+    practice:
+    - d
+    - m
+    examples:
+      matches:
+      - Мы приедем первого мая.
+      near_misses:
+      - Сегодня первое мая.
+      - Сегодня первое май.
+      - Мы приедем первого май.
+    d: <ADJ|NUM, lemma=первый|второй|третий|четвёртый|четвертый|пятый|шестой|седьмой|восьмой|девятый|десятый|одиннадцатый|двенадцатый|тринадцатый|четырнадцатый|пятнадцатый|шестнадцатый|семнадцатый|восемнадцатый|девятнадцатый|двадцатый|тридцатый,
+      Case=Gen, form_ends=ого|его>
+    m: <NOUN, Case=Gen, lemma=январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь>
+- name: Предлагать совместное действие с помощью «давайте»
+  kind: skill
+  skill:
+    type: construction
+    name: Предлагать совместное действие с помощью «давайте»
+  concepts:
+  - id: let-us
+    text: давайте <инфинитив>
+    sense: предложение совместного действия
+    pattern:
+      any_of:
+      - p -[xcomp|ccomp]-> v; p << v
+      - v -[aux|advmod|discourse]-> p; p << v
+    practice:
+    - p
+    - v
+    examples:
+      matches:
+      - Давайте работать вместе.
+      - Давайте вместе работать.
+      - Давай вместе готовить.
+      near_misses:
+      - Давайте начнём.
+    p: <VERB|PART, surface=давай|давайте>
+    v: <VERB, VerbForm=Inf, Aspect=Imp>
+  - id: let-future
+    text: давайте <первое лицо множественного числа>
+    sense: призыв к совместному результату
+    pattern:
+      any_of:
+      - p -[xcomp|ccomp]-> v; p << v
+      - v -[aux|advmod|discourse]-> p; p << v
+    practice:
+    - p
+    - v
+    examples:
+      matches:
+      - Давайте начнём.
+      - Давайте мы начнём.
+      - Давай мы тебе поможем.
+      near_misses:
+      - Давайте работать вместе.
+    p: <VERB|PART, surface=давай|давайте>
+    v: <VERB, Person=1, Number=Plur, Aspect=Perf>

@@ -15,6 +15,14 @@ from typing import Annotated, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
+from .course_project import EXPLICIT_AXIS, explicit_tracks, load_course_metadata
+from .inventory_models import (
+    CourseConceptSetInput,
+    CourseInventoryAuthoringSource,
+    course_inventory_authoring_payload,
+    normalize_identity_part,
+)
+from .inventory_storage import _local_concept_paths
 from .io import load_yaml
 from .libraries import (
     LIBRARY_CONSTRUCTIONS_FILENAME,
@@ -35,6 +43,17 @@ class CreateLibraryOp(BaseModel):
 
     manifest: LibraryManifest
     constructions: tuple[ConstructionTemplate, ...] = ()
+
+
+class CreateLibraryShardOp(BaseModel):
+    """Add complete Concept Sets in a new library shard without replacing existing content."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["create_library_shard"] = "create_library_shard"
+    section: Literal["skills", "lexicon", "expressions"]
+    name: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    concept_sets: tuple[CourseConceptSetInput, ...] = Field(min_length=1)
 
 
 class RenameLibraryConceptOp(BaseModel):
@@ -88,10 +107,11 @@ class UpdateLibraryConceptOp(BaseModel):
     practice: list[str] | None = None
     slots: dict[str, str] | None = None
     examples: dict[str, list[str]] | None = None
+    specializes: list[str] | None = None
 
 
 LibraryOperation = Annotated[
-    RenameLibraryConceptOp | MergeLibraryConceptsOp | MoveLibrarySkillToLocalOp | UpdateLibraryConceptOp,
+    CreateLibraryShardOp | RenameLibraryConceptOp | MergeLibraryConceptsOp | MoveLibrarySkillToLocalOp | UpdateLibraryConceptOp,
     Field(discriminator="op"),
 ]
 
@@ -157,20 +177,29 @@ def _collapse_self_nested(text: str, concept_id: str) -> str:
 
 def _discover_dependent_courses(courses_root: Path, language: str) -> list[Path]:
     """Return all course directories under ``courses_root`` whose ``course.yaml`` declares ``uses_library`` for ``language``."""
-    if not courses_root.is_dir():
-        return []
     found: list[Path] = []
-    for course_yaml in sorted(courses_root.rglob("course.yaml")):
-        raw = load_yaml(course_yaml)
-        if not isinstance(raw, dict):
-            continue
-        spec = raw.get("uses_library")
-        if not isinstance(spec, str) or not spec.strip():
-            continue
-        spec_lang, _ = parse_library_spec(spec)
-        if spec_lang == language:
-            found.append(course_yaml.parent)
+    for manifest in sorted(courses_root.rglob("course.yaml")):
+        root = manifest.parent
+        metadata = load_course_metadata(root)
+        for track in explicit_tracks(root, metadata):
+            spec = metadata.uses_library_for_track(track)
+            if spec and parse_library_spec(spec)[0] == language:
+                track_root = root / track if metadata.track_axis == EXPLICIT_AXIS else root
+                found.append(track_root)
     return found
+
+
+def _rewrite_specializations(concept: dict, old: str, new: str) -> bool:
+    parents = concept.get("specializes", ())
+    if old not in parents:
+        return False
+    replacements = dict.fromkeys(new if parent == old else parent for parent in parents)
+    replacements.pop(concept.get("id"), None)
+    if replacements:
+        concept["specializes"] = list(replacements)
+    else:
+        del concept["specializes"]
+    return True
 
 
 def _course_level_roots(course_dir: Path) -> list[Path]:
@@ -266,7 +295,9 @@ class LibraryWorkspace:
         warnings: list[str] = []
 
         for op in operations:
-            if isinstance(op, RenameLibraryConceptOp):
+            if isinstance(op, CreateLibraryShardOp):
+                self._apply_create_shard(op, changed_files)
+            elif isinstance(op, RenameLibraryConceptOp):
                 self._apply_rename(op, changed_files, updated_courses)
             elif isinstance(op, MergeLibraryConceptsOp):
                 self._apply_merge(op, changed_files, updated_courses, warnings)
@@ -287,14 +318,48 @@ class LibraryWorkspace:
             warnings=tuple(warnings),
         )
 
-    def _all_library_ids(self) -> set[str]:
+    def _apply_create_shard(self, op: CreateLibraryShardOp, changed_files: list[str]) -> None:
+        directory = self.library_dir / op.section
+        shard = directory / f"{op.name}.yaml"
+        if shard.exists():
+            raise FileExistsError(shard)
+        overlays = [path for root in self.dependent_courses for path in _local_concept_paths(root)]
+        paths = (*library_concept_files(self.library_dir), *overlays)
+        reserved = {normalize_identity_part(key) for key in self._inventory_ids(paths, include_aliases=True)}
+        for group in op.concept_sets:
+            if not group.concepts:
+                raise ValueError("A new library Concept Set needs at least one definition")
+            for concept in group.concepts:
+                if isinstance(concept, str) or not concept.id:
+                    raise ValueError("Library shards require Concept definitions with stable IDs")
+                for key in (concept.id, *concept.aliases):
+                    if normalize_identity_part(key) in reserved:
+                        raise ValueError(f"Duplicate library concept ID or alias: {key!r}")
+                    reserved.add(normalize_identity_part(key))
+        source = CourseInventoryAuthoringSource(
+            course=f"library:{self.manifest.language}",
+            language=self.manifest.language,
+            stable_ids=True,
+            concept_sets=list(op.concept_sets),
+        )
+        sets = course_inventory_authoring_payload(source)["concept_sets"]
+        directory.mkdir(exist_ok=True)
+        with shard.open("x", encoding="utf-8") as output:
+            yaml.safe_dump({"concept_sets": sets}, output, sort_keys=False, allow_unicode=True, width=100)
+        changed_files.append(str(shard))
+
+    @staticmethod
+    def _inventory_ids(paths: tuple[Path, ...], *, include_aliases: bool = False) -> set[str]:
         ids: set[str] = set()
-        for shard in library_concept_files(self.library_dir):
+        for shard in paths:
             data = load_yaml(shard) or {}
             for cs in data.get("concept_sets") or []:
                 for c in cs.get("concepts") or []:
-                    if isinstance(c, dict) and c.get("id"):
-                        ids.add(str(c["id"]))
+                    if isinstance(c, dict):
+                        if c.get("id"):
+                            ids.add(str(c["id"]))
+                        if include_aliases:
+                            ids.update(c.get("aliases") or ())
         return ids
 
     def _apply_rename(
@@ -303,7 +368,7 @@ class LibraryWorkspace:
         changed_files: list[str],
         updated_courses: set[str],
     ) -> None:
-        all_ids = self._all_library_ids()
+        all_ids = self._inventory_ids(library_concept_files(self.library_dir))
         if op.old_id not in all_ids:
             raise ValueError(f"Concept id {op.old_id!r} not found in library {self.manifest.language!r}")
         if op.new_id in all_ids:
@@ -318,6 +383,8 @@ class LibraryWorkspace:
                     if isinstance(c, dict):
                         if c.get("id") == op.old_id:
                             c["id"] = op.new_id
+                            modified = True
+                        if _rewrite_specializations(c, op.old_id, op.new_id):
                             modified = True
                         if c.get("realizes_concept") == op.old_id:
                             c["realizes_concept"] = op.new_id
@@ -344,7 +411,7 @@ class LibraryWorkspace:
         updated_courses: set[str],
         warnings: list[str],
     ) -> None:
-        all_ids = self._all_library_ids()
+        all_ids = self._inventory_ids(library_concept_files(self.library_dir))
         if op.source_id not in all_ids:
             raise ValueError(f"Source concept id {op.source_id!r} not found in library {self.manifest.language!r}")
         if op.target_id not in all_ids:
@@ -371,6 +438,8 @@ class LibraryWorkspace:
                             if op.updated_text is not None:
                                 c["text"] = op.updated_text
                                 modified = True
+                        if _rewrite_specializations(c, op.source_id, op.target_id):
+                            modified = True
                         if c.get("realizes_concept") == op.source_id:
                             c["realizes_concept"] = op.target_id
                             modified = True
@@ -501,6 +570,12 @@ class LibraryWorkspace:
                             else:
                                 c.pop("slots", None)
                             modified = True
+                        if op.specializes is not None:
+                            if op.specializes:
+                                c["specializes"] = list(dict.fromkeys(op.specializes))
+                            else:
+                                c.pop("specializes", None)
+                            modified = True
                         if op.examples is not None:
                             if op.examples:
                                 c["examples"] = dict(op.examples)
@@ -524,6 +599,18 @@ class LibraryWorkspace:
         merge: bool,
         warnings: list[str],
     ) -> None:
+        for overlay in _local_concept_paths(course_dir):
+            data = load_yaml(overlay) or {}
+            modified = False
+            for group in data.get("concept_sets") or []:
+                for concept in group.get("concepts") or []:
+                    if isinstance(concept, dict) and _rewrite_specializations(concept, old_id, new_id):
+                        modified = True
+            if modified:
+                _dump_yaml(overlay, data)
+                changed_files.append(str(overlay))
+                updated_courses.add(str(course_dir))
+
         # Also rewrite course-root files (e.g. local_concepts.yaml, inventory.yaml) for multi-level courses.
         for root_file in (course_dir / "local_concepts.yaml", course_dir / "inventory.yaml"):
             if root_file.is_file():

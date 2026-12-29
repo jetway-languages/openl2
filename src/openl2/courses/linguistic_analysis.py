@@ -746,9 +746,30 @@ def stanza_analyses(
             on_invalid_bulk_spans(index)
         else:
             raw_results.append(result)
+    if lang_code == "ru":
+        for result in raw_results:
+            _correct_russian_stanza_features(result)
     if lang_code == "la":
         return [_postprocess_la_analysis(r) for r in raw_results]
     return raw_results
+
+
+def _correct_russian_stanza_features(analysis: LinguisticAnalysis) -> None:
+    """Resolve unambiguous conflicts between SynTagRus forms and predicted features."""
+    for token in analysis.tokens:
+        morph = token.morphology
+        # The secondary imperfective -крывать contrasts with perfective -крыть.
+        if (
+            token.pos == "VERB"
+            and morph.get("Mood") == "Imp"
+            and morph.get("Aspect") == "Perf"
+            and (token.lemma or "").endswith("крывать")
+            and token.text.casefold().endswith(("крывай", "крывайте"))
+        ):
+            morph["Aspect"] = "Imp"
+        # The genitive мая is sometimes tagged as nominative in a calendar date.
+        if token.pos == "NOUN" and token.lemma == "май" and token.text.casefold() == "мая" and morph.get("Case") == "Nom":
+            morph["Case"] = "Gen"
 
 
 _ZH_DEGREE_PREFIXES = frozenset("很太真更最")

@@ -1,0 +1,112 @@
+task: cefr.a2.ru.checkin
+outcome: Check the terms of a hotel stay at reception.
+level_outcome_refs:
+- travel
+lessons:
+- type: core
+  title: При бронировании на неделю завтрак входит в стоимость?
+  concepts:
+  - lex-stoimost
+  - lex-bronirovanie
+  - lex-ostavit-v
+  - lex-administrator
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-stoimost
+    - lex-bronirovanie
+    id: E01
+    explanation: Сто́имость is the cost. Брони́рование means booking. При брони́ровании gives the booking conditions.
+    text: При бронировании на неделю завтрак входит в стоимость?
+    annotated_text: При [бронировании](concept:lex-bronirovanie) на неделю [завтрак](concept:lex-zavtrak) входит в [стоимость](concept:lex-stoimost)?
+  - type: presentation
+    presentation_concepts:
+    - lex-ostavit-v
+    - lex-administrator
+    id: E02
+    explanation: Оста́вить means to leave something behind on purpose. Администра́тор works at reception. У администра́тора names the person looking after the bag.
+    text: Можно оставить сумку у администратора?
+    annotated_text: '[Можно](concept:lex-mozhno) [оставить](concept:lex-ostavit-v) [сумку](concept:lex-sumka) у [администратора](concept:lex-administrator)?'
+  - type: utterance
+    id: E03
+    text: У меня вопрос по бронированию.
+    annotated_text: У меня [вопрос](concept:lex-vopros) по [бронированию](concept:lex-bronirovanie).
+  - type: utterance
+    id: E04
+    text: А интернет входит в стоимость?
+    annotated_text: '[А](concept:lex-a) [интернет](concept:lex-internet) входит в [стоимость](concept:lex-stoimost)?'
+  - type: utterance
+    id: E05
+    text: Я хочу оставить ключ у вас.
+    annotated_text: '[Я](concept:speaker) [хочу](concept:lex-khotet-v) [оставить](concept:lex-ostavit-v) [ключ](concept:lex-klyuch) у вас.'
+  - type: utterance
+    id: E06
+    text: Администратор сейчас здесь?
+    annotated_text: '[Администратор](concept:lex-administrator) [сейчас](concept:lex-sejchas) [здесь](concept:lex-zdes)?'
+  - type: utterance
+    id: E07
+    text: В стоимость входит ужин?
+    annotated_text: В [стоимость](concept:lex-stoimost) входит [ужин](concept:lex-uzhin)?
+  - type: utterance
+    id: E08
+    text: Где можно оставить вещи?
+    annotated_text: '[Где](concept:lex-gde) [можно](concept:lex-mozhno) [оставить](concept:lex-ostavit-v) вещи?'
+  - type: utterance
+    id: E09
+    text: При бронировании я указал свою фамилию.
+    annotated_text: При [бронировании](concept:lex-bronirovanie) [я](concept:speaker) указал [свою](concept:lex-svoj) [фамилию](concept:lex-familiya).
+  - type: utterance
+    id: E10
+    text: Во сколько надо освободить номер?
+    annotated_text: Во [сколько](concept:lex-skolko) надо освободить номер?
+- type: role_play
+  modalities:
+  - listening_speaking
+  role_play:
+    title: У стойки отеля
+    setting: You have arrived at a hotel. Check breakfast and the departure time before taking the key.
+    character_name: Ольга
+    character_role: receptionist
+    partner_instructions: Use вы. Check the guest’s name and explain what is included and when to leave.
+    opening_question: Ваша фамилия, пожалуйста.
+    annotated_text: '[Ваша](concept:lex-vash) [фамилия](concept:lex-familiya), [пожалуйста](concept:say-pozhalujsta).'
+    goals:
+    - Ask about breakfast
+    - Confirm the checkout deadline
+    example_scenario:
+      title: У стойки отеля
+      setting: You have arrived at a hotel. Check breakfast and the departure time before taking the key.
+      turns:
+      - role: interlocutor
+        text: Ваша фамилия, пожалуйста.
+        annotated_text: '[Ваша](concept:lex-vash) [фамилия](concept:lex-familiya), [пожалуйста](concept:say-pozhalujsta).'
+        concept_occurrences: []
+      - role: learner
+        expect: Волкова. Завтрак входит в стоимость?
+        expect_annotated_text: Волкова. [Завтрак](concept:lex-zavtrak) входит в [стоимость](concept:lex-stoimost)?
+        concept_occurrences: []
+        achieved_goals:
+        - Ask about breakfast
+      - role: interlocutor
+        text: Да, с семи до десяти.
+        annotated_text: '[Да](concept:lex-da), с [семи](concept:lex-sem) до [десяти](concept:lex-desyat).'
+        concept_occurrences: []
+      - role: learner
+        expect: А завтра надо выехать до двенадцати?
+        expect_annotated_text: '[А](concept:lex-a) [завтра](concept:lex-zavtra) надо выехать до двенадцати?'
+        concept_occurrences: []
+        achieved_goals:
+        - Confirm the checkout deadline
+      - role: interlocutor
+        text: Да, до двенадцати. Вот ваш ключ.
+        annotated_text: '[Да](concept:lex-da), до двенадцати. [Вот](concept:lex-vot) [ваш](concept:lex-vash) [ключ](concept:lex-klyuch).'
+        concept_occurrences: []
+      - role: learner
+        expect: Спасибо! Можно оставить сумку до вечера?
+        expect_annotated_text: '[Спасибо](concept:say-spasibo)! [Можно](concept:lex-mozhno) [оставить](concept:lex-ostavit-v) [сумку](concept:lex-sumka) до [вечера](concept:lex-vecher)?'
+        concept_occurrences: []
+- type: writing
+  name: checkin-writing
+  title: Вопросы к отелю
+  prompt: Write to the hotel before arrival. Give your booking name, ask about breakfast and check whether you can leave a bag after checkout.
+  support_blocks: []

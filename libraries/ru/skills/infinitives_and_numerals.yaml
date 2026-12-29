@@ -1,0 +1,90 @@
+concept_sets:
+- name: Выражать цель действия инфинитивом
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Выражать цель действия инфинитивом
+  concepts:
+  - id: purpose-inf
+    text: <действие>, чтобы <инфинитив>
+    sense: действие и его цель относятся к одному лицу
+    pattern: v -[advcl]-> s; s -[mark]-> m; m << s
+    practice:
+    - m
+    - s
+    examples:
+      matches:
+      - Я пришёл, чтобы поговорить.
+      - Мы остались дома, чтобы отдохнуть.
+      near_misses:
+      - Я ушёл, чтобы он отдохнул.
+      - Я хочу, чтобы ты остался.
+    v: <VERB>
+    s: <VERB, VerbForm=Inf>
+    m: <SCONJ, surface=чтобы>
+  - id: motion-inf
+    text: <глагол движения> <инфинитив>
+    sense: цель движения без союза
+    pattern: v -[xcomp]-> s; v << s; ! s -[mark]-> _
+    practice:
+    - s
+    examples:
+      matches:
+      - Я пришёл поговорить.
+      - Мы поехали отдыхать.
+      near_misses:
+      - Я пришёл, чтобы поговорить.
+      - Я умею плавать.
+    v: <VERB, lemma=идти|ехать|прийти|приехать|пойти|поехать|уйти|уехать|ходить|ездить|зайти|прибежать|полететь>
+    s: <VERB, VerbForm=Inf>
+- name: Склонять числительное вместе с существительным во множественном числе
+  kind: skill
+  skill:
+    type: morphology
+    name: Склонять числительное вместе с существительным во множественном числе
+  concepts:
+  - id: count-dat
+    text: <числительное> <существительное в дательном падеже>
+    sense: обе части сочетания стоят в дательном падеже
+    pattern: n -[nummod]-> q; q << n; q.Case == n.Case
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Я пишу двум друзьям.
+      near_misses:
+      - Я вижу двух друзей.
+      - Я купил два билета.
+    n: <NOUN, Number=Plur, Case=Dat>
+    q: <NUM, NumType=Card>
+  - id: count-ins
+    text: <числительное> <существительное в творительном падеже>
+    sense: обе части сочетания стоят в творительном падеже
+    pattern: n -[nummod]-> q; q << n; q.Case == n.Case
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Я говорю с двумя друзьями.
+      near_misses:
+      - Я вижу двух друзей.
+      - Я купил два билета.
+    n: <NOUN, Number=Plur, Case=Ins>
+    q: <NUM, NumType=Card>
+  - id: count-loc
+    text: <числительное> <существительное в предложном падеже>
+    sense: обе части сочетания стоят в предложном падеже
+    pattern: n -[nummod]-> q; q << n; q.Case == n.Case
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Мы говорим о двух друзьях.
+      near_misses:
+      - Я вижу двух друзей.
+      - Я купил два билета.
+    n: <NOUN, Number=Plur, Case=Loc>
+    q: <NUM, NumType=Card>

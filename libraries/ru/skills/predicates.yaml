@@ -1,0 +1,1133 @@
+concept_sets:
+- name: Различать первое и второе спряжение по личным окончаниям
+  kind: skill
+  skill:
+    type: morphology
+    name: Различать первое и второе спряжение по личным окончаниям
+  concepts:
+  - id: conj-1-2
+    text: ты <глагол на -ешь/-ёшь или -ешься/-ёшься>
+    sense: первое спряжение, форма второго лица единственного числа
+    pattern: v -[nsubj]-> s; s << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Ты читаешь книгу.
+      - Ты улыбаешься.
+      near_misses:
+      - Ты говоришь тихо.
+    s: <PRON, surface=ты>
+    v: <VERB, Tense=Pres, Mood=Ind, Person=2, Number=Sing, form_ends=ешь|ёшь|ешься|ёшься, lemma!=хотеть|бежать|дать|есть>
+  - id: conj-2-2
+    text: ты <глагол на -ишь или -ишься>
+    sense: второе спряжение, форма второго лица единственного числа
+    pattern: v -[nsubj]-> s; s << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Ты говоришь тихо.
+      - Ты учишься.
+      near_misses:
+      - Ты читаешь книгу.
+    s: <PRON, surface=ты>
+    v: <VERB, Tense=Pres, Mood=Ind, Person=2, Number=Sing, form_ends=ишь|ишься, lemma!=хотеть|бежать|дать|есть>
+  - id: conj-1-3
+    text: <подлежащее> <глагол на -ут/-ют или -утся/-ются>
+    sense: первое спряжение, форма третьего лица множественного числа
+    pattern: v -[nsubj]-> s; s << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Они читают книгу.
+      - Они улыбаются.
+      near_misses:
+      - Они говорят тихо.
+    s: <PRON|NOUN|PROPN, Number=Plur>
+    v: <VERB, Tense=Pres, Mood=Ind, Person=3, Number=Plur, form_ends=ут|ют|утся|ются, lemma!=хотеть|бежать|дать|есть>
+  - id: conj-2-3
+    text: <подлежащее> <глагол на -ат/-ят или -атся/-ятся>
+    sense: второе спряжение, форма третьего лица множественного числа
+    pattern: v -[nsubj]-> s; s << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Они говорят тихо.
+      - Они учатся.
+      - Дети учатся.
+      near_misses:
+      - Они читают книгу.
+    s: <PRON|NOUN|PROPN, Number=Plur>
+    v: <VERB, Tense=Pres, Mood=Ind, Person=3, Number=Plur, form_ends=ат|ят|атся|ятся, lemma!=хотеть|бежать|дать|есть>
+- name: Согласовывать глагол прошедшего времени с подлежащим
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать глагол прошедшего времени с подлежащим
+  concepts:
+  - id: past-masc
+    text: '<подлежащее> <прошедшее время: мужской род>'
+    sense: мужской род при согласовании прошедшего времени
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s << v; s.Number == v.Number; s.Gender == v.Gender
+      - v -[nsubj]-> speaker; speaker << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Он читал книгу.
+      - Я читал.
+      - Ты читал.
+      near_misses:
+      - Они читали книгу.
+    s: <PRON|NOUN|PROPN, Case=Nom, surface!=я|ты>
+    v: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, Gender=Masc>
+    speaker: <PRON, Case=Nom, Number=Sing, surface=я|ты>
+  - id: past-fem
+    text: '<подлежащее> <прошедшее время: женский род>'
+    sense: женский род при согласовании прошедшего времени
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s << v; s.Number == v.Number; s.Gender == v.Gender
+      - v -[nsubj]-> speaker; speaker << v
+    practice:
+    - v
+    examples:
+      matches:
+      - Она читала книгу.
+      - Я читала.
+      - Ты читала.
+      near_misses:
+      - Он читал книгу.
+    s: <PRON|NOUN|PROPN, Case=Nom, surface!=я|ты>
+    v: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, Gender=Fem>
+    speaker: <PRON, Case=Nom, Number=Sing, surface=я|ты>
+  - id: past-neut
+    text: '<подлежащее> <прошедшее время: средний род>'
+    sense: средний род при согласовании прошедшего времени
+    pattern: v -[nsubj]-> s; s << v; s.Number == v.Number; s.Gender == v.Gender
+    practice:
+    - v
+    examples:
+      matches:
+      - Письмо пришло вчера.
+      - Окно открылось.
+      near_misses:
+      - Она читала книгу.
+    s: <PRON|NOUN|PROPN, Case=Nom>
+    v: <VERB, VerbForm=Fin, Tense=Past, Number=Sing, Gender=Neut>
+  - id: past-plur
+    text: '<подлежащее> <прошедшее время: множественное число>'
+    sense: множественное число при согласовании прошедшего времени
+    pattern: v -[nsubj]-> s; s << v; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Они читали книгу.
+      near_misses:
+      - Письмо пришло вчера.
+    s: <PRON|NOUN|PROPN, Case=Nom>
+    v: <VERB, VerbForm=Fin, Tense=Past, Number=Plur>
+- name: Согласовывать краткое прилагательное в единственном и множественном числе
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать краткое прилагательное в единственном и множественном числе
+  concepts:
+  - id: short-masc
+    text: '<краткое прилагательное: мужской род>'
+    sense: форма сказуемого, мужской род
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Он рад встрече.
+      - Он занят.
+      - Я должен уйти.
+      near_misses:
+      - Она рада.
+    a: <ADJ|VERB, Variant=Short, Number=Sing, Gender=Masc, surface=рад|рада|рады|радо|готов|готова|готово|готовы|занят|занята|занято|заняты|нужен|нужна|нужны|должен|должна|должно|должны>
+  - id: short-fem
+    text: '<краткое прилагательное: женский род>'
+    sense: форма сказуемого, женский род
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Она готова.
+      - Она занята.
+      near_misses:
+      - Он готов.
+    a: <ADJ|VERB, Variant=Short, Number=Sing, Gender=Fem, surface=рад|рада|рады|радо|готов|готова|готово|готовы|занят|занята|занято|заняты|нужен|нужна|нужны|должен|должна|должно|должны>
+  - id: short-neut
+    text: '<краткое прилагательное: средний род>'
+    sense: форма сказуемого, средний род
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Письмо готово.
+      near_misses:
+      - Они готовы.
+    a: <ADJ|VERB, Variant=Short, Number=Sing, Gender=Neut, surface=рад|рада|рады|радо|готов|готова|готово|готовы|занят|занята|занято|заняты|нужен|нужна|нужны|должен|должна|должно|должны>
+  - id: short-plur
+    text: <подлежащее во множественном числе> <краткое прилагательное>
+    sense: форма сказуемого, множественное число
+    pattern: a -[nsubj|nsubj:pass]-> s; a.Number == s.Number
+    practice:
+    - a
+    examples:
+      matches:
+      - Они рады.
+      - Билеты нужны.
+      near_misses:
+      - Он рад.
+    a: <ADJ|VERB, Variant=Short, Number=Plur, surface=рад|рада|рады|радо|готов|готова|готово|готовы|занят|занята|занято|заняты|нужен|нужна|нужны|должен|должна|должно|должны>
+    s: <NOUN|PROPN|PRON, Number=Plur>
+- name: Строить составные формы сравнения и превосходной степени
+  kind: skill
+  skill:
+    type: morphology
+    name: Строить составные формы сравнения и превосходной степени
+  concepts:
+  - id: less
+    text: менее <прилагательное>
+    sense: меньшая степень признака
+    pattern: a -[advmod|det]-> m; m << a
+    practice:
+    - m
+    - a
+    examples:
+      matches:
+      - Это менее удобный путь.
+      near_misses:
+      - Это более удобный путь.
+    m: <ADV, surface=менее>
+    a: <ADJ, Degree=Pos>
+  - id: most
+    text: самый <прилагательное>
+    sense: наивысшая степень признака в группе
+    pattern: a -[advmod|det]-> m; m << a; a.Number == m.Number; a.Case == m.Case
+    practice:
+    - m
+    - a
+    examples:
+      matches:
+      - Это самый красивый город.
+      near_misses:
+      - Это красивый город.
+    m: <DET|ADJ, lemma=самый>
+    a: <ADJ, Degree=Pos>
+- name: Указывать основание сравнения
+  kind: skill
+  skill:
+    type: syntax
+    name: Указывать основание сравнения
+  concepts:
+  - id: compare-gen
+    text: <сравнительная степень> <родительный падеж>
+    sense: объект сравнения без союза
+    pattern: a -[obl|nmod|iobj|obj]-> n; a << n; ! n -[case]-> _
+    practice:
+    - n
+    examples:
+      matches:
+      - Петя старше брата.
+      near_misses:
+      - Петя старше, чем брат.
+    a: <ADJ|ADV, Degree=Cmp, surface!=более|менее>
+    n: <NOUN|PRON|PROPN, Case=Gen>
+  - id: compare-than
+    text: <сравнительная степень>, чем <объект>
+    sense: второй член сравнения с союзом
+    pattern: a -[obl|advcl]-> n; a << b; b << n; n -[mark|case|cc]-> b
+    practice:
+    - b
+    examples:
+      matches:
+      - Петя старше, чем брат.
+      near_misses:
+      - Петя старше брата.
+    a: <ADJ|ADV, Degree=Cmp, surface!=более|менее>
+    b: <SCONJ|CCONJ|ADP, surface=чем>
+    n: <NOUN|PRON|PROPN>
+- name: Выражать запрет частицей не с повелительным наклонением
+  kind: skill
+  skill:
+    type: syntax
+    name: Выражать запрет частицей не с повелительным наклонением
+  concepts:
+  - id: prohibit-one
+    text: 'не <повелительное наклонение: ты>'
+    sense: запрет при обращении к одному собеседнику
+    pattern: v -[advmod]-> p; p << v
+    practice:
+    - p
+    - v
+    examples:
+      matches:
+      - Не открывай окно!
+      - Не открывай!
+      near_misses:
+      - Открой окно!
+      - Не забудь!
+      - Открой!
+    v: <VERB, Mood=Imp, Number=Sing, Aspect=Imp>
+    p: <PART, surface=не>
+  - id: prohibit-many
+    text: 'не <повелительное наклонение: вы>'
+    sense: запрет при обращении к группе или одному человеку на «вы»
+    pattern: v -[advmod]-> p; p << v
+    practice:
+    - p
+    - v
+    examples:
+      matches:
+      - Не открывайте окно!
+      - Не открывайте!
+      near_misses:
+      - Откройте окно!
+      - Не упадите!
+    v: <VERB, Mood=Imp, Number=Plur, Aspect=Imp>
+    p: <PART, surface=не>
+- name: Уточнять вид действия обстоятельством времени
+  kind: skill
+  skill:
+    type: construction
+    name: Уточнять вид действия обстоятельством времени
+  concepts:
+  - id: habit
+    text: часто/обычно <глагол несовершенного вида>
+    sense: регулярно повторяющееся действие
+    pattern: v -[advmod]-> a; a << v
+    practice:
+    - a
+    - v
+    examples:
+      matches:
+      - Она часто читала газеты.
+      near_misses:
+      - Она прочитала газету.
+    a: <ADV, surface=часто|обычно|редко|ежедневно|иногда|регулярно>
+    v: <VERB, Aspect=Imp, VerbForm=Fin>
+  - id: single-result
+    text: наконец <глагол совершенного вида>
+    sense: однократное достижение ожидаемого результата
+    pattern: v -[advmod]-> a; a << v
+    practice:
+    - a
+    - v
+    examples:
+      matches:
+      - Она наконец прочитала книгу.
+      near_misses:
+      - Она часто читала газеты.
+    a: <ADV, surface=наконец>
+    v: <VERB, Aspect=Perf, VerbForm=Fin>
+- name: Различать время процесса и время до результата
+  kind: skill
+  skill:
+    type: construction
+    name: Различать время процесса и время до результата
+  concepts:
+  - id: elapsed
+    text: <несовершенный вид> <интервал>
+    sense: длительность без указания результата
+    pattern:
+      any_of:
+      - v -[obl:tmod|obl]-> n; v << n; ! n -[case]-> _; ! n -[advmod]-> <ADV, surface=назад>
+      - activity -[obj]-> n; activity << n; ! n -[case]-> _; ! n -[advmod]-> <ADV, surface=назад>
+      - duration -[obj]-> n; duration << n; n -[amod]-> whole; ! n -[case]-> _; ! n -[advmod]-> <ADV,
+        surface=назад>
+      - recollection -[obj]-> n; recollection << n; n -[amod]-> whole; ! n -[case]-> _; ! n -[advmod]->
+        <ADV, surface=назад>; ! n -[nmod]-> <NOUN, Case=Gen>
+    practice:
+    - v
+    - activity
+    - n
+    - duration
+    - recollection
+    examples:
+      matches:
+      - Она читала два часа.
+      - Она читала час.
+      - Мы гуляли неделю.
+      - Она читала всю ночь.
+      - Мы пели целый час.
+      - Я ел целый час.
+      - Я вспоминал целый час, как его зовут.
+      - Мы обсуждали целый час.
+      - Я болел целый месяц каникул.
+      - Мы спорили целый день отпуска.
+      near_misses:
+      - Она прочитала книгу за два часа.
+      - Я работал два дня назад.
+      - Мы работаем с утра.
+      - Он был дома два дня назад.
+      - Я помню этот день.
+      - Я люблю летние вечера.
+      - Я помню целый год своей жизни.
+      - Я вспоминал целый год своей жизни.
+      - Мы обсуждали целый век русской истории.
+    specializes:
+    - inanimate
+    v: <VERB, Aspect=Imp>
+    n: <NOUN, lemma=секунда|минута|час|полчаса|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век,
+      Case=Gen|Acc>
+    activity: <VERB, Aspect=Imp, lemma=читать|писать|учиться|заниматься|ждать|работать|гулять|спать|отдыхать|бежать|идти|ехать|лететь|играть|разговаривать|говорить|смотреть|слушать|готовить|плавать|тренироваться>
+    whole: <ADJ, lemma=целый>
+    duration: <VERB, Aspect=Imp, lemma!=помнить|любить|ненавидеть|вспоминать|обсуждать>
+    recollection: <VERB, Aspect=Imp, lemma=вспоминать|обсуждать>
+  - id: completion
+    text: <совершенный вид> за <интервал>
+    sense: срок достижения результата
+    pattern: v -[obl:tmod|obl]-> n; n -[case]-> p; v << p
+    practice:
+    - v
+    - p
+    examples:
+      matches:
+      - Она прочитала книгу за два часа.
+      near_misses:
+      - Она читала два часа.
+    v: <VERB, Aspect=Perf>
+    p: <ADP, surface=за>
+    n: <NOUN, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век,
+      Case=Gen|Acc>
+- name: Различать однонаправленный и разнонаправленный перенос и перевозку
+  kind: skill
+  skill:
+    type: construction
+    name: Различать однонаправленный и разнонаправленный перенос и перевозку
+  concepts:
+  - id: carry
+    text: нести <кого или что> <куда>
+    sense: перенос в одном направлении
+    pattern:
+      any_of:
+      - v -[obj]-> cargo; ! cargo -[case]-> _; v -[obl]-> goal; goal -[case]-> prep; prep << goal
+      - v -[obj]-> cargo; ! cargo -[case]-> _; v -[advmod]-> direction
+    practice:
+    - v
+    examples:
+      matches:
+      - Она несёт скрипку домой.
+      - Я несу сумку в школу.
+      near_misses:
+      - Она носит скрипку домой.
+    v: <VERB, Tense=Pres, lemma=нести>
+    cargo: <NOUN|PRON|PROPN, Case=Acc>
+    goal: <NOUN|PROPN|PRON, Case=Acc|Dat, lemma!=понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|день|неделя|месяц|год|час|время>
+    prep: <ADP, surface=в|во|на|к|ко>
+    direction: <ADV, surface=домой|туда|сюда|обратно|вперёд|вперед|назад>
+  - id: carry-often
+    text: носить <кого или что> <куда>
+    sense: регулярный перенос
+    pattern:
+      any_of:
+      - v -[obj]-> cargo; ! cargo -[case]-> _; v -[obl]-> goal; goal -[case]-> prep; prep << goal
+      - v -[obj]-> cargo; ! cargo -[case]-> _; v -[advmod]-> direction
+    practice:
+    - v
+    examples:
+      matches:
+      - Она каждый день носит книги в школу.
+      near_misses:
+      - Она несёт книги в школу.
+    v: <VERB, Tense=Pres, lemma=носить>
+    cargo: <NOUN|PRON|PROPN, Case=Acc>
+    goal: <NOUN|PROPN|PRON, Case=Acc|Dat, lemma!=понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|день|неделя|месяц|год|час|время>
+    prep: <ADP, surface=в|во|на|к|ко>
+    direction: <ADV, surface=домой|туда|сюда|обратно|вперёд|вперед|назад>
+  - id: drive-cargo
+    text: везти <кого или что> <куда>
+    sense: перевозка в одном направлении
+    pattern:
+      any_of:
+      - v -[obj]-> cargo; ! cargo -[case]-> _; v -[obl]-> goal; goal -[case]-> prep; prep << goal
+      - v -[obj]-> cargo; ! cargo -[case]-> _; v -[advmod]-> direction
+    practice:
+    - v
+    examples:
+      matches:
+      - Он везёт детей домой.
+      - Я везу детей в школу.
+      near_misses:
+      - Он возит детей домой.
+    v: <VERB, Tense=Pres, lemma=везти>
+    cargo: <NOUN|PRON|PROPN, Case=Acc>
+    goal: <NOUN|PROPN|PRON, Case=Acc|Dat, lemma!=понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|день|неделя|месяц|год|час|время>
+    prep: <ADP, surface=в|во|на|к|ко>
+    direction: <ADV, surface=домой|туда|сюда|обратно|вперёд|вперед|назад>
+  - id: drive-often
+    text: возить <кого или что> <куда>
+    sense: регулярная перевозка
+    pattern:
+      any_of:
+      - v -[obj]-> cargo; ! cargo -[case]-> _; v -[obl]-> goal; goal -[case]-> prep; prep << goal
+      - v -[obj]-> cargo; ! cargo -[case]-> _; v -[advmod]-> direction
+    practice:
+    - v
+    examples:
+      matches:
+      - Он часто возит детей в школу.
+      near_misses:
+      - Он везёт детей в школу.
+    v: <VERB, Tense=Pres, lemma=возить>
+    cargo: <NOUN|PRON|PROPN, Case=Acc>
+    goal: <NOUN|PROPN|PRON, Case=Acc|Dat, lemma!=понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|день|неделя|месяц|год|час|время>
+    prep: <ADP, surface=в|во|на|к|ко>
+    direction: <ADV, surface=домой|туда|сюда|обратно|вперёд|вперед|назад>
+- name: Передавать прибытие и отбытие с помощью приставок
+  kind: skill
+  skill:
+    type: construction
+    name: Передавать прибытие и отбытие с помощью приставок
+  concepts:
+  - id: motion-arrive
+    text: при-<глагол движения>
+    sense: прибытие
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n
+      - v -[advmod]-> direction
+      - bare
+    practice:
+    - v
+    - bare
+    examples:
+      matches:
+      - Он приехал в город.
+      - Он приехал в пятницу в город.
+      - Он уже приехал.
+      - Я приехал во Францию.
+      - Они приехали.
+      - Они приехали к нам.
+      - Во Францию мы приехали летом.
+      - Он приехал.
+      near_misses:
+      - Он уехал из города.
+      - Она привезла письмо в пятницу.
+    specializes:
+    - past-pf
+    - future-pf
+    - finite-one
+    - finite-many
+    - past-ipf
+    - request
+    - request-one
+    v: <VERB, lemma=прийти|приехать|приходить|приезжать|принести|привезти>
+    p: <ADP, surface=в|во|на|к|ко>
+    n: <NOUN|PROPN|PRON, Case=Acc|Dat, lemma!=понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь>
+    direction: <ADV, surface=туда|сюда|домой|обратно|вперёд|вперед|назад|отсюда|оттуда>
+    bare: <VERB, lemma=прийти|приехать|приезжать, VerbForm=Fin>
+  - id: motion-depart
+    text: у-<глагол движения>
+    sense: удаление от исходной точки
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n
+      - v -[advmod]-> direction
+      - bare
+    practice:
+    - v
+    - bare
+    examples:
+      matches:
+      - Он уехал из города.
+      - Они уехали ото всех.
+      - Мы уехали со станции.
+      - Мы уехали.
+      - Мы уехали от бабушки.
+      near_misses:
+      - Он приехал в город.
+    specializes:
+    - past-pf
+    - future-pf
+    - finite-one
+    - finite-many
+    - past-ipf
+    - request
+    - request-one
+    v: <VERB, lemma=уйти|уехать|уходить|уезжать|унести|увезти>
+    p: <ADP, surface=из|изо|с|со|от|ото>
+    n: <NOUN|PROPN|PRON, Case=Gen>
+    direction: <ADV, surface=туда|сюда|домой|обратно|вперёд|вперед|назад|отсюда|оттуда>
+    bare: <VERB, lemma=уйти|уехать|уезжать, VerbForm=Fin>
+- name: Описывать пересечение границы помещения
+  kind: skill
+  skill:
+    type: construction
+    name: Описывать пересечение границы помещения
+  concepts:
+  - id: motion-enter
+    text: в-<глагол движения>
+    sense: вход внутрь
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n
+      - command
+    practice:
+    - v
+    - command
+    examples:
+      matches:
+      - Он вошёл в комнату.
+      - Входите!
+      - Он вошёл во двор.
+      - Войдите, пожалуйста.
+      near_misses:
+      - Он вышел из комнаты.
+      - Интернет входит в стоимость.
+      - Завтрак входит в цену.
+    specializes:
+    - request
+    - request-one
+    v: <VERB, lemma=войти|входить|въехать|въезжать|внести|ввезти>
+    p: <ADP, surface=в|во>
+    n: <NOUN|PROPN|PRON, Case=Acc, lemma!=понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь|стоимость|цена|состав|комплект|обязанность|программа|список|набор|число|план>
+    command: <VERB, lemma=войти|входить|въехать|въезжать, Mood=Imp>
+  - id: motion-exit
+    text: вы-<глагол движения>
+    sense: выход наружу
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n
+      - v -[advmod]-> direction
+      - bare; ! bare -[advmod]-> <ADV, surface=замуж>; ! bare -[nsubj]-> <NOUN, Animacy=Inan>
+      - vehicle
+    practice:
+    - v
+    - bare
+    - vehicle
+    examples:
+      matches:
+      - Он вышел из комнаты.
+      - Мы вышли изо двора.
+      - Я вышел.
+      - Автобус выехал.
+      - Поезд уже выехал.
+      - Машина выехала за ворота.
+      near_misses:
+      - Он вошёл в комнату.
+      - Она вышла замуж.
+      - Газета вышла в пятницу.
+    specializes:
+    - past-pf
+    - future-pf
+    - finite-one
+    - finite-many
+    - past-ipf
+    - request
+    - request-one
+    v: <VERB, lemma=выйти|выходить|выехать|выезжать|вынести|вывезти>
+    p: <ADP, surface=из|изо>
+    n: <NOUN|PROPN|PRON, Case=Gen>
+    direction: <ADV, surface=туда|сюда|домой|обратно|вперёд|вперед|назад|отсюда|оттуда>
+    bare: <VERB, lemma=выйти, VerbForm=Fin>
+    vehicle: <VERB, lemma=выехать|выезжать, VerbForm=Fin>
+- name: Различать приближение и достижение предела пути
+  kind: skill
+  skill:
+    type: construction
+    name: Различать приближение и достижение предела пути
+  concepts:
+  - id: motion-approach
+    text: под-<глагол движения>
+    sense: приближение
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n
+      - bare
+    practice:
+    - v
+    - bare
+    examples:
+      matches:
+      - Она подошла к окну.
+      - Она подошла ко мне.
+      - Такси подъехало.
+      near_misses:
+      - Она дошла до окна.
+      - Эта куртка мне подходит.
+    specializes:
+    - past-pf
+    - future-pf
+    - finite-one
+    - finite-many
+    - past-ipf
+    - request
+    - request-one
+    v: <VERB, lemma=подойти|подходить|подъехать|подъезжать|поднести|подвезти>
+    p: <ADP, surface=к|ко>
+    n: <NOUN|PROPN|PRON, Case=Dat>
+    bare: <VERB, lemma=подъехать|подъезжать, VerbForm=Fin>
+  - id: motion-reach
+    text: до-<глагол движения>
+    sense: достижение конечной точки
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n
+      - v -[advmod]-> direction
+      - bare
+    practice:
+    - v
+    - bare
+    examples:
+      matches:
+      - Она дошла до окна.
+      - Мы уже доехали.
+      - Мы доехали.
+      near_misses:
+      - Она подошла к окну.
+    specializes:
+    - past-pf
+    - future-pf
+    - finite-one
+    - finite-many
+    - past-ipf
+    - request
+    - request-one
+    v: <VERB, lemma=дойти|доходить|доехать|доезжать|донести|довезти>
+    p: <ADP, surface=до>
+    n: <NOUN|PROPN|PRON, Case=Gen>
+    direction: <ADV, surface=туда|сюда|домой|обратно|вперёд|вперед|назад|отсюда|оттуда>
+    bare: <VERB, lemma=доехать|доезжать, VerbForm=Fin>
+- name: Показывать начало пути и переход на другую сторону
+  kind: skill
+  skill:
+    type: construction
+    name: Показывать начало пути и переход на другую сторону
+  concepts:
+  - id: motion-set-off
+    text: по-<глагол движения>
+    sense: начало движения к цели
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n
+      - v -[advmod]-> direction
+      - bare
+    practice:
+    - v
+    - bare
+    examples:
+      matches:
+      - Она пошла в школу.
+      - Он пошёл домой.
+      - Он поехал ко мне.
+      - Поехали!
+      near_misses:
+      - Она перешла через мост.
+    specializes:
+    - past-pf
+    - future-pf
+    - request
+    - request-one
+    v: <VERB, lemma=пойти|поехать|понести|повезти>
+    p: <ADP, surface=в|во|на|к|ко>
+    n: <NOUN|PROPN|PRON, Case=Acc|Dat, lemma!=понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь>
+    direction: <ADV, surface=туда|сюда|домой|обратно|вперёд|вперед|назад|отсюда|оттуда>
+    bare: <VERB, lemma=поехать, VerbForm=Fin>
+  - id: motion-cross
+    text: пере-<глагол движения>
+    sense: пересечение пространства
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n
+      - crossing -[obj]-> way; ! way -[case]-> _
+    practice:
+    - v
+    - crossing
+    examples:
+      matches:
+      - Она перешла через мост.
+      - Она перешла улицу.
+      near_misses:
+      - Она пошла в школу.
+      - Мы перенесли встречу.
+      - Я перешёл на другую работу.
+    specializes:
+    - inanimate
+    v: <VERB, lemma=перейти|переходить|переехать|переезжать|перенести|перевезти>
+    p: <ADP, surface=через>
+    n: <NOUN|PROPN|PRON, Case=Acc, lemma!=понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь|время>
+    way: <NOUN, Case=Acc, Animacy=Inan>
+    crossing: <VERB, lemma=перейти|переходить|переехать|переезжать>
+- name: Различать действие на себя, взаимное действие и изменение состояния
+  kind: skill
+  skill:
+    type: construction
+    name: Различать действие на себя, взаимное действие и изменение состояния
+  concepts:
+  - id: reflex-self
+    text: '<возвратный глагол: действие направлено на себя>'
+    sense: действие направлено на себя
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Я одеваюсь.
+      - Маша одевается.
+      - Дети одеваются.
+      - Я умылся.
+      near_misses:
+      - Мама одевает ребёнка.
+    specializes:
+    - reflex-sya
+    - reflex-soft
+    - past-ipf
+    - past-pf
+    - future-pf
+    - request
+    - request-one
+    v: <VERB, VerbForm=Fin, lemma=мыться|умыться|умываться|одеваться|одеться|бриться|побриться|причёсываться|причесаться|раздеваться|раздеться,
+      form_ends=ся|сь>
+  - id: reflex-each
+    text: '<подлежащее> <возвратный глагол: взаимное действие нескольких лиц>'
+    sense: взаимное действие нескольких лиц
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; s.Number == v.Number
+      - v -[nsubj]-> person; v -[obl|iobj]-> partner; partner -[case]-> prep
+    practice:
+    - v
+    examples:
+      matches:
+      - Мы встречаемся.
+      - Друзья встретились.
+      - Я встречаюсь с подругой.
+      - Мы познакомились в кафе.
+      - Она встретилась с ним.
+      near_misses:
+      - Я встречаю подругу.
+    specializes:
+    - present-we
+    - present-you
+    - past-plur
+    - conj-1-3
+    - conj-2-3
+    s: <NOUN|PROPN|PRON, Case=Nom, Number=Plur>
+    v: <VERB, VerbForm=Fin, lemma=встречаться|встретиться|обниматься|обняться|целоваться|поцеловаться|ссориться|поссориться|переписываться|знакомиться|познакомиться,
+      form_ends=ся|сь>
+    person: <PRON|NOUN|PROPN, Number=Sing>
+    partner: <NOUN|PROPN|PRON, Case=Ins, Animacy!=Inan>
+    prep: <ADP, surface=с|со>
+  - id: reflex-change
+    text: '<возвратный глагол: изменение состояния без указания деятеля>'
+    sense: изменение состояния без указания деятеля
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Дверь открывается.
+      - Урок начинается.
+      - Телефон сломался.
+      - Магазины открываются утром.
+      near_misses:
+      - Продавец открывает магазин.
+    specializes:
+    - reflex-sya
+    - reflex-soft
+    - past-ipf
+    - past-pf
+    - future-pf
+    - request
+    - request-one
+    v: <VERB, VerbForm=Fin, lemma=открываться|открыться|закрываться|закрыться|ломаться|сломаться|меняться|измениться|начинаться|начаться|заканчиваться|закончиться,
+      form_ends=ся|сь>
+- name: Разрешать или запрещать действие безлично
+  kind: skill
+  skill:
+    type: construction
+    name: Разрешать или запрещать действие безлично
+  concepts:
+  - id: allowed
+    text: можно <инфинитив>
+    sense: разрешение или возможность
+    pattern: m -[csubj|xcomp]-> v; m << v
+    practice:
+    - m
+    examples:
+      matches:
+      - Здесь можно курить.
+      near_misses:
+      - Здесь нельзя курить.
+    m: <ADV|ADJ|VERB, surface=можно>
+    v: <VERB, VerbForm=Inf>
+  - id: forbidden
+    text: нельзя <инфинитив>
+    sense: запрет или невозможность
+    pattern: m -[csubj|xcomp]-> v; m << v
+    practice:
+    - m
+    examples:
+      matches:
+      - Здесь нельзя курить.
+      near_misses:
+      - Здесь можно курить.
+    m: <ADV|ADJ|VERB, surface=нельзя>
+    v: <VERB, VerbForm=Inf>
+- name: Выражать личную обязанность и вынужденное действие
+  kind: skill
+  skill:
+    type: construction
+    name: Выражать личную обязанность и вынужденное действие
+  concepts:
+  - id: obligation
+    text: должен <инфинитив>
+    sense: обязанность с согласованием по роду или числу
+    pattern: m -[csubj|xcomp]-> v; m << v
+    practice:
+    - m
+    examples:
+      matches:
+      - Она должна уйти.
+      near_misses:
+      - Она хочет уйти.
+    m: <ADV|ADJ|VERB, surface=должен|должна|должны|должно>
+    v: <VERB, VerbForm=Inf>
+  - id: forced
+    text: приходится <инфинитив>
+    sense: необходимость в силу обстоятельств
+    pattern: m -[csubj|xcomp]-> v; m << v
+    practice:
+    - m
+    examples:
+      matches:
+      - Мне приходится работать.
+      near_misses:
+      - Я хочу работать.
+    m: <ADV|ADJ|VERB, surface=приходится|пришлось|придётся|придется>
+    v: <VERB, VerbForm=Inf>
+- name: Различать положение предмета и перемещение в новое положение
+  kind: skill
+  skill:
+    type: construction
+    name: Различать положение предмета и перемещение в новое положение
+  concepts:
+  - id: position-lie
+    text: лежать в/на <где>
+    sense: горизонтальное положение
+    pattern: v -[obl]-> n; n -[case]-> p; p << n
+    practice:
+    - v
+    - p
+    - n
+    examples:
+      matches:
+      - Книга лежит на столе.
+      - Моя сумка лежит в машине.
+      near_misses:
+      - Я положил книгу на стол.
+    v: <VERB, lemma=лежать>
+    p: <ADP, surface=на|в|во>
+    n: <NOUN|PROPN, Case=Loc, lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство>
+  - id: position-lay
+    text: класть/положить в/на <куда>
+    sense: помещение предмета на поверхность или внутрь
+    pattern: v -[obl]-> n; n -[case]-> p; p << n
+    practice:
+    - v
+    - p
+    - n
+    examples:
+      matches:
+      - Я положил книгу на стол.
+      - Я кладу ключи в карман.
+      near_misses:
+      - Книга лежит на столе.
+    v: <VERB, lemma=класть|положить>
+    p: <ADP, surface=на|в|во>
+    n: <NOUN|PROPN, Case=Acc, lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство>
+  - id: position-stand
+    text: стоять в/на <где>
+    sense: вертикальное положение или опора на основание
+    pattern:
+      any_of:
+      - v -[obl]-> n; n -[case]-> p; p << n; ! v -[obj]-> _; ! v -[advmod]-> <ADV|NUM, surface=сколько|дорого|дёшево|дешево>
+      - st -[obl]-> n; n -[case]-> p; p << n; st << p; ! st -[obj]-> _; ! st -[advmod]-> <ADV|NUM, surface=сколько|дорого|дёшево|дешево>
+    practice:
+    - v
+    - p
+    - n
+    - st
+    examples:
+      matches:
+      - Чашка стоит на столе.
+      near_misses:
+      - Я поставил чашку на стол.
+      - Чашка стоит сто рублей.
+      - В магазине чашка стоит сто рублей.
+      - Чашка стоит в магазине сто рублей.
+      - Сколько стоит в магазине эта чашка?
+    v: <VERB, lemma=стоять>
+    p: <ADP, surface=на|в|во>
+    n: <NOUN|PROPN, Case=Loc, lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство>
+    st: <VERB, lemma=стоить, surface=стоит|стоят, Aspect=Imp>
+  - id: position-place
+    text: ставить/поставить в/на <куда>
+    sense: установка на основание
+    pattern: v -[obl]-> n; n -[case]-> p; p << n
+    practice:
+    - v
+    - p
+    - n
+    examples:
+      matches:
+      - Я поставил чашку на стол.
+      - Я ставлю цветы в вазу.
+      near_misses:
+      - Чашка стоит на столе.
+    v: <VERB, lemma=ставить|поставить>
+    p: <ADP, surface=на|в|во>
+    n: <NOUN|PROPN, Case=Acc, lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство>
+  - id: position-sit
+    text: сидеть в/на <где>
+    sense: положение сидя
+    pattern: v -[obl]-> n; n -[case]-> p; p << n
+    practice:
+    - v
+    - p
+    - n
+    examples:
+      matches:
+      - Она сидит на стуле.
+      near_misses:
+      - Она села на стул.
+    v: <VERB, lemma=сидеть>
+    p: <ADP, surface=на|в|во>
+    n: <NOUN|PROPN, Case=Loc, lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство>
+  - id: position-sit-down
+    text: садиться/сесть в/на <куда>
+    sense: переход в сидячее положение
+    pattern: v -[obl]-> n; n -[case]-> p; p << n
+    practice:
+    - v
+    - p
+    - n
+    examples:
+      matches:
+      - Она села на стул.
+      - Он садится в машину.
+      near_misses:
+      - Она сидит на стуле.
+    v: <VERB, lemma=садиться|сесть>
+    p: <ADP, surface=на|в|во>
+    n: <NOUN|PROPN, Case=Acc, lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство>
+- name: Выбирать страдательную конструкцию для процесса или результата
+  kind: skill
+  skill:
+    type: syntax
+    name: Выбирать страдательную конструкцию для процесса или результата
+  concepts:
+  - id: passive-result
+    text: <предмет> <краткое страдательное причастие>
+    sense: результат действия с согласованием по роду и числу
+    pattern:
+      any_of:
+      - v -[nsubj:pass]-> s; s.Number == v.Number; s.Gender == v.Gender
+      - pl -[nsubj:pass]-> subjects
+    practice:
+    - v
+    - pl
+    examples:
+      matches:
+      - Книга написана.
+      - Магазин закрыт.
+      - Письма отправлены.
+      near_misses:
+      - Она написала книгу.
+      - Дом строится.
+    s: <NOUN|PRON|PROPN, Case=Nom, Number=Sing>
+    subjects: <NOUN|PRON|PROPN, Case=Nom, Number=Plur>
+    v: <VERB, VerbForm=Part, Variant=Short, Voice=Pass, Aspect=Perf>
+    pl: <VERB, VerbForm=Part, Variant=Short, Voice=Pass, Aspect=Perf, Number=Plur>
+  - id: passive-process
+    text: <предмет> <глагол несовершенного вида на -ся>
+    sense: процесс с объектом действия в роли подлежащего
+    pattern: v -[nsubj:pass]-> s; s.Number == v.Number
+    practice:
+    - v
+    examples:
+      matches:
+      - Дом строится.
+      - Здесь выпускаются машины.
+      near_misses:
+      - Дом построен.
+      - Маша одевается.
+    s: <NOUN|PRON|PROPN, Case=Nom>
+    v: <VERB, VerbForm=Fin, Voice=Pass, Aspect=Imp, form_ends=ся|сь>
+- name: Различать действительное и страдательное причастие в определении
+  kind: skill
+  skill:
+    type: morphology
+    name: Различать действительное и страдательное причастие в определении
+  concepts:
+  - id: participle-active
+    text: <действительное причастие> <существительное>
+    sense: сам предмет выполняет действие
+    pattern: n -[acl|amod]-> p; n.Number == p.Number; n.Case == p.Case
+    practice:
+    - p
+    examples:
+      matches:
+      - Я вижу читающего мальчика.
+      near_misses:
+      - Я вижу мальчика.
+    n: <NOUN>
+    p: <VERB, VerbForm=Part, Voice=Act, Variant!=Short>
+  - id: participle-passive
+    text: <страдательное причастие> <существительное>
+    sense: действие направлено на предмет
+    pattern: n -[acl|amod]-> p; n.Number == p.Number; n.Case == p.Case
+    practice:
+    - p
+    examples:
+      matches:
+      - Я прочитал полученное письмо.
+      near_misses:
+      - Я прочитал это письмо.
+    n: <NOUN>
+    p: <VERB, VerbForm=Part, Voice=Pass, Variant!=Short>
+- name: Соотносить добавочное действие с основным по виду деепричастия
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Соотносить добавочное действие с основным по виду деепричастия
+  concepts:
+  - id: converb-ongoing
+    text: <деепричастие несовершенного вида> <сказуемое>
+    sense: одновременные действия одного лица
+    pattern: v -[advcl]-> g
+    practice:
+    - g
+    examples:
+      matches:
+      - Она шла, улыбаясь.
+      near_misses:
+      - Она улыбнулась и ушла.
+    v: <VERB, VerbForm=Fin>
+    g: <VERB, VerbForm=Conv, Aspect=Imp>
+  - id: converb-prior
+    text: <деепричастие совершенного вида> <сказуемое>
+    sense: предшествующее действие того же лица
+    pattern: v -[advcl]-> g
+    practice:
+    - g
+    examples:
+      matches:
+      - Прочитав письмо, он улыбнулся.
+      near_misses:
+      - Он прочитал письмо и улыбнулся.
+    v: <VERB, VerbForm=Fin>
+    g: <VERB, VerbForm=Conv, Aspect=Perf>

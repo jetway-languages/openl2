@@ -1,0 +1,740 @@
+concept_sets:
+- name: Согласовывать прилагательное с существительным в винительном падеже
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать прилагательное с существительным в винительном падеже
+  concepts:
+  - id: adj-acc-masc
+    text: '<прилагательное> <существительное: мужской род>'
+    sense: мужской род в винительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender; a.Animacy
+      == n.Animacy
+    practice:
+    - a
+    examples:
+      matches:
+      - Я вижу новый дом.
+      - Я вижу нового учителя.
+      near_misses:
+      - Это новый дом.
+      - Я вижу новый учителя.
+    a: <ADJ, Case=Acc, Number=Sing, Gender=Masc>
+    n: <NOUN, Case=Acc>
+  - id: adj-acc-fem
+    text: '<прилагательное> <существительное: женский род>'
+    sense: женский род в винительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Я вижу новую школу.
+      near_misses:
+      - Это новая школа.
+    a: <ADJ, Case=Acc, Number=Sing, Gender=Fem>
+    n: <NOUN, Case=Acc>
+  - id: adj-acc-neut
+    text: '<прилагательное> <существительное: средний род>'
+    sense: средний род в винительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Я вижу новое окно.
+      near_misses:
+      - Это новое окно.
+    a: <ADJ, Case=Acc, Number=Sing, Gender=Neut>
+    n: <NOUN, Case=Acc>
+- name: Согласовывать прилагательное с существительным в родительном падеже
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать прилагательное с существительным в родительном падеже
+  concepts:
+  - id: adj-gen-masc
+    text: '<прилагательное> <существительное: мужской род>'
+    sense: мужской род в родительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Мы вышли из нового дома.
+      near_misses:
+      - Я вижу новый дом.
+    a: <ADJ, Case=Gen, Number=Sing, Gender=Masc, lemma!=первый|второй|третий|четвёртый|четвертый|пятый|шестой|седьмой|восьмой|девятый|десятый|одиннадцатый|двенадцатый|тринадцатый|четырнадцатый|пятнадцатый|шестнадцатый|семнадцатый|восемнадцатый|девятнадцатый|двадцатый|тридцатый>
+    n: <NOUN, Case=Gen>
+  - id: adj-gen-fem
+    text: '<прилагательное> <существительное: женский род>'
+    sense: женский род в родительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Мы вышли из новой школы.
+      near_misses:
+      - Я вижу новую школу.
+    a: <ADJ, Case=Gen, Number=Sing, Gender=Fem>
+    n: <NOUN, Case=Gen>
+  - id: adj-gen-neut
+    text: '<прилагательное> <существительное: средний род>'
+    sense: средний род в родительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Я ещё не видел нового расписания.
+      near_misses:
+      - Я вижу новое окно.
+    a: <ADJ, Case=Gen, Number=Sing, Gender=Neut>
+    n: <NOUN, Case=Gen>
+  - id: adj-gen-plur
+    text: '<прилагательное> <существительное: множественное число>'
+    sense: множественное число в родительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case
+    practice:
+    - a
+    examples:
+      matches:
+      - Мы вышли из новых домов.
+      near_misses:
+      - Я вижу новые дома.
+    a: <ADJ, Case=Gen, Number=Plur>
+    n: <NOUN, Case=Gen>
+- name: Согласовывать прилагательное с существительным в дательном падеже
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать прилагательное с существительным в дательном падеже
+  concepts:
+  - id: adj-dat-masc
+    text: '<прилагательное> <существительное: мужской род>'
+    sense: мужской род в дательном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Я иду к новому дому.
+      near_misses:
+      - Мы вышли из нового дома.
+    a: <ADJ, Case=Dat, Number=Sing, Gender=Masc>
+    n: <NOUN, Case=Dat>
+  - id: adj-dat-fem
+    text: '<прилагательное> <существительное: женский род>'
+    sense: женский род в дательном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Я иду к новой школе.
+      near_misses:
+      - Мы вышли из новой школы.
+    a: <ADJ, Case=Dat, Number=Sing, Gender=Fem>
+    n: <NOUN, Case=Dat>
+  - id: adj-dat-neut
+    text: '<прилагательное> <существительное: средний род>'
+    sense: средний род в дательном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Я подошёл к новому зданию.
+      near_misses:
+      - Я ещё не видел нового расписания.
+    a: <ADJ, Case=Dat, Number=Sing, Gender=Neut>
+    n: <NOUN, Case=Dat>
+  - id: adj-dat-plur
+    text: '<прилагательное> <существительное: множественное число>'
+    sense: множественное число в дательном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case
+    practice:
+    - a
+    examples:
+      matches:
+      - Я иду к новым домам.
+      near_misses:
+      - Мы вышли из новых домов.
+    a: <ADJ, Case=Dat, Number=Plur>
+    n: <NOUN, Case=Dat>
+- name: Согласовывать прилагательное с существительным в творительном падеже
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать прилагательное с существительным в творительном падеже
+  concepts:
+  - id: adj-ins-masc
+    text: '<прилагательное> <существительное: мужской род>'
+    sense: мужской род в творительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Парк за новым домом.
+      near_misses:
+      - Я иду к новому дому.
+    a: <ADJ, Case=Ins, Number=Sing, Gender=Masc>
+    n: <NOUN, Case=Ins>
+  - id: adj-ins-fem
+    text: '<прилагательное> <существительное: женский род>'
+    sense: женский род в творительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Парк за новой школой.
+      near_misses:
+      - Я иду к новой школе.
+    a: <ADJ, Case=Ins, Number=Sing, Gender=Fem>
+    n: <NOUN, Case=Ins>
+  - id: adj-ins-neut
+    text: '<прилагательное> <существительное: средний род>'
+    sense: средний род в творительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Стол под новым окном.
+      near_misses:
+      - Я подошёл к новому зданию.
+    a: <ADJ, Case=Ins, Number=Sing, Gender=Neut>
+    n: <NOUN, Case=Ins>
+  - id: adj-ins-plur
+    text: '<прилагательное> <существительное: множественное число>'
+    sense: множественное число в творительном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case
+    practice:
+    - a
+    examples:
+      matches:
+      - Парк за новыми домами.
+      near_misses:
+      - Я иду к новым домам.
+    a: <ADJ, Case=Ins, Number=Plur>
+    n: <NOUN, Case=Ins>
+- name: Согласовывать прилагательное с существительным в предложном падеже
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать прилагательное с существительным в предложном падеже
+  concepts:
+  - id: adj-loc-masc
+    text: '<прилагательное> <существительное: мужской род>'
+    sense: мужской род в предложном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Мы живём в новом доме.
+      near_misses:
+      - Парк за новым домом.
+    a: <ADJ, Case=Loc, Number=Sing, Gender=Masc>
+    n: <NOUN, Case=Loc>
+  - id: adj-loc-fem
+    text: '<прилагательное> <существительное: женский род>'
+    sense: женский род в предложном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Мы учимся в новой школе.
+      near_misses:
+      - Парк за новой школой.
+    a: <ADJ, Case=Loc, Number=Sing, Gender=Fem>
+    n: <NOUN, Case=Loc>
+  - id: adj-loc-neut
+    text: '<прилагательное> <существительное: средний род>'
+    sense: средний род в предложном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Мы говорим о новом здании.
+      near_misses:
+      - Стол под новым окном.
+    a: <ADJ, Case=Loc, Number=Sing, Gender=Neut>
+    n: <NOUN, Case=Loc>
+  - id: adj-loc-plur
+    text: '<прилагательное> <существительное: множественное число>'
+    sense: множественное число в предложном падеже
+    pattern: n -[amod]-> a; a << n; a.Number == n.Number; a.Case == n.Case
+    practice:
+    - a
+    examples:
+      matches:
+      - Мы живём в новых домах.
+      near_misses:
+      - Парк за новыми домами.
+    a: <ADJ, Case=Loc, Number=Plur>
+    n: <NOUN, Case=Loc>
+- name: Согласовывать притяжательные местоимения и различать неизменяемые формы
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать притяжательные местоимения и различать неизменяемые формы
+  concepts:
+  - id: poss-nom
+    text: мой/твой/наш/ваш <существительное>
+    sense: согласование в именительном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Мой брат дома.
+      - Твоя книга здесь.
+      - Наши друзья приехали.
+      - Ваше письмо пришло.
+      near_misses:
+      - Мы живём в нашем доме.
+      - Мы говорим о вашем плане.
+    d: <DET, lemma=мой|твой|наш|ваш, Number=Sing, Case=Nom>
+    p: <DET, lemma=мой|твой|наш|ваш, Number=Plur, Case=Nom>
+    n: <NOUN>
+  - id: poss-acc
+    text: мой/твой/наш/ваш <существительное>
+    sense: согласование в винительном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Я читаю твоё письмо.
+      - Я вижу вашу машину.
+      near_misses:
+      - Мой брат дома.
+      - Твоя книга здесь.
+      - Наши друзья приехали.
+      - Ваше письмо пришло.
+    d: <DET, lemma=мой|твой|наш|ваш, Number=Sing, Case=Acc>
+    p: <DET, lemma=мой|твой|наш|ваш, Number=Plur, Case=Acc>
+    n: <NOUN>
+  - id: poss-gen
+    text: мой/твой/наш/ваш <существительное>
+    sense: согласование в родительном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - У моего брата есть машина.
+      - Мы вышли из нашего дома.
+      near_misses:
+      - Я читаю твоё письмо.
+      - Я вижу вашу машину.
+    d: <DET, lemma=мой|твой|наш|ваш, Number=Sing, Case=Gen>
+    p: <DET, lemma=мой|твой|наш|ваш, Number=Plur, Case=Gen>
+    n: <NOUN>
+  - id: poss-dat
+    text: мой/твой/наш/ваш <существительное>
+    sense: согласование в дательном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Я иду к нашим друзьям.
+      - Я иду к твоему брату.
+      near_misses:
+      - У моего брата есть машина.
+      - Мы вышли из нашего дома.
+    d: <DET, lemma=мой|твой|наш|ваш, Number=Sing, Case=Dat>
+    p: <DET, lemma=мой|твой|наш|ваш, Number=Plur, Case=Dat>
+    n: <NOUN>
+  - id: poss-ins
+    text: мой/твой/наш/ваш <существительное>
+    sense: согласование в творительном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Он говорит с моими друзьями.
+      - Я говорю с вашей сестрой.
+      near_misses:
+      - Я иду к нашим друзьям.
+      - Я иду к твоему брату.
+    d: <DET, lemma=мой|твой|наш|ваш, Number=Sing, Case=Ins>
+    p: <DET, lemma=мой|твой|наш|ваш, Number=Plur, Case=Ins>
+    n: <NOUN>
+  - id: poss-loc
+    text: мой/твой/наш/ваш <существительное>
+    sense: согласование в предложном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Мы живём в нашем доме.
+      - Мы говорим о вашем плане.
+      near_misses:
+      - Он говорит с моими друзьями.
+      - Я говорю с вашей сестрой.
+    d: <DET, lemma=мой|твой|наш|ваш, Number=Sing, Case=Loc>
+    p: <DET, lemma=мой|твой|наш|ваш, Number=Plur, Case=Loc>
+    n: <NOUN>
+  - id: poss-fixed
+    text: его/её/их <существительное>
+    sense: принадлежность третьему лицу без изменения формы местоимения
+    pattern: n -[det]-> d; d << n
+    practice:
+    - d
+    examples:
+      matches:
+      - Это её книга.
+      - Я люблю их город.
+      - Мы говорим о его работе.
+      near_misses:
+      - Я вижу его.
+      - Я читаю твоё письмо.
+    d: <DET, surface=его|её|ее|их>
+    n: <NOUN>
+- name: Согласовывать указательные местоимения с существительным
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать указательные местоимения с существительным
+  concepts:
+  - id: dem-nom
+    text: этот/тот <существительное>
+    sense: согласование в именительном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Эти люди работают.
+      - Та школа закрыта.
+      near_misses:
+      - Мы живём в этом доме.
+      - Я думаю о том письме.
+    d: <DET, lemma=этот|тот, Number=Sing, Case=Nom>
+    p: <DET, lemma=этот|тот, Number=Plur, Case=Nom>
+    n: <NOUN>
+  - id: dem-acc
+    text: этот/тот <существительное>
+    sense: согласование в винительном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Я вижу эту школу.
+      - Я вижу тот дом.
+      near_misses:
+      - Эти люди работают.
+      - Та школа закрыта.
+    d: <DET, lemma=этот|тот, Number=Sing, Case=Acc>
+    p: <DET, lemma=этот|тот, Number=Plur, Case=Acc>
+    n: <NOUN>
+  - id: dem-gen
+    text: этот/тот <существительное>
+    sense: согласование в родительном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Мы вышли из этого дома.
+      - Я живу недалеко от той школы.
+      near_misses:
+      - Я вижу эту школу.
+      - Я вижу тот дом.
+    d: <DET, lemma=этот|тот, Number=Sing, Case=Gen>
+    p: <DET, lemma=этот|тот, Number=Plur, Case=Gen>
+    n: <NOUN>
+  - id: dem-dat
+    text: этот/тот <существительное>
+    sense: согласование в дательном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Я иду к этим людям.
+      - Я иду к тому дому.
+      near_misses:
+      - Мы вышли из этого дома.
+      - Я живу недалеко от той школы.
+    d: <DET, lemma=этот|тот, Number=Sing, Case=Dat>
+    p: <DET, lemma=этот|тот, Number=Plur, Case=Dat>
+    n: <NOUN>
+  - id: dem-ins
+    text: этот/тот <существительное>
+    sense: согласование в творительном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Я доволен этим решением.
+      - Мы говорили с теми людьми.
+      near_misses:
+      - Я иду к этим людям.
+      - Я иду к тому дому.
+    d: <DET, lemma=этот|тот, Number=Sing, Case=Ins>
+    p: <DET, lemma=этот|тот, Number=Plur, Case=Ins>
+    n: <NOUN>
+  - id: dem-loc
+    text: этот/тот <существительное>
+    sense: согласование в предложном падеже
+    pattern:
+      any_of:
+      - n -[det]-> d; d << n; d.Number == n.Number; d.Case == n.Case; d.Gender == n.Gender
+      - n -[det]-> p; p << n; p.Number == n.Number; p.Case == n.Case
+    practice:
+    - d
+    - p
+    examples:
+      matches:
+      - Мы живём в этом доме.
+      - Я думаю о том письме.
+      near_misses:
+      - Я доволен этим решением.
+      - Мы говорили с теми людьми.
+    d: <DET, lemma=этот|тот, Number=Sing, Case=Loc>
+    p: <DET, lemma=этот|тот, Number=Plur, Case=Loc>
+    n: <NOUN>
+- name: Соотносить владельца предмета с подлежащим
+  kind: skill
+  skill:
+    type: syntax
+    name: Соотносить владельца предмета с подлежащим
+  concepts:
+  - id: own
+    text: <подлежащее> <глагол> свой <предмет>
+    sense: владелец совпадает с действующим лицом
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obj|obl|iobj]-> n; n -[det]-> d; d << n; d.Case == n.Case; d.Number == n.Number;
+        d.Gender == n.Gender
+      - v -[nsubj]-> s; v -[obj|obl|iobj]-> n; n -[det]-> p; p << n; p.Case == n.Case; p.Number == n.Number
+    practice:
+    - s
+    - d
+    - p
+    examples:
+      matches:
+      - Он любит свою жену.
+      - Она взяла свои ключи.
+      - Я написал своей сестре.
+      - Она пошла со своим братом.
+      - Она говорит о своей семье.
+      near_misses:
+      - Он любит его жену.
+    s: <PRON|PROPN|NOUN, Case=Nom>
+    n: <NOUN>
+    d: <DET, lemma=свой, Number=Sing>
+    v: <VERB>
+    p: <DET, lemma=свой, Number=Plur>
+  - id: other-owner
+    text: <подлежащее> <глагол> его/её/их <предмет>
+    sense: владелец отличается от действующего лица
+    pattern: v -[nsubj]-> s; v -[obj|obl|iobj]-> n; n -[det]-> d; d << n
+    practice:
+    - s
+    - d
+    examples:
+      matches:
+      - Он любит его жену.
+      - Она взяла его ключи.
+      near_misses:
+      - Он любит свою жену.
+    s: <PRON|PROPN|NOUN, Case=Nom>
+    n: <NOUN>
+    d: <DET, surface=его|её|ее|их>
+    v: <VERB>
+- name: Согласовывать весь с названием целого или множества
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать весь с названием целого или множества
+  concepts:
+  - id: whole-masc
+    text: весь <существительное>
+    sense: предмет или период целиком
+    pattern: n -[det]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Весь город спит.
+      near_misses:
+      - Мой брат дома.
+    a: <DET, lemma=весь, Gender=Masc, Number=Sing>
+    n: <NOUN>
+  - id: whole-fem
+    text: вся <существительное>
+    sense: предмет или период целиком
+    pattern: n -[det]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Вся семья дома.
+      near_misses:
+      - Мой брат дома.
+    a: <DET, lemma=весь, Gender=Fem, Number=Sing>
+    n: <NOUN>
+  - id: whole-neut
+    text: всё <существительное>
+    sense: предмет или период целиком
+    pattern: n -[det]-> a; a << n; a.Number == n.Number; a.Case == n.Case; a.Gender == n.Gender
+    practice:
+    - a
+    examples:
+      matches:
+      - Всё лето шёл дождь.
+      near_misses:
+      - Мой брат дома.
+    a: <DET, lemma=весь, Gender=Neut, Number=Sing>
+    n: <NOUN>
+  - id: whole-plural
+    text: все <существительное>
+    sense: все члены группы
+    pattern: n -[det]-> a; a << n; a.Number == n.Number; a.Case == n.Case
+    practice:
+    - a
+    examples:
+      matches:
+      - Все дети здесь.
+      near_misses:
+      - Мой брат дома.
+    a: <DET, lemma=весь, Number=Plur>
+    n: <NOUN>
+- name: Подчёркивать самостоятельность действия формой сам
+  kind: skill
+  skill:
+    type: morphology
+    name: Подчёркивать самостоятельность действия формой сам
+  concepts:
+  - id: emphatic-masc
+    text: <подлежащее> сам <глагол>
+    sense: указание на самостоятельность, мужской род
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obl:float|advmod]-> e; s.Number == e.Number; s.Gender == e.Gender
+      - s -[det|amod]-> e; s.Number == e.Number; s.Gender == e.Gender
+      - v -[nsubj]-> speaker; v -[obl:float|advmod]-> e; speaker.Number == e.Number
+    practice:
+    - e
+    examples:
+      matches:
+      - Он сам всё сделал.
+      - Я сам всё сделаю.
+      near_misses:
+      - Она всё сделала.
+    v: <VERB>
+    s: <PRON|NOUN|PROPN, Case=Nom, surface!=я|ты>
+    e: <DET|ADJ|PRON, surface=сам>
+    speaker: <PRON, Case=Nom, surface=я|ты, Number=Sing>
+  - id: emphatic-fem
+    text: <подлежащее> сама <глагол>
+    sense: указание на самостоятельность, женский род
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obl:float|advmod]-> e; s.Number == e.Number; s.Gender == e.Gender
+      - s -[det|amod]-> e; s.Number == e.Number; s.Gender == e.Gender
+      - v -[nsubj]-> speaker; v -[obl:float|advmod]-> e; speaker.Number == e.Number
+    practice:
+    - e
+    examples:
+      matches:
+      - Маша сама всё сделала.
+      - Я сама всё сделала.
+      near_misses:
+      - Она всё сделала.
+    v: <VERB>
+    s: <PRON|NOUN|PROPN, Case=Nom, surface!=я|ты>
+    e: <DET|ADJ|PRON, surface=сама>
+    speaker: <PRON, Case=Nom, surface=я|ты, Number=Sing>
+  - id: emphatic-neut
+    text: <подлежащее> само <глагол>
+    sense: указание на самостоятельность, средний род
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obl:float|advmod]-> e; s.Number == e.Number; s.Gender == e.Gender
+      - s -[det|amod]-> e; s.Number == e.Number; s.Gender == e.Gender
+    practice:
+    - e
+    examples:
+      matches:
+      - Окно само открылось.
+      near_misses:
+      - Она всё сделала.
+    v: <VERB>
+    s: <PRON|PROPN|NOUN, Case=Nom>
+    e: <DET|ADJ|PRON, surface=само>
+  - id: emphatic-plural
+    text: <подлежащее> сами <глагол>
+    sense: указание на самостоятельность, множественное число
+    pattern:
+      any_of:
+      - v -[nsubj]-> s; v -[obl:float|advmod]-> e; s.Number == e.Number
+      - s -[det|amod]-> e; s.Number == e.Number
+    practice:
+    - e
+    examples:
+      matches:
+      - Мы сами всё решили.
+      near_misses:
+      - Она всё сделала.
+    v: <VERB>
+    s: <PRON|PROPN|NOUN, Case=Nom>
+    e: <DET|ADJ|PRON, surface=сами>

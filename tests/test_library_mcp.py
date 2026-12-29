@@ -1070,3 +1070,41 @@ def test_replace_provider_members_preserves_owners_and_rejects_invalid_reference
     assert restored["ok"], restored
     assert load_yaml(root / "lexicon/_providers.yaml")["concept_sets"] == updated
     assert owner_file.read_bytes() == original
+
+
+def test_specialization_can_be_set_retained_and_cleared_through_both_upserts(tmp_path, monkeypatch):
+    libraries, _ = _setup_isolated_workspace(tmp_path, monkeypatch)
+    root = libraries / "es-mx"
+    group = load_yaml(root / "skills/clause_linking.yaml")["concept_sets"][0]
+    parent = group["concepts"][0]["id"]
+    child = {
+        "id": "porque-presente", "text": "porque + presente", "sense": "Causa en presente",
+        "pattern": "main -[advcl]-> cause; cause -[mark]-> link",
+        "roles": {"main": "<VERB>", "cause": "<VERB, Tense=Pres>", "link": "porque"},
+        "practice": ["link", "cause"],
+    }
+
+    def skill(**fields):
+        return {"op": "upsert_skill", "name": group["name"], "skill_type": "clause_linking",
+                "concepts": [{**child, **fields}]}
+
+    def concept(**fields):
+        return {"op": "upsert_concept", "kind": "skill", **child, **fields}
+
+    revision = _run("inspect_library", {"language": "es-mx"})["revision"]
+    for operation, expected in (
+        (skill(specializes=[parent]), (parent,)),
+        (concept(sense="Una causa en el presente"), (parent,)),
+        (skill(), (parent,)),
+        (concept(specializes=[]), ()),
+        (concept(specializes=[parent]), (parent,)),
+        (skill(specializes=[]), ()),
+    ):
+        result = _run("apply_library_concepts", {
+            "language": "es-mx", "expected_revision": revision, "operations": [operation],
+        })
+        assert result["ok"], result
+        revision = result["revision"]
+        inventory = load_library(root)[1].compile()
+        updated = next(c for s in inventory.skills for c in s.concepts if c.key == child["id"])
+        assert updated.specializes == expected

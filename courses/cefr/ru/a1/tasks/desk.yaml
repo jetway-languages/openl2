@@ -37,6 +37,30 @@ lessons:
     id: E04
     text: На столе есть ручка?
     annotated_text: На [столе](concept:lex-stol) есть [ручка](concept:lex-ruchka)?
+  - type: utterance
+    id: E05
+    text: Мне нужен стол у окна.
+    annotated_text: Мне нужен [стол](concept:lex-stol) у [окна](concept:lex-okno).
+  - type: utterance
+    id: E06
+    text: А этот стол большой?
+    annotated_text: '[А](concept:lex-a) [этот](concept:lex-etot) [стол](concept:lex-stol) [большой](concept:lex-bolshoj)?'
+  - type: utterance
+    id: E07
+    text: Можно маленький стол у двери?
+    annotated_text: '[Можно](concept:lex-mozhno) [маленький](concept:lex-malenkij) [стол](concept:lex-stol) у [двери](concept:lex-dver)?'
+  - type: utterance
+    id: E08
+    text: Я не вижу ручку.
+    annotated_text: '[Я](concept:speaker) не вижу [ручку](concept:lex-ruchka).'
+  - type: utterance
+    id: E09
+    text: На столе только карандаш.
+    annotated_text: На [столе](concept:lex-stol) [только](concept:lex-tolko) [карандаш](concept:lex-karandash).
+  - type: utterance
+    id: E10
+    text: Можно ручку, пожалуйста?
+    annotated_text: '[Можно](concept:lex-mozhno) [ручку](concept:lex-ruchka), [пожалуйста](concept:say-pozhalujsta)?'
 - type: role_play
   modalities:
   - listening_speaking
@@ -50,7 +74,7 @@ lessons:
     annotated_text: Вам [большой](concept:lex-bolshoj) [стол](concept:lex-stol) [или](concept:lex-ili) [маленький](concept:lex-malenkij)?
     goals:
     - Choose a desk
-    - Locate a pen
+    - Ask where the pen is
     example_scenario:
       title: В кабинете
       setting: You need a small desk and something to write with.
@@ -70,12 +94,16 @@ lessons:
         annotated_text: Вам [карандаш](concept:lex-karandash)?
         concept_occurrences: []
       - role: learner
-        expect: Нет, спасибо. А где ручка?
-        expect_annotated_text: '[Нет](concept:lex-net), [спасибо](concept:say-spasibo). [А](concept:lex-a) [где](concept:lex-gde) [ручка](concept:lex-ruchka)?'
+        expect: Нет, мне нужна ручка. Где она?
+        expect_annotated_text: '[Нет](concept:lex-net), мне нужна [ручка](concept:lex-ruchka). [Где](concept:lex-gde) [она](concept:third)?'
         concept_occurrences: []
         achieved_goals:
-        - Locate a pen
+        - Ask where the pen is
       - role: interlocutor
         text: На маленьком столе.
         annotated_text: На [маленьком](concept:lex-malenkij) [столе](concept:lex-stol).
+        concept_occurrences: []
+      - role: learner
+        expect: Вот она, спасибо!
+        expect_annotated_text: '[Вот](concept:lex-vot) [она](concept:third), [спасибо](concept:say-spasibo)!'
         concept_occurrences: []

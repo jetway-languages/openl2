@@ -1171,15 +1171,29 @@ def match_covered_edges(match: DependencyMatch, graph, analysis=None) -> frozens
 def prune_shadowed_matches(matches: list[DependencyMatch], graph, analysis=None) -> list[DependencyMatch]:
     """Drop matches whose owned UD edge set is a strict subset of a more specific match.
 
-    Preserves equal-edge sense ambiguity and partial compositional overlap (such as
+    Preserves equal-edge sense ambiguity unless a definition explicitly specializes
+    another on the same tokens. Preserves partial compositional overlap (such as
     a relative clause combined with a passive verb where neither edge set subsumes the other).
     """
+    # A more specific form can have exactly the same dependency edges as its
+    # parent (e.g. a locative ending vs. the general prepositional phrase).
+    # Compare bound tokens, never the outer character range of a discontinuous match.
+    definitions = [graph.definition(m.concept_ref) for m in matches]
     edge_sets = [match_covered_edges(match, graph, analysis) for match in matches]
+    footprints = [
+        (edges, frozenset((b.start, b.end, b.head_start) for b in match.bindings))
+        for match, edges in zip(matches, edge_sets, strict=True)
+    ]
+    refined = {
+        (parent, footprint)
+        for definition, footprint in zip(definitions, footprints, strict=True)
+        for parent in getattr(definition, "specializes", ())
+    }
     return [
         match
         for i, match in enumerate(matches)
-        if not edge_sets[i]
-        or not any(i != j and edge_sets[i] < edge_sets[j] for j in range(len(matches)))
+        if (getattr(definitions[i], "authoring_id", None), footprints[i]) not in refined
+        and (not edge_sets[i] or not any(i != j and edge_sets[i] < edge_sets[j] for j in range(len(matches))))
     ]
 
 

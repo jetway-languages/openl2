@@ -1072,7 +1072,7 @@ def profile_analyses_difficulty(
             unpunctuated_asr_ratio=unpunctuated_asr_ratio,
             foreign_language_ratio=foreign_language_ratio,
         )
-        if not supported or base_lang in {"pt", "es"}:
+        if not supported or base_lang in {"pt", "es", "ru"}:
             # Keep observed rates. These heuristic difficulty categories lack validation for this language.
             listening = listening.model_copy(update={"speech_rate_band": None, "listening_score": None})
 

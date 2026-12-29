@@ -37,12 +37,36 @@ lessons:
     id: E04
     text: Где автобус номер три?
     annotated_text: '[Где](concept:lex-gde) [автобус](concept:lex-avtobus) [номер](concept:lex-nomer) [три](concept:lex-tri)?'
+  - type: utterance
+    id: E05
+    text: Автобус номер три на вокзал?
+    annotated_text: '[Автобус](concept:lex-avtobus) [номер](concept:lex-nomer) [три](concept:lex-tri) на [вокзал](concept:lex-vokzal)?'
+  - type: utterance
+    id: E06
+    text: Это мой автобус?
+    annotated_text: '[Это](concept:lex-eto) [мой](concept:lex-moj) [автобус](concept:lex-avtobus)?'
+  - type: utterance
+    id: E07
+    text: Мне на вокзал. Какой автобус мне нужен?
+    annotated_text: Мне на [вокзал](concept:lex-vokzal). [Какой](concept:lex-kakoj) [автобус](concept:lex-avtobus) мне нужен?
+  - type: utterance
+    id: E08
+    text: Мне нужен номер три или два?
+    annotated_text: Мне нужен [номер](concept:lex-nomer) [три](concept:lex-tri) [или](concept:lex-ili) [два](concept:lex-dva)?
+  - type: utterance
+    id: E09
+    text: А на вокзал только номер три?
+    annotated_text: '[А](concept:lex-a) на [вокзал](concept:lex-vokzal) [только](concept:lex-tolko) [номер](concept:lex-nomer) [три](concept:lex-tri)?'
+  - type: utterance
+    id: E10
+    text: Спасибо, вот мой автобус!
+    annotated_text: '[Спасибо](concept:say-spasibo), [вот](concept:lex-vot) [мой](concept:lex-moj) [автобус](concept:lex-avtobus)!'
 - type: perform
   modalities:
   - listening_speaking
   scenario:
     title: На остановке
-    setting: You need the railway station. You think bus three goes there.
+    setting: You need the railway station. Check the number of your bus and find out the fare.
     turns:
     - role: Алексей
       text: Вам куда?
@@ -51,11 +75,17 @@ lessons:
       expect: На вокзал.
       expect_annotated_text: На [вокзал](concept:lex-vokzal).
     - role: Алексей
-      text: Вот ваш автобус.
-      annotated_text: '[Вот](concept:lex-vot) [ваш](concept:lex-vash) [автобус](concept:lex-avtobus).'
+      text: Вот ваш автобус, справа.
+      annotated_text: '[Вот](concept:lex-vot) [ваш](concept:lex-vash) [автобус](concept:lex-avtobus), справа.'
     - role: learner
       expect: Это номер три?
       expect_annotated_text: '[Это](concept:lex-eto) [номер](concept:lex-nomer) [три](concept:lex-tri)?'
     - role: Алексей
       text: Да, всё верно.
       annotated_text: '[Да](concept:lex-da), всё верно.'
+    - role: learner
+      expect: А сколько стоит проезд?
+      expect_annotated_text: '[А](concept:lex-a) [сколько](concept:lex-skolko) [стоит](concept:lex-stoit-v) проезд?'
+    - role: Алексей
+      text: Пятьдесят рублей.
+      annotated_text: '[Пятьдесят](concept:lex-pyatdesyat) [рублей](concept:lex-rubl).'

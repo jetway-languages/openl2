@@ -1,0 +1,884 @@
+concept_sets:
+- name: Обозначать профессию или роль творительным падежом
+  kind: skill
+  skill:
+    type: construction
+    name: Обозначать профессию или роль творительным падежом
+  concepts:
+  - id: past-role
+    text: быть <творительный падеж>
+    sense: роль или профессия в другое время
+    pattern: n -[cop]-> v; v << n; ! n -[case]-> _
+    practice:
+    - n
+    examples:
+      matches:
+      - Он был врачом.
+      - Они были учителями.
+      near_misses:
+      - Он стал врачом.
+    n: <NOUN, Case=Ins>
+    v: <AUX|VERB, lemma=быть>
+  - id: new-role
+    text: стать <творительный падеж>
+    sense: переход к новой роли
+    pattern: v -[xcomp]-> n; v << n; ! n -[case]-> _
+    practice:
+    - n
+    examples:
+      matches:
+      - Она стала врачом.
+      near_misses:
+      - Она была врачом.
+    n: <NOUN, Case=Ins>
+    v: <VERB, lemma=стать|становиться>
+- name: Называть возраст с дательным падежом
+  kind: skill
+  skill:
+    type: construction
+    name: Называть возраст с дательным падежом
+  concepts:
+  - id: age-one
+    text: <кому> <число> год
+    sense: возраст с формой «год»
+    pattern:
+      any_of:
+      - n -[iobj|obl|nmod]-> d; n -[nummod|nummod:gov|det]-> q; d << q; q << n; ! d -[case]-> _
+      - v -[iobj|obl]-> d; v -[nsubj|obl]-> n; n -[nummod|nummod:gov]-> q; d << q; q << n; ! d -[case]->
+        _
+      - d -[nsubj]-> n; n -[nummod|nummod:gov]-> q; d << q; q << n; ! d -[case]-> _
+    practice:
+    - d
+    - q
+    - n
+    examples:
+      matches:
+      - Ему один год.
+      - Ему двадцать один год.
+      - Мне 21 год.
+      - Ему 31 год.
+      - Мне будет тридцать один год.
+      - Ей исполнился двадцать один год.
+      - Ему уже двадцать один год.
+      near_misses:
+      - Я работал три года.
+      - Мне 11 лет.
+      - Мне 22 года.
+    n: <NOUN, lemma=год, Case=Nom|Acc, Number=Sing>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+    q: <NUM|ADJ|DET, form_regex=/один|(?:[0-9]*[02-9])?1/>
+    v: <VERB|AUX, lemma=быть|исполниться|исполняться>
+  - id: age-few
+    text: <кому> <число> года
+    sense: возраст с формой «года»
+    pattern:
+      any_of:
+      - n -[iobj|obl|nmod]-> d; n -[nummod|nummod:gov|det]-> q; d << q; q << n; ! d -[case]-> _
+      - v -[iobj|obl]-> d; v -[nsubj|obl]-> n; n -[nummod|nummod:gov]-> q; d << q; q << n; ! d -[case]->
+        _
+      - d -[nsubj]-> n; n -[nummod|nummod:gov]-> q; d << q; q << n; ! d -[case]-> _
+    practice:
+    - d
+    - q
+    - n
+    examples:
+      matches:
+      - Ей три года.
+      - Ей двадцать два года.
+      - Мне 22 года.
+      - Ей 24 года.
+      - Мне было двадцать два года.
+      - Сестре двадцать два года.
+      near_misses:
+      - Я работал три года.
+      - Мне 12 лет.
+      - Ему 14 лет.
+    n: <NOUN, lemma=год, Case=Gen, Number=Sing>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+    q: <NUM, form_regex=/два|три|четыре|(?:[0-9]*[02-9])?[234]/>
+    v: <VERB|AUX, lemma=быть|исполниться|исполняться>
+  - id: age-many
+    text: <кому> <число> лет
+    sense: возраст с формой «лет»
+    pattern:
+      any_of:
+      - n -[iobj|obl|nmod]-> d; n -[nummod|nummod:gov|det]-> q; d << q; q << n; ! d -[case]-> _
+      - v -[iobj|obl]-> d; v -[nsubj|obl]-> n; n -[nummod|nummod:gov]-> q; d << q; q << n; ! d -[case]->
+        _
+      - d -[nsubj]-> n; n -[nummod|nummod:gov]-> q; d << q; q << n; ! d -[case]-> _
+    practice:
+    - d
+    - q
+    - n
+    examples:
+      matches:
+      - Мне двадцать лет.
+      - Мне 11 лет.
+      - Ему 14 лет.
+      - Мне было двадцать лет.
+      - Мне 13 лет.
+      - Мне 12 лет.
+      - Ему 35 лет.
+      - Ему исполнилось пятнадцать лет.
+      near_misses:
+      - Я работал три года.
+      - Мне 21 год.
+      - Мне 22 года.
+      - Мне много лет.
+    n: <NOUN, lemma=год, Case=Gen, Number=Plur>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+    q: <NUM, surface!=много|мало|несколько|сколько|столько, form_regex=/(?!один$|два$|три$|четыре$)[а-яё]+|[0-9]*1[1-4]|[0-9]*[056789]/>
+    v: <VERB|AUX, lemma=быть|исполниться|исполняться>
+- name: Обозначать носителя состояния дательным падежом
+  kind: skill
+  skill:
+    type: construction
+    name: Обозначать носителя состояния дательным падежом
+  concepts:
+  - id: experience-temperature
+    text: <кому> холодно/жарко/тепло
+    sense: физическое ощущение
+    pattern: a -[iobj|obl]-> d; d << a; ! d -[case]-> _
+    practice:
+    - d
+    - a
+    examples:
+      matches:
+      - Мне холодно.
+      near_misses:
+      - Здесь холодно.
+    a: <ADJ|ADV|VERB, surface=холодно|жарко|тепло>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+  - id: experience-interest
+    text: <кому> интересно/скучно/страшно
+    sense: внутреннее состояние
+    pattern: a -[iobj|obl]-> d; d << a; ! d -[case]-> _
+    practice:
+    - d
+    - a
+    examples:
+      matches:
+      - Мне интересно.
+      near_misses:
+      - Это интересно.
+    a: <ADJ|ADV|VERB, surface=интересно|скучно|страшно>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+  - id: experience-necessity
+    text: <кому> нужно/надо <инфинитив>
+    sense: необходимость для человека
+    pattern:
+      any_of:
+      - a -[iobj|obl]-> d; a -[csubj|xcomp]-> action; d << a; ! d -[case]-> _
+      - a -[iobj|obl]-> d; a -[csubj]-> state; state -[cop]-> copula; d << a; ! d -[case]-> _
+    practice:
+    - d
+    - a
+    examples:
+      matches:
+      - Мне нужно работать.
+      - Мне надо быть в Самаре к восьми утра.
+      near_misses:
+      - Нужно работать.
+    a: <ADJ|ADV|VERB, surface=нужно|надо>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+    action: <VERB, VerbForm=Inf>
+    state: <NOUN|PROPN|ADJ|ADV>
+    copula: <AUX|VERB, lemma=быть, VerbForm=Inf>
+  - id: experience-like
+    text: <кому> нравится/нравятся <предмет или действие>
+    sense: положительная оценка
+    pattern: a -[iobj|obl]-> d; a -[nsubj|csubj]-> theme; d << a; ! d -[case]-> _
+    practice:
+    - d
+    - a
+    examples:
+      matches:
+      - Мне нравится этот город.
+      - Мне нравится петь.
+      - Вчера мне понравился фильм.
+      near_misses:
+      - Я люблю этот город.
+    a: <ADJ|ADV|VERB, surface=нравится|нравятся|понравилось|понравился|понравилась|понравились>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+    theme: <NOUN|PRON|PROPN|VERB>
+- name: Соединять отрицательные местоимения с отрицанием сказуемого
+  kind: skill
+  skill:
+    type: syntax
+    name: Соединять отрицательные местоимения с отрицанием сказуемого
+  concepts:
+  - id: negative-person
+    text: никто не <глагол>
+    sense: отрицание для всех лиц
+    pattern: v -[nsubj]-> n; v -[advmod]-> p; n << p; p << v
+    practice:
+    - n
+    - p
+    examples:
+      matches:
+      - Никто не пришёл.
+      near_misses:
+      - Кто пришёл?
+    n: <PRON, surface=никто>
+    p: <PART, surface=не>
+    v: <VERB|AUX>
+  - id: negative-thing
+    text: ничего не <глагол>
+    sense: отсутствие предмета или результата
+    pattern: v -[obj|nsubj|iobj]-> n; v -[advmod]-> p; n << p; p << v
+    practice:
+    - n
+    - p
+    examples:
+      matches:
+      - Я ничего не знаю.
+      near_misses:
+      - Я знаю всё.
+    n: <PRON, surface=ничего|ничто>
+    p: <PART, surface=не>
+    v: <VERB|AUX>
+  - id: negative-object
+    text: никого не <глагол>
+    sense: отсутствие объекта или адресата
+    pattern: v -[obj|iobj]-> n; v -[advmod]-> p; n << p; p << v
+    practice:
+    - n
+    - p
+    examples:
+      matches:
+      - Я никого не видел.
+      near_misses:
+      - Я видел друга.
+    n: <PRON, surface=никого|никому>
+    p: <PART, surface=не>
+    v: <VERB|AUX>
+- name: Отрицать время и место действия
+  kind: skill
+  skill:
+    type: syntax
+    name: Отрицать время и место действия
+  concepts:
+  - id: negative-time
+    text: никогда не <глагол>
+    sense: ни в один момент
+    pattern: v -[advmod]-> n; v -[advmod]-> p; n << p; p << v
+    practice:
+    - n
+    - p
+    examples:
+      matches:
+      - Я никогда не курил.
+      near_misses:
+      - Я иногда курил.
+    n: <ADV, surface=никогда>
+    p: <PART, surface=не>
+    v: <VERB|AUX>
+  - id: negative-place
+    text: нигде не <глагол>
+    sense: ни в одном месте
+    pattern: v -[advmod]-> n; v -[advmod]-> p; n << p; p << v
+    practice:
+    - n
+    - p
+    examples:
+      matches:
+      - Я нигде не работаю.
+      near_misses:
+      - Я здесь не работаю.
+    n: <ADV, surface=нигде>
+    p: <PART, surface=не>
+    v: <VERB|AUX>
+  - id: negative-direction
+    text: никуда не <глагол>
+    sense: отсутствие направления движения
+    pattern: v -[advmod]-> n; v -[advmod]-> p; n << p; p << v
+    practice:
+    - n
+    - p
+    examples:
+      matches:
+      - Мы никуда не идём.
+      near_misses:
+      - Мы идём домой.
+    n: <ADV, surface=никуда>
+    p: <PART, surface=не>
+    v: <VERB|AUX>
+- name: Ставить предлог внутри отрицательного местоимения
+  kind: skill
+  skill:
+    type: word_order
+    name: Ставить предлог внутри отрицательного местоимения
+  concepts:
+  - id: ni-who
+    text: ни <предлог> <форма «кто»>
+    sense: раздельное написание при отрицании лица
+    pattern: n -[advmod]-> p; n -[case]-> a; p < a; a < n
+    practice:
+    - p
+    - a
+    - n
+    examples:
+      matches:
+      - Я ни с кем не говорил.
+      near_misses:
+      - Я с ним не говорил.
+    p: <PART, surface=ни>
+    a: <ADP>
+    n: <PRON, lemma=кто>
+  - id: ni-what
+    text: ни <предлог> <форма «что»>
+    sense: раздельное написание при отрицании предмета
+    pattern: n -[advmod]-> p; n -[case]-> a; p < a; a < n
+    practice:
+    - p
+    - a
+    - n
+    examples:
+      matches:
+      - Я ни о чём не жалею.
+      near_misses:
+      - Я об этом не жалею.
+    p: <PART, surface=ни>
+    a: <ADP>
+    n: <PRON, lemma=что>
+- name: Соотносить во времени два события
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Соотносить во времени два события
+  concepts:
+  - id: when
+    text: когда <предложение>
+    sense: время наступления события
+    pattern: v -[advcl]-> s; s -[mark]-> m; m << s
+    practice:
+    - m
+    examples:
+      matches:
+      - Когда он придёт, мы поедем домой.
+      near_misses:
+      - Когда он придёт?
+      - Я знаю, когда он придёт.
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB|ADJ|ADV|NOUN>
+    m: <SCONJ, surface=когда>
+  - id: while
+    text: пока <предложение>
+    sense: одновременные действия
+    pattern: v -[advcl]-> s; s -[mark]-> m; m << s; ! s -[advmod]-> <PART, surface=не>
+    practice:
+    - m
+    examples:
+      matches:
+      - Пока я готовил, она читала.
+      near_misses:
+      - Я пока дома.
+      - Пока он не пришёл, я почитаю.
+      - Я ждал, пока не пришёл автобус.
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB|ADJ|ADV|NOUN>
+    m: <SCONJ, surface=пока>
+- name: Указывать последовательность событий составным союзом
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Указывать последовательность событий составным союзом
+  concepts:
+  - id: subsequent
+    text: после того как <действие>
+    sense: последующее действие главной части
+    pattern: d -[case]-> p; d -[acl]-> v; p < d; d < m; m << v; v -[mark|advmod]-> m
+    practice:
+    - p
+    - d
+    - m
+    examples:
+      matches:
+      - После того как он ушёл, я уснул.
+      near_misses:
+      - После урока я уснул.
+    p: <ADP|SCONJ, surface=после>
+    d: <PRON|DET, surface=того>
+    m: <SCONJ|ADV, surface=как>
+    v: <VERB>
+  - id: prior
+    text: перед тем как <действие>
+    sense: предшествующее действие главной части
+    pattern: d -[case]-> p; d -[acl]-> v; p < d; d < m; m << v; v -[mark|advmod]-> m
+    practice:
+    - p
+    - d
+    - m
+    examples:
+      matches:
+      - Перед тем как уйти, он позвонил.
+      near_misses:
+      - Он позвонил перед уроком.
+    p: <ADP|SCONJ, surface=перед>
+    d: <PRON|DET, surface=тем>
+    m: <SCONJ|ADV, surface=как>
+    v: <VERB>
+- name: Соединять, сопоставлять и противопоставлять части предложения
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Соединять, сопоставлять и противопоставлять части предложения
+  concepts:
+  - id: but
+    text: но <предложение>
+    sense: противопоставление двух сообщений
+    pattern:
+      any_of:
+      - v -[conj]-> s; s -[cc]-> m; m << s
+      - v -[conj]-> pred; pred -[cc]-> m; pred -[nsubj]-> subject; m << pred
+    practice:
+    - m
+    examples:
+      matches:
+      - Я устал, но продолжаю работать.
+      near_misses:
+      - Я устал и ушёл.
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB, VerbForm=Fin>
+    m: <CCONJ, surface=но>
+    pred: <NOUN|ADJ|ADV>
+    subject: <NOUN|PROPN|PRON, Case=Nom>
+  - id: contrast
+    text: <предложение> а <предложение>
+    sense: сопоставление двух ситуаций
+    pattern:
+      any_of:
+      - v -[conj]-> s; s -[cc]-> m; m << s
+      - v -[conj]-> pred; pred -[cc]-> m; pred -[nsubj]-> subject; m << pred
+    practice:
+    - m
+    examples:
+      matches:
+      - Я работаю, а он учится.
+      - Я врач, а он учитель.
+      near_misses:
+      - Я устал, но продолжаю работать.
+    m: <CCONJ, surface=а>
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB, VerbForm=Fin>
+    pred: <NOUN|ADJ|ADV>
+    subject: <NOUN|PROPN|PRON, Case=Nom>
+  - id: addition
+    text: <предложение> и <предложение>
+    sense: добавление второго события
+    pattern:
+      any_of:
+      - v -[conj]-> s; s -[cc]-> m; m << s
+      - v -[conj]-> pred; pred -[cc]-> m; pred -[nsubj]-> subject; m << pred
+    practice:
+    - m
+    examples:
+      matches:
+      - Я открыл дверь и вошёл.
+      near_misses:
+      - Я работаю, а он учится.
+      - Я купил хлеб и молоко.
+    m: <CCONJ, surface=и>
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB, VerbForm=Fin>
+    pred: <NOUN|ADJ|ADV>
+    subject: <NOUN|PROPN|PRON, Case=Nom>
+- name: Связывать причину и следствие
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Связывать причину и следствие
+  concepts:
+  - id: therefore
+    text: поэтому <предложение>
+    sense: вывод или следствие первой части
+    pattern: v -[conj|parataxis]-> s; s -[advmod]-> m; m << s
+    practice:
+    - m
+    examples:
+      matches:
+      - Он устал, поэтому ушёл.
+      near_misses:
+      - Он ушёл, потому что устал.
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB|ADJ|ADV|NOUN>
+    m: <ADV, surface=поэтому>
+  - id: since
+    text: поскольку <предложение>
+    sense: обоснование основного сообщения
+    pattern: v -[advcl]-> s; s -[mark]-> m; m << s
+    practice:
+    - m
+    examples:
+      matches:
+      - Поскольку я устал, я ушёл.
+      near_misses:
+      - Я устал, поэтому ушёл.
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB|ADJ|ADV|NOUN>
+    m: <SCONJ, surface=поскольку>
+- name: Передавать цель и желаемое через чтобы с личной формой
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Передавать цель и желаемое через чтобы с личной формой
+  concepts:
+  - id: purpose-past
+    text: <действие>, чтобы <подлежащее> <глагол в прошедшем времени>
+    sense: цель с отдельным подлежащим и формой прошедшего времени
+    pattern: v -[advcl]-> s; s -[mark]-> m; s -[nsubj]-> actor; m << s
+    practice:
+    - m
+    - s
+    examples:
+      matches:
+      - Я ушёл, чтобы он отдохнул.
+      near_misses:
+      - Я пришёл, чтобы помочь.
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB, Tense=Past, VerbForm=Fin>
+    m: <SCONJ, surface=чтобы>
+    actor: <NOUN|PROPN|PRON, Case=Nom>
+  - id: wish-past
+    text: <желание>, чтобы <подлежащее> <глагол в прошедшем времени>
+    sense: желаемое действие другого лица после глагола волеизъявления
+    pattern: v -[ccomp]-> s; s -[mark]-> m; s -[nsubj]-> actor; m << s
+    practice:
+    - m
+    - s
+    examples:
+      matches:
+      - Я хочу, чтобы ты остался.
+      - Я попросил, чтобы он позвонил.
+      - Мне нужно, чтобы ты помог.
+      - Важно, чтобы все пришли.
+      - Мне надо, чтобы ты пришёл.
+      near_misses:
+      - Я хочу остаться.
+      - Я не думаю, чтобы он это сделал.
+      - Я боюсь, чтобы он не упал.
+    v: <VERB|ADJ|ADV, lemma=хотеть|желать|просить|попросить|советовать|посоветовать|требовать|потребовать|мечтать|ждать|нужный|нужно|надо|важный|важно>
+    s: <VERB, Tense=Past, VerbForm=Fin>
+    m: <SCONJ, surface=чтобы>
+    actor: <NOUN|PROPN|PRON, Case=Nom>
+- name: Передавать косвенные вопросы
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Передавать косвенные вопросы
+  concepts:
+  - id: whether
+    text: <глагол сообщения> <сказуемое> ли
+    sense: косвенный вопрос без вопросительного слова
+    pattern: v -[ccomp]-> s; s -[advmod|mark]-> p; s < p
+    practice:
+    - p
+    examples:
+      matches:
+      - Я спросил, придёт ли он.
+      near_misses:
+      - Придёт ли он?
+    v: <VERB>
+    s: <VERB|ADJ>
+    p: <PART|SCONJ, surface=ли>
+  - id: ask-when
+    text: когда <предложение>
+    sense: косвенный вопрос о времени
+    pattern: v -[ccomp]-> s; s -[advmod|mark]-> m; m << s
+    practice:
+    - m
+    examples:
+      matches:
+      - Я знаю, когда он придёт.
+      near_misses:
+      - Когда он придёт, мы поедем домой.
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB|ADJ|ADV|NOUN>
+    m: <ADV|SCONJ, surface=когда>
+  - id: ask-where
+    text: где <предложение>
+    sense: косвенный вопрос о месте
+    pattern: v -[ccomp]-> s; s -[advmod]-> m; m << s
+    practice:
+    - m
+    examples:
+      matches:
+      - Я не знаю, где он живёт.
+      near_misses:
+      - Где он живёт?
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB|ADJ|ADV|NOUN>
+    m: <ADV, surface=где>
+- name: Выбирать косвенный падеж относительного местоимения
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Выбирать косвенный падеж относительного местоимения
+  concepts:
+  - id: relative-gen
+    text: <существительное>, <который в родительном падеже> <сказуемое>
+    sense: управление внутри относительного предложения, форма в родительном падеже
+    pattern: n -[acl:relcl]-> v; v -[obl|iobj|obj]-> r; n << r; r << v
+    practice:
+    - r
+    examples:
+      matches:
+      - Это человек, без которого я не могу работать.
+      near_misses:
+      - Это врач, который мне помог.
+    n: <NOUN|PROPN>
+    v: <VERB>
+    r: <PRON|DET, lemma=который, Case=Gen>
+  - id: relative-dat
+    text: <существительное>, <который в дательном падеже> <сказуемое>
+    sense: управление внутри относительного предложения, форма в дательном падеже
+    pattern: n -[acl:relcl]-> v; v -[obl|iobj|obj]-> r; n << r; r << v
+    practice:
+    - r
+    examples:
+      matches:
+      - Это друг, которому я написал.
+      near_misses:
+      - Это врач, который мне помог.
+    n: <NOUN|PROPN>
+    v: <VERB>
+    r: <PRON|DET, lemma=который, Case=Dat>
+  - id: relative-ins
+    text: <существительное>, <который в творительном падеже> <сказуемое>
+    sense: управление внутри относительного предложения, форма в творительном падеже
+    pattern: n -[acl:relcl]-> v; v -[obl|iobj|obj]-> r; n << r; r << v
+    practice:
+    - r
+    examples:
+      matches:
+      - Это друг, с которым я работаю.
+      near_misses:
+      - Это врач, который мне помог.
+    n: <NOUN|PROPN>
+    v: <VERB>
+    r: <PRON|DET, lemma=который, Case=Ins>
+  - id: relative-loc
+    text: <существительное>, <который в предложном падеже> <сказуемое>
+    sense: управление внутри относительного предложения, форма в предложном падеже
+    pattern: n -[acl:relcl]-> v; v -[obl|iobj|obj]-> r; n << r; r << v
+    practice:
+    - r
+    examples:
+      matches:
+      - Это город, в котором я живу.
+      near_misses:
+      - Это врач, который мне помог.
+    n: <NOUN|PROPN>
+    v: <VERB>
+    r: <PRON|DET, lemma=который, Case=Loc>
+- name: Выражать отсутствие в настоящем, прошлом и будущем
+  kind: skill
+  skill:
+    type: construction
+    name: Выражать отсутствие в настоящем, прошлом и будущем
+  concepts:
+  - id: absent-now
+    text: у <кого> нет <родительный падеж>
+    sense: отсутствие у владельца сейчас
+    pattern: v -[obl]-> owner; owner -[case]-> u; v -[nsubj|obj|obl]-> n; ! n -[case]-> _
+    practice:
+    - v
+    - n
+    examples:
+      matches:
+      - У меня нет денег.
+      - У нас нет билетов.
+      - У меня нет времени.
+      near_misses:
+      - Нет, я дома.
+      - У меня есть билет.
+    v: <VERB|PART|ADV, surface=нет>
+    n: <NOUN|PRON, Case=Gen>
+    owner: <NOUN|PROPN|PRON, Case=Gen>
+    u: <ADP, surface=у>
+  - id: absent-past
+    text: не было <родительный падеж>
+    sense: отсутствие в прошлом
+    pattern: v -[advmod]-> neg; v -[nsubj|obj|obl]-> n; neg << v; ! n -[case]-> _
+    practice:
+    - neg
+    - v
+    - n
+    examples:
+      matches:
+      - У меня не было денег.
+      - Вчера не было света.
+      near_misses:
+      - У меня нет денег.
+    v: <VERB|AUX, surface=было>
+    neg: <PART, surface=не>
+    n: <NOUN|PROPN|PRON, Case=Gen>
+  - id: absent-future
+    text: не будет <родительный падеж>
+    sense: отсутствие в будущем
+    pattern: v -[advmod]-> neg; v -[nsubj|obj|obl]-> n; neg << v; ! n -[case]-> _
+    practice:
+    - neg
+    - v
+    - n
+    examples:
+      matches:
+      - У нас не будет уроков.
+      - Завтра не будет занятий.
+      - Денег не будет.
+      near_misses:
+      - У меня не было денег.
+    v: <VERB|AUX, surface=будет>
+    neg: <PART, surface=не>
+    n: <NOUN|PROPN|PRON, Case=Gen>
+- name: Выражать уступку союзом хотя и сочетанием даже если
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Выражать уступку союзом хотя и сочетанием даже если
+  concepts:
+  - id: although
+    text: хотя <предложение>
+    sense: уступка вопреки ожиданию
+    pattern: v -[advcl]-> s; s -[mark]-> m; m << s
+    practice:
+    - m
+    examples:
+      matches:
+      - Хотя шёл дождь, мы гуляли.
+      near_misses:
+      - Мы гуляли, когда шёл дождь.
+    v: <VERB|ADJ|ADV|NOUN>
+    s: <VERB|ADJ|ADV|NOUN>
+    m: <SCONJ, surface=хотя>
+  - id: even-if
+    text: даже если <условие>
+    sense: результат сохраняется и при неблагоприятном условии
+    pattern: v -[advcl]-> s; s -[mark]-> m; e < m; m << s; s -[advmod]-> e
+    practice:
+    - e
+    - m
+    examples:
+      matches:
+      - Даже если пойдёт дождь, я приду.
+      near_misses:
+      - Если пойдёт дождь, я останусь дома.
+    e: <PART|ADV, surface=даже>
+    m: <SCONJ, surface=если>
+    v: <VERB>
+    s: <VERB>
+- name: Выбирать неопределённое местоимение для конкретного или любого участника
+  kind: skill
+  skill:
+    type: function_words
+    name: Выбирать неопределённое местоимение для конкретного или любого участника
+  concepts:
+  - id: indef-specific
+    text: кто-то/что-то
+    sense: неизвестное, но конкретное лицо или предмет
+    pattern: p
+    practice:
+    - p
+    examples:
+      matches:
+      - Кто-то стучит.
+      - Что-то случилось.
+      - Я кого-то вижу.
+      - Кто-то звонил.
+      near_misses:
+      - Кто-нибудь дома?
+    p: <PRON, lemma=кто-то|что-то>
+  - id: indef-any
+    text: кто-нибудь/что-нибудь
+    sense: любое подходящее лицо или предмет
+    pattern: p
+    practice:
+    - p
+    examples:
+      matches:
+      - Кто-нибудь дома?
+      - Купи что-нибудь.
+      - Ты кого-нибудь знаешь?
+      - Есть кто-нибудь?
+      near_misses:
+      - Что-то случилось.
+    p: <PRON, lemma=кто-нибудь|что-нибудь>
+- name: Описывать действия неопределённого круга лиц
+  kind: skill
+  skill:
+    type: syntax
+    name: Описывать действия неопределённого круга лиц
+  concepts:
+  - id: unspecified-report
+    text: говорят/пишут/сообщают, что <сообщение>
+    sense: передача сведений без указания источника
+    pattern: v -[ccomp]-> s; s -[mark]-> m; ! v -[nsubj]-> _
+    practice:
+    - v
+    - m
+    examples:
+      matches:
+      - Говорят, что завтра будет дождь.
+      near_misses:
+      - Они говорят, что завтра будет дождь.
+      - Они приходят и говорят, что устали.
+    v: <VERB, lemma=говорить|писать|сообщать|считать|рассказывать, Person=3, Number=Plur, overt_subject_person!=1|2|3>
+    s: <VERB|ADJ|NOUN|ADV>
+    m: <SCONJ, surface=что>
+  - id: unspecified-action
+    text: <глагол в третьем лице множественного числа> <объект>
+    sense: действие без названного исполнителя
+    pattern: v -[obj]-> n; ! v -[nsubj]-> _; ! n -[case]-> _
+    practice:
+    - v
+    examples:
+      matches:
+      - Здесь продают хлеб.
+      near_misses:
+      - Они продают хлеб.
+      - Они выращивают и продают хлеб.
+    specializes:
+    - animate
+    - inanimate
+    v: <VERB, Person=3, Number=Plur, Mood=Ind, overt_subject_person!=1|2|3>
+    n: <NOUN|PRON|PROPN, Case=Acc>
+- name: Выражать впечатление или уверенность безличной конструкцией
+  kind: skill
+  skill:
+    type: construction
+    name: Выражать впечатление или уверенность безличной конструкцией
+  concepts:
+  - id: impersonal-seems
+    text: <кому> кажется, что <предложение>
+    sense: субъективное впечатление
+    pattern: v -[iobj|obl]-> d; v -[ccomp|csubj]-> s; s -[mark]-> m; ! d -[case]-> _
+    practice:
+    - d
+    - v
+    - m
+    examples:
+      matches:
+      - Мне кажется, что он прав.
+      near_misses:
+      - Я думаю, что он прав.
+    v: <ADJ|VERB|ADV, lemma=казаться|показаться>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+    m: <SCONJ, surface=что>
+    s: <VERB|ADJ|ADV|NOUN>
+  - id: impersonal-clear
+    text: <кому> понятно, что <предложение>
+    sense: понимание или уверенность
+    pattern: v -[iobj|obl]-> d; v -[ccomp|csubj]-> s; s -[mark]-> m; ! d -[case]-> _
+    practice:
+    - d
+    - v
+    - m
+    examples:
+      matches:
+      - Мне понятно, что он устал.
+      near_misses:
+      - Я понимаю, что он устал.
+    v: <ADJ|VERB|ADV, lemma=ясный|ясно|понятно|понятный>
+    d: <PRON|NOUN|PROPN, Case=Dat>
+    m: <SCONJ, surface=что>
+    s: <VERB|ADJ|ADV|NOUN>

@@ -30,6 +30,7 @@ from openl2.courses.linguistic_analysis import (
     LinguisticAnalysis,
     _stanza_doc_to_analysis,
     project_analysis,
+    stanza_analyses,
     udpipe_analyses,
 )
 from openl2.courses.passage_analysis import analyze_passage, analyze_passage_corpus, load_passages_from_path
@@ -2938,9 +2939,111 @@ def test_japanese_polite_stem_matches_only_the_verb_immediately_before_masu():
     ])) == {"ja-ichidan-masu"}
 
 
-def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
+@pytest.fixture(scope="module")
+def russian_inventory():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
-    inventory = source.compile()
+    return source.compile()
+
+
+def _russian_matches(inventory, analysis):
+    matches = analyze_passage(inventory, analysis).matched_skills
+    spans = [(min(b.start for b in m.bindings), max(b.end for b in m.bindings)) for m in matches]
+    assert len(spans) == len(set(spans)), [(m.concept_ref, span) for m, span in zip(matches, spans, strict=True)]
+    return {m.concept_ref.rsplit(".", 1)[-1] for m in matches}
+
+
+def test_russian_modifier_agreement_requires_the_bound_nouns_features(russian_inventory):
+    def readings(**features):
+        common = {"Case": "Dat", "Number": "Sing", "Gender": "Fem"}
+        return _russian_matches(russian_inventory, _ud_sentence("к нашей новой оранжерее", [
+            ("к", "к", "ADP", {}, "case", 3),
+            ("нашей", "наш", "DET", common, "det", 3),
+            ("новой", "новый", "ADJ", common, "amod", 3),
+            ("оранжерее", "оранжерея", "NOUN", {**common, **features}, "root", 3),
+        ]))
+
+    targets = {"poss-dat", "adj-dat-fem"}
+    assert targets | {"toward"} <= readings()
+    for mismatch in ({"Number": "Plur"}, {"Case": "Loc"}, {"Gender": "Neut"}):
+        assert not targets & readings(**mismatch)
+
+
+def test_russian_motion_keeps_temporal_and_spatial_dependents_separate(russian_inventory):
+    analysis = _ud_sentence("Приехали в среду в заповедник", [
+        ("Приехали", "приехать", "VERB", {}, "root", 0),
+        ("в", "в", "ADP", {}, "case", 2),
+        ("среду", "среда", "NOUN", {"Case": "Acc"}, "obl", 0),
+        ("в", "в", "ADP", {}, "case", 4),
+        ("заповедник", "заповедник", "NOUN", {"Case": "Acc"}, "obl", 0),
+    ])
+    assert _russian_matches(russian_inventory, analysis) == {"weekday", "motion-arrive"}
+    arrivals = [m for m in analyze_passage(russian_inventory, analysis).matched_skills if m.concept_ref.endswith(".motion-arrive")]
+    assert [max(b.end for b in match.bindings) for match in arrivals] == [len(analysis.text)]
+
+
+def test_russian_when_depends_on_the_governing_clause(russian_inventory):
+    for text, specs, expected in [
+        ("Когда стемнеет?", [
+            ("Когда", "когда", "SCONJ", {}, "mark", 1),
+            ("стемнеет", "стемнеть", "VERB", {}, "root", 1),
+            ("?", "?", "PUNCT", {}, "punct", 1),
+        ], set()),
+        ("Знаешь, когда стемнеет?", [
+            ("Знаешь", "знать", "VERB", {}, "root", 0),
+            (",", ",", "PUNCT", {}, "punct", 3),
+            ("когда", "когда", "SCONJ", {}, "mark", 3),
+            ("стемнеет", "стемнеть", "VERB", {}, "ccomp", 0),
+            ("?", "?", "PUNCT", {}, "punct", 0),
+        ], {"ask-when"}),
+        ("Когда стемнеет, вернёмся", [
+            ("Когда", "когда", "SCONJ", {}, "mark", 1),
+            ("стемнеет", "стемнеть", "VERB", {}, "advcl", 3),
+            (",", ",", "PUNCT", {}, "punct", 1),
+            ("вернёмся", "вернуться", "VERB", {}, "root", 3),
+        ], {"when"}),
+    ]:
+        assert _russian_matches(russian_inventory, _ud_sentence(text, specs)) == expected
+
+
+def test_russian_negative_concord_requires_one_predicate(russian_inventory):
+    for head in (2, 4):
+        analysis = _ud_sentence("Никто не спит, работает", [
+            ("Никто", "никто", "PRON", {"Case": "Nom"}, "nsubj", 2),
+            ("не", "не", "PART", {}, "advmod", head),
+            ("спит", "спать", "VERB", {}, "root", 2),
+            (",", ",", "PUNCT", {}, "punct", 4),
+            ("работает", "работать", "VERB", {}, "conj", 2),
+        ])
+        assert ("negative-person" in _russian_matches(russian_inventory, analysis)) == (head == 2)
+
+
+def test_russian_locative_specializations_preserve_a_separate_place(russian_inventory):
+    analysis = _ud_sentence("В апреле работаем в павильоне", [
+        ("В", "в", "ADP", {}, "case", 1),
+        ("апреле", "апрель", "NOUN", {"Case": "Loc"}, "obl:tmod", 2),
+        ("работаем", "работать", "VERB", {}, "root", 2),
+        ("в", "в", "ADP", {}, "case", 4),
+        ("павильоне", "павильон", "NOUN", {"Case": "Loc"}, "obl", 2),
+    ])
+    matches = analyze_passage(russian_inventory, analysis).matched_skills
+    assert sorted((m.concept_ref.split(".")[-1], max(b.end for b in m.bindings)) for m in matches) == [
+        ("inside", len(analysis.text)),
+        ("month", len("В апреле")),
+    ]
+
+
+def test_russian_absence_needs_a_bare_genitive_attached_to_net(russian_inventory):
+    for relation, expected in [("nsubj", True), ("parataxis", False)]:
+        analysis = _ud_sentence("Нет свободных кабин", [
+            ("Нет", "нет", "PART", {}, "root", 0),
+            ("свободных", "свободный", "ADJ", {"Case": "Gen", "Number": "Plur"}, "amod", 2),
+            ("кабин", "кабина", "NOUN", {"Case": "Gen", "Number": "Plur"}, relation, 0),
+        ])
+        assert ("absent" in _russian_matches(russian_inventory, analysis)) is expected
+
+
+def test_russian_unlisted_objects_keep_their_own_case_and_animacy(russian_inventory):
+    inventory = russian_inventory
     for obj, lemma, animacy, expected in [
         ("скрипача", "скрипач", "Anim", "animate"),
         ("скрипку", "скрипка", "Inan", "inanimate"),
@@ -2957,9 +3060,8 @@ def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
         assert len(set(spans)) == len(spans)
 
 
-def test_russian_prepositions_filter_only_the_bound_time_or_vehicle():
-    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
-    inventory = source.compile()
+def test_russian_prepositions_filter_only_the_bound_time_or_vehicle(russian_inventory):
+    inventory = russian_inventory
     analysis = _ud_sentence("В субботу едем на автобусе в дендрарий на встречу", [
         ("В", "в", "ADP", {}, "case", 1),
         ("субботу", "суббота", "NOUN", {"Case": "Acc"}, "obl", 2),
@@ -2975,12 +3077,16 @@ def test_russian_prepositions_filter_only_the_bound_time_or_vehicle():
     assert sorted(
         (m.concept_ref.rsplit(".", 1)[-1], analysis.text[min(b.start for b in m.bindings):max(b.end for b in m.bindings)])
         for m in matches
-    ) == [("into", "в дендрарий"), ("onto", "на встречу")]
+    ) == [
+        ("by-transport", "на автобусе"),
+        ("into", "в дендрарий"),
+        ("onto", "на встречу"),
+        ("weekday", "В субботу"),
+    ]
 
 
-def test_russian_simple_and_compound_comparatives_have_distinct_evidence():
-    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
-    inventory = source.compile()
+def test_russian_simple_and_compound_comparatives_have_distinct_evidence(russian_inventory):
+    inventory = russian_inventory
     simple = _ud_sentence("удобнее", [
         ("удобнее", "удобный", "ADJ", {"Degree": "Cmp"}, "root", 0),
     ])
@@ -2996,9 +3102,8 @@ def test_russian_simple_and_compound_comparatives_have_distinct_evidence():
         assert [m.concept_ref.rsplit(".", 1)[-1] for m in matches] == [expected]
 
 
-def test_russian_parser_ambiguities_do_not_double_credit_a_finite_verb():
-    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
-    inventory = source.compile()
+def test_russian_parser_ambiguities_do_not_double_credit_a_finite_verb(russian_inventory):
+    inventory = russian_inventory
     # SynTagRus can drop the reflexive suffix in the lemma or retain tense on an imperative.
     for form, lemma, features, expected in [
         ("оплачивается", "оплачивать", {"Tense": "Pres", "Number": "Sing", "Mood": "Ind"}, "reflex-sya"),
@@ -3025,3 +3130,184 @@ def test_russian_dotted_vowel_needs_surface_evidence_when_parser_omits_dots():
         ])
         result = validate_annotation(inventory, f"[{surface}](concept:dark)", analysis=analysis)
         assert any(i.code == "lexical_lemma_mismatch" for i in result.issues) == ("ё" not in surface)
+
+
+def test_russian_syntagrus_grammar_contrasts(russian_inventory):
+    pytest.importorskip("stanza")
+    # Exercise the individual matcher even when passage analysis prefers a larger construction.
+    cases = {
+        "conj-1-2": (["Ты улыбаешься."], ["Ты учишься."]),
+        "conj-1-3": (["Они улыбаются."], ["Они учатся."]),
+        "conj-2-2": (["Ты учишься."], ["Ты улыбаешься."]),
+        "conj-2-3": (["Они учатся."], ["Они улыбаются."]),
+        "past-masc": (["Я читал.", "Ты читал."], ["Я читала."]),
+        "past-fem": (["Я читала.", "Ты читала."], ["Ты читал."]),
+        "past-neut": (["Окно открылось."], ["Я читала."]),
+        "reflex-self": (["Я одеваюсь.", "Маша одевается."], ["Мы встречаемся."]),
+        "reflex-each": (["Мы встречаемся.", "Я встречаюсь с подругой."], ["Дети одеваются."]),
+        "reflex-change": (["Дверь открывается.", "Урок начинается.", "Телефон сломался."], ["Маша одевается."]),
+        "in-locative": (["Он в лесу."], ["Экзамен в мае."]),
+        "on-locative": (["Мы на берегу."], ["Встреча на этой неделе."]),
+        "month": (["Экзамен в мае."], ["Он в лесу."]),
+        "week": (["Встреча на этой неделе."], ["Он уехал на две недели."]),
+        "year": (["Свадьба в следующем году."], ["Экзамен в мае."]),
+        "planned-duration": (["Мы приедем на три дня.", "Он уехал на две недели."], ["Встреча на этой неделе."]),
+        "elapsed": (
+            ["Она читала час.", "Мы гуляли неделю.", "Она читала всю ночь.", "Мы пели целый час.", "Я ел целый час.",
+             "Я вспоминал целый час, как его зовут.", "Мы обсуждали целый час.",
+             "Я болел целый месяц каникул.", "Мы спорили целый день отпуска."],
+            ["Я работал два дня назад.", "Я помню этот день.", "Я люблю летние вечера.", "Я помню целый год своей жизни.",
+             "Я вспоминал целый год своей жизни.", "Мы обсуждали целый век русской истории."],
+        ),
+        "prohibit-one": (["Не открывай!"], ["Открой!", "Не забудь!"]),
+        "prohibit-many": (["Не открывайте!"], ["Не упадите!"]),
+        "purpose-past": (["Я ушёл, чтобы он отдохнул."], ["Я пришёл, чтобы помочь."]),
+        "wish-past": (["Я хочу, чтобы ты остался.", "Важно, чтобы все пришли."],
+                      ["Я не думаю, чтобы он это сделал.", "Я боюсь, чтобы он не упал."]),
+        "age-one": (["Ему двадцать один год.", "Мне 21 год."], ["Мне 11 лет."]),
+        "age-few": (["Ей двадцать два года.", "Мне 22 года."], ["Мне 12 лет.", "Мне 13 лет.", "Ему 14 лет."]),
+        "age-many": (["Мне было двадцать лет.", "Мне 11 лет.", "Ему 14 лет."], ["Мне 22 года."]),
+        "date": (["Сегодня первое мая."], ["Сегодня первое май."]),
+        "date-gen": (["Мы приедем первого мая."], ["Мы приедем первого май."]),
+        "object-pl-animate": (["Я вижу учителей.", "Я вижу новых учителей."], ["Я вижу новые учителей."]),
+        "object-pl-inanimate": (["Я купил билеты.", "Я вижу новые дома."], ["Я вижу новых дома."]),
+        "sg-acc-masc": (["Я вижу нового учителя."], ["Я вижу новый учителя."]),
+        "acc-inan-masc": (["Я вижу новый дом."], ["Я вижу нового учителя."]),
+        "adj-acc-masc": (["Я вижу нового учителя."], ["Я вижу новый учителя."]),
+        "down-from": (["Я снял книгу с полки."], ["У меня болит горло с утра."]),
+        "along": (["Мы шли по набережной."], ["Я говорю по телефону.", "Я отправил письмо по электронной почте.",
+                                              "Мы гуляем по средам.", "Он работает по договору."]),
+        "out-of": (
+            ["Я вышел из метро.", "Я из города.", "Мы из деревни.", "Он из деревни.", "Она из города.",
+             "Она из соседнего посёлка.", "Он из Сибири.",
+             "Он из соседнего микрорайона.", "Она из соседней долины."],
+            ["Он сделал стол из дерева.", "Один из нас.", "Сумка? Она из кожи.", "Стол? Он из дерева.",
+             "Ваза? Она из хрусталя.", "Он из шоколада.", "Он из хлопка.",
+             "Мы не из железа.", "Ты из железа?"],
+        ),
+        "away-from": (["Мы отошли от окна."], ["Это зависит от погоды."]),
+        "under-to": (["Кот забежал под диван."], ["Мы танцевали под музыку."]),
+        "behind-to": (["Я положил ключи за шкаф.", "Она поставила сумку за дверь.", "Он сел за стол.",
+                       "Убери коробку за шкаф."], ["Я заплатил за билет."]),
+        "while": (["Пока я готовил, она читала."], ["Я ждал, пока не пришёл автобус."]),
+        "motion-enter": (["Входите!", "Он вошёл во двор."], ["Интернет входит в стоимость."]),
+        "walking": (
+            ["Я иду домой.", "Мы идём в школу.", "Вся семья идёт пешком в парк.", "Группа туристов идёт пешком.",
+             "Группа туристов идёт по лесной тропе.", "Вся семья идёт по тротуару."],
+            ["Куда идёт этот трамвай?", "Идёт дождь.", "Поезд идёт по расписанию.",
+             "Колонна машин идёт по трассе.", "Компания идёт на уступки.",
+             "Вода идёт по лестнице.", "Колонна машин идёт по аллее."],
+        ),
+        "motion-exit": (
+            ["Мы вышли изо двора.", "Автобус выехал.", "Поезд уже выехал.", "Машина выехала за ворота."],
+            ["Он вошёл во двор.", "Она вышла замуж.", "Газета вышла в пятницу."],
+        ),
+        "motion-arrive": (["Он уже приехал.", "Я приехал во Францию."], ["Мы уехали со станции."]),
+        "motion-depart": (["Мы уехали со станции.", "Они уехали ото всех."], ["Он уже приехал."]),
+        "motion-approach": (["Она подошла ко мне."], ["Она дошла до окна."]),
+        "motion-reach": (["Мы доехали."], ["Она подошла ко мне."]),
+        "motion-set-off": (["Он поехал ко мне.", "Он пошёл домой."], ["Она перешла улицу."]),
+        "motion-cross": (["Она перешла улицу."], ["Мы перенесли встречу."]),
+        "let-us": (["Давайте вместе работать."], ["Давайте мы начнём."]),
+        "let-future": (["Давайте мы начнём."], ["Давайте вместе работать."]),
+        "own": (["Он любит свою жену."], ["Он любит его жену."]),
+        "other-owner": (["Он любит его жену."], ["Он любит свою жену."]),
+        "gen-pl-zero": (["Я знаю много слов."], ["В корзине много помидоров."]),
+        "gen-pl-ov": (["В корзине много помидоров."], ["Я знаю много слов."]),
+        "passive-result": (["Книга написана.", "Магазин закрыт."], ["Дом строится."]),
+        "passive-process": (["Дом строится."], ["Магазин закрыт."]),
+        "plural-dat": (["Я пишу друзьям."], ["Я пишу другу."]),
+        "plural-ins": (["Мы гуляем с друзьями."], ["Мы говорим о друзьях."]),
+        "plural-loc": (["Мы говорим о друзьях."], ["Мы гуляем с друзьями."]),
+        "quantity-few": (["У нас мало денег."], ["Здесь мало воды."]),
+        "quantity-some": (["Я купил несколько книг."], ["Я купил пять билетов."]),
+        "absent-now": (["У меня нет денег."], ["Нет, я дома."]),
+        "absent-past": (["Вчера не было света."], ["Завтра не будет занятий."]),
+        "absent-future": (["Завтра не будет занятий."], ["Вчера не было света."]),
+        "contrast": (["Я врач, а он учитель."], ["Я устал, но продолжаю работать."]),
+        "addition": (["Я открыл дверь и вошёл."], ["Я купил хлеб и молоко."]),
+        "space-where": (["Где ты живёшь?"], ["Куда ты идёшь?"]),
+        "space-to": (["Куда ты идёшь?"], ["Откуда ты приехал?"]),
+        "space-from": (["Откуда ты приехал?"], ["Где ты живёшь?"]),
+        "indef-specific": (["Я кого-то вижу."], ["Ты кого-нибудь знаешь?"]),
+        "indef-any": (["Ты кого-нибудь знаешь?"], ["Я кого-то вижу."]),
+        "position-stand": (["Чашка стоит на столе."], ["В магазине чашка стоит сто рублей.",
+            "Чашка стоит в магазине сто рублей.", "Сколько стоит в магазине эта чашка?"]),
+        "position-lay": (["Я кладу ключи в карман."], ["Книга лежит на столе."]),
+        "position-sit-down": (["Она села на стул."], ["Она сидит на стуле."]),
+        "unspecified-action": (["Здесь продают хлеб."], ["Они продают хлеб.", "Они выращивают и продают хлеб."]),
+        "unspecified-report": (["Говорят, что завтра будет дождь."], ["Они говорят, что завтра будет дождь.",
+            "Они приходят и говорят, что устали."]),
+        "impersonal-seems": (["Мне кажется, что он прав."], ["Я думаю, что он прав."]),
+        "whole-plural": (["Все дети здесь."], ["Всё лето шёл дождь."]),
+        "emphatic-fem": (["Я сама всё сделала."], ["Я сам всё сделаю."]),
+    }
+    rules = {c.key: (f"concept:{s.key}.{c.key}", c) for s in russian_inventory.skills for c in s.concepts}
+    texts = list(dict.fromkeys(text for pair in cases.values() for group in pair for text in group))
+    analyses = {a.text: a for a in stanza_analyses(texts, language="ru")}
+    for key, (hits, misses) in cases.items():
+        ref, rule = rules[key]
+        for text in hits + misses:
+            matches = match_dependencies(ref, rule, None, analyses[text], None, set(), language="ru")
+            assert bool(matches) == (text in hits), (key, text)
+            if matches and key in {"purpose-past", "wish-past"}:
+                practiced = {b.text for b in matches[0].bindings if b.role in rule.practice}
+                assert "чтобы" in practiced
+                assert any(t.text in practiced and t.morphology.get("Tense") == "Past" for t in analyses[text].tokens)
+    for analysis in analyses.values():
+        _russian_matches(russian_inventory, analysis)
+
+
+def test_russian_age_inflection_depends_on_last_two_digits(russian_inventory):
+    # Hold the dependency tree fixed and vary the inflection independently of the numeral.
+    for value, expected in [(101, "age-one"), (102, "age-few"), (104, "age-few"), (105, "age-many"),
+                            (111, "age-many"), (112, "age-many"), (113, "age-many"), (114, "age-many")]:
+        for form, case, number, key in [("год", "Nom", "Sing", "age-one"), ("года", "Gen", "Sing", "age-few"),
+                                        ("лет", "Gen", "Plur", "age-many")]:
+            analysis = _ud_sentence(f"Ему {value} {form}", [
+                ("Ему", "он", "PRON", {"Case": "Dat"}, "iobj", 2),
+                (str(value), str(value), "NUM", {}, "nummod", 2),
+                (form, "год", "NOUN", {"Case": case, "Number": number}, "root", 2),
+            ])
+            assert (key in _russian_matches(russian_inventory, analysis)) == (key == expected)
+
+
+def test_russian_joint_proposal_needs_dependency_link(russian_inventory):
+    for relation in ("xcomp", "parataxis"):
+        analysis = _ud_sentence("Давайте вместе работать", [
+            ("Давайте", "давать", "VERB", {"Mood": "Imp"}, "root", 0),
+            ("вместе", "вместе", "ADV", {}, "advmod", 2),
+            ("работать", "работать", "VERB", {"VerbForm": "Inf", "Aspect": "Imp"}, relation, 0),
+        ])
+        assert ("let-us" in _russian_matches(russian_inventory, analysis)) == (relation == "xcomp")
+
+
+def test_specialization_preserves_other_senses_and_separate_occurrences():
+    def inventory(parents):
+        return CourseInventoryAuthoringSource.model_validate({
+            "course": "case", "language": "ru", "stable_ids": True,
+            "concept_sets": [{
+                "name": "Endings", "kind": "skill", "skill": {"name": "Endings", "type": "morphology"},
+                "concepts": [{
+                    "id": key, "sense": key, "pattern": "n", "n": role, "practice": ["n"], "specializes": targets,
+                } for key, role, targets in (
+                    ("plural", "<NOUN, Number=Plur>", []),
+                    ("subject", "<NOUN, Case=Nom>", []),
+                    ("plural-nom", "<NOUN, Number=Plur, Case=Nom>", parents),
+                )],
+            }],
+        }).compile()
+
+    analysis = _ud_sentence("Дети ждут друзей", [
+        ("Дети", "ребёнок", "NOUN", {"Case": "Nom", "Number": "Plur"}, "nsubj", 1),
+        ("ждут", "ждать", "VERB", {}, "root", 1),
+        ("друзей", "друг", "NOUN", {"Case": "Acc", "Number": "Plur"}, "obj", 1),
+    ])
+    matches = analyze_passage(inventory(["plural"]), analysis).matched_skills
+    assert sorted((m.concept_ref.split(".")[-1], m.bindings[0].text) for m in matches) == [
+        ("plural", "друзей"), ("plural-nom", "Дети"), ("subject", "Дети"),
+    ]
+    with pytest.raises(ValueError, match="unknown skill concept"):
+        inventory(["unknown"])
+    with pytest.raises(ValueError, match="Cyclic"):
+        inventory(["plural-nom"])
