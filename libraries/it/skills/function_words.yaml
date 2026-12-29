@@ -682,9 +682,17 @@ concept_sets:
     text: in <gruppo nominale>
     sense: colloca una persona o attività dentro un luogo specificato, distinto dagli usi convenzionali
       senza articolo
-    construction: it.prep-object
-    prep: in
-    obj: <NOUN|PROPN, lemma!=treno|autobus|bicicletta|bici|macchina|aereo|metro|taxi|barca|nave|tram|giorno|ora|minuto|settimana|mese|anno|notte|mattina|sera|secondo>
+    pattern:
+      any_of:
+      - obj -[case]-> prep; prep << obj
+      - veh -[case]-> prep; veh -[det]-> det; prep << det; det << veh
+    roles:
+      prep: <ADP, lemma=in>
+      det: <DET>
+      obj: <NOUN|PROPN, lemma!=treno|autobus|bicicletta|bici|macchina|aereo|metro|taxi|barca|nave|tram|giorno|ora|minuto|settimana|mese|anno|notte|mattina|sera|secondo>
+      veh: <NOUN, lemma=treno|autobus|bicicletta|bici|macchina|aereo|metro|taxi|barca|nave|tram>
+    practice:
+    - prep
 - name: Ripresa di un luogo con ci
   kind: skill
   skill:
