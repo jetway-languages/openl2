@@ -342,6 +342,7 @@ concept_sets:
       - object -[case]-> preposition; preposition << object
       - governor -[obl|nmod]-> proper_object; proper_object -[case]-> preposition; preposition << proper_object
       - proper_object -[case]-> preposition; preposition << proper_object
+      - motion_gov -[obl|nmod]-> open_propn; open_propn -[case]-> preposition; preposition << open_propn; ! motion_gov -[obl|nmod]-> <NOUN|PROPN, closed_class=month|weekday>
       - governor -[obl|nmod]-> untagged_place; untagged_place -[case]-> preposition; preposition << untagged_place
       - untagged_place -[case]-> preposition; preposition << untagged_place
       - governor -[obl|nmod]-> core_place; core_place -[case]-> preposition; preposition << core_place; ! governor -[obl|nmod]-> <NOUN, noun_class=place|event>
@@ -354,6 +355,7 @@ concept_sets:
       - We walk to school.
       - They took the train to London.
       - Have you been to London?
+      - We flew to Rome.
       near_misses:
       - We walk from school.
       - She talked to the manager.
@@ -361,8 +363,10 @@ concept_sets:
     preposition: to
     object: <NOUN, noun_class=place|event, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
     proper_object: <PROPN, lemma=boston|france|london|paris|road|street|station|hotel|park|airport|square|avenue|lane|bridge|terminal|gate|center|centre, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
-    untagged_place: <NOUN, lemma=arena|cafeteria|country|court|crossing|district|fair|field|market|phone|port|stadium|store|theatre|university|zoo, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
-    core_place: <NOUN, lemma=city|desk|office|station|stop|work, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
+    open_propn: <PROPN, lemma!=boston|france|london|paris|road|street|station|hotel|park|airport|square|avenue|lane|bridge|terminal|gate|center|centre, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
+    motion_gov: <VERB, lemma=go|come|fly|travel|drive|walk|move|return|get|arrive|head|ride|run|take|bring>
+    untagged_place: <NOUN, lemma=arena|cafeteria|country|court|crossing|district|fair|field|market|phone|port|stadium|stop|store|theatre|university|zoo, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
+    core_place: <NOUN, lemma=city|desk|office|station|work, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
     governor: <VERB|NOUN|PROPN|ADJ>
   - id: from-place
     text: from Location
@@ -441,6 +445,7 @@ concept_sets:
       - object -[case]-> preposition; preposition << object
       - governor -[obl|nmod]-> proper_object; proper_object -[case]-> preposition; preposition << proper_object
       - proper_object -[case]-> preposition; preposition << proper_object
+      - loc_gov -[obl|nmod]-> open_propn; open_propn -[case]-> preposition; preposition << open_propn; ! loc_gov -[obl|nmod]-> <NOUN|PROPN, closed_class=month|weekday>
       - governor -[obl|nmod]-> untagged_place; untagged_place -[case]-> preposition; preposition << untagged_place
       - untagged_place -[case]-> preposition; preposition << untagged_place
       - governor -[obl|nmod]-> core_place; core_place -[case]-> preposition; preposition << core_place; ! governor -[obl|nmod]-> <NOUN, noun_class=place|event>
@@ -453,12 +458,15 @@ concept_sets:
       - She is at school.
       - We met at the station.
       - I am at the store.
+      - We met at Heathrow.
       near_misses:
       - The train leaves at five.
       - She looked at the menu.
     preposition: at
     object: <NOUN, noun_class=place|event, head_lemma!=look|glance|aim|point|stare|laugh|smile>
     proper_object: <PROPN, lemma=boston|france|london|paris|road|street|station|hotel|park|airport|square|avenue|lane|bridge|terminal|gate|center|centre, head_lemma!=look|glance|aim|point|stare|laugh|smile>
+    open_propn: <PROPN, lemma!=boston|france|london|paris|road|street|station|hotel|park|airport|square|avenue|lane|bridge|terminal|gate|center|centre, head_lemma!=look|glance|aim|point|stare|laugh|smile>
+    loc_gov: <VERB, lemma=be|wait|meet|stay|work|live|stop|eat|study|arrive|sleep|shop|park|sit|stand>
     untagged_place: <NOUN, lemma=arena|cafeteria|court|crossing|desk|fair|field|market|port|stadium|stop|store|theatre|university|zoo, head_lemma!=look|glance|aim|point|stare|laugh|smile>
     core_place: <NOUN, lemma=office|station|window, head_lemma!=look|glance|aim|point|stare|laugh|smile>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
@@ -528,8 +536,8 @@ concept_sets:
     text: from <time expression> to <time expression>
     pattern:
       any_of:
-      - governor -[obl|nmod]-> start; start -[case]-> preposition; start -[obl|nmod]-> end; end -[case]-> to; preposition << start; start << to; to << end
-      - governor -[obl|nmod]-> start; start -[case]-> preposition; governor -[obl|nmod]-> end; end -[case]-> to; preposition << start; start << to; to << end
+      - governor -[obl|nmod]-> start; start -[case]-> preposition; start -[obl|nmod]-> end; end -[case]-> to; preposition << start; start << to; to << end; ! governor -[obl|nmod]-> <NOUN, noun_class=place>
+      - governor -[obl|nmod]-> start; start -[case]-> preposition; governor -[obl|nmod]-> end; end -[case]-> to; preposition << start; start << to; to << end; ! governor -[obl|nmod]-> <NOUN, noun_class=place>
       - end -[case]-> preposition; end -[advmod|case]-> start; end -[advmod|case]-> to; preposition << start; start << to; to << end
       - start -[case]-> preposition; start -[obl|nmod]-> end; end -[case]-> to; preposition << start; start << to; to << end
       - start -[case]-> preposition; preposition -[obl|nmod]-> end; end -[case]-> to; preposition << start; start << to; to << end
