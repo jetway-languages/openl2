@@ -984,7 +984,11 @@ concept_sets:
   - id: duration-for-perfect
     text: have/has <past participle> for <duration>
     sense: state how long an action or state has lasted up to now
-    pattern: verb -[aux]-> have_aux; verb -[obl]-> dur; dur -[case]-> for_prep; for_prep << dur
+    pattern:
+      any_of:
+      - verb -[aux]-> have_aux; verb -[obl]-> dur; dur -[case]-> for_prep; for_prep << dur
+      - verb -[aux]-> have_aux; verb -[obl]-> core_dur; core_dur -[case]-> for_prep; for_prep << core_dur; ! verb -[obl]-> <NOUN, noun_class=time_unit>
+      - verb -[aux]-> have_aux; verb -[obl]-> core_age; core_age -[case]-> for_prep; for_prep << core_age; ! verb -[obl]-> <NOUN, noun_class=time_unit>
     practice:
     - have_aux
     - verb
@@ -995,7 +999,19 @@ concept_sets:
     have_aux: <AUX, lemma=have, Tense=Pres>
     verb: <VERB, VerbForm=Part, Tense=Past>
     for_prep: for
-    dur: <NOUN, lemma=second|minute|hour|day|week|month|year|decade|century|time|while|age|night|morning|afternoon|evening|summer|winter|spring|autumn|fall|semester|term>
+    dur: <NOUN, noun_class=time_unit>
+    core_dur: <NOUN, lemma=second|minute|hour|day|week|month|year|while>
+    core_age: <NOUN, lemma=age, Number=Plur>
+    examples:
+      matches:
+      - I have lived here for three years.
+      - She has worked there for two weeks.
+      - I have waited for a while.
+      - I have waited for ages.
+      near_misses:
+      - I have bought a gift for my friend.
+      - I have booked for noon.
+      - We have adjusted for age.
   - id: starting-point-since
     text: have/has <past participle> since <point in time>
     sense: state the starting point of an action or state continuing up to now
