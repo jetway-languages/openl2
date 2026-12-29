@@ -282,38 +282,35 @@ concept_sets:
   - id: en-ubicacion
     text: en <lugar>
     sense: Sitúa algo dentro de un lugar, en su superficie o en su ámbito
-    pattern: situacion -[obl]-> lugar; lugar -[case]-> prep; prep << lugar; ! situacion -[obl]-> <NOUN,
-      closed_class=color>; ! situacion -[obl]-> <NOUN, noun_class=symptom>
+    pattern: situacion -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
     practice:
     - prep
     slots:
       lugar: lugar
     prep: en
-    lugar: <NOUN|PROPN, lemma!=efectivo|mañana|tarde|noche|resumen|español|inglés|pasado|futuro|peligro|paz|silencio>
+    lugar: <NOUN|PROPN, lemma!=efectivo|mañana|tarde|noche|resumen|español|inglés|pasado|futuro|peligro|paz|silencio|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|lunes|martes|miércoles|jueves|viernes|sábado|domingo|rojo|azul|verde|negro|blanco|amarillo|fiebre|dolor|tos|mareo|alergia>
     situacion: <VERB|AUX, lemma=estar|vivir|trabajar|estudiar|residir|permanecer|quedar|dormir|esperar|sentar|conservar>
   - id: a-destino
     text: a <destino>
     sense: Señala el destino de un desplazamiento
-    pattern: movimiento -[obl]-> lugar; lugar -[case]-> prep; prep << lugar; ! movimiento -[obl]-> <NOUN,
-      closed_class=color>; ! movimiento -[obl]-> <NOUN, noun_class=symptom>
+    pattern: movimiento -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
     practice:
     - prep
     slots:
       destino: lugar
     movimiento: <VERB, lemma=ir|llegar|viajar|regresar|volver|subir|bajar|caminar>
     prep: a
-    lugar: <NOUN|PROPN>
+    lugar: <NOUN|PROPN, lemma!=enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|lunes|martes|miércoles|jueves|viernes|sábado|domingo|rojo|azul|verde|negro|blanco|amarillo|fiebre|dolor|tos|mareo|alergia>
   - id: de-origen
     text: de <origen>
     sense: Señala el lugar del que procede alguien o algo
-    pattern: procedencia -[obl]-> lugar; lugar -[case]-> prep; prep << lugar; ! procedencia -[obl]-> <NOUN,
-      closed_class=color>; ! procedencia -[obl]-> <NOUN, noun_class=symptom>
+    pattern: procedencia -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
     practice:
     - prep
     slots:
       origen: lugar
     prep: de
-    lugar: <NOUN|PROPN, lemma!=mañana|tarde|noche|semana|mes|día|año|viaje>
+    lugar: <NOUN|PROPN, lemma!=mañana|tarde|noche|semana|mes|día|año|viaje|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|lunes|martes|miércoles|jueves|viernes|sábado|domingo|rojo|azul|verde|negro|blanco|amarillo|fiebre|dolor|tos|mareo|alergia>
     procedencia: <VERB|AUX, lemma=ser|venir|salir|regresar|volver|llegar|bajar|proceder>
 - name: Distinguir clíticos de objeto directo
   kind: skill
@@ -713,7 +710,7 @@ concept_sets:
     slots:
       mes: mes
     explicit_annotation_required: true
-    mes: <NOUN|PROPN, closed_class=month>
+    mes: <NOUN|PROPN, lemma=enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre>
     enlace: en
   - id: dia-de-mes
     text: el <día> de <mes>
@@ -728,6 +725,6 @@ concept_sets:
       mes: mes
     explicit_annotation_required: true
     dia: <NUM>
-    mes: <NOUN|PROPN, closed_class=month>
+    mes: <NOUN|PROPN, lemma=enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre>
     enlace: de
     articulo: el

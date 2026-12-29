@@ -412,13 +412,9 @@ concept_sets:
     text: Fecha de evento · ser + día de la semana
     display_text: <evento> ser <día de la semana>
     sense: Dice en qué día de la semana se celebra, ocurre o se programa un evento ya nombrado
-    pattern:
-      any_of:
-      - dia -[nsubj]-> evento; dia -[cop]-> copula; dia -[det]-> articulo; evento << copula; copula <<
-        dia
-      - dia -[nsubj]-> evento_lit; dia -[cop]-> copula; dia -[det]-> articulo; evento_lit << copula; copula
-        << dia
-    evento: <NOUN, noun_class=event>
+    pattern: dia -[nsubj]-> evento; dia -[cop]-> copula; dia -[det]-> articulo; evento << copula; copula
+      << dia
+    evento: <NOUN, lemma=fiesta|cita|reunión|clase|evento|concierto|función|paseo|visita|junta|entrevista>
     dia: <NOUN|PROPN, lemma=lunes|martes|miércoles|jueves|viernes|sábado|domingo>
     copula: <VERB|AUX, lemma=ser, VerbForm=Fin>
     articulo: el
@@ -430,7 +426,6 @@ concept_sets:
     slots:
       evento: evento
       día de la semana: dia
-    evento_lit: <NOUN, lemma=fiesta|cita|reunión|clase|evento|concierto|función|paseo|visita>
 - name: Introducir el contenido de un verbo con que
   kind: skill
   skill:
