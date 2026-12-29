@@ -1,0 +1,166 @@
+concept_sets:
+- name: Выбирать личное местоимение в именительном падеже
+  kind: skill
+  skill:
+    type: function_words
+    name: Выбирать личное местоимение в именительном падеже
+  concepts:
+  - id: speaker
+    text: я
+    sense: говорящий называет себя
+    pattern: p
+    practice:
+    - p
+    examples:
+      matches:
+      - Я дома.
+      near_misses:
+      - Меня зовут Анна.
+    p: <PRON, surface=я, Case=Nom>
+  - id: familiar
+    text: ты
+    sense: обращение к одному близкому человеку
+    pattern: p
+    practice:
+    - p
+    examples:
+      matches:
+      - Ты здесь?
+      near_misses:
+      - Вы здесь?
+    p: <PRON, surface=ты, Case=Nom>
+  - id: polite
+    text: вы
+    sense: вежливое обращение или обращение к группе
+    pattern: p
+    practice:
+    - p
+    examples:
+      matches:
+      - Вы работаете?
+      near_misses:
+      - Я вас вижу.
+    p: <PRON, surface=вы, Case=Nom>
+  - id: we
+    text: мы
+    sense: говорящий и другие люди
+    pattern: p
+    practice:
+    - p
+    examples:
+      matches:
+      - Мы готовы.
+      near_misses:
+      - У нас урок.
+    p: <PRON, surface=мы, Case=Nom>
+  - id: third
+    text: он, она, оно
+    sense: указание на одно лицо или предмет с учётом рода
+    pattern: p
+    practice:
+    - p
+    examples:
+      matches:
+      - Она здесь.
+      - Он работает.
+      near_misses:
+      - Они дома.
+    p: <PRON, surface=он|она|оно, Case=Nom>
+  - id: they
+    text: они
+    sense: указание на несколько лиц или предметов
+    pattern: p
+    practice:
+    - p
+    examples:
+      matches:
+      - Они дома.
+      near_misses:
+      - Она дома.
+    p: <PRON, surface=они, Case=Nom>
+- name: Различать место и направление
+  kind: skill
+  skill:
+    type: function_words
+    name: Различать место и направление
+  concepts:
+  - id: inside
+    text: в <предложный падеж>
+    sense: место внутри или в пределах чего-либо
+    construction: ru.case
+    examples:
+      matches:
+      - Я живу в городе.
+      - Мы в школе.
+      near_misses:
+      - Мы идём в школу.
+    prep: <ADP, surface=в|во>
+    noun: <NOUN|PROPN, Case=Loc>
+  - id: onto
+    text: на <винительный падеж>
+    sense: направление на поверхность или мероприятие
+    construction: ru.case
+    examples:
+      matches:
+      - Мы идём на концерт.
+      near_misses:
+      - Мы на концерте.
+      - Я еду на метро.
+    prep: <ADP, lemma=на>
+    noun: <NOUN|PROPN, Case=Acc, lemma!=метро|такси>
+  - id: into
+    text: в <винительный падеж>
+    sense: направление внутрь или в пределы чего-либо
+    construction: ru.case
+    examples:
+      matches:
+      - Мы идём в школу.
+      - Я иду в парк.
+      near_misses:
+      - Мы в школе.
+      - В субботу я отдыхаю.
+      - В понедельник я работаю.
+      - Мы встречаемся раз в неделю.
+    prep: <ADP, surface=в|во>
+    noun: <NOUN|PROPN, Case=Acc, lemma!=четверг|понедельник|пятница|среда|суббота|воскресенье|вторник|секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|выходной|месяц|квартал|год|век|время|раз|момент|период|сезон|праздник|погода>
+  - id: at
+    text: на <предложный падеж>
+    sense: место на поверхности или на мероприятии
+    construction: ru.case
+    examples:
+      matches:
+      - Книга лежит на столе.
+      near_misses:
+      - Положи книгу на стол.
+      - Я еду на метро.
+      - Мы едем на автобусе.
+    prep: <ADP, lemma=на>
+    noun: <NOUN|PROPN, Case=Loc, surface!=сегодня|завтра|вчера, lemma!=автобус|машина|поезд|такси|метро|трамвай|самолёт|самолет|велосипед|троллейбус|электричка|маршрутка|мотоцикл|автомобиль|самокат|скутер|фургон|грузовик|паром|лодка|корабль|катер|вертолёт|вертолет|лифт>
+- name: Вводить собеседника и тему разговора
+  kind: skill
+  skill:
+    type: function_words
+    name: Вводить собеседника и тему разговора
+  concepts:
+  - id: with
+    text: с <творительный падеж>
+    sense: совместность или сопровождение
+    construction: ru.case
+    examples:
+      matches:
+      - Я говорю с другом.
+      near_misses:
+      - Я пришёл с работы.
+    prep: <ADP, surface=с|со>
+    noun: <NOUN|PROPN|PRON, Case=Ins>
+  - id: about
+    text: о <предложный падеж>
+    sense: тема речи или мысли
+    construction: ru.case
+    examples:
+      matches:
+      - Мы говорим о работе.
+      near_misses:
+      - Мы говорим с другом.
+    prep: <ADP, surface=о|об|обо>
+    noun: <NOUN|PROPN|PRON, Case=Loc>

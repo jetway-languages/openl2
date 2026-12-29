@@ -622,6 +622,12 @@ def _has_inflection_evidence(token: AnalysisToken, lemmas: Collection[str], pos:
         return token.text == "Eén" and literal_key(token.lemma) == "één"
     if pos and POS.get(token.pos) != pos and not (token.pos == "AUX" and pos == "auxiliary"):
         return False
+    if (
+        language == "ru"
+        and token.pos in {"NOUN", "ADJ", "PRON", "DET", "NUM"}
+        and token.morphology.get("Case") in {"Nom", "Gen", "Dat", "Acc", "Ins", "Loc", "Voc", "Par"}
+    ):
+        return True
     if language in {"nl", "de", "it", "es", "fr"} and declension_evidence(token, language):
         return True
     if token.pos == "NOUN":
@@ -1203,6 +1209,15 @@ def _validate_annotation(
                                 if len(surface_tokens) == 1:
                                     pos = getattr(concept, "pos", None)
                                     if fact is not None:
+                                        if language == "ru" and "ё" in expected_text.casefold():
+                                            # SynTagRus can omit the dots in the lemma. Require them
+                                            # in the authored stem to keep е and ё senses distinct.
+                                            citation = expected_text.casefold()
+                                            variant_lemma = (
+                                                fact.lemma_.casefold() == citation.replace("ё", "е")
+                                                and fact.text.casefold().startswith(citation[:citation.rindex("ё") + 1])
+                                                and _has_inflection_evidence(fact.data, {literal_key(fact.lemma_)}, pos, language)
+                                            )
                                         if language == "ko" and pos in {"verb", "adjective", "auxiliary"} and ancestors:
                                             variant_lemma = predicate_citation(fact.data) == expected_text
                                         if language == "ja":

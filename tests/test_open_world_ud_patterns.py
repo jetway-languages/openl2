@@ -2936,3 +2936,92 @@ def test_japanese_polite_stem_matches_only_the_verb_immediately_before_masu():
         ("閉じ", "閉じる", "VERB", {}, "root", 0),
         ("ます", "ます", "AUX", {}, "aux", 0),
     ])) == {"ja-ichidan-masu"}
+
+
+def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    inventory = source.compile()
+    for obj, lemma, animacy, expected in [
+        ("скрипача", "скрипач", "Anim", "animate"),
+        ("скрипку", "скрипка", "Inan", "inanimate"),
+    ]:
+        analysis = _ud_sentence(f"Вижу {obj} в павильоне", [
+            ("Вижу", "видеть", "VERB", {}, "root", 0),
+            (obj, lemma, "NOUN", {"Case": "Acc", "Animacy": animacy}, "obj", 0),
+            ("в", "в", "ADP", {}, "case", 3),
+            ("павильоне", "павильон", "NOUN", {"Case": "Loc"}, "obl", 0),
+        ])
+        matches = analyze_passage(inventory, analysis).matched_skills
+        assert sorted(m.concept_ref.rsplit(".", 1)[-1] for m in matches) == sorted([expected, "inside"])
+        spans = [(min(b.start for b in m.bindings), max(b.end for b in m.bindings)) for m in matches]
+        assert len(set(spans)) == len(spans)
+
+
+def test_russian_prepositions_filter_only_the_bound_time_or_vehicle():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    inventory = source.compile()
+    analysis = _ud_sentence("В субботу едем на автобусе в дендрарий на встречу", [
+        ("В", "в", "ADP", {}, "case", 1),
+        ("субботу", "суббота", "NOUN", {"Case": "Acc"}, "obl", 2),
+        ("едем", "ехать", "VERB", {}, "root", 2),
+        ("на", "на", "ADP", {}, "case", 4),
+        ("автобусе", "автобус", "NOUN", {"Case": "Loc"}, "obl", 2),
+        ("в", "в", "ADP", {}, "case", 6),
+        ("дендрарий", "дендрарий", "NOUN", {"Case": "Acc"}, "obl", 2),
+        ("на", "на", "ADP", {}, "case", 8),
+        ("встречу", "встреча", "NOUN", {"Case": "Acc"}, "obl", 2),
+    ])
+    matches = analyze_passage(inventory, analysis).matched_skills
+    assert sorted(
+        (m.concept_ref.rsplit(".", 1)[-1], analysis.text[min(b.start for b in m.bindings):max(b.end for b in m.bindings)])
+        for m in matches
+    ) == [("into", "в дендрарий"), ("onto", "на встречу")]
+
+
+def test_russian_simple_and_compound_comparatives_have_distinct_evidence():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    inventory = source.compile()
+    simple = _ud_sentence("удобнее", [
+        ("удобнее", "удобный", "ADJ", {"Degree": "Cmp"}, "root", 0),
+    ])
+    result = validate_annotation(inventory, "[удобнее](concept:lex-udobnyj)", analysis=simple)
+    assert not result.issues
+    assert not result.unchecked_checks
+    compound = _ud_sentence("более удобный", [
+        ("более", "более", "ADV", {"Degree": "Cmp"}, "advmod", 1),
+        ("удобный", "удобный", "ADJ", {"Degree": "Pos"}, "root", 1),
+    ])
+    for analysis, expected in [(simple, "compare"), (compound, "more")]:
+        matches = analyze_passage(inventory, analysis).matched_skills
+        assert [m.concept_ref.rsplit(".", 1)[-1] for m in matches] == [expected]
+
+
+def test_russian_parser_ambiguities_do_not_double_credit_a_finite_verb():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    inventory = source.compile()
+    # SynTagRus can drop the reflexive suffix in the lemma or retain tense on an imperative.
+    for form, lemma, features, expected in [
+        ("оплачивается", "оплачивать", {"Tense": "Pres", "Number": "Sing", "Mood": "Ind"}, "reflex-sya"),
+        ("встретите", "встретить", {"Tense": "Fut", "Number": "Plur", "Mood": "Imp", "Aspect": "Perf"}, "request"),
+        ("встретите", "встретить", {"Tense": "Fut", "Number": "Plur", "Mood": "Ind", "Aspect": "Perf"}, "future-pf"),
+    ]:
+        analysis = _ud_sentence(form, [
+            (form, lemma, "VERB", {"VerbForm": "Fin", **features}, "root", 0),
+        ])
+        matches = analyze_passage(inventory, analysis).matched_skills
+        assert [m.concept_ref.rsplit(".", 1)[-1] for m in matches] == [expected]
+
+
+def test_russian_dotted_vowel_needs_surface_evidence_when_parser_omits_dots():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "ru-colours", "language": "ru",
+        "concept_sets": [{"name": "Цвет", "kind": "lexical", "concepts": [
+            {"id": "dark", "text": "тёмный", "pos": "adjective", "sense": "с малым количеством света"},
+        ]}],
+    }).compile()
+    for surface in ("тёмная", "темная"):
+        analysis = _ud_sentence(surface, [
+            (surface, "темный", "ADJ", {"Gender": "Fem", "Case": "Nom"}, "root", 0),
+        ])
+        result = validate_annotation(inventory, f"[{surface}](concept:dark)", analysis=analysis)
+        assert any(i.code == "lexical_lemma_mismatch" for i in result.issues) == ("ё" not in surface)

@@ -1,0 +1,108 @@
+concept_sets:
+- name: Вводить содержание, цель и причину
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Вводить содержание, цель и причину
+  concepts:
+  - id: report
+    text: что <предложение>
+    sense: содержание сообщения или мысли
+    construction: ru.link
+    examples:
+      matches:
+      - Я знаю, что он работает.
+      near_misses:
+      - Что он делает?
+    link: <SCONJ, surface=что>
+    predicate: <VERB|ADJ|NOUN|ADV>
+  - id: purpose
+    text: чтобы <предложение>
+    sense: цель или желаемое действие
+    construction: ru.link
+    examples:
+      matches:
+      - Я пришёл, чтобы помочь.
+      near_misses:
+      - Я знаю, что он работает.
+    link: <SCONJ, surface=чтобы>
+    predicate: <VERB|ADJ|ADV>
+  - id: because
+    text: потому что <предложение>
+    sense: объяснение причины
+    pattern: a < b
+    practice:
+    - a
+    - b
+    examples:
+      matches:
+      - Я остался дома, потому что устал.
+      near_misses:
+      - Я знаю, что он устал.
+    a: <ADV|SCONJ, surface=потому>
+    b: <SCONJ, surface=что>
+- name: Согласовывать относительное местоимение с его ролью
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Согласовывать относительное местоимение с его ролью
+  concepts:
+  - id: relative-subject
+    text: <существительное>, который <сказуемое>
+    sense: относительное местоимение в роли подлежащего
+    pattern: v -[nsubj]-> r; r << v
+    practice:
+    - r
+    examples:
+      matches:
+      - Это врач, который мне помог.
+      near_misses:
+      - Это врач, которого я знаю.
+    v: <VERB|ADJ>
+    r: <PRON|DET, lemma=который, Case=Nom>
+  - id: relative-object
+    text: <существительное>, <который в винительном падеже> <подлежащее> <глагол>
+    sense: прямое дополнение в относительном предложении
+    pattern: v -[obj]-> r; r << v
+    practice:
+    - r
+    examples:
+      matches:
+      - Это книга, которую я читаю.
+      near_misses:
+      - Это врач, который мне помог.
+    v: <VERB>
+    r: <PRON|DET, lemma=который, Case=Acc>
+- name: Различать реальное и предполагаемое условие
+  kind: skill
+  skill:
+    type: clause_linking
+    name: Различать реальное и предполагаемое условие
+  concepts:
+  - id: if
+    text: если <предложение>
+    sense: открытое условие
+    pattern: p -[mark]-> c; c << p; ! c -[fixed]-> <PART|AUX, surface=бы>
+    practice:
+    - c
+    examples:
+      matches:
+      - Если будет время, я позвоню.
+      near_misses:
+      - Если бы было время, я бы позвонил.
+    p: <VERB, Tense=Pres|Fut>
+    c: <SCONJ, surface=если>
+  - id: if-would
+    text: если бы <предложение>
+    sense: воображаемое условие
+    pattern: c < b
+    practice:
+    - c
+    - b
+    examples:
+      matches:
+      - Если бы было время, я бы позвонил.
+      near_misses:
+      - Если будет время, я позвоню.
+    c: <SCONJ, surface=если>
+    b: <PART|AUX, surface=бы>

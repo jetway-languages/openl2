@@ -1,0 +1,81 @@
+concept_sets:
+- name: Уточнять принадлежность и количество родительным падежом
+  kind: skill
+  skill:
+    type: syntax
+    name: Уточнять принадлежность и количество родительным падежом
+  concepts:
+  - id: of
+    text: <существительное> <родительный падеж>
+    sense: связь с владельцем или другим предметом
+    pattern: n -[nmod]-> g; n << g; ! g -[case]-> _
+    practice:
+    - g
+    examples:
+      matches:
+      - Это машина брата.
+      near_misses:
+      - Это машина для брата.
+    n: <NOUN>
+    g: <NOUN|PROPN, Case=Gen>
+  - id: few
+    text: <два, три, четыре> <родительный единственного числа>
+    sense: счёт небольших количеств
+    pattern: n -[nummod:gov|nummod]-> q; q << n
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Я купил два билета.
+      near_misses:
+      - Я купил пять билетов.
+    n: <NOUN, Case=Gen, Number=Sing>
+    q: <NUM, surface=два|две|три|четыре>
+  - id: many
+    text: <числительное> <родительный множественного числа>
+    sense: счёт с формой множественного числа
+    pattern: n -[nummod:gov|nummod]-> q; q << n
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Я купил пять билетов.
+      near_misses:
+      - Я купил два билета.
+    n: <NOUN, Case=Gen, Number=Plur>
+    q: <NUM>
+- name: Обозначать адресата и средство действия
+  kind: skill
+  skill:
+    type: syntax
+    name: Обозначать адресата и средство действия
+  concepts:
+  - id: recipient
+    text: <глагол> <кому>
+    sense: дательный падеж адресата без предлога
+    pattern: v -[iobj|obl]-> n; ! n -[case]-> _
+    practice:
+    - n
+    examples:
+      matches:
+      - Я дал сестре ключ.
+      - Напиши мне письмо.
+      near_misses:
+      - Я иду к сестре.
+    v: <VERB>
+    n: <NOUN|PRON|PROPN, Case=Dat>
+  - id: means
+    text: <глагол> <чем>
+    sense: беспредложный творительный при глаголе
+    pattern: v -[obl|iobj]-> n; ! n -[case]-> _
+    practice:
+    - n
+    examples:
+      matches:
+      - Я пишу карандашом.
+      near_misses:
+      - Я гуляю с собакой.
+    v: <VERB>
+    n: <NOUN, Case=Ins>

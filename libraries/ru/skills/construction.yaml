@@ -1,0 +1,140 @@
+concept_sets:
+- name: Выражать наличие и отсутствие
+  kind: skill
+  skill:
+    type: construction
+    name: Выражать наличие и отсутствие
+  concepts:
+  - id: owner
+    text: у <родительный падеж>
+    sense: принадлежность или местоположение у ориентира
+    construction: ru.case
+    examples:
+      matches:
+      - У меня есть билет.
+      - У брата есть машина.
+      near_misses:
+      - Ко мне пришёл брат.
+    prep: <ADP, lemma=у>
+    noun: <PRON|NOUN|PROPN, Case=Gen>
+  - id: absent
+    text: нет <родительный падеж>
+    sense: отсутствие человека или предмета
+    pattern: v -[nsubj|obj|obl]-> n; ! n -[case]-> _
+    practice:
+    - v
+    - n
+    examples:
+      matches:
+      - У меня нет билета.
+      - Письмо есть, а файла нет.
+      near_misses:
+      - У меня есть билет.
+      - Нет, я дома.
+    v: <VERB|PART|ADV|AUX|INTJ, surface=нет>
+    n: <NOUN|PRON|PROPN, Case=Gen>
+- name: Выбирать глагол движения в настоящем времени
+  kind: skill
+  skill:
+    type: construction
+    name: Выбирать глагол движения в настоящем времени
+  concepts:
+  - id: walking
+    text: идти
+    sense: движение пешком в одном направлении
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Я иду домой.
+      near_misses:
+      - Я часто хожу в кино.
+    v: <VERB, Tense=Pres, lemma=идти>
+  - id: walks
+    text: ходить
+    sense: повторяющиеся пешие перемещения или движение в разных направлениях
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Я хожу в школу каждый день.
+      near_misses:
+      - Сейчас я иду в школу.
+    v: <VERB, Tense=Pres, lemma=ходить>
+  - id: riding
+    text: ехать
+    sense: поездка в одном направлении
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Я еду домой.
+      near_misses:
+      - Я часто езжу в Москву.
+    v: <VERB, Tense=Pres, lemma=ехать>
+  - id: rides
+    text: ездить
+    sense: регулярные поездки или движение на транспорте в разных направлениях
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Мы часто ездим в Москву.
+      - Я езжу на метро.
+      near_misses:
+      - Мы едем в Москву.
+    v: <VERB, Tense=Pres, surface=езжу|ездишь|ездит|ездим|ездите|ездят>
+- name: Соединять модальное слово с инфинитивом
+  kind: skill
+  skill:
+    type: construction
+    name: Соединять модальное слово с инфинитивом
+  concepts:
+  - id: can
+    text: мочь <инфинитив>
+    sense: возможность выполнить действие
+    construction: ru.modal
+    examples:
+      matches:
+      - Я могу помочь.
+      near_misses:
+      - Я хочу помочь.
+    modal: <VERB, lemma=мочь>
+    action: <VERB, VerbForm=Inf>
+  - id: want
+    text: хотеть <инфинитив>
+    sense: желание выполнить действие
+    construction: ru.modal
+    examples:
+      matches:
+      - Я хочу спать.
+      near_misses:
+      - Я могу помочь.
+    modal: <VERB, lemma=хотеть>
+    action: <VERB, VerbForm=Inf>
+  - id: need
+    text: нужно <инфинитив>
+    sense: необходимость действия
+    construction: ru.modal
+    examples:
+      matches:
+      - Мне нужно работать.
+      near_misses:
+      - Я хочу работать.
+    modal: <ADV|ADJ|VERB, surface=нужно>
+    action: <VERB, VerbForm=Inf>
+  - id: must
+    text: надо <инфинитив>
+    sense: разговорное обозначение необходимости
+    construction: ru.modal
+    examples:
+      matches:
+      - Надо спешить.
+      near_misses:
+      - Можно спешить?
+    modal: <ADV|ADJ|VERB, surface=надо>
+    action: <VERB, VerbForm=Inf>

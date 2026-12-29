@@ -1,0 +1,94 @@
+task: cefr.a1.ru.platform
+outcome: Identify a train and confirm its departure time.
+level_outcome_refs:
+- move
+lessons:
+- type: core
+  title: Это поезд в Тверь?
+  concepts:
+  - lex-poezd
+  - lex-chetyre
+  - lex-chas
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-poezd
+    id: E01
+    explanation: Поезд is a train. В with the accusative marks the destination. The city name Тверь keeps its soft sign.
+    text: Это поезд в Тверь?
+    annotated_text: '[Это](concept:lex-eto) [поезд](concept:lex-poezd) в Тверь?'
+  - type: presentation
+    presentation_concepts:
+    - lex-chetyre
+    - lex-chas
+    id: E02
+    explanation: Четыре means four. For at four o'clock say в четыре часа, with the same ending on час as after два.
+    text: Поезд в четыре часа?
+    annotated_text: '[Поезд](concept:lex-poezd) в [четыре](concept:lex-chetyre) [часа](concept:lex-chas)?'
+  - type: utterance
+    id: E03
+    text: Где поезд в Тверь?
+    annotated_text: '[Где](concept:lex-gde) [поезд](concept:lex-poezd) в Тверь?'
+  - type: utterance
+    id: E04
+    text: В четыре часа, верно?
+    annotated_text: В [четыре](concept:lex-chetyre) [часа](concept:lex-chas), верно?
+- type: perform
+  modalities:
+  - listening_speaking
+  scenario:
+    title: На вокзале
+    setting: Find the train to Tver and check a four o'clock departure.
+    turns:
+    - role: Павел
+      text: Вам какой поезд?
+      annotated_text: Вам какой [поезд](concept:lex-poezd)?
+    - role: learner
+      expect: Поезд в Тверь.
+      expect_annotated_text: '[Поезд](concept:lex-poezd) в Тверь.'
+    - role: Павел
+      text: Здесь, справа.
+      annotated_text: '[Здесь](concept:lex-zdes), справа.'
+    - role: learner
+      expect: Поезд в четыре часа?
+      expect_annotated_text: '[Поезд](concept:lex-poezd) в [четыре](concept:lex-chetyre) [часа](concept:lex-chas)?'
+    - role: Павел
+      text: Да.
+      annotated_text: '[Да](concept:lex-da).'
+- type: listening
+  name: platform-listening
+  title: На перроне
+  introduction: Listen to a traveller checking a departure.
+  speakers:
+  - id: a
+    name: Анна
+    voice_gender: female
+  - id: b
+    name: Олег
+    voice_gender: male
+  cues:
+  - id: c0
+    speaker: a
+    text: Это поезд в Тверь?
+    annotated_text: '[Это](concept:lex-eto) [поезд](concept:lex-poezd) в Тверь?'
+    transcribe: false
+  - id: c1
+    speaker: b
+    text: Да, в Тверь.
+    annotated_text: '[Да](concept:lex-da), в Тверь.'
+    transcribe: false
+  - id: c2
+    speaker: a
+    text: Поезд в три часа?
+    annotated_text: '[Поезд](concept:lex-poezd) в [три](concept:lex-tri) [часа](concept:lex-chas)?'
+    transcribe: false
+  - id: c3
+    speaker: b
+    text: Нет, в четыре.
+    annotated_text: '[Нет](concept:lex-net), в [четыре](concept:lex-chetyre).'
+    transcribe: false
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: When does the train depart?
+    reference_answer: Four o'clock.

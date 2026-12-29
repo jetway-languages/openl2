@@ -24,12 +24,14 @@ from openl2.courses.inventory_storage import inventory_paths, load_inventory
 from openl2.courses.libraries import (
     library_concept_files,
     load_library,
+    load_library_constructions,
     parse_library_spec,
     resolve_library_dir,
     validate_library,
     version_satisfies,
 )
 from openl2.courses.library_operations import (
+    CreateLibraryOp,
     LibraryWorkspace,
     MergeLibraryConceptsOp,
     MoveLibrarySkillToLocalOp,
@@ -1121,3 +1123,18 @@ def test_japanese_adjective_stem_before_sugiru_needs_attached_suffix():
     assert not checked(suffix=degree.model_copy(update={"head_start": 2}))
     assert not checked(suffix=degree.model_copy(update={"dependency": "obl"}))
     assert not checked(suffix=degree.model_copy(update={"tag": "動詞-一般-上一段-ガ行"}))
+
+
+def test_create_library_preserves_russian_case_templates_and_feature_schema(tmp_path):
+    root = Path(__file__).resolve().parents[1] / "libraries" / "ru"
+    manifest, _ = load_library(root)
+    manifest = manifest.model_copy(update={
+        "analyzer": AnalyzerConfig(options={"processors": {"pos": "syntagrus"}, "use_gpu": False}),
+    })
+    templates = load_library_constructions(root)
+    op = CreateLibraryOp(manifest=manifest, constructions=tuple(templates.values()))
+    workspace = LibraryWorkspace.create(tmp_path / "ru", tmp_path / "courses", op)
+    assert workspace.manifest == manifest
+    assert load_library_constructions(workspace.library_dir) == templates
+    with pytest.raises(FileExistsError):
+        LibraryWorkspace.create(workspace.library_dir, workspace.courses_root, op)
