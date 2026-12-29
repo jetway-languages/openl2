@@ -336,14 +336,29 @@ concept_sets:
   concepts:
   - id: to-place-prepositions-of-movement
     text: to Location
-    construction: en.prepositional-phrase
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+      - governor -[obl|nmod]-> proper_object; proper_object -[case]-> preposition; preposition << proper_object; ! governor -[obl|nmod]-> <NOUN|PROPN, closed_class=month|weekday>
+      - proper_object -[case]-> preposition; preposition << proper_object
+      - governor -[obl|nmod]-> core_place; core_place -[case]-> preposition; preposition << core_place
+      - core_place -[case]-> preposition; preposition << core_place
+    practice:
+    - preposition
+    slots:
+      object: object
     examples:
       matches:
       - We walk to school.
+      - They took the train to London.
       near_misses:
       - We walk from school.
+      - She talked to the manager.
     preposition: to
-    object: <NOUN|PROPN, lemma=airport|apartment|arena|bakery|bank|bar|bathroom|beach|bedroom|bookstore|bridge|building|cafe|café|cafeteria|center|centre|church|cinema|class|clinic|club|college|concert|corner|court|crossing|desk|door|entrance|event|exit|factory|fair|field|flat|garage|garden|gate|gym|home|hospital|hotel|house|intersection|kitchen|lake|library|mall|market|meeting|museum|office|park|party|pharmacy|picnic|platform|playground|pool|port|reception|restaurant|river|road|room|school|shop|stadium|station|stop|store|street|supermarket|theater|theatre|university|window|work|yard|zoo|address|area|boston|city|country|district|france|london|neighborhood|paris|phone|place|town|village, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
+    object: <NOUN, noun_class=place|event, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
+    proper_object: <PROPN, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
+    core_place: <NOUN, lemma=station|city|country|phone|store|desk|stop|work|office|university, head_lemma!=next|close|closed|adjacent|belong|talk|speak|listen|reply>
     governor: <VERB|NOUN|PROPN|ADJ>
   - id: from-place
     text: from Location
@@ -416,9 +431,29 @@ concept_sets:
       noun phrase: object
   - id: at-a-place
     text: at Place or gathering
-    construction: en.prepositional-phrase
+    pattern:
+      any_of:
+      - governor -[obl|nmod]-> object; object -[case]-> preposition; preposition << object
+      - object -[case]-> preposition; preposition << object
+      - governor -[obl|nmod]-> proper_object; proper_object -[case]-> preposition; preposition << proper_object; ! governor -[obl|nmod]-> <NOUN|PROPN, closed_class=month|weekday>
+      - proper_object -[case]-> preposition; preposition << proper_object
+      - governor -[obl|nmod]-> core_place; core_place -[case]-> preposition; preposition << core_place
+      - core_place -[case]-> preposition; preposition << core_place
+    practice:
+    - preposition
+    slots:
+      object: object
+    examples:
+      matches:
+      - She is at school.
+      - We met at the station.
+      near_misses:
+      - The train leaves at five.
+      - She looked at the menu.
     preposition: at
-    object: <NOUN|PROPN, lemma=airport|apartment|arena|bakery|bank|bar|bathroom|beach|bedroom|bookstore|bridge|building|cafe|café|cafeteria|center|centre|church|cinema|class|clinic|club|college|concert|corner|court|crossing|desk|door|entrance|event|exit|factory|fair|field|flat|garage|garden|gate|gym|home|hospital|hotel|house|intersection|kitchen|lake|library|mall|market|meeting|museum|office|park|party|pharmacy|picnic|platform|playground|pool|port|reception|restaurant|river|road|room|school|shop|stadium|station|stop|store|street|supermarket|theater|theatre|university|window|work|yard|zoo, head_lemma!=look|glance|aim|point|stare|laugh|smile>
+    object: <NOUN, noun_class=place|event, head_lemma!=look|glance|aim|point|stare|laugh|smile>
+    proper_object: <PROPN, head_lemma!=look|glance|aim|point|stare|laugh|smile>
+    core_place: <NOUN, lemma=window|station|store|desk|stop|office|university, head_lemma!=look|glance|aim|point|stare|laugh|smile>
     governor: <VERB|NOUN|PROPN|ADJ|ADV|INTJ|AUX>
   - id: in-spatial-location
     text: in Location
@@ -591,8 +626,14 @@ concept_sets:
     text: by <Modes of transport>
     sense: introduces the means of transport used for a journey
     construction: en.prepositional-phrase
+    examples:
+      matches:
+      - I go to work by bus.
+      - We traveled by train.
+      near_misses:
+      - I sat by the window.
     preposition: by
-    object: <NOUN, lemma=bicycle|bike|boat|bus|cab|car|coach|ferry|motorbike|plane|subway|taxi|train|tram|truck>
+    object: <NOUN, noun_class=vehicle>
     governor: <VERB|NOUN|PROPN|ADJ>
 - name: Payment method
   kind: skill
