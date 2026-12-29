@@ -229,15 +229,16 @@ concept_sets:
     text: nach <Stadt>
     pattern:
       any_of:
-      - propn_place -[case]-> prep; prep << propn_place
-      - noun_place -[case]-> prep; prep << noun_place
+      - place -[case]-> prep; prep << place; ! place -[det]-> _
+      - place_det -[case]-> prep; prep << place_det; place_det -[det]-> det
     prep: nach
-    propn_place: <PROPN, lemma!=montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember>
-    noun_place: <NOUN, lemma!=hause|haus|essen|arbeit|schule|mitternacht|feierabend|prüfung|termin|treffen|konzert|film|spiel|unterricht|training|pause|frühstück|mittagessen|abendessen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|frühling|sommer|herbst|winter|wochenende|feiertag|anfang|ende|morgen|vormittag|mittag|nachmittag|abend|nacht|tag|woche|monat|jahr|stunde|minute|sekunde|moment|augenblick|zeit|zeitraum|datum|zeitpunkt|urlaub|ferien>
+    det: <DET>
+    place: <PROPN|NOUN, lemma!=hause|haus|arbeit|schule|mitternacht|feierabend|prüfung|termin|treffen|konzert|film|spiel|unterricht|training|pause|frühstück|mittagessen|abendessen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|frühling|sommer|herbst|winter|wochenende|feiertag|anfang|ende|morgen|vormittag|mittag|nachmittag|abend|nacht|tag|woche|monat|jahr|stunde|minute|sekunde|moment|augenblick|zeit|zeitraum|datum|zeitpunkt|urlaub|ferien>
+    place_det: Kurs
     practice:
     - prep
     slots:
-      Stadt: propn_place
+      Stadt: place
 - name: Eine Fähigkeit mit nicht verneinen
   kind: skill
   skill:
@@ -588,4 +589,4 @@ concept_sets:
     slots:
       Ort im Dativ: place
     prep: am
-    place: <NOUN|PROPN, Case=Dat, Gender=Masc|Neut, lemma!=montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|frühling|sommer|herbst|winter|wochenende|feiertag|anfang|ende|morgen|vormittag|mittag|nachmittag|abend|nacht|tag|woche|monat|jahr|stunde|minute|sekunde|moment|augenblick|zeit|zeitraum|datum|zeitpunkt|urlaub|ferien|kurs|unterricht|training|projekt|programm|gespräch|treffen|termin|konzert|film|spiel|wettbewerb|turnier|verfahren|prozess|leben|ergebnis|ziel|plan|preis|betrag|telefon|handy|computer|bildschirm|gerät|thema|problem>
+    place: <NOUN|PROPN, Case=Dat, Gender=Masc|Neut, head_lemma!=teilnehmen|interessieren|zweifeln|leiden|sterben|mangeln|fehlen|hindern|gewöhnen|denken|scheitern|mitwirken|beteiligen, lemma!=montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|frühling|sommer|herbst|winter|wochenende|feiertag|anfang|ende|morgen|vormittag|mittag|nachmittag|abend|nacht|tag|woche|monat|jahr|stunde|minute|sekunde|moment|augenblick|zeit|zeitraum|datum|zeitpunkt|urlaub|ferien|kurs|unterricht|training|wettbewerb|turnier|verfahren|prozess|leben|ergebnis|plan|preis|betrag|thema|problem>
