@@ -196,6 +196,25 @@ def test_calibrated_spanish_profiles_es_mx_and_orders_a1_below_b1():
     assert a1_profile.overall_level in {"A1", "A2"}
     assert b1_profile.overall_level in {"B1", "B2+"}
 
+    # Spanish listening difficulty remains gated until speech-rate bands are validated,
+    # while observed timing metrics (e.g. active_wpm) are preserved.
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "cefr", "language": "es-mx", "concept_sets": [],
+    }).compile()
+    spoken = profile_analyses_difficulty(
+        a1_analyses,
+        inventory=inventory,
+        graph=ProviderGraph(inventory),
+        position_map={},
+        language="es-mx",
+        cues=[TranscriptCue(start=0, duration=6, text="Hola, qué gusto saludarte")],
+        use_wordfreq=False,
+    )
+    assert spoken.status == "scored"
+    assert spoken.listening is not None
+    assert spoken.listening.active_wpm == 40
+    assert spoken.listening.listening_score is spoken.listening.speech_rate_band is None
+
 
 def test_model_feature_metadata_selects_matching_semantics(monkeypatch):
     bundle = load_level_weights()
