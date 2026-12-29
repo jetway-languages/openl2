@@ -4,6 +4,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from enum import Enum
+from graphlib import CycleError, TopologicalSorter
 from hashlib import sha256
 import json
 from typing import Annotated, Any, Literal, Mapping
@@ -339,11 +340,14 @@ class SkillConceptInput(DependencyPatternInput):
     slots: SkipJsonSchema[dict[NonEmptyString, NonEmptyString]] = Field(default_factory=dict, exclude_if=lambda value: not value)
     examples: SkipJsonSchema[SkillExamples | None] = Field(default=None, exclude_if=lambda value: value is None)
     coverage_anchors: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
+    specializes: SkipJsonSchema[tuple[NonEmptyString, ...]] = Field(default=(), exclude_if=lambda value: not value)
     explicit_annotation_required: bool = Field(default=False, exclude_if=lambda value: not value)
 
     @model_validator(mode="after")
     def infer_pattern_text(self):
         check_coverage_anchors(self.roles, self.coverage_anchors)
+        if self.specializes and not (self.id and self.pattern):
+            raise ValueError("A specialization requires a skill concept ID and a dependency pattern")
         if self.practice:
             if not self.roles:
                 raise ValueError("Explicit practice roles require a dependency pattern and roles")
@@ -416,6 +420,7 @@ class SkillConceptInput(DependencyPatternInput):
             slots=dict(self.slots),
             examples=self.examples,
             coverage_anchors=self.coverage_anchors,
+            specializes=self.specializes,
             explicit_annotation_required=self.explicit_annotation_required,
             dependency_only="text" not in self.model_fields_set and self.text == self.id,
             decomposition=self.decomposition,
@@ -826,6 +831,7 @@ class SkillConcept(BaseModel):
     slots: dict[NonEmptyString, NonEmptyString] = Field(default_factory=dict, exclude_if=lambda value: not value)
     examples: SkillExamples | None = Field(default=None, exclude_if=lambda value: value is None)
     coverage_anchors: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
+    specializes: SkipJsonSchema[tuple[NonEmptyString, ...]] = Field(default=(), exclude_if=lambda value: not value)
     explicit_annotation_required: bool = Field(default=False, exclude_if=lambda value: not value)
     result: PhraseResult | None = None
 
@@ -988,6 +994,21 @@ class TargetCourseInventory(BaseModel):
                     previous = authoring_ids.setdefault(concept.authoring_id.casefold(), ref)
                     if previous != ref:
                         raise ValueError(f"Concept id {concept.authoring_id!r} must be unique within the course")
+        if any(concept.specializes for skill in self.skills for concept in skill.concepts):
+            parents = {
+                concept.authoring_id: concept.specializes
+                for skill in self.skills
+                for concept in skill.concepts
+                if concept.authoring_id
+            }
+            for child, targets in parents.items():
+                for target in targets:
+                    if target not in parents:
+                        raise ValueError(f"Skill concept {child!r} specializes unknown skill concept {target!r}")
+            try:
+                TopologicalSorter(parents).prepare()
+            except CycleError as exc:
+                raise ValueError(f"Cyclic skill specialization: {exc.args[1]}") from exc
         explicitly_addressed_refs = set(authoring_ids.values())
         for authoring_id, ref in authoring_ids.items():
             shadowed = texts.get(normalize_identity_part(authoring_id), set()) - {ref}

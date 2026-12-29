@@ -15,7 +15,14 @@ from typing import Annotated, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
-from .inventory_models import CourseConceptSetInput, CourseInventoryAuthoringSource, course_inventory_authoring_payload
+from .course_project import EXPLICIT_AXIS, explicit_tracks, load_course_metadata
+from .inventory_models import (
+    CourseConceptSetInput,
+    CourseInventoryAuthoringSource,
+    course_inventory_authoring_payload,
+    normalize_identity_part,
+)
+from .inventory_storage import _local_concept_paths
 from .io import load_yaml
 from .libraries import (
     LIBRARY_CONSTRUCTIONS_FILENAME,
@@ -185,6 +192,33 @@ def _discover_dependent_courses(courses_root: Path, language: str) -> list[Path]
     return found
 
 
+def _dependent_overlays(courses_root: Path, language: str) -> list[Path]:
+    """Include level overlays and explicit tracks, respecting track-specific libraries."""
+    overlays: list[Path] = []
+    for manifest in sorted(courses_root.rglob("course.yaml")):
+        root = manifest.parent
+        metadata = load_course_metadata(root)
+        for track in explicit_tracks(root, metadata):
+            spec = metadata.uses_library_for_track(track)
+            if spec and parse_library_spec(spec)[0] == language:
+                track_root = root / track if metadata.track_axis == EXPLICIT_AXIS else root
+                overlays.extend(_local_concept_paths(track_root))
+    return overlays
+
+
+def _rewrite_specializations(concept: dict, old: str, new: str) -> bool:
+    parents = concept.get("specializes", ())
+    if old not in parents:
+        return False
+    replacements = dict.fromkeys(new if parent == old else parent for parent in parents)
+    replacements.pop(concept.get("id"), None)
+    if replacements:
+        concept["specializes"] = list(replacements)
+    else:
+        del concept["specializes"]
+    return True
+
+
 def _course_level_roots(course_dir: Path) -> list[Path]:
     """Return level directories inside a course (or ``[course_dir]`` for single-level courses)."""
     if (course_dir / "tasks.yaml").is_file():
@@ -306,7 +340,9 @@ class LibraryWorkspace:
         shard = directory / f"{op.name}.yaml"
         if shard.exists():
             raise FileExistsError(shard)
-        reserved = self._all_library_ids(include_aliases=True)
+        overlays = _dependent_overlays(self.courses_root, self.manifest.language)
+        paths = (*library_concept_files(self.library_dir), *overlays)
+        reserved = {normalize_identity_part(key) for key in self._inventory_ids(paths, include_aliases=True)}
         for group in op.concept_sets:
             if not group.concepts:
                 raise ValueError("A new library Concept Set needs at least one definition")
@@ -314,9 +350,9 @@ class LibraryWorkspace:
                 if isinstance(concept, str) or not concept.id:
                     raise ValueError("Library shards require Concept definitions with stable IDs")
                 for key in (concept.id, *concept.aliases):
-                    if key in reserved:
+                    if normalize_identity_part(key) in reserved:
                         raise ValueError(f"Duplicate library concept ID or alias: {key!r}")
-                    reserved.add(key)
+                    reserved.add(normalize_identity_part(key))
         source = CourseInventoryAuthoringSource(
             course=f"library:{self.manifest.language}",
             language=self.manifest.language,
@@ -329,14 +365,16 @@ class LibraryWorkspace:
             yaml.safe_dump({"concept_sets": sets}, output, sort_keys=False, allow_unicode=True, width=100)
         changed_files.append(str(shard))
 
-    def _all_library_ids(self, *, include_aliases: bool = False) -> set[str]:
+    @staticmethod
+    def _inventory_ids(paths: tuple[Path, ...], *, include_aliases: bool = False) -> set[str]:
         ids: set[str] = set()
-        for shard in library_concept_files(self.library_dir):
+        for shard in paths:
             data = load_yaml(shard) or {}
             for cs in data.get("concept_sets") or []:
                 for c in cs.get("concepts") or []:
-                    if isinstance(c, dict) and c.get("id"):
-                        ids.add(str(c["id"]))
+                    if isinstance(c, dict):
+                        if c.get("id"):
+                            ids.add(str(c["id"]))
                         if include_aliases:
                             ids.update(c.get("aliases") or ())
         return ids
@@ -347,7 +385,7 @@ class LibraryWorkspace:
         changed_files: list[str],
         updated_courses: set[str],
     ) -> None:
-        all_ids = self._all_library_ids()
+        all_ids = self._inventory_ids(library_concept_files(self.library_dir))
         if op.old_id not in all_ids:
             raise ValueError(f"Concept id {op.old_id!r} not found in library {self.manifest.language!r}")
         if op.new_id in all_ids:
@@ -362,6 +400,8 @@ class LibraryWorkspace:
                     if isinstance(c, dict):
                         if c.get("id") == op.old_id:
                             c["id"] = op.new_id
+                            modified = True
+                        if _rewrite_specializations(c, op.old_id, op.new_id):
                             modified = True
                         if c.get("realizes_concept") == op.old_id:
                             c["realizes_concept"] = op.new_id
@@ -388,7 +428,7 @@ class LibraryWorkspace:
         updated_courses: set[str],
         warnings: list[str],
     ) -> None:
-        all_ids = self._all_library_ids()
+        all_ids = self._inventory_ids(library_concept_files(self.library_dir))
         if op.source_id not in all_ids:
             raise ValueError(f"Source concept id {op.source_id!r} not found in library {self.manifest.language!r}")
         if op.target_id not in all_ids:
@@ -415,6 +455,8 @@ class LibraryWorkspace:
                             if op.updated_text is not None:
                                 c["text"] = op.updated_text
                                 modified = True
+                        if _rewrite_specializations(c, op.source_id, op.target_id):
+                            modified = True
                         if c.get("realizes_concept") == op.source_id:
                             c["realizes_concept"] = op.target_id
                             modified = True

@@ -8,7 +8,7 @@ concept_sets:
   - id: acc-inan-masc
     text: <неодушевлённое существительное мужского рода>
     sense: винительный совпадает с именительным у слов типа «дом»
-    pattern: n
+    pattern: n; ! n -[amod]-> <ADJ, Animacy=Anim>
     practice:
     - n
     examples:
@@ -20,7 +20,7 @@ concept_sets:
   - id: sg-acc-masc
     text: '<существительное: мужской род>'
     sense: одушевлённое существительное, мужской род в винительном падеже единственного числа
-    pattern: n
+    pattern: n; ! n -[amod]-> <ADJ, Animacy=Inan>
     practice:
     - n
     examples:
@@ -28,6 +28,7 @@ concept_sets:
       - Я вижу брата.
       near_misses:
       - Она открыла окно.
+      - Я вижу новый учителя.
     n: <NOUN, Number=Sing, Gender=Masc, Case=Acc, Animacy=Anim>
   - id: sg-acc-fem
     text: '<существительное: женский род>'
@@ -337,32 +338,58 @@ concept_sets:
   concepts:
   - id: out-of
     text: из <родительный падеж>
-    sense: движение изнутри
-    pattern: noun -[case]-> prep; prep << noun
+    sense: движение изнутри или указание на место происхождения
+    pattern:
+      any_of:
+      - noun -[case]-> prep; prep << noun
+      - place -[case]-> prep; prep << place; place -[nsubj]-> who
     practice:
     - prep
     - noun
+    - place
     examples:
       matches:
       - Я вышел из дома.
+      - Я вышел из метро.
+      - Он из Москвы.
+      - Я пришёл из школы.
+      - Мы достали сыр из холодильника.
       near_misses:
       - Я подошёл к дому.
+      - Он сделал стол из дерева.
+      - Это один из моих друзей.
+      - Я сделала салат из овощей.
+      - Из-за дождя мы остались дома.
     prep: <ADP, surface=из|изо>
-    noun: <NOUN|PROPN|PRON, Case=Gen>
+    noun: <NOUN|PROPN|PRON, Case=Gen, head_lemma=идти|ехать|лететь|бежать|плыть|ходить|ездить|выйти|выходить|выехать|выезжать|вылететь|выбежать|выплыть|выбраться|уйти|уходить|уехать|уезжать|улететь|убежать|прийти|приходить|приехать|приезжать|прилететь|прибежать|прибыть|возвращаться|вернуться|добраться|доехать|дойти|переехать|перейти|нести|принести|привезти|отправить|забрать|взять|достать|доставать|вытащить|вынести|вывести|вывезти|убрать|выбросить|вылезти|выскочить|выпасть|выглянуть|показаться|звонить|позвонить|родом>
+    place: <PROPN, Case=Gen, NameType=Geo>
+    who: <NOUN|PRON|PROPN, Case=Nom>
   - id: away-from
     text: от <родительный падеж>
     sense: удаление от ориентира или отправитель
-    pattern: noun -[case]-> prep; prep << noun
+    pattern:
+      any_of:
+      - noun -[case]-> prep; prep << noun
+      - sender -[case]-> prep; prep << sender; message -[nmod]-> sender
     practice:
     - prep
     - noun
+    - sender
     examples:
       matches:
       - Мы отошли от окна.
+      - Письмо от мамы.
+      - Я получил письмо от брата.
       near_misses:
       - Мы подошли к окну.
+      - Это зависит от погоды.
+      - Он устал от работы.
+      - Он дрожит от холода.
+      - Это лекарство от кашля.
     prep: <ADP, surface=от|ото>
-    noun: <NOUN|PROPN|PRON, Case=Gen>
+    noun: <NOUN|PROPN|PRON, Case=Gen, head_lemma=идти|ехать|лететь|бежать|плыть|ходить|ездить|выйти|выходить|выехать|выезжать|вылететь|выбежать|выплыть|выбраться|уйти|уходить|уехать|уезжать|улететь|убежать|прийти|приходить|приехать|приезжать|прилететь|прибежать|прибыть|возвращаться|вернуться|добраться|доехать|дойти|переехать|перейти|нести|принести|привезти|отправить|забрать|взять|отойти|отходить|отъехать|отъезжать|отбежать|отодвинуть|отодвинуться|отплыть|отлететь|отправиться|начать|начинаться|отдалиться|отнести|отвести|отвезти|получить|получать|ждать|принять|прислать>
+    message: <NOUN>
+    sender: <NOUN|PROPN|PRON, Case=Gen, Animacy!=Inan>
   - id: down-from
     text: с <родительный падеж>
     sense: движение с поверхности или с мероприятия
@@ -373,10 +400,16 @@ concept_sets:
     examples:
       matches:
       - Я вернулся с работы.
+      - Я снял книгу с полки.
+      - Я вернулся с рынка.
+      - Я спустился с горы.
       near_misses:
       - Я гуляю с другом.
+      - У меня болит горло с утра.
+      - Я работаю с понедельника.
+      - С утра я гулял по саду.
     prep: <ADP, surface=с|со>
-    noun: <NOUN|PROPN|PRON, Case=Gen>
+    noun: <NOUN|PROPN|PRON, Case=Gen, lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь|пора|момент|рождение|возраст>
 - name: Устанавливать предел и приблизительное положение
   kind: skill
   skill:
@@ -491,15 +524,24 @@ concept_sets:
       matches:
       - Мы идём по улице.
       - Мы гуляем по паркам.
+      - Мы шли по набережной.
+      - Мы поднялись по лестнице.
+      - С утра я гулял по саду.
       near_misses:
       - Мы идём на улицу.
+      - Я говорю по телефону.
+      - Я отправил письмо по электронной почте.
+      - Мы гуляем по средам.
+      - Он работает по договору.
+      - Я слушал музыку по радио.
     prep: <ADP, surface=по>
-    noun: <NOUN|PROPN|PRON, Case=Dat>
-- name: Определять положение по вертикали
+    noun: <NOUN|PROPN|PRON, Case=Dat, head_lemma=идти|ехать|ходить|ездить|гулять|бежать|бегать|плыть|плавать|лететь|летать|бродить|кататься|двигаться|проходить|проехать|пройти|шагать|прогуляться|путешествовать|возвращаться|спускаться|подниматься|нести|вести|везти|пойти|поехать|побежать|провести|следовать|течь|ползти|скакать|мчаться|катить|перемещаться|добраться|подняться|спуститься|взбираться|скользить|пробежать|прокатиться|погулять|проезжать|разойтись|разбежаться|ходьба|прогулка|путешествие|поездка|путь,
+      lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство|телефон|почта|договор|план|расписание|дело|причина|просьба|правило|закон|работа|совет|связь|заказ|приглашение|программа|билет|интернет>
+- name: Указывать положение относительно ориентира творительным падежом
   kind: skill
   skill:
     type: function_words
-    name: Определять положение по вертикали
+    name: Указывать положение относительно ориентира творительным падежом
   concepts:
   - id: above
     text: над <творительный падеж>
@@ -529,12 +571,6 @@ concept_sets:
       - Мяч упал под стол.
     prep: <ADP, surface=под|подо>
     noun: <NOUN|PROPN|PRON, Case=Ins>
-- name: Определять положение относительно других объектов
-  kind: skill
-  skill:
-    type: function_words
-    name: Определять положение относительно других объектов
-  concepts:
   - id: front
     text: перед <творительный падеж>
     sense: положение перед ориентиром или время до события
@@ -593,10 +629,15 @@ concept_sets:
     examples:
       matches:
       - Мяч упал под стол.
+      - Я положил ключ под коврик.
+      - Кот забежал под диван.
+      - Убери сумку под стол.
       near_misses:
       - Мяч под столом.
+      - Мы танцевали под музыку.
     prep: <ADP, surface=под|подо>
-    noun: <NOUN|PROPN|PRON, Case=Acc>
+    noun: <NOUN|PROPN|PRON, Case=Acc, head_lemma!=танцевать|петь|играть|работать|уснуть|заснуть|засыпать|жить|слушать,
+      lemma!=музыка|звук|шум|конец|вечер|утро|контроль|влияние|процент|руководство|предлог|вид|угроза>
   - id: behind-to
     text: за <винительный падеж>
     sense: перемещение на другую сторону ориентира
@@ -607,10 +648,21 @@ concept_sets:
     examples:
       matches:
       - Мы зашли за дом.
+      - Я положил ключи за шкаф.
+      - Она поставила сумку за дверь.
+      - Он сел за стол.
+      - Убери коробку за шкаф.
+      - Мальчик вышел за ворота.
+      - Мы заехали за угол.
+      - Она забежала за угол.
       near_misses:
       - За домом есть сад.
+      - Я заплатил за билет.
+      - Спасибо за помощь.
+      - Он взял меня за руку.
     prep: <ADP, surface=за>
-    noun: <NOUN|PROPN|PRON, Case=Acc, head_lemma=зайти|заходить|уйти|идти|отойти|выйти|ехать|заехать|спрятать|спрятаться>
+    noun: <NOUN|PROPN|PRON, Case=Acc, head_lemma!=платить|заплатить|поблагодарить|благодарить|отвечать|голосовать|бороться|принять|купить|продать|сделать|спасибо|извинить|попросить|переживать|держаться|взять|взяться|брать|извиняться|извиниться|следить|считать|сходить|сойти,
+      lemma!=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|лето|весна|осень|зима|начало|конец|детство|рубль|доллар|евро|помощь|внимание|завтрак|обед|ужин|счёт|счет|исключение|жизнь|право|ошибка>
 - name: Использовать особую местную форму на -у или -ю
   kind: skill
   skill:
@@ -620,7 +672,7 @@ concept_sets:
   - id: in-locative
     text: в <местная форма на -у или -ю>
     sense: местный падеж внутри пространства
-    pattern: event -[obl|obl:tmod|nmod|advmod]-> noun; noun -[case]-> prep; prep << noun
+    pattern: noun -[case]-> prep; prep << noun
     practice:
     - prep
     - noun
@@ -628,26 +680,30 @@ concept_sets:
       matches:
       - Мы встретились в лесу.
       - Она работает в аэропорту.
+      - Он в лесу.
       near_misses:
       - Мы говорим о лесе.
+    specializes:
+    - inside
     prep: <ADP, surface=в|во>
     noun: <NOUN, Case=Loc, Gender=Masc, Number=Sing, form_ends=у|ю, lemma!=год>
-    event: <VERB|ADJ|NOUN|ADV|AUX|PRON>
   - id: on-locative
     text: на <местная форма на -у или -ю>
     sense: местный падеж на поверхности
-    pattern: event -[obl|obl:tmod|nmod|advmod]-> noun; noun -[case]-> prep; prep << noun
+    pattern: noun -[case]-> prep; prep << noun
     practice:
     - prep
     - noun
     examples:
       matches:
       - Мы сидели на берегу.
+      - Мы на берегу.
       near_misses:
       - Мы говорили о береге.
+    specializes:
+    - at
     prep: <ADP, surface=на>
     noun: <NOUN, Case=Loc, Gender=Masc, Number=Sing, form_ends=у|ю>
-    event: <VERB|ADJ|NOUN|ADV|AUX|PRON>
 - name: Называть способ передвижения
   kind: skill
   skill:
@@ -744,89 +800,107 @@ concept_sets:
   - id: month
     text: в <месяц>
     sense: название месяца
-    pattern: event -[obl|obl:tmod|nmod|advmod]-> noun; noun -[case]-> prep; prep << noun
-    practice:
-    - prep
-    - noun
-    examples:
-      matches:
-      - Я приеду в мае.
-      near_misses:
-      - Мы живём в Москве.
-    prep: <ADP, surface=в|во>
-    noun: <NOUN, Case=Loc, lemma=январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь>
-    event: <VERB|ADJ|NOUN|ADV|AUX|PRON>
-  - id: year
-    text: в <год>
-    sense: год события
-    pattern: event -[obl|obl:tmod|nmod|advmod]-> noun; noun -[case]-> prep; prep << noun
-    practice:
-    - prep
-    - noun
-    examples:
-      matches:
-      - В прошлом году мы отдыхали в мае.
-      near_misses:
-      - Я приду через год.
-    prep: <ADP, surface=в|во>
-    noun: <NOUN, Case=Loc, lemma=год>
-    event: <VERB|ADJ|NOUN|ADV|AUX|PRON>
-  - id: week
-    text: на <неделя>
-    sense: указание недели
-    pattern: event -[obl|obl:tmod|nmod|advmod]-> noun; noun -[case]-> prep; prep << noun
-    practice:
-    - prep
-    - noun
-    examples:
-      matches:
-      - На этой неделе мы работаем.
-      near_misses:
-      - Я еду на неделю.
-    prep: <ADP, surface=на>
-    noun: <NOUN, Case=Loc, lemma=неделя>
-    event: <VERB|ADJ|NOUN|ADV|AUX|PRON>
-- name: Различать срок ожидания и длительность поездки
-  kind: skill
-  skill:
-    type: function_words
-    name: Различать срок ожидания и длительность поездки
-  concepts:
-  - id: later
-    text: через <интервал>
-    sense: время до наступления события
     pattern: noun -[case]-> prep; prep << noun
     practice:
     - prep
     - noun
     examples:
       matches:
-      - Я вернусь через неделю.
+      - Я приеду в мае.
+      - Экзамен в мае.
       near_misses:
-      - Я перешёл через дорогу.
-    prep: <ADP, surface=через>
-    noun: <NOUN, Case=Acc, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век>
-  - id: planned-duration
-    text: на <срок>
-    sense: запланированная длительность
-    pattern: event -[obl|obl:tmod|nmod|advmod]-> noun; noun -[case]-> prep; prep << noun
+      - Мы живём в Москве.
+    specializes:
+    - inside
+    prep: <ADP, surface=в|во>
+    noun: <NOUN, Case=Loc, lemma=январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь>
+  - id: year
+    text: в <год>
+    sense: год события
+    pattern: noun -[case]-> prep; prep << noun
     practice:
     - prep
     - noun
     examples:
       matches:
-      - Я приехал на неделю.
+      - В прошлом году мы отдыхали в мае.
+      - Свадьба в следующем году.
       near_misses:
-      - Я приеду через неделю.
+      - Я приду через год.
+    specializes:
+    - inside
+    prep: <ADP, surface=в|во>
+    noun: <NOUN, Case=Loc, lemma=год>
+  - id: week
+    text: на <неделя>
+    sense: указание недели
+    pattern: noun -[case]-> prep; prep << noun
+    practice:
+    - prep
+    - noun
+    examples:
+      matches:
+      - На этой неделе мы работаем.
+      - Встреча на этой неделе.
+      near_misses:
+      - Я еду на неделю.
+    specializes:
+    - at
     prep: <ADP, surface=на>
-    noun: <NOUN, Case=Acc, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век>
-    event: <VERB|ADJ|NOUN|ADV|AUX|PRON>
-- name: Размещать указатель времени относительно интервала
+    noun: <NOUN, Case=Loc, lemma=неделя>
+- name: Различать отсчёт вперёд, отсчёт назад и срок действия
   kind: skill
   skill:
-    type: word_order
-    name: Размещать указатель времени относительно интервала
+    type: construction
+    name: Различать отсчёт вперёд, отсчёт назад и срок действия
   concepts:
+  - id: later
+    text: через <интервал>
+    sense: время до наступления события
+    pattern:
+      any_of:
+      - noun -[case]-> prep; prep << noun
+      - interval -[case]-> prep; interval -[nummod:gov|nummod]-> count; prep << count; count << interval
+    practice:
+    - prep
+    - noun
+    - count
+    - interval
+    examples:
+      matches:
+      - Я вернусь через неделю.
+      - Я вернусь через два дня.
+      near_misses:
+      - Я перешёл через дорогу.
+    prep: <ADP, surface=через>
+    noun: <NOUN, Case=Acc, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век>
+    interval: <NOUN, Case=Gen, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век>
+    count: <NUM, Case=Acc|Nom>
+  - id: planned-duration
+    text: на <срок>
+    sense: запланированная длительность
+    pattern:
+      any_of:
+      - noun -[case]-> prep; prep << noun
+      - interval -[case]-> prep; interval -[nummod:gov|nummod]-> count; prep << count; count << interval
+    practice:
+    - prep
+    - noun
+    - count
+    - interval
+    examples:
+      matches:
+      - Я приехал на неделю.
+      - Мы приедем на три дня.
+      - Он уехал на две недели.
+      near_misses:
+      - Я приеду через неделю.
+    specializes:
+    - onto
+    prep: <ADP, surface=на>
+    noun: <NOUN, Case=Acc, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век>
+    interval: <NOUN, Case=Gen, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век>
+    count: <NUM, Case=Acc|Nom>
   - id: ago
     text: <интервал> назад
     sense: отсчёт от настоящего в прошлое
@@ -840,21 +914,6 @@ concept_sets:
       - Я вернусь через два дня.
     n: <NOUN, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век>
     a: <ADV, surface=назад>
-  - id: later-count
-    text: через <число> <единица времени>
-    sense: отсчёт вперёд при числительном
-    pattern: n -[case]-> p; n -[nummod|nummod:gov]-> q; p << q; q << n
-    practice:
-    - p
-    - q
-    examples:
-      matches:
-      - Я вернусь через два дня.
-      near_misses:
-      - Два дня назад я уехал.
-    p: <ADP, surface=через>
-    q: <NUM>
-    n: <NOUN, Case=Gen, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век>
 - name: Ограничивать интервал двумя временными точками
   kind: skill
   skill:
@@ -893,3 +952,298 @@ concept_sets:
     b: <NOUN, Case=Acc, lemma=секунда|минута|час|полчаса|полдень|полночь|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь>
     p: <ADP, surface=с|со>
     q: <ADP, surface=по>
+- name: Различать окончания косвенных падежей существительных во множественном числе
+  kind: skill
+  skill:
+    type: morphology
+    name: Различать окончания косвенных падежей существительных во множественном числе
+  concepts:
+  - id: plural-dat
+    text: <существительное во множественном числе на -ам/-ям>
+    sense: дательный множественного числа на -ам или -ям
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Я пишу друзьям.
+      - Она позвонила родителям.
+      near_misses:
+      - Я пишу другу.
+    specializes:
+    - plural-oblique
+    n: <NOUN, Case=Dat, Number=Plur, form_ends=ам|ям>
+  - id: plural-ins
+    text: <существительное во множественном числе на -ами/-ями/-ьми>
+    sense: творительный множественного числа на -ами, -ями или -ьми
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Мы гуляем с друзьями.
+      - Он работает с людьми.
+      near_misses:
+      - Мы говорим о друзьях.
+    specializes:
+    - plural-oblique
+    n: <NOUN, Case=Ins, Number=Plur, form_ends=ами|ями|ьми>
+  - id: plural-loc
+    text: <существительное во множественном числе на -ах/-ях>
+    sense: предложный множественного числа на -ах или -ях
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Мы говорим о друзьях.
+      - Они живут в горах.
+      near_misses:
+      - Мы идём к друзьям.
+    specializes:
+    - plural-oblique
+    n: <NOUN, Case=Loc, Number=Plur, form_ends=ах|ях>
+- name: Выбирать окончание родительного множественного числа
+  kind: skill
+  skill:
+    type: morphology
+    name: Выбирать окончание родительного множественного числа
+  concepts:
+  - id: gen-pl-ov
+    text: <родительный множественного числа на -ов/-ев/-ёв>
+    sense: окончание -ов или -ев в родительном падеже множественного числа
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Я купил пять билетов.
+      - В корзине много помидоров.
+      near_misses:
+      - Я купил два билета.
+      - Я знаю много слов.
+    specializes:
+    - plural-gen
+    n: <NOUN, Number=Plur, Case=Gen, form_ends=ов|ев|ёв, form_from_lemma!=-а:+|-о:+>
+  - id: gen-pl-ej
+    text: <родительный множественного числа на -ей>
+    sense: окончание -ей в родительном падеже множественного числа
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - У меня нет ключей.
+      - У нас много друзей.
+      near_misses:
+      - Я пишу друзьям.
+      - Я знаю много слов.
+    specializes:
+    - plural-gen
+    n: <NOUN, Number=Plur, Case=Gen, form_ends=ей, form_from_lemma!=-а:+|-о:+>
+  - id: gen-pl-zero
+    text: <родительный множественного числа без окончания>
+    sense: нулевое окончание при сохранении основы у слов на -а или -о
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - В городе много школ.
+      - Я купил пять яблок.
+      - Я знаю много слов.
+      near_misses:
+      - В городе много музеев.
+    specializes:
+    - plural-gen
+    n: <NOUN, Number=Plur, Case=Gen, form_from_lemma=-а:+|-о:+>
+- name: Употреблять родительный множественного числа после слов количества
+  kind: skill
+  skill:
+    type: syntax
+    name: Употреблять родительный множественного числа после слов количества
+  concepts:
+  - id: quantity-many
+    text: много <родительный множественного числа>
+    sense: большое количество
+    pattern:
+      any_of:
+      - n -[nummod:gov|nummod|det|advmod]-> q; q << n
+      - owner -[case]-> u; owner -[nsubj]-> q; owner -[nsubj]-> n; q < n
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - У нас много книг.
+      - У нас много гостей.
+      near_misses:
+      - Я купил пять билетов.
+      - Здесь мало воды.
+    specializes:
+    - many
+    n: <NOUN, Case=Gen, Number=Plur>
+    q: <NUM|ADV|DET, surface=много>
+    owner: <PRON|PROPN|NOUN, Case=Gen>
+    u: <ADP, surface=у>
+  - id: quantity-few
+    text: мало <родительный множественного числа>
+    sense: небольшое количество
+    pattern:
+      any_of:
+      - n -[nummod:gov|nummod|det|advmod]-> q; q << n
+      - owner -[case]-> u; owner -[nsubj]-> q; owner -[nsubj]-> n; q < n
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Здесь мало людей.
+      - У нас мало денег.
+      near_misses:
+      - Я купил пять билетов.
+      - Здесь мало воды.
+    specializes:
+    - many
+    n: <NOUN, Case=Gen, Number=Plur>
+    q: <NUM|ADV|DET, surface=мало>
+    owner: <PRON|PROPN|NOUN, Case=Gen>
+    u: <ADP, surface=у>
+  - id: quantity-some
+    text: несколько <родительный множественного числа>
+    sense: неопределённое число предметов
+    pattern:
+      any_of:
+      - n -[nummod:gov|nummod|det|advmod]-> q; q << n
+      - owner -[case]-> u; owner -[nsubj]-> q; owner -[nsubj]-> n; q < n
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Я купил несколько книг.
+      near_misses:
+      - Я купил пять билетов.
+      - Здесь мало воды.
+    specializes:
+    - many
+    n: <NOUN, Case=Gen, Number=Plur>
+    q: <NUM|ADV|DET, surface=несколько>
+    owner: <PRON|PROPN|NOUN, Case=Gen>
+    u: <ADP, surface=у>
+  - id: quantity-how
+    text: сколько <родительный множественного числа>
+    sense: вопрос о количестве
+    pattern:
+      any_of:
+      - n -[nummod:gov|nummod|det|advmod]-> q; q << n
+      - owner -[case]-> u; owner -[nsubj]-> q; owner -[nsubj]-> n; q < n
+    practice:
+    - q
+    - n
+    examples:
+      matches:
+      - Сколько книг ты прочитал?
+      near_misses:
+      - Я купил пять билетов.
+      - Здесь мало воды.
+    specializes:
+    - many
+    n: <NOUN, Case=Gen, Number=Plur>
+    q: <NUM|ADV|DET, surface=сколько>
+    owner: <PRON|PROPN|NOUN, Case=Gen>
+    u: <ADP, surface=у>
+- name: Различать вопрос о месте, цели и исходной точке
+  kind: skill
+  skill:
+    type: function_words
+    name: Различать вопрос о месте, цели и исходной точке
+  concepts:
+  - id: space-where
+    text: где
+    sense: место действия
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Где ты живёшь?
+      near_misses:
+      - Откуда ты приехал?
+    a: <ADV, surface=где, PronType=Int>
+  - id: space-to
+    text: куда
+    sense: цель движения
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Куда ты идёшь?
+      near_misses:
+      - Где ты живёшь?
+    a: <ADV, surface=куда, PronType=Int>
+  - id: space-from
+    text: откуда
+    sense: исходная точка движения
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Откуда ты приехал?
+      near_misses:
+      - Куда ты идёшь?
+    a: <ADV, surface=откуда, PronType=Int>
+- name: Указывать место, направление и исходную точку относительно говорящего
+  kind: skill
+  skill:
+    type: function_words
+    name: Указывать место, направление и исходную точку относительно говорящего
+  concepts:
+  - id: space-here
+    text: здесь/там/дома
+    sense: место действия
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Я здесь работаю.
+      - Она там живёт.
+      - Я дома.
+      near_misses:
+      - Мы уехали отсюда.
+      - Он вернулся оттуда.
+    a: <ADV, surface=здесь|там|дома>
+  - id: space-there
+    text: сюда/туда/домой
+    sense: цель движения
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Иди сюда.
+      - Он пошёл туда.
+      - Я иду домой.
+      near_misses:
+      - Я здесь работаю.
+      - Она там живёт.
+      - Я дома.
+    a: <ADV, surface=сюда|туда|домой>
+  - id: space-away
+    text: отсюда/оттуда
+    sense: исходная точка движения
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Мы уехали отсюда.
+      - Он вернулся оттуда.
+      near_misses:
+      - Иди сюда.
+      - Он пошёл туда.
+      - Я иду домой.
+    a: <ADV, surface=отсюда|оттуда>
