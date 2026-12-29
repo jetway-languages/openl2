@@ -23,8 +23,8 @@ from openl2.courses.inventory_models import ClosureBaselineEdge, CourseInventory
 from openl2.courses.inventory_storage import inventory_paths, load_inventory
 from openl2.courses.libraries import (
     library_concept_files,
-    load_library_constructions,
     load_library,
+    load_library_constructions,
     parse_library_spec,
     resolve_library_dir,
     validate_library,

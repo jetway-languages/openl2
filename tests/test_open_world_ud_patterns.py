@@ -2957,6 +2957,22 @@ def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
         assert len(set(spans)) == len(spans)
 
 
+def test_russian_parser_ambiguities_do_not_double_credit_a_finite_verb():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    inventory = source.compile()
+    # SynTagRus can drop the reflexive suffix in the lemma or retain tense on an imperative.
+    for form, lemma, features, expected in [
+        ("оплачивается", "оплачивать", {"Tense": "Pres", "Number": "Sing", "Mood": "Ind"}, "reflex-sya"),
+        ("встретите", "встретить", {"Tense": "Fut", "Number": "Plur", "Mood": "Imp", "Aspect": "Perf"}, "request"),
+        ("встретите", "встретить", {"Tense": "Fut", "Number": "Plur", "Mood": "Ind", "Aspect": "Perf"}, "future-pf"),
+    ]:
+        analysis = _ud_sentence(form, [
+            (form, lemma, "VERB", {"VerbForm": "Fin", **features}, "root", 0),
+        ])
+        matches = analyze_passage(inventory, analysis).matched_skills
+        assert [m.concept_ref.rsplit(".", 1)[-1] for m in matches] == [expected]
+
+
 def test_russian_dotted_vowel_needs_surface_evidence_when_parser_omits_dots():
     inventory = CourseInventoryAuthoringSource.model_validate({
         "course": "ru-colours", "language": "ru",
