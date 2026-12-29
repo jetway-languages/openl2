@@ -2955,3 +2955,18 @@ def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
         assert sorted(m.concept_ref.rsplit(".", 1)[-1] for m in matches) == sorted([expected, "inside"])
         spans = [(min(b.start for b in m.bindings), max(b.end for b in m.bindings)) for m in matches]
         assert len(set(spans)) == len(spans)
+
+
+def test_russian_dotted_vowel_needs_surface_evidence_when_parser_omits_dots():
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "ru-colours", "language": "ru",
+        "concept_sets": [{"name": "Цвет", "kind": "lexical", "concepts": [
+            {"id": "dark", "text": "тёмный", "pos": "adjective", "sense": "с малым количеством света"},
+        ]}],
+    }).compile()
+    for surface in ("тёмная", "темная"):
+        analysis = _ud_sentence(surface, [
+            (surface, "темный", "ADJ", {"Gender": "Fem", "Case": "Nom"}, "root", 0),
+        ])
+        result = validate_annotation(inventory, f"[{surface}](concept:dark)", analysis=analysis)
+        assert any(i.code == "lexical_lemma_mismatch" for i in result.issues) == ("ё" not in surface)

@@ -244,3 +244,130 @@ concept_sets:
       - Это удобный вариант.
     a: <ADJ>
     m: <ADV, surface=более>
+- name: Обращаться с просьбой в повелительном наклонении
+  kind: skill
+  skill:
+    type: morphology
+    name: Обращаться с просьбой в повелительном наклонении
+  concepts:
+  - id: request
+    text: <повелительное наклонение на -те>
+    sense: вежливая просьба или обращение к нескольким людям
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Повторите адрес.
+      - Откройте окно.
+      near_misses:
+      - Открой окно.
+    v: <VERB, Mood=Imp, Number=Plur, form_ends=те, lemma!=здравствовать|извинить>
+  - id: request-one
+    text: <повелительное наклонение единственного числа>
+    sense: просьба к одному близкому человеку
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Открой окно.
+      near_misses:
+      - Откройте окно.
+    v: <VERB, Mood=Imp, Number=Sing>
+- name: Образовывать множественное число имён
+  kind: skill
+  skill:
+    type: morphology
+    name: Образовывать множественное число имён
+  concepts:
+  - id: plural-gen
+    text: <существительное во множественном числе родительного падежа>
+    sense: форма после мер и больших чисел
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Килограмм яблок, пожалуйста.
+      near_misses:
+      - Я купил яблоко.
+    n: <NOUN, Number=Plur, Case=Gen>
+  - id: plural-nom
+    text: <существительное во множественном числе именительного падежа>
+    sense: несколько предметов или лиц в исходной форме
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Билеты лежат на столе.
+      near_misses:
+      - Билет лежит на столе.
+    n: <NOUN, Number=Plur, Case=Nom>
+  - id: plural-acc
+    text: <существительное во множественном числе винительного падежа>
+    sense: несколько предметов в позиции дополнения
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Я купил билеты.
+      near_misses:
+      - Я купил билет.
+    n: <NOUN, Number=Plur, Case=Acc>
+  - id: plural-oblique
+    text: <существительное во множественном числе на -м, -ми или -х>
+    sense: дательный, творительный или предложный падеж нескольких предметов
+    pattern: n
+    practice:
+    - n
+    examples:
+      matches:
+      - Я пишу друзьям.
+      near_misses:
+      - Я пишу другу.
+    n: <NOUN, Number=Plur, Case=Dat|Ins|Loc>
+  - id: plural-adj
+    text: <определение во множественном числе>
+    sense: согласование определения с несколькими предметами
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Новые книги лежат на столе.
+      near_misses:
+      - Новая книга лежит на столе.
+    a: <ADJ|DET, Number=Plur, Degree=Pos|Posit>
+- name: Различать формы настоящего времени по числу
+  kind: skill
+  skill:
+    type: morphology
+    name: Различать формы настоящего времени по числу
+  concepts:
+  - id: finite-one
+    text: <невозвратный глагол в единственном числе>
+    sense: настоящее время одного действующего лица вне базовых глаголов движения
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Сколько стоит билет?
+      near_misses:
+      - Сколько стоят билеты?
+    v: <VERB, VerbForm=Fin, Tense=Pres, Number=Sing, lemma_ends!=ся|сь, lemma!=идти|ходить|ехать|ездить, surface!=езжу|ездишь|ездит|ездим|ездите|ездят>
+  - id: finite-many
+    text: <невозвратный глагол во множественном числе>
+    sense: множественное число или вежливое обращение вне базовых глаголов движения
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Сколько стоят билеты?
+      near_misses:
+      - Сколько стоит билет?
+    v: <VERB, VerbForm=Fin, Tense=Pres, Number=Plur, lemma_ends!=ся|сь, lemma!=идти|ходить|ехать|ездить, surface!=езжу|ездишь|ездит|ездим|ездите|ездят>
