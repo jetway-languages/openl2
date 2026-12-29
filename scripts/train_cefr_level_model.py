@@ -34,6 +34,13 @@ from typing import Any
 
 import numpy as np
 
+from openl2.courses.proficiency_scale import DEFAULT_SCALES
+
+try:
+    from wordfreq import zipf_frequency as _zipf_frequency  # type: ignore[import-not-found]
+except ImportError:
+    _zipf_frequency = None
+
 OPENL2_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_DIR = OPENL2_ROOT / ".openl2" / "cefr_training_data"
 DEFAULT_OUTPUT = OPENL2_ROOT / "src" / "openl2" / "courses" / "data" / "level_weights.json"
@@ -41,7 +48,11 @@ DEFAULT_COURSES_DIR = OPENL2_ROOT / "courses" / "cefr"
 SPANISH_SNAPSHOT_REVISIONS = {
     "kwiziq-es.json": "8c40d064a960dacf23f8daa64a5bd4015d639602",
     "hablacultura.json": "14738d1699a01bca7c4a70120268c5554fa74d32",
+    "caes-es.json": "b2519a72c4fe14a51c10cc7a25f1f3f84842771a",
 }
+SPANISH_TRAIN_SOURCES = frozenset({"kwiziq", "caes"})
+SPANISH_BAND_TARGET = 90
+SPANISH_KWIZIQ_BAND_CAP = 60
 
 BANDS = ["A1", "A2", "B1", "B2+"]
 CLASS_MIDPOINTS = [10.0, 30.0, 50.0, 70.0]
@@ -90,6 +101,7 @@ UNIVERSAL_CEFR_SOURCES: dict[str, tuple[str, str]] = {
     "elg-cefr-nl.json": ("UniversalCEFR/elg_cefr_nl", "elg-cefr-nl.json"),
     "merlin-it.json": ("UniversalCEFR/merlin_it", "merlin-it.json"),
     "kwiziq-es.json": ("UniversalCEFR/kwiqiz_es", "kwiziq-es.json"),
+    "caes-es.json": ("UniversalCEFR/caes_es", "caes.json"),
     "hablacultura.json": ("UniversalCEFR/hablacultura_es", "hablacultura.json"),
 }
 
@@ -99,10 +111,15 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
     "fr": {"stanza_lang": "fr", "n_classes": 4, "max_sents": 25, "files": ["kwiziq-fr.json"]},
     "nl": {"stanza_lang": "nl-nl", "n_classes": 4, "max_sents": 25, "files": ["elg-cefr-nl.json"]},
     "it": {"stanza_lang": "it", "n_classes": 4, "max_sents": 25, "files": []},
-    "es": {"stanza_lang": "es", "n_classes": 4, "max_sents": None,
-           "files": ["kwiziq-es.json", "hablacultura.json"], "track": "es-mx"},
+    "es": {
+        "stanza_lang": "es",
+        "n_classes": 4,
+        "max_sents": 25,
+        "files": ["kwiziq-es.json", "caes-es.json", "hablacultura.json"],
+        "track": "es-mx",
+    },
 }
-DEFAULT_LANGUAGES = [lang for lang in LANG_CONFIG if lang != "es"]
+DEFAULT_LANGUAGES = list(LANG_CONFIG.keys())
 
 
 def download_datasets(data_dir: Path, languages: list[str], *, force: bool = False) -> None:
@@ -144,18 +161,89 @@ def _spanish_band(level: str) -> str | None:
     return level if level in ("A1", "A2", "B1") else None
 
 
-def _spanish_reference_passages(data_dir: Path) -> list[tuple[str, str, dict[str, Any]]]:
+def _detokenize_caes(text: str) -> str:
+    """Clean UDPipe/Freeling tokenization artifacts (underscores and spaced punctuation) in CAES."""
+    cleaned = text.replace("_", " ")
+    cleaned = re.sub(r"\s+([.,!?;:)\]])", r"\1", cleaned)
+    cleaned = re.sub(r"([¿¡(\[])\s+", r"\1", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _spanish_reference_passages(data_dir: Path, *, seed: int = 42) -> list[tuple[str, str, dict[str, Any]]]:
+    """Build a balanced Spanish training set (Kwiziq + clean CAES) plus HablaCultura publisher holdout."""
+    if _zipf_frequency is None:
+        raise RuntimeError("wordfreq is required to filter Spanish CAES passages during extraction.")
+
     by_text: dict[str, list[tuple[str, str, dict[str, Any]]]] = defaultdict(list)
     for filename, source in (("kwiziq-es.json", "kwiziq"), ("hablacultura.json", "hablacultura")):
         rows = json.loads((data_dir / filename).read_text(encoding="utf-8"))
         for index, row in enumerate(rows):
             band = _spanish_band(row["cefr_level"])
-            text = " ".join((row["text"] or "").casefold().split())
-            if row["category"] == "reference" and band and text:
+            raw_text = row["text"] or ""
+            text = " ".join(raw_text.casefold().split())
+            if row["category"] == "reference" and band and text and _is_clean_passage(raw_text):
                 by_text[text].append((band, f"{source}:{index}", {**row, "source_name": source}))
     # A repeated passage is one observation. Drop conflicting labels and cross-publisher copies.
-    return [matches[0] for matches in by_text.values()
-            if len({(band, row["source_name"]) for band, _, row in matches}) == 1]
+    deduped = [
+        matches[0]
+        for matches in by_text.values()
+        if len({(band, row["source_name"]) for band, _, row in matches}) == 1
+    ]
+
+    rng = random.Random(seed)
+    kw_by_band: dict[str, list[tuple[str, str, dict[str, Any]]]] = defaultdict(list)
+    hc_passages: list[tuple[str, str, dict[str, Any]]] = []
+    for item in deduped:
+        band, _idx, row = item
+        if row["source_name"] == "kwiziq":
+            kw_by_band[band].append(item)
+        else:
+            hc_passages.append(item)
+
+    selected: list[tuple[str, str, dict[str, Any]]] = []
+    kw_counts: dict[str, int] = {}
+    for band in BANDS:
+        pool = kw_by_band[band]
+        chosen = pool if len(pool) <= SPANISH_KWIZIQ_BAND_CAP else rng.sample(pool, SPANISH_KWIZIQ_BAND_CAP)
+        selected.extend(chosen)
+        kw_counts[band] = len(chosen)
+
+    # Top up each band to SPANISH_BAND_TARGET using clean, detokenized CAES passages.
+    caes_path = data_dir / "caes-es.json"
+    if not caes_path.exists():
+        raise FileNotFoundError(
+            f"Missing Spanish CAES dataset {caes_path}. Run with --download --languages es first."
+        )
+    caes_rows = json.loads(caes_path.read_text(encoding="utf-8"))
+    caes_by_level: dict[str, list[tuple[int, str, dict[str, Any]]]] = defaultdict(list)
+    for index, row in enumerate(caes_rows):
+        lvl = row.get("cefr_level")
+        if lvl not in ("A1", "A2", "B1", "B2", "C1"):
+            continue
+        txt = _detokenize_caes(row.get("text") or "")
+        words = txt.split()
+        if not (50 <= len(words) <= 300 and _is_clean_passage(txt, min_sents=4, min_words=50, max_words_per_sent=30.0)):
+            continue
+        alpha = [re.sub(r"[^a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]", "", w).lower() for w in words]
+        alpha = [w for w in alpha if len(w) >= 2]
+        if len(alpha) >= 30 and sum(_zipf_frequency(w, "es") > 0 for w in alpha) / len(alpha) >= 0.94:
+            caes_by_level[lvl].append((index, txt, row))
+
+    for band in ("A1", "A2", "B1"):
+        need = max(0, SPANISH_BAND_TARGET - kw_counts[band])
+        pool = caes_by_level[band]
+        for index, txt, row in rng.sample(pool, min(need, len(pool))):
+            selected.append((band, f"caes:{index}", {**row, "text": txt, "source_name": "caes"}))
+
+    need_b2p = max(0, SPANISH_BAND_TARGET - kw_counts["B2+"])
+    half = need_b2p // 2
+    for lvl, quota in (("B2", half), ("C1", need_b2p - half)):
+        pool = caes_by_level[lvl]
+        for index, txt, row in rng.sample(pool, min(quota, len(pool))):
+            selected.append(("B2+", f"caes:{index}", {**row, "text": txt, "source_name": "caes"}))
+
+    selected.extend(hc_passages)
+    return selected
 
 
 def _is_clean_passage(
@@ -247,7 +335,7 @@ def _sample_passages(lang: str, data_dir: Path, *, seed: int = 42) -> list[tuple
             sample.extend(("B1", i, r) for i, r in rng.sample(by["B1"], min(90, len(by["B1"]))))
 
     elif lang == "es":
-        return _spanish_reference_passages(data_dir)
+        return _spanish_reference_passages(data_dir, seed=seed)
     else:
         raise ValueError(f"Unsupported language: {lang}")
 
@@ -281,7 +369,7 @@ def extract_features(
         print(f"\n=== Extracting features for {lang.upper()} ===")
         sample = _sample_passages(lang, data_dir, seed=seed)
         if lang == "es":
-            seen_sources = {"kwiziq", "hablacultura"}
+            seen_sources = set(SPANISH_TRAIN_SOURCES) | {"hablacultura"}
             for path in spanish_holdouts or ():
                 source = path.stem
                 if source in seen_sources:
@@ -314,12 +402,13 @@ def extract_features(
         flat_sents: list[str] = []
         for band, idx, row in sample:
             text = row.get("text") or ""
-            sents = split_text_into_sentences(text) if lang == "es" else _split_sentences(text, max_sents=cfg["max_sents"])
+            sents = split_text_into_sentences(text)[: cfg["max_sents"]] if lang == "es" else _split_sentences(text, max_sents=cfg["max_sents"])
             if not sents:
                 continue
             start_i = len(flat_sents)
             flat_sents.extend(sents)
-            text_hash = hashlib.sha256(" ".join(text.casefold().split()).encode()).hexdigest() if lang == "es" else ""
+            analyzed_norm = " ".join(" ".join(sents).casefold().split())
+            text_hash = hashlib.sha256(analyzed_norm.encode()).hexdigest() if lang == "es" else ""
             passage_spans.append((band, idx, str(row.get("cefr_level") or ""), row.get("source_name", ""), text_hash, start_i, len(sents)))
 
         print(f"  Running Stanza ({cfg['stanza_lang']}) on {len(flat_sents)} sentences ({len(passage_spans)} passages)...")
@@ -437,22 +526,40 @@ def _predict_probabilities(X: np.ndarray, weights: dict[str, list]) -> np.ndarra
     return exp / exp.sum(axis=1, keepdims=True)
 
 
-def _classification_metrics(y: np.ndarray, probabilities: np.ndarray) -> dict[str, Any]:
-    predictions = probabilities.argmax(axis=1)
+def _deployed_band_indices(probabilities: np.ndarray) -> np.ndarray:
+    """Map class probabilities to CEFR band indices using the deployed score->level mapping."""
+    scale = DEFAULT_SCALES["cefr"]
+    scores = np.round(probabilities @ np.array(CLASS_MIDPOINTS), 1)
+    indices = np.zeros(len(scores), dtype=int)
+    for i, sc in enumerate(scores):
+        level = "B2+" if sc >= 60.0 else scale.score_to_level(float(sc))
+        indices[i] = BAND_TO_IDX[level]
+    return indices
+
+
+def _classification_metrics(
+    y: np.ndarray,
+    probabilities: np.ndarray,
+    *,
+    use_deployed_mapping: bool = False,
+) -> dict[str, Any]:
+    argmax_predictions = probabilities.argmax(axis=1)
+    predictions = _deployed_band_indices(probabilities) if use_deployed_mapping else argmax_predictions
     confusion = np.zeros((len(BANDS), len(BANDS)), dtype=int)
     np.add.at(confusion, (y, predictions), 1)
     support = confusion.sum(axis=1)
     active = np.flatnonzero(support)
     diagonal = confusion.diagonal()
-    f1 = 2 * diagonal[active] / (support[active] + confusion.sum(axis=0)[active])
+    denom = support[active] + confusion.sum(axis=0)[active]
+    f1 = np.where(denom > 0, 2 * diagonal[active] / denom, 0.0)
     exact = predictions == y
-    confidence = probabilities.max(axis=1)
+    confidence = probabilities[np.arange(len(y)), predictions] if use_deployed_mapping else probabilities.max(axis=1)
     bins = np.minimum((confidence * 10).astype(int), 9)
     calibration_error = 0.0
     for bin_index in np.unique(bins):
         mask = bins == bin_index
         calibration_error += abs(float(exact[mask].mean() - confidence[mask].mean())) * float(mask.mean())
-    return {
+    metrics: dict[str, Any] = {
         "n": len(y), "exact": float(exact.mean()), "macro_f1": float(f1.mean()),
         "within_one_band": float((np.abs(predictions - y) <= 1).mean()),
         "two_or_more_bands_off": float((np.abs(predictions - y) >= 2).mean()),
@@ -462,16 +569,36 @@ def _classification_metrics(y: np.ndarray, probabilities: np.ndarray) -> dict[st
         "log_loss": float(-np.log(probabilities[np.arange(len(y)), y].clip(1e-12)).mean()),
         "confusion_true_by_predicted": confusion.tolist(),
     }
+    if use_deployed_mapping:
+        metrics["argmax_exact"] = float((argmax_predictions == y).mean())
+    return metrics
+
+
+def _source_stratified_folds(records: list[dict[str, Any]], *, k: int = 5, seed: int = 42) -> list[np.ndarray]:
+    rng = np.random.default_rng(seed)
+    keys = np.array([f"{r.get('source', '')}:{r['band']}" for r in records])
+    folds: list[list[int]] = [[] for _ in range(k)]
+    for key in np.unique(keys):
+        idxs = np.where(keys == key)[0].copy()
+        rng.shuffle(idxs)
+        for i, idx in enumerate(idxs):
+            folds[i % k].append(int(idx))
+    return [np.array(f, dtype=int) for f in folds]
 
 
 def _fit_spanish_candidate(records: list[dict[str, Any]], **options) -> tuple[dict, dict]:
-    train = [r for r in records if r["source"] == "kwiziq"]
+    train = [r for r in records if r["source"] in SPANISH_TRAIN_SOURCES]
+    missing_sources = SPANISH_TRAIN_SOURCES - {r["source"] for r in train}
+    if missing_sources:
+        raise ValueError(
+            f"Spanish training requires all sources {sorted(SPANISH_TRAIN_SOURCES)}; missing {sorted(missing_sources)}."
+        )
     if {r["band"] for r in train} != set(BANDS):
-        raise ValueError("The Spanish training split must have Kwiziq passages in all four bands")
+        raise ValueError("The Spanish training split must have passages in all four bands")
     train_hashes = {r["text_hash"] for r in train}
     heldouts = defaultdict(list)
     for row in records:
-        if row["source"] == "kwiziq":
+        if row["source"] in SPANISH_TRAIN_SOURCES:
             continue
         if row["text_hash"] in train_hashes:
             raise ValueError(f"The holdout {row['idx']} duplicates a training passage")
@@ -483,14 +610,44 @@ def _fit_spanish_candidate(records: list[dict[str, Any]], **options) -> tuple[di
         return np.array([[row["features"][name] for name in features] for row in rows], dtype=float)
 
     y = np.array([BAND_TO_IDX[r["band"]] for r in train])
-    fit = {"n_classes": len(BANDS), "experimental": True, "feature_coverage": "explicit_anchors",
-           "training_source": "kwiziq", "training_source_license": "CC-BY-NC-4.0"}
-    report = {"training_source": "kwiziq", "training_counts": dict(Counter(r["band"] for r in train)),
-              "bands": BANDS, "optimizer": options, "holdouts": {}}
+    folds = _source_stratified_folds(train, k=5, seed=42)
+    fit: dict[str, Any] = {
+        "n_classes": len(BANDS),
+        "feature_coverage": "explicit_anchors",
+    }
+    report: dict[str, Any] = {
+        "training_sources": sorted({r["source"] for r in train}),
+        "training_counts": dict(Counter(r["band"] for r in train)),
+        "training_source_counts": dict(Counter(f"{r['source']}:{r['band']}" for r in train)),
+        "bands": BANDS,
+        "optimizer": options,
+        "cv": {},
+        "holdouts": {},
+    }
     baseline_names = ["tok_per_sent", "avg_word_len", "p10_content_zipf", "mean_content_zipf"]
     baseline = _fit_weights(matrix(train, baseline_names), y, len(BANDS), **options)
     for variant, names in (("core", FEATURES_CORE), ("zipf", FEATURES_ZIPF)):
-        fit[variant] = _fit_weights(matrix(train, names), y, len(BANDS), **options)
+        X = matrix(train, names)
+        oof = np.zeros((len(y), len(BANDS)))
+        for k in range(len(folds)):
+            va = folds[k]
+            tr = np.concatenate([folds[j] for j in range(len(folds)) if j != k])
+            fold_weights = _fit_weights(X[tr], y[tr], len(BANDS), **options)
+            oof[va] = _predict_probabilities(X[va], fold_weights)
+        cv_metrics = _classification_metrics(y, oof, use_deployed_mapping=True)
+        cv_scores = np.round(oof @ np.array(CLASS_MIDPOINTS), 1)
+        cv_metrics["band_mean_scores"] = {
+            BANDS[c]: round(float(cv_scores[y == c].mean()), 1) for c in range(len(BANDS))
+        }
+        report["cv"][variant] = cv_metrics
+        print(
+            f"  ES 5-fold CV ({variant}, N={len(train)}): deployed_exact={cv_metrics['exact']:.1%} "
+            f"(argmax={cv_metrics['argmax_exact']:.1%}) F1={cv_metrics['macro_f1']:.3f} "
+            f"±1={cv_metrics['within_one_band']:.1%} ECE={cv_metrics['ece_10']:.3f} "
+            f"means={cv_metrics['band_mean_scores']}"
+        )
+        fit[variant] = _fit_weights(X, y, len(BANDS), **options)
+
     prior = np.bincount(y, minlength=len(BANDS)) / len(y)
     for source, rows in heldouts.items():
         actual = np.array([BAND_TO_IDX[row["band"]] for row in rows])
@@ -500,9 +657,13 @@ def _fit_spanish_candidate(records: list[dict[str, Any]], **options) -> tuple[di
             "core": _predict_probabilities(matrix(rows, FEATURES_CORE), fit["core"]),
             "zipf": _predict_probabilities(matrix(rows, FEATURES_ZIPF), fit["zipf"]),
         }
-        report["holdouts"][source] = {name: _classification_metrics(actual, score) for name, score in scores.items()}
+        report["holdouts"][source] = {
+            name: _classification_metrics(actual, score, use_deployed_mapping=True)
+            for name, score in scores.items()
+        }
         for name, m in report["holdouts"][source].items():
-            print(f"  ES {source}/{name} (N={m['n']}): exact={m['exact']:.1%} F1={m['macro_f1']:.3f} "
+            print(f"  ES {source}/{name} (N={m['n']}): deployed_exact={m['exact']:.1%} "
+                  f"(argmax={m['argmax_exact']:.1%}) F1={m['macro_f1']:.3f} "
                   f"±1={m['within_one_band']:.1%} ECE={m['ece_10']:.3f}")
     return fit, report
 
@@ -557,9 +718,17 @@ def train_models(
     for old_lang, old_entry in existing_bundle.get("per_lang", {}).items():
         if old_lang not in languages:
             preserved = dict(old_entry)
-            if "features_core" not in preserved and "features_core" in existing_bundle:
+            if (
+                "features_core" not in preserved
+                and "features_core" in existing_bundle
+                and existing_bundle["features_core"] != FEATURES_CORE
+            ):
                 preserved["features_core"] = existing_bundle["features_core"]
-            if "features_zipf" not in preserved and "features_zipf" in existing_bundle:
+            if (
+                "features_zipf" not in preserved
+                and "features_zipf" in existing_bundle
+                and existing_bundle["features_zipf"] != FEATURES_ZIPF
+            ):
                 preserved["features_zipf"] = existing_bundle["features_zipf"]
             bundle["per_lang"][old_lang] = preserved
     for lang in languages:
@@ -567,10 +736,10 @@ def train_models(
         if lang == "es":
             entry, report = _fit_spanish_candidate(recs, lam=lam, lr=lr, steps=steps)
             bundle["per_lang"][lang] = entry
-            report_path = output_path.with_suffix(".evaluation.json")
+            report_path = data_dir / "cefr_spanish_evaluation.json"
             report_path.parent.mkdir(parents=True, exist_ok=True)
             report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-            print(f"  Wrote Spanish source holdout evaluation -> {report_path}")
+            print(f"  Wrote Spanish CV & holdout evaluation -> {report_path}")
             continue
         n_cls = int(LANG_CONFIG[lang]["n_classes"])
         y = np.array([BAND_TO_IDX[r["band"]] for r in recs], dtype=int)
@@ -619,8 +788,7 @@ def main() -> None:
     if do_extract:
         extract_features(args.data_dir, args.courses_dir, args.languages, spanish_holdouts=args.spanish_holdout)
     if do_train:
-        default_output = args.data_dir / "cefr_spanish_candidate.json" if "es" in args.languages else DEFAULT_OUTPUT
-        train_models(args.data_dir, args.output or default_output, args.languages)
+        train_models(args.data_dir, args.output or DEFAULT_OUTPUT, args.languages)
 
 
 if __name__ == "__main__":

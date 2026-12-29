@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from openl2.courses import level_predictor
@@ -54,8 +56,8 @@ def _ud_sentence(text: str, specs: list[tuple[str, str, str, dict[str, str], str
 
 def test_bundled_per_language_weights_load_supported_languages():
     bundle = load_level_weights()
-    assert set(bundle["per_lang"].keys()) >= {"en", "de", "fr", "nl", "it", "ja", "pt"}
-    for lang in ("en", "de", "fr", "nl", "it", "ja", "pt"):
+    assert set(bundle["per_lang"].keys()) >= {"en", "de", "fr", "nl", "it", "ja", "pt", "es"}
+    for lang in ("en", "de", "fr", "nl", "it", "ja", "pt", "es"):
         entry = bundle["per_lang"][lang]
         assert "core" in entry and "zipf" in entry
         fcore = entry.get("features_core", bundle["features_core"])
@@ -64,19 +66,19 @@ def test_bundled_per_language_weights_load_supported_languages():
         assert len(entry["zipf"]["mean"]) == len(fzipf)
 
 
-def test_untrained_spanish_has_features_but_no_cefr_or_listening_estimate():
+def test_untrained_language_has_features_but_no_cefr_or_listening_estimate():
     inventory = CourseInventoryAuthoringSource.model_validate({
-        "course": "cefr", "language": "es-mx", "concept_sets": [],
+        "course": "cefr", "language": "ar-ma", "concept_sets": [],
     }).compile()
-    analysis = _ud_sentence("Hola", [("Hola", "hola", "INTJ", {}, "root", 0)])
+    analysis = _ud_sentence("مرحبا", [("مرحبا", "مرحبا", "INTJ", {}, "root", 0)])
     for sentences in ([analysis], []):
         result = profile_analyses_difficulty(
             sentences,
             inventory=inventory,
             graph=ProviderGraph(inventory),
             position_map={},
-            language="es-mx",
-            cues=[TranscriptCue(start=0, duration=6, text="Hola, qué gusto saludarte")],
+            language="ar-ma",
+            cues=[TranscriptCue(start=0, duration=6, text="مرحبا كيف داير اليوم")],
             use_wordfreq=False,
         )
         assert result.status == "unsupported"
@@ -89,6 +91,129 @@ def test_untrained_spanish_has_features_but_no_cefr_or_listening_estimate():
         assert all(w.features and w.level is None and w.score is None and not w.band_probabilities for w in result.windows)
         assert result.listening.active_wpm == 40
         assert result.listening.listening_score is result.listening.speech_rate_band is None
+
+
+def test_calibrated_spanish_profiles_es_mx_and_orders_a1_below_b1():
+    bundle = load_level_weights()
+    assert bundle["per_lang"]["es"]["feature_coverage"] == "explicit_anchors"
+
+    a1_analyses = [
+        _ud_sentence(
+            "Hola, vivo en Madrid y estudio español.",
+            [
+                ("Hola", "hola", "INTJ", {}, "discourse", 2),
+                (",", ",", "PUNCT", {}, "punct", 0),
+                ("vivo", "vivir", "VERB", {"Tense": "Pres", "Mood": "Ind"}, "root", 2),
+                ("en", "en", "ADP", {}, "case", 4),
+                ("Madrid", "Madrid", "PROPN", {}, "obl", 2),
+                ("y", "y", "CCONJ", {}, "cc", 6),
+                ("estudio", "estudiar", "VERB", {"Tense": "Pres", "Mood": "Ind"}, "conj", 2),
+                ("español", "español", "NOUN", {}, "obj", 6),
+                (".", ".", "PUNCT", {}, "punct", 2),
+            ],
+        ),
+        _ud_sentence(
+            "Tomo café con leche por la mañana.",
+            [
+                ("Tomo", "tomar", "VERB", {"Tense": "Pres", "Mood": "Ind"}, "root", 0),
+                ("café", "café", "NOUN", {}, "obj", 0),
+                ("con", "con", "ADP", {}, "case", 3),
+                ("leche", "leche", "NOUN", {}, "nmod", 1),
+                ("por", "por", "ADP", {}, "case", 6),
+                ("la", "el", "DET", {}, "det", 6),
+                ("mañana", "mañana", "NOUN", {}, "obl", 0),
+                (".", ".", "PUNCT", {}, "punct", 0),
+            ],
+        ),
+    ]
+    b1_analyses = [
+        _ud_sentence(
+            "Aunque trabajar desde casa ahorra tiempo, algunas personas sienten que desconectarse resulta difícil cuando mezclan oficina y descanso.",
+            [
+                ("Aunque", "aunque", "SCONJ", {}, "mark", 4),
+                ("trabajar", "trabajar", "VERB", {"VerbForm": "Inf"}, "csubj", 4),
+                ("desde", "desde", "ADP", {}, "case", 3),
+                ("casa", "casa", "NOUN", {}, "obl", 1),
+                ("ahorra", "ahorrar", "VERB", {"Tense": "Pres", "Mood": "Ind"}, "advcl", 8),
+                ("tiempo", "tiempo", "NOUN", {}, "obj", 4),
+                (",", ",", "PUNCT", {}, "punct", 4),
+                ("algunas", "alguno", "DET", {}, "det", 7),
+                ("personas", "persona", "NOUN", {}, "nsubj", 9),
+                ("sienten", "sentir", "VERB", {"Tense": "Pres", "Mood": "Ind"}, "root", 9),
+                ("que", "que", "SCONJ", {}, "mark", 12),
+                ("desconectarse", "desconectar", "VERB", {"VerbForm": "Inf"}, "csubj", 12),
+                ("resulta", "resultar", "VERB", {"Tense": "Pres", "Mood": "Ind"}, "ccomp", 9),
+                ("difícil", "difícil", "ADJ", {}, "xcomp", 12),
+                ("cuando", "cuando", "SCONJ", {}, "mark", 15),
+                ("mezclan", "mezclar", "VERB", {"Tense": "Pres", "Mood": "Ind"}, "advcl", 12),
+                ("oficina", "oficina", "NOUN", {}, "obj", 15),
+                ("y", "y", "CCONJ", {}, "cc", 18),
+                ("descanso", "descanso", "NOUN", {}, "conj", 16),
+                (".", ".", "PUNCT", {}, "punct", 9),
+            ],
+        ),
+        _ud_sentence(
+            "Muchas empresas buscan políticas flexibles que permitan equilibrar la productividad laboral con el bienestar familiar.",
+            [
+                ("Muchas", "mucho", "DET", {}, "det", 1),
+                ("empresas", "empresa", "NOUN", {}, "nsubj", 2),
+                ("buscan", "buscar", "VERB", {"Tense": "Pres", "Mood": "Ind"}, "root", 2),
+                ("políticas", "política", "NOUN", {}, "obj", 2),
+                ("flexibles", "flexible", "ADJ", {}, "amod", 3),
+                ("que", "que", "PRON", {}, "nsubj", 6),
+                ("permitan", "permitir", "VERB", {"Tense": "Pres", "Mood": "Sub"}, "acl:relcl", 3),
+                ("equilibrar", "equilibrar", "VERB", {"VerbForm": "Inf"}, "xcomp", 6),
+                ("la", "el", "DET", {}, "det", 9),
+                ("productividad", "productividad", "NOUN", {}, "obj", 7),
+                ("laboral", "laboral", "ADJ", {}, "amod", 9),
+                ("con", "con", "ADP", {}, "case", 13),
+                ("el", "el", "DET", {}, "det", 13),
+                ("bienestar", "bienestar", "NOUN", {}, "obl", 7),
+                ("familiar", "familiar", "ADJ", {}, "amod", 13),
+                (".", ".", "PUNCT", {}, "punct", 2),
+            ],
+        ),
+    ]
+
+    course_dir = Path(__file__).resolve().parent.parent / "courses" / "cefr" / "es-mx"
+    a1_profile = level_predictor.profile_text_difficulty(
+        " ".join(a.text for a in a1_analyses),
+        course_dir=course_dir,
+        analyze_sentences=lambda _sents, _lang: a1_analyses,
+        use_wordfreq=True,
+    )
+    b1_profile = level_predictor.profile_text_difficulty(
+        " ".join(a.text for a in b1_analyses),
+        course_dir=course_dir,
+        analyze_sentences=lambda _sents, _lang: b1_analyses,
+        use_wordfreq=True,
+    )
+    assert a1_profile.status == "scored"
+    assert b1_profile.status == "scored"
+    assert a1_profile.bands == ("A1", "A2", "B1", "B2+")
+    assert a1_profile.overall_score is not None and b1_profile.overall_score is not None
+    assert a1_profile.overall_score < b1_profile.overall_score
+    assert a1_profile.overall_level in {"A1", "A2"}
+    assert b1_profile.overall_level in {"B1", "B2+"}
+
+    # Spanish listening difficulty remains gated until speech-rate bands are validated,
+    # while observed timing metrics (e.g. active_wpm) are preserved.
+    inventory = CourseInventoryAuthoringSource.model_validate({
+        "course": "cefr", "language": "es-mx", "concept_sets": [],
+    }).compile()
+    spoken = profile_analyses_difficulty(
+        a1_analyses,
+        inventory=inventory,
+        graph=ProviderGraph(inventory),
+        position_map={},
+        language="es-mx",
+        cues=[TranscriptCue(start=0, duration=6, text="Hola, qué gusto saludarte")],
+        use_wordfreq=False,
+    )
+    assert spoken.status == "scored"
+    assert spoken.listening is not None
+    assert spoken.listening.active_wpm == 40
+    assert spoken.listening.listening_score is spoken.listening.speech_rate_band is None
 
 
 def test_model_feature_metadata_selects_matching_semantics(monkeypatch):
