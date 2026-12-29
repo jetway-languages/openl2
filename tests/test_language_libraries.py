@@ -1128,6 +1128,9 @@ def test_japanese_adjective_stem_before_sugiru_needs_attached_suffix():
 def test_create_library_preserves_russian_case_templates_and_feature_schema(tmp_path):
     root = Path(__file__).resolve().parents[1] / "libraries" / "ru"
     manifest, _ = load_library(root)
+    manifest = manifest.model_copy(update={
+        "analyzer": AnalyzerConfig(options={"processors": {"pos": "syntagrus"}, "use_gpu": False}),
+    })
     templates = load_library_constructions(root)
     op = CreateLibraryOp(manifest=manifest, constructions=tuple(templates.values()))
     workspace = LibraryWorkspace.create(tmp_path / "ru", tmp_path / "courses", op)

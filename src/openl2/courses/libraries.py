@@ -9,6 +9,7 @@ from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, Iterator
 
+import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from openl2.languages import require_canonical_study_language_code
@@ -1293,12 +1294,7 @@ def init_library(
     lexical_features: dict[str, LexicalFeatureSpec] | None = None,
 ) -> LibraryManifest:
     """Scaffold a valid language library directory with ``library.yaml`` and starter shards."""
-    import yaml
-
     canonical = require_canonical_study_language_code(language)
-    if not is_analyzer_registered(analyzer_provider):
-        known = ", ".join(registered_analyzers()) or "(none)"
-        raise ValueError(f"Unknown analyzer provider {analyzer_provider!r}; registered: {known}")
 
     model = (analyzer_model or canonical.split("-")[0]).strip()
     manifest = LibraryManifest.model_validate(
@@ -1313,6 +1309,15 @@ def init_library(
             ),
         }
     )
+
+    return scaffold_library(library_dir, manifest, overwrite=overwrite)
+
+
+def scaffold_library(library_dir: Path, manifest: LibraryManifest, *, overwrite: bool = False) -> LibraryManifest:
+    """Write a supplied manifest and starter shards without reapplying CLI defaults."""
+    if not is_analyzer_registered(manifest.analyzer.provider):
+        known = ", ".join(registered_analyzers()) or "(none)"
+        raise ValueError(f"Unknown analyzer provider {manifest.analyzer.provider!r}; registered: {known}")
 
     root = Path(library_dir).resolve()
     manifest_path = root / LIBRARY_MANIFEST_FILENAME
@@ -1329,7 +1334,7 @@ def init_library(
         "description": manifest.description,
         "analyzer": {
             "provider": manifest.analyzer.provider,
-            "model": manifest.analyzer.model,
+            **manifest.analyzer.model_dump(mode="json", exclude_defaults=True),
         },
     }
     if manifest.lexical_features:

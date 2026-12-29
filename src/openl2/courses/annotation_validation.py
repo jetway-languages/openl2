@@ -622,8 +622,12 @@ def _has_inflection_evidence(token: AnalysisToken, lemmas: Collection[str], pos:
         return token.text == "Eén" and literal_key(token.lemma) == "één"
     if pos and POS.get(token.pos) != pos and not (token.pos == "AUX" and pos == "auxiliary"):
         return False
-    if language == "ru" and token.pos in {"NOUN", "ADJ", "PRON", "DET", "NUM"}:
-        return token.morphology.get("Case") in {"Nom", "Gen", "Dat", "Acc", "Ins", "Loc", "Voc", "Par"}
+    if (
+        language == "ru"
+        and token.pos in {"NOUN", "ADJ", "PRON", "DET", "NUM"}
+        and token.morphology.get("Case") in {"Nom", "Gen", "Dat", "Acc", "Ins", "Loc", "Voc", "Par"}
+    ):
+        return True
     if language in {"nl", "de", "it", "es", "fr"} and declension_evidence(token, language):
         return True
     if token.pos == "NOUN":

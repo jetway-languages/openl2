@@ -20,10 +20,10 @@ from .libraries import (
     LIBRARY_CONSTRUCTIONS_FILENAME,
     ConstructionTemplate,
     LibraryManifest,
-    init_library,
     library_concept_files,
     load_library_manifest,
     parse_library_spec,
+    scaffold_library,
     validate_library,
 )
 
@@ -240,15 +240,7 @@ class LibraryWorkspace:
         manifest = op.manifest
         if manifest.closure_baseline_edges:
             raise ValueError("A new library cannot have baseline edges")
-        init_library(
-            library_dir,
-            language=manifest.language,
-            version=manifest.version,
-            analyzer_provider=manifest.analyzer.provider,
-            analyzer_model=manifest.analyzer.model,
-            description=manifest.description,
-            lexical_features=manifest.lexical_features,
-        )
+        scaffold_library(library_dir, manifest)
         if op.constructions:
             _dump_yaml(
                 library_dir / LIBRARY_CONSTRUCTIONS_FILENAME,

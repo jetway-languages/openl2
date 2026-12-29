@@ -2957,6 +2957,45 @@ def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
         assert len(set(spans)) == len(spans)
 
 
+def test_russian_prepositions_filter_only_the_bound_time_or_vehicle():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    inventory = source.compile()
+    analysis = _ud_sentence("В субботу едем на автобусе в дендрарий на встречу", [
+        ("В", "в", "ADP", {}, "case", 1),
+        ("субботу", "суббота", "NOUN", {"Case": "Acc"}, "obl", 2),
+        ("едем", "ехать", "VERB", {}, "root", 2),
+        ("на", "на", "ADP", {}, "case", 4),
+        ("автобусе", "автобус", "NOUN", {"Case": "Loc"}, "obl", 2),
+        ("в", "в", "ADP", {}, "case", 6),
+        ("дендрарий", "дендрарий", "NOUN", {"Case": "Acc"}, "obl", 2),
+        ("на", "на", "ADP", {}, "case", 8),
+        ("встречу", "встреча", "NOUN", {"Case": "Acc"}, "obl", 2),
+    ])
+    matches = analyze_passage(inventory, analysis).matched_skills
+    assert sorted(
+        (m.concept_ref.rsplit(".", 1)[-1], analysis.text[min(b.start for b in m.bindings):max(b.end for b in m.bindings)])
+        for m in matches
+    ) == [("into", "в дендрарий"), ("onto", "на встречу")]
+
+
+def test_russian_simple_and_compound_comparatives_have_distinct_evidence():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    inventory = source.compile()
+    simple = _ud_sentence("удобнее", [
+        ("удобнее", "удобный", "ADJ", {"Degree": "Cmp"}, "root", 0),
+    ])
+    result = validate_annotation(inventory, "[удобнее](concept:lex-udobnyj)", analysis=simple)
+    assert not result.issues
+    assert not result.unchecked_checks
+    compound = _ud_sentence("более удобный", [
+        ("более", "более", "ADV", {"Degree": "Cmp"}, "advmod", 1),
+        ("удобный", "удобный", "ADJ", {"Degree": "Pos"}, "root", 1),
+    ])
+    for analysis, expected in [(simple, "compare"), (compound, "more")]:
+        matches = analyze_passage(inventory, analysis).matched_skills
+        assert [m.concept_ref.rsplit(".", 1)[-1] for m in matches] == [expected]
+
+
 def test_russian_parser_ambiguities_do_not_double_credit_a_finite_verb():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
     inventory = source.compile()
