@@ -345,6 +345,7 @@ concept_sets:
       any_of:
       - v -[obl:tmod|obl]-> n; v << n; ! n -[case]-> _; ! n -[advmod]-> <ADV, surface=назад>
       - activity -[obj]-> n; activity << n; ! n -[case]-> _; ! n -[advmod]-> <ADV, surface=назад>
+      - v -[obj]-> n; v << n; n -[amod]-> whole; ! n -[case]-> _; ! n -[advmod]-> <ADV, surface=назад>
     practice:
     - v
     - activity
@@ -355,6 +356,8 @@ concept_sets:
       - Она читала час.
       - Мы гуляли неделю.
       - Она читала всю ночь.
+      - Мы пели целый час.
+      - Я ел целый час.
       near_misses:
       - Она прочитала книгу за два часа.
       - Я работал два дня назад.
@@ -368,6 +371,7 @@ concept_sets:
     n: <NOUN, lemma=секунда|минута|час|полчаса|утро|день|вечер|ночь|сутки|неделя|месяц|квартал|год|век,
       Case=Gen|Acc>
     activity: <VERB, Aspect=Imp, lemma=читать|писать|учиться|заниматься|ждать|работать|гулять|спать|отдыхать|бежать|идти|ехать|лететь|играть|разговаривать|говорить|смотреть|слушать|готовить|плавать|тренироваться>
+    whole: <ADJ, lemma=целый>
   - id: completion
     text: <совершенный вид> за <интервал>
     sense: срок достижения результата
@@ -585,14 +589,19 @@ concept_sets:
       - v -[obl]-> n; n -[case]-> p; p << n
       - v -[advmod]-> direction
       - bare; ! bare -[advmod]-> <ADV, surface=замуж>; ! bare -[nsubj]-> <NOUN, Animacy=Inan>
+      - vehicle
     practice:
     - v
     - bare
+    - vehicle
     examples:
       matches:
       - Он вышел из комнаты.
       - Мы вышли изо двора.
       - Я вышел.
+      - Автобус выехал.
+      - Поезд уже выехал.
+      - Машина выехала за ворота.
       near_misses:
       - Он вошёл в комнату.
       - Она вышла замуж.
@@ -609,7 +618,8 @@ concept_sets:
     p: <ADP, surface=из|изо>
     n: <NOUN|PROPN|PRON, Case=Gen>
     direction: <ADV, surface=туда|сюда|домой|обратно|вперёд|вперед|назад|отсюда|оттуда>
-    bare: <VERB, lemma=выйти|выехать|выезжать, VerbForm=Fin>
+    bare: <VERB, lemma=выйти, VerbForm=Fin>
+    vehicle: <VERB, lemma=выехать|выезжать, VerbForm=Fin>
 - name: Различать приближение и достижение предела пути
   kind: skill
   skill:
