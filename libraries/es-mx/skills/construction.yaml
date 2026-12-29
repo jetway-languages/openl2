@@ -49,7 +49,8 @@ concept_sets:
   skill:
     type: construction
     name: Expresar planes con ir a
-    description: Usar el presente de ir más a e infinitivo para anunciar una intención o una previsión cercana.
+    description: Usar el presente de ir más a e infinitivo para anunciar una intención o una previsión
+      cercana.
   concepts:
   - id: ir-a-plan
     text: Perífrasis · ir a + infinitivo
@@ -83,8 +84,10 @@ concept_sets:
       any_of:
       - accion -[aux]-> estar; estar << accion
       - estar -[xcomp]-> accion; estar << accion
-      - primera -[aux]-> estar; primera -[conj]-> accion; estar << primera; primera << accion; ! accion -[aux|cop]-> _; ! accion -[nsubj|csubj]-> _
-      - estar -[xcomp]-> primera; primera -[conj]-> accion; estar << primera; primera << accion; ! accion -[aux|cop]-> _; ! accion -[nsubj|csubj]-> _
+      - primera -[aux]-> estar; primera -[conj]-> accion; estar << primera; primera << accion; ! accion
+        -[aux|cop]-> _; ! accion -[nsubj|csubj]-> _
+      - estar -[xcomp]-> primera; primera -[conj]-> accion; estar << primera; primera << accion; ! accion
+        -[aux|cop]-> _; ! accion -[nsubj|csubj]-> _
     estar: <VERB|AUX, lemma=estar, VerbForm=Fin>
     accion: <VERB, VerbForm=Ger>
     primera: <VERB, VerbForm=Ger>
@@ -189,7 +192,8 @@ concept_sets:
     text: <referente> ser más <adjetivo> que <referente>
     decomposition: <referente> [ser](concept:ser) más <adjetivo> que <referente>
     sense: Compara dos referentes indicando que el primero tiene una cualidad en mayor grado
-    pattern: calidad -[nsubj]-> primero; calidad -[cop]-> ser; calidad -[advmod]-> grado; calidad -[nmod|obl]-> referencia; referencia -[case|mark]-> que
+    pattern: calidad -[nsubj]-> primero; calidad -[cop]-> ser; calidad -[advmod]-> grado; calidad -[nmod|obl]->
+      referencia; referencia -[case|mark]-> que
     calidad: <ADJ>
     primero: <NOUN|PROPN|PRON>
     ser: <VERB|AUX, lemma=ser|estar, VerbForm=Fin>
@@ -207,7 +211,8 @@ concept_sets:
     text: <referente> ser menos <adjetivo> que <referente>
     decomposition: <referente> [ser](concept:ser) menos <adjetivo> que <referente>
     sense: Compara dos referentes indicando que el primero tiene una cualidad en menor grado
-    pattern: calidad -[nsubj]-> primero; calidad -[cop]-> ser; calidad -[advmod]-> grado; calidad -[nmod|obl]-> referencia; referencia -[case|mark]-> que
+    pattern: calidad -[nsubj]-> primero; calidad -[cop]-> ser; calidad -[advmod]-> grado; calidad -[nmod|obl]->
+      referencia; referencia -[case|mark]-> que
     calidad: <ADJ>
     primero: <NOUN|PROPN|PRON>
     ser: <VERB|AUX, lemma=ser|estar, VerbForm=Fin>
@@ -224,7 +229,8 @@ concept_sets:
   - id: tan-adjetivo-como
     text: tan <adjetivo> como <referente>
     sense: Indica un grado igual o comparable de una cualidad
-    pattern: calidad -[advmod]-> tan; calidad -[nmod|obl|advcl]-> referencia; referencia -[case|mark]-> como; tan < calidad; calidad << como
+    pattern: calidad -[advmod]-> tan; calidad -[nmod|obl|advcl]-> referencia; referencia -[case|mark]->
+      como; tan < calidad; calidad << como
     tan: tan
     calidad: <ADJ|ADV>
     como: como
@@ -271,7 +277,8 @@ concept_sets:
   skill:
     type: construction
     name: Expresar intención, posibilidad y obligación con infinitivo
-    description: Relacionar una acción en infinitivo con la intención, la posibilidad, la obligación o la necesidad.
+    description: Relacionar una acción en infinitivo con la intención, la posibilidad, la obligación o
+      la necesidad.
   concepts:
   - id: querer-infinitivo
     text: querer <infinitivo>
@@ -286,7 +293,7 @@ concept_sets:
     construction: es-mx.modal-infinitive
     modal: <VERB|AUX, lemma=poder, VerbForm=Fin>
   - id: deber-infinitivo
-    text: deber <infinitivo>
+    text: Perífrasis · deber + infinitivo
     sense: Indica que una acción es aconsejable u obligatoria
     construction: es-mx.modal-infinitive
     modal: <VERB|AUX, lemma=deber, VerbForm=Fin>
@@ -297,7 +304,7 @@ concept_sets:
     construction: es-mx.modal-infinitive
     modal: <VERB|AUX, lemma=necesitar, VerbForm=Fin>
   - id: tener-que
-    text: tener que <infinitivo>
+    text: Perífrasis · tener que + infinitivo
     sense: Presenta una acción como necesaria para el sujeto
     pattern:
       any_of:
@@ -333,7 +340,7 @@ concept_sets:
     description: Marcar la fase de una actividad con una perífrasis de infinitivo.
   concepts:
   - id: acabar-de
-    text: acabar de <infinitivo>
+    text: Perífrasis · acabar de + infinitivo
     sense: Presenta una acción como ocurrida muy poco antes del momento de referencia
     construction: es-mx.phase-verb-infinitive
     fase: <VERB|AUX, lemma=acabar>
@@ -353,7 +360,7 @@ concept_sets:
     fase: <VERB|AUX, lemma=dejar>
     enlace: de
   - id: volver-a
-    text: volver a <infinitivo>
+    text: Perífrasis · volver a + infinitivo
     sense: Marca que una acción se realiza otra vez
     construction: es-mx.phase-verb-infinitive
     fase: <VERB|AUX, lemma=volver>
@@ -385,8 +392,10 @@ concept_sets:
     sense: Indica cuánto tiempo ha transcurrido desde el comienzo de una situación que todavía continúa
     pattern:
       any_of:
-      - principal -[advcl]-> hacer; hacer -[obj]-> duracion; principal -[mark]-> que; hacer << duracion; duracion << que; que << principal
-      - hacer -[obj]-> duracion; hacer -[ccomp|advcl]-> principal; principal -[mark]-> que; hacer << duracion; duracion << que; que << principal
+      - principal -[advcl]-> hacer; hacer -[obj|obl]-> duracion; principal -[mark]-> que; hacer << duracion;
+        duracion << que; que << principal
+      - hacer -[obj|obl]-> duracion; hacer -[ccomp|advcl]-> principal; principal -[mark]-> que; hacer
+        << duracion; duracion << que; que << principal
     hacer: <VERB, lemma=hacer>
     duracion: <NOUN|NUM>
     que: que
@@ -462,7 +471,8 @@ concept_sets:
   skill:
     type: construction
     name: Relacionar una experiencia anterior con el presente
-    description: Emplear haber en presente con participio si la experiencia o situación anterior conserva vigencia en el periodo pertinente.
+    description: Emplear haber en presente con participio si la experiencia o situación anterior conserva
+      vigencia en el periodo pertinente.
   concepts:
   - id: perfecto-vigencia
     text: Pretérito perfecto · haber + participio
@@ -483,7 +493,8 @@ concept_sets:
   skill:
     type: construction
     name: Indicar una acción anterior a otra en pasado
-    description: Emplear había y otras formas del imperfecto de haber con participio para situar un hecho antes del momento pasado de referencia.
+    description: Emplear había y otras formas del imperfecto de haber con participio para situar un hecho
+      antes del momento pasado de referencia.
   concepts:
   - id: pluscuamperfecto-anterior
     text: Pluscuamperfecto · haber + participio
@@ -583,7 +594,8 @@ concept_sets:
   skill:
     type: construction
     name: Identificar qué se compra o se paga
-    description: Expresar el objeto que se compra o paga en una frase, sin la preposición a cuando se trata de una cosa.
+    description: Expresar el objeto que se compra o paga en una frase, sin la preposición a cuando se
+      trata de una cosa.
   concepts:
   - id: compra-objeto
     text: <comprar o pagar> <objeto>
@@ -619,7 +631,8 @@ concept_sets:
     text: a las <número>
     sense: Indica la hora señalada por un número distinto de uno
     pattern: hora -[case]-> a; hora -[det]-> las; a << las; las << hora
-    hora: <NUM, lemma=dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuna|veintiuno|veintidós|veintitrés|veinticuatro|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24, NumType=Card>
+    hora: <NUM, lemma=dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuna|veintiuno|veintidós|veintitrés|veinticuatro|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24,
+      NumType=Card>
     a: a
     las: las
     practice:
@@ -633,7 +646,8 @@ concept_sets:
   skill:
     type: construction
     name: Anunciar una llegada o salida
-    description: Presentar la llegada o salida de una persona o vehículo y mencionar quién o qué llegó o salió.
+    description: Presentar la llegada o salida de una persona o vehículo y mencionar quién o qué llegó
+      o salió.
   concepts:
   - id: llega-sujeto-final
     text: <llegar o salir> <sujeto>
@@ -676,7 +690,8 @@ concept_sets:
   skill:
     type: construction
     name: Contar referentes plurales con un cardinal
-    description: Expresar la cantidad exacta de referentes haciendo que el nombre esté en plural después de un cardinal mayor que uno.
+    description: Expresar la cantidad exacta de referentes haciendo que el nombre esté en plural después
+      de un cardinal mayor que uno.
   concepts:
   - id: cardinal-nombre-plural
     text: <cardinal mayor que uno> <sustantivo plural>
@@ -701,7 +716,8 @@ concept_sets:
     text: me <verbo de rutina>
     sense: Describe una acción cotidiana que realiza quien habla
     construction: es-mx.pronominal-verb
-    verbo: <VERB, lemma=levantar|bañar|despertar|vestir, Person=1, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
+    verbo: <VERB, lemma=levantar|bañar|despertar|vestir, Person=1, Number=Sing, Tense=Pres, Mood=Ind,
+      VerbForm=Fin>
     clitico: me
   - id: rutina-pronominal-te
     text: te <verbo de rutina>
@@ -711,7 +727,8 @@ concept_sets:
     clitico: te
   - id: rutina-pronominal-se
     text: se <verbo de rutina>
-    sense: Describe una acción cotidiana que realiza la tercera persona singular o la persona tratada de usted
+    sense: Describe una acción cotidiana que realiza la tercera persona singular o la persona tratada
+      de usted
     construction: es-mx.pronominal-verb
     verbo: <VERB, lemma=levantar|bañar, Person=3, Number=Sing, Tense=Pres, Mood=Ind, VerbForm=Fin>
     clitico: se
@@ -799,15 +816,18 @@ concept_sets:
     decomposition: <evento> [[es](concept:ser)](concept:es-presente) en <lugar>
     pattern:
       any_of:
-      - lugar -[nsubj]-> evento; lugar -[cop]-> verbo; lugar -[case]-> prep; evento << verbo; verbo << prep; prep << lugar
-      - verbo -[nsubj]-> evento; verbo -[obl]-> lugar; lugar -[case]-> prep; evento << verbo; verbo << prep; prep << lugar
+      - lugar -[nsubj]-> evento; lugar -[cop]-> verbo; lugar -[case]-> prep; evento << verbo; verbo <<
+        prep; prep << lugar
+      - verbo -[nsubj]-> evento; verbo -[obl]-> lugar; lugar -[case]-> prep; evento << verbo; verbo <<
+        prep; prep << lugar
     practice:
     - verbo
     - prep
     slots:
       evento: evento
       lugar: lugar
-    evento: <NOUN, lemma=cita|reunión|clase|fiesta|concierto|junta|curso|examen|entrevista|actividad|evento|partido|taller|conferencia|ceremonia|boda|desfile|presentación, Number=Sing>
+    evento: <NOUN, lemma=cita|reunión|clase|fiesta|concierto|junta|curso|examen|entrevista|actividad|evento|partido|taller|conferencia|ceremonia|boda|desfile|presentación,
+      Number=Sing>
     verbo: es
     prep: en
     lugar: <NOUN, lemma=clínica|hospital|sala|escuela|biblioteca|oficina|parque|universidad|cine|restaurante|mercado|casa|teatro|museo|cafetería|centro|hotel|estación|salón|plaza|jardín|iglesia|playa|estadio>
