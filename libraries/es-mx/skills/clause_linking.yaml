@@ -96,7 +96,8 @@ concept_sets:
     description: Plantear condiciones posibles y decir qué sucede o qué hará alguien si se cumplen.
   concepts:
   - id: si-condicion-abierta
-    text: si <oración en indicativo>
+    text: Condición abierta · si + indicativo
+    display_text: si <oración en indicativo>
     sense: Plantea una condición posible o abierta
     pattern:
       any_of:
@@ -120,8 +121,8 @@ concept_sets:
     description: Transmitir el contenido de un enunciado o pregunta sin citar sus palabras exactas.
   concepts:
   - id: decir-que-reporte
-    text: decir que <oración>
-    decomposition: '[decir](concept:decir) que <oración>'
+    text: Reporte · decir que + oración
+    display_text: decir que <oración>
     sense: Refiere lo que alguien dijo, explicó o señaló
     pattern: verbo -[ccomp]-> dicho; dicho -[mark]-> enlace; enlace << dicho
     verbo: <VERB, lemma=decir|explicar|comentar|contar|avisar>
@@ -412,20 +413,26 @@ concept_sets:
     text: Fecha de evento · ser + día de la semana
     display_text: <evento> ser <día de la semana>
     sense: Dice en qué día de la semana se celebra, ocurre o se programa un evento ya nombrado
-    pattern: dia -[nsubj]-> evento; dia -[cop]-> copula; dia -[det]-> articulo; evento << copula; copula
-      << dia
-    evento: <NOUN, lemma=fiesta|cita|reunión|clase|evento|concierto|función|paseo|visita|junta|entrevista>
+    pattern:
+      any_of:
+      - dia -[nsubj]-> evento; dia -[cop]-> copula; dia -[det]-> articulo; evento << copula; copula <<
+        dia
+      - dia -[nsubj]-> evento_lit; dia -[cop]-> copula; dia -[det]-> articulo; evento_lit << copula; copula
+        << dia; ! dia -[nsubj]-> <NOUN, noun_class=event>
+    evento: <NOUN, noun_class=event>
     dia: <NOUN|PROPN, lemma=lunes|martes|miércoles|jueves|viernes|sábado|domingo>
     copula: <VERB|AUX, lemma=ser, VerbForm=Fin>
     articulo: el
     practice:
     - evento
+    - evento_lit
     - copula
     - articulo
     - dia
     slots:
       evento: evento
       día de la semana: dia
+    evento_lit: <NOUN, lemma=fiesta|cita|reunión|clase|evento|concierto|función|paseo|visita|junta|entrevista>
 - name: Introducir el contenido de un verbo con que
   kind: skill
   skill:
