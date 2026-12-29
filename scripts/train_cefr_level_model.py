@@ -23,6 +23,7 @@ Prerequisites:
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import random
@@ -50,6 +51,12 @@ SPANISH_SNAPSHOT_REVISIONS = {
     "hablacultura.json": "14738d1699a01bca7c4a70120268c5554fa74d32",
     "caes-es.json": "b2519a72c4fe14a51c10cc7a25f1f3f84842771a",
 }
+RUSSIAN_CEFR_SHORT_URL = (
+    "https://raw.githubusercontent.com/Digital-Pushkin-Lab/RU-CEFR-Short/"
+    "d3db59bbf168d24e33f8d5405e335db8b994aa43/ru_cefr_short.csv"
+)
+RUSSIAN_BAND_TARGET = 200
+RUSSIAN_LEVEL_MAP = {"1": "A1", "2": "A2", "3": "B1", "4": "B2", "5": "C1", "6": "C2"}
 SPANISH_TRAIN_SOURCES = frozenset({"kwiziq", "caes"})
 SPANISH_BAND_TARGET = 90
 SPANISH_KWIZIQ_BAND_CAP = 60
@@ -118,6 +125,13 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
         "files": ["kwiziq-es.json", "caes-es.json", "hablacultura.json"],
         "track": "es-mx",
     },
+    "ru": {
+        "stanza_lang": "ru",
+        "n_classes": 4,
+        "max_sents": 25,
+        "files": ["ru_cefr_short.csv"],
+        "track": "ru",
+    },
 }
 DEFAULT_LANGUAGES = list(LANG_CONFIG.keys())
 
@@ -132,11 +146,22 @@ def download_datasets(data_dir: Path, languages: list[str], *, force: bool = Fal
                 needed_files.append(fname)
 
     for fname in needed_files:
-        repo, remote_name = UNIVERSAL_CEFR_SOURCES[fname]
         dest = data_dir / fname
         if dest.exists() and not force:
             print(f"  [skip] {dest} already exists (use --force to re-download)")
             continue
+        if fname == "ru_cefr_short.csv":
+            print(f"  Downloading Digital-Pushkin-Lab/RU-CEFR-Short -> {dest.name} ...")
+            req = urllib.request.Request(RUSSIAN_CEFR_SHORT_URL, headers={"User-Agent": "openl2-cefr-trainer/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                payload = resp.read()
+            dest.write_bytes(payload)
+            with dest.open(encoding="utf-8") as handle:
+                rows = list(csv.DictReader(handle))
+            lvls = Counter(RUSSIAN_LEVEL_MAP.get(row.get("textbook-assigned cefr level", ""), "?") for row in rows)
+            print(f"    Saved {len(rows)} fragments ({len(payload) / 1024:.1f} KB) | levels={dict(sorted(lvls.items()))}")
+            continue
+        repo, remote_name = UNIVERSAL_CEFR_SOURCES[fname]
         revision = SPANISH_SNAPSHOT_REVISIONS.get(fname, "main")
         url = f"https://huggingface.co/datasets/{repo}/resolve/{revision}/{remote_name}"
         print(f"  Downloading {repo} -> {dest.name} ...")
@@ -336,6 +361,39 @@ def _sample_passages(lang: str, data_dir: Path, *, seed: int = 42) -> list[tuple
 
     elif lang == "es":
         return _spanish_reference_passages(data_dir, seed=seed)
+
+    elif lang == "ru":
+        csv_path = data_dir / "ru_cefr_short.csv"
+        if not csv_path.exists():
+            raise FileNotFoundError(
+                f"Missing Russian RU-CEFR-Short dataset {csv_path}. Run with --download --languages ru first."
+            )
+        by_lvl: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+        seen_texts: set[str] = set()
+        with csv_path.open(encoding="utf-8") as handle:
+            for index, row in enumerate(csv.DictReader(handle)):
+                lvl = RUSSIAN_LEVEL_MAP.get((row.get("textbook-assigned cefr level") or "").strip())
+                raw_text = re.sub(r"\s+", " ", (row.get("fragment") or "")).strip()
+                if lvl not in ("A1", "A2", "B1", "B2", "C1") or not raw_text:
+                    continue
+                if re.search(r"\b\d+:\d{2}\b", raw_text):
+                    continue
+                norm = raw_text.casefold()
+                if norm in seen_texts:
+                    continue
+                if not _is_clean_passage(raw_text, min_sents=2, min_words=15, max_words_per_sent=30.0):
+                    continue
+                seen_texts.add(norm)
+                by_lvl[lvl].append((f"ru_short:{index}", {"text": raw_text, "cefr_level": lvl}))
+        for band in ("A1", "A2", "B1"):
+            pool = by_lvl[band]
+            chosen = pool if len(pool) <= RUSSIAN_BAND_TARGET else rng.sample(pool, RUSSIAN_BAND_TARGET)
+            sample.extend((band, idx, r) for idx, r in chosen)
+        half = RUSSIAN_BAND_TARGET // 2
+        for sub, quota in (("B2", half), ("C1", RUSSIAN_BAND_TARGET - half)):
+            pool = by_lvl[sub]
+            chosen = pool if len(pool) <= quota else rng.sample(pool, quota)
+            sample.extend(("B2+", idx, r) for idx, r in chosen)
     else:
         raise ValueError(f"Unsupported language: {lang}")
 
@@ -402,7 +460,7 @@ def extract_features(
         flat_sents: list[str] = []
         for band, idx, row in sample:
             text = row.get("text") or ""
-            sents = split_text_into_sentences(text)[: cfg["max_sents"]] if lang == "es" else _split_sentences(text, max_sents=cfg["max_sents"])
+            sents = split_text_into_sentences(text)[: cfg["max_sents"]] if lang in ("es", "ru") else _split_sentences(text, max_sents=cfg["max_sents"])
             if not sents:
                 continue
             start_i = len(flat_sents)
@@ -413,7 +471,7 @@ def extract_features(
 
         print(f"  Running Stanza ({cfg['stanza_lang']}) on {len(flat_sents)} sentences ({len(passage_spans)} passages)...")
         all_stats = []
-        batch_size = 512 if lang == "es" else len(flat_sents) or 1
+        batch_size = 512 if lang in ("es", "ru") else len(flat_sents) or 1
         for offset in range(0, len(flat_sents), batch_size):
             batch = flat_sents[offset : offset + batch_size]
             invalid: set[int] = set()
@@ -421,10 +479,10 @@ def extract_features(
             valid_stats = iter(_extract_sentence_stats(
                 analyses, inventory=inv, graph=graph, position_map=pos_map, base_lang=lang,
                 zipf_fn=zipf_frequency, scale=course_scale, top_level=top_ctx.level,
-                legacy_coverage=lang != "es",
+                legacy_coverage=lang not in ("es", "ru"),
             ))
             all_stats.extend(None if index in invalid else next(valid_stats) for index in range(len(batch)))
-            if lang == "es":
+            if lang in ("es", "ru"):
                 print(f"    {len(all_stats)}/{len(flat_sents)} sentences", flush=True)
 
         records: list[dict[str, Any]] = []
@@ -744,6 +802,8 @@ def train_models(
         n_cls = int(LANG_CONFIG[lang]["n_classes"])
         y = np.array([BAND_TO_IDX[r["band"]] for r in recs], dtype=int)
         entry: dict[str, Any] = {"n_classes": n_cls}
+        if lang == "ru":
+            entry["feature_coverage"] = "explicit_anchors"
         for variant, fset in (("core", FEATURES_CORE), ("zipf", FEATURES_ZIPF)):
             X = np.array([[r["features"][f] for f in fset] for r in recs], dtype=float)
             entry[variant] = _fit_weights(X, y, n_cls, lam=lam, lr=lr, steps=steps)

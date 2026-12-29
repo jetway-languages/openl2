@@ -866,3 +866,99 @@ def test_korean_topik_weights_score_on_topik_scale():
     assert easy[0] < hard[0]
     assert easy[1] in {"TOPIK 1", "TOPIK 2"}
     assert hard[1] in {"TOPIK 3", "TOPIK 4"}
+
+
+def test_russian_cefr_weights_and_listening_gate():
+    bundle = load_level_weights()
+    ru = bundle["per_lang"]["ru"]
+    assert ru["n_classes"] == 4
+    assert ru["feature_coverage"] == "explicit_anchors"
+    assert set(ru["core"]) == {"mean", "std", "W", "b"}
+    assert set(ru["zipf"]) == {"mean", "std", "W", "b"}
+
+    easy = _score_features(
+        "ru",
+        {
+            "oov_non_propn": 0.05,
+            "lex_0_20_pct": 0.85,
+            "lex_pos_mean": 10.0,
+            "lex_pos_p90": 18.0,
+            "skill_pos_mean": 10.0,
+            "skill_pos_p90": 18.0,
+            "tok_per_sent": 6.0,
+            "subord_per_sent": 0.0,
+            "avg_word_len": 4.5,
+            "mean_content_zipf": 5.5,
+            "p10_content_zipf": 4.5,
+        },
+        variant="zipf",
+        weights_bundle=bundle,
+        scale=DEFAULT_SCALES["cefr"],
+    )
+    hard = _score_features(
+        "ru",
+        {
+            "oov_non_propn": 0.55,
+            "lex_0_20_pct": 0.15,
+            "lex_pos_mean": 50.0,
+            "lex_pos_p90": 60.0,
+            "skill_pos_mean": 48.0,
+            "skill_pos_p90": 58.0,
+            "tok_per_sent": 18.0,
+            "subord_per_sent": 1.8,
+            "avg_word_len": 7.5,
+            "mean_content_zipf": 3.8,
+            "p10_content_zipf": 2.2,
+            "oov_low_freq_pct": 0.35,
+        },
+        variant="zipf",
+        weights_bundle=bundle,
+        scale=DEFAULT_SCALES["cefr"],
+    )
+    assert easy[0] < hard[0]
+    assert easy[1] in {"A1", "A2"}
+    assert hard[1] in {"B1", "B2", "B2+", "C1", "C2"}
+
+    inventory = CourseInventoryAuthoringSource.model_validate(
+        {
+            "course": "cefr",
+            "language": "ru",
+            "concept_sets": [
+                {
+                    "name": "A1 Basics",
+                    "kind": "lexical",
+                    "level": "a1",
+                    "concepts": [
+                        {"id": "ya", "text": "я", "sense": "speaker", "pos": "pronoun"},
+                        {"id": "dom", "text": "дом", "sense": "home", "pos": "noun"},
+                    ],
+                },
+            ],
+        }
+    ).compile()
+    sent = _ud_sentence(
+        "Я дома",
+        [
+            ("Я", "я", "PRON", {"Case": "Nom"}, "nsubj", 1),
+            ("дома", "дом", "NOUN", {"Case": "Loc"}, "root", 1),
+        ],
+    )
+    cues = [
+        TranscriptCue(start=i * 4.0, duration=4.0, text="Сегодня утром мы идём на работу в центр города")
+        for i in range(4)
+    ]
+    prof = profile_analyses_difficulty(
+        [sent],
+        inventory=inventory,
+        graph=ProviderGraph(inventory, "a1"),
+        position_map={"concept:ya": 2.0, "concept:dom": 4.0},
+        language="ru",
+        cues=cues,
+        use_wordfreq=False,
+    )
+    assert prof.status == "scored"
+    assert prof.listening is not None
+    assert prof.listening.timing_reliable is True
+    assert prof.listening.active_wpm is not None
+    assert prof.listening.speech_rate_band is None
+    assert prof.listening.listening_score is None
