@@ -16,7 +16,25 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from .io import load_yaml
-from .libraries import library_concept_files, load_library_manifest, parse_library_spec, validate_library
+from .libraries import (
+    LIBRARY_CONSTRUCTIONS_FILENAME,
+    ConstructionTemplate,
+    LibraryManifest,
+    init_library,
+    library_concept_files,
+    load_library_manifest,
+    parse_library_spec,
+    validate_library,
+)
+
+
+class CreateLibraryOp(BaseModel):
+    """Scaffold a new library with its initial reusable construction templates."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    manifest: LibraryManifest
+    constructions: tuple[ConstructionTemplate, ...] = ()
 
 
 class RenameLibraryConceptOp(BaseModel):
@@ -212,6 +230,31 @@ def _find_references_in_dir(directory: Path, concept_ids: set[str]) -> list[Path
 
 class LibraryWorkspace:
     """Coordinate typed refactors across a shared language library and all dependent courses."""
+
+    @classmethod
+    def create(cls, library_dir: Path, courses_root: Path, op: CreateLibraryOp) -> LibraryWorkspace:
+        if library_dir.exists() and any(library_dir.iterdir()):
+            raise FileExistsError(f"Non-empty library directory: {library_dir}")
+        if len({template.id for template in op.constructions}) != len(op.constructions):
+            raise ValueError("Duplicate construction id")
+        manifest = op.manifest
+        if manifest.closure_baseline_edges:
+            raise ValueError("A new library cannot have baseline edges")
+        init_library(
+            library_dir,
+            language=manifest.language,
+            version=manifest.version,
+            analyzer_provider=manifest.analyzer.provider,
+            analyzer_model=manifest.analyzer.model,
+            description=manifest.description,
+            lexical_features=manifest.lexical_features,
+        )
+        if op.constructions:
+            _dump_yaml(
+                library_dir / LIBRARY_CONSTRUCTIONS_FILENAME,
+                op.model_dump(mode="json", include={"constructions"}, exclude_defaults=True),
+            )
+        return cls(library_dir, courses_root)
 
     def __init__(self, library_dir: Path, courses_root: Path) -> None:
         self.library_dir = Path(library_dir).resolve()

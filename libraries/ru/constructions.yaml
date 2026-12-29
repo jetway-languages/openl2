@@ -1,0 +1,56 @@
+constructions:
+- id: ru.case
+  params:
+  - prep
+  - noun
+  pattern: noun -[case]-> prep; prep << noun
+  practice:
+  - prep
+  - noun
+  slots:
+    noun: noun
+- id: ru.modal
+  params:
+  - modal
+  - action
+  pattern: modal -[xcomp|csubj]-> action; modal << action
+  practice:
+  - modal
+  slots:
+    action: action
+- id: ru.subject
+  params:
+  - subject
+  - verb
+  pattern: verb -[nsubj]-> subject; subject << verb
+  practice:
+  - verb
+  slots:
+    subject: subject
+- id: ru.agreement
+  params:
+  - adj
+  - noun
+  pattern: noun -[amod]-> adj; adj << noun; adj.Gender == noun.Gender; adj.Case == noun.Case
+  practice:
+  - adj
+  slots:
+    noun: noun
+- id: ru.object
+  params:
+  - verb
+  - noun
+  pattern: verb -[obj]-> noun; ! noun -[case]-> _
+  practice:
+  - noun
+  slots:
+    verb: verb
+- id: ru.link
+  params:
+  - link
+  - predicate
+  pattern: predicate -[mark]-> link; link << predicate
+  practice:
+  - link
+  slots:
+    predicate: predicate

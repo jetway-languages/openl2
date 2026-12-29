@@ -1,0 +1,246 @@
+concept_sets:
+- name: Согласовывать прилагательное с существительным в именительном падеже
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать прилагательное с существительным в именительном падеже
+  concepts:
+  - id: masc
+    text: <прилагательное> <существительное мужского рода>
+    sense: мужской род единственного числа
+    construction: ru.agreement
+    examples:
+      matches:
+      - Это новый дом.
+      near_misses:
+      - Это новая школа.
+    adj: <ADJ, Gender=Masc, Case=Nom, Number=Sing>
+    noun: <NOUN, Case=Nom, Number=Sing>
+  - id: fem
+    text: <прилагательное> <существительное женского рода>
+    sense: женский род единственного числа
+    construction: ru.agreement
+    examples:
+      matches:
+      - Это новая школа.
+      near_misses:
+      - Это новое окно.
+    adj: <ADJ, Gender=Fem, Case=Nom, Number=Sing>
+    noun: <NOUN, Case=Nom, Number=Sing>
+  - id: neut
+    text: <прилагательное> <существительное среднего рода>
+    sense: средний род единственного числа
+    construction: ru.agreement
+    examples:
+      matches:
+      - Это новое окно.
+      near_misses:
+      - Это новый дом.
+    adj: <ADJ, Gender=Neut, Case=Nom, Number=Sing>
+    noun: <NOUN, Case=Nom, Number=Sing>
+- name: Ставить прямое дополнение в винительный падеж
+  kind: skill
+  skill:
+    type: morphology
+    name: Ставить прямое дополнение в винительный падеж
+  concepts:
+  - id: animate
+    text: <глагол> <одушевлённое дополнение>
+    sense: винительный падеж при обозначении живого существа
+    construction: ru.object
+    examples:
+      matches:
+      - Я вижу брата.
+      - Она ждёт врача.
+      near_misses:
+      - Я вижу дом.
+    verb: <VERB>
+    noun: <NOUN, Case=Acc, Animacy=Anim>
+  - id: inanimate
+    text: <глагол> <неодушевлённое дополнение>
+    sense: винительный падеж при обозначении предмета
+    construction: ru.object
+    examples:
+      matches:
+      - Я вижу дом.
+      - Я читаю книгу.
+      near_misses:
+      - Я вижу брата.
+    verb: <VERB>
+    noun: <NOUN, Case=Acc, Animacy=Inan>
+- name: Согласовывать глагол настоящего времени с подлежащим
+  kind: skill
+  skill:
+    type: morphology
+    name: Согласовывать глагол настоящего времени с подлежащим
+  concepts:
+  - id: present-i
+    text: я <глагол в первом лице>
+    sense: первое лицо единственного числа
+    construction: ru.subject
+    examples:
+      matches:
+      - Я читаю книгу.
+      near_misses:
+      - Мы читаем книгу.
+    subject: <PRON, surface=я>
+    verb: <VERB, Tense=Pres, Person=1, Number=Sing>
+  - id: present-you
+    text: вы <глагол во втором лице>
+    sense: второе лицо множественного числа и вежливая форма
+    construction: ru.subject
+    examples:
+      matches:
+      - Вы читаете книгу?
+      near_misses:
+      - Я читаю книгу.
+    subject: <PRON, surface=вы>
+    verb: <VERB, Tense=Pres, Person=2, Number=Plur>
+  - id: present-third
+    text: <подлежащее> <глагол в третьем лице>
+    sense: третье лицо единственного числа
+    construction: ru.subject
+    examples:
+      matches:
+      - Она читает книгу.
+      near_misses:
+      - Они читают книгу.
+    subject: <PRON|NOUN|PROPN>
+    verb: <VERB, Tense=Pres, Person=3, Number=Sing>
+  - id: present-we
+    text: мы <глагол в первом лице>
+    sense: первое лицо множественного числа
+    construction: ru.subject
+    examples:
+      matches:
+      - Мы работаем.
+      near_misses:
+      - Я работаю.
+    subject: <PRON, surface=мы>
+    verb: <VERB, Tense=Pres, Person=1, Number=Plur>
+- name: Различать процесс и результат в прошлом
+  kind: skill
+  skill:
+    type: morphology
+    name: Различать процесс и результат в прошлом
+  concepts:
+  - id: past-ipf
+    text: <глагол несовершенного вида в прошедшем времени>
+    sense: процесс, повторение или факт действия
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Вчера я читал книгу.
+      - Она писала письмо.
+      near_misses:
+      - Она написала письмо.
+    v: <VERB, Tense=Past, VerbForm=Fin, Aspect=Imp>
+  - id: past-pf
+    text: <глагол совершенного вида в прошедшем времени>
+    sense: завершённое действие в прошлом
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Она написала письмо.
+      - Он прочитал книгу.
+      near_misses:
+      - Он читал книгу.
+    v: <VERB, Tense=Past, VerbForm=Fin, Aspect=Perf>
+- name: Выбирать простое или составное будущее
+  kind: skill
+  skill:
+    type: morphology
+    name: Выбирать простое или составное будущее
+  concepts:
+  - id: future-ipf
+    text: быть <инфинитив несовершенного вида>
+    sense: будущее действие как процесс
+    pattern: v -[aux]-> a; a << v
+    practice:
+    - a
+    - v
+    examples:
+      matches:
+      - Я буду читать книгу.
+      near_misses:
+      - Я прочитаю книгу.
+    a: <AUX|VERB, lemma=быть, surface=буду|будешь|будет|будем|будете|будут>
+    v: <VERB, VerbForm=Inf, Aspect=Imp>
+  - id: future-pf
+    text: <глагол совершенного вида в будущем времени>
+    sense: результат в будущем
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Я прочитаю книгу.
+      near_misses:
+      - Я буду читать книгу.
+    v: <VERB, Tense=Fut, Aspect=Perf, VerbForm=Fin>
+- name: Выбирать форму возвратного глагола в настоящем времени
+  kind: skill
+  skill:
+    type: morphology
+    name: Выбирать форму возвратного глагола в настоящем времени
+  concepts:
+  - id: reflex-sya
+    text: <глагол на -ся>
+    sense: постфикс после согласного в настоящем времени
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Она учится в школе.
+      near_misses:
+      - Я учусь в школе.
+    v: <VERB, Tense=Pres, form_ends=ся>
+  - id: reflex-soft
+    text: <глагол на -сь>
+    sense: постфикс после гласного в настоящем времени
+    pattern: v
+    practice:
+    - v
+    examples:
+      matches:
+      - Я учусь в школе.
+      near_misses:
+      - Она учится в школе.
+    v: <VERB, Tense=Pres, form_ends=сь>
+- name: Сравнивать признаки
+  kind: skill
+  skill:
+    type: morphology
+    name: Сравнивать признаки
+  concepts:
+  - id: compare
+    text: <простая сравнительная степень>
+    sense: сравнение с помощью одного слова
+    pattern: a
+    practice:
+    - a
+    examples:
+      matches:
+      - Здесь теплее.
+      near_misses:
+      - Здесь тепло.
+    a: <ADJ|ADV, Degree=Cmp>
+  - id: more
+    text: более <прилагательное>
+    sense: составная сравнительная степень
+    pattern: a -[advmod]-> m; m << a
+    practice:
+    - m
+    - a
+    examples:
+      matches:
+      - Это более удобный вариант.
+      near_misses:
+      - Это удобный вариант.
+    a: <ADJ>
+    m: <ADV, surface=более>

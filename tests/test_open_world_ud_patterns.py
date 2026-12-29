@@ -2936,3 +2936,22 @@ def test_japanese_polite_stem_matches_only_the_verb_immediately_before_masu():
         ("閉じ", "閉じる", "VERB", {}, "root", 0),
         ("ます", "ます", "AUX", {}, "aux", 0),
     ])) == {"ja-ichidan-masu"}
+
+
+def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
+    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    inventory = source.compile()
+    for obj, lemma, animacy, expected in [
+        ("скрипача", "скрипач", "Anim", "animate"),
+        ("скрипку", "скрипка", "Inan", "inanimate"),
+    ]:
+        analysis = _ud_sentence(f"Вижу {obj} в павильоне", [
+            ("Вижу", "видеть", "VERB", {}, "root", 0),
+            (obj, lemma, "NOUN", {"Case": "Acc", "Animacy": animacy}, "obj", 0),
+            ("в", "в", "ADP", {}, "case", 3),
+            ("павильоне", "павильон", "NOUN", {"Case": "Loc"}, "obl", 0),
+        ])
+        matches = analyze_passage(inventory, analysis).matched_skills
+        assert sorted(m.concept_ref.rsplit(".", 1)[-1] for m in matches) == sorted([expected, "inside"])
+        spans = [(min(b.start for b in m.bindings), max(b.end for b in m.bindings)) for m in matches]
+        assert len(set(spans)) == len(spans)
