@@ -1,0 +1,127 @@
+task: cefr.a2.ru.delivery
+outcome: Change a delivery after hearing the arrival time.
+level_outcome_refs:
+- home
+lessons:
+- type: core
+  title: Вы везёте мой заказ?
+  concepts:
+  - lex-zakaz
+  - lex-perenesti-v
+  - lex-dostavka
+  - lex-vecher
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-zakaz
+    id: E01
+    explanation: Заказ is an order. Везёте asks whether the courier is bringing it by vehicle.
+    text: Вы везёте мой заказ?
+    annotated_text: '[Вы](concept:polite) везёте [мой](concept:lex-moj) [заказ](concept:lex-zakaz)?'
+  - type: presentation
+    presentation_concepts:
+    - lex-perenesti-v
+    - lex-dostavka
+    - lex-vecher
+    id: E02
+    explanation: Перенести means reschedule. Доставка means delivery. На вечер gives the new time, the evening.
+    text: Можно перенести доставку на вечер?
+    annotated_text: '[Можно](concept:lex-mozhno) [перенести](concept:lex-perenesti-v) [доставку](concept:lex-dostavka) на [вечер](concept:lex-vecher)?'
+  - type: utterance
+    id: E03
+    text: У меня вопрос про заказ.
+    annotated_text: У меня вопрос про [заказ](concept:lex-zakaz).
+  - type: utterance
+    id: E04
+    text: Давайте перенесём доставку на завтра.
+    annotated_text: Давайте [перенесём](concept:lex-perenesti-v) [доставку](concept:lex-dostavka) на [завтра](concept:lex-zavtra).
+- type: role_play
+  modalities:
+  - listening_speaking
+  role_play:
+    title: У курьера
+    setting: You are away until six. Ask for a later delivery or agree on a pickup.
+    character_name: Алексей
+    character_role: courier
+    partner_instructions: Plan to arrive at four. Offer an evening delivery at seven if necessary.
+    opening_question: Здравствуйте, это курьер.
+    annotated_text: Здравствуйте, [это](concept:lex-eto) курьер.
+    goals:
+    - Identify the order
+    - Ask for a later time
+    - Accept a workable time
+    example_scenario:
+      title: У курьера
+      setting: You are away until six. Ask for a later delivery or agree on a pickup.
+      turns:
+      - role: interlocutor
+        text: Здравствуйте, это курьер.
+        annotated_text: Здравствуйте, [это](concept:lex-eto) курьер.
+        concept_occurrences: []
+      - role: learner
+        expect: Вы везёте мой заказ?
+        expect_annotated_text: '[Вы](concept:polite) везёте [мой](concept:lex-moj) [заказ](concept:lex-zakaz)?'
+        concept_occurrences: []
+        achieved_goals:
+        - Identify the order
+      - role: interlocutor
+        text: Да, буду в четыре.
+        annotated_text: '[Да](concept:lex-da), буду в [четыре](concept:lex-chetyre).'
+        concept_occurrences: []
+      - role: learner
+        expect: Можно перенести доставку на вечер? До шести я на работе.
+        expect_annotated_text: '[Можно](concept:lex-mozhno) [перенести](concept:lex-perenesti-v) [доставку](concept:lex-dostavka) на [вечер](concept:lex-vecher)? До [шести](concept:lex-shest) [я](concept:speaker) на работе.'
+        concept_occurrences: []
+        achieved_goals:
+        - Ask for a later time
+      - role: interlocutor
+        text: Тогда в семь?
+        annotated_text: Тогда в [семь](concept:lex-sem)?
+        concept_occurrences: []
+      - role: learner
+        expect: Да, в семь я дома.
+        expect_annotated_text: '[Да](concept:lex-da), в [семь](concept:lex-sem) [я](concept:speaker) дома.'
+        concept_occurrences: []
+        achieved_goals:
+        - Accept a workable time
+- type: listening
+  name: delivery-listening
+  title: Доставка заказа
+  introduction: Listen to the call between a customer and a courier.
+  speakers:
+  - id: a
+    name: Анна
+    voice_gender: female
+  - id: b
+    name: Олег
+    voice_gender: male
+  cues:
+  - id: c0
+    speaker: a
+    text: Вы уже у дома?
+    annotated_text: '[Вы](concept:polite) [уже](concept:lex-uzhe) у дома?'
+    transcribe: false
+  - id: c1
+    speaker: b
+    text: Да, я у второго подъезда.
+    annotated_text: '[Да](concept:lex-da), [я](concept:speaker) у [второго](concept:lex-vtoroj) [подъезда](concept:lex-podezd).'
+    transcribe: false
+  - id: c2
+    speaker: a
+    text: У нас третий подъезд. Код двери — два ноль пять.
+    annotated_text: У нас [третий](concept:lex-tretij) [подъезд](concept:lex-podezd). [Код](concept:lex-kod) [двери](concept:lex-dver) — [два](concept:lex-dva) [ноль](concept:lex-nol) [пять](concept:lex-pyat).
+    transcribe: false
+  - id: c3
+    speaker: b
+    text: Спасибо, сейчас подойду.
+    annotated_text: Спасибо, [сейчас](concept:lex-sejchas) подойду.
+    transcribe: false
+  comprehension_questions:
+  - question_language: instruction
+    response_language: instruction
+    question: Which entrance should the courier use?
+    reference_answer: The third.
+  - question_language: instruction
+    response_language: instruction
+    question: What is the door code?
+    reference_answer: '205.'

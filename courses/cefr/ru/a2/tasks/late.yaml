@@ -1,0 +1,84 @@
+task: cefr.a2.ru.late
+outcome: Decide what to do after missing a train.
+level_outcome_refs:
+- travel
+lessons:
+- type: core
+  title: Я опоздал на последний поезд.
+  concepts:
+  - lex-opozdat-v
+  - lex-poslednij
+  - lex-sleduyushchij
+  exercises:
+  - type: presentation
+    presentation_concepts:
+    - lex-opozdat-v
+    - lex-poslednij
+    id: E01
+    explanation: Опоздать на means miss a departure by arriving late. Последний means last. A woman says опоздала.
+    text: Я опоздал на последний поезд.
+    annotated_text: '[Я](concept:speaker) [опоздал](concept:lex-opozdat-v) на [последний](concept:lex-poslednij) [поезд](concept:lex-poezd).'
+  - type: presentation
+    presentation_concepts:
+    - lex-sleduyushchij
+    id: E02
+    explanation: Следующий means next in the sequence. Its ending agrees with поезд.
+    text: Когда следующий поезд?
+    annotated_text: '[Когда](concept:lex-kogda) [следующий](concept:lex-sleduyushchij) [поезд](concept:lex-poezd)?'
+  - type: utterance
+    id: E03
+    text: Мы опоздали на поезд.
+    annotated_text: '[Мы](concept:we) [опоздали](concept:lex-opozdat-v) на [поезд](concept:lex-poezd).'
+  - type: utterance
+    id: E04
+    text: Есть билет на следующий поезд?
+    annotated_text: Есть [билет](concept:lex-bilet) на [следующий](concept:lex-sleduyushchij) [поезд](concept:lex-poezd)?
+- type: role_play
+  modalities:
+  - listening_speaking
+  role_play:
+    title: Последний поезд
+    setting: You missed a departure. Ask whether another train runs today and arrange a fallback.
+    character_name: Иван
+    character_role: ticket clerk
+    partner_instructions: The last train has left. Offer an early departure tomorrow.
+    opening_question: Что случилось?
+    annotated_text: Что случилось?
+    goals:
+    - Explain the delay
+    - Ask about tomorrow
+    - Choose a departure
+    example_scenario:
+      title: Последний поезд
+      setting: You missed a departure. Ask whether another train runs today and arrange a fallback.
+      turns:
+      - role: interlocutor
+        text: Что случилось?
+        annotated_text: Что случилось?
+        concept_occurrences: []
+      - role: learner
+        expect: Я опоздал на поезд. Это был последний?
+        expect_annotated_text: '[Я](concept:speaker) [опоздал](concept:lex-opozdat-v) на [поезд](concept:lex-poezd). [Это](concept:lex-eto) был [последний](concept:lex-poslednij)?'
+        concept_occurrences: []
+        achieved_goals:
+        - Explain the delay
+      - role: interlocutor
+        text: Да, сегодня больше нет поездов.
+        annotated_text: '[Да](concept:lex-da), [сегодня](concept:lex-segodnya) больше нет [поездов](concept:lex-poezd).'
+        concept_occurrences: []
+      - role: learner
+        expect: А когда следующий поезд?
+        expect_annotated_text: '[А](concept:lex-a) [когда](concept:lex-kogda) [следующий](concept:lex-sleduyushchij) [поезд](concept:lex-poezd)?'
+        concept_occurrences: []
+        achieved_goals:
+        - Ask about tomorrow
+      - role: interlocutor
+        text: Завтра в восемь.
+        annotated_text: '[Завтра](concept:lex-zavtra) в [восемь](concept:lex-vosem).'
+        concept_occurrences: []
+      - role: learner
+        expect: Тогда один билет на завтра, пожалуйста.
+        expect_annotated_text: Тогда [один](concept:lex-odin) [билет](concept:lex-bilet) на [завтра](concept:lex-zavtra), пожалуйста.
+        concept_occurrences: []
+        achieved_goals:
+        - Choose a departure
