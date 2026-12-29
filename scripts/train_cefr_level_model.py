@@ -387,11 +387,15 @@ def _sample_passages(lang: str, data_dir: Path, *, seed: int = 42) -> list[tuple
                 by_lvl[lvl].append((f"ru_short:{index}", {"text": raw_text, "cefr_level": lvl}))
         for band in ("A1", "A2", "B1"):
             pool = by_lvl[band]
+            if not pool:
+                raise ValueError(f"Missing Russian RU-CEFR-Short passages for band {band}.")
             chosen = pool if len(pool) <= RUSSIAN_BAND_TARGET else rng.sample(pool, RUSSIAN_BAND_TARGET)
             sample.extend((band, idx, r) for idx, r in chosen)
         half = RUSSIAN_BAND_TARGET // 2
         for sub, quota in (("B2", half), ("C1", RUSSIAN_BAND_TARGET - half)):
             pool = by_lvl[sub]
+            if not pool:
+                raise ValueError(f"Missing Russian RU-CEFR-Short passages for level {sub}.")
             chosen = pool if len(pool) <= quota else rng.sample(pool, quota)
             sample.extend(("B2+", idx, r) for idx, r in chosen)
     else:
@@ -738,7 +742,7 @@ def train_models(
     """Fit existing tracks with stratified CV and evaluate Spanish on separate sources."""
     datasets = {lang: _load_feature_records(data_dir, lang) for lang in languages}
 
-    cv_languages = [lang for lang in languages if lang != "es"]
+    cv_languages = [lang for lang in languages if lang not in ("es", "ru")]
     for variant, fset in (("core", FEATURES_CORE), ("zipf", FEATURES_ZIPF)):
         if cv_languages:
             print(f"\n=== 5-Fold Stratified CV ({variant}, {len(fset)} features) ===")
@@ -799,11 +803,34 @@ def train_models(
             report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
             print(f"  Wrote Spanish CV & holdout evaluation -> {report_path}")
             continue
+        if lang == "ru":
+            if {r["band"] for r in recs} != set(BANDS):
+                raise ValueError("Russian training requires passages in all four CEFR bands (A1, A2, B1, B2+).")
+            y = np.array([BAND_TO_IDX[r["band"]] for r in recs], dtype=int)
+            folds = _stratified_folds(y, k=5, seed=42)
+            entry = {"n_classes": len(BANDS), "feature_coverage": "explicit_anchors"}
+            for variant, fset in (("core", FEATURES_CORE), ("zipf", FEATURES_ZIPF)):
+                X = np.array([[r["features"][f] for f in fset] for r in recs], dtype=float)
+                oof = np.zeros((len(y), len(BANDS)))
+                for k in range(len(folds)):
+                    va = folds[k]
+                    tr = np.concatenate([folds[j] for j in range(len(folds)) if j != k])
+                    fold_weights = _fit_weights(X[tr], y[tr], len(BANDS), lam=lam, lr=lr, steps=steps)
+                    oof[va] = _predict_probabilities(X[va], fold_weights)
+                cv_metrics = _classification_metrics(y, oof, use_deployed_mapping=True)
+                cv_scores = np.round(oof @ np.array(CLASS_MIDPOINTS), 1)
+                band_means = {BANDS[c]: round(float(cv_scores[y == c].mean()), 1) for c in range(len(BANDS))}
+                print(
+                    f"  RU 5-fold CV ({variant}, N={len(recs)}): deployed_exact={cv_metrics['exact']:.1%} "
+                    f"(argmax={cv_metrics['argmax_exact']:.1%}) F1={cv_metrics['macro_f1']:.3f} "
+                    f"±1={cv_metrics['within_one_band']:.1%} ECE={cv_metrics['ece_10']:.3f} means={band_means}"
+                )
+                entry[variant] = _fit_weights(X, y, len(BANDS), lam=lam, lr=lr, steps=steps)
+            bundle["per_lang"][lang] = entry
+            continue
         n_cls = int(LANG_CONFIG[lang]["n_classes"])
         y = np.array([BAND_TO_IDX[r["band"]] for r in recs], dtype=int)
         entry: dict[str, Any] = {"n_classes": n_cls}
-        if lang == "ru":
-            entry["feature_coverage"] = "explicit_anchors"
         for variant, fset in (("core", FEATURES_CORE), ("zipf", FEATURES_ZIPF)):
             X = np.array([[r["features"][f] for f in fset] for r in recs], dtype=float)
             entry[variant] = _fit_weights(X, y, n_cls, lam=lam, lr=lr, steps=steps)
