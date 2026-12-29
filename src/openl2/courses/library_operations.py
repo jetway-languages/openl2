@@ -15,6 +15,7 @@ from typing import Annotated, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
+from .inventory_models import CourseConceptSetInput, CourseInventoryAuthoringSource, course_inventory_authoring_payload
 from .io import load_yaml
 from .libraries import (
     LIBRARY_CONSTRUCTIONS_FILENAME,
@@ -35,6 +36,17 @@ class CreateLibraryOp(BaseModel):
 
     manifest: LibraryManifest
     constructions: tuple[ConstructionTemplate, ...] = ()
+
+
+class CreateLibraryShardOp(BaseModel):
+    """Add complete Concept Sets in a new library shard without replacing existing content."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    op: Literal["create_library_shard"] = "create_library_shard"
+    section: Literal["skills", "lexicon", "expressions"]
+    name: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    concept_sets: tuple[CourseConceptSetInput, ...] = Field(min_length=1)
 
 
 class RenameLibraryConceptOp(BaseModel):
@@ -91,7 +103,7 @@ class UpdateLibraryConceptOp(BaseModel):
 
 
 LibraryOperation = Annotated[
-    RenameLibraryConceptOp | MergeLibraryConceptsOp | MoveLibrarySkillToLocalOp | UpdateLibraryConceptOp,
+    CreateLibraryShardOp | RenameLibraryConceptOp | MergeLibraryConceptsOp | MoveLibrarySkillToLocalOp | UpdateLibraryConceptOp,
     Field(discriminator="op"),
 ]
 
@@ -266,7 +278,9 @@ class LibraryWorkspace:
         warnings: list[str] = []
 
         for op in operations:
-            if isinstance(op, RenameLibraryConceptOp):
+            if isinstance(op, CreateLibraryShardOp):
+                self._apply_create_shard(op, changed_files)
+            elif isinstance(op, RenameLibraryConceptOp):
                 self._apply_rename(op, changed_files, updated_courses)
             elif isinstance(op, MergeLibraryConceptsOp):
                 self._apply_merge(op, changed_files, updated_courses, warnings)
@@ -287,7 +301,35 @@ class LibraryWorkspace:
             warnings=tuple(warnings),
         )
 
-    def _all_library_ids(self) -> set[str]:
+    def _apply_create_shard(self, op: CreateLibraryShardOp, changed_files: list[str]) -> None:
+        directory = self.library_dir / op.section
+        shard = directory / f"{op.name}.yaml"
+        if shard.exists():
+            raise FileExistsError(shard)
+        reserved = self._all_library_ids(include_aliases=True)
+        for group in op.concept_sets:
+            if not group.concepts:
+                raise ValueError("A new library Concept Set needs at least one definition")
+            for concept in group.concepts:
+                if isinstance(concept, str) or not concept.id:
+                    raise ValueError("Library shards require Concept definitions with stable IDs")
+                for key in (concept.id, *concept.aliases):
+                    if key in reserved:
+                        raise ValueError(f"Duplicate library concept ID or alias: {key!r}")
+                    reserved.add(key)
+        source = CourseInventoryAuthoringSource(
+            course=f"library:{self.manifest.language}",
+            language=self.manifest.language,
+            stable_ids=True,
+            concept_sets=list(op.concept_sets),
+        )
+        sets = course_inventory_authoring_payload(source)["concept_sets"]
+        directory.mkdir(exist_ok=True)
+        with shard.open("x", encoding="utf-8") as output:
+            yaml.safe_dump({"concept_sets": sets}, output, sort_keys=False, allow_unicode=True, width=100)
+        changed_files.append(str(shard))
+
+    def _all_library_ids(self, *, include_aliases: bool = False) -> set[str]:
         ids: set[str] = set()
         for shard in library_concept_files(self.library_dir):
             data = load_yaml(shard) or {}
@@ -295,6 +337,8 @@ class LibraryWorkspace:
                 for c in cs.get("concepts") or []:
                     if isinstance(c, dict) and c.get("id"):
                         ids.add(str(c["id"]))
+                        if include_aliases:
+                            ids.update(c.get("aliases") or ())
         return ids
 
     def _apply_rename(

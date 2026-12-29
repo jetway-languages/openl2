@@ -32,6 +32,7 @@ from openl2.courses.libraries import (
 )
 from openl2.courses.library_operations import (
     CreateLibraryOp,
+    CreateLibraryShardOp,
     LibraryWorkspace,
     MergeLibraryConceptsOp,
     MoveLibrarySkillToLocalOp,
@@ -1138,3 +1139,35 @@ def test_create_library_preserves_russian_case_templates_and_feature_schema(tmp_
     assert load_library_constructions(workspace.library_dir) == templates
     with pytest.raises(FileExistsError):
         LibraryWorkspace.create(workspace.library_dir, workspace.courses_root, op)
+
+
+def test_create_library_shard_round_trips_russian_case_matchers(tmp_path: Path) -> None:
+    manifest, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
+    groups = [group for group in source.concept_sets if any(c.id == "our-dat" for c in group.concepts)]
+    workspace = LibraryWorkspace.create(tmp_path / "ru", tmp_path / "courses", CreateLibraryOp(manifest=manifest))
+    operation = CreateLibraryShardOp(section="skills", name="possessives", concept_sets=tuple(groups))
+    result = workspace.apply(operation)
+    assert result.changed_files == (str(workspace.library_dir / "skills" / "possessives.yaml"),)
+    with pytest.raises(FileExistsError):
+        workspace.apply(operation)
+    with pytest.raises(ValueError, match="Duplicate"):
+        workspace.apply(operation.model_copy(update={"name": "more"}))
+    assert not (workspace.library_dir / "skills" / "more.yaml").exists()
+
+    _, saved = load_library(workspace.library_dir)
+    skill = next(s for s in saved.compile().skills if any(c.key == "our-dat" for c in s.concepts))
+    target = next(c for c in skill.concepts if c.key == "our-dat")
+    for number, det, noun in [("Sing", "нашему", "архивисту"), ("Plur", "нашим", "архивистам")]:
+        for case in ("Dat", "Gen"):
+            features = {"Case": "Dat", "Number": number}
+            if number == "Sing":
+                features["Gender"] = "Masc"
+            offset = len(det) + 1
+            analysis = LinguisticAnalysis(text=f"{det} {noun}", provenance="test", tokens=[
+                AnalysisToken(text=det, lemma="наш", pos="DET", morphology=features, start=0, end=len(det),
+                              dependency="det", head_start=offset),
+                AnalysisToken(text=noun, lemma="архивист", pos="NOUN", morphology={**features, "Case": case},
+                              start=offset, end=offset + len(noun), dependency="root", head_start=offset),
+            ])
+            matches = match_dependencies(f"concept:{skill.key}.{target.key}", target, None, analysis, None, set(), language="ru")
+            assert len(matches) == int(case == "Dat")

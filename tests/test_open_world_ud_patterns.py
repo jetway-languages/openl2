@@ -2938,9 +2938,111 @@ def test_japanese_polite_stem_matches_only_the_verb_immediately_before_masu():
     ])) == {"ja-ichidan-masu"}
 
 
-def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
+@pytest.fixture(scope="module")
+def russian_inventory():
     _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
-    inventory = source.compile()
+    return source.compile()
+
+
+def _russian_matches(inventory, analysis):
+    matches = analyze_passage(inventory, analysis).matched_skills
+    spans = [(min(b.start for b in m.bindings), max(b.end for b in m.bindings)) for m in matches]
+    assert len(spans) == len(set(spans)), [(m.concept_ref, span) for m, span in zip(matches, spans, strict=True)]
+    return {m.concept_ref.rsplit(".", 1)[-1] for m in matches}
+
+
+def test_russian_modifier_agreement_requires_the_bound_nouns_features(russian_inventory):
+    def readings(**features):
+        common = {"Case": "Dat", "Number": "Sing", "Gender": "Fem"}
+        return _russian_matches(russian_inventory, _ud_sentence("к нашей новой оранжерее", [
+            ("к", "к", "ADP", {}, "case", 3),
+            ("нашей", "наш", "DET", common, "det", 3),
+            ("новой", "новый", "ADJ", common, "amod", 3),
+            ("оранжерее", "оранжерея", "NOUN", {**common, **features}, "root", 3),
+        ]))
+
+    targets = {"our-dat", "adj-dat-fem"}
+    assert targets | {"toward"} <= readings()
+    for mismatch in ({"Number": "Plur"}, {"Case": "Loc"}, {"Gender": "Neut"}):
+        assert not targets & readings(**mismatch)
+
+
+def test_russian_motion_keeps_temporal_and_spatial_dependents_separate(russian_inventory):
+    analysis = _ud_sentence("Приехали в среду в заповедник", [
+        ("Приехали", "приехать", "VERB", {}, "root", 0),
+        ("в", "в", "ADP", {}, "case", 2),
+        ("среду", "среда", "NOUN", {"Case": "Acc"}, "obl", 0),
+        ("в", "в", "ADP", {}, "case", 4),
+        ("заповедник", "заповедник", "NOUN", {"Case": "Acc"}, "obl", 0),
+    ])
+    assert _russian_matches(russian_inventory, analysis) == {"weekday", "motion-arrive"}
+    arrivals = [m for m in analyze_passage(russian_inventory, analysis).matched_skills if m.concept_ref.endswith(".motion-arrive")]
+    assert [max(b.end for b in match.bindings) for match in arrivals] == [len(analysis.text)]
+
+
+def test_russian_when_depends_on_the_governing_clause(russian_inventory):
+    for text, specs, expected in [
+        ("Когда стемнеет?", [
+            ("Когда", "когда", "SCONJ", {}, "mark", 1),
+            ("стемнеет", "стемнеть", "VERB", {}, "root", 1),
+            ("?", "?", "PUNCT", {}, "punct", 1),
+        ], "query-when"),
+        ("Знаешь, когда стемнеет?", [
+            ("Знаешь", "знать", "VERB", {}, "root", 0),
+            (",", ",", "PUNCT", {}, "punct", 3),
+            ("когда", "когда", "SCONJ", {}, "mark", 3),
+            ("стемнеет", "стемнеть", "VERB", {}, "ccomp", 0),
+            ("?", "?", "PUNCT", {}, "punct", 0),
+        ], "ask-when"),
+        ("Когда стемнеет, вернёмся", [
+            ("Когда", "когда", "SCONJ", {}, "mark", 1),
+            ("стемнеет", "стемнеть", "VERB", {}, "advcl", 3),
+            (",", ",", "PUNCT", {}, "punct", 1),
+            ("вернёмся", "вернуться", "VERB", {}, "root", 3),
+        ], "when"),
+    ]:
+        assert _russian_matches(russian_inventory, _ud_sentence(text, specs)) == {expected}
+
+
+def test_russian_negative_concord_requires_one_predicate(russian_inventory):
+    for head in (2, 4):
+        analysis = _ud_sentence("Никто не спит, работает", [
+            ("Никто", "никто", "PRON", {"Case": "Nom"}, "nsubj", 2),
+            ("не", "не", "PART", {}, "advmod", head),
+            ("спит", "спать", "VERB", {}, "root", 2),
+            (",", ",", "PUNCT", {}, "punct", 4),
+            ("работает", "работать", "VERB", {}, "conj", 2),
+        ])
+        assert ("negative-person" in _russian_matches(russian_inventory, analysis)) == (head == 2)
+
+
+def test_russian_locative_specializations_preserve_a_separate_place(russian_inventory):
+    analysis = _ud_sentence("В апреле работаем в павильоне", [
+        ("В", "в", "ADP", {}, "case", 1),
+        ("апреле", "апрель", "NOUN", {"Case": "Loc"}, "obl:tmod", 2),
+        ("работаем", "работать", "VERB", {}, "root", 2),
+        ("в", "в", "ADP", {}, "case", 4),
+        ("павильоне", "павильон", "NOUN", {"Case": "Loc"}, "obl", 2),
+    ])
+    matches = analyze_passage(russian_inventory, analysis).matched_skills
+    assert sorted((m.concept_ref.split(".")[-1], max(b.end for b in m.bindings)) for m in matches) == [
+        ("inside", len(analysis.text)),
+        ("month", len("В апреле работаем")),
+    ]
+
+
+def test_russian_absence_needs_a_bare_genitive_attached_to_net(russian_inventory):
+    for relation, expected in [("nsubj", True), ("parataxis", False)]:
+        analysis = _ud_sentence("Нет свободных кабин", [
+            ("Нет", "нет", "PART", {}, "root", 0),
+            ("свободных", "свободный", "ADJ", {"Case": "Gen", "Number": "Plur"}, "amod", 2),
+            ("кабин", "кабина", "NOUN", {"Case": "Gen", "Number": "Plur"}, relation, 0),
+        ])
+        assert ("absent" in _russian_matches(russian_inventory, analysis)) is expected
+
+
+def test_russian_unlisted_objects_keep_their_own_case_and_animacy(russian_inventory):
+    inventory = russian_inventory
     for obj, lemma, animacy, expected in [
         ("скрипача", "скрипач", "Anim", "animate"),
         ("скрипку", "скрипка", "Inan", "inanimate"),
@@ -2957,9 +3059,8 @@ def test_russian_unlisted_objects_keep_their_own_case_and_animacy():
         assert len(set(spans)) == len(spans)
 
 
-def test_russian_prepositions_filter_only_the_bound_time_or_vehicle():
-    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
-    inventory = source.compile()
+def test_russian_prepositions_filter_only_the_bound_time_or_vehicle(russian_inventory):
+    inventory = russian_inventory
     analysis = _ud_sentence("В субботу едем на автобусе в дендрарий на встречу", [
         ("В", "в", "ADP", {}, "case", 1),
         ("субботу", "суббота", "NOUN", {"Case": "Acc"}, "obl", 2),
@@ -2975,12 +3076,16 @@ def test_russian_prepositions_filter_only_the_bound_time_or_vehicle():
     assert sorted(
         (m.concept_ref.rsplit(".", 1)[-1], analysis.text[min(b.start for b in m.bindings):max(b.end for b in m.bindings)])
         for m in matches
-    ) == [("into", "в дендрарий"), ("onto", "на встречу")]
+    ) == [
+        ("by-transport", "на автобусе"),
+        ("into", "в дендрарий"),
+        ("onto", "на встречу"),
+        ("weekday", "В субботу"),
+    ]
 
 
-def test_russian_simple_and_compound_comparatives_have_distinct_evidence():
-    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
-    inventory = source.compile()
+def test_russian_simple_and_compound_comparatives_have_distinct_evidence(russian_inventory):
+    inventory = russian_inventory
     simple = _ud_sentence("удобнее", [
         ("удобнее", "удобный", "ADJ", {"Degree": "Cmp"}, "root", 0),
     ])
@@ -2996,9 +3101,8 @@ def test_russian_simple_and_compound_comparatives_have_distinct_evidence():
         assert [m.concept_ref.rsplit(".", 1)[-1] for m in matches] == [expected]
 
 
-def test_russian_parser_ambiguities_do_not_double_credit_a_finite_verb():
-    _, source = load_library(Path(__file__).resolve().parents[1] / "libraries" / "ru")
-    inventory = source.compile()
+def test_russian_parser_ambiguities_do_not_double_credit_a_finite_verb(russian_inventory):
+    inventory = russian_inventory
     # SynTagRus can drop the reflexive suffix in the lemma or retain tense on an imperative.
     for form, lemma, features, expected in [
         ("оплачивается", "оплачивать", {"Tense": "Pres", "Number": "Sing", "Mood": "Ind"}, "reflex-sya"),
