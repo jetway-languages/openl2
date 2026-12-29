@@ -122,7 +122,7 @@ concept_sets:
     slots:
       verbo: verbo
       objeto directo: objeto
-    verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar|abrir|acomodar|acordar|apagar|apoyar|aprender|buscar|cambiar|cancelar|cerrar|cobrar|compartir|comprobar|conocer|conservar|contar|cortar|cruzar|devolver|elegir|encontrar|entender|enviar|estudiar|evitar|explicar|guardar|hacer|leer|limpiar|mandar|mezclar|olvidar|perder|practicar|prender|preparar|prestar|prometer|proponer|recibir|recordar|repartir|reprogramar|reservar|ver|tomar|usar|esperar|mejorar|organizar|aceptar|rechazar|recomendar|sugerir|anotar|escuchar|rastrear|extraviar|recuperar|manejar|ahorrar|recorrer|estacionar|servir|medir|remover|agendar|resumir|enseñar|corregir|completar|aplazar|actualizar|prevenir|aprovechar|cotizar|resolver|cumplir|probar|comer|beber|repetir|incluir|reenviar|preferir|tener|querer|subir>
+    verbo: <VERB, lemma=necesitar|recoger|revisar|mostrar|llevar|traer|poner|agregar|confirmar|visitar|abrir|acomodar|acordar|apagar|apoyar|aprender|buscar|cambiar|cancelar|cerrar|cobrar|compartir|comprobar|conocer|conservar|contar|cortar|cruzar|devolver|elegir|encontrar|entender|enviar|estudiar|evitar|explicar|guardar|hacer|leer|limpiar|mandar|mezclar|olvidar|perder|practicar|prender|preparar|prestar|prometer|proponer|recibir|recordar|repartir|reprogramar|reservar|ver|tomar|usar|esperar|mejorar|organizar|aceptar|rechazar|recomendar|sugerir|anotar|escuchar|rastrear|extraviar|recuperar|manejar|ahorrar|recorrer|estacionar|servir|medir|remover|agendar|resumir|enseñar|corregir|completar|aplazar|actualizar|prevenir|aprovechar|cotizar|resolver|cumplir|probar|comer|beber|repetir|incluir|reenviar|preferir|tener|querer|subir|aclarar|arreglar|comparar|prohibir|permitir|firmar|lograr|cuidar|proteger|considerar|mencionar|aplicar|registrar|seleccionar|reparar|reponer|contaminar|describir|informar|lavar|levantar|quitar|sacar|cargar|llenar>
     objeto: <NOUN>
 - name: Relacionar una actividad con su hora
   kind: skill
@@ -134,7 +134,8 @@ concept_sets:
   - id: accion-a-hora
     text: <actividad> a <hora>
     sense: Sitúa una acción o acontecimiento en la hora indicada
-    pattern: accion -[obl|obj|advmod|nmod]-> hora; hora -[case]-> enlace; hora -[det]-> articulo; accion << enlace; enlace << articulo; articulo << hora
+    pattern: accion -[obl|obj|advmod|nmod]-> hora; hora -[case]-> enlace; hora -[det]-> articulo; accion
+      << enlace; enlace << articulo; articulo << hora
     accion: <VERB|AUX>
     hora: <NUM|PRON, lemma=uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintiuna|veintidós|veintitrés|veinticuatro>
     enlace: a
@@ -156,7 +157,8 @@ concept_sets:
   - id: accion-periodo
     text: <acción> <periodo>
     sense: Indica cuándo se realiza una actividad mediante un grupo nominal sin preposición
-    pattern: verbo -[obl|obl:unmarked]-> periodo; periodo -[det]-> determinante; verbo << determinante; determinante << periodo; ! periodo -[case]-> _
+    pattern: verbo -[obl|obl:unmarked]-> periodo; periodo -[det]-> determinante; verbo << determinante;
+      determinante << periodo; ! periodo -[case]-> _
     practice:
     - determinante
     slots:

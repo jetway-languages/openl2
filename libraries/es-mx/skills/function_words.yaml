@@ -59,7 +59,8 @@ concept_sets:
   skill:
     type: function_words
     name: Elegir pronombres de sujeto
-    description: Escoger una forma explícita para identificar, contrastar o desambiguar el sujeto; omitirla cuando el referente es claro y no hace falta destacarlo.
+    description: Escoger una forma explícita para identificar, contrastar o desambiguar el sujeto; omitirla
+      cuando el referente es claro y no hace falta destacarlo.
   concepts:
   - id: pron-yo
     text: yo
@@ -84,7 +85,8 @@ concept_sets:
     sense: Se refiere a un grupo femenino del que forma parte quien habla
   - id: pron-ustedes
     text: ustedes
-    sense: Se refiere a las personas a quienes se dirige la palabra, con cualquier grado de confianza en México
+    sense: Se refiere a las personas a quienes se dirige la palabra, con cualquier grado de confianza
+      en México
   - id: pron-ellos
     text: ellos
     sense: Se refiere a un grupo masculino o mixto que no incluye a quienes participan en el intercambio
@@ -259,7 +261,8 @@ concept_sets:
     determinante: esa
   - id: dem-esos
     text: esos
-    sense: Señala referentes masculinos o mixtos plurales cercanos a quien oye o más distantes de quien habla
+    sense: Señala referentes masculinos o mixtos plurales cercanos a quien oye o más distantes de quien
+      habla
   - id: dem-esas
     text: esas
     sense: Señala referentes femeninos plurales cercanos a quien oye o más distantes de quien habla
@@ -279,7 +282,8 @@ concept_sets:
   - id: en-ubicacion
     text: en <lugar>
     sense: Sitúa algo dentro de un lugar, en su superficie o en su ámbito
-    pattern: situacion -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
+    pattern: situacion -[obl]-> lugar; lugar -[case]-> prep; prep << lugar; ! situacion -[obl]-> <NOUN,
+      closed_class=color>; ! situacion -[obl]-> <NOUN, noun_class=symptom>
     practice:
     - prep
     slots:
@@ -290,7 +294,8 @@ concept_sets:
   - id: a-destino
     text: a <destino>
     sense: Señala el destino de un desplazamiento
-    pattern: movimiento -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
+    pattern: movimiento -[obl]-> lugar; lugar -[case]-> prep; prep << lugar; ! movimiento -[obl]-> <NOUN,
+      closed_class=color>; ! movimiento -[obl]-> <NOUN, noun_class=symptom>
     practice:
     - prep
     slots:
@@ -301,7 +306,8 @@ concept_sets:
   - id: de-origen
     text: de <origen>
     sense: Señala el lugar del que procede alguien o algo
-    pattern: procedencia -[obl]-> lugar; lugar -[case]-> prep; prep << lugar
+    pattern: procedencia -[obl]-> lugar; lugar -[case]-> prep; prep << lugar; ! procedencia -[obl]-> <NOUN,
+      closed_class=color>; ! procedencia -[obl]-> <NOUN, noun_class=symptom>
     practice:
     - prep
     slots:
@@ -342,7 +348,8 @@ concept_sets:
   skill:
     type: function_words
     name: Distinguir clíticos de objeto indirecto
-    description: Elegir el clítico de objeto indirecto y reconocer el cambio de le o les a se cuando lo sigue un clítico acusativo.
+    description: Elegir el clítico de objeto indirecto y reconocer el cambio de le o les a se cuando lo
+      sigue un clítico acusativo.
   concepts:
   - id: obj-ind-me
     text: me
@@ -352,7 +359,8 @@ concept_sets:
     sense: Destinatario, beneficiario o experimentante tratado de tú
   - id: obj-ind-le
     text: le
-    sense: Destinatario, beneficiario o experimentante singular tratado de usted o mencionado en tercera persona
+    sense: Destinatario, beneficiario o experimentante singular tratado de usted o mencionado en tercera
+      persona
   - id: obj-ind-nos
     text: nos
     sense: Destinatarios o experimentantes que incluyen a quien habla
@@ -376,7 +384,8 @@ concept_sets:
     sense: Acompaña un verbo reflexivo o pronominal cuyo sujeto es la persona tratada de tú
   - id: refl-se
     text: se
-    sense: Acompaña un verbo reflexivo o pronominal con sujeto de tercera persona o tratado de usted o ustedes
+    sense: Acompaña un verbo reflexivo o pronominal con sujeto de tercera persona o tratado de usted o
+      ustedes
   - id: refl-nos
     text: nos
     sense: Acompaña un verbo reflexivo o pronominal cuyo sujeto es un grupo que incluye a quien habla
@@ -385,7 +394,8 @@ concept_sets:
   skill:
     type: function_words
     name: Relacionar finalidad, destinatario y motivo
-    description: Elegir por o para cuando la relación con un hecho se interpreta por su razón, finalidad o destinatario.
+    description: Elegir por o para cuando la relación con un hecho se interpreta por su razón, finalidad
+      o destinatario.
   concepts:
   - id: para-finalidad
     text: <acción> para <infinitivo>
@@ -529,7 +539,8 @@ concept_sets:
   skill:
     type: function_words
     name: Marcar dirección con a más el
-    description: Contraer a y el delante de un sustantivo masculino, conservando la interpretación de destino.
+    description: Contraer a y el delante de un sustantivo masculino, conservando la interpretación de
+      destino.
   concepts:
   - id: al-direccion
     text: al <lugar>
@@ -702,12 +713,13 @@ concept_sets:
     slots:
       mes: mes
     explicit_annotation_required: true
-    mes: <NOUN|PROPN, lemma=enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre>
+    mes: <NOUN|PROPN, closed_class=month>
     enlace: en
   - id: dia-de-mes
     text: el <día> de <mes>
     sense: Une el número de un día con el nombre del mes para dar una fecha
-    pattern: dia -[det]-> articulo; dia -[nmod|obl]-> mes; mes -[case]-> enlace; articulo << dia; dia << enlace; enlace << mes
+    pattern: dia -[det]-> articulo; dia -[nmod|obl]-> mes; mes -[case]-> enlace; articulo << dia; dia
+      << enlace; enlace << mes
     practice:
     - dia
     - enlace
@@ -716,6 +728,6 @@ concept_sets:
       mes: mes
     explicit_annotation_required: true
     dia: <NUM>
-    mes: <NOUN|PROPN, lemma=enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre>
+    mes: <NOUN|PROPN, closed_class=month>
     enlace: de
     articulo: el
